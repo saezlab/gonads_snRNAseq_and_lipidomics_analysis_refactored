@@ -147,7 +147,7 @@ replacement of the reference result.
 | `ancillary/audit_direct_lipid_regulatory_mapping.py` | Read-only per-measurement audit of the frozen crosswalk against raw and retained regulatory records |
 | `ancillary/audit_regulatory_resolution_candidates.py` | Read-only ChEBI specificity audit for compatible regulatory chemicals missed by the frozen candidate list; no identity reassignment |
 | `ancillary/summarize_lipid_regulatory_coverage.py` | Consolidates the two coverage audits into one row per measured lipid and deduplicated resource/panel summaries |
-| `archive/2026-09/` | Unchanged historical preparation, pilot, searches and sensitivities, with a path/SHA256 migration manifest |
+| [September script archive](../../miscellaneous/older_code/retired_20261203/moon/archive/2026-09/README.md) | Unchanged historical preparation, pilot, searches and sensitivities, with a path/SHA256 migration manifest |
 
 The main output keeps the fitted graph and its compression map together:
 
@@ -192,7 +192,7 @@ biological confidence or select a universal optimum.
 The historical 7,563-combination compressed review and its stronger-compression,
 initial-RNA-coherence and TF-support audits remain under
 `miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/`, with the generating
-scripts documented in [`archive/2026-09/README.md`](archive/2026-09/README.md).
+scripts documented in the [September script archive](../../miscellaneous/older_code/retired_20261203/moon/archive/2026-09/README.md).
 The new grid runner does not claim to recreate that entire historical search.
 Archived scripts contain historical paths and should not be run as current
 entry points without migration.

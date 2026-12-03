@@ -92,7 +92,7 @@ that current outputs and zonation inputs do not replace. Other discovery
 payloads can remain outside the public checkout under the documented artifact
 policy.
 
-Historical implementation remains in `scripts/moon/archive/2026-09/` with its
+Historical implementation is in the [September script archive](../miscellaneous/older_code/retired_20261203/moon/archive/2026-09/README.md) with its
 earlier 29-file SHA256 migration manifest. Those scripts retain original path
 assumptions and are not current commands. The separate initial PKN feasibility
 probe moved unchanged to `miscellaneous/quick_tests/code/audit_cosmos_pkn.py`;

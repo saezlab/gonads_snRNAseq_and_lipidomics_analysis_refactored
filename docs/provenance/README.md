@@ -13,7 +13,8 @@ All CSV paths in the cleanup manifests are repository-relative. Original product
 | `current_input_manifest.csv` | Current public pseudobulk CSV/JSON payload hashes and small preprocessing/compatibility interfaces |
 | `current_input_manifest_20261116.csv` | Original local source-object/copy identities before CSV-only distribution; RDS objects are excluded from Git |
 | `current_release_artifacts.csv` | Original approved release files protected by cleanup verification; subsequently added navigation is not an analysis modification. Finder .DS_Store is explicitly classified local_metadata, retaining its original hash but excluded from scientific verification |
-| `current_panel_manifest.csv` | Portable public panel/source index derived from production `panel_trace.csv` |
+| `current_panel_manifest.csv` | November panel/source inventory derived from production `panel_trace.csv`. Revised manuscript labels are in the [manuscript index](../../results/current_panels.md). |
+| `script_relocations_20261203.csv` | Byte-preserved moves from the active script tree to the December archive |
 | `causal_cleanup_20261116_qa.json`, `_saved_replay.json` | Causal path/byte/extraction replay checks and retained environment gate |
 | `active_frozen_dependencies.json` | Minimal frozen reference files retained for active causal workflows, when required by their configs |
 

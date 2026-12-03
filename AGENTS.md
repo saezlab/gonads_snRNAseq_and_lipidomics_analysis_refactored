@@ -3,6 +3,7 @@
 ## Read first
 
 - `README.md`: maintained overview and current default.
+- `results/current_panels.md`: revised manuscript sections, panel and table traces, and handoffs.
 - `PIPELINE.md`: workflow order and dependency graph.
 - `docs/AGENT_GUIDE.md`: static result lookup map.
 - `docs/REPOSITORY_ORGANIZATION.md`: archive, provenance and restoration.
@@ -20,7 +21,7 @@ This repository analyses gonadal versus chromosome effects in Four Core Genotype
 - Original RNA/Seurat RDS objects remain local and must not be allowed into the commit; readers prefer verified CSV manifests. Preserve source-object SHA256 separately from CSV payload hashes.
 - Current result root: `results/current/`. Consult `analysis_current(component)` for release components and the relocation ledger for frozen original paths.
 - Standalone diet analysis: Workflow 14 reads the expanded-marker diet transport directly and feeds 15 and 16.
-- Current manuscript Figure 6B and 6E: `scripts/reports/cf453_manuscript_panels.R` uses saved Workflow15 lipid contrasts and Workflow16 gene–lipid pairs. Workflow17 renders both panels. The anchor layouts retain their native Workflow16 filenames.
+- Revised Figure 6B uses the direct Workflow 15 `sex_diet` contrast. Workflow 16 supplies Figure 6C–E. The November A4 alternatives and the anchor exports retain their original filenames.
 - Old 05/07 bodies are implementation engines under `scripts/core/engines/`; use the maintained public entries/adapters, not an unreviewed legacy source call.
 - Historical two-marker inputs/results and 12/13 comparisons resolve through explicit historical registry keys. Never point those keys at current data.
 - Main whole-cell RNA, lipid, MOFA, structural and independent validation results retain their documented roots. Workflow11 is the independent Cyp2c38 in-vivo branch.
@@ -45,7 +46,7 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 - Zones are paired RNA profiles per mouse; lipid measurements are whole-liver.
 - The standard/Western-diet cohort is a standalone analysis; age differences prevent simple causal bridging to the original cohort.
 - Current diet association/network panels are exploratory. Do not convert threshold-defined gains/losses or intervals including zero into confirmed differential correlations.
-- Figure4A/S4B–C and associated nucleus counts/composition tests remain James's tasks. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
+- Figure 4A, Figures S17B and S19A, and Table S22 require the per-nucleus scoring, counts and tests from James. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
 - Supplied marker candidates/scoring scripts do not establish the exact cohort-specific executed retained marker lists. Keep that Methods qualification until James confirms.
 - Never fabricate counts, citations, coefficients or mechanistic interpretations. Use exact saved tables and primary evidence.
 - Preserve gonad/zone palette conventions from the plotting config: ovaries red, testes blue; darker PC, lighter PP.
@@ -57,3 +58,5 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 Do not rewrite a frozen embedded provenance path/hash to hide a move. Resolve recorded paths with `analysis_resolve_recorded_path()` (R) or `resolve_recorded_path()` (Python). Add a relocation record for any subsequent move, and verify bytes.
 
 Before handing off changes, run `python3 scripts/maintenance/verify_repository_organization.py` and `python3 scripts/maintenance/audit_github_readiness.py --strict`, plus tests appropriate to code changes. No automatic staging, commit, push, publication or destructive cleanup is implied. Keep private manuscript source, local histories/settings, caches, oversized downloads and generated bundles out of ordinary commits.
+
+Keep `docs/manuscript_index.json` synchronized with the manuscript labels and verified workflow artifacts. The workflow documentation builder generates the manuscript index and its reverse links in `docs/WORKFLOW_REFERENCE.md`.

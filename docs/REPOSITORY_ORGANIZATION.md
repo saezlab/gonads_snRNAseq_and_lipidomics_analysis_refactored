@@ -1,12 +1,12 @@
 # Repository organization and provenance
 
-The cleanup on 16 November 2026 promotes the approved expanded-marker analysis without changing the approved scientific result files. Moves preserve bytes; copies are hash-verified. The cleanup procedure itself did not delete files or perform Git publication; later user-authorized commits and pushes are recorded in Git history.
+The cleanup on 16 November 2026 promoted the approved expanded-marker analysis. Moves preserve bytes and copies are hash-verified. Later publication is recorded in Git history.
 
 ## Maintained locations
 
 | Location | Role |
 | --- | --- |
-| `scripts/workflows/` | Numbered entry points. Workflows 05 and 14 read current zonal inputs. Workflow 17 offers a batch run. |
+| `scripts/workflows/` | Numbered entry points. Workflows 05 and 14 read current zonal inputs. Workflow 17 offers a batch run. See the [script directory guide](../scripts/README.md). |
 | `scripts/core/`, `scripts/config/`, `scripts/visualization/` | Shared implementations, release registry and plotting code |
 | `scripts/core/engines/` | Frozen original 05/07 source bodies used by validated adapters |
 | `scripts/moon/`, `scripts/pkn/` | Active optional causal workflows and resources |
@@ -40,18 +40,24 @@ Recorded paths resolve to a byte-identical published artifact when present
 and to the legacy copy when a file was kept locally. Archived records and
 their embedded paths retain their original bytes.
 
-On 25 November 2026 the reviewed Figure 6B and 6E were added under
+On 25 November 2026 the reviewed A4 layouts for Figure 6B and 6E were added under
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/`.
 The maintained renderer reproduced the review PNGs and rendered PDFs pixel for
 pixel and the source CSVs byte for byte. The [panel manifest and input hashes](../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/README.md)
 record the handoff. Previously published CF453 paths retain their native
-workflow numbers and are the sources for the manuscript exports.
+workflow numbers and supply the data for the revised panels. See the [current Figure 6 index](../results/current_panels.md#section-06) for the December layout.
 
 On 26 November 2026 the matched-lipid Figure 3F and 3G exports were added to the
 [panel index](../results/current_panels.md). Each panel uses 210 matched lipids.
 The regenerated PDFs rendered identically to the review panels, and their source
 tables matched byte for byte. The [input hashes](../results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/input_sha256.csv)
 identify the knockdown table and hepatocyte gene–lipid network used for the export.
+
+On 3 December 2026 the [manuscript index](../results/current_panels.md) was updated
+to the revised manuscript. The [script relocation ledger](provenance/script_relocations_20261203.csv)
+records the previous and archived paths, sizes and SHA256 hashes for the files
+retired from `scripts/`. The release resolver maps the recorded source paths to
+the [archive](../miscellaneous/older_code/retired_20261203/README.md).
 
 ## Archive map
 
@@ -68,7 +74,7 @@ identify the knockdown table and hepatocyte gene–lipid network used for the ex
 | Four historical causal runs | `miscellaneous/older_results/causal_modelling/` | Some contain mandatory frozen inputs/reference states; see causal map |
 | `scripts/legacy/`, `scripts/old/`, `unused/` | `miscellaneous/older_code/` | Original source retained for interpretation, not current entry points |
 | `refactoring_docs/` | `miscellaneous/refactoring/` | Historical notes/debug code/logs |
-| Ad hoc `quick_*.R`, output/tmp exports | `miscellaneous/quick_tests/` | Scratch analyses and generated outputs; useful `quick_lookup.R` remains maintained |
+| Ad hoc `quick_*.R`, output/tmp exports | `miscellaneous/quick_tests/` and [December retirement archive](../miscellaneous/older_code/retired_20261203/README.md) | Historical scratch analyses and generated outputs |
 | Workflow/package/test logs | `miscellaneous/logs/`, `quick_tests/logs/` | Execution history, not numerical source |
 | Machine settings/history | `miscellaneous/local/` | Local only; excluded from Git |
 | Earlier README/PIPELINE/agent instructions | `miscellaneous/documentation/pre_cleanup_20261116/` | Documentation snapshots before promotion |

@@ -1,17 +1,16 @@
 # Current analysis results
 
-The numbered folders follow the Results sections of the study. Each holds the current scientific panels, tables and applicable workflow outputs. The zonation and standalone diet analyses use the approved **expanded_markers_20261116** release.
+The numbered folders follow the Results sections of the study and hold the saved workflow outputs. The [manuscript to workflow index](current_panels.md) gives the exact section titles, revised panel and table labels, and source links. The zonation and standalone diet analyses use the approved **expanded_markers_20261116** release.
 
 | Results section | Current files |
 | --- | --- |
 | Gonadal sex and hepatic lipid homeostasis | [01 · Lipidomics and supplementary tables](current/01_gonadal_sex_and_hepatic_lipid_homeostasis/) |
 | Gonadal sex and hepatocyte expression | [02 · RNA, QC, independent assays and supplementary tables](current/02_gonadal_sex_and_hepatocyte_gene_expression/) |
-| Gonadal sex-biased regulatory circuitry | [03 · MOFA, knockdown and in-vivo KO validation](current/03_gonadal_sex_biased_regulatory_circuitry/) |
+| Gonadal sex-biased gene-lipid associations | [03 · MOFA, knockdown and in-vivo KO validation](current/03_gonadal_sex_biased_regulatory_circuitry/) |
 | Pericentral and periportal hepatocyte bias | [04 · Gonad-versus-zone and GDX analyses](current/04_pericentral_and_periportal_hepatocyte_bias/) |
 | Sex-polarised zonation and gene–lipid interactions | [05 · FCG zonation and zonal knockdown](current/05_sex_polarised_zonation_gene_lipid_interactions/) |
-| Western diet and gene–lipid circuitry | [06 · CF453 models, panels and alternatives](current/06_western_diet_and_gene_lipid_circuitry/) |
+| Western diet and gene–lipid associations | [06 · CF453 models, panels and alternatives](current/06_western_diet_and_gene_lipid_circuitry/) |
 
-- [Panel and table index](current_panels.md)
 - [Active optional COSMOS/MOON analysis](../docs/CAUSAL_ANALYSIS_MAP.md)
 - [Workflow and software dependencies](../PIPELINE.md)
 - [Result relocation and verification record](../docs/REPOSITORY_ORGANIZATION.md#manuscript-layout-promotion)

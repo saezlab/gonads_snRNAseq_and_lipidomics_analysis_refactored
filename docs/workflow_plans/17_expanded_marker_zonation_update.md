@@ -5,7 +5,7 @@
 Entry: `scripts/workflows/17_expanded_marker_zonation_update.R`.
 The standard Workflow 05 and Workflow 14 entries select the expanded-marker
 profiles themselves. This optional coordinator runs the branches together,
-performs release QA and supports retrospective manuscript audits.
+performs release QA and supports the retrospective audit of the November manuscript.
 `analysis_path("current_root")` selects the published `results/current/` layout. The previous complete run resides in the ignored archive. A fresh scientific run must supply
 `--output=results/runs/NAME`. Before any staging or writes, full scientific and
 full manuscript-audit modes call `analysis_assert_not_approved_output()`, rejecting
@@ -55,7 +55,7 @@ simultaneous validation/report-only are rejected.
 
 - **Default science:** stage three current zone inputs; run 05 for FCG,
   zonal 07 and `05 --cohort=gdx`; run14 `--models-only`,15
-  `--models-only`,16 full, the two anchor layouts and manuscript 6B/6E; run
+  `--models-only`,16 full, the two anchor layouts and the November A4 alternatives for 6B and 6E. Run
   current scientific QA.
   If Python is available, copy the formal source tables with `--tables-only`.
   It does not run the old/new comparisons, private manuscript inventory or
@@ -70,12 +70,15 @@ simultaneous validation/report-only are rejected.
 - **`--with-manuscript-audit`:** execute the scientific stages with old/new
   FCG/GDX/CF453 comparison branches, then the retrospective QA, private inventory,
   author report and delivery bundle. Needs historical matrices/networks/model
-  caches and the private DOCX/preprocessing reference sources, many excluded
+  caches and the original private November DOCX/preprocessing reference sources, many excluded
   from Git. It is not the public-clone default. The same `--source-root` is forwarded to
   preprocessing-reference staging, which looks for `james_scripts_20261104/` and
   `Zonation_Genes.csv`. A fresh audit therefore needs a root containing both
   acceptable zone inputs and those references, or exact pre-staged snapshots;
   the default public CSV root alone does not contain the reference sources.
+  The manuscript inventory uses the November draft's paragraph positions and
+  captions. Use the [manuscript index](../../results/current_panels.md) for the
+  current panel and table labels.
 - **`--report-only`:** implies manuscript-audit mode and skips model/staging
   stages. It reads saved FCG/GDX/14/15/16 caches and comparison tables, runs
   scientific/retrospective numerical QA, stages source tables/references and
@@ -114,9 +117,8 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure4A/S4B–C composition/nucleus QC and exact executed retained-marker
-confirmation remain James's tasks. Pseudobulk expression cannot recover those
-inputs. Current diet association panels remain exploratory, with paired RNA
+Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus QC and
+confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
 ## Historical authorization and approved production procedure (16 November 2026)
@@ -252,8 +254,8 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-Figure4A/S4B-C and associated composition statements are explicitly deferred
-to James, as are final retained-marker-list Methods provenance details.
+The November draft deferred Figure 4A and Figures S4B–C composition statements
+to James, along with the executed retained-marker lists for Methods.
 
 The original production entry validated setup without writing. That approved
 full run staged inputs and executed the FCG/GDX/CF453 stages before its audit

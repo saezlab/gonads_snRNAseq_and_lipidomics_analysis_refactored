@@ -1,45 +1,190 @@
-"""Build the result navigation from the maintained current panel manifest."""
-import csv
+"""Render the manuscript index from curated references to workflow outputs."""
+import json
+import os
 from pathlib import Path
 from urllib.parse import quote
 
 from repository_paths import ROOT
 
 
-def main():
-    manifest = ROOT / "docs/provenance/current_panel_manifest.csv"
-    with manifest.open(newline="", encoding="utf-8") as stream:
-        panels = list(csv.DictReader(stream))
-    results = ROOT / "results"
+SPEC = ROOT / "docs/manuscript_index.json"
+NAVIGATION = ROOT / "results/current_panels.md"
+STATES = {
+    "output": "Workflow output",
+    "saved": "Saved result",
+    "partial": "Partial trace",
+    "external": "External handoff",
+    "schematic": "Manual schematic",
+}
+
+
+def anchor(reference):
+    return reference.lower()
+
+
+def label(reference):
+    if reference.startswith("Fig"):
+        return "Figure " + reference.removeprefix("Fig")
+    return "Table " + reference.removeprefix("Table")
+
+
+def workflow_anchor(workflow):
+    return f"workflow-{workflow.lower()}"
+
+
+def build_manuscript_index(workflows, current_root):
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    sections = {section["id"]: section for section in spec["sections"]}
+    assert len(sections) == len(spec["sections"]), "Duplicate manuscript section"
+    assert all((ROOT / current_root / section["folder"]).is_dir() for section in sections.values()), (
+        "Missing manuscript results folder"
+    )
+
+    expected = {f"Fig{num}{letter}" for num, letters in spec["figures"].items() for letter in letters}
+    expected.update(f"TableS{num}" for num in range(1, spec["table_count"] + 1))
+    seen = set()
+    entries_by_section = {key: [] for key in sections}
+    backlinks = {workflow: [] for workflow in workflows}
+    support = {workflow: [] for workflow in workflows}
+    for entry in spec["entries"]:
+        refs = entry["refs"]
+        assert refs and len(set(refs)) == len(refs), ("Duplicate or empty entry references", refs)
+        assert set(refs) <= expected and not seen.intersection(refs), ("Unexpected or repeated reference", refs)
+        seen.update(refs)
+        section_ids = entry["sections"]
+        assert section_ids and set(section_ids) <= sections.keys(), ("Unknown Results section", refs)
+        entries_by_section[section_ids[0]].append(entry)
+        assert entry["state"] in STATES, ("Unknown manuscript trace state", refs)
+        producer = entry.get("producer")
+        related = entry["workflows"]
+        assert set(related) <= workflows.keys(), ("Unknown related workflow", refs)
+        assets = entry.get("assets", [])
+        if entry["state"] == "output":
+            assert producer in workflows and producer not in related and assets, (
+                "Workflow output requires an identified producer and an artifact", refs
+            )
+        else:
+            assert producer is None, ("Producer requires a workflow output entry", refs)
+        if entry["state"] == "saved":
+            assert assets, ("Saved external output requires an artifact", refs)
+        for asset in assets:
+            path = Path(asset)
+            assert not path.is_absolute() and ".." not in path.parts and (ROOT / path).exists(), (
+                "Unavailable repository artifact", refs, asset
+            )
+        if producer:
+            backlinks[producer].append(entry)
+        for workflow in related:
+            backlinks[workflow].append(entry)
+    assert seen == expected, ("Missing manuscript references", sorted(expected - seen))
+
+    for item in spec["support"]:
+        assert set(item["workflows"]) <= workflows.keys(), ("Unknown supporting workflow", item)
+        assert set(item["sections"]) <= sections.keys(), ("Unknown supporting Results section", item)
+        for workflow in item["workflows"]:
+            support[workflow].append(item)
+    uncovered = [key for key in workflows if not backlinks[key] and not support[key]]
+    assert not uncovered, ("Workflows without manuscript roles", uncovered)
+
+    def section_link(key):
+        return f"[{key}](#section-{key})"
+
+    def artifact_link(asset):
+        path = ROOT / asset
+        target = quote(os.path.relpath(path, NAVIGATION.parent))
+        return f"[{path.name}]({target})"
+
+    def workflow_links(ids):
+        return ", ".join(f"[{key}](../docs/WORKFLOW_REFERENCE.md#{workflow_anchor(key)})" for key in ids) or "—"
+
+    def cell(value):
+        return value.replace("|", r"\|")
+
     lines = [
-        "# Current panels and source data", "",
-        "The panel labels follow the Results layout. Saved Figure 6 filenames "
-        "retain the workflow numbering. See the [Results sections](README.md) "
-        "for additional panels and supplementary tables.", "",
-        "| Panel | Workflow | Panel files | Source data |",
-        "| --- | --- | --- | --- |",
+        "# Manuscript to workflow index", "",
+        f"Figure and table labels follow the **{spec['revision']}** revision. Results and source files use their saved names.",
+        "Use the linked artifacts for estimates and the workflow reference for execution modes and dependencies.", "",
+        "Generated from [manuscript_index.json](../docs/manuscript_index.json). "
+        "The [November release manifest](../docs/provenance/current_panel_manifest.csv) records the earlier export labels.", "",
+        "| Trace | Meaning |", "| --- | --- |",
+        "| Workflow output | The bold workflow produces the linked analysis or panel component. Other workflow links show upstream or supporting analyses. |",
+        "| Saved result | The relevant assay or analysis result is retained. Read the note for replay status. |",
+        "| Partial trace | The linked workflow or file provides an input, a component or related evidence. The note names the gap. |",
+        "| External handoff | The current analysis or image needs a source from outside the maintained workflow. |",
+        "| Manual schematic | The manuscript artwork depicts the linked study design or analysis. |", "",
+        "| Results section | Producing workflows | Saved results |", "| --- | --- | --- |",
     ]
+    for key, section in sections.items():
+        target = quote(os.path.relpath(ROOT / current_root / section["folder"], NAVIGATION.parent))
+        producers = dict.fromkeys(entry["producer"] for entry in entries_by_section[key] if "producer" in entry)
+        lines.append(f"| [{section['title']}](#section-{key}) | {workflow_links(producers)} | "
+                     f"[Section {key} results]({target}/) |")
+    for key, section in sections.items():
+        lines.extend(["", f'<a name="section-{key}"></a>', "", f"## {section['title']}", "",
+                      "Relevant Methods subsections include " + ", ".join(section["methods"]) + ".", ""])
+        for heading, prefix in (("Main figure", "Fig"), ("Supplementary figures", "FigS"), ("Supplementary tables", "TableS")):
+            group = [entry for entry in entries_by_section[key]
+                     if entry["refs"][0].startswith(prefix)
+                     and (prefix != "Fig" or not entry["refs"][0].startswith("FigS"))]
+            if not group:
+                continue
+            lines.extend([f"### {heading}", "",
+                          "| Reference | Analysis | Trace | Workflow | Saved files and handoff |",
+                          "| --- | --- | --- | --- | --- |"])
+            for entry in group:
+                refs = entry["refs"]
+                ref_links = [f'<a name="{anchor(ref)}"></a>{label(ref)}' for ref in refs]
+                details = []
+                if entry.get("assets"):
+                    details.append("<br>".join(artifact_link(asset) for asset in entry["assets"]))
+                if entry.get("note"):
+                    details.append(cell(entry["note"]))
+                if len(entry["sections"]) > 1:
+                    details.append("Also used in section " + ", ".join(section_link(s) for s in entry["sections"][1:]) + ".")
+                workflows_for_row = []
+                if entry.get("producer"):
+                    workflows_for_row.append(f"**{workflow_links([entry['producer']])}**")
+                if entry["workflows"]:
+                    workflows_for_row.append(workflow_links(entry["workflows"]))
+                lines.append(f"| {', '.join(ref_links)} | {cell(entry['title'])} | {STATES[entry['state']]} | "
+                             f"{', '.join(workflows_for_row) or '—'} | {'<br>'.join(details) or '—'} |")
+            lines.append("")
+    lines.extend(["## Supporting workflows", "",
+                  "| Workflow | Related Results section | Role |", "| --- | --- | --- |"])
+    for item in spec["support"]:
+        lines.append(f"| {workflow_links(item['workflows'])} | {', '.join(section_link(k) for k in item['sections'])} | "
+                     f"{cell(item['role'])} |")
 
-    def links(names):
-        links = []
-        for name in names.split("; "):
-            path = ROOT / name
-            if not path.is_file() or not path.is_relative_to(results / "current"):
-                raise FileNotFoundError(f"Missing published panel artifact: {name}")
-            links.append(f"[{path.name}]({quote(path.relative_to(results).as_posix())})")
-        return "<br>".join(links)
+    def index_target(fragment):
+        return f"../results/{NAVIGATION.name}#{fragment}"
 
-    for row in panels:
-        lines.append(f"| {row['panel']} | {row['workflow']} | {links(row['files'])} | {links(row['source_tables'])} |")
-    lines += ["", "Figure 6D shows selected association examples. The class "
-              "and network panels are exploratory.", "",
-              "[Panel manifest](../docs/provenance/current_panel_manifest.csv) · "
-              "[Provenance](../docs/REPOSITORY_ORGANIZATION.md)"]
-    (results / "current_panels.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    from build_workflow_documentation import build
-    summary = build()
-    print(f"Portable indices built: {len(panels)} panel rows and {summary['workflows']} workflows")
+    def reference_links(entry):
+        return ", ".join(f"[{label(ref)}]({index_target(anchor(ref))})" for ref in entry["refs"])
+
+    inverse = {}
+    for key in workflows:
+        reverse = []
+        section_keys = {section for item in backlinks[key] + support[key] for section in item["sections"]}
+        if section_keys:
+            linked_sections = [f"[{section['title']}]({index_target('section-' + code)})"
+                               for code, section in sections.items() if code in section_keys]
+            reverse.append("**Manuscript sections** — " + " · ".join(linked_sections))
+        if backlinks[key]:
+            reverse.append("**Manuscript references** — " + ", ".join(reference_links(entry) for entry in backlinks[key]) + ".")
+        for item in support[key]:
+            keys = item["sections"]
+            links = ", ".join(f"[section {s}]({index_target('section-' + s)})" for s in keys)
+            reverse.append(f"**Supporting role** — {item['role']}" + (f" See {links}." if links else ""))
+        inverse[key] = reverse
+    summary = {
+        "manuscript_sections": len(sections),
+        "manuscript_panel_labels": len(expected) - spec["table_count"],
+        "manuscript_supplementary_tables": spec["table_count"],
+    }
+    return "\n".join(lines).rstrip() + "\n", inverse, summary
 
 
 if __name__ == "__main__":
-    main()
+    from build_workflow_documentation import build
+
+    build()

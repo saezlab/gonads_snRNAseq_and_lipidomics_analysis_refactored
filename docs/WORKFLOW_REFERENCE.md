@@ -2,7 +2,7 @@
 
 Code audit: **2026-11-18**, working tree based on commit `f45e2a9702dae4274d8581d647f219b548525bdb`.
 
-Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PIPELINE.md](../PIPELINE.md) for the short execution map and the linked per-workflow plans for methods. This reference distinguishes reading an existing result from producing it, and orchestration from data flow.
+Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PIPELINE.md](../PIPELINE.md) for the short execution map, the linked per-workflow plans for methods and the [manuscript index](../results/current_panels.md) for section, panel and table lookup. This reference distinguishes reading an existing result from producing it, and orchestration from data flow.
 
 **Availability is a checked-out-file inventory, not a full execution guarantee.** A shipped derived result can be consumed without rerunning its producer. Local model caches and private/external inputs must be regenerated or restored as stated. Validation flags have the exact scope shown below; none is a substitute for a scientific reproduction run.
 
@@ -21,7 +21,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [06](#workflow-06) | public_science_fixed_output | [06_structural_analysis.R](../scripts/workflows/06_structural_analysis.R) | [06_structural_analysis.md](workflow_plans/06_structural_analysis.md) |
 | [07](#workflow-07) | source_safe_three_mode_component | [07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R) | [07_validation_experiments.md](workflow_plans/07_validation_experiments.md) |
 | [08](#workflow-08) | independent_public_science_fixed_output | [08_variance_analysis.R](../scripts/workflows/08_variance_analysis.R) | [08_variance_analysis.md](workflow_plans/08_variance_analysis.md) |
-| [09](#workflow-09) | Optional external analysis; no public-checkout end-to-end validation. | [09_human_analysis.py](../scripts/workflows/09_human_analysis.py) | [09_human_analysis.md](workflow_plans/09_human_analysis.md) |
+| [09](#workflow-09) | Archived analysis of the earlier bulk-liver cohort; external inputs for replay. | [09_human_analysis.py](../miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py) | [09_human_analysis.md](workflow_plans/09_human_analysis.md) |
 | [10](#workflow-10) | Imported provenance; existing fresh-process blockers; intended order00→01→02/03 is not a validated standalone run. | [00_infer_doublets.py](../scripts/workflows/10_xenium_analysis/00_infer_doublets.py)<br>[01_merge_doublets.py](../scripts/workflows/10_xenium_analysis/01_merge_doublets.py)<br>[02_compositional_analysis.py](../scripts/workflows/10_xenium_analysis/02_compositional_analysis.py)<br>[03_DGE_analysis.py](../scripts/workflows/10_xenium_analysis/03_DGE_analysis.py) | [10_xenium_analysis.md](workflow_plans/10_xenium_analysis.md) |
 | [11](#workflow-11) | active independent extension | [11_cyp2c38_in_vivo_validation.R](../scripts/workflows/11_cyp2c38_in_vivo_validation.R) | [11_cyp2c38_in_vivo_validation.md](workflow_plans/11_cyp2c38_in_vivo_validation.md) |
 | [12](#workflow-12) | active historical-definition comparison | [12_wdsd_network_comparison.R](../scripts/workflows/12_wdsd_network_comparison.R) | [12_wdsd_network_comparison.md](workflow_plans/12_wdsd_network_comparison.md) |
@@ -35,7 +35,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
 | [07c](#workflow-07c) | compatibility wrapper; historical scientific definition | [07c_cyp2c38_ulm_resampling.R](../scripts/workflows/07c_cyp2c38_ulm_resampling.R) | [07c_cyp2c38_ulm_resampling.md](workflow_plans/07c_cyp2c38_ulm_resampling.md) |
 | [6A_layouts](#workflow-6a_layouts) | current optional display entry | [cf453_figure6a_layouts.R](../scripts/reports/cf453_figure6a_layouts.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
-| [6BE_manuscript](#workflow-6be_manuscript) | current manuscript plot-only entry | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
+| [6BE_manuscript](#workflow-6be_manuscript) | November plot-only alternatives for the diet section | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [MOON_EXPANDED](#workflow-moon_expanded) | Active optional sensitivity; retained preferred outputs differ from runner defaults. | [audit_measured_lipid_reaction_targets.py](../scripts/pkn/audit_measured_lipid_reaction_targets.py)<br>[build_expanded_lipid_rules.py](../scripts/pkn/build_expanded_lipid_rules.py)<br>[prepare_expanded_factor1_mapping.py](../scripts/moon/ancillary/prepare_expanded_factor1_mapping.py)<br>[build_currency_traversal_policy.py](../scripts/moon/ancillary/build_currency_traversal_policy.py)<br>[run_expanded_factor1_tf_to_lipid.R](../scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R)<br>[reextract_expanded_factor1_thresholds.R](../scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R)<br>[export_expanded_factor1_network.py](../scripts/moon/ancillary/export_expanded_factor1_network.py) | [moon_factor1_tf_to_lipid_expanded_species.md](workflow_plans/moon_factor1_tf_to_lipid_expanded_species.md) |
 | [MOON_KO](#workflow-moon_ko) | Optional no-fit evidence/proposal branch; raw-count regeneration needs local inputs. | [audit_factor1_ko_expression.R](../scripts/moon/ancillary/audit_factor1_ko_expression.R)<br>[propose_factor1_ko_validation.py](../scripts/moon/ancillary/propose_factor1_ko_validation.py) | [moon_factor1_ko_validation_prioritization.md](workflow_plans/moon_factor1_ko_validation_prioritization.md) |
 | [MOON_LIPID_TO_TF](#workflow-moon_lipid_to_tf) | Active optional branch; main entry produces coarsegrid, not every retained refinement/export. | [run_factor1_lipid_to_tf.R](../scripts/moon/run_factor1_lipid_to_tf.R)<br>[refine_lipid_tf_thresholds.R](../scripts/moon/ancillary/refine_lipid_tf_thresholds.R)<br>[audit_lipid_tf_scores.R](../scripts/moon/ancillary/audit_lipid_tf_scores.R) | [moon_factor1_lipid_to_tf.md](workflow_plans/moon_factor1_lipid_to_tf.md) |
@@ -50,6 +50,12 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 Document raw import/QC/clustering/doublets, cell-type aggregation and historical two-marker zonation.
 
 **Entry:** `scripts/workflows/00_snrnaseq_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5C](../results/current_panels.md#figs5c), [Figure S6A](../results/current_panels.md#figs6a).
+
+**Supporting role** — Raw sci-RNA-seq reference and local pseudobulk preparation. The current score-based zone CSV transports are supplied separately. See [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
 
 **Validation:** No CLI/validate-only/source guard. Both data-processing blocks are if(FALSE); loading still loads packages/defines helpers/prints.
 
@@ -89,6 +95,12 @@ Rscript scripts/workflows/00_snrnaseq_preprocessing.R
 Convert original whole-cell-type pseudobulks to main split CSVs; optional current FCG zonation and legacy GDX conversions.
 
 **Entry:** `scripts/workflows/01_data_preparation_qc.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S5B](../results/current_panels.md#figs5b), [Figure S6A](../results/current_panels.md#figs6a), [Table S8](../results/current_panels.md#tables8).
+
+**Supporting role** — Raw sci-RNA-seq reference and local pseudobulk preparation. The current score-based zone CSV transports are supplied separately. See [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
 
 **Validation:** No CLI/source guard/validate-only. Whole body executes; optional sections cannot bypass earlier mandatory main RDS. DATASETS source validation is a separate helper, not entry dry-run.
 
@@ -133,6 +145,10 @@ Rscript scripts/workflows/01_data_preparation_qc.R
 Fit main cell-type RNA contrasts, pathway/TF activities and optional validation displays.
 
 **Entry:** `scripts/workflows/02_fcg_pseudobulk_analysis.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
+
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 2K](../results/current_panels.md#fig2k), [Figure S4E](../results/current_panels.md#figs4e), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S7A](../results/current_panels.md#figs7a), [Figure S7B](../results/current_panels.md#figs7b), [Figure S7C](../results/current_panels.md#figs7c), [Figure S7D](../results/current_panels.md#figs7d), [Figure S7E](../results/current_panels.md#figs7e), [Figure S7F](../results/current_panels.md#figs7f), [Figure S8A](../results/current_panels.md#figs8a), [Figure S8B](../results/current_panels.md#figs8b), [Figure S8C](../results/current_panels.md#figs8c), [Figure S9A](../results/current_panels.md#figs9a), [Figure S9B](../results/current_panels.md#figs9b), [Figure S10A](../results/current_panels.md#figs10a), [Figure S10B](../results/current_panels.md#figs10b), [Figure S10C](../results/current_panels.md#figs10c), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15).
 
 **Validation:** No CLI/source guard/validate-only; source or Rscript executes all sections. vsn is loaded even if proteomics input is absent.
 
@@ -180,6 +196,10 @@ Fit lipid mean-abundance contrasts, class enrichment, optional GDX lipid compari
 
 **Entry:** `scripts/workflows/03_fcg_lipidomic_analysis.R`
 
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 1K](../results/current_panels.md#fig1k), [Figure 1L](../results/current_panels.md#fig1l), [Figure 5C](../results/current_panels.md#fig5c), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S3A](../results/current_panels.md#figs3a), [Figure S3B](../results/current_panels.md#figs3b), [Figure S8D](../results/current_panels.md#figs8d), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S22E](../results/current_panels.md#figs22e), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10), [Table S15](../results/current_panels.md#tables15).
+
 **Validation:** No CLI/source guard/validate-only; source/Rscript executes body.
 
 **Writes / overwrite behavior:** Fixed results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic outputs can be overwritten; isolated checkout/copy required to preserve curated outputs.
@@ -223,6 +243,10 @@ Rscript scripts/workflows/03_fcg_lipidomic_analysis.R
 Integrate main cell-type RNA/lipids, reuse/train factor models, extract weights/activity and global correlation networks.
 
 **Entry:** `scripts/workflows/04_mofa_integration.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Manuscript references** — [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3G](../results/current_panels.md#fig3g), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure S12A](../results/current_panels.md#figs12a), [Figure S12B](../results/current_panels.md#figs12b), [Table S16](../results/current_panels.md#tables16), [Table S18](../results/current_panels.md#tables18).
 
 **Validation:** Reuse-only mode verifies the eleven exact saved models before any writes. No standalone validate-only mode. MOFA2 is required.
 
@@ -276,6 +300,12 @@ Rscript scripts/workflows/04_mofa_integration.R --reuse-models-only --model-dir=
 Run the FCG zonation models, networks and panels, or the paired gonadectomy model, from the current expanded-marker profiles.
 
 **Entry:** `scripts/workflows/05_zonation_analysis.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure 4A](../results/current_panels.md#fig4a), [Figure 4C](../results/current_panels.md#fig4c), [Figure 5A](../results/current_panels.md#fig5a), [Figure 5B](../results/current_panels.md#fig5b), [Figure 5C](../results/current_panels.md#fig5c), [Figure 5D](../results/current_panels.md#fig5d), [Figure 5F](../results/current_panels.md#fig5f), [Figure S17B](../results/current_panels.md#figs17b), [Figure S18A](../results/current_panels.md#figs18a), [Figure S19A](../results/current_panels.md#figs19a), [Figure S19B](../results/current_panels.md#figs19b), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Figure S22E](../results/current_panels.md#figs22e), [Figure S23A](../results/current_panels.md#figs23a), [Table S14](../results/current_panels.md#tables14), [Table S22](../results/current_panels.md#tables22), [Table S23](../results/current_panels.md#tables23), [Table S24](../results/current_panels.md#tables24), [Table S27](../results/current_panels.md#tables27), [Table S28](../results/current_panels.md#tables28), [Table S29](../results/current_panels.md#tables29).
+
+**Supporting role** — Paired gonadectomy mode supplies a separate within-mouse RNA comparison. Saved outputs are in the section 04 gdx_zonation folder. See [section 04](../results/current_panels.md#section-04).
 
 **Validation:** --validate-only checks the selected transport and pairing. FCG validates packages and runtime syntax using temporary compatibility files. GDX checks the paired profiles and limma.
 
@@ -334,6 +364,12 @@ Parse main lipid DE structures and fit class-specific logFC ~ chain_length + db_
 
 **Entry:** `scripts/workflows/06_structural_analysis.R`
 
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Table S15](../results/current_panels.md#tables15).
+
+**Supporting role** — Additional lipid structural and knockdown structural-consistency results support interpretation and review. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
 **Validation:** No CLI/source guard/validate-only. Parses nested03 result with structural helper.
 
 **Writes / overwrite behavior:** Overwrites fixed structural root; conditional empty results do not remove stale previous CSVs. Use isolated checkout/copy.
@@ -372,6 +408,12 @@ Rscript scripts/workflows/06_structural_analysis.R
 Validate original gene-lipid predictions with unchanged KD data, with separate global-refit and current-zonal modes.
 
 **Entry:** `scripts/workflows/07_validation_experiments.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure 3D](../results/current_panels.md#fig3d), [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3G](../results/current_panels.md#fig3g), [Figure 5E](../results/current_panels.md#fig5e), [Figure 5F](../results/current_panels.md#fig5f), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S14A](../results/current_panels.md#figs14a), [Figure S14B](../results/current_panels.md#figs14b), [Figure S15A](../results/current_panels.md#figs15a), [Figure S15B](../results/current_panels.md#figs15b), [Figure S15C](../results/current_panels.md#figs15c), [Figure S15D](../results/current_panels.md#figs15d), [Figure S23C](../results/current_panels.md#figs23c), [Table S15](../results/current_panels.md#tables15), [Table S18](../results/current_panels.md#tables18), [Table S19](../results/current_panels.md#tables19), [Table S20](../results/current_panels.md#tables20), [Table S29](../results/current_panels.md#tables29).
+
+**Supporting role** — Additional lipid structural and knockdown structural-consistency results support interpretation and review. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
 
 **Validation:** Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. Source-safe.
 
@@ -449,6 +491,10 @@ Compare log2-lipid CV/Brown-Forsythe variability between gonad groups and class 
 
 **Entry:** `scripts/workflows/08_variance_analysis.R`
 
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01)
+
+**Supporting role** — Auxiliary whole-liver lipid variability. Saved variance analyses support this Results section. See [section 01](../results/current_panels.md#section-01).
+
 **Validation:** No CLI/source guard/validate-only; direct full body.
 
 **Writes / overwrite behavior:** Fixed output files can be overwritten; use isolated checkout/copy.
@@ -481,11 +527,15 @@ Rscript scripts/workflows/08_variance_analysis.R
 
 ## Workflow 09
 
-**Optional human bulk-liver comparison — Optional external analysis; no public-checkout end-to-end validation.**
+**Historical human bulk-liver comparison — Archived analysis of the earlier bulk-liver cohort; external inputs for replay.**
 
 Compare a whole-hepatocyte mouse gonad signature with human bulk-liver sex/age expression.
 
-**Entry:** `scripts/workflows/09_human_analysis.py`
+**Entry:** `miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02)
+
+**Supporting role** — Archived human bulk liver workflow for reproducing the earlier cohort comparison. Revised Figure 2I–K use human single-nucleus profiles. See [section 02](../results/current_panels.md#section-02).
 
 **Validation:** CLI help after base package imports. The explicit DE-only mode bypasses pypath. Full scoring checks for a nonempty mouse-to-human map. No validate-only mode.
 
@@ -508,13 +558,13 @@ Compare a whole-hepatocyte mouse gonad signature with human bulk-liver sex/age e
 Runs full analysis after external paths/data/packages are provisioned; not a preflight.
 
 ```sh
-python3 scripts/workflows/09_human_analysis.py
+python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py
 ```
 
 Recompute all three human DE contrasts without mouse orthology or signature scoring.
 
 ```sh
-python3 scripts/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output results/runs/human_replay --de-only
+python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output results/runs/human_replay --de-only
 ```
 
 **Important distinctions:**
@@ -523,7 +573,7 @@ python3 scripts/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output 
 - Use --data-dir and --output to override the historical external HPC paths.
 - Male−female DE uses female reference. Female age contrast is ≥50 versus12–49.
 
-**Code checked:** [scripts/workflows/09_human_analysis.py](../scripts/workflows/09_human_analysis.py), [docs/workflow_plans/09_human_analysis.md](../docs/workflow_plans/09_human_analysis.md).
+**Code checked:** [miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py](../miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py), [docs/workflow_plans/09_human_analysis.md](../docs/workflow_plans/09_human_analysis.md).
 
 
 ## Workflow 10
@@ -533,6 +583,12 @@ python3 scripts/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output 
 Imported nucleus-boundary doublet inference, fused annotations, composition plots and cell-level DGE.
 
 **Entry:** `scripts/workflows/10_xenium_analysis/00_infer_doublets.py`; `scripts/workflows/10_xenium_analysis/01_merge_doublets.py`; `scripts/workflows/10_xenium_analysis/02_compositional_analysis.py`; `scripts/workflows/10_xenium_analysis/03_DGE_analysis.py`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure 2E](../results/current_panels.md#fig2e), [Figure 2F](../results/current_panels.md#fig2f), [Figure 2G](../results/current_panels.md#fig2g), [Figure 4D](../results/current_panels.md#fig4d), [Figure 4E](../results/current_panels.md#fig4e), [Figure 4F](../results/current_panels.md#fig4f), [Figure S17A](../results/current_panels.md#figs17a), [Figure S18B](../results/current_panels.md#figs18b), [Figure S23B](../results/current_panels.md#figs23b), [Table S13](../results/current_panels.md#tables13), [Table S25](../results/current_panels.md#tables25).
+
+**Supporting role** — External Xenium imaging inputs and retained assay exports. The imported scripts have documented execution blockers and require compatible inputs. See [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 05](../results/current_panels.md#section-05).
 
 **Validation:** No CLI/no-write validation; do not use --help as preflight.03 line14 uses adata before definition;00 lines139–146 mix cell_id keys and sequentialid. Static findings only.
 
@@ -582,7 +638,7 @@ python3 03_DGE_analysis.py
 
 **Important distinctions:**
 
-- No dependency on17 pseudobulks; not a replacement for James deferred4A/S4B-C nucleus QC.
+- Independent of Workflow 17 pseudobulks. Figure 4A and revised Figures S17B and S19A require the nucleus-level source.
 - 01 workbook needs reason and gene name columns; spatial assignment and cluster/cell-type labels are hardcoded.
 - Keep raw/object products outside ordinary Git commits.
 
@@ -596,6 +652,10 @@ python3 03_DGE_analysis.py
 Independent KO differential models, fixed-reference concordance, native ULM/null bootstrap and calibration
 
 **Entry:** `scripts/workflows/11_cyp2c38_in_vivo_validation.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Manuscript references** — [Figure 3H](../results/current_panels.md#fig3h), [Figure 3I](../results/current_panels.md#fig3i), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure S16B](../results/current_panels.md#figs16b).
 
 **Validation:** --validate-only reconstructs intake/reference and fits observed weighted KO model; no saved WP1 cache, resampling, figures or output writes required.
 
@@ -646,6 +706,10 @@ Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --output=results/runs/
 Original Figure3/5 conservation versus CF453 SD and descriptive WD-SD changes
 
 **Entry:** `scripts/workflows/12_wdsd_network_comparison.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** --validate-only runs both actual intake/reference phases without saved WP2 result caches, resampling or writes; historical FCG reference payloads are still required.
 
@@ -707,6 +771,10 @@ Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only
 Compare CF459 WD with CF453 WD and original male FCG on fixed three-cohort pairs
 
 **Entry:** `scripts/workflows/13_wd_crosscohort_robustness.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Fresh --validate-only checks input/reference/matching and native ULM without saved13 outputs or resampling; still needs ignored original FCG references.
 
@@ -777,6 +845,12 @@ Fit current diet models directly from the expanded-marker zone profiles and live
 
 **Entry:** `scripts/workflows/14_cf453_standalone_figure6.R`
 
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure S24A](../results/current_panels.md#figs24a), [Figure S24B](../results/current_panels.md#figs24b).
+
+**Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
+
 **Validation:** No --validate-only. Source guard defines functions; use intake tests or17 validation for no-fit checks.
 
 **Writes / overwrite behavior:** Full/models-only call approved-root/descendant guard before mkdir/fitting, independent of ignored caches. Outside that root existing model/analysis cache guards remain. Explicit finish/plot-only skip new-fit guard and can mutate saved results; use copied/fresh run destinations.
@@ -825,6 +899,12 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 
 **Entry:** `scripts/workflows/15_cf453_diet_impact_figure6.R`
 
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure S24B](../results/current_panels.md#figs24b).
+
+**Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
+
 **Validation:** No --validate-only; full or models-only refits direct contrasts.
 
 **Writes / overwrite behavior:** New fit requires empty output except QA/. Plot-only reads cache from output and rewrites exports.
@@ -865,6 +945,10 @@ Select zonation anchors and compute fixed-programme class/network displays
 
 **Entry:** `scripts/workflows/16_cf453_diet_rewiring_figure6.R`
 
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e).
+
 **Validation:** No --validate-only. --models-only computes complete999-bootstrap/LOO statistics, not just models or validation.
 
 **Writes / overwrite behavior:** New analysis requires empty output except QA/. Plot-only reads output cache and overwrites panels/reports.
@@ -903,9 +987,15 @@ Rscript scripts/workflows/16_cf453_diet_rewiring_figure6.R --parent=results/runs
 
 **Optional zonation and standalone diet batch run — optional batch run and retrospective audit**
 
-Run the current 05, 07 and 14–16 branches together, render Figure 6 and run release QA. The retrospective manuscript audit is optional.
+Run the current 05, 07 and 14–16 branches together, export diet panel layouts and run release QA. The separate retrospective audit targets the November draft.
 
 **Entry:** `scripts/workflows/17_expanded_marker_zonation_update.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure S19B](../results/current_panels.md#figs19b), [Table S23](../results/current_panels.md#tables23), [Table S24](../results/current_panels.md#tables24), [Table S27](../results/current_panels.md#tables27), [Table S28](../results/current_panels.md#tables28), [Table S29](../results/current_panels.md#tables29).
+
+**Supporting role** — Optional batch coordinator and source-table export. The retrospective audit is tied to the November manuscript and old/new comparison. See [section 04](../results/current_panels.md#section-04), [section 05](../results/current_panels.md#section-05), [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Entry --validate-only verifies3zone transports, balanced zones, engine paths and KD CSV/RData; no models or writes. It does NOT check all03/06/resources/whole-hepatocyte14 prerequisites. With --with-manuscript-audit it also checks Python and selected historical cache files, not all private/report dependencies.
 
@@ -926,7 +1016,7 @@ Run the current 05, 07 and 14–16 branches together, render Figure 6 and run re
 | Frozen implementation engines<br>implementation dependency | `scripts/core/engines/05_zonation_analysis_legacy.R`<br>`scripts/core/engines/07_validation_experiments_legacy.R`<br>`registry:engine_fcg05 → scripts/core/engines/05_zonation_analysis_legacy.R`<br>`registry:engine_validation07 → scripts/core/engines/07_validation_experiments_legacy.R` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
 | Retrospective FCG/CF453/GDX references<br>required | `miscellaneous/older_results/zonation_two_marker/*`<br>`miscellaneous/older_inputs/two_marker_zonation/RNA/*`<br>`miscellaneous/older_results/cf453_standalone_figure6/models.rds`<br>`miscellaneous/older_results/cf453_diet_impact_figure6/diet_analysis.rds`<br>`miscellaneous/older_results/cf453_diet_rewiring_figure6/rewiring_analysis.rds`<br>`registry:historical_fcg05 → miscellaneous/older_results/zonation_two_marker`<br>`registry:historical_fcg_zonation_csv → miscellaneous/older_inputs/two_marker_zonation/RNA/scaled_RNA_zonation.csv`<br>`registry:historical_fcg_zonation_metadata → miscellaneous/older_inputs/two_marker_zonation/RNA/meta_data_df_zonation.csv`<br>`registry:historical_gdx_zonation_rds → miscellaneous/older_inputs/two_marker_zonation/RNA/gdx_zonation_pseudobulks.rds`<br>`registry:historical_cf453_models → miscellaneous/older_results/cf453_standalone_figure6`<br>`registry:historical_cf453_direct → miscellaneous/older_results/cf453_diet_impact_figure6`<br>`registry:historical_cf453_rewiring → miscellaneous/older_results/cf453_diet_rewiring_figure6` | frozen<br>--with-manuscript-audit or --report-only | Mixed: some files are local-only<br>Mostly ignored local archive; restore exact original baselines. Old GDX RDS required for old/new supporting fit; current science does not need it. |
 | Whole-hepatocyte DE comparison audit<br>denominator-definition comparison only | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | 02<br>--with-manuscript-audit | Shipped in Git<br>Shipped current artifact or source input |
-| Private manuscript and supplied preprocessing evidence<br>required | `manuscript/Cleland and Dugourd et al.docx`<br>`<source-root>/james_scripts_20261104/preprocessing_{02_fcg,03_gdx,04_wdsd}.R`<br>`<source-root>/Zonation_Genes.csv`<br>`results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/inputs/preprocessing_reference/*` | external<br>audit/report modes | Local-only; restore or regenerate; also runtime/external paths<br>Private DOCX ignored; exact saved reference snapshots may satisfy completed report replay. Fresh audit source-root must also contain preprocessing evidence; default public CSV root alone does not. |
+| Private November manuscript and supplied preprocessing evidence<br>required | `manuscript/Cleland and Dugourd et al.docx`<br>`<source-root>/james_scripts_20261104/preprocessing_{02_fcg,03_gdx,04_wdsd}.R`<br>`<source-root>/Zonation_Genes.csv`<br>`results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/inputs/preprocessing_reference/*` | external<br>audit/report modes | Local-only; restore or regenerate; incomplete: declared paths absent; also runtime/external paths<br>Private DOCX ignored; exact saved reference snapshots may satisfy completed report replay. Fresh audit source-root must also contain preprocessing evidence; default public CSV root alone does not. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -960,7 +1050,7 @@ Rscript scripts/workflows/17_expanded_marker_zonation_update.R --report-only --o
 - The scientific batch invokes the FCG and GDX modes of 05 and the zonal mode of 07. The audit invokes the report drivers to produce the historical comparisons.
 - Normal scientific run does not require private manuscript, original datasets or Codex runtime.
 - Optional Python tables-only copies13tableCSVs; statistical source CSVs do not depend on that copy.
-- Fresh runs pass the saved15 lipid-results table and saved16 selected-pair source table to the manuscript Figure 6B and 6E renderer.
+- Fresh runs pass the saved15 lipid-results table and saved16 selected-pair source table to the November A4 renderer.
 - Audit source-root is reused for preprocessing reference lookup: fresh audit needs a combined source folder or exact pre-staged references.
 - Report-only implies audit and still requires saved model/checkpoint/comparison caches; it does not rebuild missing model stages.
 - James retains nucleus-composition panels and exact executed marker-list confirmation.
@@ -976,6 +1066,10 @@ Rscript scripts/workflows/17_expanded_marker_zonation_update.R --report-only --o
 Compatibility phase of complete workflow
 
 **Entry:** `scripts/workflows/05b_wdsd_network_comparison.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Observed intake/reference checks only; no savedWP2analysis or resampling.
 
@@ -1017,6 +1111,10 @@ Rscript scripts/workflows/05b_wdsd_network_comparison.R --validate-only
 Compatibility phase of complete workflow
 
 **Entry:** `scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Observed intake/pooledreference/mapping checks only; no savedWP2analysis or resampling.
 
@@ -1061,6 +1159,10 @@ Compatibility phase of complete workflow
 
 **Entry:** `scripts/workflows/07b_cyp2c38_in_vivo_validation.R`
 
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Phase-only compatibility entry points for the Workflow 11 KO fit and resampling follow-up. See [section 03](../results/current_panels.md#section-03).
+
 **Validation:** Intake and frozenreference checks; no savedWP1cache needed.
 
 **Writes / overwrite behavior:** Rejects nonempty output.
@@ -1101,6 +1203,10 @@ Compatibility phase of complete workflow
 
 **Entry:** `scripts/workflows/07c_cyp2c38_ulm_resampling.R`
 
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Phase-only compatibility entry points for the Workflow 11 KO fit and resampling follow-up. See [section 03](../results/current_panels.md#section-03).
+
 **Validation:** Reads fixed savedbase and refits/replays observedKOmodel; no resampling/writes.
 
 **Writes / overwrite behavior:** Rejects nonempty followup output.
@@ -1138,11 +1244,15 @@ Rscript scripts/workflows/07c_cyp2c38_ulm_resampling.R --validate-only
 
 ## Workflow 6A_layouts
 
-**Figure6A saved-anchor visual alternatives — current optional display entry**
+**Figure 6C saved-anchor visual alternatives — current optional display entry**
 
 Replot saved anchor effects as four-state heatmap and paired dots without reselection
 
 **Entry:** `scripts/reports/cf453_figure6a_layouts.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Heatmap and paired-dot alternatives to current Figure 6C. The saved files retain the original Figure 6A label. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** No validate-only option; source-loading defines runner. Reads16anchors/effects, no models or resampling.
 
@@ -1176,11 +1286,15 @@ Rscript scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/cf16/rewi
 
 ## Workflow 6BE_manuscript
 
-**Manuscript Figure 6B and 6E — current manuscript plot-only entry**
+**November Figure 6B and 6E A4 layouts — November plot-only alternatives for the diet section**
 
 Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.
 
 **Entry:** `scripts/reports/cf453_manuscript_panels.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — November A4 alternatives. The script renders a within-sex t-statistic scatter and correlation trajectories, using the data behind the revised Figure 6B volcano and Figure 6E networks. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Checks unique lipid joins, the signed diet-by-sex contrast, within-sex effect matching and available representatives. Source loading defines the runner. Figures reuse saved estimates and selection.
 
@@ -1197,7 +1311,7 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 **Command examples** (not executed by this documentation audit):
 
-Render 6B and 6E from the two shipped tables.
+Render the November A4 layouts from the two shipped tables.
 
 ```sh
 Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript
@@ -1207,7 +1321,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_
 
 - Workflow17 passes both --lipids and --edges from its own run.
 - Figure 6B carries over the fixed Figure 5A t thresholds. Figure 6E preserves every saved pair and its fixed x coordinate.
-- The A4 panels use the manuscript numbering. The Workflow16 source filenames keep their native numbering.
+- The A4 t-statistic and correlation-trajectory layouts are November alternatives. The December manuscript uses the direct interaction volcano and network panels. The Workflow 16 source filenames retain their original labels.
 
 **Code checked:** [scripts/reports/cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R), [scripts/core/cf453_manuscript_panels.R](../scripts/core/cf453_manuscript_panels.R), [tests/test_cf453_manuscript_panels.R](../tests/test_cf453_manuscript_panels.R).
 
@@ -1219,6 +1333,10 @@ Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_
 Prepare chain-compatibleprior/mapping and fit explicit graph/currency/depth sensitivities; extract lower thresholds separately.
 
 **Entry:** `scripts/pkn/audit_measured_lipid_reaction_targets.py`; `scripts/pkn/build_expanded_lipid_rules.py`; `scripts/moon/ancillary/prepare_expanded_factor1_mapping.py`; `scripts/moon/ancillary/build_currency_traversal_policy.py`; `scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R`; `scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R`; `scripts/moon/ancillary/export_expanded_factor1_network.py`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Expanded-prior and reciprocal-direction analyses support the causal investigation. Figure S12B uses the selected TF-to-lipid branch. See [section 03](../results/current_panels.md#section-03).
 
 **Validation:** Mapping --validate-only checks prepared files/identities without writes or scoring. Full-fit --validate-only enforces baseline software/input/graph/mapping/policy gates. Reextract --validate-only checks completed fit,source commit and grid without scoring/writes.
 
@@ -1276,6 +1394,10 @@ Export reviewed target/path priorities separately from actual-count feasibility 
 
 **Entry:** `scripts/moon/ancillary/audit_factor1_ko_expression.R`; `scripts/moon/ancillary/propose_factor1_ko_validation.py`
 
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Candidate perturbation prioritization and expression audits support follow-up design for the causal branch. See [section 03](../results/current_panels.md#section-03).
+
 **Validation:** Expression --validate-only performs its actual count/metadata checks and still needs local raw count inputs; proposal --validate-only checks reviewed paths/graph/source/expression without exporting. Neither fitsMOON.
 
 **Writes / overwrite behavior:** Fresh proposal/expression output required; existing nonempty destinations refused.
@@ -1323,6 +1445,10 @@ python3 scripts/moon/ancillary/propose_factor1_ko_validation.py --validate-only
 Fit original-direction regulatory/precursor feasibility policies; optionalph73 remains separate.
 
 **Entry:** `scripts/moon/run_factor1_lipid_to_tf.R`; `scripts/moon/ancillary/refine_lipid_tf_thresholds.R`; `scripts/moon/ancillary/audit_lipid_tf_scores.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Expanded-prior and reciprocal-direction analyses support the causal investigation. Figure S12B uses the selected TF-to-lipid branch. See [section 03](../results/current_panels.md#section-03).
 
 **Validation:** Main --validate-only checks frozen software/observations before coverage fitting; it does not run every later ancillary/export check. Refinement reuses scores; score audit computes diagnostic scores on saved graphs (not a new coherence fit).
 
@@ -1376,6 +1502,10 @@ Separate direct-regulatory conditional mapping/scoring analysis using directiona
 
 **Entry:** `scripts/moon/run_factor1_lipid_to_tf_relaxed.R`; `scripts/moon/ancillary/search_factor1_lipid_to_tf_relaxed_parameters.R`
 
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Expanded-prior and reciprocal-direction analyses support the causal investigation. Figure S12B uses the selected TF-to-lipid branch. See [section 03](../results/current_panels.md#section-03).
+
 **Validation:** --validate-only checks exact pinned packages/source hashes,selected reference and direct-graph inputs without fit/writes; currentdecoupleR pin fails. Candidate/evidence audits are separate commands.
 
 **Writes / overwrite behavior:** Selected and search outputs refuse existing nonempty directories.
@@ -1420,6 +1550,10 @@ Rscript scripts/moon/run_factor1_lipid_to_tf_relaxed.R --output=results/runs/moo
 Refit selected baseline from frozen mapped factor inputs and compare it with the original selected result.
 
 **Entry:** `scripts/moon/run_factor1_tf_to_lipid.R`; `scripts/moon/ancillary/validate_frozen_archives.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Manuscript references** — [Figure S12B](../results/current_panels.md#figs12b), [Figure S13A](../results/current_panels.md#figs13a), [Figure S14B](../results/current_panels.md#figs14b), [Figure S15A](../results/current_panels.md#figs15a), [Table S17](../results/current_panels.md#tables17).
 
 **Validation:** Main --validate-only enforces exact package/commit/input contracts, reads prerequisites and stops before scoring/writes. Saved-artifact validator instead re-extracts from retained main+relaxed fits; default prints only, optional --output=NEW_JSON writes report.
 
@@ -1472,6 +1606,10 @@ Rscript scripts/moon/run_factor1_tf_to_lipid.R --output=results/runs/moon_select
 Build/audit signed prior resources separately from omic scoring.
 
 **Entry:** `scripts/pkn/run_build.py`; `scripts/pkn/build_stitch_directional.py`; `scripts/pkn/validate_export.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Builds the mouse prior and directional overlay used by the optional Factor 1 replay and sensitivities. See [section 03](../results/current_panels.md#section-03).
 
 **Validation:** validate_export.R --validate-only checks existing signed CSV graphs against installed COSMOS cleaner without conversion/writes. It is not a MOON/software-version full-fit gate.
 

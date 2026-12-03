@@ -21,7 +21,7 @@ Those reference folders are inputs, not destinations for a new selected fit.
 | Compatibility helpers | `scripts/moon/moon_safe_helpers.R` | Existing safeguarded compression, complete score decompression and guarded dual-threshold path extraction; preserved unchanged during cleanup. |
 | Ancillary parameter grid | `scripts/moon/ancillary/search_factor1_parameters.R` | Reuses the same compressed scoring core for explicit pruning/layer/threshold grids and records every combination. |
 | Export/plots | `scripts/moon/ancillary/export_factor1_network.py`, `scripts/moon/ancillary/plot_factor1_network.R` | Export readable metadata, exact PKN evidence, GraphML, route illustrations and figures. |
-| Historical implementations | `scripts/moon/archive/2026-09/` | Byte-preserved pilot, searches, sensitivities, audits, templates and migration manifest. Not active reproduction commands. |
+| Historical implementations | [September script archive](../../miscellaneous/older_code/retired_20261203/moon/archive/2026-09/README.md) | Byte-preserved pilot, searches, sensitivities, audits, templates and migration manifest |
 
 ## Upstream dependencies
 

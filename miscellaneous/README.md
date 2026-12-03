@@ -7,7 +7,7 @@ This archive preserves earlier work while the main README and release registry i
 | `older_results/` | Original two-marker zonation, older Figure6 presentations, old MOFA generations, earlier structural/validation and causal runs |
 | `older_inputs/` | Original zonation inputs and legacy RNA/culture data; explicit optional dependencies are documented |
 | `comparisons/` | Original WDSD/CF459 cross-cohort and earlier reviewer-response analyses |
-| `older_code/` | Original unnumbered scripts and previously unused code |
+| `older_code/` | Original unnumbered scripts, previously unused code and the [December retirement archive](older_code/retired_20261203/README.md) |
 | `refactoring/` | Refactor/debug history |
 | `quick_tests/` | Scratch code, temporary exports and old test reports |
 | `logs/` | Historical workflow and package logs |

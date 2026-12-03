@@ -1,6 +1,7 @@
-# Workflow 09: Human Liver Comparison
+# Workflow 09 — Historical human bulk liver comparison
 
-**Script:** `scripts/workflows/09_human_analysis.py`
+**Archived entry** [09_human_analysis.py](../../miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py)
+
 **Language:** Python
 **Purpose:** Compare the mouse FCG hepatocyte gonadal t-value signature with sex-associated gene expression in human bulk liver RNA-seq from `GSE179250`.
 
@@ -9,9 +10,11 @@
 This Python script defines its own helpers and does not source the R helper
 stack used by workflows 00-08. It is not self-contained in a public checkout.
 
-It is an optional external-data analysis, not a stage invoked by Workflow 17.
-The mouse input is a whole-hepatocyte signature; expanded-marker zonation
-inputs and the standalone diet cohort are not upstream inputs.
+This archived entry reproduces the earlier bulk-liver analysis. The revised
+Figure 2I–K, Figures S9 and S21 and Table S14 use human single-nucleus data.
+See the [revised manuscript index](../../results/current_panels.md#section-02).
+The archived analysis uses a whole-hepatocyte mouse signature and external
+human bulk data.
 
 ## Execution and side effects
 
@@ -118,7 +121,7 @@ artifacts. The explicit output option allows a parallel replay and comparison.
 
 ## Coherence Assessment
 
-**Status: documented optional external analysis; not a public-checkout preflight.**
+**Status** Archived external analysis.
 The workflow is isolated from the R rerun path. The human data, both copied mouse
 tables, external paths, homology resources and compatible packages must be
 provisioned before a full run. No analysis was rerun during the documentation

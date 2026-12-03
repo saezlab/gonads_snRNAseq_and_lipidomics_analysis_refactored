@@ -2,7 +2,7 @@
 
 Use [the release registry](../scripts/config/analysis_release.json) as the source of current defaults. This guide replaces the previous static map, preserved under `miscellaneous/documentation/pre_cleanup_20261116/docs/AGENT_GUIDE.md`.
 
-For input dependencies, producers, execution modes and fresh-checkout requirements, use the [complete workflow reference](WORKFLOW_REFERENCE.md). Its [CSV dependency inventory](workflow_dependencies.csv) can be filtered by consumer or producer; the [JSON contract](workflow_dependencies.json) is its editable source. This result guide alone is not an execution recipe.
+Start with the [manuscript index](../results/current_panels.md) for any section, figure panel or table. For input dependencies, producers, execution modes and fresh-checkout requirements, use the [complete workflow reference](WORKFLOW_REFERENCE.md). Its [CSV dependency inventory](workflow_dependencies.csv) can be filtered by consumer or producer, and its editable source is the [JSON contract](workflow_dependencies.json).
 
 ## Current main result map
 
@@ -10,7 +10,7 @@ For input dependencies, producers, execution modes and fresh-checkout requiremen
 | --- | --- | --- |
 | Which release is current? | `scripts/config/analysis_release.json` | `current_root`; distinct historical keys |
 | Which updated inputs were used? | `docs/provenance/current_input_manifest.csv` | Public CSV/JSON payload hashes; original source-object hashes remain in export manifests |
-| Where are the current figure panels? | [Panel navigation](../results/current_panels.md) | Current 3J–K, 4C, 5, S5A and standalone Figure 6 panels |
+| Which workflow and files support a manuscript panel? | [Section and panel navigation](../results/current_panels.md) | Revised main figures, supplementary figures and tables with workflow and artifact links |
 | Which manuscript numbers need changing? | `results/manuscript/manuscript_updates.md` | Local revision audit, excluded from Git |
 | Main cell-type RNA DE | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | Workflow02; separate from zonation-model sex effects |
 | Main lipid DE | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gonade_type_ttop.csv` | Workflow03; use actual tables rather than old prose counts |
@@ -20,15 +20,15 @@ For input dependencies, producers, execution modes and fresh-checkout requiremen
 | Gene–lipid networks | `analysis_current()` · `fcg05/networks/` | Four gonad × zone contexts; SIF/ATT sources |
 | Lipid-class associations | `analysis_current()` · `fcg05/panel_source_data/` | Faithful historical butterfly and explicit gene-context view have different sex encodings |
 | Mtmr11 zonal validation | `analysis_current()` · `fcg07/Fig5F_Mtmr11_male_PP_prespecified.pdf`, `Mtmr11_male_PP_prespecified_source.csv` | MalePP,22reference animals; native ULM661KD targets;345matched scatter points |
-| Updated formal source tables | [Sections 04–05](../results/README.md) | S10/S13/S14/S15 in the supplementary table directories |
+| Updated zonation source tables | [Section 04](../results/current_panels.md#section-04) and [section 05](../results/current_panels.md#section-05) | Revised Tables S24 and S27–S29 use files exported under the November labels S10 and S13–S15 |
 | Standalone diet models | `analysis_current()` · `cf453_models/`, `cf453_direct_diet/` | Workflow14/15 model caches; seven mice per sex/diet |
-| Manuscript Figure 6B and 6E | [A4 panels and legends](../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/README.md) | Plot-only exports from Workflow15 lipid contrasts and Workflow16 selected gene–lipid pairs |
+| Manuscript Figure 6B and 6E | [Interaction volcano source](../results/current_panels.md#fig6b) and [selected network pairs](../results/current_panels.md#fig6e) | Direct `sex_diet` effects and q values from Workflow 15, and selected pair estimates from Workflow 16. November A4 layouts are separately retained. |
 | Figure 6C and 6D sources | `analysis_current()` · `cf453_rewiring/panels/`, `cf453_layouts/panels/` and their `source_data/` | Saved anchor trajectories and layout alternatives, and exploratory lipid-class associations. Filenames retain the workflow numbering. |
 | GDX supporting result | `analysis_current()` · `gdx_zonation/` | Workflow 05 `--cohort=gdx`; paired sham/GDX model |
 | KD experimental measurements | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`, `knockdown_ttop_list.RData` | Preserved experimental data |
 | In-vivo Cyp2c38 validation | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` | Workflow11; independent whole-hepatocyte reference |
 | Lipid-only structural / variance models | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/`, `variance_analysis/` | Workflows06/08 |
-| Independent spatial / human results | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`, `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human/` | Separate assays and optional external-data analyses |
+| Independent spatial and historical human results | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`, `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human/` | Retained Xenium assay results and the earlier human bulk liver comparison. The revised human snRNA-seq analysis is a separate handoff. |
 | Active causal results | [Causal analysis map](CAUSAL_ANALYSIS_MAP.md) | Selected MOON models, optional sensitivities and frozen priors |
 
 Here **current root** is `results/current/`. Use `analysis_current()` with a component string to resolve its section path. Large fitted caches and raw archival payloads may be local-only; see [the commit guide](GITHUB_COMMIT_GUIDE.md).

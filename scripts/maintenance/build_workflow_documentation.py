@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from build_analysis_index import NAVIGATION, build_manuscript_index
 from repository_paths import ROOT, release
 
 SPEC = ROOT / "docs/workflow_dependencies.json"
@@ -118,12 +119,13 @@ def csv_text(rows, fields):
     return stream.getvalue()
 
 
-def render(spec, registry, tracked):
+def render(spec, registry, tracked, manuscript_links):
     workflows = spec["workflows"]
     lines = ["# Workflow execution and data reference", "",
              f"Code audit: **{spec['audited_on']}**, working tree based on commit `{spec['source_commit']}`.", "",
              "Generated from [workflow_dependencies.json](workflow_dependencies.json). "
-             "Use [PIPELINE.md](../PIPELINE.md) for the short execution map and the linked per-workflow plans for methods. "
+             "Use [PIPELINE.md](../PIPELINE.md) for the short execution map, the linked per-workflow plans for methods and "
+             "the [manuscript index](../results/current_panels.md) for section, panel and table lookup. "
              "This reference distinguishes reading an existing result from producing it, and orchestration from data flow.", "",
              "**Availability is a checked-out-file inventory, not a full execution guarantee.** "
              "A shipped derived result can be consumed without rerunning its producer. Local model caches and "
@@ -141,8 +143,10 @@ def render(spec, registry, tracked):
         lines.append(f"| [{w['id']}](#workflow-{w['id'].lower()}) | {cell(w['status'])} | {entries} | {plan_link} |")
     for w in workflows:
         lines += ["", f"## Workflow {w['id']}", "", f"**{w['name']} — {w['status']}**", "", w["purpose"], "",
-                  "**Entry:** " + "; ".join(f"`{p}`" for p in w["entrypoints"]), "",
-                  "**Validation:** " + w["validation"], "", "**Writes / overwrite behavior:** " + w["overwrite"], ""]
+                  "**Entry:** " + "; ".join(f"`{p}`" for p in w["entrypoints"]), ""]
+        for link in manuscript_links[w["id"]]:
+            lines.extend([link, ""])
+        lines += ["**Validation:** " + w["validation"], "", "**Writes / overwrite behavior:** " + w["overwrite"], ""]
         if w.get("calls"):
             lines += ["**Invokes other entries/phases:** " + ", ".join(f"`{p}`" for p in w["calls"]) + ". These are control-flow calls, not additional cohorts.", ""]
         lines += ["| Required input / role | File or registry key | Producer / mode | Availability and action |",
@@ -212,7 +216,11 @@ def check_spec(spec, registry, tracked):
 def build(check=False):
     spec = json.loads(SPEC.read_text()); registry = release(); tracked = tracked_files()
     summary = check_spec(spec, registry, tracked)
-    outputs = render(spec, registry, tracked)
+    workflows = {workflow["id"]: workflow for workflow in spec["workflows"]}
+    navigation, inverse, manuscript_summary = build_manuscript_index(workflows, registry["paths"]["current_root"])
+    outputs = render(spec, registry, tracked, inverse)
+    outputs[NAVIGATION] = navigation
+    summary.update(manuscript_summary)
     if check:
         stale = [p.relative_to(ROOT).as_posix() for p, text in outputs.items()
                  if not p.exists() or p.read_text() != text]

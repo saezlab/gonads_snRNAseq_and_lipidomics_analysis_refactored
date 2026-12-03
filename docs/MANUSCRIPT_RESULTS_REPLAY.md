@@ -6,10 +6,10 @@ The standalone replay writes a separate manuscript-shaped tree at `results/manus
 | --- | --- | --- |
 | Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex | `01_gonadal_sex_and_hepatic_lipid_homeostasis/` | 03 lipid DE and gonadectomy, 06 structural and 08 variability |
 | Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex | `02_gonadal_sex_and_hepatocyte_gene_expression/` | 01 QC and 02 whole-cell-type pseudobulk analyses |
-| Gonadal sex-biased regulatory circuitry controlling lipid homeostasis | `03_gonadal_sex_biased_regulatory_circuitry/` | 04 MOFA, global 07 knockdown validation and 11 in-vivo KO |
+| Gonadal sex-biased gene-lipid associations in hepatocytes | `03_gonadal_sex_biased_regulatory_circuitry/` | 04 MOFA, global 07 knockdown validation and 11 in-vivo KO |
 | Distinct gonadal sex biases in pericentral and periportal hepatocytes | `04_pericentral_and_periportal_hepatocyte_bias/` | 17 paired gonadectomy and the gonad-versus-zone panel/source lookup |
-| Gene-lipid regulatory interactions with gonadal sex-polarised zonation bias | `05_sex_polarised_zonation_gene_lipid_interactions/` | 17 current FCG zonation, zonal 07 validation and shared zonation table exports |
-| Sex-specific impact of chronic Western diet on gene-lipid regulatory circuitry | `06_western_diet_and_gene_lipid_circuitry/` | 17 invokes 14, 15, 16, both anchor layouts and the Figure 6B/6E manuscript renderer |
+| Gene-lipid associations with gonadal sex-polarised zonation bias | `05_sex_polarised_zonation_gene_lipid_interactions/` | 17 current FCG zonation, zonal 07 validation and shared zonation table exports |
+| Sex-specific impact of chronic Western diet on gene-lipid associations | `06_western_diet_and_gene_lipid_circuitry/` | 17 invokes 14, 15, 16, both anchor layouts and the November A4 renderer |
 
 ## Running the replay
 
@@ -25,7 +25,7 @@ The runner builds a private working directory with links to the current inputs a
 
 Workflow01 writes isolated RNA exports. The shipped split CSVs and metadata remain the inputs to the downstream whole-cell workflows, so a different local RNA object cannot silently replace the release inputs. The replay records the re-export checksums for comparison. Workflow04 uses the exact retained 5–15 factor HDF5 set in read-only reuse mode and verifies the files' checksums after execution.
 
-Workflow00 documents the original external preprocessing. Human09 requires its GEO inputs, mouse tables and orthology resources. Xenium10 requires its collaborator imaging inputs and runtime. Check their plans and retain sourced independent assay exports where the raw analysis cannot be replayed. Figures assembled outside the repository should be checked against the newly generated component panels and tables.
+Workflow 00 documents the original external preprocessing. Xenium 10 requires collaborator imaging inputs and runtime. The [manuscript index](../results/current_panels.md) identifies retained assay results, external handoffs and the component panels and tables for figures assembled outside the replay. Workflow 09 is archived for the earlier human bulk liver comparison.
 
 ## Local comparison
 

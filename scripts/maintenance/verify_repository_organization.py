@@ -50,6 +50,8 @@ def main():
 
     verify("Repository moved/snapshot bytes", read(ROOT / "docs/provenance/repository_migration_20261116.csv"), "new_path")
     verify("Causal moved bytes", read(ROOT / "docs/provenance/causal_cleanup_20261116.csv"), "new_path")
+    retired_scripts = read(ROOT / "docs/provenance/script_relocations_20261203.csv")
+    verify("Retired script bytes via original paths", retired_scripts, "old_path", required=True, resolve=True)
     approved = read(ROOT / "docs/provenance/current_release_artifacts.csv")
     local_metadata = [r for r in approved if r.get("role") == "local_metadata"]
     verify("Approved scientific/run-record bytes", [r for r in approved if r.get("role") != "local_metadata"], "path", resolve=True)

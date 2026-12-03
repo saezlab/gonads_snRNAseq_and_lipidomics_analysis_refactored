@@ -132,6 +132,6 @@ RNA FDR or both use different denominators.
 5. Proteomics validation is optional and skipped if either proteomics input file is missing.
 6. The original collaborator P3225 fractionated TMT proteomics R Markdown file
    is retained as provenance at
-   `scripts/james/proteomics/JamesCleland_P3225_V1.Rmd`. Workflow 02 does not
+   [archived collaborator notebook](../../miscellaneous/older_code/retired_20261203/james/proteomics/JamesCleland_P3225_V1.Rmd). Workflow 02 does not
    source it; it uses the curated checked-in `data/proteomics/` files listed
    above.

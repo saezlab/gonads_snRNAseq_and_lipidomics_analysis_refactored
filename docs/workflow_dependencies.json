@@ -1133,13 +1133,13 @@
     },
     {
       "id": "09",
-      "name": "Optional human bulk-liver comparison",
+      "name": "Historical human bulk-liver comparison",
       "entrypoints": [
-        "scripts/workflows/09_human_analysis.py"
+        "miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py"
       ],
       "plan": "docs/workflow_plans/09_human_analysis.md",
       "purpose": "Compare a whole-hepatocyte mouse gonad signature with human bulk-liver sex/age expression.",
-      "status": "Optional external analysis; no public-checkout end-to-end validation.",
+      "status": "Archived analysis of the earlier bulk-liver cohort; external inputs for replay.",
       "inputs": [
         {
           "name": "Human read/TPM/SOFT files",
@@ -1215,11 +1215,11 @@
       "overwrite": "Explicit --output requires an empty destination. The historical default HPC path can overwrite its named files.",
       "commands": [
         {
-          "command": "python3 scripts/workflows/09_human_analysis.py",
+          "command": "python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py",
           "effect": "Runs full analysis after external paths/data/packages are provisioned; not a preflight."
         },
         {
-          "command": "python3 scripts/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output results/runs/human_replay --de-only",
+          "command": "python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py --data-dir HUMAN_INPUTS --output results/runs/human_replay --de-only",
           "effect": "Recompute all three human DE contrasts without mouse orthology or signature scoring."
         }
       ],
@@ -1229,7 +1229,7 @@
         "Male−female DE uses female reference. Female age contrast is ≥50 versus12–49."
       ],
       "evidence": [
-        "scripts/workflows/09_human_analysis.py",
+        "miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py",
         "docs/workflow_plans/09_human_analysis.md"
       ]
     },
@@ -1321,7 +1321,7 @@
         }
       ],
       "notes": [
-        "No dependency on17 pseudobulks; not a replacement for James deferred4A/S4B-C nucleus QC.",
+        "Independent of Workflow 17 pseudobulks. Figure 4A and revised Figures S17B and S19A require the nucleus-level source.",
         "01 workbook needs reason and gene name columns; spatial assignment and cluster/cell-type labels are hardcoded.",
         "Keep raw/object products outside ordinary Git commits."
       ],
@@ -2203,7 +2203,7 @@
         "scripts/workflows/17_expanded_marker_zonation_update.R"
       ],
       "plan": "docs/workflow_plans/17_expanded_marker_zonation_update.md",
-      "purpose": "Run the current 05, 07 and 14–16 branches together, render Figure 6 and run release QA. The retrospective manuscript audit is optional.",
+      "purpose": "Run the current 05, 07 and 14–16 branches together, export diet panel layouts and run release QA. The separate retrospective audit targets the November draft.",
       "status": "optional batch run and retrospective audit",
       "inputs": [
         {
@@ -2359,7 +2359,7 @@
           "availability_note": "Shipped current artifact or source input"
         },
         {
-          "name": "Private manuscript and supplied preprocessing evidence",
+          "name": "Private November manuscript and supplied preprocessing evidence",
           "paths": [
             "manuscript/Cleland and Dugourd et al.docx",
             "<source-root>/james_scripts_20261104/preprocessing_{02_fcg,03_gdx,04_wdsd}.R",
@@ -2445,7 +2445,7 @@
         "The scientific batch invokes the FCG and GDX modes of 05 and the zonal mode of 07. The audit invokes the report drivers to produce the historical comparisons.",
         "Normal scientific run does not require private manuscript, original datasets or Codex runtime.",
         "Optional Python tables-only copies13tableCSVs; statistical source CSVs do not depend on that copy.",
-        "Fresh runs pass the saved15 lipid-results table and saved16 selected-pair source table to the manuscript Figure 6B and 6E renderer.",
+        "Fresh runs pass the saved15 lipid-results table and saved16 selected-pair source table to the November A4 renderer.",
         "Audit source-root is reused for preprocessing reference lookup: fresh audit needs a combined source folder or exact pre-staged references.",
         "Report-only implies audit and still requires saved model/checkpoint/comparison caches; it does not rebuild missing model stages.",
         "James retains nucleus-composition panels and exact executed marker-list confirmation.",
@@ -2979,7 +2979,7 @@
     },
     {
       "id": "6A_layouts",
-      "name": "Figure6A saved-anchor visual alternatives",
+      "name": "Figure 6C saved-anchor visual alternatives",
       "entrypoints": [
         "scripts/reports/cf453_figure6a_layouts.R"
       ],
@@ -3049,13 +3049,13 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "Manuscript Figure 6B and 6E",
+      "name": "November Figure 6B and 6E A4 layouts",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.",
-      "status": "current manuscript plot-only entry",
+      "status": "November plot-only alternatives for the diet section",
       "inputs": [
         {
           "name": "Saved whole-liver lipid contrasts",
@@ -3093,13 +3093,13 @@
       "commands": [
         {
           "command": "Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript",
-          "effect": "Render 6B and 6E from the two shipped tables."
+          "effect": "Render the November A4 layouts from the two shipped tables."
         }
       ],
       "notes": [
         "Workflow17 passes both --lipids and --edges from its own run.",
         "Figure 6B carries over the fixed Figure 5A t thresholds. Figure 6E preserves every saved pair and its fixed x coordinate.",
-        "The A4 panels use the manuscript numbering. The Workflow16 source filenames keep their native numbering."
+        "The A4 t-statistic and correlation-trajectory layouts are November alternatives. The December manuscript uses the direct interaction volcano and network panels. The Workflow 16 source filenames retain their original labels."
       ],
       "evidence": [
         "scripts/reports/cf453_manuscript_panels.R",

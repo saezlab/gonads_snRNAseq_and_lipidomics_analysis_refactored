@@ -180,17 +180,15 @@ Large upstream source databases and optional external KO culture counts remain
 separately documented restoration requirements; the public tree does not claim
 to contain every raw input for every optional extension.
 
-The working Word manuscript and its embedded reference figures are private,
-optional authoring inputs. They are not prerequisites for the scientific
-pseudobulk fits. Regenerating the manuscript paragraph inventory or the exact
-author-facing replacement report requires the appropriate local DOCX. The full
+The November Word manuscript and its embedded reference figures are private,
+optional authoring inputs. Regenerating that paragraph inventory or the exact
+author-facing replacement report requires the original November DOCX. The full
 source extraction CSVs (`manuscript_paragraph_locations.csv`,
 `manuscript_zonation_context_scan.csv`, `manuscript_numeric_inventory.csv`) and
 `zonation_update_report.html` embed original manuscript wording and remain
-local-only; the ignore rules do not delete or modify them. The reviewed public
-PDF, `new_replacements.csv` numeric ledger and portable `current_panels.md`
-index remain available for the commit. Use those public artifacts when the
-private input is unavailable. The scientific report-source preparation supports
+local-only. The curated manuscript index in `results/current_panels.md`
+links the revised captions to saved files and workflow contracts. Its builder
+reads the repository mapping in `docs/manuscript_index.json`. The scientific report-source preparation supports
 `--tables-only` without the DOCX. Do not claim that a public checkout can
 reproduce an optional manuscript-audit command requiring an undistributed
 manuscript. Scientific defaults and private report steps remain separate.

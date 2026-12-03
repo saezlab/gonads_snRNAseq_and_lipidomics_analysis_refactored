@@ -2,6 +2,8 @@
 
 The current zonation and standalone diet release is **expanded_markers_20261116**, selected by [analysis_release.json](scripts/config/analysis_release.json). The published outputs are under `results/current/`. The registry routes saved components into the six Results sections. Numbering identifies workflows; it is not execution order.
 
+Use the [manuscript index](results/current_panels.md) to start from a Results section, figure panel or supplementary table. The workflow reference links back to the same manuscript entries.
+
 Use the [complete workflow reference](docs/WORKFLOW_REFERENCE.md) for each entry's actual file inputs, producers, execution modes, outputs, validation scope and overwrite behavior. It is generated from the [editable JSON contract](docs/workflow_dependencies.json); the same relationships are available as a [filterable dependency CSV](docs/workflow_dependencies.csv) and [workflow catalog](docs/analysis_catalog.csv). The detailed [workflow plans](docs/workflow_plans/) describe methods and limitations.
 
 The [manuscript replay](docs/MANUSCRIPT_RESULTS_REPLAY.md) uses a separate result tree arranged by Results subsection. The replay supplies new producer artifacts to their downstream consumers and retains explicit references to frozen inputs.
@@ -38,7 +40,7 @@ flowchart TD
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
   D16 --> LAYOUT[Two alternative anchor layouts]
-  D15 --> MANUSCRIPT[Manuscript panels 6B and 6E]
+  D15 --> MANUSCRIPT[November A4 alternatives for 6B and 6E]
   D16 --> MANUSCRIPT
   W04 --> W11[11 independent Cyp2c38 validation]
   RNA --> W11
@@ -47,7 +49,7 @@ flowchart TD
   W04 --> MOON[Optional MOON and PKN extension]
 ```
 
-Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow08 is a separate raw-lipid/metadata variance analysis; it does not consume03 or RNA. Workflow09 requires an externally supplied mouse signature and human data. Workflow10 is an independent raw Xenium branch with known execution blockers, not an output of02's panel-restricted FCG volcano plot.
+Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
 
 ## Optional zonation and diet batch run
 
@@ -60,7 +62,7 @@ flowchart LR
   W17 -. invokes .-> D15[15 models-only]
   W17 -. invokes .-> D16[16 full presentation]
   W17 -. invokes .-> A[Anchor layouts and QA]
-  W17 -. invokes .-> M[Manuscript panels 6B and 6E]
+  W17 -. invokes .-> M[November A4 alternatives for 6B and 6E]
   D14 --> D15
   D14 --> D16
   D15 --> D16
@@ -122,7 +124,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/diet_dir
 
 Adjacent parent provenance is required. Defaults15/16 point to the approved release, not whichever fresh sibling directory was most recently written. Ignored `.rds` caches are absent in a public checkout and must be regenerated or restored before cache-consuming modes. Workflow16 `--models-only` still performs its full numerical/resampling stage;14/15/16 have no `--validate-only` option.
 
-For plot-only replay, `Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript` reads the two shipped CF453 source CSVs. Fresh runs pass both source paths as above. The resulting vector PDFs and PNGs use the reviewed A4 placement sizes.
+For plot-only replay of the November A4 layouts, `Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript` reads the two shipped CF453 source CSVs. Fresh runs pass both source paths as above. The revised Figure 6B volcano uses Workflow 15's direct `sex_diet` results, and the revised 6E network uses the selected pairs from Workflow 16.
 
 ### Batch reproduction and manuscript audit
 
@@ -134,7 +136,7 @@ Rscript scripts/workflows/17_expanded_marker_zonation_update.R --output=results/
 Workflow 17 stages the current inputs, runs the individual workflows and
 records a QA log. Its validation checks the three zone transports, two engine
 files and saved KD artifacts. `--with-manuscript-audit` additionally uses local
-historical caches, preprocessing references and the private DOCX. Use
+historical caches, preprocessing references and the private November DOCX. Use
 `--report-only --output=PATH` to refresh reports from a complete, writable saved
 batch. The [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_update.md)
 documents the input and restoration requirements.
@@ -156,12 +158,12 @@ Validation is workflow-specific. The complete reference describes its exact scop
 | --- | --- | --- |
 | Historical12/13 and phase wrappers05b/05c | Original two-marker inputs/networks selected by explicit historical registry keys | Do not substitute current zones; CF459 lacks matching expanded-marker input |
 | Independent11 and wrappers07b/07c | Whole-hepatocyte FCG, frozen04 pairs, independent KO data | No expanded-marker zonation dependency |
-| Human09 / Xenium10 | External raw inputs and software/resources | Optional;10 requires code/input review before end-to-end execution |
+| Historical human bulk liver (09) and Xenium (10) | External raw inputs and software/resources | The bulk liver comparison is archived. Xenium requires code and input review before end-to-end execution. |
 | COSMOS/MOON/PKN | Frozen factors/priors/extraction states and branch-specific references | Active optional extension; see [causal map](docs/CAUSAL_ANALYSIS_MAP.md); full fits have a separate pinned environment |
 
 [Organization/provenance](docs/REPOSITORY_ORGANIZATION.md) maps archived inputs/results and recovery by recorded path/SHA256. Historical manifests retain their original embedded paths and hashes. Strict historical code/plan snapshot QA may report drift after documentation edits; that differs from checking preserved scientific bytes or ordinary parent-cache validity. Do not update frozen hashes to conceal a mismatch.
 
-Figure4A/S4B–C and their nucleus-level counts/composition tests remain James's tasks; pseudobulks cannot reconstruct them. Exact executed retained-marker lists also await James's confirmation.
+Figure 4A, Figures S17B and S19A, and Table S22 require nucleus-level results and confirmation of the executed retained-marker lists from James.
 
 To adopt a future release, preserve and validate it before changing the registry, input/result manifests and documentation. For documentation edits, update the JSON contract and matching plan, regenerate the reference, then run:
 

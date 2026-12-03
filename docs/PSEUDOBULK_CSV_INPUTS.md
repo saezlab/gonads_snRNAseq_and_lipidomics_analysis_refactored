@@ -4,7 +4,7 @@
 
 RNA input data are distributed as **CSV parts strictly smaller than 50,000,000 bytes**. Single-cell/Seurat input objects are not included in the commit. The original RDS objects stay local as source/provenance records; fitted model and causal-network states are a separate artifact category.
 
-These exports contain aggregated profiles, not individual nuclei. A profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Exporting the pseudobulks does not provide per-nucleus assignments or recover the missing composition QC for Figure4A/S4B–C.
+Each exported profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus assignments and composition QC from the original data.
 
 The default readers prefer the verified CSV manifests even when local original objects exist. An original RDS can still be supplied explicitly for local source verification or historical replay. A fresh scientific checkout does not need those RNA RDS objects.
 

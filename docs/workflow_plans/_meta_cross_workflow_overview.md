@@ -8,7 +8,7 @@ Audited against execution code on **18 November 2026**. The current release is `
 - [Complete workflow reference](../WORKFLOW_REFERENCE.md): all numbered entries, compatibility phases,6A layouts and optional PKN/MOON branches; exact inputs, producers, modes, outputs and validation scope.
 - [Dependency CSV](../workflow_dependencies.csv): filter by consumer, producer or availability. [Workflow catalog](../analysis_catalog.csv): one row per workflow branch.
 - [JSON contract](../workflow_dependencies.json): editable source for both generated indices and the complete reference. Keep it aligned with source and these per-workflow plans.
-- [Result lookup](../AGENT_GUIDE.md) and [panel navigation](../../results/current_panels.md): inspection of approved outputs without fitting.
+- The [manuscript index](../../results/current_panels.md) links each revised section, panel and table to the workflow contract, saved files and external handoffs.
 - [Archive/provenance](../REPOSITORY_ORGANIZATION.md) and [causal map](../CAUSAL_ANALYSIS_MAP.md): frozen dependencies, restoration and optional extension details.
 
 ## Main handoffs
@@ -46,6 +46,6 @@ Workflows01–04/06/08 execute on source and use fixed output roots. The [parall
 
 Historical source-snapshot QA compares recorded code/plan hashes with the current working tree and may flag intentional documentation drift. Preserve those hashes. Repository organization checks separately verify approved scientific bytes. The [audit record](../provenance/workflow_documentation_audit_20261118.json) records this distinction, documentation coverage and approved-output guard tests.
 
-Figure4A/S4B–C, nucleus composition/counts and final executed marker-list confirmation remain James's tasks. The pseudobulk pipelines do not reconstruct those missing inputs.
+Figure 4A, Figures S17B and S19A, and Table S22 require nucleus-level results and confirmation of the executed retained-marker lists from James.
 
 After changing a workflow, update its plan and JSON contract and run `python3 scripts/maintenance/build_workflow_documentation.py`, then `--check`, organization verification and strict GitHub readiness. The generator checks declared contracts and coverage; it does not infer every possible read from code or execute scientific analyses.

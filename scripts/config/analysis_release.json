@@ -375,6 +375,30 @@
     {
       "from": "results/validation/cyp2c38_in_vivo/README.md",
       "to": "results/legacy/pre_reorganization_baseline/validation/cyp2c38_in_vivo/README.md"
+    },
+    {
+      "from": "scripts/james",
+      "to": "miscellaneous/older_code/retired_20261203/james"
+    },
+    {
+      "from": "scripts/moon/archive",
+      "to": "miscellaneous/older_code/retired_20261203/moon/archive"
+    },
+    {
+      "from": "scripts/workflows/09_human_analysis.py",
+      "to": "miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py"
+    },
+    {
+      "from": "scripts/quick_lookup.R",
+      "to": "miscellaneous/older_code/retired_20261203/quick_lookup.R"
+    },
+    {
+      "from": "scripts/reports/build_research_plan_pdf.py",
+      "to": "miscellaneous/older_code/retired_20261203/reports/build_research_plan_pdf.py"
+    },
+    {
+      "from": "scripts/maintenance/organize_repository.py",
+      "to": "miscellaneous/older_code/retired_20261203/maintenance/organize_repository.py"
     }
   ],
   "input_distribution": {
