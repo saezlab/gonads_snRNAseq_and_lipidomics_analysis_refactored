@@ -226,14 +226,43 @@ four-layer Factor 1 network remains the Results reference.
 The [saved-panel plan](docs/workflow_plans/saved_manuscript_panels.md#pending-source-files)
 tracks the independent sources for Figures 1J–L, S19B and Table S23.
 
-### Assemble complete figures
+### Refresh the current figure panels and catalog
+
+The [current panels](results/figure_panels/README.md) are the individual files
+for manual figure assembly and final polishing. Use the numbered figure
+directories to find each PDF, SVG and PNG. After regenerating a producer's
+outputs, build a fresh [consolidated replay index](#consolidated-manuscript-replay-index)
+using the updated run and the selected runs for the other producers. Then
+refresh the panel folder and the local JSON catalog from that index.
+
+```sh
+python3 scripts/reports/refresh_manuscript_catalog.py \
+  --replay results/runs/manuscript_replay_20261204_assembly \
+  --assembly results/runs/revised_figure_assembly_20261204
+```
+
+The refresh checks the replay checksums, copies the artwork and records the
+copy checksums in `results/figure_panels/panel_manifest.csv`. A complete
+selection retains previously promoted panels whose labels are still in the
+manuscript index. Keep manually polished figures in your assembly workspace.
+
+The Git-ignored `results/runs/manuscript_catalog.json` uses repository-relative
+paths and manuscript IDs such as `FigS8B` and `TableS9`. Panel entries link
+to section and workflow IDs, source CSVs, supplementary tables, the replay's
+input ledger and an assembled proof when available. `missing_result_panels`
+includes gaps in result artwork and pending external handoffs. Schematics
+have their own status. The optional `--assembly` argument links existing
+proofs whose panel order, labels and PDF hashes match the selected replay.
+
+### Optional figure assembly proofs
 
 The assembly report reads `artifacts.csv` from a verified replay. It checks
 the producer and manuscript sections against the manuscript index and the
 PDF filename and SHA-256 against the replay inventory. It places the vector
 PDFs in manuscript order on individual A4 pages.
 It lists the source panels and placements for each assembled figure and
-the verified panels still missing from the other figures.
+the verified panels still missing from the other figures. Use this for
+layout review when needed. Publication assembly uses the individual panels.
 
 ```sh
 python3 scripts/reports/assemble_manuscript_figures.py \

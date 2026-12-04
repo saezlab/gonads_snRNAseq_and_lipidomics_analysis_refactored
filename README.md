@@ -71,6 +71,8 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 The manuscript index uses the 3 December 2026 labels. The saved-panel renderer regenerates 45 layouts from the released data and model results. Figure 6B–E uses a companion renderer with an explicit complete Workflow 16 edge ledger. Both export plotted source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
+The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF, SVG and PNG for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps.
+
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
 outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)

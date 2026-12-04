@@ -968,6 +968,7 @@
       "state": "output",
       "producer": "19",
       "workflows": ["02"],
+      "replay_source_tables": ["TableS9"],
       "assets": ["scripts/reports/cohort_panels_p14.R", "docs/workflow_plans/19_manuscript_cohort_panels.md"],
       "note": "Ranks the 3,220 matched gonad-dependent genes by absolute adult log2 fold change. Bars report interval exclusion among genes meeting the nominal threshold. Table S9 gives the four band denominators."
     },

@@ -15,6 +15,8 @@ The cleanup on 16 November 2026 promoted the approved expanded-marker analysis. 
 | `data/RNA/pseudobulk_csv/` | Public pseudobulk CSV parts under 50 MB, with verified source values and original-object provenance |
 | `data/RNA/zonation/current/` | Local expanded-marker source objects (excluded from Git), alongside retained scoring scripts and small compatibility CSVs |
 | `results/current/` | Published results by Results section |
+| `results/figure_panels/` | [Current individual manuscript panels](../results/figure_panels/README.md), grouped by figure with a portable checksum manifest |
+| `results/runs/` | Git-ignored run outputs, source-data exports, local manuscript catalog and assembly proofs |
 | `results/causal_modelling/` | Active optional causal outputs and priors |
 | `results/legacy/` | Git-ignored complete prior result roots and access to the historical archives |
 | `miscellaneous/` | Historical results, comparison branches, source, refactoring, scratch outputs and local state |

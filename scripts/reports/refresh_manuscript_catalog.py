@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Refresh the current figure panels and the local manuscript catalog from a verified replay."""
+
+import argparse
+import csv
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+from index_manuscript_replays import FORMATS, ROOT, RUNS, replay_reference
+
+
+MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
+WORKFLOW_SPEC = ROOT / "docs/workflow_dependencies.json"
+PANEL_ROOT = ROOT / "results/figure_panels"
+CATALOG = RUNS / "manuscript_catalog.json"
+PANEL_MANIFEST = "panel_manifest.csv"
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def repo_path(path):
+    return os.path.relpath(path, ROOT)
+
+
+def artifact(path, digest=None):
+    return {"path": repo_path(path), "sha256": digest or sha256(path)}
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def read_replay(replay, entries):
+    artifacts = {}
+    seen = set()
+    for row in read_csv(replay / "artifacts.csv"):
+        ref = row["reference"]
+        entry = entries.get(ref)
+        source = (replay / row["file_from_index"]).resolve(strict=True)
+        run = (ROOT / row["run_from_repo"]).resolve(strict=True)
+        if (entry is None or row["producer"] != entry.get("producer")
+                or row["sections"].split() != entry["sections"]
+                or row["related_workflows"].split() != entry["workflows"]
+                or row["placement"] != entry.get("placement", "Results")):
+            raise ValueError(f"Replay and manuscript index disagree for {ref}")
+        if (source in seen or replay_reference(source) != ref or run not in source.parents
+                or not source.is_file() or not source.stat().st_size):
+            raise ValueError(f"Invalid or repeated replay artifact for {ref}: {source}")
+        seen.add(source)
+        digest = sha256(source)
+        if digest != row["sha256"]:
+            raise ValueError(f"Replay checksum changed for {ref}: {source}")
+        recorded_run, files = artifacts.setdefault(ref, (run, []))
+        if recorded_run != run:
+            raise ValueError(f"Replay mixes different runs for {ref}")
+        files.append((source, digest))
+    return artifacts
+
+
+def panel_paths(figures):
+    return {f"Fig{figure}{letter}": Path(f"Figure{figure}") / f"Figure{figure}{letter}"
+            for figure, letters in figures.items() for letter in letters}
+
+
+def get_assemblies(directory, figures, panels):
+    """Link proofs whose ordered panel PDFs still match the canonical panels."""
+    if directory is None:
+        return {}, []
+    grouped = {}
+    for row in read_csv(directory / "panel_assembly.csv"):
+        grouped.setdefault(row["figure"], []).append((row["reference"], row["printed_label"], row["source_sha256"]))
+    matching, outdated = {}, []
+    for figure, rows in grouped.items():
+        refs = [f"Fig{figure}{letter}" for letter in figures.get(figure, "")]
+        expected = [(ref, panels[ref]["letter"], panels[ref]["files"].get("pdf", {}).get("sha256")) for ref in refs]
+        pdf = directory / f"Figure{figure}.pdf"
+        if rows == expected and pdf.is_file() and pdf.stat().st_size:
+            matching[figure] = artifact(pdf)
+        else:
+            outdated.append(figure)
+    return matching, outdated
+
+
+def describe(entry):
+    return {"title": entry["title"], "sections": entry["sections"], "placement": entry.get("placement", "Results"),
+            "producer": entry.get("producer"), "related_workflows": entry["workflows"],
+            "manuscript_state": entry["state"], "repository_assets": entry.get("assets", []),
+            "note": entry.get("note", "")}
+
+
+def catalog_entries(spec, entries, replays, paths):
+    tables = {}
+    for ref, entry in entries.items():
+        if ref.startswith("Table"):
+            run, files = replays.get(ref, (None, []))
+            tables[ref] = dict(describe(entry), replay_run=repo_path(run) if run else None,
+                               files=[artifact(path, digest) for path, digest in files])
+    panels = {}
+    for ref, path in paths.items():
+        entry = entries[ref]
+        run, files = replays.get(ref, (None, []))
+        graphics = {}
+        data = []
+        for source, digest in files:
+            if source.suffix in FORMATS:
+                fmt = source.suffix[1:]
+                if fmt in graphics:
+                    raise ValueError(f"Repeated {fmt} panel for {ref}")
+                graphics[fmt] = dict(artifact(PANEL_ROOT / path.with_suffix(source.suffix), digest),
+                                     replay_file=repo_path(source))
+            else:
+                data.append(artifact(source, digest))
+        source_tables = entry.get("replay_source_tables", [])
+        if run:
+            if set(graphics) != {fmt[1:] for fmt in FORMATS}:
+                raise ValueError(f"Expected a verified PDF, SVG and PNG for {ref}")
+            if any(not tables[table]["files"] for table in source_tables) or not (data or source_tables):
+                raise ValueError(f"Missing replay source data for {ref}")
+            if not data:
+                for table in source_tables:
+                    source_files = tables[table]["files"]
+                    primary = [item for item in source_files if Path(item["path"]).stem == table]
+                    data.extend(dict(item, table=table) for item in (primary or source_files))
+            status = "ready"
+        else:
+            status = {"schematic": "schematic", "external": "external_handoff"}.get(entry["state"], "missing")
+        figure, letter = ref[3:-1], ref[-1]
+        panels[ref] = dict(describe(entry), figure=figure, letter=letter, status=status, files=graphics,
+                           replay_run=repo_path(run) if run else None,
+                           source_data=data, source_tables=source_tables, assembled_figure=None)
+    figures = {figure: {"panels": [f"Fig{figure}{letter}" for letter in letters], "assembled_figure": None}
+               for figure, letters in spec["figures"].items()}
+    return panels, tables, figures
+
+
+def build_catalog(replay, assembly):
+    spec = json.loads(MANUSCRIPT_SPEC.read_text(encoding="utf-8"))
+    workflow_spec = json.loads(WORKFLOW_SPEC.read_text(encoding="utf-8"))
+    entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
+    paths = panel_paths(spec["figures"])
+    replays = read_replay(replay, entries)
+    panels, tables, figures = catalog_entries(spec, entries, replays, paths)
+    assemblies, outdated = get_assemblies(assembly, spec["figures"], panels)
+    for figure, proof in assemblies.items():
+        figures[figure]["assembled_figure"] = proof
+        for ref in figures[figure]["panels"]:
+            panels[ref]["assembled_figure"] = proof
+    workflows = {workflow["id"]: {key: workflow[key] for key in ("name", "entrypoints", "plan") if key in workflow}
+                 for workflow in workflow_spec["workflows"]}
+    for entry in (*panels.values(), *tables.values()):
+        workflow_ids = [entry["producer"], *entry["related_workflows"]]
+        if any(w is not None and w not in workflows for w in workflow_ids):
+            raise ValueError(f"Unknown workflow in manuscript entry: {entry['title']}")
+    inputs = {"manuscript_index": artifact(MANUSCRIPT_SPEC), "workflow_index": artifact(WORKFLOW_SPEC),
+              "replay": artifact(replay / "artifacts.csv")}
+    if assembly is not None:
+        inputs["assembly"] = artifact(assembly / "panel_assembly.csv")
+    run_ledgers = {repo_path(run): {"input_provenance": artifact(run / "input_sha256.csv")}
+                   for run in sorted({run for run, _ in replays.values()})}
+    return {"schema_version": 1, "manuscript_revision": spec["revision"], "path_base": "repository_root",
+            "inputs": inputs, "replay_runs": run_ledgers,
+            "sections": {section["id"]: section for section in spec["sections"]},
+            "workflows": workflows, "figures": figures, "panels": panels, "supplementary_tables": tables,
+            "missing_result_panels": [ref for ref, item in panels.items()
+                                      if item["status"] in {"missing", "external_handoff"}],
+            "outdated_assemblies": outdated}
+
+
+def current_shelf_files(catalog):
+    return {Path(file["path"]).relative_to(PANEL_ROOT.relative_to(ROOT)): (ref, fmt, file)
+            for ref, panel in catalog["panels"].items() for fmt, file in panel["files"].items()}
+
+
+def check_existing_shelf(catalog, files):
+    if not PANEL_ROOT.exists() and not PANEL_ROOT.is_symlink():
+        return
+    manifest = PANEL_ROOT / PANEL_MANIFEST
+    if PANEL_ROOT.is_symlink() or not manifest.is_file():
+        raise ValueError(f"Existing panel folder has no generated manifest: {PANEL_ROOT}")
+    rows = read_csv(manifest)
+    recorded = {Path(row["file"]): row for row in rows}
+    if len(recorded) != len(rows) or any(path.is_absolute() or ".." in path.parts for path in recorded):
+        raise ValueError(f"Invalid file paths in {manifest}")
+    actual = {path.relative_to(PANEL_ROOT) for path in PANEL_ROOT.rglob("*")
+              if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"}
+    extra = actual - recorded.keys() - {Path("README.md"), Path(PANEL_MANIFEST)}
+    if extra:
+        raise ValueError("The panel folder also contains files outside the manifest: " + ", ".join(map(str, sorted(extra))))
+    for path, row in recorded.items():
+        existing = PANEL_ROOT / path
+        if existing.is_symlink() or not existing.is_file() or sha256(existing) != row["sha256"]:
+            raise ValueError(f"Existing canonical file differs from its manifest: {existing}")
+        if path not in files and row["reference"] in catalog["panels"]:
+            raise ValueError(f"Replay is missing an existing canonical panel: {row['reference']}")
+
+
+def write_shelf(staging, catalog, files):
+    lines = ["# Current figure panels", "",
+             "These individual panels are ready for manual figure assembly and final polishing.",
+             "The [manuscript index](../current_panels.md) links panels to analyses. The local catalog at",
+             "`results/runs/manuscript_catalog.json` links plotted data and any matching assembled proofs.", "",
+             "[Panel file checksums](panel_manifest.csv)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
+    with (staging / PANEL_MANIFEST).open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("reference", "format", "file", "sha256"))
+        for path, (ref, fmt, file) in files.items():
+            target = staging / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / file["replay_file"], target)
+            if sha256(target) != file["sha256"]:
+                raise ValueError(f"Panel changed while copying {ref}: {file['replay_file']}")
+            writer.writerow((ref, fmt, path.as_posix(), file["sha256"]))
+    for ref, panel in catalog["panels"].items():
+        if panel["files"]:
+            links = " · ".join(f"[{fmt.upper()}]({Path(item['path']).relative_to(PANEL_ROOT.relative_to(ROOT)).as_posix()})"
+                               for fmt, item in sorted(panel["files"].items()))
+            workflow = panel["producer"]
+            lines.append(f"| [{ref.removeprefix('Fig')}](../current_panels.md#{ref.lower()}) | {links} | "
+                         f"[{workflow}](../../docs/WORKFLOW_REFERENCE.md#workflow-{workflow.lower()}) |")
+    (staging / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def refresh(catalog):
+    files = current_shelf_files(catalog)
+    if not files:
+        raise ValueError("The selected replay contains no verified panels")
+    with (RUNS / ".figure_panels.lock").open("a") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        check_existing_shelf(catalog, files)
+        with tempfile.TemporaryDirectory(prefix=".manuscript-catalog-", dir=RUNS) as local:
+            pending = Path(local) / CATALOG.name
+            work = Path(tempfile.mkdtemp(prefix=".figure-panels-", dir=PANEL_ROOT.parent))
+            staged = work / "panels"
+            previous = work / "previous"
+            try:
+                staged.mkdir()
+                write_shelf(staged, catalog, files)
+                pending.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                if PANEL_ROOT.exists():
+                    PANEL_ROOT.rename(previous)
+                staged.rename(PANEL_ROOT)
+                pending.replace(CATALOG)
+            except BaseException:
+                if pending.exists():
+                    if not staged.exists():
+                        PANEL_ROOT.rename(staged)
+                    if previous.exists():
+                        previous.rename(PANEL_ROOT)
+                raise
+            finally:
+                # Keep the previous files available if the filesystem also prevented recovery.
+                if not previous.exists() or not pending.exists():
+                    shutil.rmtree(work)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", type=Path, required=True, help="Verified replay directory with artifacts.csv")
+    parser.add_argument("--assembly", type=Path, help="Optional assembly directory with panel_assembly.csv")
+    args = parser.parse_args()
+    try:
+        catalog = build_catalog(args.replay.resolve(), args.assembly.resolve() if args.assembly else None)
+        refresh(catalog)
+    except (KeyError, OSError, ValueError) as error:
+        parser.error(str(error))
+    total = sum(panel["status"] == "ready" for panel in catalog["panels"].values())
+    print(f"Refreshed {total} individual panels in {PANEL_ROOT}")
+    print(f"Wrote {CATALOG} with {len(catalog['missing_result_panels'])} missing result panels")
+    if catalog["outdated_assemblies"]:
+        print("Older assembly proofs: " + ", ".join(catalog["outdated_assemblies"]))
+
+
+if __name__ == "__main__":
+    main()

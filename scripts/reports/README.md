@@ -1,15 +1,16 @@
 # Panel and report tools
 
 Run from the repository root. The numbered entries produce the scientific
-results described in [the pipeline](../../PIPELINE.md). The figure assembly
-report combines verified panel PDFs with the manuscript panel letters.
+results described in [the pipeline](../../PIPELINE.md). The current panel
+folder holds the individual artwork for manual figure assembly.
 
 | Group | Tools | Current behavior |
 | --- | --- | --- |
 | Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 45 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
 | Revised Figure 6B–E | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
 | Completed manuscript replays | `index_manuscript_replays.py` | Validates and indexes completed panel files and source tables by manuscript section, with workflow links and output hashes |
-| Complete revised figures | `assemble_manuscript_figures.py` | Reads a verified replay index, labels its panels in manuscript order and exports one vector PDF per complete figure with a source and placement manifest |
+| Current individual figure panels | `refresh_manuscript_catalog.py` | Promotes verified PDF, SVG and PNG files to `results/figure_panels/` and refreshes the local JSON catalog and gap list |
+| Optional figure assembly proofs | `assemble_manuscript_figures.py` | Reads a verified replay index, labels its panels in manuscript order and exports one vector PDF per complete figure with a source and placement manifest |
 | Optional batch and retrospective stages | `stage_zonation_marker_update.R`, `run_zonation_update_fcg.R`, `run_zonation_update_gdx.R` | Workflow 17 stages current inputs and uses the FCG and GDX report drivers for old/new comparisons |
 | Standalone Figure 6C layout alternatives | `cf453_figure6a_layouts.R` | Reads a saved Workflow 16 result and writes the heatmap and paired-dot layouts under their original Figure 6A names |
 | Current tables | `prepare_zonation_update_report_sources.py --tables-only` | Public source-table copies; no manuscript required |

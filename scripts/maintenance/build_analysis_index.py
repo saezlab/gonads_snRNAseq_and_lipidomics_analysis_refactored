@@ -109,6 +109,7 @@ def build_manuscript_index(workflows, current_root):
         "# Manuscript to workflow index", "",
         f"Figure and table labels follow the **{spec['revision']}** revision. Results and source files use their saved names.",
         "Use the linked artifacts for estimates and the workflow reference for execution modes and dependencies.", "",
+        "[Current individual figure panels](figure_panels/README.md) are available for manual figure assembly.", "",
         "Generated from [manuscript_index.json](../docs/manuscript_index.json). "
         "The [November release manifest](../docs/provenance/current_panel_manifest.csv) records the earlier export labels.", "",
         "| Trace | Meaning |", "| --- | --- |",

@@ -2,6 +2,8 @@
 
 The numbered folders follow the Results sections of the study and hold the saved workflow outputs. The [manuscript to workflow index](current_panels.md) gives the exact section titles, revised panel and table labels, and source links. The zonation and standalone diet analyses use the approved **expanded_markers_20261116** release.
 
+Open the [current figure panels](figure_panels/README.md) for individual artwork ready for manual assembly. The [refresh procedure](../PIPELINE.md#refresh-the-current-figure-panels-and-catalog) links each export to its data and workflow in the local JSON catalog.
+
 | Results section | Current files |
 | --- | --- |
 | Gonadal sex and hepatic lipid homeostasis | [01 · Lipidomics and supplementary tables](current/01_gonadal_sex_and_hepatic_lipid_homeostasis/) |
