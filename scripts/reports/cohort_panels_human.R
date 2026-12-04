@@ -1,0 +1,310 @@
+# Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S9, S21, Table S14).
+human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
+human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
+human_compare_contrasts <- c(zonation = "portal_vs_Central", sex_overall = "testes_vs_ova",
+  zonation_in_f = "portalova_vs_centralova", zonation_in_m = "portaltestes_vs_centraltestes",
+  sex_in_pc = "centraltestes_vs_centralova", sex_in_pp = "portaltestes_vs_portalova",
+  interaction = "testes_effect_zonation")
+
+human_join_roster <- function(data, roster) {
+  msp_require(roster, c("eligible", "sex", "age", "age_lower", "age_upper"), "donor_id")
+  stopifnot(is.logical(roster$eligible), !anyNA(roster$eligible))
+  m <- match(data$donor_id, roster$donor_id)
+  stopifnot(!anyNA(m), all(roster$eligible[m]),
+    all(tolower(data$sex) == roster$sex[m]), all(data$age == roster$age[m]))
+  data$sex <- roster$sex[m]
+  data$age_lower <- roster$age_lower[m]
+  data$age_upper <- roster$age_upper[m]
+  data
+}
+
+human_add_handoff_roster <- function(roster, fitted) {
+  count_fields <- c("n_nuclei_post_qc", "n_hep_pericentral", "n_hep_periportal")
+  fields <- c(count_fields, unname(human_handoff_fit_flags), "excluded_reason")
+  msp_require(fitted, c("title", "sex", "age", "disease", fields), c("gsm", "title"))
+  msp_require(fitted, "gsm", "gsm")
+  msp_require(roster, "eligible", "gsm")
+  i <- match(fitted$gsm, roster$gsm)
+  stopifnot(setequal(fitted$gsm, roster$gsm[roster$eligible]),
+    identical(fitted$title, roster$donor_id[i]), identical(fitted$sex, roster$sex[i]),
+    identical(fitted$age, roster$age[i]), identical(fitted$disease, roster$disease[i]),
+    all(vapply(fitted[human_handoff_fit_flags], is.logical, logical(1L))),
+    !anyNA(fitted[human_handoff_fit_flags]))
+  excluded <- !fitted$fitted_all_ages_min20
+  stopifnot(all(nzchar(fitted$excluded_reason[excluded], keepNA = TRUE) %in% TRUE),
+    all(vapply(fitted[count_fields], function(x) all(is.na(x) | (x >= 0 & x == floor(x))), logical(1L))))
+  extra <- fitted[match(roster$gsm, fitted$gsm), fields, drop = FALSE]
+  names(extra) <- paste0("author_", names(extra))
+  rownames(extra) <- NULL
+  cbind(roster, extra)
+}
+
+human_check_handoff_counts <- function(roster, data, from_nuclei = FALSE) {
+  md <- human_join_roster(data, roster)
+  donors <- roster$donor_id[roster$eligible]
+  expected <- function(field) {
+    n <- roster[[field]][roster$eligible]
+    replace(n, is.na(n), 0)
+  }
+  if (from_nuclei) {
+    msp_require(md, c("is_hep", "zonation_type"), "cell_id")
+    stopifnot(all(as.integer(table(factor(md$donor_id, levels = donors))) == expected("author_n_nuclei_post_qc")))
+    md <- md[md$is_hep %in% TRUE, ]
+  } else {
+    stopifnot(!anyDuplicated(md[c("donor_id", "zonation_type")]))
+  }
+  zones <- c(Pericentral = "author_n_hep_pericentral", Periportal = "author_n_hep_periportal")
+  for (zone in names(zones)) {
+    selected <- md[md$zonation_type %in% zone, ]
+    if (from_nuclei) {
+      found <- as.integer(table(factor(selected$donor_id, levels = donors)))
+    } else {
+      found <- selected$n_cells[match(donors, selected$donor_id)]
+      found[!donors %in% selected$donor_id] <- 0
+    }
+    stopifnot(all(found == expected(zones[[zone]])))
+  }
+}
+
+human_donor_fit <- function(bundle, roster, run, min_cells = 20L) {
+  md <- human_join_roster(bundle$meta, roster)
+  counts <- bundle$counts
+  msp_require(md, c("donor_id", "age", "sex", "zonation_type", "n_cells"), "group")
+  stopifnot(!anyDuplicated(md[c("donor_id", "zonation_type")]), all(md$zonation_type %in% c("Pericentral", "Periportal")),
+    all(is.finite(md$n_cells) & md$n_cells > 0), identical(colnames(counts), md$group),
+    !anyDuplicated(rownames(counts)), all(is.finite(counts) & counts >= 0 & counts == floor(counts)))
+  limits <- switch(run, age_le50 = c(0, 50), age_gt50 = c(51, 200), all_ages = c(0, 200))
+  keep <- which(md$age_lower >= limits[1] & md$age_upper <= limits[2] & md$n_cells >= min_cells)
+  md <- md[keep, , drop = FALSE]
+  group <- factor(paste(ifelse(md$sex == "male", "M", "F"),
+    ifelse(md$zonation_type == "Pericentral", "PC", "PP"), sep = "."), levels = c("F.PC", "F.PP", "M.PC", "M.PP"))
+  if (any(table(group) < 3L)) stop("Fewer than three donor-zone profiles in a sex-by-zone group for ", run)
+  design <- followup_cell_design(group)
+  y <- edgeR::DGEList(counts[, keep, drop = FALSE])
+  y <- edgeR::calcNormFactors(y[edgeR::filterByExpr(y, group = group), , keep.lib.sizes = FALSE], method = "TMM")
+  v <- limma::voom(y, design)
+  dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
+  v <- limma::voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation)
+  dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
+  linear <- limma::lmFit(v, design, block = md$donor_id, correlation = dc$consensus.correlation)
+  cm <- limma::makeContrasts(sex_overall = (M.PC + M.PP - F.PC - F.PP) / 2,
+    sex_in_pc = M.PC - F.PC, sex_in_pp = M.PP - F.PP,
+    interaction = (M.PC - F.PC) - (M.PP - F.PP),
+    zonation = (M.PP + F.PP - M.PC - F.PC) / 2, zonation_in_m = M.PP - M.PC,
+    zonation_in_f = F.PP - F.PC, levels = design)
+  fit <- limma::eBayes(limma::contrasts.fit(linear, cm))
+  tables <- lapply(colnames(cm), function(term) followup_fit_table(fit, term))
+  names(tables) <- colnames(cm)
+  md$run <- run
+  md$minimum_nuclei_per_zone <- min_cells
+  message(run, ": ", nrow(y), " genes × ", ncol(y), " donor-zone profiles from ", length(unique(md$donor_id)), " donors.")
+  list(tables = tables, roster = md, audit = data.frame(run = run, profiles = nrow(md),
+    donors = length(unique(md$donor_id)), genes = nrow(y), within_donor_correlation = dc$consensus.correlation))
+}
+
+human_reciprocal_pairs <- function(orth) {
+  msp_require(orth, c("human", "in_data", "reciprocal"), "mouse")
+  excluded_x <- c("KDM5C", "ZFX", "ZRSR2", "PUDP", "HDHD1", "EDA", "OPHN1", "JPX", "FTX", "KDM6A",
+    "EIF1AX", "DDX3X", "USP9X", "STS", "RPS4X", "SMC1A", "CA5B", "TXLNG", "ARSD", "ARSL", "ARSE",
+    "PRKX", "NLGN4X", "TBL1X", "ZBED1", "CD99", "SHOX", "ASMTL", "GTPBP6", "P2RY8", "AKAP17A",
+    "PLCXD1", "DHRSX", "ZFX-AS1", "XIST", "TSIX")
+  excluded_y <- c("USP9Y", "DDX3Y", "UTY", "KDM5D", "EIF1AY", "RPS4Y1", "RPS4Y2", "NLGN4Y",
+    "PRKY", "TBL1Y", "ZFY", "TXLNGY", "PCDH11Y", "TMSB4Y", "AMELY", "SRY")
+  sex_linked <- function(sym) grepl("Y$|^TTTY|^LINC00278$|^ZFY|^UTY$|^PRKY$|^TBL1Y$", sym) |
+    sym %in% c(excluded_x, excluded_y)
+  sel <- orth[!is.na(orth$human) & orth$in_data %in% TRUE & orth$reciprocal %in% TRUE, c("mouse", "human")]
+  sel <- sel[!duplicated(sel$human) & !duplicated(sel$mouse) & !sex_linked(sel$human), ]
+  msp_require(sel, "human", c("human", "mouse"))
+  sel
+}
+
+human_pair_tables <- function(fits, orth, whole, zones) {
+  gonad_col <- "Testes vs Ovaries_tval_Hepatocytes"
+  chrom_col <- "XY vs XX_tval_Hepatocytes"
+  msp_require(whole, c(gonad_col, chrom_col), "ID")
+  msp_require(zones, unname(human_compare_contrasts), "gene")
+  return_pairs <- function(fit, mice, mouse_t, contrast) {
+    d <- data.frame(orth, mouse_t = mouse_t[match(orth$mouse, mice)],
+      human_t = fit$t[match(orth$human, fit$gene)], human_q = fit$adj.P.Val[match(orth$human, fit$gene)])
+    d <- d[stats::complete.cases(d), ]
+    stopifnot(nrow(d) >= 50L)
+    d$contrast <- contrast
+    d
+  }
+  zones_sign <- ifelse(names(human_compare_contrasts) == "interaction", -1, 1)
+  out <- lapply(fits, function(x) {
+    z <- do.call(rbind, Map(function(term, col, direction) {
+      return_pairs(x$tables[[term]], zones$gene, zones[[col]] * direction, term)
+    }, names(human_compare_contrasts), unname(human_compare_contrasts), zones_sign))
+    whole_gonad <- return_pairs(x$tables[["sex_overall"]], whole$ID, whole[[gonad_col]], "fcg_gonadal")
+    whole_chrom <- return_pairs(x$tables[["sex_overall"]], whole$ID, whole[[chrom_col]], "fcg_chromosomal")
+    a <- match(whole_gonad$human, whole_chrom$human)
+    stopifnot(!anyNA(a), nrow(whole_gonad) == nrow(whole_chrom),
+      all(whole_gonad$human_t == whole_chrom$human_t[a]))
+    rbind(z, whole_gonad, whole_chrom)
+  })
+  dplyr::bind_rows(out, .id = "run")
+}
+
+human_concordance_summary <- function(pairs) {
+  dplyr::group_modify(dplyr::group_by(pairs, run, contrast), function(d, key) {
+    biased <- abs(d$mouse_t) > 5.4
+    agree <- sum(sign(d$mouse_t[biased]) == sign(d$human_t[biased]))
+    n <- sum(biased)
+    exact <- if (n) stats::binom.test(agree, n, .5) else NULL
+    data.frame(n_orthologs = nrow(d), n_mouse_biased = n, n_same_direction = agree,
+      agreement = if (n) agree / n else NA_real_, conf_low = if (n) exact$conf.int[1L] else NA_real_,
+      conf_high = if (n) exact$conf.int[2L] else NA_real_, p_binomial = if (n) exact$p.value else NA_real_,
+      spearman_rho = stats::cor(d$mouse_t, d$human_t, method = "spearman"))
+  })
+}
+
+human_agreement_plot <- function(summary, zonal = FALSE) {
+  d <- summary[summary$run != "all_ages" & summary$contrast %in%
+    (if (zonal) c("sex_in_pc", "sex_in_pp") else "sex_overall"), ]
+  d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
+  d$zone <- factor(d$contrast, levels = c("sex_overall", "sex_in_pc", "sex_in_pp"),
+    labels = c("Overall", "Pericentral", "Periportal"))
+  d$p_label <- ifelse(is.na(d$p_binomial), "", sprintf("p = %.2g", d$p_binomial))
+  pd <- ggplot2::position_dodge(width = .48)
+  colours <- stats::setNames(c("#e54141", "#7a7a7a"), levels(d$age))
+  plot <- ggplot2::ggplot(d, ggplot2::aes(x = if (zonal) zone else age, y = agreement, colour = age)) +
+    ggplot2::geom_hline(yintercept = .5, linetype = "dashed", linewidth = .3, colour = "grey55") +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = conf_low, ymax = conf_high), width = .12, position = pd) +
+    ggplot2::geom_point(size = 1.7, position = pd) +
+    ggplot2::geom_text(ggplot2::aes(y = conf_high, label = p_label), position = pd, vjust = -.62,
+      family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, show.legend = FALSE) +
+    ggplot2::scale_colour_manual(values = colours, name = "Donor age", guide = if (zonal) "legend" else "none") +
+    ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .2))) +
+    ggplot2::labs(x = if (zonal) "Mouse contrast" else "Donor age", y = "Mouse-biased genes with\nmatching human direction") +
+    msp_theme() + ggplot2::theme(legend.position = "top")
+  msp_panel(plot, d, if (zonal) 92 else 60, 62)
+}
+
+human_correlation_plot <- function(summary) {
+  d <- summary[summary$run != "all_ages" & summary$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
+  d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
+  d$comparison <- factor(d$contrast, c("fcg_gonadal", "fcg_chromosomal"), c("Gonadal", "Chromosomal"))
+  plot <- ggplot2::ggplot(d, ggplot2::aes(age, spearman_rho, fill = comparison)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
+    ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
+    ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
+      vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
+      family = manuscript_panel_font, size = 6.3 / ggplot2::.pt) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
+    ggplot2::scale_fill_manual(values = c(Gonadal = "grey25", Chromosomal = "grey70"), name = NULL) +
+    ggplot2::labs(x = "Donor age", y = "Spearman ρ with human sex t") +
+    msp_theme() + ggplot2::theme(legend.position = "top")
+  msp_panel(plot, d, 58, 62)
+}
+
+human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
+  mode <- match.arg(mode)
+  by_age <- mode == "2K"
+  d <- pairs[pairs$run != "all_ages" & pairs$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
+  d <- if (by_age) d[d$contrast == "fcg_gonadal", ] else d[d$run == "age_le50", ]
+  d$facet <- if (by_age) factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2])) else
+    factor(d$contrast, c("fcg_gonadal", "fcg_chromosomal"), c("Gonadal", "Chromosomal"))
+  d$bias <- ifelse(abs(d$mouse_t) > 5.4, ifelse(d$mouse_t > 0, "Testes", "Ovaries"), "Other")
+  d <- d[order(d$bias != "Other"), ]
+  stats <- summary[summary$run %in% d$run & summary$contrast %in% d$contrast, ]
+  stats$facet <- if (by_age) human_age_runs[stats$run] else c(fcg_gonadal = "Gonadal", fcg_chromosomal = "Chromosomal")[stats$contrast]
+  stats$facet <- factor(stats$facet, levels = levels(d$facet))
+  plot <- ggplot2::ggplot(d, ggplot2::aes(mouse_t, human_t, colour = bias)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_point(size = .36, alpha = .56, stroke = 0) +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, linewidth = .35,
+      mapping = ggplot2::aes(group = 1), colour = "black") +
+    ggplot2::geom_text(data = stats, ggplot2::aes(x = -Inf, y = Inf, label = sprintf("ρ = %.2f", spearman_rho)),
+      inherit.aes = FALSE, hjust = -.12, vjust = 1.26, size = 6.8 / ggplot2::.pt, family = manuscript_panel_font) +
+    ggplot2::scale_colour_manual(values = c(get_color_palette("gonadal"), Other = "grey73"), guide = "none") +
+    ggplot2::facet_wrap(~facet, nrow = 1) +
+    ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
+    ggplot2::labs(x = if (by_age) "Mouse gonadal t" else "Mouse gonadal or chromosome t",
+      y = "Human sex t (male − female)") + msp_theme()
+  plot_data <- list(points = d, coefficients = stats)
+  if (!by_age) {
+    bar <- human_correlation_plot(summary)
+    plot <- patchwork::wrap_plots(plot, bar$plot, widths = c(2.2, 1))
+    plot_data$correlations_by_age <- bar$data$points
+  }
+  msp_panel(plot, plot_data, if (by_age) 86 else 155, 62)
+}
+
+human_zone_composition <- function(cells, roster) {
+  msp_require(cells, c("donor_id", "sex", "age", "is_hep", "zonation_type"))
+  stopifnot(is.logical(cells$is_hep))
+  d <- human_join_roster(cells[cells$is_hep %in% TRUE, ], roster)
+  counts <- dplyr::summarise(dplyr::group_by(d, donor_id, sex, age_lower, age_upper),
+    n_hep = dplyr::n(), n_pc = sum(zonation_type %in% "Pericentral"), n_pp = sum(zonation_type %in% "Periportal"),
+    .groups = "drop")
+  counts$cohort <- factor(ifelse(counts$age_upper <= 50, "≤50 y", ifelse(counts$age_lower >= 51, ">50 y", NA)),
+    levels = unname(human_age_runs[1:2]))
+  counts$pc_fraction <- ifelse(counts$n_pc + counts$n_pp > 0, counts$n_pc / (counts$n_pc + counts$n_pp), NA_real_)
+  plot <- ggplot2::ggplot(counts[!is.na(counts$cohort) & is.finite(counts$pc_fraction), ],
+    ggplot2::aes(cohort, pc_fraction, colour = sex)) +
+    ggplot2::geom_hline(yintercept = .5, linetype = "dashed", colour = "grey55", linewidth = .27) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.1) +
+    ggplot2::scale_colour_manual(values = c(female = "#e54141", male = "#4173d8"), name = NULL) +
+    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+    ggplot2::labs(x = "Donor age", y = "Pericentral hepatocytes (% of assigned)") + msp_theme() +
+    ggplot2::theme(legend.position = "top")
+  msp_panel(plot, counts, 76, 61)
+}
+
+human_cohort_panels <- function(input, panels, overrides = character()) {
+  need_model <- any(panels != "S21A")
+  needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
+    orthologs = "human_rahman_orthologs_resolved.csv") else character()
+  if ("S21A" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
+  donor_export <- "human_rahman_fitted_donors.csv"
+  if (file.exists(file.path(input, donor_export))) needed <- c(needed, donors = donor_export)
+  paths <- cohort_paths(input, needed, overrides)
+  geo <- "support/human_gse210077_donors.csv"
+  whole <- analysis_current("02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv")
+  zones <- analysis_current("04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv")
+  provenance <- analysis_provenance(c(paths, geo, if (need_model) c(whole, zones)))
+  roster <- cohort_csv(geo)
+  check_handoff <- "donors" %in% names(paths)
+  if (check_handoff) roster <- human_add_handoff_roster(roster, cohort_csv(paths[["donors"]]))
+  out <- list(panels = list(), tables = list(), provenance = provenance,
+    title = "Human GSE210077 and FCG cross-species comparison",
+    section = "02_gonadal_sex_and_hepatocyte_gene_expression",
+    panel_sections = list(S21A = "04_pericentral_and_periportal_hepatocyte_bias",
+      S21B = "04_pericentral_and_periportal_hepatocyte_bias"),
+    description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
+      "The human models use donor-by-zone counts and donor blocking. S21A uses assigned hepatocyte nuclei."))
+  if ("S21A" %in% panels) {
+    cells <- cohort_csv(paths[["cells"]])
+    if (check_handoff) human_check_handoff_counts(roster, cells, from_nuclei = TRUE)
+    out$panels[["S21A"]] <- human_zone_composition(cells, roster)
+  }
+  if (need_model) {
+    input <- readRDS(paths[["pseudobulk"]])
+    if (check_handoff) human_check_handoff_counts(roster, input$meta)
+    orth <- human_reciprocal_pairs(cohort_csv(paths[["orthologs"]]))
+    fits <- stats::setNames(lapply(names(human_age_runs), function(run) human_donor_fit(input, roster, run)), names(human_age_runs))
+    for (run in names(fits)) {
+      fitted <- roster$donor_id %in% fits[[run]]$roster$donor_id
+      roster[[paste0("in_fitted_", run)]] <- fitted
+      if (check_handoff) {
+        author_flag <- roster[[paste0("author_", human_handoff_fit_flags[[run]])]]
+        stopifnot(identical(fitted, author_flag %in% TRUE))
+      }
+    }
+    pairs <- human_pair_tables(fits, orth, cohort_csv(whole), cohort_csv(zones))
+    summary <- human_concordance_summary(pairs)
+    grouped <- do.call(rbind, lapply(fits, `[[`, "roster"))
+    roster$in_pseudobulk <- roster$donor_id %in% input$meta$donor_id
+    roster$in_fitted_profiles <- roster$donor_id %in% grouped$donor_id
+    out$tables <- list(TableS14_matched_gene_statistics = pairs, TableS14_concordance_summary = summary,
+      TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
+      TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")))
+    for (p in setdiff(panels, "S21A")) out$panels[[p]] <- switch(p,
+      `2I` = human_agreement_plot(summary), `2J` = human_correlation_plot(summary),
+      `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
+      S9B = human_scatter_plot(pairs, summary, "S9B"), S21B = human_agreement_plot(summary, zonal = TRUE))
+  }
+  out
+}

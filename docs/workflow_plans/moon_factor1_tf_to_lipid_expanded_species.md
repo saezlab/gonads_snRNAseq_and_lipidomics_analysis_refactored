@@ -137,6 +137,13 @@ assay-feature independence and joint substrate availability are not established.
 The stronger original thresholds give no conservative expanded network in these
 tests. Preserve this as an exploratory sensitivity alongside the manuscript fit.
 
+## December manuscript replay
+
+[The Figure S12B and S13A and Table S17 entry](moon_factor1_manuscript_panels.md)
+reuses the two frozen V2 fits and their selected, labelled networks. It checks
+the selected signed edges and all 330 valid cutoff counts and writes the
+Jaccard and signed-route source data for the manuscript.
+
 ## 16 November 2026 repository cleanup
 
 Historical causal result folders now live under

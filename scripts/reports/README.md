@@ -1,11 +1,15 @@
 # Panel and report tools
 
 Run from the repository root. The numbered entries produce the scientific
-results described in [the pipeline](../../PIPELINE.md). Existing panels are
-separate files for manual assembly.
+results described in [the pipeline](../../PIPELINE.md). The figure assembly
+report combines verified panel PDFs with the manuscript panel letters.
 
 | Group | Tools | Current behavior |
 | --- | --- | --- |
+| Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 45 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
+| Revised Figure 6B–E | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
+| Completed manuscript replays | `index_manuscript_replays.py` | Validates and indexes completed panel files and source tables by manuscript section, with workflow links and output hashes |
+| Complete revised figures | `assemble_manuscript_figures.py` | Reads a verified replay index, labels its panels in manuscript order and exports one vector PDF per complete figure with a source and placement manifest |
 | Optional batch and retrospective stages | `stage_zonation_marker_update.R`, `run_zonation_update_fcg.R`, `run_zonation_update_gdx.R` | Workflow 17 stages current inputs and uses the FCG and GDX report drivers for old/new comparisons |
 | Standalone Figure 6C layout alternatives | `cf453_figure6a_layouts.R` | Reads a saved Workflow 16 result and writes the heatmap and paired-dot layouts under their original Figure 6A names |
 | Current tables | `prepare_zonation_update_report_sources.py --tables-only` | Public source-table copies; no manuscript required |
@@ -16,8 +20,13 @@ separate files for manual assembly.
 | Optional historical comparison PDFs | `build_wdsd_wp2_pdf.py`, `build_wp2_report_pdf.py`, `build_wdsd_pooled_followup_pdf.py`, `build_wp3_report_pdf.py` | Resolve saved WF12/13 inputs through historical release keys |
 | Other optional reports | `build_cyp2c38_ulm_pdf.py`, `render_cosmos_ko_validation_pdf.py` | Separate in-vivo validation and causal follow-up reports |
 
-Use the [revised Figure 6 index](../../results/current_panels.md#section-06) for
-the December panel sources.
+Find the December panel sources and their replay commands in the
+[manuscript index](../../results/current_panels.md) and
+[saved-panel workflow plan](../../docs/workflow_plans/saved_manuscript_panels.md).
+The [consolidation command](../../PIPELINE.md#consolidated-manuscript-replay-index)
+indexes the revised Figure 6 panels, saved panels, factorial fits, MOON and
+cohort panels together. All five panel entries use the shared graphics devices
+in `manuscript_panel_io.R`. Saved-result readers stay in `saved_panels_common.R`.
 
 Review CLI help before regeneration. Some older PDF builders require an explicit `--font-dir` on a different host; default scientific R execution does not use those tools. Python report rendering requires its documented libraries, whereas repository maintenance uses the standard library.
 

@@ -1,0 +1,71 @@
+# Check the shipped December panel inputs and optionally a full Workflow 16 ledger.
+source("scripts/reports/cf453_revised_figure6.R")
+read_csv <- function(path) utils::read.csv(path, na.strings = c("", "NA"))
+expect_error <- function(expr, message) {
+  error <- tryCatch({ force(expr); NULL }, error = conditionMessage)
+  stopifnot(is.character(error), grepl(message, error, fixed = TRUE))
+}
+
+paths <- cf6_revised_input_paths()
+lipid_tests <- read_csv(paths[["lipids"]])
+b <- cf6_revised_lipids(lipid_tests)
+stopifnot(nrow(b) == 1129L, sum(b$larger_diet_effect == "female") == 39L,
+  sum(b$larger_diet_effect == "male") == 228L,
+  setequal(b$lipid[b$labelled], c("WDSD_0896", "WDSD_0300", "WDSD_0669", "WDSD_0371", "WDSD_0835", "WDSD_0354")))
+bad <- lipid_tests
+bad$q[which(bad$contrast == "sex_diet")[1L]] <- .001
+expect_error(cf6_revised_lipids(bad), "complete Workflow 15 lipid interaction BH family")
+
+anchors <- read_csv(paths[["anchors"]])
+c <- cf6_revised_anchors(anchors)
+programmes <- unique(c[c("context", "gene")])
+stopifnot(nrow(c) == 40L, length(unique(c$gene)) == 35L,
+  identical(unname(table(c$anchor_diet))[1L], 20L),
+  setequal(c$gene[c$labelled], c("Bmper", "Cyp17a1", "Tafa2", "Dpy19l3", "Sult1e1", "Slc4a10",
+    "Clic5", "Meg3", "Cyp3a11", "Osbpl3")),
+  all(c$arrow_style[c$threeway_q <= .05] == "solid"), all(c$arrow_style[c$threeway_q > .05] == "dashed"))
+bad <- anchors
+i <- which(bad$anchor_diet == "WD")[1L]
+bad$x_start[i] <- bad$x_SD[i]
+expect_error(cf6_revised_anchors(bad), "oriented from the selection diet")
+
+class_table <- read_csv(paths[["classes"]])
+class_order <- read_csv(paths[["class-order"]])
+d <- cf6_revised_classes(class_table, class_order, b, programmes)
+visible <- subset(d, !is.na(display_order))
+fahfa <- subset(visible, lipid_class == "FAHFA" & context == "male_PP")
+stopifnot(nrow(d) == 120L, all(d$bootstrap_includes_zero), nrow(visible) == 80L,
+  identical(d$delta_percentage_points, class_table$delta_percentage_points),
+  fahfa$display_order == match("LPG", class_order$lipid_class),
+  fahfa$display_shading_magnitude == 25, fahfa$display_label == "\u221225",
+  !"LPG" %in% visible$lipid_class)
+
+network <- read_csv(paths[["network"]])
+expect_error(cf6_revised_network(network, subset(network, row_type == "selected_edge"), b, programmes),
+  "must contain every anchor context/gene and lipid pair")
+args <- commandArgs(TRUE)
+stopifnot(length(args) <= 1L)
+if (length(args)) {
+  full <- read_csv(args[[1L]])
+  e <- cf6_revised_network(network, full, b, programmes)
+  edges <- subset(e$source, row_type == "selected_edge")
+  reps <- subset(e$source, row_type == "context_representative")
+  stopifnot(e$pairs == 39515L, e$tests == 79030L, e$discoveries == 0L, nrow(edges) == 24L,
+    all(reps$n_edges == 6L), setequal(reps$gene, c("Fmo3", "Cyp3a41a", "Col27a1", "Osbpl3")),
+    all((abs(edges$r_WD) > abs(edges$r_SD)) == (edges$plot_direction == "gained")))
+  bad <- network
+  bad$r_SD[which(bad$row_type == "selected_edge")[1L]] <- .25
+  expect_error(cf6_revised_network(bad, full, b, programmes), "differ from the full Workflow 16 ledger")
+  bad <- full
+  bad$q_WD[1L] <- 0
+  expect_error(cf6_revised_network(network, bad, b, programmes), "pooled SD and WD correlation BH family")
+
+  # Empty display bins keep the complete underlying tests.
+  empty <- subset(network, row_type == "context_representative")
+  empty$n_edges <- 0L
+  empty$gene <- NA_character_
+  no_examples <- cf6_revised_network(empty, full, b, programmes)
+  stopifnot(no_examples$tests == e$tests, all(is.na(no_examples$source$display_slot)))
+  invisible(ggplot2::ggplotGrob(cf6_revised_plot_e(no_examples$source)))
+}
+cat("Revised Figure 6 panel checks passed.\n")

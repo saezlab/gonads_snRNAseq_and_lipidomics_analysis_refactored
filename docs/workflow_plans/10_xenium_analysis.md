@@ -6,6 +6,10 @@
 
 ## Source Dependencies
 
+The saved-panel renderer uses the retained sex-DE and zonation workbooks for
+the December Figures 2F and 4D. The FCG panel-restricted sci-RNA-seq plot is
+S7C. See the [saved-panel replay](saved_manuscript_panels.md).
+
 This is a folder of Python scripts, not a single canonical workflow file. The scripts use folder-local relative paths and should be run from:
 
 ```bash

@@ -2,6 +2,9 @@
 
 ## Current execution contract (audited 18 November 2026)
 
+Figures 2B–C and S5B use the released scaled pseudobulks and metadata. The
+lipid PCA uses the same mouse roster for matching. See the [saved-panel replay](saved_manuscript_panels.md).
+
 The full entry is a local preparation script: it immediately reads the ignored
 `data/RNA/fcg_pseudobulks.rds`, then rewrites the main RNA split CSVs, metadata and
 QC outputs. It is not a public-clone prerequisite: supplied main CSVs already feed

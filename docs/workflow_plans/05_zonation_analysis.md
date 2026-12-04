@@ -2,6 +2,10 @@
 
 ## Authoritative execution contract (25 November 2026)
 
+The December Figure 4C, 5A–D, S19C, S20A and S23A layouts read the saved
+expanded-marker contrasts, selected programmes, memberships and threshold
+tables. See the [saved-panel replay](saved_manuscript_panels.md).
+
 The source-safe public entry is `scripts/workflows/05_zonation_analysis.R`.
 The default cohort is FCG. Use `--cohort=gdx` for the paired gonadectomy model.
 Both modes read their current expanded-marker transport directly from the release
@@ -39,6 +43,13 @@ packages; no source Seurat object, Workflow02 DE, Workflow04/MOFA output, histor
 zonation model or historical pathway cache is required. Recompute03 first if its
 lipid DE/enrichment products are being rebuilt. Paired RNA zones remain within
 mouse; the lipid vector is one whole-liver measurement per mouse.
+
+[Workflow 19's FCG mode](19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets)
+links the scored-nucleus handoff and marker QC to 4A, S17B, S18A, S19A
+and Table S22. Aggregating the supplied nucleus counts reproduced the
+released FCG count transport for all 86 mouse-by-zone profiles. Workflow 19's
+human mode uses the Workflow 05 paired-zone contrast
+estimates as a mouse reference.
 
 The wrapper sources the registry/adapter; the generated engine runtime sources
 `analysis_config.R`, `plotting_themes.R`, `support_functions.R` and `core/data_loading.R`.

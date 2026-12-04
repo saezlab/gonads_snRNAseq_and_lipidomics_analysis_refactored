@@ -14,21 +14,25 @@ Start with the [manuscript index](../results/current_panels.md) for any section,
 | Which manuscript numbers need changing? | `results/manuscript/manuscript_updates.md` | Local revision audit, excluded from Git |
 | Main cell-type RNA DE | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | Workflow02; separate from zonation-model sex effects |
 | Main lipid DE | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gonade_type_ttop.csv` | Workflow03; use actual tables rather than old prose counts |
+| Gonad × chromosome tests and Table S4 | [Workflow 18](workflow_plans/18_fcg_gonad_chromosome.md) · [S2D](../results/current_panels.md#figs2d) · [S7D](../results/current_panels.md#figs7d) | Sum-coded limma on the 43 shared FCG mice. The plan records the hepatocyte feature-universe discrepancy with the draft. |
 | MOFA weights / global networks | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData`, `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/` | Workflow04, selected trained model set |
+| Factor 1 MOON routes and cutoff sensitivity | [Replay](workflow_plans/moon_factor1_manuscript_panels.md) · [S12B](../results/current_panels.md#figs12b) · [S13A](../results/current_panels.md#figs13a) · [S17 table](../results/current_panels.md#tables17) | Expanded four- and six-layer TF-to-lipid fits with a signed-path audit and node Jaccard. |
 | Current FCG zonation DE | `analysis_current()` · `fcg05/ttop_full_long.csv`, `t_table_zonation.csv` | Workflow 05, FCG mode; all seven contrasts |
+| FCG nucleus assignment and composition | [Workflow 19](workflow_plans/19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets) | 4A, S17B, S18A, S19A and Table S22 start from the scored nuclei and executed marker ledger. |
+| Hormone replacement, P14, human and CF453 QC | [Cohort handoffs](workflow_plans/19_manuscript_cohort_panels.md) | Workflow 19 links the five verified local inputs, reference checks and revised panels. |
+| Consolidated December replay files | [Replay index](../PIPELINE.md#consolidated-manuscript-replay-index) | Lists panel files and plotted data by section and traces each run back to its workflows and input ledger. |
 | Selected spatial programmes | `analysis_current()` · `fcg05/sex_specific_zonation_genes_summary.csv` | Reoptimized cutoff4.4; fixed5.4 sensitivity is separately audited |
 | Gene–lipid networks | `analysis_current()` · `fcg05/networks/` | Four gonad × zone contexts; SIF/ATT sources |
 | Lipid-class associations | `analysis_current()` · `fcg05/panel_source_data/` | Faithful historical butterfly and explicit gene-context view have different sex encodings |
 | Mtmr11 zonal validation | `analysis_current()` · `fcg07/Fig5F_Mtmr11_male_PP_prespecified.pdf`, `Mtmr11_male_PP_prespecified_source.csv` | MalePP,22reference animals; native ULM661KD targets;345matched scatter points |
 | Updated zonation source tables | [Section 04](../results/current_panels.md#section-04) and [section 05](../results/current_panels.md#section-05) | Revised Tables S24 and S27–S29 use files exported under the November labels S10 and S13–S15 |
 | Standalone diet models | `analysis_current()` · `cf453_models/`, `cf453_direct_diet/` | Workflow14/15 model caches; seven mice per sex/diet |
-| Manuscript Figure 6B and 6E | [Interaction volcano source](../results/current_panels.md#fig6b) and [selected network pairs](../results/current_panels.md#fig6e) | Direct `sex_diet` effects and q values from Workflow 15, and selected pair estimates from Workflow 16. November A4 layouts are separately retained. |
-| Figure 6C and 6D sources | `analysis_current()` · `cf453_rewiring/panels/`, `cf453_layouts/panels/` and their `source_data/` | Saved anchor trajectories and layout alternatives, and exploratory lipid-class associations. Filenames retain the workflow numbering. |
+| Revised Figure 6B–E | [Manuscript index](../results/current_panels.md#section-06) and [plot-only entry](../scripts/reports/cf453_revised_figure6.R) | Workflow 15 supplies lipid interactions. Workflow 16 supplies anchor, class and selected pair estimates, plus the complete ledger required through `--full-edges`. Workflow 03 supplies the 6D class order. |
 | GDX supporting result | `analysis_current()` · `gdx_zonation/` | Workflow 05 `--cohort=gdx`; paired sham/GDX model |
 | KD experimental measurements | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`, `knockdown_ttop_list.RData` | Preserved experimental data |
 | In-vivo Cyp2c38 validation | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` | Workflow11; independent whole-hepatocyte reference |
 | Lipid-only structural / variance models | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/`, `variance_analysis/` | Workflows06/08 |
-| Independent spatial and historical human results | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`, `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human/` | Retained Xenium assay results and the earlier human bulk liver comparison. The revised human snRNA-seq analysis is a separate handoff. |
+| Independent spatial and historical human results | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`, `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human/` | Retained Xenium assay results and the earlier human bulk liver comparison. Workflow 19 produces the revised human snRNA-seq analysis. |
 | Active causal results | [Causal analysis map](CAUSAL_ANALYSIS_MAP.md) | Selected MOON models, optional sensitivities and frozen priors |
 
 Here **current root** is `results/current/`. Use `analysis_current()` with a component string to resolve its section path. Large fitted caches and raw archival payloads may be local-only; see [the commit guide](GITHUB_COMMIT_GUIDE.md).
@@ -51,6 +55,9 @@ head(selected)
 ```
 
 Commands, prerequisites and fit definitions are in [PIPELINE.md](../PIPELINE.md) and the corresponding [workflow plans](workflow_plans/). A saved-result lookup does not require model refitting.
+
+The revised manuscript renderer writes plots, source CSVs and a panel-specific
+input ledger by Results section. See the [saved-panel replay](../PIPELINE.md#revised-manuscript-panel-replay).
 
 ## Validation and provenance scope
 

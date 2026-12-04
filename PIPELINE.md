@@ -18,7 +18,9 @@ flowchart TD
   W01 --> RNA[Supplied cell-type RNA CSVs and metadata]
   RNA --> W02[02 RNA differential analysis]
   RNA --> W03[03 lipid models on matched mice]
+  RNA --> W18[18 gonad × chromosome models]
   LIP[Supplied FCG lipids and overview metadata] --> W03
+  LIP --> W18
   RNA --> W04[04 MOFA and global networks]
   LIP --> W04
   W03 --> W06[06 lipid structural annotation]
@@ -39,6 +41,9 @@ flowchart TD
   D14 --> D15[15 direct diet interactions]
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
+  D15 --> REVISED[Revised Figure 6B–E]
+  D16 --> REVISED
+  W03 -->|6D display order| REVISED
   D16 --> LAYOUT[Two alternative anchor layouts]
   D15 --> MANUSCRIPT[November A4 alternatives for 6B and 6E]
   D16 --> MANUSCRIPT
@@ -47,6 +52,8 @@ flowchart TD
   W02 --> W11
   KO[Independent KO lipid measurements] --> W11
   W04 --> MOON[Optional MOON and PKN extension]
+  MOON --> MS[Figure S12B, S13A and Table S17 replay]
+  W03 -->|S12B lipid colour| MS
 ```
 
 Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
@@ -124,7 +131,120 @@ Rscript scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/diet_dir
 
 Adjacent parent provenance is required. Defaults15/16 point to the approved release, not whichever fresh sibling directory was most recently written. Ignored `.rds` caches are absent in a public checkout and must be regenerated or restored before cache-consuming modes. Workflow16 `--models-only` still performs its full numerical/resampling stage;14/15/16 have no `--validate-only` option.
 
-For plot-only replay of the November A4 layouts, `Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript` reads the two shipped CF453 source CSVs. Fresh runs pass both source paths as above. The revised Figure 6B volcano uses Workflow 15's direct `sex_diet` results, and the revised 6E network uses the selected pairs from Workflow 16.
+Render revised Figure 6B–E from the saved tables in the fresh 15 and 16 runs.
+The class order defaults to the shipped Workflow 03 table.
+
+```sh
+Rscript scripts/reports/cf453_revised_figure6.R \
+  --lipids=results/runs/diet_direct/tables/lipid_results.csv \
+  --anchors=results/runs/diet_rewiring/source_data/Fig6A_anchor_gene_shifts.csv \
+  --classes=results/runs/diet_rewiring/source_data/Fig6B_lipid_class_shift.csv \
+  --network=results/runs/diet_rewiring/source_data/Fig6C_network_gain_loss.csv \
+  --full-edges=results/runs/diet_rewiring/tables/edges.csv \
+  --output=results/runs/figure6_revised
+```
+
+To render the shipped panel sources, pass only `--output` and `--full-edges`
+with a matching local or regenerated complete Workflow 16 ledger. The output
+includes all four panels, their source CSVs and a verification summary. See the
+[revised Figure 6 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6).
+
+The November A4 layout report also accepts `--output` on its own to read its
+two shipped sources. The earlier example shows explicit paths for a fresh run.
+
+### Revised manuscript panel replay
+
+The saved-result report renders the FCG lipid and RNA panels, retained Xenium
+assay panels, MOFA and validation panels, expanded-marker zonation panels and
+S24B. Its PCA panels reproduce the released coordinate calculations. It reads
+saved differential and association results for the other panels.
+
+```sh
+Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels
+```
+
+Use `--input-root=PATH` to read another manuscript-shaped result tree.
+Figure 3A uses `rhdf5` or a Python environment with `h5py`. Each run records
+its panel sources, upstream result files and their hashes. See the
+[saved-panel workflow plan](docs/workflow_plans/saved_manuscript_panels.md).
+
+### Factorial fits and MOON manuscript replay
+
+```sh
+Rscript scripts/workflows/18_fcg_gonad_chromosome.R --output=results/runs/revised_fcg_factorial
+Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --output=results/runs/revised_moon_panels
+```
+
+[Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) fits the
+matched FCG lipid and hepatocyte factorial models for Figures S2D and S7D
+and Table S4. The [MOON replay](docs/workflow_plans/moon_factor1_manuscript_panels.md)
+re-extracts the four- and six-layer expanded Factor 1 states for Figures S12B
+and S13A and Table S17. Both accept `--validate-only` for the numerical
+checks in memory and write panel and table files to fresh destinations.
+
+### Nucleus and follow-up cohort handoffs
+
+```sh
+handoff=../James_code_base/for_aurelien_20261204
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
+  --input="$handoff/1_fcg_zonation" --output=results/runs/fcg_nuclei
+```
+
+Use `--cohort=cf453`, `gdx`, `p14` or `human` for the independent
+follow-ups. The [Workflow 19 plan](docs/workflow_plans/19_manuscript_cohort_panels.md)
+lists the five supplied inputs, manuscript outputs and verified comparisons.
+Use `--panels=4A,S17B` for the compact FCG replay. The full FCG replay also
+uses the scored object's expression and count layers. Human fitting starts
+at the donor-zone pseudobulks and checks the supplied fitted roster.
+
+### Consolidated manuscript replay index
+
+Use the report indexer on completed runs to link panels, source CSVs and
+supplementary tables by manuscript section. It verifies that all references
+for each supplied producer are present, records SHA-256 per file and links
+each result to its workflow and input provenance. Provide one `--run` per
+completed output directory. Workflow 19 supplies five directories.
+
+```sh
+run_dir=results/runs
+cohort_run="$run_dir/workflow19_james_20261204"
+python3 scripts/reports/index_manuscript_replays.py \
+  --run 6BE_revised "$run_dir/revised_figure6_20261203" \
+  --run saved_manuscript_panels "$run_dir/revised_saved_panels_20261204" \
+  --run 18 "$run_dir/revised_fcg_factorial_verified_20261204" \
+  --run MOON_MANUSCRIPT "$run_dir/revised_moon_panels_verified_20261204" \
+  --run 19 "$cohort_run/fcg" --run 19 "$cohort_run/gdx_verified" \
+  --run 19 "$cohort_run/cf453_assembly" --run 19 "$cohort_run/p14_assembly" --run 19 "$cohort_run/human_verified" \
+  --output "$run_dir/manuscript_replay_20261204_assembly"
+```
+
+The example uses the local December replay names. The index places the MOON
+cutoff and depth comparison (S13A and Table S17) under Methods. The selected
+four-layer Factor 1 network remains the Results reference.
+
+The [saved-panel plan](docs/workflow_plans/saved_manuscript_panels.md#pending-source-files)
+tracks the independent sources for Figures 1J–L, S19B and Table S23.
+
+### Assemble complete figures
+
+The assembly report reads `artifacts.csv` from a verified replay. It checks
+the producer and manuscript sections against the manuscript index and the
+PDF filename and SHA-256 against the replay inventory. It places the vector
+PDFs in manuscript order on individual A4 pages.
+It lists the source panels and placements for each assembled figure and
+the verified panels still missing from the other figures.
+
+```sh
+python3 scripts/reports/assemble_manuscript_figures.py \
+  --replay results/runs/manuscript_replay_20261204_assembly \
+  --output results/runs/revised_figure_assembly_20261204
+```
+
+This report uses `pypdf` and `reportlab`. Use `--figure S8` to assemble just
+S8 in a fresh directory. Its layout follows James's grouping, with A and B
+on individual rows and the RNA and lipid hormone-replacement panels C and D
+paired on the last row.
 
 ### Batch reproduction and manuscript audit
 
@@ -162,8 +282,6 @@ Validation is workflow-specific. The complete reference describes its exact scop
 | COSMOS/MOON/PKN | Frozen factors/priors/extraction states and branch-specific references | Active optional extension; see [causal map](docs/CAUSAL_ANALYSIS_MAP.md); full fits have a separate pinned environment |
 
 [Organization/provenance](docs/REPOSITORY_ORGANIZATION.md) maps archived inputs/results and recovery by recorded path/SHA256. Historical manifests retain their original embedded paths and hashes. Strict historical code/plan snapshot QA may report drift after documentation edits; that differs from checking preserved scientific bytes or ordinary parent-cache validity. Do not update frozen hashes to conceal a mismatch.
-
-Figure 4A, Figures S17B and S19A, and Table S22 require nucleus-level results and confirmation of the executed retained-marker lists from James.
 
 To adopt a future release, preserve and validate it before changing the registry, input/result manifests and documentation. For documentation edits, update the JSON contract and matching plan, regenerate the reference, then run:
 

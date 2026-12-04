@@ -46,11 +46,38 @@ edits. Preserve approved manifests/results; do not refresh them to hide that dri
 
 ## Revised manuscript Figure 6
 
-The 3 December manuscript uses the Workflow 15 `sex_diet` interaction effect
-and BH q value for the Figure 6B volcano. Workflow 16 supplies the anchor
-trajectories, class estimates and selected network pairs for Figure 6C–E. The
-[manuscript index](../../results/current_panels.md#section-06) links the saved
-files by their revised panel labels.
+Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
+with `--full-edges=PATH` and a fresh `--output=PATH`. The renderer adapts the
+Figure 6B–E sections of James's `figure_6.R` (source SHA256
+`eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
+saved tables and produces the four standalone panels for the 3 December
+manuscript. The study-design and PP–PC schematics are separately assembled.
+See [the revised Figure 6 index](../../results/current_panels.md#section-06).
+
+| Panel | Saved input | Display |
+| --- | --- | --- |
+| 6B | Workflow 15 `tables/lipid_results.csv` (`--lipids`) | `sex_diet` log₂ effect and BH q. Positive means a more positive WD-minus-SD change in males. Label the three smallest q values per significant signed group, using the saved row order at ties. |
+| 6C | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | SD-selected and WD-selected trajectories with female and male PP-minus-PC moderated t statistics. Open SD and filled WD. Solid arrows and labels use direct diet × sex × zone BH q ≤ 0.05. |
+| 6D | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order with FAHFA replacing LPG. Labels round saved signed percentage-point shifts. Shading caps the magnitude at 25. The source export preserves all class estimates and intervals. |
+| 6E | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
+
+The defaults use the five shipped CSVs. Supply the matching full ledger from a
+local result or a new Workflow 16 run. The shipped `tables/network_edges.csv`
+is a selected subset. The renderer checks complete coverage of the eligible
+lipids crossed with the selected context/gene programmes, reproduces the pooled
+BH adjustment from saved p values and verifies the plotted correlations and
+p/q values against the ledger. Those tests concern within-diet correlations.
+The changes in 6D and 6E are exploratory. Workflow 03 contributes class order to
+6D and all association estimates come from the standalone diet cohort.
+
+Each run writes PDF, SVG and 300-dpi PNG files, plotted CSVs, a panel manifest
+with placement dimensions, input SHA256 hashes, verification counts and R session
+information. Rendering uses ggplot2 ≥ 3.5, ggrepel, scales, svglite, ragg and
+digest, with Quartz PDF on macOS and Cairo PDF elsewhere. The approved release
+and legacy trees are protected. See the replay examples in
+[the pipeline](../../PIPELINE.md#standalone-diet-execution). Run
+`Rscript tests/test_cf453_revised_figure6.R` with an optional full current edge
+ledger path to check the saved estimates and reject inconsistent inputs.
 
 ## November A4 alternatives for 6B and 6E
 

@@ -6,6 +6,19 @@
 
 ## Current execution contract (audited 18 November 2026)
 
+The December presentation reads the saved hepatocyte contrasts, GDX and
+proteomics comparisons and pathway scores. It also supplies the whole-hepatocyte
+effects in S19C and S20A. See the [saved-panel replay](saved_manuscript_panels.md).
+
+[Workflow 18](18_fcg_gonad_chromosome.md) uses the same split scaled-expression
+files and matched hepatocyte metadata for the formal gonad × chromosome test
+in Figure S7D and Table S4.
+
+[Workflow 19](19_manuscript_cohort_panels.md) uses the count-based adult
+FCG/GDX reference for S8A–B and Table S9. It uses the released whole-hepatocyte
+gonad and chromosome t-statistics for Figures 2J–K and S9B. The eight-arm
+replacement analysis for S8C and Table S10 has its own GDX sample handoff.
+
 The entry runs the complete body under both `source()` and `Rscript`; there is no
 CLI parser, source guard, validate-only mode or output-directory override. Existing
 files under `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/` can be overwritten. Reproduction without changing

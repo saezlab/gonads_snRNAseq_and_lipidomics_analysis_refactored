@@ -1,0 +1,68 @@
+# Regression checks for the source joins and display-only transformations.
+source("scripts/reports/render_saved_manuscript_panels.R")
+
+index <- jsonlite::fromJSON("docs/manuscript_index.json", simplifyVector = FALSE)
+sections <- stats::setNames(vapply(index$sections, `[[`, character(1L), "folder"),
+  vapply(index$sections, `[[`, character(1L), "id"))
+paths <- msp_file_paths(analysis_current(), sections)
+io <- msp_readers()
+expected <- unlist(saved_panel_groups, use.names = FALSE)
+linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"), index$entries)
+stopifnot(length(expected) == 45L, !anyDuplicated(expected),
+  setequal(paste0("Fig", expected), unlist(lapply(linked, `[[`, "refs"))))
+
+pca <- msp_lipids("1B", io, paths)$data
+stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
+  sum(pca$points$group == "Testes") == 22L, identical(round(pca$variance$percent, 2L), c(38.37, 15.84)))
+
+lipids <- load_lipidomic_data(verbose = FALSE)
+roster <- load_metadata(paths$overview, verbose = FALSE)
+groups <- function(data, group, id) {
+  stopifnot(sum(group == "XXT") > 1L, sum(group == "XXO") > 1L)
+  rowMeans(data[, id[group == "XXT"], drop = FALSE]) - rowMeans(data[, id[group == "XXO"], drop = FALSE])
+}
+roster <- roster[roster$sample %in% colnames(lipids), ]
+lipid_direction <- groups(lipids, roster$group, roster$sample)
+s1d <- msp_lipids("S1D", io, paths)$data$points
+stopifnot(all(abs(s1d$plot_effect - lipid_direction[s1d$ID]) < 1e-10), all(s1d$plot_effect == -s1d$logFC))
+
+rna <- load_rna_data(verbose = FALSE)
+metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
+hep <- subset(metadata, cell_type == "Hepatocytes")
+rna_direction <- groups(rna, hep$group, hep$sample)
+s7b <- msp_expression("S7B", io, paths)$data$points
+stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == -s7b$logFC))
+
+two_f <- msp_expression("2F", io, paths)$data$points
+four_d <- msp_expression("4D", io, paths)$data$points
+stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
+  all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
+
+for (label in c("3F", "3G", "3J", "3K", "5F")) {
+  validation <- msp_networks(label, io, paths)$data
+  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
+  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
+}
+zone <- msp_zonation("4C", io, paths)$data$counts
+stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
+  sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
+  nrow(msp_zonation("5C", io, paths)$data$species) == 1232L,
+  nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
+  msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
+
+args <- commandArgs(TRUE)
+stopifnot(length(args) <= 1L)
+if (length(args)) {
+  out <- args[1L]
+  manifest <- io$csv(file.path(out, "panel_manifest.csv"))
+  source <- io$csv(file.path(out, "panel_sources.csv"))
+  inputs <- io$csv(file.path(out, "panel_inputs.csv"))
+  hashes <- io$csv(file.path(out, "input_sha256.csv"))
+  stopifnot(setequal(manifest$panel, expected), nrow(manifest) == 3L * length(expected),
+    setequal(source$panel, expected), setequal(inputs$panel, expected), setequal(inputs$path, hashes$path),
+    all(file.exists(file.path(out, c(manifest$file, source$path)))), !anyDuplicated(manifest$file),
+    all(vapply(split(manifest$format, manifest$panel), setequal, logical(1L), c("PDF", "SVG", "PNG"))),
+    all(vapply(hashes$path, digest::digest, character(1L), algo = "sha256", file = TRUE, USE.NAMES = FALSE) == hashes$sha256))
+}
+cat("Saved manuscript panel source checks passed.\n")

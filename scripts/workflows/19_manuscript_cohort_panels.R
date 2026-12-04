@@ -1,0 +1,59 @@
+#!/usr/bin/env Rscript
+# Manuscript outputs from the nucleus-level and follow-up cohort handoffs.
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+source("scripts/config/analysis_release.R")
+source("scripts/config/plotting_themes.R")
+source("scripts/reports/manuscript_panel_io.R")
+source("scripts/reports/cohort_panel_io.R")
+source("scripts/core/followup_pseudobulk.R")
+
+run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
+  panel_sets <- list(fcg = c("4A", "S17B", "S18A", "S19A"), cf453 = "S24A",
+    gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"))
+  files <- list(fcg = c("scores", "markers", "object"), cf453 = c("cells", "scores", "qc", "phenotype"),
+    gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
+    human = c("pseudobulk", "orthologs", "cells", "donors"))
+  usage <- paste(
+    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|cf453|gdx|p14|human",
+    "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
+    "Optional file overrides use --KEY=PATH. The workflow plan lists filenames and allowed keys.")
+  if (identical(args, "--help")) {
+    cat(usage, "\n")
+    for (cohort in names(panel_sets)) cat(cohort, paste(panel_sets[[cohort]], collapse = ", "), "\n")
+    return(invisible(NULL))
+  }
+  validate <- "--validate-only" %in% args
+  stopifnot(sum(args == "--validate-only") <= 1L)
+  args <- setdiff(args, "--validate-only")
+  keys <- sub("=.*$", "", sub("^--", "", args))
+  if (!length(args) || any(!grepl("^--[a-z0-9-]+=.+$", args)) || length(args) != length(keys) ||
+    anyDuplicated(keys) || !"cohort" %in% keys || (!validate && !"output" %in% keys) ||
+    (validate && "output" %in% keys)) stop(usage, call. = FALSE)
+  options <- stats::setNames(sub("^[^=]*=", "", args), keys)
+  cohort <- options[["cohort"]]
+  if (!cohort %in% names(panel_sets)) stop("Unknown cohort: ", cohort, call. = FALSE)
+  if (any(!keys %in% c("cohort", "input", "output", "panels", files[[cohort]]))) {
+    stop("Unsupported option for ", cohort, ". Expected input overrides: ", paste(files[[cohort]], collapse = ", "))
+  }
+  if (!validate) {
+    output <- analysis_assert_not_approved_output(options[["output"]])
+    if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
+  }
+  panels <- if ("panels" %in% keys) trimws(strsplit(options[["panels"]], ",", fixed = TRUE)[[1L]]) else panel_sets[[cohort]]
+  if (!length(panels) || anyDuplicated(panels) || any(!panels %in% panel_sets[[cohort]])) {
+    stop("Available panels for ", cohort, ": ", paste(panel_sets[[cohort]], collapse = ", "), call. = FALSE)
+  }
+  overrides <- options[keys %in% files[[cohort]]]
+  input <- if ("input" %in% keys) options[["input"]] else "."
+  source(file.path("scripts/reports", paste0("cohort_panels_", cohort, ".R")), local = TRUE)
+  analysis <- get(paste0(cohort, "_cohort_panels"), inherits = FALSE)
+  result <- analysis(input, panels, overrides)
+  stopifnot(setequal(panels, names(result$panels)))
+  if (validate) {
+    message("Verified inputs and calculations for ", paste(panels, collapse = ", "), " in memory.")
+    return(invisible(result))
+  }
+  cohort_publish(result, output)
+}
+
+if (sys.nframe() == 0L) run_manuscript_cohort_panels()

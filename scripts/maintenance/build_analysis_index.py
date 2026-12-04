@@ -50,6 +50,11 @@ def build_manuscript_index(workflows, current_root):
         refs = entry["refs"]
         assert refs and len(set(refs)) == len(refs), ("Duplicate or empty entry references", refs)
         assert set(refs) <= expected and not seen.intersection(refs), ("Unexpected or repeated reference", refs)
+        assert entry.get("placement", "Results") in {"Results", "Methods"}, ("Unknown manuscript placement", refs)
+        source_tables = entry.get("replay_source_tables", [])
+        assert all(source.startswith("TableS") and source in expected for source in source_tables), (
+            "Unknown replay source table", refs, source_tables
+        )
         seen.update(refs)
         section_ids = entry["sections"]
         assert section_ids and set(section_ids) <= sections.keys(), ("Unknown Results section", refs)
@@ -122,10 +127,15 @@ def build_manuscript_index(workflows, current_root):
     for key, section in sections.items():
         lines.extend(["", f'<a name="section-{key}"></a>', "", f"## {section['title']}", "",
                       "Relevant Methods subsections include " + ", ".join(section["methods"]) + ".", ""])
-        for heading, prefix in (("Main figure", "Fig"), ("Supplementary figures", "FigS"), ("Supplementary tables", "TableS")):
-            group = [entry for entry in entries_by_section[key]
-                     if entry["refs"][0].startswith(prefix)
-                     and (prefix != "Fig" or not entry["refs"][0].startswith("FigS"))]
+        groups = (("Main figure", "Fig"), ("Supplementary figures", "FigS"),
+                  ("Supplementary tables", "TableS"), ("Methods sensitivity", None))
+        for heading, prefix in groups:
+            if prefix is None:
+                group = [entry for entry in entries_by_section[key] if entry.get("placement") == "Methods"]
+            else:
+                group = [entry for entry in entries_by_section[key] if entry.get("placement") != "Methods"
+                         and entry["refs"][0].startswith(prefix)
+                         and (prefix != "Fig" or not entry["refs"][0].startswith("FigS"))]
             if not group:
                 continue
             lines.extend([f"### {heading}", "",

@@ -1,0 +1,221 @@
+# December MOFA and validation panels from Workflow 04, Workflow 07 and Workflow 11.
+msp_mofa_variance <- function(model) {
+  if (requireNamespace("rhdf5", quietly = TRUE)) {
+    matrix <- rhdf5::h5read(model, "variance_explained/r2_per_factor/single_group")
+    views <- as.character(rhdf5::h5read(model, "views/views"))
+    samples <- as.character(rhdf5::h5read(model, "samples/single_group"))
+    stopifnot(ncol(matrix) == length(views), !anyDuplicated(views), !anyDuplicated(samples))
+    return(data.frame(view = rep(views, each = nrow(matrix)),
+      factor = paste0("Factor", seq_len(nrow(matrix))), variance_percent = as.vector(matrix), n_samples = length(samples)))
+  }
+  python <- Sys.getenv("FCG_PANEL_PYTHON", "python3")
+  script <- "scripts/reports/read_mofa_panel_source.py"
+  text <- suppressWarnings(system2(python, c(shQuote(script), shQuote(model)), stdout = TRUE, stderr = TRUE))
+  if (!is.null(attr(text, "status"))) {
+    stop("Figure 3A needs R rhdf5 or an FCG_PANEL_PYTHON interpreter with h5py.\n", paste(text, collapse = "\n"), call. = FALSE)
+  }
+  utils::read.csv(text = paste(text, collapse = "\n"))
+}
+
+msp_mofa_factors <- function(io, paths) {
+  d <- io$read(file.path(paths$mofa, "RNA/mofa_res_12factor.hdf5"), msp_mofa_variance, "MOFA variance")
+  enrichment <- io$rdata(file.path(paths$mofa, "factor_analysis/factor_enrichment_gonadal.RData"), "factor_enrichment")
+  views <- c(Hepatocytes = "Hep RNA", `Endothelial cells` = "End RNA", `Immune cells` = "Imm RNA",
+    `Stellate cells` = "Ste RNA", Cholangiocytes = "Cho RNA", lipidomic = "Lipids")
+  msp_require(d, c("variance_percent", "n_samples"), c("view", "factor"))
+  msp_require(enrichment, c("r_squared", "p_value"), "factor")
+  n <- unique(d$n_samples)
+  stopifnot(length(n) == 1L, n > 2L, setequal(d$view, names(views)), setequal(d$factor, enrichment$factor),
+    nrow(d) == length(views) * nrow(enrichment), all(is.finite(d$variance_percent) & d$variance_percent >= 0),
+    all(enrichment$r_squared >= 0 & enrichment$r_squared < 1))
+  factors <- rev(enrichment$factor[order(as.integer(sub("^Factor", "", enrichment$factor)))])
+  # For a binary predictor with an intercept, this is the absolute t of the
+  # saved gonadal enrichment fit; the two gonad indicators have opposite signs.
+  enrichment$absolute_ULM <- sqrt((n - 2L) * enrichment$r_squared / (1 - enrichment$r_squared))
+  enrichment$n_samples <- n
+  stopifnot(all(abs(2 * stats::pt(-enrichment$absolute_ULM, df = n - 2L) - enrichment$p_value) < 1e-10))
+  d$view <- factor(d$view, levels = names(views))
+  d$factor <- factor(d$factor, levels = factors)
+  bars <- rbind(transform(enrichment, gonad = "Ovaries"), transform(enrichment, gonad = "Testes"))
+  bars$factor <- factor(bars$factor, levels = factors)
+  heat <- ggplot2::ggplot(d, ggplot2::aes(view, factor, fill = variance_percent)) +
+    ggplot2::geom_tile(colour = "grey62", linewidth = .2) +
+    ggplot2::scale_fill_gradientn(colours = c("white", "grey70", "black"), name = "Variance (%)",
+      values = scales::rescale(c(min(d$variance_percent), stats::median(d$variance_percent), max(d$variance_percent))),
+      guide = ggplot2::guide_colourbar(display = "rectangles", barwidth = grid::unit(16, "mm"))) +
+    ggplot2::scale_x_discrete(labels = views, position = "top") + ggplot2::labs(x = NULL, y = NULL) +
+    msp_theme(7) + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 0),
+      axis.ticks = ggplot2::element_blank(), legend.position = "bottom")
+  gain <- ggplot2::ggplot(bars, ggplot2::aes(absolute_ULM, factor, fill = gonad)) +
+    ggplot2::geom_col(position = ggplot2::position_dodge(width = .65), width = .57, colour = "grey22", linewidth = .17) +
+    ggplot2::scale_fill_manual(values = GONADAL_COLORS, name = NULL) + ggplot2::scale_x_continuous(position = "top") +
+    ggplot2::labs(x = "Gonadal enrichment (|ULM|)", y = NULL) + msp_theme(7) +
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(), legend.position = "bottom")
+  msp_panel(patchwork::wrap_plots(heat, gain, widths = c(1.45, 1)), list(variance = d, gonadal_enrichment = enrichment), 92, 63)
+}
+
+msp_sparse_network <- function(panel, io, paths) {
+  edges <- io$csv(file.path(paths$mofa_tables, "TableS8_sparse_gene_lipid_TF_edges.csv"))
+  nodes <- io$csv(file.path(paths$mofa, "networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"))
+  t <- io$csv(file.path(paths$lipid_tables, "TableS1_FCG_lipids_as_run.csv"))
+  msp_require(edges, "mor", c("node1", "node2"))
+  msp_require(nodes, c("type", "weight"), "node")
+  msp_require(t, "Testes vs Ovaries_tval", "ID")
+  stopifnot(setequal(nodes$node, c(edges$node1, edges$node2)), all(is.finite(edges$mor) & abs(edges$mor) <= 1))
+  lipids <- nodes$type == "lipid"
+  nodes$gonadal_t <- t[["Testes vs Ovaries_tval"]][match(nodes$node, t$ID)]
+  stopifnot(all(is.finite(nodes$weight)), all(sign(nodes$weight[lipids]) == sign(nodes$gonadal_t[lipids])))
+  nodes$bias <- ifelse(ifelse(lipids, nodes$gonadal_t, nodes$weight) > 0, "Testes", "Ovaries")
+  nodes$fill <- unname(GONADAL_COLORS[nodes$bias])
+  edges$opacity <- stats::approx(c(-.9403, .0032, .9467), c(133, 194, 255) / 255, edges$mor, rule = 2)$y
+  if (panel == "3B") {
+    g <- igraph::graph_from_data_frame(edges[c("node1", "node2")], directed = FALSE, vertices = nodes$node)
+    layout <- withr::with_seed(3L, igraph::layout_with_graphopt(g, niter = 3000, charge = .02))
+    nodes$x <- scales::rescale(layout[, 1L], to = c(.06, 1.09))
+    nodes$y <- scales::rescale(layout[, 2L], to = c(.035, .745))
+    width <- 1.15
+    height <- .78
+    box <- c(.088, .0275)
+    ellipse <- c(.04125, .01925)
+    nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
+  } else {
+    genes <- c("Cyp2d9", "Cyp2c38", "Cyp2b13", "Cyp2b9")
+    chosen <- c("PS(20:0_22:6)", "FA(15:2)", "Cer(18:0;O2/24:4)", "ST(29:2;O;S)", "TG(16:0_15:2_22:6)",
+      "PG(18:1_15:2)", "DG(22:0_22:6)", "HexCer(18:1;O2/18:0)", "FA(15:2;O)", "SHexCer(34:2;O2)")
+    loc <- match(c(genes, chosen), nodes$node)
+    stopifnot(!anyNA(loc))
+    nodes <- nodes[loc, ]
+    nodes$x <- c(.739, 1.328, 1.944, 2.522, c(.449, 1.241, 2.023, 2.809)[c(1:4, 1:4, 2:3)])
+    nodes$y <- c(rep(1.217, 4), rep(c(.754, .466, .182), c(4, 4, 2)))
+    nodes$label <- nodes$node
+    split_labels <- c("Cer(18:0;O2/\n24:4)", "TG(16:0_15:2_\n22:6)", "HexCer(18:1;\nO2/18:0)", "SHexCer(34:2;\nO2)")
+    nodes$label[match(chosen[c(3, 5, 8, 10)], nodes$node)] <- split_labels
+    edges <- subset(edges, node1 %in% chosen & node2 %in% genes)
+    stopifnot(nrow(edges) > 0L)
+    width <- 3.46
+    height <- 1.44
+    box <- c(.765, .265)
+    ellipse <- c(.282, .117)
+    nodes$border <- NA_character_
+  }
+  start <- match(edges$node1, nodes$node)
+  dest <- match(edges$node2, nodes$node)
+  stopifnot(!anyNA(start), !anyNA(dest))
+  edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
+  lipid_nodes <- subset(nodes, type == "lipid")
+  genes <- subset(nodes, type != "lipid")
+  p <- ggplot2::ggplot() +
+    ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
+      linewidth = if (panel == "3B") .08 else .26) + ggplot2::scale_alpha_identity() +
+    ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = box[1L], height = box[2L],
+      colour = if (panel == "3C") "grey30" else NA_character_, linewidth = .17) +
+    ggplot2::geom_polygon(data = msp_ellipse(genes, ellipse[1L], ellipse[2L]),
+      ggplot2::aes(x, y, group = node, fill = fill, colour = border), linewidth = .13) +
+    ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
+    ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE) +
+    ggplot2::theme_void(base_family = manuscript_panel_font)
+  if (panel == "3C") {
+    p <- p + ggplot2::geom_text(data = lipid_nodes, ggplot2::aes(x, y, label = label), lineheight = .91,
+      colour = "white", family = manuscript_panel_font, size = 6.5, size.unit = "pt") +
+      ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = label), fontface = "italic", colour = "white",
+        family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
+      ggplot2::annotate("text", x = 3.35, y = c(1.2, .45), label = c("Genes", "Lipids"), angle = 270,
+        family = manuscript_panel_font, size = 7, size.unit = "pt")
+  }
+  msp_panel(p, list(nodes = nodes, edges = edges), width * 25.4, height * 25.4)
+}
+
+msp_lipid_validation <- function(panel, io, paths) {
+  if (panel %in% c("3F", "3G")) {
+    letter <- substring(panel, 2L)
+    data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
+    stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
+    points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
+    score <- stats$ULM_score
+    nominal <- stats$nominal_ULM_p
+    title <- stats$gene
+    colour <- GONADAL_COLORS[[if (panel == "3F") "Testes" else "Ovaries"]]
+    limits <- c(-1, 1, -10.7, 10.7)
+    stopifnot(nrow(points) == stats$n_matched_lipids,
+      all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
+      sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == title))
+    labels <- if (panel == "3F") character() else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+      "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
+    y_axis <- "In vitro knockdown effect (t)"
+  } else if (panel %in% c("3J", "3K")) {
+    sex <- if (panel == "3J") "female" else "male"
+    comparison <- paste0(sex, "_KO_vs_WT")
+    data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
+      reference_universe == "full" & contrast == comparison & reference_set == sex)
+    stats <- subset(io$csv(file.path(paths$vivo, "ULM_summary.csv")),
+      reference_universe == "full" & contrast == comparison & reference_set == sex & primary_comparison)
+    points <- transform(data, x = reference_r, lipid = canonical_lipid, plot_t = t)
+    score <- stats$ULM_score
+    nominal <- stats$ULM_p_value
+    title <- if (sex == "female") "Cyp2c38 · female" else "Cyp2c38 · male"
+    colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
+    limits <- c(-1, 1, min(-4.4, points$t), max(4.4, points$t))
+    labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
+      c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
+    y_axis <- "In vivo KO versus WT effect (t)"
+    stopifnot(nrow(points) == stats$n_matched_lipids)
+  } else {
+    data <- io$csv(file.path(paths$zonal_validation, "Mtmr11_male_PP_prespecified_source.csv"))
+    stats <- io$csv(file.path(paths$zonal_validation, "Mtmr11_male_PP_prespecified_ULM.csv"))
+    points <- transform(data, x = r, t = KD_t, plot_t = pmax(-15, pmin(15, KD_t)))
+    stopifnot(nrow(points) == stats$n_lipids, all(points$n_animals == stats$n_reference_animals),
+      all(points$gene == "Mtmr11" & points$context == "TPP"), stats$n_KD_background >= nrow(points))
+    score <- stats$score
+    nominal <- stats$p_value
+    title <- "Mtmr11 · male PP"
+    colour <- ZONATION_GONAD_COLORS[["TPP"]]
+    limits <- c(-.75, .75, -18.5, 16)
+    labels <- c("BMP(22:6_22:6)", "PC(18:0_18:1)", "PI(18:0_18:1)", "PI(36:1)", "PS(18:0_18:1)")
+    y_axis <- "In vitro knockdown effect (t)"
+  }
+  msp_require(points, c("x", "t", "plot_t"), "lipid")
+  stopifnot(nrow(stats) == 1L, all(is.finite(points$x) & abs(points$x) <= 1 & is.finite(points$t)),
+    all(labels %in% points$lipid))
+  if (panel != "5F") {
+    correlation <- stats::cor(points$t, points$x)
+    check <- correlation * sqrt((nrow(points) - 2) / (1 - correlation^2))
+    stopifnot(abs(check - score) < 1e-8, abs(2 * stats::pt(-abs(check), nrow(points) - 2L) - nominal) < 1e-9)
+  }
+  points$labelled <- points$lipid %in% labels
+  # James's Mtmr11 display trend follows the capped points. Other display trends
+  # follow the original t statistics. The displayed score always comes from upstream.
+  points$trend_t <- if (panel == "5F") points$plot_t else points$t
+  p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
+    ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
+      colour = "grey35", fill = "grey65", alpha = .45, linewidth = .3) +
+    ggplot2::geom_point(colour = colour, size = .87) +
+    ggplot2::annotate("label", x = Inf, y = Inf, label = sprintf("ULM score\n%.2g", score),
+      family = manuscript_panel_font, size = 6.5, size.unit = "pt", hjust = 1.1, vjust = 1.15, linewidth = .16,
+      label.padding = grid::unit(.8, "mm"), label.r = grid::unit(0, "mm")) +
+    ggplot2::coord_cartesian(xlim = limits[1:2], ylim = limits[3:4]) +
+    ggplot2::labs(title = title, x = "In vivo association (Pearson r)", y = y_axis) + msp_theme(7.5) +
+    ggplot2::theme(plot.title = ggplot2::element_text(face = "italic", colour = if (panel %in% c("3J", "3K")) "black" else colour))
+  tables <- list(points = points, ULM = stats)
+  display <- labels
+  if (panel == "3G") {
+    # The three long labels near the bottom share the same small display area.
+    placement <- data.frame(lipid = c("HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)"),
+      label_x = .35, label_y = c(-6.4, -8.0, -9.6))
+    bottom <- dplyr::inner_join(points, placement, by = "lipid")
+    p <- p + ggplot2::geom_segment(data = bottom, ggplot2::aes(x, plot_t,
+      xend = label_x + .05, yend = label_y), linewidth = .22, colour = colour) +
+      ggplot2::geom_text(data = bottom, ggplot2::aes(label_x, label_y, label = lipid), hjust = 1,
+        family = manuscript_panel_font, size = 6.2, size.unit = "pt", colour = colour)
+    display <- setdiff(display, placement$lipid)
+    tables$fixed_labels <- bottom[c("lipid", "x", "plot_t", "label_x", "label_y")]
+  }
+  if (length(display)) p <- p + msp_labels(transform(points, label = ifelse(lipid %in% display, lipid, "")),
+    ggplot2::aes(x, plot_t, label = label), colour = colour, size = 6.2)
+  msp_panel(p, tables, 59, 62)
+}
+
+msp_networks <- function(panel, io, paths) {
+  if (panel == "3A") return(msp_mofa_factors(io, paths))
+  if (panel %in% c("3B", "3C")) return(msp_sparse_network(panel, io, paths))
+  msp_lipid_validation(panel, io, paths)
+}

@@ -26,7 +26,13 @@ Audited against execution code on **18 November 2026**. The current release is `
 | 14 standalone diet | Current diet zone transport, diet whole-hepatocyte transport, diet whole-liver lipids | Whole-hepatocyte intake is mandatory even in models-only mode. No original-cohort statistical dependency. |
 | 15 direct diet tests | 14 `models.rds` and adjacent provenance | Manual runs must explicitly select a new parent. |
 | 16 current diet presentation | 14 model cache/provenance and15 `diet_analysis.rds` | Neither parent is inferred from the latest output directory. Layouts use16 `rewiring_analysis.rds`. |
-| Manuscript Figure 6B and 6E | 15 `tables/lipid_results.csv` and 16 `source_data/Fig6C_network_gain_loss.csv` | 17 passes the two saved tables from its own run. The report can also render from the shipped tables. |
+| Revised manuscript panels from saved results | 01–07, retained 10 assay output, 11 and 15 | Renders 45 labels in the manuscript section layout. The manifest traces what each panel opened. |
+| [FCG gonad × chromosome](18_fcg_gonad_chromosome.md) | Workflow 01 split RNA transport and matched input conventions from 02/03 | Workflow 18 fits both assays and links Figures S2D and S7D to Table S4. |
+| [Factor 1 manuscript routes and cutoff/depth replay](moon_factor1_manuscript_panels.md) | Expanded TF-to-lipid fits from the Workflow 04 factor, Workflow 03 lipid t-statistics and the KO source audit | Re-extracts the frozen scores for Figures S12B and S13A and Table S17. |
+| [Nucleus and follow-up cohort panels](19_manuscript_cohort_panels.md) | Scored FCG nuclei, eight-arm GDX, P14 and human count handoffs, and CF453 QC and phenotype inputs paired with frozen mouse references | Workflow 19 runs as five independent cohort modes and records each input, panel and table. |
+| Revised manuscript Figure 6B–E | 15 lipid contrasts, 16 anchor/class/network source tables and complete `tables/edges.csv`, 03 class order | Plot-only report. Supply the matching complete ledger explicitly. 03 contributes presentation order to 6D. |
+| [Consolidated manuscript replay index](../../PIPELINE.md#consolidated-manuscript-replay-index) | Revised Figure 6B–E, saved panels, 18, Factor 1 panel replay and the five 19 cohort directories | Reads completed runs. It uses the manuscript section and producer map and records checksums for the linked outputs. |
+| November A4 diet alternatives | 15 `tables/lipid_results.csv` and 16 `source_data/Fig6C_network_gain_loss.csv` | 17 passes the two saved tables from its own run. The report can also render from the shipped tables. |
 | 08 variance | Raw lipid measurements and metadata | Standalone; not03's matched-RNA lipid subset. |
 | 11 Cyp2c38 in vivo | Original whole-hepatocyte inputs,02 checked groups,04 fixed network, independent KO lipids | No zonation dependency.07b/07c are compatibility phase wrappers. |
 | 12/13 historical comparisons | Explicit historical two-marker inputs and networks |05b/05c are compatibility wrappers. Preserve both sides of the historical definition;13 has no matching expanded-marker CF459 input. |
@@ -34,7 +40,7 @@ Audited against execution code on **18 November 2026**. The current release is `
 | Optional PKN/MOON | Frozen factor inputs, priors, fitted/extracted states and branch-specific references | Follow the causal map; some archived pilots remain live frozen dependencies. |
 
 The current FCG/GDX and diet branches run individually. Optional Workflow 17
-coordinates the same entries and runs the anchor layouts and manuscript 6B/6E
+coordinates the same entries and runs the anchor layouts and November A4 diet
 exports. The diet cohort is analysed independently because of age differences.
 RNA zones are paired within mouse and whole-liver lipids are measured once per mouse.
 

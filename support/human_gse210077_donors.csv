@@ -1,0 +1,41 @@
+gsm,donor_id,sex,disease,age,age_lower,age_upper,eligible
+GSM6416542,Liver-1,male,healthy,51-60,51,60,TRUE
+GSM6416545,Liver-2,female,healthy,71-80,71,80,TRUE
+GSM6416547,Liver-3,male,healthy,51-60,51,60,TRUE
+GSM6416549,Liver-4,female,healthy,71-80,71,80,TRUE
+GSM6416552,Liver-5,male,healthy,61-70,61,70,TRUE
+GSM6416553,Liver-6,female,healthy,41-50,41,50,TRUE
+GSM6416556,Liver-7,female,healthy,41-50,41,50,TRUE
+GSM6416558,Liver-8,male,healthy,21-30,21,30,TRUE
+GSM6416560,Liver-9,male,healthy,41-50,41,50,TRUE
+GSM6416563,Liver-10,male,healthy,61-70,61,70,TRUE
+GSM6416565,Liver-11,female,healthy,71-80,71,80,TRUE
+GSM6416567,Liver-13,female,healthy,51-60,51,60,TRUE
+GSM6416569,Liver-14,male,healthy,61-70,61,70,TRUE
+GSM6416571,Liver-15,female,healthy,61-70,61,70,TRUE
+GSM6416574,Liver-16,female,healthy,71-80,71,80,TRUE
+GSM6416576,Liver-17,male,healthy,31-40,31,40,TRUE
+GSM6416578,Liver-18,female,healthy,81-90,81,90,TRUE
+GSM6416581,Liver-19,male,healthy,51-60,51,60,TRUE
+GSM6416582,Liver-20,female,healthy,51-60,51,60,TRUE
+GSM7156103,Liver-21,,,,,,FALSE
+GSM6416587,Liver-22,male,healthy,61-70,61,70,TRUE
+GSM6416589,Liver-23,female,healthy,21-30,21,30,TRUE
+GSM6416592,Liver-24,female,healthy,21-30,21,30,TRUE
+GSM8493737,Liver-25,female,normal,31-40,31,40,TRUE
+GSM8493738,Liver-26,female,normal,41-50,41,50,TRUE
+GSM8493739,Liver-27,male,normal,61-70,61,70,TRUE
+GSM8493740,Liver-28,female,normal,81-90,81,90,TRUE
+GSM8493741,Liver-29,female,normal,61-70,61,70,TRUE
+GSM8493742,Liver-30,female,normal,18-30,18,30,TRUE
+GSM8493743,Liver-31,female,normal,41-50,41,50,TRUE
+GSM8493744,Liver-32,male,f4 fibrosis,51-60,51,60,FALSE
+GSM8493745,Liver-33,female,f2 fibrosis,41-50,41,50,FALSE
+GSM8493746,Liver-34,male,f3 fibrosis,61-70,61,70,FALSE
+GSM8493747,Liver-35,female,normal,51-60,51,60,TRUE
+GSM8493748,Liver-36,male,normal,31-40,31,40,TRUE
+GSM9323718,Liver-37,male,normal,71-80,71,80,TRUE
+GSM9323719,Liver-38,male,normal,51-60,51,60,TRUE
+GSM9323720,Liver-39,female,normal,21-30,21,30,TRUE
+GSM9323721,Liver-40,male,normal,21-30,21,30,TRUE
+GSM9323722,Liver-41,male,normal,61-70,61,70,TRUE

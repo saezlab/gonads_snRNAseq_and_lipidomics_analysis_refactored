@@ -38,9 +38,9 @@ the checkpoint and networks from the FCG run, together with the saved knockdown
 effects. Use `--parent=PATH` to use an FCG checkpoint from a different output root.
 
 For standalone diet analysis, Workflow 14 reads the expanded-marker diet profiles
-and supplies the model cache to Workflows 15 and 16. The saved lipid contrasts and
-representative pairs supply the Figure 6 sources and the November A4 alternatives. The full command sequence
-is in the [pipeline guide](PIPELINE.md#standalone-diet-execution).
+and supplies the model cache to Workflows 15 and 16. The revised Figure 6B–E
+renderer reads their saved tables and uses the complete Workflow 16 edge ledger
+to verify Figure 6E. See the [command sequence](PIPELINE.md#standalone-diet-execution).
 
 Workflow 17 is an optional batch entry that runs these branches together with
 release QA and diet panel exports. Scientific reruns use the shipped derived
@@ -61,14 +61,21 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Lipid variance | `08_variance_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/variance_analysis/` |
 | In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
+| FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2D and S7D and Table S4 in a fresh run |
+| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12B and S13A and Table S17 in a fresh run |
+| Nucleus QC and follow-up cohorts | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14 and human snRNA-seq panels from their named handoffs |
 
 Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) and collaborator Xenium scripts (10) need external inputs. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. Workflow10 has known execution blockers documented in its plan. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
 
 ## Figures and interpretation
 
-The [manuscript index](results/current_panels.md) uses the 3 December 2026 labels. The expanded-marker release supplies components and source tables for Figure 4C, Figure 5A–D and 5F, Figure S23A, Table S24 and Tables S27–S29. Figure 6B draws on the saved direct interaction contrasts. Workflow 16 supplies the data and plot components for Figure 6C–E. The November A4 exports are available as alternate layouts.
+The manuscript index uses the 3 December 2026 labels. The saved-panel renderer regenerates 45 layouts from the released data and model results. Figure 6B–E uses a companion renderer with an explicit complete Workflow 16 edge ledger. Both export plotted source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
-Figure 4A and the nucleus-level scoring and robustness in Figures S17B and S19A and Table S22 need the per-nucleus handoff and confirmation of the executed retained-marker lists from James.
+Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
+outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
+executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
+shows how to index the revised panels, supplementary tables and source data
+across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 
@@ -78,7 +85,7 @@ The diet cohort is analysed independently of the younger original cohort. Gene�
 
 Earlier cross-cohort analyses (12/13) retain their original two-marker compartment definition and frozen references. They are not rebased to the expanded-marker inputs. Their saved results, previous Figure 6 versions, old model generations, exploratory outputs and refactoring records are under [miscellaneous/](miscellaneous/README.md). Archived source and provenance remain discoverable; large historical payloads are excluded from ordinary Git commits and can be located by their recorded path and SHA256.
 
-The [historical human bulk-liver workflow](docs/workflow_plans/09_human_analysis.md) is archived. The revised human snRNA-seq comparisons in Figure 2I–K, Figures S9 and S21 and Table S14 are listed in the manuscript index for integration.
+The [historical human bulk-liver workflow](docs/workflow_plans/09_human_analysis.md) is archived. [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md#human-liver-snrna-seq) links the revised human single-nucleus comparisons to their GEO donor metadata, donor-zone handoff and mouse references.
 
 ## GitHub preparation
 

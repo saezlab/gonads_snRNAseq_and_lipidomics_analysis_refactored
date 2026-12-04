@@ -6,6 +6,19 @@
 
 ## Current execution contract (audited 18 November 2026)
 
+The December presentation reads the saved lipid effects, class order and
+gonadectomy concordance. Figure 1B and S1A reproduce the centred PCA on the
+matched mouse roster. See the [saved-panel replay](saved_manuscript_panels.md).
+
+[Workflow 18](18_fcg_gonad_chromosome.md) fits the formal gonad × chromosome
+test for Figure S2D and Table S4 on the same log2 lipid matrix and mouse
+roster. The [Factor 1 replay](moon_factor1_manuscript_panels.md) reads the
+shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S12B.
+
+[Workflow 19's GDX mode](19_manuscript_cohort_panels.md#gdx-hormone-replacement)
+uses the released vehicle-only table as a cross-check on the merged eight-arm
+lipid input for Figure S8D and Table S10.
+
 Both `source()` and `Rscript` execute the complete body. There is no CLI parser,
 validate-only, source guard or output-root option; named outputs under
 `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/` can be overwritten. Use an isolated checkout/copy for a fresh

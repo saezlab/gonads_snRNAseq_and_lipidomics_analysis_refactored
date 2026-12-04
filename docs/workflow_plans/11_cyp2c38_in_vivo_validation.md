@@ -2,6 +2,10 @@
 
 ## Release routing - 16 November 2026
 
+The December Figure 3J–K layout reads the saved full-universe, sex-matched
+ULM exports and retains the animal-level bootstrap results in its source table.
+See the [saved-panel replay](saved_manuscript_panels.md).
+
 This independent whole-hepatocyte/KO workflow retains its inputs and statistical
 scope. The expanded-marker change does not rebase its frozen MOFA reference.
 The optional original global-siRNA report reference is opened through the release

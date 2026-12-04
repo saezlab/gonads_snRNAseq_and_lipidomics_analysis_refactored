@@ -28,6 +28,10 @@ the executed retained marker lists for the approved release. Enabling this raw
 workflow would require external alignments, the metadata workbook/GTF and a
 reviewed importer; no such execution occurred in this documentation audit.
 
+[Workflow 19](19_manuscript_cohort_panels.md) starts from the December
+collaborator's scored-nucleus and cohort-level count exports. Its plan maps
+each handoff to the relevant upstream preprocessing script and manuscript result.
+
 ## Source Dependencies
 
 ```r

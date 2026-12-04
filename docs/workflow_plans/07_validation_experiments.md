@@ -57,6 +57,10 @@ paths occur only inside the frozen engine and are redirected by the zonal adapte
 
 ## Figure 3F–G from saved inputs
 
+The December layout reads the exported matched-lipid points and scores. The 5F
+renderer also reads the saved prespecified male-periportal Mtmr11 result. See
+the [saved-panel replay](saved_manuscript_panels.md).
+
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/fig3fg_matched
 ```

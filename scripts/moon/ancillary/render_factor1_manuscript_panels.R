@@ -1,0 +1,87 @@
+#!/usr/bin/env Rscript
+# Re-extract networks from the frozen fits and render the revised manuscript.
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+source("scripts/config/analysis_release.R")
+source("scripts/config/plotting_themes.R")
+source("scripts/moon/moon_safe_helpers.R")
+source("scripts/moon/lib/workflow.R")
+source("scripts/reports/manuscript_panel_io.R")
+source("scripts/moon/lib/manuscript_panel_data.R")
+source("scripts/moon/lib/manuscript_panel_plots.R")
+
+render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
+  usage <- paste("Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R",
+    "--output=FRESH_DIR | --validate-only")
+  if (identical(args, "--help")) return(cat(usage, "\n"))
+  validate <- identical(args, "--validate-only")
+  if (!validate && (length(args) != 1L || !grepl("^--output=.+$", args))) stop(usage, call. = FALSE)
+  if (!validate) {
+    output <- analysis_assert_not_approved_output(sub("^--output=", "", args))
+    if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
+  }
+  if (!requireNamespace("cosmosR", quietly = TRUE)) {
+    stop("Install the saved extraction's cosmosR version. See docs/workflow_plans/moon_factor1_manuscript_panels.md.",
+      call. = FALSE)
+  }
+  section <- "03_gonadal_sex_biased_regulatory_circuitry"
+  lipid_path <- "01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+  depths <- c(4L, 6L)
+  depth_paths <- stats::setNames(lapply(depths, moon_ms_paths), depths)
+  source_audit <- "docs/cosmos_factor1_ko_validation_targets.md"
+  provenance <- analysis_provenance(c(unlist(depth_paths), file.path(analysis_release()$paths$current_root, lipid_path),
+    source_audit))
+  replays <- stats::setNames(lapply(depths, function(d) moon_ms_replay_depth(d, depth_paths[[as.character(d)]])), depths)
+  grid <- moon_ms_grid(replays)
+  network <- moon_ms_display_edges(replays)
+  lipids <- utils::read.csv(analysis_current(lipid_path, mustWork = TRUE), check.names = FALSE)
+  nodes <- moon_ms_display_nodes(replays, network, lipids)
+  metrics <- grid$metrics
+  print(metrics[metrics$selected, c("layers", "primary", "secondary", "edges", "nodes", "upstream_tfs",
+    "observed_lipids", "signed_route_retained", "node_jaccard_vs_4_layer_reference")], row.names = FALSE)
+  message("Verified ", nrow(metrics), " grid pairs and two selected signed networks. ",
+    sum(metrics$signed_route_retained), " grid pairs retain the signed Nr2f1/Nr4a2–Rxra–Pld1–PA route.")
+  if (validate) return(invisible(NULL))
+
+  dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
+  staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
+  dir.create(staging)
+  on.exit(unlink(staging, recursive = TRUE), add = TRUE)
+  panel_dir <- file.path(section, "panels")
+  source_dir <- file.path(section, "source_data")
+  table_dir <- file.path(section, "supplementary_tables")
+  for (path in c(panel_dir, source_dir, table_dir)) dir.create(file.path(staging, path), recursive = TRUE)
+  manuscript_panel_graphics(moon_ms_network_plot(nodes, network$edges),
+    file.path(staging, panel_dir, "FigureS12B"), 148, 148)
+  manuscript_panel_graphics(moon_ms_grid_plot(metrics),
+    file.path(staging, panel_dir, "FigureS13A"), 166, 83)
+  tables <- stats::setNames(list(nodes, network$edges, network$raw_paths, network$source_audit, network$knockdown_designs,
+    metrics, grid$membership, provenance), c(file.path(source_dir, c("FigureS12B_nodes", "FigureS12B_edges",
+    "FigureS12B_fitted_paths", "FigureS12B_source_audit", "FigureS12B_knockdown_designs")),
+    file.path(table_dir, c("TableS17", "TableS17_node_membership")), "input_sha256"))
+  for (name in names(tables)) moon_write_csv(tables[[name]], file.path(staging, paste0(name, ".csv")))
+  writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
+  writeLines(c("# Factor 1 MOON manuscript panels", "",
+    sprintf("- [Figure S12B](%s/FigureS12B.pdf) with [displayed nodes](%s/FigureS12B_nodes.csv), [edges](%s/FigureS12B_edges.csv), and [internal signed paths](%s/FigureS12B_fitted_paths.csv).",
+      panel_dir, source_dir, source_dir, source_dir),
+    sprintf("- [Figure S13A](%s/FigureS13A.pdf) with [Table S17](%s/TableS17.csv) and [node membership by cutoff](%s/TableS17_node_membership.csv).",
+      panel_dir, table_dir, table_dir),
+    "- [Replay settings](run_manifest.json) and [input file hashes](input_sha256.csv).", "",
+    "The expanded Factor 1 TF-to-lipid workflow supplies the frozen fits and selected networks. Workflow 03 supplies lipid colour and Workflow 04 supplies the Factor 1 inputs.",
+    "The extraction uses the same signed, adjacent-level graph at each threshold within a depth. The four-layer network at 0.75/0.75 is the node Jaccard reference.",
+    "A route is retained only when the actual signed edges reach all three measured PA species through their catalyst-reaction IDs. Empty networks have blank Jaccard values.",
+    "S12B shows association with Factor 1 and prior-supported hypotheses. The draft S15B transcript check and pending lipid endpoints are explicitly annotated in source_data.",
+    "See docs/workflow_plans/moon_factor1_manuscript_panels.md for the full workflow and manuscript links."),
+    file.path(staging, "README.md"), useBytes = TRUE)
+  jsonlite::write_json(list(panels = c("Figure S12B", "Figure S13A", "Table S17"), factor = 1L, rescored = FALSE,
+    selected_cutoffs = list(primary = moon_ms_threshold, secondary = moon_ms_threshold), reference_layers = 4L,
+    upstream = "saved Factor 1 TF activities", downstream = "saved mapped Factor 1 lipid weights",
+    RNA_evidence = "saved signed Factor 1 RNA weights for coherence",
+    experimental_annotation = c(source_audit, "3 December 2026 revised manuscript, Figure S15B text"),
+    runs = unname(lapply(replays, `[[`, "ledger")),
+    outputs = sort(c(list.files(staging, recursive = TRUE), "run_manifest.json"))),
+    file.path(staging, "run_manifest.json"), auto_unbox = TRUE, pretty = TRUE, digits = NA)
+  if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
+  message("Wrote Figures S12B and S13A and Table S17 to ", output)
+}
+
+if (sys.nframe() == 0L) render_factor1_manuscript_panels()

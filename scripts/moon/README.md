@@ -28,6 +28,10 @@ four/six-layer comparison are in the report; `ancillary/plot_expanded_factor1_ro
 renders audited examples. Results are under
 `results/causal_modelling/factor1_tf_to_lipid_expanded_species/`.
 
+The [December manuscript replay](../../docs/workflow_plans/moon_factor1_manuscript_panels.md)
+uses the two completed V2 fits to render Figures S12B and S13A and export
+Table S17. It checks the signed selected paths and all 330 cutoff pairs.
+
 For the lipid→TF extension, read the
 [regulatory measurement-coverage audit](../../docs/cosmos_lipid_regulatory_measurement_coverage.md)
 before interpreting the long LPC precursor routes. It distinguishes the

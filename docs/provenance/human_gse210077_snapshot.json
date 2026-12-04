@@ -1,0 +1,39 @@
+{
+  "accession": "GSE210077",
+  "verified_on": "2026-12-04",
+  "series_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210077",
+  "family_soft_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210077/soft/GSE210077_family.soft.gz",
+  "family_soft_sha256": "6f6a9d87cc0344beb21f9ac3c5c341bde3f3b00b0b64c33ed65482f86ba92ea1",
+  "metadata_csv": "support/human_gse210077_donors.csv",
+  "metadata_csv_sha256": "3da82c1e5acf6f729754f2bc5715830e11e36418eafd33666f46202d00fd974b",
+  "meta_selection": "Samples with recorded sex and a healthy/normal or unrecorded disease label, following the author script before checking available matrices and nuclei.",
+  "series_records": 40,
+  "metadata_eligible": {
+    "age_le50": {"female": 9, "male": 5},
+    "age_gt50": {"female": 11, "male": 11}
+  },
+  "fitted_donors": {
+    "age_le50": {"female": 9, "male": 4},
+    "age_gt50": {"female": 11, "male": 11},
+    "all_ages": {"female": 20, "male": 15}
+  },
+  "fit_handoff": {
+    "file": "5_human_snrnaseq/human_rahman_fitted_donors.csv",
+    "sha256": "7dab05967f2d0721fd400ce36a0e56ed9ac443fbae6475f03a6511fa1f9cfa9a",
+    "manifest": "docs/provenance/james_cohort_inputs_20261204.csv",
+    "checks": "Donor identity and demographics match the pinned GEO metadata. The post-QC and assigned-zone counts and the membership of the three fitted runs match the collaborator ledger."
+  },
+  "reported_nucleus_qc_exclusion": {
+    "gsm": "GSM6416560",
+    "donor_id": "Liver-9",
+    "barcodes": 445301,
+    "passing": 19,
+    "minimum_passing": 50,
+    "nucleus_filters": {"minimum_genes": 500, "minimum_umis": 1000, "maximum_mitochondrial_fraction": 0.05}
+  },
+  "delivered_panels": {
+    "Fig2I": {"file": "Fig2I_human_direction_agreement.pdf", "sha256": "e340b7596a3f2371b8191f04dabe35f7d25b01897970aa9ac98fe5e558d97c41"},
+    "Fig2J": {"file": "Fig2J_human_gonadal_vs_chromosomal.pdf", "sha256": "7c104a78ea0f1a5cc15f1aa950b1aea4ccd60f563ab2fc6f25cb1bcf513d115e"},
+    "Fig2K": {"file": "Fig2K_human_gonadal_scatter.pdf", "sha256": "ac35ce837f5c39a24497e110ed2275bbe74d1144643ee08d76b88c9f24deb92a"}
+  }
+}

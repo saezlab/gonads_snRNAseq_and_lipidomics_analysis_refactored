@@ -18,6 +18,7 @@ in `docs/workflow_plans/` and [the MOON guide](../scripts/moon/README.md) first.
 | Relaxed regulatory lipid → TF sensitivity | `scripts/moon/run_factor1_lipid_to_tf_relaxed.R` | `factor1_lipid_to_tf_relaxed/` |
 | Relaxed threshold/depth exploration | `scripts/moon/ancillary/search_factor1_lipid_to_tf_relaxed_parameters.R` | `factor1_lipid_to_tf_relaxed_parameter_search/` |
 | Chain-compatible TF → lipid sensitivity | `scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R` | `factor1_tf_to_lipid_expanded_species/` |
+| December manuscript routes and cutoff grid | [Factor 1 panel replay](workflow_plans/moon_factor1_manuscript_panels.md) | Fresh `results/runs/` destination for S12B, S13A and Table S17 |
 | Reviewed experimental target proposal | `scripts/moon/ancillary/propose_factor1_ko_validation.py` | `factor1_ko_validation_targets/alternating_prioritization/` |
 
 Active implementation remains in `scripts/moon/{run*,config,lib,ancillary}` and
@@ -42,6 +43,7 @@ do not consume its expanded-marker RNA transports.
 | Exact-mapped lipid→TF | Same frozen observations/base prior; optional `--include-ph73` prior | Coarse feasibility/fitting/extraction grid; finer refinement, selected export and score diagnostics are separate ancillary commands |
 | Relaxed lipid→TF | Retained directional STITCH overlay, conditional mapping/evidence ledgers and relaxed frozen reference | Separate selected fit or explicit parameter search; it does use the STITCH overlay |
 | Expanded TF→lipid | Base PKN + reaction-target audit/catalog + selected baseline seed table → expanded prior → prepared mapping → optional currency policy | Separate scoring sensitivity; lower-threshold re-extraction and evidence/route exports follow the completed fit |
+| December manuscript replay | Frozen four- and six-layer V2 states, selected labelled networks, Workflow 03 gonadal lipid t-statistics and the KO source audit | Re-extracts cutoff grids, audits directed signed paths and renders the manuscript panels |
 | KO proposal | Retained expanded network/source/evidence and expression-audit tables | Reviewed prioritization/path exports; no simulated KO or new MOON fit |
 
 The 13 explicitly included archived files below are sufficient frozen reference
