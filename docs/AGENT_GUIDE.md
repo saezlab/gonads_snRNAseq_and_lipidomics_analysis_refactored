@@ -20,6 +20,9 @@ Start with the [manuscript index](../results/current_panels.md) for any section,
 | Current FCG zonation DE | `analysis_current()` · `fcg05/ttop_full_long.csv`, `t_table_zonation.csv` | Workflow 05, FCG mode; all seven contrasts |
 | FCG nucleus assignment and composition | [Workflow 19](workflow_plans/19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets) | 4A, S17B, S18A, S19A and Table S22 start from the scored nuclei and executed marker ledger. |
 | Hormone replacement, P14, human and CF453 QC | [Cohort handoffs](workflow_plans/19_manuscript_cohort_panels.md) | Workflow 19 links the five verified local inputs, reference checks and revised panels. |
+| Local assay and count-based panels | [Workflow 19 assay replay](workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay) | 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A and S23C, with Tables S8 and S21 |
+| Mouse liver and human plasma lipid comparison | [Workflow 19 plasma replay](workflow_plans/19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison) | Figure 1J–L, S3A and Table S3b from the published Beyene workbooks and the Workflow 03 mouse roster |
+| Published mouse liver lipid comparison | [Workflow 19 mouse replay](workflow_plans/19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison) | S2C and Table S3a from Soares Figure 5, Surma Supplementary Data 1 and the Workflow 03 mouse roster |
 | Consolidated December replay files | [Replay index](../PIPELINE.md#consolidated-manuscript-replay-index) | Lists panel files and plotted data by section and traces each run back to its workflows and input ledger. |
 | Selected spatial programmes | `analysis_current()` · `fcg05/sex_specific_zonation_genes_summary.csv` | Reoptimized cutoff4.4; fixed5.4 sensitivity is separately audited |
 | Gene–lipid networks | `analysis_current()` · `fcg05/networks/` | Four gonad × zone contexts; SIF/ATT sources |

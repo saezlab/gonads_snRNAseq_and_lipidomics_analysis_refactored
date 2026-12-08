@@ -77,8 +77,9 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 The renderer produces the 3A heatmap and bars and the 5B count bars for final
 assembly. Layouts such as the PP–PC schematics, microscopy and design drawings
-are assembly assets. Figures 1J–L need James’s matched human plasma source
-`TableS3b_human_plasma_lipidome_comparison.csv`. Figure S19B needs
-`B1_per_gene_tstats.csv.gz` and `B1_contrast_comparison.csv` for Table S23 and
-the contrast comparison. The available Workflow 17 comparison has a different
-gene universe. These sources were absent from the 4 December cohort handoff.
+are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
+rebuilds Figures 1J–L, S3A and Table S3b from the published workbooks.
+Figure S19B needs `B1_per_gene_tstats.csv.gz` and `B1_contrast_comparison.csv`
+for Table S23 and the contrast comparison. The available Workflow 17 comparison
+has a different gene universe. The B1 sources were absent from the 4 December
+cohort handoff.

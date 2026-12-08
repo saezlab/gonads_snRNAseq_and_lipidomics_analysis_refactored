@@ -41,7 +41,15 @@ cohort_publish <- function(result, output) {
     }
   }
   for (name in names(result$tables)) {
-    write_table(file.path(result$section, "supplementary_tables", paste0(name, ".csv")), result$tables[[name]])
+    section <- result$table_sections[[name]]
+    if (is.null(section)) section <- result$section
+    write_table(file.path(section, "supplementary_tables", paste0(name, ".csv")), result$tables[[name]])
+  }
+  if (!is.null(result$panel_inputs)) {
+    write_table("panel_inputs.csv", result$panel_inputs)
+    actual <- vapply(result$provenance$resolved_path, digest::digest, character(1L), file = TRUE, algo = "sha256")
+    changed <- unname(actual) != result$provenance$sha256
+    if (any(changed)) stop("Input changed during rendering: ", paste(result$provenance$path[changed], collapse = ", "))
   }
   write_table("input_sha256.csv", result$provenance)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))

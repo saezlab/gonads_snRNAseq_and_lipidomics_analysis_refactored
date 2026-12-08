@@ -1,0 +1,269 @@
+# Primary-hepatocyte siRNA and lipid treatment bulk RNA-seq panels.
+assay_april_counts <- function(path) {
+  raw <- utils::read.csv(path, header = FALSE, colClasses = "character", check.names = FALSE)
+  counts <- as.matrix(raw[-c(1L, 2L), -1L])
+  storage.mode(counts) <- "double"
+  rownames(counts) <- raw[-c(1L, 2L), 1L]
+  colnames(counts) <- as.character(unlist(raw[2L, -1L], use.names = FALSE))
+  condition <- trimws(tolower(as.character(unlist(raw[1L, -1L], use.names = FALSE))))
+  stopifnot(!anyDuplicated(rownames(counts)), !anyDuplicated(colnames(counts)),
+    setequal(condition, c("neg2", "cyp2b9", "cyp2c38", "cyp2d9", "sult3a1", "mtmr11")),
+    all(table(condition) == 4L), all(is.finite(counts) & counts >= 0 & counts == floor(counts)),
+    all(colSums(counts) > 0))
+  message("April RNA counts: ", nrow(counts), " genes × ", ncol(counts), " samples (",
+    paste(utils::head(colnames(counts), 3L), collapse = ", "), ")")
+  list(counts = counts, condition = condition)
+}
+
+assay_april_efficiency <- function(input, genes) {
+  stopifnot(all(genes %in% rownames(input$counts)))
+  points <- dplyr::bind_rows(lapply(genes, function(gene) {
+    selected <- input$condition %in% c("neg2", tolower(gene))
+    counts <- as.numeric(input$counts[gene, selected])
+    stopifnot(max(counts) > 0)
+    data.frame(sample = colnames(input$counts)[selected], facet = factor(gene, levels = genes),
+      group = factor(ifelse(input$condition[selected] == "neg2", "Ctrl", "KD"), levels = c("Ctrl", "KD")),
+      counts = counts, scaled = counts / max(counts))
+  }))
+  tests <- points |>
+    dplyr::group_by(facet) |>
+    dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
+    dplyr::mutate(label = sprintf("p = %.2f", p_value))
+  colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
+  assay_scaled_box(points, tests, colours[genes], "Gene expression\n(max-normalised)", 44, 42)
+}
+
+assay_april_markers <- function(input, zone_markers = NULL) {
+  if (is.null(zone_markers)) {
+    candidates <- c("Alb", "Apoa1", "Ttr", "Cps1", "Ass1", "Asl", "Arg1", "Hnf4a", "Pck1",
+      "G6pc", "Glul", "Cyp2e1", "Cyp2f2", "Cyp7a1", "Cyp1a2", "Cyp27a1", "Hal", "Sds", "Gls2",
+      "Pigr", "Lect2", "Igf1")
+    conditions <- c(neg2 = "Ctrl", cyp2d9 = "Cyp2d9 KD", cyp2c38 = "Cyp2c38 KD")
+    legend <- expression(log[10] * "(mean count + 1)")
+  } else {
+    msp_require(zone_markers, c("Gene name", "Zonation status"))
+    zone <- zone_markers[["Zonation status"]]
+    marker <- zone_markers[["Gene name"]]
+    candidates <- unique(c(marker[zone == "Pericentral"], marker[zone == "Periportal"]))
+    conditions <- c(neg2 = "Ctrl", mtmr11 = "Mtmr11 KD")
+    legend <- expression(log[10] * "(mean CPM + 1)")
+  }
+  genes <- intersect(candidates, rownames(input$counts))
+  selected <- input$condition %in% names(conditions)
+  counts <- input$counts[genes, selected, drop = FALSE]
+  stopifnot(length(genes) > 0L, ncol(counts) == 4L * length(conditions))
+  values <- if (is.null(zone_markers)) counts else sweep(counts, 2L, colSums(input$counts[, selected]), "/") * 1e6
+  points <- data.frame(sample = rep(colnames(counts), each = length(genes)),
+    gene = factor(rep(genes, ncol(counts)), levels = rev(genes)),
+    condition = rep(input$condition[selected], each = length(genes)),
+    counts = as.vector(counts), expression = as.vector(values))
+  points$group <- factor(conditions[points$condition], levels = unname(conditions))
+  summary <- points |>
+    dplyr::group_by(gene, group) |>
+    dplyr::summarise(mean_expression = mean(expression), log_expression = log10(mean_expression + 1), .groups = "drop")
+  if (!is.null(zone_markers)) {
+    zones <- factor(ifelse(summary$gene %in% marker[zone == "Pericentral"],
+      "Pericentral", "Periportal"), levels = c("Pericentral", "Periportal"))
+    summary$zone <- zones
+    points$zone <- zones[match(points$gene, summary$gene)]
+    stopifnot(!anyNA(summary$zone))
+  }
+  plot <- ggplot2::ggplot(summary, ggplot2::aes(group, gene, fill = log_expression)) +
+    ggplot2::geom_point(shape = 21, size = 2.4, stroke = .25, colour = "black") +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", name = legend,
+      guide = ggplot2::guide_colourbar(display = "rectangles")) +
+    ggplot2::labs(x = NULL, y = NULL) + msp_theme() +
+    ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(angle = 40, hjust = 1), axis.text.y = ggplot2::element_text(face = "italic"),
+      legend.key.width = grid::unit(2.5, "mm"), legend.title = ggplot2::element_text(size = 7))
+  if (!is.null(zone_markers)) {
+    plot <- plot + ggplot2::facet_grid(rows = ggplot2::vars(zone), scales = "free_y", space = "free_y") +
+      ggplot2::theme(strip.background = ggplot2::element_blank())
+  }
+  msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
+}
+
+assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
+  header <- strsplit(readLines(path, n = 1L, warn = FALSE), "\t", fixed = TRUE)[[1L]]
+  input <- utils::read.delim(path, skip = 1L, check.names = FALSE, stringsAsFactors = FALSE)
+  msp_require(input, "gene_name", "gene_id")
+  stopifnot(identical(names(input)[1:2], c("gene_id", "gene_name")))
+  counts <- as.matrix(input[, -(1:2), drop = FALSE])
+  rownames(counts) <- input$gene_id
+  condition <- trimws(header[-(1:2)])
+  block <- rep(seq_len(4L), each = length(conditions))
+  stopifnot(identical(condition, rep(conditions, 4L)), length(condition) == ncol(counts),
+    identical(colnames(counts), sprintf("%s_%02d", batch, seq_along(condition))),
+    is.numeric(counts), all(is.finite(counts) & counts >= 0), all(colSums(counts) > 0))
+  if (!is.null(metadata_path)) {
+    metadata <- cohort_csv(metadata_path)
+    msp_require(metadata, "sample", "sample")
+    if (batch == "CSB336") stopifnot(identical(metadata$sample, colnames(counts))) else
+      stopifnot(all(colnames(counts) %in% metadata$sample))
+  }
+  message(batch, " RNA counts: ", nrow(counts), " features × ", ncol(counts), " samples (",
+    paste(utils::head(colnames(counts), 3L), collapse = ", "), ")")
+  list(counts = counts, gene = input$gene_name, metadata = data.frame(sample = colnames(counts),
+    condition = condition, block = factor(block), metadata_crosscheck = !is.null(metadata_path)))
+}
+
+assay_csb_fit <- function(input, control, keep_genes = character()) {
+  metadata <- input$metadata
+  condition <- factor(metadata$condition, levels = unique(metadata$condition))
+  labels <- levels(condition)
+  model_labels <- make.names(labels)
+  levels(condition) <- model_labels
+  block <- metadata$block
+  design <- stats::model.matrix(~ 0 + condition + block)
+  colnames(design) <- sub("^condition", "", colnames(design))
+  stopifnot(control %in% labels, identical(metadata$sample, colnames(input$counts)),
+    !anyNA(condition), !anyDuplicated(model_labels), qr(design)$rank == ncol(design))
+  counts <- edgeR::DGEList(round(input$counts), group = condition)
+  keep <- edgeR::filterByExpr(counts, group = condition) | input$gene %in% keep_genes
+  counts <- edgeR::calcNormFactors(counts[keep, , keep.lib.sizes = FALSE], method = "TMM")
+  fit <- limma::lmFit(limma::voom(counts, design), design)
+  tests <- setdiff(labels, control)
+  contrasts <- limma::makeContrasts(contrasts = paste(make.names(tests), "-", make.names(control)), levels = design)
+  fit <- limma::eBayes(limma::contrasts.fit(fit, contrasts))
+  table <- dplyr::bind_rows(lapply(seq_along(tests), function(i) {
+    tt <- limma::topTable(fit, coef = i, number = Inf, sort.by = "none")
+    stopifnot(identical(rownames(tt), rownames(counts)))
+    data.frame(contrast = tests[i], control = control, gene_id = rownames(tt), gene_name = input$gene[keep],
+      tt[, c("logFC", "AveExpr", "t", "P.Value", "adj.P.Val")], row.names = NULL)
+  }))
+  list(table = table, cpm = edgeR::cpm(counts), metadata = metadata, gene = input$gene[keep], control = control)
+}
+
+assay_transcript_points <- function(fit, gene, knockdown) {
+  index <- which(fit$gene == gene)
+  stopifnot(length(index) == 1L, all(knockdown %in% fit$metadata$condition))
+  cpm <- as.numeric(fit$cpm[index, ])
+  control <- fit$metadata$condition == fit$control
+  base <- mean(cpm[control])
+  stopifnot(base > 0)
+  selected <- control | fit$metadata$condition %in% knockdown
+  data.frame(fit$metadata[selected, ], gene = gene, cpm = cpm[selected], control_mean_cpm = base,
+    fraction = cpm[selected] / base)
+}
+
+assay_csb_knockdown_panel <- function(fit, efficiency) {
+  colours <- c(Neg2 = "grey65", Pld1 = "#0072B2", "Pld1 + Pld2" = "#56B4E9",
+    Rxra = "#009E73", Cebpb = "#E69F00", Pla2g4a = "#CC79A7")
+  pairs <- if (efficiency) {
+    data.frame(gene = c("Pld1", "Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a"),
+      knockdown = c("Pld1", "Pld1 + Pld2", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"))
+  } else {
+    data.frame(gene = c("Pld2", "Ptgs2", "Pld1", "Pld1"), knockdown = c("Pld1", "Pla2g4a", "Rxra", "Cebpb"))
+  }
+  stats <- dplyr::left_join(pairs, fit$table, by = c(gene = "gene_name", knockdown = "contrast"))
+  stopifnot(nrow(stats) == nrow(pairs), !anyNA(stats$adj.P.Val))
+  stats$fdr_label <- paste("FDR", trimws(formatC(stats$adj.P.Val, digits = 2L, format = "g")))
+  if (efficiency) {
+    points <- dplyr::bind_rows(lapply(seq_len(nrow(pairs)), function(i) {
+      transform(assay_transcript_points(fit, pairs$gene[i], pairs$knockdown[i]), knockdown = pairs$knockdown[i])
+    }))
+    points$knockdown <- factor(points$knockdown, levels = unique(pairs$knockdown))
+    stats$knockdown <- factor(stats$knockdown, levels = levels(points$knockdown))
+    bars <- points |>
+      dplyr::group_by(knockdown, gene, condition) |>
+      dplyr::summarise(fraction = mean(fraction), .groups = "drop")
+    stats <- dplyr::left_join(stats, dplyr::filter(bars, condition != "Neg2")[, c("knockdown", "gene", "fraction")],
+      by = c("knockdown", "gene"))
+    stats$label <- sprintf("%.0f%%\n%s", 100 * stats$fraction, stats$fdr_label)
+    dodge <- ggplot2::position_dodge(width = .8)
+    plot <- ggplot2::ggplot(bars, ggplot2::aes(gene, fraction, group = condition)) +
+      ggplot2::geom_col(ggplot2::aes(fill = condition), position = dodge, width = .72, colour = "black", linewidth = .23) +
+      ggplot2::geom_point(data = points, position = ggplot2::position_jitterdodge(jitter.width = .2, dodge.width = .8, seed = 1L),
+        size = .7) +
+      ggplot2::geom_text(data = stats, ggplot2::aes(gene, max(points$fraction) + .12, label = label),
+        inherit.aes = FALSE, family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
+      ggplot2::facet_grid(cols = ggplot2::vars(knockdown), scales = "free_x", space = "free_x") +
+      ggplot2::labs(x = "Transcript measured", subtitle = "siRNA (facet) versus Neg2 control (grey)")
+  } else {
+    points <- dplyr::bind_rows(lapply(unique(pairs$gene), function(gene) {
+      assay_transcript_points(fit, gene, pairs$knockdown[pairs$gene == gene])
+    }))
+    gene_order <- unique(pairs$gene)
+    treatment_order <- c("Neg2", unique(pairs$knockdown))
+    points$gene <- factor(points$gene, levels = gene_order)
+    points$condition <- factor(points$condition, levels = treatment_order)
+    stats$gene <- factor(stats$gene, levels = gene_order)
+    stats$condition <- factor(stats$knockdown, levels = treatment_order)
+    stats$label <- sprintf("%+.2f\n%s", stats$logFC, stats$fdr_label)
+    bars <- points |>
+      dplyr::group_by(gene, condition) |>
+      dplyr::summarise(fraction = mean(fraction), .groups = "drop")
+    plot <- ggplot2::ggplot(bars, ggplot2::aes(condition, fraction)) +
+      ggplot2::geom_hline(yintercept = 1, linetype = "dashed", colour = "grey65", linewidth = .25) +
+      ggplot2::geom_col(ggplot2::aes(fill = condition), colour = "black", linewidth = .23, width = .72) +
+      ggplot2::geom_point(data = points, position = ggplot2::position_jitter(width = .12, seed = 1L), size = .7) +
+      ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
+        family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
+      ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
+      ggplot2::labs(x = "siRNA", subtitle = expression("Labels show " * log[2] * "FC and BH FDR versus Neg2"))
+  }
+  plot <- plot + ggplot2::labs(y = "Fraction of Neg2 mean (CPM)") +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, .22))) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),
+      axis.text.x = ggplot2::element_text(angle = 35, hjust = 1), plot.subtitle = ggplot2::element_text(size = 7))
+  msp_panel(plot, list(points = points, means = bars, tests = stats), 150, 62)
+}
+
+assay_lipid_treatment_panel <- function(fit) {
+  treatment_names <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
+    "C24-Cer" = "C24:0 Cer", SM = "SM", LPS = "LPS")
+  table <- dplyr::mutate(fit$table, treatment = factor(treatment_names[contrast], levels = treatment_names))
+  summary <- table |>
+    dplyr::group_by(treatment) |>
+    dplyr::summarise(Up = sum(adj.P.Val < .05 & logFC > 0), Down = sum(adj.P.Val < .05 & logFC < 0),
+      total = Up + Down, .groups = "drop")
+  bar <- tidyr::pivot_longer(summary, c(Up, Down), names_to = "direction", values_to = "n")
+  colours <- c(Up = "#B2182B", Down = "#2166AC")
+  left <- ggplot2::ggplot(bar, ggplot2::aes(treatment, n, fill = direction)) +
+    ggplot2::geom_col(colour = "black", linewidth = .2) +
+    ggplot2::geom_text(data = summary, ggplot2::aes(treatment, total, label = total), inherit.aes = FALSE,
+      vjust = -.5, family = manuscript_panel_font, size = 6.8 / ggplot2::.pt) +
+    ggplot2::scale_fill_manual(values = colours, name = NULL) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, .10))) +
+    ggplot2::labs(x = "Treatment vs vehicle", y = "DE genes (BH FDR < 0.05)") + msp_theme() +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1), legend.position = "top")
+  c22 <- table |>
+    dplyr::filter(contrast == "C22-Cer") |>
+    dplyr::arrange(P.Value) |>
+    dplyr::mutate(direction = ifelse(adj.P.Val >= .05, "Other", ifelse(logFC > 0, "Up", "Down")),
+      neg_log10_p = -log10(pmax(P.Value, .Machine$double.xmin)))
+  labels <- dplyr::bind_rows(
+    dplyr::slice_min(dplyr::filter(c22, direction == "Up"), P.Value, n = 6L),
+    dplyr::slice_min(dplyr::filter(c22, direction == "Down"), P.Value, n = 6L),
+    dplyr::slice_max(dplyr::filter(c22, adj.P.Val < .05), abs(logFC), n = 3L)) |>
+    dplyr::distinct(gene_id, .keep_all = TRUE)
+  middle <- ggplot2::ggplot(c22, ggplot2::aes(logFC, neg_log10_p)) +
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
+    msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
+    ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
+    ggplot2::labs(x = expression(log[2] * "FC, C22:0 ceramide vs vehicle"), y = expression(-log[10] * italic(P))) +
+    msp_theme()
+  top <- utils::head(c22, 30L)
+  gene_labels <- stats::setNames(top$gene_name, top$gene_id)
+  heat <- table |>
+    dplyr::filter(gene_id %in% top$gene_id) |>
+    dplyr::mutate(gene_id = factor(gene_id, levels = rev(top$gene_id)), display_logFC = pmax(-2, pmin(2, logFC)))
+  stopifnot(nrow(top) == 30L, nrow(heat) == 30L * length(treatment_names))
+  right <- ggplot2::ggplot(heat, ggplot2::aes(treatment, gene_id, fill = display_logFC)) +
+    ggplot2::geom_tile(colour = "white", linewidth = .25) +
+    ggplot2::geom_point(data = dplyr::filter(heat, adj.P.Val < .05), shape = 16, size = .55) +
+    ggplot2::scale_fill_gradient2(low = colours[["Down"]], mid = "white", high = colours[["Up"]],
+      limits = c(-2, 2), breaks = c(-2, 0, 2), name = expression(log[2] * "FC"),
+      guide = ggplot2::guide_colourbar(display = "rectangles")) +
+    ggplot2::scale_y_discrete(labels = function(x) unname(gene_labels[x]), expand = c(0, 0)) +
+    ggplot2::scale_x_discrete(expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = NULL, caption = "Top 30 C22:0 ceramide genes\nDots mark BH FDR < 0.05") + msp_theme() +
+    ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+      axis.text.y = ggplot2::element_text(face = "italic", size = 6.2),
+      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1), legend.key.width = grid::unit(2.5, "mm"),
+      plot.caption = ggplot2::element_text(size = 6.4, hjust = 0))
+  panel <- msp_panel(patchwork::wrap_plots(left, middle, right, widths = c(.88, 1.2, 1)),
+    list(summary = summary, volcano = c22, volcano_labels = labels, heatmap = heat, roster = fit$metadata), 165, 99)
+  list(panel = panel, table = fit$table)
+}

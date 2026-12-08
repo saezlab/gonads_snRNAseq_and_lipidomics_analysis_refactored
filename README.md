@@ -63,7 +63,7 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
 | FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2D and S7D and Table S4 in a fresh run |
 | Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12B and S13A and Table S17 in a fresh run |
-| Nucleus QC and follow-up cohorts | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14 and human snRNA-seq panels from their named handoffs |
+| Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2C, 1J–L, S3A and Tables S3a–b from the published lipidomes |
 
 Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) and collaborator Xenium scripts (10) need external inputs. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. Workflow10 has known execution blockers documented in its plan. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
 
@@ -78,6 +78,10 @@ outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
+
+Workflow 19's [local assay replay](PIPELINE.md#local-assay-panel-replay)
+adds eleven canon panels from original RNA-seq, sorted-cell lipidomics and
+KO proteomics data and links Tables S8 and S21.
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 

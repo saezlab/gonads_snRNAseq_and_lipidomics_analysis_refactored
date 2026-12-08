@@ -1,7 +1,8 @@
-# Workflow 19 · Nucleus and follow-up cohort panels
+# Workflow 19 · Nucleus, follow-up cohort, assay and published lipid panels
 
 [Workflow 19](../../scripts/workflows/19_manuscript_cohort_panels.R) is the entry
-point for the December collaborator handoffs. Run it from the repository root.
+point for the December collaborator handoffs, local assays and published
+lipidome comparisons. Run it from the repository root.
 Each cohort is independent. Select particular panels with `--panels=CSV` and
 set an input filename explicitly with the corresponding `--KEY=PATH`.
 Use `--validate-only` for the same input and numerical checks in memory or
@@ -232,6 +233,192 @@ Workflow 05 mouse statistics give `4.08e-8` and `2.62e-5`, with denominators
 855 and 845. Use the replay estimates and the explicit mouse reference for
 manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
+## Local assay replay
+
+`--cohort=assays` replays eleven panels from James's figure scripts using
+the project-local source files. It exports the panel PDFs, SVGs and PNGs
+with each panel's plotted values, source-file ledger and input hashes.
+The manuscript index determines the output section for each panel and table.
+
+| Panels | Related workflows | Input and calculation |
+| --- | --- | --- |
+| 3E, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
+| 3I | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
+| S3B | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Remove standards, deduplicate by highest mean QC, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 491-feature fit supply the sorted component of Table S3. |
+| S6C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
+| S7F | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
+| S14A, S23C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S14A shades log10 of the mean raw count plus one. S23C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
+| S14B, S15B | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. S14B displays target knockdown and S15B displays the four cross-target checks. Points are TMM CPM divided by the mean Neg2 CPM for that gene. S14B source data include the full CSB336 component of Table S20. |
+| S16A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
+
+Both CSB fits use rounded length-scaled counts, edgeR filtering and TMM,
+and limma-voom with one condition coefficient per arm and an additive block
+for the four replicate sets. The CSB336 filter retains the six prespecified
+target or check transcripts. BH adjustment is within each contrast. The
+count headers encode sample IDs and treatment order. The run checks the
+consecutive IDs and the complete balanced blocks. `--csb335-metadata` and
+`--csb336-metadata` optionally check the separate sequencing sample sheets.
+The 8 December run used the count headers and records the sheet checks as
+unperformed in each roster.
+
+The S3B replay matched 388 unique lipids to the released FCG fit. Sign
+agreement uses the 258 FCG BH-significant matched lipids as its denominator.
+It clips the FCG t axis at ±20 for display and retains the original values.
+The S7F count-based fit gives 3,283 reversals among 3,938 genes and 924
+among 985 in the top quartile. These are the same adult fits used by the
+current S8A–B replay. The earlier author benchmark is recorded in the P14
+section above.
+
+| Default file or location | Override |
+| --- | --- |
+| `<input>/bulk_rnaseq/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv` | `--april` |
+| `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb335.tsv` and `…_csb336.tsv` | `--csb335` and `--csb336` |
+| `<input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv` and `Limma_results_V1.csv` | `--ko-intensities` and `--ko-limma` |
+| `<input>/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar` | `--sorted-lipids` accepts that tar or its negative-ion `RawData_curated_raw.txt` |
+| Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
+| `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
+| `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
+```
+
+Use `--validate-only` to run the selected calculations in memory. For
+`--panels=S6C,S7F`, the original whole-cell count objects in the checkout
+supply the RNA inputs. The scaled expression CSVs and zonal count transports
+represent different inputs. The local run preserves the original assay files
+and uses a fresh output directory.
+
+## Published human plasma lipid comparison
+
+[1J](../../results/current_panels.md#fig1j),
+[1K](../../results/current_panels.md#fig1k),
+[1L](../../results/current_panels.md#fig1l),
+[S3A](../../results/current_panels.md#figs3a) and
+[Table S3b](../../results/current_panels.md#tables3) belong to
+**Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
+`--cohort=plasma` rebuilds James's comparison in `figure_s3.R` and
+`figure_1.R` from the published effects and the cleaned lipid matrix and
+mouse roster used by [Workflow 03](03_fcg_lipidomic_analysis.md).
+[Beyene et al. (2020)](https://doi.org/10.1371/journal.pbio.3000870)
+
+| Filename under `--input` | Override | Published effects |
+| --- | --- | --- |
+| `journal.pbio.3000870.s024.xlsx` | `--sex-effects` | Men relative to women for 563 measures shared by AusDiab and Busselton. The estimates adjust for age, BMI, total cholesterol, HDL-C and triglycerides. The panels use AusDiab. Table S3b also keeps the Busselton and meta-analysis point estimates. [S5 Table](https://doi.org/10.1371/journal.pbio.3000870.s024) |
+| `journal.pbio.3000870.s037.xlsx` | `--figure-data` | Sheet `Fig 6` gives post- versus pre-menopause for women aged 40–60. The model adjusts for age, BMI, smoking and diabetes. Beyene excluded hormone replacement therapy users and uncertain menopausal status. Sheets `Fig 1B`, `Fig 1C` and `Fig 1D` independently confirm 562 AusDiab effects from S5. [S1 Data](https://doi.org/10.1371/journal.pbio.3000870.s037) |
+
+```sh
+input=results/runs/beyene_2020
+mkdir -p "$input"
+curl --fail --location --retry 2 \
+  'https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371%2Fjournal.pbio.3000870.s024' \
+  --output "$input/journal.pbio.3000870.s024.xlsx"
+curl --fail --location --retry 2 \
+  'https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371%2Fjournal.pbio.3000870.s037' \
+  --output "$input/journal.pbio.3000870.s037.xlsx"
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
+  --input="$input" --output=results/runs/workflow19_beyene_plasma_20261208_verified
+```
+
+The mode reads the cleaned whole-liver lipid CSV, sample overview workbook and
+RNA mouse roster. The Testes minus Ovaries fit on the 1,254 original features
+checks the orientation against the released Workflow 03 limma result for the
+43 shared mice. The comparison sums abundances per mouse within each
+harmonized class and sum composition, then refits on the log2 scale. Human
+estimates convert as `log2(1 + percent / 100)` and average on that scale within
+each sum composition. Nominal human p values are retained for single published
+measures. Cells for an average of multiple measures are blank. Ether aliases,
+isomer tags, sphingoid bases and multi-name measurements follow James's
+matching rules. The match is at sum-composition resolution, using whole-liver
+lipids in mice and plasma lipids in humans.
+
+| Panel | Plotted values |
+| --- | --- |
+| 1J | Mouse gonadal effect against the human menopause effect. Points, Spearman correlation and sign agreement use all 270 matches. |
+| 1K | Mouse and human sex effects for 21 matched sphingomyelin compositions averaged into 11 N-acyl carbon bins, assuming d18:1. Shaded bands identify mouse C22 and human C24. |
+| 1L | Back-transformed mean log2 effects over matches within each of 21 classes. The panel also gives each class's matched count and the direction-agreement percentage for each human contrast against mouse. |
+| S3A | Mouse versus human species-level sex and menopause scatterplots, the 11 sphingomyelins with one total double bond, and the same class summaries as 1L. |
+
+The source CSVs retain James's Spearman p-value methods, asymptotic for 1J and
+AS 89 for S3A's untied ranks. The menopause comparison uses the same
+coefficient and direction agreement in both panels.
+
+The verified replay reproduces all 270 Table S3b rows from James's source and
+matches all 1,254 released mouse log2 effects within `1.3e-14`. Figure 1J
+reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement.
+The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`
+under section 01, the four sets of graphics and plotted CSVs, and the FCG
+roster and matching audit with S3A. `panel_inputs.csv` links the six input files
+to each panel. `input_sha256.csv` records the workbook sources and all input
+hashes. The [mouse liver replay](#published-mouse-liver-lipid-comparison)
+exports Table S3a from its own source files.
+
+## Published mouse liver lipid comparison
+
+[S2C](../../results/current_panels.md#figs2c) and
+[Table S3a](../../results/current_panels.md#tables3) belong to
+**Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
+`--cohort=mouse` replays James's `figure_s2.R` comparison using the same
+43 RNA-matched FCG mice and Workflow 03 feature-level fit check as the
+plasma mode. The mouse effects are Testes minus Ovaries throughout.
+
+| Filename under `--input` | Override | Published input |
+| --- | --- | --- |
+| `soares2017_nbm3761.pdf` | `--soares-pdf` | Figure 5 on page 9 of the publisher PDF. Panel A gives relative class changes, and B–F give male and female species means as percentages of the plotted classes. [Soares et al. (2017)](https://doi.org/10.1002/nbm.3761) · [EPFL record](https://infoscience.epfl.ch/entities/publication/634ef811-2937-477d-9465-feb62f838672) |
+| `41598_2021_98702_MOESM1_ESM.xlsx` | `--surma-data` | Supplementary Data 1 sheet `Lipidomes` gives per-animal lipid amounts in pmol. The liver rows cover 12 females and 11 males across both strains and protein diets. [Surma et al. (2021)](https://doi.org/10.1038/s41598-021-98702-5) |
+
+```sh
+input=results/runs/published_mouse_lipidomes_20261208
+mkdir -p "$input"
+curl --fail --location --retry 2 \
+  'https://infoscience.epfl.ch/server/api/core/bitstreams/b21fd14a-ffd2-4272-8e5d-af683e4ec44d/content' \
+  --output "$input/soares2017_nbm3761.pdf"
+curl --fail --location --retry 2 \
+  'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8481471/supplementaryFiles' \
+  --output "$input/surma_supplementary.zip"
+unzip -j -n "$input/surma_supplementary.zip" 41598_2021_98702_MOESM1_ESM.xlsx -d "$input"
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
+  --input="$input" --output=results/runs/workflow19_mouse_lipidomes_20261208_verified
+```
+
+Use a Python interpreter with `pdfplumber` on the path or set
+`FCG_PANEL_PYTHON` to its executable. The digitizer calibrates each axis from
+the PDF's vector ticks and measures the bars' endpoints. The lipid labels
+were transcribed from the plotted order. Its 142 recovered means include
+both species bars and the signed class bars. These are estimates at the
+resolution of the published artwork. The replay retains the bar geometry
+and leaves the Soares per-lipid p values blank.
+
+The Soares class contrast converts the plotted female-relative-to-male
+change using `-log2(1 + value)`. Species effects use the difference of log2
+male and female class percentages. The FCG fits use the corresponding
+per-mouse class shares. PC includes ether PC. In the PE species panel the
+denominator includes PE, ether PE and LPE. The separate PE class comparison
+uses PE plus ether PE. The Soares SLBPA class has no matched FCG class.
+
+The Surma branch normalizes pmol to mol% across all measured lipids per
+mouse. After harmonizing class and sum composition, it sums each composition
+or class per animal and fits `log2(mol%) ~ sex + diet + genetics`. Each fit
+requires at least six detected animals per sex. The class comparison omits
+Surma's cholesterol-only ST class because FCG ST contains different
+sterols. The FCG comparisons use summed abundances before the log2 fit.
+
+| Comparison | Matches | Same direction | Pearson r |
+| --- | ---: | ---: | ---: |
+| Soares species | 62 | 47 (76%) | 0.69 |
+| Soares classes | 11 | 4 (36%) | −0.20 |
+| Surma species | 151 | 107 (71%) | 0.51 |
+| Surma classes | 18 | 9 (50%) | −0.47 |
+
+The 242-row replay reproduces James's matching and regression using the
+independently measured Soares bars and the published Surma workbook.
+S2C exports the plotted values and these descriptive statistics with the
+Soares calibration, Surma fits and both mouse rosters. The CSV
+`supplementary_tables/TableS3a_published_lipidome_comparison.csv` is written
+under section 01. The input ledger records both publication files and the
+same four FCG files used by the plasma replay.
+
 ## Execution and validation
 
 The reporting entry uses the R graphics packages shared by the saved-panel
@@ -242,7 +429,10 @@ The CF453 and GDX workbook inputs use readxl. The production replay used
 UCell 2.16.0, edgeR 4.10.7 and limma 3.68.5. The complete FCG mode loads the
 2.5 GiB compressed scored object and holds its sparse RNA layer in memory
 for the marker-removal check. The 4A/S17B subset uses the compact exports.
-All five modes record the actual R environment in `sessionInfo.txt`.
+The assay mode uses limma, edgeR and SeuratObject. The two published lipid
+modes use readxl, readr and limma, and the mouse replay also uses pdfplumber.
+Each mode records the actual R environment in
+`sessionInfo.txt`.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \

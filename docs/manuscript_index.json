@@ -176,19 +176,41 @@
       "sections": ["01"],
       "title": "Mouse liver and human plasma lipidome matching design",
       "state": "schematic",
-      "workflows": ["03"],
-      "note": "Workflow 03 supplies the mouse liver arm. The human matching analysis is a separate handoff."
+      "workflows": ["03", "19"],
+      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19."
     },
     {
-      "refs": ["Fig1J", "Fig1K", "Fig1L"],
+      "refs": ["Fig1J"],
       "sections": ["01"],
-      "title": "Human plasma comparison by species, sphingomyelin chain length and lipid class",
-      "state": "partial",
+      "title": "Mouse liver gonadal effect versus human plasma menopause effect",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
-      "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
-      ],
-      "note": "The FCG reference is retained. The revised renderers need James's matched TableS3b_human_plasma_lipidome_comparison.csv source."
+      "replay_source_tables": ["TableS3b"],
+      "assets": ["scripts/reports/cohort_panels_plasma.R"],
+      "note": "The scatter compares mouse Testes minus Ovaries with human post- versus pre-menopause at ages 40–60 using the matched Table S3b."
+    },
+    {
+      "refs": ["Fig1K"],
+      "sections": ["01"],
+      "title": "Mouse and human sphingomyelin sex effects by N-acyl chain length",
+      "state": "output",
+      "producer": "19",
+      "workflows": ["03"],
+      "replay_source_tables": ["TableS3b"],
+      "assets": ["scripts/reports/cohort_panels_plasma.R"],
+      "note": "Averages all matched sphingomyelin compositions in each inferred chain-length bin. The bands identify C22 in mouse and C24 in human."
+    },
+    {
+      "refs": ["Fig1L"],
+      "sections": ["01"],
+      "title": "Mouse and human lipid-class means and direction agreement",
+      "state": "output",
+      "producer": "19",
+      "workflows": ["03"],
+      "replay_source_tables": ["TableS3b"],
+      "assets": ["scripts/reports/cohort_panels_plasma.R"],
+      "note": "Displays class means across the matched Table S3b species for three contrasts and class-wise direction agreement for each human contrast against the mouse effect."
     },
     {
       "refs": ["Fig2A"],
@@ -338,12 +360,11 @@
       "refs": ["Fig3E"],
       "sections": ["03"],
       "title": "Cyp2d9 and Cyp2c38 knockdown RNA expression",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
-      "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data/kd_efficiency_calculations.xlsx"
-      ],
-      "note": "The workbook is assay context. Trace the bulk RNA-seq input and the exact normalized expression and test used in the panel."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test."
     },
     {
       "refs": ["Fig3F"],
@@ -382,9 +403,11 @@
       "refs": ["Fig3I"],
       "sections": ["03"],
       "title": "CYP2C38 abundance by KO proteomics",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["11"],
-      "note": "Workflow 11 covers the independent KO lipid analysis. The targeted protein model and plot need the KO proteomics data and code."
+      "assets": ["scripts/reports/cohort_panels_assay_reference.R"],
+      "note": "Local P4562 intensities and the saved weighted limma contrasts supply the protein panel. Only measured values are plotted. Workflow 11 supplies the independent KO lipid analysis."
     },
     {
       "refs": ["Fig3J", "Fig3K"],
@@ -543,12 +566,11 @@
       "refs": ["Fig5E"],
       "sections": ["05"],
       "title": "Mtmr11 knockdown RNA expression",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
-      "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data/kd_efficiency_calculations.xlsx"
-      ],
-      "note": "Trace the bulk RNA-seq values and panel-level test. The saved Workflow 07 zonal fit supplies the lipid arm."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "Four control and four Mtmr11 wells from the April RNA-seq batch supply the max-scaled expression and two-sided Wilcoxon test. Workflow 07 supplies the lipid arm."
     },
     {
       "refs": ["Fig5F"],
@@ -758,12 +780,15 @@
       "refs": ["FigS2C"],
       "sections": ["01"],
       "title": "Comparison with published mouse liver lipidomes",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
+      "replay_source_tables": ["TableS3a"],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+        "scripts/reports/cohort_panels_mouse.R",
+        "scripts/reports/digitize_soares_figure5.py"
       ],
-      "note": "The study's FCG lipid effects are available. Trace the external lipid matches, species comparison and class summaries."
+      "note": "Workflow 19 matches the FCG liver effects to Soares Figure 5 vector-derived means and diet- and strain-adjusted effects refitted from Surma Supplementary Data 1."
     },
     {
       "refs": ["FigS2D"],
@@ -783,23 +808,25 @@
       "refs": ["FigS3A"],
       "sections": ["01"],
       "title": "Mouse liver and human plasma lipidome comparison",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
-      "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
-      ],
-      "note": "Same human harmonization handoff as Figure 1J–L."
+      "replay_source_tables": ["TableS3b"],
+      "assets": ["scripts/reports/cohort_panels_plasma.R"],
+      "note": "Displays the two species-level comparisons, sphingomyelins with one total double bond, and class means and direction agreement from the matched Table S3b."
     },
     {
       "refs": ["FigS3B"],
       "sections": ["01", "04"],
       "title": "Gonadal bias in sorted-hepatocyte lipidomes",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+        "scripts/reports/cohort_panels_assay_reference.R",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
       ],
-      "note": "FCG reference effects are available. The pooled sorted-hepatocyte lipid comparison needs the independent dataset and code."
+      "note": "The negative-ion sorted fractions are pooled by mouse before fitting male minus female. The plotted match, full sorted fit and paired fraction roster supply the sorted-cell component of Table S3."
     },
     {
       "refs": ["FigS4A", "FigS4B", "FigS4C", "FigS4D"],
@@ -868,12 +895,12 @@
       "refs": ["FigS6C"],
       "sections": ["02"],
       "title": "Growth hormone and sex steroid receptor expression by cell type",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["02"],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv"
-      ],
-      "note": "Link the per-mouse CPM extraction and exact receptor-panel producer."
+      "replay_source_tables": ["TableS8"],
+      "assets": ["scripts/reports/cohort_panels_assay_reference.R"],
+      "note": "The original FCG count pseudobulks supply per-mouse library-size CPM for five receptors in five cell types and the Table S8 summaries."
     },
     {
       "refs": ["FigS7A"],
@@ -941,13 +968,11 @@
       "refs": ["FigS7F"],
       "sections": ["02"],
       "title": "Growth hormone-responsive TFs after gonadectomy",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["02"],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/tval_full_df.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_tval_df.csv"
-      ],
-      "note": "The FCG and gonadectomy estimates are inputs for the focused TF display."
+      "assets": ["scripts/core/followup_pseudobulk.R", "scripts/reports/cohort_panels_assay_reference.R"],
+      "note": "Raw-count limma-voom fits, shared with the adult reference for S8A–B, supply the four TF statistics and the genome-wide reversal fractions."
     },
     {
       "refs": ["FigS8A"],
@@ -1093,17 +1118,21 @@
       "refs": ["FigS14A"],
       "sections": ["03"],
       "title": "Hepatocyte identity marker expression after siRNA",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
-      "note": "The cultured-cell bulk RNA-seq and marker display need to be linked."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "The April primary-hepatocyte count matrix supplies the marker dot plot. Fill shows log10 of the mean raw count plus one."
     },
     {
       "refs": ["FigS14B"],
       "sections": ["03"],
       "title": "RNA knockdown efficiency for prespecified causal designs",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07", "MOON_TF_TO_LIPID"],
-      "note": "Trace the later RNA measurements and control-normalized values for these designs."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "CSB336 replicate-block limma-voom supplies the per-contrast BH values. Points are TMM CPM divided by mean control CPM. The full fit supplies the CSB336 component of Table S20."
     },
     {
       "refs": ["FigS15A"],
@@ -1120,9 +1149,11 @@
       "refs": ["FigS15B"],
       "sections": ["03"],
       "title": "Transcript checks for prespecified knockdown designs",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
-      "note": "Trace the RNA-seq contrasts, normalization and plotted transcripts."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "The same CSB336 fit as S14B supplies the four cross-target contrasts and control-normalised expression values."
     },
     {
       "refs": ["FigS15C"],
@@ -1148,9 +1179,12 @@
       "refs": ["FigS16A"],
       "sections": ["03"],
       "title": "Bulk RNA response to lipid treatment of primary hepatocytes",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": [],
-      "note": "Link the lipid-treatment RNA-seq design, expression data, and fit."
+      "replay_source_tables": ["TableS21"],
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "CSB335 treatment-versus-vehicle fits supply the differential gene counts, C22:0 ceramide volcano, top-30 heatmap and Table S21."
     },
     {
       "refs": ["FigS16B"],
@@ -1318,9 +1352,11 @@
       "refs": ["FigS23C"],
       "sections": ["05"],
       "title": "Zonation marker expression after Mtmr11 knockdown",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
-      "note": "Link the primary-hepatocyte RNA-seq assay and marker display."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R", "data/RNA/zonation/current/Zonation_Genes.csv"],
+      "note": "The April count matrix and the saved marker list supply control and Mtmr11 dot values. The colour reports log10 of the mean library-size CPM plus one."
     },
     {
       "refs": ["FigS24A"],
@@ -1374,12 +1410,19 @@
       "refs": ["TableS3"],
       "sections": ["01", "04"],
       "title": "FCG lipid effects compared with mouse, human and sorted-cell lipidomes",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
+      "replay_components": {
+        "TableS3a": {"title": "FCG lipid effects matched to the Soares and Surma mouse liver lipidomes", "sections": ["01"]},
+        "TableS3b": {"title": "FCG lipid effects matched to the Beyene human plasma lipidomes", "sections": ["01"]}
+      },
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+        "scripts/core/published_mouse_lipidomics.R",
+        "scripts/core/beyene_plasma_lipidomics.R",
+        "scripts/reports/cohort_panels_assay_reference.R"
       ],
-      "note": "The FCG results supply the study arm. Trace the three external matches in Figures S2C and S3."
+      "note": "Workflow 19 exports the published mouse comparison as Table S3a and the human plasma comparison as Table S3b. The full sorted-hepatocyte fit supplying Table S3c is in the S3B source data."
     },
     {
       "refs": ["TableS4"],
@@ -1429,9 +1472,11 @@
       "refs": ["TableS8"],
       "sections": ["02"],
       "title": "Hormone receptor expression by sex and cell type",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["01", "02"],
-      "note": "Trace the individual-mouse expression summary for Figure S6C."
+      "assets": ["scripts/reports/cohort_panels_assay_reference.R"],
+      "note": "Mean, median and standard deviation of per-mouse CPM for each receptor and cell type, pooled and by gonadal sex."
     },
     {
       "refs": ["TableS9"],
@@ -1568,17 +1613,20 @@
       "refs": ["TableS20"],
       "sections": ["03"],
       "title": "Shared and specific siRNA transcriptional responses",
-      "state": "external",
-      "workflows": ["07"],
-      "note": "Same RNA-seq fitting handoff as Figure S15D."
+      "state": "partial",
+      "workflows": ["07", "19"],
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "S14B source data include the CSB336 per-contrast fit. The CSB334 and shared-response components have separate handoffs."
     },
     {
       "refs": ["TableS21"],
       "sections": ["03"],
       "title": "Transcriptional response to treatment with lipids",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": [],
-      "note": "Same lipid-treatment RNA-seq handoff as Figure S16A."
+      "assets": ["scripts/reports/cohort_panels_assay_transcripts.R"],
+      "note": "The six CSB335 limma-voom treatment-versus-vehicle tables behind S16A retain log fold changes, moderated t, nominal p and per-contrast BH values."
     },
     {
       "refs": ["TableS22"],

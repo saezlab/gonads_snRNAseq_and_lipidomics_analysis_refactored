@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Manuscript outputs from the nucleus-level and follow-up cohort handoffs.
+# Manuscript outputs from cohort handoffs, local assays and published lipidomics.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -9,12 +9,17 @@ source("scripts/core/followup_pseudobulk.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   panel_sets <- list(fcg = c("4A", "S17B", "S18A", "S19A"), cf453 = "S24A",
-    gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"))
+    gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"),
+    assays = c("3E", "3I", "5E", "S3B", "S6C", "S7F", "S14A", "S14B", "S15B", "S16A", "S23C"),
+    plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C")
   files <- list(fcg = c("scores", "markers", "object"), cf453 = c("cells", "scores", "qc", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
-    human = c("pseudobulk", "orthologs", "cells", "donors"))
+    human = c("pseudobulk", "orthologs", "cells", "donors"),
+    assays = c("april", "csb335", "csb336", "ko-intensities", "ko-limma", "sorted-lipids", "fcg-lipids",
+      "fcg", "gdx", "markers", "csb335-metadata", "csb336-metadata"),
+    plasma = c("sex-effects", "figure-data"), mouse = c("soares-pdf", "surma-data"))
   usage <- paste(
-    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|cf453|gdx|p14|human",
+    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|cf453|gdx|p14|human|assays|plasma|mouse",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
     "Optional file overrides use --KEY=PATH. The workflow plan lists filenames and allowed keys.")
   if (identical(args, "--help")) {

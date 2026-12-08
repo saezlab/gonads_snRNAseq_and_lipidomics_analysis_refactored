@@ -19,6 +19,10 @@ FCG/GDX reference for S8A–B and Table S9. It uses the released whole-hepatocyt
 gonad and chromosome t-statistics for Figures 2J–K and S9B. The eight-arm
 replacement analysis for S8C and Table S10 has its own GDX sample handoff.
 
+[Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
+uses original FCG count libraries for receptor CPM in S6C and Table S8. The
+raw-count FCG and male GDX fits in S7F are shared with the S8A–B adult reference.
+
 The entry runs the complete body under both `source()` and `Rscript`; there is no
 CLI parser, source guard, validate-only mode or output-directory override. Existing
 files under `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/` can be overwritten. Reproduction without changing

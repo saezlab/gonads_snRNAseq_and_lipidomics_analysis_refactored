@@ -17,18 +17,32 @@ RUNS = ROOT / "results/runs"
 INDEX = ROOT / "results/current_panels.md"
 WORKFLOWS = ROOT / "docs/WORKFLOW_REFERENCE.md"
 FIGURE = re.compile(r"Figure(S?\d+[A-Z])(?:_.*)?")
-TABLE = re.compile(r"(TableS\d+)(?:[a-z])?(?:_.*)?")
+TABLE = re.compile(r"(TableS\d+)([a-z])?(?:_.*)?")
 FORMATS = {".pdf", ".svg", ".png"}
 
 
-def replay_reference(path):
+def replay_entries(spec):
+    entries = {}
+    for entry in spec["entries"]:
+        components = entry.get("replay_components")
+        if components:
+            parent, = entry["refs"]
+            entries.update({ref: dict(entry, **component, parent_table=parent)
+                            for ref, component in components.items()})
+        else:
+            entries.update({ref: entry for ref in entry["refs"]})
+    return entries
+
+
+def replay_reference(path, entries):
     figure = FIGURE.fullmatch(path.stem)
     if figure and ((path.parent.name == "panels" and path.suffix in FORMATS)
                    or (path.parent.name == "source_data" and path.suffix == ".csv")):
         return "Fig" + figure[1]
     table = TABLE.fullmatch(path.stem)
     if table and path.parent.name == "supplementary_tables" and path.suffix == ".csv":
-        return table[1]
+        component = table[1] + (table[2] or "")
+        return component if component in entries else table[1]
     return None
 
 
@@ -38,7 +52,7 @@ def read_replays(entries, runs):
         if not run.is_dir() or not (run / "input_sha256.csv").is_file():
             raise ValueError(f"Missing completed replay or input provenance in {run}")
         for path in sorted(run.rglob("*")):
-            ref = replay_reference(path)
+            ref = replay_reference(path, entries)
             if ref is None:
                 continue
             if ref not in entries or entries[ref]["producer"] != producer:
@@ -79,14 +93,16 @@ def write_index(destination, staging, spec, entries, assets, runs):
             primary = next((p for p in tables if p.stem == source), tables[0])
             sources.append(link(source.replace("TableS", "Table S") + " source", primary))
         label = ref.replace("Fig", "Figure ").replace("TableS", "Table S")
-        return (f"| {link(label, INDEX, '#' + ref.lower())} | {entry['title']} | "
+        anchor = entry.get("parent_table", ref).lower()
+        return (f"| {link(label, INDEX, '#' + anchor)} | {entry['title']} | "
                 f"{workflow_links(entry)} | {' · '.join(direct + sources)} |")
 
     table = ["| Reference | Analysis | Producer and related workflows | Replay files |",
              "| --- | --- | --- | --- |"]
     n_panels = sum(ref.startswith("Fig") for ref in entries)
+    n_tables = len({entry.get("parent_table", ref) for ref, entry in entries.items() if ref.startswith("Table")})
     lines = ["# Manuscript replay outputs", "", f"**Manuscript revision** {spec['revision']}", "",
-             f"{n_panels} panels and {len(entries) - n_panels} supplementary table groups.", "",
+             f"{n_panels} panels and {n_tables} supplementary table groups.", "",
              "[File manifest and checksums](artifacts.csv) · " + link("Full manuscript index", INDEX)]
     for section in spec["sections"]:
         refs = [ref for ref, entry in entries.items() if section["id"] in entry["sections"]
@@ -100,7 +116,7 @@ def write_index(destination, staging, spec, entries, assets, runs):
     lines.extend(["", "## Run records", ""])
     for producer, run in runs:
         logs = [link(name, run / name) for name in ("README.md", "panel_manifest.csv", "run_manifest.json",
-                "input_sha256.csv", "sessionInfo.txt") if (run / name).is_file()]
+                "input_sha256.csv", "panel_inputs.csv", "sessionInfo.txt") if (run / name).is_file()]
         lines.append(f"- {producer} · {run.name} · " + " · ".join(logs))
     (staging / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     with (staging / "artifacts.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -131,7 +147,7 @@ def main():
         parser.error("Supply distinct run directories separate from --output")
     spec = json.loads((ROOT / "docs/manuscript_index.json").read_text(encoding="utf-8"))
     producers = {producer for producer, _ in runs}
-    entries = {ref: e for e in spec["entries"] if e.get("producer") in producers for ref in e["refs"]}
+    entries = {ref: e for ref, e in replay_entries(spec).items() if e.get("producer") in producers}
     if {e["producer"] for e in entries.values()} != producers:
         parser.error("Use producer IDs from docs/manuscript_index.json")
     try:

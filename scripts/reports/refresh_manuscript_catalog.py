@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import FORMATS, ROOT, RUNS, replay_reference
+from index_manuscript_replays import FORMATS, ROOT, RUNS, replay_entries, replay_reference
 
 
 MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
@@ -52,7 +52,7 @@ def read_replay(replay, entries):
                 or row["related_workflows"].split() != entry["workflows"]
                 or row["placement"] != entry.get("placement", "Results")):
             raise ValueError(f"Replay and manuscript index disagree for {ref}")
-        if (source in seen or replay_reference(source) != ref or run not in source.parents
+        if (source in seen or replay_reference(source, entries) != ref or run not in source.parents
                 or not source.is_file() or not source.stat().st_size):
             raise ValueError(f"Invalid or repeated replay artifact for {ref}: {source}")
         seen.add(source)
@@ -104,6 +104,16 @@ def catalog_entries(spec, entries, replays, paths):
             run, files = replays.get(ref, (None, []))
             tables[ref] = dict(describe(entry), replay_run=repo_path(run) if run else None,
                                files=[artifact(path, digest) for path, digest in files])
+            if entry.get("parent_table"):
+                tables[ref]["parent_table"] = entry["parent_table"]
+    for entry in spec["entries"]:
+        components = list(entry.get("replay_components", {}))
+        if components:
+            parent, = entry["refs"]
+            files = [file for component in components for file in tables[component]["files"]]
+            runs = {tables[component]["replay_run"] for component in components}
+            tables[parent] = dict(describe(entry), files=files, components=components,
+                                  replay_run=next(iter(runs)) if len(runs) == 1 else None)
     panels = {}
     for ref, path in paths.items():
         entry = entries[ref]
@@ -145,7 +155,7 @@ def catalog_entries(spec, entries, replays, paths):
 def build_catalog(replay, assembly):
     spec = json.loads(MANUSCRIPT_SPEC.read_text(encoding="utf-8"))
     workflow_spec = json.loads(WORKFLOW_SPEC.read_text(encoding="utf-8"))
-    entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
+    entries = replay_entries(spec)
     paths = panel_paths(spec["figures"])
     replays = read_replay(replay, entries)
     panels, tables, figures = catalog_entries(spec, entries, replays, paths)
@@ -164,8 +174,12 @@ def build_catalog(replay, assembly):
               "replay": artifact(replay / "artifacts.csv")}
     if assembly is not None:
         inputs["assembly"] = artifact(assembly / "panel_assembly.csv")
-    run_ledgers = {repo_path(run): {"input_provenance": artifact(run / "input_sha256.csv")}
-                   for run in sorted({run for run, _ in replays.values()})}
+    run_ledgers = {}
+    for run in sorted({run for run, _ in replays.values()}):
+        ledgers = {"input_provenance": artifact(run / "input_sha256.csv")}
+        if (run / "panel_inputs.csv").is_file():
+            ledgers["panel_inputs"] = artifact(run / "panel_inputs.csv")
+        run_ledgers[repo_path(run)] = ledgers
     return {"schema_version": 1, "manuscript_revision": spec["revision"], "path_base": "repository_root",
             "inputs": inputs, "replay_runs": run_ledgers,
             "sections": {section["id"]: section for section in spec["sections"]},

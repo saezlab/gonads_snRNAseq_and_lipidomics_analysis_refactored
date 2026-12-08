@@ -1,4 +1,4 @@
-# Hepatocyte inputs and the common limma-voom calculation used in Figure S8.
+# Hepatocyte inputs and shared limma-voom models for the follow-up panels.
 followup_hepatocyte_counts <- function(path) {
   object <- readRDS(path)
   meta <- object[[]]
@@ -36,4 +36,19 @@ followup_fit_table <- function(fit, term, feature = "gene") {
   data <- data.frame(feature_id = rownames(tt), tt[c("logFC", "t", "P.Value", "adj.P.Val")], row.names = NULL)
   names(data)[1L] <- feature
   data
+}
+
+followup_adult_liver_fits <- function(fcg, gdx) {
+  gonad <- factor(fcg$metadata$gonadal_type, levels = c("Ovaries", "Testes"))
+  surgery <- factor(gsub("-", "_", gdx$metadata$group), levels = c("f_g_v", "f_s_v", "m_g_v", "m_s_v"))
+  stopifnot(ncol(fcg$counts) == 43L, ncol(gdx$counts) == 22L,
+    identical(as.integer(table(gonad)), c(21L, 22L)),
+    identical(as.integer(table(surgery)), c(5L, 6L, 5L, 6L)))
+  design <- stats::model.matrix(~ gonad)
+  adult <- limma::eBayes(followup_voom(fcg$counts, gonad, design))
+  design <- followup_cell_design(surgery)
+  contrast <- limma::makeContrasts(gdx = m_g_v - m_s_v, levels = design)
+  surgery_fit <- followup_voom(gdx$counts, surgery, design)
+  gdx_fit <- limma::eBayes(limma::contrasts.fit(surgery_fit, contrast))
+  list(fcg = followup_fit_table(adult, "gonadTestes"), gdx = followup_fit_table(gdx_fit, "gdx"))
 }

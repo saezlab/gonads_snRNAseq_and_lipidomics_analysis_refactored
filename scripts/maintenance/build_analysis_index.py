@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 from urllib.parse import quote
 
 from repository_paths import ROOT
@@ -42,6 +43,19 @@ def build_manuscript_index(workflows, current_root):
 
     expected = {f"Fig{num}{letter}" for num, letters in spec["figures"].items() for letter in letters}
     expected.update(f"TableS{num}" for num in range(1, spec["table_count"] + 1))
+    components = set()
+    for entry in spec["entries"]:
+        declared = entry.get("replay_components", {})
+        if declared:
+            parent, = entry["refs"]
+            assert parent.startswith("TableS") and entry.get("producer") in workflows, (
+                "Table components require a supplementary table producer", parent
+            )
+            for ref, component in declared.items():
+                assert (re.fullmatch(re.escape(parent) + "[a-z]", ref) and ref not in components
+                        and set(component) == {"title", "sections"} and component["title"] and component["sections"]
+                        and set(component["sections"]) <= set(entry["sections"])), ("Invalid table component", ref)
+                components.add(ref)
     seen = set()
     entries_by_section = {key: [] for key in sections}
     backlinks = {workflow: [] for workflow in workflows}
@@ -52,7 +66,8 @@ def build_manuscript_index(workflows, current_root):
         assert set(refs) <= expected and not seen.intersection(refs), ("Unexpected or repeated reference", refs)
         assert entry.get("placement", "Results") in {"Results", "Methods"}, ("Unknown manuscript placement", refs)
         source_tables = entry.get("replay_source_tables", [])
-        assert all(source.startswith("TableS") and source in expected for source in source_tables), (
+        assert all(source.startswith("TableS") and (source in expected or source in components)
+                   for source in source_tables), (
             "Unknown replay source table", refs, source_tables
         )
         seen.update(refs)
@@ -64,12 +79,13 @@ def build_manuscript_index(workflows, current_root):
         related = entry["workflows"]
         assert set(related) <= workflows.keys(), ("Unknown related workflow", refs)
         assets = entry.get("assets", [])
-        if entry["state"] == "output":
+        partial_table = entry["state"] == "partial" and all(ref.startswith("TableS") for ref in refs)
+        if entry["state"] == "output" or partial_table and producer is not None:
             assert producer in workflows and producer not in related and assets, (
                 "Workflow output requires an identified producer and an artifact", refs
             )
         else:
-            assert producer is None, ("Producer requires a workflow output entry", refs)
+            assert producer is None, ("Producer requires a workflow output or partial supplementary table", refs)
         if entry["state"] == "saved":
             assert assets, ("Saved external output requires an artifact", refs)
         for asset in assets:

@@ -19,6 +19,19 @@ shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S12B.
 uses the released vehicle-only table as a cross-check on the merged eight-arm
 lipid input for Figure S8D and Table S10.
 
+[Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
+reads this workflow's saved Testes vs Ovaries effects for Figure S3B. The
+male-versus-female comparison in the sorted cohort uses one pooled
+negative-ion lipid profile per mouse. Its fit is the sorted component of Table S3.
+
+Workflow 19 checks its feature-level Testes minus Ovaries fit against this
+workflow's released effects before refitting the 43 shared mice at
+sum-composition resolution. The
+[mouse liver replay](19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison)
+matches the FCG fits to Soares and Surma for S2C and Table S3a. The
+[plasma replay](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
+matches FCG to Beyene for Figures 1J–L, S3A and Table S3b.
+
 Both `source()` and `Rscript` execute the complete body. There is no CLI parser,
 validate-only, source guard or output-root option; named outputs under
 `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/` can be overwritten. Use an isolated checkout/copy for a fresh

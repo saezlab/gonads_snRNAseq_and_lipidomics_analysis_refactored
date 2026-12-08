@@ -198,13 +198,52 @@ Use `--panels=4A,S17B` for the compact FCG replay. The full FCG replay also
 uses the scored object's expression and count layers. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 
+### Local assay panel replay
+
+Workflow 19 also renders 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A
+and S23C, together with Tables S8 and S21. The
+[assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
+lists the project-local inputs, overrides and related workflows.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
+```
+
+### Published human plasma lipid replay
+
+Workflow 19 rebuilds Table S3b and renders Figure 1J–L and S3A from the
+published Beyene supplements and the 43 FCG mice shared with RNA. The
+[plasma replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
+gives the download commands, contrast columns and matching rules.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
+  --input=results/runs/beyene_2020 --output=results/runs/workflow19_beyene_plasma_20261208_verified
+```
+
+### Published mouse liver lipid replay
+
+Workflow 19 rebuilds Figure S2C and Table S3a from the Soares Figure 5
+vector PDF, the Surma supplementary workbook and the shared FCG lipid
+reference. The [mouse liver replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison)
+gives the source files, download commands and model definitions.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
+  --input=results/runs/published_mouse_lipidomes_20261208 \
+  --output=results/runs/workflow19_mouse_lipidomes_20261208_verified
+```
+
 ### Consolidated manuscript replay index
 
 Use the report indexer on completed runs to link panels, source CSVs and
 supplementary tables by manuscript section. It verifies that all references
 for each supplied producer are present, records SHA-256 per file and links
 each result to its workflow and input provenance. Provide one `--run` per
-completed output directory. Workflow 19 supplies five directories.
+completed output directory. The example uses the five December cohort
+directories, the local assays and both published lipidome runs for
+Workflow 19. Table S3a and S3b have their own replay and source links.
 
 ```sh
 run_dir=results/runs
@@ -216,7 +255,10 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run MOON_MANUSCRIPT "$run_dir/revised_moon_panels_verified_20261204" \
   --run 19 "$cohort_run/fcg" --run 19 "$cohort_run/gdx_verified" \
   --run 19 "$cohort_run/cf453_assembly" --run 19 "$cohort_run/p14_assembly" --run 19 "$cohort_run/human_verified" \
-  --output "$run_dir/manuscript_replay_20261204_assembly"
+  --run 19 "$run_dir/workflow19_local_assays_20261208_verified" \
+  --run 19 "$run_dir/workflow19_beyene_plasma_20261208_verified" \
+  --run 19 "$run_dir/workflow19_mouse_lipidomes_20261208_verified" \
+  --output "$run_dir/manuscript_replay_20261208_published_lipidomes"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -224,7 +266,7 @@ cutoff and depth comparison (S13A and Table S17) under Methods. The selected
 four-layer Factor 1 network remains the Results reference.
 
 The [saved-panel plan](docs/workflow_plans/saved_manuscript_panels.md#pending-source-files)
-tracks the independent sources for Figures 1J–L, S19B and Table S23.
+tracks the remaining source handoff for Figure S19B and Table S23.
 
 ### Refresh the current figure panels and catalog
 
@@ -237,7 +279,7 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261204_assembly \
+  --replay results/runs/manuscript_replay_20261208_published_lipidomes \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 

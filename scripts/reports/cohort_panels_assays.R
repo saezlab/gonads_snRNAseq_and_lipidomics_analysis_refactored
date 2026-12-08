@@ -1,0 +1,96 @@
+# Local assay mode for the manuscript cohort workflow.
+source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
+source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
+
+assays_cohort_panels <- function(input, panels, overrides = character()) {
+  bulk <- file.path(input, "bulk_rnaseq")
+  proteome <- file.path(input, "cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
+  paths <- c(
+    april = file.path(bulk, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
+    csb335 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb335.tsv"),
+    csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
+    "ko-intensities" = file.path(proteome, "Full_dataset_V1.csv"),
+    "ko-limma" = file.path(proteome, "Limma_results_V1.csv"),
+    "sorted-lipids" = file.path(input, "metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar"),
+    "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
+    fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
+    markers = "data/RNA/zonation/current/Zonation_Genes.csv")
+  paths[names(overrides)] <- unname(overrides)
+  required <- list("3E" = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
+    S3B = c("sorted-lipids", "fcg-lipids"), S6C = "fcg", S7F = c("fcg", "gdx"),
+    S14A = "april", S14B = "csb336", S15B = "csb336", S16A = "csb335", S23C = c("april", "markers"))
+  for (panel in c("S14B", "S15B", "S16A")) {
+    optional <- paste0(required[[panel]], "-metadata")
+    required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
+  }
+  required <- required[panels]
+  paths <- cohort_paths(".", character(), paths[unique(unlist(required, use.names = FALSE))])
+  paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
+  stopifnot(all(!dir.exists(paths)))
+  provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
+    sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
+    sha256_scope = "file_bytes", verification = "direct_file_bytes")
+  panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
+    keys <- required[[panel]]
+    data.frame(panel = panel, input = keys, path = unname(paths[keys]))
+  }))
+  paths <- as.list(paths)
+
+  index <- jsonlite::read_json("docs/manuscript_index.json")
+  section_for <- function(ref) {
+    entry <- Filter(function(x) ref %in% x$refs, index$entries)
+    stopifnot(length(entry) == 1L)
+    section <- Filter(function(x) x$id == entry[[1L]]$sections[[1L]], index$sections)
+    stopifnot(length(section) == 1L)
+    section[[1L]]$folder
+  }
+  panel_sections <- stats::setNames(vapply(paste0("Fig", panels), section_for, character(1L)), panels)
+  result <- list(panels = list(), tables = list(), provenance = provenance, panel_inputs = panel_inputs,
+    panel_sections = panel_sections, table_sections = c(
+      TableS8_hormone_receptor_expression_by_celltype = section_for("TableS8"),
+      TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
+  if ("april" %in% names(paths)) {
+    counts <- assay_april_counts(paths[["april"]])
+    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, c("Cyp2d9", "Cyp2c38"))
+    if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
+    if ("S14A" %in% panels) result$panels[["S14A"]] <- assay_april_markers(counts)
+    if ("S23C" %in% panels) result$panels[["S23C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
+    rm(counts)
+  }
+  if ("3I" %in% panels) result$panels[["3I"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
+  if ("S3B" %in% panels) result$panels[["S3B"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
+  if ("S6C" %in% panels) {
+    receptors <- assay_receptor_panel(paths[["fcg"]])
+    result$panels[["S6C"]] <- receptors$panel
+    result$tables$TableS8_hormone_receptor_expression_by_celltype <- receptors$table
+  }
+  if ("S7F" %in% panels) result$panels[["S7F"]] <- assay_growth_hormone_panel(paths[["fcg"]], paths[["gdx"]])
+  if ("csb336" %in% names(paths)) {
+    rna <- assay_csb_counts(paths[["csb336"]], "CSB336", c("Neg2", "Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
+      paths[["csb336-metadata"]])
+    fit <- assay_csb_fit(rna, "Neg2", c("Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a", "Ptgs2"))
+    if ("S14B" %in% panels) {
+      result$panels[["S14B"]] <- assay_csb_knockdown_panel(fit, efficiency = TRUE)
+      result$panels[["S14B"]]$data$limma <- fit$table
+      result$panels[["S14B"]]$data$roster <- fit$metadata
+    }
+    if ("S15B" %in% panels) {
+      result$panels[["S15B"]] <- assay_csb_knockdown_panel(fit, efficiency = FALSE)
+      result$panels[["S15B"]]$data$roster <- fit$metadata
+    }
+    rm(rna, fit)
+  }
+  if ("S16A" %in% panels) {
+    rna <- assay_csb_counts(paths[["csb335"]], "CSB335", c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
+      paths[["csb335-metadata"]])
+    lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO"))
+    result$panels[["S16A"]] <- lipid_treatment$panel
+    result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
+  }
+  result$panels <- result$panels[panels]
+  result$description <- c(
+    "The panel input ledger identifies the exact files opened for each exported panel.",
+    "CSB count headers supply sample IDs and condition blocks. Each roster records whether the separate sequencing sheet was checked.",
+    "The S3B fit supplies the sorted-lipid component of Table S3. The S14B fit supplies the CSB336 component of Table S20.")
+  result
+}

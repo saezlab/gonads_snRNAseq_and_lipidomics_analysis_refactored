@@ -1,16 +1,8 @@
 # P14 hepatocyte comparison against count-based FCG and vehicle GDX fits.
 p14_adult_reference <- function(fcg, gdx) {
-  fgonad <- factor(fcg$metadata$gonadal_type, levels = c("Ovaries", "Testes"))
-  ggroup <- factor(gsub("-", "_", gdx$metadata$group), levels = c("f_g_v", "f_s_v", "m_g_v", "m_s_v"))
-  stopifnot(ncol(fcg$counts) == 43L, ncol(gdx$counts) == 22L,
-    identical(as.integer(table(fgonad)), c(21L, 22L)), identical(as.integer(table(ggroup)), c(5L, 6L, 5L, 6L)))
-  design <- stats::model.matrix(~ fgonad)
-  full <- followup_voom(fcg$counts, fgonad, design)
-  adult <- followup_fit_table(limma::eBayes(full), "fgonadTestes")
-  design <- followup_cell_design(ggroup)
-  coef <- limma::makeContrasts(gdx = m_g_v - m_s_v, levels = design)
-  surgery <- limma::eBayes(limma::contrasts.fit(followup_voom(gdx$counts, ggroup, design), coef))
-  gdx_fit <- followup_fit_table(surgery, "gdx")
+  fits <- followup_adult_liver_fits(fcg, gdx)
+  adult <- fits$fcg
+  gdx_fit <- fits$gdx
   adult <- data.frame(gene = adult$gene, fcg_t = adult$t, fcg_fdr = adult$adj.P.Val, adult_logFC = adult$logFC,
     gdx_t = gdx_fit$t[match(adult$gene, gdx_fit$gene)])
   adult$sex_biased <- adult$fcg_fdr < .05

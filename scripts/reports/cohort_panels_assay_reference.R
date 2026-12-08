@@ -1,0 +1,220 @@
+# FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
+assay_scaled_box <- function(points, tests, colours, axis_title, width, height) {
+  bracket <- data.frame(facet = tests$facet, x = 1, xend = 2, y = 1.08)
+  labels <- transform(tests, x = 1.5, y = 1.12)
+  plot <- ggplot2::ggplot(points, ggplot2::aes(group, scaled, fill = facet)) +
+    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .25) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, seed = 1L), size = .95) +
+    ggplot2::geom_segment(data = bracket, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
+      inherit.aes = FALSE, linewidth = .25) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label),
+      inherit.aes = FALSE, family = manuscript_panel_font, size = 6.3 / ggplot2::.pt, vjust = 0) +
+    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_y_continuous(breaks = c(0, .5, 1)) +
+    ggplot2::coord_cartesian(ylim = c(0, 1.24)) +
+    ggplot2::labs(x = NULL, y = axis_title) + msp_theme(7.5) +
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "bold"))
+  msp_panel(plot, list(points = points, tests = tests), width, height)
+}
+
+assay_ko_proteomics_panel <- function(path, stats_path) {
+  dataset <- cohort_csv(path)
+  intensities <- grep("^norm_Intensity_(Female|Male)_(KO|WT)_", names(dataset), value = TRUE)
+  cyp <- dataset[dataset$Gene == "Cyp2c38" & !is.na(dataset$Gene), intensities, drop = FALSE]
+  stopifnot(nrow(cyp) == 1L, length(intensities) > 0L)
+  points <- data.frame(sample = sub("^norm_Intensity_", "", intensities),
+    facet = factor(sub("^norm_Intensity_(Female|Male)_.*$", "\\1", intensities), levels = c("Female", "Male")),
+    group = factor(sub("^norm_Intensity_(Female|Male)_(KO|WT)_.*$", "\\2", intensities),
+      levels = c("WT", "KO"), labels = c("+/+", "+/−")),
+    intensity = as.numeric(cyp[1L, ]))
+  points$measured <- !is.na(points$intensity)
+  measured <- points$intensity[points$measured]
+  stopifnot(!anyDuplicated(points$sample), all(is.finite(measured) & measured >= 0), max(measured) > 0)
+  points$scaled <- points$intensity / max(measured)
+
+  limma_results <- cohort_csv(stats_path)
+  comparisons <- c(Female = "Female_KO - Female_WT", Male = "Male_KO - Male_WT")
+  tests <- dplyr::filter(limma_results, Gene == "Cyp2c38", comparison %in% comparisons)
+  msp_require(tests, "pvalue", "comparison")
+  stopifnot(setequal(tests$comparison, unname(comparisons)), all(tests$pvalue > 0 & tests$pvalue <= 1))
+  tests <- dplyr::transmute(tests, comparison, facet = factor(sub("_.*", "", comparison), levels = names(comparisons)),
+    p_value = pvalue, label = sprintf("p = %.2g", pvalue))
+  result <- assay_scaled_box(points[points$measured, ], tests,
+    stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
+    "CYP2C38 protein\n(max-normalised)", 44, 42)
+  result$data$sample_qc <- points[, c("sample", "facet", "group", "measured")]
+  result
+}
+
+assay_sorted_lipid_lines <- function(path) {
+  if (!endsWith(path, ".tar")) return(readLines(path, warn = FALSE))
+  archive_dir <- tempfile("sorted_lipids_")
+  dir.create(archive_dir)
+  on.exit(unlink(archive_dir, recursive = TRUE), add = TRUE)
+  members <- utils::untar(path, list = TRUE)
+  member <- "20261106_Lipidomics_Hepatocytes_Exp1/20261106_Lipidomics_Hepatocytes_Exp1_neg.zip"
+  stopifnot(sum(members == member) == 1L)
+  status <- utils::untar(path, files = member, exdir = archive_dir)
+  zip <- file.path(archive_dir, member)
+  stopifnot(status == 0L, file.exists(zip))
+  input <- unz(zip, "RawData/RawData_curated_raw.txt", open = "r")
+  on.exit(close(input), add = TRUE, after = FALSE)
+  readLines(input, warn = FALSE)
+}
+
+assay_sorted_lipid_panel <- function(path, reference) {
+  raw <- sub("\r$", "", assay_sorted_lipid_lines(path))
+  input <- utils::read.delim(text = raw[-seq_len(4L)], check.names = FALSE, quote = "")
+  msp_require(input, c("Metabolite name", "Ontology"))
+  samples <- grep("^[0-9]+_M[0-9]+_P[CP]$", names(input), value = TRUE)
+  qc <- grep("^QC", names(input), value = TRUE)
+  mouse <- as.integer(sub("^[0-9]+_M([0-9]+)_.*$", "\\1", samples))
+  zone <- sub("^.*_(P[CP])$", "\\1", samples)
+  stopifnot(length(samples) == 20L, length(qc) == 8L, setequal(mouse, 1:10),
+    setequal(zone, c("PC", "PP")), all(table(mouse, zone) == 1L))
+  features <- input[!startsWith(input[["Metabolite name"]], "IS"), ]
+  features <- features[order(rowMeans(features[qc]), decreasing = TRUE), ]
+  features <- features[!duplicated(features[["Metabolite name"]]), ]
+  matrix <- log2(as.matrix(features[samples]))
+  rownames(matrix) <- features[["Metabolite name"]]
+  stopifnot(nrow(matrix) > 0L, all(is.finite(matrix)))
+  centred <- sweep(matrix, 2L, apply(matrix, 2L, stats::median))
+  pooled <- vapply(1:10, function(id) rowMeans(centred[, mouse == id, drop = FALSE]), numeric(nrow(matrix)))
+  rownames(pooled) <- rownames(matrix)
+  colnames(pooled) <- paste0("M", 1:10)
+  sex <- factor(ifelse(1:10 <= 5L, "male", "female"), levels = c("female", "male"))
+  fit <- limma::eBayes(limma::lmFit(pooled, stats::model.matrix(~ sex)))
+  effects <- followup_fit_table(fit, "sexmale", "lipid")
+  effects$class <- features$Ontology[match(effects$lipid, features[["Metabolite name"]])]
+  effects$lipid_fcg <- sub("^(\\S+) (.*)$", "\\1(\\2)", sub("^.*\\|", "", effects$lipid))
+  env <- new.env(parent = emptyenv())
+  load(reference, envir = env)
+  fcg <- env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
+  msp_require(fcg, c("logFC", "t", "adj.P.Val"), "ID")
+  matched <- match(effects$lipid_fcg, fcg$ID)
+  effects$fcg_logFC <- fcg$logFC[matched]
+  effects$fcg_t <- fcg$t[matched]
+  effects$fcg_adj.P.Val <- fcg$adj.P.Val[matched]
+  points <- effects[!is.na(effects$fcg_t) & !duplicated(effects$lipid_fcg), ]
+  significant <- points$fcg_adj.P.Val < .05
+  stopifnot(nrow(points) > 1L, any(significant), !anyNA(significant))
+  summary <- data.frame(matched_lipids = nrow(points), fcg_bh_lipids = sum(significant),
+    spearman_rho = stats::cor(points$fcg_t, points$t, method = "spearman"),
+    same_direction = sum(sign(points$t[significant]) == sign(points$fcg_t[significant])))
+  summary$same_direction_pct <- 100 * summary$same_direction / summary$fcg_bh_lipids
+  points$direction <- ifelse(!significant, "Other", ifelse(points$fcg_t > 0, "Testes", "Ovaries"))
+  points$fcg_t_display <- pmax(-20, pmin(20, points$fcg_t))
+  points <- points[order(points$direction != "Other"), ]
+  colours <- c(get_color_palette("gonadal"), Other = "grey75")
+  plot <- ggplot2::ggplot(points, ggplot2::aes(fcg_t_display, t, colour = direction)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey65") +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey65") +
+    ggplot2::geom_point(size = .8, stroke = 0) +
+    ggplot2::scale_colour_manual(values = colours, breaks = c("Ovaries", "Testes"),
+      labels = c("Female-biased", "Male-biased"), name = "FCG") +
+    ggplot2::labs(x = "FCG whole-liver t (testes − ovaries)", y = "Sorted hepatocytes t (male − female)",
+      subtitle = sprintf("Spearman ρ = %.2f  •  %d matched lipids", summary$spearman_rho, summary$matched_lipids),
+      caption = sprintf("%.0f%% agree in direction among %d FCG BH-significant lipids",
+        summary$same_direction_pct, summary$fcg_bh_lipids)) + msp_theme() +
+    ggplot2::theme(legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0, size = 6.4),
+      plot.subtitle = ggplot2::element_text(size = 7))
+  roster <- data.frame(sample = samples, mouse = paste0("M", mouse), zone = zone, sex = sex[mouse])
+  message("Sorted lipids: ", nrow(matrix), " species × ", ncol(matrix), " fractions (",
+    paste(utils::head(samples, 4L), collapse = ", "), ")")
+  msp_panel(plot, list(points = points, summary = summary, sorted_lipid_effects = effects, roster = roster), 79, 69)
+}
+
+assay_receptor_panel <- function(path) {
+  receptors <- c("Ghr", "Esr1", "Ar", "Esr2", "Gper1")
+  cell_types <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
+  object <- readRDS(path)
+  metadata <- object[[]]
+  counts <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
+  rm(object)
+  msp_require(metadata, c("cell_type", "gonadal_type"), c("sample_name", "cell_type"))
+  stopifnot(identical(rownames(metadata), colnames(counts)), all(receptors %in% rownames(counts)),
+    setequal(metadata$cell_type, cell_types), all(Matrix::colSums(counts) > 0),
+    setequal(metadata$gonadal_type, c("Ovaries", "Testes")))
+  group_n <- table(metadata$cell_type, factor(metadata$gonadal_type, levels = c("Ovaries", "Testes")))
+  stopifnot(all(group_n[, "Ovaries"] == 21L), all(group_n[, "Testes"] == 22L))
+  cpm <- edgeR::cpm(counts)[receptors, , drop = FALSE]
+  rm(counts)
+  points <- data.frame(pseudobulk = rep(colnames(cpm), each = length(receptors)),
+    gene = factor(rep(receptors, ncol(cpm)), levels = receptors), cpm = as.vector(cpm))
+  points <- cbind(points, metadata[points$pseudobulk, c("sample_name", "cell_type", "gonadal_type")])
+  points$cell_type <- factor(points$cell_type, levels = cell_types)
+  points$gonadal_type <- factor(points$gonadal_type, levels = c("Ovaries", "Testes"))
+  summarise_cpm <- function(data) {
+    dplyr::summarise(data, n_mice = dplyr::n(), mean_cpm = mean(cpm), sd_cpm = stats::sd(cpm),
+      median_cpm = stats::median(cpm), .groups = "drop")
+  }
+  by_sex <- summarise_cpm(dplyr::group_by(points, cell_type, gonadal_type, gene))
+  combined <- dplyr::mutate(summarise_cpm(dplyr::group_by(points, cell_type, gene)), gonadal_type = "All")
+  table <- dplyr::bind_rows(combined, dplyr::mutate(by_sex, gonadal_type = as.character(gonadal_type)))
+  table <- table |>
+    dplyr::select(cell_type, gonadal_type, gene, n_mice, mean_cpm, sd_cpm, median_cpm) |>
+    dplyr::arrange(cell_type, factor(gonadal_type, levels = c("All", "Ovaries", "Testes")), gene) |>
+    dplyr::mutate(dplyr::across(c(mean_cpm, sd_cpm, median_cpm), ~signif(.x, 4L)))
+  plot <- ggplot2::ggplot(points, ggplot2::aes(gene, cpm + .1, colour = gonadal_type)) +
+    ggplot2::geom_errorbar(data = by_sex, ggplot2::aes(y = mean_cpm + .1, ymin = mean_cpm + .1, ymax = mean_cpm + .1),
+      position = ggplot2::position_dodge(width = .75), width = .55, linewidth = .4) +
+    ggplot2::geom_point(position = ggplot2::position_jitterdodge(jitter.width = .22, dodge.width = .75, seed = 1L),
+      size = .65, alpha = .75) +
+    ggplot2::facet_grid(cols = ggplot2::vars(cell_type)) +
+    ggplot2::scale_colour_manual(values = get_color_palette("gonadal"), name = NULL) +
+    ggplot2::scale_y_log10(breaks = c(.1, 1, 10, 100, 1e3, 1e4), labels = c("0", "1", "10", "100", "1,000", "10,000")) +
+    ggplot2::labs(x = NULL, y = "Counts per million") + msp_theme() +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, face = "italic"),
+      strip.background = ggplot2::element_blank(), legend.position = "top")
+  message("Receptor CPM: ", ncol(cpm), " cell-type pseudobulks (",
+    paste(utils::head(colnames(cpm), 3L), collapse = ", "), ")")
+  list(panel = msp_panel(plot, list(points = points, means = by_sex), 150, 56), table = table)
+}
+
+assay_growth_hormone_panel <- function(fcg, gdx) {
+  fits <- followup_adult_liver_fits(followup_hepatocyte_counts(fcg), followup_hepatocyte_counts(gdx))
+  genes <- c("Cux2", "Bcl6", "Stat5a", "Stat5b")
+  terms <- c("FCG gonadal bias", "Male gonadectomy")
+  points <- dplyr::bind_rows(lapply(seq_along(terms), function(i) {
+    fit <- fits[[i]]
+    rows <- match(genes, fit$gene)
+    stopifnot(!anyNA(rows))
+    dplyr::mutate(fit[rows, ], contrast = terms[i])
+  }))
+  points$gene <- factor(points$gene, levels = genes)
+  points$contrast <- factor(points$contrast, levels = terms)
+  points$direction <- ifelse(points$contrast == terms[2L], terms[2L], ifelse(points$t < 0, "Ovaries", "Testes"))
+  points$star <- ifelse(points$adj.P.Val < .001, "***", ifelse(points$adj.P.Val < .01, "**",
+    ifelse(points$adj.P.Val < .05, "*", "")))
+  gdx_t <- fits$gdx$t[match(fits$fcg$gene, fits$gdx$gene)]
+  include <- fits$fcg$adj.P.Val < .05 & is.finite(gdx_t)
+  matched <- fits$fcg[include, ]
+  matched$gdx_t <- gdx_t[include]
+  matched$reversed <- sign(matched$t) != sign(matched$gdx_t)
+  matched$top_quartile <- abs(matched$t) >= stats::quantile(abs(matched$t), .75)
+  reversal <- data.frame(set = factor(c("All", "Top 25% |t|"), levels = c("All", "Top 25% |t|")),
+    n = c(nrow(matched), sum(matched$top_quartile)),
+    n_reversed = c(sum(matched$reversed), sum(matched$reversed & matched$top_quartile)))
+  reversal$pct <- 100 * reversal$n_reversed / reversal$n
+  dodge <- ggplot2::position_dodge(width = .8)
+  left <- ggplot2::ggplot(points, ggplot2::aes(gene, t, group = contrast)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
+    ggplot2::geom_col(ggplot2::aes(fill = direction), width = .72, position = dodge) +
+    ggplot2::geom_text(ggplot2::aes(y = t + sign(t) * .65, label = star), position = dodge,
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
+    ggplot2::scale_fill_manual(values = c(get_color_palette("gonadal"), "Male gonadectomy" = "grey35"),
+      labels = c(Ovaries = "Ovaries bias", Testes = "Testes bias"), name = NULL) +
+    ggplot2::labs(x = NULL, y = "Hepatocyte moderated t") + msp_theme() +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(face = "italic"), legend.position = "top")
+  right <- ggplot2::ggplot(reversal, ggplot2::aes(set, pct)) +
+    ggplot2::geom_col(width = .66, fill = "grey35") +
+    ggplot2::geom_hline(yintercept = 50, linewidth = .25, linetype = "dashed", colour = "grey65") +
+    ggplot2::geom_text(ggplot2::aes(label = sprintf("%.1f%%", pct)), vjust = -.45,
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
+    ggplot2::scale_x_discrete(labels = sprintf("%s\nn = %s", reversal$set, format(reversal$n, big.mark = ",", trim = TRUE))) +
+    ggplot2::scale_y_continuous(breaks = c(0, 50, 100), limits = c(0, 107)) +
+    ggplot2::labs(x = "Sex-biased genes", y = "% reversed after\nmale gonadectomy") + msp_theme()
+  msp_panel(patchwork::wrap_plots(left, right, widths = c(2.15, 1)),
+    list(points = points, reversal = reversal, matched_genes = matched), 148, 56)
+}

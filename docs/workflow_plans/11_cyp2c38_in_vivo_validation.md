@@ -24,6 +24,10 @@ changes. Consolidation changes paths and execution organization; statistical
 helper implementations and primary numerical results are preserved. Workflow
 07's primary-hepatocyte siRNA experiments remain separate.
 
+The companion [Figure 3I assay replay](19_manuscript_cohort_panels.md#local-assay-replay)
+uses P4562 protein intensities and the saved within-sex weighted limma
+contrasts. The observed protein values are scaled to their common maximum.
+
 ## Sections and execution order
 
 1. **Configuration:** source `scripts/support_functions.R`, enable the existing
