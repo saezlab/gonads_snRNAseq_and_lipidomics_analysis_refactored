@@ -1,4 +1,6 @@
-"""Check availability classification with tiny synthetic inputs; no analyses run."""
+"""Test the workflow and manuscript documentation checks with small files."""
+import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -8,6 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/maintenance"))
 import build_workflow_documentation as docs
+import build_analysis_index as index
 
 
 class InputAvailability(unittest.TestCase):
@@ -87,6 +90,58 @@ class WorkflowIdentifiers(unittest.TestCase):
     def test_unknown_call_is_rejected(self):
         with self.assertRaisesRegex(AssertionError, "Unknown called workflow ID"):
             self.check_contract(calls=["UNKNOWN_CALL"])
+
+
+class ManuscriptIndex(unittest.TestCase):
+    def test_code_snapshot_tracks_workflow_and_shared_edits(self):
+        mapped = "scripts/workflows/ko.R"
+        shared = "scripts/config/plotting_themes.R"
+        local = "results/runs/local.json"
+        workflow = {"id": "11", "entrypoints": [mapped], "evidence": [mapped + ":1-3"]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(docs, "ROOT", Path(folder)):
+            for name in (mapped, shared, local):
+                path = Path(folder) / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("original")
+            before, count = docs.code_snapshot([workflow], {mapped, shared, local})
+            self.assertEqual(count, 2)
+            (Path(folder) / local).write_text("new private run")
+            self.assertEqual(docs.code_snapshot([workflow], {mapped, shared, local})[0], before)
+            (Path(folder) / mapped).write_text("changed KO contrast")
+            after, _ = docs.code_snapshot([workflow], {mapped, shared, local})
+            self.assertNotEqual(after["workflows"]["11"], before["workflows"]["11"])
+            self.assertEqual(after["shared_directories"], before["shared_directories"])
+            (Path(folder) / shared).write_text("changed colours")
+            latest, _ = docs.code_snapshot([workflow], {mapped, shared, local})
+            self.assertEqual(latest["workflows"], after["workflows"])
+            self.assertNotEqual(latest["shared_directories"], after["shared_directories"])
+            source = '{\n  "revision": "draft"\n}\n'
+            generated = docs.render_snapshot(source, before)
+            self.assertEqual(json.loads(docs.render_snapshot(generated, latest)),
+                             {"revision": "draft", "code_snapshot": latest})
+
+    def test_canon_checks_manifest_scope_and_bytes(self):
+        spec = {"figures": {"S7": "E"}, "entries": [{"refs": ["FigS7E"], "producer": "19"}]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(index, "ROOT", Path(folder)):
+            root = Path(folder)
+            asset_dir = root / index.CANON / "FigureS7"
+            asset_dir.mkdir(parents=True)
+            inventory = {f"{index.CANON}/panel_manifest.csv"}
+            with (root / index.CANON / "panel_manifest.csv").open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(("reference", "format", "file", "sha256"))
+                for fmt in ("pdf", "svg", "png"):
+                    relative = f"FigureS7/FigureS7E.{fmt}"
+                    data = fmt.encode()
+                    (root / index.CANON / relative).write_bytes(data)
+                    inventory.add(f"{index.CANON}/{relative}")
+                    writer.writerow(("FigS7E", fmt, relative, hashlib.sha256(data).hexdigest()))
+            self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 3)
+            with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
+                index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
+            (asset_dir / "FigureS7E.pdf").write_bytes(b"edited")
+            with self.assertRaisesRegex(AssertionError, "checksum changed"):
+                index.check_canonical_panels(spec, inventory)
 
 
 if __name__ == "__main__":

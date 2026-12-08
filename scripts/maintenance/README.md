@@ -8,7 +8,7 @@ Run from the repository root. None of these tools stages, commits or pushes.
 | `verify_repository_organization.py --require-full-archive` | Verify every retained local archive/result/input record and approved scientific bytes |
 | `verify_repository_organization.py` | Verify available records and mandatory current inputs; report absent external payloads separately |
 | `build_analysis_index.py` | Render the manuscript index and reverse references from the curated mapping, or invoke the full documentation build |
-| `build_workflow_documentation.py` / `--check` | Render or validate the workflow contracts and manuscript index, including source coverage, registry keys, panel labels and artifact paths |
+| `build_workflow_documentation.py` / `--check` / `--check-shared` | Render the workflow and manuscript indices, validate the code snapshot and canon, or check the shared contract from a sparse checkout |
 | `export_pseudobulk_csv.R` | Export or verify seven declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
 | `build_pseudobulk_input_index.py` | Rebuild the public CSV/JSON input hash index; never includes RDS objects |
 | `repository_paths.py` | Shared Python resolver for original paths in immutable provenance |
@@ -25,11 +25,15 @@ The cleanup changes paths, defaults and documentation, not scientific results. T
 ```sh
 python3 scripts/maintenance/build_workflow_documentation.py
 python3 scripts/maintenance/build_workflow_documentation.py --check
+python3 scripts/maintenance/build_workflow_documentation.py --check-shared
 ```
 
 This generates `docs/WORKFLOW_REFERENCE.md`, `docs/analysis_catalog.csv`,
-`docs/workflow_dependencies.csv` and `results/current_panels.md`. Update
-`docs/manuscript_index.json` when panel labels, results or handoffs change.
-The builder checks complete panel and table coverage against the declared
-inventory and verifies artifact and workflow links. Availability reflects the
-tracked files and local checkout, including CSV transport payloads.
+`docs/workflow_dependencies.csv` and `results/current_panels.md` and updates
+the `code_snapshot` field in `docs/manuscript_index.json`. The snapshot hashes
+maintained source files and each workflow's declared code. Review the curated
+index when panel labels, results or handoffs change. The builder verifies
+panel and table coverage, workflow and artifact links, and the canon panel
+checksums. The full builder inventories the local checkout, including CSV
+transport payloads. GitHub uses `--check-shared` and checks the generated
+documentation against its recorded availability labels.

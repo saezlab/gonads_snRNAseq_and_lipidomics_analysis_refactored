@@ -1,4 +1,6 @@
 """Render the manuscript index from curated references to workflow outputs."""
+import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ from repository_paths import ROOT
 
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
+CANON = "results/figure_panels"
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -33,11 +36,55 @@ def workflow_anchor(workflow):
     return f"workflow-{workflow.lower()}"
 
 
-def build_manuscript_index(workflows, current_root):
+def check_canonical_panels(spec, inventory):
+    """Validate the published panel shelf using only its files and the index."""
+    entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
+    stems = {f"Fig{figure}{letter}": f"Figure{figure}/Figure{figure}{letter}"
+             for figure, letters in spec["figures"].items() for letter in letters}
+    formats = {"pdf", "png", "svg"}
+    ledger = f"{CANON}/panel_manifest.csv"
+    recorded = set()
+    panels = {}
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            ref, fmt = row["reference"], row["format"]
+            assert ref in stems and entries[ref].get("producer"), (
+                "Canonical panel requires an indexed workflow producer", ref
+            )
+            assert fmt in formats and row["file"] == f"{stems[ref]}.{fmt}", (
+                "Canonical panel path or format disagrees with the manuscript label", row
+            )
+            path = f"{CANON}/{row['file']}"
+            asset = ROOT / path
+            assert path in inventory and path not in recorded and asset.is_file() and not asset.is_symlink(), (
+                "Missing, duplicate or invalid canonical panel file", path
+            )
+            with asset.open("rb") as data:
+                assert hashlib.file_digest(data, "sha256").hexdigest() == row["sha256"], (
+                    "Canonical panel checksum changed; refresh its verified export", path
+                )
+            recorded.add(path)
+            panels.setdefault(ref, set()).add(fmt)
+    assert panels, "Canonical panel manifest is empty"
+    assert all(available == formats for available in panels.values()), "Canonical panels require PDF, PNG and SVG"
+    actual = {path for path in inventory if path.startswith(CANON + "/")}
+    extra = actual - recorded - {ledger, f"{CANON}/README.md"}
+    assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
+    return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
+
+
+def build_manuscript_index(workflows, current_root, inventory=None):
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
+
+    def repository_asset(path, directory=False):
+        if inventory is None:
+            return (ROOT / path).is_dir() if directory else (ROOT / path).exists()
+        path = Path(path).as_posix()
+        return (not directory and path in inventory) or any(file.startswith(path + "/") for file in inventory)
+
     sections = {section["id"]: section for section in spec["sections"]}
     assert len(sections) == len(spec["sections"]), "Duplicate manuscript section"
-    assert all((ROOT / current_root / section["folder"]).is_dir() for section in sections.values()), (
+    assert all(repository_asset(Path(current_root) / section["folder"], directory=True) for section in sections.values()), (
         "Missing manuscript results folder"
     )
 
@@ -90,7 +137,7 @@ def build_manuscript_index(workflows, current_root):
             assert assets, ("Saved external output requires an artifact", refs)
         for asset in assets:
             path = Path(asset)
-            assert not path.is_absolute() and ".." not in path.parts and (ROOT / path).exists(), (
+            assert not path.is_absolute() and ".." not in path.parts and repository_asset(path), (
                 "Unavailable repository artifact", refs, asset
             )
         if producer:

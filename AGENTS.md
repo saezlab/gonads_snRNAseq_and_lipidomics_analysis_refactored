@@ -59,4 +59,10 @@ Do not rewrite a frozen embedded provenance path/hash to hide a move. Resolve re
 
 Before handing off changes, run `python3 scripts/maintenance/verify_repository_organization.py` and `python3 scripts/maintenance/audit_github_readiness.py --strict`, plus tests appropriate to code changes. No automatic staging, commit, push, publication or destructive cleanup is implied. Keep private manuscript source, local histories/settings, caches, oversized downloads and generated bundles out of ordinary commits.
 
-Keep `docs/manuscript_index.json` synchronized with the manuscript labels and verified workflow artifacts. The workflow documentation builder generates the manuscript index and its reverse links in `docs/WORKFLOW_REFERENCE.md`.
+## Manuscript index and contributions
+
+- Start new analysis work from a manuscript section, panel, supplementary table or supporting role. Extend the existing workflow when its cohort and analysis match. Give a new workflow a manuscript link or supporting role.
+- Register new analysis helpers in the owning workflow's `evidence` and record new inputs, modes and outputs in `docs/workflow_dependencies.json` and the matching workflow plan. For incoming KO lipidomics, record the cohort, contrast, sample roster, exclusions and source provenance before fitting or assigning a panel.
+- Update `docs/manuscript_index.json` when panel labels, workflow links, assets or handoffs change. Use the `partial` or `external` state for work that still needs verified inputs or results. Promote canon artwork after reviewing the matched source data and exports.
+- Run `python3 scripts/maintenance/build_workflow_documentation.py` after source edits. It refreshes the generated code snapshot in the tracked JSON, the manuscript navigation and the reverse links in `docs/WORKFLOW_REFERENCE.md`. Run `python3 scripts/maintenance/build_workflow_documentation.py --check-shared` to reproduce the GitHub check locally.
+- In pull requests, name the affected manuscript references and workflow IDs, explain whether their mapping changed and record the validation. Keep unpublished inputs, run outputs and the JSON artifact catalog under their local paths. See the [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md#manuscript-index-check).

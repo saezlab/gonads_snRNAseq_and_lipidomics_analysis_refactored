@@ -1828,5 +1828,59 @@
       "sections": ["03"],
       "role": "Candidate perturbation prioritization and expression audits support follow-up design for the causal branch."
     }
-  ]
+  ],
+  "code_snapshot": {
+    "workflows": {
+      "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
+      "01": "03883f029e4a07a690b6a431cd925057c0d57388abf2f4560c9b515d50c18e7f",
+      "02": "4ac4175c2e799c9c7bef47c3ad4c49932a1c354d145299f252d24e9cad87c300",
+      "03": "517c2bb40b8c391073758511bac159d244e62aebfb796e382709113824c93fd7",
+      "04": "bc996240ec774fb8c4f3382ac0f33256a0bf43efb31b8352be1004592a58c235",
+      "05": "faadcbd949e9a1780655bbcea0d4d1873bd45572801d8346100f760eb3aa3ebb",
+      "05b": "7b99167ea5a8a8ee4905e99a9e78875da57ed0033caef75e1aba02a92d272774",
+      "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
+      "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
+      "07": "3475a3cafea02b68d4f8b76f173d54c32e647949d649fc545e59aa7e0a7f3442",
+      "07b": "f671f3d0790468311fc1344361961a2cbeb06f205c42c844c94b51d123aaedf2",
+      "07c": "3fce351cfae76196a7fa835295b140329441d6d926c3f5d8ecb6dd4d8daf56b1",
+      "08": "22cf79bf01f5e0647c017a13b2363c0a4b6ba4a1ec549eba82ac5fe4dd4c5122",
+      "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
+      "10": "92816939c14751c420170f2f732575ee1e5eefa74cb998616595b64b16718143",
+      "11": "3e08f7b994792eb98e81a95e9e84ecedbcef04ab80dc0055635859602a2e5257",
+      "12": "cc9eebaae4c8ccc9d194a3262f21199300c9d5917125fe724f3d0a4cacdffcbd",
+      "13": "dbd82b8b570604e5d21b711aad9d79ccf7698950e310b4e6ca6e6a8afad1f583",
+      "14": "0eb0ec3dbd6b448933bc91f1b6abee7fecd76c48fa1340488ce8d4b0570f68e8",
+      "15": "16cfb5efddcd493c7c67505cc80e6b81da3a34291b4bb63030a4a1ad72c7dfc4",
+      "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
+      "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
+      "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
+      "19": "5128cb9fac137838ae14c5a6cdc300cd07b817a9aaaa905ae5a79fc2665e62f1",
+      "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
+      "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
+      "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",
+      "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
+      "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
+      "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
+      "MOON_MANUSCRIPT": "56ab7cb2f792e9b5e4cc8042bc100ff16af461e48bc807d9fbb55ec5ec53969c",
+      "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
+      "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
+      "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
+      "saved_manuscript_panels": "cc2223d2a5dd92a88623512fbb8ff34bbe0e3a9b21b340a99907875f15cc2caf"
+    },
+    "shared_directories": {
+      ".github/workflows": "206055b5af848337f0370245917a01ab1484042d6c01d3a784a7117834c5aa24",
+      "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
+      "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
+      "scripts/config": "a637f850744b0184fcb603a2670959df66e1f7d23266413a9a62a66bdcfdbc28",
+      "scripts/core": "6073fd52cbf0d5e9e2417466852dd0383762b582b970d0cdfecd936105e859cd",
+      "scripts/maintenance": "96e9bff0bdb09dbe01370a0c8afe78a43e95191e0b1e2af5d7b4325ef5d7266a",
+      "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
+      "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
+      "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
+      "scripts/reports": "129eaef2ee73214c6f14db1c4203a3b1c95f7f08425c478b41c35ab96831d6e9",
+      "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
+      "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
+      "tests": "5e92e4f6fffc81a989ffcadfa16643f61eed677e6acc95b57d6e43322280832e"
+    }
+  }
 }

@@ -72,6 +72,38 @@ repository's LF text convention. Verify staged blobs, not only working files:
 normalizing a frozen CSV during `git add` would change its SHA256 even when
 its parsed numerical values remain identical.
 
+## Manuscript index check
+
+`docs/manuscript_index.json` is the shared manuscript map. It contains the
+curated panel and table links and a generated snapshot of maintained source
+files and workflow code. The contributor updates the workflow plan and
+dependency contract when analysis inputs or outputs change and reviews the
+corresponding manuscript entries before rebuilding.
+
+```sh
+python3 scripts/maintenance/build_workflow_documentation.py
+python3 scripts/maintenance/build_workflow_documentation.py --check-shared
+```
+
+The GitHub **Manuscript index** check runs on pull requests and pushes to
+`main`. It verifies the documented workflow and manuscript coverage, checks
+for stale code snapshots and generated links, and verifies the canon labels,
+formats and checksums. The check reads the shared Git inventory and the
+recorded availability ledger. Use `--check` on the full local checkout to
+validate current input availability as well.
+
+The pull request template records the workflow, manuscript references and
+verification. Keep replay outputs under \`results/runs/\` and refresh the
+local JSON catalog when verified results are ready. [Catalog refresh procedure](../PIPELINE.md#refresh-the-current-figure-panels-and-catalog)
+
+To enforce the check, enable a GitHub ruleset for `main` after its first
+successful hosted run. Require a pull request and the **Manuscript index**
+status check, with the rules applied to collaborators and automation.
+Require branches to be up to date so the check runs against the latest
+combined index before merging. Select GitHub Actions as the check source if
+the interface offers that option.
+[GitHub ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+
 ## Run the readiness audit
 
 From the repository root, using any supported system Python3:

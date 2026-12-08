@@ -69,7 +69,7 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 ## Figures and interpretation
 
-The manuscript index uses the 3 December 2026 labels. The saved-panel renderer regenerates 45 layouts from the released data and model results. Figure 6B–E uses a companion renderer with an explicit complete Workflow 16 edge ledger. Both export plotted source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
+The manuscript index uses the 3 December 2026 labels. The saved-panel renderer reproduces the indexed layouts from the released data and model results. Figure 6B–E uses a companion renderer with an explicit complete Workflow 16 edge ledger. Both export plotted source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
 The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF, SVG and PNG for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps.
 
@@ -79,9 +79,9 @@ executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-repla
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
 
-Workflow 19's [local assay replay](PIPELINE.md#local-assay-panel-replay)
-adds eleven canon panels from original RNA-seq, sorted-cell lipidomics and
-KO proteomics data and links Tables S8 and S21.
+Workflow 19's local assay replay links the original RNA-seq, sorted-cell
+lipidomics and KO proteomics data to the canon panels and supplementary
+tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 
@@ -105,6 +105,10 @@ The check inventories the files Git would include, oversized files, local metada
 
 ## Contributing and reuse
 
-Read [AGENTS.md](AGENTS.md) before changing analysis code. Use explicit package namespaces, test modified R scripts immediately, and update the corresponding workflow plan. Preserve frozen scientific artifacts and their recorded hashes; use the release resolver when reading a relocated historical path.
+Frame each change around its manuscript section, panel, table or workflow
+support role. Rebuild the shared index after source edits and use the
+Manuscript index check to verify the snapshot, workflow links and canon.
+Preserve frozen scientific artifacts and use the release resolver for
+relocated sources. [Agent guidance](AGENTS.md) · [Manuscript index check](docs/GITHUB_COMMIT_GUIDE.md#manuscript-index-check)
 
 Licensed under [LICENSE](LICENSE).

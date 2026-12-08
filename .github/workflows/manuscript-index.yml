@@ -1,0 +1,48 @@
+name: Manuscript checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript-index:
+    name: Manuscript index
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out manuscript metadata, source and canon panels
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /docs/
+            /scripts/
+            /tests/
+            /results/current_panels.md
+            /results/figure_panels/
+            *.[Rr]
+            *.[Rr]md
+            *.py
+            *.sh
+            *.qmd
+            *.ipynb
+            *.sql
+            *.jl
+            *.nf
+            *.json
+            *.yml
+            *.yaml
+            *.toml
+            *.ini
+            *.cfg
+      - name: Check manuscript links, code snapshot and canon
+        run: python3 scripts/maintenance/build_workflow_documentation.py --check-shared
+      - name: Test the index checks
+        run: python3 tests/test_workflow_documentation.py
