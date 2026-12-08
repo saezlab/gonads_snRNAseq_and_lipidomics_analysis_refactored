@@ -7,7 +7,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/r
 Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels
 ```
 
-The default renders all 45 labels below using the selected release. `--panels`
+The default renders all 46 labels below using the selected release. `--panels`
 takes comma-separated manuscript labels and `--input-root` selects a different
 result tree with the same section folders. The input tree must contain the
 saved results needed by the requested panels. Curated inputs such as the mouse
@@ -24,6 +24,7 @@ Each output uses the first Results section assigned to that label in the
 | 2B–D, S5B, S6B, S7A–C | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10 assay context. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. | `figure_2.R`, `figure_4.R` |
 | 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. | `figure_3.R` |
+| S12A | 03 and 04. The full 112-node, 267-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 3F–G, 3J–K, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the prespecified male-periportal result. | `figure_3.R`, `figure_5.R` |
 | 4C, 5A–D, S19C, S20A, S23A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
 
@@ -43,6 +44,10 @@ Each output uses the first Results section assigned to that label in the
   the animal-level KO bootstrap p value alongside the nominal ULM p value.
   Figure 5F uses the saved ULM against the full 661-lipid KD background and
   displays 345 matched lipid points. The Mtmr11 reference is the male PP network.
+- Figure S12A checks the full Cytoscape graph against the released species
+  edges. The render retains the saved TF and enzyme positions, distributes
+  lipid labels into rows and uses absolute correlation for edge opacity.
+  The node CSV keeps both the saved and displayed coordinates.
 - Figure 4C validates dual-bias counts from the two saved BH families. Figure
   5A and S23A read the saved optimized cutoff. Figure 5C assigns lipid sex-bias
   groups by the sign of the lipid effect. Its PC/PP summaries use pooled
@@ -64,6 +69,7 @@ The renderer and source accessors can also be sourced for read-only tests.
 
 The renderer uses ggplot2 3.5 or later, ggrepel, ggridges, patchwork, igraph,
 scales, withr, readxl, readr, dplyr, tidyr, svglite, ragg, jsonlite and digest.
+Figure S12A reads XGMML through `xml2`.
 Figure 3A reads HDF5 through R `rhdf5` or Python `h5py`. Set `FCG_PANEL_PYTHON`
 to the interpreter in the MOFA environment when using the Python reader.
 The PDF device uses Quartz on macOS and Cairo on other systems.

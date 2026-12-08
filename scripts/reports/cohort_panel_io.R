@@ -27,6 +27,11 @@ cohort_publish <- function(result, output) {
     utils::write.csv(value, file.path(staging, path), row.names = FALSE, na = "", fileEncoding = "UTF-8")
     outputs <<- c(outputs, path)
   }
+  write_panel_sources <- function(panel, section, data) {
+    for (label in names(data)) {
+      write_table(file.path(section, "source_data", paste0("Figure", panel, "_", label, ".csv")), data[[label]])
+    }
+  }
   for (panel in names(result$panels)) {
     rendered <- result$panels[[panel]]
     section <- result$panel_sections[[panel]]
@@ -35,10 +40,10 @@ cohort_publish <- function(result, output) {
     dir.create(dirname(file.path(staging, stem)), recursive = TRUE, showWarnings = FALSE)
     graphics <- manuscript_panel_graphics(rendered$plot, file.path(staging, stem), rendered$width, rendered$height)
     outputs <- c(outputs, file.path(dirname(stem), basename(graphics)))
-    for (label in names(rendered$data)) {
-      write_table(file.path(section, "source_data", paste0("Figure", panel, "_", label, ".csv")),
-        rendered$data[[label]])
-    }
+    write_panel_sources(panel, section, rendered$data)
+  }
+  for (panel in names(result$partial_sources)) {
+    write_panel_sources(panel, result$section, result$partial_sources[[panel]])
   }
   for (name in names(result$tables)) {
     section <- result$table_sections[[name]]
@@ -57,6 +62,7 @@ cohort_publish <- function(result, output) {
     sprintf("- [%s](%s)", basename(outputs[!grepl("\\.(svg|png)$", outputs)]),
       outputs[!grepl("\\.(svg|png)$", outputs)])), file.path(staging, "README.md"), useBytes = TRUE)
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh destination ", output)
-  message("Wrote ", paste(names(result$panels), collapse = ", "), " to ", output)
+  what <- if (length(result$panels)) paste(names(result$panels), collapse = ", ") else "source tables"
+  message("Wrote ", what, " to ", output)
   invisible(outputs)
 }

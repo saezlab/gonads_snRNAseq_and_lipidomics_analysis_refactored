@@ -1,12 +1,14 @@
 # Local assay mode for the manuscript cohort workflow.
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
+source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
 
 assays_cohort_panels <- function(input, panels, overrides = character()) {
   bulk <- file.path(input, "bulk_rnaseq")
   proteome <- file.path(input, "cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
   paths <- c(
     april = file.path(bulk, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
+    csb334 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb334.tsv"),
     csb335 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb335.tsv"),
     csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
     "ko-intensities" = file.path(proteome, "Full_dataset_V1.csv"),
@@ -18,13 +20,18 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   paths[names(overrides)] <- unname(overrides)
   required <- list("3E" = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
     S3B = c("sorted-lipids", "fcg-lipids"), S6C = "fcg", S7F = c("fcg", "gdx"),
-    S14A = "april", S14B = "csb336", S15B = "csb336", S16A = "csb335", S23C = c("april", "markers"))
-  for (panel in c("S14B", "S15B", "S16A")) {
-    optional <- paste0(required[[panel]], "-metadata")
+    S14A = "april", S14B = "csb336", S15B = "csb336", S15D = c("april", "csb336"),
+    S16A = "csb335", S23C = c("april", "markers"))
+  for (panel in c("S14B", "S15B", "S15D", "S16A")) {
+    optional <- paste0(intersect(required[[panel]], c("csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
   }
+  required[["S15D"]] <- c(required[["S15D"]], intersect("april-sdrf", names(paths)))
   required <- required[panels]
-  paths <- cohort_paths(".", character(), paths[unique(unlist(required, use.names = FALSE))])
+  csb334_table <- "S15D" %in% panels && (file.exists(paths[["csb334"]]) || "csb334" %in% names(overrides))
+  table_inputs <- if (csb334_table) intersect(c("csb334", "csb334-metadata"), names(paths))
+  used <- unique(c(unlist(required, use.names = FALSE), table_inputs))
+  paths <- cohort_paths(".", character(), paths[used])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   stopifnot(all(!dir.exists(paths)))
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
@@ -48,6 +55,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   result <- list(panels = list(), tables = list(), provenance = provenance, panel_inputs = panel_inputs,
     panel_sections = panel_sections, table_sections = c(
       TableS8_hormone_receptor_expression_by_celltype = section_for("TableS8"),
+      TableS20a_csb334_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
+      TableS20b_csb336_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
@@ -55,6 +64,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S14A" %in% panels) result$panels[["S14A"]] <- assay_april_markers(counts)
     if ("S23C" %in% panels) result$panels[["S23C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
+    if ("S15D" %in% panels) april_response <- counts
     rm(counts)
   }
   if ("3I" %in% panels) result$panels[["3I"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
@@ -78,6 +88,18 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       result$panels[["S15B"]] <- assay_csb_knockdown_panel(fit, efficiency = FALSE)
       result$panels[["S15B"]]$data$roster <- fit$metadata
     }
+    if ("S15D" %in% panels) {
+      result$panels[["S15D"]] <- assay_shared_response(april_response, rna, paths[["april-sdrf"]])
+      result$tables$TableS20b_csb336_knockdowns_limma_vs_Neg2 <- fit$table
+      rm(april_response)
+    }
+    rm(rna, fit)
+  }
+  if (csb334_table) {
+    targets <- c("Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
+    rna <- assay_csb_counts(paths[["csb334"]], "CSB334", c("Neg2", targets), paths[["csb334-metadata"]])
+    fit <- assay_csb_fit(rna, "Neg2", targets)
+    result$tables$TableS20a_csb334_knockdowns_limma_vs_Neg2 <- fit$table
     rm(rna, fit)
   }
   if ("S16A" %in% panels) {

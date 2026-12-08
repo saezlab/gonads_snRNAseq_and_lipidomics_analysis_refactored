@@ -1,14 +1,15 @@
 # Workflow 19 · Nucleus, follow-up cohort, assay and published lipid panels
 
 [Workflow 19](../../scripts/workflows/19_manuscript_cohort_panels.R) is the entry
-point for the December collaborator handoffs, local assays and published
-lipidome comparisons. Run it from the repository root.
+point for the December collaborator handoffs, local assays, liver binding-site
+overlap and published lipidome comparisons. Run it from the repository root.
 Each cohort is independent. Select particular panels with `--panels=CSV` and
 set an input filename explicitly with the corresponding `--KEY=PATH`.
 Use `--validate-only` for the same input and numerical checks in memory or
 `--output=FRESH_DIRECTORY` for a render. The output contains section-organized
 PDF, SVG and 300 dpi PNG panels, plotted source CSVs, supplementary tables,
-input SHA-256 values, and R session information.
+input SHA-256 values, and R session information. Sorted-fraction mode writes
+the available Figure S22D–E source data and input provenance.
 
 The five subdirectories of `../James_code_base/for_aurelien_20261204` supply
 the production handoff. The [handoff manifest](../provenance/james_cohort_inputs_20261204.csv)
@@ -235,7 +236,7 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
 ## Local assay replay
 
-`--cohort=assays` replays eleven panels from James's figure scripts using
+`--cohort=assays` replays twelve panels from James's figure scripts using
 the project-local source files. It exports the panel PDFs, SVGs and PNGs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
@@ -249,17 +250,23 @@ The manuscript index determines the output section for each panel and table.
 | S7F | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
 | S14A, S23C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S14A shades log10 of the mean raw count plus one. S23C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
 | S14B, S15B | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. S14B displays target knockdown and S15B displays the four cross-target checks. Points are TMM CPM divided by the mean Neg2 CPM for that gene. S14B source data include the full CSB336 component of Table S20. |
+| S15D and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S15D gives hit counts, prespecified response genes and Cyp2c paralogs. S20a is the CSB334 fit and S20b is the CSB336 fit used for S14B. |
 | S16A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
 
-Both CSB fits use rounded length-scaled counts, edgeR filtering and TMM,
+The CSB and April fits use rounded length-scaled counts, edgeR filtering and TMM,
 and limma-voom with one condition coefficient per arm and an additive block
 for the four replicate sets. The CSB336 filter retains the six prespecified
 target or check transcripts. BH adjustment is within each contrast. The
 count headers encode sample IDs and treatment order. The run checks the
-consecutive IDs and the complete balanced blocks. `--csb335-metadata` and
-`--csb336-metadata` optionally check the separate sequencing sample sheets.
-The 8 December run used the count headers and records the sheet checks as
-unperformed in each roster.
+consecutive IDs and the complete balanced blocks. The `--csb334-metadata`,
+`--csb335-metadata` and `--csb336-metadata` overrides can verify the separate
+sequencing sample sheets. The 8 December run used the CSB count headers.
+The April counts are grouped by condition. The 24 sequencing IDs advance
+by two and repeat all six arms in each consecutive six-well block. The
+[E-MTAB-17079 sample table](https://www.ebi.ac.uk/biostudies/files/E-MTAB-17079/E-MTAB-17079.sdrf.txt)
+verifies the arm and block for 16 libraries. The Cyp2b9 and Sult3a1 wells use
+the remaining sequencing IDs. The source roster records which verification
+was available for each library.
 
 The S3B replay matched 388 unique lipids to the released FCG fit. Sign
 agreement uses the 258 FCG BH-significant matched lipids as its denominator.
@@ -272,7 +279,8 @@ section above.
 | Default file or location | Override |
 | --- | --- |
 | `<input>/bulk_rnaseq/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv` | `--april` |
-| `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb335.tsv` and `…_csb336.tsv` | `--csb335` and `--csb336` |
+| Published `E-MTAB-17079.sdrf.txt` cross-check for the April blocks | `--april-sdrf` (optional) |
+| `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv`, `…_csb335.tsv` and `…_csb336.tsv` | `--csb334`, `--csb335` and `--csb336` |
 | `<input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv` and `Limma_results_V1.csv` | `--ko-intensities` and `--ko-limma` |
 | `<input>/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar` | `--sorted-lipids` accepts that tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
@@ -281,14 +289,88 @@ section above.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
+  --input=../original_datasets --output=results/runs/local_assay_panels
+
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --input=../original_datasets --panels=S15D \
+  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
+  --output=results/runs/workflow19_sirna_responses_20261208_final
 ```
+
+S15D includes Table S20b and writes S20a when the CSB334 count file is
+available. The March 2025 count and metadata files are needed for S15C and
+Table S19.
 
 Use `--validate-only` to run the selected calculations in memory. For
 `--panels=S6C,S7F`, the original whole-cell count objects in the checkout
 supply the RNA inputs. The scaled expression CSVs and zonal count transports
 represent different inputs. The local run preserves the original assay files
 and uses a fresh output directory.
+
+## Liver AR and ERα binding
+
+`--cohort=binding` replays [Figure S7E](../../results/current_panels.md#figs7e)
+and [Table S7](../../results/current_panels.md#tables7). It uses the [Workflow
+02](02_fcg_pseudobulk_analysis.md) hepatocyte Testes versus Ovaries contrast
+for all 20,123 tested genes. The [E-MTAB-805 liver binding assay](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-805)
+supplies the wild-type liver peak calls. Lift the mm9 coordinates to mm10 and
+count peaks overlapping any [GENCODE M23](https://www.gencodegenes.org/mouse/release_M23.html)
+gene body plus 10 kb at both ends. The 19,584 annotation-matched genes
+include 4,042 with sex bias at BH q < 0.05. Two-sided Fisher tests compare
+the binding fractions within and outside each subset of that background.
+
+| Default filename under `--input` | Override | Source |
+| --- | --- | --- |
+| `kkzl_183_3_rd_v_pool_1_glitr.gz` | `--ar` | [AR peaks](https://www.ebi.ac.uk/biostudies/files/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz) |
+| `kkzl_183_1_rd_v_pool_p5_glitr.gz` | `--era` | [ERα peaks](https://www.ebi.ac.uk/biostudies/files/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz) |
+| `gencode.vM23.annotation.gtf.gz` | `--gtf` | [GENCODE M23 annotation](https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M23/gencode.vM23.annotation.gtf.gz) |
+| `mm9ToMm10.over.chain.gz` | `--chain` | [UCSC chain](https://hgdownload.soe.ucsc.edu/goldenPath/mm9/liftOver/mm9ToMm10.over.chain.gz) |
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=binding \
+  --input=results/runs/public_binding_sources_20261208 \
+  --output=results/runs/workflow19_binding_overlap_20261208_verified
+```
+
+The replay reproduces James's binding counts (1,137 AR and 2,314 ERα among
+the 4,042 annotation-matched, sex-biased genes). Their enrichment relative
+to the entire annotation-matched background is 1.27× and 1.23× respectively.
+The plotted tests, peak-mapping audit and per-gene overlap flags are
+available with the figure. The earlier draft reports different enrichment
+estimates. This mode needs rtracklayer, GenomicRanges, IRanges and
+BiocGenerics as well as the shared graphics packages.
+
+## Sorted hepatocyte source analyses
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted \
+  --input=../original_datasets --output=results/runs/workflow19_sorted_fractions_20261208_verified
+```
+
+The input directory is the same `original_datasets` root as the assay
+mode. The defaults are `metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1.tar`
+and `20261106_Lipidomics_Hepatocytes_Exp1.tar` in the same folder. Override
+the archives with `--sorted-metabolites` and `--sorted-lipids`. Use
+`--panels=S22D` or `--panels=S22E` to run one source analysis.
+
+- S22D replays the negative-ion small-molecule fits by zone with five mice
+  per sex and the raw, TIC and BMIS files. The primary raw-area fit uses
+  log2 values centred on the sample median after removing internal standards.
+  The four-marker CSV retains the paired PC–PP effects, the paired t-test
+  and pooled-QC CV. The paired TFN29 RNA profiles and FACS benchmark are
+  needed for the other components.
+- S22E fits the two curated lipid ion modes independently. Within a mode,
+  duplicate names retain the feature with the highest mean pooled-QC
+  signal. The fit uses log2 raw areas centred on each sample's median,
+  one mouse-level average for sex and PC minus PP within each mouse for
+  the two zone contrasts and their interaction. Each ion mode and contrast
+  has its own BH family. These are relative abundance estimates. The
+  RNA association comparison requires the sample-level TFN29 counts and
+  the final class association design.
+
+The source CSVs and input ledger can be linked in the manuscript catalog
+with `refresh_manuscript_catalog.py --partial-run`. S22D and S22E remain
+flagged as unfinished panels.
 
 ## Published human plasma lipid comparison
 

@@ -30,10 +30,10 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S14A–B, S15B and S23C.
-The April counts supply the max-scaled and marker plots. The CSB336 blocked
-fit supplies the prespecified transcript checks and the CSB336 component of
-Table S20.
+renders the companion RNA-seq measurements in 3E, 5E, S14A–B, S15B, S15D and
+S23C. S15D uses the April and CSB336 blocked fits to classify shared and
+target-specific responses. Table S20a exports the CSB334 contrasts and
+Table S20b exports the CSB336 contrasts.
 
 ## Actual inputs and ordering by mode
 

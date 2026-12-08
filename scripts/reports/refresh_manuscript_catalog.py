@@ -71,6 +71,28 @@ def panel_paths(figures):
             for figure, letters in figures.items() for letter in letters}
 
 
+def add_partial_sources(directories, entries, panels):
+    for run in directories:
+        if RUNS.resolve() not in run.parents or not read_csv(run / "input_sha256.csv"):
+            raise ValueError(f"Expected a local source run with input provenance: {run}")
+        source_run = repo_path(run)
+        references = {"Fig" + row["panel"] for row in read_csv(run / "panel_inputs.csv")}
+        found = set()
+        for source in sorted(run.glob("*/source_data/*.csv")):
+            ref = replay_reference(source, entries)
+            panel = panels.get(ref)
+            if (ref not in references or panel is None or panel["manuscript_state"] != "partial"
+                    or panel["files"] or source.is_symlink() or run not in source.resolve().parents
+                    or not source.is_file() or not source.stat().st_size
+                    or panel.get("source_run", source_run) != source_run):
+                raise ValueError(f"Invalid source-only output for {ref}: {source}")
+            panel["source_run"] = source_run
+            panel["source_data"].append(artifact(source))
+            found.add(ref)
+        if not found or found != references:
+            raise ValueError(f"Source exports do not match the panel input ledger: {run}")
+
+
 def get_assemblies(directory, figures, panels):
     """Link proofs whose ordered panel PDFs still match the canonical panels."""
     if directory is None:
@@ -152,13 +174,14 @@ def catalog_entries(spec, entries, replays, paths):
     return panels, tables, figures
 
 
-def build_catalog(replay, assembly):
+def build_catalog(replay, assembly, partial_runs=()):
     spec = json.loads(MANUSCRIPT_SPEC.read_text(encoding="utf-8"))
     workflow_spec = json.loads(WORKFLOW_SPEC.read_text(encoding="utf-8"))
     entries = replay_entries(spec)
     paths = panel_paths(spec["figures"])
     replays = read_replay(replay, entries)
     panels, tables, figures = catalog_entries(spec, entries, replays, paths)
+    add_partial_sources(partial_runs, entries, panels)
     assemblies, outdated = get_assemblies(assembly, spec["figures"], panels)
     for figure, proof in assemblies.items():
         figures[figure]["assembled_figure"] = proof
@@ -175,7 +198,7 @@ def build_catalog(replay, assembly):
     if assembly is not None:
         inputs["assembly"] = artifact(assembly / "panel_assembly.csv")
     run_ledgers = {}
-    for run in sorted({run for run, _ in replays.values()}):
+    for run in sorted({run for run, _ in replays.values()}.union(partial_runs)):
         ledgers = {"input_provenance": artifact(run / "input_sha256.csv")}
         if (run / "panel_inputs.csv").is_file():
             ledgers["panel_inputs"] = artifact(run / "panel_inputs.csv")
@@ -280,9 +303,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path, required=True, help="Verified replay directory with artifacts.csv")
     parser.add_argument("--assembly", type=Path, help="Optional assembly directory with panel_assembly.csv")
+    parser.add_argument("--partial-run", type=Path, action="append", default=[],
+                        help="Link verified source CSVs while keeping their unfinished panels flagged")
     args = parser.parse_args()
     try:
-        catalog = build_catalog(args.replay.resolve(), args.assembly.resolve() if args.assembly else None)
+        partial_runs = tuple(path.resolve() for path in args.partial_run)
+        if len(set(partial_runs)) != len(partial_runs):
+            raise ValueError("Supply each partial source run once")
+        catalog = build_catalog(args.replay.resolve(), args.assembly.resolve() if args.assembly else None, partial_runs)
         refresh(catalog)
     except (KeyError, OSError, ValueError) as error:
         parser.error(str(error))

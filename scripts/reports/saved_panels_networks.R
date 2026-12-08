@@ -54,6 +54,39 @@ msp_mofa_factors <- function(io, paths) {
   msp_panel(patchwork::wrap_plots(heat, gain, widths = c(1.45, 1)), list(variance = d, gonadal_enrichment = enrichment), 92, 63)
 }
 
+msp_cytoscape_full_layout <- function(session) {
+  members <- utils::unzip(session, list = TRUE)$Name
+  stem <- "hepatocyte_TF_gene_lipid_network_full_SIF\\.csv\\.xgmml$"
+  read_xgmml <- function(prefix) {
+    member <- grep(paste0(prefix, stem), members, value = TRUE)
+    if (length(member) != 1L) stop("Expected one full-network Cytoscape member matching ", prefix)
+    input <- unz(session, member, open = "rb")
+    on.exit(close(input))
+    xml2::xml_ns_strip(xml2::read_xml(input))
+  }
+  view <- read_xgmml("/views/[0-9]+-[0-9]+-")
+  network_id <- xml2::xml_attr(view, "cy:networkId", ns = c(cy = "http://www.cytoscape.org"))
+  stopifnot(!is.na(network_id), grepl("^[0-9]+$", network_id))
+  network <- read_xgmml("/networks/[0-9]+-")
+  graph <- xml2::xml_find_all(network, sprintf(".//graph[@id='%s']", network_id))
+  stopifnot(length(graph) == 1L)
+  nodes <- xml2::xml_find_all(graph, "./node")
+  ids <- xml2::xml_attr(nodes, "id")
+  labels <- xml2::xml_attr(nodes, "label")
+  points <- xml2::xml_find_all(view, "./node")
+  point_ids <- xml2::xml_attr(points, "cy:nodeId", ns = c(cy = "http://www.cytoscape.org"))
+  at <- match(point_ids, ids)
+  stopifnot(!anyDuplicated(ids), !anyDuplicated(labels), !anyDuplicated(point_ids),
+    setequal(point_ids, ids), identical(labels[at], xml2::xml_attr(points, "label")))
+  xy <- xml2::xml_find_first(points, "./graphics")
+  edges <- xml2::xml_find_all(graph, "./edge")
+  list(nodes = data.frame(node = labels[at],
+      cytoscape_x = as.numeric(xml2::xml_attr(xy, "x")),
+      cytoscape_y = as.numeric(xml2::xml_attr(xy, "y"))),
+    edges = data.frame(node1 = labels[match(xml2::xml_attr(edges, "source"), ids)],
+      node2 = labels[match(xml2::xml_attr(edges, "target"), ids)]))
+}
+
 msp_sparse_network <- function(panel, io, paths) {
   edges <- io$csv(file.path(paths$mofa_tables, "TableS8_sparse_gene_lipid_TF_edges.csv"))
   nodes <- io$csv(file.path(paths$mofa, "networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"))
@@ -78,6 +111,37 @@ msp_sparse_network <- function(panel, io, paths) {
     box <- c(.088, .0275)
     ellipse <- c(.04125, .01925)
     nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
+  } else if (panel == "S12A") {
+    layout <- io$read(file.path(paths$mofa, "networks/cor_networks_MOFA.cys"),
+      msp_cytoscape_full_layout, "full Cytoscape network view")
+    loc <- match(nodes$node, layout$nodes$node)
+    edge_key <- function(df) paste(pmin(df$node1, df$node2), pmax(df$node1, df$node2), sep = "\t")
+    stopifnot(!anyNA(loc), nrow(layout$nodes) == nrow(nodes), !anyNA(layout$edges),
+      identical(sort(edge_key(edges)), sort(edge_key(layout$edges))))
+    nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
+    nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
+    stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
+    # Cytoscape's y-axis increases downwards. Keep a common scale for both axes.
+    units_per_inch <- diff(range(nodes$cytoscape_x)) / 4.9
+    nodes$x <- (nodes$cytoscape_x - min(nodes$cytoscape_x)) / units_per_inch + .32
+    nodes$y <- (max(nodes$cytoscape_y) - nodes$cytoscape_y) / units_per_inch + .18
+    width <- max(nodes$x) + .32
+    height <- max(nodes$y) + .18
+    # Keep the saved TF and enzyme positions. Space the original lipid cluster
+    # into rows so each species can be read in the exported panel.
+    lipid_order <- which(lipids)[order(nodes$y[lipids], nodes$x[lipids])]
+    n_cols <- 8L
+    lipid_rows <- split(lipid_order, (seq_along(lipid_order) - 1L) %/% n_cols)
+    for (row in seq_along(lipid_rows)) {
+      ids <- lipid_rows[[row]]
+      nodes$x[ids[order(nodes$x[ids])]] <- seq(.38, width - .38, length.out = n_cols)[seq_along(ids)]
+      nodes$y[ids] <- .22 + (row - 1L) * .18
+    }
+    box <- c(.62, .123)
+    ellipse <- c(.103, .057)
+    nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
+    # The supplementary legend encodes strength independently of sign.
+    edges$opacity <- scales::rescale(abs(edges$mor), to = c(.24, .70), from = c(0, 1))
   } else {
     genes <- c("Cyp2d9", "Cyp2c38", "Cyp2b13", "Cyp2b9")
     chosen <- c("PS(20:0_22:6)", "FA(15:2)", "Cer(18:0;O2/24:4)", "ST(29:2;O;S)", "TG(16:0_15:2_22:6)",
@@ -104,9 +168,10 @@ msp_sparse_network <- function(panel, io, paths) {
   edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
   lipid_nodes <- subset(nodes, type == "lipid")
   genes <- subset(nodes, type != "lipid")
+  edge_width <- c(`3B` = .08, `3C` = .26, S12A = .077)[[panel]]
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
-      linewidth = if (panel == "3B") .08 else .26) + ggplot2::scale_alpha_identity() +
+      linewidth = edge_width) + ggplot2::scale_alpha_identity() +
     ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = box[1L], height = box[2L],
       colour = if (panel == "3C") "grey30" else NA_character_, linewidth = .17) +
     ggplot2::geom_polygon(data = msp_ellipse(genes, ellipse[1L], ellipse[2L]),
@@ -121,6 +186,13 @@ msp_sparse_network <- function(panel, io, paths) {
         family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
       ggplot2::annotate("text", x = 3.35, y = c(1.2, .45), label = c("Genes", "Lipids"), angle = 270,
         family = manuscript_panel_font, size = 7, size.unit = "pt")
+  } else if (panel == "S12A") {
+    p <- p + ggplot2::geom_text(data = lipid_nodes,
+      ggplot2::aes(x, y, label = node), size = 4.15, size.unit = "pt",
+      colour = "white", family = manuscript_panel_font) +
+      ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = node),
+        size = 3.75, size.unit = "pt", colour = "white",
+        family = manuscript_panel_font, fontface = "italic")
   }
   msp_panel(p, list(nodes = nodes, edges = edges), width * 25.4, height * 25.4)
 }
@@ -216,6 +288,6 @@ msp_lipid_validation <- function(panel, io, paths) {
 
 msp_networks <- function(panel, io, paths) {
   if (panel == "3A") return(msp_mofa_factors(io, paths))
-  if (panel %in% c("3B", "3C")) return(msp_sparse_network(panel, io, paths))
+  if (panel %in% c("3B", "3C", "S12A")) return(msp_sparse_network(panel, io, paths))
   msp_lipid_validation(panel, io, paths)
 }

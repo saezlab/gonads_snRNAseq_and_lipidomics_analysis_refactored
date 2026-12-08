@@ -22,6 +22,9 @@ replacement analysis for S8C and Table S10 has its own GDX sample handoff.
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
 uses original FCG count libraries for receptor CPM in S6C and Table S8. The
 raw-count FCG and male GDX fits in S7F are shared with the S8A–B adult reference.
+The [binding-site replay](19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
+combines the released hepatocyte contrast with the public liver ChIP peaks for
+Figure S7E and Table S7.
 
 The entry runs the complete body under both `source()` and `Rscript`; there is no
 CLI parser, source guard, validate-only mode or output-directory override. Existing

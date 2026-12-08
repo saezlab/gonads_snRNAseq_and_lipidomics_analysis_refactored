@@ -8,7 +8,7 @@ paths <- msp_file_paths(analysis_current(), sections)
 io <- msp_readers()
 expected <- unlist(saved_panel_groups, use.names = FALSE)
 linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"), index$entries)
-stopifnot(length(expected) == 45L, !anyDuplicated(expected),
+stopifnot(length(expected) == 46L, !anyDuplicated(expected),
   setequal(paste0("Fig", expected), unlist(lapply(linked, `[[`, "refs"))))
 
 pca <- msp_lipids("1B", io, paths)$data
@@ -37,6 +37,12 @@ two_f <- msp_expression("2F", io, paths)$data$points
 four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
+
+s12a <- msp_networks("S12A", io, paths)$data
+stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
+  sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
+  !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
+  all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
 for (label in c("3F", "3G", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data

@@ -6,7 +6,7 @@ folder holds the individual artwork for manual figure assembly.
 
 | Group | Tools | Current behavior |
 | --- | --- | --- |
-| Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 45 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
+| Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 46 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
 | Revised Figure 6B–E | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
 | Local assay replay | `cohort_panels_assays.R` and its assay helpers | Workflow 19 `--cohort=assays` renders eleven panels from original assay files and saves the plotted values, fit tables and panel input map |
 | Published plasma lipid comparison | `cohort_panels_plasma.R` | Workflow 19 `--cohort=plasma` matches the published Beyene plasma contrasts to FCG liver lipidomics and renders 1J–L and S3A from Table S3b |

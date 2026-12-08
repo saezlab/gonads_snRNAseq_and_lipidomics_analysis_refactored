@@ -47,24 +47,24 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   result
 }
 
-assay_sorted_lipid_lines <- function(path) {
+assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/RawData_curated_raw.txt") {
   if (!endsWith(path, ".tar")) return(readLines(path, warn = FALSE))
   archive_dir <- tempfile("sorted_lipids_")
   dir.create(archive_dir)
   on.exit(unlink(archive_dir, recursive = TRUE), add = TRUE)
   members <- utils::untar(path, list = TRUE)
-  member <- "20261106_Lipidomics_Hepatocytes_Exp1/20261106_Lipidomics_Hepatocytes_Exp1_neg.zip"
-  stopifnot(sum(members == member) == 1L)
+  member <- grep(paste0("^([a-zA-Z0-9_]+)/\\1_", mode, "\\.zip$"), members, value = TRUE, perl = TRUE)
+  stopifnot(length(member) == 1L)
   status <- utils::untar(path, files = member, exdir = archive_dir)
   zip <- file.path(archive_dir, member)
   stopifnot(status == 0L, file.exists(zip))
-  input <- unz(zip, "RawData/RawData_curated_raw.txt", open = "r")
+  input <- unz(zip, export, open = "r")
   on.exit(close(input), add = TRUE, after = FALSE)
   readLines(input, warn = FALSE)
 }
 
 assay_sorted_lipid_panel <- function(path, reference) {
-  raw <- sub("\r$", "", assay_sorted_lipid_lines(path))
+  raw <- sub("\r$", "", assay_sorted_fraction_lines(path))
   input <- utils::read.delim(text = raw[-seq_len(4L)], check.names = FALSE, quote = "")
   msp_require(input, c("Metabolite name", "Ontology"))
   samples <- grep("^[0-9]+_M[0-9]+_P[CP]$", names(input), value = TRUE)

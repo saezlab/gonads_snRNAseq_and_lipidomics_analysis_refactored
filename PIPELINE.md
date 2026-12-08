@@ -201,13 +201,35 @@ at the donor-zone pseudobulks and checks the supplied fitted roster.
 ### Local assay panel replay
 
 Workflow 19 also renders 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A
-and S23C, together with Tables S8 and S21. The
+and S23C, together with Tables S8 and S21. The S15D run adds the blocked
+siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
 lists the project-local inputs, overrides and related workflows.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --panels=3E,3I,5E,S3B,S6C,S7F,S14A,S14B,S15B,S16A,S23C \
   --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
+
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --panels=S15D --input=../original_datasets \
+  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
+  --output=results/runs/workflow19_sirna_responses_20261208_final
+```
+
+The [binding-site replay](docs/workflow_plans/19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
+combines public liver ChIP peaks with the FCG hepatocyte contrasts for S7E
+and Table S7. The [sorted-fraction mode](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
+exports the available S22D and S22E source analyses for the catalog.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=binding \
+  --input=results/runs/public_binding_sources_20261208 \
+  --output=results/runs/workflow19_binding_overlap_20261208_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted \
+  --input=../original_datasets --output=results/runs/workflow19_sorted_fractions_20261208_verified
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
+  --output=results/runs/revised_saved_network_20261208_verified
 ```
 
 ### Published human plasma lipid replay
@@ -242,8 +264,9 @@ supplementary tables by manuscript section. It verifies that all references
 for each supplied producer are present, records SHA-256 per file and links
 each result to its workflow and input provenance. Provide one `--run` per
 completed output directory. The example uses the five December cohort
-directories, the local assays and both published lipidome runs for
-Workflow 19. Table S3a and S3b have their own replay and source links.
+directories and the assay, binding and published lipidome runs for
+Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
+replay and source links.
 
 ```sh
 run_dir=results/runs
@@ -251,6 +274,7 @@ cohort_run="$run_dir/workflow19_james_20261204"
 python3 scripts/reports/index_manuscript_replays.py \
   --run 6BE_revised "$run_dir/revised_figure6_20261203" \
   --run saved_manuscript_panels "$run_dir/revised_saved_panels_20261204" \
+  --run saved_manuscript_panels "$run_dir/revised_saved_network_20261208_verified" \
   --run 18 "$run_dir/revised_fcg_factorial_verified_20261204" \
   --run MOON_MANUSCRIPT "$run_dir/revised_moon_panels_verified_20261204" \
   --run 19 "$cohort_run/fcg" --run 19 "$cohort_run/gdx_verified" \
@@ -258,7 +282,9 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_local_assays_20261208_verified" \
   --run 19 "$run_dir/workflow19_beyene_plasma_20261208_verified" \
   --run 19 "$run_dir/workflow19_mouse_lipidomes_20261208_verified" \
-  --output "$run_dir/manuscript_replay_20261208_published_lipidomes"
+  --run 19 "$run_dir/workflow19_sirna_responses_20261208_final" \
+  --run 19 "$run_dir/workflow19_binding_overlap_20261208_verified" \
+  --output "$run_dir/manuscript_replay_20261208_local_followups"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -279,7 +305,8 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261208_published_lipidomes \
+  --replay results/runs/manuscript_replay_20261208_local_followups \
+  --partial-run results/runs/workflow19_sorted_fractions_20261208_verified \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 
@@ -293,7 +320,8 @@ paths and manuscript IDs such as `FigS8B` and `TableS9`. Panel entries link
 to section and workflow IDs, source CSVs, supplementary tables, the replay's
 input ledger and an assembled proof when available. `missing_result_panels`
 includes gaps in result artwork and pending external handoffs. Schematics
-have their own status. The optional `--assembly` argument links existing
+have their own status. `--partial-run` links the source CSVs and input ledger
+for panels such as S22D–E that still need other inputs. The optional `--assembly` argument links existing
 proofs whose panel order, labels and PDF hashes match the selected replay.
 
 ### Optional figure assembly proofs
