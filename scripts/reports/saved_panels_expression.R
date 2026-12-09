@@ -202,7 +202,7 @@ msp_expression <- function(panel, io, paths) {
   if (panel == "S6B") return(msp_pathway_heatmap(io, paths))
   if (panel == "S7B") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Hepatocyte log2FC (XXT vs XXO)",
-      stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", direction = -1, cap = 25)
+      stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", cap = 25)
   } else {
     genes <- io$csv(paths$xenium_panel)
     effects <- msp_rna_effects(io, paths, "Testes vs Ovaries")

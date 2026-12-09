@@ -30,9 +30,9 @@ Each output uses the first Results section assigned to that label in the
 
 ## Display and inference
 
-- Figures S1D and S7B orient the saved XX contrast as XX-testes minus
-  XX-ovaries. The source tables preserve the original stored effects and
-  p values. S1B and the RNA volcanoes use nominal p values. The other lipid
+- Figures S1D and S7B plot the saved XX contrast, XX-testes minus
+  XX-ovaries, as stored (no display flip since the 9 December 2026 contrast
+  fix). The source tables preserve the stored effects and p values. S1B and the RNA volcanoes use nominal p values. The other lipid
   volcanoes use the saved BH values. The curved display gate is separate from
   a test threshold and the source data preserve any cap applied to the display.
 - Xenium 2F uses the existing adjusted p values and an absolute logFC cutoff

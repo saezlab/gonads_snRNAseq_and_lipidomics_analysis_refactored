@@ -132,6 +132,14 @@ the matched species separately for each sex.
 - The loader reads the supplied cleaned lipid matrix, then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
 - The script's header and final printed count differ (`733/1,386` vs `773/1,386`); generated result files should be treated as the quantitative source for exact counts.
 
+## Contrasts and Table S1
+
+The six FCG contrasts and their signs are as in
+[Workflow 02](02_fcg_pseudobulk_analysis.md#contrasts): each is the first named
+group minus the rest. The step after the differential analysis writes Table S1
+(`supplementary_tables/TableS1_FCG_lipids_as_run.csv`), the moderated t of every
+lipid in every contrast, one `<contrast>_tval` column each.
+
 ## Notes for Context Restoration
 
 1. WF03's `ttop_full_list.RData` is nested (`contrast -> comparison`) and is handled tolerantly in workflow 05.

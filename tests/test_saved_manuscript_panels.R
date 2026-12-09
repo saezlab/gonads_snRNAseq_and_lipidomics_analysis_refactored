@@ -24,14 +24,14 @@ groups <- function(data, group, id) {
 roster <- roster[roster$sample %in% colnames(lipids), ]
 lipid_direction <- groups(lipids, roster$group, roster$sample)
 s1d <- msp_lipids("S1D", io, paths)$data$points
-stopifnot(all(abs(s1d$plot_effect - lipid_direction[s1d$ID]) < 1e-10), all(s1d$plot_effect == -s1d$logFC))
+stopifnot(all(abs(s1d$plot_effect - lipid_direction[s1d$ID]) < 1e-10), all(s1d$plot_effect == s1d$logFC))
 
 rna <- load_rna_data(verbose = FALSE)
 metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
 hep <- subset(metadata, cell_type == "Hepatocytes")
 rna_direction <- groups(rna, hep$group, hep$sample)
 s7b <- msp_expression("S7B", io, paths)$data$points
-stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == -s7b$logFC))
+stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
 two_f <- msp_expression("2F", io, paths)$data$points
 four_d <- msp_expression("4D", io, paths)$data$points

@@ -238,7 +238,20 @@ cat("Differential analysis complete!\n\n")
 # Save results
 cat("Saving differential analysis results...\n")
 save(ttop_full_list, file = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData")
-cat("  Saved: results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData\n\n")
+cat("  Saved: results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData\n")
+
+# Table S1: the moderated t statistic of every lipid in every contrast, one
+# column per contrast, rows in lipid-name order.
+table_s1 <- Reduce(function(a, b) merge(a, b, by = "ID", all = TRUE, sort = FALSE),
+  lapply(names(ttop_full_list), function(contrast_name) {
+    table <- ttop_full_list[[contrast_name]][[1]]
+    stats::setNames(data.frame(table$ID, table$t), c("ID", paste0(contrast_name, "_tval")))
+  }))
+table_s1 <- table_s1[order(table_s1$ID), ]
+table_s1_file <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+dir.create(dirname(table_s1_file), recursive = TRUE, showWarnings = FALSE)
+readr::write_csv(table_s1, table_s1_file, na = "")
+cat("  Saved:", table_s1_file, "\n\n")
 
 # ==============================================================================
 # STEP 3.5: Gonadectomy Validation Experiment Differential Analysis

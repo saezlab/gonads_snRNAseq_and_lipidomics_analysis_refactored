@@ -42,7 +42,7 @@ CONTRASTS <- list(
   gonadal_type = list(
     name = "Testes vs Ovaries",
     group_variable = "gonadal_type",
-    vector = c(-1, 2),
+    vector = c("Testes", "Ovaries"),
     description = "Effect of gonadal hormones (primary comparison in FCG model)",
     interpretation = "Positive logFC = higher in testes, negative logFC = higher in ovaries",
     colors = list(
@@ -55,7 +55,7 @@ CONTRASTS <- list(
   allosome_type = list(
     name = "XY vs XX",
     group_variable = "allosome_type",
-    vector = c(2, -1),
+    vector = c("XY", "XX"),
     description = "Effect of sex chromosomes (Y chromosome vs. second X)",
     interpretation = "Positive logFC = higher in XY, negative logFC = higher in XX",
     colors = list(
@@ -72,7 +72,7 @@ CONTRASTS <- list(
   XXT_vs_XXO = list(
     name = "XXT vs XXO",
     group_variable = "group",
-    vector = c(1, -4),  # Assuming order: XXO, XXT, XYO, XYT
+    vector = c("XXT", "XXO"),
     description = "Effect of testes vs ovaries in XX background",
     interpretation = "Isolates gonadal hormone effect with sex chromosomes held constant (XX)",
     colors = list(
@@ -84,7 +84,7 @@ CONTRASTS <- list(
   XYT_vs_XYO = list(
     name = "XYT vs XYO",
     group_variable = "group",
-    vector = c(3, -2),  # Assuming order: XXO, XXT, XYO, XYT
+    vector = c("XYT", "XYO"),
     description = "Effect of testes vs ovaries in XY background",
     interpretation = "Isolates gonadal hormone effect with sex chromosomes held constant (XY)",
     colors = list(
@@ -96,7 +96,7 @@ CONTRASTS <- list(
   XYO_vs_XXO = list(
     name = "XYO vs XXO",
     group_variable = "group",
-    vector = c(1, -3),  # Assuming order: XXO, XXT, XYO, XYT
+    vector = c("XYO", "XXO"),
     description = "Effect of XY vs XX in ovaries background",
     interpretation = "Isolates sex chromosome effect with gonads held constant (ovaries)",
     colors = list(
@@ -108,7 +108,7 @@ CONTRASTS <- list(
   XYT_vs_XXT = list(
     name = "XYT vs XXT",
     group_variable = "group",
-    vector = c(2, -4),  # Assuming order: XXO, XXT, XYO, XYT
+    vector = c("XYT", "XXT"),
     description = "Effect of XY vs XX in testes background",
     interpretation = "Isolates sex chromosome effect with gonads held constant (testes)",
     colors = list(

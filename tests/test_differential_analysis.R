@@ -209,7 +209,7 @@ gonadal_contrast <- get_contrast("gonadal_type")
 cat("    Name:", gonadal_contrast$name, "\n")
 cat("    Vector:", paste(gonadal_contrast$vector, collapse = ", "), "\n")
 test4a_pass <- gonadal_contrast$name == "Testes vs Ovaries" &&
-               identical(gonadal_contrast$vector, c(-1, 2))
+               identical(gonadal_contrast$vector, c("Testes", "Ovaries"))
 
 # Test build_contrast_list
 cat("  Testing build_contrast_list()...\n")
