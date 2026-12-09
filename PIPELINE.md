@@ -256,13 +256,12 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/workflow19_sirna_efficiency_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
-  --input=../original_datasets \
   --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
-  --input=../original_datasets --output=results/runs/workflow19_s22e_20261209
+  --output=results/runs/workflow19_s22e_20261209
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)

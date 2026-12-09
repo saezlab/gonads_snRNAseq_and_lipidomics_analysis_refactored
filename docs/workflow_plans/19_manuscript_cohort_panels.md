@@ -351,7 +351,7 @@ section above.
 | Published `E-MTAB-17079.sdrf.txt` cross-check for the April blocks | `--april-sdrf` (optional) |
 | `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv`, `…_csb335.tsv` and `…_csb336.tsv` | `--csb334`, `--csb335` and `--csb336` |
 | `<input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv` and `Limma_results_V1.csv` | `--ko-intensities` and `--ko-limma` |
-| `<input>/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar` | `--sorted-lipids` accepts that tar or its negative-ion `RawData_curated_raw.txt` |
+| `data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
 | `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
@@ -493,17 +493,17 @@ BiocGenerics as well as the shared graphics packages.
 ```sh
 handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
-  --input=../original_datasets \
   --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 ```
 
-The input directory is the same `original_datasets` root as the assay
-mode. The defaults are `metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1.tar`
-and `20261106_Lipidomics_Hepatocytes_Exp1.tar` in the same folder. Override
-the archives with `--sorted-metabolites` and `--sorted-lipids`.
+The sorted inputs are the tracked curated exports in
+[`data/metabolomics/spatial_sorting/`](../../data/metabolomics/spatial_sorting/README.md);
+`--input` is not needed in this mode. Override them with
+`--sorted-metabolites` and `--sorted-lipids`, which also accept the original
+core-facility tar files.
 
 - [S22D](../../results/current_panels.md#figs22d) uses the executed paired
   TFN29 limma-voom fit supplied by James for ten mice. The marker display
@@ -544,11 +544,10 @@ Run S22E with:
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
-  --input=../original_datasets --output=results/runs/workflow19_s22e_20261209
+  --output=results/runs/workflow19_s22e_20261209
 ```
 
-The archives read in place; R extracts the needed member of each ion-mode zip
-to a temporary file. S22D belongs in the consolidated verified replay index.
+S22D belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison
 

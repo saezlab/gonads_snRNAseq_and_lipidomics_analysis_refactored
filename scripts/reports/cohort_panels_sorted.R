@@ -152,24 +152,21 @@ sorted_lipid_zonation_panel <- function(path) {
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
   keys <- c(S22D = "sorted-metabolites", S22E = "sorted-lipids")
-  folder <- "metabolomics/spatial_sorting"
-  files <- stats::setNames(file.path(folder, c("20261103_Metabolomics_Hepatocytes_Exp1.tar",
-    "20261106_Lipidomics_Hepatocytes_Exp1.tar")), unname(keys))
+  files <- stats::setNames(unname(SORTED_DELIVERIES[c("metabolites", "lipids")]), unname(keys))
   extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
   render <- "S22D" %in% panels && "sorted-rna" %in% extras
   if (length(extras) && !render) stop("Input overrides for the S22D checks require S22D and --sorted-rna.", call. = FALSE)
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
   panel_keys <- list(S22D = c(keys[["S22D"]], if (render) c(extras, "zone-markers")), S22E = keys[["S22E"]])
   required <- unlist(panel_keys[panels], use.names = FALSE)
-  paths <- stats::setNames(file.path(input, files[keys[panels]]), keys[panels])
+  paths <- stats::setNames(files[keys[panels]], keys[panels])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths[required])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
-  stopifnot(all(endsWith(paths[keys[panels]], ".tar")), !any(dir.exists(paths)))
-  provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
-    sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
-    sha256_scope = "file_bytes", verification = "direct_file_bytes")
+  archives <- paths[keys[panels]]
+  stopifnot(all(endsWith(archives, ".tar") | dir.exists(archives)), !any(dir.exists(paths[setdiff(names(paths), keys)])))
+  provenance <- cohort_file_provenance(unname(paths))
   sources <- list(S22D = sorted_metabolite_sources, S22E = sorted_lipid_sources)
   calculated <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
   rendered <- if (render) list(S22D = sorted_qc_panel(calculated[["S22D"]], as.list(paths))) else list()

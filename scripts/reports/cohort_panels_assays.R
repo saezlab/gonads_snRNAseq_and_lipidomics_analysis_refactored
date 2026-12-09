@@ -13,7 +13,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
     "ko-intensities" = file.path(proteome, "Full_dataset_V1.csv"),
     "ko-limma" = file.path(proteome, "Limma_results_V1.csv"),
-    "sorted-lipids" = file.path(input, "metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar"),
+    "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv")
@@ -33,10 +33,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   used <- unique(c(unlist(required, use.names = FALSE), table_inputs))
   paths <- cohort_paths(".", character(), paths[used])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
-  stopifnot(all(!dir.exists(paths)))
-  provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
-    sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
-    sha256_scope = "file_bytes", verification = "direct_file_bytes")
+  stopifnot(all(!dir.exists(paths[setdiff(names(paths), "sorted-lipids")])))
+  provenance <- cohort_file_provenance(unname(paths))
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     keys <- required[[panel]]
     data.frame(panel = panel, input = keys, path = unname(paths[keys]))

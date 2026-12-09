@@ -3157,12 +3157,12 @@
         },
         {
           "name": "Sorted-hepatocyte small molecules and lipids",
-          "paths": ["<assay-input>/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1.tar",
-            "<assay-input>/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1.tar"],
-          "producer": "external",
+          "paths": ["data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
+            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"],
+          "producer": "curated",
           "mode": "assays S3B and sorted S22D/S22E",
-          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S22D uses the negative-mode small molecules. S22E fits the two lipid ion modes independently.",
-          "availability_note": "Local November archives. The intended RNA–lipid pairing for S22E still needs confirmation."
+          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S22D uses the negative-mode small molecules. S22E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas.",
+          "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
         },
         {
           "name": "Executed TFN29 fit and sorting benchmarks",
