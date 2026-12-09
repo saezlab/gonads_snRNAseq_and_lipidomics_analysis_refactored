@@ -277,7 +277,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
         "support/FCGL_Xenium_Panel.csv"
       ],
-      "note": "All_Hepatocytes_Sex from the retained Xenium sex-DE workbook supplies log fold changes and adjusted p values for the gdg panel genes.",
+      "note": "All_Hepatocytes_Sex from the retained Xenium sex-DE workbook supplies log fold changes and adjusted p values for the gdg panel genes. Workflow 10 rebuilds the sheet from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 2F from that run with --input-root: 79 of the 81 gdg genes have adjusted p < 0.05, and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -286,7 +286,7 @@
       "title": "Representative Xenium images of sex-biased genes",
       "state": "external",
       "workflows": ["10"],
-      "note": "The annotated per-cell exports must be generated from the Xenium object. Keep the image-selection provenance with the render."
+      "note": "Tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
     },
     {
       "refs": ["Fig2H"],
@@ -469,7 +469,7 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis.",
+      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -478,7 +478,7 @@
       "title": "Xenium tissue images for Cyp2c38 and C9",
       "state": "external",
       "workflows": ["10"],
-      "note": "The annotated Cyp2c38 and C9 tissue exports must be generated from the Xenium object."
+      "note": "Cyp2c38 and C9 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448. Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv."
     },
     {
       "refs": ["Fig4G"],
@@ -1217,7 +1217,7 @@
       "title": "Representative Xenium images of pericentral and periportal markers",
       "state": "external",
       "workflows": ["10"],
-      "note": "Generate annotated Cyp2e1 and Cyp2f2 tissue exports from the Xenium object."
+      "note": "Cyp2e1 and Cyp2f2 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
     },
     {
       "refs": ["FigS17B"],
@@ -1250,7 +1250,8 @@
       "sections": ["04"],
       "title": "Xenium cell segmentation examples",
       "state": "external",
-      "workflows": ["10"]
+      "workflows": ["10"],
+      "note": "Cell segmentation images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
     },
     {
       "refs": ["FigS19A"],
@@ -1368,7 +1369,8 @@
       "sections": ["05", "04"],
       "title": "Xenium images for Aox3 zonation inversion",
       "state": "external",
-      "workflows": ["10"]
+      "workflows": ["10"],
+      "note": "Aox3 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448. Workflow 10 reports the within-sex portal-versus-central Aox3 log fold changes in xenium_manuscript_statistics.csv."
     },
     {
       "refs": ["FigS23C"],
@@ -1559,7 +1561,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv"
       ],
-      "note": "Use the retained collaborator exports. The old zonation files named TableS13 now belong with Table S27."
+      "note": "Use the retained collaborator exports. The old zonation files named TableS13 now belong with Table S27. Workflow 10 reproduces every sheet from BioImage Archive S-BIAD3448. Positive log fold changes are female-biased: the collaborator's sex labels were swapped, so the sheets written for the male group compare female with male."
     },
     {
       "refs": ["TableS14"],
@@ -1702,7 +1704,7 @@
       "state": "saved",
       "workflows": ["10"],
       "assets": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"],
-      "note": "James confirmed that the retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 4D."
+      "note": "James confirmed that the retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 4D. Workflow 10 reproduces all three sheets from BioImage Archive S-BIAD3448."
     },
     {
       "refs": ["TableS26"],
@@ -1792,7 +1794,7 @@
     {
       "workflows": ["10"],
       "sections": ["02", "04", "05"],
-      "role": "External Xenium imaging inputs and retained assay exports. The imported scripts have documented execution blockers and require compatible inputs."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue-image panels are not reproduced from code."
     },
     {
       "workflows": ["12", "05b", "05c", "13"],
@@ -1876,7 +1878,7 @@
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "92816939c14751c420170f2f732575ee1e5eefa74cb998616595b64b16718143",
+      "10": "a1588ddf25bea810b7ee26f149fa25c8aef738fdb4cc3b94124551cf642c213f",
       "11": "ccf701553c630bc19afe2e6fadd733ecb81861142517a3d3fcac9163ef85ee40",
       "12": "cc9eebaae4c8ccc9d194a3262f21199300c9d5917125fe724f3d0a4cacdffcbd",
       "13": "dbd82b8b570604e5d21b711aad9d79ccf7698950e310b4e6ca6e6a8afad1f583",
@@ -1903,7 +1905,7 @@
       ".github/workflows": "206055b5af848337f0370245917a01ab1484042d6c01d3a784a7117834c5aa24",
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "a637f850744b0184fcb603a2670959df66e1f7d23266413a9a62a66bdcfdbc28",
+      "scripts/config": "a1ec8e306f328ca3903fb84eea7815de0a88a8aa60cdb6f956b98d67a2d13647",
       "scripts/core": "6073fd52cbf0d5e9e2417466852dd0383762b582b970d0cdfecd936105e859cd",
       "scripts/maintenance": "96e9bff0bdb09dbe01370a0c8afe78a43e95191e0b1e2af5d7b4325ef5d7266a",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",

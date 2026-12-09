@@ -27,7 +27,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [07](#workflow-07) | source_safe_three_mode_component | [07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R) | [07_validation_experiments.md](workflow_plans/07_validation_experiments.md) |
 | [08](#workflow-08) | independent_public_science_fixed_output | [08_variance_analysis.R](../scripts/workflows/08_variance_analysis.R) | [08_variance_analysis.md](workflow_plans/08_variance_analysis.md) |
 | [09](#workflow-09) | Archived analysis of the earlier bulk-liver cohort; external inputs for replay. | [09_human_analysis.py](../miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py) | [09_human_analysis.md](workflow_plans/09_human_analysis.md) |
-| [10](#workflow-10) | Imported provenance; existing fresh-process blockers; intended order00→01→02/03 is not a validated standalone run. | [00_infer_doublets.py](../scripts/workflows/10_xenium_analysis/00_infer_doublets.py)<br>[01_merge_doublets.py](../scripts/workflows/10_xenium_analysis/01_merge_doublets.py)<br>[02_compositional_analysis.py](../scripts/workflows/10_xenium_analysis/02_compositional_analysis.py)<br>[03_DGE_analysis.py](../scripts/workflows/10_xenium_analysis/03_DGE_analysis.py) | [10_xenium_analysis.md](workflow_plans/10_xenium_analysis.md) |
+| [10](#workflow-10) | Executable; verified rerun 9 December 2026 | [10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py) | [10_xenium_analysis.md](workflow_plans/10_xenium_analysis.md) |
 | [11](#workflow-11) | active independent extension | [11_cyp2c38_in_vivo_validation.R](../scripts/workflows/11_cyp2c38_in_vivo_validation.R) | [11_cyp2c38_in_vivo_validation.md](workflow_plans/11_cyp2c38_in_vivo_validation.md) |
 | [12](#workflow-12) | active historical-definition comparison | [12_wdsd_network_comparison.R](../scripts/workflows/12_wdsd_network_comparison.R) | [12_wdsd_network_comparison.md](workflow_plans/12_wdsd_network_comparison.md) |
 | [13](#workflow-13) | active historical-definition comparison | [13_wd_crosscohort_robustness.R](../scripts/workflows/13_wd_crosscohort_robustness.R) | [13_wd_crosscohort_robustness.md](workflow_plans/13_wd_crosscohort_robustness.md) |
@@ -761,71 +761,69 @@ python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py
 
 ## Workflow 10
 
-**Optional collaborator Xenium analysis — Imported provenance; existing fresh-process blockers; intended order00→01→02/03 is not a validated standalone run.**
+**Xenium spatial transcriptomics of wild-type female and male liver — Executable; verified rerun 9 December 2026**
 
-Imported nucleus-boundary doublet inference, fused annotations, composition plots and cell-level DGE.
+Rebuild the Xenium differential-expression workbooks behind Tables S13 and S25 and Figures 2F and 4D from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.
 
-**Entry:** `scripts/workflows/10_xenium_analysis/00_infer_doublets.py`; `scripts/workflows/10_xenium_analysis/01_merge_doublets.py`; `scripts/workflows/10_xenium_analysis/02_compositional_analysis.py`; `scripts/workflows/10_xenium_analysis/03_DGE_analysis.py`
+**Entry:** `scripts/workflows/10_xenium_analysis.py`
 
 **Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
 **Manuscript references** — [Figure 2E](../results/current_panels.md#fig2e), [Figure 2F](../results/current_panels.md#fig2f), [Figure 2G](../results/current_panels.md#fig2g), [Figure 4D](../results/current_panels.md#fig4d), [Figure 4E](../results/current_panels.md#fig4e), [Figure 4F](../results/current_panels.md#fig4f), [Figure S17A](../results/current_panels.md#figs17a), [Figure S18B](../results/current_panels.md#figs18b), [Figure S23B](../results/current_panels.md#figs23b), [Table S13](../results/current_panels.md#tables13), [Table S25](../results/current_panels.md#tables25).
 
-**Supporting role** — External Xenium imaging inputs and retained assay exports. The imported scripts have documented execution blockers and require compatible inputs. See [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue-image panels are not reproduced from code. See [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 05](../results/current_panels.md#section-05).
 
-**Validation:** No CLI/no-write validation; do not use --help as preflight.03 line14 uses adata before definition;00 lines139–146 mix cell_id keys and sequentialid. Static findings only.
+**Validation:** --validate-only checks the six bundle files and their sizes, the repository inputs and the Python packages, and writes nothing. A full run hashes the bundle against the snapshot, stops unless Xist separates the five female from the five male cores and the merged pairs match the annotation, and stops if any rebuilt sheet differs from the retained workbook.
 
-**Writes / overwrite behavior:** Fixed output names;02 overwrites doublet_freq_core.pdf sex plot with TMA plot;03 repeats some filenames. No fresh-output guard.
+**Writes / overwrite behavior:** Refuses a non-empty output directory; writes only inside --output.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Raw Xenium and panel workbook<br>Raw boundaries/counts/cell positions and marker-selection columns | `scripts/workflows/10_xenium_analysis/data_raw/output-XETG00078__0018188__Region_1__20240301__143248/nucleus_boundaries.csv.gz`<br>`scripts/workflows/10_xenium_analysis/data_raw/output-XETG00078__0018188__Region_1__20240301__143248/cell_feature_matrix.h5`<br>`scripts/workflows/10_xenium_analysis/data_raw/output-XETG00078__0018188__Region_1__20240301__143248/cells.csv.gz`<br>`scripts/workflows/10_xenium_analysis/data_raw/XeniumTargetList_Mouse-Panel-1.xlsx` | external<br>00/01/03 | Absent locally; restore or generate<br>Not shipped; requires folder-local cwd and data_raw/data_tidy/figures directories. |
-| Fused state<br>00 components and01 fused AnnData | `scripts/workflows/10_xenium_analysis/inferred_components.json`<br>`scripts/workflows/10_xenium_analysis/fused_anndata_annotated.h5ad` | curated<br>01 then02/03 | Absent locally; restore or generate<br>Generated local products; existing raw-code blockers must be reviewed before reproduction. |
+| Xenium output files (BioImage Archive S-BIAD3448)<br>Counts, cell centroids and nucleus outlines of one run on a ten-core microarray, five female and five male wild-type livers. | `<bundle>/cell_feature_matrix.h5`<br>`<bundle>/cells.csv.gz`<br>`<bundle>/nucleus_boundaries.csv.gz`<br>`<bundle>/experiment.xenium`<br>`<bundle>/gene_panel.json`<br>`<bundle>/metrics_summary.csv` | external<br>all (--bundle) | External / runtime-supplied<br>Public; --fetch downloads the six files (50 MB) and checks them against docs/provenance/xenium_s_biad3448_snapshot.json. |
+| Deposit snapshot<br>File list, sizes and SHA-256 of the six files read; run and design metadata. | `docs/provenance/xenium_s_biad3448_snapshot.json` | curated<br>all | Shipped in Git<br> |
+| Panel design and frozen cell-type annotation<br>Reason each panel gene was chosen (gdg, xci, cell-type marker); cell type of each of the 237,377 cells after merging, from the collaborator's manual mapping of Leiden clusters. | `support/FCGL_Xenium_Panel.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv` | curated<br>all | Shipped in Git<br> |
+| Retained collaborator workbooks<br>Reference that every rebuilt sheet is compared with; the run stops if any sheet differs. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx` | curated<br>check | Shipped in Git<br> |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Components/fused object | `scripts/workflows/10_xenium_analysis/inferred_components.json`<br>`scripts/workflows/10_xenium_analysis/fused_anndata_annotated.h5ad`<br>`scripts/workflows/10_xenium_analysis/data_tidy/` | intended folder-local generated outputs |
-| DGE/plots | `scripts/workflows/10_xenium_analysis/figures/`<br>`scripts/workflows/10_xenium_analysis/*.xlsx`<br>`scripts/workflows/10_xenium_analysis/*.pdf` | intended generated outputs |
+| Workbooks in the collaborator's format | `<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx` | all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 4D |
+| Contrasts, cells and manuscript statistics | `<output>/xenium_differential_expression.csv.gz`<br>`<output>/xenium_cells.csv.gz`<br>`<output>/xenium_manuscript_statistics.csv` | all |
+| Checks and run record | `<output>/checks/retained_workbooks_vs_rerun.csv`<br>`<output>/checks/sex_by_core_xist.csv`<br>`<output>/run_info.json` | all |
 
 **Command examples** (not executed by this documentation audit):
 
-Required working directory for relative paths; does not validate data.
+Downloads and checks the six files of S-BIAD3448 that the analysis reads.
 
 ```sh
-cd scripts/workflows/10_xenium_analysis
+python -s scripts/workflows/10_xenium_analysis.py --fetch=XENIUM_DIR
 ```
 
-Intended first stage; review existing component-key blocker before running.
+Checks inputs and the environment; writes nothing.
 
 ```sh
-python3 00_infer_doublets.py
+python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --validate-only
 ```
 
-Consumes raw files +00JSON, generates fused object.
+Full run in the scripts/core/xenium/environment.yml environment; about a minute on one core.
 
 ```sh
-python3 01_merge_doublets.py
+python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --output=results/runs/workflow10_xenium_DATE
 ```
 
-Consumes fused object; generates compositions, with known overwritten output.
+Draws Figures 2F and 4D from the rebuilt workbooks.
 
 ```sh
-python3 02_compositional_analysis.py
-```
-
-Not a supported fresh-process run until existing undefined-adata blocker is addressed.
-
-```sh
-python3 03_DGE_analysis.py
+Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,4D --output=results/runs/workflow10_panels_DATE
 ```
 
 **Important distinctions:**
 
-- Independent of Workflow 17 pseudobulks. Figure 4A and revised Figures S17B and S19A require the nucleus-level source.
-- 01 workbook needs reason and gene name columns; spatial assignment and cluster/cell-type labels are hardcoded.
-- Keep raw/object products outside ordinary Git commits.
+- The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.
+- The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.
+- The tissue-image panels (Figures 2G, 4E, 4F, S17A, S18B and S23B) are not reproduced from code.
+- Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/.
 
-**Code checked:** [scripts/workflows/10_xenium_analysis/00_infer_doublets.py](../scripts/workflows/10_xenium_analysis/00_infer_doublets.py), [scripts/workflows/10_xenium_analysis/01_merge_doublets.py](../scripts/workflows/10_xenium_analysis/01_merge_doublets.py), [scripts/workflows/10_xenium_analysis/02_compositional_analysis.py](../scripts/workflows/10_xenium_analysis/02_compositional_analysis.py), [scripts/workflows/10_xenium_analysis/03_DGE_analysis.py](../scripts/workflows/10_xenium_analysis/03_DGE_analysis.py).
+**Code checked:** [scripts/workflows/10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py), [scripts/core/xenium/environment.yml](../scripts/core/xenium/environment.yml), [docs/provenance/xenium_s_biad3448_snapshot.json](../docs/provenance/xenium_s_biad3448_snapshot.json).
 
 
 ## Workflow 11

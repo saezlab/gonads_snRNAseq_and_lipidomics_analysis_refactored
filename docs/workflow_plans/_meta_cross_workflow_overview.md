@@ -38,7 +38,7 @@ Audited against execution code on **18 November 2026**. The current release is `
 | 08 variance | Raw lipid measurements and metadata | Standalone; not03's matched-RNA lipid subset. |
 | 11 Cyp2c38 in vivo | Original whole-hepatocyte inputs,02 checked groups,04 fixed network, independent KO lipids | No zonation dependency.07b/07c are compatibility phase wrappers. |
 | 12/13 historical comparisons | Explicit historical two-marker inputs and networks |05b/05c are compatibility wrappers. Preserve both sides of the historical definition;13 has no matching expanded-marker CF459 input. |
-| 09 human;10 Xenium | External human/signature resources; independent raw imaging |09's signature is not emitted by current02.10 has documented execution blockers and is not supplied by02's panel-restricted volcano. |
+| 09 human;10 Xenium | External human/signature resources; public Xenium data (S-BIAD3448) |09's signature is not emitted by current02.10 is independent of the other workflows and is not supplied by02's panel-restricted volcano; its workbooks feed Figures 2F and 4D through the saved-panel renderer. |
 | Optional PKN/MOON | Frozen factor inputs, priors, fitted/extracted states and branch-specific references | Follow the causal map; some archived pilots remain live frozen dependencies. |
 
 The current FCG/GDX and diet branches run individually. Optional Workflow 17

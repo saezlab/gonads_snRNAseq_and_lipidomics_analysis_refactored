@@ -1,152 +1,164 @@
-# Workflow 10: Xenium Spatial Analysis
+# Workflow 10: Xenium spatial transcriptomics of wild-type female and male liver
 
-**Folder:** `scripts/workflows/10_xenium_analysis/`
-**Language:** Python
-**Purpose:** Collaborator-provided Xenium spatial validation analysis for doublet inference, fused hepatocyte annotations, cell-type/doublet composition plots, and Scanpy differential expression.
+**Script:** `scripts/workflows/10_xenium_analysis.py`\
+**Environment:** `scripts/core/xenium/environment.yml` (conda; Python 3.11, Scanpy 1.9.8, pandas 1.5.3)\
+**Purpose:** Rebuild the Xenium differential-expression tables behind Tables S13 and S25 and Figures 2F and 4D from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.
 
-## Source Dependencies
+**Runtime status:** Executable. Verified rerun on 9 December 2026: every retained sheet
+reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 
-The saved-panel renderer uses the retained sex-DE and zonation workbooks for
-the December Figures 2F and 4D. The FCG panel-restricted sci-RNA-seq plot is
-S7C. See the [saved-panel replay](saved_manuscript_panels.md).
+## Manuscript
 
-The retained [three-sheet zonation workbook](../../results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx)
-is [Table S25](../../results/current_panels.md#tables25), confirmed in the
-8 December handoff. It reports 100 genes in each pairwise zonation contrast.
+| Reference | Role |
+| --- | --- |
+| [Figure 2F](../../results/current_panels.md#fig2f) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
+| [Figure 4D](../../results/current_panels.md#fig4d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
+| [Table S13](../../results/current_panels.md#tables13) | Producer. `DGE_sex_per_celltype_results.xlsx`. |
+| [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
+| Figures 4E–F and S23B | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38, C9 and Aox3. The tissue images are not reproduced. |
+| Figures 2G, S17A and S18B | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
+| Figure 2E | Schematic of the microarray and assay. |
 
-This is a folder of Python scripts, not a single canonical workflow file. The scripts use folder-local relative paths and should be run from:
+The tissue-image panels were left out by decision on 9 December 2026: the workflow
+reproduces the tables, the statistics and the plots.
+
+## Data
+
+- **Deposit:** BioImage Archive [S-BIAD3448](https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD3448),
+  one Xenium run (instrument XETG00078, slide 0018188, Region_1, xenium-1.7.1.0, panel
+  mMulti_100g with 100 genes, 253,169 cells, 0.2125 µm per pixel).
+- **Design:** a tissue microarray of ten liver cores from 12-week-old wild-type
+  C57BL/6J mice on one slide. The cores at x < 5000 µm are male and those at
+  x > 5000 µm female, checked against Xist in every core.
+- **Files read:** `cell_feature_matrix.h5`, `cells.csv.gz`, `nucleus_boundaries.csv.gz`,
+  `experiment.xenium`, `gene_panel.json` and `metrics_summary.csv`, 50 MB in all. Their
+  sizes and SHA-256 are in [the snapshot](../provenance/xenium_s_biad3448_snapshot.json);
+  `nucleus_boundaries.csv.gz` is byte-identical to the copy the collaborator analysed.
+- **Repository inputs:** `support/FCGL_Xenium_Panel.csv` (the reason each gene is on the
+  panel: gdg, xci or cell-type marker) and the frozen per-cell annotation
+  `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv`
+  (237,377 cells after merging). The four retained workbooks under
+  `xenium/liver4g_Xenium_DGE_results_2024_08_06/` are the reference the run is checked against.
+
+## Method
+
+1. **Cells.** Keep cells with at least 10 counts on the cell-type marker genes (the panel
+   genes that are neither gdg nor xci, kept if detected in at least 5 cells): 252,071 of
+   253,169.
+2. **Touching nuclei.** Nucleus outlines are buffered by 1 µm; two nuclei touch when each
+   outline meets the other's buffer. Outlines whose minimum rotated rectangle is more than
+   10 times longer than wide (2) are segmentation artefacts and are left out. Connected
+   components of exactly two nuclei are candidate binucleated cells: 38,160, of which
+   38,003 have both nuclei kept.
+3. **Annotation.** Cell types come from the frozen annotation. The collaborator mapped
+   Leiden clusters to cell types by hand, and the clustering does not reproduce across
+   library versions, so the annotation is an input rather than a step.
+4. **Merging.** Touching pairs of the same hepatocyte type (Central, MidLobular, Portal,
+   Other_hep) are summed into one cell: 14,694 pairs. The script stops unless every merged
+   cell in the annotation is a hepatocyte whose partner is a touching nucleus, no touching
+   pair of the same hepatocyte type is left unmerged, and every annotated cell is
+   accounted for. Counts are then normalised per cell and log-transformed.
+5. **Cores and sex.** Each cell is assigned to its core from the microarray grid and to the
+   sex of its column: 129,741 female and 107,636 male cells, 138,665 hepatocytes. The
+   collaborator's labels had the two columns swapped. The script stops unless every
+   female core has a higher fraction of Xist-positive hepatocytes than every male core
+   (female 0.91–0.94, male 0.09–0.18).
+6. **Contrasts.** Scanpy Wilcoxon rank-sum tests with default settings and
+   Benjamini–Hochberg adjustment: female versus male in each cell type and in all
+   hepatocytes; the three pairwise zone contrasts among hepatocytes; merged versus single
+   cells per hepatocyte type, in all hepatocytes and in all cells; and Portal versus
+   Central within each sex.
+7. **Workbooks.** The contrasts are written as the collaborator's four workbooks, with the
+   same sheets, columns, signs and gene order, and compared with the retained workbooks.
+
+### Sheet signs
+
+The long table names every contrast for its direction: `female_vs_male` has positive log
+fold changes for female-biased genes. The workbooks keep the collaborator's signs, which
+follow the swapped labels:
+
+| Workbook | Sheets | Positive log fold change means |
+| --- | --- | --- |
+| `DGE_sex_per_celltype_results.xlsx` (Table S13) | one per cell type | higher in female |
+| `Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx` | `*_Sex`, `All_Hepatocytes_Sex` | higher in male (Figures 2F and 4D) |
+| same | `*_Doublets` | higher in single cells; the five non-hepatocyte sheets are placeholders (score 0, p = 1), because only hepatocytes were merged |
+| `DGE_hepatocytes_results.xlsx` (Table S25) | `A_vs_B` | higher in zone A |
+| `DGE_Doublets_results.xlsx` | `*_Doublets` | higher in merged cells |
+
+Adjusted p values of 0 are shown in `-log10(pvals_adj)` as 10 above the smallest non-zero
+value in the sheet, as in the retained workbooks.
+
+## Outputs
+
+All under `--output`, which must be new or empty:
+
+| Path | Content |
+| --- | --- |
+| `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/*.xlsx` | The four workbooks, laid out as in `results/current/` so the saved-panel renderer can read the run |
+| `xenium_differential_expression.csv.gz` | Every contrast in one long table, with group sizes |
+| `xenium_cells.csv.gz` | Per cell: merged partner, cell type, core, sex, centroid and summed counts |
+| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 4D, 4E–F and S23B |
+| `checks/retained_workbooks_vs_rerun.csv` | Sheet-by-sheet comparison with the retained workbooks |
+| `checks/sex_by_core_xist.csv` | Xist in the hepatocytes of each core |
+| `run_info.json` | Input and annotation SHA-256, run time, peak memory and package versions |
+
+## Commands
 
 ```bash
-cd scripts/workflows/10_xenium_analysis
+conda env create -f scripts/core/xenium/environment.yml      # once
+conda activate fcgl-xenium
+python -s scripts/workflows/10_xenium_analysis.py --fetch=XENIUM_DIR
+python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --validate-only
+python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --output=results/runs/workflow10_xenium_DATE
+Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE \
+  --panels=2F,4D --output=results/runs/workflow10_panels_DATE
 ```
 
-The numbered order below is the intended data dependency order, not a validated
-one-command reproduction. These scripts execute top-level notebook-style code
-and provide no `--validate-only` or no-write CLI. Importing/running them can read
-raw data and write figures immediately. Existing output names can be overwritten;
-there is no fresh-output guard. Provision `data_raw/`, `data_tidy/` and `figures/`
-before execution, then review the existing blockers below with the collaborator.
+`-s` keeps packages in a user site-packages folder from shadowing the environment; the
+script stops if one does. `--fetch` downloads the six files, resuming partial downloads, and checks each against the
+snapshot. `--validate-only` checks the bundle, the repository inputs and the Python
+packages, and writes nothing.
 
-Python packages imported by the scripts:
+## Verification (9 December 2026)
 
-- `scanpy`
-- `anndata`
-- `sccoda`
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `tifffile`
-- `shapely`
-- `rtree`
-- `networkx`
-- `tqdm`
-- `openpyxl`
+Run with the pinned environment (scipy 1.11.4, Scanpy 1.9.8, pandas 1.5.3) on the six
+files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 
-## Script Order
+- **Workbooks:** all 36 sheets of the four workbooks reproduced: the 31 data sheets and the
+  five placeholder sheets. Largest differences from the retained sheets: scores 4.4e-4,
+  log fold changes 6.0e-8, adjusted p values 9.4e-5. Every call at adjusted p < 0.05 is
+  the same.
+- **Cells:** 237,377 cells after merging 14,694 nucleus pairs; 129,741 female, 107,636 male;
+  138,665 hepatocytes. Xist separates the five female cores from the five male cores.
+- **Figure 2F:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
+  and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).
+- **Figure 4D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
+- **Within-sex portal versus central log fold changes:** Aox3 female −1.73, male 0.65;
+  Cyp2c38 −4.14 and −5.53; C9 1.34 and 1.03.
+- **Plots:** rendering 2F and 4D from the run with `--input-root`, and from the retained
+  workbooks on the same machine, gives identical SVGs and identical plotted categories and
+  labels. The plotted values differ by at most 0.001, and 40 PNG pixels of 2F differ.
 
-| # | Script | Description |
-|---|--------|-------------|
-| 00 | `00_infer_doublets.py` | Reads Xenium nucleus boundaries, builds spatial polygon overlaps with `shapely`/`rtree`, identifies connected components of adjacent nuclei, and writes doublet/fusion candidates. |
-| 01 | `01_merge_doublets.py` | Loads Xenium expression and cell metadata, clusters marker genes for cell-type annotation, merges valid same-hepatocyte-type doublets, assigns TMA/sex labels from spatial grid coordinates, and writes fused AnnData plus CellCharter-style grouping CSVs. |
-| 02 | `02_compositional_analysis.py` | Reads the fused AnnData object and uses `sccoda` visualization helpers to plot cell-type and doublet compositions by core/sex. |
-| 03 | `03_DGE_analysis.py` | Reads fused AnnData and raw Xenium expression, runs Scanpy Wilcoxon DGE for sex, hepatocyte-zone pairwise, doublet, and combined doublet/sex comparisons, then writes Excel tables and volcano PDFs. |
+## Limitations
 
-## Input Files
+- The cell-type annotation is frozen. A rerun checks it against the nucleus geometry and
+  the merge rule but does not re-derive it.
+- The comparison tolerances are 0.01 for scores, 1e-5 for log fold changes, 0.001 for
+  adjusted p values and 0.1 for `-log10(pvals_adj)`, with identical calls at adjusted
+  p < 0.05. The retained scores were stored in single precision, and summing cells in a
+  different order moves tied ranks by about 1e-4.
+- Gene order is reported, not required: the retained `Kuppfer` sheet of the per-cell-type
+  workbook was re-sorted after export, and the placeholder sheets are all ties.
+- The canonical Figure 2F and 4D files were rendered on macOS from the retained workbooks.
+  Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
+  metrics), so the comparison above is between two renders on the same machine.
+- The tissue-image panels (2G, 4E, 4F, S17A, S18B, S23B) and the collaborator's
+  cell-type composition plots are not reproduced.
 
-Folder-local raw inputs expected under `scripts/workflows/10_xenium_analysis/data_raw/`:
+## Superseded code
 
-- `output-XETG00078__0018188__Region_1__20240301__143248/nucleus_boundaries.csv.gz`
-- `output-XETG00078__0018188__Region_1__20240301__143248/cell_feature_matrix.h5`
-- `output-XETG00078__0018188__Region_1__20240301__143248/cells.csv.gz`
-- `XeniumTargetList_Mouse-Panel-1.xlsx`, including the `reason` and `gene name`
-  columns used by `01_merge_doublets.py` for marker selection.
-
-Intermediate inputs produced by earlier scripts:
-
-- `inferred_components.json` from `00_infer_doublets.py`
-- `fused_anndata_annotated.h5ad` from `01_merge_doublets.py`
-
-The raw Xenium files are external and not committed. Generated nucleus/cell-level
-AnnData, component JSON, CellCharter CSV and diagnostic figure files are local
-workflow products, not prerequisites shipped by the current pseudobulk release.
-Retained exports under `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/` do not automatically populate these
-folder-local inputs. This branch does not regenerate the deferred Figure 4A or
-S4B-C sci-RNA-seq nucleus-composition QC from pseudobulk data.
-
-## Output Files
-
-Intended folder-local output names in the scripts include:
-
-- `data_tidy/inferred_components.csv`
-- `inferred_components.json`
-- `fused_anndata_annotated.h5ad`
-- `data_tidy/fused_doublet.csv`
-- `data_tidy/fused_celltype.csv`
-- Scanpy-generated marker/cell-type PDFs under the active figure directory.
-- `figures/celltype_freq_cores.pdf`
-- `figures/celltype_freq_sex.pdf`
-- `figures/doublet_freq_core.pdf`
-- `figures/DEG_volcano_plots.pdf`
-- `data_tidy/DEG_results_sex_per_celltype.xlsx`
-- `DEG_volcano_sex_per_celltyp.pdf`
-- `DEG_results.xlsx`
-- `Pairwise_DEG_volcano_hepatocytes.pdf`
-- `Pairwise_DEG_hepatocytes.xlsx`
-- `Doublets_DEG_volcano_plots.pdf`
-- `Doublets_DEG_results.xlsx`
-- `Doublets_and_Sex_DEG_volcano_plots_all_hepatocytes.pdf`
-- `Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx`
-
-## Key Variables
-
-| Variable | Script | Description |
-|----------|--------|-------------|
-| `sample_path` | `00_infer_doublets.py` | Relative path to the raw 10x Xenium output folder. |
-| `x_lines`, `y_lines` | `00_infer_doublets.py`, `01_merge_doublets.py` | Hardcoded spatial grid boundaries used for TMA/sex assignment. |
-| `type_markers` | `01_merge_doublets.py` | Xenium panel genes used for marker-based cell-type clustering after excluding gonad-dependent and XCI genes. |
-| `cell_type_dict` | `01_merge_doublets.py` | Manual Leiden-cluster to cell-type mapping. |
-| `hep_types` | `01_merge_doublets.py` | Hepatocyte classes eligible for same-type doublet fusion. |
-| `fused_adata` | `01_merge_doublets.py` | Final fused AnnData object with cell-type, doublet, TMA, sex, and spatial metadata. |
-| `celltype_colors` | `01_merge_doublets.py`, `02_compositional_analysis.py`, `03_DGE_analysis.py` | Shared plotting color palette for Xenium cell types. |
-| `cell_types` | `03_DGE_analysis.py` | Cell types used for sex/doublet DGE loops. |
-
-## Coherence Assessment
-
-**Status: collaborator-imported provenance with existing standalone-run blockers.**
-The folder is documented without scientific code changes. It is not refactored
-into the main workflow style; external data and the intended script order alone
-do not establish successful fresh-process execution.
-
-## Known Vulnerabilities
-
-1. **Folder-local paths:** The scripts assume `data_raw/`, `data_tidy/`, and `figures/` relative to the current working directory.
-2. **External raw data:** The raw 10x Xenium output folder and panel workbook are not committed.
-3. **Notebook-style script state:** `03_DGE_analysis.py` contains repeated helper definitions and top-level code blocks inherited from collaborator analysis. It should be treated as imported analysis provenance rather than a fully normalized pipeline.
-4. **Hardcoded spatial assignment:** TMA and sex labels are assigned from hardcoded `x_lines`/`y_lines` coordinate thresholds.
-5. **Manual cell-type mapping:** Leiden cluster labels are mapped manually in `cell_type_dict`; changes to clustering resolution or raw inputs require revisiting this mapping.
-6. **Existing fresh-process error in 03:** Line 14 of `03_DGE_analysis.py`
-   references `adata.var_names` before the raw `adata` object is assigned at
-   lines 15-17. In a fresh Python process this raises `NameError`; pre-existing
-   notebook state can conceal the problem. No code correction was made here.
-7. **Component-key mismatch in 00:** `id2component_size` is keyed by raw
-   `cell_id` at lines 139-142, but line 146 indexes it with sequential `df['id']`.
-   These are different identifiers and can fail or misassign component sizes
-   before the CSV/JSON export. Confirm intended behavior before rerunning.
-8. **Overwritten composition panel:** `02_compositional_analysis.py` saves
-   `figures/doublet_freq_core.pdf` twice, first by sex and then by `tma_id`;
-   the latter replaces the former. `03` also reuses some output filenames and
-   older writer APIs. Its output list is not a guarantee that every intended
-   intermediate panel survives a full run.
-
-These are static code findings from 18 November 2026. No raw Xenium data,
-models, differential analyses or figures were run during that audit.
-
-## Notes for Context Restoration
-
-1. Workflow 10 is independent of workflows 00-09 and does not consume their generated files.
-2. Workflow 02 includes a panel-restricted FCG RNA volcano using `support/FCGL_Xenium_Panel.csv`; it loads no Xenium measurements. Workflow 10 is the collaborator spatial-analysis folder for raw Xenium output handling and DGE.
-3. Keep code edits out of this folder unless explicitly requested; document assumptions and outputs instead.
-4. The Xenium files provided in the 2026-06-19 missing-material zip were
-   compared against this folder's `00`-`03` scripts and matched after ignoring
-   CRLF line-ending differences, so no workflow 10 script files were recopied.
+The collaborator's notebook-style scripts `00_infer_doublets.py`, `01_merge_doublets.py`,
+`02_compositional_analysis.py` and `03_DGE_analysis.py` are kept, unchanged, in
+[`miscellaneous/older_code/xenium_collaborator_superseded_20261209/`](../../miscellaneous/older_code/xenium_collaborator_superseded_20261209/README.md).
+They did not run in a fresh process: `03` uses `adata` before defining it, and `00` indexes
+component sizes by row number instead of `cell_id`. This workflow replaces them.

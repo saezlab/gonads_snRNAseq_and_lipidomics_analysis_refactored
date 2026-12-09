@@ -1,0 +1,47 @@
+{
+  "accession": "S-BIAD3448",
+  "title": "Spatial transcriptomic analysis of sex-biased gene expression in the adult mouse liver",
+  "verified_on": "2026-12-09",
+  "landing_page": "https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD3448",
+  "file_root": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/448/S-BIAD3448/Files/xenium/",
+  "file_list": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/448/S-BIAD3448/Files/xenium.json",
+  "run": {
+    "instrument": "XETG00078",
+    "slide": "0018188",
+    "region": "Region_1",
+    "run_name": "027_B450_Run1_2024_03_01",
+    "analysis_software": "xenium-1.7.1.0",
+    "panel": "mMulti_100g (design 9WZDEU), 100 genes",
+    "cells": 253169,
+    "pixel_size_um": 0.2125,
+    "bundle_folder": "output-XETG00078__0018188__Region_1__20240301__143248"
+  },
+  "design": "Tissue microarray of ten liver cores from 12-week-old wild-type C57BL/6J mice, five female and five male, on one slide. Cores x < 5000 um are male, x > 5000 um female (checked against Xist in every core).",
+  "notes": "The deposit holds 115 files (32.96 GB). Workflow 10 reads the files below. The sizes are those of the archive's file list; the SHA-256 values were computed on the downloaded files. nucleus_boundaries.csv.gz is byte-identical to the copy the collaborator analysed.",
+  "files": {
+    "experiment.xenium": {
+      "size": 1700,
+      "sha256": "0944c55b8f8745650b97b38032b43c72ad4f2b919e7a474cdb9a0a0b3a428b4b"
+    },
+    "gene_panel.json": {
+      "size": 58773,
+      "sha256": "97839eb373f3abd0dd5d95e9d73d28b3931433c41f2c9823bed2ec045940670e"
+    },
+    "metrics_summary.csv": {
+      "size": 1332,
+      "sha256": "e4aa87d890b1e7eb79ff6e536b9a1927bbc02bc5c2b2d82a43c696f2069dc822"
+    },
+    "cell_feature_matrix.h5": {
+      "size": 15131674,
+      "sha256": "aac70dd6d8bc5305923a9765b821e313c466ca737a4d48b760f6fa262dfcfef0"
+    },
+    "cells.csv.gz": {
+      "size": 15331429,
+      "sha256": "34081144f00812477025eabf3b32595f3c3d6176afe3c6bec0eae5c88333abc2"
+    },
+    "nucleus_boundaries.csv.gz": {
+      "size": 33714100,
+      "sha256": "8ec70f1201e41da979c48702f0d5128907e508a6a294e99c473d003a06cadfa9"
+    }
+  }
+}

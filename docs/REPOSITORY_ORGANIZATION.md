@@ -73,6 +73,13 @@ readouts are archived in
 The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each
 file's origin, size and SHA-256, and whether the rerun reproduced it.
 
+Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
+single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
+S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it
+replaces moved, unchanged, to
+[`miscellaneous/older_code/xenium_collaborator_superseded_20261209/`](../miscellaneous/older_code/xenium_collaborator_superseded_20261209/README.md);
+the [script relocation ledger](provenance/script_relocations_20261203.csv) records them.
+
 ## Archive map
 
 | Original location | New location | Dependency/status |
