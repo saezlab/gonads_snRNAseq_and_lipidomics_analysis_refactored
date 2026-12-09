@@ -438,12 +438,12 @@
     {
       "refs": ["Fig4B"],
       "sections": ["04"],
-      "title": "Female and male zonal area by RNA FISH",
+      "title": "Pericentral and periportal tissue by whole-section RNA FISH in sham and gonadectomised livers",
       "state": "output",
-      "producer": "19",
+      "producer": "23",
       "workflows": [],
-      "assets": ["scripts/reports/cohort_panels_phenotype.R"],
-      "note": "Workflow 19 plots the PC and PP shares and their medians from six RNA FISH tissue cores, three per sex. The source ledger also includes the intermediate area."
+      "assets": ["results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv", "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/Figure4B_points.csv"],
+      "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. Male GDX versus male sham periportal share 49.7% versus 52.8%, Welch p = 0.051. Replaces the six-core female and male panel formerly rendered by Workflow 19."
     },
     {
       "refs": ["Fig4C"],
@@ -1306,9 +1306,10 @@
       "refs": ["FigS20B"],
       "sections": ["04"],
       "title": "FISH-derived zonal tissue proportions across groups",
-      "state": "external",
-      "workflows": [],
-      "note": "The handoff has FISH summaries for 17 animals across female sham, male sham and male gonadectomy. The specified Cyp2c38 hetKO and wild-type imaging arm and immunofluorescence are still outstanding."
+      "state": "partial",
+      "workflows": ["23"],
+      "assets": ["results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv"],
+      "note": "Workflow 23 supplies the female versus male sham and male gonadectomy versus sham proportions from the 17 sections behind Figure 4B. No S20B artwork has been made. The legend's Cyp2c38 hetKO versus wild-type arm has no imaging among the 18 acquired slides."
     },
     {
       "refs": ["FigS21A", "FigS21B"],
@@ -1877,7 +1878,8 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "dc1198ee864a370514007a90076badc9553a95192c9262ae29cb4cb89de279ca",
+      "19": "984fe35ea9671b0266a078345870efb3f120674bb84835f450968a27b717b4f6",
+      "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

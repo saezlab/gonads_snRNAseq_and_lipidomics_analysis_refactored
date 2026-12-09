@@ -301,16 +301,10 @@ S15D includes Table S20b and writes S20a when the CSB334 count file is
 available. Use the [five-round siRNA replay](#sirna-efficiency-across-five-rounds)
 for S15C and Table S19.
 
-## RNA FISH core areas and Cyp2c38 organ weights
+## Cyp2c38 organ weights
 
-`--cohort=phenotype` reads two independent tables from the 8 December
-handoff. [Figure 4B](../../results/current_panels.md#fig4b) belongs to
-**Distinct gonadal sex biases in pericentral and periportal hepatocytes**.
-It shows the pericentral and periportal percentages of total tissue area
-from six Cyp2e1/Cyp2f2 RNA FISH cores, three per sex. Each group's vertical
-tick is its median. The intermediate percentages remain in the source
-table. The displayed percentages retain the original tissue denominator.
-
+`--cohort=phenotype` reads the organ-collection table from the 8 December
+handoff.
 [Figure S16B](../../results/current_panels.md#figs16b) belongs to
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). The figure uses all
@@ -325,7 +319,6 @@ labels have no documented join to the 32-mouse omics subset.
 
 | File under the input directory | Override |
 | --- | --- |
-| `section2_zonation_long.csv` | `--fish-areas` |
 | `Organ-collection-database---both-batches.csv` | `--organ-weights` |
 
 ```sh
@@ -334,8 +327,14 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
   --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
 ```
 
-Use `--panels=4B` or `--panels=S16B` to replay one table. Each panel
-exports the input hash, plotted records and medians or tests.
+The replay exports the input hash, plotted records and tests.
+
+Until 9 December 2026 this cohort also rendered a Figure 4B from six
+Cyp2e1/Cyp2f2 RNA FISH tissue cores, three per sex (`section2_zonation_long.csv`,
+`--fish-areas`). The revised Figure 4B is the whole-section segmentation of
+17 sham-operated and gonadectomised livers in [Workflow 23](23_gdx_rna_fish_zonation.md),
+so the core panel was removed. Its renderer remains in Git history at commit
+`38db275` (`scripts/reports/cohort_panels_phenotype.R`).
 
 ## siRNA efficiency across five rounds
 

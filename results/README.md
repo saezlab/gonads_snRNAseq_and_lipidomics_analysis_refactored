@@ -9,7 +9,7 @@ Open the [current figure panels](figure_panels/README.md) for individual artwork
 | Gonadal sex and hepatic lipid homeostasis | [01 · Lipidomics and supplementary tables](current/01_gonadal_sex_and_hepatic_lipid_homeostasis/) |
 | Gonadal sex and hepatocyte expression | [02 · RNA, QC, independent assays and supplementary tables](current/02_gonadal_sex_and_hepatocyte_gene_expression/) |
 | Gonadal sex-biased gene-lipid associations | [03 · MOFA, knockdown and in-vivo KO validation](current/03_gonadal_sex_biased_regulatory_circuitry/) |
-| Pericentral and periportal hepatocyte bias | [04 · Gonad-versus-zone and GDX analyses](current/04_pericentral_and_periportal_hepatocyte_bias/) |
+| Pericentral and periportal hepatocyte bias | [04 · Gonad-versus-zone, GDX and whole-section RNA FISH analyses](current/04_pericentral_and_periportal_hepatocyte_bias/) |
 | Sex-polarised zonation and gene–lipid interactions | [05 · FCG zonation and zonal knockdown](current/05_sex_polarised_zonation_gene_lipid_interactions/) |
 | Western diet and gene–lipid associations | [06 · CF453 models, panels and alternatives](current/06_western_diet_and_gene_lipid_circuitry/) |
 

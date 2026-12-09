@@ -61,6 +61,18 @@ records the previous and archived paths, sizes and SHA256 hashes for the files
 retired from `scripts/`. The release resolver maps the recorded source paths to
 the [archive](../miscellaneous/older_code/retired_20261203/README.md).
 
+On 9 December 2026 the whole-section RNA FISH zonation of 17 sham-operated and
+gonadectomised csb177 livers was added as [Workflow 23](workflow_plans/23_gdx_rna_fish_zonation.md).
+Its code and section metadata are byte-identical copies of the original analysis
+folder. Its published results under
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
+from a verified rerun in this repository. That run's panel replaced the six-core
+Figure 4B formerly rendered by Workflow 19. The superseded intensity-dependent
+readouts are archived in
+[`miscellaneous/older_code/gdx_rna_fish_superseded_20261209/`](../miscellaneous/older_code/gdx_rna_fish_superseded_20261209/README.md).
+The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each
+file's origin, size and SHA-256, and whether the rerun reproduced it.
+
 ## Archive map
 
 | Original location | New location | Dependency/status |

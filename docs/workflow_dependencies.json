@@ -3006,13 +3006,12 @@
           "availability_note": "Public BioStudies sample metadata, supplied with --april-sdrf."
         },
         {
-          "name": "Independent RNA FISH areas and organ collection weights",
-          "paths": ["<handoff>/exports/section2_zonation_long.csv",
-            "<handoff>/exports/Organ-collection-database---both-batches.csv"],
+          "name": "Organ collection weights",
+          "paths": ["<handoff>/exports/Organ-collection-database---both-batches.csv"],
           "producer": "external",
           "mode": "phenotype",
-          "role": "Six core area profiles for Figure 4B and 53 organ-collection records for Figure S16B.",
-          "availability_note": "Both tables are in the local 8 December handoff. Supply its exports directory."
+          "role": "53 organ-collection records for Figure S16B.",
+          "availability_note": "The table is in the local 8 December handoff. Supply its exports directory."
         },
         {
           "name": "March and April hepatocyte siRNA RNA-seq and Table S19 reference",
@@ -3221,10 +3220,8 @@
           "mode": "binding"
         },
         {
-          "name": "Figures 4B and S16B, points and analysis summaries",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure4B.pdf",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS16B.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/",
+          "name": "Figure S16B, points and analysis summaries",
+          "paths": ["<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS16B.pdf",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"],
           "mode": "phenotype"
         },
@@ -3284,7 +3281,7 @@
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=HANDOFF_EXPORTS --output=results/runs/phenotype_panels",
-          "effect": "Replay the FISH core area measurements for 4B and the organ-collection weights for S16B."
+          "effect": "Replay the organ-collection weights for S16B."
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=DECEMBER_8_HANDOFF --output=results/runs/sirna_efficiency",
@@ -3337,6 +3334,117 @@
         "scripts/reports/cohort_panels_xo.R",
         "scripts/reports/digitize_soares_figure5.py",
         "tests/test_manuscript_cohort_panels.R"
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Whole-section RNA FISH zonation in sham and gonadectomised livers",
+      "entrypoints": [
+        "scripts/workflows/23_gdx_rna_fish_zonation.sh"
+      ],
+      "plan": "docs/workflow_plans/23_gdx_rna_fish_zonation.md",
+      "purpose": "Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periportal tissue with a gain- and offset-invariant local rule, compare % of each between female sham, male sham and male GDX, and render Figure 4B.",
+      "status": "Executable; verified rerun 9 December 2026",
+      "inputs": [
+        {
+          "name": "Raw RNA FISH slides or their level-13 export",
+          "paths": [
+            "<vsi-dir>/*.vsi",
+            "<level13-dir>/*.ome.tif"
+          ],
+          "producer": "external",
+          "mode": "full run (--vsi or --level-dir)",
+          "role": "18 Olympus VS200 scans, FITC = Cyp2e1 and Cy3 = Cyp2f2; 17 analysed after the duplicate-scan exclusion.",
+          "availability_note": "On the DKFZ analysis share (imaging/dkfz/20261204_gdx_fish, 8.8 GB); not distributed. The export step needs bftools."
+        },
+        {
+          "name": "Section metadata and exclusions",
+          "paths": [
+            "data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv",
+            "data/RNA_FISH/gdx_csb177/acquisition.tsv",
+            "data/RNA_FISH/gdx_csb177/excluded_scans.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Group, pump status and sex per mouse; channel order, exposures and pixel size per slide; the excluded 24 November CSB177_41 scan."
+        },
+        {
+          "name": "Saved segmentation",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/segment_maps/",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tiles.csv"
+          ],
+          "producer": "23",
+          "mode": "--from-segmentation",
+          "role": "Label maps and per-section tables from a completed run; re-runs the statistics and figures without the images."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Figure 4B and its source data",
+          "paths": [
+            "<output>/panels/Figure4B.{pdf,svg,png}",
+            "<output>/source_data/Figure4B_{points,summary,fields}.csv"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Segmentation, tests and tile summaries",
+          "paths": [
+            "<output>/tables/",
+            "<output>/segment_maps/",
+            "<output>/qc_segment/"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Rule comparison, overview and dot-plot figures",
+          "paths": [
+            "<output>/figures/"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Published 9 December 2026 run",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only checks the metadata, the 17-section slide list, the Python environment and either the raw slides with bftools, the level-13 TIFFs or a saved segmentation, and writes nothing. figure_4b_gdx.py recomputes the Figure 4B Welch p with SciPy and stops on disagreement; both figure scripts check every map against segment_per_slide.csv.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts. Writes only inside --output; LSF jobs run the code copy in <output>/code.",
+      "commands": [
+        {
+          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --validate-only --vsi=/path/to/20261204_gdx_fish",
+          "effect": "Checks inputs and the environment; writes nothing."
+        },
+        {
+          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --vsi=/path/to/20261204_gdx_fish --scheduler=lsf --output=results/runs/workflow23_gdx_rna_fish_DATE",
+          "effect": "Full run: level-13 export, one LSF segmentation job per slide (about 15 GB, 7 minutes each), statistics and figures."
+        },
+        {
+          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish --output=results/runs/workflow23_figures_DATE",
+          "effect": "Re-runs the statistics, overview and Figure 4B from the published segmentation."
+        }
+      ],
+      "notes": [
+        "The segmentation is invariant to per-slide gain and offset, so lower Cyp2f2 expression in male GDX does not by itself shrink the periportal call.",
+        "No positive control (synthetic periportal shrinkage) has been run; the local centring pulls the two-probe rule towards 50%.",
+        "All female shams were scanned on a different day from the males; male GDX and male sham share scan days.",
+        "Supersedes the six-core female and male RNA FISH Figure 4B formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/."
+      ],
+      "evidence": [
+        "scripts/workflows/23_gdx_rna_fish_zonation.sh",
+        "scripts/core/gdx_rna_fish/export_level.sh",
+        "scripts/core/gdx_rna_fish/fish_zone_segment.py",
+        "scripts/core/gdx_rna_fish/fish_zone_segment_summary.py",
+        "scripts/core/gdx_rna_fish/fish_overview_figure.py",
+        "scripts/core/gdx_rna_fish/figure_4b_gdx.py",
+        "scripts/core/gdx_rna_fish/stats_util.py",
+        "scripts/core/gdx_rna_fish/environment.yml"
       ]
     },
     {

@@ -15,6 +15,7 @@ Audited against execution code on **18 November 2026**. The current release is `
 
 | Consumer | Data/artifact producers | Important boundary |
 | --- | --- | --- |
+| [Cohort preprocessing 00b–00f](00b_fcg_zonation_preprocessing.md) | Raw sci-RNA-seq alignments, public human matrices and cohort workbooks on the HPC share | HPC references, not run by the public pipeline. Each produces only some of the December handoff files; its plan lists which. |
 | 01 preparation | Externally supplied original cell-type Seurat objects | 00 is a legacy HPC reference; an explicit import/name handoff is needed. Full01 requires excluded local originals. |
 | 02 RNA;03 lipid;04 integration | Supplied01 cell-type CSV/metadata plus branch-specific lipids/resources | Public downstream runs can use shipped CSVs.02 DE is not an input to04's fit or current05. |
 | 06 lipid structural | 03 lipid DE / curated lipid annotations | Produces `lipids_with_structure.csv`, needed by07 global and current zonal validation. |
@@ -33,6 +34,7 @@ Audited against execution code on **18 November 2026**. The current release is `
 | Revised manuscript Figure 6B–E | 15 lipid contrasts, 16 anchor/class/network source tables and complete `tables/edges.csv`, 03 class order | Plot-only report. Supply the matching complete ledger explicitly. 03 contributes presentation order to 6D. |
 | [Consolidated manuscript replay index](../../PIPELINE.md#consolidated-manuscript-replay-index) | Revised Figure 6B–E, saved panels, 18, Factor 1 panel replay and Workflow 19 cohort, assay and published lipid directories | Reads completed runs. It uses the manuscript section and producer map and records checksums for the linked outputs. |
 | November A4 diet alternatives | 15 `tables/lipid_results.csv` and 16 `source_data/Fig6C_network_gain_loss.csv` | 17 passes the two saved tables from its own run. The report can also render from the shipped tables. |
+| [Whole-section RNA FISH zonation](23_gdx_rna_fish_zonation.md) | Raw csb177 RNA FISH slides (external) and `data/RNA_FISH/gdx_csb177/` | Independent imaging of the GDX cohort mice; no data join to other workflows. `--from-segmentation` re-renders Figure 4B from the published maps. |
 | 08 variance | Raw lipid measurements and metadata | Standalone; not03's matched-RNA lipid subset. |
 | 11 Cyp2c38 in vivo | Original whole-hepatocyte inputs,02 checked groups,04 fixed network, independent KO lipids | No zonation dependency.07b/07c are compatibility phase wrappers. |
 | 12/13 historical comparisons | Explicit historical two-marker inputs and networks |05b/05c are compatibility wrappers. Preserve both sides of the historical definition;13 has no matching expanded-marker CF459 input. |

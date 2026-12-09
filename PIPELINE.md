@@ -54,6 +54,7 @@ flowchart TD
   W04 --> MOON[Optional MOON and PKN extension]
   MOON --> MS[Figure S12B, S13A and Table S17 replay]
   W03 -->|S12B lipid colour| MS
+  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 4B]
 ```
 
 Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
@@ -231,8 +232,8 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
 
 ### December phenotype, siRNA and sorting replays
 
-Workflow 19 renders [4B and S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#rna-fish-core-areas-and-cyp2c38-organ-weights)
-from the core-area and organ-weight tables. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+Workflow 19 renders [S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
+from the organ-weight table. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
 The [S22D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
@@ -299,6 +300,26 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
 
+### Whole-section RNA FISH zonation
+
+[Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md) segments one
+Cyp2e1/Cyp2f2 RNA FISH section from each of 17 csb177 mice into pericentral and
+periportal tissue and renders Figure 4B. The segmentation does not depend on
+staining intensity. A full run reads the raw slides from the analysis share and
+uses one LSF job per slide. Without the images, `--from-segmentation` re-runs the
+statistics and figures from the published label maps. Use that mode to produce the
+Workflow 23 run for the consolidated replay index; it reproduces the published
+tables and panel PNG byte for byte.
+
+```sh
+bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
+  --vsi=/omics/odcf/analysis/OE0538_projects/DO-0012/imaging/dkfz/20261204_gdx_fish \
+  --scheduler=lsf --output=results/runs/workflow23_gdx_rna_fish_20261209
+bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
+  --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
+  --output=results/runs/workflow23_figures_20261209
+```
+
 ### Consolidated manuscript replay index
 
 Use the report indexer on completed runs to link panels, source CSVs and
@@ -331,6 +352,7 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_phenotypes_20261209_verified" \
   --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
   --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
+  --run 23 "$run_dir/workflow23_figures_20261209" \
   --output "$run_dir/manuscript_replay_20261209_handoff"
 ```
 

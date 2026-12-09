@@ -1,42 +1,6 @@
-# Independent RNA FISH core measurements and whole-cohort organ weights.
-phenotype_fish_panel <- function(path) {
-  areas <- cohort_csv(path)
-  msp_require(areas, c("sex", "sex_zone", "proportion_pct", "tissue_um2"), c("core", "zone"))
-  stopifnot(length(unique(areas$core)) == 6L,
-    setequal(areas$zone, c("pericentral", "intermediate", "periportal")),
-    setequal(areas$sex, c("female", "male")), all(table(areas$core, areas$zone) == 1L),
-    all(rowSums(table(areas$core, areas$sex) > 0) == 1L),
-    all(is.finite(areas$proportion_pct) & areas$proportion_pct >= 0 & areas$proportion_pct <= 100),
-    all(is.finite(areas$tissue_um2) & areas$tissue_um2 > 0),
-    all(abs(tapply(areas$proportion_pct, areas$core, sum) - 100) < .01))
-  points <- areas[areas$zone != "intermediate", ]
-  order <- c("MPP", "MPC", "FPC", "FPP")
-  labels <- c(MPP = "Male PP", MPC = "Male PC", FPC = "Female PC", FPP = "Female PP")
-  expected <- paste0(ifelse(points$sex == "male", "M", "F"),
-    ifelse(points$zone == "periportal", "PP", "PC"))
-  stopifnot(identical(points$sex_zone, expected))
-  points$sex_zone <- factor(points$sex_zone, levels = order)
-  stopifnot(all(table(points$sex_zone) == 3L))
-  medians <- points |>
-    dplyr::group_by(sex_zone) |>
-    dplyr::summarise(n_cores = dplyr::n(), median_area_pct = stats::median(proportion_pct), .groups = "drop")
-  medians$row <- as.integer(medians$sex_zone)
-
-  # Match the colors of the segmented cores used beside the plot.
-  colors <- c(MPP = "#9ecae1", MPC = "#08519c", FPC = "#a50f15", FPP = "#fca8a0")
-  plot <- ggplot2::ggplot(points, ggplot2::aes(proportion_pct, sex_zone, colour = sex_zone)) +
-    ggplot2::geom_point(size = 1.4) +
-    ggplot2::geom_linerange(data = medians,
-      ggplot2::aes(x = median_area_pct, ymin = row - .25, ymax = row + .25, colour = sex_zone),
-      linewidth = .45, inherit.aes = FALSE) +
-    ggplot2::scale_colour_manual(values = colors, guide = "none") +
-    ggplot2::scale_y_discrete(labels = labels) +
-    ggplot2::scale_x_continuous(breaks = c(40, 45, 50)) +
-    ggplot2::labs(x = "% tissue area", y = NULL) +
-    msp_theme(7.5)
-  msp_panel(plot, list(points = points, medians = medians, core_areas = areas), 46, 50)
-}
-
+# Whole-cohort Cyp2c38 organ weights (Figure S16B).
+# The six-core RNA FISH area panel formerly rendered here as Figure 4B was retired on
+# 9 December 2026: Figure 4B is now the whole-section segmentation of Workflow 23.
 phenotype_organ_weight_panel <- function(path) {
   records <- cohort_csv(path)
   msp_require(records, c("Label", "Sex", "Genotype", "BW (g)", "LW (g)"))
@@ -89,22 +53,20 @@ phenotype_organ_weight_panel <- function(path) {
 }
 
 phenotype_cohort_panels <- function(input, panels, overrides = character()) {
-  keys <- c("4B" = "fish-areas", S16B = "organ-weights")
-  defaults <- c("fish-areas" = "section2_zonation_long.csv",
-    "organ-weights" = "Organ-collection-database---both-batches.csv")
+  keys <- c(S16B = "organ-weights")
+  defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv")
   selected <- unname(keys[panels])
   paths <- cohort_paths(input, defaults[selected], overrides[names(overrides) %in% selected])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
-  render <- list("4B" = phenotype_fish_panel, S16B = phenotype_organ_weight_panel)
+  render <- list(S16B = phenotype_organ_weight_panel)
   output <- stats::setNames(lapply(panels, function(panel) render[[panel]](paths[[keys[[panel]]]])), panels)
   list(panels = output,
-    panel_sections = c("4B" = "04_pericentral_and_periportal_hepatocyte_bias",
-      S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
+    panel_sections = c(S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
     provenance = provenance, panel_inputs = data.frame(panel = panels, input = selected, path = unname(paths[selected])),
-    title = "RNA FISH zonation area and Cyp2c38 organ weights",
-    description = c("Figure 4B displays the PC and PP tissue area percentages of six cores and their group medians.",
+    title = "Cyp2c38 organ weights",
+    description = c(
       "Figure S16B uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained."))
 }

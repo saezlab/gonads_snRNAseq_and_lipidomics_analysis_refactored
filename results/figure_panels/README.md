@@ -35,7 +35,7 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) · [PNG](Figure3/Figure3J.png) · [SVG](Figure3/Figure3J.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) · [PNG](Figure3/Figure3K.png) · [SVG](Figure3/Figure3K.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) · [PNG](Figure4/Figure4A.png) · [SVG](Figure4/Figure4A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) · [PNG](Figure4/Figure4B.png) · [SVG](Figure4/Figure4B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) · [PNG](Figure4/Figure4B.png) · [SVG](Figure4/Figure4B.svg) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) · [PNG](Figure4/Figure4C.png) · [SVG](Figure4/Figure4C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) · [PNG](Figure4/Figure4D.png) · [SVG](Figure4/Figure4D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [5A](../current_panels.md#fig5a) | [PDF](Figure5/Figure5A.pdf) · [PNG](Figure5/Figure5A.png) · [SVG](Figure5/Figure5A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

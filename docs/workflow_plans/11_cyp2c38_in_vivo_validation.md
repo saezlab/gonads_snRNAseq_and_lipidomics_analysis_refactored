@@ -159,7 +159,7 @@ PDF builders are optional separate commands with their own dependencies.
 ## Historical consolidation verification and continuing limitations
 
 [Figure S16B](../../results/current_panels.md#figs16b) uses the complete
-53-record organ collection database through the [Workflow 19 phenotype replay](19_manuscript_cohort_panels.md#rna-fish-core-areas-and-cyp2c38-organ-weights).
+53-record organ collection database through the [Workflow 19 phenotype replay](19_manuscript_cohort_panels.md#cyp2c38-organ-weights).
 The omics subset and its input weights remain specified above.
 
 Actual validation of both phases passed from a nonexistent output directory;
