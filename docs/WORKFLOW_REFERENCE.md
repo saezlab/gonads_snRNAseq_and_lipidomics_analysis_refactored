@@ -832,7 +832,7 @@ python3 03_DGE_analysis.py
 
 **Cyp2c38 in-vivo validation (WP1) — active independent extension**
 
-Independent KO differential models, fixed-reference concordance, native ULM/null bootstrap and calibration
+Independent KO differential models, fixed-reference concordance, native ULM/null bootstrap and calibration, and the per-mouse P4562 protein-lipid dose-response
 
 **Entry:** `scripts/workflows/11_cyp2c38_in_vivo_validation.R`
 
@@ -840,7 +840,9 @@ Independent KO differential models, fixed-reference concordance, native ULM/null
 
 **Manuscript references** — [Figure 3H](../results/current_panels.md#fig3h), [Figure 3I](../results/current_panels.md#fig3i), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure S16B](../results/current_panels.md#figs16b).
 
-**Validation:** --validate-only reconstructs intake/reference and fits observed weighted KO model; no saved WP1 cache, resampling, figures or output writes required.
+**Supporting role** — Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Supporting analysis; no panel. See [section 03](../results/current_panels.md#section-03).
+
+**Validation:** --validate-only reconstructs intake/reference, fits observed weighted KO model, and checks the CSB327 key, P4562 normalisation, lipid join and observed dose-response fit; no saved WP1 cache, resampling, figures or output writes required.
 
 **Writes / overwrite behavior:** Full phases reject nonempty destinations; default is completed lookup root, use fresh --output.
 
@@ -854,10 +856,12 @@ Independent KO differential models, fixed-reference concordance, native ULM/null
 | Original FCG group/PCA roster<br>required | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv` | 02<br>all | Shipped in Git<br>Shipped current artifact or source input |
 | Frozen original full-network Cyp2c38 selection<br>required | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Shipped current artifact or source input |
 | Overview workbook recorded in production hashes<br>production provenance dependency | `data/Suppl_Table_1_OverviewData.xlsx` | curated<br>full | Shipped in Git<br>Shipped current artifact or source input |
+| P4562 Cyp2c38 hetKO proteomics and CSB327 sample key<br>required for phase 4 protein-lipid pairing and its validation | `data/proteomics/cyp2c38ko/P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv`<br>`data/proteomics/cyp2c38ko/P4562_metadata.csv`<br>`data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv`<br>`data/proteomics/cyp2c38ko/P4562_input_manifest.csv` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
 
 | Output | Location | Mode |
 | --- | --- | --- |
 | Complete WP1 package | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/` | full |
+| P4562 protein-lipid pairing and CYP2C38 dose-response | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/` | full or --pairing-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -867,10 +871,16 @@ Observed-data/reference validation without output
 Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --validate-only
 ```
 
-Both phases in fresh root
+All phases in fresh root
 
 ```sh
 Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --output=results/runs/wp1
+```
+
+Phase 4 protein-lipid pairing only, into results/runs/wp1/protein_lipid_pairing/
+
+```sh
+Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --pairing-only --output=results/runs/wp1
 ```
 
 **Important distinctions:**
@@ -878,8 +888,10 @@ Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --output=results/runs/
 - No dependency on zonation05/17 or source Seurat objects.
 - Default base B999/seed20261006; followup B4999/seed20261007. Shared B/P options affect both unless base override; --seed controls followup, --base-seed base.
 - No report-only mode; PDF builder separate.
+- Phase 4 pairing: 1999 within-sex and 1999 within-sex-and-genotype CYP2C38 permutations, seed 20261209; --pairing-permutations (else --permutations) and --pairing-seed override.
+- Join KO mice to P4562 columns only through P4562_sample_key_csb327.csv; facility .tsv and Full_dataset_V1.csv replicate numbers differ for male hetKO.
 
-**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/cyp2c38_reference.R](../scripts/core/cyp2c38_reference.R), [scripts/core/cyp2c38_sex_networks.R](../scripts/core/cyp2c38_sex_networks.R).
+**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/cyp2c38_reference.R](../scripts/core/cyp2c38_reference.R), [scripts/core/cyp2c38_sex_networks.R](../scripts/core/cyp2c38_sex_networks.R), [scripts/core/cyp2c38_protein_pairing.R](../scripts/core/cyp2c38_protein_pairing.R).
 
 
 ## Workflow 12

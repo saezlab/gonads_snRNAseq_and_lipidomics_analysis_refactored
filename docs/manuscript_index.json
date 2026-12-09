@@ -1848,6 +1848,11 @@
       "workflows": ["MOON_KO"],
       "sections": ["03"],
       "role": "Candidate perturbation prioritization and expression audits support follow-up design for the causal branch."
+    },
+    {
+      "workflows": ["11"],
+      "sections": ["03"],
+      "role": "Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Supporting analysis; no panel."
     }
   ],
   "code_snapshot": {
@@ -1867,12 +1872,12 @@
       "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
       "07": "3475a3cafea02b68d4f8b76f173d54c32e647949d649fc545e59aa7e0a7f3442",
-      "07b": "f671f3d0790468311fc1344361961a2cbeb06f205c42c844c94b51d123aaedf2",
-      "07c": "3fce351cfae76196a7fa835295b140329441d6d926c3f5d8ecb6dd4d8daf56b1",
+      "07b": "a96dd41bdabbcaeefdb975a4f927c096a4a1247694dc3f1a4fb0be7f55628cd6",
+      "07c": "15bcea4c7f1f4305b092831342697db2a1a784a9fd23313e6b7debd3bb380eaf",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "92816939c14751c420170f2f732575ee1e5eefa74cb998616595b64b16718143",
-      "11": "3e08f7b994792eb98e81a95e9e84ecedbcef04ab80dc0055635859602a2e5257",
+      "11": "c7f8f728db30a4b0738e76b96ab14cb18e4b4e61333f92dab3de588751e6ec78",
       "12": "cc9eebaae4c8ccc9d194a3262f21199300c9d5917125fe724f3d0a4cacdffcbd",
       "13": "dbd82b8b570604e5d21b711aad9d79ccf7698950e310b4e6ca6e6a8afad1f583",
       "14": "0eb0ec3dbd6b448933bc91f1b6abee7fecd76c48fa1340488ce8d4b0570f68e8",
@@ -1907,7 +1912,7 @@
       "scripts/reports": "129eaef2ee73214c6f14db1c4203a3b1c95f7f08425c478b41c35ab96831d6e9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "5e92e4f6fffc81a989ffcadfa16643f61eed677e6acc95b57d6e43322280832e"
+      "tests": "7778305294cdb77b9d6ab1c6ecbfcb72e44c8d5b62dc9b8832981159b632b6ed"
     }
   }
 }

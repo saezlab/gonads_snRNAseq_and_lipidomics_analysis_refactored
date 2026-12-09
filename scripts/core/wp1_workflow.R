@@ -503,8 +503,197 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
 }
 
 # Complete work package: KO intake/differential analysis, then ULM and calibration.
+wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NULL) {
+  for (file in c("cyp2c38_reference.R", "cyp2c38_sex_networks.R", "cyp2c38_models.R",
+                 "cyp2c38_ulm_bootstrap.R", "cyp2c38_protein_pairing.R")) {
+    source(file.path("scripts/core", file))
+  }
+  get_option <- function(key, fallback) {
+    hit <- args[startsWith(args, paste0("--", key, "="))]
+    if (length(hit) > 1L) stop("Duplicate option: ", key)
+    if (length(hit)) substring(hit, nchar(key) + 4L) else fallback
+  }
+  if (any(!grepl("^--(permutations|seed|workers|output)=|^--validate-only$", args))) {
+    stop("Unknown protein-pairing option")
+  }
+  P <- as.integer(get_option("permutations", "1999"))
+  seed <- as.integer(get_option("seed", "20261209"))
+  workers <- as.integer(get_option("workers", "3"))
+  stopifnot(P >= 19, workers >= 1, !is.na(seed))
+  out <- get_option("output", "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing")
+  required <- c("limma", "statmod", "digest", "jsonlite")
+  for (p in required) if (!requireNamespace(p, quietly = TRUE)) stop("Missing package: ", p)
+  if (is.null(intake)) intake <- wp1_run("--validate-only")
+  y <- intake$y
+  ledger <- intake$ledger
+  protein <- wp1_pairing_protein()
+  d <- wp1_pairing_join(intake$metadata, protein)
+  stopifnot(identical(colnames(y), d$sample_id), all(is.finite(y)), nrow(y) == 1237L)
+  reference <- wp1_full_reference()
+  map <- reference$coefficients
+  map$feature_id <- ledger$feature_id[match(map$reference_lipid, ledger$canonical_lipid)]
+  map <- map[!is.na(map$feature_id) & map$feature_id %in% rownames(y), , drop = FALSE]
+  stopifnot(nrow(map) == 856L, sum(map$fixed_reference) == 552L, !anyDuplicated(map$feature_id))
+  primary <- wp1_pairing_fit(y, d, d$log2_CYP2C38)
+  stopifnot(primary$n_mice == 29L, all(is.finite(primary$fit$t)),
+            max(abs(primary$fit$coefficients[, "pooled_slope"] -
+                    rowMeans(primary$fit$coefficients[, c("female_slope", "male_slope")]))) < 1e-10)
+  cat("Protein pairing:", nrow(d), "mice joined;", sum(d$CYP2C38_measured), "with measured CYP2C38;",
+      protein$n_retained, "facility-normalised proteins;", nrow(map), "network lipids\n")
+  if ("--validate-only" %in% args) {
+    cat("CSB327 key, facility normalisation, lipid join and observed dose-response fit passed.\n")
+    return(invisible(list(pairing = d, map = map)))
+  }
+  if (dir.exists(out) && length(list.files(out, all.files = TRUE, no.. = TRUE))) {
+    stop("Protein-pairing output directory is not empty; choose a fresh --output destination.")
+  }
+  dir.create(file.path(out, "plots"), recursive = TRUE, showWarnings = FALSE)
+  write_csv <- function(x, name) utils::write.csv(x, file.path(out, name), row.names = FALSE, na = "")
+  annotation <- ledger[, c("feature_id", "canonical_lipid", "lipid_class", "qc_cv_percent")]
+  tabulate <- function(result, model) {
+    do.call(rbind, lapply(colnames(result$fit$coefficients), function(ct) {
+      t <- wp1_table(result$fit, ct)
+      t$contrast <- ct; t$model <- model; t$n_mice <- result$n_mice
+      t$effect_units <- "log2 lipid per log2 CYP2C38 protein"
+      cbind(t, annotation[match(t$feature_id, annotation$feature_id), -1L, drop = FALSE])
+    }))
+  }
+
+  cat("Fitting dose-response models and sensitivities...\n")
+  models <- list(
+    primary_measured_sex_weighted = primary,
+    genotype_adjusted_within_group = wp1_pairing_fit(y, d, d$log2_CYP2C38, adjust_genotype = TRUE),
+    undetected_at_floor_all_32 = wp1_pairing_fit(y, d, d$log2_CYP2C38_floor),
+    unweighted_measured = wp1_pairing_fit(y, d, d$log2_CYP2C38, weighted = FALSE))
+  stopifnot(models$undetected_at_floor_all_32$n_mice == 32L)
+  primary_table <- tabulate(primary, "primary_measured_sex_weighted")
+  sensitivity_table <- do.call(rbind, lapply(names(models)[-1L], function(n) tabulate(models[[n]], n)))
+
+  specs <- wp1_pairing_specs()
+  observed <- lapply(models, function(m) wp1_pairing_ulm(m$fit$t, map, specs))
+  permute <- function(adjust) {
+    cv <- d$log2_CYP2C38
+    strata <- if (adjust) d$group else d$sex
+    idx <- which(d$CYP2C38_measured)
+    for (s in split(idx, strata[idx])) cv[s] <- cv[s][sample.int(length(s))]
+    wp1_pairing_ulm(wp1_pairing_fit(y, d, cv, adjust_genotype = adjust)$fit$t, map, specs)
+  }
+  set.seed(seed)
+  seeds <- sample.int(.Machine$integer.max, 2L * P)
+  run_draws <- function(draw_seeds, adjust) {
+    chunks <- split(seq_along(draw_seeds), ceiling(seq_along(draw_seeds) / 200L))
+    out_draws <- vector("list", length(draw_seeds))
+    for (ii in chunks) {
+      out_draws[ii] <- parallel::mclapply(draw_seeds[ii], function(s) {
+        set.seed(s)
+        tryCatch(permute(adjust), error = function(e) rep(NA_real_, nrow(specs)))
+      }, mc.cores = workers)
+    }
+    do.call(rbind, out_draws)
+  }
+  cat("Within-sex CYP2C38 permutations:", P, "\n")
+  perm_sex <- run_draws(seeds[seq_len(P)], adjust = FALSE)
+  cat("Within-sex-and-genotype CYP2C38 permutations:", P, "\n")
+  perm_group <- run_draws(seeds[P + seq_len(P)], adjust = TRUE)
+  p_two <- function(obs, draws) vapply(seq_along(obs), function(i) {
+    z <- draws[, i]; z <- z[is.finite(z)]; (1 + sum(abs(z) >= abs(obs[i]))) / (1 + length(z))
+  }, numeric(1L))
+  p_aligned <- function(obs, draws) vapply(seq_along(obs), function(i) {
+    z <- draws[, i]; z <- z[is.finite(z)]; (1 + sum(z >= obs[i])) / (1 + length(z))
+  }, numeric(1L))
+  ulm <- do.call(rbind, lapply(names(models), function(n) {
+    nominal <- t(vapply(seq_len(nrow(specs)), function(i) {
+      selected <- if (specs$reference_universe[i] == "full") rep(TRUE, nrow(map)) else map$fixed_reference
+      wp1_ulm_stats(map[[paste0("r_", specs$reference_set[i])]][selected],
+                    models[[n]]$fit$t[map$feature_id[selected], specs$contrast[i]])[c("score", "p_value", "n_lipids")]
+    }, numeric(3L)))
+    r <- cbind(model = n, specs, n_mice = models[[n]]$n_mice, n_matched_lipids = nominal[, "n_lipids"],
+               ULM_score = nominal[, "score"], ULM_nominal_p = nominal[, "p_value"],
+               permutation = "", permutation_draws = NA_integer_,
+               permutation_p_two_sided = NA_real_, permutation_p_aligned = NA_real_)
+    draws <- switch(n, primary_measured_sex_weighted = perm_sex, genotype_adjusted_within_group = perm_group, NULL)
+    if (!is.null(draws)) {
+      r$permutation <- if (n == "primary_measured_sex_weighted") "CYP2C38 within sex" else "CYP2C38 within sex and genotype"
+      r$permutation_draws <- colSums(is.finite(draws))
+      r$permutation_p_two_sided <- p_two(observed[[n]], draws)
+      r$permutation_p_aligned <- p_aligned(observed[[n]], draws)
+    }
+    r
+  }))
+  stopifnot(max(abs(ulm$ULM_score - unlist(observed, use.names = FALSE))) < 1e-10)
+  colnames(perm_sex) <- colnames(perm_group) <- paste(specs$reference_universe, specs$contrast, specs$reference_set, sep = "__")
+
+  ko <- wp1_fit(y, intake$metadata)
+  concordance <- do.call(rbind, lapply(c(pooled = "pooled", female = "female", male = "male"), function(s) {
+    a <- primary$fit$t[, paste0(s, "_slope")]; b <- ko$fit$t[names(a), paste0(s, "_KO_vs_WT")]
+    data.frame(dose_response_contrast = paste0(s, "_slope"), KO_contrast = paste0(s, "_KO_vs_WT"),
+               n_lipids = length(a), pearson_r_t = stats::cor(a, b),
+               spearman_r_t = stats::cor(a, b, method = "spearman"))
+  }))
+
+  scores <- wp1_pairing_mouse_scores(y, d, map)
+  score_cor <- do.call(rbind, lapply(split(scores, list(scores$reference_universe, scores$reference_set), drop = TRUE), function(s) {
+    a <- merge(d, s, by = "sample_id")
+    rows <- list(all = a, `+/+` = a[a$genotype == "WT", ], `+/-` = a[a$genotype == "KO", ])
+    do.call(rbind, lapply(names(rows), function(g) {
+      b <- rows[[g]]; b <- b[b$CYP2C38_measured, , drop = FALSE]
+      test <- suppressWarnings(stats::cor.test(b$log2_CYP2C38, b$network_score, method = "spearman"))
+      data.frame(reference_universe = s$reference_universe[1L], reference_set = s$reference_set[1L],
+                 genotype = g, n_mice = nrow(b), spearman_rho = unname(test$estimate),
+                 spearman_p = test$p.value, pearson_r = stats::cor(b$log2_CYP2C38, b$network_score))
+    }))
+  }))
+  rownames(score_cor) <- NULL
+
+  d$precision_weight_primary <- unname(primary$weights[d$sample_id])
+  write_csv(d, "sample_pairing_manifest.csv")
+  write_csv(primary_table, "dose_response_primary_all.csv")
+  write_csv(sensitivity_table, "dose_response_sensitivities_all.csv")
+  write_csv(ulm, "network_alignment_ULM_summary.csv")
+  write_csv(data.frame(draw = seq_len(P), seed = seeds[seq_len(P)], perm_sex, check.names = FALSE),
+            "permutation_draws_within_sex.csv")
+  write_csv(data.frame(draw = seq_len(P), seed = seeds[P + seq_len(P)], perm_group, check.names = FALSE),
+            "permutation_draws_within_sex_and_genotype.csv")
+  write_csv(concordance, "dose_response_vs_KO_contrast_concordance.csv")
+  write_csv(merge(d[, c("sample_id", "mouse_id", "csb327_id", "sex", "genotype", "log2_CYP2C38",
+                        "CYP2C38_measured", "log2_CYP2C38_floor")], scores, by = "sample_id"),
+            "per_mouse_network_scores.csv")
+  write_csv(score_cor, "per_mouse_score_vs_CYP2C38_correlations.csv")
+  write_csv(map[, c("feature_id", "reference_lipid", "fixed_reference", "r_pooled", "r_female", "r_male")],
+            "network_lipid_map.csv")
+  wp1_pairing_plot(file.path(out, "plots", "per_mouse_network_score_vs_CYP2C38.pdf"), d, scores,
+                   local({ source("scripts/config/plotting_themes.R", local = TRUE); get_color_palette("gonadal") }))
+
+  all_tables <- rbind(primary_table, sensitivity_table)
+  discovery <- do.call(rbind, lapply(split(all_tables, list(all_tables$model, all_tables$contrast), drop = TRUE), function(a) {
+    data.frame(model = a$model[1L], contrast = a$contrast[1L], n_mice = a$n_mice[1L], tested = nrow(a),
+               FDR_le_005 = sum(a$adj.P.Val <= 0.05), rise_with_CYP2C38 = sum(a$adj.P.Val <= 0.05 & a$logFC > 0),
+               fall_with_CYP2C38 = sum(a$adj.P.Val <= 0.05 & a$logFC < 0))
+  }))
+  rownames(discovery) <- NULL
+  write_csv(discovery, "dose_response_discovery_summary.csv")
+
+  inputs <- c(unlist(wp1_pairing_paths()[c("matrix", "metadata", "key", "manifest")]), intake$input,
+              "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
+  code <- c("scripts/core/wp1_workflow.R", "scripts/core/cyp2c38_protein_pairing.R", "scripts/core/cyp2c38_models.R",
+            "scripts/core/cyp2c38_ulm_bootstrap.R", "scripts/core/cyp2c38_sex_networks.R", "scripts/core/cyp2c38_reference.R",
+            "scripts/workflows/11_cyp2c38_in_vivo_validation.R")
+  write_csv(data.frame(role = c(rep("input", length(inputs)), rep("code", length(code))), path = c(inputs, code),
+                       sha256 = vapply(c(inputs, code), digest::digest, character(1L), file = TRUE, algo = "sha256")),
+            "input_and_code_SHA256.csv")
+  jsonlite::write_json(list(workflow = "11_cyp2c38_in_vivo_validation", phase = "P4562 protein-lipid pairing",
+    args = args, permutations = P, seed = seed, workers = workers,
+    package_versions = setNames(lapply(c(required, "base"), function(p) as.character(utils::packageVersion(p))), c(required, "base")),
+    finished_UTC = format(Sys.time(), tz = "UTC", usetz = TRUE)),
+    file.path(out, "provenance.json"), auto_unbox = TRUE, pretty = TRUE)
+  writeLines(utils::capture.output(utils::sessionInfo()), file.path(out, "sessionInfo.txt"))
+  wp1_pairing_readme(out, d, protein, ulm, concordance, score_cor, discovery, P)
+  cat("Protein pairing complete: ", normalizePath(out), "\n", sep = "")
+  invisible(list(pairing = d, ULM = ulm, concordance = concordance, scores = scores))
+}
+
 wp1_package_run <- function(args = commandArgs(trailingOnly = TRUE)) {
-  allowed <- "^--(permutations|bootstraps|base-permutations|base-bootstraps|base-seed|seed|workers|output|calibration-datasets|calibration-inner|injection-datasets)=|^--validate-only$"
+  allowed <- "^--(permutations|bootstraps|base-permutations|base-bootstraps|base-seed|seed|workers|output|calibration-datasets|calibration-inner|injection-datasets|pairing-permutations|pairing-seed)=|^--(validate-only|pairing-only)$"
   if (any(!grepl(allowed, args))) stop("Unknown Workflow 11 option")
   option <- function(key, default) {
     hit <- args[startsWith(args, paste0("--", key, "="))]
@@ -525,24 +714,40 @@ wp1_package_run <- function(args = commandArgs(trailingOnly = TRUE)) {
     paste0("--calibration-datasets=", option("calibration-datasets", "120")),
     paste0("--calibration-inner=", option("calibration-inner", "199")),
     paste0("--injection-datasets=", option("injection-datasets", "399")))
+  pairing_args <- c(paste0("--output=", file.path(out, "protein_lipid_pairing")),
+    paste0("--permutations=", option("pairing-permutations", option("permutations", "1999"))),
+    paste0("--seed=", option("pairing-seed", "20261209")),
+    paste0("--workers=", option("workers", "3")))
   if ("--validate-only" %in% args) {
     cat("\n2. VALIDATE KO INTAKE AND FIXED FCG REFERENCE\n")
     intake <- wp1_run(c(base_args, "--validate-only"))
     cat("\n3. VALIDATE FULL/SEX-SPECIFIC NETWORKS AND ULM MODEL\n")
     follow <- wp1_ulm_run(c(follow_args, "--validate-only"), previous = out, intake = intake)
+    cat("\n4. VALIDATE P4562 PROTEIN-LIPID PAIRING\n")
+    pairing <- wp1_pairing_run(c(pairing_args, "--validate-only"), intake = intake)
     cat("Workflow 11 validation passed without reading saved WP1 outputs.\n")
-    return(invisible(list(intake = intake, ULM = follow)))
+    return(invisible(list(intake = intake, ULM = follow, pairing = pairing)))
+  }
+  if ("--pairing-only" %in% args) {
+    cat("\n2. VALIDATE KO INTAKE (NO BASE OUTPUTS WRITTEN)\n")
+    intake <- wp1_run(c(base_args, "--validate-only"))
+    cat("\n4. P4562 PROTEIN-LIPID PAIRING AND DOSE-RESPONSE\n")
+    pairing <- wp1_pairing_run(pairing_args, intake = intake)
+    return(invisible(list(intake = intake, pairing = pairing)))
   }
   cat("\n2. KO INTAKE, DIFFERENTIAL ANALYSIS AND FIXED-REFERENCE CHECKS\n")
   base <- wp1_run(base_args)
   cat("\n3. FULL/SEX-SPECIFIC NETWORKS, ULM AND NULL-BOOTSTRAP CALIBRATION\n")
   follow <- wp1_ulm_run(follow_args, previous = out)
+  cat("\n4. P4562 PROTEIN-LIPID PAIRING AND DOSE-RESPONSE\n")
+  pairing <- wp1_pairing_run(pairing_args, intake = wp1_run(c(base_args, "--validate-only")))
   jsonlite::write_json(list(workflow = "11_cyp2c38_in_vivo_validation",
-    phases = c("KO intake and differential analysis", "native ULM and null-bootstrap calibration"),
-    args = args, base_args = base_args, ULM_args = follow_args,
+    phases = c("KO intake and differential analysis", "native ULM and null-bootstrap calibration",
+               "P4562 protein-lipid pairing and dose-response"),
+    args = args, base_args = base_args, ULM_args = follow_args, pairing_args = pairing_args,
     current_concordance_report = "ulm_followup/README.md",
     finished_UTC = format(Sys.time(), tz = "UTC", usetz = TRUE)),
     file.path(out, "workflow_manifest.json"), auto_unbox = TRUE, pretty = TRUE)
   cat("Workflow 11 complete: ", normalizePath(out), "\n", sep = "")
-  invisible(list(base = base, ULM = follow))
+  invisible(list(base = base, ULM = follow, pairing = pairing))
 }

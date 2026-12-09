@@ -72,6 +72,7 @@ data/metabolomics/cyp2c38ko/** -text !eol
 data/metabolomics/fcg/** -text !eol
 data/metabolomics/wd/** -text !eol
 data/metabolomics/wdsd/** -text !eol
+data/proteomics/cyp2c38ko/** -text !eol
 data/wp*_input_migration_manifest.csv -text !eol
 docs/provenance/** -text !eol
 docs/analysis_catalog.csv -text !eol

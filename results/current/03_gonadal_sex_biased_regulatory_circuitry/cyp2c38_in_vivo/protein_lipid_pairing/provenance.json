@@ -1,0 +1,16 @@
+{
+  "workflow": "11_cyp2c38_in_vivo_validation",
+  "phase": "P4562 protein-lipid pairing",
+  "args": ["--output=results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing", "--permutations=1999", "--seed=20261209", "--workers=3"],
+  "permutations": 1999,
+  "seed": 20261209,
+  "workers": 3,
+  "package_versions": {
+    "limma": "3.62.2",
+    "statmod": "1.5.1",
+    "digest": "0.6.37",
+    "jsonlite": "1.9.1",
+    "base": "4.4.3"
+  },
+  "finished_UTC": "2026-12-09 19:45:06 UTC"
+}

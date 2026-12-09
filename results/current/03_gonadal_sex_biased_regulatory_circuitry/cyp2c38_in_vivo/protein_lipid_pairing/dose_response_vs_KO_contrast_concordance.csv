@@ -1,0 +1,4 @@
+"dose_response_contrast","KO_contrast","n_lipids","pearson_r_t","spearman_r_t"
+"pooled_slope","pooled_KO_vs_WT",1237,-0.865531657470846,-0.861714722997937
+"female_slope","female_KO_vs_WT",1237,-0.9476131043864,-0.944001158957815
+"male_slope","male_KO_vs_WT",1237,-0.84100667324491,-0.848198785128088
