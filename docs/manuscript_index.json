@@ -1555,13 +1555,11 @@
       "refs": ["TableS13"],
       "sections": ["02"],
       "title": "Xenium cell-type differential expression",
-      "state": "saved",
-      "workflows": ["10"],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv"
-      ],
-      "note": "Use the retained collaborator exports. The old zonation files named TableS13 now belong with Table S27. Workflow 10 reproduces every sheet from BioImage Archive S-BIAD3448. Positive log fold changes are female-biased: the collaborator's sex labels were swapped, so the sheets written for the male group compare female with male."
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"],
+      "note": "Workflow 10 writes Table S13 from BioImage Archive S-BIAD3448: female versus male in all hepatocytes and in each cell type, positive log2 fold change = higher in female, with each gene's panel reason. The All_hepatocytes sheet gives the Results count: 79 of the 81 gonad-biased panel genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not). The per-cell-type sheets match the collaborator's DGE_sex_per_celltype_results.xlsx. The old zonation files named TableS13 now belong with Table S27."
     },
     {
       "refs": ["TableS14"],
@@ -1878,7 +1876,7 @@
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "a1588ddf25bea810b7ee26f149fa25c8aef738fdb4cc3b94124551cf642c213f",
+      "10": "2e76b2b7dd26f29df74a923c0cfffcc4a10857ff5145fd90dd4318d12ab45387",
       "11": "ccf701553c630bc19afe2e6fadd733ecb81861142517a3d3fcac9163ef85ee40",
       "12": "cc9eebaae4c8ccc9d194a3262f21199300c9d5917125fe724f3d0a4cacdffcbd",
       "13": "dbd82b8b570604e5d21b711aad9d79ccf7698950e310b4e6ca6e6a8afad1f583",

@@ -26,7 +26,10 @@ public data. It
      Figures 2F and 4D, plus portal-versus-central contrasts within each sex;
   7. writes them as the collaborator's four workbooks, same sheets, columns and signs, in a
      manuscript-shaped tree under --output, and stops unless every sheet matches the
-     retained workbook within the tolerances of compare_workbooks().
+     retained workbook within the tolerances of compare_workbooks();
+  8. writes Table S13: female versus male in all hepatocytes and in each cell type, with
+     the panel reason of every gene, so the count of significant gonad-biased genes in
+     the Results can be read from the table.
 
 Figures 2F and 4D are then drawn from the rerun by the saved-panel renderer, which reads the
 same workbooks:
@@ -377,10 +380,13 @@ def workbook_sheets() -> dict[str, list[tuple]]:
     }
 
 
-def workbook_tree(out: Path) -> Path:
+def section_folder(out: Path) -> Path:
     sections = json.loads(MANUSCRIPT_INDEX.read_text())["sections"]
-    folder = next(s["folder"] for s in sections if s["id"] == "02")
-    return out / folder / WORKBOOK_DIR
+    return out / next(s["folder"] for s in sections if s["id"] == "02")
+
+
+def workbook_tree(out: Path) -> Path:
+    return section_folder(out) / WORKBOOK_DIR
 
 
 def sheet_table(de: pd.DataFrame, genes: list[str], analysis, subset, contrast, sign: int) -> pd.DataFrame:
@@ -405,6 +411,50 @@ def write_workbooks(de: pd.DataFrame, genes: list[str], tree: Path) -> None:
         with pd.ExcelWriter(tree / workbook, engine="openpyxl") as writer:
             for sheet, analysis, subset, contrast, sign in sheets:
                 sheet_table(de, genes, analysis, subset, contrast, sign).to_excel(writer, sheet_name=sheet, index=False)
+
+
+TABLE_S13 = "xenium/TableS13_xenium_sex_by_cell_type.xlsx"   # under the section 02 folder
+TABLE_S13_SHEETS = [("All_hepatocytes", "all_hepatocytes")] + [
+    (t, t) for t in ["Central", "MidLobular", "Portal", "Other_hep", "Endothelial", "Stellate", "Immune", "Cholangiocyte"]
+] + [("Kupffer", "Kuppfer")]
+
+
+def write_table_s13(de: pd.DataFrame, panel: pd.DataFrame, out: Path) -> tuple[Path, int, int]:
+    """Table S13: female versus male in all hepatocytes and in each cell type, with the panel reason of each gene."""
+    reason = panel.set_index("Gene")["Reason"]
+    sheets, sizes = {}, []
+    for sheet, subset in TABLE_S13_SHEETS:
+        d = de.query("analysis == 'sex' and subset == @subset and contrast == 'female_vs_male'")
+        if len(d) != len(reason):
+            fail(f"Table S13 {sheet}: {len(d)} genes, not {len(reason)}")
+        t = pd.DataFrame({"gene": d["gene"].to_numpy(), "panel_reason": reason.reindex(d["gene"]).to_numpy(),
+                          "log2FC_female_vs_male": d["logfc"].to_numpy(), "wilcoxon_score": d["scores"].to_numpy(),
+                          "p": d["p"].to_numpy(), "adjusted_p": d["p_adj"].to_numpy()})
+        t["gonad_biased_panel_gene"] = t["panel_reason"] == "gdg"
+        t["significant_adjusted_p_005"] = t["adjusted_p"] < ALPHA
+        sheets[sheet] = t.sort_values("wilcoxon_score", ascending=False, kind="stable")
+        sizes.append((sheet, int(d["n_group"].iloc[0]), int(d["n_reference"].iloc[0])))
+    hep = sheets["All_hepatocytes"]
+    gdg = hep[hep["gonad_biased_panel_gene"]]
+    n_gdg, n_sig = len(gdg), int(gdg["significant_adjusted_p_005"].sum())
+    readme = pd.DataFrame({"Table S13": [
+        "Xenium spatial transcriptomics of wild-type liver: female versus male cells, in all hepatocytes and in each cell type.",
+        "Data: BioImage Archive S-BIAD3448 (five female and five male cores on one tissue microarray). Produced by "
+        "scripts/workflows/10_xenium_analysis.py.",
+        "Test: two-sided Wilcoxon rank-sum test per gene on normalised, log-transformed counts (Scanpy 1.9.8), "
+        "Benjamini-Hochberg adjustment within each sheet. Merged binucleated hepatocytes count as one cell.",
+        "log2FC_female_vs_male > 0: higher in female cells. wilcoxon_score: Scanpy's z score, same sign.",
+        "panel_reason: why the gene is on the panel (gdg = gonad-biased in FCG sci-RNA-seq; xci = X inactivation; "
+        "otherwise a cell-type marker). gonad_biased_panel_gene marks the gdg genes.",
+        f"All_hepatocytes: {n_sig} of {n_gdg} gonad-biased panel genes have adjusted p < 0.05.",
+    ] + [f"{sheet}: {f:,} female and {m:,} male cells" for sheet, f, m in sizes]})
+    path = section_folder(out) / TABLE_S13
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with pd.ExcelWriter(path, engine="openpyxl") as writer:
+        readme.to_excel(writer, sheet_name="README", index=False)
+        for sheet, table in sheets.items():
+            table.to_excel(writer, sheet_name=sheet, index=False)
+    return path, n_gdg, n_sig
 
 
 def compare_workbooks(tree: Path) -> pd.DataFrame:
@@ -526,6 +576,10 @@ def main() -> None:
     check.to_csv(out / "checks" / "retained_workbooks_vs_rerun.csv", index=False)
     stats = manuscript_statistics(cells, de, panel, pair_stats, merge_stats)
     stats.to_csv(out / "xenium_manuscript_statistics.csv", index=False)
+    table_s13, n_gdg, n_sig = write_table_s13(de, panel, out)
+    expected = stats.set_index("statistic")["value"]
+    if (n_gdg, n_sig) != (expected["gonad-biased panel genes"], expected["sex-biased in hepatocytes, adjusted p < 0.05"]):
+        fail(f"{table_s13}: {n_sig} of {n_gdg} gdg genes significant, which disagrees with the statistics")
 
     import resource
     import scanpy, anndata, shapely, scipy, statsmodels

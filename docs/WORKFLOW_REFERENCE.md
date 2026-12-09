@@ -763,7 +763,7 @@ python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py
 
 **Xenium spatial transcriptomics of wild-type female and male liver — Executable; verified rerun 9 December 2026**
 
-Rebuild the Xenium differential-expression workbooks behind Tables S13 and S25 and Figures 2F and 4D from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.
+Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks.
 
 **Entry:** `scripts/workflows/10_xenium_analysis.py`
 
@@ -787,6 +787,8 @@ Rebuild the Xenium differential-expression workbooks behind Tables S13 and S25 a
 | Output | Location | Mode |
 | --- | --- | --- |
 | Workbooks in the collaborator's format | `<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx`<br>`<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx` | all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 4D |
+| Table S13 | `<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx` | all |
+| Published 9 December 2026 Table S13 and statistics | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv` | promoted copy |
 | Contrasts, cells and manuscript statistics | `<output>/xenium_differential_expression.csv.gz`<br>`<output>/xenium_cells.csv.gz`<br>`<output>/xenium_manuscript_statistics.csv` | all |
 | Checks and run record | `<output>/checks/retained_workbooks_vs_rerun.csv`<br>`<output>/checks/sex_by_core_xist.csv`<br>`<output>/run_info.json` | all |
 

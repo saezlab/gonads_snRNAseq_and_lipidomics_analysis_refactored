@@ -1,0 +1,27 @@
+item,statistic,value,note
+cells,cells after merging nucleus pairs,237377.0,
+cells,merged hepatocyte nucleus pairs,14694.0,
+cells,female cells,129741.0,
+cells,male cells,107636.0,
+cells,hepatocytes,138665.0,
+nuclei,cells_in_bundle,253169.0,
+nuclei,cells_with_marker_counts,252071.0,
+nuclei,nuclei,253169.0,
+nuclei,artefact_nuclei,2.0,
+nuclei,touching_links,83575.0,
+nuclei,components_of_two,38160.0,
+nuclei,pairs_with_both_nuclei_kept,38003.0,
+nuclei,merged_pairs,14694.0,
+nuclei,unmerged_pairs_different_types,23309.0,
+Figure 2F,gonad-biased panel genes,81.0,
+Figure 2F,"sex-biased in hepatocytes, adjusted p < 0.05",79.0,"not significant: Grip1, Olfr1033"
+Figure 2F,also |logFC| > 0.5 (highlighted),66.0,
+Figure 2F,female-biased among highlighted,41.0,
+Figure 2F,male-biased among highlighted,25.0,
+Figure 4D,|logFC| > 0.5 for both sex and portal vs central,41.0,
+Figure S23B,"Aox3 portal vs central, female",-1.729,adjusted p = 0
+Figure S23B,"Aox3 portal vs central, male",0.651,adjusted p = 0
+Figure 4E-F,"Cyp2c38 portal vs central, female",-4.135,adjusted p = 0
+Figure 4E-F,"Cyp2c38 portal vs central, male",-5.534,adjusted p = 0
+Figure 4E-F,"C9 portal vs central, female",1.336,adjusted p = 0
+Figure 4E-F,"C9 portal vs central, male",1.029,adjusted p = 0

@@ -1604,7 +1604,7 @@
         "scripts/workflows/10_xenium_analysis.py"
       ],
       "plan": "docs/workflow_plans/10_xenium_analysis.md",
-      "purpose": "Rebuild the Xenium differential-expression workbooks behind Tables S13 and S25 and Figures 2F and 4D from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.",
+      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks.",
       "status": "Executable; verified rerun 9 December 2026",
       "inputs": [
         {
@@ -1664,6 +1664,21 @@
             "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx"
           ],
           "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 4D"
+        },
+        {
+          "name": "Table S13",
+          "paths": [
+            "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Published 9 December 2026 Table S13 and statistics",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx",
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
+          ],
+          "mode": "promoted copy"
         },
         {
           "name": "Contrasts, cells and manuscript statistics",

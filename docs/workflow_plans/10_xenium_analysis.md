@@ -13,7 +13,7 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | --- | --- |
 | [Figure 2F](../../results/current_panels.md#fig2f) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
 | [Figure 4D](../../results/current_panels.md#fig4d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
-| [Table S13](../../results/current_panels.md#tables13) | Producer. `DGE_sex_per_celltype_results.xlsx`. |
+| [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
 | Figures 4E–F and S23B | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38, C9 and Aox3. The tissue images are not reproduced. |
 | Figures 2G, S17A and S18B | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
@@ -70,6 +70,10 @@ reproduces the tables, the statistics and the plots.
    Central within each sex.
 7. **Workbooks.** The contrasts are written as the collaborator's four workbooks, with the
    same sheets, columns, signs and gene order, and compared with the retained workbooks.
+8. **Table S13.** Female versus male in all hepatocytes and in each cell type, positive log2
+   fold change meaning higher in female, with each gene's panel reason and a README sheet
+   giving the test and the cell counts. The script stops unless its count of significant
+   gdg genes agrees with the statistics file.
 
 ### Sheet signs
 
@@ -95,6 +99,7 @@ All under `--output`, which must be new or empty:
 | Path | Content |
 | --- | --- |
 | `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/*.xlsx` | The four workbooks, laid out as in `results/current/` so the saved-panel renderer can read the run |
+| `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx` | Table S13 |
 | `xenium_differential_expression.csv.gz` | Every contrast in one long table, with group sizes |
 | `xenium_cells.csv.gz` | Per cell: merged partner, cell type, core, sex, centroid and summed counts |
 | `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 4D, 4E–F and S23B |
@@ -130,6 +135,9 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
   the same.
 - **Cells:** 237,377 cells after merging 14,694 nucleus pairs; 129,741 female, 107,636 male;
   138,665 hepatocytes. Xist separates the five female cores from the five male cores.
+- **Table S13:** `TableS13_xenium_sex_by_cell_type.xlsx` and `xenium_manuscript_statistics.csv` from
+  this run are published in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`.
+  Its per-cell-type sheets match `DGE_sex_per_celltype_results.xlsx` (adjusted p within 1e-4).
 - **Figure 2F:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
   and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).
 - **Figure 4D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
