@@ -1,16 +1,21 @@
 #!/usr/bin/env Rscript
 # Compact all-nucleus exports of the annotated FCG object for Workflow 19 --cohort=atlas
 # (Figures S4A–E, S5A, S5C and S6A). Run from the repository root on a node with about
-# 60 GB of memory; the object holds 466,412 nuclei and needs about 43 GB once loaded.
+# 100 GB of memory; the object holds 466,412 nuclei and needs about 43 GB once loaded, and
+# FindAllMarkers works on a subset copy (the 9 December 2026 run peaked at 84 GB in 43 minutes).
 #
 #   Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds \
-#     --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv --output=FRESH_DIRECTORY
+#     --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
+#     [--check-executed-markers] --output=FRESH_DIRECTORY
 #
 # --validate-only reads and checks everything and writes nothing. annotated.rds is
 # doubletless.rds with a cell_type column added: the nuclei, metadata, counts and normalised
 # data are identical (checked 9 December 2026), so the S4 metrics that figure_s4.R took from
 # doubletless.rds are the same here. All 466,412 nuclei are exported, including the five
-# XYT-WT reference males; Workflow 19 decides which nuclei each panel uses.
+# XYT-WT reference males, and Workflow 19 draws the 43 FCG mice. Primary analyses use only
+# those 43 mice, so the S5C markers are recomputed on them with figure_s5.R's FindAllMarkers
+# settings. --markers names the executed all-nuclei table, kept for comparison;
+# --check-executed-markers also reruns it on all nuclei to confirm the method reproduces it.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 suppressPackageStartupMessages({
@@ -20,11 +25,13 @@ suppressPackageStartupMessages({
 
 fcg_export_usage <- paste(
   "Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=annotated.rds",
-  "--markers=FigS5C_celltype_markers.csv --genes-y=genes_Y.csv --output=FRESH_DIRECTORY | --validate-only")
+  "--markers=FigS5C_celltype_markers.csv --genes-y=genes_Y.csv [--check-executed-markers]",
+  "--output=FRESH_DIRECTORY | --validate-only")
 
 fcg_export_options <- function(args) {
   validate <- "--validate-only" %in% args
-  args <- setdiff(args, "--validate-only")
+  check_markers <- "--check-executed-markers" %in% args
+  args <- setdiff(args, c("--validate-only", "--check-executed-markers"))
   keys <- sub("=.*$", "", sub("^--", "", args))
   if (!length(args) || any(!grepl("^--[a-z-]+=.+$", args)) || anyDuplicated(keys) ||
     !all(c("object", "markers", "genes-y") %in% keys) || any(!keys %in% c("object", "markers", "genes-y", "output")) ||
@@ -38,7 +45,44 @@ fcg_export_options <- function(args) {
     if (file.exists(options$output)) stop("Choose a fresh output directory: ", options$output, call. = FALSE)
   }
   options$validate <- validate
+  options$check_markers <- check_markers
   options
+}
+
+# FindAllMarkers exactly as figure_s5.R ran it (positive markers, Wilcoxon, at most 10,000
+# nuclei per cell type, random.seed = 1), restricted to the given nuclei.
+fcg_find_markers <- function(object, cells) {
+  object <- subset(object, cells = cells)
+  SeuratObject::Idents(object) <- "cell_type"
+  markers <- Seurat::FindAllMarkers(object, only.pos = TRUE, max.cells.per.ident = 10000, random.seed = 1)
+  stopifnot(nrow(markers) > 0L, all(c("cluster", "gene", "avg_log2FC", "pct.1", "pct.2", "p_val_adj") %in% names(markers)))
+  markers$cluster <- as.character(markers$cluster)
+  markers
+}
+
+# The 25 genes S5C draws: the five largest avg_log2FC per cell type among positive markers
+# with avg_log2FC > 1 detected in at least half of that cell type's nuclei.
+fcg_marker_top <- function(markers) {
+  top <- markers[markers$avg_log2FC > 1 & markers$pct.1 >= .5, ]
+  top <- top[order(top$cluster, -top$avg_log2FC), ]
+  do.call(rbind, lapply(split(top, top$cluster), utils::head, 5L))
+}
+
+# Compares two marker tables row by row (cell type x gene) and by the S5C selection.
+fcg_marker_comparison <- function(label, recomputed, reference) {
+  key <- function(m) paste(m$cluster, m$gene, sep = "\t")
+  both <- merge(recomputed, reference, by = c("cluster", "gene"), suffixes = c("", ".ref"))
+  top_new <- fcg_marker_top(recomputed)
+  top_ref <- fcg_marker_top(reference)
+  data.frame(comparison = label, rows = nrow(recomputed), reference_rows = nrow(reference),
+    shared_rows = nrow(both), only_recomputed = length(setdiff(key(recomputed), key(reference))),
+    only_reference = length(setdiff(key(reference), key(recomputed))),
+    max_abs_diff_avg_log2FC = if (nrow(both)) max(abs(both$avg_log2FC - both$avg_log2FC.ref)) else NA_real_,
+    max_abs_diff_pct.1 = if (nrow(both)) max(abs(both$pct.1 - both$pct.1.ref)) else NA_real_,
+    s5c_genes_shared = length(intersect(top_new$gene, top_ref$gene)),
+    s5c_selection_identical = identical(paste(top_new$cluster, top_new$gene), paste(top_ref$cluster, top_ref$gene)),
+    s5c_genes_added = paste(setdiff(top_new$gene, top_ref$gene), collapse = ";"),
+    s5c_genes_dropped = paste(setdiff(top_ref$gene, top_new$gene), collapse = ";"))
 }
 
 # Every gene that can enter the S5C dot plot: Workflow 19 keeps the five strongest per cell
@@ -107,9 +151,7 @@ fcg_marker_expression <- function(object, nuclei, genes) {
 # Checks the summed export against Seurat::DotPlot over the same nuclei (all 466,412, as
 # DotPlot sees the object) for the 25 genes that S5C draws.
 fcg_dotplot_check <- function(object, markers, expression) {
-  top <- markers[markers$avg_log2FC > 1 & markers$pct.1 >= .5, ]
-  top <- top[order(top$cluster, -top$avg_log2FC), ]
-  genes <- unlist(lapply(split(top$gene, top$cluster), utils::head, 5L), use.names = FALSE)
+  genes <- fcg_marker_top(markers)$gene
   seurat <- Seurat::DotPlot(object, features = genes, group.by = "cell_type")$data
   pooled <- stats::aggregate(cbind(n_nuclei, n_detected, sum_expm1) ~ gene + cell_type,
     data = expression[expression$gene %in% genes, ], FUN = sum)
@@ -133,15 +175,29 @@ run_fcg_nucleus_exports <- function(args = commandArgs(TRUE)) {
   if (identical(args, "--help")) return(invisible(cat(fcg_export_usage, "\n")))
   options <- fcg_export_options(args)
   provenance <- analysis_provenance(c(object = options$object, markers = options$markers, genes_y = options[["genes-y"]]))
-  provenance$role <- c("annotated FCG Seurat object", "executed FindAllMarkers table (S5C)", "executed Y-linked gene list (S4E)")
-  markers <- utils::read.csv(options$markers, check.names = FALSE)
+  provenance$role <- c("annotated FCG Seurat object", "executed all-nuclei FindAllMarkers table (reference for S5C)",
+    "executed Y-linked gene list (S4E)")
+  executed <- utils::read.csv(options$markers, check.names = FALSE)
   genes_y_executed <- utils::read.csv(options[["genes-y"]])[[1L]]
-  candidates <- fcg_marker_candidates(markers)
   message("Reading ", options$object)
   object <- readRDS(options$object)
   stopifnot(inherits(object, "Seurat"))
   if ("scale.data" %in% SeuratObject::Layers(object[["RNA"]])) object[["RNA"]]$scale.data <- NULL
   table <- fcg_nucleus_table(object, genes_y_executed)
+  # Primary analyses use the 43 FCG mice only; the five XYT-WT males are kept for the
+  # dedicated XYT versus XYT-WT comparison. The S5C markers are therefore recomputed here.
+  fcg <- table$nuclei$group != "XYT-WT"
+  stopifnot(length(unique(table$nuclei$sample_name[fcg])) == 43L)
+  message("FindAllMarkers on the ", sum(fcg), " nuclei of the 43 FCG mice")
+  markers <- fcg_find_markers(object, table$nuclei$cell[fcg])
+  marker_check <- fcg_marker_comparison("43 FCG mice versus executed all-nuclei table", markers, executed)
+  if (options$check_markers) {
+    message("FindAllMarkers on all ", nrow(table$nuclei), " nuclei, to check the method against the executed table")
+    rerun <- fcg_find_markers(object, table$nuclei$cell)
+    marker_check <- rbind(fcg_marker_comparison("All nuclei recomputed versus executed table", rerun, executed), marker_check)
+  }
+  print(marker_check)
+  candidates <- fcg_marker_candidates(markers)
   expression <- fcg_marker_expression(object, table$nuclei, candidates)
   check <- fcg_dotplot_check(object, markers, expression)
   message(nrow(table$nuclei), " nuclei from ", length(unique(table$nuclei$sample_name)), " mice; ",
@@ -153,7 +209,9 @@ run_fcg_nucleus_exports <- function(args = commandArgs(TRUE)) {
   fcg_write_gz(table$nuclei, file.path(staging, "fcg_all_nuclei.csv.gz"))
   fcg_write_gz(expression, file.path(staging, "fcg_marker_expression_by_mouse.csv.gz"))
   utils::write.csv(data.frame(x = table$genes_y), file.path(staging, "genes_Y.csv"), row.names = FALSE)
-  stopifnot(file.copy(options$markers, file.path(staging, "FigS5C_celltype_markers.csv")))
+  utils::write.csv(markers, file.path(staging, "FigS5C_celltype_markers.csv"), row.names = FALSE)
+  stopifnot(file.copy(options$markers, file.path(staging, "FigS5C_celltype_markers_executed_all_nuclei.csv")))
+  utils::write.csv(marker_check, file.path(staging, "marker_check.csv"), row.names = FALSE)
   utils::write.csv(check, file.path(staging, "dotplot_check.csv"), row.names = FALSE)
   utils::write.csv(table$matrix_check, file.path(staging, "count_matrix_check.csv"), row.names = FALSE)
   utils::write.csv(provenance, file.path(staging, "input_sha256.csv"), row.names = FALSE)
@@ -166,7 +224,9 @@ run_fcg_nucleus_exports <- function(args = commandArgs(TRUE)) {
     "- `fcg_marker_expression_by_mouse.csv.gz`: per candidate S5C gene, mouse and cell type, the nuclei,",
     "  the nuclei with expression and the summed expm1 of the normalised data.",
     "- `genes_Y.csv`: the Y-linked genes summed for S4E; identical to the executed list.",
-    "- `FigS5C_celltype_markers.csv`: the executed FindAllMarkers table, copied unchanged.",
+    "- `FigS5C_celltype_markers.csv`: FindAllMarkers on the 43 FCG mice, with figure_s5.R's settings.",
+    "- `FigS5C_celltype_markers_executed_all_nuclei.csv`: the executed all-nuclei table, copied unchanged.",
+    "- `marker_check.csv`: the S5C selection and marker rows compared with the executed table.",
     "- `dotplot_check.csv`: the summed export against Seurat::DotPlot for the 25 genes S5C draws.",
     "- `count_matrix_check.csv`: how far the filtered count matrix falls short of the object's nCount_RNA and",
     "  nFeature_RNA, which the export keeps (as figure_s4.R plotted them).",

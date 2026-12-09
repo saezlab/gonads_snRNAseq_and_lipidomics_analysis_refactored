@@ -35,7 +35,7 @@ roster in `data/Suppl_Table_1_OverviewData.xlsx` and `data/RNA/meta_data_df.csv`
 | --- | --- | --- |
 | `fcg_all_nuclei.csv.gz` | `--nuclei` | One row per nucleus: mouse, group, cell type, recorded UMIs and genes, % mitochondrial reads, Xist and summed Y-linked counts, unintegrated UMAP |
 | `genes_Y.csv` | `--genes` | The 18 Y-linked genes summed for S4E (chrY without Sry and Erdr1y) |
-| `FigS5C_celltype_markers.csv` | `--markers` | The executed FindAllMarkers table on the annotated cell types |
+| `FigS5C_celltype_markers.csv` | `--markers` | FindAllMarkers on the annotated cell types of the 43 FCG mice |
 | `fcg_marker_expression_by_mouse.csv.gz` | `--expression` | Per candidate marker, mouse and cell type: nuclei, nuclei with expression and summed expm1 of the normalised data |
 
 The object holds 466,412 nuclei from 48 mice. The 46,506 nuclei of the five
@@ -55,9 +55,11 @@ the 43 FCG mice, the number given in the Results.
 - S5A draws every nucleus in a fixed random order on the unintegrated UMAP.
 - S5C takes the five markers per cell type with the largest average log2 fold
   change among those with log2 fold change above 1 and detection in at least half
-  of the cell type (706 candidates, 25 genes). `figure_s5.R` ran FindAllMarkers
-  on all 466,412 nuclei with at most 10,000 per cell type; the replay keeps that
-  gene selection and computes the dots from the 43 FCG mice. Dot size is the percentage of
+  of the cell type (710 candidates, 25 genes). The markers are FindAllMarkers on
+  the 43 FCG mice with `figure_s5.R`'s settings (at most 10,000 nuclei per cell
+  type). `figure_s5.R` ran it on all 466,412 nuclei; that selects the same 25
+  genes, with Nrxn1, Nr1h5 and Bmp5 in a different order among the stellate-cell
+  markers. The dots are computed from the 43 FCG mice. Dot size is the percentage of
   nuclei with expression and the fill is `Seurat::DotPlot`'s scaled log mean,
   clipped at ±2.5. The exporter checks its summed values against
   `Seurat::DotPlot` to within 1e-10.

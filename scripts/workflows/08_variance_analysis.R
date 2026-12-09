@@ -76,11 +76,16 @@ lipidomic <- load_lipidomic_data(
 
 # Load metadata
 cat("\nLoading metadata...\n")
-metadata <- load_metadata(verbose = TRUE)
+# Primary analyses use only the 43 FCG mice. The five XYT-WT males are reserved for the
+# dedicated XYT versus XYT-WT comparison (Figure S1E), so they are excluded here.
+metadata <- load_metadata(exclude_wt = TRUE, verbose = TRUE)
 
-# Filter metadata to samples with lipidomic data
+# Filter metadata to samples with lipidomic data, and the lipid matrix to those mice
 metadata_lipid <- metadata %>%
   dplyr::filter(sample %in% colnames(lipidomic))
+lipidomic <- lipidomic[, metadata_lipid$sample]
+stopifnot(ncol(lipidomic) == 43L, !any(metadata_lipid$group == "XYT-WT"),
+  identical(as.integer(table(factor(metadata_lipid$gonadal_type, levels = c("Ovaries", "Testes")))), c(21L, 22L)))
 
 cat("\nData summary:\n")
 cat("  Lipids:", nrow(lipidomic), "\n")

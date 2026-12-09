@@ -35,12 +35,13 @@ Figures S18A and S19A; the FCG side of Workflows 17 and 19.
 self-contained entry point. It reads the annotated object that Part 0 writes and
 exports the compact tables Workflow 19 `--cohort=atlas` needs for Figures S4A–E,
 S5A, S5C and S6A, so those panels render without Seurat or the 4 GB object.
-Run it from the repository root on a node with about 60 GB of memory.
+Run it from the repository root on a node with about 100 GB of memory; the
+9 December 2026 run peaked at 84 GB and took 43 minutes.
 
 ```sh
 Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds \
   --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
-  --output=FRESH_DIRECTORY
+  [--check-executed-markers] --output=FRESH_DIRECTORY
 ```
 
 `--validate-only` runs every check and writes nothing. The exporter:
@@ -53,12 +54,21 @@ Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds 
   unless it equals the executed `genes_Y.csv`;
 - checks that the filtered count matrix never exceeds the recorded totals and
   reports the shortfall in `count_matrix_check.csv`;
-- sums the 706 candidate S5C markers per gene, mouse and cell type, and checks
+- recomputes the S5C markers on the 43 FCG mice (419,906 nuclei) with
+  `figure_s5.R`'s FindAllMarkers settings: positive markers, Wilcoxon, at most
+  10,000 nuclei per cell type, `random.seed = 1`. `figure_s5.R` ran it on all
+  466,412 nuclei, the five XYT-WT males included. `marker_check.csv` compares the
+  two: the 43-mouse table selects the same 25 genes, and only the order of three
+  stellate-cell markers (Nrxn1, Nr1h5, Bmp5) changes. The executed table is
+  copied unchanged as `FigS5C_celltype_markers_executed_all_nuclei.csv`.
+  `--check-executed-markers` also reruns FindAllMarkers on all nuclei; on
+  9 December 2026 that reproduced the executed table to 4e-14;
+- sums the 710 candidate S5C markers per gene, mouse and cell type, and checks
   the sums against `Seurat::DotPlot` for the 25 genes S5C draws
   (`dotplot_check.csv`, tolerance 1e-10).
 
 The 9 December 2026 run used the archived `annotated.rds` and the executed
-`figure_source_data` tables. Its inputs and outputs are hashed in
+`figure_source_data` tables, with `--check-executed-markers`. Its inputs and outputs are hashed in
 [`fcg_nucleus_exports_20261209.csv`](../provenance/fcg_nucleus_exports_20261209.csv).
 The exports (19 MB) stay local with the other nucleus-level handoffs.
 

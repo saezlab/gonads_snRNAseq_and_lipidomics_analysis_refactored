@@ -40,8 +40,8 @@ reproduction. The script uses literal/default loader paths, not `DATASETS` routi
 The main branch needs the supplied cleaned lipid CSV, overview workbook and main
 RNA metadata roster, but no Workflow02 result. It explicitly intersects lipid
 samples with the RNA mouse roster before fitting. The supplied roster retains43
-FCG mice; Workflow08 instead uses all48 measured lipid mice and includes the five
-WT males. Treat regenerated tables as authoritative if inputs change.
+FCG mice; Workflow 08 also uses the 43 (since 9 December 2026). The five WT males
+are used only for Figure S1E. Treat regenerated tables as authoritative if inputs change.
 
 The optional GDX lipid branch reads `data/metabolomics/lipidomics_gdxhr.csv`
 directly; it does not need Workflow01's GDX RNA CSVs or Workflow02 GDX results.

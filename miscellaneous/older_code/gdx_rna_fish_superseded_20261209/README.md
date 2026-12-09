@@ -19,6 +19,7 @@ segmentation is invariant to gain and offset and was adopted instead.
 `run_all.sh` is the original orchestrator. It ran the current segmentation by
 default and these two analyses with `--all`. Its paths refer to the original
 `fcgl_paper/gdx_fish/` folder, outside this repository. The numbers above are
-from that folder's results, which remain on the DKFZ analysis share. The files
+from that folder's results, which remain on the DKFZ analysis share; the folder
+was moved, unchanged, to `fcgl_paper/archive_20261209/gdx_fish/` on 2026-12-09. The files
 here are byte-identical copies; the [import ledger](../../../docs/provenance/gdx_rna_fish_import_20261209.csv)
 lists their SHA-256.

@@ -1,13 +1,15 @@
 handoff_path,bytes,sha256,role
 <fcg-object>/annotated.rds,4216981513,94d0603f7960d14d133e59747601fafff5580f88fc9c15203f8a42c6ea663aa6,Input: annotated FCG Seurat object
-<fcg-figure-sources>/FigS5C_celltype_markers.csv,1627710,f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176,Input: executed FindAllMarkers table (S5C)
+<fcg-figure-sources>/FigS5C_celltype_markers.csv,1627710,f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176,Input: executed all-nuclei FindAllMarkers table (reference for the S5C markers)
 <fcg-figure-sources>/genes_Y.csv,155,22d82664d93bb33788a4b2e952cae488e5aa63ad5c03fa0501c6fa2eddbd2310,Input: executed Y-linked gene list (S4E)
-<fcg-nucleus-exports>/FigS5C_celltype_markers.csv,1627710,f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176,"Executed FindAllMarkers table, copied unchanged (S5C gene selection)"
-<fcg-nucleus-exports>/README.md,1007,39059885ccd9d7ae3bdb02f28e12128c4a842243bd2d2f9c04c95196cfa5bdcf,Export description and repository commit
+<fcg-nucleus-exports>/FigS5C_celltype_markers.csv,1632451,57cfe9f1d5b70fad5970c2a131be06645680b4d8d66ded5be44cee016c15d085,FindAllMarkers on the 43 FCG mice with figure_s5.R's settings (S5C gene selection)
+<fcg-nucleus-exports>/FigS5C_celltype_markers_executed_all_nuclei.csv,1627710,f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176,"Executed all-nuclei FindAllMarkers table, copied unchanged"
+<fcg-nucleus-exports>/README.md,1210,bc0fd45ee27b83926c56d3085445130b1e2352ce4e187332f30e10ee7baa8dca,Export description and repository commit
 <fcg-nucleus-exports>/count_matrix_check.csv,229,07f91c70653766213cb9d3e573d9efc5865b7023436c17465edf63a17e1da7f4,Filtered count matrix against the recorded nCount_RNA and nFeature_RNA
 <fcg-nucleus-exports>/dotplot_check.csv,15453,82bf7c5efe856730417f9f91f80643aa91ac4359b88bf88571b909273b2af202,Export sums against Seurat::DotPlot for the 25 S5C genes
 <fcg-nucleus-exports>/fcg_all_nuclei.csv.gz,16024212,c35a096d82530cdf3cf6df6066ac7ebc2c66535086a458870c0e15374ea75129,"Per-nucleus QC, chromosome counts, cell type and UMAP for all 466,412 nuclei (S4A–E, S5A, S6A)"
-<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz,2869242,e782a4b90189429332eda3c4b8d90011a3c118e6e61fea1562f32647ba8ff1fc,"Per gene, mouse and cell type nuclei, detected nuclei and summed expm1 for the 706 candidate S5C genes"
+<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz,2887506,137161701e1ad7d0791dd76d5dfcb97e1e1f3f2e95eb20abcd60b9a55985dd00,"Per gene, mouse and cell type nuclei, detected nuclei and summed expm1 for the 710 candidate S5C genes"
 <fcg-nucleus-exports>/genes_Y.csv,155,22d82664d93bb33788a4b2e952cae488e5aa63ad5c03fa0501c6fa2eddbd2310,Y-linked genes summed for S4E; identical to the executed list
-<fcg-nucleus-exports>/input_sha256.csv,1123,0a544ac4d1d9244c900f27304dd13dbff65d419441ac208e8c677de6ef4fc161,Input hashes recorded by the exporter
-<fcg-nucleus-exports>/sessionInfo.txt,3411,795e2682aec30a8a1b33fa9d3bd148938a881c49e60a52eb56cbefb783fca781,R session of the export
+<fcg-nucleus-exports>/input_sha256.csv,1148,291ddc3705ebbddff03cb20f62ec12c18098a99c4a7827549c5d539b9b1cba9c,Input hashes recorded by the exporter
+<fcg-nucleus-exports>/marker_check.csv,434,99ca6eaf79d949bdce9ea4698a24c5a5b8e919611ac315c1896d7df1789b7f6e,43-mouse and all-nuclei rerun markers against the executed table
+<fcg-nucleus-exports>/sessionInfo.txt,3463,0aa6baac0579672a8a1556c08e581870c7dbe251866851efdc1ff783b7c8bb2f,R session of the export

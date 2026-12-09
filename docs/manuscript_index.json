@@ -861,7 +861,7 @@
       "producer": "19",
       "workflows": ["00", "00b"],
       "assets": ["scripts/reports/cohort_panels_atlas.R", "scripts/workflows/00b_fcg_nucleus_exports.R"],
-      "note": "Workflow 19 draws the 419,906 nuclei of the 43 FCG mice; James's figure_s5.R drew all 466,412, the five XYT-WT males included. S5C keeps the executed FindAllMarkers gene selection, and its summed values match Seurat::DotPlot."
+      "note": "Workflow 19 draws the 419,906 nuclei of the 43 FCG mice; James's figure_s5.R drew all 466,412, the five XYT-WT males included. S5C's markers are FindAllMarkers on the 43 FCG mice with figure_s5.R's settings; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers reordered. Its summed values match Seurat::DotPlot."
     },
     {
       "refs": ["FigS5B"],
@@ -1853,7 +1853,7 @@
   "code_snapshot": {
     "workflows": {
       "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
-      "00b": "3472cb8aa1259ad0eb8c38993de026b8dcc9bc15c7f283501636e6fe2031d5b8",
+      "00b": "be32b610cd141b704b3d1c8b4b5c5bca6947fd1d1498af00acc48641fa7274e6",
       "00c": "7f6be71a62378bd340797f32a0a32d0f56475ec07219e5868624d782914f74b8",
       "00d": "ff9af3c0cd527d2a89a72c01a8eeed4346e703382d52fe0bd6efff578a0ddb46",
       "00e": "8a6cd5ccccbbed776535604fa6ab3c6a2a7710ce81db9bcc3c49e4d419638433",
@@ -1869,7 +1869,7 @@
       "07": "3475a3cafea02b68d4f8b76f173d54c32e647949d649fc545e59aa7e0a7f3442",
       "07b": "f671f3d0790468311fc1344361961a2cbeb06f205c42c844c94b51d123aaedf2",
       "07c": "3fce351cfae76196a7fa835295b140329441d6d926c3f5d8ecb6dd4d8daf56b1",
-      "08": "22cf79bf01f5e0647c017a13b2363c0a4b6ba4a1ec549eba82ac5fe4dd4c5122",
+      "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "92816939c14751c420170f2f732575ee1e5eefa74cb998616595b64b16718143",
       "11": "3e08f7b994792eb98e81a95e9e84ecedbcef04ab80dc0055635859602a2e5257",

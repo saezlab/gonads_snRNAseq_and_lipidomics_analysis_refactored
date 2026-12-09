@@ -120,8 +120,8 @@
           "registry_keys": [],
           "producer": "external",
           "mode": "nucleus_exports",
-          "role": "Inputs of 00b_fcg_nucleus_exports.R: the 466,412-nucleus annotated object written by Part 0, and the FindAllMarkers table and Y-linked gene list that James's figure_s5.R and figure_s4.R wrote.",
-          "availability_note": "Local HPC files, never committed; the object needs about 43 GB once loaded. Pass each path with --object, --markers and --genes-y. Their hashes are in docs/provenance/fcg_nucleus_exports_20261209.csv."
+          "role": "Inputs of 00b_fcg_nucleus_exports.R: the 466,412-nucleus annotated object written by Part 0, the all-nuclei FindAllMarkers table that James's figure_s5.R wrote (kept as the reference the 43-mouse markers are compared with) and the Y-linked gene list that figure_s4.R wrote.",
+          "availability_note": "Local HPC files, never committed; the object needs about 43 GB once loaded and the run about 85 GB in all. Pass each path with --object, --markers and --genes-y. Their hashes are in docs/provenance/fcg_nucleus_exports_20261209.csv."
         }
       ],
       "outputs": [
@@ -152,6 +152,8 @@
             "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz",
             "<fcg-nucleus-exports>/genes_Y.csv",
             "<fcg-nucleus-exports>/FigS5C_celltype_markers.csv",
+            "<fcg-nucleus-exports>/FigS5C_celltype_markers_executed_all_nuclei.csv",
+            "<fcg-nucleus-exports>/marker_check.csv",
             "<fcg-nucleus-exports>/dotplot_check.csv",
             "<fcg-nucleus-exports>/count_matrix_check.csv"
           ],
@@ -160,13 +162,13 @@
         }
       ],
       "calls": [],
-      "validation": "The zonation script has no CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards, and the public pipeline does not run it. The nucleus exporter recomputes the Y-linked list from the object's feature metadata, checks that the count matrix never exceeds the recorded UMI and gene totals, and compares its summed marker values with Seurat::DotPlot for the 25 S5C genes (tolerance 1e-10). --validate-only runs those checks without writing.",
+      "validation": "The zonation script has no CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards, and the public pipeline does not run it. The nucleus exporter recomputes the Y-linked list from the object's feature metadata, checks that the count matrix never exceeds the recorded UMI and gene totals, and compares its summed marker values with Seurat::DotPlot for the 25 S5C genes (tolerance 1e-10). It recomputes the S5C markers on the 43 FCG mice with figure_s5.R's FindAllMarkers settings and compares them with the executed all-nuclei table in marker_check.csv; --check-executed-markers also reruns FindAllMarkers on all nuclei, which reproduced the executed table to 4e-14 on 9 December 2026. --validate-only runs the checks without writing.",
       "overwrite": "The zonation script writes fixed filenames under the cohort directory and overwrites them in place; override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere. The nucleus exporter writes only to a new --output directory, through a staging directory beside it.",
       "notes": [
         "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S17B, S18A, S19A, Table S22).",
         "fcg_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.",
         "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.",
-        "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S4A–E, S5A, S5C, S6A). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
+        "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S4A–E, S5A, S5C, S6A). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. The S5C markers are computed on the 43 FCG mice only; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers in a different order. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
       ],
       "evidence": [
         "scripts/workflows/00b_fcg_zonation_preprocessing.R",
@@ -845,7 +847,7 @@
         }
       ],
       "notes": [
-        "03 intersects to43 RNA-shared FCG mice in supplied data;08 independently retains all48 lipid mice.",
+        "03 intersects to43 RNA-shared FCG mice in supplied data; 08 also uses the 43 FCG mice (excludes XYT-WT).",
         "Feeds05 lipid DE/enrichment and06 structural input.",
         "No dependency on02 DE or02 GDX RNA results."
       ],
@@ -1448,7 +1450,7 @@
           "registry_keys": [],
           "producer": "curated",
           "mode": "default",
-          "role": "All measured lipid mice; load_metadata default exclude_wt=FALSE. No RNA input.",
+          "role": "The 43 FCG mice: load_metadata(exclude_wt = TRUE) drops the five XYT-WT males, reserved for Figure S1E. No RNA input.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
@@ -3049,7 +3051,7 @@
             "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz"],
           "producer": "00b",
           "mode": "atlas",
-          "role": "Per-nucleus QC metrics, Xist and Y-linked counts, cell types and UMAP for S4A–E, S5A and S6A; per-mouse marker sums and the executed marker table for S5C.",
+          "role": "Per-nucleus QC metrics, Xist and Y-linked counts, cell types and UMAP for S4A–E, S5A and S6A; per-mouse marker sums and the 43-mouse FindAllMarkers table for S5C.",
           "availability_note": "Written by scripts/workflows/00b_fcg_nucleus_exports.R from the local annotated object. The 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv. Not committed."
         },
         {
