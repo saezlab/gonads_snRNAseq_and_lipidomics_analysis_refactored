@@ -17,6 +17,73 @@ records the input filenames, byte counts, SHA-256 values and roles. Each run als
 records the exact repository references it read. Keep the scored objects and
 nucleus-level inputs in the local handoff directory.
 
+## FCG all-nucleus QC and cell types
+
+[S4A–D](../../results/current_panels.md#figs4a),
+[S4E](../../results/current_panels.md#figs4e),
+[S5A](../../results/current_panels.md#figs5a),
+[S5C](../../results/current_panels.md#figs5c) and
+[S6A](../../results/current_panels.md#figs6a) belong to
+**Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex**.
+`--cohort=atlas` reads compact exports of the annotated FCG object written by
+[`00b_fcg_nucleus_exports.R`](00b_fcg_zonation_preprocessing.md#nucleus-exports-for-workflow-19).
+James's `figure_s4.R`, `figure_s5.R` and `figure_s6.R` supply the panel rules.
+The exported mouse, gonad and chromosome labels are checked against the released
+roster in `data/Suppl_Table_1_OverviewData.xlsx` and `data/RNA/meta_data_df.csv`.
+
+| Filename under `--input` | Override | Use |
+| --- | --- | --- |
+| `fcg_all_nuclei.csv.gz` | `--nuclei` | One row per nucleus: mouse, group, cell type, recorded UMIs and genes, % mitochondrial reads, Xist and summed Y-linked counts, unintegrated UMAP |
+| `genes_Y.csv` | `--genes` | The 18 Y-linked genes summed for S4E (chrY without Sry and Erdr1y) |
+| `FigS5C_celltype_markers.csv` | `--markers` | The executed FindAllMarkers table on the annotated cell types |
+| `fcg_marker_expression_by_mouse.csv.gz` | `--expression` | Per candidate marker, mouse and cell type: nuclei, nuclei with expression and summed expm1 of the normalised data |
+
+The object holds 466,412 nuclei from 48 mice. The 46,506 nuclei of the five
+XYT-WT reference males are left out, so every panel uses the 419,906 nuclei of
+the 43 FCG mice, the number given in the Results.
+
+- S4A–D take one value per mouse: the median recorded UMIs, median genes and
+  median % mitochondrial reads per nucleus, and the number of nuclei. The
+  recorded `nCount_RNA` and `nFeature_RNA` predate the filtering of the count
+  matrix to 20,123 genes, which keeps a median 88.6% of each nucleus's UMIs.
+  `figure_s4.R` plotted the recorded values and `PercentageFeatureSet` divides
+  the 13 mt- genes by them, so both are kept. The median mitochondrial fraction
+  is 0 in 39 of 43 mice and at most 0.04%.
+- S4E sums the Xist and Y-linked counts of each mouse. The replay requires the
+  XX and XY mice to separate completely: XX mice have at least 21,060 Xist and
+  at most 1,203 Y-linked counts, XY mice at most 117 and at least 10,625.
+- S5A draws every nucleus in a fixed random order on the unintegrated UMAP.
+- S5C takes the five markers per cell type with the largest average log2 fold
+  change among those with log2 fold change above 1 and detection in at least half
+  of the cell type (706 candidates, 25 genes). `figure_s5.R` ran FindAllMarkers
+  on all 466,412 nuclei with at most 10,000 per cell type; the replay keeps that
+  gene selection and computes the dots from the 43 FCG mice. Dot size is the percentage of
+  nuclei with expression and the fill is `Seurat::DotPlot`'s scaled log mean,
+  clipped at ±2.5. The exporter checks its summed values against
+  `Seurat::DotPlot` to within 1e-10.
+- S6A pools nuclei within gonadal and within chromosomal sex and also exports
+  per-mouse proportions.
+
+`fcg_atlas_immune_proportion.csv` checks the Results statement that gonadal
+females have a 32% higher immune proportion. `figure_s6.R` computed it as the
+ratio of per-mouse medians over all 48 mice, giving 32.2%. Over the 43 FCG mice
+the same statistic is 32.8% (14.2% versus 10.7%; two-sided Wilcoxon p = 8.2e-05,
+21 female and 22 male mice). The mean of per-mouse proportions gives 34.0% and
+pooled nuclei 36.6%. James's scripts also drew S5A, S5C and S6A on all 466,412
+nuclei. The replay uses the 43 FCG mice for every panel.
+
+```sh
+Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds \
+  --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
+  --output=results/runs/fcg_nucleus_exports_20261209
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
+  --input=results/runs/fcg_nucleus_exports_20261209 --output=results/runs/fcg_atlas
+```
+
+The 9 December 2026 exports are hashed in
+[`fcg_nucleus_exports_20261209.csv`](../provenance/fcg_nucleus_exports_20261209.csv).
+Rendering needs no Seurat and under 1 GB of memory.
+
 ## FCG nuclei and executed marker sets
 
 [4A](../../results/current_panels.md#fig4a),

@@ -17,6 +17,7 @@ All CSV paths in the cleanup manifests are repository-relative. Original product
 | `script_relocations_20261203.csv` | Byte-preserved moves from the active script tree to the December archive |
 | `causal_cleanup_20261116_qa.json`, `_saved_replay.json` | Causal path/byte/extraction replay checks and retained environment gate |
 | `active_frozen_dependencies.json` | Minimal frozen reference files retained for active causal workflows, when required by their configs |
+| `fcg_nucleus_exports_20261209.csv` | Inputs and outputs of the 9 December 2026 FCG all-nucleus export (`00b_fcg_nucleus_exports.R`) that Workflow 19 `--cohort=atlas` reads; the exports stay local |
 
 `repository_migration_plan_20261116.csv` is the initial preflight inventory; the applied migration ledger is authoritative and includes clarified dependency roles. Large payloads remain local when excluded from Git. SHA256 proves identity, not public availability; no external deposit was invented during this cleanup.
 

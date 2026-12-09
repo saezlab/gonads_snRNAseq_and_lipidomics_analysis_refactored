@@ -62,7 +62,15 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S2D](../current_panels.md#figs2d) | [PDF](FigureS2/FigureS2D.pdf) · [PNG](FigureS2/FigureS2D.png) · [SVG](FigureS2/FigureS2D.svg) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
 | [S3A](../current_panels.md#figs3a) | [PDF](FigureS3/FigureS3A.pdf) · [PNG](FigureS3/FigureS3A.png) · [SVG](FigureS3/FigureS3A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S3B](../current_panels.md#figs3b) | [PDF](FigureS3/FigureS3B.pdf) · [PNG](FigureS3/FigureS3B.png) · [SVG](FigureS3/FigureS3B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4A](../current_panels.md#figs4a) | [PDF](FigureS4/FigureS4A.pdf) · [PNG](FigureS4/FigureS4A.png) · [SVG](FigureS4/FigureS4A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4B](../current_panels.md#figs4b) | [PDF](FigureS4/FigureS4B.pdf) · [PNG](FigureS4/FigureS4B.png) · [SVG](FigureS4/FigureS4B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4C](../current_panels.md#figs4c) | [PDF](FigureS4/FigureS4C.pdf) · [PNG](FigureS4/FigureS4C.png) · [SVG](FigureS4/FigureS4C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4D](../current_panels.md#figs4d) | [PDF](FigureS4/FigureS4D.pdf) · [PNG](FigureS4/FigureS4D.png) · [SVG](FigureS4/FigureS4D.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4E](../current_panels.md#figs4e) | [PDF](FigureS4/FigureS4E.pdf) · [PNG](FigureS4/FigureS4E.png) · [SVG](FigureS4/FigureS4E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S5A](../current_panels.md#figs5a) | [PDF](FigureS5/FigureS5A.pdf) · [PNG](FigureS5/FigureS5A.png) · [SVG](FigureS5/FigureS5A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S5B](../current_panels.md#figs5b) | [PDF](FigureS5/FigureS5B.pdf) · [PNG](FigureS5/FigureS5B.png) · [SVG](FigureS5/FigureS5B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S5C](../current_panels.md#figs5c) | [PDF](FigureS5/FigureS5C.pdf) · [PNG](FigureS5/FigureS5C.png) · [SVG](FigureS5/FigureS5C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S6A](../current_panels.md#figs6a) | [PDF](FigureS6/FigureS6A.pdf) · [PNG](FigureS6/FigureS6A.png) · [SVG](FigureS6/FigureS6A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S6B](../current_panels.md#figs6b) | [PDF](FigureS6/FigureS6B.pdf) · [PNG](FigureS6/FigureS6B.png) · [SVG](FigureS6/FigureS6B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S6C](../current_panels.md#figs6c) | [PDF](FigureS6/FigureS6C.pdf) · [PNG](FigureS6/FigureS6C.png) · [SVG](FigureS6/FigureS6C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S7A](../current_panels.md#figs7a) | [PDF](FigureS7/FigureS7A.pdf) · [PNG](FigureS7/FigureS7A.png) · [SVG](FigureS7/FigureS7A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

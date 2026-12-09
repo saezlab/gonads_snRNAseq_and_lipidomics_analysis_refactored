@@ -80,10 +80,11 @@
       "id": "00b",
       "name": "FCG hepatocyte zonation preprocessing",
       "entrypoints": [
-        "scripts/workflows/00b_fcg_zonation_preprocessing.R"
+        "scripts/workflows/00b_fcg_zonation_preprocessing.R",
+        "scripts/workflows/00b_fcg_nucleus_exports.R"
       ],
       "plan": "docs/workflow_plans/00b_fcg_zonation_preprocessing.md",
-      "purpose": "Import, QC, clustering, doublet removal and annotation of the FCG sci-RNA-seq cohort, then UCell zone assignment over the full marker panel and donor x zone pseudobulks (43 mice; XYT-WT excluded).",
+      "purpose": "Import, QC, clustering, doublet removal and annotation of the FCG sci-RNA-seq cohort, then UCell zone assignment over the full marker panel and donor x zone pseudobulks (43 mice; XYT-WT excluded). A second entry point exports compact all-nucleus QC, cell-type and marker-expression tables from the annotated object for Workflow 19 --cohort=atlas.",
       "status": "optional_external_inactive_reference",
       "inputs": [
         {
@@ -108,6 +109,19 @@
           "mode": "all",
           "role": "Marker panel scored with UCell.",
           "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        },
+        {
+          "name": "Annotated FCG object, executed S5C marker table and Y-linked gene list",
+          "paths": [
+            "<fcg-object>/annotated.rds",
+            "<fcg-figure-sources>/FigS5C_celltype_markers.csv",
+            "<fcg-figure-sources>/genes_Y.csv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "nucleus_exports",
+          "role": "Inputs of 00b_fcg_nucleus_exports.R: the 466,412-nucleus annotated object written by Part 0, and the FindAllMarkers table and Y-linked gene list that James's figure_s5.R and figure_s4.R wrote.",
+          "availability_note": "Local HPC files, never committed; the object needs about 43 GB once loaded. Pass each path with --object, --markers and --genes-y. Their hashes are in docs/provenance/fcg_nucleus_exports_20261209.csv."
         }
       ],
       "outputs": [
@@ -130,18 +144,33 @@
           ],
           "registry_keys": [],
           "mode": "all"
+        },
+        {
+          "name": "All-nucleus QC, cell-type and marker-expression exports for Workflow 19 --cohort=atlas",
+          "paths": [
+            "<fcg-nucleus-exports>/fcg_all_nuclei.csv.gz",
+            "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz",
+            "<fcg-nucleus-exports>/genes_Y.csv",
+            "<fcg-nucleus-exports>/FigS5C_celltype_markers.csv",
+            "<fcg-nucleus-exports>/dotplot_check.csv",
+            "<fcg-nucleus-exports>/count_matrix_check.csv"
+          ],
+          "registry_keys": [],
+          "mode": "nucleus_exports"
         }
       ],
       "calls": [],
-      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
-      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "validation": "The zonation script has no CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards, and the public pipeline does not run it. The nucleus exporter recomputes the Y-linked list from the object's feature metadata, checks that the count matrix never exceeds the recorded UMI and gene totals, and compares its summed marker values with Seurat::DotPlot for the 25 S5C genes (tolerance 1e-10). --validate-only runs those checks without writing.",
+      "overwrite": "The zonation script writes fixed filenames under the cohort directory and overwrites them in place; override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere. The nucleus exporter writes only to a new --output directory, through a staging directory beside it.",
       "notes": [
         "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S17B, S18A, S19A, Table S22).",
         "fcg_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.",
-        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.",
+        "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S4A–E, S5A, S5C, S6A). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
       ],
       "evidence": [
-        "scripts/workflows/00b_fcg_zonation_preprocessing.R"
+        "scripts/workflows/00b_fcg_zonation_preprocessing.R",
+        "scripts/workflows/00b_fcg_nucleus_exports.R"
       ]
     },
     {
@@ -2877,7 +2906,7 @@
       "name": "Manuscript nucleus, follow-up cohort, assay and published data replays",
       "entrypoints": ["scripts/workflows/19_manuscript_cohort_panels.R"],
       "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-      "purpose": "Replay December cohort, phenotype and local assay panels, compare lipidomes, verify zonation assignments and sorted-fraction checks, and quantify liver binding-site overlap.",
+      "purpose": "Replay December cohort, FCG nucleus QC, phenotype and local assay panels, compare lipidomes, verify zonation assignments and sorted-fraction checks, and quantify liver binding-site overlap.",
       "status": "Verified collaborator cohort, local assay and published data replays",
       "inputs": [
         {
@@ -3012,6 +3041,23 @@
           "mode": "phenotype",
           "role": "53 organ-collection records for Figure S16B.",
           "availability_note": "The table is in the local 8 December handoff. Supply its exports directory."
+        },
+        {
+          "name": "FCG all-nucleus exports",
+          "paths": ["<fcg-nucleus-exports>/fcg_all_nuclei.csv.gz", "<fcg-nucleus-exports>/genes_Y.csv",
+            "<fcg-nucleus-exports>/FigS5C_celltype_markers.csv",
+            "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz"],
+          "producer": "00b",
+          "mode": "atlas",
+          "role": "Per-nucleus QC metrics, Xist and Y-linked counts, cell types and UMAP for S4A–E, S5A and S6A; per-mouse marker sums and the executed marker table for S5C.",
+          "availability_note": "Written by scripts/workflows/00b_fcg_nucleus_exports.R from the local annotated object. The 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv. Not committed."
+        },
+        {
+          "name": "Released FCG mouse roster",
+          "paths": ["data/Suppl_Table_1_OverviewData.xlsx", "data/RNA/meta_data_df.csv"],
+          "producer": "curated",
+          "mode": "atlas",
+          "role": "Cross-checks the 43 FCG mice and their gonad and chromosome assignment in the nucleus exports."
         },
         {
           "name": "March and April hepatocyte siRNA RNA-seq and Table S19 reference",
@@ -3226,6 +3272,11 @@
           "mode": "phenotype"
         },
         {
+          "name": "FCG S4A–E, S5A, S5C and S6A, nucleus totals and immune proportions",
+          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
+          "mode": "atlas"
+        },
+        {
           "name": "Figure S15C, Table S19 and RNA sample ledger",
           "paths": ["<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS15C.pdf",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/",
@@ -3240,7 +3291,7 @@
         }
       ],
       "calls": [],
-      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. Phenotype checks core area totals and the organ weight group sizes. The siRNA replay verifies sample blocks and all 27 Table S19 rows. S22D checks marker labels and paired samples and can verify the two benchmark tables. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. XO verifies the roster across ion modes and normalizations. The assignment comparison recalculates and verifies the seven supplied contrast summaries. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
+      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. Atlas checks the exported mice against the released roster, the complete Xist and Y-linked separation of XX and XY mice, and the marker sums against the nucleus counts. Phenotype checks the organ weight group sizes. The siRNA replay verifies sample blocks and all 27 Table S19 rows. S22D checks marker labels and paired samples and can verify the two benchmark tables. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. XO verifies the roster across ion modes and normalizations. The assignment comparison recalculates and verifies the seven supplied contrast summaries. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
       "overwrite": "Writes to a new staged output directory outside the approved and legacy release roots.",
       "commands": [
         {
@@ -3284,6 +3335,10 @@
           "effect": "Replay the organ-collection weights for S16B."
         },
         {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas --input=FCG_NUCLEUS_EXPORTS --output=results/runs/fcg_atlas",
+          "effect": "Render the per-mouse QC, chromosome assignment, cell-type UMAP, marker dot plot and composition panels of the 43 FCG mice."
+        },
+        {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=DECEMBER_8_HANDOFF --output=results/runs/sirna_efficiency",
           "effect": "Refit the five RNA rounds, match the April ULM outcomes and verify S15C and Table S19."
         },
@@ -3299,6 +3354,7 @@
       "notes": [
         "Each cohort has explicit file overrides and a subset of panel labels. The plan records the verified handoff, package versions and numerical differences from the archived benchmarks.",
         "4A uses all hepatocyte nuclei as denominator. S19A uses assigned nuclei separately for each variant.",
+        "S4A–E, S5A, S5C and S6A use the 43 FCG mice (419,906 nuclei). James's figure_s5.R and figure_s6.R drew S5A, S5C and S6A on all 466,412 nuclei, five XYT-WT males included; the immune-proportion table reports both populations.",
         "S8A shows the large adult-effect subset and five sex-chromosome markers. S8B uses all matched gonad-dependent genes and exports both denominators in the four-row Table S9 summary.",
         "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
         "S3B source data supply the sorted component of Table S3. S15D exports the shared-response classifications and the two CSB fit components of Table S20.",
@@ -3315,6 +3371,7 @@
         "scripts/reports/manuscript_panel_io.R",
         "scripts/reports/cohort_panel_io.R",
         "scripts/reports/cohort_panels_assignment.R",
+        "scripts/reports/cohort_panels_atlas.R",
         "scripts/reports/cohort_panels_fcg.R",
         "scripts/reports/cohort_panels_gdx.R",
         "scripts/reports/cohort_panels_cf453.R",

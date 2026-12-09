@@ -199,6 +199,16 @@ Use `--panels=4A,S17B` for the compact FCG replay. The full FCG replay also
 uses the scored object's expression and count layers. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 
+The [all-nucleus QC and cell-type panels](docs/workflow_plans/19_manuscript_cohort_panels.md#fcg-all-nucleus-qc-and-cell-types)
+(S4A–E, S5A, S5C and S6A) read compact exports of the annotated FCG object.
+Write them once on the HPC with `00b_fcg_nucleus_exports.R`; rendering then
+needs neither Seurat nor the object.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
+  --input=results/runs/fcg_nucleus_exports_20261209 --output=results/runs/fcg_atlas
+```
+
 ### Local assay panel replay
 
 Workflow 19 also renders 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A
@@ -352,6 +362,7 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_phenotypes_20261209_verified" \
   --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
   --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
+  --run 19 "$run_dir/workflow19_atlas_20261209_final" \
   --run 23 "$run_dir/workflow23_figures_20261209" \
   --output "$run_dir/manuscript_replay_20261209_handoff"
 ```
