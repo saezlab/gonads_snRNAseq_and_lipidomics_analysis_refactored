@@ -1,6 +1,6 @@
-# Source analyses for the October paired hepatocyte sorting. The RNA input is
-# separate. Keep these tables usable without promoting an incomplete Figure S22.
+# Source analyses for the October paired hepatocyte sorting and optional S22D replay.
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
+source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 
 sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, deduplicate = FALSE) {
   lines <- assay_sorted_fraction_lines(path, mode, export)
@@ -99,19 +99,32 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   folder <- "metabolomics/spatial_sorting"
   files <- stats::setNames(file.path(folder, c("20261103_Metabolomics_Hepatocytes_Exp1.tar",
     "20261106_Lipidomics_Hepatocytes_Exp1.tar")), unname(keys))
-  requested <- unname(keys[panels])
-  paths <- cohort_paths(input, files[requested], overrides[names(overrides) %in% requested])
+  extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
+  render <- "S22D" %in% panels && "sorted-rna" %in% extras
+  if (length(extras) && !render) stop("Input overrides for the S22D checks require S22D and --sorted-rna.", call. = FALSE)
+  files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
+  panel_keys <- list(S22D = c(keys[["S22D"]], if (render) c(extras, "zone-markers")), S22E = keys[["S22E"]])
+  required <- unlist(panel_keys[panels], use.names = FALSE)
+  paths <- stats::setNames(file.path(input, files[keys[panels]]), keys[panels])
+  if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
+  paths[names(overrides)] <- overrides
+  paths <- cohort_paths(".", character(), paths[required])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
-  stopifnot(all(endsWith(paths, ".tar")), !any(dir.exists(paths)))
+  stopifnot(all(endsWith(paths[keys[panels]], ".tar")), !any(dir.exists(paths)))
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   sources <- list(S22D = sorted_metabolite_sources, S22E = sorted_lipid_sources)
-  partial_sources <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
-  list(panels = list(), partial_sources = partial_sources, section = "04_pericentral_and_periportal_hepatocyte_bias",
-    panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)), provenance = provenance,
-    title = "Figure S22 sorted-fraction source analyses",
+  calculated <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
+  rendered <- if (render) list(S22D = sorted_qc_panel(calculated[["S22D"]], as.list(paths))) else list()
+  panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
+    inputs <- panel_keys[[panel]]
+    data.frame(panel = panel, input = inputs, path = unname(paths[inputs]))
+  }))
+  list(panels = rendered, partial_sources = calculated[setdiff(names(calculated), names(rendered))],
+    section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
+    title = "Figure S22 sorted-fraction analyses",
     description = c("S22D reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
       "S22E uses sample-median-centred log2 raw lipid areas, independently in each ion mode. The paired contrasts describe relative abundance.",
-      "The RNA-based sorting check and the matched RNA and lipid class associations require the TFN29 RNA data."))
+      "The S22D RNA benchmark uses the executed TFN29 paired contrast. The S22E class-association design remains pending."))
 }

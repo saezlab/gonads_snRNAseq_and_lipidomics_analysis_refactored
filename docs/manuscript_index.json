@@ -286,7 +286,7 @@
       "title": "Representative Xenium images of sex-biased genes",
       "state": "external",
       "workflows": ["10"],
-      "note": "Locate the annotated image exports and image-selection provenance."
+      "note": "The annotated per-cell exports must be generated from the Xenium object. Keep the image-selection provenance with the render."
     },
     {
       "refs": ["Fig2H"],
@@ -439,9 +439,11 @@
       "refs": ["Fig4B"],
       "sections": ["04"],
       "title": "Female and male zonal area by RNA FISH",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": [],
-      "note": "James's plot reads section2_zonation_long.csv. The per-section PC and PP area and mouse or section identifiers are needed. See also Figure S20B."
+      "assets": ["scripts/reports/cohort_panels_phenotype.R"],
+      "note": "Workflow 19 plots the PC and PP shares and their medians from six RNA FISH tissue cores, three per sex. The source ledger also includes the intermediate area."
     },
     {
       "refs": ["Fig4C"],
@@ -476,7 +478,7 @@
       "title": "Xenium tissue images for Cyp2c38 and C9",
       "state": "external",
       "workflows": ["10"],
-      "note": "Locate the annotated tissue image exports."
+      "note": "The annotated Cyp2c38 and C9 tissue exports must be generated from the Xenium object."
     },
     {
       "refs": ["Fig4G"],
@@ -495,7 +497,7 @@
       "assets": [
         "miscellaneous/older_code/retired_20261203/james/maldi/Cleland_analysis_expt2_recal.ipynb"
       ],
-      "note": "James's plot reads expt2_analysed_extra_plot_var_20260518-1.csv. The public MTBLS14732 identification table lacks the plotted combined sex and zone effects."
+      "note": "The 8 December handoff supplies the 373-row executed MALDI effect export. Verify the plotted selection and corrected lipid identities when replaying Figure 4H."
     },
     {
       "refs": ["Fig4I", "Fig4J"],
@@ -503,7 +505,7 @@
       "title": "Registered examples of lipid zonation, sex bias and inversion",
       "state": "external",
       "workflows": [],
-      "note": "Trace the paired MALDI and RNA FISH image exports and the registration settings."
+      "note": "The handoff reports that the registered MALDI and RNA FISH image exports are unavailable. The panels require the image registration and corrected lipid identities."
     },
     {
       "refs": ["Fig5A"],
@@ -769,12 +771,15 @@
       "refs": ["FigS2B"],
       "sections": ["01"],
       "title": "XO versus XX female liver lipid comparison",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
+      "replay_source_tables": ["TableS5"],
       "assets": [
+        "scripts/reports/cohort_panels_xo.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
       ],
-      "note": "The saved FCG XY minus XX contrast covers 1,254 lipids. The curated positive and negative 20260619_Lipidomics_YS_XXvsXO exports and roster are needed for the independent match."
+      "note": "Workflow 19 refits XO minus XX from the two curated TIC archives and verifies the shared roster of 14 XO and 10 XX. It plots the 698 matched lipids against the saved Workflow 03 XY minus XX contrast."
     },
     {
       "refs": ["FigS2C"],
@@ -837,7 +842,7 @@
       "assets": [
         "miscellaneous/older_code/retired_20261203/james/code_fcgl_sci_20240819.R"
       ],
-      "note": "S4A–D need the FCG doubletless.rds population or its per-mouse median UMI, genes and mitochondrial fraction plus nucleus totals."
+      "note": "The FCG doubletless object is in the local handoff. Generate compact per-mouse median UMI, gene and mitochondrial fraction summaries and nucleus totals from that population."
     },
     {
       "refs": ["FigS4E"],
@@ -845,7 +850,7 @@
       "title": "Sample chromosome assignment from Xist and Y-linked expression",
       "state": "external",
       "workflows": ["00", "02"],
-      "note": "Needs Xist and Y-linked raw count sums by mouse from the FCG doubletless.rds population and the executed genes_Y.csv list."
+      "note": "The local handoff supplies the doubletless object and the executed genes_Y.csv list. Generate the Xist and summed Y-linked counts from the nucleus count layer."
     },
     {
       "refs": ["FigS5A", "FigS5C"],
@@ -856,7 +861,7 @@
       "assets": [
         "miscellaneous/older_code/retired_20261203/james/code_fcgl_sci_20240819.R"
       ],
-      "note": "Needs the annotated FCG nucleus object or the labelled UMAP coordinates and Figure S5C marker dot-plot data."
+      "note": "The local handoff supplies the annotated object and the FindAllMarkers table for selecting genes. Generate the labelled UMAP coordinates and the full-cell DotPlot values separately from that object."
     },
     {
       "refs": ["FigS5B"],
@@ -877,7 +882,7 @@
       "title": "Cell-type composition by gonadal sex",
       "state": "external",
       "workflows": ["00", "01"],
-      "note": "The workflow needs cell counts by mouse and annotation. Pseudobulk sample and cell-type QC cannot supply nucleus proportions."
+      "note": "Generate nucleus counts by mouse and cell type from the annotated FCG object in the local handoff."
     },
     {
       "refs": ["FigS6B"],
@@ -1048,7 +1053,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_tval_df.csv"
       ],
-      "note": "The saved FCG and gonadectomy effects are available. Needs the executed enzyme_panel_97_list.csv with the selected genes and group labels."
+      "note": "The 8 December handoff supplies the executed enzyme panel and per-cell-type expression table. Reconcile the expressed-gene background for the enrichment comparison before using that claim."
     },
     {
       "refs": ["FigS11A", "FigS11B"],
@@ -1071,7 +1076,7 @@
       "assets": [
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
       ],
-      "note": "The FCG reference is available. Needs the lipid runs or fitted effects for Cers6, Sgms1, Scd1 and Elovl6 knockdown. The CSB334 RNA fits are available under Table S20a."
+      "note": "The FCG reference and CSB334 RNA fits are available. The enzyme-knockdown lipid measurements or fitted lipid effects are still needed."
     },
     {
       "refs": ["FigS12A"],
@@ -1146,7 +1151,7 @@
       "assets": [
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
       ],
-      "note": "Workflow 07 supplies the original global-network scores. The prespecified causal designs still need their perturbation lipid effects, predicted signatures and scoring inputs or fitted scores."
+      "note": "Workflow 07 supplies the original global-network scores. The CSB336 handoff supplies transcript contrasts. The prespecified perturbation lipid effects and scoring inputs still need to be generated."
     },
     {
       "refs": ["FigS15B"],
@@ -1162,13 +1167,15 @@
       "refs": ["FigS15C"],
       "sections": ["03"],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
+      "replay_source_tables": ["TableS19"],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data/in_vitro_validation_data_collection_overview.xlsx",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+        "scripts/reports/cohort_panels_sirna.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
       ],
-      "note": "Needs the 20250319transfections and 20250325transfections RNA count matrices and metadata plus the all-round lipid-outcome and exclusion ledger. The local April and CSB334/336 RNA counts are available."
+      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. The 27 Table S19 rows reproduce the handoff."
     },
     {
       "refs": ["FigS15D"],
@@ -1179,7 +1186,7 @@
       "workflows": ["07"],
       "replay_source_tables": ["TableS20b"],
       "assets": ["scripts/reports/cohort_panels_assay_responses.R"],
-      "note": "Replays blocked limma-voom for April 2025 and CSB336, including per-gene response classifications. The public SDRF confirms the replicate blocks for 16 of 24 April libraries; the other eight are reconstructed from consecutive sequencing IDs and count-header conditions."
+      "note": "Replays blocked limma-voom for April 2025 and CSB336. The 8 December sheet confirms all 24 April treatment labels. The public SDRF confirms replicate blocks for 16 libraries. The other eight blocks are inferred from the sequencing ID order."
     },
     {
       "refs": ["FigS16A"],
@@ -1196,9 +1203,11 @@
       "refs": ["FigS16B"],
       "sections": ["03"],
       "title": "Whole-cohort body and liver weight in Cyp2c38 hetKO",
-      "state": "external",
+      "state": "output",
+      "producer": "19",
       "workflows": ["11"],
-      "note": "Needs Organ-collection-database---both-batches.csv for all 53 mice. The local Workflow 11 weight sheet contains the 32-mouse omics subset."
+      "assets": ["scripts/reports/cohort_panels_phenotype.R"],
+      "note": "Workflow 19 plots the 53 organ-collection records and compares genotypes within each sex. Both measurements with collection label 19 are retained. Workflow 11 uses the 32-mouse omics subset."
     },
     {
       "refs": ["FigS17A"],
@@ -1206,7 +1215,7 @@
       "title": "Representative Xenium images of pericentral and periportal markers",
       "state": "external",
       "workflows": ["10"],
-      "note": "Locate Cyp2e1 and Cyp2f2 image exports."
+      "note": "Generate annotated Cyp2e1 and Cyp2f2 tissue exports from the Xenium object."
     },
     {
       "refs": ["FigS17B"],
@@ -1257,13 +1266,14 @@
       "refs": ["FigS19B"],
       "sections": ["04"],
       "title": "Gene-wise agreement between score-based and two-marker assignments",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["05", "17"],
+      "replay_source_tables": ["TableS23"],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig4B_Fig5A_all_gene_t_statistics.csv",
-        "docs/workflow_plans/17_expanded_marker_zonation_update.md"
+        "scripts/reports/cohort_panels_assignment.R"
       ],
-      "note": "James's plot requires B1_per_gene_tstats.csv.gz and B1_contrast_comparison.csv. Workflow 17's November comparison used a different gene universe."
+      "note": "Workflow 19 replays the executed B1 gene comparisons for zonation, whole-hepatocyte gonadal sex bias and PC and PP sex bias. Table S23 includes 12,838 genes in each of seven contrasts."
     },
     {
       "refs": ["FigS19C"],
@@ -1298,7 +1308,7 @@
       "title": "FISH-derived zonal tissue proportions across groups",
       "state": "external",
       "workflows": [],
-      "note": "The sex, surgery and Cyp2c38 contrasts require the independent imaging and segmentation outputs. Workflow 05's paired gonadectomy effects use RNA pseudobulk."
+      "note": "The handoff has FISH summaries for 17 animals across female sham, male sham and male gonadectomy. The specified Cyp2c38 hetKO and wild-type imaging arm and immunofluorescence are still outstanding."
     },
     {
       "refs": ["FigS21A", "FigS21B"],
@@ -1316,16 +1326,17 @@
       "title": "MALDI and FISH follow-up images, MS/MS and positive-ion coverage",
       "state": "external",
       "workflows": [],
-      "note": "Needs the registered MALDI/FISH image and masks for S22A, the four lipid MS/MS identification exports for S22B, and the same-section positive-ion files for S22C."
+      "note": "The handoff reports that the registered MALDI/FISH image and masks for S22A, the MS/MS identification exports for S22B and the same-section positive-ion exports for S22C are unavailable."
     },
     {
       "refs": ["FigS22D"],
       "sections": ["04", "01"],
       "title": "Magnetic sorting checks against reference hepatocytes",
-      "state": "partial",
-      "workflows": ["19"],
-      "assets": ["docs/workflow_plans/19_manuscript_cohort_panels.md"],
-      "note": "The local negative-ion metabolite checks and within-zone sex fits are reproducible. The full panel needs the paired TFN29 zone RNA fits and Ben-Moshe FACS reference comparison."
+      "state": "output",
+      "producer": "19",
+      "workflows": [],
+      "assets": ["scripts/reports/cohort_panels_sorted.R", "scripts/reports/cohort_panels_sorting_qc.R"],
+      "note": "Workflow 19 replays the 34 marker genes and Ben-Moshe FACS comparison from the executed TFN29 RNA fit. The paired metabolite panel uses ten mice and the local negative-ion raw-area archive."
     },
     {
       "refs": ["FigS22E"],
@@ -1334,7 +1345,7 @@
       "state": "partial",
       "workflows": ["03", "05", "19"],
       "assets": ["docs/workflow_plans/19_manuscript_cohort_panels.md"],
-      "note": "The 10-mouse relative lipid effects are available from the archived positive and negative ion modes. The matching TFN29 sample-level RNA profiles and final class association design are needed for the Figure 5C comparison."
+      "note": "The relative lipid effects and TFN29 sample-level RNA inputs are available. Confirm the intended RNA–lipid pairing and class-association design before building the Figure 5C comparison."
     },
     {
       "refs": ["FigS23A"],
@@ -1449,12 +1460,13 @@
       "refs": ["TableS5"],
       "sections": ["01"],
       "title": "XO versus XX female liver lipidomics",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["03"],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+        "scripts/reports/cohort_panels_xo.R"
       ],
-      "note": "The FCG chromosome reference is available. Needs the two 20260619_Lipidomics_YS_XXvsXO ion-mode archives and sample roster to fit and match the XO minus XX effects."
+      "note": "Workflow 19 regenerates the 942 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference."
     },
     {
       "refs": ["TableS6"],
@@ -1562,7 +1574,7 @@
       "title": "Lipid-structure enzyme panel and perturbation effects",
       "state": "partial",
       "workflows": ["02", "03", "06", "07"],
-      "note": "Needs the exact enzyme_panel_97_list.csv and the focused enzyme-knockdown lipid effects for Figures S10–S11. The old zonal validation files named TableS15 now belong with Table S29."
+      "note": "The handoff supplies the 97-enzyme list and the as-run Table S15. The expressed-gene enrichment background needs reconciliation, and the enzyme-knockdown lipid effects for S11C–D are still needed. The old zonal validation files named TableS15 now belong with Table S29."
     },
     {
       "refs": ["TableS16"],
@@ -1610,14 +1622,14 @@
       "refs": ["TableS19"],
       "sections": ["03"],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["07"],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data/in_vitro_validation_data_collection_overview.xlsx",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data/kd_efficiency_calculations.xlsx",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
       ],
-      "note": "Needs RNA counts and sample metadata for both March 2025 rounds, plus the full joined lipid-outcome and exclusion ledger. The local workbooks and fits supply part of the lipid ledger."
+      "note": "The verified 27-row table reports the targeted contrasts, normalised expression, efficiency calls, sample exclusions and lipid outcomes. The Workflow 07 ULM input retains its earlier filename."
     },
     {
       "refs": ["TableS20"],
@@ -1659,12 +1671,13 @@
       "refs": ["TableS23"],
       "sections": ["04"],
       "title": "Score-based versus two-marker zonal results by gene",
-      "state": "partial",
+      "state": "output",
+      "producer": "19",
       "workflows": ["05", "17"],
       "assets": [
-        "docs/workflow_plans/05_zonation_analysis.md"
+        "scripts/reports/cohort_panels_assignment.R"
       ],
-      "note": "Needs B1_per_gene_tstats.csv.gz and B1_contrast_comparison.csv from the S19B run. The November Workflow 17 comparison uses a different gene universe."
+      "note": "The 8 December B1 exports supply the paired t and FDR values for all 89,866 gene–contrast rows. Workflow 19 recomputes and checks the seven contrast summaries. The November Workflow 17 comparison uses a different gene universe."
     },
     {
       "refs": ["TableS24"],
@@ -1683,10 +1696,10 @@
       "refs": ["TableS25"],
       "sections": ["04"],
       "title": "Zonation measured by Xenium",
-      "state": "partial",
+      "state": "saved",
       "workflows": ["10"],
       "assets": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"],
-      "note": "Figure 4D uses the Portal_vs_Central sheet of the local three-sheet workbook. Each sheet contains 100 reported genes. Confirm the intended Table S25 scope or provide the complete contrast export."
+      "note": "James confirmed that the retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 4D."
     },
     {
       "refs": ["TableS26"],
@@ -1697,7 +1710,7 @@
       "assets": [
         "miscellaneous/older_code/retired_20261203/james/maldi/Cleland_analysis_expt2_recal.ipynb"
       ],
-      "note": "Needs the executed same-section effect and test export for the 373 fitted features, including the combined and zone or sex resolved contrasts used by Figures 4H–J."
+      "note": "The handoff supplies the executed effect and test export for the 373 fitted features. The documented selection cutoffs and the implemented cutoffs differ. Confirm the intended thresholds before finalizing Table S26."
     },
     {
       "refs": ["TableS27"],
@@ -1744,7 +1757,7 @@
       "title": "Panel source datasets, assay platforms and sample counts",
       "state": "partial",
       "workflows": [],
-      "note": "Applies across all sections. The source and sample-count table still needs the verified asset-level provenance, including independent assays."
+      "note": "Applies across all sections. The 8 December rosters and ledgers supply counts for the XO cohort, zonation assignments, perturbation RNA, organ collection and TFN29. Verify and record the exclusions and fitted sample counts for each analysis before finalizing the table."
     }
   ],
   "support": [
@@ -1854,7 +1867,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "5128cb9fac137838ae14c5a6cdc300cd07b817a9aaaa905ae5a79fc2665e62f1",
+      "19": "dc1198ee864a370514007a90076badc9553a95192c9262ae29cb4cb89de279ca",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

@@ -131,6 +131,11 @@ retrospective FCG report driver/Workflow17 audit mode, not to the plain07 wrappe
 
 ## Method and interpretation contracts
 
+[Figure S15C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+use the saved April global-network on-target ULM scores from this workflow.
+Workflow 19 refits the five RNA-seq rounds and pairs the outcomes with the
+transcript efficiency measurements.
+
 Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
 prespecified Mtmr11 male-PP validation. Structural consistency is correlation times

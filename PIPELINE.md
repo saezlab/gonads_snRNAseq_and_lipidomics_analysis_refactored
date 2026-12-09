@@ -219,18 +219,44 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
 
 The [binding-site replay](docs/workflow_plans/19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
 combines public liver ChIP peaks with the FCG hepatocyte contrasts for S7E
-and Table S7. The [sorted-fraction mode](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
-exports the available S22D and S22E source analyses for the catalog.
+and Table S7.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=binding \
   --input=results/runs/public_binding_sources_20261208 \
   --output=results/runs/workflow19_binding_overlap_20261208_verified
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted \
-  --input=../original_datasets --output=results/runs/workflow19_sorted_fractions_20261208_verified
 Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
   --output=results/runs/revised_saved_network_20261208_verified
 ```
+
+### December phenotype, siRNA and sorting replays
+
+Workflow 19 renders [4B and S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#rna-fish-core-areas-and-cyp2c38-organ-weights)
+from the core-area and organ-weight tables. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+refits the five RNA-seq rounds and verifies Table S19 against the handoff.
+The [S22D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
+uses the executed TFN29 RNA fit and refits the paired metabolite source data.
+
+```sh
+handoff=../James_code_base/3_requested_by_aurelien_20261208
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
+  --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
+  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
+  --output=results/runs/workflow19_sirna_efficiency_20261209_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
+  --input=../original_datasets \
+  --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
+  --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
+  --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
+  --output=results/runs/workflow19_sorting_qc_20261209_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+  --input=../original_datasets --output=results/runs/workflow19_sorted_lipids_20261209
+```
+
+The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
+is in the current Results tree. S22E supplies source analyses for the
+catalog while the class-association comparison remains pending.
 
 ### Published human plasma lipid replay
 
@@ -255,6 +281,22 @@ gives the source files, download commands and model definitions.
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
   --input=results/runs/published_mouse_lipidomes_20261208 \
   --output=results/runs/workflow19_mouse_lipidomes_20261208_verified
+```
+
+### XO lipidomics and zonation assignment handoff
+
+Workflow 19 uses the 8 December handoff for [S2B and Table S5](docs/workflow_plans/19_manuscript_cohort_panels.md#xo-versus-xx-female-liver-lipidomics)
+and [S19B and Table S23](docs/workflow_plans/19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation).
+The first refits both lipid ion modes with the roster from the TIC headers
+and matches the saved FCG chromosome contrast. The second checks the seven
+contrast summaries from the executed B1 comparison.
+
+```sh
+handoff=../James_code_base/3_requested_by_aurelien_20261208
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
+  --input="$handoff/large_transfer/xo_lipidomics" --output=results/runs/workflow19_xo_lipidomics_20261208_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
+  --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
 
 ### Consolidated manuscript replay index
@@ -284,15 +326,17 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_mouse_lipidomes_20261208_verified" \
   --run 19 "$run_dir/workflow19_sirna_responses_20261208_final" \
   --run 19 "$run_dir/workflow19_binding_overlap_20261208_verified" \
-  --output "$run_dir/manuscript_replay_20261208_local_followups"
+  --run 19 "$run_dir/workflow19_xo_lipidomics_20261208_verified" \
+  --run 19 "$run_dir/workflow19_zonation_assignment_20261208_verified" \
+  --run 19 "$run_dir/workflow19_phenotypes_20261209_verified" \
+  --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
+  --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
+  --output "$run_dir/manuscript_replay_20261209_handoff"
 ```
 
 The example uses the local December replay names. The index places the MOON
 cutoff and depth comparison (S13A and Table S17) under Methods. The selected
 four-layer Factor 1 network remains the Results reference.
-
-The [saved-panel plan](docs/workflow_plans/saved_manuscript_panels.md#pending-source-files)
-tracks the remaining source handoff for Figure S19B and Table S23.
 
 ### Refresh the current figure panels and catalog
 
@@ -305,8 +349,8 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261208_local_followups \
-  --partial-run results/runs/workflow19_sorted_fractions_20261208_verified \
+  --replay results/runs/manuscript_replay_20261209_handoff \
+  --partial-run results/runs/workflow19_sorted_lipids_20261209 \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 
@@ -321,7 +365,7 @@ to section and workflow IDs, source CSVs, supplementary tables, the replay's
 input ledger and an assembled proof when available. `missing_result_panels`
 includes gaps in result artwork and pending external handoffs. Schematics
 have their own status. `--partial-run` links the source CSVs and input ledger
-for panels such as S22D–E that still need other inputs. The optional `--assembly` argument links existing
+for panels such as S22E that still need other inputs. The optional `--assembly` argument links existing
 proofs whose panel order, labels and PDF hashes match the selected replay.
 
 ### Optional figure assembly proofs

@@ -2544,7 +2544,7 @@
       "name": "Manuscript nucleus, follow-up cohort, assay and published data replays",
       "entrypoints": ["scripts/workflows/19_manuscript_cohort_panels.R"],
       "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-      "purpose": "Replay December cohort and local assay panels, compare the FCG lipidome with published studies, quantify liver binding-site overlap and verify sorted-fraction source data.",
+      "purpose": "Replay December cohort, phenotype and local assay panels, compare lipidomes, verify zonation assignments and sorted-fraction checks, and quantify liver binding-site overlap.",
       "status": "Verified collaborator cohort, local assay and published data replays",
       "inputs": [
         {
@@ -2660,7 +2660,7 @@
             "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb335.tsv",
             "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv"],
           "producer": "external",
-          "mode": "assays 3E, 5E, S14A–B, S15B, S15D, S16A, S23C and Table S20",
+          "mode": "assays 3E, 5E, S14A–B, S15B, S15D, S16A, S23C and Table S20, plus sirna CSB334/336",
           "role": "Knockdown, marker expression, blocked shared-response and lipid treatment RNA panels. CSB headers supply the sample IDs and blocked condition order.",
           "availability_note": "Original project assay files. The separate CSB sample sheets are runtime-supplied cross-checks when available."
         },
@@ -2668,9 +2668,36 @@
           "name": "Published April RNA sample metadata",
           "paths": ["<published-april-input>/E-MTAB-17079.sdrf.txt"],
           "producer": "external",
-          "mode": "assays S15D",
+          "mode": "assays S15D and sirna",
           "role": "Optional check of condition and replicate block for the 16 deposited April RNA libraries.",
           "availability_note": "Public BioStudies sample metadata, supplied with --april-sdrf."
+        },
+        {
+          "name": "Independent RNA FISH areas and organ collection weights",
+          "paths": ["<handoff>/exports/section2_zonation_long.csv",
+            "<handoff>/exports/Organ-collection-database---both-batches.csv"],
+          "producer": "external",
+          "mode": "phenotype",
+          "role": "Six core area profiles for Figure 4B and 53 organ-collection records for Figure S16B.",
+          "availability_note": "Both tables are in the local 8 December handoff. Supply its exports directory."
+        },
+        {
+          "name": "March and April hepatocyte siRNA RNA-seq and Table S19 reference",
+          "paths": ["<handoff>/large_transfer/primary_heps_rnaseq/20250319transfections/",
+            "<handoff>/large_transfer/primary_heps_rnaseq/20250325transfections/",
+            "<handoff>/large_transfer/primary_heps_rnaseq/20250423transfections/",
+            "<handoff>/exports/TableS19_knockdown_efficiency_all_rounds.csv"],
+          "producer": "external",
+          "mode": "sirna",
+          "role": "Symbol count matrices and sample sheets for the two March rounds and the April round. The executed Table S19 supplies the five-round comparison.",
+          "availability_note": "Use the 8 December handoff root. The raw count matrices, sample sheets and original reference stay local."
+        },
+        {
+          "name": "Released April knockdown lipid ULM outcomes",
+          "paths": ["results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"],
+          "producer": "07",
+          "mode": "sirna",
+          "role": "The saved on-target global-network ULM rows for Figure S15C and Table S19. The filename predates the current supplement numbering."
         },
         {
           "name": "P4562 Cyp2c38 heterozygous KO intensities and weighted limma contrasts",
@@ -2688,7 +2715,17 @@
           "producer": "external",
           "mode": "assays S3B and sorted S22D/S22E",
           "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S22D uses the negative-mode small molecules. S22E fits the two lipid ion modes independently.",
-          "availability_note": "Local November archives. The full S22D/E panels also need matched TFN29 RNA."
+          "availability_note": "Local November archives. The intended RNA–lipid pairing for S22E still needs confirmation."
+        },
+        {
+          "name": "Executed TFN29 fit and sorting benchmarks",
+          "paths": ["<handoff>/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv",
+            "<handoff>/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv",
+            "<handoff>/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv"],
+          "producer": "external",
+          "mode": "sorted S22D",
+          "role": "TFN29 paired PC minus PP effects and marker labels for S22D, with optional independent FACS and metabolite fit checks.",
+          "availability_note": "Use the fitted RNA export and reference tables from the local 8 December handoff."
         },
         {
           "name": "Liver ChIP peak and coordinate reference",
@@ -2739,11 +2776,35 @@
           "availability_note": "Public EPFL PDF and Scientific Reports supplement available via Europe PMC. The workflow plan gives the local download commands."
         },
         {
+          "name": "XO and XX female curated lipidomics archives",
+          "paths": ["<xo-input>/20260619_Lipidomics_YS_XXvsXO_neg.zip", "<xo-input>/20260619_Lipidomics_YS_XXvsXO_pos.zip"],
+          "producer": "external",
+          "mode": "xo",
+          "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The same archives supply the BMIS sensitivity columns.",
+          "availability_note": "Local 8 December handoff under large_transfer/xo_lipidomics. Keep the archives outside Git."
+        },
+        {
+          "name": "Released FCG chromosome lipid fit",
+          "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"],
+          "producer": "03",
+          "mode": "xo",
+          "role": "FCG species IDs and XY minus XX moderated t and nominal p values for Figure S2B."
+        },
+        {
+          "name": "Executed B1 two-marker and score-based zonation comparison",
+          "paths": ["<assignment-input>/TableS23_score_vs_two_marker_per_gene_t.csv.gz",
+            "<assignment-input>/TableS23_score_vs_two_marker_summary.csv"],
+          "producer": "external",
+          "mode": "assignment",
+          "role": "Fitted t and FDR values for the seven contrasts and reference summary values for Figure S19B and Table S23.",
+          "availability_note": "Local 8 December handoff under exports."
+        },
+        {
           "name": "Primary-hepatocyte zonation marker set",
           "paths": ["data/RNA/zonation/current/Zonation_Genes.csv"],
           "producer": "curated",
-          "mode": "assays S23C",
-          "role": "Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot."
+          "mode": "assays S23C and sorted S22D",
+          "role": "Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot and the TFN29 marker-label check."
         },
         {
           "name": "Analysis and graphics libraries",
@@ -2806,18 +2867,50 @@
           "mode": "mouse"
         },
         {
+          "name": "Figure S2B, Table S5 and the lipid feature and sample audits",
+          "paths": ["<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2B.pdf",
+            "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
+            "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv",
+            "<cohort-output>/panel_inputs.csv", "<cohort-output>/input_sha256.csv"],
+          "mode": "xo"
+        },
+        {
+          "name": "Figure S19B and Table S23 per-gene and contrast summaries",
+          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS19B.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"],
+          "mode": "assignment"
+        },
+        {
           "name": "Figure S7E, Table S7 and peak and enrichment audits",
           "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
           "mode": "binding"
         },
         {
-          "name": "Available Figure S22D/E source data and assay provenance",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"],
+          "name": "Figures 4B and S16B, points and analysis summaries",
+          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure4B.pdf",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS16B.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"],
+          "mode": "phenotype"
+        },
+        {
+          "name": "Figure S15C, Table S19 and RNA sample ledger",
+          "paths": ["<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS15C.pdf",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"],
+          "mode": "sirna"
+        },
+        {
+          "name": "Figure S22D, sorting benchmark data and S22E lipid source data",
+          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS22D.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"],
           "mode": "sorted"
         }
       ],
       "calls": [],
-      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. The assay and sorted modes check paired fractions and balanced RNA-seq blocks. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
+      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. Phenotype checks core area totals and the organ weight group sizes. The siRNA replay verifies sample blocks and all 27 Table S19 rows. S22D checks marker labels and paired samples and can verify the two benchmark tables. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. XO verifies the roster across ion modes and normalizations. The assignment comparison recalculates and verifies the seven supplied contrast summaries. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
       "overwrite": "Writes to a new staged output directory outside the approved and legacy release roots.",
       "commands": [
         {
@@ -2845,12 +2938,32 @@
           "effect": "Digitize Soares Figure 5, fit the matched Surma liver comparison and export Table S3a and S2C."
         },
         {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --input=XO_ARCHIVES --output=results/runs/xo_lipidomics",
+          "effect": "Fit XO minus XX on the curated TIC exports, match the FCG chromosome effects and export S2B and Table S5."
+        },
+        {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment --input=B1_EXPORTS --output=results/runs/zonation_assignment",
+          "effect": "Check all seven assignment summaries and export S19B and both Table S23 files."
+        },
+        {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=binding --input=results/runs/public_binding_sources_20261208 --output=results/runs/binding_overlap",
           "effect": "Render S7E and export Table S7 with gene-level binding flags and the enrichment audit."
         },
         {
-          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --input=ORIGINAL_DATASETS --output=results/runs/sorted_fraction_sources",
-          "effect": "Export the metabolite and lipid source analyses while retaining the two S22 handoffs in the manuscript index."
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=HANDOFF_EXPORTS --output=results/runs/phenotype_panels",
+          "effect": "Replay the FISH core area measurements for 4B and the organ-collection weights for S16B."
+        },
+        {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=DECEMBER_8_HANDOFF --output=results/runs/sirna_efficiency",
+          "effect": "Refit the five RNA rounds, match the April ULM outcomes and verify S15C and Table S19."
+        },
+        {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D --input=ORIGINAL_DATASETS --sorted-rna=TFN29_FIT_CSV --output=results/runs/sorting_qc",
+          "effect": "Render the zonal marker, FACS benchmark and paired metabolite checks for S22D."
+        },
+        {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E --input=ORIGINAL_DATASETS --output=results/runs/sorted_lipid_sources",
+          "effect": "Export the lipid source analysis while retaining the S22E handoff in the index."
         }
       ],
       "notes": [
@@ -2860,7 +2973,9 @@
         "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
         "S3B source data supply the sorted component of Table S3. S15D exports the shared-response classifications and the two CSB fit components of Table S20.",
         "Table S3b matches on lipid class and sum composition. 1K uses all matched sphingomyelins by chain length. S3A shows the subset with one total double bond.",
-        "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma."
+        "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
+        "S2B uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S19B uses the executed B1 gene universe.",
+        "S15C fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S22D uses the executed TFN29 RNA fit."
       ],
       "evidence": [
         "scripts/core/beyene_plasma_lipidomics.R",
@@ -2869,6 +2984,7 @@
         "scripts/core/published_mouse_lipidomics.R",
         "scripts/reports/manuscript_panel_io.R",
         "scripts/reports/cohort_panel_io.R",
+        "scripts/reports/cohort_panels_assignment.R",
         "scripts/reports/cohort_panels_fcg.R",
         "scripts/reports/cohort_panels_gdx.R",
         "scripts/reports/cohort_panels_cf453.R",
@@ -2879,9 +2995,13 @@
         "scripts/reports/cohort_panels_assay_responses.R",
         "scripts/reports/cohort_panels_assay_transcripts.R",
         "scripts/reports/cohort_panels_binding.R",
+        "scripts/reports/cohort_panels_phenotype.R",
+        "scripts/reports/cohort_panels_sirna.R",
         "scripts/reports/cohort_panels_sorted.R",
+        "scripts/reports/cohort_panels_sorting_qc.R",
         "scripts/reports/cohort_panels_mouse.R",
         "scripts/reports/cohort_panels_plasma.R",
+        "scripts/reports/cohort_panels_xo.R",
         "scripts/reports/digitize_soares_figure5.py",
         "tests/test_manuscript_cohort_panels.R"
       ]
@@ -3800,7 +3920,7 @@
       "notes": [
         "Source inputs may be supplied as another results tree with the same section layout using --input-root.",
         "Figure 3A and 5B produce quantitative components. Schematics and the assembled figures have a separate handoff.",
-        "Workflow 19 plasma mode supplies Figures 1J–L and S3A from the published workbooks. Figure S19B still requires the B1 comparison exports."
+        "Workflow 19 supplies Figures 1J–L and S3A from the published workbooks and Figure S19B from the executed B1 comparison exports."
       ],
       "evidence": [
         "scripts/reports/manuscript_panel_io.R",
