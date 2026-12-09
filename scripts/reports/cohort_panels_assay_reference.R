@@ -58,9 +58,11 @@ assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/Ra
   status <- utils::untar(path, files = member, exdir = archive_dir)
   zip <- file.path(archive_dir, member)
   stopifnot(status == 0L, file.exists(zip))
-  input <- unz(zip, export, open = "r")
-  on.exit(close(input), add = TRUE, after = FALSE)
-  readLines(input, warn = FALSE)
+  # Extract the member to a file: some R builds cannot stream a zip member
+  # through unz() ("seek not enabled for this connection").
+  extracted <- utils::unzip(zip, files = export, exdir = archive_dir)
+  stopifnot(length(extracted) == 1L, file.exists(extracted))
+  readLines(extracted, warn = FALSE)
 }
 
 assay_sorted_lipid_panel <- function(path, reference) {

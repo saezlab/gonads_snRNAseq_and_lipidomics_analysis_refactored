@@ -94,6 +94,62 @@ sorted_lipid_sources <- function(path) {
     lipid_samples = dplyr::bind_rows(lapply(fits, function(x) x$samples)))
 }
 
+# Figure S22E: the two Figure 4J lipids in the sorted fractions. Negative-ion
+# [M-H]- TIC-normalised areas, as for the FCG and GDX lipidomics; a lipid
+# measured twice keeps the ion with the higher pooled-QC mean. For each mouse,
+# log2 PC / PP; the sex x zone interaction compares the five female and five
+# male paired ratios (pooled-variance t-test, and the exact test over all 252
+# relabellings of sex).
+SORTED_ZONATION_LIPIDS <- c("PI 36:2" = "PI 36:2|PI 18:0_18:2", "PI 40:6" = "PI 40:6|PI 18:0_22:6")
+
+sorted_lipid_zonation_panel <- function(path) {
+  profiles <- sorted_fraction_profiles(path, "neg", "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+    deduplicate = TRUE)
+  stopifnot(all(SORTED_ZONATION_LIPIDS %in% rownames(profiles$values)))
+  delta <- sorted_pc_minus_pp(profiles)[SORTED_ZONATION_LIPIDS, , drop = FALSE]
+  rownames(delta) <- names(SORTED_ZONATION_LIPIDS)
+  sex <- profiles$samples$sex[match(1:10, profiles$samples$mouse)]
+  female <- sex == "Female"
+  stopifnot(sum(female) == 5L, sum(!female) == 5L)
+  relabellings <- utils::combn(10L, 5L)
+  stats <- dplyr::bind_rows(lapply(rownames(delta), function(lipid) {
+    x <- delta[lipid, ]
+    test <- stats::t.test(x[female], x[!female], var.equal = TRUE)
+    observed <- abs(mean(x[female]) - mean(x[!female]))
+    null <- apply(relabellings, 2L, function(i) abs(mean(x[i]) - mean(x[-i])))
+    data.frame(lipid = lipid, feature = SORTED_ZONATION_LIPIDS[[lipid]],
+      female_mean_log2_PC_vs_PP = mean(x[female]), male_mean_log2_PC_vs_PP = mean(x[!female]),
+      female_paired_t_p = stats::t.test(x[female])$p.value, male_paired_t_p = stats::t.test(x[!female])$p.value,
+      interaction_female_minus_male = mean(x[female]) - mean(x[!female]),
+      interaction_t = unname(test$statistic), interaction_p = test$p.value,
+      interaction_exact_p = mean(null >= observed - 1e-12), n_female = sum(female), n_male = sum(!female))
+  }))
+  points <- data.frame(lipid = factor(rep(rownames(delta), each = 10L), levels = rownames(delta)),
+    mouse = rep(colnames(delta), times = nrow(delta)), sex = rep(sex, times = nrow(delta)),
+    log2_PC_vs_PP = as.vector(t(delta)))
+  means <- dplyr::summarise(dplyr::group_by(points, lipid, sex), mean = mean(log2_PC_vs_PP), .groups = "drop")
+  top <- max(points$log2_PC_vs_PP)
+  labels <- transform(stats, lipid = factor(lipid, levels = rownames(delta)), y = top + .14 * diff(range(points$log2_PC_vs_PP)),
+    label = sprintf("Sex \u00d7 zone\np = %s", formatC(interaction_p, digits = 2, format = "g")))
+  palette <- get_color_palette("gonadal")
+  theme <- msp_theme(7.5) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7.5),
+    axis.ticks.x = ggplot2::element_blank(), legend.position = "none")
+  plot <- ggplot2::ggplot(points, ggplot2::aes(sex, log2_PC_vs_PP, colour = sex)) +
+    ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
+    ggplot2::geom_crossbar(data = means, ggplot2::aes(y = mean, ymin = mean, ymax = mean), colour = "black",
+      width = .5, linewidth = .27) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x = 1.5, y = y, label = label), inherit.aes = FALSE,
+      size = 6.4 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::facet_wrap(~lipid, nrow = 1) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
+    ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
+    ggplot2::labs(x = NULL, y = expression("Sorted hepatocytes" ~ log[2] ~ "PC / PP")) + theme
+  message(sprintf("S22E: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
+    stats$interaction_exact_p))
+  msp_panel(plot, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats), 70, 58)
+}
+
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
   keys <- c(S22D = "sorted-metabolites", S22E = "sorted-lipids")
   folder <- "metabolomics/spatial_sorting"
@@ -117,6 +173,10 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   sources <- list(S22D = sorted_metabolite_sources, S22E = sorted_lipid_sources)
   calculated <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
   rendered <- if (render) list(S22D = sorted_qc_panel(calculated[["S22D"]], as.list(paths))) else list()
+  if ("S22E" %in% panels) {
+    rendered$S22E <- sorted_lipid_zonation_panel(paths[[keys[["S22E"]]]])
+    rendered$S22E$data <- c(rendered$S22E$data, calculated[["S22E"]])
+  }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
     data.frame(panel = panel, input = inputs, path = unname(paths[inputs]))
@@ -125,6 +185,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
     title = "Figure S22 sorted-fraction analyses",
     description = c("S22D reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
-      "S22E uses sample-median-centred log2 raw lipid areas, independently in each ion mode. The paired contrasts describe relative abundance.",
-      "The S22D RNA benchmark uses the executed TFN29 paired contrast. The S22E class-association design remains pending."))
+      "S22E plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
+      "The S22E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
+      "The S22D RNA benchmark uses the executed TFN29 paired contrast."))
 }

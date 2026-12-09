@@ -1345,11 +1345,12 @@
     {
       "refs": ["FigS22E"],
       "sections": ["04", "05"],
-      "title": "Zonal lipid effects in sorted hepatocytes",
-      "state": "partial",
-      "workflows": ["03", "05", "19"],
-      "assets": ["docs/workflow_plans/19_manuscript_cohort_panels.md"],
-      "note": "The relative lipid effects and TFN29 sample-level RNA inputs are available. Confirm the intended RNA–lipid pairing and class-association design before building the Figure 5C comparison."
+      "title": "PI 36:2 and PI 40:6 zonation in sorted hepatocytes",
+      "state": "output",
+      "producer": "19",
+      "workflows": [],
+      "assets": ["scripts/reports/cohort_panels_sorted.R"],
+      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables."
     },
     {
       "refs": ["FigS23A"],
@@ -1885,7 +1886,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "6cd346b5989b04ce401a10ca0e10fc2e4eab74b93ca8405ff2d6a4bbf8279647",
+      "19": "cf045279ad7646ce1a24198ba42ccba9b9928abbef13e261842a8a91a23c16b9",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",

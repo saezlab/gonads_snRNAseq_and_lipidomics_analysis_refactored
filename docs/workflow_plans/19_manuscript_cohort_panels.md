@@ -498,9 +498,6 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
-
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted \
-  --input=../original_datasets --panels=S22E --output=results/runs/workflow19_sorted_lipids_20261209
 ```
 
 The input directory is the same `original_datasets` root as the assay
@@ -526,18 +523,32 @@ the archives with `--sorted-metabolites` and `--sorted-lipids`.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S22D` without the RNA override to export just the
   metabolite source analysis.
-- S22E fits the two curated lipid ion modes independently. Within a mode,
-  duplicate names retain the feature with the highest mean pooled-QC
-  signal. The fit uses log2 raw areas centred on each sample's median,
-  one mouse-level average for sex and PC minus PP within each mouse for
-  the two zone contrasts and their interaction. Each ion mode and contrast
-  has its own BH family. These are relative abundance estimates. The
-  handoff supplies the sample-level TFN29 counts. Confirm the intended
-  RNA–lipid pairing and class-association design for the comparison.
+- [S22E](../../results/current_panels.md#figs22e) shows the two Figure 4J
+  lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
+  fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
+  FCG and GDX lipidomics do; a name measured twice keeps the ion with the
+  higher pooled-QC mean. Each point is one mouse's log2 PC / PP; bars are
+  the sex means. The sex × zone interaction compares the five female with
+  the five male paired ratios: a pooled-variance t-test (printed) and the
+  exact test over all 252 relabellings of sex (exported). PI 36:2: female
+  +0.08, male −0.29, interaction p = 0.0022 (exact 0.0079). PI 40:6: female
+  +0.24, male +0.08, p = 0.19 (exact 0.19). The plotted values and the
+  statistics are exported with the figure.
+- The S22E source tables also keep the lipidome-wide fits on log2 raw areas
+  centred on each sample's median, both ion modes independently, with one
+  mouse-level average for sex and PC minus PP within each mouse for the two
+  zone contrasts and their interaction. Each ion mode and contrast has its
+  own BH family. These are relative abundance estimates.
 
-Link the S22E lipid source CSVs and input ledger in the manuscript catalog
-with `refresh_manuscript_catalog.py --partial-run`. S22D belongs in the
-consolidated verified replay index.
+Run S22E with:
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+  --input=../original_datasets --output=results/runs/workflow19_s22e_20261209
+```
+
+The archives read in place; R extracts the needed member of each ion-mode zip
+to a temporary file. S22D belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison
 

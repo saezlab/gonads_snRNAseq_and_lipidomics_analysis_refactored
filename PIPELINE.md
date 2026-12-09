@@ -262,12 +262,13 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
-  --input=../original_datasets --output=results/runs/workflow19_sorted_lipids_20261209
+  --input=../original_datasets --output=results/runs/workflow19_s22e_20261209
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
-is in the current Results tree. S22E supplies source analyses for the
-catalog while the class-association comparison remains pending.
+is in the current Results tree. S22E plots the per-mouse PC / PP ratios of
+PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
+lipidome-wide relative fits as source tables.
 
 ### Published human plasma lipid replay
 
@@ -383,7 +384,6 @@ refresh the panel folder and the local JSON catalog from that index.
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
   --replay results/runs/manuscript_replay_20261209_handoff \
-  --partial-run results/runs/workflow19_sorted_lipids_20261209 \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 
