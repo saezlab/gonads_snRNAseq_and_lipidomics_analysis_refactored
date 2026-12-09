@@ -1,0 +1,17 @@
+# Environment used for the 9 December 2026 Workflow 23 run (conda-forge and bioconda).
+# Create with: conda env create -f scripts/core/gdx_rna_fish/environment.yml
+name: gdx_rna_fish
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.15.2
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - scikit-image=0.26.0
+  - tifffile=2026.11.26
+  - imagecodecs
+  - pandas=3.1.2
+  - matplotlib=3.11.2
+  - bftools=8.0.0
+  - openjdk=17

@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Figure 4B (GDX version): pericentral / periportal share of each csb177 section.
+
+usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
+reads  <parts_dir>/*.map.npz from fish_zone_segment.py (label 0 background,
+       1 excluded tissue, 2 PC, 3 PP; 5.2 um/px)
+writes <out_prefix>.pdf/.svg/.png       full panel: black rectangle with a
+                                        3 mm field of every section + dot plot below
+       <out_prefix>_plot.pdf/.svg/.png  dot plot only
+       <out_prefix>_points.csv, <out_prefix>_summary.csv, <out_prefix>_fields.csv
+
+Same layout as the original 4B (segmented tissue on black above, one dot per
+section below), now with female sham, male sham and male GDX. Every section is
+shown (ordered by animal number) as a 3 mm circular field, so the PC/PP pattern
+is visible; whole sections are in gdx_fish_segmentation_overview.jpg. The field
+is chosen by rule, not by eye: the position (on a 52 um grid) with the most
+analysed tissue, and among positions within 1% of that, the one closest to the
+tissue centroid. Each field's own % PP is written to <out_prefix>_fields.csv
+next to the section's. Excluded tissue (edge band, folds, debris) is black,
+like the background.
+Bars are group means, which is what the Welch test compares (the original used
+medians). Open circles = GDX. PC = 100 - PP of the analysed tissue (two-probe
+local-z rule). The p value is the Welch test in segment_tests.csv (GDX vs male
+sham, all animals); the script recomputes it and stops if the two disagree, and
+checks every map's % PP against segment_per_slide.csv.
+"""
+import os
+import re
+import sys
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from scipy import stats
+from scipy.signal import fftconvolve
+
+parts_dir, samples_csv, seg_csv, tests_csv, out = sys.argv[1:6]
+PAL = {"f_s_v": ("#bf2e2e", "#ff6969"), "m_s_v": ("#205cbc", "#7ba7ff"), "m_g_v": ("#205cbc", "#7ba7ff")}
+GLAB = {"f_s_v": "♀ sham", "m_s_v": "♂ sham", "m_g_v": "♂ GDX"}
+GROUPS = ["f_s_v", "m_s_v", "m_g_v"]
+NCOL = 6
+FIELD_MM = 3.0          # diameter of the circular field shown per section
+SCALE_MM = 1
+
+# ---------------------------------------------------------------- data + checks
+seg = pd.read_csv(seg_csv)
+assert len(seg) == 17 and seg["sample"].is_unique and set(seg.group) == set(GROUPS)
+assert np.allclose(seg.pct_pc + seg.pct_pp, 100)
+tests = pd.read_csv(tests_csv)
+ref = tests.query("subset == 'all' and metric == 'pct_pp' and contrast == 'm_g_v vs m_s_v'")
+assert len(ref) == 1
+p = stats.ttest_ind(seg.loc[seg.group == "m_g_v", "pct_pp"], seg.loc[seg.group == "m_s_v", "pct_pp"],
+                    equal_var=False).pvalue
+assert abs(p - ref.p_welch.iloc[0]) < 1e-6, (p, ref.p_welch.iloc[0])
+
+meta = pd.read_csv(samples_csv)
+maps = []
+for fn in sorted(os.listdir(parts_dir)):
+    if not fn.endswith(".map.npz"):
+        continue
+    z = np.load(os.path.join(parts_dir, fn))
+    file = fn[:-len(".map.npz")]
+    sid = "csb177_" + re.search(r"CSB177_(\d+)", file).group(1)
+    r = seg.loc[seg.file == file]
+    assert len(r) == 1 and abs(r.pct_pp.iloc[0] - float(z["pct_pp"])) < 0.01, file
+    assert meta.loc[meta.sequencing_name == sid, "group"].iloc[0] == r.group.iloc[0]
+    lab = z["lab"]
+    ys, xs = np.nonzero(lab)
+    maps.append(dict(sid=sid, num=int(sid.split("_")[1]), group=r.group.iloc[0], um=float(z["um"]),
+                     lab=lab[ys.min():ys.max() + 1, xs.min():xs.max() + 1]))
+assert len(maps) == 17
+um = maps[0]["um"]
+assert all(abs(m["um"] / um - 1) < 1e-3 for m in maps)
+
+rows = [(grp, z) for grp in GROUPS for z in ("PC", "PP")]
+pts = []
+for i, (grp, z) in enumerate(rows):
+    for _, r in seg.loc[seg.group == grp].iterrows():
+        pts.append(dict(row=i, group=grp, zone=z, sample=r["sample"], pump_status=r.pump_status,
+                        pct_area=r.pct_pc if z == "PC" else r.pct_pp))
+pts = pd.DataFrame(pts)
+summ = pts.groupby(["row", "group", "zone"], as_index=False).agg(
+    n=("pct_area", "size"), mean_pct=("pct_area", "mean"), median_pct=("pct_area", "median"),
+    sd_pct=("pct_area", "std"))
+
+
+# ---------------------------------------------------------------- composite image
+def rgb(h):
+    return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float) / 255
+
+
+def pick_field(lab, um):
+    """Centre of the FIELD_MM disk with the most analysed tissue (ties -> nearest centroid)."""
+    f = 10                                            # search on a 52 um grid
+    an = (lab >= 2).astype(float)
+    hh, ww = (an.shape[0] // f) * f, (an.shape[1] // f) * f
+    small = an[:hh, :ww].reshape(hh // f, f, ww // f, f).mean(axis=(1, 3))
+    rs = FIELD_MM * 1000 / 2 / (um * f)
+    yy, xx = np.mgrid[-int(rs):int(rs) + 1, -int(rs):int(rs) + 1]
+    disk = (yy ** 2 + xx ** 2 <= rs ** 2).astype(float)
+    cov = fftconvolve(small, disk, mode="same") / disk.sum()
+    r0 = int(np.ceil(rs))
+    cov[:r0], cov[-r0:], cov[:, :r0], cov[:, -r0:] = 0, 0, 0, 0
+    ys, xs = np.nonzero(small > 0)
+    cy, cx = ys.mean(), xs.mean()
+    cand = np.argwhere(cov >= 0.99 * cov.max())
+    best = cand[np.argmin((cand[:, 0] - cy) ** 2 + (cand[:, 1] - cx) ** 2)]
+    return int(best[0] * f + f // 2), int(best[1] * f + f // 2), float(cov.max())
+
+
+R = int(round(FIELD_MM * 1000 / 2 / um))
+D = 2 * R + 1
+yy, xx = np.mgrid[-R:R + 1, -R:R + 1]
+inside = yy ** 2 + xx ** 2 <= R ** 2
+gap = D // 12
+comp = np.zeros((3 * D + 4 * gap, NCOL * D + (NCOL + 1) * gap, 3))
+fields = []
+for r_i, grp in enumerate(GROUPS):
+    lut = np.stack([np.zeros(3), np.zeros(3), rgb(PAL[grp][0]), rgb(PAL[grp][1])])
+    for c_i, m in enumerate(sorted([m for m in maps if m["group"] == grp], key=lambda m: m["num"])):
+        lab = np.pad(m["lab"], R)
+        cy, cx, cov = pick_field(lab, um)
+        crop = lab[cy - R:cy + R + 1, cx - R:cx + R + 1].copy()
+        crop[~inside] = 0
+        y0, x0 = gap + r_i * (D + gap), gap + c_i * (D + gap)
+        comp[y0:y0 + D, x0:x0 + D] = lut[crop]
+        n_pc, n_pp = int((crop == 2).sum()), int((crop == 3).sum())
+        fields.append(dict(sample=m["sid"], group=grp, field_centre_y_um=round((cy - R) * um),
+                           field_centre_x_um=round((cx - R) * um), field_analysed_frac=round(cov, 3),
+                           field_pct_pp=100 * n_pp / (n_pc + n_pp),
+                           section_pct_pp=seg.loc[seg["sample"] == m["sid"], "pct_pp"].iloc[0]))
+fields = pd.DataFrame(fields)
+h = w = D
+CH, CW = comp.shape[:2]
+
+
+# ---------------------------------------------------------------- drawing
+def draw_plot(ax, fs):
+    rng = np.random.default_rng(1)
+    for i, (grp, z) in enumerate(rows):
+        col = PAL[grp][0 if z == "PC" else 1]
+        d = pts.loc[pts.row == i]
+        y = i + rng.uniform(-0.1, 0.1, len(d))
+        ax.scatter(d.pct_area, y, s=12, linewidths=0.9, zorder=3,
+                   facecolors="white" if grp == "m_g_v" else col, edgecolors=col)
+        m = summ.loc[summ.row == i, "mean_pct"].iloc[0]
+        ax.plot([m, m], [i - 0.32, i + 0.32], color=col, lw=1.2, zorder=2)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([z for _, z in rows])
+    for t, (grp, z) in zip(ax.get_yticklabels(), rows):
+        t.set_color(PAL[grp][0 if z == "PC" else 1])
+    ax.tick_params(axis="y", length=0, pad=2)
+    for i, grp in enumerate(GROUPS):
+        ax.text(-0.17, 1 - (2 * i + 1) / len(rows), GLAB[grp], transform=ax.transAxes,
+                ha="right", va="center", fontsize=fs)
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.axvline(50, color="0.75", lw=0.5, ls=(0, (2, 2)), zorder=0)
+    ax.set_xlabel("% analysed tissue area")
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    x = pts.pct_area.max() + 0.6
+    ya, yb = rows.index(("m_s_v", "PP")), rows.index(("m_g_v", "PP"))
+    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5)
+    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs - 1)
+    ax.set_xlim(41, 66)
+    ax.set_xticks([45, 50, 55, 60])
+
+
+FS = 7.5
+plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
+                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6})
+
+# full panel
+fig_w = 62 / 25.4
+left, right = 0.27, 0.97
+img_w = (right - left) * fig_w
+img_h = img_w * CH / CW
+plot_h = 44 / 25.4
+fig_h = img_h + plot_h + 0.12
+fig = plt.figure(figsize=(fig_w, fig_h))
+axi = fig.add_axes([left, 1 - (img_h + 0.04) / fig_h, right - left, img_h / fig_h])
+axi.imshow(comp, interpolation="none", aspect="equal")
+axi.set_axis_off()
+for r_i, grp in enumerate(GROUPS):
+    yc = (gap + r_i * (h + gap) + h / 2) / CH
+    axi.text(-0.03, 1 - yc, GLAB[grp], transform=axi.transAxes, ha="right", va="center", fontsize=FS)
+# scale bar in the empty last cell of the GDX row
+bar = SCALE_MM * 1000 / um
+x1 = CW - gap - w / 2 + bar / 2
+yb_ = CH - gap - h / 2
+axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2, solid_capstyle="butt")
+axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS - 1.5)
+axp = fig.add_axes([left, 0.36 / fig_h * 1.0 + 0.0, right - left, (plot_h - 0.45) / fig_h])
+draw_plot(axp, FS)
+for ext in ("pdf", "svg"):
+    fig.savefig(f"{out}.{ext}", dpi=600)
+fig.savefig(f"{out}.png", dpi=600)
+plt.close(fig)
+
+# plot only
+fig, ax = plt.subplots(figsize=(62 / 25.4, 50 / 25.4))
+fig.subplots_adjust(left=left, right=right, top=0.97, bottom=0.2)
+draw_plot(ax, FS)
+for ext in ("pdf", "svg"):
+    fig.savefig(f"{out}_plot.{ext}")
+fig.savefig(f"{out}_plot.png", dpi=300)
+plt.close(fig)
+
+pts.to_csv(f"{out}_points.csv", index=False)
+fields.to_csv(f"{out}_fields.csv", index=False)
+print(fields.to_string(index=False))
+summ.to_csv(f"{out}_summary.csv", index=False)
+print(summ.to_string(index=False))
+print(f"GDX vs male sham, % PP, Welch p = {p:.4f}")
