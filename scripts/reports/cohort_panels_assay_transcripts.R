@@ -107,7 +107,7 @@ assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
     condition = condition, block = factor(block), metadata_crosscheck = !is.null(metadata_path)))
 }
 
-assay_csb_fit <- function(input, control, keep_genes = character()) {
+assay_csb_fit <- function(input, control, keep_genes = character(), voom_options = list()) {
   metadata <- input$metadata
   condition <- factor(metadata$condition, levels = unique(metadata$condition))
   labels <- levels(condition)
@@ -121,7 +121,8 @@ assay_csb_fit <- function(input, control, keep_genes = character()) {
   counts <- edgeR::DGEList(round(input$counts), group = condition)
   keep <- edgeR::filterByExpr(counts, group = condition) | input$gene %in% keep_genes
   counts <- edgeR::calcNormFactors(counts[keep, , keep.lib.sizes = FALSE], method = "TMM")
-  fit <- limma::lmFit(limma::voom(counts, design), design)
+  weighted <- do.call(limma::voom, c(list(counts = counts, design = design), voom_options))
+  fit <- limma::lmFit(weighted, design)
   tests <- setdiff(labels, control)
   contrasts <- limma::makeContrasts(contrasts = paste(make.names(tests), "-", make.names(control)), levels = design)
   fit <- limma::eBayes(limma::contrasts.fit(fit, contrasts))

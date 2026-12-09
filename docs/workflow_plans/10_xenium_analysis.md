@@ -10,6 +10,10 @@ The saved-panel renderer uses the retained sex-DE and zonation workbooks for
 the December Figures 2F and 4D. The FCG panel-restricted sci-RNA-seq plot is
 S7C. See the [saved-panel replay](saved_manuscript_panels.md).
 
+The retained [three-sheet zonation workbook](../../results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx)
+is [Table S25](../../results/current_panels.md#tables25), confirmed in the
+8 December handoff. It reports 100 genes in each pairwise zonation contrast.
+
 This is a folder of Python scripts, not a single canonical workflow file. The scripts use folder-local relative paths and should be run from:
 
 ```bash

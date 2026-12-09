@@ -83,6 +83,10 @@ Workflow 19's local assay replay links the original RNA-seq, sorted-cell
 lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
+The December phenotype, siRNA and sorting replays produce Figures 4B, S16B,
+S15C and S22D and the current Table S19.
+[Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
+
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 
 ## Optional analyses and historical references
