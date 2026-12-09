@@ -1817,6 +1817,11 @@
       "role": "Replays FCG nucleus composition, hormone replacement, P14, human snRNA-seq and CF453 QC from their explicit cohort handoffs."
     },
     {
+      "workflows": ["00b", "00c", "00d", "00e", "00f"],
+      "sections": ["01", "02", "04", "06"],
+      "role": "HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files."
+    },
+    {
       "workflows": ["6A_layouts"],
       "sections": ["06"],
       "role": "Heatmap and paired-dot alternatives to current Figure 6C. The saved files retain the original Figure 6A label."
@@ -1845,6 +1850,11 @@
   "code_snapshot": {
     "workflows": {
       "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
+      "00b": "bf86964bad867dcfad9931c0429e3d05d6356679042a7590e6907eb75ca15a95",
+      "00c": "7f6be71a62378bd340797f32a0a32d0f56475ec07219e5868624d782914f74b8",
+      "00d": "ff9af3c0cd527d2a89a72c01a8eeed4346e703382d52fe0bd6efff578a0ddb46",
+      "00e": "8a6cd5ccccbbed776535604fa6ab3c6a2a7710ce81db9bcc3c49e4d419638433",
+      "00f": "f887a3b45e689d98cff1ccc7d731e7dace39a6599204681f4cb74bc5ee73dbc3",
       "01": "03883f029e4a07a690b6a431cd925057c0d57388abf2f4560c9b515d50c18e7f",
       "02": "4ac4175c2e799c9c7bef47c3ad4c49932a1c354d145299f252d24e9cad87c300",
       "03": "517c2bb40b8c391073758511bac159d244e62aebfb796e382709113824c93fd7",

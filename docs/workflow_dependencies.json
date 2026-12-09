@@ -77,6 +77,339 @@
       ]
     },
     {
+      "id": "00b",
+      "name": "FCG hepatocyte zonation preprocessing",
+      "entrypoints": [
+        "scripts/workflows/00b_fcg_zonation_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00b_fcg_zonation_preprocessing.md",
+      "purpose": "Import, QC, clustering, doublet removal and annotation of the FCG sci-RNA-seq cohort, then UCell zone assignment over the full marker panel and donor x zone pseudobulks (43 mice; XYT-WT excluded).",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "FCG alignments and sample workbook",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20240524_36047_sx42b/36047/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/sci_metadata.xlsx"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Raw sci-RNA-seq counts and mouse/genotype metadata for Part 0.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        },
+        {
+          "name": "Zonation marker candidates",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Marker panel scored with UCell.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Nucleus objects and whole-cell pseudobulks",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/{imported,filtered,clustered,doubletless,annotated}.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        },
+        {
+          "name": "Scored hepatocytes, zone pseudobulks, marker ledger and nucleus scores (handoff 1_fcg_zonation)",
+          "paths": [
+            "<fcg-handoff>/pcppheps_score.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_zonation_pseudobulks_score.rds",
+            "<fcg-handoff>/zonation_score_marker_detection.csv",
+            "<fcg-handoff>/zonation_score_per_nucleus.csv.gz"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        }
+      ],
+      "calls": [],
+      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S17B, S18A, S19A, Table S22).",
+        "fcg_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.",
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+      ],
+      "evidence": [
+        "scripts/workflows/00b_fcg_zonation_preprocessing.R"
+      ]
+    },
+    {
+      "id": "00c",
+      "name": "GDX and hormone-replacement preprocessing",
+      "entrypoints": [
+        "scripts/workflows/00c_gdx_zonation_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00c_gdx_zonation_preprocessing.md",
+      "purpose": "Import, QC and annotation of the gonadectomy cohort with UCell zone assignment and animal x zone pseudobulks, then a re-processing of the full eight-group csb177 hormone-replacement cohort.",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "GDX alignments, workbook and annotation",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/sci_metadata.xlsx",
+            "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Raw counts, mouse/pump metadata and the shared GTF.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        },
+        {
+          "name": "Zonation marker candidates",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Marker panel scored with UCell.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Four-group nucleus objects, whole-cell and zone pseudobulks",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/{imported,annotated}.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_pseudobulks.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/pcppheps_score.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_zonation_pseudobulks_score.rds"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        },
+        {
+          "name": "Eight-group hormone-replacement outputs (handoff 2_gdx_hormone_replacement)",
+          "paths": [
+            "<gdx-handoff>/gdx_pseudobulks_8group.rds",
+            "<gdx-handoff>/mice_used_38.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/hormone_arms/{annotated_8group.rds,pcppheps_score_8group.rds,nuclei_per_mouse_celltype.csv}"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        }
+      ],
+      "calls": [],
+      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Of the 2_gdx_hormone_replacement handoff it produces only gdx_pseudobulks_8group.rds and mice_used_38.csv (written as hormone_arms/mice_used.csv). The roster, workbook and lipid files come from elsewhere.",
+        "gdx_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.",
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+      ],
+      "evidence": [
+        "scripts/workflows/00c_gdx_zonation_preprocessing.R"
+      ]
+    },
+    {
+      "id": "00d",
+      "name": "CF453 Western-diet hepatocyte zonation preprocessing",
+      "entrypoints": [
+        "scripts/workflows/00d_wdsd_zonation_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00d_wdsd_zonation_preprocessing.md",
+      "purpose": "Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The scANVI run is not part of this script.",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "Imported CF453 object and scANVI labels",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds",
+            "<cf453-handoff>/cell_metadata.csv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Raw-count Seurat import and per-nucleus scANVI cell-type labels.",
+          "availability_note": "Collaborator-supplied; cell_metadata.csv is also in the 3_cf453_qc handoff. The import step is not in this repository."
+        },
+        {
+          "name": "Zonation marker candidates",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Marker panel scored with UCell.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Hepatocyte objects, zone pseudobulks, marker ledger and nucleus scores",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/{wdsd_heps,wdsd_hep_pseudobulks,wdsd_heps_zonation_score,wdsd_zonation_pseudobulks_score}.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/zonation_score_marker_detection.csv",
+            "<cf453-handoff>/zonation_score_per_nucleus.csv.gz"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        }
+      ],
+      "calls": [],
+      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Of the 3_cf453_qc handoff it produces only zonation_score_per_nucleus.csv.gz; cell_metadata.csv is its input.",
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+      ],
+      "evidence": [
+        "scripts/workflows/00d_wdsd_zonation_preprocessing.R"
+      ]
+    },
+    {
+      "id": "00e",
+      "name": "Human liver snRNA-seq (GSE210077) preprocessing and mouse comparison",
+      "entrypoints": [
+        "scripts/workflows/00e_human_snrnaseq_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00e_human_snrnaseq_preprocessing.md",
+      "purpose": "Process the Rahman et al. human liver cohort from per-sample matrices to hepatocytes, zones and donor x zone pseudobulks, resolve mouse-human orthologues, then fit per-donor sex contrasts and the mouse comparison.",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "GEO raw matrices and SOFT metadata",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/raw",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/GSE210077_family.soft.gz"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Public per-sample count matrices and donor sex, age and disease annotations.",
+          "availability_note": "Public GEO download (GSE210077) staged locally; not shipped."
+        },
+        {
+          "name": "Mouse comparison tables and orthologue table",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/{TableS3,TableS8,TableS10,TableS14}.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/mouse_human_orthologs.tsv"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Manuscript mouse tables S3, S8, S10 and S14 and an optional supplied orthologue map; babelgene fills the rest.",
+          "availability_note": "Local copies of manuscript supplementary tables; the orthologue table is optional."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Handoff 5_human_snrnaseq files",
+          "paths": [
+            "<human-handoff>/human_rahman_zone_pseudobulk.rds",
+            "<human-handoff>/human_rahman_orthologs_resolved.csv",
+            "<human-handoff>/human_rahman_cells.csv.gz",
+            "<human-handoff>/human_rahman_samples.csv"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        },
+        {
+          "name": "Per-run fits and figures",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/human_rahman_*_<run_tag>.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/human_rahman_figures_<run_tag>.pdf"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        }
+      ],
+      "calls": [],
+      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Produces four of the five 5_human_snrnaseq handoff files. human_rahman_fitted_donors.csv is listed in the script header but no line of this script writes it.",
+        "Part I is skipped while human_rahman_cells.csv.gz and the zone pseudobulk exist; delete them or set rebuild <- TRUE to recompute.",
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+      ],
+      "evidence": [
+        "scripts/workflows/00e_human_snrnaseq_preprocessing.R"
+      ]
+    },
+    {
+      "id": "00f",
+      "name": "P14 liver sci-RNA-seq preprocessing",
+      "entrypoints": [
+        "scripts/workflows/00f_p14_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00f_p14_preprocessing.md",
+      "purpose": "Import the csb303 P14 liver experiment, merge its two sequencing batches, filter, cluster, remove doublets, annotate broad cell types, assign sex from expression and build pseudobulks; a final section checks zonation feasibility against the adult FCG scores.",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "P14 alignments, workbook and annotation",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261129_44766/44766/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261129_44847/44847/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/erc_synergy_sci/metadata.xlsx",
+            "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Raw counts for both batches, sample metadata and the shared GTF.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        },
+        {
+          "name": "Adult FCG scored hepatocytes and marker candidates",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/pcppheps_score.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv"
+          ],
+          "registry_keys": [],
+          "producer": "00b",
+          "mode": "zonation feasibility",
+          "role": "Adult reference for the zonation feasibility section only.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "P14 objects, sex calls, QC and pseudobulks (handoff 4_p14)",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/{imported,filtered,clustered,doubletless,annotated}.rds",
+            "<p14-handoff>/p14_pseudobulks.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/sex_assignment.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/qc_summary.csv"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        },
+        {
+          "name": "Zonation feasibility check",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/zonation_feasibility/"
+          ],
+          "registry_keys": [],
+          "mode": "zonation feasibility"
+        }
+      ],
+      "calls": [],
+      "validation": "No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Producer of p14_pseudobulks.rds, the single 4_p14 handoff file that Workflow 19 --cohort=p14 reads (S8A-B, Table S9).",
+        "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
+      ],
+      "evidence": [
+        "scripts/workflows/00f_p14_preprocessing.R"
+      ]
+    },
+    {
       "id": "01",
       "name": "Local pseudobulk preparation and QC",
       "entrypoints": [

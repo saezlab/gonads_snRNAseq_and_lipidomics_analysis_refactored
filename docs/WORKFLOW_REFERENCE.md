@@ -13,6 +13,11 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | ID | Role | Entry point | Detailed plan |
 | --- | --- | --- | --- |
 | [00](#workflow-00) | optional_external_inactive_reference | [00_snrnaseq_preprocessing.R](../scripts/workflows/00_snrnaseq_preprocessing.R) | [00_snrnaseq_preprocessing.md](workflow_plans/00_snrnaseq_preprocessing.md) |
+| [00b](#workflow-00b) | optional_external_inactive_reference | [00b_fcg_zonation_preprocessing.R](../scripts/workflows/00b_fcg_zonation_preprocessing.R) | [00b_fcg_zonation_preprocessing.md](workflow_plans/00b_fcg_zonation_preprocessing.md) |
+| [00c](#workflow-00c) | optional_external_inactive_reference | [00c_gdx_zonation_preprocessing.R](../scripts/workflows/00c_gdx_zonation_preprocessing.R) | [00c_gdx_zonation_preprocessing.md](workflow_plans/00c_gdx_zonation_preprocessing.md) |
+| [00d](#workflow-00d) | optional_external_inactive_reference | [00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R) | [00d_wdsd_zonation_preprocessing.md](workflow_plans/00d_wdsd_zonation_preprocessing.md) |
+| [00e](#workflow-00e) | optional_external_inactive_reference | [00e_human_snrnaseq_preprocessing.R](../scripts/workflows/00e_human_snrnaseq_preprocessing.R) | [00e_human_snrnaseq_preprocessing.md](workflow_plans/00e_human_snrnaseq_preprocessing.md) |
+| [00f](#workflow-00f) | optional_external_inactive_reference | [00f_p14_preprocessing.R](../scripts/workflows/00f_p14_preprocessing.R) | [00f_p14_preprocessing.md](workflow_plans/00f_p14_preprocessing.md) |
 | [01](#workflow-01) | local_preparation_not_public_prerequisite | [01_data_preparation_qc.R](../scripts/workflows/01_data_preparation_qc.R) | [01_data_preparation_qc.md](workflow_plans/01_data_preparation_qc.md) |
 | [02](#workflow-02) | public_science_fixed_output | [02_fcg_pseudobulk_analysis.R](../scripts/workflows/02_fcg_pseudobulk_analysis.R) | [02_fcg_pseudobulk_analysis.md](workflow_plans/02_fcg_pseudobulk_analysis.md) |
 | [03](#workflow-03) | public_science_fixed_output | [03_fcg_lipidomic_analysis.R](../scripts/workflows/03_fcg_lipidomic_analysis.R) | [03_fcg_lipidomic_analysis.md](workflow_plans/03_fcg_lipidomic_analysis.md) |
@@ -91,6 +96,173 @@ Rscript scripts/workflows/00_snrnaseq_preprocessing.R
 - Requires reviewed importer, external data and cluster mapping before enabling.
 
 **Code checked:** [scripts/workflows/00_snrnaseq_preprocessing.R](../scripts/workflows/00_snrnaseq_preprocessing.R).
+
+
+## Workflow 00b
+
+**FCG hepatocyte zonation preprocessing — optional_external_inactive_reference**
+
+Import, QC, clustering, doublet removal and annotation of the FCG sci-RNA-seq cohort, then UCell zone assignment over the full marker panel and donor x zone pseudobulks (43 mice; XYT-WT excluded).
+
+**Entry:** `scripts/workflows/00b_fcg_zonation_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.
+
+**Writes / overwrite behavior:** Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG alignments and sample workbook<br>Raw sci-RNA-seq counts and mouse/genotype metadata for Part 0. | `/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20240524_36047_sx42b/36047/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/sci_metadata.xlsx` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+| Zonation marker candidates<br>Marker panel scored with UCell. | `/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Nucleus objects and whole-cell pseudobulks | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/{imported,filtered,clustered,doubletless,annotated}.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds` | all |
+| Scored hepatocytes, zone pseudobulks, marker ledger and nucleus scores (handoff 1_fcg_zonation) | `<fcg-handoff>/pcppheps_score.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_zonation_pseudobulks_score.rds`<br>`<fcg-handoff>/zonation_score_marker_detection.csv`<br>`<fcg-handoff>/zonation_score_per_nucleus.csv.gz` | all |
+**Important distinctions:**
+
+- Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S17B, S18A, S19A, Table S22).
+- fcg_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+
+**Code checked:** [scripts/workflows/00b_fcg_zonation_preprocessing.R](../scripts/workflows/00b_fcg_zonation_preprocessing.R).
+
+
+## Workflow 00c
+
+**GDX and hormone-replacement preprocessing — optional_external_inactive_reference**
+
+Import, QC and annotation of the gonadectomy cohort with UCell zone assignment and animal x zone pseudobulks, then a re-processing of the full eight-group csb177 hormone-replacement cohort.
+
+**Entry:** `scripts/workflows/00c_gdx_zonation_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.
+
+**Writes / overwrite behavior:** Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| GDX alignments, workbook and annotation<br>Raw counts, mouse/pump metadata and the shared GTF. | `/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/sci_metadata.xlsx`<br>`/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+| Zonation marker candidates<br>Marker panel scored with UCell. | `/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Four-group nucleus objects, whole-cell and zone pseudobulks | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/{imported,annotated}.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_pseudobulks.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/pcppheps_score.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_zonation_pseudobulks_score.rds` | all |
+| Eight-group hormone-replacement outputs (handoff 2_gdx_hormone_replacement) | `<gdx-handoff>/gdx_pseudobulks_8group.rds`<br>`<gdx-handoff>/mice_used_38.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/hormone_arms/{annotated_8group.rds,pcppheps_score_8group.rds,nuclei_per_mouse_celltype.csv}` | all |
+**Important distinctions:**
+
+- Of the 2_gdx_hormone_replacement handoff it produces only gdx_pseudobulks_8group.rds and mice_used_38.csv (written as hormone_arms/mice_used.csv). The roster, workbook and lipid files come from elsewhere.
+- gdx_pseudobulks.rds is the original local count object Workflow 19 reads for S6C/S7F; it is not shipped.
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+
+**Code checked:** [scripts/workflows/00c_gdx_zonation_preprocessing.R](../scripts/workflows/00c_gdx_zonation_preprocessing.R).
+
+
+## Workflow 00d
+
+**CF453 Western-diet hepatocyte zonation preprocessing — optional_external_inactive_reference**
+
+Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The scANVI run is not part of this script.
+
+**Entry:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.
+
+**Writes / overwrite behavior:** Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Imported CF453 object and scANVI labels<br>Raw-count Seurat import and per-nucleus scANVI cell-type labels. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds`<br>`<cf453-handoff>/cell_metadata.csv` | external<br>all | External / runtime-supplied<br>Collaborator-supplied; cell_metadata.csv is also in the 3_cf453_qc handoff. The import step is not in this repository. |
+| Zonation marker candidates<br>Marker panel scored with UCell. | `/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Hepatocyte objects, zone pseudobulks, marker ledger and nucleus scores | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/{wdsd_heps,wdsd_hep_pseudobulks,wdsd_heps_zonation_score,wdsd_zonation_pseudobulks_score}.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/zonation_score_marker_detection.csv`<br>`<cf453-handoff>/zonation_score_per_nucleus.csv.gz` | all |
+**Important distinctions:**
+
+- Of the 3_cf453_qc handoff it produces only zonation_score_per_nucleus.csv.gz; cell_metadata.csv is its input.
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+
+**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R).
+
+
+## Workflow 00e
+
+**Human liver snRNA-seq (GSE210077) preprocessing and mouse comparison — optional_external_inactive_reference**
+
+Process the Rahman et al. human liver cohort from per-sample matrices to hepatocytes, zones and donor x zone pseudobulks, resolve mouse-human orthologues, then fit per-donor sex contrasts and the mouse comparison.
+
+**Entry:** `scripts/workflows/00e_human_snrnaseq_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.
+
+**Writes / overwrite behavior:** Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| GEO raw matrices and SOFT metadata<br>Public per-sample count matrices and donor sex, age and disease annotations. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/raw`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/GSE210077_family.soft.gz` | external<br>all | External / runtime-supplied<br>Public GEO download (GSE210077) staged locally; not shipped. |
+| Mouse comparison tables and orthologue table<br>Manuscript mouse tables S3, S8, S10 and S14 and an optional supplied orthologue map; babelgene fills the rest. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/{TableS3,TableS8,TableS10,TableS14}.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/mouse_human_orthologs.tsv` | external<br>all | External / runtime-supplied<br>Local copies of manuscript supplementary tables; the orthologue table is optional. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Handoff 5_human_snrnaseq files | `<human-handoff>/human_rahman_zone_pseudobulk.rds`<br>`<human-handoff>/human_rahman_orthologs_resolved.csv`<br>`<human-handoff>/human_rahman_cells.csv.gz`<br>`<human-handoff>/human_rahman_samples.csv` | all |
+| Per-run fits and figures | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/human_rahman_*_<run_tag>.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman/human_rahman_figures_<run_tag>.pdf` | all |
+**Important distinctions:**
+
+- Produces four of the five 5_human_snrnaseq handoff files. human_rahman_fitted_donors.csv is listed in the script header but no line of this script writes it.
+- Part I is skipped while human_rahman_cells.csv.gz and the zone pseudobulk exist; delete them or set rebuild <- TRUE to recompute.
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+
+**Code checked:** [scripts/workflows/00e_human_snrnaseq_preprocessing.R](../scripts/workflows/00e_human_snrnaseq_preprocessing.R).
+
+
+## Workflow 00f
+
+**P14 liver sci-RNA-seq preprocessing — optional_external_inactive_reference**
+
+Import the csb303 P14 liver experiment, merge its two sequencing batches, filter, cluster, remove doublets, annotate broad cell types, assign sex from expression and build pseudobulks; a final section checks zonation feasibility against the adult FCG scores.
+
+**Entry:** `scripts/workflows/00f_p14_preprocessing.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** No CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards. Not run by the public pipeline or by this registration.
+
+**Writes / overwrite behavior:** Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| P14 alignments, workbook and annotation<br>Raw counts for both batches, sample metadata and the shared GTF. | `/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261129_44766/44766/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261129_44847/44847/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/erc_synergy_sci/metadata.xlsx`<br>`/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+| Adult FCG scored hepatocytes and marker candidates<br>Adult reference for the zonation feasibility section only. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/pcppheps_score.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | 00b<br>zonation feasibility | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| P14 objects, sex calls, QC and pseudobulks (handoff 4_p14) | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/{imported,filtered,clustered,doubletless,annotated}.rds`<br>`<p14-handoff>/p14_pseudobulks.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/sex_assignment.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/qc_summary.csv` | all |
+| Zonation feasibility check | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/zonation_feasibility/` | zonation feasibility |
+**Important distinctions:**
+
+- Producer of p14_pseudobulks.rds, the single 4_p14 handoff file that Workflow 19 --cohort=p14 reads (S8A-B, Table S9).
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+
+**Code checked:** [scripts/workflows/00f_p14_preprocessing.R](../scripts/workflows/00f_p14_preprocessing.R).
 
 
 ## Workflow 01
