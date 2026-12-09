@@ -540,9 +540,13 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
                     rowMeans(primary$fit$coefficients[, c("female_slope", "male_slope")]))) < 1e-10)
   cat("Protein pairing:", nrow(d), "mice joined;", sum(d$CYP2C38_measured), "with measured CYP2C38;",
       protein$n_retained, "facility-normalised proteins;", nrow(map), "network lipids\n")
+  protein_levels <- wp1_pairing_levels(d)
+  fko_vs_mwt <- protein_levels$contrasts[protein_levels$contrasts$comparison == "F_KO_minus_M_WT", ]
+  cat(sprintf("CYP2C38 level: female +/- is %+.2f log2 against wild-type male; %d of %d female +/- at or above the wild-type male mean\n",
+              fko_vs_mwt$difference_log2, fko_vs_mwt$n_a_at_or_above_mean_b, fko_vs_mwt$n_a))
   if ("--validate-only" %in% args) {
     cat("CSB327 key, facility normalisation, lipid join and observed dose-response fit passed.\n")
-    return(invisible(list(pairing = d, map = map)))
+    return(invisible(list(pairing = d, map = map, protein_levels = protein_levels)))
   }
   if (dir.exists(out) && length(list.files(out, all.files = TRUE, no.. = TRUE))) {
     stop("Protein-pairing output directory is not empty; choose a fresh --output destination.")
@@ -645,7 +649,17 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
   }))
   rownames(score_cor) <- NULL
 
+  compensation <- wp1_pairing_compensation(protein)
+  stopifnot(nrow(compensation) > 0L, "Cyp2c38" %in% compensation$gene)
+  female_ko <- compensation[compensation$contrast == "female_KO_vs_WT", ]
+  cat("Arachidonate panel:", length(unique(compensation$gene)), "proteins;",
+      sum(female_ko$adj.P.Val <= 0.05 & female_ko$gene != "Cyp2c38", na.rm = TRUE),
+      "besides Cyp2c38 move in female hetKO at FDR 0.05\n")
+
   d$precision_weight_primary <- unname(primary$weights[d$sample_id])
+  write_csv(protein_levels$summary, "CYP2C38_protein_levels_by_group.csv")
+  write_csv(protein_levels$contrasts, "CYP2C38_cross_sex_contrasts.csv")
+  write_csv(compensation, "arachidonate_pathway_compensation.csv")
   write_csv(d, "sample_pairing_manifest.csv")
   write_csv(primary_table, "dose_response_primary_all.csv")
   write_csv(sensitivity_table, "dose_response_sensitivities_all.csv")
@@ -661,8 +675,9 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
   write_csv(score_cor, "per_mouse_score_vs_CYP2C38_correlations.csv")
   write_csv(map[, c("feature_id", "reference_lipid", "fixed_reference", "r_pooled", "r_female", "r_male")],
             "network_lipid_map.csv")
-  wp1_pairing_plot(file.path(out, "plots", "per_mouse_network_score_vs_CYP2C38.pdf"), d, scores,
-                   local({ source("scripts/config/plotting_themes.R", local = TRUE); get_color_palette("gonadal") }))
+  palette <- local({ source("scripts/config/plotting_themes.R", local = TRUE); get_color_palette("gonadal") })
+  wp1_pairing_plot(file.path(out, "plots", "per_mouse_network_score_vs_CYP2C38.pdf"), d, scores, palette)
+  wp1_pairing_levels_plot(file.path(out, "plots", "CYP2C38_protein_by_group.pdf"), d, palette)
 
   all_tables <- rbind(primary_table, sensitivity_table)
   discovery <- do.call(rbind, lapply(split(all_tables, list(all_tables$model, all_tables$contrast), drop = TRUE), function(a) {
@@ -687,9 +702,11 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
     finished_UTC = format(Sys.time(), tz = "UTC", usetz = TRUE)),
     file.path(out, "provenance.json"), auto_unbox = TRUE, pretty = TRUE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(out, "sessionInfo.txt"))
-  wp1_pairing_readme(out, d, protein, ulm, concordance, score_cor, discovery, P)
+  wp1_pairing_readme(out, d, protein, ulm, concordance, score_cor, discovery, P,
+                     protein_levels, compensation)
   cat("Protein pairing complete: ", normalizePath(out), "\n", sep = "")
-  invisible(list(pairing = d, ULM = ulm, concordance = concordance, scores = scores))
+  invisible(list(pairing = d, ULM = ulm, concordance = concordance, scores = scores,
+                 protein_levels = protein_levels, compensation = compensation))
 }
 
 wp1_package_run <- function(args = commandArgs(trailingOnly = TRUE)) {

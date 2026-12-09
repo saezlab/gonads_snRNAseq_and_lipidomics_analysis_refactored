@@ -101,7 +101,10 @@ absence of Cyp2c38 regulation or negate independent experimental evidence.
 Figures 3J–K test whether the KO lipid response aligns with the FCG Cyp2c38
 network. Phase 4 asks the same question per mouse. Does a mouse's own CYP2C38
 protein level predict its lipid profile, and is that dose-response aligned with
-the network? It is a supporting analysis with no panel.
+the network? It also tests the premise the Results paragraph rests on: that a
+female liver which has lost one allele still carries more CYP2C38 than a normal
+male liver, so only males fall below a functionally limiting level. It is a
+supporting analysis with no panel.
 
 **Join.** The 32 KO mice (lipid `mouse_id` `Cyp-N`) are the CSB327 tubes
 `csb327-N`. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` maps each
@@ -116,6 +119,26 @@ that replicate numbers rise with tube order within each condition.
 `limma::normalizeQuantiles` on log2 intensities, zeros as missing, reproduces
 the facility's normalised values exactly. So the covariate is the Figure 3I
 value. CYP2C38 is undetected in csb327-16, -28 and -32, all male hetKO.
+
+**Protein level across groups** (`wp1_pairing_levels()`). Four group summaries
+and four comparisons on CYP2C38 alone, by Welch t-test and Wilcoxon rank-sum
+test, with the counts of female hetKO mice at or above the wild-type male mean
+and maximum. Undetected values are left out, so the male hetKO mean is an upper
+bound. These are exploratory: four comparisons on one protein, none
+pre-registered.
+
+**Compensation** (`wp1_pairing_compensation()`, panel in `wp1_pairing_panel()`).
+CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET (Luo et al. 1998,
+doi:10.1006/abbi.1998.0806). If a female hetKO liver were protected by anything
+other than its own residual CYP2C38, a paralogue or an alternative route would
+have to rise. Four group means on the 8,349 facility-normalised proteins, read
+out on a panel of the Cyp2c family, the other hepatic arachidonate oxygenases
+(Cyp2j, Cyp4a, Cyp4f, Cyp2e1), the epoxide hydrolases that clear EETs to DHETs,
+the P450 redox partners, and the phospholipases and non-P450 oxygenases that
+feed or divert free arachidonate. BH FDR is over the panel within each
+contrast. A protein detected in only one sex, such as the male-specific Cyp4a12
+proteins, returns NA rather than an imputed contrast; `limma` reports this as
+"Partial NA coefficients for 27 probes", which is expected.
 
 **Models** (`wp1_pairing_fit()`), on all 1,237 primary KO lipids:
 
@@ -146,8 +169,37 @@ lipids as independent and is not evidence on its own.
 scored by ULM on the sex-matched FCG correlations. The score is an index and
 is plotted against CYP2C38. It is descriptive.
 
-**Result of the 9 December 2026 run.** The direction is aligned, and nothing
-passes the animal-level null.
+**Result of the 9 December 2026 run: protein level.** The premise behind the
+Results paragraph holds, and nothing compensates.
+
+| group | mice | detected | mean log2 | range |
+|---|---:|---:|---:|---|
+| F +/+ | 8 | 8 | 21.26 | 20.85–21.60 |
+| F +/− | 8 | 8 | 20.40 | 20.14–20.68 |
+| M +/+ | 7 | 7 | 19.94 | 19.59–20.34 |
+| M +/− | 9 | 6 | 19.42 | 18.86–19.70 |
+
+- Wild-type females carry 2.50× the wild-type male level (+1.32 log2, Welch
+  p = 1.4 × 10⁻⁶). This restates the Methods' "male liver at 40% of the female
+  level" from the independent DIA matrix: 1/2.50 = 40.0%.
+- Losing one allele costs females 0.86 log2 against the −1 expected if the
+  remaining allele is not up-regulated, so there is no compensation at the
+  locus. This equals the Figure 3I female effect (log2FC −0.86).
+- **Female hetKO still sit above wild-type male:** +0.46 log2 (1.38×), Welch
+  p = 0.0073, Wilcoxon p = 0.0093. All 8 are at or above the wild-type male
+  mean and 5 of 8 above the highest wild-type male value.
+- Male hetKO fall 0.52 log2 below wild-type males on the 6 detected mice, an
+  upper bound, and CYP2C38 drops below detection in 3 of 9.
+- Across the 37-protein arachidonate panel, Cyp2c38 is the only protein moving
+  at FDR ≤ 0.05 in either sex (females −0.86, FDR 9.9 × 10⁻⁶; males −0.52,
+  FDR 0.039). Nothing else is near: the next smallest female FDR is 0.84
+  (Cyp4f17). So neither a Cyp2c paralogue nor an alternative arachidonate route
+  rises to cover the loss. This extends the Methods' CYP2C29/CYP2C37 check.
+- Four comparisons on one protein, n = 6–8 per group, no pre-registration.
+  They test the premise, not the lipid consequence.
+
+**Result of the 9 December 2026 run: dose-response.** The direction is aligned,
+and nothing passes the animal-level null.
 
 | Model, full universe | Pooled | Female | Male |
 |---|---:|---:|---:|
@@ -222,11 +274,14 @@ Base: differential/sensitivity tables, fits and t-values, feature/QC/sample and
 matching ledgers, historical concordance/influence diagnostics, plots and README.
 ULM: `ULM_summary.csv`, `ULM_matched_lipid_edges.csv`, six network SIFs,
 null draw banks, calibration/injection diagnostics and current README.
-Pairing (`protein_lipid_pairing/`): `sample_pairing_manifest.csv`, per-lipid
-dose-response tables, `network_alignment_ULM_summary.csv`, both permutation
-draw banks, KO-contrast concordance, per-mouse network scores and their
-correlations, `plots/per_mouse_network_score_vs_CYP2C38.pdf`, a generated
-README and input/code hashes. Its helpers are in `cyp2c38_protein_pairing.R`.
+Pairing (`protein_lipid_pairing/`): `sample_pairing_manifest.csv`,
+`CYP2C38_protein_levels_by_group.csv`, `CYP2C38_cross_sex_contrasts.csv`,
+`arachidonate_pathway_compensation.csv`, per-lipid dose-response tables,
+`network_alignment_ULM_summary.csv`, both permutation draw banks, KO-contrast
+concordance, per-mouse network scores and their correlations,
+`plots/CYP2C38_protein_by_group.pdf`,
+`plots/per_mouse_network_score_vs_CYP2C38.pdf`, a generated README and
+input/code hashes. Its helpers are in `cyp2c38_protein_pairing.R`.
 Helpers retain `cyp2c38_*` names in `scripts/core/`. Existing PDF builders under
 `scripts/reports/` remain available as separate steps from R analysis.
 Original historical run hashes remain historical records; fresh runs record
@@ -271,7 +326,8 @@ recorded in phase plans.
 Tests: `tests/test_cyp2c38_in_vivo.R`, `test_cyp2c38_sex_networks.R`,
 `test_cyp2c38_ulm_bootstrap.R`, `test_wp1_wp2_local_inputs.R`,
 `test_cyp2c38_protein_pairing.R` (P4562 bytes, CSB327 key rules, facility
-normalisation, lipid join, slope algebra) and `test_work_package_workflows.R`. Actual replay is available with
+normalisation, lipid join, slope algebra, CYP2C38 group levels and the
+arachidonate panel) and `test_work_package_workflows.R`. Actual replay is available with
 `Rscript tests/test_work_package_workflows.R --wp1-output=/path/to/fresh/output`.
 Consolidation evidence is under `tests/outputs/wp1_wp2_migration/`.
 Run every modified R script immediately and update this plan after changes.

@@ -832,7 +832,7 @@ python3 03_DGE_analysis.py
 
 **Cyp2c38 in-vivo validation (WP1) — active independent extension**
 
-Independent KO differential models, fixed-reference concordance, native ULM/null bootstrap and calibration, and the per-mouse P4562 protein-lipid dose-response
+Independent KO differential models, fixed-reference concordance, native ULM/null bootstrap and calibration, the per-mouse P4562 protein-lipid dose-response, and the CYP2C38 protein levels and arachidonate-pathway compensation behind the saturation reading
 
 **Entry:** `scripts/workflows/11_cyp2c38_in_vivo_validation.R`
 
@@ -840,9 +840,9 @@ Independent KO differential models, fixed-reference concordance, native ULM/null
 
 **Manuscript references** — [Figure 3H](../results/current_panels.md#fig3h), [Figure 3I](../results/current_panels.md#fig3i), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure S16B](../results/current_panels.md#figs16b).
 
-**Supporting role** — Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Supporting analysis; no panel. See [section 03](../results/current_panels.md#section-03).
+**Supporting role** — Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 3H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel. See [section 03](../results/current_panels.md#section-03).
 
-**Validation:** --validate-only reconstructs intake/reference, fits observed weighted KO model, and checks the CSB327 key, P4562 normalisation, lipid join and observed dose-response fit; no saved WP1 cache, resampling, figures or output writes required.
+**Validation:** --validate-only reconstructs intake/reference, fits observed weighted KO model, and checks the CSB327 key, P4562 normalisation, lipid join, observed dose-response fit and the CYP2C38 cross-sex level summary; no saved WP1 cache, resampling, figures or output writes required.
 
 **Writes / overwrite behavior:** Full phases reject nonempty destinations; default is completed lookup root, use fresh --output.
 
@@ -861,7 +861,7 @@ Independent KO differential models, fixed-reference concordance, native ULM/null
 | Output | Location | Mode |
 | --- | --- | --- |
 | Complete WP1 package | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/` | full |
-| P4562 protein-lipid pairing and CYP2C38 dose-response | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/` | full or --pairing-only |
+| P4562 protein-lipid pairing, CYP2C38 dose-response, group protein levels and arachidonate panel | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/` | full or --pairing-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -890,6 +890,8 @@ Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --pairing-only --outpu
 - No report-only mode; PDF builder separate.
 - Phase 4 pairing: 1999 within-sex and 1999 within-sex-and-genotype CYP2C38 permutations, seed 20261209; --pairing-permutations (else --permutations) and --pairing-seed override.
 - Join KO mice to P4562 columns only through P4562_sample_key_csb327.csv; facility .tsv and Full_dataset_V1.csv replicate numbers differ for male hetKO.
+- Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the Figure 3H-K text and are exploratory, not pre-registered.
+- limma prints 'Partial NA coefficients for 27 probes' in the arachidonate panel: proteins detected in only one sex, such as the male-specific Cyp4a12 proteins, are left as NA instead of imputed.
 
 **Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/cyp2c38_reference.R](../scripts/core/cyp2c38_reference.R), [scripts/core/cyp2c38_sex_networks.R](../scripts/core/cyp2c38_sex_networks.R), [scripts/core/cyp2c38_protein_pairing.R](../scripts/core/cyp2c38_protein_pairing.R).
 

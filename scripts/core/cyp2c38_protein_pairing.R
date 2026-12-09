@@ -102,6 +102,97 @@ wp1_pairing_join <- function(meta, protein) {
   d
 }
 
+#' CYP2C38 protein by group, and the cross-sex comparisons.
+#'
+#' The manuscript's reading of Figure 3H-K is that a female liver keeps enough
+#' CYP2C38 after losing one allele to stay above the level a normal male liver
+#' carries, so the lipid phenotype appears only in males. That premise is a
+#' statement about protein amount, and the pairing lets it be measured. The
+#' comparisons are reported as a set and are exploratory: there is no single
+#' pre-registered test here.
+#'
+#' Undetected values are excluded, so male hetKO means are upper bounds.
+wp1_pairing_levels <- function(d) {
+  groups <- wp1_group_levels()
+  detected <- function(g) {
+    v <- d$log2_CYP2C38[d$group == g]
+    v[is.finite(v)]
+  }
+  summary <- do.call(rbind, lapply(groups, function(g) {
+    v <- detected(g)
+    data.frame(group = g, sex = substr(g, 1L, 1L), genotype = sub("^._", "", g),
+               n_mice = sum(d$group == g), n_detected = length(v), n_undetected = sum(d$group == g) - length(v),
+               mean_log2 = mean(v), sd_log2 = stats::sd(v), min_log2 = min(v), max_log2 = max(v),
+               stringsAsFactors = FALSE)
+  }))
+  pairs <- list(c("F_WT", "M_WT"), c("F_KO", "F_WT"), c("M_KO", "M_WT"), c("F_KO", "M_WT"))
+  contrasts <- do.call(rbind, lapply(pairs, function(p) {
+    a <- detected(p[1L]); b <- detected(p[2L])
+    tt <- stats::t.test(a, b)
+    wx <- suppressWarnings(stats::wilcox.test(a, b))
+    data.frame(comparison = paste(p, collapse = "_minus_"), group_a = p[1L], group_b = p[2L],
+               n_a = length(a), n_b = length(b), mean_a = mean(a), mean_b = mean(b),
+               difference_log2 = mean(a) - mean(b), fold_change = 2^(mean(a) - mean(b)),
+               # One lost allele predicts -1 log2 if the remaining allele is not
+               # up-regulated; NA where the two groups differ by sex, not genotype.
+               half_dose_reference_log2 = if (substr(p[1L], 1L, 1L) == substr(p[2L], 1L, 1L)) -1 else NA_real_,
+               welch_t = unname(tt$statistic), welch_df = unname(tt$parameter), welch_p = tt$p.value,
+               wilcoxon_p = wx$p.value,
+               n_a_at_or_above_mean_b = sum(a >= mean(b)), n_a_above_max_b = sum(a > max(b)),
+               stringsAsFactors = FALSE)
+  }))
+  list(summary = summary, contrasts = contrasts)
+}
+
+#' Panel of enzymes that make or clear the oxylipins CYP2C38 produces.
+#'
+#' Recombinant CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET
+#' (Luo et al. 1998, doi:10.1006/abbi.1998.0806). If a female hetKO liver is
+#' protected by something other than its own residual CYP2C38, the candidates
+#' are the paralogous Cyp2c enzymes, the other hepatic arachidonate oxygenases
+#' (Cyp2j, Cyp4a, Cyp4f, Cyp2e1), the epoxide hydrolases that clear EETs to
+#' DHETs, the P450 redox partners, and the phospholipases and non-P450
+#' oxygenases that feed or divert free arachidonate.
+wp1_pairing_panel <- function() {
+  paste0("^(Cyp2c[0-9]+|Cyp2j[0-9]+|Cyp4a[0-9]+[ab]?|Cyp4f[0-9]+|Cyp2e1|",
+         "Ephx1|Ephx2|Por|Cyb5a|Cyb5r3|Alox5|Alox5ap|Alox12|Alox15|Ptgs1|Ptgs2|",
+         "Pla2g[0-9]+[a-z]*)$")
+}
+
+#' Is any arachidonate-pathway enzyme up when CYP2C38 is lost?
+#'
+#' Four group means on the facility-normalised proteins, then the within-sex
+#' hetKO effect and the wild-type sex difference. Not detected is missing, so a
+#' gene seen in only one sex (for example the male-specific Cyp4a12 proteins)
+#' returns NA for the contrasts it cannot support rather than an imputed value.
+#' BH FDR is over the panel, within each contrast.
+wp1_pairing_compensation <- function(protein, panel = wp1_pairing_panel()) {
+  y <- protein$y
+  key <- protein$key[match(colnames(y), protein$key$facility_matrix_column), , drop = FALSE]
+  if (anyNA(key$group)) stop("Protein columns and the CSB327 key disagree.")
+  design <- stats::model.matrix(~ 0 + factor(key$group, levels = wp1_group_levels()))
+  colnames(design) <- wp1_group_levels()
+  contrasts <- limma::makeContrasts(female_KO_vs_WT = F_KO - F_WT, male_KO_vs_WT = M_KO - M_WT,
+                                    WT_female_vs_male = F_WT - M_WT, levels = design)
+  fit <- limma::eBayes(limma::contrasts.fit(limma::lmFit(y, design = design), contrasts),
+                       trend = TRUE, robust = TRUE)
+  genes <- sort(grep(panel, rownames(y), value = TRUE))
+  if (!"Cyp2c38" %in% genes) stop("The arachidonate panel must contain Cyp2c38.")
+  counts <- vapply(wp1_group_levels(), function(g) {
+    rowSums(!is.na(y[genes, key$group == g, drop = FALSE]))
+  }, numeric(length(genes)))
+  out <- do.call(rbind, lapply(colnames(contrasts), function(ct) {
+    data.frame(gene = genes, contrast = ct, n_detected = rowSums(!is.na(y[genes, , drop = FALSE])),
+               n_detected_F_WT = counts[, "F_WT"], n_detected_F_KO = counts[, "F_KO"],
+               n_detected_M_WT = counts[, "M_WT"], n_detected_M_KO = counts[, "M_KO"],
+               logFC = fit$coefficients[genes, ct], t = fit$t[genes, ct], P.Value = fit$p.value[genes, ct],
+               adj.P.Val = stats::p.adjust(fit$p.value[genes, ct], method = "BH"),
+               stringsAsFactors = FALSE)
+  }))
+  rownames(out) <- NULL
+  out
+}
+
 #' Sex-specific intercepts (or four group means) plus sex-specific slopes.
 #'
 #' The covariate is centred within sex, or within sex x genotype when
@@ -224,9 +315,57 @@ wp1_pairing_plot <- function(file, d, scores, palette) {
   invisible(file)
 }
 
+#' CYP2C38 protein per mouse, by group, against the wild-type male range.
+#'
+#' The shaded band is the range measured in wild-type males. The saturation
+#' reading of Figure 3H-K predicts that female hetKO mice sit above it.
+wp1_pairing_levels_plot <- function(file, d, palette) {
+  groups <- wp1_group_levels()
+  grDevices::cairo_pdf(file, width = 4.6, height = 3.8, family = "Arial")
+  on.exit(grDevices::dev.off())
+  graphics::par(mar = c(4.0, 4.6, 3.2, 0.8), las = 1, cex = 0.85)
+  yr <- range(d$log2_CYP2C38_floor)
+  graphics::plot(NA, xlim = c(0.5, length(groups) + 0.5), ylim = yr + c(-0.15, 0.15) * diff(yr),
+                 xaxt = "n", xlab = "", ylab = "log2 CYP2C38 protein (normalised)")
+  mwt <- d$log2_CYP2C38[d$group == "M_WT"]
+  graphics::rect(0.5, min(mwt), length(groups) + 0.5, max(mwt), col = "grey92", border = NA)
+  graphics::box()
+  graphics::axis(1L, at = seq_along(groups), labels = sub("_", " ", sub("KO", "+/-", sub("WT", "+/+", groups))))
+  graphics::title(main = "CYP2C38 protein, 32 CSB327 mice", line = 1.8, font.main = 1)
+  graphics::mtext("grey band = wild-type male range", side = 3, line = 0.2, cex = 0.75)
+  for (k in seq_along(groups)) {
+    a <- d[d$group == groups[k], , drop = FALSE]
+    colour <- palette[[if (substr(groups[k], 1L, 1L) == "F") "Ovaries" else "Testes"]]
+    m <- a$CYP2C38_measured
+    x <- k + seq(-0.18, 0.18, length.out = nrow(a))
+    graphics::points(x[m], a$log2_CYP2C38[m], col = colour, pch = 16, cex = 1.1)
+    if (any(!m)) graphics::points(x[!m], a$log2_CYP2C38_floor[!m], col = colour, pch = 2, cex = 1.1)
+    graphics::segments(k - 0.3, mean(a$log2_CYP2C38[m]), k + 0.3, mean(a$log2_CYP2C38[m]), lwd = 2)
+  }
+  graphics::legend("bottomleft", bty = "n", cex = 0.75, pch = c(16, 2), col = "grey30",
+                   legend = c("detected", "not detected (drawn at the male floor)"))
+  invisible(file)
+}
+
 #' Generated README with the run's own numbers.
-wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, discovery, P) {
+wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, discovery, P,
+                               protein_levels, compensation) {
   fmt_p <- function(p) ifelse(is.na(p), "", formatC(p, format = "g", digits = 2))
+  lev <- protein_levels$summary
+  level_rows <- sprintf("| %s | %d | %d | %.2f | %.2f | %.2f to %.2f |", lev$group, as.integer(lev$n_mice),
+                        as.integer(lev$n_detected), lev$mean_log2, lev$sd_log2, lev$min_log2, lev$max_log2)
+  cs <- protein_levels$contrasts
+  cross_rows <- sprintf("| %s | %+.2f | %.2f | %s | %s | %d of %d | %d of %d |",
+                        gsub("_", " ", cs$comparison), cs$difference_log2, cs$fold_change,
+                        fmt_p(cs$welch_p), fmt_p(cs$wilcoxon_p),
+                        as.integer(cs$n_a_at_or_above_mean_b), as.integer(cs$n_a),
+                        as.integer(cs$n_a_above_max_b), as.integer(cs$n_a))
+  comp <- compensation[compensation$contrast == "female_KO_vs_WT", ]
+  comp <- comp[order(comp$P.Value), ]
+  comp_rows <- sprintf("| %s | %d | %+.2f | %s | %s |", comp$gene[1:5], as.integer(comp$n_detected[1:5]),
+                       comp$logFC[1:5], fmt_p(comp$P.Value[1:5]), fmt_p(comp$adj.P.Val[1:5]))
+  n_panel <- length(unique(compensation$gene))
+  n_comp_hits <- sum(comp$adj.P.Val <= 0.05 & comp$gene != "Cyp2c38", na.rm = TRUE)
   u <- ulm[ulm$primary_comparison & ulm$model %in% c("primary_measured_sex_weighted", "genotype_adjusted_within_group"), ]
   ulm_rows <- sprintf("| %s | %s | %s | %d | %d | %.2f | %s | %s |", u$model, u$reference_universe, u$contrast,
                       as.integer(u$n_mice), as.integer(u$n_matched_lipids), u$ULM_score,
@@ -254,6 +393,33 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "Within each sex, every one of the 1,237 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).",
     "",
     "**Sign:** a positive ULM score means alignment. Lipids that track Cyp2c38 in the FCG reference also rise with CYP2C38 protein here. The KO-minus-WT scores in `ulm_followup/` have the opposite sign, because hetKO lowers CYP2C38.",
+    "",
+    "## How much CYP2C38 each group carries",
+    "",
+    "The manuscript reads Figure 3H-K as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
+    "",
+    "| group | mice | detected | mean log2 | sd | range |",
+    "|---|---:|---:|---:|---:|---|",
+    level_rows,
+    "",
+    "| comparison | difference (log2) | fold | Welch p | Wilcoxon p | a >= mean(b) | a > max(b) |",
+    "|---|---:|---:|---:|---:|---:|---:|",
+    cross_rows,
+    "",
+    sprintf("Losing one allele costs females %.2f log2, against the %.0f expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory; no single test here was pre-registered. See `plots/CYP2C38_protein_by_group.pdf`.",
+            cs$difference_log2[cs$comparison == "F_KO_minus_F_WT"], -1),
+    "",
+    "## Does another arachidonate enzyme compensate?",
+    "",
+    sprintf("CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET (Luo et al. 1998, doi:10.1006/abbi.1998.0806). If a female hetKO liver were protected by something other than its own residual CYP2C38, a paralogue or an alternative route would have to rise. The same four group means are read out on %d panel proteins: the Cyp2c family, the other hepatic arachidonate oxygenases, the epoxide hydrolases that clear EETs, the P450 redox partners, and the phospholipases and non-P450 oxygenases that feed or divert free arachidonate. The five most significant female hetKO effects:",
+            n_panel),
+    "",
+    "| gene | detected | hetKO - WT (log2, females) | p | BH FDR |",
+    "|---|---:|---:|---:|---:|",
+    comp_rows,
+    "",
+    sprintf("Panel genes other than Cyp2c38 reaching FDR <= 0.05 in females: %d. `arachidonate_pathway_compensation.csv` holds the panel for both sexes and the wild-type sex difference. A gene detected in only one sex, such as the male-specific Cyp4a12 proteins, returns NA rather than an imputed value.",
+            n_comp_hits),
     "",
     "## Network alignment of the dose-response",
     "",
@@ -290,6 +456,8 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "## Files",
     "",
     "- `sample_pairing_manifest.csv`: one row per mouse with CSB327 ID, facility column, log2 CYP2C38, left-censoring floor value and primary precision weight.",
+    "- `CYP2C38_protein_levels_by_group.csv`, `CYP2C38_cross_sex_contrasts.csv`: group levels and the four cross-sex comparisons.",
+    "- `arachidonate_pathway_compensation.csv`: the enzyme panel, hetKO effect per sex and the wild-type sex difference.",
     "- `dose_response_primary_all.csv`, `dose_response_sensitivities_all.csv`: per-lipid slopes (genotype-adjusted, undetected at the male floor with all 32, unweighted).",
     "- `network_alignment_ULM_summary.csv`, `permutation_draws_*.csv`: ULM scores, nominal and permutation p.",
     "- `dose_response_vs_KO_contrast_concordance.csv`, `per_mouse_network_scores.csv`, `per_mouse_score_vs_CYP2C38_correlations.csv`, `network_lipid_map.csv`.",

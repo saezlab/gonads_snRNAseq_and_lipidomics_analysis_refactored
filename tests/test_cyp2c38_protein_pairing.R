@@ -73,4 +73,48 @@ X <- wp1_pairing_design(d, x, adjust_genotype = TRUE)
 stopifnot(max(abs(tapply(X[, "F_slope"] + X[, "M_slope"], d$group, sum))) < 1e-10)
 fit <- wp1_pairing_fit(toy, d, d$log2_CYP2C38, weighted = FALSE)
 stopifnot(fit$n_mice == 29L)
-cat("P4562 inputs, CSB327 key, facility normalisation, lipid join and dose-response algebra passed.\n")
+
+# 6. Group levels and the cross-sex comparisons behind the saturation reading.
+# Undetected mice are left out, so male hetKO counts fall to six.
+lv <- wp1_pairing_levels(d)
+stopifnot(identical(lv$summary$group, wp1_group_levels()),
+          identical(as.integer(lv$summary$n_mice), c(8L, 8L, 7L, 9L)),
+          identical(as.integer(lv$summary$n_detected), c(8L, 8L, 7L, 6L)),
+          identical(as.integer(lv$summary$n_undetected), c(0L, 0L, 0L, 3L)),
+          nrow(lv$contrasts) == 4L,
+          max(abs(lv$contrasts$difference_log2 - (lv$contrasts$mean_a - lv$contrasts$mean_b))) < 1e-12,
+          max(abs(lv$contrasts$fold_change - 2^lv$contrasts$difference_log2)) < 1e-12)
+same_sex <- substr(lv$contrasts$group_a, 1L, 1L) == substr(lv$contrasts$group_b, 1L, 1L)
+stopifnot(all(lv$contrasts$half_dose_reference_log2[same_sex] == -1),
+          all(is.na(lv$contrasts$half_dose_reference_log2[!same_sex])))
+mean_from_summary <- setNames(lv$summary$mean_log2, lv$summary$group)
+cross <- lv$contrasts[lv$contrasts$comparison == "F_KO_minus_M_WT", ]
+stopifnot(abs(cross$difference_log2 - (mean_from_summary[["F_KO"]] - mean_from_summary[["M_WT"]])) < 1e-12,
+          cross$n_a_at_or_above_mean_b == 8L, cross$n_a == 8L,
+          # The counts must agree with the raw values they summarise.
+          cross$n_a_above_max_b == sum(d$log2_CYP2C38[d$group == "F_KO"] >
+                                       max(d$log2_CYP2C38[d$group == "M_WT"])))
+
+# 7. Arachidonate panel: the hetKO effect lands on Cyp2c38 and nowhere else,
+# and a protein seen in only one sex is not given an imputed contrast.
+comp <- wp1_pairing_compensation(protein)
+genes <- unique(comp$gene)
+stopifnot(all(c("Cyp2c38", "Cyp2c29", "Cyp2j5", "Ephx1", "Ephx2", "Por") %in% genes),
+          identical(sort(unique(comp$contrast)), c("female_KO_vs_WT", "male_KO_vs_WT", "WT_female_vs_male")),
+          nrow(comp) == 3L * length(genes))
+fko <- comp[comp$contrast == "female_KO_vs_WT", ]
+stopifnot(fko$gene[which.min(fko$P.Value)] == "Cyp2c38",
+          fko$logFC[fko$gene == "Cyp2c38"] < -0.5,
+          fko$adj.P.Val[fko$gene == "Cyp2c38"] < 0.01,
+          sum(fko$adj.P.Val <= 0.05, na.rm = TRUE) == 1L)
+stopifnot(identical(fko$n_detected_F_WT[fko$gene == "Cyp2c38"], 8),
+          identical(fko$n_detected_M_KO[fko$gene == "Cyp2c38"], 6))
+one_sex <- fko$gene[fko$n_detected_F_WT == 0 | fko$n_detected_F_KO == 0]
+stopifnot(length(one_sex) > 0L, all(is.na(fko$logFC[fko$gene %in% one_sex])))
+# The moderated contrast must equal the plain difference of group means.
+cyp <- protein$y["Cyp2c38", ]
+grp <- protein$key$group[match(names(cyp), protein$key$facility_matrix_column)]
+means <- tapply(cyp, grp, mean, na.rm = TRUE)
+stopifnot(abs(fko$logFC[fko$gene == "Cyp2c38"] - (means[["F_KO"]] - means[["F_WT"]])) < 1e-10)
+cat("P4562 inputs, CSB327 key, facility normalisation, lipid join, dose-response algebra,",
+    "CYP2C38 group levels and the arachidonate panel passed.\n")

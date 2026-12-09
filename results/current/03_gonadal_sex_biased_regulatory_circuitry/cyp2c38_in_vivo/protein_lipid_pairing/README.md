@@ -11,6 +11,40 @@ Within each sex, every one of the 1,237 primary KO lipids is regressed on the mo
 
 **Sign:** a positive ULM score means alignment. Lipids that track Cyp2c38 in the FCG reference also rise with CYP2C38 protein here. The KO-minus-WT scores in `ulm_followup/` have the opposite sign, because hetKO lowers CYP2C38.
 
+## How much CYP2C38 each group carries
+
+The manuscript reads Figure 3H-K as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.
+
+| group | mice | detected | mean log2 | sd | range |
+|---|---:|---:|---:|---:|---|
+| F_WT | 8 | 8 | 21.26 | 0.24 | 20.85 to 21.60 |
+| F_KO | 8 | 8 | 20.40 | 0.22 | 20.14 to 20.68 |
+| M_WT | 7 | 7 | 19.94 | 0.31 | 19.59 to 20.34 |
+| M_KO | 9 | 6 | 19.42 | 0.29 | 18.86 to 19.70 |
+
+| comparison | difference (log2) | fold | Welch p | Wilcoxon p | a >= mean(b) | a > max(b) |
+|---|---:|---:|---:|---:|---:|---:|
+| F WT minus M WT | +1.32 | 2.50 | 1.4e-06 | 0.00031 | 8 of 8 | 8 of 8 |
+| F KO minus F WT | -0.86 | 0.55 | 3.3e-06 | 0.00016 | 0 of 8 | 0 of 8 |
+| M KO minus M WT | -0.52 | 0.70 | 0.0096 | 0.0082 | 0 of 6 | 0 of 6 |
+| F KO minus M WT | +0.46 | 1.38 | 0.0073 | 0.0093 | 8 of 8 | 5 of 8 |
+
+Losing one allele costs females -0.86 log2, against the -1 expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory; no single test here was pre-registered. See `plots/CYP2C38_protein_by_group.pdf`.
+
+## Does another arachidonate enzyme compensate?
+
+CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET (Luo et al. 1998, doi:10.1006/abbi.1998.0806). If a female hetKO liver were protected by something other than its own residual CYP2C38, a paralogue or an alternative route would have to rise. The same four group means are read out on 37 panel proteins: the Cyp2c family, the other hepatic arachidonate oxygenases, the epoxide hydrolases that clear EETs, the P450 redox partners, and the phospholipases and non-P450 oxygenases that feed or divert free arachidonate. The five most significant female hetKO effects:
+
+| gene | detected | hetKO - WT (log2, females) | p | BH FDR |
+|---|---:|---:|---:|---:|
+| Cyp2c38 | 29 | -0.86 | 2.8e-07 | 9.9e-06 |
+| Cyp4f17 | 29 | -0.75 | 0.048 | 0.84 |
+| Pla2g12b | 32 | +0.22 | 0.076 | 0.89 |
+| Cyp2j6 | 32 | -0.20 | 0.24 | 0.99 |
+| Cyp2j5 | 32 | -0.10 | 0.28 | 0.99 |
+
+Panel genes other than Cyp2c38 reaching FDR <= 0.05 in females: 0. `arachidonate_pathway_compensation.csv` holds the panel for both sexes and the wild-type sex difference. A gene detected in only one sex, such as the male-specific Cyp4a12 proteins, returns NA rather than an imputed value.
+
 ## Network alignment of the dose-response
 
 Permutation p: CYP2C38 values shuffled among mice of the same sex (primary) or the same sex and genotype (genotype-adjusted); 1999 draws each, models refitted per draw. The nominal ULM p treats correlated lipids as independent; use the permutation p.
@@ -75,6 +109,8 @@ Each mouse's lipid profile, standardised within sex, scored on the sex-matched F
 ## Files
 
 - `sample_pairing_manifest.csv`: one row per mouse with CSB327 ID, facility column, log2 CYP2C38, left-censoring floor value and primary precision weight.
+- `CYP2C38_protein_levels_by_group.csv`, `CYP2C38_cross_sex_contrasts.csv`: group levels and the four cross-sex comparisons.
+- `arachidonate_pathway_compensation.csv`: the enzyme panel, hetKO effect per sex and the wild-type sex difference.
 - `dose_response_primary_all.csv`, `dose_response_sensitivities_all.csv`: per-lipid slopes (genotype-adjusted, undetected at the male floor with all 32, unweighted).
 - `network_alignment_ULM_summary.csv`, `permutation_draws_*.csv`: ULM scores, nominal and permutation p.
 - `dose_response_vs_KO_contrast_concordance.csv`, `per_mouse_network_scores.csv`, `per_mouse_score_vs_CYP2C38_correlations.csv`, `network_lipid_map.csv`.
