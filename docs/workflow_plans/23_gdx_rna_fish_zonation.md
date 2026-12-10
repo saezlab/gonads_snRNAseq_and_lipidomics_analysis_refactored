@@ -111,7 +111,9 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 the outputs of the 9 December 2026 run (`results/runs/workflow23_gdx_rna_fish_20261209`,
 repository commit `05bc313`), apart from `panels/`, which is promoted to the canonical
 panel folder. Its `README.md` records the run and the comparison with the original
-analysis.
+analysis. `05bc313`, which the frozen `run_manifest.json` also records, was rewritten
+before publication. Its Workflow 23 code and inputs are identical to those of the
+published commit `eec297b`.
 
 % periportal tissue, mean ± SD (Welch t-test, two-sided):
 
