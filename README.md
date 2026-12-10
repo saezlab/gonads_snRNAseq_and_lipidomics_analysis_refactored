@@ -16,6 +16,7 @@ Start with:
 - [Result lookup guide](docs/AGENT_GUIDE.md): concise query map.
 - [Provenance and archive map](docs/REPOSITORY_ORGANIZATION.md): original paths, archive locations, hashes and restoration.
 - [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md): what is included, what is external and the pre-commit check.
+- [Corrections log](docs/corrections/README.md): one dated note for each mistake found in code, saved results or panels, with the fixing commit.
 - [Parallel manuscript results replay](docs/MANUSCRIPT_RESULTS_REPLAY.md): subsection layout, handoffs and comparison procedure.
 
 The executable release registry is [scripts/config/analysis_release.json](scripts/config/analysis_release.json). Current scientific outputs and historical reference inputs are different entries; they must not be substituted for one another.
