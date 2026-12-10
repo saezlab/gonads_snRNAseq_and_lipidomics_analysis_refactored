@@ -80,6 +80,15 @@ derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` are recorded in
 `docs/provenance/maldi_msi_import_20261210.csv`.
 
+On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
+[Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
+as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are the curated
+MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
+delivered and stored hashes of each file, and of the published results under
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
+and `results/figure_panels/FigureS11/FigureS11{C,D}.*`, are in
+`docs/provenance/enzyme_knockdown_import_20261211.csv`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it

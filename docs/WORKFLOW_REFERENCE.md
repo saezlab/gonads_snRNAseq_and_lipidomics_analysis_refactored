@@ -599,7 +599,7 @@ Validate original gene-lipid predictions with unchanged KD data, with separate g
 
 **Supporting role** — Additional lipid structural and knockdown structural-consistency results support interpretation and review. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
 
-**Validation:** Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. Source-safe.
+**Validation:** Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. --enzyme-kd-only --validate-only checks the roster against both ion-mode headers, the merge counts (890 lipids) and fits in memory. Source-safe.
 
 **Writes / overwrite behavior:** The shared guard protects approved and legacy output roots. An existing fcg07 checkpoint protects a complete zonal run. The independent modes require explicit empty or fresh output directories.
 
@@ -612,12 +612,15 @@ Validate original gene-lipid predictions with unchanged KD data, with separate g
 | Original siRNA lipid measurements<br>Refit original KD effects. | `data/metabolomics/lipidomics_20250423transfections.csv` | curated<br>--global-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Global full correlation network<br>Permissive original global reference. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>--global-only and --fig3fg-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Frozen validation engine<br>Extract sections8/9/11 for zonal,1-7/10-11 forglobal. | `scripts/core/engines/07_validation_experiments_legacy.R`<br>`registry:engine_validation07 → scripts/core/engines/07_validation_experiments_legacy.R` | frozen<br>default | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| CSB334 enzyme-knockdown lipidomics<br>Curated MS-DIAL TIC exports (24 wells, 9 QCs per ion mode) and the well roster: siRNA, replicate block, injection order. | `data/metabolomics/enzyme_knockdown/samples.csv`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>--enzyme-kd-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| FCG gonadal lipid fit<br>Testes vs Ovaries t statistics that Figure S11C scores each knockdown against. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>--enzyme-kd-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
 | Current zonal validation | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/fcg07_checkpoint.rds`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_ULM_background_source.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Fig5F_Mtmr11_male_PP_prespecified.pdf`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/structural_consistency/*`<br>`results/runs/NAME/fcg07/reference_provenance.csv`<br>`results/runs/NAME/fcg07/panel_manifest.csv`<br>`registry:current_root → results/current` | default zonal: generated below selected fresh --output; current_root paths identify the saved approved release only |
 | Independent global refit and validation | `results/runs/global_validation_reproduction/knockdown_t_table.csv`<br>`results/runs/global_validation_reproduction/knockdown_ttop_list.RData`<br>`results/runs/global_validation_reproduction/global_network_validation_scores.csv`<br>`results/runs/global_validation_reproduction/validation_summary.csv`<br>`results/runs/global_validation_reproduction/structural_consistency/*` | --global-only explicit fresh output |
 | Matched-lipid Figure 3F–G | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/`<br>`results/runs/fig3fg_matched/cyp2d9_validation_scatter.pdf`<br>`results/runs/fig3fg_matched/cyp2c38_validation_scatter.pdf`<br>`results/runs/fig3fg_matched/Fig3F-G_matched.pdf`<br>`results/runs/fig3fg_matched/Fig3FG_matched_lipids.csv`<br>`results/runs/fig3fg_matched/Fig3FG_matched_ULM.csv` | --fig3fg-only and --global-only write fresh outputs. The published copy was rendered with --fig3fg-only. |
+| Enzyme-knockdown lipid effects and Figure S11C–D | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`<br>`results/runs/workflow07_enzyme_kd/tables/TableS15_enzyme_knockdown_lipid_effects.csv`<br>`results/runs/workflow07_enzyme_kd/tables/prespecified_chain_tests.csv`<br>`results/runs/workflow07_enzyme_kd/tables/fcg_gonadal_effect_spearman.csv`<br>`results/runs/workflow07_enzyme_kd/tables/feature_ledger.csv`<br>`results/runs/workflow07_enzyme_kd/panels/FigureS11C.pdf`<br>`results/runs/workflow07_enzyme_kd/panels/FigureS11D.pdf` | --enzyme-kd-only explicit fresh output. The published copy is the run of 11 December 2026. |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -657,14 +660,27 @@ Render Figure 3F–G and export the matched points and scores using the saved kn
 Rscript scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/fig3fg_matched
 ```
 
+Read-only check of the CSB334 enzyme-knockdown intake, merge and fits.
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only
+```
+
+Fit the CSB334 enzyme knockdowns and write Figure S11C–D, the Table S15 knockdown component and the prespecified chain tests.
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd
+```
+
 **Important distinctions:**
 
 - Default zonal mode uses the selected expanded-marker FCG reference. Both independent modes use the global MOFA network.
 - F–G use one row per exact matched lipid for the plot and the native ULM. Display capping at ±10 applies to the plotted points.
 - Prespecified Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.
 - Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11.
+- --enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels.
 
-**Code checked:** [scripts/workflows/07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/validation_global.R](../scripts/core/validation_global.R), [scripts/core/validation_fig3fg.R](../scripts/core/validation_fig3fg.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R).
+**Code checked:** [scripts/workflows/07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/validation_global.R](../scripts/core/validation_global.R), [scripts/core/validation_fig3fg.R](../scripts/core/validation_fig3fg.R), [scripts/core/validation_enzyme_kd.R](../scripts/core/validation_enzyme_kd.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R).
 
 
 ## Workflow 08

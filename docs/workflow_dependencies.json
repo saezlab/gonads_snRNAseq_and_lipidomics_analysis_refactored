@@ -1343,6 +1343,30 @@
           "mode": "default",
           "role": "Extract sections8/9/11 for zonal,1-7/10-11 forglobal.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "CSB334 enzyme-knockdown lipidomics",
+          "paths": [
+            "data/metabolomics/enzyme_knockdown/samples.csv",
+            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "--enzyme-kd-only",
+          "role": "Curated MS-DIAL TIC exports (24 wells, 9 QCs per ion mode) and the well roster: siRNA, replicate block, injection order.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "FCG gonadal lipid fit",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+          ],
+          "registry_keys": [],
+          "producer": "03",
+          "mode": "--enzyme-kd-only",
+          "role": "Testes vs Ovaries t statistics that Figure S11C scores each knockdown against.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
       "outputs": [
@@ -1388,10 +1412,24 @@
           ],
           "registry_keys": [],
           "mode": "--fig3fg-only and --global-only write fresh outputs. The published copy was rendered with --fig3fg-only."
+        },
+        {
+          "name": "Enzyme-knockdown lipid effects and Figure S11C–D",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/",
+            "results/runs/workflow07_enzyme_kd/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
+            "results/runs/workflow07_enzyme_kd/tables/prespecified_chain_tests.csv",
+            "results/runs/workflow07_enzyme_kd/tables/fcg_gonadal_effect_spearman.csv",
+            "results/runs/workflow07_enzyme_kd/tables/feature_ledger.csv",
+            "results/runs/workflow07_enzyme_kd/panels/FigureS11C.pdf",
+            "results/runs/workflow07_enzyme_kd/panels/FigureS11D.pdf"
+          ],
+          "registry_keys": [],
+          "mode": "--enzyme-kd-only explicit fresh output. The published copy is the run of 11 December 2026."
         }
       ],
       "calls": [],
-      "validation": "Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. Source-safe.",
+      "validation": "Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. --enzyme-kd-only --validate-only checks the roster against both ion-mode headers, the merge counts (890 lipids) and fits in memory. Source-safe.",
       "overwrite": "The shared guard protects approved and legacy output roots. An existing fcg07 checkpoint protects a complete zonal run. The independent modes require explicit empty or fresh output directories.",
       "commands": [
         {
@@ -1417,19 +1455,29 @@
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/fig3fg_matched",
           "effect": "Render Figure 3F–G and export the matched points and scores using the saved knockdown and global network tables."
+        },
+        {
+          "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only",
+          "effect": "Read-only check of the CSB334 enzyme-knockdown intake, merge and fits."
+        },
+        {
+          "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd",
+          "effect": "Fit the CSB334 enzyme knockdowns and write Figure S11C–D, the Table S15 knockdown component and the prespecified chain tests."
         }
       ],
       "notes": [
         "Default zonal mode uses the selected expanded-marker FCG reference. Both independent modes use the global MOFA network.",
         "F–G use one row per exact matched lipid for the plot and the native ULM. Display capping at ±10 applies to the plotted points.",
         "Prespecified Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.",
-        "Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11."
+        "Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11.",
+        "--enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels."
       ],
       "evidence": [
         "scripts/workflows/07_validation_experiments.R",
         "scripts/core/zonation_update_fcg.R",
         "scripts/core/validation_global.R",
         "scripts/core/validation_fig3fg.R",
+        "scripts/core/validation_enzyme_kd.R",
         "scripts/core/engines/07_validation_experiments_legacy.R"
       ]
     },

@@ -1,14 +1,15 @@
-# Current expanded-marker zonal validation and independent global KD panels.
+# Current expanded-marker zonal validation, independent global KD panels and the
+# CSB334 lipid-structure enzyme knockdowns (Figure S11C-D).
 if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"),.libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/core/zonation_update_fcg.R")
 zonation_validation_run <- function(args=commandArgs(TRUE)) {
-  if(any(!grepl("^(--(output|parent)=.+|--validate-only|--global-only|--fig3fg-only)$",args)) ||
+  if(any(!grepl("^(--(output|parent)=.+|--validate-only|--global-only|--fig3fg-only|--enzyme-kd-only)$",args)) ||
       anyDuplicated(sub("=.*$", "", args)))
-    stop("Use --output=, --parent= for zonal validation, --global-only, --fig3fg-only or --validate-only")
+    stop("Use --output=, --parent= for zonal validation, --global-only, --fig3fg-only, --enzyme-kd-only or --validate-only")
   x<-args[startsWith(args,"--output=")]
   parent <- args[startsWith(args, "--parent=")]
-  modes<-intersect(args,c("--global-only","--fig3fg-only"))
+  modes<-intersect(args,c("--global-only","--fig3fg-only","--enzyme-kd-only"))
   if(length(modes)>1L)stop("Choose one validation mode")
   output<-if(length(x))sub("^--output=","",x[1]) else analysis_current()
   validate_only<-"--validate-only"%in%args
@@ -16,6 +17,11 @@ zonation_validation_run <- function(args=commandArgs(TRUE)) {
     if(length(parent))stop("--parent is used only for zonal validation")
     if(!length(x)&&!validate_only)stop("Use ",modes," with a fresh --output=<directory>")
     if(!validate_only)analysis_assert_not_approved_output(output)
+    if(modes=="--enzyme-kd-only"){
+      source("scripts/config/plotting_themes.R");source("scripts/reports/manuscript_panel_io.R")
+      source("scripts/core/cyp2c38_reference.R");source("scripts/core/validation_enzyme_kd.R")
+      return(validation_enzyme_kd_run(output,validate_only))
+    }
     source("scripts/core/validation_global.R")
     if(modes=="--fig3fg-only")return(validation_fig3fg_run(output,validate_only))
     return(validation_global_run(output,validate_only))

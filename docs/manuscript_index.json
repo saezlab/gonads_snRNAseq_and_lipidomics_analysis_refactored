@@ -1074,12 +1074,11 @@
       "refs": ["FigS11C", "FigS11D"],
       "sections": ["03"],
       "title": "Lipid changes after knockdown of lipid-structure enzymes",
-      "state": "partial",
-      "workflows": ["03", "07"],
-      "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
-      ],
-      "note": "The FCG reference and CSB334 RNA fits are available. The enzyme-knockdown lipid measurements or fitted lipid effects are still needed."
+      "state": "output",
+      "producer": "07",
+      "workflows": ["03"],
+      "assets": ["scripts/core/validation_enzyme_kd.R", "data/metabolomics/enzyme_knockdown/README.md", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv"],
+      "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 890 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 495 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels."
     },
     {
       "refs": ["FigS12A"],
@@ -1620,7 +1619,8 @@
       "title": "Lipid-structure enzyme panel and perturbation effects",
       "state": "partial",
       "workflows": ["02", "03", "06", "07"],
-      "note": "The handoff supplies the 97-enzyme list and the as-run Table S15. The expressed-gene enrichment background needs reconciliation, and the enzyme-knockdown lipid effects for S11C–D are still needed. The old zonal validation files named TableS15 now belong with Table S29."
+      "assets": ["results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"],
+      "note": "The handoff supplies the 97-enzyme list and the as-run Table S15. The expressed-gene enrichment background needs reconciliation. Workflow 07 --enzyme-kd-only now supplies the knockdown component: per-lipid limma effects of the five CSB334 enzyme knockdowns versus Neg2. The old zonal validation files named TableS15 now belong with Table S29."
     },
     {
       "refs": ["TableS16"],
@@ -1913,7 +1913,7 @@
       "05b": "7b99167ea5a8a8ee4905e99a9e78875da57ed0033caef75e1aba02a92d272774",
       "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "3475a3cafea02b68d4f8b76f173d54c32e647949d649fc545e59aa7e0a7f3442",
+      "07": "d9b04be40c23e9d14023f1d118540a4cd8553988010c9753bc4c7f0ba96c3af5",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
