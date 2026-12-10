@@ -86,7 +86,9 @@ tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 The December phenotype, siRNA and sorting replays produce Figures S16B,
 S15C and S22D and the current Table S19. Figure 4B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
-[Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md).
+[Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
+panels (Figure 4H–J, S22A, S22F–H) and Table S26 are produced by
+[Workflow 24](docs/workflow_plans/24_maldi_msi.md).
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.

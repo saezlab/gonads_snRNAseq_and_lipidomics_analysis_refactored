@@ -38,6 +38,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [18](#workflow-18) | Optional manuscript analysis with shipped inputs | [18_fcg_gonad_chromosome.R](../scripts/workflows/18_fcg_gonad_chromosome.R) | [18_fcg_gonad_chromosome.md](workflow_plans/18_fcg_gonad_chromosome.md) |
 | [19](#workflow-19) | Verified collaborator cohort, local assay and published data replays | [19_manuscript_cohort_panels.R](../scripts/workflows/19_manuscript_cohort_panels.R) | [19_manuscript_cohort_panels.md](workflow_plans/19_manuscript_cohort_panels.md) |
 | [23](#workflow-23) | Executable; verified rerun 9 December 2026 | [23_gdx_rna_fish_zonation.sh](../scripts/workflows/23_gdx_rna_fish_zonation.sh) | [23_gdx_rna_fish_zonation.md](workflow_plans/23_gdx_rna_fish_zonation.md) |
+| [24](#workflow-24) | Executable; verified run 10 December 2026 | [24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R) | [24_maldi_msi.md](workflow_plans/24_maldi_msi.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1538,6 +1539,57 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/c
 - Supersedes the six-core female and male RNA FISH Figure 4B formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/.
 
 **Code checked:** [scripts/workflows/23_gdx_rna_fish_zonation.sh](../scripts/workflows/23_gdx_rna_fish_zonation.sh), [scripts/core/gdx_rna_fish/export_level.sh](../scripts/core/gdx_rna_fish/export_level.sh), [scripts/core/gdx_rna_fish/fish_zone_segment.py](../scripts/core/gdx_rna_fish/fish_zone_segment.py), [scripts/core/gdx_rna_fish/fish_zone_segment_summary.py](../scripts/core/gdx_rna_fish/fish_zone_segment_summary.py), [scripts/core/gdx_rna_fish/fish_overview_figure.py](../scripts/core/gdx_rna_fish/fish_overview_figure.py), [scripts/core/gdx_rna_fish/figure_4b_gdx.py](../scripts/core/gdx_rna_fish/figure_4b_gdx.py), [scripts/core/gdx_rna_fish/stats_util.py](../scripts/core/gdx_rna_fish/stats_util.py), [scripts/core/gdx_rna_fish/environment.yml](../scripts/core/gdx_rna_fish/environment.yml).
+
+
+## Workflow 24
+
+**MALDI-MSI lipid zonation by sex — Executable; verified run 10 December 2026**
+
+Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22F and Table S26, Experiment 2 (one section per sex) for Figure 4I-J, S22A and S22G, and their agreement for S22H.
+
+**Entry:** `scripts/workflows/24_maldi_msi.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
+
+**Manuscript references** — [Figure 4H](../results/current_panels.md#fig4h), [Figure 4I](../results/current_panels.md#fig4i), [Figure 4J](../results/current_panels.md#fig4j), [Figure S22A](../results/current_panels.md#figs22a), [Figure S22F](../results/current_panels.md#figs22f), [Figure S22G](../results/current_panels.md#figs22g), [Figure S22H](../results/current_panels.md#figs22h), [Table S26](../results/current_panels.md#tables26).
+
+**Validation:** --validate-only recomputes the Experiment 4 per-sex and per-zone tests and stops if they differ from both notebooks (log2FC 1e-4, p within 0.05 on the log10 scale), checks the Experiment 2 log2FCs against the notebook bootstrap (0.01) and stops unless the text-rule counts are 54/50/55/42; writes nothing.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Experiment 4 per-mouse x zone means, notebook ion tables, annotations and MS/MS<br>Three female and three male tissue-microarray cores; the notebook tables supply the QC flags and are the reference the statistics are checked against. | `data/maldi_msi/expt4/samples.csv`<br>`data/maldi_msi/expt4/core_zone_means.csv`<br>`data/maldi_msi/expt4/notebook_results_fish.csv`<br>`data/maldi_msi/expt4/notebook_results_leiden.csv`<br>`data/maldi_msi/expt4/scils_annotations_readable.csv`<br>`data/maldi_msi/expt4/msms_identifications.csv` | curated<br>all | Shipped in Git<br>Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. |
+| Experiment 2 section x zone means, notebook ion table and per-pixel images<br>One female and one male whole section; the pixel table holds the registered Cyp2f2 FISH and the Figure 4 ions. | `data/maldi_msi/expt2/sections.csv`<br>`data/maldi_msi/expt2/section_zone_means.csv`<br>`data/maldi_msi/expt2/notebook_results.csv`<br>`data/maldi_msi/expt2/pixels.csv.gz` | curated<br>all | Shipped in Git<br>Derived from expt2_analysed_20260415.h5ad and the FISH TIFFs by derive_expt2_step1.py and derive_expt2_step2.py; FISH images to be deposited in the BioImage Archive. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Panels | `<output>/panels/Figure4{H,I,J}.{pdf,svg,png}`<br>`<output>/panels/FigureS22{A,F,G,H}.{pdf,svg,png}` | all |
+| Tables and source data | `<output>/tables/TableS26_expt4_ion_statistics.csv`<br>`<output>/tables/TableS26_expt2_ion_statistics.csv`<br>`<output>/tables/msms_identifications_linked.csv`<br>`<output>/tables/category_counts.csv`<br>`<output>/tables/S22F_interaction_statistics.csv`<br>`<output>/tables/expt2_expt4_agreement.csv`<br>`<output>/source_data/` | all |
+| Published 10 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Recomputes and checks every statistic; writes nothing.
+
+```sh
+Rscript scripts/workflows/24_maldi_msi.R --validate-only
+```
+
+Statistics, tables, source data and panels in under a minute.
+
+```sh
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_DATE
+```
+
+**Important distinctions:**
+
+- Experiment 4 leads Figure 4H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.
+- The sex x zone interaction test and the Experiment 4 text-rule categories are additions to the collaborator's notebooks.
+- PI 36:2 is shown at m/z 861.55; the previous 4J image and the Experiment 4 notebook showcase list used the 862.55 isotope.
+- Image contrast is set per section; sex differences in abundance are read from 4H and S22F.
+
+**Code checked:** [scripts/workflows/24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R), [scripts/core/maldi_msi/maldi_msi_analysis.R](../scripts/core/maldi_msi/maldi_msi_analysis.R), [scripts/core/maldi_msi/derive_expt4_means.py](../scripts/core/maldi_msi/derive_expt4_means.py), [scripts/core/maldi_msi/derive_expt2_step1.py](../scripts/core/maldi_msi/derive_expt2_step1.py), [scripts/core/maldi_msi/derive_expt2_step2.py](../scripts/core/maldi_msi/derive_expt2_step2.py), [scripts/core/maldi_msi/zipseek_lib.py](../scripts/core/maldi_msi/zipseek_lib.py), [data/maldi_msi/README.md](../data/maldi_msi/README.md).
 
 
 ## Workflow 05b

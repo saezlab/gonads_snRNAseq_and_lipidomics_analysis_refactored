@@ -28,7 +28,7 @@
     "S19": "ABC",
     "S20": "AB",
     "S21": "AB",
-    "S22": "ABCDE",
+    "S22": "ABCDEFGH",
     "S23": "ABC",
     "S24": "AB"
   },
@@ -492,20 +492,21 @@
       "refs": ["Fig4H"],
       "sections": ["04"],
       "title": "MALDI lipid zonation and sex-bias scatter",
-      "state": "partial",
+      "state": "output",
+      "producer": "24",
       "workflows": [],
-      "assets": [
-        "miscellaneous/older_code/retired_20261203/james/maldi/Cleland_analysis_expt2_recal.ipynb"
-      ],
-      "note": "The 8 December handoff supplies the 373-row executed MALDI effect export. Verify the plotted selection and corrected lipid identities when replaying Figure 4H."
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/README.md"],
+      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation log2 PC / PP against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). The axis is PC / PP, not periportal versus pericentral."
     },
     {
       "refs": ["Fig4I", "Fig4J"],
       "sections": ["04"],
       "title": "Registered examples of lipid zonation, sex bias and inversion",
-      "state": "external",
+      "state": "output",
+      "producer": "24",
       "workflows": [],
-      "note": "The handoff reports that the registered MALDI and RNA FISH image exports are unavailable. The panels require the image registration and corrected lipid identities."
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/expt2/pixels.csv.gz"],
+      "note": "Workflow 24 renders the Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. 4I: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). 4J: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55)."
     },
     {
       "refs": ["Fig5A"],
@@ -1325,12 +1326,23 @@
       "note": "S21A uses the human nucleus assignments. S21B uses the donor-zone sex contrasts and paired mouse zonal reference. Both use deposited age intervals."
     },
     {
-      "refs": ["FigS22A", "FigS22B", "FigS22C"],
+      "refs": ["FigS22A"],
       "sections": ["04"],
-      "title": "MALDI and FISH follow-up images, MS/MS and positive-ion coverage",
+      "title": "MALDI-MSI zone assignment by registered Cyp2f2 FISH",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/README.md"],
+      "note": "Workflow 24 shows the FISH zones and the Leiden zones on both Experiment 2 sections; the re-registration reproduces the stored zone of all 380,950 pixels."
+    },
+    {
+      "refs": ["FigS22B", "FigS22C"],
+      "sections": ["04"],
+      "title": "On-tissue MS/MS and positive-ion coverage",
       "state": "external",
       "workflows": [],
-      "note": "The handoff reports that the registered MALDI/FISH image and masks for S22A, the MS/MS identification exports for S22B and the same-section positive-ion exports for S22C are unavailable."
+      "assets": ["data/maldi_msi/expt4/msms_identifications.csv"],
+      "note": "S22B is the MS/MS report figure (Experiment 4 core 04); its fragment table is committed in data/maldi_msi/expt4/msms_identifications.csv and linked to both experiments by Workflow 24. The positive-ion data for S22C have not been delivered."
     },
     {
       "refs": ["FigS22D"],
@@ -1351,6 +1363,36 @@
       "workflows": [],
       "assets": ["scripts/reports/cohort_panels_sorted.R"],
       "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables."
+    },
+    {
+      "refs": ["FigS22F"],
+      "sections": ["04"],
+      "title": "Per-mouse MALDI zonation of the Figure 4 lipids",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R"],
+      "note": "Workflow 24: Experiment 4 per-mouse log2 PC / PP for CerP 40:1;O2, SM 40:1;O2, PI 36:2 and PI 40:6, sex × zone interaction by pooled t-test across 3 female and 3 male mice (p = 0.0055, 0.0038, 0.0023, 0.0072). Leiden-zone values are kept as a source table."
+    },
+    {
+      "refs": ["FigS22G"],
+      "sections": ["04"],
+      "title": "Experiment 2 MALDI lipid zonation and sex-bias scatter",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R"],
+      "note": "Workflow 24 replots the 373 Experiment 2 ions (one section per sex) from exact section × zone means; the text thresholds give 54 / 50 / 55 / 42, as in the notebook's bootstrap table."
+    },
+    {
+      "refs": ["FigS22H"],
+      "sections": ["04"],
+      "title": "Agreement between the two MALDI-MSI experiments",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R"],
+      "note": "Workflow 24 compares per-sex zonation and per-zone sex log2FC on 283 one-to-one matched, unflagged ions (< 5 mDa, no second ion within 10 mDa): r = 0.91 for zonation in each sex, 0.74–0.75 for sex."
     },
     {
       "refs": ["FigS23A"],
@@ -1709,12 +1751,11 @@
       "refs": ["TableS26"],
       "sections": ["04"],
       "title": "Zonation measured by MALDI-MSI",
-      "state": "partial",
+      "state": "output",
+      "producer": "24",
       "workflows": [],
-      "assets": [
-        "miscellaneous/older_code/retired_20261203/james/maldi/Cleland_analysis_expt2_recal.ipynb"
-      ],
-      "note": "The handoff supplies the executed effect and test export for the 373 fitted features. The documented selection cutoffs and the implemented cutoffs differ. Confirm the intended thresholds before finalizing Table S26."
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/README.md"],
+      "note": "Workflow 24 writes the Experiment 4 ion statistics (per-sex and per-zone tests reproducing the notebook, sex × zone interaction, text-rule category, MS1 candidates, MS/MS status, matched Experiment 2 ion) and the Experiment 2 ion effects, plus the MS/MS fragment table linked to both experiments."
     },
     {
       "refs": ["TableS27"],
@@ -1888,6 +1929,7 @@
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
       "19": "638fa28a76c30c2f9c375d2475d7a61dd7af815d3c073c7ab9b3f054158b84c1",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
+      "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

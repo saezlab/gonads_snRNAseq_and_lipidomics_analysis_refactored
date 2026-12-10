@@ -73,6 +73,13 @@ readouts are archived in
 The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each
 file's origin, size and SHA-256, and whether the rerun reproduced it.
 
+On 10 December 2026 the MALDI-MSI analysis was added as
+[Workflow 24](workflow_plans/24_maldi_msi.md). Its inputs in `data/maldi_msi/` are
+derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
+[data README](../data/maldi_msi/README.md)); its published results under
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` are recorded in
+`docs/provenance/maldi_msi_import_20261210.csv`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it

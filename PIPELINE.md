@@ -330,6 +330,20 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
   --output=results/runs/workflow23_figures_20261209
 ```
 
+### MALDI-MSI lipid zonation
+
+[Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
+zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
+sex, one tissue-microarray core each) gives Figure 4H, S22F and Table S26;
+Experiment 2 (one whole section per sex) gives the Figure 4I–J images, S22A and
+S22G; S22H compares the two. It reads only the derived tables in `data/maldi_msi/`
+and checks every statistic against the collaborator's notebook tables.
+
+```sh
+Rscript scripts/workflows/24_maldi_msi.R --validate-only
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261210
+```
+
 ### Consolidated manuscript replay index
 
 Use the report indexer on completed runs to link panels, source CSVs and

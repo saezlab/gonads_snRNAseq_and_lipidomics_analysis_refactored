@@ -3576,6 +3576,104 @@
       ]
     },
     {
+      "id": "24",
+      "name": "MALDI-MSI lipid zonation by sex",
+      "entrypoints": [
+        "scripts/workflows/24_maldi_msi.R"
+      ],
+      "plan": "docs/workflow_plans/24_maldi_msi.md",
+      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22F and Table S26, Experiment 2 (one section per sex) for Figure 4I-J, S22A and S22G, and their agreement for S22H.",
+      "status": "Executable; verified run 10 December 2026",
+      "inputs": [
+        {
+          "name": "Experiment 4 per-mouse x zone means, notebook ion tables, annotations and MS/MS",
+          "paths": [
+            "data/maldi_msi/expt4/samples.csv",
+            "data/maldi_msi/expt4/core_zone_means.csv",
+            "data/maldi_msi/expt4/notebook_results_fish.csv",
+            "data/maldi_msi/expt4/notebook_results_leiden.csv",
+            "data/maldi_msi/expt4/scils_annotations_readable.csv",
+            "data/maldi_msi/expt4/msms_identifications.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Three female and three male tissue-microarray cores; the notebook tables supply the QC flags and are the reference the statistics are checked against.",
+          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights."
+        },
+        {
+          "name": "Experiment 2 section x zone means, notebook ion table and per-pixel images",
+          "paths": [
+            "data/maldi_msi/expt2/sections.csv",
+            "data/maldi_msi/expt2/section_zone_means.csv",
+            "data/maldi_msi/expt2/notebook_results.csv",
+            "data/maldi_msi/expt2/pixels.csv.gz"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "One female and one male whole section; the pixel table holds the registered Cyp2f2 FISH and the Figure 4 ions.",
+          "availability_note": "Derived from expt2_analysed_20260415.h5ad and the FISH TIFFs by derive_expt2_step1.py and derive_expt2_step2.py; FISH images to be deposited in the BioImage Archive."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "paths": [
+            "<output>/panels/Figure4{H,I,J}.{pdf,svg,png}",
+            "<output>/panels/FigureS22{A,F,G,H}.{pdf,svg,png}"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Tables and source data",
+          "paths": [
+            "<output>/tables/TableS26_expt4_ion_statistics.csv",
+            "<output>/tables/TableS26_expt2_ion_statistics.csv",
+            "<output>/tables/msms_identifications_linked.csv",
+            "<output>/tables/category_counts.csv",
+            "<output>/tables/S22F_interaction_statistics.csv",
+            "<output>/tables/expt2_expt4_agreement.csv",
+            "<output>/source_data/"
+          ],
+          "mode": "all"
+        },
+        {
+          "name": "Published 10 December 2026 run",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only recomputes the Experiment 4 per-sex and per-zone tests and stops if they differ from both notebooks (log2FC 1e-4, p within 0.05 on the log10 scale), checks the Experiment 2 log2FCs against the notebook bootstrap (0.01) and stops unless the text-rule counts are 54/50/55/42; writes nothing.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/24_maldi_msi.R --validate-only",
+          "effect": "Recomputes and checks every statistic; writes nothing."
+        },
+        {
+          "command": "Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_DATE",
+          "effect": "Statistics, tables, source data and panels in under a minute."
+        }
+      ],
+      "notes": [
+        "Experiment 4 leads Figure 4H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.",
+        "The sex x zone interaction test and the Experiment 4 text-rule categories are additions to the collaborator's notebooks.",
+        "PI 36:2 is shown at m/z 861.55; the previous 4J image and the Experiment 4 notebook showcase list used the 862.55 isotope.",
+        "Image contrast is set per section; sex differences in abundance are read from 4H and S22F."
+      ],
+      "evidence": [
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/maldi_msi_analysis.R",
+        "scripts/core/maldi_msi/derive_expt4_means.py",
+        "scripts/core/maldi_msi/derive_expt2_step1.py",
+        "scripts/core/maldi_msi/derive_expt2_step2.py",
+        "scripts/core/maldi_msi/zipseek_lib.py",
+        "data/maldi_msi/README.md"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [

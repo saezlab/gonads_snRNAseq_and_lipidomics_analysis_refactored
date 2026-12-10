@@ -1,0 +1,376 @@
+# MALDI-MSI lipid zonation: statistics, panels and tables for Workflow 24.
+#
+# Experiment 4 (primary): six tissue-microarray cores, one per mouse, three per sex, negative ion mode.
+#   One mean raw intensity per ion, mouse and zone. Per-sex zonation by paired t-test across mice, sex
+#   differences per zone by Welch t-test, the sex x zone interaction by a pooled t-test on the per-mouse
+#   log2 PC / PP. BH across ions. This reproduces the analysis notebook (Cleland_expt4_fish_zones.ipynb).
+# Experiment 2 (independent experiment): one whole section per sex. Effects are log2 ratios of
+#   section x zone means; with one section per sex they describe effect sizes, not tests across mice.
+# Both experiments use the text rule for the zonation x sex categories: |combined zonation log2FC| > 0.05
+#   and |combined sex log2FC| > 0.2, where the combined zonation effect is the mean of the female and male
+#   log2 PC / PP and the combined sex effect the mean of the pericentral and periportal log2 F / M.
+
+MALDI_DATA <- "data/maldi_msi"
+MALDI_EPS <- 1e-6
+MALDI_ZONE_THRESHOLD <- 0.05
+MALDI_SEX_THRESHOLD <- 0.2
+MALDI_MATCH_MDA <- 5
+MALDI_UNIQUE_MDA <- 10
+MALDI_FIG4 <- data.frame(
+  lipid = c("CerP 40:1;O2", "SM 40:1;O2", "PI 36:2", "PI 40:6"),
+  expt4_id = c("3653", "3735", "3827", "3936"),
+  expt2_id = c("9680", "9937", "10046", "10287"),
+  expt2_pixel_column = c("rms_700.56", "rms_771.63", "rms_861.54", "rms_909.54"),
+  panel = c("4I", "4I", "4J", "4J"), stringsAsFactors = FALSE)
+MALDI_ZONE_SEX_COLOURS <- c(
+  "Female pericentral" = "#bf2e2e", "Female periportal" = "#ff6969",
+  "Male pericentral" = "#205cbc", "Male periportal" = "#7ba7ff",
+  "Female, sex only" = "#f3c1c1", "Male, sex only" = "#c3d3f0", "Not sex-biased" = "grey80")
+
+maldi_read <- function(path) {
+  file <- file.path(MALDI_DATA, path)
+  header <- names(utils::read.csv(file, nrows = 1L, check.names = FALSE))
+  classes <- c(id = "character", core = "character")
+  utils::read.csv(file, check.names = FALSE, stringsAsFactors = FALSE,
+    colClasses = classes[intersect(names(classes), header)], na.strings = c("", "NA"))
+}
+
+maldi_inputs <- function(pixels = TRUE) {
+  files <- c(
+    "expt4/samples.csv", "expt4/core_zone_means.csv", "expt4/notebook_results_fish.csv",
+    "expt4/notebook_results_leiden.csv", "expt4/scils_annotations_readable.csv", "expt4/msms_identifications.csv",
+    "expt2/sections.csv", "expt2/section_zone_means.csv", "expt2/notebook_results.csv", if (pixels) "expt2/pixels.csv.gz")
+  paths <- file.path(MALDI_DATA, files)
+  missing <- paths[!file.exists(paths)]
+  if (length(missing)) stop("Missing MALDI inputs: ", paste(missing, collapse = ", "), call. = FALSE)
+  stats::setNames(paths, files)
+}
+
+maldi_mid <- function(table) (as.numeric(table$mz_low) + as.numeric(table$mz_high)) / 2
+
+maldi_lfc <- function(a, b) log2((rowMeans(a) + MALDI_EPS) / (rowMeans(b) + MALDI_EPS))
+
+maldi_row_p <- function(a, b, test) {
+  p <- vapply(seq_len(nrow(a)), function(i) {
+    value <- tryCatch(test(a[i, ], b[i, ])$p.value, error = function(e) NA_real_)
+    if (is.finite(value)) value else 1
+  }, numeric(1))
+  p
+}
+
+# Matrix (ions x cores) of mean intensity for one zone.
+maldi_zone_matrix <- function(means, ids, cores, zone) {
+  part <- means[means$zone == zone, , drop = FALSE]
+  key <- paste(part$id, part$core)
+  value <- part$mean_intensity[match(paste(rep(ids, times = length(cores)), rep(cores, each = length(ids))), key)]
+  stopifnot(!anyNA(value))
+  matrix(value, nrow = length(ids), dimnames = list(ids, cores))
+}
+
+expt4_statistics <- function(means, samples, notebook, method) {
+  means <- means[means$zone_method == method, , drop = FALSE]
+  ids <- notebook$id
+  female <- samples$core[samples$sex == "Female"]
+  male <- samples$core[samples$sex == "Male"]
+  stopifnot(length(female) == 3L, length(male) == 3L, setequal(unique(means$id), ids))
+  pc_f <- maldi_zone_matrix(means, ids, female, "pericentral")
+  pp_f <- maldi_zone_matrix(means, ids, female, "periportal")
+  pc_m <- maldi_zone_matrix(means, ids, male, "pericentral")
+  pp_m <- maldi_zone_matrix(means, ids, male, "periportal")
+  paired <- function(a, b) stats::t.test(a, b, paired = TRUE)
+  welch <- function(a, b) stats::t.test(a, b, var.equal = FALSE)
+  pooled <- function(a, b) stats::t.test(a, b, var.equal = TRUE)
+  out <- data.frame(id = ids, mz = maldi_mid(notebook), mz_low = notebook$mz_low, mz_high = notebook$mz_high,
+    blank_ratio = notebook$blank_ratio, vessel_score = notebook$vessel_score, flagged = as.logical(notebook$flagged),
+    stringsAsFactors = FALSE)
+  out$log2fc_pericentral_vs_periportal_female <- maldi_lfc(pc_f, pp_f)
+  out$pval_pericentral_vs_periportal_female <- maldi_row_p(pc_f, pp_f, paired)
+  out$log2fc_pericentral_vs_periportal_male <- maldi_lfc(pc_m, pp_m)
+  out$pval_pericentral_vs_periportal_male <- maldi_row_p(pc_m, pp_m, paired)
+  out$log2fc_female_vs_male_pericentral <- maldi_lfc(pc_f, pc_m)
+  out$pval_female_vs_male_pericentral <- maldi_row_p(pc_f, pc_m, welch)
+  out$log2fc_female_vs_male_periportal <- maldi_lfc(pp_f, pp_m)
+  out$pval_female_vs_male_periportal <- maldi_row_p(pp_f, pp_m, welch)
+  for (contrast in c("pericentral_vs_periportal_female", "pericentral_vs_periportal_male",
+                     "female_vs_male_pericentral", "female_vs_male_periportal")) {
+    out[[paste0("padj_", contrast)]] <- stats::p.adjust(out[[paste0("pval_", contrast)]], "BH")
+  }
+  d_f <- log2((pc_f + MALDI_EPS) / (pp_f + MALDI_EPS))
+  d_m <- log2((pc_m + MALDI_EPS) / (pp_m + MALDI_EPS))
+  colnames(d_f) <- paste0("log2_pc_vs_pp_core", female)
+  colnames(d_m) <- paste0("log2_pc_vs_pp_core", male)
+  out <- cbind(out, as.data.frame(d_f), as.data.frame(d_m))
+  out$interaction_female_minus_male <- rowMeans(d_f) - rowMeans(d_m)
+  out$pval_interaction <- maldi_row_p(d_f, d_m, pooled)
+  out$padj_interaction <- NA_real_
+  keep <- !out$flagged
+  out$padj_interaction[keep] <- stats::p.adjust(out$pval_interaction[keep], "BH")
+  out$complete_separation <- apply(d_f, 1, min) > apply(d_m, 1, max) | apply(d_f, 1, max) < apply(d_m, 1, min)
+  maldi_categories(out, "log2fc_pericentral_vs_periportal_female", "log2fc_pericentral_vs_periportal_male",
+    "log2fc_female_vs_male_pericentral", "log2fc_female_vs_male_periportal", eligible = keep)
+}
+
+# Combined effects and the text-rule categories.
+maldi_categories <- function(table, zone_f, zone_m, sex_pc, sex_pp, eligible) {
+  table$zonation_log2fc_combined <- (table[[zone_f]] + table[[zone_m]]) / 2
+  table$sex_log2fc_combined <- (table[[sex_pc]] + table[[sex_pp]]) / 2
+  zone_pass <- abs(table$zonation_log2fc_combined) > MALDI_ZONE_THRESHOLD
+  sex_pass <- abs(table$sex_log2fc_combined) > MALDI_SEX_THRESHOLD
+  sex <- ifelse(table$sex_log2fc_combined > 0, "Female", "Male")
+  zone <- ifelse(table$zonation_log2fc_combined > 0, "pericentral", "periportal")
+  table$category <- ifelse(!eligible, "Excluded (QC flag)",
+    ifelse(sex_pass & zone_pass, paste(sex, zone), ifelse(sex_pass, paste0(sex, ", sex only"), "Not sex-biased")))
+  table
+}
+
+expt4_validate <- function(stats, notebook, method) {
+  contrasts <- c("pericentral_vs_periportal_female", "pericentral_vs_periportal_male",
+                 "female_vs_male_pericentral", "female_vs_male_periportal")
+  for (contrast in contrasts) {
+    for (prefix in c("log2fc_", "pval_", "padj_")) {
+      ours <- stats[[paste0(prefix, contrast)]]
+      theirs <- as.numeric(notebook[[paste0(prefix, contrast)]])
+      # The notebook averaged float32 intensities; tolerances cover that rounding only.
+      delta <- if (prefix == "log2fc_") max(abs(ours - theirs)) else max(abs(log10(ours) - log10(theirs)))
+      message(sprintf("  Expt4 %s %s%s max difference %.2g", method, prefix, contrast, delta))
+      if (delta > if (prefix == "log2fc_") 1e-4 else .05) stop(sprintf("Expt4 %s %s%s differs from the notebook by %.3g", method, prefix, contrast, delta),
+        call. = FALSE)
+    }
+  }
+  invisible(TRUE)
+}
+
+expt2_statistics <- function(means, sections, notebook, method = "fish_zone") {
+  means <- means[means$zone_method == method, , drop = FALSE]
+  ids <- notebook$id
+  value <- function(sex, zone) {
+    section <- sections$section[sections$sex == sex]
+    part <- means[means$section == section & means$zone == zone, , drop = FALSE]
+    out <- part$mean_intensity[match(ids, part$id)]
+    stopifnot(!anyNA(out))
+    out
+  }
+  lfc <- function(a, b) log2((a + MALDI_EPS) / (b + MALDI_EPS))
+  pc_f <- value("Female", "pericentral"); pp_f <- value("Female", "periportal")
+  pc_m <- value("Male", "pericentral"); pp_m <- value("Male", "periportal")
+  out <- data.frame(id = ids, mz = maldi_mid(notebook), mz_low = notebook$mz_low, mz_high = notebook$mz_high,
+    name = notebook$name, spatially_variable = as.logical(notebook$spatially_variable),
+    vessel_corr = notebook$vessel_corr, stringsAsFactors = FALSE)
+  out$log2fc_pericentral_vs_periportal_female <- lfc(pc_f, pp_f)
+  out$log2fc_pericentral_vs_periportal_male <- lfc(pc_m, pp_m)
+  out$log2fc_female_vs_male_pericentral <- lfc(pc_f, pc_m)
+  out$log2fc_female_vs_male_periportal <- lfc(pp_f, pp_m)
+  for (column in c("mean_female_pericentral", "mean_female_periportal", "mean_male_pericentral", "mean_male_periportal")) {
+    out[[column]] <- switch(column, mean_female_pericentral = pc_f, mean_female_periportal = pp_f,
+      mean_male_pericentral = pc_m, mean_male_periportal = pp_m)
+  }
+  maldi_categories(out, "log2fc_pericentral_vs_periportal_female", "log2fc_pericentral_vs_periportal_male",
+    "log2fc_female_vs_male_pericentral", "log2fc_female_vs_male_periportal", eligible = rep(TRUE, nrow(out)))
+}
+
+expt2_validate <- function(stats, notebook) {
+  for (column in c("logfc_pericentral_vs_periportal_female", "logfc_pericentral_vs_periportal_male",
+                   "logfc_F_vs_M_pericentral", "logfc_F_vs_M_periportal")) {
+    ours <- stats[[sub("^logfc_", "log2fc_", sub("F_vs_M", "female_vs_male", column))]]
+    stopifnot(length(ours) == nrow(notebook), column %in% names(notebook))
+    delta <- max(abs(ours - as.numeric(notebook[[column]])))
+    message(sprintf("  Expt2 %s max difference from the bootstrap %.2g", column, delta))
+    # The notebook reports the mean of 1,000 bootstrap log2FCs; the exact ratio of means differs by noise only.
+    if (delta > .01) stop(sprintf("Expt2 %s differs from the notebook bootstrap by %.3g", column, delta), call. = FALSE)
+  }
+  counts <- table(factor(stats$category, levels = names(MALDI_ZONE_SEX_COLOURS)[1:4]))
+  expected <- c(54L, 50L, 55L, 42L)
+  if (!identical(as.integer(counts), expected)) {
+    stop("Expt2 category counts ", paste(counts, collapse = "/"), " do not reproduce 54/50/55/42.", call. = FALSE)
+  }
+  invisible(counts)
+}
+
+# One-to-one m/z matches between the experiments: nearest Expt4 ion within 5 mDa and no second Expt4 ion within 10 mDa.
+maldi_match <- function(expt2, expt4) {
+  rows <- lapply(seq_len(nrow(expt2)), function(i) {
+    delta <- abs(expt4$mz - expt2$mz[i]) * 1000
+    j <- which.min(delta)
+    if (delta[j] < MALDI_MATCH_MDA && sum(delta < MALDI_UNIQUE_MDA) == 1L) {
+      data.frame(expt2_id = expt2$id[i], expt4_id = expt4$id[j], delta_mda = (expt4$mz[j] - expt2$mz[i]) * 1000)
+    }
+  })
+  dplyr::bind_rows(rows)
+}
+
+maldi_agreement <- function(expt2, expt4, matches) {
+  a <- expt2[match(matches$expt2_id, expt2$id), ]
+  b <- expt4[match(matches$expt4_id, expt4$id), ]
+  keep <- !b$flagged
+  a <- a[keep, ]; b <- b[keep, ]; matches <- matches[keep, ]
+  measures <- c(
+    "Zonation, female (log2 PC / PP)" = "log2fc_pericentral_vs_periportal_female",
+    "Zonation, male (log2 PC / PP)" = "log2fc_pericentral_vs_periportal_male",
+    "Sex, pericentral (log2 F / M)" = "log2fc_female_vs_male_pericentral",
+    "Sex, periportal (log2 F / M)" = "log2fc_female_vs_male_periportal")
+  points <- dplyr::bind_rows(lapply(names(measures), function(label) {
+    data.frame(measure = label, expt2_id = a$id, expt4_id = b$id, expt2 = a[[measures[[label]]]],
+      expt4 = b[[measures[[label]]]])
+  }))
+  points$measure <- factor(points$measure, levels = names(measures))
+  summary <- dplyr::bind_rows(lapply(split(points, points$measure), function(part) {
+    data.frame(measure = as.character(part$measure[1]), n_ions = nrow(part),
+      pearson_r = stats::cor(part$expt2, part$expt4), spearman_rho = stats::cor(part$expt2, part$expt4, method = "spearman"),
+      same_sign_fraction = mean(sign(part$expt2) == sign(part$expt4)))
+  }))
+  categories <- data.frame(expt2_id = a$id, expt4_id = b$id, expt2_category = a$category, expt4_category = b$category)
+  list(points = points, summary = summary, categories = categories)
+}
+
+maldi_msms_table <- function(msms, expt4, expt2, matches) {
+  ions <- unique(msms[c("lipid", "precursor_mz")])
+  link <- dplyr::bind_rows(lapply(seq_len(nrow(ions)), function(i) {
+    j <- which.min(abs(expt4$mz - ions$precursor_mz[i]))
+    m <- matches[matches$expt4_id == expt4$id[j], , drop = FALSE]
+    k <- if (nrow(m)) match(m$expt2_id, expt2$id) else NA_integer_
+    data.frame(lipid = ions$lipid[i], expt4_id = expt4$id[j], expt4_mz = expt4$mz[j],
+      expt2_id = if (nrow(m)) expt2$id[k] else NA_character_, expt2_mz = if (nrow(m)) expt2$mz[k] else NA_real_,
+      expt2_minus_expt4_mda = if (nrow(m)) -m$delta_mda else NA_real_)
+  }))
+  dplyr::left_join(msms, link, by = "lipid")
+}
+
+# ---- panels ----
+
+maldi_scatter <- function(table, title_n, label_ids) {
+  shown <- table[table$category != "Excluded (QC flag)", , drop = FALSE]
+  shown$category <- factor(shown$category, levels = rev(names(MALDI_ZONE_SEX_COLOURS)))
+  shown <- shown[order(shown$category), ]
+  labels <- shown[match(label_ids, shown$id), , drop = FALSE]
+  labels$label <- MALDI_FIG4$lipid
+  theme <- msp_theme(7) + ggplot2::theme(legend.position = "none")
+  ggplot2::ggplot(shown, ggplot2::aes(zonation_log2fc_combined, sex_log2fc_combined, colour = category)) +
+    ggplot2::geom_hline(yintercept = c(-1, 1) * MALDI_SEX_THRESHOLD, linetype = "dashed", linewidth = .25, colour = "grey45") +
+    ggplot2::geom_vline(xintercept = c(-1, 1) * MALDI_ZONE_THRESHOLD, linetype = "dashed", linewidth = .25, colour = "grey45") +
+    ggplot2::geom_point(size = .9, stroke = 0) +
+    ggplot2::geom_point(data = labels, shape = 21, size = 1.6, stroke = .35, colour = "black", fill = NA) +
+    msp_labels(labels, ggplot2::aes(label = label), size = 6.2, colour = "black") +
+    ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS) +
+    ggplot2::labs(x = expression("Zonation bias," ~ log[2] ~ "PC / PP"), y = expression("Sex bias," ~ log[2] ~ "F / M"),
+      title = title_n) +
+    theme + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
+}
+
+maldi_per_mouse_panel <- function(stats4, samples) {
+  rows <- stats4[match(MALDI_FIG4$expt4_id, stats4$id), ]
+  columns <- grep("^log2_pc_vs_pp_core", names(rows), value = TRUE)
+  points <- dplyr::bind_rows(lapply(seq_len(nrow(rows)), function(i) {
+    core <- sub("log2_pc_vs_pp_core", "", columns)
+    data.frame(lipid = MALDI_FIG4$lipid[i], core = core, sex = samples$sex[match(core, samples$core)],
+      log2_PC_vs_PP = unlist(rows[i, columns]))
+  }))
+  points$lipid <- factor(points$lipid, levels = MALDI_FIG4$lipid)
+  means <- dplyr::summarise(dplyr::group_by(points, lipid, sex), mean = mean(log2_PC_vs_PP), .groups = "drop")
+  span <- diff(range(points$log2_PC_vs_PP))
+  labels <- data.frame(lipid = factor(MALDI_FIG4$lipid, levels = MALDI_FIG4$lipid), y = max(points$log2_PC_vs_PP) + .16 * span,
+    label = sprintf("Sex × zone\np = %s", formatC(rows$pval_interaction, digits = 2, format = "g")))
+  palette <- get_color_palette("gonadal")
+  plot <- ggplot2::ggplot(points, ggplot2::aes(sex, log2_PC_vs_PP, colour = sex)) +
+    ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
+    ggplot2::geom_crossbar(data = means, ggplot2::aes(y = mean, ymin = mean, ymax = mean), colour = "black",
+      width = .5, linewidth = .27) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x = 1.5, y = y, label = label), inherit.aes = FALSE,
+      size = 6.4 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::facet_wrap(~lipid, nrow = 1) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
+    ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
+    ggplot2::labs(x = NULL, y = expression("MALDI-MSI per mouse" ~ log[2] ~ "PC / PP")) +
+    msp_theme(7.5) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7.5),
+      axis.ticks.x = ggplot2::element_blank(), legend.position = "none")
+  list(plot = plot, points = points,
+    stats = rows[c("id", "mz", "log2fc_pericentral_vs_periportal_female", "pval_pericentral_vs_periportal_female",
+      "log2fc_pericentral_vs_periportal_male", "pval_pericentral_vs_periportal_male", "interaction_female_minus_male",
+      "pval_interaction", "padj_interaction", "complete_separation")])
+}
+
+maldi_agreement_panel <- function(agreement) {
+  summary <- agreement$summary
+  summary$measure <- factor(summary$measure, levels = levels(agreement$points$measure))
+  summary$label <- sprintf("r = %.2f\nsame sign %.0f%%", summary$pearson_r, 100 * summary$same_sign_fraction)
+  ggplot2::ggplot(agreement$points, ggplot2::aes(expt2, expt4)) +
+    ggplot2::geom_hline(yintercept = 0, colour = "grey70", linewidth = .25) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey70", linewidth = .25) +
+    ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey45", linewidth = .25) +
+    ggplot2::geom_point(size = .6, stroke = 0, alpha = .7) +
+    ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
+      size = 6 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
+    ggplot2::labs(x = expression("Experiment 2 (one section per sex)," ~ log[2] ~ "FC"),
+      y = expression("Experiment 4 (3 mice per sex)," ~ log[2] ~ "FC")) +
+    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 6.5))
+}
+
+# Expt2 images: rows = registered Cyp2f2 FISH and the ions of one Figure 4 panel, columns = female and male section.
+maldi_image_panel <- function(pixels, sections, panel) {
+  ions <- MALDI_FIG4[MALDI_FIG4$panel == panel, , drop = FALSE]
+  pixel_um <- 15
+  bar_um <- if (panel == "4I") 500 else 500
+  sexes <- c("Female", "Male")
+  tiles <- list()
+  fish_limits <- lapply(stats::setNames(sexes, sexes), function(sex) {
+    v <- pixels$fish_cyp2f2[pixels$section == sections$section[sections$sex == sex]]
+    stats::quantile(v, c(.01, .995))
+  })
+  make <- function(sex, channel) {
+    part <- pixels[pixels$section == sections$section[sections$sex == sex], , drop = FALSE]
+    if (channel == "Cyp2f2") {
+      lim <- fish_limits[[sex]]
+      value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
+    } else {
+      # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
+      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S22F, not read from colour.
+      column <- ions$expt2_pixel_column[ions$lipid == channel]
+      lim <- stats::quantile(part[[column]], .995)
+      value <- pmin(part[[column]] / lim, 1)
+    }
+    x0 <- min(part$x_pixel); y0 <- min(part$y_pixel)
+    data <- data.frame(x = part$x_pixel - x0, y = part$y_pixel - y0, value = value)
+    bar <- data.frame(x = max(data$x) - bar_um / pixel_um - 4, xend = max(data$x) - 4, y = -6)
+    low <- if (channel == "Cyp2f2") "black" else "#000004"
+    high <- if (channel == "Cyp2f2") "#3ddc84" else NULL
+    plot <- ggplot2::ggplot(data, ggplot2::aes(x, y, fill = value)) + ggplot2::geom_raster() +
+      ggplot2::coord_fixed(expand = FALSE, clip = "off") + ggplot2::theme_void(base_family = manuscript_panel_font) +
+      ggplot2::theme(legend.position = "none", plot.background = ggplot2::element_rect(fill = "black", colour = NA),
+        plot.title = ggplot2::element_text(colour = "white", size = 6.5, hjust = .03, margin = ggplot2::margin(.8, 0, .8, 0, "mm")),
+        plot.margin = ggplot2::margin(.6, .6, .6, .6, "mm")) +
+      ggplot2::labs(title = if (channel == "Cyp2f2") paste(sex, "–", "Cyp2f2 RNA FISH") else
+        sprintf("%s (m/z %s)", channel, c("CerP 40:1;O2" = "700.56", "SM 40:1;O2" = "771.64", "PI 36:2" = "861.55",
+          "PI 40:6" = "909.55")[[channel]]))
+    plot <- if (channel == "Cyp2f2") plot + ggplot2::scale_fill_gradient(low = low, high = high, limits = c(0, 1)) else
+      plot + ggplot2::scale_fill_viridis_c(option = "inferno", limits = c(0, 1))
+    if (sex == "Male") plot <- plot + ggplot2::geom_segment(data = bar, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
+      inherit.aes = FALSE, colour = "white", linewidth = .6)
+    plot
+  }
+  channels <- c("Cyp2f2", ions$lipid)
+  plots <- unlist(lapply(channels, function(channel) lapply(sexes, function(sex) make(sex, channel))), recursive = FALSE)
+  patchwork::wrap_plots(plots, ncol = 2, byrow = TRUE)
+}
+
+# S22A: FISH zone assignment and Leiden zones on the two Expt2 sections.
+maldi_zone_panel <- function(pixels, sections) {
+  data <- dplyr::bind_rows(lapply(seq_len(nrow(sections)), function(i) {
+    part <- pixels[pixels$section == sections$section[i], , drop = FALSE]
+    rbind(
+      data.frame(sex = sections$sex[i], method = "Cyp2f2 RNA FISH zones", x = part$x_pixel - min(part$x_pixel),
+        y = part$y_pixel - min(part$y_pixel), zone = ifelse(part$tissue_pixel == 1, part$fish_zone, "Excluded")),
+      data.frame(sex = sections$sex[i], method = "MALDI Leiden zones", x = part$x_pixel - min(part$x_pixel),
+        y = part$y_pixel - min(part$y_pixel), zone = ifelse(part$tissue_pixel == 1, part$maldi_zone, "Excluded")))
+  }))
+  data$fill <- ifelse(data$zone %in% c("pericentral", "periportal"), paste(data$sex, data$zone), "Excluded")
+  colours <- c(MALDI_ZONE_SEX_COLOURS[1:4], Excluded = "grey88")
+  ggplot2::ggplot(data, ggplot2::aes(x, y, fill = fill)) + ggplot2::geom_raster() +
+    ggplot2::facet_grid(method ~ sex) + ggplot2::coord_fixed(expand = FALSE) +
+    ggplot2::scale_fill_manual(values = colours, name = NULL, breaks = names(colours),
+      labels = c(names(colours)[1:4], "Excluded (vessel or edge)")) +
+    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+    ggplot2::theme_void(base_family = manuscript_panel_font, base_size = 7) +
+    ggplot2::theme(legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"),
+      strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(1, 1, 1, 1, "mm")))
+}
