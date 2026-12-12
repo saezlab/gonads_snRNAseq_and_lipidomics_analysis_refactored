@@ -40,6 +40,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [23](#workflow-23) | Executable; verified rerun 9 December 2026 | [23_gdx_rna_fish_zonation.sh](../scripts/workflows/23_gdx_rna_fish_zonation.sh) | [23_gdx_rna_fish_zonation.md](workflow_plans/23_gdx_rna_fish_zonation.md) |
 | [24](#workflow-24) | Executable; verified run 10 December 2026 | [24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R) | [24_maldi_msi.md](workflow_plans/24_maldi_msi.md) |
 | [25](#workflow-25) | Executable; verified run 12 December 2026 | [25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R) | [25_gh_stat5_public_reanalysis.md](workflow_plans/25_gh_stat5_public_reanalysis.md) |
+| [26](#workflow-26) | Executable; verified run 12 December 2026 | [26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R) | [26_enzyme_panel.md](workflow_plans/26_enzyme_panel.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -383,7 +384,7 @@ Fit lipid mean-abundance contrasts, class enrichment, optional GDX lipid compari
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 1K](../results/current_panels.md#fig1k), [Figure 1L](../results/current_panels.md#fig1l), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 5C](../results/current_panels.md#fig5c), [Figure 6D](../results/current_panels.md#fig6d), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S3A](../results/current_panels.md#figs3a), [Figure S3B](../results/current_panels.md#figs3b), [Figure S8D](../results/current_panels.md#figs8d), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S24B](../results/current_panels.md#figs24b), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10), [Table S15](../results/current_panels.md#tables15).
+**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 1K](../results/current_panels.md#fig1k), [Figure 1L](../results/current_panels.md#fig1l), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 5C](../results/current_panels.md#fig5c), [Figure 6D](../results/current_panels.md#fig6d), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S3A](../results/current_panels.md#figs3a), [Figure S3B](../results/current_panels.md#figs3b), [Figure S8D](../results/current_panels.md#figs8d), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S24B](../results/current_panels.md#figs24b), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10).
 
 **Validation:** No CLI/source guard/validate-only; source/Rscript executes body.
 
@@ -549,9 +550,9 @@ Parse main lipid DE structures and fit class-specific logFC ~ chain_length + db_
 
 **Entry:** `scripts/workflows/06_structural_analysis.R`
 
-**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Manuscript references** — [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Table S15](../results/current_panels.md#tables15).
+**Manuscript references** — [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b).
 
 **Supporting role** — Additional lipid structural and knockdown structural-consistency results support interpretation and review. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
 
@@ -1643,7 +1644,7 @@ Test whether the FCG gonadal hepatocyte programme is relayed by GH/STAT5 against
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | FCG hepatocyte pseudobulk contrasts<br>Testes vs Ovaries for every test; the other five contrasts for the gonadal-versus-chromosomal attenuation comparison. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Tracked. |
-| Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)<br>Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca. | `data/RNA/public_gh_stat5/`<br>`docs/provenance/gh_stat5_public_tables.csv` | external<br>all | Local-only; restore or regenerate; incomplete: declared paths absent<br>Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest. |
+| Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)<br>Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca. | `data/RNA/public_gh_stat5/`<br>`docs/provenance/gh_stat5_public_tables.csv` | external<br>all | Shipped in Git; incomplete: declared paths absent<br>Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -1675,9 +1676,67 @@ Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --output=results/runs/
 - Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.
 - The letter's 88.9% agreement and rho 0.856 use FCG |log2FC| > 1, not intact-liver |log2FC| > 1 as its text says (85.3%, rho 0.714).
 - Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.
-- Panel-level enzyme enrichment (letter p = 0.109) waits for the enzyme-panel port; the Tier 2 GTEx and ST000915 analyses are not cited and not ported.
+- Panel-level enzyme enrichment (letter p = 0.109) is computed by Workflow 26 from this workflow's gene table; the Tier 2 GTEx and ST000915 analyses are not cited and not ported.
 
 **Code checked:** [scripts/workflows/25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R), [docs/provenance/gh_stat5_public_tables.csv](../docs/provenance/gh_stat5_public_tables.csv).
+
+
+## Workflow 26
+
+**Chain-length and saturation enzyme panel — Executable; verified run 12 December 2026**
+
+Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure S10A-C, panel component of Table S15).
+
+**Entry:** `scripts/workflows/26_enzyme_panel.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Manuscript references** — [Figure S10A](../results/current_panels.md#figs10a), [Figure S10B](../results/current_panels.md#figs10b), [Figure S10C](../results/current_panels.md#figs10c), [Table S15](../results/current_panels.md#tables15).
+
+**Validation:** --validate-only fits FCG and GDX hepatocytes with voom and stops unless every cited panel value reproduces (97/89/26, 29.2% and 29.0%, OR 1.01, per-step counts, elongation OR 2.45, r = -0.86 with p = 1.9e-8, 53 of 89 highest in hepatocytes, Cers6 in immune cells, GH p = 0.109), membership and calls match the as-run panel and voom t stays within 0.11 of it; writes nothing.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Enzyme panel list<br>97 genes in five groups, with the November 2026 as-run t, FDR and calls for comparison. | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | curated<br>all | Local-only; restore or regenerate<br>Tracked. |
+| Counts-only FCG and GDX cell-type pseudobulks<br>Raw counts for edgeR filterByExpr, TMM and voom: FCG 43 mice x 5 cell types; GDX 22 vehicle mice x 5 cell types. | `data/RNA/cell_type_counts/fcg_cell_types/`<br>`data/RNA/cell_type_counts/gdx_cell_types/` | curated<br>all | Local-only; restore or regenerate<br>Tracked; exported from local fcg_sci/fcg_pseudobulks.rds and gdx_sci/gdx_pseudobulks.rds by scripts/maintenance/export_cell_type_counts.R with an exact round trip. |
+| Workflow 02 hepatocyte fit<br>Scaled-expression t and FDR reported beside the voom fit; the letter quotes these t-values. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | 02<br>all | Shipped in Git<br>Tracked. |
+| Workflow 25 gene table<br>GH-pulse responsiveness for the panel-level GH test. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/fcg_vs_gh_stat5_genes.csv` | 25<br>all | Shipped in Git<br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Table S15 panel component, statistics and checks | `<output>/tables/TableS15_enzyme_panel.csv`<br>`<output>/tables/enzyme_panel_statistics.csv`<br>`<output>/tables/enzyme_panel_cited_values.csv` | --output |
+| Figure S10A-C panels and source data | `<output>/panels/FigureS10{A,B,C}.{pdf,svg,png}`<br>`<output>/source_data/FigureS10{A,B,C}.csv` | --output |
+| Published 12 December 2026 run | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Rechecks the counts exports against the local source objects (needs FCGL_ROOT).
+
+```sh
+Rscript scripts/maintenance/export_cell_type_counts.R --validate-only
+```
+
+Recomputes and checks every cited value; writes nothing.
+
+```sh
+Rscript scripts/workflows/26_enzyme_panel.R --validate-only
+```
+
+Tables, source data and plain panels in under 10 seconds.
+
+```sh
+Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_DATE
+```
+
+**Important distinctions:**
+
+- The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure S10A use voom; Elovl5 and Hacd3 are significant only on voom.
+- The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).
+- Panels are plain renders; published artwork comes from the untracked figure_s10.R and is not promoted.
+
+**Code checked:** [scripts/workflows/26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R), [scripts/core/cell_type_counts.R](../scripts/core/cell_type_counts.R), [scripts/maintenance/export_cell_type_counts.R](../scripts/maintenance/export_cell_type_counts.R), [data/RNA/enzyme_panel/enzyme_panel_97_list.csv](../data/RNA/enzyme_panel/enzyme_panel_97_list.csv).
 
 
 ## Workflow 05b

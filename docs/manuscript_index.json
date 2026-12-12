@@ -1047,16 +1047,29 @@
       "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figure 2I–K and Table S14."
     },
     {
-      "refs": ["FigS10A", "FigS10B", "FigS10C"],
-      "sections": ["03", "02"],
-      "title": "Chain-length and saturation enzymes in liver expression and gonadectomy",
-      "state": "partial",
-      "workflows": ["02"],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_tval_df.csv"
+      "refs": [
+        "FigS10A",
+        "FigS10B",
+        "FigS10C"
       ],
-      "note": "The 8 December handoff supplies the executed enzyme panel and per-cell-type expression table. Reconcile the expressed-gene background for the enrichment comparison before using that claim."
+      "sections": [
+        "03",
+        "02"
+      ],
+      "title": "Chain-length and saturation enzymes in liver expression and gonadectomy",
+      "state": "output",
+      "workflows": [
+        "02"
+      ],
+      "assets": [
+        "scripts/workflows/26_enzyme_panel.R",
+        "data/RNA/enzyme_panel/enzyme_panel_97_list.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10B.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10C.csv"
+      ],
+      "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. Panels are plain renders; the published artwork is not promoted.",
+      "producer": "26"
     },
     {
       "refs": ["FigS11A", "FigS11B"],
@@ -1614,13 +1627,26 @@
       "note": "The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
     },
     {
-      "refs": ["TableS15"],
-      "sections": ["03", "02", "01"],
+      "refs": [
+        "TableS15"
+      ],
+      "sections": [
+        "03",
+        "02",
+        "01"
+      ],
       "title": "Lipid-structure enzyme panel and perturbation effects",
-      "state": "partial",
-      "workflows": ["02", "03", "06", "07"],
-      "assets": ["results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"],
-      "note": "The handoff supplies the 97-enzyme list and the as-run Table S15. The expressed-gene enrichment background needs reconciliation. Workflow 07 --enzyme-kd-only now supplies the knockdown component: per-lipid limma effects of the five CSB334 enzyme knockdowns versus Neg2. The old zonal validation files named TableS15 now belong with Table S29."
+      "state": "output",
+      "workflows": [
+        "07",
+        "02"
+      ],
+      "assets": [
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
+      ],
+      "note": "Panel component from Workflow 26 (97 enzymes; voom and Workflow 02 scaled fits side by side, gonadectomy effect, expression by cell type); knockdown component from Workflow 07 --enzyme-kd-only (five CSB334 knockdowns versus Neg2). The old zonal validation files named TableS15 now belong with Table S29.",
+      "producer": "26"
     },
     {
       "refs": ["TableS16"],
@@ -1946,6 +1972,7 @@
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
       "25": "be412701cfd04630d559b77d7e7ee99b6e4894ee1ec7892f3ea45739bd3b7b8d",
+      "26": "0fa0d27f02ee7d1cdda57919ec1d6787f5a25bbcdc656968e31b5e8a6a41d012",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

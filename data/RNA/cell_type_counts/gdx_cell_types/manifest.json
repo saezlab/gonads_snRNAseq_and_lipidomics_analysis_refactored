@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/gdx_sci/gdx_pseudobulks.rds",
+  "source_sha256": "6b3d58eafafb95207f0f760f6acb0c0d3668f6192e0bf2d50fa5fba6d325a9af",
+  "n_genes": 20123,
+  "n_profiles": 110,
+  "counts_digest": "f48f01b38f42b1a108d53ae06332a58e50ff6dbf2fed3fa7b5df2a113a1ff89d",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "cell_type", "group"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 5690561,
+      "sha256": "fba9d6ddee9e446dfcec1d6f2817bf6320967f0c77a1264f5c5bcda29c573858"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 11183,
+      "sha256": "219c9d8a13dee1803755b7ee97f61d4821d416ccad909bfd44d8dcfecdd7adee"
+    }
+  ]
+}

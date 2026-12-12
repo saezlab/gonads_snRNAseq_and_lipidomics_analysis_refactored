@@ -1,0 +1,98 @@
+gene,group,expressed,t,FDR,sex_biased
+Aacs,Acyl-CoA pool,True,0.8,0.598,False
+Abcd3,Acyl-CoA pool,True,0.75,0.624,False
+Acaa2,Acyl-CoA pool,True,-0.67,0.668,False
+Acnat1,Acyl-CoA pool,True,-4.11,0.0014,True
+Acnat2,Acyl-CoA pool,True,-10.42,1.85e-11,True
+Acot1,Acyl-CoA pool,True,-2.87,0.0256,True
+Acot10,Acyl-CoA pool,False,,,False
+Acot11,Acyl-CoA pool,True,0.3,0.859,False
+Acot12,Acyl-CoA pool,True,-6.57,1.37e-06,True
+Acot13,Acyl-CoA pool,True,-5.6,2.29e-05,True
+Acot2,Acyl-CoA pool,True,-2.7,0.0369,True
+Acot3,Acyl-CoA pool,True,-12.85,2.91e-14,True
+Acot4,Acyl-CoA pool,True,-11.4,1.32e-12,True
+Acot5,Acyl-CoA pool,False,,,False
+Acot6,Acyl-CoA pool,True,-2.47,0.0576,False
+Acot7,Acyl-CoA pool,True,-1.66,0.222,False
+Acot8,Acyl-CoA pool,True,-1.67,0.217,False
+Acot9,Acyl-CoA pool,True,1.03,0.483,False
+Acsbg1,Acyl-CoA pool,True,0.67,0.666,False
+Acsbg2,Acyl-CoA pool,True,-0.82,0.587,False
+Acsbg3,Acyl-CoA pool,True,0.09,0.962,False
+Acsf2,Acyl-CoA pool,True,1.73,0.201,False
+Acsf3,Acyl-CoA pool,True,1.13,0.432,False
+Acsl1,Acyl-CoA pool,True,1.25,0.377,False
+Acsl3,Acyl-CoA pool,True,-2.51,0.0533,False
+Acsl4,Acyl-CoA pool,True,1.99,0.134,False
+Acsl5,Acyl-CoA pool,True,-0.41,0.805,False
+Acsl6,Acyl-CoA pool,False,,,False
+Acsm1,Acyl-CoA pool,True,1.02,0.487,False
+Acsm2,Acyl-CoA pool,True,7.71,4.51e-08,True
+Acsm3,Acyl-CoA pool,True,-1.57,0.25,False
+Acsm4,Acyl-CoA pool,False,,,False
+Acsm5,Acyl-CoA pool,True,-1.16,0.417,False
+Acss1,Acyl-CoA pool,True,-1.05,0.47,False
+Acss2,Acyl-CoA pool,True,-0.2,0.909,False
+Acss3,Acyl-CoA pool,True,-10.38,2.03e-11,True
+Baat,Acyl-CoA pool,True,0.08,0.966,False
+Cln5,Acyl-CoA pool,True,2.5,0.0545,False
+Desi1,Acyl-CoA pool,True,0.45,0.787,False
+Desi2,Acyl-CoA pool,True,-0.61,0.704,False
+Hadha,Acyl-CoA pool,True,-2.3,0.079,False
+Hibch,Acyl-CoA pool,True,-3.34,0.00914,True
+Hnf4a,Acyl-CoA pool,True,0.56,0.724,False
+Mblac2,Acyl-CoA pool,True,0.04,0.981,False
+Pla2g6,Acyl-CoA pool,True,4.08,0.0015,True
+Ppt1,Acyl-CoA pool,True,-1.6,0.241,False
+Ppt2,Acyl-CoA pool,True,2.08,0.117,False
+Slc27a1,Acyl-CoA pool,True,-3.11,0.0155,True
+Slc27a2,Acyl-CoA pool,True,-2.53,0.0515,False
+Slc27a3,Acyl-CoA pool,True,2.26,0.0846,False
+Slc27a4,Acyl-CoA pool,True,2.87,0.0256,True
+Slc27a5,Acyl-CoA pool,True,-0.62,0.694,False
+Slc27a6,Acyl-CoA pool,True,0.7,0.649,False
+Them4,Acyl-CoA pool,True,-1.2,0.402,False
+Them5,Acyl-CoA pool,False,,,False
+Them7,Acyl-CoA pool,True,2.29,0.0806,False
+Acaca,De novo synthesis,True,-0.81,0.592,False
+Acacb,De novo synthesis,True,-2.53,0.051,False
+Cbr4,De novo synthesis,True,-1.71,0.207,False
+Fasn,De novo synthesis,True,1.14,0.427,False
+Oxsm,De novo synthesis,True,4.56,0.000434,True
+Cyb5a,Desaturation,True,-5.31,5.33e-05,True
+Degs1,Desaturation,True,0.8,0.6,False
+Degs2,Desaturation,False,,,False
+Fads1,Desaturation,True,-1.61,0.236,False
+Fads2,Desaturation,True,-1.81,0.179,False
+Peds1,Desaturation,True,1.08,0.455,False
+Scd1,Desaturation,True,2.79,0.0304,True
+Scd2,Desaturation,True,-0.21,0.903,False
+Scd3,Desaturation,True,0.84,0.579,False
+Scd4,Desaturation,False,,,False
+Elovl1,Elongation cycle,True,5.31,5.47e-05,True
+Elovl2,Elongation cycle,True,-1.47,0.288,False
+Elovl3,Elongation cycle,True,8.22,1.01e-08,True
+Elovl4,Elongation cycle,True,0.57,0.721,False
+Elovl5,Elongation cycle,True,-2.72,0.0356,True
+Elovl6,Elongation cycle,True,-0.38,0.818,False
+Elovl7,Elongation cycle,True,0.39,0.816,False
+Hacd1,Elongation cycle,True,-1.13,0.43,False
+Hacd2,Elongation cycle,True,-4.37,0.000721,True
+Hacd3,Elongation cycle,True,-3.26,0.011,True
+Hacd4,Elongation cycle,True,1.05,0.469,False
+Hsd17b12,Elongation cycle,True,4.49,0.000517,True
+Pecr,Elongation cycle,True,-2.66,0.0401,True
+Tecr,Elongation cycle,True,-1.43,0.303,False
+Cers1,Sphingoid base and N-acyl length,False,,,False
+Cers2,Sphingoid base and N-acyl length,True,1.9,0.154,False
+Cers3,Sphingoid base and N-acyl length,True,-1.99,0.134,False
+Cers4,Sphingoid base and N-acyl length,True,-0.02,0.991,False
+Cers5,Sphingoid base and N-acyl length,True,1.63,0.23,False
+Cers6,Sphingoid base and N-acyl length,True,-9.39,3.22e-10,True
+Sptlc1,Sphingoid base and N-acyl length,True,-2.8,0.0298,True
+Sptlc2,Sphingoid base and N-acyl length,True,1.27,0.368,False
+Sptlc3,Sphingoid base and N-acyl length,True,-1.09,0.449,False
+Sptssa,Sphingoid base and N-acyl length,True,-1.61,0.238,False
+Sptssb,Sphingoid base and N-acyl length,True,-1.18,0.41,False
+Tlcd3b,Sphingoid base and N-acyl length,True,1.35,0.337,False

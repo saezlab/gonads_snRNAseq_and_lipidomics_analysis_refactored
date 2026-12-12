@@ -97,7 +97,9 @@ panels (Figure 4H–J, S22A, S22F–H) and Table S26 are produced by
 `--lipid-treatment-only`. The reviewer-letter reanalysis of public GH/STAT5
 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 [Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
-fetched with `--fetch` and are not shipped.
+fetched with `--fetch` and are not shipped. The chain-length enzyme panel
+(Figure S10A–C and the panel part of Table S15) is
+[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports.
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.

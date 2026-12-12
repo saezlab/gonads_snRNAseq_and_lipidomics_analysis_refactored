@@ -107,8 +107,9 @@ GH pulse and STAT5ca not significant (FDR 0.094 and 0.27).
   would be GH-responsive at the 5.9% background, so their GH odds ratios are
   not reported as evidence; the arm comparison rests on attenuation.
 - Panel-level GH enrichment across the 97-enzyme chain-length panel
-  (letter: p = 0.109) needs the panel table, which is not in the repository
-  yet; it moves here with the enzyme-panel port.
+  (letter: p = 0.109) is computed by [Workflow 26](26_enzyme_panel.md) from this
+  workflow's gene table: 7 of 26 sex-biased vs 7 of 61 other expressed enzymes,
+  OR 2.84, p = 0.109.
 - The Tier 2 human analyses staged with this work (GTEx v8 sex-biased genes,
   ST000915 human liver lipidomics) are not cited by the manuscript or the
   letter and are not ported.

@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/fcg_sci/fcg_pseudobulks.rds",
+  "source_sha256": "acba13798b3485d31d1175132975a265cde26dbbca1b254cdc2211bc951ceeb5",
+  "n_genes": 20123,
+  "n_profiles": 215,
+  "counts_digest": "655a815953fcb6b5773f2c5cc36846b7cdb3aa14df67247fbe6f3aee63a67357",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "cell_type", "gonadal_type"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 11955763,
+      "sha256": "47989fad535ff4067f9ed317d9b37edf8b491c008f8619c42aef46cff79bb0e2"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 21519,
+      "sha256": "436f5b14d7a01f1a5e93b4ad4210bf9045b393b36cbb215b83ec43dad3c98584"
+    }
+  ]
+}

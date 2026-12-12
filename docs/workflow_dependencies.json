@@ -3829,11 +3829,118 @@
         "Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.",
         "The letter's 88.9% agreement and rho 0.856 use FCG |log2FC| > 1, not intact-liver |log2FC| > 1 as its text says (85.3%, rho 0.714).",
         "Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.",
-        "Panel-level enzyme enrichment (letter p = 0.109) waits for the enzyme-panel port; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
+        "Panel-level enzyme enrichment (letter p = 0.109) is computed by Workflow 26 from this workflow's gene table; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
       ],
       "evidence": [
         "scripts/workflows/25_gh_stat5_public_reanalysis.R",
         "docs/provenance/gh_stat5_public_tables.csv"
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Chain-length and saturation enzyme panel",
+      "entrypoints": [
+        "scripts/workflows/26_enzyme_panel.R"
+      ],
+      "plan": "docs/workflow_plans/26_enzyme_panel.md",
+      "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure S10A-C, panel component of Table S15).",
+      "status": "Executable; verified run 12 December 2026",
+      "inputs": [
+        {
+          "name": "Enzyme panel list",
+          "paths": [
+            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "97 genes in five groups, with the November 2026 as-run t, FDR and calls for comparison.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Counts-only FCG and GDX cell-type pseudobulks",
+          "paths": [
+            "data/RNA/cell_type_counts/fcg_cell_types/",
+            "data/RNA/cell_type_counts/gdx_cell_types/"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Raw counts for edgeR filterByExpr, TMM and voom: FCG 43 mice x 5 cell types; GDX 22 vehicle mice x 5 cell types.",
+          "availability_note": "Tracked; exported from local fcg_sci/fcg_pseudobulks.rds and gdx_sci/gdx_pseudobulks.rds by scripts/maintenance/export_cell_type_counts.R with an exact round trip."
+        },
+        {
+          "name": "Workflow 02 hepatocyte fit",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Scaled-expression t and FDR reported beside the voom fit; the letter quotes these t-values.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Workflow 25 gene table",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/fcg_vs_gh_stat5_genes.csv"
+          ],
+          "producer": "25",
+          "mode": "all",
+          "role": "GH-pulse responsiveness for the panel-level GH test.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Table S15 panel component, statistics and checks",
+          "paths": [
+            "<output>/tables/TableS15_enzyme_panel.csv",
+            "<output>/tables/enzyme_panel_statistics.csv",
+            "<output>/tables/enzyme_panel_cited_values.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Figure S10A-C panels and source data",
+          "paths": [
+            "<output>/panels/FigureS10{A,B,C}.{pdf,svg,png}",
+            "<output>/source_data/FigureS10{A,B,C}.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 12 December 2026 run",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only fits FCG and GDX hepatocytes with voom and stops unless every cited panel value reproduces (97/89/26, 29.2% and 29.0%, OR 1.01, per-step counts, elongation OR 2.45, r = -0.86 with p = 1.9e-8, 53 of 89 highest in hepatocytes, Cers6 in immune cells, GH p = 0.109), membership and calls match the as-run panel and voom t stays within 0.11 of it; writes nothing.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/maintenance/export_cell_type_counts.R --validate-only",
+          "effect": "Rechecks the counts exports against the local source objects (needs FCGL_ROOT)."
+        },
+        {
+          "command": "Rscript scripts/workflows/26_enzyme_panel.R --validate-only",
+          "effect": "Recomputes and checks every cited value; writes nothing."
+        },
+        {
+          "command": "Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_DATE",
+          "effect": "Tables, source data and plain panels in under 10 seconds."
+        }
+      ],
+      "notes": [
+        "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure S10A use voom; Elovl5 and Hacd3 are significant only on voom.",
+        "The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).",
+        "Panels are plain renders; published artwork comes from the untracked figure_s10.R and is not promoted."
+      ],
+      "evidence": [
+        "scripts/workflows/26_enzyme_panel.R",
+        "scripts/core/cell_type_counts.R",
+        "scripts/maintenance/export_cell_type_counts.R",
+        "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
       ]
     },
     {

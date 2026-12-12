@@ -105,6 +105,14 @@ workbooks are not shipped: `--fetch` places them in the gitignored
 `docs/provenance/gh_stat5_public_tables.csv`. The published run is
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.
 
+The chain-length enzyme panel followed as [Workflow 26](workflow_plans/26_enzyme_panel.md).
+It needs raw counts, so `scripts/maintenance/export_cell_type_counts.R` added two
+counts-only exports, `data/RNA/cell_type_counts/{fcg,gdx}_cell_types/` (17.6 MB), from
+the local `fcg_sci/fcg_pseudobulks.rds` and `gdx_sci/gdx_pseudobulks.rds`, with an exact
+round trip; see [the pseudobulk input guide](PSEUDOBULK_CSV_INPUTS.md#counts-only-cell-type-exports).
+The panel list is `data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, and the published run is
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it
