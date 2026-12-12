@@ -1,0 +1,10 @@
+"old","new","Freq"
+"Pericentral","Pericentral",91639
+"Periportal","Pericentral",3642
+NA,"Pericentral",28445
+"Pericentral","Periportal",8180
+"Periportal","Periportal",70800
+NA,"Periportal",35597
+"Pericentral",NA,2518
+"Periportal",NA,11997
+NA,NA,27802

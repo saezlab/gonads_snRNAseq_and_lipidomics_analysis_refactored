@@ -1,0 +1,13 @@
+"method","group_a","group_b","n_genes","r"
+"original","female.sd","female.wd",14757,0.847
+"original","female.sd","male.sd",14757,0.781
+"original","female.sd","male.wd",14757,0.739
+"original","female.wd","male.sd",14757,0.738
+"original","female.wd","male.wd",14757,0.773
+"original","male.sd","male.wd",14757,0.851
+"alternate","female.sd","female.wd",14963,0.836
+"alternate","female.sd","male.sd",14963,0.773
+"alternate","female.sd","male.wd",14963,0.721
+"alternate","female.wd","male.sd",14963,0.735
+"alternate","female.wd","male.wd",14963,0.76
+"alternate","male.sd","male.wd",14963,0.847
