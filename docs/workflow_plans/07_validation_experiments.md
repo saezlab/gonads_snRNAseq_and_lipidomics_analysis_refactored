@@ -110,8 +110,10 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 **Panels.** S11C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
 ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
 ±20 for display. S11D: every species' knockdown t by lipid class (classes with ≥ 5
-species), with the prespecified sets highlighted. Elovl3 is in the tables but not the
-panels: its transcript is not detected in these cells (Neg2 CPM < 0.1, Table S19).
+species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
+ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
+CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
+9.0 × 10⁻¹⁶, Table S20a), so the manuscript reports it as an Elovl1 knockdown.
 
 **Results (run of 11 December 2026, primary model).**
 
@@ -133,7 +135,7 @@ with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with 
 
 **Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
 are wells, not animals, and many lipids pass BH in every contrast (404–684 of 890). That
-includes Elovl3, whose target is not expressed, and which separates from the other arms on
+includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
 PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a description of this
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for
 gene-specific claims. The facility's own pairwise t-tests in the delivery are per ion mode

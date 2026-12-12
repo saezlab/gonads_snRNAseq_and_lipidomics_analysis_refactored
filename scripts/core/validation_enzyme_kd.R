@@ -8,7 +8,9 @@ EKD_DELIVERY <- file.path(EKD_ROOT, "20261111_Lipidomics_Hepatocytes_Exp2")
 EKD_SAMPLES <- file.path(EKD_ROOT, "samples.csv")
 EKD_FCG <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
 EKD_SIRNA <- c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
-# Elovl3 is not expressed in cultured hepatocytes (Table S19), so the panels omit it.
+# "Elovl3" is the siRNA as ordered. Elovl3 is not expressed in cultured hepatocytes
+# (Table S19); the siRNA depletes Elovl1 instead (log2FC -2.0, Table S20a), so the
+# manuscript reports this arm as an Elovl1 knockdown. The panels omit it.
 EKD_PANEL <- c("Cers6", "Sgms1", "Scd1", "Elovl6")
 EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
@@ -139,7 +141,8 @@ ekd_fit <- function(y, samples) {
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
 #' a gene-specific effect can be told apart from a shared transfection response:
-#' Elovl3 is not expressed in these cells and acts as a second non-targeting arm.
+#' the "Elovl3" siRNA, whose named target is not expressed, depletes Elovl1 and is
+#' reported as an Elovl1 knockdown.
 ekd_tests <- function(effects, chains) {
   specs <- list(
     list("Cers6", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
