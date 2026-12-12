@@ -13,7 +13,7 @@
     "S4": "ABCDE",
     "S5": "ABC",
     "S6": "ABC",
-    "S7": "ABCDEF",
+    "S7": "ABCDEFGHIJ",
     "S8": "ABCD",
     "S9": "AB",
     "S10": "ABC",
@@ -32,7 +32,7 @@
     "S23": "ABC",
     "S24": "AB"
   },
-  "table_count": 31,
+  "table_count": 32,
   "sections": [
     {
       "id": "01",
@@ -986,6 +986,16 @@
       "note": "Raw-count limma-voom fits, shared with the adult reference for S8A–B, supply the four TF statistics and the genome-wide reversal fractions."
     },
     {
+      "refs": ["FigS7G", "FigS7H", "FigS7I", "FigS7J"],
+      "sections": ["02"],
+      "title": "Gonadal hepatocyte programme against public GH/STAT5 perturbations",
+      "state": "output",
+      "producer": "25",
+      "workflows": ["02"],
+      "assets": ["scripts/workflows/25_gh_stat5_public_reanalysis.R", "docs/provenance/gh_stat5_public_tables.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7G.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7H.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7I.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7J.csv"],
+      "note": "Workflow 25 compares the FCG hepatocyte Testes vs Ovaries contrast (Workflow 02) with the authors' processed GEO tables for hepatocyte Stat5a/b knockout (GSE103885), GH pulse in hypophysectomised male liver (GSE93381, GSE93379) and AAV8 STAT5ca (GSE196015): same axis (rho 0.856, 88.9% agreement, n = 451), attenuation without STAT5 (median 32–59% by selection; gonadal 32–37% against chromosomal 1–6%), GH-pulse enrichment (OR 1.74 expression-matched, 2.56 unmatched) and STAT5ca feminisation (OR 13.97, Fisher p = 4.2e-34). Panels are plain renders."
+    },
+    {
       "refs": ["FigS8A"],
       "sections": ["02"],
       "title": "Adult and pre-pubertal hepatocyte sex effects",
@@ -1890,6 +1900,16 @@
       "workflows": [],
       "assets": ["scripts/core/validation_lipid_treatment.R", "data/metabolomics/lipid_treatment/README.md", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"],
       "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 835 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
+    },
+    {
+      "refs": ["TableS32"],
+      "sections": ["02"],
+      "title": "FCG hepatocyte gonadal effects against public GH/STAT5 perturbations",
+      "state": "output",
+      "producer": "25",
+      "workflows": ["02"],
+      "assets": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_gh_stat5_public_reanalysis.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/gh_stat5_statistics.csv"],
+      "note": "Per-gene FCG gonadal log2FC and FDR alongside intact and Stat5a/b-knockout male-female log2FC, GH-pulse responses at 30, 90 and 240 min and STAT5ca log2FC for the 17,920 merged genes; summary statistics are in gh_stat5_statistics.csv."
     }
   ],
   "support": [
@@ -1995,7 +2015,7 @@
     {
       "workflows": ["25"],
       "sections": ["02"],
-      "role": "Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. The letter refers to a new Figure/Table SXYZ that is not yet numbered; outputs are in the section 02 gh_stat5_public_reanalysis folder."
+      "role": "Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. Produces Figure S7G–J and Table S32; outputs are in the section 02 gh_stat5_public_reanalysis folder."
     }
   ],
   "code_snapshot": {
@@ -2031,7 +2051,7 @@
       "19": "d8384d4f250c236356ff1143232cd1b3a7979e01135ac543dbff5ba094317e59",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
-      "25": "be412701cfd04630d559b77d7e7ee99b6e4894ee1ec7892f3ea45739bd3b7b8d",
+      "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
       "26": "0fa0d27f02ee7d1cdda57919ec1d6787f5a25bbcdc656968e31b5e8a6a41d012",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",

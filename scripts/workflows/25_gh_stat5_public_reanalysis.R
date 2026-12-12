@@ -24,6 +24,7 @@
 # docs/workflow_plans/25_gh_stat5_public_reanalysis.md.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
+source("scripts/reports/manuscript_panel_io.R")
 
 GH_FCG_TABLE <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
 GH_MANIFEST <- "docs/provenance/gh_stat5_public_tables.csv"
@@ -406,6 +407,72 @@ gh_check <- function(res) {
   check
 }
 
+
+# ------------------------------------------------------------------ panels
+# Figure S7G-J and Table S32. Panels read only the analysed tables above.
+GH_NAMED <- c("Elovl3", "Cers6")
+GH_TABLE_S32 <- c("gene", "fcg_logFC", "fcg_fdr", "fcg_sig", "wx_ctrl_l2fc", "wx_ctrl_fdr", "wx_ko_l2fc", "wx_ko_fdr",
+  "gh_l2fc30", "gh_fdr30", "gh_l2fc90", "gh_fdr90", "gh_l2fc240", "gh_fdr240", "gh_any_fdr", "ghpolya_any_fdr",
+  "ca_l2fc", "ca_fdr", "wx_expression_fpkm")
+
+gh_panels <- function(res, stem) {
+  st <- res$statistics
+  stat <- function(id, col = "value") st[[col]][st$id == id]
+  cols <- c("Female-biased" = "#e54141", "Male-biased" = "#4173d8")
+  m <- res$merged
+  g <- m[which(m$fcg_sig & abs(m$fcg_logFC) > 1 & is.finite(m$wx_ctrl_l2fc)), ]
+  stopifnot(nrow(g) == stat("axis_rho_fcg_abs_logfc_gt1", "n"))
+  g$bias <- ifelse(g$fcg_logFC > 0, "Male-biased", "Female-biased")
+  # The named enzymes are circled whether or not they pass |log2FC| > 1 (Cers6 does not).
+  named <- m[m$gene %in% GH_NAMED, ]
+  stopifnot(nrow(named) == length(GH_NAMED))
+  pG <- ggplot2::ggplot(g, ggplot2::aes(fcg_logFC, wx_ctrl_l2fc)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_point(ggplot2::aes(colour = bias), size = .7, alpha = .7) +
+    ggplot2::geom_point(data = named, shape = 21, fill = NA, colour = "black", size = 1.6, stroke = .35) +
+    msp_labels(named, ggplot2::aes(label = gene), italic = TRUE, colour = "black") +
+    ggplot2::scale_colour_manual(values = cols, name = NULL) +
+    ggplot2::labs(x = "FCG hepatocyte gonadal log2FC (testes vs ovaries)", y = "Intact liver log2FC (male vs female)",
+      subtitle = sprintf("Spearman rho = %.3f, %.1f%% same direction, n = %d", stat("axis_rho_fcg_abs_logfc_gt1"),
+        stat("axis_agreement_fcg_abs_logfc_gt1"), nrow(g))) + msp_theme() + ggplot2::theme(legend.position = "top")
+  h <- res$specificity
+  h$contrast <- factor(h$contrast, rev(h$contrast))
+  hl <- rbind(data.frame(contrast = h$contrast, arm = h$arm, kind = "Observed", value = h$observed_attenuation_pct),
+    data.frame(contrast = h$contrast, arm = h$arm, kind = "Expected from effect size", value = h$expected_attenuation_pct))
+  pH <- ggplot2::ggplot(hl, ggplot2::aes(value, contrast)) +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_line(ggplot2::aes(group = contrast), colour = "grey70", linewidth = .3) +
+    ggplot2::geom_point(ggplot2::aes(shape = kind, colour = arm), size = 1.6) +
+    ggplot2::scale_shape_manual(values = c("Observed" = 16, "Expected from effect size" = 1), name = NULL) +
+    ggplot2::scale_colour_manual(values = c(gonadal = "#7b3294", chromosomal = "#008837"), name = NULL) +
+    ggplot2::labs(x = "Median loss of sex bias in Stat5a/b-knockout liver (%)", y = NULL) + msp_theme() +
+    ggplot2::theme(legend.position = "top", legend.box = "vertical")
+  d <- res$gh_by_decile
+  pI <- ggplot2::ggplot(d, ggplot2::aes(factor(expression_decile), odds_ratio)) +
+    ggplot2::geom_hline(yintercept = 1, linewidth = .25, colour = "grey60") +
+    ggplot2::geom_hline(yintercept = stat("gh_pulse_or_expression_matched"), linewidth = .3, linetype = 2, colour = "grey30") +
+    ggplot2::geom_col(fill = "grey55", width = .7) + ggplot2::scale_y_log10() +
+    ggplot2::labs(x = "Expression decile (intact liver)", y = "Odds ratio, GH-pulse responsive\n(gonadal sex-biased vs other genes)",
+      subtitle = sprintf("Expression-matched OR = %.2f (dashed); unmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
+        stat("gh_pulse_or_unmatched"))) + msp_theme()
+  f <- res$feminisation
+  fl <- rbind(data.frame(bias = f$fcg_bias, response = "Repressed by STAT5ca", n = f$n_repressed),
+    data.frame(bias = f$fcg_bias, response = "Induced by STAT5ca", n = f$n_induced))
+  fl$bias <- factor(ifelse(fl$bias == "male", "Male-biased", "Female-biased"), c("Male-biased", "Female-biased"))
+  pJ <- ggplot2::ggplot(fl, ggplot2::aes(bias, n, fill = response)) + ggplot2::geom_col(width = .65) +
+    ggplot2::scale_fill_manual(values = c("Repressed by STAT5ca" = "grey30", "Induced by STAT5ca" = "grey75"), name = NULL) +
+    ggplot2::labs(x = "FCG hepatocyte gonadal bias", y = "STAT5ca-responsive genes (FDR < 0.05)",
+      subtitle = sprintf("Odds ratio = %.2f, Fisher p = %.1e", stat("stat5ca_or_unmatched"), stat("stat5ca_or_unmatched", "p"))) +
+    msp_theme() + ggplot2::theme(legend.position = "top")
+  manuscript_panel_graphics(pG, paste0(stem, "FigureS7G"), 90, 85)
+  manuscript_panel_graphics(pH, paste0(stem, "FigureS7H"), 90, 70)
+  manuscript_panel_graphics(pI, paste0(stem, "FigureS7I"), 90, 70)
+  manuscript_panel_graphics(pJ, paste0(stem, "FigureS7J"), 70, 75)
+  list(G = g[, c("gene", "fcg_logFC", "fcg_fdr", "wx_ctrl_l2fc", "wx_ctrl_fdr", "bias")],
+    H = hl, I = d, J = fl)
+}
+
 # --------------------------------------------------------------------- run
 run_gh_stat5_public <- function(args = commandArgs(TRUE)) {
   usage <- paste("Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R",
@@ -431,8 +498,11 @@ run_gh_stat5_public <- function(args = commandArgs(TRUE)) {
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
   staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
-  dir.create(file.path(staging, "tables"), recursive = TRUE)
+  for (d in c("tables", "panels", "source_data")) dir.create(file.path(staging, d), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
+  src <- gh_panels(res, file.path(staging, "panels", ""))
+  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS7", p, ".csv")), row.names = FALSE, na = "")
+  utils::write.csv(res$merged[, GH_TABLE_S32], file.path(staging, "tables", "TableS32_gh_stat5_public_reanalysis.csv"), row.names = FALSE, na = "")
   out <- list(
     gh_stat5_statistics = res$statistics, gh_stat5_cited_values = check,
     fcg_vs_gh_stat5_genes = res$merged, stat5ko_attenuation_by_selection = res$attenuation,

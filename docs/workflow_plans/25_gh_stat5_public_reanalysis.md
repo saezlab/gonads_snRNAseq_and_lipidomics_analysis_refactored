@@ -3,10 +3,9 @@
 The reviewer letter (Reviewer 1 point 12, Reviewer 2 points 2 and 6) tests
 whether the gonadal hepatocyte programme is relayed by the growth hormone
 (GH) / STAT5 axis, using three public perturbations of that relay that we did
-not generate. The letter promises the code in this repository and refers to a
-new supplementary figure and table that are not yet numbered ("Figure SXYZ;
-Table SXYZ"). The manuscript does not yet carry the analysis; a draft Results
-and Methods paragraph exists outside the repository.
+not generate. The letter promises the code in this repository. The workflow
+produces the new Figure S7G–J (extending the GH-responsive transcription
+factor panel S7F) and Table S32.
 
 Run [Workflow 25](../../scripts/workflows/25_gh_stat5_public_reanalysis.R)
 from the repository root.
@@ -125,7 +124,8 @@ Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --output=results/runs/
 `--validate-only` recomputes every statistic and stops unless each value the
 letter cites reproduces at the precision quoted, along with the Elovl3 and Cers6
 values and the 18–35 chromosomal gene counts. It writes nothing. A run takes
-under 10 seconds. Packages: readxl, readr, dplyr, tidyr, digest.
+under a minute. Packages: readxl, readr, dplyr, tidyr, digest, ggplot2, ggrepel,
+svglite, ragg.
 
 Outputs under `tables/`: `gh_stat5_statistics.csv` (every statistic with
 selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
@@ -133,7 +133,12 @@ selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
 `stat5ko_attenuation_by_selection.csv`, `stat5ko_attenuation_by_intact_effect.csv`,
 `gh_pulse_enrichment_by_expression_decile.csv`, `gh_pulse_by_gonadal_effect_quintile.csv`,
 `stat5ca_feminisation.csv`, `gonadal_vs_chromosomal_attenuation.csv`,
-`named_enzymes.csv` and `gh_pulse_library_agreement.csv`; plus
-`input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
-published at
+`named_enzymes.csv`, `gh_pulse_library_agreement.csv` and
+`TableS32_gh_stat5_public_reanalysis.csv` (Table S32: the per-gene columns of
+the merged table); panels `panels/FigureS7G`–`J` (PDF, PNG, SVG; plain renders
+from the tables above: G same axis with Elovl3 and Cers6 circled, H gonadal
+versus chromosomal attenuation, I GH-pulse enrichment by expression decile,
+J STAT5ca feminisation) with their data in `source_data/FigureS7G.csv`–`J.csv`;
+plus `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run,
+with the panels added the same evening (tables byte-identical), is published at
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.
