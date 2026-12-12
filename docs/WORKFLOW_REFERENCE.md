@@ -39,6 +39,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [19](#workflow-19) | Verified collaborator cohort, local assay and published data replays | [19_manuscript_cohort_panels.R](../scripts/workflows/19_manuscript_cohort_panels.R) | [19_manuscript_cohort_panels.md](workflow_plans/19_manuscript_cohort_panels.md) |
 | [23](#workflow-23) | Executable; verified rerun 9 December 2026 | [23_gdx_rna_fish_zonation.sh](../scripts/workflows/23_gdx_rna_fish_zonation.sh) | [23_gdx_rna_fish_zonation.md](workflow_plans/23_gdx_rna_fish_zonation.md) |
 | [24](#workflow-24) | Executable; verified run 10 December 2026 | [24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R) | [24_maldi_msi.md](workflow_plans/24_maldi_msi.md) |
+| [25](#workflow-25) | Executable; verified run 12 December 2026 | [25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R) | [25_gh_stat5_public_reanalysis.md](workflow_plans/25_gh_stat5_public_reanalysis.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -614,7 +615,7 @@ Validate original gene-lipid predictions with unchanged KD data, with separate g
 | Frozen validation engine<br>Extract sections8/9/11 for zonal,1-7/10-11 forglobal. | `scripts/core/engines/07_validation_experiments_legacy.R`<br>`registry:engine_validation07 → scripts/core/engines/07_validation_experiments_legacy.R` | frozen<br>default | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | CSB334 enzyme-knockdown lipidomics<br>Curated MS-DIAL TIC exports (24 wells, 9 QCs per ion mode) and the well roster: siRNA, replicate block, injection order. | `data/metabolomics/enzyme_knockdown/samples.csv`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>--enzyme-kd-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | FCG gonadal lipid fit<br>Testes vs Ovaries t statistics that Figure S11C scores each knockdown against. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>--enzyme-kd-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
-| CSB335 lipid-treatment lipidomics<br>Curated MS-DIAL TIC exports (28 wells, 10 QCs per ion mode) and the well roster: treatment, applied compound, replicate block, injection order. | `data/metabolomics/lipid_treatment/samples.csv`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>--lipid-treatment-only | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| CSB335 lipid-treatment lipidomics<br>Curated MS-DIAL TIC exports (28 wells, 10 QCs per ion mode) and the well roster: treatment, applied compound, replicate block, injection order. | `data/metabolomics/lipid_treatment/samples.csv`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>--lipid-treatment-only | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -1621,6 +1622,62 @@ Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_
 - Image contrast is set per section; sex differences in abundance are read from 4H and S22F.
 
 **Code checked:** [scripts/workflows/24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R), [scripts/core/maldi_msi/maldi_msi_analysis.R](../scripts/core/maldi_msi/maldi_msi_analysis.R), [scripts/core/maldi_msi/derive_expt4_means.py](../scripts/core/maldi_msi/derive_expt4_means.py), [scripts/core/maldi_msi/derive_expt2_step1.py](../scripts/core/maldi_msi/derive_expt2_step1.py), [scripts/core/maldi_msi/derive_expt2_step2.py](../scripts/core/maldi_msi/derive_expt2_step2.py), [scripts/core/maldi_msi/zipseek_lib.py](../scripts/core/maldi_msi/zipseek_lib.py), [data/maldi_msi/README.md](../data/maldi_msi/README.md).
+
+
+## Workflow 25
+
+**GH/STAT5 public reanalysis — Executable; verified run 12 December 2026**
+
+Test whether the FCG gonadal hepatocyte programme is relayed by GH/STAT5 against public Stat5a/b-knockout, GH-pulse and STAT5ca liver tables (reviewer letter R1.12, R2.2, R2.6).
+
+**Entry:** `scripts/workflows/25_gh_stat5_public_reanalysis.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02)
+
+**Supporting role** — Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. The letter refers to a new Figure/Table SXYZ that is not yet numbered; outputs are in the section 02 gh_stat5_public_reanalysis folder. See [section 02](../results/current_panels.md#section-02).
+
+**Validation:** --validate-only verifies the four GEO workbooks against the manifest, checks contrast orientation from marker genes, recomputes every statistic and stops unless each value the reviewer letter cites reproduces at the quoted precision (plus Elovl3/Cers6 and the 18-35 chromosomal gene counts); writes nothing.
+
+**Writes / overwrite behavior:** --fetch writes only missing files under data/RNA/public_gh_stat5/. --output refuses an existing directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG hepatocyte pseudobulk contrasts<br>Testes vs Ovaries for every test; the other five contrasts for the gonadal-versus-chromosomal attenuation comparison. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+| Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)<br>Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca. | `data/RNA/public_gh_stat5/`<br>`docs/provenance/gh_stat5_public_tables.csv` | external<br>all | Local-only; restore or regenerate; incomplete: declared paths absent<br>Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Statistics and tables | `<output>/tables/gh_stat5_statistics.csv`<br>`<output>/tables/gh_stat5_cited_values.csv`<br>`<output>/tables/fcg_vs_gh_stat5_genes.csv`<br>`<output>/tables/gonadal_vs_chromosomal_attenuation.csv`<br>`<output>/tables/` | --output |
+| Published 12 December 2026 run | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Downloads the four public workbooks (31 MB) and verifies them.
+
+```sh
+Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --fetch
+```
+
+Recomputes and checks every cited statistic; writes nothing.
+
+```sh
+Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --validate-only
+```
+
+Writes the statistics and tables in under 10 seconds.
+
+```sh
+Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --output=results/runs/workflow25_gh_stat5_DATE
+```
+
+**Important distinctions:**
+
+- Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.
+- The letter's 88.9% agreement and rho 0.856 use FCG |log2FC| > 1, not intact-liver |log2FC| > 1 as its text says (85.3%, rho 0.714).
+- Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.
+- Panel-level enzyme enrichment (letter p = 0.109) waits for the enzyme-panel port; the Tier 2 GTEx and ST000915 analyses are not cited and not ported.
+
+**Code checked:** [scripts/workflows/25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R), [docs/provenance/gh_stat5_public_tables.csv](../docs/provenance/gh_stat5_public_tables.csv).
 
 
 ## Workflow 05b

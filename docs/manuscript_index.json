@@ -1905,6 +1905,11 @@
       "workflows": ["11"],
       "sections": ["03"],
       "role": "Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 3H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
+    },
+    {
+      "workflows": ["25"],
+      "sections": ["02"],
+      "role": "Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. The letter refers to a new Figure/Table SXYZ that is not yet numbered; outputs are in the section 02 gh_stat5_public_reanalysis folder."
     }
   ],
   "code_snapshot": {
@@ -1940,6 +1945,7 @@
       "19": "638fa28a76c30c2f9c375d2475d7a61dd7af815d3c073c7ab9b3f054158b84c1",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
+      "25": "be412701cfd04630d559b77d7e7ee99b6e4894ee1ec7892f3ea45739bd3b7b8d",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

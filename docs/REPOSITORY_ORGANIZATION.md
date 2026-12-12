@@ -98,6 +98,13 @@ results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/`,
 are in `docs/provenance/lipid_treatment_import_20261212.csv`.
 
+Also on 12 December 2026, the GH/STAT5 public reanalysis cited in the reviewer letter
+became [Workflow 25](workflow_plans/25_gh_stat5_public_reanalysis.md). Its four GEO
+workbooks are not shipped: `--fetch` places them in the gitignored
+`data/RNA/public_gh_stat5/`, and each run verifies them against
+`docs/provenance/gh_stat5_public_tables.csv`. The published run is
+`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it

@@ -3757,6 +3757,86 @@
       ]
     },
     {
+      "id": "25",
+      "name": "GH/STAT5 public reanalysis",
+      "entrypoints": [
+        "scripts/workflows/25_gh_stat5_public_reanalysis.R"
+      ],
+      "plan": "docs/workflow_plans/25_gh_stat5_public_reanalysis.md",
+      "purpose": "Test whether the FCG gonadal hepatocyte programme is relayed by GH/STAT5 against public Stat5a/b-knockout, GH-pulse and STAT5ca liver tables (reviewer letter R1.12, R2.2, R2.6).",
+      "status": "Executable; verified run 12 December 2026",
+      "inputs": [
+        {
+          "name": "FCG hepatocyte pseudobulk contrasts",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Testes vs Ovaries for every test; the other five contrasts for the gonadal-versus-chromosomal attenuation comparison.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)",
+          "paths": [
+            "data/RNA/public_gh_stat5/",
+            "docs/provenance/gh_stat5_public_tables.csv"
+          ],
+          "producer": "external",
+          "mode": "all",
+          "role": "Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca.",
+          "availability_note": "Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Statistics and tables",
+          "paths": [
+            "<output>/tables/gh_stat5_statistics.csv",
+            "<output>/tables/gh_stat5_cited_values.csv",
+            "<output>/tables/fcg_vs_gh_stat5_genes.csv",
+            "<output>/tables/gonadal_vs_chromosomal_attenuation.csv",
+            "<output>/tables/"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 12 December 2026 run",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only verifies the four GEO workbooks against the manifest, checks contrast orientation from marker genes, recomputes every statistic and stops unless each value the reviewer letter cites reproduces at the quoted precision (plus Elovl3/Cers6 and the 18-35 chromosomal gene counts); writes nothing.",
+      "overwrite": "--fetch writes only missing files under data/RNA/public_gh_stat5/. --output refuses an existing directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --fetch",
+          "effect": "Downloads the four public workbooks (31 MB) and verifies them."
+        },
+        {
+          "command": "Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --validate-only",
+          "effect": "Recomputes and checks every cited statistic; writes nothing."
+        },
+        {
+          "command": "Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --output=results/runs/workflow25_gh_stat5_DATE",
+          "effect": "Writes the statistics and tables in under 10 seconds."
+        }
+      ],
+      "notes": [
+        "Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.",
+        "The letter's 88.9% agreement and rho 0.856 use FCG |log2FC| > 1, not intact-liver |log2FC| > 1 as its text says (85.3%, rho 0.714).",
+        "Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.",
+        "Panel-level enzyme enrichment (letter p = 0.109) waits for the enzyme-panel port; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
+      ],
+      "evidence": [
+        "scripts/workflows/25_gh_stat5_public_reanalysis.R",
+        "docs/provenance/gh_stat5_public_tables.csv"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [

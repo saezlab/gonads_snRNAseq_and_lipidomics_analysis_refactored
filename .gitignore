@@ -190,3 +190,7 @@ scripts/james/
 /results/current/**/cf453_rewiring/tables/edges.csv
 /results/current/**/cf453_rewiring/tables/eligibility.csv
 /results/current/**/gdx_zonation/old_*
+
+# Public GEO workbooks for Workflow 25: fetched with --fetch, verified against
+# docs/provenance/gh_stat5_public_tables.csv, never committed.
+/data/RNA/public_gh_stat5/

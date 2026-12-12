@@ -1,0 +1,6 @@
+"path","sha256","source"
+"results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv","047ca01637814ab049cfbfab36f6b18a03f1fa6fa51f3abf512a75472328d845","Workflow 02"
+"data/RNA/public_gh_stat5/GSE103885_STAT5KO_RNAseq.xlsx","887705b61b1fdaf1e49426cfb82712100349abcb1fa1cd7699d36c6aded21ab0","https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103885/suppl/GSE103885_STAT5KO_RNAseq.xlsx"
+"data/RNA/public_gh_stat5/GSE93381_G141_G142_DiffExp_MaleHypoxGH_vs_MaleHypox_rRNAdepleted.xlsx","f94ac1f90c0da04f8c387e277e21e1f7051362116a2b8db40de518bb2044c112","https://ftp.ncbi.nlm.nih.gov/geo/series/GSE93nnn/GSE93381/suppl/GSE93381_G141_G142_DiffExp_MaleHypoxGH_vs_MaleHypox_rRNAdepleted.xlsx"
+"data/RNA/public_gh_stat5/GSE93379_G110_DiffExp_MaleHypoxGH_vs_MaleHypox_PolyA.xlsx","2df4d41497543ef2a0b9a72b2a88afecd8f5b62bd39a9018c287d509af6db190","https://ftp.ncbi.nlm.nih.gov/geo/series/GSE93nnn/GSE93379/suppl/GSE93379_G110_DiffExp_MaleHypoxGH_vs_MaleHypox_PolyA.xlsx"
+"data/RNA/public_gh_stat5/GSE196015_G186_processed_CD1_Male_AAV8-STAT5ca.xlsx","29fc7693e87be796b828ee78b9aca50fe25b25ffbc17c437b8a3cccef373012b","https://ftp.ncbi.nlm.nih.gov/geo/series/GSE196nnn/GSE196015/suppl/GSE196015_G186_processed_CD1_Male_AAV8-STAT5ca.xlsx"
