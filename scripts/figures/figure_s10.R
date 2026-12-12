@@ -52,6 +52,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(Seurat)
@@ -60,7 +61,7 @@ library(limma)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_s5a <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/enzyme_panel_97_list.csv")
+panel_s5a <- read.csv(fcgl_path("fcgl_paper/figure_source_data/enzyme_panel_97_list.csv"))
 stopifnot(nrow(panel_s5a) == 97, !anyDuplicated(panel_s5a$gene))
 
 voom_s5a <- function(counts, group, design) {
@@ -70,7 +71,7 @@ voom_s5a <- function(counts, group, design) {
   lmFit(voom(y, design), design)
 }
 
-pb_s5a <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+pb_s5a <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 md_s5a <- pb_s5a@meta.data[pb_s5a@meta.data$cell_type == "Hepatocytes", ]
 cnt_s5a <- as.matrix(SeuratObject::LayerData(pb_s5a, assay = "RNA", layer = "counts"))[, rownames(md_s5a)]
 rm(pb_s5a)
@@ -289,7 +290,7 @@ p_s5a <- p_s5a +
             size = pt(FCG$annot_small), family = "Arial", fontface = "italic", vjust = 0.5, show.legend = FALSE)
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS10A_chain_enzyme_gonadal_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS10A_chain_enzyme_gonadal_sex_bias.pdf"),
   plot = p_s5a,
   width = w_s5a,
   height = h_s5a,
@@ -319,7 +320,7 @@ library(limma)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_s5b <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/enzyme_panel_97_list.csv")
+panel_s5b <- read.csv(fcgl_path("fcgl_paper/figure_source_data/enzyme_panel_97_list.csv"))
 
 voom_s5b <- function(counts, group, design) {
   y <- DGEList(counts)
@@ -329,7 +330,7 @@ voom_s5b <- function(counts, group, design) {
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----
-pb_s5b <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+pb_s5b <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 md_s5b <- pb_s5b@meta.data[pb_s5b@meta.data$cell_type == "Hepatocytes", ]
 cnt_s5b <- as.matrix(SeuratObject::LayerData(pb_s5b, assay = "RNA", layer = "counts"))[, rownames(md_s5b)]
 rm(pb_s5b)
@@ -339,7 +340,7 @@ des_s5b <- model.matrix(~gon_s5b)
 fcg_s5b <- topTable(eBayes(voom_s5b(cnt_s5b, gon_s5b, des_s5b)), coef = "gon_s5bTestes", number = Inf)
 
 ## ---- GDX: male gonadectomy (m-g-v - m-s-v), hepatocytes ----
-pg_s5b <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_pseudobulks.rds")
+pg_s5b <- readRDS(fcgl_path("fcgl_paper/gdx_sci/gdx_pseudobulks.rds"))
 mg_s5b <- pg_s5b@meta.data[pg_s5b@meta.data$cell_type == "Hepatocytes", ]
 cg_s5b <- as.matrix(SeuratObject::LayerData(pg_s5b, assay = "RNA", layer = "counts"))[, rownames(mg_s5b)]
 rm(pg_s5b)
@@ -546,7 +547,7 @@ p_s5b <- p_s5b +
             size = pt(FCG$annot_small), family = "Arial", fontface = "italic", vjust = 0.5)
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS10B_chain_enzymes_gonadectomy.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS10B_chain_enzymes_gonadectomy.pdf"),
   plot = p_s5b,
   width = w_s5b,
   height = h_s5b,
@@ -575,7 +576,7 @@ library(limma)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_s5c <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/enzyme_panel_97_list.csv")
+panel_s5c <- read.csv(fcgl_path("fcgl_paper/figure_source_data/enzyme_panel_97_list.csv"))
 
 voom_s5c <- function(counts, group, design) {
   y <- DGEList(counts)
@@ -585,7 +586,7 @@ voom_s5c <- function(counts, group, design) {
 }
 
 ## ---- cell-type expression ----
-pb_s5c <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+pb_s5c <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 md_s5c <- pb_s5c@meta.data
 cnt_s5c <- as.matrix(SeuratObject::LayerData(pb_s5c, assay = "RNA", layer = "counts"))[, rownames(md_s5c)]
 rm(pb_s5c)
@@ -603,7 +604,7 @@ fcg_s5c <- topTable(eBayes(voom_s5c(cnt_s5c[, hep_s5c], gon_s5c, des_s5c)), coef
 rm(cnt_s5c)
 
 ## ---- male gonadectomy (as S5B) ----
-pg_s5c <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_pseudobulks.rds")
+pg_s5c <- readRDS(fcgl_path("fcgl_paper/gdx_sci/gdx_pseudobulks.rds"))
 mg_s5c <- pg_s5c@meta.data[pg_s5c@meta.data$cell_type == "Hepatocytes", ]
 cg_s5c <- as.matrix(SeuratObject::LayerData(pg_s5c, assay = "RNA", layer = "counts"))[, rownames(mg_s5c)]
 rm(pg_s5c)
@@ -637,7 +638,7 @@ for (ct in ct_lv_s5c) {
   tab_s5c[[paste0("log2CPM_", gsub(" ", "_", ct))]] <- round(mean_s5c[k_s5c, ct], 3)
 }
 stopifnot(sum(tab_s5c$expressed_hepatocytes) == 89, sum(tab_s5c$sex_biased, na.rm = TRUE) == 26)
-write.csv(tab_s5c, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS15_enzyme_panel.csv",
+write.csv(tab_s5c, fcgl_path("fcgl_paper/figure_source_data/TableS15_enzyme_panel.csv"),
           row.names = FALSE)
 # where are the enzymes highest?
 ex_s5c <- tab_s5c[tab_s5c$expressed_hepatocytes, ]
@@ -708,7 +709,7 @@ p_s5c <- row_s5c(grp_lab_s5c[1:4], TRUE) / row_s5c(grp_lab_s5c[5], FALSE) +
   plot_layout(guides = "collect")
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS10C_chain_enzymes_celltype_expression.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS10C_chain_enzymes_celltype_expression.pdf"),
   plot = p_s5c,
   width = SUPP$full / 25.4,
   height = 95 / 25.4,

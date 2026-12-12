@@ -35,6 +35,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
@@ -43,7 +44,7 @@ library(Seurat)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-fcg <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/annotated.rds")
+fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/annotated.rds"))
 # as above: scale.data is dense over all nuclei and nothing here reads it
 if ("scale.data" %in% SeuratObject::Layers(fcg[["RNA"]])) fcg[["RNA"]]$scale.data <- NULL
 Idents(fcg) <- "cell_type"
@@ -66,7 +67,7 @@ for (i in seq_along(p_s2f$layers)) {
   if (!is.null(p_s2f$layers[[i]]$aes_params$family)) p_s2f$layers[[i]]$aes_params$family <- "Arial"
 }
 
-ggsave(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS5A_celltype_UMAP.pdf"),
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS5A_celltype_UMAP.pdf"),
        plot = p_s2f + theme(text = element_text(family = "Arial")),
        width = W_S2F / 25.4, height = H_S2F / 25.4, device = cairo_pdf)
 
@@ -86,7 +87,7 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 
 rna <- Reduce(function(a, b) merge(a, b, by = "gene"),
               lapply(1:3, function(i) as.data.frame(readr::read_csv(file.path(repo, "data/RNA", paste0("scaled_RNA_", i, ".csv")), show_col_types = FALSE))))
@@ -128,7 +129,7 @@ p <- ggplot(d, aes(PC1, PC2, colour = ct)) +
 
 # Was 43 x 41 mm - the quarter-width slot, too narrow for five labelled
 # clusters and two axis titles. Half width, beside the UMAP.
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS5B_PCA_all_celltypes.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS5B_PCA_all_celltypes.pdf"),
        p, width = SUPP$half / 25.4, height = 60 / 25.4, device = cairo_pdf)
 
 
@@ -156,8 +157,8 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 # every adjusted p is 0 and the ranking picks rare genes such as ccdc198 at 14%);
 # dot size = % expressing nuclei, shade = average scaled expression, over all
 # nuclei. Landscape, full width (a 174 mm portrait column overflowed the page).
-markers_cache <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/FigS5C_celltype_markers.csv"
-fcg <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/annotated.rds")
+markers_cache <- fcgl_path("fcgl_paper/figure_source_data/FigS5C_celltype_markers.csv")
+fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/annotated.rds"))
 # as above: scale.data is dense over all nuclei and nothing here reads it
 if ("scale.data" %in% SeuratObject::Layers(fcg[["RNA"]])) fcg[["RNA"]]$scale.data <- NULL
 Idents(fcg) <- "cell_type"
@@ -204,7 +205,7 @@ p_s5c <- ggplot(dp_s5c, aes(features.plot, id)) +
     legend.key.size = unit(3, "mm"),
     plot.margin = margin(2, 2, 2, 2)
   )
-ggsave(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS5C_cluster_markers_dotplot.pdf"),
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS5C_cluster_markers_dotplot.pdf"),
        plot = p_s5c, width = SUPP$full / 25.4, height = 52 / 25.4, device = cairo_pdf)
 
 

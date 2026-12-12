@@ -28,6 +28,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 FCG <- list(
@@ -109,7 +110,7 @@ fcgl_wrap <- function(text, width_mm, size = FCG$axis_title,
 }
 
 # Default output directory for panels.
-fcgl_panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+fcgl_panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Supplementary panels are laid out by .assemble/assemble_supp_figures.py on a
 # 6.27 in page with 3 mm margins, 5 mm of panel-letter gutter and 4 mm gaps, and
@@ -121,7 +122,7 @@ SUPP <- list(
   third   = 43.42,   # three
   quarter = 30.31    # four
 )
-fcgl_supp_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels"
+fcgl_supp_dir <- fcgl_path("fcgl_paper/supp_figures/.build/panels")
 
 # Supplementary panels carry main-figure-length axis titles and annotations on
 # panels a third to a half the width, so they run one step below the main

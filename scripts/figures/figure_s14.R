@@ -29,6 +29,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -36,7 +37,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-setwd("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq")
+setwd(file.path(FCGL_REPO, "data/RNA/primary_hepatocytes"))
 
 data <- read.csv(
   "20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
@@ -163,7 +164,7 @@ p <- ggplot(dot_df, aes(x = condition, y = gene)) +
   )
 
 ggsave(
-  filename = file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS14A_hepatocyte_marker_dotplot.pdf"),
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS14A_hepatocyte_marker_dotplot.pdf"),
   plot = p + theme(text = element_text(family = "Arial")),
   # Was 148 x 148 mm: three dot columns spread over the full width with large
   # gaps. Half width fits the columns; height follows the 21 marker rows.
@@ -224,8 +225,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
 
 # csb33x salmon matrix: two header rows (condition labels, then column names)
 s7_read_csb <- function(id) {
-  f <- file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                 paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
+  f <- fcgl_path("fcgl_paper/figure_source_data", paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
   h1 <- strsplit(readLines(f, n = 1), "\t")[[1]]
   x <- read.delim(f, skip = 1, check.names = FALSE, stringsAsFactors = FALSE)
   cond <- trimws(h1[-(1:2)])
@@ -246,7 +246,7 @@ s7_fdr_math <- function(p) {
 }
 
 s7b_raw <- s7_read_csb("csb336")
-s7b_meta <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/oskar/For_James/20261113_RNASEQ_JC/data/coldata_JC_20261113.csv")
+s7b_meta <- read.csv(fcgl_path("oskar/For_James/20261113_RNASEQ_JC/data/coldata_JC_20261113.csv"))
 stopifnot(identical(s7b_meta$sample, colnames(s7b_raw$counts)))
 print(summary(s7b_meta$read_pairs))
 
@@ -254,7 +254,7 @@ s7b_targets <- c("Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a")
 s7b_fit <- s7_fit_limma(s7b_raw$counts, s7b_raw$gene_name, s7b_raw$condition, s7b_raw$block,
                         control = "Neg2", keep_genes = c(s7b_targets, "Ptgs2"))
 write.csv(s7b_fit$tab,
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
+          fcgl_path("fcgl_paper/figure_source_data/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"),
           row.names = FALSE)
 
 s7b_pairs <- data.frame(
@@ -319,7 +319,7 @@ p_s7b <- ggplot(s7b_bar, aes(x = gene, y = frac, group = group)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS14B_knockdown_efficiency_prespecified.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS14B_knockdown_efficiency_prespecified.pdf"),
   p_s7b,
   width = 5.8369, height = 2.5755, units = "in", device = cairo_pdf
 )

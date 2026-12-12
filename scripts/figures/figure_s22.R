@@ -50,16 +50,17 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(limma)
 
-dir_s22d <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg"
+dir_s22d <- "fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg"  # old-path key; files resolved by fcgl_path()
 files_s22d <- c(median_centred = "RawData/RawData_curated_raw.txt",
                 TIC = "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
                 BMIS = "Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt")
 read_s22d <- function(f) { # MS-DIAL export: 4 header rows above the column names
-  l <- sub("\r$", "", readLines(file.path(dir_s22d, f)))
+  l <- sub("\r$", "", readLines(fcgl_path(dir_s22d, f)))
   read.delim(text = l[-(1:4)], check.names = FALSE, quote = "")
 }
 
@@ -117,7 +118,7 @@ print(transform(hit_s22d[, c("metabolite", "logFC_male_vs_female_PC", "adj.P.Val
                              "adj.P.Val_PP", "robust_PC", "robust_PP", "qc_cv")],
                 logFC_male_vs_female_PC = round(logFC_male_vs_female_PC, 2), logFC_male_vs_female_PP = round(logFC_male_vs_female_PP, 2),
                 adj.P.Val_PC = signif(adj.P.Val_PC, 2), adj.P.Val_PP = signif(adj.P.Val_PP, 2)), row.names = FALSE)
-write.csv(res_s22d, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv",
+write.csv(res_s22d, fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv"),
           row.names = FALSE)
 
 
@@ -138,8 +139,8 @@ write.csv(res_s22d, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fig
 # (~1.4-fold) is far smaller than the all-or-none Glul pattern in situ, so the
 # fractions are enriched for, not pure, pericentral and periportal hepatocytes.
 
-dir_s22c <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg"
-l_s22c <- sub("\r$", "", readLines(file.path(dir_s22c, "RawData/RawData_curated_raw.txt")))
+dir_s22c <- "fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg"  # old-path key; files resolved by fcgl_path()
+l_s22c <- sub("\r$", "", readLines(fcgl_path(dir_s22c, "RawData/RawData_curated_raw.txt")))
 x_s22c <- read.delim(text = l_s22c[-(1:4)], check.names = FALSE, quote = "")
 x_s22c <- x_s22c[!grepl("^IS", x_s22c$`Metabolite name`), ]
 smp_s22c <- grep("^\\d+_M\\d+_P[CP]$", names(x_s22c), value = TRUE)
@@ -189,8 +190,8 @@ stopifnot(chk_s22c$n_PC_higher[chk_s22c$metabolite == "Glutamine"] == 10)
 library(edgeR)
 library(limma)
 
-oskar_s22e <- "/omics/odcf/analysis/OE0538_projects/DO-0012/oskar"
-x_s22e <- read.delim(file.path(oskar_s22e, "TFN29_RNASEQ/results/results_nextflow/star_salmon/salmon.merged.gene_counts_length_scaled.tsv"),
+oskar_s22e <- "oskar"  # old-path key; files resolved by fcgl_path()
+x_s22e <- read.delim(fcgl_path(oskar_s22e, "TFN29_RNASEQ/results/results_nextflow/star_salmon/salmon.merged.gene_counts_length_scaled.tsv"),
                      check.names = FALSE, stringsAsFactors = FALSE)
 cnt_s22e <- round(as.matrix(x_s22e[, -(1:2)])); rownames(cnt_s22e) <- x_s22e$gene_id
 stopifnot(ncol(cnt_s22e) == 20)
@@ -212,7 +213,7 @@ cor_s22e <- sapply(seq_len(ncol(lc_s22e)), function(i)
 names(cor_s22e) <- colnames(lc_s22e); print(round(sort(cor_s22e), 4)[1:5])
 
 ## ---- 1. paper's zonation markers ----
-zl_s22e <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv",
+zl_s22e <- read.csv(fcgl_path("james_misc/gene_lists/Zonation_Genes.csv"),
                     check.names = FALSE, fileEncoding = "UTF-8-BOM")
 names(zl_s22e)[1:2] <- c("gene", "zone")
 mk_s22e <- merge(zl_s22e[, 1:2], data.frame(gene = tt_s22e$gene_name, logFC_PC_vs_PP = tt_s22e$logFC,
@@ -232,7 +233,7 @@ cat(sprintf("zonal markers counted: %d (PC %d, PP %d; midlobular and Cdh1 exclud
 print(mk_s22e[order(mk_s22e$zone, -abs(mk_s22e$t)), c("gene", "zone", "logFC_PC_vs_PP", "adj.P.Val")], digits = 2, row.names = FALSE)
 
 ## ---- 2. Ben-Moshe et al. 2019 FACS reference ----
-bm_s22e <- read.csv(file.path(oskar_s22e, "TFN27_RNASEQ/data/reference/BenMoshe2019_SuppTable2_cpm.csv"), check.names = FALSE)
+bm_s22e <- read.csv(fcgl_path(oskar_s22e, "TFN27_RNASEQ/data/reference/BenMoshe2019_SuppTable2_cpm.csv"), check.names = FALSE)
 gate_s22e <- as.integer(sub("^m\\d+_(\\d)_cpm$", "\\1", names(bm_s22e)[-(1:2)]))
 bmouse_s22e <- sub("^(m\\d+)_.*$", "\\1", names(bm_s22e)[-(1:2)])
 bcpm_s22e <- as.matrix(bm_s22e[, -(1:2)])
@@ -255,7 +256,7 @@ out_s22e <- merge(data.frame(gene_id = rownames(tt_s22e), gene_name = tt_s22e$ge
                   ref_s22e, by = "gene_id", all.x = TRUE)
 out_s22e$zonation_marker <- zl_s22e$zone[match(out_s22e$gene_name, zl_s22e$gene)]
 write.csv(out_s22e[order(out_s22e$P.Value), ],
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv", row.names = FALSE)
+          fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv"), row.names = FALSE)
 
 
 ### Fig. S22 - Sorting check: zonal markers, FACS benchmark, zonal metabolites (S22D) ###
@@ -279,7 +280,7 @@ library(ggrepel)
 library(patchwork)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-rna_s22d <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv")
+rna_s22d <- read.csv(fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv"))
 th_s22d <- fcgl_theme_supp() + theme(
   axis.text = element_text(size = FCG$axis_text, colour = "black"),
   axis.title = element_text(size = FCG$axis_title),
@@ -329,8 +330,7 @@ p_bm <- ggplot(bm, aes(ref_lfc, logFC)) +
   th_s22d
 
 ## ---- right: zonal metabolites per mouse ----
-l <- sub("\r$", "", readLines(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg",
-                                         "RawData/RawData_curated_raw.txt")))
+l <- sub("\r$", "", readLines(fcgl_path("fcgl_paper/spatial_sorting_metabolomics/20261103_Metabolomics_Hepatocytes_Exp1_neg", "RawData/RawData_curated_raw.txt")))
 x <- read.delim(text = l[-(1:4)], check.names = FALSE, quote = "")
 x <- x[!grepl("^IS", x$`Metabolite name`), ]
 smp <- grep("^\\d+_M\\d+_P[CP]$", names(x), value = TRUE)
@@ -358,7 +358,7 @@ p_mt <- ggplot(md, aes(metabolite, d)) +
                   legend.text = element_text(size = FCG$axis_text), legend.key.size = unit(2.5, "mm"))
 
 p_s22d <- p_mk + p_bm + p_mt + plot_layout(widths = c(0.85, 1.2, 1))
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS22D_sorted_hepatocytes_sorting_check.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS22D_sorted_hepatocytes_sorting_check.pdf"),
        plot = p_s22d, width = SUPP$full / 25.4, height = 55 / 25.4, units = "in", device = cairo_pdf)
 
 

@@ -51,6 +51,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -58,7 +59,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-dir_s1fi <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model"
+dir_s1fi <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model")
 
 ## ---- data ----
 str_s1fi <- read.csv(file.path(dir_s1fi, "lipids_with_structure.csv"))
@@ -157,7 +158,7 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
     )
 
   ggsave(
-    filename = sprintf("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS2%s_%s_structural_effects.pdf",
+    filename = sprintf(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS2%s_%s_structural_effects.pdf"),
                        emit_struct$panel[match(cl, emit_struct$class)], cl),
     plot = p_c + p_db + plot_layout(ncol = 2),
     width = 2.7413,
@@ -200,12 +201,12 @@ library(limma)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-xo_dir_s2b <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/xo_lipidomics"
-repo_s2b <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+xo_dir_s2b <- "fcgl_paper/xo_lipidomics"  # old-path key; files resolved by fcgl_path()
+repo_s2b <- FCGL_REPO
 
 ## ---- read both modes (MS-DIAL export: 4 header rows; groups in the Class row) ----
 read_xo_s2b <- function(mode, norm) {
-  zipf <- file.path(xo_dir_s2b, sprintf("20260619_Lipidomics_YS_XXvsXO_%s.zip", mode))
+  zipf <- fcgl_path(xo_dir_s2b, sprintf("20260619_Lipidomics_YS_XXvsXO_%s.zip", mode))
   inner <- sprintf("%s/%s_curated.txt", norm, sub("Normalized_", "Normalized-", norm))
   lines <- sub("\r$", "", readLines(unz(zipf, inner)))
   cls <- strsplit(lines[1], "\t")[[1]]
@@ -271,7 +272,7 @@ cat(sprintf("matched %d of %d; Spearman rho %.3f (p = %.2g); class-centred rho %
             nrow(cmp_s2b), nrow(res_s2b), rho_s2b$estimate, rho_s2b$p.value, rhocc_s2b$estimate, rhocc_s2b$p.value,
             sum(cmp_s2b$P.Value < 0.05 & cmp_s2b$fcg_P_XY_vs_XX < 0.05)))
 write.csv(res_s2b[order(res_s2b$P.Value), ],
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS5_XO_vs_XX_lipidomics.csv",
+          fcgl_path("fcgl_paper/figure_source_data/TableS5_XO_vs_XX_lipidomics.csv"),
           row.names = FALSE)
 
 ## ---- plot ----
@@ -307,7 +308,7 @@ p_s2b <- ggplot(cmp_s2b, aes(fcg_t_XY_vs_XX, t, colour = col)) +
   guides(colour = guide_legend(override.aes = list(size = 1.6)))
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS2B_XO_vs_XX_lipidomics.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS2B_XO_vs_XX_lipidomics.pdf"),
   plot = p_s2b,
   width = SUPP$half / 25.4,
   height = 58 / 25.4,
@@ -369,8 +370,8 @@ library(ggrepel)
 library(patchwork)
 library(tidyr)
 
-repo_s1j <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
-pub_s1j <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/published"
+repo_s1j <- FCGL_REPO
+pub_s1j <- "fcgl_paper/figure_source_data/published"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (load_lipidomic_data() + load_metadata() of workflow 03) ----
 lip_s1j <- as.data.frame(read_csv(file.path(repo_s1j, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
@@ -443,7 +444,7 @@ fcg_cls_mat_s1j <- agg_s1j(raw_s1j, fcg_names_s1j$cls)
 fcg_cls_s1j <- fcg_limma_s1j(fcg_cls_mat_s1j)
 
 ## ---- Surma et al. 2021 (Supplementary Data 1, sheet "Lipidomes", liver) ----
-sur_s1j <- read_excel(file.path(pub_s1j, "surma_2021/41598_2021_98702_MOESM1_ESM.xlsx"), sheet = "Lipidomes") %>%
+sur_s1j <- fcgl_read_sheet(fcgl_path(pub_s1j, "surma_2021/41598_2021_98702_MOESM1_ESM.xlsx"), sheet = "Lipidomes") %>%
   filter(organ == "Liver") %>%
   transmute(animal, sex, genetics, diet = factor(diet), feature, pmol = `n (pmol)`) %>%
   group_by(animal) %>%
@@ -485,7 +486,7 @@ sur_cls_s1j <- sur_s1j %>% filter(cls != "ST") %>%
   sur_effect_s1j(6)
 
 ## ---- Soares et al. 2017 (Fig. 5, digitised from the vector PDF) ----
-soa_s1j <- read.csv(file.path(pub_s1j, "soares_2017/derived/soares2017_fig5_digitised.csv"))
+soa_s1j <- read.csv(fcgl_path(pub_s1j, "soares_2017/derived/soares2017_fig5_digitised.csv"))
 soa_cls_map_s1j <- c(DAG = "DG", TG = "TG", PG = "PG", LBPA = "BMP", PtdCho = "PC", PtdEt = "PE",
                      PtdSer = "PS", PtdIns = "PI", SM = "SM", Cer = "Cer", GlcCer = "HexCer") # SLBPA: none
 soa_cls_s1j <- soa_s1j %>% filter(panel == "A", label %in% names(soa_cls_map_s1j)) %>%
@@ -547,7 +548,7 @@ tab_s1j <- bind_rows(
   mk_s1j(sur_cls_s1j, fcg_cls_s1j, "Surma 2021", "class", "log2FC Testes/Ovaries of class total (limma)",
          "log2 M/F of class mol%, lm(~ sex + diet + genetics), Suppl. Data 1")
 )
-write.csv(tab_s1j, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS3a_published_lipidome_comparison.csv",
+write.csv(tab_s1j, fcgl_path("fcgl_paper/figure_source_data/TableS3a_published_lipidome_comparison.csv"),
           row.names = FALSE)
 
 stats_s1j <- tab_s1j %>% group_by(dataset, level) %>%
@@ -615,7 +616,7 @@ p_cl_s1j <- base_s1j(filter(pd_s1j, level == "class"), filter(lab_s1j, level == 
 ps1j <- p_sp_s1j + p_cl_s1j + plot_layout(ncol = 2)
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS2C_published_lipidome_comparison.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS2C_published_lipidome_comparison.pdf"),
   plot = ps1j,
   # Full width: this is a 2x2 grid, so at 69.6 mm each sub-panel was ~32 mm and
   # the repelled class labels had nowhere to go. 85 mm tall, not 70: 18 class
@@ -656,7 +657,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-repo_s1k <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s1k <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
 lip_s1k <- as.data.frame(read_csv(file.path(repo_s1k, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
@@ -759,7 +760,7 @@ ps1k <- panel_s1k(res_s1k$t_chrom, res_s1k$p_chrom, "Chromosome t (XY vs XX)", "
   plot_layout(ncol = 2)
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS2D_lipid_gonad_x_chromosome_model.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS2D_lipid_gonad_x_chromosome_model.pdf"),
   plot = ps1k,
   width = 5.8369,
   height = 2.9185,

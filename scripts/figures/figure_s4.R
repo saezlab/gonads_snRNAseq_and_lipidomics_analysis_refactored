@@ -31,11 +31,12 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
 
-fcg <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/doubletless.rds")
+fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/doubletless.rds"))
 # Drop scale.data before subsetting: it is a dense layer over all 466,412
 # nuclei, subset() copies it, and the process is killed partway through. Only
 # the counts and data layers are read below, so this changes nothing plotted.
@@ -154,7 +155,7 @@ combined <- (p1 | p2 | p3 | p4) +
 
 # 8) Save
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS4A-D_QC_metrics.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS4A-D_QC_metrics.pdf"),
   plot = combined & theme(text = element_text(family = "Arial")),
   width = 5.8369,
   height = 2.6266,
@@ -182,7 +183,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
 # Same object as the QC section above (previously inherited from it)
-fcg <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/doubletless.rds")
+fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/doubletless.rds"))
 # Drop scale.data before subsetting: it is a dense layer over all 466,412
 # nuclei, subset() copies it, and the process is killed partway through. Only
 # the counts and data layers are read below, so this changes nothing plotted.
@@ -194,8 +195,7 @@ genes_Y <- fcg[["RNA"]][[]] %>%
   dplyr::filter(gene_chr == "chrY", !gene_name %in% c("Sry", "Erdr1y")) %>%
   dplyr::pull(gene_name)
 write.csv(genes_Y,
-          file = file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper",
-                           "figure_source_data", "genes_Y.csv"),
+          file = fcgl_path("fcgl_paper", "figure_source_data", "genes_Y.csv"),
           row.names = FALSE)
 
 # Summarize sample-wise expression.
@@ -277,7 +277,7 @@ p_s2e <- ggplot(
     axis.text       = element_text(size = FCG$axis_text, colour = "black")
   )
 
-ggsave(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS4E_XX_vs_XY_genotyping.pdf"),
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS4E_XX_vs_XY_genotyping.pdf"),
        plot = p_s2e + theme(text = element_text(family = "Arial")),
        width = W_S2E / 25.4, height = H_S2E / 25.4, device = cairo_pdf)
 

@@ -29,15 +29,16 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
 library(data.table)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-hdir13 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman"
+hdir13 <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path()
 
-cells13 <- fread(file.path(hdir13, "human_rahman_cells.csv.gz"),
+cells13 <- fread(fcgl_path(hdir13, "human_rahman_cells.csv.gz"),
                  select = c("donor_id", "sex", "age", "is_hep", "zonation_type"))
 don13 <- cells13[is_hep == TRUE, .(
   n_hep = .N,
@@ -73,13 +74,13 @@ fcgl_supp_save(p13a, "FigS21A_human_zonation_assignment.pdf", SUPP$half, 55)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-hdir13 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman"
+hdir13 <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path()
 runs13  <- c("≤50 y" = "age_le50_min20", ">50 y" = "age_gt50_min20")
 comps13 <- c(Pericentral = "sex_in_pc", Periportal = "sex_in_pp")
 MOUSE_SIG_T13 <- 5.4
 
 res13 <- do.call(rbind, lapply(names(runs13), function(r) do.call(rbind, lapply(names(comps13), function(cm) {
-  d <- read.csv(file.path(hdir13, sprintf("human_rahman_mousehuman_%s_%s.csv", comps13[[cm]], runs13[[r]])))
+  d <- read.csv(fcgl_path(hdir13, sprintf("human_rahman_mousehuman_%s_%s.csv", comps13[[cm]], runs13[[r]])))
   k <- abs(d$mouse_t) > MOUSE_SIG_T13 & !is.na(d$human_t)
   a <- sum(sign(d$mouse_t[k]) == sign(d$human_t[k])); bt <- binom.test(a, sum(k), 0.5)
   data.frame(cohort = r, zone = cm, n = sum(k), agree = a / sum(k),

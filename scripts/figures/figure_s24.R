@@ -51,6 +51,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -58,11 +59,11 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-s12a_sci <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci"
-s12a_repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+s12a_sci <- "fcgl_paper/wdsd_sci"  # old-path key; files resolved by fcgl_path()
+s12a_repo <- FCGL_REPO
 
 ## ---- sci-RNA-seq: all nuclei ----
-s12a_cells <- read.csv(file.path(s12a_sci, "cell_metadata.csv"))
+s12a_cells <- read.csv(fcgl_path(s12a_sci, "cell_metadata.csv"))
 s12a_nuc <- s12a_cells %>%
   dplyr::group_by(sample) %>%
   dplyr::summarise(n_nuclei = dplyr::n(),
@@ -71,7 +72,7 @@ s12a_nuc <- s12a_cells %>%
 stopifnot(nrow(s12a_nuc) == 28)
 
 # cross-check against Alix's per-sample cell counts
-s12a_qc <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/alix/cf453/analysis/tables/qc_cells_per_sample.csv")
+s12a_qc <- read.csv(fcgl_path("james_misc/alix/cf453/analysis/tables/qc_cells_per_sample.csv"))
 s12a_qc_tot <- s12a_qc %>% dplyr::group_by(sample) %>% dplyr::summarise(n = sum(n_cells), .groups = "drop")
 s12a_chk <- dplyr::inner_join(s12a_nuc, s12a_qc_tot, by = "sample")
 # the two tables differ by a few nuclei per sample (292 of 293,481 in total,
@@ -80,7 +81,7 @@ stopifnot(nrow(s12a_chk) == 28, all(abs(s12a_chk$n - s12a_chk$n_nuclei) / s12a_c
 cat(sprintf("S13A: cell_metadata %d nuclei vs qc_cells_per_sample %d\n", sum(s12a_chk$n_nuclei), sum(s12a_chk$n)))
 
 ## ---- sci-RNA-seq: hepatocyte nuclei ----
-s12a_z <- read.csv(file.path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
+s12a_z <- read.csv(fcgl_path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
 s12a_map <- unique(s12a_z[, c("sample_name", "cf453_id")])
 stopifnot(nrow(s12a_map) == 28, !anyDuplicated(s12a_map$sample_name), !anyDuplicated(s12a_map$cf453_id))
 s12a_hep <- s12a_z %>%
@@ -96,10 +97,9 @@ s12a_lip <- read.csv(file.path(s12a_repo, "results/current/06_western_diet_and_g
 stopifnot(nrow(s12a_lip) == 28)
 
 ## ---- body and liver weight ----
-s12a_ph <- as.data.frame(readxl::read_excel(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/Supplementary_file_1.xlsx",
-  sheet = "Mouse_phenotypes"
-))
+# sheet "Mouse_phenotypes" of Supplementary_file_1.xlsx, converted to CSV (2026-12-12)
+s12a_ph <- read.csv(fcgl_path("fcgl_paper/figure_source_data/Supplementary_file_1.xlsx"),
+                    check.names = FALSE)
 s12a_ph <- data.frame(
   cf453_id = s12a_ph[["Cf, library index"]],
   ph_group = s12a_ph[["Group"]],
@@ -178,7 +178,7 @@ p_s12a <- ggplot(s12a_long, aes(group, value, colour = group)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS24A_cf453_qc.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS24A_cf453_qc.pdf"),
   p_s12a,
   # Shorter, to free page height for S13B without pushing the figure over a page.
   width = 5.8369, height = 3.7402, units = "in", device = cairo_pdf
@@ -209,7 +209,7 @@ library(dplyr)
 library(tidyr)
 library(patchwork)
 
-s12b_repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+s12b_repo <- FCGL_REPO
 
 ## ---- WD effects ----
 s12b_res <- read.csv(file.path(s12b_repo, "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"))
@@ -330,7 +330,7 @@ p_s12b_sc <- ggplot() +
 p_s12b <- p_s12b_bar + p_s12b_sc + patchwork::plot_layout(widths = c(1, 1.25))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS24B_wd_lipids_gonadal_sex_bias.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS24B_wd_lipids_gonadal_sex_bias.pdf"),
   p_s12b,
   # Taller: 50 lipid names overprinted each other at 110 mm. With the smaller
   # label size below this gives ~2.0 mm per row.

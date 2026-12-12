@@ -64,6 +64,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -75,8 +76,8 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 library(tidyr)
 
-repo_s1l <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
-bey_dir_s1l <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/published/beyene_2020"
+repo_s1l <- FCGL_REPO
+bey_dir_s1l <- "fcgl_paper/figure_source_data/published/beyene_2020"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (as Fig. S2C) ----
 lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
@@ -131,14 +132,14 @@ fcg_sp_s1l <- fcg_limma_s1l(fcg_sp_mat_s1l) %>%
   mutate(n_fcg_features = as.integer(table(fcg_names_s1l$sum_comp[ok_s1l])[key]))
 
 ## ---- Beyene et al. 2020 ----
-s5_s1l <- suppressMessages(read_excel(file.path(bey_dir_s1l, "journal.pbio.3000870.s024.xlsx"), skip = 2, col_names = FALSE))
+s5_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s024.xlsx"), skip = 2, col_names = FALSE))
 stopifnot(s5_s1l[[2]][1] == "Lipid species", grepl("men relative to women", s5_s1l[[3]][1]),
           grepl("men relative to women", s5_s1l[[8]][1]), grepl("men relative to women", s5_s1l[[13]][1]))
 s5_s1l <- s5_s1l[-1, ] %>%
   transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6), sex_q = as.numeric(...7),
             sex_bhs_pct = as.numeric(...8), sex_meta_pct = as.numeric(...13))
 stopifnot(nrow(s5_s1l) == 563, !anyNA(s5_s1l$sex_pct))
-f6_s1l <- suppressMessages(read_excel(file.path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = "Fig 6", col_names = FALSE))
+f6_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = "Fig 6", col_names = FALSE))
 stopifnot(f6_s1l[[8]][2] == "(Women 40-60 years old)", grepl("post relative to pre", f6_s1l[[8]][3]),
           f6_s1l[[2]][3] == "Lipid species")
 f6_s1l <- f6_s1l[-(1:3), ] %>%
@@ -146,7 +147,7 @@ f6_s1l <- f6_s1l[-(1:3), ] %>%
 stopifnot(nrow(f6_s1l) == 747, all(s5_s1l$beyene_name %in% f6_s1l$beyene_name))
 # S5 AusDiab estimates are the Fig. 1 (S1 Data) estimates
 f1_s1l <- bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(s)
-  suppressMessages(read_excel(file.path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = s, skip = 1))[, 2:3] %>%
+  suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = s, skip = 1))[, 2:3] %>%
     setNames(c("beyene_name", "pct"))))
 m_s1l <- match(s5_s1l$beyene_name, f1_s1l$beyene_name)
 stopifnot(sum(!is.na(m_s1l)) == 562, max(abs(s5_s1l$sex_pct[!is.na(m_s1l)] - f1_s1l$pct[m_s1l[!is.na(m_s1l)]])) < 1e-8)
@@ -208,7 +209,7 @@ tab_s1l <- inner_join(fcg_sp_s1l, bey_sc_s1l, by = "key") %>%
             agree_sex = sign(fcg_log2FC) == sign(human_sex_log2),
             agree_meno = sign(fcg_log2FC) == sign(human_meno_log2)) %>%
   arrange(class, lipid)
-write.csv(tab_s1l, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS3b_human_plasma_lipidome_comparison.csv",
+write.csv(tab_s1l, fcgl_path("fcgl_paper/figure_source_data/TableS3b_human_plasma_lipidome_comparison.csv"),
           row.names = FALSE)
 cat("matched sum compositions:", nrow(tab_s1l), "| FCG features in them:", sum(tab_s1l$n_fcg_features),
     "| Beyene measures in them:", sum(tab_s1l$n_beyene), "\n")
@@ -327,7 +328,7 @@ pH4 <- ggplot(sm_long_s1l, aes(factor(acyl, levels = acyl_lv_s1l), l2, fill = di
 
 pH <- (pH1 + pH2 + pH4 + plot_layout(widths = c(1, 1, 1))) / (pH3 + pH3b + plot_layout(widths = c(3, 0.6))) +
   plot_layout(heights = c(1, 1.1))
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipidome_comparison.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipidome_comparison.pdf"),
        pH, width = SUPP$full, height = 140, units = "mm", device = cairo_pdf)
 
 
@@ -366,8 +367,8 @@ library(limma)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-dir_s3b <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1_neg"
-l_s3b <- sub("\r$", "", readLines(file.path(dir_s3b, "RawData/RawData_curated_raw.txt")))
+dir_s3b <- "fcgl_paper/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1_neg"  # old-path key; files resolved by fcgl_path()
+l_s3b <- sub("\r$", "", readLines(fcgl_path(dir_s3b, "RawData/RawData_curated_raw.txt")))
 x_s3b <- read.delim(text = l_s3b[-(1:4)], check.names = FALSE, quote = "")
 smp_s3b <- grep("^\\d+_M\\d+_P[CP]$", names(x_s3b), value = TRUE)
 qc_s3b <- grep("^QC", names(x_s3b), value = TRUE)
@@ -391,7 +392,7 @@ to_fcg_s3b <- function(v) sub("^(\\S+) (.*)$", "\\1(\\2)", ifelse(grepl("\\|", v
 res_s3b <- data.frame(lipid = rownames(h_s3b), lipid_fcg = to_fcg_s3b(rownames(h_s3b)), class = x_s3b$Ontology,
                       logFC_male_vs_female = tt_s3b$logFC, t = tt_s3b$t, P.Value = tt_s3b$P.Value, adj.P.Val = tt_s3b$adj.P.Val)
 env_s3b <- new.env()
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
+load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
      envir = env_s3b)
 f_s3b <- env_s3b$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_s3b)
@@ -400,7 +401,7 @@ stopifnot(nrow(f_s3b) == 1254)
 mi_s3b <- match(res_s3b$lipid_fcg, f_s3b$lipid_fcg)
 res_s3b$fcg_logFC <- f_s3b$logFC[mi_s3b]; res_s3b$fcg_t <- f_s3b$t[mi_s3b]; res_s3b$fcg_adj.P.Val <- f_s3b$adj.P.Val[mi_s3b]
 write.csv(res_s3b[order(res_s3b$P.Value), ],
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
+          fcgl_path("fcgl_paper/figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv"),
           row.names = FALSE)
 j_s3b <- res_s3b[!is.na(res_s3b$fcg_t) & !duplicated(res_s3b$lipid_fcg), ]
 sig_s3b <- j_s3b$fcg_adj.P.Val < 0.05; both_s3b <- sig_s3b & j_s3b$adj.P.Val < 0.05
@@ -431,7 +432,7 @@ p_s3b <- ggplot(j_s3b, aes(pmax(pmin(fcg_t, 20), -20), t, colour = col)) +
         axis.line = element_line(linewidth = 0.3), axis.ticks = element_line(linewidth = 0.3, colour = "black"),
         legend.position = "bottom", legend.text = element_text(size = FCG$axis_text), legend.key.size = unit(2.5, "mm"),
         legend.margin = margin(-4, 0, 0, 0), plot.margin = margin(2, 6, 2, 2))
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS3B_sorted_hepatocyte_lipid_sex_bias.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3B_sorted_hepatocyte_lipid_sex_bias.pdf"),
        p_s3b, width = SUPP$half, height = 68, units = "mm", device = cairo_pdf)
 
 

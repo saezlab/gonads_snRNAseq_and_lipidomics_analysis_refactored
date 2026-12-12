@@ -39,6 +39,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -47,7 +48,7 @@ library(readxl)
 library(ggplot2)
 library(ggtext)
 
-repo_1b <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
@@ -102,7 +103,7 @@ p1b <- ggplot(d1b, aes(x = pc1, y = pc2, colour = gonad)) +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig1B_lipid_pca.pdf",
+  filename = fcgl_path("fcgl_paper/figure_panels/Fig1B_lipid_pca.pdf"),
   plot = p1b,
   width = 2.15,
   height = 2.05,
@@ -128,7 +129,7 @@ library(dplyr)
 library(ggplot2)
 library(ggtext)
 
-dir_1c <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+dir_1c <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -338,7 +339,7 @@ p1c <- p1c +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig1C_fcg_vs_gdx_lipid_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/figure_panels/Fig1C_fcg_vs_gdx_lipid_sex_bias.pdf"),
   plot = p1c,
   width = w1c,
   height = h1c,
@@ -363,7 +364,7 @@ library(dplyr)
 library(ggplot2)
 library(ggtext)
 
-dir_1d <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+dir_1d <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 ## ---- data ----
 env_1d <- new.env()
@@ -434,7 +435,7 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig1D_lipid_class_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/figure_panels/Fig1D_lipid_class_sex_bias.pdf"),
   plot = p1d,
   width = 2.35,
   height = 6.85,
@@ -460,7 +461,7 @@ ggsave(
 library(dplyr)
 library(ggplot2)
 
-dir_1eh <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+dir_1eh <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 ## ---- data ----
 str_1eh <- read.csv(file.path(dir_1eh, "structural_model/lipids_with_structure.csv"))
@@ -526,7 +527,7 @@ for (i in seq_len(nrow(panels_1eh))) {
   }
 
   ggsave(
-    filename = sprintf("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig1%s_%s_carbons_vs_double_bonds.pdf",
+    filename = sprintf(fcgl_path("fcgl_paper/figure_panels/Fig1%s_%s_carbons_vs_double_bonds.pdf"),
                        panels_1eh$panel[i], cl),
     plot = p,
     width = 1.88,
@@ -562,7 +563,7 @@ library(ggplot2)
 library(patchwork)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Final page sizes in the assembled figure (mm). The row is 159 mm wide and
 # holds four panels: the 1I cartoon (25 mm, drawn at assembly) plus these three.
@@ -570,9 +571,7 @@ panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_pan
 W1I_CARTOON <- 25
 W1J <- 42; W1K <- 39; W1L <- 68; H1HUM <- 66
 
-hum1 <- read.csv(file.path(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-  "TableS3b_human_plasma_lipidome_comparison.csv"))
+hum1 <- read.csv(fcgl_path("fcgl_paper/figure_source_data", "TableS3b_human_plasma_lipidome_comparison.csv"))
 stopifnot(nrow(hum1) == 270, !any(duplicated(hum1$lipid)))
 
 cols_hum <- c(male = "#4173d8", female = "#e54141", ns = "grey75")

@@ -30,6 +30,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(Seurat)
@@ -38,10 +39,10 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))  # FCG sizes, used below
 
 # hepatocytes with the expanded-marker UCell zonation score (preprocessing_01_fcg_snrnaseq.R);
 # only nuclei with a score call are used
-fcg_heps <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/pcppheps_score.rds")
+fcg_heps <- readRDS(fcgl_path("fcgl_paper/fcg_sci/pcppheps_score.rds"))
 fcg_heps <- subset(fcg_heps, cells = colnames(fcg_heps)[!is.na(fcg_heps$zonation_type_score)])
 fcg_heps$zonation_type <- as.character(fcg_heps$zonation_type_score)
-zonation_genes <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv")
+zonation_genes <- read.csv(fcgl_path("james_misc/gene_lists/Zonation_Genes.csv"))
 pericentral_genes <- subset(zonation_genes, zonation_genes$Zonation.status == "Pericentral")
 pericentral_genes <- pericentral_genes[, 1]
 periportal_genes <- subset(zonation_genes, zonation_genes$Zonation.status == "Periportal")
@@ -142,7 +143,7 @@ p <- p + ggplot2::theme(
 )
 
 ggplot2::ggsave(
-  filename = file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS18A_zonation_marker_dotplot.pdf"),
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS18A_zonation_marker_dotplot.pdf"),
   plot     = p,
   # Was 43 x 195 mm: a thin ribbon down the whole page, ~9.8 mm per gene row,
   # with the legend cut off to "essed". Half width and content-sized height;

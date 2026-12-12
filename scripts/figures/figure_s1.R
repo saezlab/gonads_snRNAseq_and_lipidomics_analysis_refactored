@@ -39,6 +39,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -48,7 +49,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggtext)
 
-repo_s1a <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s1a <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
 lips1a <- as.data.frame(read_csv(file.path(repo_s1a, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
@@ -101,7 +102,7 @@ ps1a <- ggplot(ds1a, aes(x = pc1, y = pc2, colour = allosome)) +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1A_lipid_pca_chromosomal_sex.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1A_lipid_pca_chromosomal_sex.pdf"),
   plot = ps1a,
   width = 1.7094,
   height = 1.6339,
@@ -127,7 +128,7 @@ library(readxl)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-repo_s1b <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s1b <- FCGL_REPO
 
 ## ---- data ----
 env_s1b <- new.env()
@@ -185,7 +186,7 @@ ps1b <- ggplot(tts1b, aes(logFC, y)) +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1B_lipid_volcano_XY_vs_XX.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1B_lipid_volcano_XY_vs_XX.pdf"),
   plot = ps1b,
   width = 1.7094,
   height = 1.7094,
@@ -215,7 +216,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggtext)
 library(patchwork)
 
-dir_s1c <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+dir_s1c <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 ## ---- data ----
 src_s1c <- read.csv(file.path(dir_s1c, "fcg_gdx_correlation_source.csv"))
@@ -293,7 +294,7 @@ plots_s1c <- lapply(seq_len(nrow(panels_s1c)), function(i) {
 ps1c <- plots_s1c[[1]] + (plots_s1c[[2]] + labs(y = NULL)) + plot_layout(ncol = 2)
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1C_fcg_vs_male_female_gdx_lipid_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1C_fcg_vs_male_female_gdx_lipid_sex_bias.pdf"),
   plot = ps1c,
   # 48 mm, not 37.4: two scatters, two-line axis titles and a two-line stats
   # block do not fit in 37 mm without the text landing on the data
@@ -330,7 +331,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
 
-repo_s1d <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s1d <- FCGL_REPO
 dir_s1d <- file.path(repo_s1d, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 ## ---- data ----
@@ -571,7 +572,7 @@ ps1d <- ps1d +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1D_lipid_volcano_XXT_vs_XXO.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1D_lipid_volcano_XXT_vs_XXO.pdf"),
   plot = ps1d,
   width = w_s1d,
   height = h_s1d,
@@ -603,7 +604,7 @@ library(readxl)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-repo_s1e <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s1e <- FCGL_REPO
 
 ## ---- data ----
 tts1e <- read.csv(file.path(repo_s1e, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv"),
@@ -826,7 +827,7 @@ ps1e <- ps1e +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1E_lipid_volcano_XYT_vs_XYT_WT.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1E_lipid_volcano_XYT_vs_XYT_WT.pdf"),
   plot = ps1e,
   width = w_s1e,
   height = h_s1e,
@@ -860,7 +861,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-dir_s1fi <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model"
+dir_s1fi <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model")
 
 ## ---- data ----
 str_s1fi <- read.csv(file.path(dir_s1fi, "lipids_with_structure.csv"))
@@ -960,7 +961,7 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
     )
 
   ggsave(
-    filename = sprintf("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS1%s_%s_structural_effects.pdf",
+    filename = sprintf(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1%s_%s_structural_effects.pdf"),
                        emit_struct$panel[match(cl, emit_struct$class)], cl),
     plot = p_c + p_db + plot_layout(ncol = 2),
     width = 2.7413,

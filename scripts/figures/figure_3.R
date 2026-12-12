@@ -38,6 +38,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(rhdf5)
@@ -45,9 +46,9 @@ library(readxl)
 library(decoupleR)
 library(ggplot2)
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 model_file <- file.path(repo, "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5")
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # R² per factor (rows) x view (columns), in %
 r2 <- h5read(model_file, "variance_explained/r2_per_factor/single_group")
@@ -169,9 +170,9 @@ library(ggplot2)
 library(ggforce)
 library(igraph)
 
-f3_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/03_gonadal_sex_biased_regulatory_circuitry"
-f1_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f3_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry")
+f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 col_f <- "#E54141"; col_m <- "#4173D8"
 
@@ -242,9 +243,9 @@ library(dplyr)
 library(ggplot2)
 library(ggforce)
 
-f3_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/03_gonadal_sex_biased_regulatory_circuitry"
-f1_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f3_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry")
+f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 col_f <- "#E54141"; col_m <- "#4173D8"
 
@@ -334,7 +335,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 W3E <- 44; H3E <- 40
 
 data <- read.csv(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+  fcgl_path("fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
   check.names = FALSE,
   stringsAsFactors = FALSE,
   header = FALSE
@@ -509,7 +510,7 @@ library(limma)
 library(decoupleR)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-kd_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_lipidomics"
+kd_dir <- "fcgl_paper/primary_heps_lipidomics"  # old-path key; files resolved by fcgl_path()
 
 # Final page size of these panels in the assembled figure (mm). The panels are
 # drawn at this size, so the point sizes in fcgl_theme.R are the printed sizes.
@@ -713,7 +714,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 
 
 ## ---- knockdown t-values ----
-kd_lip <- clean_lipid_data(read.csv(file.path(kd_dir, "lipidomics_20250423transfections.csv"), check.names = FALSE))
+kd_lip <- clean_lipid_data(read.csv(fcgl_path(kd_dir, "lipidomics_20250423transfections.csv"), check.names = FALSE))
 kd_mat <- as.matrix(kd_lip[, -1])
 rownames(kd_mat) <- kd_lip$Lipid
 stopifnot(!any(duplicated(rownames(kd_mat))))
@@ -728,11 +729,11 @@ colnames(kd_contr) <- kd_genes
 kd_t <- eBayes(contrasts.fit(lmFit(kd_mat, kd_design), kd_contr))$t
 
 # check against the saved workflow output
-kd_saved <- read.csv(file.path(kd_dir, "results/validation/knockdown_t_table.csv"), check.names = FALSE)
+kd_saved <- read.csv(fcgl_path(kd_dir, "results/validation/knockdown_t_table.csv"), check.names = FALSE)
 stopifnot(max(abs(kd_t[kd_saved$ID, kd_genes] - as.matrix(kd_saved[, kd_genes]))) < 1e-10)
 
 ## ---- network ----
-kd_net <- read.csv(file.path(kd_dir, "hepatocyte_gene_lipid_network_full_SIF.csv"))
+kd_net <- read.csv(fcgl_path(kd_dir, "hepatocyte_gene_lipid_network_full_SIF.csv"))
 names(kd_net) <- c("source", "target", "mor")
 kd_net <- kd_net[grepl("[(]", kd_net$target), ]
 
@@ -867,10 +868,10 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 # 140 x 127 mm with 15.4-22 pt type, placed at 0.30 scale.
 W3I <- 44; H3I <- 40
 
-prot_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/cyp2c38_ko_phenotyping/proteomics"
+prot_dir <- "fcgl_paper/cyp2c38_ko_phenotyping/proteomics"  # old-path key; files resolved by fcgl_path()
 res_dir <- file.path(prot_dir, "JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
 
-prot <- read.csv(file.path(res_dir, "Full_dataset_V1.csv"), check.names = FALSE)
+prot <- read.csv(fcgl_path(res_dir, "Full_dataset_V1.csv"), check.names = FALSE)
 cyp <- prot[prot$Gene == "Cyp2c38", ]
 stopifnot(nrow(cyp) == 1)
 
@@ -888,7 +889,7 @@ cyp_df <- cyp %>%
     sex      = factor(sex, levels = c("Female", "Male"))
   )
 
-limma_res <- read.csv(file.path(res_dir, "Limma_results_V1.csv"), check.names = FALSE)
+limma_res <- read.csv(fcgl_path(res_dir, "Limma_results_V1.csv"), check.names = FALSE)
 cyp_ann <- limma_res %>%
   filter(
     Gene == "Cyp2c38",
@@ -1184,7 +1185,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
   }))
 }
 
-ulm_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup"
+ulm_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup")
 
 jk_edges <- read.csv(file.path(ulm_dir, "ULM_matched_lipid_edges.csv"))
 jk_summary <- read.csv(file.path(ulm_dir, "ULM_summary.csv"))

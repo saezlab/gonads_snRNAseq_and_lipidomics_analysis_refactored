@@ -43,6 +43,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(edgeR)
@@ -82,8 +83,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
 
 # csb33x salmon matrix: two header rows (condition labels, then column names)
 s7_read_csb <- function(id) {
-  f <- file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                 paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
+  f <- fcgl_path("fcgl_paper/figure_source_data", paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
   h1 <- strsplit(readLines(f, n = 1), "\t")[[1]]
   x <- read.delim(f, skip = 1, check.names = FALSE, stringsAsFactors = FALSE)
   cond <- trimws(h1[-(1:2)])
@@ -97,11 +97,11 @@ s7_read_csb <- function(id) {
 }
 
 s7g_raw <- s7_read_csb("csb335")
-s7g_meta <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv")
+s7g_meta <- read.csv(fcgl_path("oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv"))
 stopifnot(all(colnames(s7g_raw$counts) %in% s7g_meta$sample))
 s7g_fit <- s7_fit_limma(s7g_raw$counts, s7g_raw$gene_name, s7g_raw$condition, s7g_raw$block, control = "VO")
 write.csv(s7g_fit$tab,
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+          fcgl_path("fcgl_paper/figure_source_data/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"),
           row.names = FALSE)
 
 s7g_lab <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
@@ -183,7 +183,7 @@ p_s7g_c <- ggplot(s7g_hm, aes(x = treatment, y = gene_id, fill = lfc)) +
 p_s7g <- p_s7g_a + p_s7g_b + p_s7g_c + plot_layout(widths = c(0.8, 1.2, 0.75))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS16A_lipid_treatment_transcriptional_response.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS16A_lipid_treatment_transcriptional_response.pdf"),
   p_s7g,
   # Taller: the 30 gene rows of the heatmap overprinted each other at 65.8 mm
   # and the caption was cut off mid-word.
@@ -212,7 +212,7 @@ library(dplyr)
 library(tidyr)
 
 s7h_raw <- read.csv(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/cyp2c38_ko_phenotyping/Organ-collection-database---both-batches.csv",
+  fcgl_path("fcgl_paper/cyp2c38_ko_phenotyping/Organ-collection-database---both-batches.csv"),
   check.names = FALSE, stringsAsFactors = FALSE
 )[, 1:5]
 names(s7h_raw) <- c("Label", "Sex", "Genotype", "BW_g", "LW_g")
@@ -300,7 +300,7 @@ p_s7h <- ggplot(s7h, aes(x = genotype, y = value)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS16B_Cyp2c38_hetKO_liver_body_weight.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS16B_Cyp2c38_hetKO_liver_body_weight.pdf"),
   p_s7h,
   # Half width: "Liver / body weight (%)" and the genotype counts did not fit
   # in 43.4 mm and were cut to "/ body weig".

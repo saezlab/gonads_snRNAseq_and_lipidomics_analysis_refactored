@@ -44,6 +44,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -52,7 +53,7 @@ library(dplyr)
 library(data.table)
 library(tidyr)
 
-res_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current"
+res_dir <- file.path(FCGL_REPO, "results/current")
 s9a_genes <- data.frame(
   gene = c("Glul", "Axin2", "Lgr5", "Znrf3", "Epas1", "Vegfa", "Bnip3", "Vhl"),
   programme = rep(c("Wnt/β-catenin", "HIF2α–VHL"), each = 4)
@@ -89,7 +90,7 @@ s9a <- s9a %>%
     txt_col = ifelse(abs(t) > 5, "white", "black")
   )
 write.csv(dplyr::mutate(s9a, context = gsub("\n", " ", context)),
-          file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data", "FigS20A_wnt_hif2a_sex_t.csv"),
+          fcgl_path("fcgl_paper/figure_source_data", "FigS20A_wnt_hif2a_sex_t.csv"),
           row.names = FALSE)
 
 p_s9a <- ggplot(s9a, aes(x = context, y = gene, fill = t)) +
@@ -124,7 +125,7 @@ p_s9a <- ggplot(s9a, aes(x = context, y = gene, fill = t)) +
   guides(fill = guide_colourbar(title.position = "top", title.hjust = 0.5))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS20A_wnt_hif2a_sex_bias.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS20A_wnt_hif2a_sex_bias.pdf"),
   p_s9a,
   width = SUPP$half, height = 58, units = "mm", device = cairo_pdf
 )

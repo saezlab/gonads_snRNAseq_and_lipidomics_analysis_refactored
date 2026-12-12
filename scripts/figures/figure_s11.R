@@ -63,13 +63,14 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
 e_s5d <- new.env()
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData", envir = e_s5d)
+load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5d)
 lip_s5d <- e_s5d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5d)
 stopifnot(nrow(lip_s5d) == 1254, !anyDuplicated(lip_s5d$ID))
@@ -128,7 +129,7 @@ st_s5d <- st_s5d[order(st_s5d$set, st_s5d$carbons, st_s5d$double_bonds), ]
 write.csv(transform(st_s5d, median_t = round(median_t, 3), pct_female_biased = round(pct_female_biased, 1),
                     p_ranksum_vs_other = signif(p_ranksum_vs_other, 3), p_signedrank_vs_0 = signif(p_signedrank_vs_0, 3),
                     fdr_ranksum = signif(fdr_ranksum, 3), fdr_signedrank = signif(fdr_signedrank, 3)),
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/FigS11AB_acyl_chain_sex_bias.csv",
+          fcgl_path("fcgl_paper/figure_source_data/FigS11AB_acyl_chain_sex_bias.csv"),
           row.names = FALSE)
 print(st_s5d[st_s5d$chain %in% c("22:1", "18:0", "16:0") & st_s5d$set != "sphingoid base",
              c("set", "chain", "n_species", "n_classes", "median_t", "pct_female_biased", "p_ranksum_vs_other", "p_signedrank_vs_0")],
@@ -185,7 +186,7 @@ p_s5d <- ggplot() +
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS11A_acyl_chain_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS11A_acyl_chain_sex_bias.pdf"),
   plot = p_s5d,
   width = 2.7413,
   height = 5.1580,
@@ -215,7 +216,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
 e_s5e <- new.env()
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData", envir = e_s5e)
+load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5e)
 lip_s5e <- e_s5e$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5e)
 stopifnot(nrow(lip_s5e) == 1254)
@@ -280,7 +281,7 @@ p_s5e <- ggplot() +
   guides(colour = guide_legend(override.aes = list(size = 1.6)))
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS11B_sphingolipid_nacyl_length_sex_bias.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS11B_sphingolipid_nacyl_length_sex_bias.pdf"),
   plot = p_s5e,
   # full width (was 69.5 mm): the chain-length axis and the legend were crowded
   width = SUPP$full / 25.4,

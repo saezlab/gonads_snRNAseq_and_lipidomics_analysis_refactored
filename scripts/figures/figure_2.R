@@ -38,6 +38,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -45,7 +46,7 @@ library(ggplot2)
 library(ggridges)
 library(ggtext)
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 
 # scaled pseudobulk matrix (split in three CSVs, merged by gene)
 rna <- Reduce(function(a, b) merge(a, b, by = "gene"),
@@ -95,7 +96,7 @@ p <- ggplot(pc1, aes(x = PC1, y = ct, fill = allosome_type)) +
         axis.text.y = element_markdown(size = 9, family = "Arial", vjust = 0),
         axis.ticks = element_line(colour = "black"))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2B_PC1_ridgeline_XX_vs_XY.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2B_PC1_ridgeline_XX_vs_XY.pdf"),
        p, width = 1.9, height = 2.1, device = cairo_pdf)
 
 
@@ -109,7 +110,7 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fi
 
 library(ggplot2)
 
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData")
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 tt <- ttop_full_list[["XY vs XX"]][["Hepatocytes"]]
 tt <- tt[complete.cases(tt), ]
 tt$P.Value <- ifelse(-log10(tt$P.Value) > 25, 10^-25, tt$P.Value)
@@ -165,7 +166,7 @@ p <- ggplot(tt, aes(logFC, y)) +
         axis.title.x = element_text(margin = margin(t = 2)),
         plot.margin = margin(8, 6, 4, 4))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2B_volcano_hepatocytes_XY_vs_XX.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2B_volcano_hepatocytes_XY_vs_XX.pdf"),
        p, width = 2.0, height = 2.1, device = cairo_pdf)
 
 
@@ -180,7 +181,7 @@ library(ggplot2)
 library(ggridges)
 library(ggtext)
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 
 # scaled pseudobulk matrix (split in three CSVs, merged by gene)
 rna <- Reduce(function(a, b) merge(a, b, by = "gene"),
@@ -239,7 +240,7 @@ p <- ggplot(pc1, aes(x = PC1, y = ct, fill = gonadal_type)) +
         axis.line.y.right = element_blank(),
         axis.ticks = element_line(colour = "black"))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2C_PC1_ridgeline_Ovaries_vs_Testes.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2C_PC1_ridgeline_Ovaries_vs_Testes.pdf"),
        p, width = 2.1, height = 2.1, device = cairo_pdf)
 
 
@@ -253,7 +254,7 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fi
 
 library(ggplot2)
 
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData")
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 tt <- ttop_full_list[["Testes vs Ovaries"]][["Hepatocytes"]]
 tt <- tt[complete.cases(tt), ]
 tt$P.Value <- ifelse(-log10(tt$P.Value) > 25, 10^-25, tt$P.Value)
@@ -320,7 +321,7 @@ p <- ggplot(tt, aes(logFC, y)) +
         axis.title.x = element_text(margin = margin(t = 11)),
         plot.margin = margin(10, 14, 4, 4))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2C_volcano_hepatocytes_Testes_vs_Ovaries.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2C_volcano_hepatocytes_Testes_vs_Ovaries.pdf"),
        p, width = 2.15, height = 2.1, device = cairo_pdf)
 
 
@@ -335,7 +336,7 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fi
 library(ggplot2)
 library(ggtext)
 
-pb <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk"
+pb <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk")
 gdx <- read.csv(file.path(pb, "gdxrh/gdhxr_groups_tval_df.csv"), check.names = FALSE)
 fcg <- read.csv(file.path(pb, "tval_full_df.csv"), check.names = FALSE)
 d <- merge(gdx[, c("ID", "testes_gonadosectomy")], fcg[, c("ID", "Testes vs Ovaries_tval_Hepatocytes")], by = "ID")
@@ -383,7 +384,7 @@ p <- ggplot(d, aes(fcg, gdx)) +
         axis.title.y = element_markdown(size = 10, family = "Arial", halign = 0.5, lineheight = 1.15),
         plot.margin = margin(6, 8, 2, 2))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2D_FCG_vs_GDX_gonadal_sex_bias.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2D_FCG_vs_GDX_gonadal_sex_bias.pdf"),
        p, width = 2.45, height = 2.3, device = cairo_pdf)
 
 
@@ -401,9 +402,9 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fi
 
 library(ggplot2)
 
-xen <- as.data.frame(readxl::read_excel("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/xenium/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
+xen <- as.data.frame(readxl::read_excel(fcgl_path("fcgl_paper/xenium/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx"),
                                         sheet = "All_Hepatocytes_Sex"))
-panel <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/xenium/FCGL_Xenium_Panel.csv")
+panel <- read.csv(fcgl_path("fcgl_paper/xenium/FCGL_Xenium_Panel.csv"))
 d <- xen[xen$names %in% panel$Gene[panel$Reason == "gdg"], ]
 cat("gdg genes plotted:", nrow(d), "of", sum(panel$Reason == "gdg"), "\n")
 
@@ -450,7 +451,7 @@ p <- ggplot(d, aes(p, fc)) +
         axis.title.y = element_text(margin = margin(r = 4)),
         plot.margin = margin(2, 6, 4, 14))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels/Fig2F_Xenium_hepatocyte_sex_DE.pdf",
+ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2F_Xenium_hepatocyte_sex_DE.pdf"),
        p, width = 2.3, height = 3.1, device = cairo_pdf)
 
 
@@ -487,8 +488,8 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
-hdir2 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman"
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
+hdir2 <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path()
 
 # Final page sizes (mm). The row is 159 mm wide and holds four panels: the 2H
 # cartoon (25 mm, drawn at assembly) plus these three, lettered I-K to match the
@@ -506,7 +507,7 @@ coh_cols <- c(`≤50 y` = "#e54141", `>50 y` = "#7a7a7a")
 
 ## ---- 2I: direction agreement in bulk hepatocytes ----
 res2 <- do.call(rbind, lapply(names(runs2), function(r) {
-  d <- read.csv(file.path(hdir2, sprintf("human_rahman_mousehuman_sex_overall_%s.csv", runs2[[r]])))
+  d <- read.csv(fcgl_path(hdir2, sprintf("human_rahman_mousehuman_sex_overall_%s.csv", runs2[[r]])))
   k <- abs(d$mouse_t) > MOUSE_SIG_T2 & !is.na(d$human_t)
   a <- sum(sign(d$mouse_t[k]) == sign(d$human_t[k])); bt <- binom.test(a, sum(k), 0.5)
   data.frame(cohort = r, n = sum(k), agree = a / sum(k),
@@ -541,8 +542,7 @@ fcgl_save(p2i, "Fig2I_human_direction_agreement.pdf", W2I, H2HUM, dir = panel_di
 ## ---- mouse contrasts mapped to human (as the S4C section of figure_s4.R) ----
 # The gonadal mapping is checked against the per-gene file that
 # preprocessing_04_human_snrnaseq.R wrote, so the two routes cannot drift.
-load(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper",
-               "gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current",
+load(file.path(FCGL_REPO, "results/current",
                "02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 mt2 <- function(ct) { h <- ttop_full_list[[ct]]$Hepatocytes; setNames(h$t_Hepatocytes, h$ID) }
 mouse2 <- list(gonadal = mt2("Testes vs Ovaries"), chromosomal = mt2("XY vs XX"))
@@ -558,13 +558,13 @@ is_sex_linked2 <- function(sym)
   grepl("Y$|^TTTY|^LINC00278$|^ZFY|^UTY$|^PRKY$|^TBL1Y$", sym) |
   sym %in% X_ESCAPE2 | sym %in% Y_GENES2
 
-orth2 <- read.csv(file.path(hdir2, "human_rahman_orthologs_resolved.csv"), stringsAsFactors = FALSE)
+orth2 <- read.csv(fcgl_path(hdir2, "human_rahman_orthologs_resolved.csv"), stringsAsFactors = FALSE)
 o1s2 <- orth2[!is.na(orth2$human) & orth2$in_data & orth2$reciprocal, c("mouse", "human")]
 o1s2 <- o1s2[!duplicated(o1s2$human) & !duplicated(o1s2$mouse), ]
 o1s2 <- o1s2[!is_sex_linked2(o1s2$human), ]
 
 pair2 <- function(run) {
-  lim <- read.csv(file.path(hdir2, sprintf("human_rahman_limma_all_contrasts_%s.csv", run)))
+  lim <- read.csv(fcgl_path(hdir2, sprintf("human_rahman_limma_all_contrasts_%s.csv", run)))
   lim <- lim[lim$contrast == "sex_overall", ]
   d <- data.frame(mouse = o1s2$mouse, human = o1s2$human,
                   gonadal = unname(mouse2$gonadal[o1s2$mouse]),
@@ -573,7 +573,7 @@ pair2 <- function(run) {
   d[complete.cases(d), ]
 }
 pairs2 <- lapply(runs2, pair2)
-chk2 <- read.csv(file.path(hdir2, "human_rahman_mouse_human_sexbias_age_le50_min20.csv"))
+chk2 <- read.csv(fcgl_path(hdir2, "human_rahman_mouse_human_sexbias_age_le50_min20.csv"))
 d50 <- pairs2[[1]]
 stopifnot(nrow(chk2) == nrow(d50), setequal(chk2$human, d50$human),
           max(abs(chk2$mouse_t - d50$gonadal[match(chk2$human, d50$human)])) < 1e-8)

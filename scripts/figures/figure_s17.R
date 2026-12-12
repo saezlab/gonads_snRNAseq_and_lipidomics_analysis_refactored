@@ -43,6 +43,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -51,7 +52,7 @@ library(dplyr)
 library(data.table)
 
 s4b <- data.table::fread(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/zonation_score_per_nucleus.csv.gz",
+  fcgl_path("fcgl_paper/fcg_sci/zonation_score_per_nucleus.csv.gz"),
   select = c("sample_name", "gonadal_type", "group", "zonation_score", "scorable", "zonation_type_score")
 ) %>%
   as.data.frame() %>%
@@ -141,7 +142,7 @@ p_s4b <- ggplot(s4b_sc, aes(x = zonation_score, fill = fill)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS17B_zonation_score_assignment.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS17B_zonation_score_assignment.pdf"),
   p_s4b,
   width = 2.7413, height = 2.7413, units = "in", device = cairo_pdf
 )

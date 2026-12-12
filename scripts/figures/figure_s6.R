@@ -32,6 +32,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
@@ -47,7 +48,7 @@ library(patchwork)
 # while SCpubr copies it gets this script killed. Take the metadata, release
 # the object, and hand SCpubr a metadata-only stand-in: same plot, ~1/100th the
 # memory.
-fcg <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/annotated.rds")
+fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/annotated.rds"))
 fcg$cell_type <- Seurat::Idents(fcg)
 n_cells_s2i <- ncol(fcg)
 # Keep every nucleus but only two features: do_BarPlot reads metadata only, and
@@ -103,7 +104,7 @@ combined <- (p_gonad | p_allosome) +
         legend.key.size = unit(3, "mm"))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS6A_celltype_proportions_gonad_vs_allosome.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS6A_celltype_proportions_gonad_vs_allosome.pdf"),
   plot   = combined,
   width = W_S2I / 25.4,
   height = H_S2I / 25.4,
@@ -188,7 +189,7 @@ rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/pathway_scores_df_all.RData")
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/pathway_scores_df_all.RData"))
 pr <- as.data.frame(pathway_results)
 pr <- pr[grepl("^Testes vs Ovaries_tval_", pr$condition), ]
 
@@ -243,7 +244,7 @@ p <- ggplot() +
 # coord_fixed, so the page must keep the 17.9 : 7.4 aspect of the canvas or the
 # panel letterboxes inside it
 W_S2J <- 80; H_S2J <- 40
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS6B_pathway_enrichment_heatmap.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS6B_pathway_enrichment_heatmap.pdf"),
        p, width = W_S2J / 25.4, height = H_S2J / 25.4, device = cairo_pdf)
 
 
@@ -278,7 +279,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 rec_s6c <- c("Ghr", "Esr1", "Ar", "Esr2", "Gper1")
 ct_s6c <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
 
-pb_s6c <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+pb_s6c <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 md_s6c <- pb_s6c@meta.data
 cnt_s6c <- SeuratObject::LayerData(pb_s6c, assay = "RNA", layer = "counts")
 rm(pb_s6c)
@@ -304,7 +305,7 @@ tab_s6c <- bind_rows(
   arrange(cell_type, factor(gonadal_type, levels = c("All", "Ovaries", "Testes")), gene) %>%
   mutate(across(c(mean_cpm, sd_cpm, median_cpm), ~ signif(.x, 4)))
 print(as.data.frame(tab_s6c %>% filter(cell_type == "Hepatocytes")))
-write.csv(tab_s6c, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS8_hormone_receptor_expression_by_celltype.csv",
+write.csv(tab_s6c, fcgl_path("fcgl_paper/figure_source_data/TableS8_hormone_receptor_expression_by_celltype.csv"),
           row.names = FALSE)
 
 ## ---- plot ----
@@ -342,7 +343,7 @@ p_s6c <- ggplot(long_s6c, aes(gene, cpm + 0.1, colour = gonadal_type, fill = gon
   )
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS6C_hormone_receptor_expression_by_celltype.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS6C_hormone_receptor_expression_by_celltype.pdf"),
   plot = p_s6c,
   width = SUPP$full / 25.4,
   height = 52 / 25.4,

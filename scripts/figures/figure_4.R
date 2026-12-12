@@ -26,6 +26,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(Seurat)
@@ -33,9 +34,9 @@ library(dplyr)
 library(ggplot2)
 library(tidyr)
 
-dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci"
+dir <- "fcgl_paper/fcg_sci"  # old-path key; files resolved by fcgl_path()
 
-fcg_heps <- readRDS(file.path(dir, "pcppheps_score.rds"))
+fcg_heps <- readRDS(fcgl_path(dir, "pcppheps_score.rds"))
 
 stopifnot("zonation_type_score" %in% colnames(fcg_heps[[]]))
 stopifnot(all(c("sample_name", "gonadal_type") %in% colnames(fcg_heps[[]])))
@@ -162,7 +163,7 @@ p_combined <- ggplot(heps_long, aes(x = sex_zone, y = proportion, fill = sex_zon
   )
 
 ggsave(
-  filename = file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels", "Fig4A_PC_PP_nuclei_proportions.pdf"),
+  filename = fcgl_path("fcgl_paper/figure_panels", "Fig4A_PC_PP_nuclei_proportions.pdf"),
   plot = p_combined,
   width = 1.35, height = 2.4, units = "in",
   device = cairo_pdf
@@ -173,7 +174,7 @@ write.csv(
   heps_long %>%
     select(sample_name, gonadal_type, n_nuclei, sex_zone, proportion) %>%
     arrange(gonadal_type, sample_name, sex_zone),
-  file.path(dir, "zonation_proportions_score_per_animal.csv"),
+  fcgl_path(dir, "zonation_proportions_score_per_animal.csv"),
   row.names = FALSE
 )
 
@@ -193,14 +194,14 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
-src_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data"
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
+src_dir <- "fcgl_paper/figure_source_data"  # old-path key; files resolved by fcgl_path()
 
 # Final page size of this panel in the assembled figure (mm). The panel is drawn
 # at this size, so the point sizes in fcgl_theme.R are the sizes that print.
 W4B <- 42; H4B <- 50
 
-fish4b <- read.csv(file.path(src_dir, "section2_zonation_long.csv")) %>%
+fish4b <- read.csv(fcgl_path(src_dir, "section2_zonation_long.csv")) %>%
   filter(zone != "intermediate")
 stopifnot(
   nrow(fish4b) == 12, length(unique(fish4b$core)) == 6,
@@ -266,8 +267,8 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-ttop_file <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv"
-counts_file <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
+ttop_file <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv")
+counts_file <- file.path(FCGL_REPO, "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -514,7 +515,7 @@ library(ggplot2)
 library(ggtext)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-xen_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/xenium"
+xen_dir <- "fcgl_paper/xenium"  # old-path key; files resolved by fcgl_path()
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -644,9 +645,9 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 }
 
 ## ---- data ----
-dge <- read_excel(file.path(xen_dir, "DGE_hepatocytes_results.xlsx"), sheet = "Portal_vs_Central")
-sex <- read_excel(file.path(xen_dir, "Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx"), sheet = "All_Hepatocytes_Sex")
-panel <- read_csv(file.path(xen_dir, "FCGL_Xenium_Panel.csv"), show_col_types = FALSE)
+dge <- read_excel(fcgl_path(xen_dir, "DGE_hepatocytes_results.xlsx"), sheet = "Portal_vs_Central")
+sex <- read_excel(fcgl_path(xen_dir, "Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx"), sheet = "All_Hepatocytes_Sex")
+panel <- read_csv(fcgl_path(xen_dir, "FCGL_Xenium_Panel.csv"), show_col_types = FALSE)
 gdg_genes <- unique(panel$Gene[panel$Reason == "gdg"])
 
 thr <- 0.5
@@ -757,7 +758,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 # Input / output
 # ----------------------------
 
-input_file <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/maldimsi/expt2_analysed_extra_plot_var_20260518-1.csv"
+input_file <- fcgl_path("fcgl_paper/maldimsi/expt2_analysed_extra_plot_var_20260518-1.csv")
 
 output_dir <- dirname(input_file)
 input_stem <- tools::file_path_sans_ext(basename(input_file))

@@ -80,6 +80,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 suppressPackageStartupMessages({
@@ -87,8 +88,8 @@ suppressPackageStartupMessages({
 })
 set.seed(123)
 
-p14_root <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci"
-out_dir <- file.path(p14_root, "gonad_dependent_at_p14")
+p14_root <- "fcgl_paper/p14_sci"  # old-path key; files resolved by fcgl_path()
+out_dir <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/gonad_dependent_at_p14")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # identical to voom_s3f() of figure_s7.R
@@ -109,8 +110,7 @@ hep_counts <- function(path, cell = "Hepatocytes") {
 
 ## ---- adult: FCG gonadal sex bias ------------------------------------------
 
-fcg <- hep_counts(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci",
-                            "fcg_pseudobulks.rds"))
+fcg <- hep_counts(fcgl_path("fcgl_paper/fcg_sci", "fcg_pseudobulks.rds"))
 stopifnot(ncol(fcg$counts) == 43)
 gon <- factor(fcg$meta$gonadal_type, levels = c("Ovaries", "Testes"))
 des <- model.matrix(~ gon)
@@ -122,8 +122,7 @@ rm(fcg)
 
 ## ---- adult: male gonadectomy ----------------------------------------------
 
-gdx <- hep_counts(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci",
-                            "gdx_pseudobulks.rds"))
+gdx <- hep_counts(fcgl_path("fcgl_paper/gdx_sci", "gdx_pseudobulks.rds"))
 grp <- factor(gsub("-", "_", gdx$meta$group))
 gdes <- model.matrix(~ 0 + grp); colnames(gdes) <- levels(grp)
 gdx_tt <- topTable(eBayes(contrasts.fit(voom_fit(gdx$counts, grp, gdes),
@@ -161,7 +160,7 @@ gonad_dependent <- sb$gene[sb$reversed]
 
 ## ---- P14 sex bias ----------------------------------------------------------
 
-p14 <- hep_counts(file.path(p14_root, "p14_pseudobulks.rds"))
+p14 <- hep_counts(fcgl_path(p14_root, "p14_pseudobulks.rds"))
 sex <- factor(p14$meta$sex, levels = c("female", "male"))
 print(table(sex))
 stopifnot(ncol(p14$counts) == 6L, all(table(sex) == 3L))
@@ -265,8 +264,8 @@ suppressPackageStartupMessages({
 })
 set.seed(123)
 
-p14_root <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci"
-out_dir <- file.path(p14_root, "gonad_dependent_at_p14")
+p14_root <- "fcgl_paper/p14_sci"  # old-path key; files resolved by fcgl_path()
+out_dir <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/gonad_dependent_at_p14")
 
 voom_fit <- function(counts, group, design) {
   y <- DGEList(counts)
@@ -283,7 +282,7 @@ hep_counts <- function(path, cell = "Hepatocytes") {
 
 ## ---- refit P14, keeping the fit object (we need the standard errors) -------
 
-p14 <- hep_counts(file.path(p14_root, "p14_pseudobulks.rds"))
+p14 <- hep_counts(fcgl_path(p14_root, "p14_pseudobulks.rds"))
 sex <- factor(p14$meta$sex, levels = c("female", "male"))
 stopifnot(ncol(p14$counts) == 6L, all(table(sex) == 3L))
 des <- model.matrix(~ sex)
@@ -333,7 +332,7 @@ sets <- read.csv(file.path(out_dir, "gene_sets.csv"), stringsAsFactors = FALSE)
 gd <- sets[sets$gonad_dependent, c("gene", "fcg_t", "fcg_fdr", "gdx_t")]
 
 # the adult logFC, from the same FCG fit used to define the set
-fcg <- hep_counts("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+fcg <- hep_counts(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 gon <- factor(fcg$meta$gonadal_type, levels = c("Ovaries", "Testes"))
 fdes <- model.matrix(~ gon)
 fcg_tt <- topTable(eBayes(voom_fit(fcg$counts, gon, fdes)), coef = "gonTestes",
@@ -379,8 +378,8 @@ library(dplyr)
 library(patchwork)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-dir_p14 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/p14_sci/gonad_dependent_at_p14"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels"
+dir_p14 <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/gonad_dependent_at_p14")
+panel_dir <- fcgl_path("fcgl_paper/supp_figures/.build/panels")
 
 pw <- read.csv(file.path(dir_p14, "power_and_effect_size.csv"), stringsAsFactors = FALSE)
 pc <- read.csv(file.path(dir_p14, "positive_control_sex_chromosome.csv"), stringsAsFactors = FALSE)
@@ -397,7 +396,7 @@ cat(sprintf("A: %d gonad-dependent genes with |adult logFC| >= 1\n", nrow(big)))
 # should show no gonadal bias - but that is the claim being made here, so it is
 # computed from the same FCG fit rather than asserted by plotting them at x = 0.
 suppressPackageStartupMessages({library(Seurat); library(limma); library(edgeR)})
-fp <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+fp <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 fmd <- fp@meta.data[fp@meta.data$cell_type == "Hepatocytes", , drop = FALSE]
 fcnt <- as.matrix(SeuratObject::LayerData(fp, assay = "RNA", layer = "counts"))[, rownames(fmd)]
 rm(fp)
@@ -520,7 +519,7 @@ library(Seurat)
 library(edgeR)
 library(limma)
 
-dir_ha <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/hormone_arms"
+dir_ha <- "fcgl_paper/gdx_sci/hormone_arms"  # old-path key; files resolved by fcgl_path()
 contr_ha <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g_v - f_s_v",
               m_testo_vs_veh = "m_g_t - m_g_v", m_e2_vs_veh = "m_g_e - m_g_v",
               f_testo_vs_veh = "f_g_t - f_g_v", f_e2_vs_veh = "f_g_e - f_g_v",
@@ -533,7 +532,7 @@ restore_ha <- function(t_mat, fdr_sex) { # rows = features, cols = contrasts
     pct_towards_male = 100 * mean(sign(t_mat[sb, k]) == s))))
 }
 
-pb_ha <- readRDS(file.path(dir_ha, "gdx_pseudobulks_8group.rds"))
+pb_ha <- readRDS(fcgl_path(dir_ha, "gdx_pseudobulks_8group.rds"))
 md_ha <- pb_ha@meta.data[pb_ha@meta.data$cell_type == "Hepatocytes", ]
 cnt_ha <- as.matrix(SeuratObject::LayerData(pb_ha, assay = "RNA", layer = "counts"))[, rownames(md_ha)]
 rm(pb_ha)
@@ -552,8 +551,8 @@ print(sapply(split(de_ha$adj.P.Val < 0.05, de_ha$contrast), sum))
 t_ha <- sapply(names(contr_ha), function(k) de_ha$t[de_ha$contrast == k])
 fdr_sex_ha <- de_ha$adj.P.Val[de_ha$contrast == "sham_sex"]
 rg_ha <- restore_ha(t_ha, fdr_sex_ha); print(rg_ha, digits = 3)
-write.csv(de_ha, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS10a_hormone_replacement_hepatocyte_genes.csv", row.names = FALSE)
-write.csv(rg_ha, file.path(dir_ha, "restoration_genes.csv"), row.names = FALSE)
+write.csv(de_ha, fcgl_path("fcgl_paper/figure_source_data/TableS10a_hormone_replacement_hepatocyte_genes.csv"), row.names = FALSE)
+write.csv(rg_ha, fcgl_path(dir_ha, "restoration_genes.csv"), row.names = FALSE)
 
 
 ### Fig. S8 - Data 4: hormone replacement, liver lipids (S8D) ###
@@ -576,9 +575,9 @@ write.csv(rg_ha, file.path(dir_ha, "restoration_genes.csv"), row.names = FALSE)
 library(dplyr)
 library(limma)
 
-dir_ha <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/hormone_arms"
+dir_ha <- "fcgl_paper/gdx_sci/hormone_arms"  # old-path key; files resolved by fcgl_path()
 read_msdial_ha <- function(f, mode) {
-  x <- read.delim(file.path(dir_ha, f), skip = 4, check.names = FALSE, quote = "")
+  x <- read.delim(fcgl_path(dir_ha, f), skip = 4, check.names = FALSE, quote = "")
   qc <- grep("^QC", names(x), value = TRUE)
   x$mode <- mode; x$avg_qc <- rowMeans(x[, qc]); x$qc_cv <- apply(x[, qc], 1, function(v) sd(v) / mean(v))
   x
@@ -592,13 +591,14 @@ lip_ha <- lip_ha %>% group_by(`Metabolite name`) %>%
 stopifnot(nrow(lip_ha) == 1210)
 samp_ha <- grep("^csb177-", names(lip_ha), value = TRUE)
 mouse_ha <- sub("^csb177-0*([0-9]+)_.*$", "csb177_\\1", samp_ha)
-meta_ha <- readxl::read_xlsx("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/sci_metadata.xlsx", sheet = "metadata")
+# sheet "metadata" of gdx_sci/sci_metadata.xlsx, converted to CSV (2026-12-12)
+meta_ha <- read.csv(fcgl_path("fcgl_paper/gdx_sci/sci_metadata.xlsx"), check.names = FALSE)
 stopifnot(all(sub("^csb177-[0-9]+_", "", samp_ha) == meta_ha$group[match(mouse_ha, meta_ha$sequencing_name)]))
 keep_ha <- samp_ha[!mouse_ha %in% meta_ha$sequencing_name[meta_ha$pump_status == "no"]]
 feature_cols_ha <- c("Alignment ID", "mode", "Average Rt(min)", "Average Mz", "Metabolite name", "Adduct type", "Ontology",
                      "Formula", "INCHIKEY", "Fill %", "S/N average", "avg_qc", "qc_cv", "n_features", "modes_detected")
 write.csv(lip_ha[, c(feature_cols_ha, keep_ha, grep("^QC", names(lip_ha), value = TRUE))],
-          file.path(dir_ha, "lipidomics_gdxhr_merged_38mice.csv"), row.names = FALSE)
+          fcgl_path(dir_ha, "lipidomics_gdxhr_merged_38mice.csv"), row.names = FALSE)
 
 lipx_ha <- lip_ha[!grepl("^IS", lip_ha$Ontology), ]
 m_lip_ha <- log2(as.matrix(lipx_ha[, keep_ha])); rownames(m_lip_ha) <- lipx_ha$`Metabolite name`
@@ -615,8 +615,8 @@ dl_ha <- do.call(rbind, lapply(names(contr_ha), function(k) {
 print(sapply(split(dl_ha$adj.P.Val < 0.05, dl_ha$contrast), sum))
 tl_ha <- sapply(names(contr_ha), function(k) dl_ha$t[dl_ha$contrast == k])
 rl_ha <- restore_ha(tl_ha, dl_ha$adj.P.Val[dl_ha$contrast == "sham_sex"]); print(rl_ha, digits = 3)
-write.csv(dl_ha, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS10b_hormone_replacement_lipids.csv", row.names = FALSE)
-write.csv(rl_ha, file.path(dir_ha, "restoration_lipids.csv"), row.names = FALSE)
+write.csv(dl_ha, fcgl_path("fcgl_paper/figure_source_data/TableS10b_hormone_replacement_lipids.csv"), row.names = FALSE)
+write.csv(rl_ha, fcgl_path(dir_ha, "restoration_lipids.csv"), row.names = FALSE)
 
 
 ### Fig. S8 - Hormone replacement restores the sex axis (S8C-D) ###
@@ -630,11 +630,11 @@ write.csv(rl_ha, file.path(dir_ha, "restoration_lipids.csv"), row.names = FALSE)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-dir_ha <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/hormone_arms"
+dir_ha <- "fcgl_paper/gdx_sci/hormone_arms"  # old-path key; files resolved by fcgl_path()
 lab_ha <- c(m_gdx_vs_sham = "GDX vs sham", m_testo_vs_veh = "GDX + T vs GDX", m_e2_vs_veh = "GDX + E2 vs GDX",
             f_gdx_vs_sham = "GDX vs sham", f_testo_vs_veh = "GDX + T vs GDX", f_e2_vs_veh = "GDX + E2 vs GDX")
 panel_ha <- function(file, what, out) {
-  r <- read.csv(file.path(dir_ha, file))
+  r <- read.csv(fcgl_path(dir_ha, file))
   r$sex <- factor(ifelse(substr(r$contrast, 1, 1) == "m", "Males", "Females"), levels = c("Males", "Females"))
   r$lab <- factor(lab_ha[r$contrast], levels = rev(unique(lab_ha)))
   r$dir <- ifelse(r$rho_with_sex > 0, "male", "female")
@@ -666,7 +666,7 @@ panel_ha <- function(file, what, out) {
       plot.title.position = "plot",
       plot.margin = margin(10, 16, 2, 2)
     )
-  ggsave(file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", out),
+  ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", out),
          plot = p, width = SUPP$half / 25.4, height = 52 / 25.4, units = "in", device = cairo_pdf)
 }
 panel_ha("restoration_genes.csv", "Hepatocyte genes", "FigS8C_hormone_replacement_genes.pdf")
@@ -687,8 +687,7 @@ tab <- merge(tab,
                      "min_detectable_logFC", "powered", "ci_excludes_adult")],
              by = "gene", all.x = TRUE)
 write.csv(tab,
-          file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                    "TableS9_p14_gonad_dependent_sex_bias.csv"),
+          fcgl_path("fcgl_paper/figure_source_data", "TableS9_p14_gonad_dependent_sex_bias.csv"),
           row.names = FALSE)
 cat(sprintf("Table S9 (file TableS9_*): %d genes (%d gonad-dependent)\n", nrow(tab), sum(tab$gonad_dependent)))
 

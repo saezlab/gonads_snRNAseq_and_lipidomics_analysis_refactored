@@ -39,6 +39,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(edgeR)
@@ -77,8 +78,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
 
 # csb33x salmon matrix: two header rows (condition labels, then column names)
 s7_read_csb <- function(id) {
-  f <- file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                 paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
+  f <- fcgl_path("fcgl_paper/figure_source_data", paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
   h1 <- strsplit(readLines(f, n = 1), "\t")[[1]]
   x <- read.delim(f, skip = 1, check.names = FALSE, stringsAsFactors = FALSE)
   cond <- trimws(h1[-(1:2)])
@@ -160,7 +160,7 @@ p_s7d <- ggplot(s7d_bar, aes(x = condition, y = frac)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS15B_knockdown_transcriptional_checks.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS15B_knockdown_transcriptional_checks.pdf"),
   p_s7d,
   # Taller: at 37.9 mm the y-axis title was clipped and the FDR labels collided.
   width = 2.7413, height = 1.8504, units = "in", device = cairo_pdf
@@ -238,8 +238,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
 
 # csb33x salmon matrix: two header rows (condition labels, then column names)
 s7_read_csb <- function(id) {
-  f <- file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                 paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
+  f <- fcgl_path("fcgl_paper/figure_source_data", paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
   h1 <- strsplit(readLines(f, n = 1), "\t")[[1]]
   x <- read.delim(f, skip = 1, check.names = FALSE, stringsAsFactors = FALSE)
   cond <- trimws(h1[-(1:2)])
@@ -252,14 +251,14 @@ s7_read_csb <- function(id) {
        block = factor(rep(seq_len(ncol(m) / k), each = k)))  # replicate = consecutive block
 }
 
-s7e_dir25 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq"
+s7e_dir25 <- "fcgl_paper/primary_heps_rnaseq"  # old-path key; files resolved by fcgl_path()
 
 # 2025-03 rounds: symbol count matrix + metadata in sample order; two blocks
 s7e_read_2025_03 <- function(d) {
-  x <- read.csv(file.path(s7e_dir25, paste0(d, "transfections"),
+  x <- read.csv(fcgl_path(s7e_dir25, paste0(d, "transfections"),
                           paste0("merged_counts_matrix_", d, "transfections_with_gene_symbols.csv")),
                 check.names = FALSE, stringsAsFactors = FALSE)
-  md <- read.csv(file.path(s7e_dir25, paste0(d, "transfections"), "metadata.csv"),
+  md <- read.csv(fcgl_path(s7e_dir25, paste0(d, "transfections"), "metadata.csv"),
                  fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
   stopifnot(identical(colnames(x)[-1], md$sample), !anyDuplicated(x[[1]]))
   m <- as.matrix(x[, -1]); rownames(m) <- x[[1]]
@@ -270,13 +269,13 @@ s7e_read_2025_03 <- function(d) {
 }
 # 2025-04-23 round: parsed as in figure_3.R (3E); block from csb275_1..24
 s7e_read_2025_04 <- function() {
-  data <- read.csv(file.path(s7e_dir25, "20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
+  data <- read.csv(fcgl_path(s7e_dir25, "20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
                    check.names = FALSE, stringsAsFactors = FALSE, header = FALSE)
   groups <- trimws(as.character(unlist(data[1, -1])))
   samples <- as.character(unlist(data[2, -1]))
   m <- as.matrix(data[-c(1, 2), -1]); mode(m) <- "numeric"
   rownames(m) <- as.character(unlist(data[-c(1, 2), 1])); colnames(m) <- samples
-  md <- read.csv(file.path(s7e_dir25, "20250423transfections/metadata.csv"),
+  md <- read.csv(fcgl_path(s7e_dir25, "20250423transfections/metadata.csv"),
                  fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
   md <- md[match(samples, md$sample), ]
   stopifnot(identical(md$group, groups), all(m == round(m)))
@@ -293,7 +292,7 @@ s7e_rounds <- list(
   "CSB334 (2026-10)" = c(s7_read_csb("csb334"), control = "Neg2"),
   "CSB336 (2026-11)" = c(s7_read_csb("csb336"), control = "Neg2")
 )
-s7e_meta334 <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv")
+s7e_meta334 <- read.csv(fcgl_path("oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv"))
 stopifnot(all(colnames(s7e_rounds[["CSB334 (2026-10)"]]$counts) %in% s7e_meta334$sample))
 
 # target gene(s) per siRNA (symbol matching is case-insensitive for 2025 labels)
@@ -312,7 +311,7 @@ for (rnd in names(s7e_rounds)) {
   fit <- s7_fit_limma(r$counts, r$gene_name, r$condition, r$block, control = r$control, keep_genes = tg)
   if (rnd == "CSB334 (2026-10)") {
     write.csv(fit$tab,
-              "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
+              fcgl_path("fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"),
               row.names = FALSE)
   }
   ctl <- fit$condition == r$control
@@ -331,7 +330,7 @@ for (rnd in names(s7e_rounds)) {
 s7e_eff <- bind_rows(s7e_eff); s7e_pts <- bind_rows(s7e_pts)
 
 # lipid outcome: on-target ULM score, 2025-04-23 round (Table S9)
-s7e_ulm <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv") %>%
+s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv")) %>%
   filter(tolower(source) == condition) %>%
   transmute(round = "2025-04-23", gene = source, ulm_score = score, ulm_p = p_value)
 print(s7e_ulm)
@@ -353,7 +352,7 @@ s7e_eff <- s7e_eff %>%
       round %in% c("2025-03-19", "2025-03-25") ~ "not validated",
       TRUE ~ "no lipidomics"))
 write.csv(s7e_eff,
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS19_knockdown_efficiency_all_rounds.csv",
+          fcgl_path("fcgl_paper/figure_source_data/TableS19_knockdown_efficiency_all_rounds.csv"),
           row.names = FALSE)
 print(as.data.frame(s7e_eff[, c("round", "sirna", "gene", "control_cpm", "frac_remaining", "logFC", "adj.P.Val", "status", "lipid_outcome")]), digits = 3)
 print(table(s7e_eff$round, s7e_eff$status))
@@ -433,7 +432,7 @@ p_s7e_tab <- ggplot(s7e_tab, aes(x = col, y = row_id, label = txt)) +
 p_s7e <- p_s7e_bar + p_s7e_tab + plot_layout(widths = c(1, 2.1))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS15C_knockdown_efficiency_all_rounds.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS15C_knockdown_efficiency_all_rounds.pdf"),
   p_s7e,
   width = 5.8369, height = 3.7315, units = "in", device = cairo_pdf
 )
@@ -493,8 +492,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
 
 # csb33x salmon matrix: two header rows (condition labels, then column names)
 s7_read_csb <- function(id) {
-  f <- file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data",
-                 paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
+  f <- fcgl_path("fcgl_paper/figure_source_data", paste0("salmon.merged.gene_counts_length_scaled_", id, ".tsv"))
   h1 <- strsplit(readLines(f, n = 1), "\t")[[1]]
   x <- read.delim(f, skip = 1, check.names = FALSE, stringsAsFactors = FALSE)
   cond <- trimws(h1[-(1:2)])
@@ -507,15 +505,15 @@ s7_read_csb <- function(id) {
        block = factor(rep(seq_len(ncol(m) / k), each = k)))  # replicate = consecutive block
 }
 
-s7f_dir25 <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq/20250423transfections"
+s7f_dir25 <- "fcgl_paper/primary_heps_rnaseq/20250423transfections"  # old-path key; files resolved by fcgl_path()
 # 2025-04-23 round, parsed as in figure_3.R (3E); replicate block from csb275_1..24
-s7f_data <- read.csv(file.path(s7f_dir25, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
+s7f_data <- read.csv(fcgl_path(s7f_dir25, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
                      check.names = FALSE, stringsAsFactors = FALSE, header = FALSE)
 s7f_groups <- trimws(as.character(unlist(s7f_data[1, -1])))
 s7f_samples <- as.character(unlist(s7f_data[2, -1]))
 s7f_m <- as.matrix(s7f_data[-c(1, 2), -1]); mode(s7f_m) <- "numeric"
 rownames(s7f_m) <- as.character(unlist(s7f_data[-c(1, 2), 1])); colnames(s7f_m) <- s7f_samples
-s7f_md <- read.csv(file.path(s7f_dir25, "metadata.csv"), fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
+s7f_md <- read.csv(fcgl_path(s7f_dir25, "metadata.csv"), fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
 s7f_md <- s7f_md[match(s7f_samples, s7f_md$sample), ]
 stopifnot(identical(s7f_md$group, s7f_groups))
 s7f_well <- as.integer(sub("csb275_", "", s7f_md$sample_name))
@@ -639,7 +637,7 @@ p_s7f_c <- ggplot(s7f_2c, aes(y = gene_name, x = logFC)) +
 p_s7f <- p_s7f_a + p_s7f_b + p_s7f_c + plot_layout(widths = c(1, 1, 0.85))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS15D_shared_vs_specific_knockdown_response.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS15D_shared_vs_specific_knockdown_response.pdf"),
   p_s7f,
   # Taller: the heatmap gene rows overprinted each other at 67.8 mm.
   width = 5.8369, height = 3.2283, units = "in", device = cairo_pdf

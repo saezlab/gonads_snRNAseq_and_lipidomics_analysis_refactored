@@ -37,19 +37,20 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-hdir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman"
+hdir <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path()
 runs  <- c("≤50 y" = "age_le50_min20", ">50 y" = "age_gt50_min20")
 # Bulk hepatocytes only; the per-compartment rows are S21B.
 comps <- c(Overall = "sex_overall")
 MOUSE_SIG_T <- 5.4
 
 res <- do.call(rbind, lapply(names(runs), function(r) do.call(rbind, lapply(names(comps), function(cm) {
-  d <- read.csv(file.path(hdir, sprintf("human_rahman_mousehuman_%s_%s.csv", comps[[cm]], runs[[r]])))
+  d <- read.csv(fcgl_path(hdir, sprintf("human_rahman_mousehuman_%s_%s.csv", comps[[cm]], runs[[r]])))
   k <- abs(d$mouse_t) > MOUSE_SIG_T & !is.na(d$human_t)
   a <- sum(sign(d$mouse_t[k]) == sign(d$human_t[k])); bt <- binom.test(a, sum(k), 0.5)
   data.frame(cohort = r, compartment = cm, n_orth = nrow(d), n = sum(k), agree = a / sum(k),
@@ -86,7 +87,7 @@ p <- ggplot(res, aes(compartment, 100 * agree, group = cohort)) +
   theme(axis.line = element_line(linewidth = 0.3), axis.ticks = element_line(linewidth = 0.3),
         axis.text = element_text(colour = "black"), legend.position = "top",
         legend.key.size = unit(3, "mm"), legend.margin = margin(0, 0, 0, 0))
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS9A_human_sexbias_direction_agreement.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS9A_human_sexbias_direction_agreement.pdf"),
        p, width = 69.63, height = 45.28, units = "mm", device = cairo_pdf)
 
 
@@ -106,8 +107,8 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-hdir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/human/rahman"
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData")
+hdir <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path()
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 mt <- function(ct) { h <- ttop_full_list[[ct]]$Hepatocytes; setNames(h$t_Hepatocytes, h$ID) }
 mouse <- list(gonadal = mt("Testes vs Ovaries"), chromosomal = mt("XY vs XX"))
 
@@ -122,13 +123,13 @@ Y_GENES  <- c("USP9Y","DDX3Y","UTY","KDM5D","EIF1AY","RPS4Y1","RPS4Y2","NLGN4Y",
 is_sex_linked <- function(sym)
   grepl("Y$|^TTTY|^LINC00278$|^ZFY|^UTY$|^PRKY$|^TBL1Y$", sym) |
   sym %in% X_ESCAPE | sym %in% Y_GENES
-orth <- read.csv(file.path(hdir, "human_rahman_orthologs_resolved.csv"), stringsAsFactors = FALSE)
+orth <- read.csv(fcgl_path(hdir, "human_rahman_orthologs_resolved.csv"), stringsAsFactors = FALSE)
 o1s <- orth[!is.na(orth$human) & orth$in_data & orth$reciprocal, c("mouse", "human")]
 o1s <- o1s[!duplicated(o1s$human) & !duplicated(o1s$mouse), ]
 o1s <- o1s[!is_sex_linked(o1s$human), ]
 
 pair <- function(run) {
-  lim <- read.csv(file.path(hdir, sprintf("human_rahman_limma_all_contrasts_%s.csv", run)))
+  lim <- read.csv(fcgl_path(hdir, sprintf("human_rahman_limma_all_contrasts_%s.csv", run)))
   lim <- lim[lim$contrast == "sex_overall", ]
   d <- data.frame(mouse = o1s$mouse, human = o1s$human,
                   gonadal = unname(mouse$gonadal[o1s$mouse]),
@@ -139,7 +140,7 @@ pair <- function(run) {
 d50 <- pair("age_le50_min20"); dall <- pair("age_gt50_min20")
 
 # check against the per-gene gonadal file preprocessing_04 wrote
-chk <- read.csv(file.path(hdir, "human_rahman_mouse_human_sexbias_age_le50_min20.csv"))
+chk <- read.csv(fcgl_path(hdir, "human_rahman_mouse_human_sexbias_age_le50_min20.csv"))
 stopifnot(nrow(chk) == nrow(d50), setequal(chk$human, d50$human),
           max(abs(chk$mouse_t - d50$gonadal[match(chk$human, d50$human)])) < 1e-8,
           max(abs(chk$human_t - d50$human_t[match(chk$human, d50$human)])) < 1e-8)
@@ -194,7 +195,7 @@ pG3 <- ggplot(rho, aes(cohort, rho, fill = contrast)) +
         legend.justification = c(1, 1), legend.key.size = unit(3, "mm"))
 
 p <- pG1 + pG2 + pG3 + plot_layout(widths = c(1, 1, 0.6))
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS9B_human_sexbias_vs_mouse_gonadal_chromosomal.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS9B_human_sexbias_vs_mouse_gonadal_chromosomal.pdf"),
        p, width = 148.26, height = 57.24, units = "mm", device = cairo_pdf)
 
 

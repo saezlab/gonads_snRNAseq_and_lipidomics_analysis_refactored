@@ -53,6 +53,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -64,8 +65,8 @@ library(Seurat)
 library(UCell)
 library(Matrix)
 
-s8e_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci"
-s8e_nuc <- data.table::fread(file.path(s8e_dir, "zonation_score_per_nucleus.csv.gz")) %>%
+s8e_dir <- "fcgl_paper/fcg_sci"  # old-path key; files resolved by fcgl_path()
+s8e_nuc <- data.table::fread(fcgl_path(s8e_dir, "zonation_score_per_nucleus.csv.gz")) %>%
   as.data.frame() %>%
   dplyr::rename(cell = V1) %>%
   dplyr::filter(group != "XYT-WT")
@@ -83,7 +84,7 @@ message(sprintf("assigned: score %.1f%%, two-marker %.1f%% of %d nuclei",
 stopifnot(round(pct_score, 1) == 84.9, round(pct_binary, 1) == 67.3)
 
 ## ---- variant 6: re-score without the most abundant marker of each pole ----
-det <- read.csv(file.path(s8e_dir, "zonation_score_marker_detection.csv"), stringsAsFactors = FALSE)
+det <- read.csv(fcgl_path(s8e_dir, "zonation_score_marker_detection.csv"), stringsAsFactors = FALSE)
 pc_markers <- det$gene[det$zone == "Pericentral" & det$kept]
 pp_markers <- det$gene[det$zone == "Periportal" & det$kept]
 top_pc <- det$gene[det$zone == "Pericentral" & det$kept][which.max(det$detection[det$zone == "Pericentral" & det$kept])]
@@ -92,7 +93,7 @@ stopifnot(top_pc == "Gsta3", top_pp == "Cps1")
 pc_red <- setdiff(pc_markers, top_pc)
 pp_red <- setdiff(pp_markers, top_pp)
 
-heps <- readRDS(file.path(s8e_dir, "pcppheps_score.rds"))
+heps <- readRDS(fcgl_path(s8e_dir, "pcppheps_score.rds"))
 counts_mat <- GetAssayData(heps, assay = "RNA", layer = "counts")
 rm(heps); invisible(gc())
 stopifnot(all(s8e_nuc$cell %in% colnames(counts_mat)))
@@ -168,11 +169,11 @@ s8e_summary <- s8e_mouse %>%
 print(as.data.frame(s8e_summary), digits = 3)
 stopifnot(all(s8e_summary$n_female == 21), all(s8e_summary$n_male == 22))
 
-src_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data"
+src_dir <- "fcgl_paper/figure_source_data"  # old-path key; files resolved by fcgl_path()
 write.csv(dplyr::mutate(s8e_mouse, variant = gsub("\n", " ", variant)),
-          file.path(src_dir, "TableS22_zonation_assignment_robustness_per_mouse.csv"), row.names = FALSE)
+          fcgl_path(src_dir, "TableS22_zonation_assignment_robustness_per_mouse.csv"), row.names = FALSE)
 write.csv(dplyr::mutate(s8e_summary, variant = gsub("\n", " ", variant)),
-          file.path(src_dir, "TableS22_zonation_assignment_robustness_summary.csv"), row.names = FALSE)
+          fcgl_path(src_dir, "TableS22_zonation_assignment_robustness_summary.csv"), row.names = FALSE)
 
 ## ---- plot -----------------------------------------------------------------
 # p as plotmath: a x 10^b below 0.001, otherwise three decimals
@@ -238,7 +239,7 @@ p_s8e <- ggplot(s8e_mouse, aes(x = variant, y = prop_pc)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS19A_zonation_assignment_robustness.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS19A_zonation_assignment_robustness.pdf"),
   p_s8e,
   width = 5.8369, height = 3.1949, units = "in", device = cairo_pdf
 )
@@ -263,7 +264,7 @@ library(dplyr)
 library(data.table)
 
 s8f_all <- data.table::fread(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/zonation_assignment_comparison/B1_per_gene_tstats.csv.gz"
+  fcgl_path("fcgl_paper/fcg_sci/zonation_assignment_comparison/B1_per_gene_tstats.csv.gz")
 ) %>% as.data.frame()
 stopifnot(!anyNA(s8f_all$t_original), !anyNA(s8f_all$t_alternate))
 
@@ -283,14 +284,14 @@ s8f_stats <- s8f_all %>%
 print(as.data.frame(s8f_stats), digits = 3)
 
 # cross-check against the summary written by the comparison workflow
-b1 <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/zonation_assignment_comparison/B1_contrast_comparison.csv")
+b1 <- read.csv(fcgl_path("fcgl_paper/fcg_sci/zonation_assignment_comparison/B1_contrast_comparison.csv"))
 chk <- dplyr::inner_join(b1, s8f_stats, by = "contrast")
 stopifnot(nrow(chk) == 7, all(abs(chk$r_t.x - chk$r_t.y) < 0.001),
           all(abs(chk$sign_agreement - chk$sign_agreement_all) < 0.001))
 
-src_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data"
-write.csv(s8f_all, gzfile(file.path(src_dir, "TableS23_score_vs_two_marker_per_gene_t.csv.gz")), row.names = FALSE)
-write.csv(s8f_stats, file.path(src_dir, "TableS23_score_vs_two_marker_summary.csv"), row.names = FALSE)
+src_dir <- "fcgl_paper/figure_source_data"  # old-path key; files resolved by fcgl_path()
+write.csv(s8f_all, gzfile(fcgl_path(src_dir, "TableS23_score_vs_two_marker_per_gene_t.csv.gz")), row.names = FALSE)
+write.csv(s8f_stats, fcgl_path(src_dir, "TableS23_score_vs_two_marker_summary.csv"), row.names = FALSE)
 
 # Two lines each: at four facets across 148 mm a strip is ~34 mm wide, and
 # "Sex, hepatocyte pseudobulk" on one line was cut to "ex, hepatocyte pseudobu"
@@ -351,7 +352,7 @@ p_s8f <- ggplot(s8f, aes(x = t_original, y = t_alternate)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS19B_score_vs_two_marker_per_gene.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS19B_score_vs_two_marker_per_gene.pdf"),
   p_s8f,
   # a little taller (was 47 mm) for the two-line strips and four-line annotations
   width = SUPP$full, height = 56, units = "mm", device = cairo_pdf
@@ -380,8 +381,8 @@ library(dplyr)
 library(tidyr)
 library(data.table)
 
-res_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current"
-s8g_markers <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv",
+res_dir <- file.path(FCGL_REPO, "results/current")
+s8g_markers <- read.csv(fcgl_path("james_misc/gene_lists/Zonation_Genes.csv"),
                         stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
 names(s8g_markers)[1:2] <- c("gene", "zone")
 s8g_markers <- dplyr::filter(s8g_markers, zone %in% c("Pericentral", "Periportal"))
@@ -425,7 +426,7 @@ s8g <- s8g %>%
     txt_col = ifelse(abs(t) > 5, "white", "black")
   )
 write.csv(dplyr::mutate(s8g, context = gsub("\n", " ", context)),
-          file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data", "FigS19C_zonation_marker_sex_t.csv"),
+          fcgl_path("fcgl_paper/figure_source_data", "FigS19C_zonation_marker_sex_t.csv"),
           row.names = FALSE)
 
 p_s8g <- ggplot(s8g, aes(x = context, y = gene, fill = t)) +
@@ -464,7 +465,7 @@ p_s8g <- ggplot(s8g, aes(x = context, y = gene, fill = t)) +
   guides(fill = guide_colourbar(title.position = "top", title.hjust = 0.5))
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS19C_zonation_marker_sex_bias.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS19C_zonation_marker_sex_bias.pdf"),
   p_s8g,
   # full width now that the two marker sets sit side by side (was 69.5 x 85 mm).
   # 82, not 88: S18 carries S9E + S9F + S9G and the page caps at 246 mm.

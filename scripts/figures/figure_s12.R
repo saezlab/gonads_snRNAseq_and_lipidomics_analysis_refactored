@@ -57,6 +57,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -64,9 +65,9 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggforce)
 
-cm_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/factor1_tf_to_lipid_expanded_species"
-f1_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels"
+cm_dir <- file.path(FCGL_REPO, "results/causal_modelling/factor1_tf_to_lipid_expanded_species")
+f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis")
+panel_dir <- fcgl_path("fcgl_paper/supp_figures/.build/panels")
 
 col_f <- "#E54141"; col_m <- "#4173D8"; col_na <- "#9a9a9a"
 col_kd <- "#E8890C"; col_six <- "#a8a8a8"; col_no <- "#8c8c8c"

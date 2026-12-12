@@ -44,6 +44,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -51,7 +52,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-s5a_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
+s5a_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 s5a_tot <- read.csv(file.path(s5a_dir, "threshold_sensitivity_total.csv"))
 s5a_met <- read.csv(file.path(s5a_dir, "optimal_threshold_metrics.csv"))
 
@@ -109,7 +110,7 @@ p_s5a <- ggplot(s5a_tot, aes(x = threshold, y = proportion, fill = zonation)) +
   )
 
 ggsave(
-  file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS23A_interaction_threshold_sensitivity.pdf"),
+  fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS23A_interaction_threshold_sensitivity.pdf"),
   p_s5a,
   width = 2.7413, height = 1.6378, units = "in", device = cairo_pdf
 )
@@ -123,7 +124,7 @@ library(dplyr)
 library(tidyr)
 
 data <- read.csv(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+  fcgl_path("fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
   check.names = FALSE,
   stringsAsFactors = FALSE,
   header = FALSE
@@ -152,7 +153,7 @@ coldata <- data.frame(
 )
 
 zonation_genes <- read.csv(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv",
+  fcgl_path("james_misc/gene_lists/Zonation_Genes.csv"),
   stringsAsFactors = FALSE
 )
 
@@ -232,7 +233,7 @@ p <- ggplot(dot_df, aes(x = condition, y = gene)) +
   )
 
 ggsave(
-  filename = file.path("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels", "FigS23C_prim_hep_zonation_marker_dotplot.pdf"),
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS23C_prim_hep_zonation_marker_dotplot.pdf"),
   plot = p,
   # half width, not full: at 148 mm this dot plot is 247 mm tall, taller than a
   # page on its own. Width here is set by the number of conditions, not the

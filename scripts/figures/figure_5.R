@@ -30,6 +30,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -37,7 +38,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggtext)
 
-f5_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
+f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -249,7 +250,7 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f5_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
+f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 
 cnt5b <- read.csv(file.path(f5_dir, "panel_source_data/Fig5B_selected_gene_counts.csv")) %>%
   filter(version == "revised_reoptimized")
@@ -290,8 +291,8 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-f5_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
-f1_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 cls_order <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
 prop5c <- read.csv(file.path(f5_dir, "panel_source_data/Fig5C_faithful_butterfly_proportions.csv")) %>%
@@ -414,8 +415,8 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggforce)
 
-f5_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # wrap long lipid names onto two lines after a ";", "_" or ":" (as Fig. 6E)
 wrap_lipid <- function(s, max_chars = 12) {
@@ -539,7 +540,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 
 data <- read.csv(
-  "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+  fcgl_path("fcgl_paper/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
   check.names = FALSE,
   stringsAsFactors = FALSE,
   header = FALSE
@@ -668,7 +669,7 @@ library(ggtext)
 # 165 x 198 mm with 16-20 pt type, placed at about 0.29 scale.
 W5F <- 50; H5F <- 58
 
-f7_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07"
+f7_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line

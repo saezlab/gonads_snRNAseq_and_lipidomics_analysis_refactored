@@ -33,14 +33,15 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/06_western_diet_and_gene_lipid_circuitry"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Final page size of this panel in the assembled figure (mm). The panel is drawn
 # at this size, so the point sizes in fcgl_theme.R are the sizes that print.
@@ -251,8 +252,8 @@ library(ggtext)
 library(patchwork)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/06_western_diet_and_gene_lipid_circuitry"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -526,8 +527,8 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/06_western_diet_and_gene_lipid_circuitry"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Final page size of this panel in the assembled figure (mm).
 W6D <- 110; H6D <- 76
@@ -541,7 +542,7 @@ stopifnot(
 # Display the Fig. 1 lipid classes in Fig. 1 order, with FAHFA in place of LPG
 # (1 species in CF453). Values are unchanged: E is still computed against all
 # 1,129 eligible lipids, so the bootstrap intervals above remain valid.
-f1_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic"
+f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
 stopifnot(length(cls_f1) == 20, all(cls_f1 %in% n_cls$lipid_class))
 ord6 <- replace(cls_f1, cls_f1 == "LPG", "FAHFA")
@@ -607,13 +608,13 @@ library(ggplot2)
 library(ggforce)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/06_western_diet_and_gene_lipid_circuitry"
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_panels"
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
+panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 net6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6C_network_gain_loss.csv")) %>%
   filter(row_type == "selected_edge")
 # edges.csv is excluded from the repository (.gitignore), so it is kept in figure_source_data
-edges_all <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/cf453_rewiring_edges.csv")
+edges_all <- read.csv(fcgl_path("fcgl_paper/figure_source_data/cf453_rewiring_edges.csv"))
 stopifnot(
   nrow(net6) == 24, all(table(net6$context) == 6),
   sum(!is.na(edges_all$p_SD)) + sum(!is.na(edges_all$p_WD)) == 79030,
@@ -789,8 +790,8 @@ close(con)
 #   rewiring_summary.csv       per gene x context counts vs the background rate
 #   anchor_reproduction.csv    the control check against the published edges
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
-out_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fig6_validated_genes"
+repo <- FCGL_REPO
+out_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 old_wd <- setwd(repo)
@@ -828,7 +829,7 @@ cor_cell <- function(genes, sex, diet, zone) {
 # If this does not match, nothing below is comparable with Figure 6 and the
 # script stops rather than reporting numbers that look like the paper's.
 
-pub <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/cf453_rewiring_edges.csv",
+pub <- read.csv(fcgl_path("fcgl_paper/figure_source_data/cf453_rewiring_edges.csv"),
                 stringsAsFactors = FALSE)
 anchors <- sort(unique(pub$gene))
 cat(sprintf("published edges: %d over %d anchor genes\n", nrow(pub), length(anchors)))

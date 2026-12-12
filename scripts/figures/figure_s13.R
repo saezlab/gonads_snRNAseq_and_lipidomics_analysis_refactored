@@ -52,6 +52,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -59,9 +60,9 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 cm_dir <- file.path(repo, "results/causal_modelling/factor1_tf_to_lipid_expanded_species")
-panel_dir <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels"
+panel_dir <- fcgl_path("fcgl_paper/supp_figures/.build/panels")
 
 source(file.path(repo, "scripts/moon/moon_safe_helpers.R"), local = TRUE)
 moon_check_pkn <- function(pkn) { # stand-in for the cosmosR cleanup step (see header)
