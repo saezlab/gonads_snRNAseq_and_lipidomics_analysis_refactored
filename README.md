@@ -104,6 +104,8 @@ The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
 genes is [Workflow 28](docs/workflow_plans/28_zonation_sex_permutation.md).
+The Figure 4A composition rescored without sex-biased zonation markers is
+[Workflow 29](docs/workflow_plans/29_zonation_sex_neutral_markers.md).
 [Supplementary table files](docs/SUPPLEMENTARY_TABLE_FILES.md) lists the tracked file
 for each supplementary table.
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)

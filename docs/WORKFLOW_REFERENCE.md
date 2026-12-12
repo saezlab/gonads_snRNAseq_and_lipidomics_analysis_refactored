@@ -43,6 +43,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [26](#workflow-26) | Executable; verified run 12 December 2026 | [26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R) | [26_enzyme_panel.md](workflow_plans/26_enzyme_panel.md) |
 | [27](#workflow-27) | Executable; verified run 12 December 2026 | [27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R) | [27_gonadectomy_reversal.md](workflow_plans/27_gonadectomy_reversal.md) |
 | [28](#workflow-28) | Executable; verified run 12 December 2026 | [28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R) | [28_zonation_sex_permutation.md](workflow_plans/28_zonation_sex_permutation.md) |
+| [29](#workflow-29) | Executable; verified run 12 December 2026 | [29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R) | [29_zonation_sex_neutral_markers.md](workflow_plans/29_zonation_sex_neutral_markers.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1837,6 +1838,55 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/workflows/28_zonation_s
 - The threshold is fixed at 4.4, not re-optimised per permutation.
 
 **Code checked:** [scripts/workflows/28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R).
+
+
+## Workflow 29
+
+**Zonation score rebuilt without sex-biased markers — Executable; verified run 12 December 2026**
+
+Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-biased markers and repeat the Figure 4A / Table S22 composition tests (reviewer response: 22 non-sex-biased markers, 19 after the detection filter; 0.43 vs 0.39, p = 0.32; 0.53 vs 0.52, p = 0.91).
+
+**Entry:** `scripts/workflows/29_zonation_sex_neutral_markers.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
+
+**Manuscript references** — [Figure 4A](../results/current_panels.md#fig4a).
+
+**Validation:** --validate-only checks the tracked inputs and reports whether the local object is present; writes nothing.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Curated zonation markers<br>35 pericentral/periportal candidate markers. | `data/RNA/zonation/current/Zonation_Genes.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 02 hepatocyte sex effects<br>Testes vs Ovaries hepatocyte FDR decides which markers are sex-biased. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Scored FCG hepatocyte object<br>280,620 hepatocyte nuclei, 43 mice; count layer and the stored published score. | `$FCGL_ROOT/fcg_sci/pcppheps_score.rds` | 00c<br>--output | Absent locally; restore or generate<br>Local input (2.7 GB), not in the repository; --validate-only runs without it. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Marker sets, rescoring summary and per-mouse composition | `<output>/tables/marker_sets.csv`<br>`<output>/tables/rescore_summary.csv`<br>`<output>/tables/per_mouse_composition.csv`<br>`<output>/tables/published_score_rebuild_audit.csv`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --output |
+| Published 12 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Checks inputs; writes nothing.
+
+```sh
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --validate-only
+```
+
+Rescores all nuclei (about 20 min, about 40 GB RAM).
+
+```sh
+FCGL_ROOT=/path/to/local/data Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --output=results/runs/workflow29_zonation_sex_neutral_DATE
+```
+
+**Important distinctions:**
+
+- The rebuilt published score matches the stored per-nucleus score exactly.
+- Sex-neutral markers (6 PC / 13 PP): pericentral fraction 0.428 vs 0.389 of all nuclei, p = 0.32; 0.531 vs 0.520 of assigned nuclei, p = 0.91.
+
+**Code checked:** [scripts/workflows/29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R).
 
 
 ## Workflow 05b

@@ -428,12 +428,14 @@
       "title": "Per-mouse hepatocyte nucleus composition from score-based zones",
       "state": "output",
       "producer": "19",
-      "workflows": ["05"],
+      "workflows": ["05", "29"],
       "assets": [
         "data/RNA/zonation/current/james_scripts_20261104/preprocessing_02_fcg.R",
-        "docs/workflow_plans/19_manuscript_cohort_panels.md"
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
       ],
-      "note": "The scored-nucleus handoff covers 280,620 hepatocyte nuclei across 43 FCG mice. The per-zone Wilcoxon tests use each mouse's total hepatocyte nuclei as the denominator."
+      "note": "The scored-nucleus handoff covers 280,620 hepatocyte nuclei across 43 FCG mice. The per-zone Wilcoxon tests use each mouse's total hepatocyte nuclei as the denominator. Workflow 29 rescores all nuclei without sex-biased markers (reviewer response): with 19 sex-neutral markers the pericentral fraction is 0.43 versus 0.39 (p = 0.32), and 0.53 versus 0.52 of assigned nuclei (p = 0.91)."
     },
     {
       "refs": ["Fig4B"],
@@ -2034,7 +2036,7 @@
       "05b": "7b99167ea5a8a8ee4905e99a9e78875da57ed0033caef75e1aba02a92d272774",
       "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "73edf0564a1376ed6142cd96504b0e6b8d956901e2de83906857b1da982b5ae4",
+      "07": "c7732bb6caf3c4a6c5efa902a9fe2aa98ff76bc48b9f55eec94dec58d7c3c380",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
@@ -2055,6 +2057,7 @@
       "26": "aac995c153d87ce945253ce0c85709742f63584363f4fdfe607a406e451217d2",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
+      "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",
