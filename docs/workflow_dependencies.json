@@ -3944,6 +3944,91 @@
       ]
     },
     {
+      "id": "27",
+      "name": "Gonadectomy reversal",
+      "entrypoints": [
+        "scripts/workflows/27_gonadectomy_reversal.R"
+      ],
+      "plan": "docs/workflow_plans/27_gonadectomy_reversal.md",
+      "purpose": "Quantify how male gonadectomy reverses the hepatocyte gonadal sex programme at the level of genes, GO modules and inferred TF activity (manuscript Results section 2; reviewer letter, gonadal-relay paragraph).",
+      "status": "Executable; verified run 12 December 2026",
+      "inputs": [
+        {
+          "name": "Workflow 02 hepatocyte sex fit",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Sex t and FDR; 4,103 sex-biased genes.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Workflow 02 gonadectomy fits",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_ttop_list.RData",
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_tval_df.csv"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Male and female gonadectomy t and FDR.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "GO sets and TF regulons",
+          "paths": [
+            "support/m5.all.v2023.2.Mm.symbols.gmt",
+            "support/TF_regulons.RData"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Module definitions and ULM regulons.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Gene, module and TF reversal tables",
+          "paths": [
+            "<output>/tables/sex_biased_genes_gonadectomy.csv",
+            "<output>/tables/go_module_reversal.csv",
+            "<output>/tables/tf_activity_reversal.csv",
+            "<output>/tables/gonadectomy_reversal_statistics.csv",
+            "<output>/tables/gonadectomy_reversal_cited_values.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 12 December 2026 run",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only stops unless the cited 85.0% (3,486/4,103), TF r = -0.65 over 367 TFs, CAR/PPARa/DBP sex scores and FDRs, and Cux2/Bcl6 gene t-values reproduce, and the GO-module summary equals its regression values; writes nothing.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/27_gonadectomy_reversal.R --validate-only",
+          "effect": "Recomputes and checks; writes nothing (about 25 s)."
+        },
+        {
+          "command": "Rscript scripts/workflows/27_gonadectomy_reversal.R --output=results/runs/workflow27_gonadectomy_reversal_DATE",
+          "effect": "Writes the tables."
+        }
+      ],
+      "notes": [
+        "The GO-module figures in the documents (2,391 modules, median r -0.78, 12 above -0.4) do not reproduce; GOBP with at least 15 sex-biased genes gives 1,855 modules, median -0.769, 8 above -0.4.",
+        "Fills the letter's DBP placeholder: male-gonadectomy score +3.38, FDR 0.038."
+      ],
+      "evidence": [
+        "scripts/workflows/27_gonadectomy_reversal.R",
+        "scripts/core/enrichment_analysis.R"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [

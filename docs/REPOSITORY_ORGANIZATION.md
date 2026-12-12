@@ -113,6 +113,10 @@ round trip; see [the pseudobulk input guide](PSEUDOBULK_CSV_INPUTS.md#counts-onl
 The panel list is `data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, and the published run is
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 
+[Workflow 27](workflow_plans/27_gonadectomy_reversal.md) scripts the gonadectomy reversal
+numbers in Results section 2 (85.0%, GO modules, TF activity) from tracked Workflow 02
+outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it

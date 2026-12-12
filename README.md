@@ -100,6 +100,8 @@ perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 fetched with `--fetch` and are not shipped. The chain-length enzyme panel
 (Figure S10A–C and the panel part of Table S15) is
 [Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports.
+The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
+TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.

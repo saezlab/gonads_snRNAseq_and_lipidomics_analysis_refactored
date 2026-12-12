@@ -1933,6 +1933,15 @@
       "role": "Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 3H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
     },
     {
+      "workflows": [
+        "27"
+      ],
+      "sections": [
+        "02"
+      ],
+      "role": "Male-gonadectomy reversal of the hepatocyte sex programme: 85.0% opposite-sign genes, GO-module and TF-activity correlations cited in Results section 2 and the reviewer letter. The GO-module summary in the text does not reproduce; see the Workflow 27 plan."
+    },
+    {
       "workflows": ["25"],
       "sections": ["02"],
       "role": "Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. The letter refers to a new Figure/Table SXYZ that is not yet numbered; outputs are in the section 02 gh_stat5_public_reanalysis folder."
@@ -1973,6 +1982,7 @@
       "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
       "25": "be412701cfd04630d559b77d7e7ee99b6e4894ee1ec7892f3ea45739bd3b7b8d",
       "26": "0fa0d27f02ee7d1cdda57919ec1d6787f5a25bbcdc656968e31b5e8a6a41d012",
+      "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",
@@ -1990,7 +2000,7 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "950e93ce05c3836fdcccbc6d40361c46f674af99993a039297cfb7559fd1d140",
-      "scripts/core": "6073fd52cbf0d5e9e2417466852dd0383762b582b970d0cdfecd936105e859cd",
+      "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
       "scripts/maintenance": "96e9bff0bdb09dbe01370a0c8afe78a43e95191e0b1e2af5d7b4325ef5d7266a",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",

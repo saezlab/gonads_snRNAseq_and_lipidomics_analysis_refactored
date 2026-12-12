@@ -41,6 +41,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [24](#workflow-24) | Executable; verified run 10 December 2026 | [24_maldi_msi.R](../scripts/workflows/24_maldi_msi.R) | [24_maldi_msi.md](workflow_plans/24_maldi_msi.md) |
 | [25](#workflow-25) | Executable; verified run 12 December 2026 | [25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R) | [25_gh_stat5_public_reanalysis.md](workflow_plans/25_gh_stat5_public_reanalysis.md) |
 | [26](#workflow-26) | Executable; verified run 12 December 2026 | [26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R) | [26_enzyme_panel.md](workflow_plans/26_enzyme_panel.md) |
+| [27](#workflow-27) | Executable; verified run 12 December 2026 | [27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R) | [27_gonadectomy_reversal.md](workflow_plans/27_gonadectomy_reversal.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1699,8 +1700,8 @@ Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonad
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Enzyme panel list<br>97 genes in five groups, with the November 2026 as-run t, FDR and calls for comparison. | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | curated<br>all | Local-only; restore or regenerate<br>Tracked. |
-| Counts-only FCG and GDX cell-type pseudobulks<br>Raw counts for edgeR filterByExpr, TMM and voom: FCG 43 mice x 5 cell types; GDX 22 vehicle mice x 5 cell types. | `data/RNA/cell_type_counts/fcg_cell_types/`<br>`data/RNA/cell_type_counts/gdx_cell_types/` | curated<br>all | Local-only; restore or regenerate<br>Tracked; exported from local fcg_sci/fcg_pseudobulks.rds and gdx_sci/gdx_pseudobulks.rds by scripts/maintenance/export_cell_type_counts.R with an exact round trip. |
+| Enzyme panel list<br>97 genes in five groups, with the November 2026 as-run t, FDR and calls for comparison. | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Counts-only FCG and GDX cell-type pseudobulks<br>Raw counts for edgeR filterByExpr, TMM and voom: FCG 43 mice x 5 cell types; GDX 22 vehicle mice x 5 cell types. | `data/RNA/cell_type_counts/fcg_cell_types/`<br>`data/RNA/cell_type_counts/gdx_cell_types/` | curated<br>all | Shipped in Git<br>Tracked; exported from local fcg_sci/fcg_pseudobulks.rds and gdx_sci/gdx_pseudobulks.rds by scripts/maintenance/export_cell_type_counts.R with an exact round trip. |
 | Workflow 02 hepatocyte fit<br>Scaled-expression t and FDR reported beside the voom fit; the letter quotes these t-values. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | 02<br>all | Shipped in Git<br>Tracked. |
 | Workflow 25 gene table<br>GH-pulse responsiveness for the panel-level GH test. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/fcg_vs_gh_stat5_genes.csv` | 25<br>all | Shipped in Git<br>Tracked. |
 
@@ -1737,6 +1738,55 @@ Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enz
 - Panels are plain renders; published artwork comes from the untracked figure_s10.R and is not promoted.
 
 **Code checked:** [scripts/workflows/26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R), [scripts/core/cell_type_counts.R](../scripts/core/cell_type_counts.R), [scripts/maintenance/export_cell_type_counts.R](../scripts/maintenance/export_cell_type_counts.R), [data/RNA/enzyme_panel/enzyme_panel_97_list.csv](../data/RNA/enzyme_panel/enzyme_panel_97_list.csv).
+
+
+## Workflow 27
+
+**Gonadectomy reversal — Executable; verified run 12 December 2026**
+
+Quantify how male gonadectomy reverses the hepatocyte gonadal sex programme at the level of genes, GO modules and inferred TF activity (manuscript Results section 2; reviewer letter, gonadal-relay paragraph).
+
+**Entry:** `scripts/workflows/27_gonadectomy_reversal.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02)
+
+**Supporting role** — Male-gonadectomy reversal of the hepatocyte sex programme: 85.0% opposite-sign genes, GO-module and TF-activity correlations cited in Results section 2 and the reviewer letter. The GO-module summary in the text does not reproduce; see the Workflow 27 plan. See [section 02](../results/current_panels.md#section-02).
+
+**Validation:** --validate-only stops unless the cited 85.0% (3,486/4,103), TF r = -0.65 over 367 TFs, CAR/PPARa/DBP sex scores and FDRs, and Cux2/Bcl6 gene t-values reproduce, and the GO-module summary equals its regression values; writes nothing.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Workflow 02 hepatocyte sex fit<br>Sex t and FDR; 4,103 sex-biased genes. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` | 02<br>all | Shipped in Git<br>Tracked. |
+| Workflow 02 gonadectomy fits<br>Male and female gonadectomy t and FDR. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_ttop_list.RData`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/gdhxr_groups_tval_df.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+| GO sets and TF regulons<br>Module definitions and ULM regulons. | `support/m5.all.v2023.2.Mm.symbols.gmt`<br>`support/TF_regulons.RData` | curated<br>all | Shipped in Git<br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Gene, module and TF reversal tables | `<output>/tables/sex_biased_genes_gonadectomy.csv`<br>`<output>/tables/go_module_reversal.csv`<br>`<output>/tables/tf_activity_reversal.csv`<br>`<output>/tables/gonadectomy_reversal_statistics.csv`<br>`<output>/tables/gonadectomy_reversal_cited_values.csv` | --output |
+| Published 12 December 2026 run | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Recomputes and checks; writes nothing (about 25 s).
+
+```sh
+Rscript scripts/workflows/27_gonadectomy_reversal.R --validate-only
+```
+
+Writes the tables.
+
+```sh
+Rscript scripts/workflows/27_gonadectomy_reversal.R --output=results/runs/workflow27_gonadectomy_reversal_DATE
+```
+
+**Important distinctions:**
+
+- The GO-module figures in the documents (2,391 modules, median r -0.78, 12 above -0.4) do not reproduce; GOBP with at least 15 sex-biased genes gives 1,855 modules, median -0.769, 8 above -0.4.
+- Fills the letter's DBP placeholder: male-gonadectomy score +3.38, FDR 0.038.
+
+**Code checked:** [scripts/workflows/27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R), [scripts/core/enrichment_analysis.R](../scripts/core/enrichment_analysis.R).
 
 
 ## Workflow 05b
