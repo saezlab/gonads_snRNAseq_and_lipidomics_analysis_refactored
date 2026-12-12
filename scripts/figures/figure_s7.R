@@ -41,12 +41,13 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-d <- read.csv("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_rna_concordance.csv")
+d <- read.csv(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_rna_concordance.csv"))
 r <- cor.test(d$RNA, d$proteo)
 cat("genes:", nrow(d), " Pearson r =", round(r$estimate, 3), " p =", format(r$p.value, digits = 3), "\n")
 
@@ -73,7 +74,7 @@ p <- ggplot(d, aes(RNA, proteo)) +
         axis.title = element_text(size = FCG$axis_title),
         plot.margin = margin(6, 8, 2, 2))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7A_proteomics_vs_FCG_gonadal_sex_bias.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7A_proteomics_vs_FCG_gonadal_sex_bias.pdf"),
        p, width = 1.7094, height = 1.7094, device = cairo_pdf)
 
 
@@ -90,7 +91,7 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.bu
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData")
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 tt <- ttop_full_list[["XXT vs XXO"]][["Hepatocytes"]]
 tt <- tt[complete.cases(tt), ]
 stopifnot(tt$logFC[tt$ID == "Cyp2b9"] < 0) # stored as XXT - XXO
@@ -134,7 +135,7 @@ p <- ggplot(tt, aes(logFC, y)) +
         axis.title.x = element_text(margin = margin(t = 2)),
         plot.margin = margin(4, 8, 4, 4))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7B_volcano_hepatocytes_XXT_vs_XXO.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7B_volcano_hepatocytes_XXT_vs_XXO.pdf"),
        p, width = 1.7094, height = 1.8322, device = cairo_pdf)
 
 
@@ -150,7 +151,7 @@ ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.bu
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-repo <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo <- FCGL_REPO
 load(file.path(repo, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"))
 panel <- read.csv(file.path(repo, "support/FCGL_Xenium_Panel.csv"))
 genes <- panel$Gene[panel$Reason != "cell type marker"]
@@ -203,7 +204,7 @@ p <- ggplot(d, aes(y, logFC)) +
         axis.title = element_text(size = FCG$axis_title),
         plot.margin = margin(4, 14, 4, 4))
 
-ggsave("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7C_Xenium_panel_genes_sciRNAseq.pdf",
+ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7C_Xenium_panel_genes_sciRNAseq.pdf"),
        p, width = 1.7094, height = 1.7861, device = cairo_pdf)
 
 
@@ -241,7 +242,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-repo_s3d <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored"
+repo_s3d <- FCGL_REPO
 
 ## ---- data (load_rna_data() + load_metadata() of workflow 02) ----
 rna_s3d <- as.data.frame(read_csv(file.path(repo_s3d, "data/RNA/scaled_RNA_1.csv"), show_col_types = FALSE))
@@ -309,7 +310,7 @@ cat("Chromosome FDR < 0.05:", paste(res_s3d$ID[order(res_s3d$P_chromosome)][seq_
 cat("Interaction FDR < 0.05:", paste(res_s3d$ID[res_s3d$FDR_interaction < 0.05], collapse = ", "), "\n")
 
 write.csv(res_s3d[order(res_s3d$P_interaction), ],
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/S3D_gonad_x_chromosome_hepatocytes.csv",
+          fcgl_path("fcgl_paper/figure_source_data/S3D_gonad_x_chromosome_hepatocytes.csv"),
           row.names = FALSE)
 
 tcrit_s3d <- qt(0.975, fit_s3d$df.total[1])
@@ -388,7 +389,7 @@ p_s3d <- (p_c_s3d + p_i_s3d) +
                   theme = theme(plot.caption = element_text(family = "Arial", size = FCG$annot_small, hjust = 0.5)))
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7D_gonad_x_chromosome_hepatocytes.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7D_gonad_x_chromosome_hepatocytes.pdf"),
   plot = p_s3d,
   width = 5.8369,
   height = 2.9760,
@@ -434,7 +435,7 @@ library(rtracklayer)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-pub_s3e <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/published"
+pub_s3e <- file.path(FCGL_REPO, "data/published")
 ann_s3e <- file.path(pub_s3e, "annotation")
 flank_s3e <- 10000
 
@@ -476,7 +477,7 @@ site_s3e <- lapply(pk_s3e, function(p) unique(gr_s3e$gene_name[overlapsAny(gr_s3
 
 ## ---- expressed genes and sex bias ----
 env_s3e <- new.env()
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"),
      envir = env_s3e)
 tt_s3e <- env_s3e$ttop_full_list[["Testes vs Ovaries"]][["Hepatocytes"]]
 rm(env_s3e)
@@ -493,7 +494,7 @@ cat(sprintf("expressed genes: %d; matched to GENCODE vM23: %d; sex-biased: %d (m
             nrow(tab_s3e), sum(tab_s3e$matched), sum(tab_s3e$bias != "none"),
             sum(tab_s3e$bias != "none" & tab_s3e$matched),
             sum(tab_s3e$bias == "male" & tab_s3e$matched), sum(tab_s3e$bias == "female" & tab_s3e$matched)))
-write.csv(tab_s3e, "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/TableS7_AR_ERa_binding_overlap.csv",
+write.csv(tab_s3e, fcgl_path("fcgl_paper/figure_source_data/TableS7_AR_ERa_binding_overlap.csv"),
           row.names = FALSE)
 
 ## ---- enrichment ----
@@ -555,7 +556,7 @@ p_s3e <- ggplot(st_s3e, aes(set, pct, fill = set)) +
   theme(axis.text.x = element_text(size = FCG$axis_text, lineheight = 0.85))
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7E_AR_ERa_binding_overlap.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7E_AR_ERa_binding_overlap.pdf"),
   plot = p_s3e,
   # Full width (was 69.5 x 39.7 mm). Eight bars across 69.5 mm left ~7 mm per
   # bar, so the two-line "28.1% / 1.27x" bar labels were wider than their bars
@@ -611,7 +612,7 @@ voom_s3f <- function(counts, group, design) {
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----
-pb_s3f <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/fcg_pseudobulks.rds")
+pb_s3f <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
 md_s3f <- pb_s3f@meta.data[pb_s3f@meta.data$cell_type == "Hepatocytes", ]
 cnt_s3f <- as.matrix(SeuratObject::LayerData(pb_s3f, assay = "RNA", layer = "counts"))[, rownames(md_s3f)]
 rm(pb_s3f)
@@ -623,7 +624,7 @@ print(table(gon_s3f))
 cat("FCG genes tested:", nrow(fcg_s3f), " FDR < 0.05:", sum(fcg_s3f$adj.P.Val < 0.05), "\n")
 
 ## ---- GDX: male gonadectomy (m-g-v - m-s-v), hepatocytes ----
-pg_s3f <- readRDS("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_sci/gdx_pseudobulks.rds")
+pg_s3f <- readRDS(fcgl_path("fcgl_paper/gdx_sci/gdx_pseudobulks.rds"))
 mg_s3f <- pg_s3f@meta.data[pg_s3f@meta.data$cell_type == "Hepatocytes", ]
 cg_s3f <- as.matrix(SeuratObject::LayerData(pg_s3f, assay = "RNA", layer = "counts"))[, rownames(mg_s3f)]
 rm(pg_s3f)
@@ -645,7 +646,7 @@ tf_s3f <- data.frame(
 print(tf_s3f, digits = 3)
 
 # for comparison: Aurelien's saved scaled-data limma results (not plotted)
-pbdir_s3f <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk"
+pbdir_s3f <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk")
 env_s3f <- new.env()
 load(file.path(pbdir_s3f, "ttop_full_list.RData"), envir = env_s3f)
 load(file.path(pbdir_s3f, "gdxrh/gdhxr_groups_ttop_list.RData"), envir = env_s3f)
@@ -729,7 +730,7 @@ p_rev_s3f <- ggplot(rv_s3f, aes(set, pct)) +
 p_s3f <- p_tf_s3f + p_rev_s3f + plot_layout(widths = c(2.6, 1.05))
 
 ggsave(
-  filename = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels/FigS7F_GH_responsive_TFs_gonadectomy.pdf",
+  filename = fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7F_GH_responsive_TFs_gonadectomy.pdf"),
   plot = p_s3f,
   # Full width (was 69.5 x 38 mm). At half width the left sub-panel was only
   # ~45 mm across, so the hand-drawn legend at x = 2.02-2.5 needed more than the
@@ -769,7 +770,7 @@ ggsave(
 
 library(limma)
 
-dir_lerko <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/GSE36514"
+dir_lerko <- file.path(FCGL_REPO, "data/published/GSE36514")
 files_lerko <- c(
   GSE36514_series_matrix.txt.gz = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36514/matrix/GSE36514_series_matrix.txt.gz",
   GPL11533.annot.gz = "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL11nnn/GPL11533/annot/GPL11533.annot.gz"
@@ -806,12 +807,12 @@ cat("Esr1 Welch t-test p (for comparison):",
     signif(t.test(m_lerko["Esr1", 4:6], m_lerko["Esr1", 1:3])$p.value, 3), "\n")
 print(head(tt_lerko[, c("logFC", "t", "P.Value", "adj.P.Val")], 5))
 write.csv(data.frame(gene = rownames(tt_lerko), tt_lerko),
-          "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/figure_source_data/GSE36514_LERKO_limma.csv",
+          fcgl_path("fcgl_paper/figure_source_data/GSE36514_LERKO_limma.csv"),
           row.names = FALSE)
 
 ## ---- the FCG gonadal hepatocyte programme in LERKO liver ----
 env_lerko <- new.env()
-load("/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
+load(file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"),
      envir = env_lerko)
 h_lerko <- env_lerko$ttop_full_list[["Testes vs Ovaries"]][["Hepatocytes"]]
 rm(env_lerko)
