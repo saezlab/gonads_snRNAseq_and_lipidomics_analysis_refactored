@@ -40,3 +40,12 @@ Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files ar
 The copied CSV files are stored with LF line endings (the repository normalises text files), so their bytes differ from the CRLF originals hashed above; the content is unchanged.
 
 The Experiment 4 FISH image of record is the copy inside `James_Expt4_update.tar`; the analysed AnnData already holds the per-pixel FISH values and zones derived from it, so the image is not needed to rebuild these tables.
+
+## `expt2/derived/` (added 12 December 2026)
+
+The Experiment 2 tables the figure scripts read from the local `fcgl_paper/maldimsi/`
+folder: `expt2_analysed_extra_plot_var_20260518-1.csv` (read by `figure_4.R` and the
+sorted-hepatocyte isotope check; same values as `expt2/notebook_results.csv` to
+5 × 10⁻⁷), the labelled-point exports `figure_4.R` writes, and
+`zonation_sex_diff_spatially_variable*.csv`. Origins and SHA-256 are in
+`docs/provenance/offrepo_data_import_20261212.csv`.

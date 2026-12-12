@@ -1,0 +1,2284 @@
+---
+title: "James Cleland - P4562 - Quant U M S - P Glevel1"
+subtitle: "Version 1"
+author: "Frank Stein (PCF)"
+date: \today
+output: pdf_document
+---
+ 
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, cache = TRUE, autodep = TRUE)
+```
+ 
+```{r}
+try(setwd(dirname(rstudioapi::getSourceEditorContext()$path)), silent = TRUE)
+```
+ 
+# Introduction
+
+This document summarizes the complete proteomics data analysis pipeline, from raw data processing through statistical testing and visualization.
+
+**How to use this report:** This PDF is the rendered version of an R Markdown (.Rmd) file that contains all the R code needed to fully reproduce the analysis. The PDF itself does not show the underlying code; instead, it provides explanatory text for each analysis step alongside the output figures.  If you need to inspect, modify, or re-run the analysis, open the .Rmd file in RStudio. Running it will regenerate all results from scratch.
+
+**Output folder structure:** All analysis outputs are saved in the *data_analysis_results* folder. This includes: (1) all plots as PDF files (vector graphics, suitable for editing in Inkscape or Adobe Illustrator), and (2) processed data tables as CSV files that contain the underlying data for every plot, enabling custom re-analysis or visualization. The plots shown inline in this report are also saved as separate files in the results folder, often at a more appropriate size for publication or presentation.
+
+**General notes:** The analysis follows a standard quantitative proteomics workflow: data loading and quality filtering, normalization, statistical testing for differential abundance, and downstream interpretation (clustering, gene ontology enrichment). Each section includes a brief explanation of the method used and guidance on how to interpret the results. Thresholds for statistical significance (fold-change and FDR cutoffs) are configurable and documented in the corresponding sections. When interpreting results, keep in mind that thresholds are practical guides for prioritization, not absolute boundaries -- proteins just outside a cutoff may still be biologically meaningful.
+
+
+# Acquisition workflow: Data-Independent Acquisition (DIA)
+ 
+Data-Independent Acquisition (DIA) fragments peptide ions systematically by cycling through predefined isolation windows that together cover a broad precursor m/z range, rather than selecting individual precursors as in DDA (see Figure 1 for a graphical workflow overview). Samples are measured  in separate LC-MS/MS runs. In our workflow, proteins are processed using an SP3 bead-based clean-up (Hughes lab), reduced with TCEP, alkylated with chloroacetamide, and digested with trypsin. The resulting peptides are separated by reversed-phase chromatography. Each acquisition cycle typically includes an MS1 survey scan followed by MS2 scans for all windows. Because all precursors within a window are co-isolated and co-fragmented, MS2 spectra are multiplexed (chimeric). Peptide identification and quantification rely on peptide-centric scoring using spectral libraries (measured or predicted from a FASTA database, e.g. with DIA-NN), and quantification is based on the integrated area of extracted fragment-ion chromatograms. DIA often yields a more complete protein matrix than DDA because MS2 sampling is deterministic across runs; however, the main analytical challenge is spectral interference from co-fragmenting peptides within the same isolation window, which must be handled by the analysis software.
+
+ 
+For a more detailed description of the Data-Independent Acquisition (DIA) workflow, please visit: [https://github.com/fstein/PCF_data_analysis/tree/main/DIA](https://github.com/fstein/PCF_data_analysis/tree/main/DIA)
+ 
+```{r workflow_image, fig.cap="Data-Independent Acquisition (DIA) workflow overview", out.width="80%"}
+knitr::include_graphics("DIA_workflow.png")
+```
+ 
+\clearpage
+ 
+# R setup
+
+## Loading packages
+
+The following packages are required for data processing, statistical analysis, and visualization:
+
+```{r LoadingPackages, echo = TRUE}
+library(vsn)
+library(limma)
+library(SummarizedExperiment)
+library(MsCoreUtils)
+library(S4Vectors)
+library(gplots)
+library(fdrtool)
+library(tidyverse)
+library(UpSetR)
+library(glue)
+library(cluster)
+library(data.table)
+```
+
+**If you encounter missing package errors:**
+
+Install missing packages using one of these methods:
+
+- **Preferred method - BiocManager** (works for both CRAN and Bioconductor packages):
+```{r eval = FALSE, echo = TRUE}
+if (!requireNamespace("BiocManager")) install.packages("BiocManager")
+BiocManager::install("package_name")
+```
+
+- **Alternative - install.packages()** (for CRAN packages only):
+```{r eval = FALSE, echo = TRUE}
+install.packages("package_name")
+```
+
+## Defining some functions and parameters
+
+**Working with the R Markdown file:**
+
+If you received the full analysis results, a workspace file (e.g., `Workspace_V1.RData`) is saved in `data_analysis_results_V1/`. This lets you recreate or edit plots without re-running the analysis.
+
+**Quick start guide:**
+
+1. Execute the `LoadingPackages` code chunk to load required libraries
+2. Execute the `VersionAndWorkspace` code chunk below (you can modify `script.version` if needed)
+3. Execute the `DefiningFunctions` code chunk
+4. If the workspace file exists, it will be automatically loaded, giving you access to all analysis objects and allowing you to execute any subsequent code chunks individually to regenerate specific plots or tables
+
+```{r VersionAndWorkspace, echo = TRUE}
+script.version <- "V1"
+# Create output directory if it doesn't exist
+dir_save <- paste0("data_analysis_results_", script.version)
+if (!dir.exists(dir_save)) dir.create(dir_save)
+# Load workspace if it exists
+if (file.exists(file.path(dir_save, paste0("Workspace_", script.version, ".RData"))))
+  load(file.path(dir_save, paste0("Workspace_", script.version, ".RData")))
+```
+
+**Note:** To run a new version of the analysis with different parameters, simply change `script.version` above (e.g., from `"V1"` to `"V2"`). This will automatically create a new `data_analysis_results_V2/` folder and save all results there, keeping your previous analysis intact.
+
+```{r DefiningFunctions}
+# set seed for reproducibility
+set.seed(1234)
+
+# Define custom plotting themes
+customPlot <- list(
+  theme_bw(base_size = 12), 
+  scale_shape_manual(values = c(16, 17, 15, 3, 7, 8, 1, 2, 4)), 
+  scale_fill_manual(values = c("#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442", "#000000", "#e41a1c", "#377eb8")), 
+  scale_colour_manual(values = c("#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442", "#000000", "#e41a1c", "#377eb8"))
+)
+customPlot_DE <- list(
+  theme_bw(base_size = 12), 
+  scale_shape_manual(values = c(16, 17, 15, 3, 7, 8, 1, 2, 4)), 
+  scale_colour_manual(values = c("hit" = "#1f78b4", "candidate" = "#a6cee3", "no hit" = "#555555")),
+  scale_alpha_manual(values = c("hit" = 1, "candidate" = 1, "no hit" = 0.1))
+)
+customPlot_DE_cor <- list(
+  theme_bw(base_size = 12), 
+  scale_shape_manual(values = c(16, 17, 15, 3, 7, 8, 1, 2, 4)), 
+  scale_colour_manual(values = c("hit x - hit y" = "#CC79A7", "hit x - candidate y" = "#009E73", "candidate x - hit y" = "#F0E442", "candidate x - candidate y" = "#000000", "hit x - no hit y" = "#0072B2", "no hit x - hit y" = "#D55E00", "candidate x - no hit y" = "#56B4E9", "no hit x - candidate y" = "#E69F00", "no hit x - no hit y" = "#555555")),
+  scale_alpha_manual(values = c("hit x - hit y" = 1, "hit x - candidate y" = 1, "candidate x - hit y" = 1, "candidate x - candidate y" = 0.6, "hit x - no hit y" = 1, "no hit x - hit y" = 1, "candidate x - no hit y" = 0.6, "no hit x - candidate y" = 0.6, "no hit x - no hit y" = 0.1))
+)
+```
+
+# Loading data and annotating experimental conditions
+
+The raw data files listed in the metadata table are loaded sequentially and combined into a single long-format table. During the loading process, several quality filters are applied immediately to ensure data reliability:
+
+1. **Reverse hits removal**: Decoy database matches (identified by the pattern 'rev_' in the 'Protein' column) are filtered out, as they represent false positive identifications from searching against a reversed protein database
+2. **Contaminant removal**: Known contaminant proteins (identified by the pattern 'contam_' in the 'Protein' column) are removed to focus on genuine biological signals
+3. **Initial peptide/protein filtering**: A minimum identification threshold is applied (Razor.Peptides >= 2), ensuring that only proteins or peptides with sufficient supporting evidence (e.g., peptide counts, localization probability) are retained for downstream analysis
+
+These initial filtering steps establish a high-quality dataset for subsequent processing and statistical analysis, removing unreliable identifications at the earliest stage.
+
+```{r loadRawFiles}
+conditions <- read.delim("metadata.csv", sep = ",")
+conditions$col.name <- make.names(conditions$col.name)
+files <- file.path(unique(conditions$file))
+files <- files[file.exists(files)]
+data.list <- vector("list", length(files))
+for (i in seq_along(files))
+{
+  cat(paste0("Loading file: ", files[i], " ...\n"))
+  x <- as.data.frame(data.table::fread(file.path(files[i]), sep = "	", na.strings = c("", "NA")))
+  names(x) <- make.names(names(x))
+  x$Gene[is.na(x$Gene)] <- x$Protein.ID[is.na(x$Gene)]
+  #keep only proteins with at least two unique peptide matches
+  x <- x %>%
+    dplyr::filter(Razor.Peptides >= 2)
+  #remove reverse hits
+  x <- x %>%
+    dplyr::filter(!grepl("rev_", Protein, fixed = TRUE))
+  #remove known contaminants
+  x <- x %>%
+    dplyr::filter(!grepl("contam_", Protein, fixed = TRUE))
+  x$file <- files[i]
+  keepnames <- as.character(subset(conditions, file == files[i])$col.name)
+  x <- x[, c("Gene", "Protein.ID", "Protein.Description", "Organism", "Unique.Peptides", "Razor.Peptides", "Total.Intensity", "file", keepnames)]
+  x[keepnames] <- lapply(x[keepnames], as.numeric)
+  x <- x %>%
+    group_by(Gene, Protein.ID, Protein.Description, Organism, Unique.Peptides, Razor.Peptides, Total.Intensity, file) %>%
+    pivot_longer(cols = all_of(keepnames), names_to = "col.name", values_to = "value")
+  x$Total.Intensity <- as.numeric(as.character(x$Total.Intensity))
+  data.list[[i]] <- x
+  rm(x, keepnames)
+}
+data <- bind_rows(data.list)
+rm(i, files, data.list)
+data <- left_join(data, conditions)
+data <- subset(data, value > 0)
+```
+
+# Identification overview
+
+This section provides an overview of protein identifications after filtering. The plots below show how many proteins were quantified per sample, which proteins are shared across samples, and the pattern of missing values.
+
+```{r IdentificationCountOverview, fig.height = 7}
+data %>%
+  ungroup() %>%
+  dplyr::select(Gene, condition, rep) %>%
+  distinct() %>%
+ggplot(aes(condition, fill = rep)) +
+  geom_bar(position = position_dodge()) +
+  customPlot +
+  ggtitle("Protein identification overview") +
+  labs(caption = "proteins with at least 2 razor peptides (Razor.Peptides >= 2)") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  geom_text(aes(label = after_stat(count), y = after_stat(count)), stat = "count", size = 2,
+            position = position_dodge(width = 0.9), hjust = 1, angle = 90)
+ggsave(file.path(dir_save, paste0("Identification_CountOverview_", script.version, ".pdf")), width = 7.2, height = 4.54)
+```
+
+**How to read this plot:** Each bar corresponds to one sample (one LC-MS/MS run), and the bar height is the number of quantified proteins after filtering. In a DIA experiment, precursor fragmentation is deterministic-all precursors within predefined isolation windows are fragmented in every cycle-so the number of identified proteins tends to be more consistent across runs than in DDA. Moderate variation can still occur due to differences in sample loading, chromatographic performance, or spectral library coverage. Large differences between samples may indicate issues such as sample preparation problems, injection failures, or metadata mismatch. It is also worth checking whether the absolute number of quantified proteins is biologically and technically plausible for your sample type and workflow.
+
+```{r IdentificationUpSetPlot, fig.height = 7}
+upsetR.data <- data %>%
+  mutate(Gene = paste(Gene, Protein.ID, sep = "_")) %>%
+  group_by(Gene, ID) %>%
+  summarise(value = sum(value, na.rm = TRUE)) %>%
+  ungroup() %>%
+  mutate(identified = 1) %>%
+  dplyr::select(Gene, ID, identified) %>%
+  pivot_wider(names_from = ID, values_from = identified, values_fill = 0L) %>%
+  as.data.frame()
+write.csv(upsetR.data, file = file.path(dir_save, paste0("Identification_Overview_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Identification_Overview_", script.version, ".csv\n\n")
+cat("Columns: **Gene** (protein/gene identifier), followed by one column per sample ")
+cat("(1 = identified/quantified, 0 = not detected).\n")
+upset.plot <- upset(upsetR.data, order.by = "freq", nsets = 32, mb.ratio = c(0.4, 0.6), nintersects = 30)
+pdf(file = file.path(dir_save, paste0("Identification_UpSet_plot_", script.version, ".pdf")), width = 8.54, height = 7.2)
+print(upset.plot)
+invisible(dev.off())
+print(upset.plot)
+rm(upset.plot)
+```
+
+**How to read this plot:** Each row corresponds to a sample. A vertical set of filled circles indicates in which subset of samples a combination of proteins was identified. The bar above that combination shows the number of proteins present exactly in that combination. DIA experiments typically show a more complete protein matrix than DDA because precursor selection is deterministic. The largest bar is usually the set of proteins identified in all samples, and missing overlap patterns are less pronounced than in DDA. Nevertheless, the UpSet plot remains useful for spotting samples with unexpectedly low overlap, which may indicate technical issues such as poor chromatographic performance or sample preparation failures.
+
+```{r IdentificationMissingValueOverview, fig.height = 7}
+NA.data <- upsetR.data %>%
+  dplyr::select(-Gene) %>%
+  as.matrix()
+rownames(NA.data) <- upsetR.data$Gene
+d <- dist(NA.data, method = "euclidean")
+hclust.fit <- hclust(d, method = "ward.D2")
+NA.tidy.data <- upsetR.data %>%
+  pivot_longer(cols = -Gene, names_to = "ID", values_to = "value")
+NA.tidy.data$Gene <- factor(NA.tidy.data$Gene, ordered = TRUE, levels = hclust.fit$labels[hclust.fit$order])
+NA.tidy.data <- left_join(NA.tidy.data, conditions)
+ggplot(data = NA.tidy.data, aes(ID, Gene)) +
+  geom_tile(aes(fill = value > 0)) +
+  customPlot +
+  xlab("sample ID") +
+  scale_fill_manual(values = c("FALSE" = "#999999", "TRUE" = "#4daf4a"), name = "identified") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5), 
+        axis.text.y = element_blank()) +
+  ggtitle("Missing value overview") +
+  labs(caption = "proteins with at least 2 razor peptides (Razor.Peptides >= 2)")
+ggsave(file.path(dir_save, paste0("Identification_MissingValueOverview_", script.version, ".pdf")), width = 7.2, height = 8.54)
+rm(d, hclust.fit)
+```
+
+**How to read this plot:** Rows are proteins and columns are samples. Green indicates a measured quantitative value and grey indicates a missing value. DIA experiments generally produce fewer missing values than DDA because all precursors within isolation windows are systematically fragmented. Remaining missingness typically occurs for low-abundance proteins near the detection limit or proteins affected by spectral interference from co-fragmenting peptides within the same isolation window. Systematic patterns (e.g. an entire sample mostly grey) may indicate technical failure.
+
+# Transforming long data to wide data
+
+The long-format data is reshaped into wide format, where each row represents one protein and each column represents one sample. Feature annotations (identification counts, filter values) are computed during this step.
+
+
+```{r RawDataBoxplot, fig.height = 5}
+ggplot(data = data, aes(condition, log2(value), fill = rep)) + 
+  geom_boxplot() + 
+  ylab("log2(Intensity)") + 
+  customPlot + 
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
+```
+
+**How to read this plot:** This boxplot shows the distribution of raw log2-transformed protein abundances across all samples before any normalization. Each box represents one sample (one LC-MS/MS run), showing the median, quartiles, and outliers of protein abundances. Use this plot to check for systematic differences between samples that may indicate variable sample loading, LC performance shifts, or other technical issues that will be addressed in subsequent normalization steps.
+
+
+```{r transformLongData2WideData}
+cdata <- data %>%
+  group_by(Gene) %>%
+  mutate(key = paste("Intensity", condition, rep, sep = "_")) %>%
+  dplyr::select(Gene, key, value) %>%
+  group_by(Gene, key) %>%
+  summarise(value = sum(value, na.rm = TRUE)) %>%
+  pivot_wider(names_from = key, values_from = value)
+cat("\n--- Wide-format quantification matrix ---\n",
+    "Quantitative values (Intensity) were summed per protein and pivoted to wide format.\n",
+    "Each column represents one sample-condition-replicate combination.\n",
+    sep = "\n")
+#found.in.conditions
+fdata <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, condition) %>%
+  distinct() %>%
+  summarise(found.in.conditions = n())
+fdata_i <- data %>%
+  mutate(file2 = make.names(file)) %>%
+  group_by(Gene, file2) %>%
+  dplyr::select(Gene, condition, file2) %>%
+  distinct() %>%
+  summarise(found.in.condition = n()) %>%
+  mutate(file2 = paste0("found.in.condition_", file2)) %>%
+  pivot_wider(names_from = file2, values_from = found.in.condition)
+fdata <- left_join(fdata, fdata_i)
+cat("\n--- Identification counts (found.in.conditions) ---\n",
+    "found.in.conditions: total number of conditions where each protein was quantified.\n",
+    "found.in.condition_<file>: per-file count of conditions for each protein.\n",
+    sep = "\n")
+fdata_i <- data %>%
+  group_by(Gene, condition) %>%
+  dplyr::select(Gene, condition, rep) %>%
+  distinct() %>%
+  summarise(found.in.conditions = n()) %>%
+  mutate(condition = paste0("found.in.conditions_", condition)) %>%
+  pivot_wider(names_from = condition, values_from = found.in.conditions)
+fdata <- left_join(fdata, fdata_i)
+#found.in.files
+fdata_i <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, file) %>%
+  distinct() %>%
+  summarise(found.in.files = n())
+fdata <- left_join(fdata, fdata_i)
+cat("\n--- DIA replicate counts per condition ---\n",
+    "found.in.conditions_<condition>: number of replicates in which each \nprotein was quantified per condition.\n",
+    "found.in.files: total number of MS runs (raw files) where each protein was quantified.\n",
+    sep = "\n")
+#found.in.reps (total distinct replicates)
+fdata_i <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, rep) %>%
+  distinct() %>%
+  summarise(found.in.reps = n())
+fdata <- left_join(fdata, fdata_i)
+cat("\n--- Additional identification counts ---\n",
+    "found.in.conditions: total number of distinct conditions where each protein was quantified.\n",
+    "found.in.reps: total number of replicates where each protein was quantified.\n",
+    sep = "\n")
+#max.Unique.Peptides overview
+fdata_i <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, Unique.Peptides) %>%
+  distinct() %>%
+  summarise(max.Unique.Peptides = max(Unique.Peptides, na.rm = TRUE))
+fdata <- left_join(fdata, fdata_i)
+#max.Razor.Peptides overview
+fdata_i <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, Razor.Peptides) %>%
+  distinct() %>%
+  summarise(max.Razor.Peptides = max(Razor.Peptides, na.rm = TRUE))
+fdata <- left_join(fdata, fdata_i)
+fdata_i <- data %>%
+  group_by(Gene, condition) %>%
+  dplyr::select(Gene, condition, Razor.Peptides) %>%
+  distinct() %>%
+  summarise(max.Razor.Peptides = max(Razor.Peptides, na.rm = TRUE)) %>%
+  mutate(condition = paste0("max.Razor.Peptides_", condition)) %>%
+  pivot_wider(names_from = condition, values_from = max.Razor.Peptides)
+fdata <- left_join(fdata, fdata_i)
+cat("\n--- Peptide / identification count summary ---\n",
+    "max.Razor.Peptides: maximum Razor.Peptides count across the whole experiment.\n",
+    sep = "\n")
+#abundance overview
+fdata_i <- data %>%
+  group_by(Gene) %>%
+  dplyr::select(Gene, Total.Intensity) %>%
+  distinct() %>%
+  summarise(average.Total.Intensity = mean(Total.Intensity, na.rm = TRUE))
+fdata <- left_join(fdata, fdata_i)
+cat("\n--- Abundance summary ---\n",
+    "average.Total.Intensity: mean Total.Intensity (MS1 intensity / abundance) \nper protein across the experiment.\n",
+    sep = "\n")
+id_data <- data %>%
+  ungroup() %>%
+  dplyr::select(Gene, Protein.ID, Protein.Description, Organism) %>%
+  distinct()
+dups <- id_data %>%
+  group_by(Gene) %>%
+  summarize(n = n()) %>%
+  dplyr::filter(n > 1) %>%
+  dplyr::select(Gene)
+if (nrow(dups) > 0)
+{
+  dups <- dups$Gene
+  dup.data <- subset(id_data, Gene %in% dups)
+  id_data <- subset(id_data, !Gene %in% dups)
+  combine_ids <- function(ids)
+  {
+    ids <- as.character(ids)
+    return(paste(
+      sort(unique(unlist(strsplit(ids, split = "[;]")))), collapse = ";"))
+  }
+  dup.data <- dup.data %>%
+    group_by(Gene) %>%
+    summarise(Protein.ID = combine_ids(Protein.ID), 
+              Protein.Description = combine_ids(Protein.Description), 
+              Organism = combine_ids(Organism))
+  id_data <- bind_rows(id_data, dup.data)
+  rm(dup.data, combine_ids)
+}
+rm(dups)
+fdata <- left_join(id_data, fdata)
+rm(id_data)
+cdata <- left_join(fdata, cdata)
+rm(fdata_i, fdata)
+```
+
+# Filter data
+
+Proteins are filtered to ensure reliable quantification. A minimum peptide identification threshold (min.Razor.Peptides = 2) was already applied during data loading. Here, proteins must meet two additional criteria within each condition: (1) they must be quantified in at least 75% of the replicates, and (2) their maximum peptide count (max.Razor.Peptides) must reach the threshold of 2. A protein is retained for downstream analysis if it meets both criteria in at least one condition. Proteins failing these criteria across all conditions are removed.
+
+```{r filterData}
+cat("Number of proteins before filtering:", nrow(cdata), "\n")
+min.Razor.Peptides <- 2
+for (cond in unique(conditions$condition))
+{
+  min.found.in.conditions <- ceiling(0.75 * length(unique(subset(conditions, condition == cond)$rep)))
+  min.found.in.conditions.knn <- ceiling(0.5 * min.found.in.conditions)
+  cname <- paste0("keep_", cond)
+  cdata[, cname] <- ifelse(
+    cdata[, paste0("found.in.conditions_", cond)] >= 
+      min.found.in.conditions & cdata[, paste0("max.Razor.Peptides_", cond)] >= min.Razor.Peptides, TRUE, FALSE)
+  cdata[is.na(cdata[, cname]), cname] <- FALSE
+  cname.knn <- paste0("knn_threshold_", cond)
+  cdata[, cname.knn] <- ifelse(
+    cdata[, paste0("found.in.conditions_", cond)] >= 
+      min.found.in.conditions.knn, TRUE, FALSE)
+  cdata[is.na(cdata[, cname.knn]), cname.knn] <- FALSE
+  rm(cname, cname.knn)
+}
+rm(cond)
+.keep_cols <- grep("keep_", names(cdata), value = TRUE)
+cdata$keep <- rowSums(cdata[, .keep_cols, drop = FALSE] == TRUE, na.rm = TRUE) > 0
+rm(.keep_cols)
+cdata <- subset(cdata, keep)
+cat("Number of proteins after filtering:", nrow(cdata), "\n")
+rm(min.found.in.conditions, min.found.in.conditions.knn, min.Razor.Peptides)
+```
+
+# Building a SummarizedExperiment object
+
+Abundance values are log2-transformed (zeros replaced with NA to avoid -Inf) and assembled into a Bioconductor SummarizedExperiment object. All subsequent processing stages add named assays to this single object, sharing the same sample (colData) and feature (rowData) metadata.
+
+```{r buildSE}
+# ---- Assay data: extract abundance columns and set row/col names ----
+raw_data <- cdata |>
+  dplyr::select(starts_with("Intensity")) |>
+  as.data.frame()
+rownames(raw_data) <- cdata$Gene
+names(raw_data) <- gsub("Intensity_", "", names(raw_data))
+
+# ---- Sample metadata (colData): align to the column order of the assay ----
+conditions_i <- data.frame(ID = names(raw_data))
+conditions_i <- left_join(conditions_i, conditions)
+rownames(conditions_i) <- conditions_i$ID
+
+# ---- Feature metadata (rowData): all non-abundance columns ----
+fdata <- cdata |>
+  dplyr::select(-starts_with("Intensity")) |>
+  as.data.frame()
+rownames(fdata) <- fdata$Gene
+
+# ---- Log2-transform: replace 0 with NA before log2 to avoid -Inf ----
+raw_data_m <- as.matrix(raw_data)
+colnames(raw_data_m) <- conditions_i$ID
+raw_data_m <- log2(replace(raw_data_m, raw_data_m == 0, NA))
+
+# ---- Construct the central SummarizedExperiment object ----
+# All subsequent processing stages add named assays to this single object,
+# avoiding redundant copies of colData and rowData.
+data_SE <- SummarizedExperiment(
+  assays  = list(raw = raw_data_m),
+  colData = conditions_i,
+  rowData = fdata
+)
+rm(raw_data, raw_data_m, conditions_i, fdata)
+```
+
+# Data normalization
+
+Quantile normalization forces all samples to have identical distributions by replacing each value with the average of all values at the same rank across samples. This method is implemented via the limma package's normalizeQuantiles() function. Quantile normalization assumes that most proteins are not changing across conditions and that the overall distribution should be the same in each sample. It is a strong normalization method that can remove genuine biological differences if global shifts are present (e.g., if one condition has systematically higher protein abundances). Use with caution when large-scale up-regulation or down-regulation is expected.
+
+```{r DataNormalization}
+# Initialise the normalised assay as a copy of the input assay.
+assay(data_SE, "norm") <- assay(data_SE, "raw")
+for (ng in unique(colData(data_SE)$norm_group))
+{
+  print(ng)
+  col_mask <- colData(data_SE)$norm_group == ng
+  norminput.data_i <- assay(data_SE, "norm")[, col_mask, drop = FALSE]
+  norm_result_i <- normalizeQuantiles(norminput.data_i)
+  assay(data_SE, "norm")[, col_mask] <- norm_result_i
+  rm(norm_result_i, col_mask)
+  sdplot.object <- meanSdPlot(vsn2(norminput.data_i), plot = FALSE)
+  print(sdplot.object$gg + ggtitle(ng))
+  rm(sdplot.object, norminput.data_i)
+}
+rm(ng)
+```
+
+**How to read this plot:** This is a mean-sd plot (variance-mean dependence plot) created by the vsn package. The x-axis shows the rank of the mean abundance of each protein (from low to high), and the y-axis shows the standard deviation (variability) across samples for that protein. The red curve is a running median smoother. In raw proteomics data, standard deviation typically increases with mean intensity (heteroscedasticity): abundant proteins show larger absolute variation. Variance stabilization normalization (VSN) aims to make the variance independent of the mean across the intensity range, so that the red curve becomes approximately horizontal. A flat red line indicates successful variance stabilization, which is an important assumption for many downstream statistical tests. If the red curve still slopes upward after normalization, consider whether an alternative normalization method or transformation is more appropriate for your data.
+
+# Data imputation
+
+DIA produces fewer missing values than DDA because precursor selection is deterministic rather than stochastic. However, some missingness can still occur, particularly for low-abundance proteins near the detection limit or due to spectral interference. When imputation is needed, a two-step strategy is applied to distinguish between different types of missing values: (1) k-nearest neighbour (kNN) imputation for values missing at random-proteins detected in a sufficient fraction of replicates, where missing values likely reflect technical variability; (2) MinDet (minimum detected value) imputation for left-censored missing values-proteins consistently absent or detected in very few replicates, likely because their abundance falls below the detection limit.
+
+**Imputation thresholds:** Proteins quantified in at least 50% of the replicates within a condition are considered to have values missing at random and are imputed using k-nearest neighbour (kNN) imputation. Proteins quantified in fewer than 50% of replicates are considered to have systematically missing values (left-censored data) and are imputed using MinDet (minimum detected value) imputation, which assumes these proteins are below the detection limit.
+
+```{r DataImputation}
+# Initialise the imputed assay as a copy of the input assay.
+assay(data_SE, "imput") <- assay(data_SE, "norm")
+for (cond in unique(colData(data_SE)$condition))
+{
+  print(cond)
+  knn_mask  <- rowData(data_SE)[, paste0("knn_threshold_", cond)]
+  cond_cols <- colData(data_SE)$condition == cond
+  # kNN: proteins present in ≥50% of replicates (missing at random)
+  if (any(knn_mask)) {
+    assay(data_SE, "imput")[knn_mask, cond_cols] <-
+      MsCoreUtils::impute_knn(assay(data_SE, "imput")[knn_mask, cond_cols, drop = FALSE])
+  }
+  # MinDet: systematically missing proteins (left-censored, below detection limit)
+  mindet_rows <- !knn_mask
+  if (any(mindet_rows)) {
+    assay(data_SE, "imput")[mindet_rows, cond_cols] <-
+      MsCoreUtils::impute_MinDet(assay(data_SE, "imput")[, cond_cols, drop = FALSE][mindet_rows, ])
+  }
+  rm(knn_mask, cond_cols, mindet_rows)
+}
+rm(cond)
+```
+
+# Calculation of ctrl-fold-changes
+
+For each sample, fold changes are calculated relative to the matched ctrl condition. Each sample's abundance is divided by the median abundance of its corresponding ctrl group, and the resulting ratios are log2-transformed for downstream statistical analysis.
+
+```{r CalculateCtrlFoldChanges}
+fc.data <- as.data.frame(2^assay(data_SE, "norm"))
+names.orig <- names(fc.data)
+for (i in seq_along(conditions$ID))
+{
+  fc.data[, paste0(conditions$ID[i], ".ctrl.ratio")] <-
+    fc.data[, as.character(conditions$ID[i])] /
+    apply(fc.data[, names.orig], 1, median, na.rm = TRUE)
+    # apply(fc.data[, grep(paste0("^", conditions$ctrl[i], "_rep"), names.orig, value = TRUE)], 1, median, na.rm = TRUE)
+    # fc.data[, as.character(conditions$ctrl.ID[i])]
+}
+rm(i)
+fc.data <- fc.data %>%
+  dplyr::select(ends_with(".ctrl.ratio"))
+fc.data$Gene <- rownames(fc.data)
+fc.data <- fc.data %>%
+  dplyr::select(ends_with(".ctrl.ratio"))
+names(fc.data) <- gsub(".ctrl.ratio", "", names(fc.data))
+fc.data <- fc.data[ , colnames(data_SE)]
+assay(data_SE, "ctrl.ratio") <- fc.data |>
+  as.matrix() |>
+  log2()
+rm(fc.data)
+```
+
+# PCA - principal component analysis
+
+A principal component analysis (PCA) summarizes sample similarity by reducing a high-dimensional dataset (thousands of proteins) into a few new axes called principal components (PCs). PC1 captures the largest amount of variation in the data, PC2 the next largest, and so on. Most plots show only PC1 and PC2, since they usually explain the majority of the variation and are most informative for visualization.
+
+```{r CreatePCAplots, fig.height = 5}
+sets <- list("raw data" = "raw", "norm data" = "norm", "imput data" = "imput", "ctrl.ratio data" = "ctrl.ratio")
+PCA_data <- NULL
+for (i in seq_along(sets)) {
+  set <- assay(data_SE, sets[[i]])  # extract assay matrix
+  set.name <- names(sets)[i]
+  PCA_m <- t(na.omit(set))
+  if (length(PCA_m) > 50) {
+    PCA <- prcomp(PCA_m, scale = FALSE)
+    perc_var <-
+      round(100 * PCA$sdev ^ 2 /
+              sum(PCA$sdev ^ 2), 1)
+    PCA_data_i <-
+      data.frame(PC1 = PCA$x[, 1],
+                 PC2 = PCA$x[, 2],
+                 PC3 = PCA$x[, 3],
+                 PC1.var = perc_var[1],
+                 PC2.var = perc_var[2],
+                 condition = colData(data_SE)[colnames(set), ]$condition,
+                 rep = colData(data_SE)[colnames(set), ]$rep,
+                 measurement = set.name)
+    PCA_data <- bind_rows(PCA_data, PCA_data_i)
+    rm(PCA_data_i)
+  }
+}
+rm(i)
+PCA_data$measurement <- factor(PCA_data$measurement, ordered = TRUE, levels = c("raw data", "norm data", "imput data", "ctrl.ratio data"))
+write.csv(PCA_data, file = file.path(dir_save, paste0("PCA_analysis_data_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** PCA_analysis_data_", script.version, ".csv\n\n")
+cat("Columns: **PC1**, **PC2**, **PC3** (principal component scores); ")
+cat("**PC1.var**, **PC2.var** (% variance explained by PC1 and PC2); ")
+cat("**condition** (experimental condition); \n**rep** (replicate); ")
+cat("**measurement** (data transformation stage, e.g. raw, normalized, ctrl.ratio).\n")
+ggplot(data = PCA_data, aes(PC1, PC2)) +
+  geom_point(aes(colour = condition, shape = rep), size = 4) +
+  guides(size = "none") +
+  customPlot +
+  ggtitle("PCA analysis") +
+  xlab("PC1") +
+  ylab("PC2") +
+  facet_wrap(. ~ measurement + paste("PC1:", PC1.var, "% var - PC2:", PC2.var, "% var"), scale = "free", ncol = 4)
+ggsave(file.path(dir_save, paste0("PCA_analysis_", script.version, ".pdf")),
+     width = 14, height = 5)
+```
+
+**How to read this plot:** Each dot is a sample. The closer dots are, the more similar their overall proteome profile. In DIA experiments, run-to-run reproducibility is generally high because acquisition is deterministic, so biological differences between conditions should dominate the PCA structure. Take the variance explained shown in the panel subtitles into account (e.g. PC1: 97.7% var, PC2: 1.1% var). If PC1/PC2 explain most variance, the 2D plot is an excellent summary of the dominant structure. Because the plot shows PCA for multiple transformation steps, you can also follow how the dominant structure changes: ideally, technical variation is reduced after normalization while biological separation (condition differences) becomes clearer. PCA plots are also useful for detecting outlier samples or unexpected effects such as technical artifacts or sample mix-ups.
+
+# Merge modified data back into 'cdata'
+
+Expression values from each processing stage are back-transformed from log2 scale and merged into the wide-format data frame. The complete dataset is exported as a CSV file.
+
+```{r CreateCastedData}
+cdata_i <- as.data.frame(2^assay(data_SE, "norm"))
+names(cdata_i) <- paste0("norm_Intensity_", names(cdata_i))
+cdata_i$Gene <- rownames(cdata_i)
+cdata <- left_join(cdata, cdata_i)
+rm(cdata_i)
+
+cdata_i <- as.data.frame(2^assay(data_SE, "imput"))
+names(cdata_i) <- paste0("imput_Intensity_", names(cdata_i))
+cdata_i$Gene <- rownames(cdata_i)
+cdata <- left_join(cdata, cdata_i)
+rm(cdata_i)
+
+cdata_i <- as.data.frame(2^assay(data_SE, "ctrl.ratio"))
+names(cdata_i) <- paste0("ctrl.ratio_", names(cdata_i))
+cdata_i$Gene <- rownames(cdata_i)
+cdata <- left_join(cdata, cdata_i)
+rm(cdata_i)
+
+write.csv(cdata, file = file.path(dir_save, paste0("Full_dataset_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Full_dataset_", script.version, ".csv\n\n")
+cat("This table merges all protein annotation columns with quantification \nvalues at each processing stage. ")
+cat("Columns include: protein/gene identifiers and annotation \n(e.g. gene names, protein IDs, descriptions), ")
+cat("followed by quantification columns prefixed by their processing stage ")
+cat("(e.g. normalized_, ctrl.ratio_). Each prefixed column contains per-sample values ")
+cat("at that stage. This is the most complete single table for downstream custom analysis.\n")
+```
+
+# Create tidy data
+
+Expression data from all processing stages are converted into a single long-format (tidy) data frame. Each row represents one protein in one sample at one processing stage, enabling flexible downstream visualization and analysis.
+
+```{r CreateTidyData}
+mdata <- NULL
+
+mdata_i <- assay(data_SE, "raw") |>
+  as.data.frame() |>
+  tibble::rownames_to_column(var = "Gene") |>
+  tidyr::pivot_longer(
+    cols      = -dplyr::all_of("Gene"),
+    names_to  = "ID",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(value = 2^value) |>
+  dplyr::left_join(as.data.frame(SummarizedExperiment::colData(data_SE)), by = "ID")
+mdata_i$measurement <- "raw_Intensity"
+mdata <- bind_rows(mdata, mdata_i)
+rm(mdata_i)
+
+mdata_i <- assay(data_SE, "norm") |>
+  as.data.frame() |>
+  tibble::rownames_to_column(var = "Gene") |>
+  tidyr::pivot_longer(
+    cols      = -dplyr::all_of("Gene"),
+    names_to  = "ID",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(value = 2^value) |>
+  dplyr::left_join(as.data.frame(SummarizedExperiment::colData(data_SE)), by = "ID")
+mdata_i$measurement <- "norm_Intensity"
+mdata <- bind_rows(mdata, mdata_i)
+rm(mdata_i)
+
+mdata_i <- assay(data_SE, "imput") |>
+  as.data.frame() |>
+  tibble::rownames_to_column(var = "Gene") |>
+  tidyr::pivot_longer(
+    cols      = -dplyr::all_of("Gene"),
+    names_to  = "ID",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(value = 2^value) |>
+  dplyr::left_join(as.data.frame(SummarizedExperiment::colData(data_SE)), by = "ID")
+mdata_i$measurement <- "imput_Intensity"
+mdata <- bind_rows(mdata, mdata_i)
+rm(mdata_i)
+
+mdata_i <- assay(data_SE, "ctrl.ratio") |>
+  as.data.frame() |>
+  tibble::rownames_to_column(var = "Gene") |>
+  tidyr::pivot_longer(
+    cols      = -dplyr::all_of("Gene"),
+    names_to  = "ID",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(value = 2^value) |>
+  dplyr::left_join(as.data.frame(SummarizedExperiment::colData(data_SE)), by = "ID")
+mdata_i$measurement <- "ctrl.ratio"
+mdata <- bind_rows(mdata, mdata_i)
+rm(mdata_i)
+
+mdata$condition <- factor(mdata$condition, ordered = TRUE, levels = c("Female_KO", "Female_WT", "Male_KO", "Male_WT"))
+mdata$measurement <- factor(mdata$measurement, ordered = TRUE, levels = c("raw_Intensity", "norm_Intensity", "imput_Intensity", "ctrl.ratio"))
+```
+
+# Data transformation overview
+
+Because normalization and other processing steps can substantially change intensity distributions, it is important to track what each transformation did to your data and whether it behaved as expected. The plots below visualize sample distributions across the key transformation steps.
+
+```{r DataTransformationOverview, fig.height = 6}
+ggplot(data = subset(mdata, !grepl("ratio", measurement)), aes(condition, log2(value))) +
+  geom_boxplot(aes(fill = rep)) +
+  customPlot +
+  ggtitle("Data Transformation overview") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  facet_grid(. ~ measurement)
+ggsave(file.path(dir_save, paste0("Normalization_overview_", script.version, ".pdf")), width = 10, height = 5)
+```
+
+**How to read this plot:** Each box shows the distribution of (log2) protein abundances per sample. Compare the panels across processing steps (raw, normalized). If samples show systematic shifts in the raw data (e.g. due to variable loading or MS performance across independent runs), normalization should reduce that pattern. For limma-style differential analysis, any known batch effects are typically handled by including a batch factor in the design matrix rather than pre-correcting the values.
+
+```{r DataTransformationOverviewRatios, fig.height = 6}
+ggplot(data = subset(mdata, grepl("ratio", measurement)), aes(condition, log2(value))) +
+  geom_boxplot(aes(fill = rep)) +
+  customPlot +
+  ggtitle("Data Transformation Overview (ratios)") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  facet_grid(. ~ measurement, scale = "free")
+ggsave(file.path(dir_save, paste0("Normalization_overview_ratios_", script.version, ".pdf")), width = 6, height = 5)
+```
+
+**How to read this plot:** This plot shows the distribution of control ratios (log2 abundance relative to the median of the control condition). The median of the control condition is expected to be near 0 (because log2(1) = 0). Wide distributions reflect biological variation and/or technical noise.
+
+# Individual protein quantification
+
+## Why this plot is useful
+
+Data transformation steps such as normalization and imputation are applied to the entire distribution of abundance values across all proteins. While the data transformation overview shows the global effect of these steps, it is equally important to inspect how they affect individual protein quantities. This section shows the abundance of a selected example protein across all data transformation steps (raw, normalized, control-ratio). Individual plots for every protein are saved as separate PDF files in the `single_protein_quant` subfolder (see the code at the end of this document).
+
+```{r PlotIndividualProteinsExample, fig.height = 7.5}
+last_meas <- tail(unique(mdata$measurement), 1)
+genes_all <- unique(cdata$Gene)
+best_gene <- genes_all[1]
+.best_scores <- mdata %>%
+  filter(measurement == last_meas, !is.na(value)) %>%
+  mutate(.log2val = log2(value)) %>%
+  group_by(Gene, condition) %>%
+  summarise(.cmean = mean(.log2val, na.rm = TRUE),
+            .csd = sd(.log2val, na.rm = TRUE), .groups = "drop") %>%
+  group_by(Gene) %>%
+  filter(n() >= 2) %>%
+  summarise(.between = sd(.cmean, na.rm = TRUE),
+            .within = mean(.csd, na.rm = TRUE), .groups = "drop") %>%
+  filter(!is.na(.between), !is.na(.within), .within > 0) %>%
+  slice_max(.between / .within, n = 1, with_ties = FALSE)
+if (nrow(.best_scores) > 0) best_gene <- .best_scores[['Gene']][1]
+rm(.best_scores)
+mdata_i <- subset(mdata, Gene == best_gene)
+cdata_i <- subset(cdata, Gene == best_gene)
+titlestring <- paste(cdata_i$Gene[1], "-", cdata_i$Protein.ID[1])
+print(
+      ggplot(data = mdata_i, aes(condition, log2(value), fill = condition)) +
+        geom_boxplot() +
+        geom_point(aes(shape = rep)) +
+        facet_grid(measurement ~ ., space = "free_x", scale = "free") +
+        customPlot +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+        ggtitle(titlestring, subtitle = cdata_i$Protein.Description[1])
+)
+rm(titlestring, mdata_i, cdata_i)
+```
+
+**What this plot shows:** Each panel corresponds to a data transformation step (e.g. raw, normalized, imputed). Within each panel, box plots show the distribution of log2 intensities per condition, with individual replicate measurements shown as points (shapes indicate replicates). The fill color indicates the biological condition. By comparing the panels from left to right you can follow how each transformation step changed the quantitative values for this protein. The example protein was automatically selected because it shows the largest variation between conditions relative to the within-condition replicate variability.
+
+
+*To generate individual plots for all proteins, run the code at the end of this document (section "Generate individual protein plots").*
+
+# CV overview (coefficient of variation)
+
+The coefficient of variation (CV) summarizes reproducibility across replicates. CV is the standard deviation divided by the mean (CV = sd / mean). Lower CV indicates more reproducible quantification. For well-performed DIA proteomics experiments, CV values are typically in the range of 10--20% after normalization and quality filtering. CVs are generally lower than in DDA-LFQ experiments because the deterministic acquisition scheme ensures more consistent fragmentation across runs, resulting in more reproducible quantification at the fragment-ion chromatogram level.
+
+```{r CVOverview, fig.height = 6}
+cv.data <- mdata %>%
+  group_by(Gene, measurement, condition) %>%
+  summarise(CV = sd(value, na.rm = TRUE) / mean(value, na.rm = TRUE))
+cv.data.all <- mdata %>%
+  mutate(condition = "all") %>%
+  group_by(Gene, measurement, condition) %>%
+  summarise(CV = sd(value, na.rm = TRUE) / mean(value, na.rm = TRUE))
+cv.data <- bind_rows(cv.data, cv.data.all)
+rm(cv.data.all)
+ggplot(data = cv.data, aes(condition, CV * 100)) +
+  geom_violin() +
+  geom_boxplot(width = 0.1) +
+  customPlot +
+  ggtitle("CV overview") +
+  ylab("CV [%]") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  facet_grid(. ~ measurement)
+ggsave(file.path(dir_save, paste0("CV_overview_", script.version, ".pdf")), width = 12, height = 5)
+```
+
+**How to read this plot:** CV is summarized per condition and also for 'all', which pools samples across all conditions and therefore includes both technical and biological variability. The plot shows CV distributions for each transformation step (raw, normalized, ctrl.ratio). CV typically improves after normalization; the 'all' group is usually higher because it mixes conditions.
+
+# LIMMA analysis
+
+The core statistical test is performed with limma, which implements an empirical Bayes moderated t-test for each protein and each contrast. A contrast is a predefined comparison between two conditions that tells limma which groups should be compared and in which direction. In simple terms, limma is like a t-test but with an important improvement: instead of estimating the variance of each protein completely independently (which is noisy with few replicates), limma uses information from all proteins to stabilize variance estimates. This 'borrowing strength' shrinks very noisy standard deviations toward a common value and typically improves ranking and power. The model can include additional factors (e.g. batch) in the design matrix, and p-values are interpreted with false-discovery-rate (FDR) control across thousands of proteins.
+
+
+**Analysis strategy for DIA data with multiple comparisons:** For label-free data, limma is run separately for each statistical comparison. For each comparison, only the relevant conditions and only proteins that meet the filtering criteria in at least one of those conditions are included. This focused approach improves statistical power by avoiding the inclusion of proteins that are systematically missing in the conditions being compared.
+
+
+**Weighting of imputed values:** Imputed missing values are assigned a reduced weight of 0.01 in the limma analysis (non-imputed values have weight = 1). This approach acknowledges that imputed values are estimates rather than true measurements and prevents them from having undue influence on the statistical results. By down-weighting imputed values, the analysis gives more credence to observed data while still benefiting from the increased completeness that imputation provides.
+
+
+## Initialize limma results data
+
+The design matrix and contrasts are set up for limma analysis. The design matrix encodes the experimental structure (conditions and any blocking factors), and contrasts define which group comparisons to test.
+
+```{r LimmaInitialization}
+limma_results <- NULL
+```
+
+## Run limma analysis
+
+For each contrast, limma fits a linear model, computes moderated t-statistics using empirical Bayes shrinkage, and estimates false-discovery rates.
+
+```{r LimmaRun}
+limma_data    <- data_SE
+limma_weights <- assay(data_SE, "raw")
+comparison.list <- c("Female_KO - Female_WT", "Male_KO - Male_WT", "Female_WT - Male_WT", "Male_KO - Female_KO", "(Female_KO - Female_WT) - (Male_KO - Male_WT)")
+cat("Statistical comparisons:\n")
+cat(comparison.list, sep = "\n")
+cat("\n")
+for (comparison in comparison.list)
+{
+  comparison.list_i <- unlist(strsplit(comparison, split = " - "))
+  comparison.list_i <- unique(gsub("[(,)]", "", comparison.list_i))
+  keep_rows_i <- apply(rowData(limma_data)[, paste0("keep_", comparison.list_i), drop = FALSE], 1, any)
+  keep_cols_i <- colData(limma_data)$condition %in% comparison.list_i
+  limma_se_i      <- limma_data[keep_rows_i, keep_cols_i]
+  limma_data_i    <- assay(limma_se_i, "imput")
+  limma_weights_i <- limma_weights[keep_rows_i, keep_cols_i, drop = FALSE]
+  limma_weights_i <- ifelse(is.na(limma_weights_i), 0.01, 1)
+  limma.cond <- factor(colData(limma_se_i)$condition, ordered = FALSE)
+  limma.rep <- factor(colData(limma_se_i)$rep, ordered = FALSE)
+  design.matrix <- model.matrix( ~  0 + limma.cond + limma.rep)
+  colnames(design.matrix) <- gsub("limma.cond", "", colnames(design.matrix))
+
+  # lmFit requires a plain matrix; we restore feature annotations via $genes
+  # so that topTable() automatically includes gene names and rowData columns.
+  limma.fit <- lmFit(limma_data_i, design = design.matrix, weights = limma_weights_i)
+  limma.fit$genes <- as.data.frame(rowData(limma_se_i))
+  limma.object <- eBayes(
+    contrasts.fit(
+      limma.fit,
+      makeContrasts(contrasts = comparison, levels = design.matrix)
+    )
+  )
+  limma_results_i <- limma::topTable(limma.object, 
+                         sort.by = "t",  
+                         coef = comparison, 
+                         number = Inf)
+  names(limma_results_i)[grep("P.Value", names(limma_results_i))] <- "pvalue.limma"
+  names(limma_results_i)[grep("adj.P.Val", names(limma_results_i))] <- "fdr.limma"
+  limma_results_i <- subset(limma_results_i, !is.na(logFC))
+  fdr_res <- NULL
+  try(fdr_res <- fdrtool(limma_results_i$t, plot = FALSE, verbose = FALSE))
+  if (!is.null(fdr_res))
+  {
+    limma_results_i$pvalue.fdrtool <- fdr_res$pval
+    limma_results_i$qval.fdrtool <- fdr_res$qval
+    limma_results_i$lfdr.fdrtool <- fdr_res$lfdr
+  }else
+  {
+    limma_results_i$pvalue.fdrtool <- 1
+    limma_results_i$qval.fdrtool <- 1
+    limma_results_i$lfdr.fdrtool <- 1
+  }
+  comparison.label <- gsub("\\) - \\(", ") against (", comparison)
+  comparison.label <- gsub(" - ", " vs ", comparison.label)
+  limma_results_i$comparison <- comparison
+  limma_results_i$comparison.label <- comparison.label
+  limma_results <- bind_rows(limma_results, limma_results_i)
+  rm(limma_results_i, fdr_res, limma_se_i, limma_data_i, limma_weights_i, keep_rows_i, keep_cols_i, comparison.list_i, limma.fit, limma.object, comparison, design.matrix, limma.cond, limma.rep)
+}
+rm(comparison.list, limma_data, limma_weights)
+```
+
+
+**Understanding ratio-of-ratio comparisons (contrasts with parentheses):** Some statistical comparisons in this analysis involve "ratio-of-ratios" or nested contrasts, indicated by parentheses in the comparison name (e.g., "(TreatmentA vs WT) against (TreatmentB vs WT)"). These comparisons answer questions like: "Is the effect of TreatmentA stronger than the effect of TreatmentB?" or "Does TreatmentA have a different impact on protein abundance compared to TreatmentB?" Mathematically, when both comparisons share the same denominator (e.g., both use 'WT' as reference), that denominator cancels out. Therefore, comparing "(TreatmentA vs WT)" against "(TreatmentB vs WT)" is algebraically equivalent to the direct contrast "TreatmentA vs TreatmentB". The biological interpretation differs however: while "TreatmentA vs TreatmentB" asks whether two conditions differ, the ratio-of-ratios formulation explicitly frames this as testing whether the *effect of a perturbation* differs between contexts. Both yield identical statistical results, but the conceptual framing helps clarify the biological question being addressed. When interpreting these results, consider that proteins showing significant changes in ratio-of-ratio comparisons represent interactions or context-dependent effects rather than simple main effects.
+
+
+
+## Fdr statistics comparison limma vs fdrtool
+
+```{r LimmaFDRcomparison_tvsfdr, fig.height = 7}
+# Always generate multi-page PDF (one comparison per page)
+pdf(file.path(dir_save, paste0("t_vs_fdr_limma_vs_fdrtool_single_", script.version, ".pdf")), width = 8, height = 5)
+for (comp in unique(limma_results$comparison.label)) {
+  sub <- subset(limma_results, comparison.label == comp)
+  print(
+    ggplot(data = sub, aes(abs(t))) + 
+      geom_line(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+      geom_line(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+      geom_point(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+      geom_point(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+      facet_wrap( ~ comparison.label, scale = "free_x") +
+      ylab("fdr") + 
+      customPlot +
+      ggtitle("FDR comparison limma vs fdrtool")
+  )
+}
+invisible(dev.off())
+
+# Save faceted plot with all comparisons (not displayed)
+p_all <- ggplot(data = limma_results, aes(abs(t))) + 
+  geom_line(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+  geom_line(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+  geom_point(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+  geom_point(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+  facet_wrap( ~ comparison.label, scale = "free_x") + 
+  ylab("fdr") + 
+  customPlot +
+  ggtitle("FDR comparison limma vs fdrtool")
+ggsave(file.path(dir_save, paste0("t_vs_fdr_limma_vs_fdrtool_", script.version, ".pdf")), plot = p_all, width = 16, height = 10, limitsize = FALSE)
+rm(p_all)
+
+# Display first comparison inline
+first_comp <- unique(limma_results$comparison.label)[1]
+sub_first <- subset(limma_results, comparison.label == first_comp)
+ggplot(data = sub_first, aes(abs(t))) + 
+  geom_line(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+  geom_line(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+  geom_point(aes(y = fdr.limma, colour = "limma - adj.P.Val")) + 
+  geom_point(aes(y = qval.fdrtool, colour = "fdrtool - qval")) + 
+  facet_wrap( ~ comparison.label, scale = "free_x") + 
+  ylab("fdr") + 
+  customPlot +
+  ggtitle("FDR comparison limma vs fdrtool (example comparison)")
+```
+
+**How to read the t-value vs FDR plot:** This plot shows how two approaches (limma and fdrtool) translate the limma t-statistic into an estimated FDR. The x-axis shows the t-statistic (larger |t| means stronger evidence) and the y-axis shows the estimated FDR. Whichever curve approaches 0 faster assigns lower FDR to the same t-values. If both curves are similar, the choice has little practical impact. A very large disagreement can signal problems with model assumptions or QC.
+
+```{r LimmaFDRcomparison_phist, fig.height = 7}
+# Always generate multi-page PDF (one comparison per page)
+pdf(file.path(dir_save, paste0("p-value_histogram_limma_vs_fdrtool_single_", script.version, ".pdf")), width = 8, height = 5)
+for (comp in unique(limma_results$comparison.label)) {
+  sub <- subset(limma_results, comparison.label == comp)
+  print(
+    ggplot(data = sub) + 
+      geom_histogram(aes(pvalue.limma, alpha = 0.5, fill = "limma"), bins = 40) + 
+      geom_histogram(aes(pvalue.fdrtool, alpha = 0.5, fill = "fdrtool"), bins = 40) + 
+      guides(alpha = "none") + 
+      xlab("p-value") + 
+      facet_wrap( ~ comparison.label, scale = "free_y") +
+      coord_cartesian(xlim = c(0, 1)) +
+      customPlot +
+      ggtitle("p-value histogram limma vs fdrtool")
+  )
+}
+invisible(dev.off())
+
+# Save faceted plot with all comparisons (not displayed)
+p_all <- ggplot(data = limma_results) + 
+  geom_histogram(aes(pvalue.limma, alpha = 0.5, fill = "limma"), bins = 40) + 
+  geom_histogram(aes(pvalue.fdrtool, alpha = 0.5, fill = "fdrtool"), bins = 40) + 
+  guides(alpha = "none") + 
+  xlab("p-value") + 
+  facet_wrap( ~ comparison.label, scale = "free_y") +
+  coord_cartesian(xlim = c(0, 1)) +
+  customPlot +
+  ggtitle("p-value histogram limma vs fdrtool")
+ggsave(file.path(dir_save, paste0("p-value_histogram_limma_vs_fdrtool_", script.version, ".pdf")), plot = p_all, width = 16, height = 10, limitsize = FALSE)
+rm(p_all)
+
+# Display first comparison inline
+first_comp <- unique(limma_results$comparison.label)[1]
+sub_first <- subset(limma_results, comparison.label == first_comp)
+ggplot(data = sub_first) + 
+  geom_histogram(aes(pvalue.limma, alpha = 0.5, fill = "limma"), bins = 40) + 
+  geom_histogram(aes(pvalue.fdrtool, alpha = 0.5, fill = "fdrtool"), bins = 40) + 
+  guides(alpha = "none") + 
+  xlab("p-value") + 
+  facet_wrap( ~ comparison.label, scale = "free_y") +
+  coord_cartesian(xlim = c(0, 1)) +
+  customPlot +
+  ggtitle("p-value histogram limma vs fdrtool (example comparison)")
+```
+
+**How to read the p-value histogram:** The p-value histogram is a quick diagnostic of whether the hypothesis tests behaved as expected. A roughly flat background (many null tests) plus a clear pile-up near 0 (true signal) is the ideal pattern. Mostly flat histograms suggest few strong differences. Unusual shapes (spike near 1, bumps in the middle) can indicate model mismatch or other problems.
+
+## Hit annotation
+
+Proteins are classified using two thresholds applied to each contrast: a fold-change threshold and an FDR threshold. Proteins passing both are annotated as 'hit' (more stringent FDR) or 'candidate' (less stringent FDR). Thresholds are a useful guide for prioritization, but proteins just above a cutoff can still be meaningful and worth follow-up. Conversely, with very many hits, it can be sensible to use more stringent cutoffs to focus on the strongest effects.
+
+
+```{r LimmaHitAnnotation}
+limma_results$hit_annotation_method <- NA
+fdr_hit_threshold <- 0.05
+fdr_candidate_threshold <- 0.2
+fc_hit_threshold <- 2.0
+fc_candidate_threshold <- 2.0
+cat("\n**Classification thresholds:**\n")
+cat("  - A protein is considered a 'hit' if FDR <", fdr_hit_threshold, " and |log2(FC)| >=", round(log2(fc_hit_threshold), 2), "(fold-change >=", fc_hit_threshold, ")\n")
+cat("  - A protein is considered a 'candidate' if FDR <", fdr_candidate_threshold, " and |log2(FC)| >=", round(log2(fc_candidate_threshold), 2), "(fold-change >=", fc_candidate_threshold, ")\n")
+cat(
+  "\nHits represent high-confidence changes meeting stringent criteria,\n",
+  "while candidates indicate proteins with suggestive but less pronounced changes.\n\n"
+)
+limma_results$pvalue <- NA
+limma_results$fdr <- NA
+for (comparison in unique(limma_results$comparison))
+{
+  limma_hits <- 
+    nrow(limma_results[limma_results$comparison == comparison & 
+                         limma_results$fdr.limma <= fdr_hit_threshold, ])
+  fdrtool_hits <- 
+    nrow(limma_results[limma_results$comparison == comparison & 
+                         limma_results$qval.fdrtool <= fdr_hit_threshold, ])
+  if (limma_hits == 0 & fdrtool_hits > 0)
+  {
+    limma_results$hit_annotation_method[limma_results$comparison == comparison] <- 
+      "fdrtool"
+  }else
+  {
+    limma_results$hit_annotation_method[limma_results$comparison == comparison] <- 
+      "limma"
+  }
+  rm(limma_hits, fdrtool_hits)
+}
+rm(comparison)
+table(limma_results$hit_annotation_method)
+# limma_results$hit_annotation_method <- "limma"
+limma_results$hit_annotation_method[!grepl("[(,)]", limma_results$comparison)] <- "limma"
+
+limma_results$pvalue[limma_results$hit_annotation_method == "limma"] <- 
+  limma_results$pvalue.limma[limma_results$hit_annotation_method == "limma"]
+limma_results$fdr[limma_results$hit_annotation_method == "limma"] <- 
+  limma_results$fdr.limma[limma_results$hit_annotation_method == "limma"]
+
+limma_results$pvalue[limma_results$hit_annotation_method == "fdrtool"] <- 
+  limma_results$pvalue.fdrtool[limma_results$hit_annotation_method == "fdrtool"]
+limma_results$fdr[limma_results$hit_annotation_method == "fdrtool"] <- 
+  limma_results$qval.fdrtool[limma_results$hit_annotation_method == "fdrtool"]
+
+limma_results$hit <- 
+  with(limma_results, ifelse(fdr <= fdr_hit_threshold & abs(logFC) >= 
+                               log2(fc_hit_threshold), TRUE, FALSE))
+limma_results$hit_annotation <- 
+  with(limma_results, 
+       ifelse(fdr <= fdr_hit_threshold & abs(logFC) >= 
+                log2(fc_hit_threshold), "hit",
+              ifelse(fdr <= fdr_candidate_threshold & abs(logFC) >= 
+                       log2(fc_candidate_threshold), "candidate", "no hit")))
+limma_results$hit_annotation <- 
+  factor(limma_results$hit_annotation, 
+         ordered = TRUE, 
+         levels = c("hit", "candidate", "no hit"))
+caption.text_DE = glue("hit: fdr <= {fdr_hit_threshold} & absolute log2(fold-change) >= log2({fc_hit_threshold})
+candidate: fdr <= {fdr_candidate_threshold} & absolute log2(fold-change) >= log2({fc_candidate_threshold})")
+customPlot_DE <- append(customPlot_DE, list(labs(caption = caption.text_DE)))
+customPlot_DE_cor <- append(customPlot_DE_cor, list(labs(caption = caption.text_DE)))
+
+with(limma_results, table(comparison, hit_annotation))
+```
+
+## Volcano-plot
+
+```{r LimmaVolcanoPlot, fig.height = 7}
+# Always generate multi-page PDF (one comparison per page)
+pdf(file.path(dir_save, paste0("Volcano_plot_single_", script.version, ".pdf")), width = 8, height = 5)
+for (comp in unique(limma_results$comparison.label)) {
+  sub <- subset(limma_results, comparison.label == comp)
+  print(
+    ggplot(data = sub, aes(logFC, -log10(pvalue), colour = hit_annotation, alpha = hit_annotation)) +
+      geom_vline(aes(xintercept = 0)) + 
+      geom_point() +
+      geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+                data = subset(sub, hit_annotation != "no hit"), 
+                vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+      facet_wrap( ~ comparison.label + hit_annotation_method) +
+      xlab("log2(fold-change)") +
+      customPlot_DE +
+      ggtitle("Volcano plot")
+  )
+}
+invisible(dev.off())
+
+# Save faceted plot with all comparisons (not displayed)
+p_all <- ggplot(data = limma_results, aes(logFC, -log10(pvalue), colour = hit_annotation, alpha = hit_annotation)) +
+  geom_vline(aes(xintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(limma_results, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  xlab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("Volcano plot")
+ggsave(file.path(dir_save, paste0("Volcano_plot_", script.version, ".pdf")), plot = p_all, width = 16, height = 10, limitsize = FALSE)
+rm(p_all)
+
+# Display first comparison inline
+first_comp <- unique(limma_results$comparison.label)[1]
+sub_first <- subset(limma_results, comparison.label == first_comp)
+ggplot(data = sub_first, aes(logFC, -log10(pvalue), colour = hit_annotation, alpha = hit_annotation)) +
+  geom_vline(aes(xintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(sub_first, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  xlab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("Volcano plot (example comparison)")
+```
+
+**How to read the volcano plot:** The x-axis shows log2 fold-change (positive = higher in the numerator of the contrast). The y-axis shows -log10(p-value) (higher = more significant). For example, for a contrast 'KO vs WT', proteins on the right side are more abundant in KO, while proteins on the left are more abundant in WT. The legend in the lower-right corner shows the fold-change and FDR thresholds used for hit and candidate classification. Only a subset of proteins is labeled to avoid over-plotting. Practical note: thresholds are a useful guide for prioritization, but do not be a slave to them.
+
+
+## MA-plot
+
+```{r LimmaMA_plot, fig.height = 7}
+# Always generate multi-page PDF (one comparison per page)
+pdf(file.path(dir_save, paste0("MA_plot_single_", script.version, ".pdf")), width = 8, height = 5)
+for (comp in unique(limma_results$comparison.label)) {
+  sub <- subset(limma_results, comparison.label == comp)
+  print(
+    ggplot(data = sub, aes(AveExpr, logFC, colour = hit_annotation, alpha = hit_annotation)) +
+      geom_hline(aes(yintercept = 0)) + 
+      geom_point() +
+      geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+                data = subset(sub, hit_annotation != "no hit"), 
+                vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+      facet_wrap( ~ comparison.label + hit_annotation_method) +
+      xlab("average log2(Intensity)") +
+      ylab("log2(fold-change)") +
+      customPlot_DE +
+      ggtitle("MA plot")
+  )
+}
+invisible(dev.off())
+
+# Save faceted plot with all comparisons (not displayed)
+p_all <- ggplot(data = limma_results, aes(AveExpr, logFC, colour = hit_annotation, alpha = hit_annotation)) +
+  geom_hline(aes(yintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(limma_results, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  xlab("average log2(Intensity)") +
+  ylab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("MA plot")
+ggsave(file.path(dir_save, paste0("MA_plot_", script.version, ".pdf")), plot = p_all, width = 16, height = 10, limitsize = FALSE)
+rm(p_all)
+
+# Display first comparison inline
+first_comp <- unique(limma_results$comparison.label)[1]
+sub_first <- subset(limma_results, comparison.label == first_comp)
+ggplot(data = sub_first, aes(AveExpr, logFC, colour = hit_annotation, alpha = hit_annotation)) +
+  geom_hline(aes(yintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(sub_first, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  xlab("average log2(Intensity)") +
+  ylab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("MA plot (example comparison)")
+```
+
+**How to read the MA plot:** The x-axis shows the average abundance (A; mean log-intensity across samples). The y-axis shows the log2 fold-change (M; ratio between groups). Most proteins should be roughly centered around 0 (no systematic global shift). Low-abundance proteins (left side) often show larger scatter (higher relative noise), and strong curvature or systematic trends can indicate technical bias.
+
+
+## Total.Intensity-plot
+
+```{r LimmaAbundancePlot, fig.height = 7}
+limma_results$Total.Intensity <- limma_results$average.Total.Intensity
+# Always generate multi-page PDF (one comparison per page)
+pdf(file.path(dir_save, paste0("MA_Total.Intensity_plot_single_", script.version, ".pdf")), width = 8, height = 5)
+for (comp in unique(limma_results$comparison.label)) {
+  sub <- subset(limma_results, comparison.label == comp)
+  print(
+    ggplot(data = sub, aes(log2(Total.Intensity), logFC, colour = hit_annotation, alpha = hit_annotation)) +
+      geom_hline(aes(yintercept = 0)) + 
+      geom_point() +
+      geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+                data = subset(sub, hit_annotation != "no hit"), 
+                vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+      facet_wrap( ~ comparison.label + hit_annotation_method) +
+      ylab("log2(fold-change)") +
+      customPlot_DE +
+      ggtitle("MA-Total.Intensity plot")
+  )
+}
+invisible(dev.off())
+
+# Save faceted plot with all comparisons (not displayed)
+p_all <- ggplot(data = limma_results, aes(log2(Total.Intensity), logFC, colour = hit_annotation, alpha = hit_annotation)) +
+  geom_hline(aes(yintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(limma_results, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  ylab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("MA-Total.Intensity plot")
+ggsave(file.path(dir_save, paste0("MA_Total.Intensity_plot_", script.version, ".pdf")), plot = p_all, width = 16, height = 10, limitsize = FALSE)
+rm(p_all)
+
+# Display first comparison inline
+first_comp <- unique(limma_results$comparison.label)[1]
+sub_first <- subset(limma_results, comparison.label == first_comp)
+ggplot(data = sub_first, aes(log2(Total.Intensity), logFC, colour = hit_annotation, alpha = hit_annotation)) +
+  geom_hline(aes(yintercept = 0)) + 
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(sub_first, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison.label + hit_annotation_method) +
+  ylab("log2(fold-change)") +
+  customPlot_DE +
+  ggtitle("MA-Total.Intensity plot (example comparison)")
+```
+
+**How this plot differs:** While the standard MA plot uses the average abundance from the quantification values in the statistical model, this plot uses an MS1-based abundance proxy (e.g. Total.Intensity). This provides a complementary view and is useful for checking mean-variance dependency.
+
+## Fold-change correlations
+
+Fold-change correlation plots are powerful tools for understanding ratio-of-ratio comparisons and interactions between conditions. By plotting the log2 fold-changes of two contrasts against each other, we can visualize which proteins respond similarly or differently across experimental conditions. These plots are particularly useful for identifying condition-specific effects and understanding the biological meaning of interaction terms in the statistical model.
+
+```{r LimmaFoldChangeCorrelation, fig.height = 7}
+FC.correlation.list <- list(
+  structure(
+    c("(Female_KO - Female_WT) - (Male_KO - Male_WT)", "Female_KO - Female_WT", "Male_KO - Male_WT"),
+    .Names = c("Female_KO_vs_Female_WT_against_Male_KO_vs_Male_WT", "Female_KO_vs_Female_WT", "Male_KO_vs_Male_WT")
+  )
+)
+fc.cor.data <- NULL
+for (i in seq_along(FC.correlation.list))
+{
+  FC.correlation.list_i <- FC.correlation.list[[i]]
+  fc.cor.data_x <- limma_results %>%
+    group_by(Gene) %>%
+    dplyr::filter(comparison == FC.correlation.list_i[3]) %>%
+    mutate(x.label = comparison.label, x = logFC, x.hit = hit_annotation) %>%
+    dplyr::select(Gene, x, x.label, x.hit)
+  fc.cor.data_y <- limma_results %>%
+    group_by(Gene) %>%
+    dplyr::filter(comparison == FC.correlation.list_i[2]) %>%
+    mutate(y.label = comparison.label, y = logFC, y.hit = hit_annotation) %>%
+    dplyr::select(Gene, y, y.label, y.hit)
+  fc.cor.data_i <- left_join(fc.cor.data_x, fc.cor.data_y)
+  fc.cor.data_hit <- limma_results %>%
+    group_by(Gene) %>%
+    dplyr::filter(comparison == FC.correlation.list_i[1]) %>%
+    mutate(comparison = comparison.label) %>%
+    dplyr::select(Gene, comparison, hit_annotation)
+  fc.cor.data_i <- left_join(fc.cor.data_i, fc.cor.data_hit)
+  rm(fc.cor.data_x, fc.cor.data_y, fc.cor.data_hit)
+  fc.cor.data <- bind_rows(fc.cor.data, fc.cor.data_i)
+  rm(fc.cor.data_i)
+}
+fc.cor.data <- subset(fc.cor.data, !is.na(comparison))
+fc.cor.data$hit_x_and_y <- paste(fc.cor.data$x.hit, "x -", fc.cor.data$y.hit, "y")
+fc.cor.data$hit_x_and_y <- gsub("enriched ", "", fc.cor.data$hit_x_and_y)
+fc.cor.data$hit_x_and_y <- factor(fc.cor.data$hit_x_and_y, ordered = TRUE,
+                                  levels = c("hit x - hit y",
+                                             "hit x - candidate y",
+                                             "candidate x - hit y",
+                                             "candidate x - candidate y",
+                                             "hit x - no hit y",
+                                             "no hit x - hit y",
+                                             "candidate x - no hit y",
+                                             "no hit x - candidate y",
+                                             "no hit x - no hit y"))
+write.csv(fc.cor.data, file = file.path(dir_save, paste0("Fold_change_correlation_data_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Fold_change_correlation_data_", script.version, ".csv\n\n")
+cat("Columns: **Gene** (protein/gene identifier); ")
+cat("**x**, **y** (log2 fold-changes of the two contrasts being compared); ")
+cat("**x.label**, **y.label** (contrast labels for x and y axes); ")
+cat("**x.hit**, **y.hit** (hit annotation for each individual contrast); ")
+cat("**comparison** (ratio-of-ratios comparison label); ")
+cat("**hit_annotation** (hit classification for the ratio-of-ratios comparison); ")
+cat("**hit_x_and_y** (combined hit status from both individual contrasts).\n")
+fc.cor.data <- na.omit(fc.cor.data)
+no.of.comparisons <- with(fc.cor.data, length(unique(paste(comparison))))
+max.comp.nchar <- max(nchar(unique(fc.cor.data$comparison))) + 12
+max.comp.nchar <- ifelse(max.comp.nchar <= 82, 82, max.comp.nchar)
+gr.width.multiplikator <- round(max.comp.nchar / 82 * 5, digits = 2)
+gr.width <- 4 + ceiling(sqrt(no.of.comparisons)) * gr.width.multiplikator
+gr.height <- 4 + floor(sqrt(no.of.comparisons)) * 5
+gr.width.single <- 4 + gr.width.multiplikator
+
+# Always generate single-comparison per page PDFs
+pdf(file.path(dir_save, paste0("Fold_change_correlation_single_", script.version, ".pdf")), width = gr.width.single, height = 9)
+for (comp in unique(fc.cor.data$comparison)) {
+  sub <- subset(fc.cor.data, comparison == comp)
+  print(
+    ggplot(data = sub, aes(x, y, colour = hit_annotation, alpha = hit_annotation)) +
+      geom_vline(aes(xintercept = 0)) + 
+      geom_hline(aes(yintercept = 0)) + 
+      geom_abline() +
+      geom_point() +
+      geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+                data = subset(sub, hit_annotation != "no hit"), 
+                vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+      facet_wrap( ~ comparison + x.label + y.label, labeller = "label_both") +
+      customPlot_DE +
+      ggtitle("Fold-change correlation plot")
+  )
+}
+invisible(dev.off())
+
+pdf(file.path(dir_save, paste0("Fold_change_correlation_alt_hit_class_single_", script.version, ".pdf")), width = gr.width.single, height = 9)
+for (comp in unique(fc.cor.data$comparison)) {
+  sub <- subset(fc.cor.data, comparison == comp)
+  print(
+    ggplot(data = sub, aes(x, y, colour = hit_x_and_y, alpha = hit_x_and_y)) +
+      geom_vline(aes(xintercept = 0)) + 
+      geom_hline(aes(yintercept = 0)) + 
+      geom_abline() +
+      geom_point() +
+      geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+                data = subset(sub, x.hit %in% c("hit") | y.hit %in% c("hit")), 
+                vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+      facet_wrap( ~ comparison + x.label + y.label, labeller = "label_both") +
+      customPlot_DE_cor +
+      ggtitle("Fold-change correlation plot")
+  )
+}
+invisible(dev.off())
+
+# Display first comparison inline
+first_comp <- unique(fc.cor.data$comparison)[1]
+sub_first <- subset(fc.cor.data, comparison == first_comp)
+ggplot(data = sub_first, aes(x, y, colour = hit_annotation, alpha = hit_annotation)) +
+  geom_vline(aes(xintercept = 0)) + 
+  geom_hline(aes(yintercept = 0)) + 
+  geom_abline() +
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(sub_first, hit_annotation != "no hit"), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison + x.label + y.label, labeller = "label_both") +
+  customPlot_DE +
+  ggtitle("Fold-change correlation plot (example comparison)")
+```
+
+**How to read this plot:** Each dot is a protein. The x-axis and y-axis are log2 fold-changes from two different contrasts. Proteins near the diagonal (x ~ y) change similarly in both contrasts. Proteins close to the x-axis (y ~ 0) change mainly in the x-axis contrast. The orthogonal distance to the diagonal reflects the ratio-of-ratios effect. This plot shows hit annotations for the ratio-of-ratios comparison.
+
+```{r LimmaFoldChangeCorrelationAlt, fig.height = 7}
+ggplot(data = sub_first, aes(x, y, colour = hit_x_and_y, alpha = hit_x_and_y)) +
+  geom_vline(aes(xintercept = 0)) + 
+  geom_hline(aes(yintercept = 0)) + 
+  geom_abline() +
+  geom_point() +
+  geom_text(aes(label = gsub("[|].+", "", Gene)), colour = "black", show.legend = FALSE, 
+            data = subset(sub_first, x.hit %in% c("hit") | y.hit %in% c("hit")), 
+            vjust = 0, nudge_y = 0.1, size = 2, check_overlap = TRUE) + 
+  facet_wrap( ~ comparison + x.label + y.label, labeller = "label_both") +
+  customPlot_DE_cor +
+  ggtitle("Fold-change correlation plot (example comparison)")
+rm(FC.correlation.list, gr.width, gr.width.single, gr.height)
+```
+
+**Alternative visualization:** This version acts like a 2D Venn diagram, coloring proteins by whether they are hit/candidate/no-hit in each individual contrast (x and y axes). This helps identify proteins that are differentially expressed in one contrast but not the other, or in both contrasts simultaneously.
+
+## Save limma results
+
+The complete limma results table is saved as a CSV file containing log2 fold-changes, t-statistics, p-values, FDR values, and hit annotations for all proteins and all comparisons.
+
+```{r LimmaSave}
+write.csv(limma_results, file.path(dir_save, paste0("Limma_results_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Limma_results_", script.version, ".csv\n\n")
+cat("Columns: **Gene** (protein/gene identifier); ")
+cat("**comparison** (statistical contrast used by limma, e.g. A - B); ")
+cat("**comparison.label** (human-readable label, e.g. A vs B, also used in plots); ")
+cat("**logFC** (log2 fold-change, positive = higher in numerator); ")
+cat("**AveExpr** (average log2 expression across all samples); ")
+cat("**t** (moderated t-statistic from limma); ")
+cat("**pvalue.limma** (raw p-value from limma); ")
+cat("**fdr.limma** (FDR from limma); ")
+cat("**B** (B-statistic / log-odds of differential expression from limma); ")
+cat("**pvalue.fdrtool** (p-value re-estimated by fdrtool from the t-statistic distribution); ")
+cat("**qval.fdrtool** (FDR / q-value estimated by fdrtool); ")
+cat("**lfdr.fdrtool** (local false discovery rate estimated by fdrtool); ")
+cat("**hit_annotation_method** (which method was used for hit calling: limma or fdrtool); ")
+cat("**pvalue** (reproduces pvalue.limma or pvalue.fdrtool depending on hit_annotation_method); ")
+cat("**fdr** (reproduces fdr.limma or qval.fdrtool depending on hit_annotation_method); ")
+cat("**hit_annotation** (classification: hit, candidate, or no hit \nbased on fold-change and FDR thresholds); ")
+cat("**Total.Intensity** (MS1 total intensity / abundance measure).\n")
+```
+
+# Clustering of data
+
+Heatmaps and clustering help move from 'which proteins significantly changed?' to 'which proteins behave similarly?'. Clustering groups proteins with similar abundance patterns across conditions, which often correspond to shared pathways, complexes, or coordinated biological programs. All proteins annotated as hit in the differential abundance analysis are used as the input set for clustering.
+
+## Preparation of cluster data
+
+The clustering input is the matrix of median control-ratio values per condition for all hit proteins. This condensed representation captures the average behavior of each protein across conditions.
+
+```{r ClusteringPreparation}
+hits <- unique(subset(limma_results, hit_annotation %in% c("hit"))$Gene)
+heatmap_selection_label <- "with all hit proteins"
+m_clust.data <- subset(mdata, measurement == "ctrl.ratio" & Gene %in% hits) %>%
+  group_by(Gene, condition) %>%
+  summarise(median.value = median(value, na.rm = TRUE))
+clust.data_m <- m_clust.data %>%
+  mutate(key = paste(condition, sep = "_")) %>%
+  ungroup() %>%
+  dplyr::select(Gene, key, median.value) %>%
+  group_by(Gene) %>%
+  pivot_wider(names_from = key, values_from = median.value) %>%
+  as.data.frame()
+write.csv(clust.data_m, file.path(dir_save, paste0("Clustering_data_", nrow(clust.data_m), "_proteins_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Clustering_data_", nrow(clust.data_m), "_proteins_", script.version, ".csv\n\n")
+cat("Columns: **Gene** (protein/gene identifier), followed by one column per condition. ")
+cat("Each value is the median ctrl.ratio for that protein in that condition. ")
+cat("This is the input matrix used for clustering.\n")
+rownames(clust.data_m) <- clust.data_m$Gene
+m_clust.data <- m_clust.data %>%
+  dplyr::filter(Gene %in% clust.data_m$Gene)
+clust.data_m$Gene <- NULL
+clust.data_m <- clust.data_m %>%
+  as.matrix() %>%
+  log2()
+clust.data_m[is.na(clust.data_m) | is.infinite(clust.data_m)] <- 0
+```
+
+## PCA of clustering data
+
+A PCA of the clustering input data provides a low-dimensional overview of how hit proteins relate to each other based on their abundance profiles across conditions. Each dot represents one protein.
+
+```{r ClusteringPCA, fig.height = 7}
+clust.data_PCA <- prcomp(clust.data_m, scale = FALSE)
+perc_var <-
+  round(100 * clust.data_PCA$sdev ^ 2 /
+          sum(clust.data_PCA$sdev ^ 2), 1)
+PCA_clust.data <-
+  data.frame(PC1 = clust.data_PCA$x[, 1],
+             PC2 = clust.data_PCA$x[, 2],
+             PC3 = clust.data_PCA$x[, 3])
+ggplot(data = PCA_clust.data, aes(PC1, PC2, colour = PC3)) +
+  geom_point() +
+  theme_bw(base_size = 12) +
+  scale_colour_gradientn(colours = c("black", "#377eb8", "#984ea3", 
+                                     "#e41a1c", "#ff7f00", "#ffff33")) +
+  labs(caption = heatmap_selection_label) +
+  ggtitle("PCA clustering data",
+          subtitle = paste("PC3 - explaining", perc_var[3], "% of variability")) +
+  xlab(paste("PC1 - explaining", perc_var[1], "% of variability")) +
+  ylab(paste("PC2 - explaining", perc_var[2], "% of variability"))
+ggsave(file.path(dir_save, paste0("PCA_clustering_data_", script.version, ".pdf")),
+       width = 7, height = 5)
+rm(clust.data_PCA, perc_var)
+```
+
+**How to read this plot:** Each dot represents one proteins (row in the clustered data). The position along PC1 and PC2 captures the two largest sources of variation across all conditions. PC3 is mapped to the dot colour, adding a third dimension of variation. proteins that cluster together in this space show similar abundance profiles across conditions. Distinct colour-separated groups can help estimate the number of biologically meaningful clusters for the downstream k-means analysis.
+
+## Use Silhouette method to determine optimal number of clusters
+
+The silhouette method is a data-driven approach for determining the optimal number of clusters (k) in the data. For each candidate k, the algorithm computes how well each protein fits within its assigned cluster (cohesion) compared to neighboring clusters (separation). The silhouette coefficient ranges from -1 (poorly clustered) to +1 (well clustered). The method calculates the average silhouette width across all proteins for each k and selects the k that maximizes this average. A higher average silhouette width indicates that clusters are compact (proteins within a cluster are similar) and well-separated (clusters are distinct from each other). The adaptive strategy used here prioritizes biologically interpretable cluster numbers by selecting the highest k that meets a quality threshold, rather than always choosing the single best k. This helps avoid overfitting to noise and encourages coarser, more interpretable groupings.
+
+```{r ClusteringSilhouette}
+no <- ifelse(nrow(clust.data_m) < 30, nrow(clust.data_m), ceiling(nrow(clust.data_m) / 4))
+no <- ifelse(no > 50, 50, no)
+# Calculate silhouette width for different k values
+sil_width <- sapply(2:(no-1), function(k)
+{
+  km <- kmeans(clust.data_m, centers = k, nstart = 25)
+  ss <- cluster::silhouette(km$cluster, dist(clust.data_m))
+  mean(ss[, 3])
+})
+sil_df <- data.frame(Clusters = 2:(no-1), Silhouette = sil_width)
+# Determine optimal number of clusters
+# Options: "adaptive" (default, hybrid approach), "max" (highest silhouette), or numeric threshold (e.g., 0.25)
+silhouette.decision <- "adaptive"
+if (silhouette.decision == "adaptive") {
+  # Hybrid approach: use the higher of 80th percentile or 0.25 floor to avoid noise
+  percentile_threshold <- quantile(sil_width, 0.80)
+  floor_threshold <- 0.25
+  acceptable_threshold <- max(percentile_threshold, floor_threshold)
+} else if (silhouette.decision == "max") {
+  acceptable_threshold <- max(sil_width)  # Will select single best
+} else {
+  acceptable_threshold <- as.numeric(silhouette.decision)  # Fixed threshold
+}
+# Select cluster number: highest k that meets threshold, or best if none qualify
+candidates <- which(sil_width >= acceptable_threshold)
+cluster.number <- ifelse(length(candidates) > 0, max(candidates) + 1, which.max(sil_width) + 1)
+ggplot(data = sil_df, aes(Clusters, Silhouette)) +
+  geom_point() +
+  geom_line() +
+  geom_vline(xintercept = cluster.number, col = "red") +
+  ggtitle("Silhouette Analysis", subtitle = "Optimal Number of Clusters by Average Silhouette Width") +
+  customPlot +
+  xlab("Number of clusters") +
+  ylab("Average Silhouette Width")
+ggsave(file.path(dir_save, paste0("Clustering_Silhouette_plot_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), width = 5, height = 4)
+rm(sil_width, sil_df)
+```
+
+**How to read this plot:** The x-axis shows the number of clusters (k) and the y-axis shows the average silhouette width (ranges from -1 to 1). Higher values indicate clusters that are more compact internally and better separated from other clusters. The red vertical line marks the selected optimal number of clusters. Typically, you want to see a peak in the plot, indicating a k value where cluster quality is maximized. If the plot is relatively flat, it suggests that the data may not have strong natural clusters, or that many k values produce similarly good partitions. **Selection strategy:** The algorithm uses an adaptive dual approach rather than simply picking the single highest silhouette value. First, it defines a quality threshold (the higher of the 80th percentile of all silhouette widths or a floor of 0.25). Second, among all k values that meet this threshold, it selects the largest k (most clusters). This strategy favors finer-grained, biologically interpretable partitions while still ensuring high cluster quality.
+
+
+## K-means clustering
+
+K-means clustering directly partitions proteins into k clusters based on similarity of their condition profiles using Euclidean distance.
+
+```{r ClusteringKmeans}
+kmeans.fit <- kmeans(clust.data_m, cluster.number)
+cluster.groups <- data.frame(Gene = names(kmeans.fit$cluster),
+                             kmeans.cluster.group = kmeans.fit$cluster)
+rm(kmeans.fit, no)
+```
+
+## Hierarchical clustering
+
+Hierarchical clustering (Ward.D2 linkage) builds a tree of similarities and can be cut into k clusters. It is also used to order rows and columns in heatmaps so that similar patterns appear next to each other.
+
+```{r ClusteringHclust}
+d <- dist(clust.data_m, method = "euclidean")
+hclust.fit <- hclust(d, method = "ward.D2")
+cluster.groups_hclust <- 
+  data.frame(Gene = names(cutree(hclust.fit, k = cluster.number)),
+             hclust.cluster.group = cutree(hclust.fit, k = cluster.number))
+cluster.groups <- left_join(cluster.groups, cluster.groups_hclust)
+rm(cluster.groups_hclust)
+m_clust.data <- left_join(m_clust.data, cluster.groups)
+m_clust.data$Gene <- factor(m_clust.data$Gene, ordered = TRUE, 
+                                    levels = hclust.fit$labels[hclust.fit$order])
+rm(d, hclust.fit)
+```
+
+## Plot clustering results
+
+Cluster results are visualized as heatmaps, correlation plots between clustering methods, PCA projections colored by cluster, and trend line plots showing each cluster's average behavior.
+
+
+```{r ClusteringHeatmap_hits, fig.height = 7}
+gr.width <- 5 + ncol(clust.data_m) * 0.1 + max(nchar(rownames(clust.data_m))) * 0.008
+gr.height <- 3 + nrow(clust.data_m) * 0.01
+ggplot(data = m_clust.data, aes(condition, Gene)) +
+  geom_tile(aes(fill = log2(median.value))) +
+  scale_fill_gradient2(low = "#2166ac", high = "#b2182b", midpoint = 0, 
+                       mid = "#f7f7f7", name = "log2.ratio") +
+  theme_bw(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5), 
+        axis.text.y = element_text(size = 1)) +
+  labs(caption = heatmap_selection_label) +
+  ylab("gene")
+ggsave(file.path(dir_save, paste0("Heatmap_hits_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), width = gr.width, height = gr.height, limitsize = FALSE)
+```
+
+**How to read the heatmap:** Rows are proteins and columns are conditions. The color shows the median control-ratio (log2 abundance relative to the control condition): red = increased, blue = decreased, grey = missing. This plot emphasizes patterns (which proteins go up/down similarly across conditions) rather than single p-values.
+
+
+```{r ClusteringCorrelation, fig.height = 7}
+ggplot(data = cluster.groups, aes(hclust.cluster.group, kmeans.cluster.group)) +
+  geom_abline(colour = "grey") +
+  geom_jitter(width = 0.2, height = 0.2, alpha = 0.3) +
+  scale_x_continuous(breaks = 1:cluster.number) +
+  scale_y_continuous(breaks = 1:cluster.number) +
+  customPlot +
+  theme(panel.grid.minor = element_blank())
+ggsave(file.path(dir_save, paste0("Clustering_Correlation_hclust_vs_kmeans_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), width = 5, height = 5)
+```
+
+**How to read this plot:** This plot shows how many proteins from each k-means cluster end up in which hierarchical cluster. Strong diagonal structure means the two methods agree; off-diagonal structure highlights differences in cluster assignment.
+
+
+```{r PCA_clustering_results, fig.height = 7}
+m_cluster.groups <- cluster.groups %>%
+ group_by(Gene) %>%
+ pivot_longer(cols = -Gene, names_to = "cluster.group", values_to = "cluster") %>%
+ mutate(cluster.group = gsub(".cluster.group", "", cluster.group))
+PCA_clust.data$Gene <- rownames(PCA_clust.data)
+PCA_clust.data <- left_join(PCA_clust.data, m_cluster.groups)
+PCA_clust.data$cluster <- factor(PCA_clust.data$cluster)
+ggplot(data = PCA_clust.data, aes(PC1, PC2, colour = cluster)) +
+  geom_point() +
+  theme_bw(base_size = 12) +
+  facet_wrap(~ cluster.group) +
+  geom_text(aes(label = Gene), size = 0.2, colour = "black")
+ggsave(file.path(dir_save, paste0("PCA_clustering_data_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), 
+       width = 10, height = 5)
+```
+
+**How to read this plot:** This plot allows you to directly compare how k-means and hierarchical clustering assign proteins to clusters. Each dot represents a protein, colored by its cluster assignment in one method and shaped or faceted according to the other. By examining the position and assignment of each point, you can see where the two clustering methods made the same or different decisions for individual proteins. Clusters that are far apart indicate distinct regulation patterns, and zooming into the PDF will reveal gene names labeled within the points.
+
+
+### Clustered heatmap (hierarchical)
+
+```{r ClusteringHeatmap_hclust, fig.height = 7}
+gr.height <- 2.5 + nrow(clust.data_m) * 0.01 + cluster.number * 0.1
+ggplot(data = m_clust.data, aes(condition, Gene)) +
+  geom_tile(aes(fill = log2(median.value))) +
+  scale_fill_gradient2(low = "#2166ac", high = "#b2182b", midpoint = 0, 
+                       mid = "#f7f7f7", name = "log2.ratio") +
+  facet_grid(hclust.cluster.group ~ ., scale = "free", space = "free") +
+  theme_bw(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5), 
+        axis.text.y = element_text(size = 1)) +
+  ylab("gene") +
+  labs(caption = heatmap_selection_label) +
+  ggtitle("Heatmap", subtitle = "hierarchical clustering")
+ggsave(file.path(dir_save, paste0("Clustering_heatmap_hits_hclust_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), 
+       width = gr.width, height = gr.height, limitsize = FALSE)
+```
+
+**How to read this plot:** This clustered heatmap shows all hit proteins (rows) across conditions (columns), with color intensity representing log2-transformed abundance ratios (blue = down-regulated, red = up-regulated, white = no change). Proteins are grouped into clusters using hierarchical clustering (Ward.D2 linkage) and ordered so that similar expression patterns appear together. Each horizontal panel represents one cluster. Within each cluster, proteins with similar regulation patterns across conditions are visually grouped.
+
+
+### Clustered heatmap (k-means)
+
+```{r ClusteringHeatmap_kmeans, fig.height = 7}
+ggplot(data = m_clust.data, aes(condition, Gene)) +
+  geom_tile(aes(fill = log2(median.value))) +
+  scale_fill_gradient2(low = "#2166ac", high = "#b2182b", midpoint = 0, 
+                       mid = "#f7f7f7", name = "log2.ratio") +
+  facet_grid(kmeans.cluster.group ~ ., scale = "free", space = "free") +
+  theme_bw(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5), 
+        axis.text.y = element_text(size = 1)) +
+  ylab("gene") +
+  ggtitle("Heatmap", subtitle = "kmeans clustering") +
+  labs(caption = heatmap_selection_label)
+ggsave(file.path(dir_save, paste0("Clustering_heatmap_hits_kmeans_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), 
+       width = gr.width, height = gr.height, limitsize = FALSE)
+```
+
+**How to read this plot:** This is the same heatmap as above but using k-means clustering instead of hierarchical clustering. K-means directly partitions proteins into k clusters by minimizing within-cluster variance. Comparing this heatmap to the hierarchical version helps assess whether both methods identify similar protein groupings.
+
+
+### Cluster line plots (hierarchical)
+
+```{r ClusteringLinePlot_hclust, fig.height = 7}
+gr.width <- 4 + ceiling(sqrt(cluster.number)) * 3
+gr.height <- 2.5 + floor(sqrt(cluster.number)) * 3
+ggplot(data = m_clust.data, aes(condition, log2(median.value))) +
+  geom_hline(yintercept = 0) +
+  geom_line(aes(group = paste(Gene, hclust.cluster.group)), alpha = 0.1) +
+  geom_smooth(fun.data = "mean_se", stat = "summary", aes(group = paste(hclust.cluster.group))) +
+  facet_wrap(~ hclust.cluster.group) +
+  customPlot +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  ggtitle("Line plot", subtitle = "hierarchical clustering") +
+  labs(caption = heatmap_selection_label) +
+  ylab("log2(ratio)")
+ggsave(file.path(dir_save, paste0("Clustering_line_plot_hclust_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), 
+       width = gr.width, height = gr.height, limitsize = FALSE)
+```
+
+**How to read this plot:** Each panel shows one cluster from hierarchical clustering. The dark blue line is the cluster mean profile, the grey shaded band shows the standard error of the mean (SEM), and thin grey lines show individual protein profiles within that cluster. This representation makes it easy to see the overall trend of each cluster and assess within-cluster variability.
+
+
+### Cluster line plots (k-means)
+
+```{r ClusteringLinePlot_kmeans, fig.height = 7}
+ggplot(data = m_clust.data, aes(condition, log2(median.value))) +
+  geom_hline(yintercept = 0) +
+  geom_line(aes(group = paste(Gene, kmeans.cluster.group)), alpha = 0.1) +
+  geom_smooth(fun.data = "mean_se", stat = "summary", aes(group = paste(kmeans.cluster.group))) +
+  facet_wrap(~ kmeans.cluster.group) +
+  customPlot +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  ggtitle("Line plot", subtitle = "kmeans clustering") +
+  labs(caption = heatmap_selection_label) +
+  ylab("log2(ratio)")
+ggsave(file.path(dir_save, paste0("Clustering_line_plot_kmeans_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".pdf")), 
+       width = gr.width, height = gr.height, limitsize = FALSE)
+```
+
+**How to read this plot:** This is the same line plot visualization but using k-means cluster assignments. Each panel represents one k-means cluster. Comparing the line plot patterns between hierarchical and k-means clustering helps you understand whether the two methods produce biologically similar groupings.
+
+
+```{r ClusteringSaveResults}
+write.csv(cluster.groups, file.path(dir_save, paste0("Cluster_results_",cluster.number,"_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".csv")), row.names = FALSE)
+cat("\n**Saved table:** Cluster_results_", cluster.number, "_cluster_", nrow(clust.data_m), "_proteins_", script.version, ".csv\n\n")
+cat("Columns: **Gene** identifier); ")
+cat("**kmeans.cluster.group** (k-means cluster assignment, integer); ")
+cat("**hclust.cluster.group** (hierarchical clustering assignment, integer). ")
+cat("Each protein is assigned to exactly one cluster by each method.\n")
+rm(gr.width, gr.height)
+```
+
+# Save R workspace
+
+## Purpose of the workspace file
+
+The complete R workspace is saved to allow later access to all data objects, analysis results, and intermediate variables without needing to re-run the entire analysis pipeline. This is particularly useful for:
+
+- **Interactive data exploration**: Load the workspace to explore specific proteins, conditions, or results in detail
+- **Plot customization**: Regenerate and modify individual plots with different parameters or aesthetics
+- **Additional analyses**: Perform follow-up analyses using the processed data
+- **Troubleshooting**: Investigate specific results or verify analysis steps
+
+## How to use the saved workspace
+
+To work with the saved workspace in a new R session:
+
+1. Open this R Markdown file in RStudio
+2. Set your working directory (see "Defining a working directory" section at the beginning)
+3. Execute the `LoadingPackages` code chunk
+4. Execute the `VersionAndWorkspace` code chunk - the workspace will be automatically loaded
+5. Execute the `DefiningFunctions` code chunk
+6. All data objects are now available; you can execute any code chunk to regenerate plots or explore the data
+
+Alternatively, you can manually load the workspace in any R session:
+
+```{r eval = FALSE}
+load(file.path(dir_save, paste0("Workspace_", script.version, ".RData")))
+```
+
+```{r}
+save.image(file.path(dir_save, paste0("Workspace_", script.version, ".RData")))
+```
+
+# Comparative GO term enrichment analysis
+
+Gene Ontology (GO) enrichment analysis is performed using the clusterProfiler R package as an over-representation analysis (ORA). Each GO term is tested with a hypergeometric test to determine whether genes from the input list are over-represented compared to a background universe. P-values are adjusted for multiple testing. By default, the background universe consists of all proteins identified in this experiment, because enrichment should be interpreted relative to what was measurable.
+
+## Preparation
+
+Gene identifiers are mapped to Entrez IDs using the organism-specific annotation database. This ID conversion is necessary because GO term annotations are indexed by Entrez gene IDs.
+
+```{r GO_IDLUT}
+library(clusterProfiler)
+library(org.Mm.eg.db)
+calculateFE <- function(GeneRatio, BgRatio)
+{
+  GeneRatio <- as.numeric(unlist(str_split(GeneRatio, pattern = "/")))
+  BgRatio <- as.numeric(unlist(str_split(BgRatio, pattern = "/")))
+  odds_ratio <- (GeneRatio[1] / GeneRatio[2]) / (BgRatio[1] / BgRatio[2])
+  return(odds_ratio)
+}
+ID_LUT <- bitr(geneID = cdata$Gene, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db)
+names(ID_LUT) <- c("Gene", "ENTREZID")
+cat("\n**GO enrichment output tables** are saved as CSV files for each ontology ","(CC = Cellular Component, MF = Molecular Function, BP = Biological Process) ","and each analysis type (e.g. Identification, DE, cluster).\n\n","Columns: **ID** (GO term ID, e.g. GO:0005634); ","**Description** (GO term name); ","**GeneRatio** (fraction of input genes annotated to this term); ","**BgRatio** (fraction of background genes annotated to this term); ","**pvalue** (enrichment p-value); ","**p.adjust** (BH-adjusted p-value); ","**qvalue** (q-value); ","**geneID** (genes contributing to the enrichment); ","**Count** (number of genes in the term); ","**odds_ratio** (fold enrichment, GeneRatio / BgRatio); ","plus grouping columns depending on the analysis (e.g. comparison, direction, cluster).\n",sep = "\n")
+```
+
+## GO analysis for protein identifications in individual samples
+
+GO enrichment is performed for proteins identified in each sample or condition. In DIA experiments, the more complete protein matrix means that per-sample identification sets overlap substantially. This analysis can still reveal whether certain biological functions are preferentially detected at higher confidence in specific conditions.
+
+```{r SampleIdentification}
+ego_SampleIdentification_data <- mdata %>%
+  ungroup() %>%
+  dplyr::filter(measurement == "raw_Intensity") %>%
+  mutate(sampleID = ID) %>%
+  dplyr::select(Gene, sampleID) %>%
+  distinct()
+ego_SampleIdentification_data <- left_join(ego_SampleIdentification_data, ID_LUT)
+```
+
+### Cellular compartment
+
+```{r GO_SampleIdentification_CC, fig.height = 8}
+ego_results_SampleIdentification_CC <- NULL
+try(ego_results_SampleIdentification_CC <- compareCluster(ENTREZID ~ sampleID,
+                                    data = ego_SampleIdentification_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "CC",
+                                    readable = TRUE))
+if (!is.null(ego_results_SampleIdentification_CC))
+{
+  ego_results_SampleIdentification_CC_table <- ego_results_SampleIdentification_CC@compareClusterResult
+  ego_results_SampleIdentification_CC_table <- ego_results_SampleIdentification_CC_table %>% 
+    group_by(ID, sampleID) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_SampleIdentification_CC_table$Description <- factor(ego_results_SampleIdentification_CC_table$Description, levels = unique(rev(ego_results_SampleIdentification_CC_table$Description)))
+  write.csv(ego_results_SampleIdentification_CC_table, file.path(dir_save, paste0("GO_enrichment_SampleIdentification_CC_data_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_SampleIdentification_CC_table %>% 
+    group_by(sampleID) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(sampleID, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Cellular compartment") +
+      ylab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_SampleIdentification_CC_dotplot_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$sampleID)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+### Molecular function
+
+```{r GO_SampleIdentification_MF, fig.height = 8}
+ego_results_SampleIdentification_MF <- NULL
+try(ego_results_SampleIdentification_MF <- compareCluster(ENTREZID ~ sampleID,
+                                    data = ego_SampleIdentification_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "MF",
+                                    readable = TRUE))
+if (!is.null(ego_results_SampleIdentification_MF))
+{
+  ego_results_SampleIdentification_MF_table <- ego_results_SampleIdentification_MF@compareClusterResult
+  ego_results_SampleIdentification_MF_table <- ego_results_SampleIdentification_MF_table %>% 
+    group_by(ID, sampleID) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_SampleIdentification_MF_table$Description <- factor(ego_results_SampleIdentification_MF_table$Description, levels = unique(rev(ego_results_SampleIdentification_MF_table$Description)))
+  write.csv(ego_results_SampleIdentification_MF_table, file.path(dir_save, paste0("GO_enrichment_SampleIdentification_MF_data_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_SampleIdentification_MF_table %>% 
+    group_by(sampleID) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(sampleID, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Molecular function") +
+      ylab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_SampleIdentification_MF_dotplot_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$sampleID)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+### Biological process
+
+```{r GO_SampleIdentification_BP, fig.height = 8}
+ego_results_SampleIdentification_BP <- NULL
+try(ego_results_SampleIdentification_BP <- compareCluster(ENTREZID ~ sampleID,
+                                    data = ego_SampleIdentification_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "BP",
+                                    readable = TRUE))
+if (!is.null(ego_results_SampleIdentification_BP))
+{
+  ego_results_SampleIdentification_BP_table <- ego_results_SampleIdentification_BP@compareClusterResult
+  ego_results_SampleIdentification_BP_table <- ego_results_SampleIdentification_BP_table %>% 
+    group_by(ID, sampleID) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_SampleIdentification_BP_table$Description <- factor(ego_results_SampleIdentification_BP_table$Description, levels = unique(rev(ego_results_SampleIdentification_BP_table$Description)))
+  write.csv(ego_results_SampleIdentification_BP_table, file.path(dir_save, paste0("GO_enrichment_SampleIdentification_BP_data_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_SampleIdentification_BP_table %>% 
+    group_by(sampleID) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(sampleID, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Biological process") +
+      ylab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_SampleIdentification_BP_dotplot_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$sampleID)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+## GO analysis for hits of differential abundance analysis
+
+GO enrichment is performed for proteins classified as hits or candidates in the differential abundance analysis, split by comparison and direction (up-regulated or down-regulated).
+
+```{r GO_DE}
+limma_results <- left_join(limma_results, ID_LUT)
+ego_data <- limma_results %>%
+  dplyr::filter(!is.na(ENTREZID), hit_annotation %in% c("hit", "candidate")) %>%
+  dplyr::select(ENTREZID, comparison, logFC) %>%
+  distinct() %>% 
+  mutate(comparison = gsub("[.]", "_", comparison)) %>%
+  mutate(grouping = comparison) %>%
+  mutate(direction = ifelse(logFC > 0, "upregulated", "downregulated")) %>%
+  dplyr::select(ENTREZID, grouping, direction)
+```
+
+**How to read GO dotplots:** Each dot is a GO term. Color indicates significance (adjusted p-value) and dot size represents enrichment strength (odds ratio / fold enrichment over background). For differential abundance GO, the input sets are hit and candidate proteins, split per statistical comparison into up-regulated and down-regulated proteins. Always cross-check how many genes drive a term (Count) and which genes drive it (geneID in the CSV output).
+
+### Cellular compartment
+
+```{r GO_DE_CC, fig.height = 8}
+ego_results_DE_CC <- NULL
+try(ego_results_DE_CC <- compareCluster(ENTREZID ~ grouping + direction,
+                                    data = ego_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "CC",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_DE_CC))
+{
+  ego_results_DE_CC_table <- ego_results_DE_CC@compareClusterResult
+  ego_results_DE_CC_table <- ego_results_DE_CC_table %>% 
+    mutate(comparison = gsub(".+___", "", grouping)) %>%
+    group_by(ID, comparison, direction) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_DE_CC_table$Description <- factor(ego_results_DE_CC_table$Description, levels = unique(rev(ego_results_DE_CC_table$Description)))
+  write.csv(ego_results_DE_CC_table, file.path(dir_save, paste0("GO_enrichment_DE_CC_limma_results_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_DE_CC_table %>% 
+    group_by(comparison, direction) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(paste(comparison, direction), Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Cellular compartment") +
+      labs(caption = "groups include hit and candidates") +
+      ylab("") +
+      xlab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_DE_CC_dotplot_limma_results_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + with(ego_sub, length(unique(paste(comparison, direction)))) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + max(with(ego_sub, nchar(unique(paste(comparison, direction))))) * 0.06 + 2, limitsize = FALSE)
+}
+```
+
+### Molecular function
+
+```{r GO_DE_MF, fig.height = 8}
+ego_results_DE_MF <- NULL
+try(ego_results_DE_MF <- compareCluster(ENTREZID ~ grouping + direction,
+                                    data = ego_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "MF",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_DE_MF))
+{
+  ego_results_DE_MF_table <- ego_results_DE_MF@compareClusterResult
+  ego_results_DE_MF_table <- ego_results_DE_MF_table %>% 
+    mutate(comparison = gsub(".+___", "", grouping)) %>%
+    group_by(ID, comparison, direction) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_DE_MF_table$Description <- factor(ego_results_DE_MF_table$Description, levels = unique(rev(ego_results_DE_MF_table$Description)))
+  write.csv(ego_results_DE_MF_table, file.path(dir_save, paste0("GO_enrichment_DE_MF_limma_results_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_DE_MF_table %>% 
+    group_by(comparison, direction) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(paste(comparison, direction), Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Molecular function") +
+      labs(caption = "groups include hit and candidates") +
+      ylab("") +
+      xlab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_DE_MF_dotplot_limma_results_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + with(ego_sub, length(unique(paste(comparison, direction)))) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + max(with(ego_sub, nchar(unique(paste(comparison, direction))))) * 0.06 + 2, limitsize = FALSE)
+}
+```
+
+### Biological process
+
+```{r GO_DE_BP, fig.height = 8}
+ego_results_DE_BP <- NULL
+try(ego_results_DE_BP <- compareCluster(ENTREZID ~ grouping + direction,
+                                    data = ego_data, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "BP",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_DE_BP))
+{
+  ego_results_DE_BP_table <- ego_results_DE_BP@compareClusterResult
+  ego_results_DE_BP_table <- ego_results_DE_BP_table %>% 
+    mutate(comparison = gsub(".+___", "", grouping)) %>%
+    group_by(ID, comparison, direction) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_DE_BP_table$Description <- factor(ego_results_DE_BP_table$Description, levels = unique(rev(ego_results_DE_BP_table$Description)))
+  write.csv(ego_results_DE_BP_table, file.path(dir_save, paste0("GO_enrichment_DE_BP_limma_results_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_DE_BP_table %>% 
+    group_by(comparison, direction) %>%
+    slice_head(n = 10)
+  print(
+    ggplot(data = ego_sub, aes(paste(comparison, direction), Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Biological process") +
+      labs(caption = "groups include hit and candidates") +
+      ylab("") +
+      xlab("") +
+      theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_DE_BP_dotplot_limma_results_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + with(ego_sub, length(unique(paste(comparison, direction)))) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + max(with(ego_sub, nchar(unique(paste(comparison, direction))))) * 0.06 + 2, limitsize = FALSE)
+}
+```
+
+## GO analysis for clustering results
+
+GO enrichment is performed for proteins grouped by cluster assignment. This can reveal whether proteins with similar abundance patterns share common biological functions or pathways.
+
+```{r GO_Clustering}
+cluster.groups <- left_join(cluster.groups, ID_LUT)
+```
+
+**How to read cluster GO dotplots:** The x-axis corresponds to the cluster group used in the clustering/heatmap section (one GO enrichment result per cluster). Color and size encode the same information as in the differential abundance GO dotplots.
+
+### Cellular compartment
+
+```{r GO_Clustering_CC, fig.height = 8}
+ego_results_clustering_CC <- NULL
+try(ego_results_clustering_CC <- compareCluster(ENTREZID ~ kmeans.cluster.group,
+                                    data = cluster.groups, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "CC",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_clustering_CC))
+{
+  ego_results_clustering_CC_table <- ego_results_clustering_CC@compareClusterResult
+  ego_results_clustering_CC_table <- ego_results_clustering_CC_table %>% 
+    group_by(ID, kmeans.cluster.group) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_clustering_CC_table$Description <- factor(ego_results_clustering_CC_table$Description, levels = unique(rev(ego_results_clustering_CC_table$Description)))
+  write.csv(ego_results_clustering_CC_table, file.path(dir_save, paste0("GO_enrichment_cluster_CC_kmeans_clustering_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_clustering_CC_table %>% 
+    group_by(kmeans.cluster.group) %>%
+    slice_head(n = 10)
+  ego_sub$kmeans.cluster.group <- factor(ego_sub$kmeans.cluster.group, levels = seq(1, cluster.number))
+  print(
+    ggplot(data = ego_sub, aes(kmeans.cluster.group, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Cellular compartment") +
+      ylab("")
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_cluster_CC_dotplot_kmeans_clustering_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$kmeans.cluster.group)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+### Molecular function
+
+```{r GO_Clustering_MF, fig.height = 8}
+ego_results_clustering_MF <- NULL
+try(ego_results_clustering_MF <- compareCluster(ENTREZID ~ kmeans.cluster.group,
+                                    data = cluster.groups, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "MF",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_clustering_MF))
+{
+  ego_results_clustering_MF_table <- ego_results_clustering_MF@compareClusterResult
+  ego_results_clustering_MF_table <- ego_results_clustering_MF_table %>% 
+    group_by(ID, kmeans.cluster.group) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_clustering_MF_table$Description <- factor(ego_results_clustering_MF_table$Description, levels = unique(rev(ego_results_clustering_MF_table$Description)))
+  write.csv(ego_results_clustering_MF_table, file.path(dir_save, paste0("GO_enrichment_cluster_MF_kmeans_clustering_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_clustering_MF_table %>% 
+    group_by(kmeans.cluster.group) %>%
+    slice_head(n = 10)
+  ego_sub$kmeans.cluster.group <- factor(ego_sub$kmeans.cluster.group, levels = seq(1, cluster.number))
+  print(
+    ggplot(data = ego_sub, aes(kmeans.cluster.group, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Molecular function") +
+      ylab("")
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_cluster_MF_dotplot_kmeans_clustering_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$kmeans.cluster.group)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+### Biological process
+
+```{r GO_Clustering_BP, fig.height = 8}
+ego_results_clustering_BP <- NULL
+try(ego_results_clustering_BP <- compareCluster(ENTREZID ~ kmeans.cluster.group,
+                                    data = cluster.groups, fun = "enrichGO",
+                                    OrgDb = org.Mm.eg.db,
+                                    keyType = "ENTREZID",
+                                    ont = "BP",
+                                    readable = TRUE,
+                                    universe = ID_LUT$ENTREZID))
+if (!is.null(ego_results_clustering_BP))
+{
+  ego_results_clustering_BP_table <- ego_results_clustering_BP@compareClusterResult
+  ego_results_clustering_BP_table <- ego_results_clustering_BP_table %>% 
+    group_by(ID, kmeans.cluster.group) %>%
+    mutate(odds_ratio = calculateFE(GeneRatio, BgRatio))
+  ego_results_clustering_BP_table$Description <- factor(ego_results_clustering_BP_table$Description, levels = unique(rev(ego_results_clustering_BP_table$Description)))
+  write.csv(ego_results_clustering_BP_table, file.path(dir_save, paste0("GO_enrichment_cluster_BP_kmeans_clustering_", script.version, ".csv")), row.names = FALSE)
+  ego_sub <- ego_results_clustering_BP_table %>% 
+    group_by(kmeans.cluster.group) %>%
+    slice_head(n = 10)
+  ego_sub$kmeans.cluster.group <- factor(ego_sub$kmeans.cluster.group, levels = seq(1, cluster.number))
+  print(
+    ggplot(data = ego_sub, aes(kmeans.cluster.group, Description)) +
+      geom_point(aes(size = odds_ratio, colour = -log10(p.adjust))) +
+      theme_bw(base_size = 12) +
+      scale_colour_gradientn(colours = c("#377eb8", "#984ea3", "#e41a1c", "#ff7f00", "#ffff33")) +
+      ggtitle("Biological process") +
+      ylab("")
+  )
+  ggsave(file.path(dir_save, paste0("GO_enrichment_cluster_BP_dotplot_kmeans_clustering_", script.version, ".pdf")), 
+         width = max(nchar(as.character(ego_sub$Description))) * 0.06 + length(unique(ego_sub$kmeans.cluster.group)) * 0.5 + 3,
+         height = length(unique(ego_sub$Description)) * 0.12 + 4, limitsize = FALSE)
+}
+```
+
+# Methods section for publication
+
+**Using this methods text in your publication:**
+
+The following automatically generated methods description can be used as a starting point for the methods section of your scientific publication. According to current publication ethics guidelines, reusing methods descriptions is appropriate and even encouraged when methods are identical or similar, as it ensures consistency and accuracy.
+
+**Important recommendations:**
+
+1. **Adapt the text to your study**: Customize the description to accurately reflect your specific experimental design and parameters
+2. **Check journal policies**: Consult your target journal's guidelines on text recycling before submission
+3. **Review for accuracy**: Ensure all parameter values, software versions, and procedural details are correct for your study
+4. **Add study-specific details**: Include information about sample preparation, experimental design, and biological context that are unique to your research
+
+While methods text can be appropriately reused across publications when procedures are identical, it's good practice to adapt the language to fit your specific study context and avoid identical text in multiple publications without proper attribution.
+
+```{r SaveMethods}
+method.description <- "For the proteomics data analysis the filtered report.tsv file of DiaNN (PMID 28394336 - maxLFQ quantification on gene level) were processed using the R programming environment (ISBN 3-900051-07-0)."
+method.description <- append(method.description, "Initial data processing included filtering out contaminants and reverse proteins. Only proteins quantified with at least 2 razor peptides (Razor.Peptides >= 2) were considered for further analysis.")
+method.description <- append(method.description, "Additionally, a stringent quantification threshold of 75% was applied: proteins were retained only if they were quantified in at least 75% of replicates within at least one condition. This ensured that only robustly detected proteins were included in downstream analyses.")
+method.description <- append(method.description, paste(nrow(cdata), "proteins passed the quality control filters."))
+method.description <- append(method.description, "Abundance values ('Intensity' columns) were log2-transformed and assembled into a Bioconductor SummarizedExperiment object for downstream analysis. Infinite values resulting from log2 transformation of zero values were set to NA.")
+method.description <- append(method.description, glue("Log2 transformed raw DIA intensities ('Intensity' columns) were normalized using the 'normalizeQuantiles' function of the limma package."))
+if (length(unique(conditions$norm_group)) > 1) 
+{
+  method.description <- append(method.description, paste("Normalization was performed separately for the following groups:", paste(unique(conditions$norm_group), collapse = " and "), ". This ensured that abundance differences across these groups were preserved."))
+}
+method.description <- append(method.description, "Missing values were imputed using a dual-threshold hybrid approach to distinguish between missing-at-random (MAR) and missing-not-at-random (MNAR) data. The imputation eligibility threshold was set adaptively as 50% of the quantification threshold (i.e., 50% of the number of replicates required for quantification within each condition). proteins meeting this adaptive threshold were imputed using the k-nearest neighbors (knn) method from the MsCoreUtils package (PMID: 35208247), which estimates missing values based on similarity to neighboring data points. proteins that failed the adaptive threshold but were detected at the quantification threshold (75% of replicates) in at least one other condition within the same analysis group were imputed using the minimum deterministic (MinDet) method, assigning values at the lower end of the detection range to reflect low abundance rather than random missingness. Only proteins passing the 75% quantification threshold in at least one condition were retained for final analysis.")
+method.description <- append(method.description, "For visualization, proteins abundances were normalized by dividing by the median across all conditions. These ratios were used for clustering and heatmap display.")
+method.description <- append(method.description, "Differential expression analysis was performed using the moderated t-test provided by the limma package (PMID: 25605792). The model accounted for replicate information by including it as a factor in the design matrix passed to the 'lmFit' function.")
+method.description <- append(method.description, "Imputed values were assigned a weight of 0.01 in the model, while quantified values were given a weight of 1, ensuring that the statistical analysis reflected the uncertainty in imputed data.")
+if ("fdrtool" %in% limma_results$hit_annotation_method)
+{
+  method.description <- append(method.description, "To obtain p-values and false discovery rates (FDRs), the 'fdrtool' function from the fdrtool package (PMID: 18441000) was used to analyze the t-values produced by limma for certain comparisons.")
+}
+method.description <- append(method.description, glue("Proteins were annotated as hits if they had a false discovery rate (FDR) below {fdr_hit_threshold} and an absolute fold change greater than {fc_hit_threshold}. Proteins were considered candidates if they had an FDR below {fdr_candidate_threshold} and an absolute fold change greater than {fc_candidate_threshold}."))
+method.description <- append(method.description, glue("Clustering {heatmap_selection_label} based on the median protein abundances normalized by median of control condition was conducted to identify groups of proteins with similar patterns across conditions. The 'kmeans' method was employed, using Euclidean distance as the distance metric and 'ward.D2' linkage for hierarchical clustering."))
+if (silhouette.decision == "adaptive")
+{
+  method.description <- append(method.description, glue("The optimal number of clusters ({cluster.number}) was determined using a hybrid Silhouette approach. The threshold was set as the maximum of either the 80th percentile of silhouette values or a fixed floor of 0.25 (threshold = {round(acceptable_threshold, 3)}), selecting the maximum number of clusters exceeding this threshold. This hybrid approach balances data-driven cluster selection while avoiding selection from noisy low-quality regions."))
+} else if (silhouette.decision == "max")
+{
+  method.description <- append(method.description, glue("The optimal number of clusters ({cluster.number}) was determined by selecting the number with the highest average silhouette width, indicating the best-defined cluster structure."))
+} else
+{
+  method.description <- append(method.description, glue("The optimal number of clusters ({cluster.number}) was determined using a fixed threshold-based Silhouette approach (threshold = {round(acceptable_threshold, 3)}), selecting the maximum number of clusters where the average silhouette width exceeds this threshold."))
+}
+method.description <- append(method.description, "Gene ontology (GO) enrichment analysis was performed using the 'compareCluster' function of the 'clusterProfiler' package (PMID: 22455463), which assesses over-representation of GO terms in the dataset relative to the background gene set. Enrichment was conducted for the following GO categories: Cellular Component (CC), Molecular Function (MF), and Biological Process (BP). The analysis was performed using 'org.Mm.eg.db' as the reference database. The odds ratio ('odds_ratio') for each GO term was calculated by comparing the proportion of genes associated with that term in the dataset ('GeneRatio') to the proportion in the background set ('BgRatio'). An odds ratio greater than 1 indicates that the GO term is enriched in the dataset compared to the expected background.")
+method.description <- paste(method.description, collapse = " ")
+writeLines(text = method.description, con = file.path(dir_save, paste0("Methods_", script.version, ".txt")))
+```
+
+## Generated Methods Text
+
+The following methods description has been automatically generated and saved to the output folder. You can copy this text and adapt it for your publication:
+
+```{r DisplayMethods, results='asis'}
+cat("---\n\n")
+cat(method.description)
+cat("\n\n---\n")
+```
+
+# Save R workspace
+
+## Purpose of the workspace file
+
+The complete R workspace is saved to allow later access to all data objects, analysis results, and intermediate variables without needing to re-run the entire analysis pipeline. This is particularly useful for:
+
+- **Interactive data exploration**: Load the workspace to explore specific proteins, conditions, or results in detail
+- **Plot customization**: Regenerate and modify individual plots with different parameters or aesthetics
+- **Additional analyses**: Perform follow-up analyses using the processed data
+- **Troubleshooting**: Investigate specific results or verify analysis steps
+
+## How to use the saved workspace
+
+To work with the saved workspace in a new R session:
+
+1. Open this R Markdown file in RStudio
+2. Set your working directory (see "Defining a working directory" section at the beginning)
+3. Execute the `LoadingPackages` code chunk
+4. Execute the `VersionAndWorkspace` code chunk - the workspace will be automatically loaded
+5. Execute the `DefiningFunctions` code chunk
+6. All data objects are now available; you can execute any code chunk to regenerate plots or explore the data
+
+Alternatively, you can manually load the workspace in any R session:
+
+```{r eval = FALSE}
+load(file.path(dir_save, paste0("Workspace_", script.version, ".RData")))
+```
+
+```{r}
+save.image(file.path(dir_save, paste0("Workspace_", script.version, ".RData")))
+```
+
+# Session information
+
+## Importance of session information for reproducibility
+
+Recording session information is a critical step for ensuring the reproducibility of your computational analysis. The session information includes:
+
+- **R version**: The specific version of R used for the analysis
+- **Package versions**: All loaded packages and their exact versions
+- **Platform details**: Operating system, architecture, and system libraries
+- **Locale settings**: Regional settings that may affect data parsing and formatting
+
+This information is essential because:
+
+1. **Reproducibility**: Others (including your future self) can recreate the exact computational environment used for this analysis
+2. **Troubleshooting**: If results differ when re-running the analysis, version differences can be identified as potential causes
+3. **Publication requirements**: Many journals require session information to be included in supplementary materials
+4. **Long-term archival**: Future users can determine which package versions were used, even if methods have since changed
+
+Always include this information when sharing your analysis or preparing manuscripts for publication.
+
+```{r SaveSessionInfo}
+sessionInfo()
+```
+
+# Generate individual protein plots
+
+```{r PlotIndividualProteinsPDF, eval=F}
+plot.dir_save <- file.path(dir_save, "single_protein_quant")
+if (!dir.exists(plot.dir_save)) dir.create(plot.dir_save)
+genes <- sort(unique(cdata$Gene))
+
+plot_one_protein <- function(gene) {
+  f.name <- file.path(plot.dir_save, paste0(gsub("[.]", "-", make.names(gene)), "_", script.version, ".pdf"))
+  if (file.exists(f.name)) return(NULL)
+  tmp <- tempfile(fileext = ".pdf", tmpdir = plot.dir_save)
+  mdata_i <- subset(mdata, Gene == gene)
+  cdata_i <- subset(cdata, Gene == gene)
+  if (nrow(cdata_i) == 1 & nrow(mdata_i) > 0) {
+    titlestring <- paste(cdata_i$Gene[1], "-", cdata_i$Protein.ID[1])
+    pdf(width = 6, height = 14, file = tmp)
+    try(print(
+          ggplot(data = mdata_i, aes(condition, log2(value), fill = condition)) +
+            geom_boxplot() +
+            geom_point(aes(shape = rep)) +
+            facet_grid(measurement ~ ., space = "free_x", scale = "free") +
+            customPlot +
+            theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+            ggtitle(titlestring, subtitle = cdata_i$Protein.Description[1])
+    ))
+    dev.off()
+    file.rename(tmp, f.name)
+    rm(titlestring)
+  }
+  rm(mdata_i, cdata_i)
+}
+
+if (.Platform$OS.type == "windows") {
+  pb <- txtProgressBar(min = 0, max = length(genes), style = 3)
+  for (i in seq_along(genes)) {
+    setTxtProgressBar(pb, i)
+    plot_one_protein(genes[i])
+  }
+  close(pb)
+} else {
+  n_cores <- max(1, parallel::detectCores() - 1)
+  message(paste("Generating", length(genes), "protein plots using", n_cores, "cores..."))
+  parallel::mclapply(genes, plot_one_protein, mc.cores = n_cores)
+  message("Done.")
+}
+```
+
