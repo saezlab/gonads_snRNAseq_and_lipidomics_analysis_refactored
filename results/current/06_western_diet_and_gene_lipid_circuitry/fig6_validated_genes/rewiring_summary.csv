@@ -1,0 +1,13 @@
+"context","gene","role","n_lipids","n_gained","n_lost","pct_rewired","bg_median_pct","bg_p90_pct","percentile"
+"female_PC","Cyp2c38","validated (global network + in vivo hetKO)",1129,10,33,3.81,3.54,7.09,54.7
+"female_PC","Mtmr11","validated (prespecified male PP network)",1129,8,15,2.04,3.54,7.09,22.4
+"female_PC","Cyp2d9","negative control (knocked down, no concordance)",1129,2,6,0.71,3.54,7.09,2.3
+"female_PP","Cyp2c38","validated (global network + in vivo hetKO)",1129,22,32,4.78,3.63,7.09,67.7
+"female_PP","Mtmr11","validated (prespecified male PP network)",1129,5,13,1.59,3.63,7.09,13.3
+"female_PP","Cyp2d9","negative control (knocked down, no concordance)",1129,7,18,2.21,3.63,7.09,25.1
+"male_PC","Cyp2c38","validated (global network + in vivo hetKO)",1129,12,20,2.83,2.75,5.23,54.3
+"male_PC","Mtmr11","validated (prespecified male PP network)",1129,16,4,1.77,2.75,5.23,24
+"male_PC","Cyp2d9","negative control (knocked down, no concordance)",1129,2,35,3.28,2.75,5.23,64.3
+"male_PP","Cyp2c38","validated (global network + in vivo hetKO)",1129,25,10,3.1,2.75,5.31,60
+"male_PP","Mtmr11","validated (prespecified male PP network)",1129,13,9,1.95,2.75,5.31,29.2
+"male_PP","Cyp2d9","negative control (knocked down, no concordance)",1129,17,26,3.81,2.75,5.31,73.9
