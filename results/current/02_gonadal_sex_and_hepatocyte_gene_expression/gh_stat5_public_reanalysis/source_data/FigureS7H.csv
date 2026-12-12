@@ -1,0 +1,13 @@
+"contrast","arm","kind","value"
+"Testes vs Ovaries","gonadal","Observed",32.3462041913516
+"XXT vs XXO","gonadal","Observed",34.7434323011555
+"XYT vs XYO","gonadal","Observed",37.4627873502784
+"XY vs XX","chromosomal","Observed",3.89839012204097
+"XYO vs XXO","chromosomal","Observed",5.45048555167631
+"XYT vs XXT","chromosomal","Observed",0.91513822965178
+"Testes vs Ovaries","gonadal","Expected from effect size",-9.94424323333655
+"XXT vs XXO","gonadal","Expected from effect size",-3.96836199595725
+"XYT vs XYO","gonadal","Expected from effect size",0.950647031548129
+"XY vs XX","chromosomal","Expected from effect size",38.5676914213775
+"XYO vs XXO","chromosomal","Expected from effect size",42.7867720062774
+"XYT vs XXT","chromosomal","Expected from effect size",36.5193936650929

@@ -43,6 +43,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [26](#workflow-26) | Executable; verified run 12 December 2026 | [26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R) | [26_enzyme_panel.md](workflow_plans/26_enzyme_panel.md) |
 | [27](#workflow-27) | Executable; verified run 12 December 2026 | [27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R) | [27_gonadectomy_reversal.md](workflow_plans/27_gonadectomy_reversal.md) |
 | [28](#workflow-28) | Executable; verified run 12 December 2026 | [28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R) | [28_zonation_sex_permutation.md](workflow_plans/28_zonation_sex_permutation.md) |
+| [29](#workflow-29) | Executable; verified run 12 December 2026 | [29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R) | [29_zonation_sex_neutral_markers.md](workflow_plans/29_zonation_sex_neutral_markers.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -336,7 +337,7 @@ Fit main cell-type RNA contrasts, pathway/TF activities and optional validation 
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
 
-**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 2K](../results/current_panels.md#fig2k), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S7A](../results/current_panels.md#figs7a), [Figure S7B](../results/current_panels.md#figs7b), [Figure S7C](../results/current_panels.md#figs7c), [Figure S7D](../results/current_panels.md#figs7d), [Figure S7E](../results/current_panels.md#figs7e), [Figure S7F](../results/current_panels.md#figs7f), [Figure S8A](../results/current_panels.md#figs8a), [Figure S8B](../results/current_panels.md#figs8b), [Figure S8C](../results/current_panels.md#figs8c), [Figure S9A](../results/current_panels.md#figs9a), [Figure S9B](../results/current_panels.md#figs9b), [Figure S10A](../results/current_panels.md#figs10a), [Figure S10B](../results/current_panels.md#figs10b), [Figure S10C](../results/current_panels.md#figs10c), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15).
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 2K](../results/current_panels.md#fig2k), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S7A](../results/current_panels.md#figs7a), [Figure S7B](../results/current_panels.md#figs7b), [Figure S7C](../results/current_panels.md#figs7c), [Figure S7D](../results/current_panels.md#figs7d), [Figure S7E](../results/current_panels.md#figs7e), [Figure S7F](../results/current_panels.md#figs7f), [Figure S7G](../results/current_panels.md#figs7g), [Figure S7H](../results/current_panels.md#figs7h), [Figure S7I](../results/current_panels.md#figs7i), [Figure S7J](../results/current_panels.md#figs7j), [Figure S8A](../results/current_panels.md#figs8a), [Figure S8B](../results/current_panels.md#figs8b), [Figure S8C](../results/current_panels.md#figs8c), [Figure S9A](../results/current_panels.md#figs9a), [Figure S9B](../results/current_panels.md#figs9b), [Figure S10A](../results/current_panels.md#figs10a), [Figure S10B](../results/current_panels.md#figs10b), [Figure S10C](../results/current_panels.md#figs10c), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32).
 
 **Validation:** No CLI/source guard/validate-only; source or Rscript executes all sections. vsn is loaded even if proteomics input is absent.
 
@@ -1637,7 +1638,9 @@ Test whether the FCG gonadal hepatocyte programme is relayed by GH/STAT5 against
 
 **Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02)
 
-**Supporting role** — Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. The letter refers to a new Figure/Table SXYZ that is not yet numbered; outputs are in the section 02 gh_stat5_public_reanalysis folder. See [section 02](../results/current_panels.md#section-02).
+**Manuscript references** — [Figure S7G](../results/current_panels.md#figs7g), [Figure S7H](../results/current_panels.md#figs7h), [Figure S7I](../results/current_panels.md#figs7i), [Figure S7J](../results/current_panels.md#figs7j), [Table S32](../results/current_panels.md#tables32).
+
+**Supporting role** — Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. Produces Figure S7G–J and Table S32; outputs are in the section 02 gh_stat5_public_reanalysis folder. See [section 02](../results/current_panels.md#section-02).
 
 **Validation:** --validate-only verifies the four GEO workbooks against the manifest, checks contrast orientation from marker genes, recomputes every statistic and stops unless each value the reviewer letter cites reproduces at the quoted precision (plus Elovl3/Cers6 and the 18-35 chromosomal gene counts); writes nothing.
 
@@ -1835,6 +1838,55 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/workflows/28_zonation_s
 - The threshold is fixed at 4.4, not re-optimised per permutation.
 
 **Code checked:** [scripts/workflows/28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R).
+
+
+## Workflow 29
+
+**Zonation score rebuilt without sex-biased markers — Executable; verified run 12 December 2026**
+
+Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-biased markers and repeat the Figure 4A / Table S22 composition tests (reviewer response: 22 non-sex-biased markers, 19 after the detection filter; 0.43 vs 0.39, p = 0.32; 0.53 vs 0.52, p = 0.91).
+
+**Entry:** `scripts/workflows/29_zonation_sex_neutral_markers.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
+
+**Manuscript references** — [Figure 4A](../results/current_panels.md#fig4a).
+
+**Validation:** --validate-only checks the tracked inputs and reports whether the local object is present; writes nothing.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Curated zonation markers<br>35 pericentral/periportal candidate markers. | `data/RNA/zonation/current/Zonation_Genes.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 02 hepatocyte sex effects<br>Testes vs Ovaries hepatocyte FDR decides which markers are sex-biased. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Scored FCG hepatocyte object<br>280,620 hepatocyte nuclei, 43 mice; count layer and the stored published score. | `$FCGL_ROOT/fcg_sci/pcppheps_score.rds` | 00c<br>--output | Absent locally; restore or generate<br>Local input (2.7 GB), not in the repository; --validate-only runs without it. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Marker sets, rescoring summary and per-mouse composition | `<output>/tables/marker_sets.csv`<br>`<output>/tables/rescore_summary.csv`<br>`<output>/tables/per_mouse_composition.csv`<br>`<output>/tables/published_score_rebuild_audit.csv`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --output |
+| Published 12 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Checks inputs; writes nothing.
+
+```sh
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --validate-only
+```
+
+Rescores all nuclei (about 20 min, about 40 GB RAM).
+
+```sh
+FCGL_ROOT=/path/to/local/data Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --output=results/runs/workflow29_zonation_sex_neutral_DATE
+```
+
+**Important distinctions:**
+
+- The rebuilt published score matches the stored per-nucleus score exactly.
+- Sex-neutral markers (6 PC / 13 PP): pericentral fraction 0.428 vs 0.389 of all nuclei, p = 0.32; 0.531 vs 0.520 of assigned nuclei, p = 0.91.
+
+**Code checked:** [scripts/workflows/29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R).
 
 
 ## Workflow 05b

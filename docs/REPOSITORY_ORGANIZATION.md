@@ -128,6 +128,9 @@ now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
 permutation for the 173 sex-polarised zonation genes; its run is in
 `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
+[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 4A
+hepatocyte zones without sex-biased markers; its run is in
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
 `supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
 (reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14

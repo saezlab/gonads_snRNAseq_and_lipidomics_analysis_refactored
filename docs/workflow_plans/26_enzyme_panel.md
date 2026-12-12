@@ -42,6 +42,7 @@ the manuscript, not on the Workflow 02 scaled-expression fit:
 | Background among expressed genes | 4,005 / 13,827 (29.0%); panel vs rest OR 1.01, p = 1.00 (conditional MLE) |
 | Sex-biased by step | elongation 7/14, desaturation 2/8, de novo 1/5, sphingoid base and N-acyl 2/11, acyl-CoA pool 14/51 |
 | Elongation excess | OR 2.45, p = 0.135 against all other expressed genes (letter: "2.45, p = 0.14"); OR 2.91, p = 0.105 against the rest of the panel |
+| Concentration in any one group | permutation chi-square across the five substrate-preference groups, p = 0.438 (100,000 permutations of the sex-bias labels, seed 1; manuscript "p = 0.44"). Added 12 December 2026: no code had produced the manuscript value |
 | Gonadectomy reversal, 26 sex-biased enzymes | Pearson r = −0.859, p = 1.9 × 10⁻⁸; 22 of 26 change sign; GDX FDR < 0.05 for Elovl3 and Acnat2 only |
 | Highest expression in hepatocytes | 53 of 89; Cers6 highest in immune cells |
 | GH-pulse responsive (Workflow 25) | 7 of 26 sex-biased vs 7 of 61 other expressed; OR 2.84, p = 0.109 (letter: p = 0.109) |

@@ -10,8 +10,9 @@ are four consecutive sets of the six conditions, in that order (wells 1–6, 7�
 19–24). At 48 h, 80% of each well went to lipidomics and 20% to RNA-seq. The lipid
 sample `CSB334 n` and RNA library `n` therefore come from the same well. The paired RNA
 fit is Table S20a and the CSB334 rows of Table S19. Elovl3 is not expressed in these
-cells (Neg2 CPM < 0.1, Table S19), so the Elovl3 arm is a non-targeting control in
-practice.
+cells (Neg2 CPM < 0.1, Table S19); the siRNA ordered against Elovl3 depletes Elovl1
+instead (log2FC −2.0, Table S20a), so the manuscript reports this arm as an Elovl1
+knockdown. Sample and contrast labels keep the name of the siRNA as ordered (`Elovl3`).
 
 **Delivery.** `20261111_Lipidomics_Hepatocytes_Exp2.tar` from the lipidomics core
 facility, received 11 December 2026 (271,742,464 bytes, SHA-256
