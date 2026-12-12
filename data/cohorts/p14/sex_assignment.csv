@@ -1,0 +1,7 @@
+"sample_name","n_nuclei","total","chrY","Xist","chrY_cpm","Xist_cpm","sex_called","recorded_group","recorded_sex","agrees"
+"csb303-1",14045,31467175,20197,76,641.843444796045,2.41521522030497,"male","male-ctrl","male",TRUE
+"csb303-2",17662,35449185,1082,69437,30.5225634947602,1958.7756389886,"female","female-ctrl","female",TRUE
+"csb303-3",19307,32768800,18928,77,577.622616635336,2.34979614755499,"male","male-ctrl","male",TRUE
+"csb303-4",16695,40139910,1203,72073,29.9701718314765,1795.54463375728,"female","female-ctrl","female",TRUE
+"csb303-5",16738,32073192,19482,72,607.423171351327,2.24486543154171,"male","male-ctrl","male",TRUE
+"csb303-6",10088,18151169,690,39337,38.0140805256124,2167.1882400522,"female","female-ctrl","female",TRUE

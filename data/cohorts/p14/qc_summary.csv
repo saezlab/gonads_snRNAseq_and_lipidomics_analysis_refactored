@@ -1,0 +1,13 @@
+"sample_name","batch","sex","recorded_group","n_nuclei","median_umi","median_genes"
+"csb303-1","44766","male","male-ctrl",7501,1513,1014
+"csb303-1","44847","male","male-ctrl",6544,2338,1410
+"csb303-2","44766","female","female-ctrl",9237,1373,934
+"csb303-2","44847","female","female-ctrl",8425,2036,1266
+"csb303-3","44766","male","male-ctrl",9789,1156,840
+"csb303-3","44847","male","male-ctrl",9518,1589.5,1082
+"csb303-4","44766","female","female-ctrl",9116,1617.5,1059
+"csb303-4","44847","female","female-ctrl",7579,2609,1512
+"csb303-5","44766","male","male-ctrl",8643,1280,900
+"csb303-5","44847","male","male-ctrl",8095,1872,1215
+"csb303-6","44766","female","female-ctrl",5149,1218,863
+"csb303-6","44847","female","female-ctrl",4939,1646,1087

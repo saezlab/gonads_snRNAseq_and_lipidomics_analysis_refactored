@@ -1,0 +1,76 @@
+"cell_type","gonadal_type","gene","n_mice","mean_cpm","sd_cpm","median_cpm"
+"Hepatocytes","All","Ghr",43,7433,1802,7583
+"Hepatocytes","All","Esr1",43,411.9,273,313.7
+"Hepatocytes","All","Ar",43,76.27,34.76,71.63
+"Hepatocytes","All","Esr2",43,0.21,0.1026,0.2156
+"Hepatocytes","All","Gper1",43,0.09527,0.07068,0.08375
+"Hepatocytes","Ovaries","Ghr",21,6766,1351,7189
+"Hepatocytes","Ovaries","Esr1",21,628.2,234.5,619.4
+"Hepatocytes","Ovaries","Ar",21,91.31,40.66,94.99
+"Hepatocytes","Ovaries","Esr2",21,0.1998,0.09924,0.2137
+"Hepatocytes","Ovaries","Gper1",21,0.09596,0.06537,0.08375
+"Hepatocytes","Testes","Ghr",22,8070,1971,8250
+"Hepatocytes","Testes","Esr1",22,205.5,72.54,191.2
+"Hepatocytes","Testes","Ar",22,61.91,20,58.74
+"Hepatocytes","Testes","Esr2",22,0.2197,0.1072,0.2271
+"Hepatocytes","Testes","Gper1",22,0.09461,0.07694,0.08882
+"Endothelial cells","All","Ghr",43,1372,881.6,1187
+"Endothelial cells","All","Esr1",43,115.4,78.16,90.2
+"Endothelial cells","All","Ar",43,26.19,13.58,22.81
+"Endothelial cells","All","Esr2",43,0.2729,0.4744,0
+"Endothelial cells","All","Gper1",43,0.1364,0.266,0
+"Endothelial cells","Ovaries","Ghr",21,1223,675.4,1095
+"Endothelial cells","Ovaries","Esr1",21,152.7,98.53,111.5
+"Endothelial cells","Ovaries","Ar",21,29.29,13.54,26.34
+"Endothelial cells","Ovaries","Esr2",21,0.2702,0.3474,0
+"Endothelial cells","Ovaries","Gper1",21,0.1142,0.2494,0
+"Endothelial cells","Testes","Ghr",22,1515,1038,1283
+"Endothelial cells","Testes","Esr1",22,79.85,16.2,74.42
+"Endothelial cells","Testes","Ar",22,23.23,13.24,18.94
+"Endothelial cells","Testes","Esr2",22,0.2755,0.5789,0
+"Endothelial cells","Testes","Gper1",22,0.1576,0.2852,0
+"Stellate cells","All","Ghr",43,1563,727.8,1333
+"Stellate cells","All","Esr1",43,506.2,87.2,489.7
+"Stellate cells","All","Ar",43,30.14,13.71,28.43
+"Stellate cells","All","Esr2",43,2.443,1.96,2.066
+"Stellate cells","All","Gper1",43,0.1696,0.5196,0
+"Stellate cells","Ovaries","Ghr",21,1446,479.9,1333
+"Stellate cells","Ovaries","Esr1",21,547.6,83.68,525.4
+"Stellate cells","Ovaries","Ar",21,32.25,14.34,33.29
+"Stellate cells","Ovaries","Esr2",21,2.265,1.711,1.992
+"Stellate cells","Ovaries","Gper1",21,0.1842,0.6659,0
+"Stellate cells","Testes","Ghr",22,1675,901.8,1299
+"Stellate cells","Testes","Esr1",22,466.6,71.98,458.7
+"Stellate cells","Testes","Ar",22,28.12,13.1,25.86
+"Stellate cells","Testes","Esr2",22,2.613,2.197,2.646
+"Stellate cells","Testes","Gper1",22,0.1557,0.3423,0
+"Immune cells","All","Ghr",43,1497,810,1429
+"Immune cells","All","Esr1",43,128.3,90.4,101.9
+"Immune cells","All","Ar",43,29.52,14.34,23.58
+"Immune cells","All","Esr2",43,0.3335,0.6445,0
+"Immune cells","All","Gper1",43,0.1792,0.2499,0
+"Immune cells","Ovaries","Ghr",21,1461,618.1,1431
+"Immune cells","Ovaries","Esr1",21,182.2,103.5,146.6
+"Immune cells","Ovaries","Ar",21,35.05,13.39,31.43
+"Immune cells","Ovaries","Esr2",21,0.3655,0.8472,0
+"Immune cells","Ovaries","Gper1",21,0.1476,0.2284,0
+"Immune cells","Testes","Ghr",22,1531,972.5,1387
+"Immune cells","Testes","Esr1",22,76.84,21.61,78.96
+"Immune cells","Testes","Ar",22,24.24,13.44,19.95
+"Immune cells","Testes","Esr2",22,0.3029,0.3811,0
+"Immune cells","Testes","Gper1",22,0.2093,0.2708,0
+"Cholangiocytes","All","Ghr",43,1671,866.3,1625
+"Cholangiocytes","All","Esr1",43,151.4,107,119.9
+"Cholangiocytes","All","Ar",43,23.48,17.16,18.26
+"Cholangiocytes","All","Esr2",43,0,0,0
+"Cholangiocytes","All","Gper1",43,0.1048,0.6872,0
+"Cholangiocytes","Ovaries","Ghr",21,1665,639.1,1590
+"Cholangiocytes","Ovaries","Esr1",21,212.6,121.3,169.5
+"Cholangiocytes","Ovaries","Ar",21,30.21,20.1,27.66
+"Cholangiocytes","Ovaries","Esr2",21,0,0,0
+"Cholangiocytes","Ovaries","Gper1",21,0,0,0
+"Cholangiocytes","Testes","Ghr",22,1676,1054,1674
+"Cholangiocytes","Testes","Esr1",22,92.92,39.66,89.8
+"Cholangiocytes","Testes","Ar",22,17.06,10.77,14.97
+"Cholangiocytes","Testes","Esr2",22,0,0,0
+"Cholangiocytes","Testes","Gper1",22,0.2048,0.9608,0
