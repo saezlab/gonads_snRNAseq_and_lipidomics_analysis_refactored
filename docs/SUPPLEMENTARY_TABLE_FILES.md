@@ -14,26 +14,26 @@ producing workflow writes the table when run (see its plan).
 | --- | --- | --- | --- | --- |
 | S1 | FCG lipidomics by gonadal sex | output | Workflow 03 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv` |
 | S2 | Gonadectomy lipidomics | output | Workflow 03 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS2_GDX_lipids.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gdxhr_t_table.csv` |
-| S3 | FCG lipid effects compared with mouse, human and sorted-cell lipidomes | output | Workflow 19 | — |
+| S3 | FCG lipid effects compared with mouse, human and sorted-cell lipidomes | output | Workflow 19 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3a_published_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv` |
 | S4 | Factorial gonad × chromosome results for lipids and genes | output | Workflow 18 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4_summary.csv` |
 | S5 | XO versus XX female liver lipidomics | output | Workflow 19 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv` |
 | S6 | FCG sci-RNA-seq | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv` ⚠ old number |
 | S7 | AR and ERα binding-site overlap | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` |
-| S8 | Hormone receptor expression by sex and cell type | output | Workflow 19 | — |
-| S9 | P14 hepatocyte sex bias for adult gonad-dependent genes | output | Workflow 19 | — |
-| S10 | Hormone replacement effects on liver RNA and lipids | output | Workflow 19 | — |
+| S8 | Hormone receptor expression by sex and cell type | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS8_hormone_receptor_expression_by_celltype.csv` |
+| S9 | P14 hepatocyte sex bias for adult gonad-dependent genes | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_p14_gonad_dependent_sex_bias.csv` |
+| S10 | Hormone replacement effects on liver RNA and lipids | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv` |
 | S11 | Gonadectomy sci-RNA-seq | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS4_GDX_sciRNAseq.csv` ⚠ old number |
 | S12 | Independent liver proteomics | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_rna_concordance.csv` |
 | S13 | Xenium cell-type differential expression | output | Workflow 10 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv` |
-| S14 | Human snRNA-seq cross-species comparison | output | Workflow 19 | — |
+| S14 | Human snRNA-seq cross-species comparison | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv` |
 | S15 | Lipid-structure enzyme panel and perturbation effects | output | Workflow 26 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv` |
 | S16 | Hepatocyte gene–lipid–TF network | output | Workflow 04 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv` ⚠ old number<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv` |
 | S17 | COSMOS+ threshold and depth stability | output | Workflow MOON_MANUSCRIPT | `results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/threshold_grid_results.csv`<br>`results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers6_lower_thresholds/threshold_grid_results.csv` |
 | S18 | Global hepatocyte network validation scores | output | Workflow 07 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv` ⚠ old number<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` |
 | S19 | Knockdown efficiency and lipid outcomes across siRNA rounds | output | Workflow 19 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv` ⚠ old number |
-| S20 | Shared and specific siRNA transcriptional responses | output | Workflow 19 | — |
-| S21 | Transcriptional response to treatment with lipids | output | Workflow 19 | — |
-| S22 | Robustness of nucleus zonation assignments | output | Workflow 19 | — |
+| S20 | Shared and specific siRNA transcriptional responses | output | Workflow 19 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv` |
+| S21 | Transcriptional response to treatment with lipids | output | Workflow 19 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv` |
+| S22 | Robustness of nucleus zonation assignments | output | Workflow 19 | `results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv` |
 | S23 | Score-based versus two-marker zonal results by gene | output | Workflow 19 | `results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv` |
 | S24 | FCG sci-RNA-seq zonation differential results | output | Workflow 05 | `results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv` ⚠ old number<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv` ⚠ old number |
 | S25 | Zonation measured by Xenium | saved | — | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx` |
@@ -44,6 +44,16 @@ producing workflow writes the table when run (see its plan).
 | S30 | Panel source datasets, assay platforms and sample counts | partial | — | — |
 | S31 | Lipidomic response of primary hepatocytes to lipid treatment | output | Workflow 07 | `data/metabolomics/lipid_treatment/README.md`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv` |
 
-Tables S9, S10 and S14 are not tracked yet: a cluster rerun with limma 3.62.2 differs slightly
-from the limma 3.68.5 run behind the canonical panels and the text. See
-[the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026).
+Tables S3, S8–S10 and S20–S22 were added on 12 December 2026 from the local
+`figure_source_data/` folder, which the figure scripts (`scripts/figures/`) read from and
+write to; the producing or reading script of each file, its origin path
+and SHA-256 are in [offrepo_data_import_20261212.csv](provenance/offrepo_data_import_20261212.csv).
+They are not Workflow 19 run-folder outputs. A Workflow 19 cluster rerun with limma 3.62.2
+differs slightly from the limma 3.68.5 run behind the canonical panels and the text (see
+[the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026)).
+
+Table S14 itself is still not tracked. The S14 row lists the per-gene human limma and
+mouse–human tables that the figure scripts read (derived from public GEO GSE210077). They
+are not the Workflow 19 limma 3.68.5 export: with the Figure 2I rule they give 465/806
+(≤50 y) rather than the cited 508/855; see
+[their README](../results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md).

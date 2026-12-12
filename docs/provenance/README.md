@@ -18,6 +18,7 @@ All CSV paths in the cleanup manifests are repository-relative. Original product
 | `causal_cleanup_20261116_qa.json`, `_saved_replay.json` | Causal path/byte/extraction replay checks and retained environment gate |
 | `active_frozen_dependencies.json` | Minimal frozen reference files retained for active causal workflows, when required by their configs |
 | `fcg_nucleus_exports_20261209.csv` | Inputs and outputs of the 9 December 2026 FCG all-nucleus export (`00b_fcg_nucleus_exports.R`) that Workflow 19 `--cohort=atlas` reads; the exports stay local |
+| `offrepo_data_import_20261212.csv` | Analysis files imported on 12 December 2026 from the local `fcgl_paper/misc/data/` tree (and a few `oskar/`, `james_misc/` files) so that the manuscript tables and figure-script inputs are tracked: repository path, origin path and date, producing script, size and SHA-256 of both copies; xlsx sheets converted to CSV are marked. `scripts/figures/fcgl_ported_paths.csv` maps each old path to its repository copy |
 
 `repository_migration_plan_20261116.csv` is the initial preflight inventory; the applied migration ledger is authoritative and includes clarified dependency roles. Large payloads remain local when excluded from Git. SHA256 proves identity, not public availability; no external deposit was invented during this cleanup.
 

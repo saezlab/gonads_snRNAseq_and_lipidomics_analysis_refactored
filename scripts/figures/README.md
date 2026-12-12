@@ -11,9 +11,9 @@ from the local copies as they stood on 2026-12-04, with two later changes:
 - 2026-12-09: `figure_s1.R` and `figure_s7.R` drop their manual `logFC` negation and
   invert their sign assertions, following the contrast fix in `3c7a135`.
 
-The data folders these scripts name by absolute path (`fcgl_paper/figure_panels/`,
-`fcgl_paper/figure_source_data/`, the cohort folders) were moved locally on 2026-12-12
-and are not in this repository; see "Inputs and runtime status" below.
+The data folders these scripts named by absolute path (`fcgl_paper/figure_source_data/`,
+the cohort folders) were moved locally on 2026-12-12. The analysis files the scripts read are now tracked
+in this repository, and the scripts resolve them through `fcgl_paths.R`; see "Inputs and runtime status" below.
 
 `fcgl_theme.R` holds the shared ggplot theme; `figure_1.R` ... `figure_6.R` and
 `figure_s1.R` ... `figure_s24.R` render the panels; `assemble/` lays the supplementary
@@ -46,18 +46,33 @@ GENCODE vM23, reproducing the 1.27- and 1.23-fold values reported in the Results
 
 ## Inputs and runtime status
 
-These scripts were written for the original analysis environment and use absolute
-project paths. They read:
+Each script sources `fcgl_paths.R` right after locating its own folder. It defines
+`FCGL_REPO` (the repository root) and `fcgl_path()`, which takes an old path relative
+to DO-0012 (with `fcgl_paper/misc/data/` written `fcgl_paper/`), looks it up in
+`fcgl_ported_paths.csv` and returns the tracked repository copy. Origin paths and
+SHA-256 of the imported files are in
+`docs/provenance/offrepo_data_import_20261212.csv`. Spreadsheets were converted to
+CSV: two roster sheets are read with `read.csv()`, and the Beyene 2020 and Surma 2021
+workbooks through `fcgl_read_sheet()`, which gives the same data frames as `readxl`
+on the original files. Tables the scripts write (S3a–c, S8, S10a–b, the S7D, S11,
+S22D, P14, hormone-replacement and Figure 6 source tables) are written to their
+tracked copies.
 
-- this repository's `results/current/` tables and `data/`;
-- the cohort objects produced by Workflows 00B–00F;
-- `figure_source_data/`, which holds inputs that are not in this repository, including
-  the published data sets under `figure_source_data/published/` (E-MTAB-805,
-  Beyene 2020, Surma 2021, Soares 2017) with per-file SHA-256 sums in each
-  `PROVENANCE.md`, and the GEO series matrix under `figure_source_data/GSE36514/`.
+Paths not in the map resolve to the local folders (`FCGL_ROOT`, default
+`DO-0012/fcgl_paper/misc/data`; `FCGL_DO_ROOT`, default `DO-0012`). These remain local:
 
-They are not wired into `PIPELINE.md` and are not a turnkey entry point: paths need
-editing for any other environment. They are published for transparency of method and
+- the cohort Seurat and pseudobulk `.rds` objects (`fcg_sci/`, `gdx_sci/`, `p14_sci/`,
+  `gdx_sci/hormone_arms/`), produced by Workflows 00B–00F;
+- the panel output folders (`figure_panels/`, `supp_figures/.build/panels/`);
+- the XO lipidomics `.zip` archives read by `figure_s2.R` (Table S5 is tracked);
+- the TFN29 sorted-hepatocyte salmon counts and the Ben-Moshe 2019 CPM table read by
+  `figure_s22.R` (S22D), which stay with their owner; the derived
+  `FigS22D_sorted_hepatocyte_rnaseq_zone.csv` is tracked;
+- the figure-script copies of Tables S5, S19 and S23, which are written locally because
+  their tracked versions come from Workflows 19 and 07.
+
+They are not wired into `PIPELINE.md` and are not a turnkey entry point: the scripts
+that load cohort `.rds` objects need those objects locally (set `FCGL_ROOT`). They are published for transparency of method and
 because they are the only implementation of the analyses listed above.
 
 Several load the 2.7 GB `pcppheps_score.rds` and run Seurat over 466,412 nuclei
