@@ -1,0 +1,30 @@
+Comment[ArrayExpressAccession]	E-MTAB-805
+Investigation Title	Foxa1 and Foxa2 are essential for gender dimorphism in liver cancer																																						
+Comment[Submitted Name]	Foxa1 and Foxa2 are essential for gender dimorphism in liver cancer
+Experiment Description	Foxa1loxP/loxP;Foxa2loxP/loxP and Foxa1loxP/loxP;Foxa2loxP/loxP;AfpCre mice of both genders were treated with or without carcinogen to induce liver cancer. ChIP-Seq was performed in the liver samples after cross-linking. ChIP-DNA was sequenced with the Illumina GAII sequencer.  The AfpCre when present knocks out the Foxa1 and Foxa2 genes, so removing the corresponding proteins.																																						
+Comment[AEExperimentType]	ChIP-seq																																						
+Experimental Design	genetic_modification_design	sex_design	binding_site_identification_design	compound_treatment_design																																			
+Experimental Factor Name	ORGANISM	GENOTYPE	SEX	TREATMENT	IMMUNOPRECIPITATE																																		
+Experimental Factor Type	organism	genotype	sex	treatment	immunoprecipitate																																		
+Quality Control Type	biological_replicate																																						
+Public Release Date	2012-02-24																																						
+Person Last Name	Zhaoyu	Kaestner	Schug																																				
+Person First Name	Li	Klaus	Jonathan																																				
+Person Mid Initials		H																																					
+Person Email	zhaoyuli@mail.med.upenn.edu	kaestner@mail.med.upenn.edu	jschug@mail.med.upenn.edu																																				
+Person Phone																																							
+Person Address	12-161 TRC, 3400 Civic Center Blvd., Philadelphia, 19104	12-126 TRC, 3400 Civic Center Blvd., Philadelphia, 19104	12-156 TRC, 3400 Civic Center Blvd., Philadelphia, 19104																																				
+Person Affiliation	Department of Genetics & Institute of Diabetes, Obesity and Metabolism, School of Medicine, University of Pennsylvania	Department of Genetics & Institute of Diabetes, Obesity and Metabolism, School of Medicine, University of Pennsylvania	Department of Genetics & Institute of Diabetes, Obesity and Metabolism, School of Medicine, University of Pennsylvania																																				
+Person Roles	investigator	investigator	submitter																																				
+PubMed ID	22265403																																						
+Publication Author List	Zhaoyu Li, Geetu Tuteja, Jonathan Schug, and Klaus H. Kaestner																																						
+Publication Title	Foxa1 and Foxa2 are essential for gender dimorphism in liver cancer																																						
+Publication Status	published																																						
+Protocol Name	P-MTAB-24074	P-MTAB-24075	P-MTAB-24076	P-MTAB-24077	P-MTAB-24078	P-MTAB-24079
+Protocol Type	specified_biomaterial_action	nucleic_acid_extraction	specified_biomaterial_action	sequencing	data analysis	data analysis																																	
+Protocol Description	Briefly, 14-15 day old mice were injected with DEN (20 mg/kg body weight) (Sigma) to initiate tumor growth. Beginning at 28 days, mice were injected with TCPOBOP (3 mg/kg bodyweight) (Sigma) once every two weeks for a total of eight times to promote tumor growth.DEN-induced liver injury experiments were carried out as described previously (Naugler etal., 2007), except that 50 mg/kg body weight Faslodex or estrogen were intraperitoneally injected daily for seven days before DEN treatment. The human samples were not treated.	Chromatin was extracted from mouse livers following the protocol described in Li et al. NSMB 2011 [PMID 21623366]. 	ChIP was performed on the liver chromatin samples. ChIP-DNA was prepared for sequencing with the Illumina GAII sequencer at the Functional Genomics Center at the Institute for Diabetes, Obesity and Metabolismat the University of Pennsylvania.	ChIP-seq libraries where sequenced according to manufacturer's instructions. 	Reads from the sequencer were aligned to the mouse or human genome using ELAND.  Reads that had a unique best match were retained for further processing.	Areas of enrichment were determined using the GLITR program (Tuteja et al NAR 2009) which compare ChIP-seq reads to input. 																																	
+Protocol Hardware				Illumina Genome Analyzer II; Illumina Genome Analyzer IIx																																			
+Protocol Parameters 				Machine		False discovery rate %																																	
+Comment[SecondaryAccession]	ERP001029																																						
+Comment[SequenceDataURI]	http://www.ebi.ac.uk/ena/data/view/ERR056352-ERR056367																																						
+SDRF File	E-MTAB-805.sdrf.txt
