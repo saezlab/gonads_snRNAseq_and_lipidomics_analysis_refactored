@@ -1479,9 +1479,11 @@
         "scripts/reports/cohort_panels_sorting_qc.R",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv",
-        "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/RawData/RawData_curated_raw.txt"
+        "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/RawData/RawData_curated_raw.txt",
+        "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
+        "data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
       ],
-      "note": "Workflow 19 replays the 34 marker genes and Ben-Moshe FACS comparison from the executed TFN29 RNA fit. The paired metabolite panel uses ten mice and the local negative-ion raw-area archive."
+      "note": "Workflow 19 replays the 34 marker genes and Ben-Moshe FACS comparison from the executed TFN29 RNA fit. The TFN29 counts and the Ben-Moshe 2019 CPM table behind that fit are tracked (figure_s22.R reads them). The paired metabolite panel uses ten mice and the local negative-ion raw-area archive."
     },
     {
       "refs": [

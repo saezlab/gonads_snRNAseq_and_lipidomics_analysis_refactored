@@ -57,6 +57,9 @@ workbooks through `fcgl_read_sheet()`, which gives the same data frames as `read
 on the original files. Tables the scripts write (S3a–c, S8, S10a–b, the S7D, S11,
 S22D, P14, hormone-replacement and Figure 6 source tables) are written to their
 tracked copies.
+The TFN29 sorted-hepatocyte counts and the Ben-Moshe 2019 CPM table that
+`figure_s22.R` reads for S22D are tracked in `data/RNA/sorted_hepatocytes/tfn29/` and
+`data/published/ben_moshe_2019/` (released with Oskar's agreement, 12 December 2026).
 
 Paths not in the map resolve to the local folders (`FCGL_ROOT`, default
 `DO-0012/fcgl_paper/misc/data`; `FCGL_DO_ROOT`, default `DO-0012`). These remain local:
@@ -65,9 +68,6 @@ Paths not in the map resolve to the local folders (`FCGL_ROOT`, default
   `gdx_sci/hormone_arms/`), produced by Workflows 00B–00F;
 - the panel output folders (`figure_panels/`, `supp_figures/.build/panels/`);
 - the XO lipidomics `.zip` archives read by `figure_s2.R` (Table S5 is tracked);
-- the TFN29 sorted-hepatocyte salmon counts and the Ben-Moshe 2019 CPM table read by
-  `figure_s22.R` (S22D), which stay with their owner; the derived
-  `FigS22D_sorted_hepatocyte_rnaseq_zone.csv` is tracked;
 - the figure-script copies of Tables S5, S19 and S23, which are written locally because
   their tracked versions come from Workflows 19 and 07.
 
