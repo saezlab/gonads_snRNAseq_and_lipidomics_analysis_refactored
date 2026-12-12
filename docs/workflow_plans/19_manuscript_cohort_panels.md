@@ -765,3 +765,33 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=p14 \
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=human \
   --input=HUMAN_HANDOFF --output=results/runs/human_gse210077_replay
 ```
+
+## Tracked supplementary tables and limma versions (12 December 2026)
+
+Workflow 19 writes its supplementary tables only into run folders. On 12 December 2026 the
+cohorts were rerun on the cluster (R 4.4.3, limma 3.62.2, edgeR 4.4.2) to track copies:
+
+| Table | Cohort | Rerun vs canonical panel | Tracked? |
+| --- | --- | --- | --- |
+| S5 | `xo` | S2B byte-identical | Yes, `01_…/supplementary_tables/TableS5.csv` |
+| S7 | `binding` | S7E differs only in font substitution | Yes, `02_…/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` |
+| S23 | `assignment` | S19B byte-identical | Yes, `04_…/supplementary_tables/TableS23_*.csv` |
+| S9 | `p14` | S8A/B coordinates move slightly | No |
+| S10 | `gdx` | S8D identical, S8C bar moves 0.05 px | No |
+| S14 | `human` | 2I–K, S9 and S21B move | No |
+
+The canonical panels were rendered with limma 3.68.5. On limma 3.62.2 the human direction
+agreement is 505/855 = 59.1% (p = 1.3 × 10⁻⁷) instead of the cited 508/855 = 59.4%
+(p = 4.1 × 10⁻⁸), and 485/845 instead of 484/845 for donors over 50. The inputs and code are
+unchanged; see `FOUR_NUMBERS_INVESTIGATION_20261209.md` in the local backlog. Track S9, S10 and
+S14 from a limma 3.68.5 run so that they agree with the panels and the text. The S9 values
+match the text either way: Xist −10.06 (FDR 7.0 × 10⁻⁷), interval exclusion 68.2% in the
+bottom half. The largest-effect decile is 96.7%, which the letter rounds down to 96%.
+
+`--cohort=xo` previously failed on R builds where `readLines()` cannot read a whole zip
+member from a connection pre-opened with `unz(..., open = "rt")` ("seek not enabled").
+`xo_curated_lipids()` now lets `readLines()` open the member itself; the output is unchanged
+(S2B byte-identical).
+
+The p14 cohort needs `--fcg=` and `--gdx=` for the local whole-cell count objects
+(`fcg_sci/fcg_pseudobulks.rds` and `gdx_sci/gdx_pseudobulks.rds` under `FCGL_ROOT`).

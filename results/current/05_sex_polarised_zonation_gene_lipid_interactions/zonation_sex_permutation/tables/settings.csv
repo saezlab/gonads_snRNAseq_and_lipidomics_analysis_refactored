@@ -1,0 +1,6 @@
+"setting","value"
+"threshold","4.4"
+"permutations","200"
+"seed","20261212"
+"correlation","re-estimated per permutation"
+"observed_correlation","0.647097256565493"

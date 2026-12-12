@@ -42,6 +42,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [25](#workflow-25) | Executable; verified run 12 December 2026 | [25_gh_stat5_public_reanalysis.R](../scripts/workflows/25_gh_stat5_public_reanalysis.R) | [25_gh_stat5_public_reanalysis.md](workflow_plans/25_gh_stat5_public_reanalysis.md) |
 | [26](#workflow-26) | Executable; verified run 12 December 2026 | [26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R) | [26_enzyme_panel.md](workflow_plans/26_enzyme_panel.md) |
 | [27](#workflow-27) | Executable; verified run 12 December 2026 | [27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R) | [27_gonadectomy_reversal.md](workflow_plans/27_gonadectomy_reversal.md) |
+| [28](#workflow-28) | Executable; verified run 12 December 2026 | [28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R) | [28_zonation_sex_permutation.md](workflow_plans/28_zonation_sex_permutation.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1787,6 +1788,53 @@ Rscript scripts/workflows/27_gonadectomy_reversal.R --output=results/runs/workfl
 - Fills the letter's DBP placeholder: male-gonadectomy score +3.38, FDR 0.038.
 
 **Code checked:** [scripts/workflows/27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R), [scripts/core/enrichment_analysis.R](../scripts/core/enrichment_analysis.R).
+
+
+## Workflow 28
+
+**Sex-label permutation null for sex-polarised zonation — Executable; verified run 12 December 2026**
+
+Reproduce the 173 sex-polarised zonation genes (|interaction t| > 4.4, |t| < 1 in the opposite group) and estimate their empirical FDR by permuting gonadal type between mice (manuscript Results section 5, Figure S23A).
+
+**Entry:** `scripts/workflows/28_zonation_sex_permutation.R`
+
+**Manuscript sections** — [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Manuscript references** — [Figure S23A](../results/current_panels.md#figs23a).
+
+**Validation:** --validate-only refits the observed model and stops unless 173 genes (93 TPC, 39 TPP, 17 OPC, 24 OPP) reproduce; writes nothing (about 1 min).
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Current FCG compatibility CSV pair<br>43 mice x 2 zones; the Workflow 05 input pair. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv`<br>`data/RNA/zonation/current/fcg/meta_data_df_zonation.csv`<br>`registry:current_fcg_zonation_csv → data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv`<br>`registry:current_fcg_zonation_metadata → data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Observed selection and permutation null | `<output>/tables/observed_selected_genes.csv`<br>`<output>/tables/permutation_counts.csv`<br>`<output>/tables/permutation_summary.csv`<br>`<output>/tables/settings.csv`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --output |
+| Published 12 December 2026 run | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Checks the observed selection; writes nothing.
+
+```sh
+Rscript scripts/workflows/28_zonation_sex_permutation.R --validate-only
+```
+
+Writes the null (about 70 min single-threaded).
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/workflows/28_zonation_sex_permutation.R --output=results/runs/workflow28_zonation_permutation_DATE --permutations=200
+```
+
+**Important distinctions:**
+
+- 200 permutations: null mean 0.42 genes (median 0, maximum 4); empirical FDR 0.24%; no permutation reached 173 (p = 0.005, the floor for 200 permutations). Supports the manuscript's '< 1%'.
+- The threshold is fixed at 4.4, not re-optimised per permutation.
+
+**Code checked:** [scripts/workflows/28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R).
 
 
 ## Workflow 05b

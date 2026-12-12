@@ -1415,16 +1415,24 @@
       "note": "Workflow 24 compares per-sex zonation and per-zone sex log2FC on 283 one-to-one matched, unflagged ions (< 5 mDa, no second ion within 10 mDa): r = 0.91 for zonation in each sex, 0.74–0.75 for sex."
     },
     {
-      "refs": ["FigS23A"],
-      "sections": ["05"],
+      "refs": [
+        "FigS23A"
+      ],
+      "sections": [
+        "05"
+      ],
       "title": "Interaction threshold optimization for sex-polarised zonation",
       "state": "output",
-      "workflows": ["05"],
+      "workflows": [
+        "05",
+        "28"
+      ],
       "assets": [
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv"
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/tables/permutation_summary.csv"
       ],
-      "note": "The display uses the saved threshold sweep and marks the maximum combined score from the expanded-marker run.",
+      "note": "The display uses the saved threshold sweep and marks the maximum combined score from the expanded-marker run. Workflow 28 reproduces the 173 selected genes and the sex-label permutation behind the cited empirical FDR < 1%: 200 permutations give a null mean of 0.42 genes, an FDR of 0.24%.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -1535,16 +1543,23 @@
       "note": "Workflow 18 writes TableS4.csv with both assays and the same fits used for S2D and S7D, plus summary and within-chromosome concordance tables. The 12 December 2026 run is published in the section 02 fcg_gonad_chromosome folder."
     },
     {
-      "refs": ["TableS5"],
-      "sections": ["01"],
+      "refs": [
+        "TableS5"
+      ],
+      "sections": [
+        "01"
+      ],
       "title": "XO versus XX female liver lipidomics",
       "state": "output",
       "producer": "19",
-      "workflows": ["03"],
-      "assets": [
-        "scripts/reports/cohort_panels_xo.R"
+      "workflows": [
+        "03"
       ],
-      "note": "Workflow 19 regenerates the 942 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference."
+      "assets": [
+        "scripts/reports/cohort_panels_xo.R",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv"
+      ],
+      "note": "Workflow 19 regenerates the 942 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
     },
     {
       "refs": ["TableS6"],
@@ -1559,14 +1574,23 @@
       "producer": "02"
     },
     {
-      "refs": ["TableS7"],
-      "sections": ["02"],
+      "refs": [
+        "TableS7"
+      ],
+      "sections": [
+        "02"
+      ],
       "title": "AR and ERα binding-site overlap",
       "state": "output",
       "producer": "19",
-      "workflows": ["02"],
-      "assets": ["scripts/reports/cohort_panels_binding.R"],
-      "note": "Contains the expression results and binding overlap flags for all 20,123 tested hepatocyte genes. Figure S7E uses the 19,584 with matched GENCODE M23 annotation."
+      "workflows": [
+        "02"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_binding.R",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv"
+      ],
+      "note": "Contains the expression results and binding overlap flags for all 20,123 tested hepatocyte genes. Figure S7E uses the 19,584 with matched GENCODE M23 annotation. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its S7E panel differs from the canonical render only in font substitution."
     },
     {
       "refs": ["TableS8"],
@@ -1758,16 +1782,25 @@
       "note": "Workflow 19 exports all nine per-mouse variants, the exact removed markers and the Wilcoxon summaries behind S19A."
     },
     {
-      "refs": ["TableS23"],
-      "sections": ["04"],
+      "refs": [
+        "TableS23"
+      ],
+      "sections": [
+        "04"
+      ],
       "title": "Score-based versus two-marker zonal results by gene",
       "state": "output",
       "producer": "19",
-      "workflows": ["05", "17"],
-      "assets": [
-        "scripts/reports/cohort_panels_assignment.R"
+      "workflows": [
+        "05",
+        "17"
       ],
-      "note": "The 8 December B1 exports supply the paired t and FDR values for all 89,866 gene–contrast rows. Workflow 19 recomputes and checks the seven contrast summaries. The November Workflow 17 comparison uses a different gene universe."
+      "assets": [
+        "scripts/reports/cohort_panels_assignment.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
+      ],
+      "note": "The 8 December B1 exports supply the paired t and FDR values for all 89,866 gene–contrast rows. Workflow 19 recomputes and checks the seven contrast summaries. The November Workflow 17 comparison uses a different gene universe. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
     },
     {
       "refs": ["TableS24"],
@@ -1995,12 +2028,13 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "638fa28a76c30c2f9c375d2475d7a61dd7af815d3c073c7ab9b3f054158b84c1",
+      "19": "d8384d4f250c236356ff1143232cd1b3a7979e01135ac543dbff5ba094317e59",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
       "25": "be412701cfd04630d559b77d7e7ee99b6e4894ee1ec7892f3ea45739bd3b7b8d",
       "26": "0fa0d27f02ee7d1cdda57919ec1d6787f5a25bbcdc656968e31b5e8a6a41d012",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
+      "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

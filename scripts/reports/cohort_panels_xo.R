@@ -1,7 +1,10 @@
 # Independent XO minus XX liver lipid effects and their FCG chromosome matches.
 xo_curated_lipids <- function(path, mode, normalization) {
   member <- sprintf("Normalized_%s/Normalized-%s_curated.txt", normalization, normalization)
-  connection <- unz(path, member, open = "rt")
+  # Let readLines open the member itself: reading a whole member from a
+  # connection pre-opened with open = "rt" fails with "seek not enabled" on
+  # some R builds.
+  connection <- unz(path, member)
   on.exit(close(connection), add = TRUE)
   lines <- readLines(connection, warn = FALSE)
   groups <- strsplit(lines[1L], "\t", fixed = TRUE)[[1L]]

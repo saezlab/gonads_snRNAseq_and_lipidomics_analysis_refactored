@@ -4029,6 +4029,74 @@
       ]
     },
     {
+      "id": "28",
+      "name": "Sex-label permutation null for sex-polarised zonation",
+      "entrypoints": [
+        "scripts/workflows/28_zonation_sex_permutation.R"
+      ],
+      "plan": "docs/workflow_plans/28_zonation_sex_permutation.md",
+      "purpose": "Reproduce the 173 sex-polarised zonation genes (|interaction t| > 4.4, |t| < 1 in the opposite group) and estimate their empirical FDR by permuting gonadal type between mice (manuscript Results section 5, Figure S23A).",
+      "status": "Executable; verified run 12 December 2026",
+      "inputs": [
+        {
+          "name": "Current FCG compatibility CSV pair",
+          "paths": [
+            "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv",
+            "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv"
+          ],
+          "registry_keys": [
+            "current_fcg_zonation_csv",
+            "current_fcg_zonation_metadata"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "43 mice x 2 zones; the Workflow 05 input pair.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Observed selection and permutation null",
+          "paths": [
+            "<output>/tables/observed_selected_genes.csv",
+            "<output>/tables/permutation_counts.csv",
+            "<output>/tables/permutation_summary.csv",
+            "<output>/tables/settings.csv",
+            "<output>/input_provenance.csv",
+            "<output>/session_info.txt"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 12 December 2026 run",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only refits the observed model and stops unless 173 genes (93 TPC, 39 TPP, 17 OPC, 24 OPP) reproduce; writes nothing (about 1 min).",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/28_zonation_sex_permutation.R --validate-only",
+          "effect": "Checks the observed selection; writes nothing."
+        },
+        {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/workflows/28_zonation_sex_permutation.R --output=results/runs/workflow28_zonation_permutation_DATE --permutations=200",
+          "effect": "Writes the null (about 70 min single-threaded)."
+        }
+      ],
+      "notes": [
+        "200 permutations: null mean 0.42 genes (median 0, maximum 4); empirical FDR 0.24%; no permutation reached 173 (p = 0.005, the floor for 200 permutations). Supports the manuscript's '< 1%'.",
+        "The threshold is fixed at 4.4, not re-optimised per permutation."
+      ],
+      "evidence": [
+        "scripts/workflows/28_zonation_sex_permutation.R"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [

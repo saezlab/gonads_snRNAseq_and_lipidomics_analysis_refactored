@@ -125,6 +125,17 @@ now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
 `ttop_full_list.RData` for lipid counts.
 
+[Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
+permutation for the 173 sex-polarised zonation genes; its run is in
+`results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
+Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
+`supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
+(reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14
+are not tracked yet because the cluster limma (3.62.2) differs from the one that rendered
+the panels (3.68.5); see the [Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
+[SUPPLEMENTARY_TABLE_FILES.md](SUPPLEMENTARY_TABLE_FILES.md) maps each table number to its
+tracked file.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it
