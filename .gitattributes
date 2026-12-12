@@ -80,3 +80,14 @@ scripts/core/engines/** -text !eol
 scripts/moon/archive/** -text !eol
 support/cosmos_mouse/comparison/** -text !eol
 support/cosmos_mouse/moon_currency_*.csv -text !eol
+
+# Off-repo analysis files imported on 12 December 2026, recorded byte for byte in
+# docs/provenance/offrepo_data_import_20261212.csv. Keep their exact bytes.
+data/RNA/primary_hepatocytes/** -text !eol
+data/cohorts/** -text !eol
+data/published/** -text !eol
+data/human_gse210077/** -text !eol
+data/phenotyping/** -text !eol
+data/maldi_msi/expt2/derived/** -text !eol
+data/Xenium/Xenium_Zonation_JPC.csv -text !eol
+data/Xenium/genes.csv -text !eol
