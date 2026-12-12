@@ -14,6 +14,7 @@
 "step_acyl_coa_pool",51,14,,"Acyl-CoA pool"
 "elongation_vs_rest_or_conditional",89,2.90628267475216,0.10548288046379,"fisher.test conditional MLE"
 "elongation_vs_expressed_background_or_conditional",13827,2.45480966441817,0.134807842717619,"fisher.test conditional MLE; elongation cycle vs all other expressed genes"
+"substrate_group_permutation_chisq",89,3.92310978781567,0.437915620843792,"chi-square across the five groups vs 100000 label permutations"
 "gdx_reversal_pearson_r",26,-0.85906484299975,1.93774866229423e-08,"voom sex t vs voom male-GDX t"
 "gdx_reversal_sign_flipped",26,22,,""
 "gdx_fdr_significant",26,2,,"Acnat2;Elovl3"

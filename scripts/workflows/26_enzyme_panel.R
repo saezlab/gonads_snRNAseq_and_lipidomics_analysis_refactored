@@ -26,6 +26,7 @@ EP_GROUPS <- c("De novo synthesis", "Elongation cycle", "Desaturation", "Sphingo
 EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
 EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3", "Acot4")
 EP_FDR <- 0.05
+EP_PERMUTATIONS <- 100000L
 
 ep_voom <- function(counts, group, design) {
   y <- edgeR::DGEList(counts)
@@ -115,6 +116,16 @@ ep_statistics <- function(tab, fits) {
   fb <- stats::fisher.test(table(factor(eg, c(TRUE, FALSE)), factor(all_sb, c(TRUE, FALSE))))
   add("elongation_vs_expressed_background_or_conditional", length(all_sb), unname(fb$estimate), fb$p.value,
     "fisher.test conditional MLE; elongation cycle vs all other expressed genes")
+  # Is sex bias concentrated in any one substrate-preference group? Chi-square
+  # statistic across the five groups, referred to 100,000 permutations of the
+  # sex-bias labels among the expressed enzymes (seed fixed).
+  grp <- factor(ex$group, EP_GROUPS)
+  chi <- function(s) unname(suppressWarnings(stats::chisq.test(table(grp, s), correct = FALSE)$statistic))
+  obs <- chi(ex$sex_biased)
+  set.seed(1)
+  perm <- replicate(EP_PERMUTATIONS, chi(sample(ex$sex_biased)))
+  add("substrate_group_permutation_chisq", nrow(ex), obs, (1 + sum(perm >= obs - 1e-12)) / (1 + EP_PERMUTATIONS),
+    sprintf("chi-square across the five groups vs %d label permutations", EP_PERMUTATIONS))
   sb <- ex[ex$sex_biased, ]
   r <- stats::cor.test(sb$sex_t, sb$gdx_t)
   add("gdx_reversal_pearson_r", nrow(sb), unname(r$estimate), r$p.value, "voom sex t vs voom male-GDX t")
@@ -160,6 +171,7 @@ ep_check <- function(st, tab) {
   if ("gh_pulse_panel_or_sample" %in% st$id && round(st$p[st$id == "gh_pulse_panel_or_sample"], 3) != 0.109)
     stop("Panel GH-pulse enrichment p moved", call. = FALSE)
   if (st$p[st$id == "panel_vs_background_or_conditional"] < 0.995) stop("Panel background p moved", call. = FALSE)
+  if (round(st$p[st$id == "substrate_group_permutation_chisq"], 2) != 0.44) stop("Substrate-group permutation p moved", call. = FALSE)
   if (!all(check$matches)) stop("Cited enzyme-panel values no longer reproduce: ", paste(check$id[!check$matches], collapse = ", "), call. = FALSE)
   if (tab$highest_cell_type[tab$gene == "Cers6"] != "Immune cells") stop("Cers6 is no longer highest in immune cells", call. = FALSE)
   if (v[["as_run_t_max_abs_difference"]] > 0.11) stop("voom t drifted from the as-run panel", call. = FALSE)
