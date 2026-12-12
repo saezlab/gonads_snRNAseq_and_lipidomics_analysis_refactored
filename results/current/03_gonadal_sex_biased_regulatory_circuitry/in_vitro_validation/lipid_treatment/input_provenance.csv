@@ -1,0 +1,4 @@
+"path","bytes","sha256"
+"data/metabolomics/lipid_treatment/samples.csv",1456,"bbe8c73da78a9ca1297766a28368bab76e210d8ca405140f382c4d6038a80b9e"
+"data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",588104,"91317a789035b2ca644873faf8038497205ab784b872ae673a3cf2ed60364a7c"
+"data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",1060078,"efad2aafafca2f8711d76d8017c991b2bba46d27f1a74028048de5c70d101843"

@@ -14,6 +14,7 @@ not a maintained direct execution entry.
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
 | `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S11C–D and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
+| `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
 and saved KD files without writing. The fit later opens the structural reference.
@@ -137,6 +138,59 @@ PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a descri
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for
 gene-specific claims. The facility's own pairwise t-tests in the delivery are per ion mode
 and undeduplicated, and are not used.
+
+## Lipid-treatment lipidomics (Table S31)
+
+`--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
+experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
+Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S16A
+and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
+[`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
+```
+
+**Intake.** Identical to `--enzyme-kd-only`, reusing its reader, merge and chain annotation
+(`ekd_read_mode()`, `ekd_merge()` and `ekd_chains()`, which take the delivery's expected
+counts as an argument). Only `Normalized_TIC` is read. Negative and positive mode are
+stacked (408 + 704 features, 10 pooled QCs each): internal standards (18) dropped; the
+higher-QC ion kept where one annotation is measured more than once (237 dropped);
+repository-excluded classes dropped (21); one canonical-name collision resolved. 835 lipids
+remain. `feature_ledger.csv` records every feature's fate.
+
+**Model.** limma on log2 TIC, one coefficient per arm plus an additive block for the four
+replicate sets; each arm contrasted with vehicle, BH within each contrast. The unblocked fit
+is kept as a sensitivity; its t statistics correlate ≥ 0.996 with the primary fit in every
+arm.
+
+**Uptake.** `applied_species_uptake.csv` looks up each arm's applied species by its
+canonical name (`LTX_APPLIED`) rather than reporting the top mover, so a mislabelled arm
+fails instead of being confirmed. The run stops if LPS(18:0) appears.
+
+**Results (run of 12 December 2026, primary model).**
+
+| Arm | Applied species | Fold change | q | Rank by \|logFC\| in class | Lipids changed (q ≤ 0.05) | of which other classes |
+| --- | --- | --- | --- | --- | --- | --- |
+| C16-Cer | Cer(18:1;O2/16:0) | 5.2 | 4.2 × 10⁻¹⁴ | 1 of 39 | 1 | 0 |
+| C18-Cer | Cer(18:1;O2/18:0) | 39.8 | 2.7 × 10⁻¹⁸ | 1 of 39 | 3 | 1 |
+| C22-Cer | Cer(18:1;O2/22:0) | 23.8 | 1.2 × 10⁻¹⁸ | 1 of 39 | 285 (30 up, 255 down) | 272 |
+| C24-Cer | Cer(18:1;O2/24:1) | 6.2 | 1.1 × 10⁻⁴ | 1 of 39 | 25 | 17 |
+| SM | SM(18:0;O2/16:0) | 23.6 | 1.8 × 10⁻²¹ | 2 of 46 | 10 | 8 |
+| LPS | LPS(18:0) | not detected | — | — | 0 (lowest q = 0.46) | 0 |
+
+Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the values the
+manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
+mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
+response (Figure S16A).
+
+**Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
+LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
+treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated by the SM
+arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
+changed lipids.
 
 ## Figure 3F–G from saved inputs
 

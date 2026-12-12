@@ -89,6 +89,15 @@ delivered and stored hashes of each file, and of the published results under
 and `results/figure_panels/FigureS11/FigureS11{C,D}.*`, are in
 `docs/provenance/enzyme_knockdown_import_20261211.csv`.
 
+On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
+[Workflow 07](workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
+as `--lipid-treatment-only`. Its inputs in `data/metabolomics/lipid_treatment/` are the
+curated MS-DIAL exports of the second delivery of `20261113_Lipidomics_Hepatocytes_Exp3.tar`
+(CRLF converted to LF); the delivered and stored hashes of each file, and of the published
+results under
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/`,
+are in `docs/provenance/lipid_treatment_import_20261212.csv`.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it

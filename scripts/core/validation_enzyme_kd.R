@@ -26,8 +26,9 @@ ekd_inputs <- function() {
 }
 
 #' Read one ion mode of the curated MS-DIAL TIC export and check its sample header
-#' against samples.csv (classes and injection order).
-ekd_read_mode <- function(path, mode, samples) {
+#' against samples.csv (classes and injection order). `expected` pins the row and QC
+#' counts of the delivery; Workflow 07 --lipid-treatment-only passes its own.
+ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   lines <- sub("\r$", "", readLines(path, warn = FALSE))
   stopifnot(grepl("^\t*Class\t", lines[1L]), startsWith(lines[5L], "Alignment ID\t"))
   header <- lapply(lines[1:4], function(l) strsplit(l, "\t", fixed = TRUE)[[1L]])
@@ -42,10 +43,10 @@ ekd_read_mode <- function(path, mode, samples) {
   qc <- columns[class == "QC"]
   measured <- columns[class != "QC"]
   index <- match(samples$sample_id, measured)
-  stopifnot(length(qc) == EKD_EXPECTED$qc, setequal(measured, samples$sample_id), !anyNA(index),
+  stopifnot(length(qc) == expected$qc, setequal(measured, samples$sample_id), !anyNA(index),
     identical(class[class != "QC"][index], samples$delivery_class),
     identical(injection[class != "QC"][index], samples$injection_order),
-    nrow(table) == EKD_EXPECTED$rows[[mode]])
+    nrow(table) == expected$rows[[mode]])
   values <- as.matrix(table[c(samples$sample_id, qc)])
   storage.mode(values) <- "double"
   stopifnot(all(is.finite(values)), all(values > 0))
@@ -63,8 +64,8 @@ ekd_read_mode <- function(path, mode, samples) {
 #' measured more than once keep the ion with the highest mean QC intensity; drop the
 #' repository-excluded classes and acyl-sphingolipid ontologies; canonical names
 #' must then be unique (a collision would also keep the higher mean QC).
-ekd_merge <- function(paths, samples) {
-  parts <- lapply(c("neg", "pos"), function(mode) ekd_read_mode(paths[[mode]], mode, samples))
+ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
+  parts <- lapply(c("neg", "pos"), function(mode) ekd_read_mode(paths[[mode]], mode, samples, expected))
   ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
   values <- do.call(rbind, lapply(parts, `[[`, "values"))
   ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
@@ -86,7 +87,7 @@ ekd_merge <- function(paths, samples) {
   kept <- fate == "kept"
   x <- values[kept, , drop = FALSE]
   rownames(x) <- ledger$canonical_lipid[kept]
-  stopifnot(sum(kept) == EKD_EXPECTED$kept, !anyDuplicated(rownames(x)))
+  stopifnot(sum(kept) == expected$kept, !anyDuplicated(rownames(x)))
   list(ledger = ledger, x = x, y = log2(x))
 }
 

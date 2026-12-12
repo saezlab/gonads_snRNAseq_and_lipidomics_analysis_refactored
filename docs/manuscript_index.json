@@ -32,7 +32,7 @@
     "S23": "ABC",
     "S24": "AB"
   },
-  "table_count": 30,
+  "table_count": 31,
   "sections": [
     {
       "id": "01",
@@ -1803,6 +1803,16 @@
       "state": "partial",
       "workflows": [],
       "note": "Applies across all sections. The 8 December rosters and ledgers supply counts for the XO cohort, zonation assignments, perturbation RNA, organ collection and TFN29. Verify and record the exclusions and fitted sample counts for each analysis before finalizing the table."
+    },
+    {
+      "refs": ["TableS31"],
+      "sections": ["03"],
+      "title": "Lipidomic response of primary hepatocytes to lipid treatment",
+      "state": "output",
+      "producer": "07",
+      "workflows": [],
+      "assets": ["scripts/core/validation_lipid_treatment.R", "data/metabolomics/lipid_treatment/README.md", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"],
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 835 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
     }
   ],
   "support": [
@@ -1913,7 +1923,7 @@
       "05b": "7b99167ea5a8a8ee4905e99a9e78875da57ed0033caef75e1aba02a92d272774",
       "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "d9b04be40c23e9d14023f1d118540a4cd8553988010c9753bc4c7f0ba96c3af5",
+      "07": "73edf0564a1376ed6142cd96504b0e6b8d956901e2de83906857b1da982b5ae4",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
