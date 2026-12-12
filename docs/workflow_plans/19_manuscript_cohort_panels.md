@@ -787,13 +787,15 @@ cohorts were rerun on the cluster (R 4.4.3, limma 3.62.2, edgeR 4.4.2) to track 
 | S23 | `assignment` | S19B byte-identical | Yes, `04_…/supplementary_tables/TableS23_*.csv` |
 | S9 | `p14` | S8A/B coordinates move slightly | No |
 | S10 | `gdx` | S8D identical, S8C bar moves 0.05 px | No |
-| S14 | `human` | 2I–K, S9 and S21B move | No |
+| S14 | `human` | With limma 3.68.5: 2I, 2J, S9A, S21A, S21B byte-identical; 2K, S9B anti-aliasing only | Yes, `02_…/supplementary_tables/TableS14_*.csv` (limma 3.68.5 run) |
 
 The canonical panels were rendered with limma 3.68.5. On limma 3.62.2 the human direction
 agreement is 505/855 = 59.1% (p = 1.3 × 10⁻⁷) instead of the cited 508/855 = 59.4%
 (p = 4.1 × 10⁻⁸), and 485/845 instead of 484/845 for donors over 50. The inputs and code are
-unchanged; see `FOUR_NUMBERS_INVESTIGATION_20261209.md` in the local backlog. Track S9, S10 and
-S14 from a limma 3.68.5 run so that they agree with the panels and the text. The S9 values
+unchanged; see `FOUR_NUMBERS_INVESTIGATION_20261209.md` in the local backlog. Table S14 is now
+tracked from a limma 3.68.5 run (Bioconductor 3.23 source, installed in a separate library
+ahead of the default one via `R_LIBS`); it gives the cited 508/855 and 484/845. Track S9 and
+S10 likewise so that they agree with the panels and the text. The S9 values
 match the text either way: Xist −10.06 (FDR 7.0 × 10⁻⁷), interval exclusion 68.2% in the
 bottom half. The largest-effect decile is 96.7%, which the letter rounds down to 96%.
 

@@ -25,7 +25,7 @@ producing workflow writes the table when run (see its plan).
 | S11 | Gonadectomy sci-RNA-seq | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS4_GDX_sciRNAseq.csv` ⚠ old number |
 | S12 | Independent liver proteomics | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_rna_concordance.csv` |
 | S13 | Xenium cell-type differential expression | output | Workflow 10 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv` |
-| S14 | Human snRNA-seq cross-species comparison | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv` |
+| S14 | Human snRNA-seq cross-species comparison | output | Workflow 19 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_matched_gene_statistics.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv` |
 | S15 | Lipid-structure enzyme panel and perturbation effects | output | Workflow 26 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv` |
 | S16 | Hepatocyte gene–lipid–TF network | output | Workflow 04 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv` ⚠ old number<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv` |
 | S17 | COSMOS+ threshold and depth stability | output | Workflow MOON_MANUSCRIPT | `results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/threshold_grid_results.csv`<br>`results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers6_lower_thresholds/threshold_grid_results.csv` |
@@ -52,8 +52,11 @@ They are not Workflow 19 run-folder outputs. A Workflow 19 cluster rerun with li
 differs slightly from the limma 3.68.5 run behind the canonical panels and the text (see
 [the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026)).
 
-Table S14 itself is still not tracked. The S14 row lists the per-gene human limma and
-mouse–human tables that the figure scripts read (derived from public GEO GSE210077). They
-are not the Workflow 19 limma 3.68.5 export: with the Figure 2I rule they give 465/806
-(≤50 y) rather than the cited 508/855; see
+Table S14 is tracked as `02_…/supplementary_tables/TableS14_*.csv` from a Workflow 19
+`--cohort=human` run with limma 3.68.5 (12 December 2026): 508/855 = 59.4% (p = 4.1 × 10⁻⁸,
+≤50 y) and 484/845 (>50 y), as cited; panels 2I, 2J, S9A, S21A and S21B are byte-identical
+to the canonical ones and 2K and S9B differ only by anti-aliasing. The other S14-row files
+are the per-gene human limma and mouse–human tables that the figure scripts read (derived
+from public GEO GSE210077); they are not that export and give 465/806 (≤50 y) with the
+Figure 2I rule; see
 [their README](../results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md).

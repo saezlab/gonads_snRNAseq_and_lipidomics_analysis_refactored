@@ -1806,9 +1806,14 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_matched_gene_statistics.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_donor_zone_roster.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_public_donor_ledger.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_fit_audit.csv"
       ],
-      "note": "The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
+      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5: 508/855 (59.4%, p = 4.1e-8, ≤50 y) and 484/845 (>50 y), as cited. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
     },
     {
       "refs": [

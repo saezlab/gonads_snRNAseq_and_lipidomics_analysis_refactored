@@ -1,0 +1,4 @@
+"run","profiles","donors","genes","within_donor_correlation"
+"age_le50",26,13,18093,0.8117435240226
+"age_gt50",44,22,17669,0.862674935638284
+"all_ages",70,35,17794,0.842667582281498
