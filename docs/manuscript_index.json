@@ -1367,14 +1367,22 @@
       "note": "Workflow 19 replays the 34 marker genes and Ben-Moshe FACS comparison from the executed TFN29 RNA fit. The paired metabolite panel uses ten mice and the local negative-ion raw-area archive."
     },
     {
-      "refs": ["FigS22E"],
-      "sections": ["04", "05"],
+      "refs": [
+        "FigS22E"
+      ],
+      "sections": [
+        "04",
+        "05"
+      ],
       "title": "PI 36:2 and PI 40:6 zonation in sorted hepatocytes",
       "state": "output",
       "producer": "19",
       "workflows": [],
-      "assets": ["scripts/reports/cohort_panels_sorted.R"],
-      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables."
+      "assets": [
+        "scripts/reports/cohort_panels_sorted.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv"
+      ],
+      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical)."
     },
     {
       "refs": ["FigS22F"],
@@ -1504,17 +1512,27 @@
       "note": "Workflow 19 exports the published mouse comparison as Table S3a and the human plasma comparison as Table S3b. The full sorted-hepatocyte fit supplying Table S3c is in the S3B source data."
     },
     {
-      "refs": ["TableS4"],
-      "sections": ["01", "02"],
+      "refs": [
+        "TableS4"
+      ],
+      "sections": [
+        "01",
+        "02"
+      ],
       "title": "Factorial gonad × chromosome results for lipids and genes",
       "state": "output",
       "producer": "18",
-      "workflows": ["02", "03"],
+      "workflows": [
+        "02",
+        "03"
+      ],
       "assets": [
         "scripts/workflows/18_fcg_gonad_chromosome.R",
-        "docs/workflow_plans/18_fcg_gonad_chromosome.md"
+        "docs/workflow_plans/18_fcg_gonad_chromosome.md",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4_summary.csv"
       ],
-      "note": "Workflow 18 writes TableS4.csv with both assays and the same fits used for S2D and S7D, plus summary and within-chromosome concordance tables."
+      "note": "Workflow 18 writes TableS4.csv with both assays and the same fits used for S2D and S7D, plus summary and within-chromosome concordance tables. The 12 December 2026 run is published in the section 02 fcg_gonad_chromosome folder."
     },
     {
       "refs": ["TableS5"],

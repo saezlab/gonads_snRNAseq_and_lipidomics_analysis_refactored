@@ -547,6 +547,10 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/workflow19_s22e_20261209
 ```
 
+The S22E source tables and statistics are published at
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
+from a 12 December 2026 rerun, byte-identical to the 9 December run.
+
 S22D belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison

@@ -65,6 +65,11 @@ ggrepel, patchwork, scales, digest, jsonlite, svglite and ragg.
 - `samples.csv`, `input_sha256.csv` and `sessionInfo.txt` record roster,
   input hashes, and software.
 
+The 12 December 2026 run's tables, roster and hashes are published at
+`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/`,
+so Table S4 (including the Sult5a1 and Zap70 interaction hits) is tracked. The
+panels are not copied there; the canonical renders stay in `results/figure_panels/`.
+
 ## December manuscript reconciliation
 
 - The lipid fit reproduces 1,254 species, two chromosome main-effect hits and

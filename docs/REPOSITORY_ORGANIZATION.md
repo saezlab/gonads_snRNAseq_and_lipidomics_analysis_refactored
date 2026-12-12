@@ -117,6 +117,14 @@ The panel list is `data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, and the publ
 numbers in Results section 2 (85.0%, GO modules, TF activity) from tracked Workflow 02
 outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/`.
 
+Three tracked-output gaps were closed the same day. Table S4 had no tracked file,
+so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/`.
+Figure S22E's statistics existed only in the gitignored `results/runs/`, so they are
+now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
+`lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
+744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
+`ttop_full_list.RData` for lipid counts.
+
 Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
 single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
 S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it
