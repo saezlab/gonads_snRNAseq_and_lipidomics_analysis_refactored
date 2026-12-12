@@ -618,7 +618,7 @@
       "state": "output",
       "workflows": ["14", "15", "16"],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv"
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv", "scripts/reports/cf453_anchor_persistence.R", "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
       ],
       "note": "The source filename retains Workflow 16's original panel letter. Arrow direction follows the anchor diet and line style uses direct diet × sex × zone tests from Workflow 15.",
       "producer": "6BE_revised"
@@ -2079,7 +2079,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "129eaef2ee73214c6f14db1c4203a3b1c95f7f08425c478b41c35ab96831d6e9",
+      "scripts/reports": "8c13ff05b1169c56dc16438a19beb9425f8312975d85cfb6c1a9e5095bdb34d7",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "f21ca1441c5c0b54e6e6649c7a76802096ec51feb6dddd1811aeb1837edf4d94"

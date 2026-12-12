@@ -356,3 +356,13 @@ the 35 genes showed a direct diet × sex × zone interaction at BH q ≤ 0.05".
 The pooled rates count a gene once per sex × diet anchor. Reproduce them with
 the `cfdr_anchors()` contrasts (`zone_<sex>_<diet>`, `sex_zone_<diet>`) from a
 Workflow 14 model object.
+
+Resolution (12 December 2026): the manuscript now drops the unsupported 67%
+baseline and reports the split instead (all 20 selections made on standard
+diet and 13 of 20 made on Western diet are retained). The eight-gene
+"concordance 0.54/0.58 (Cyp2c38 0.62/0.64)" sentence, which had no code or
+definition and did not reproduce, was removed. The counts are computed by
+[`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
+from the tracked Figure 6A source data and published in
+`results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
+(`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
