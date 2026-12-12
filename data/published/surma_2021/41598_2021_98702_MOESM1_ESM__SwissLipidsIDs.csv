@@ -1,0 +1,797 @@
+swissname,swissid,swissrank,feature
+Sterol ester (27:1/14:0),SLM:000500342,SLM:Molecular_Subspecies,CE 27:1;0-14:0;0
+Sterol ester (27:1/15:0),SLM:000500343,SLM:Molecular_Subspecies,CE 27:1;0-15:0;0
+Sterol ester (27:1/16:0),SLM:000500346,SLM:Molecular_Subspecies,CE 27:1;0-16:0;0
+Sterol ester (27:1/16:1),SLM:000500345,SLM:Molecular_Subspecies,CE 27:1;0-16:1;0
+Sterol ester (27:1/17:0),SLM:000500347,SLM:Molecular_Subspecies,CE 27:1;0-17:0;0
+Sterol ester (27:1/18:0),SLM:000500352,SLM:Molecular_Subspecies,CE 27:1;0-18:0;0
+Sterol ester (27:1/18:1),SLM:000500351,SLM:Molecular_Subspecies,CE 27:1;0-18:1;0
+Sterol ester (27:1/18:2),SLM:000500350,SLM:Molecular_Subspecies,CE 27:1;0-18:2;0
+Sterol ester (27:1/18:3),SLM:000500349,SLM:Molecular_Subspecies,CE 27:1;0-18:3;0
+Sterol ester (27:1/20:2),SLM:000500357,SLM:Molecular_Subspecies,CE 27:1;0-20:2;0
+Sterol ester (27:1/20:3),SLM:000500356,SLM:Molecular_Subspecies,CE 27:1;0-20:3;0
+Sterol ester (27:1/20:4),SLM:000500355,SLM:Molecular_Subspecies,CE 27:1;0-20:4;0
+Sterol ester (27:1/20:5),SLM:000500354,SLM:Molecular_Subspecies,CE 27:1;0-20:5;0
+Sterol ester (27:1/21:0),SLM:000500360,SLM:Molecular_Subspecies,CE 27:1;0-21:0;0
+Sterol ester (27:1/22:0),SLM:000500367,SLM:Molecular_Subspecies,CE 27:1;0-22:0;0
+Sterol ester (27:1/22:4),SLM:000500363,SLM:Molecular_Subspecies,CE 27:1;0-22:4;0
+Sterol ester (27:1/22:5),SLM:000500362,SLM:Molecular_Subspecies,CE 27:1;0-22:5;0
+Sterol ester (27:1/22:6),SLM:000500361,SLM:Molecular_Subspecies,CE 27:1;0-22:6;0
+Ceramide (t36:1),SLM:000391277,SLM:Species,Cer 36:1;3
+Ceramide (d40:1),SLM:000391319,SLM:Species,Cer 40:1;2
+Ceramide (d42:1),SLM:000391346,SLM:Species,Cer 42:1;2
+Ceramide (d42:2),SLM:000391345,SLM:Species,Cer 42:2;2
+Diacylglycerol (15:0_16:0),SLM:000308824,SLM:Molecular_Subspecies,DAG 15:0;0-16:0;0
+Diacylglycerol (16:0_16:0),SLM:000308857,SLM:Molecular_Subspecies,DAG 16:0;0-16:0;0
+Diacylglycerol (16:0_16:1),SLM:000308858,SLM:Molecular_Subspecies,DAG 16:0;0-16:1;0
+Diacylglycerol (15:0_18:1),SLM:000308829,SLM:Molecular_Subspecies,DAG 15:0;0-18:1;0
+Diacylglycerol (16:0_18:1),SLM:000308862,SLM:Molecular_Subspecies,DAG 16:0;0-18:1;0
+Diacylglycerol (16:0_18:2),SLM:000308863,SLM:Molecular_Subspecies,DAG 16:0;0-18:2;0
+Diacylglycerol (16:1_18:1),SLM:000308894,SLM:Molecular_Subspecies,DAG 16:1;0-18:1;0
+Diacylglycerol (16:1_18:2),SLM:000308895,SLM:Molecular_Subspecies,DAG 16:1;0-18:2;0
+Diacylglycerol (18:0_18:1),SLM:000308984,SLM:Molecular_Subspecies,DAG 18:0;0-18:1;0
+Diacylglycerol (18:1_18:1),SLM:000309012,SLM:Molecular_Subspecies,DAG 18:1;0-18:1;0
+Diacylglycerol (18:1_18:2),SLM:000309013,SLM:Molecular_Subspecies,DAG 18:1;0-18:2;0
+Diacylglycerol (18:1_18:3),SLM:000309014,SLM:Molecular_Subspecies,DAG 18:1;0-18:3;0
+Diacylglycerol (18:2_18:2),SLM:000309040,SLM:Molecular_Subspecies,DAG 18:2;0-18:2;0
+Diacylglycerol (18:2_18:3),SLM:000309041,SLM:Molecular_Subspecies,DAG 18:2;0-18:3;0
+Diacylglycerol (18:1_20:3),SLM:000309020,SLM:Molecular_Subspecies,DAG 18:1;0-20:3;0
+Diacylglycerol (18:2_20:2),SLM:000309046,SLM:Molecular_Subspecies,DAG 18:2;0-20:2;0
+Diacylglycerol (18:1_20:4),SLM:000309021,SLM:Molecular_Subspecies,DAG 18:1;0-20:4;0
+Diacylglycerol (18:2_20:3),SLM:000309047,SLM:Molecular_Subspecies,DAG 18:2;0-20:3;0
+Hexosyl ceramide (d40:1),SLM:000390387,SLM:Species,HexCer 40:1;2
+Hexosyl ceramide (d42:2),SLM:000390411,SLM:Species,HexCer 42:2;2
+Phosphatidate (16:0_0:0),SLM:000059759,SLM:Molecular_Subspecies,LPA 16:0;0
+Phosphatidylcholine (16:0_0:0),SLM:000063723,SLM:Molecular_Subspecies,LPC 16:0;0
+Phosphatidylcholine (16:1_0:0),SLM:000063777,SLM:Molecular_Subspecies,LPC 16:1;0
+Phosphatidylcholine (18:0_0:0),SLM:000063933,SLM:Molecular_Subspecies,LPC 18:0;0
+Phosphatidylcholine (18:1_0:0),SLM:000063983,SLM:Molecular_Subspecies,LPC 18:1;0
+Phosphatidylcholine (18:2_0:0),SLM:000064032,SLM:Molecular_Subspecies,LPC 18:2;0
+Phosphatidylcholine (18:3_0:0),SLM:000064080,SLM:Molecular_Subspecies,LPC 18:3;0
+Phosphatidylcholine (20:0_0:0),SLM:000064218,SLM:Molecular_Subspecies,LPC 20:0;0
+Phosphatidylcholine (20:1_0:0),SLM:000064262,SLM:Molecular_Subspecies,LPC 20:1;0
+Phosphatidylcholine (20:2_0:0),SLM:000064305,SLM:Molecular_Subspecies,LPC 20:2;0
+Phosphatidylcholine (20:3_0:0),SLM:000064347,SLM:Molecular_Subspecies,LPC 20:3;0
+Phosphatidylcholine (20:4_0:0),SLM:000064388,SLM:Molecular_Subspecies,LPC 20:4;0
+Phosphatidylcholine (22:5_0:0),SLM:000064680,SLM:Molecular_Subspecies,LPC 22:5;0
+Phosphatidylcholine (22:6_0:0),SLM:000064712,SLM:Molecular_Subspecies,LPC 22:6;0
+Phosphatidylethanolamine (16:0_0:0),SLM:000067687,SLM:Molecular_Subspecies,LPE 16:0;0
+Phosphatidylethanolamine (18:0_0:0),SLM:000067897,SLM:Molecular_Subspecies,LPE 18:0;0
+Phosphatidylethanolamine (18:1_0:0),SLM:000067947,SLM:Molecular_Subspecies,LPE 18:1;0
+Phosphatidylethanolamine (18:2_0:0),SLM:000067996,SLM:Molecular_Subspecies,LPE 18:2;0
+Phosphatidylethanolamine (20:2_0:0),SLM:000068269,SLM:Molecular_Subspecies,LPE 20:2;0
+Phosphatidylethanolamine (20:4_0:0),SLM:000068352,SLM:Molecular_Subspecies,LPE 20:4;0
+Phosphatidylinositol (20:4_0:0),SLM:000074460,SLM:Molecular_Subspecies,LPI 20:4;0
+Phosphatidylcholine (14:0_16:0),SLM:000063559,SLM:Molecular_Subspecies,PC 14:0;0-16:0;0
+Phosphatidylcholine (14:0_17:0),SLM:000063562,SLM:Molecular_Subspecies,PC 14:0;0-17:0;0
+Phosphatidylcholine (15:0_16:0),SLM:000063670,SLM:Molecular_Subspecies,PC 15:0;0-16:0;0
+Phosphatidylcholine (15:0_17:0),SLM:000063673,SLM:Molecular_Subspecies,PC 15:0;0-17:0;0
+Phosphatidylcholine (16:0_16:0),SLM:000063724,SLM:Molecular_Subspecies,PC 16:0;0-16:0;0
+Phosphatidylcholine (14:0_18:1),SLM:000063564,SLM:Molecular_Subspecies,PC 14:0;0-18:1;0
+Phosphatidylcholine (16:0_16:1),SLM:000063725,SLM:Molecular_Subspecies,PC 16:0;0-16:1;0
+Phosphatidylcholine (14:0_18:2),SLM:000063565,SLM:Molecular_Subspecies,PC 14:0;0-18:2;0
+Phosphatidylcholine (16:1_16:1),SLM:000063778,SLM:Molecular_Subspecies,PC 16:1;0-16:1;0
+Phosphatidylcholine (15:0_18:1),SLM:000063675,SLM:Molecular_Subspecies,PC 15:0;0-18:1;0
+Phosphatidylcholine (15:0_18:2),SLM:000063676,SLM:Molecular_Subspecies,PC 15:0;0-18:2;0
+Phosphatidylcholine (16:0_18:0),SLM:000063728,SLM:Molecular_Subspecies,PC 16:0;0-18:0;0
+Phosphatidylcholine (16:0_18:1),SLM:000063729,SLM:Molecular_Subspecies,PC 16:0;0-18:1;0
+Phosphatidylcholine (16:1_18:0),SLM:000063781,SLM:Molecular_Subspecies,PC 16:1;0-18:0;0
+Phosphatidylcholine (16:0_18:2),SLM:000063730,SLM:Molecular_Subspecies,PC 16:0;0-18:2;0
+Phosphatidylcholine (16:1_18:1),SLM:000063782,SLM:Molecular_Subspecies,PC 16:1;0-18:1;0
+Phosphatidylcholine (16:0_18:3),SLM:000063731,SLM:Molecular_Subspecies,PC 16:0;0-18:3;0
+Phosphatidylcholine (16:1_18:2),SLM:000063783,SLM:Molecular_Subspecies,PC 16:1;0-18:2;0
+Phosphatidylcholine (17:0_18:1),SLM:000063885,SLM:Molecular_Subspecies,PC 17:0;0-18:1;0
+Phosphatidylcholine (17:0_18:2),SLM:000063886,SLM:Molecular_Subspecies,PC 17:0;0-18:2;0
+Phosphatidylcholine (15:0_20:4),SLM:000063684,SLM:Molecular_Subspecies,PC 15:0;0-20:4;0
+Phosphatidylcholine (18:0_18:0),SLM:000063934,SLM:Molecular_Subspecies,PC 18:0;0-18:0;0
+Phosphatidylcholine (16:0_20:1),SLM:000063735,SLM:Molecular_Subspecies,PC 16:0;0-20:1;0
+Phosphatidylcholine (18:0_18:1),SLM:000063935,SLM:Molecular_Subspecies,PC 18:0;0-18:1;0
+Phosphatidylcholine (16:0_20:2),SLM:000063736,SLM:Molecular_Subspecies,PC 16:0;0-20:2;0
+Phosphatidylcholine (18:0_18:2),SLM:000063936,SLM:Molecular_Subspecies,PC 18:0;0-18:2;0
+Phosphatidylcholine (18:1_18:1),SLM:000063984,SLM:Molecular_Subspecies,PC 18:1;0-18:1;0
+Phosphatidylcholine (16:0_20:3),SLM:000063737,SLM:Molecular_Subspecies,PC 16:0;0-20:3;0
+Phosphatidylcholine (18:0_18:3),SLM:000063937,SLM:Molecular_Subspecies,PC 18:0;0-18:3;0
+Phosphatidylcholine (18:1_18:2),SLM:000063985,SLM:Molecular_Subspecies,PC 18:1;0-18:2;0
+Phosphatidylcholine (16:0_20:4),SLM:000063738,SLM:Molecular_Subspecies,PC 16:0;0-20:4;0
+Phosphatidylcholine (16:1_20:3),SLM:000063790,SLM:Molecular_Subspecies,PC 16:1;0-20:3;0
+Phosphatidylcholine (18:1_18:3),SLM:000063986,SLM:Molecular_Subspecies,PC 18:1;0-18:3;0
+Phosphatidylcholine (18:2_18:2),SLM:000064033,SLM:Molecular_Subspecies,PC 18:2;0-18:2;0
+Phosphatidylcholine (16:0_20:5),SLM:000063739,SLM:Molecular_Subspecies,PC 16:0;0-20:5;0
+Phosphatidylcholine (16:1_20:4),SLM:000063791,SLM:Molecular_Subspecies,PC 16:1;0-20:4;0
+Phosphatidylcholine (18:2_18:3),SLM:000064034,SLM:Molecular_Subspecies,PC 18:2;0-18:3;0
+Phosphatidylcholine (18:2_19:0),SLM:000064036,SLM:Molecular_Subspecies,PC 18:2;0-19:0;0
+Phosphatidylcholine (17:0_20:3),SLM:000063893,SLM:Molecular_Subspecies,PC 17:0;0-20:3;0
+Phosphatidylcholine (17:0_20:4),SLM:000063894,SLM:Molecular_Subspecies,PC 17:0;0-20:4;0
+Phosphatidylcholine (18:0_20:1),SLM:000063941,SLM:Molecular_Subspecies,PC 18:0;0-20:1;0
+Phosphatidylcholine (18:0_20:2),SLM:000063942,SLM:Molecular_Subspecies,PC 18:0;0-20:2;0
+Phosphatidylcholine (18:1_20:1),SLM:000063990,SLM:Molecular_Subspecies,PC 18:1;0-20:1;0
+Phosphatidylcholine (18:2_20:0),SLM:000064037,SLM:Molecular_Subspecies,PC 18:2;0-20:0;0
+Phosphatidylcholine (18:0_20:3),SLM:000063943,SLM:Molecular_Subspecies,PC 18:0;0-20:3;0
+Phosphatidylcholine (18:1_20:2),SLM:000063991,SLM:Molecular_Subspecies,PC 18:1;0-20:2;0
+Phosphatidylcholine (18:2_20:1),SLM:000064038,SLM:Molecular_Subspecies,PC 18:2;0-20:1;0
+Phosphatidylcholine (16:0_22:4),SLM:000063745,SLM:Molecular_Subspecies,PC 16:0;0-22:4;0
+Phosphatidylcholine (18:0_20:4),SLM:000063944,SLM:Molecular_Subspecies,PC 18:0;0-20:4;0
+Phosphatidylcholine (18:1_20:3),SLM:000063992,SLM:Molecular_Subspecies,PC 18:1;0-20:3;0
+Phosphatidylcholine (18:2_20:2),SLM:000064039,SLM:Molecular_Subspecies,PC 18:2;0-20:2;0
+Phosphatidylcholine (16:0_22:5),SLM:000063746,SLM:Molecular_Subspecies,PC 16:0;0-22:5;0
+Phosphatidylcholine (18:0_20:5),SLM:000063945,SLM:Molecular_Subspecies,PC 18:0;0-20:5;0
+Phosphatidylcholine (18:1_20:4),SLM:000063993,SLM:Molecular_Subspecies,PC 18:1;0-20:4;0
+Phosphatidylcholine (18:2_20:3),SLM:000064040,SLM:Molecular_Subspecies,PC 18:2;0-20:3;0
+Phosphatidylcholine (16:0_22:6),SLM:000063747,SLM:Molecular_Subspecies,PC 16:0;0-22:6;0
+Phosphatidylcholine (18:2_20:4),SLM:000064041,SLM:Molecular_Subspecies,PC 18:2;0-20:4;0
+Phosphatidylcholine (19:0_20:4),SLM:000064179,SLM:Molecular_Subspecies,PC 19:0;0-20:4;0
+Phosphatidylcholine (17:0_22:5),SLM:000063902,SLM:Molecular_Subspecies,PC 17:0;0-22:5;0
+Phosphatidylcholine (17:0_22:6),SLM:000063903,SLM:Molecular_Subspecies,PC 17:0;0-22:6;0
+Phosphatidylcholine (18:0_22:4),SLM:000063951,SLM:Molecular_Subspecies,PC 18:0;0-22:4;0
+Phosphatidylcholine (20:0_20:4),SLM:000064223,SLM:Molecular_Subspecies,PC 20:0;0-20:4;0
+Phosphatidylcholine (18:0_22:5),SLM:000063952,SLM:Molecular_Subspecies,PC 18:0;0-22:5;0
+Phosphatidylcholine (18:1_22:4),SLM:000064000,SLM:Molecular_Subspecies,PC 18:1;0-22:4;0
+Phosphatidylcholine (20:1_20:4),SLM:000064266,SLM:Molecular_Subspecies,PC 20:1;0-20:4;0
+Phosphatidylcholine (18:0_22:6),SLM:000063953,SLM:Molecular_Subspecies,PC 18:0;0-22:6;0
+Phosphatidylcholine (18:1_22:5),SLM:000064001,SLM:Molecular_Subspecies,PC 18:1;0-22:5;0
+Phosphatidylcholine (20:2_20:4),SLM:000064308,SLM:Molecular_Subspecies,PC 20:2;0-20:4;0
+Phosphatidylcholine (18:1_22:6),SLM:000064002,SLM:Molecular_Subspecies,PC 18:1;0-22:6;0
+Phosphatidylcholine (20:3_20:4),SLM:000064349,SLM:Molecular_Subspecies,PC 20:3;0-20:4;0
+Phosphatidylcholine (O-16:0_16:0),SLM:000065919,SLM:Molecular_Subspecies,PC O- 16:0;0-16:0;0
+Phosphatidylcholine (O-18:0_14:0),SLM:000066176,SLM:Molecular_Subspecies,PC O- 18:0;0-14:0;0
+Phosphatidylcholine (O-16:1_16:0),SLM:000065984,SLM:Molecular_Subspecies,PC O- 16:1;0-16:0;0
+Phosphatidylcholine (O-17:0_17:0),SLM:000066052,SLM:Molecular_Subspecies,PC O- 17:0;0-17:0;0
+Phosphatidylcholine (O-16:0_18:1),SLM:000065924,SLM:Molecular_Subspecies,PC O- 16:0;0-18:1;0
+Phosphatidylcholine (O-18:1_16:0),SLM:000066244,SLM:Molecular_Subspecies,PC O- 18:1;0-16:0;0
+Phosphatidylcholine (O-16:0_18:2),SLM:000065925,SLM:Molecular_Subspecies,PC O- 16:0;0-18:2;0
+Phosphatidylcholine (O-18:2_16:0),SLM:000066309,SLM:Molecular_Subspecies,PC O- 18:2;0-16:0;0
+Phosphatidylcholine (O-16:1_18:2),SLM:000065990,SLM:Molecular_Subspecies,PC O- 16:1;0-18:2;0
+Phosphatidylcholine (O-16:0_20:4),SLM:000065933,SLM:Molecular_Subspecies,PC O- 16:0;0-20:4;0
+Phosphatidylcholine (O-18:2_18:2),SLM:000066315,SLM:Molecular_Subspecies,PC O- 18:2;0-18:2;0
+Phosphatidylcholine (O-16:1_20:4),SLM:000065998,SLM:Molecular_Subspecies,PC O- 16:1;0-20:4;0
+Phosphatidylcholine (O-18:0_20:4),SLM:000066193,SLM:Molecular_Subspecies,PC O- 18:0;0-20:4;0
+Phosphatidylcholine (O-18:1_20:4),SLM:000066258,SLM:Molecular_Subspecies,PC O- 18:1;0-20:4;0
+Phosphatidylcholine (O-16:0_22:6),SLM:000065942,SLM:Molecular_Subspecies,PC O- 16:0;0-22:6;0
+Phosphatidylcholine (O-18:2_20:4),SLM:000066323,SLM:Molecular_Subspecies,PC O- 18:2;0-20:4;0
+Phosphatidylethanolamine (16:0_18:1),SLM:000067693,SLM:Molecular_Subspecies,PE 16:0;0-18:1;0
+Phosphatidylethanolamine (16:0_18:2),SLM:000067694,SLM:Molecular_Subspecies,PE 16:0;0-18:2;0
+Phosphatidylethanolamine (18:0_18:1),SLM:000067899,SLM:Molecular_Subspecies,PE 18:0;0-18:1;0
+Phosphatidylethanolamine (18:0_18:2),SLM:000067900,SLM:Molecular_Subspecies,PE 18:0;0-18:2;0
+Phosphatidylethanolamine (18:1_18:1),SLM:000067948,SLM:Molecular_Subspecies,PE 18:1;0-18:1;0
+Phosphatidylethanolamine (18:1_18:2),SLM:000067949,SLM:Molecular_Subspecies,PE 18:1;0-18:2;0
+Phosphatidylethanolamine (16:0_20:4),SLM:000067702,SLM:Molecular_Subspecies,PE 16:0;0-20:4;0
+Phosphatidylethanolamine (18:2_18:2),SLM:000067997,SLM:Molecular_Subspecies,PE 18:2;0-18:2;0
+Phosphatidylethanolamine (18:0_20:3),SLM:000067907,SLM:Molecular_Subspecies,PE 18:0;0-20:3;0
+Phosphatidylethanolamine (16:0_22:4),SLM:000067709,SLM:Molecular_Subspecies,PE 16:0;0-22:4;0
+Phosphatidylethanolamine (18:0_20:4),SLM:000067908,SLM:Molecular_Subspecies,PE 18:0;0-20:4;0
+Phosphatidylethanolamine (18:1_20:3),SLM:000067956,SLM:Molecular_Subspecies,PE 18:1;0-20:3;0
+Phosphatidylethanolamine (16:0_22:5),SLM:000067710,SLM:Molecular_Subspecies,PE 16:0;0-22:5;0
+Phosphatidylethanolamine (18:1_20:4),SLM:000067957,SLM:Molecular_Subspecies,PE 18:1;0-20:4;0
+Phosphatidylethanolamine (16:0_22:6),SLM:000067711,SLM:Molecular_Subspecies,PE 16:0;0-22:6;0
+Phosphatidylethanolamine (18:2_20:4),SLM:000068005,SLM:Molecular_Subspecies,PE 18:2;0-20:4;0
+Phosphatidylethanolamine (18:0_22:6),SLM:000067917,SLM:Molecular_Subspecies,PE 18:0;0-22:6;0
+Phosphatidylethanolamine (20:4_20:4),SLM:000068353,SLM:Molecular_Subspecies,PE 20:4;0-20:4;0
+Phosphatidylethanolamine (O-16:1_18:1),SLM:000069953,SLM:Molecular_Subspecies,PE O- 16:1;0-18:1;0
+Phosphatidylethanolamine (O-16:1_18:2),SLM:000069954,SLM:Molecular_Subspecies,PE O- 16:1;0-18:2;0
+Phosphatidylethanolamine (O-18:0_18:2),SLM:000070149,SLM:Molecular_Subspecies,PE O- 18:0;0-18:2;0
+Phosphatidylethanolamine (O-18:1_18:2),SLM:000070214,SLM:Molecular_Subspecies,PE O- 18:1;0-18:2;0
+Phosphatidylethanolamine (O-18:2_18:2),SLM:000070279,SLM:Molecular_Subspecies,PE O- 18:2;0-18:2;0
+Phosphatidylethanolamine (O-16:1_20:4),SLM:000069962,SLM:Molecular_Subspecies,PE O- 16:1;0-20:4;0
+Phosphatidylethanolamine (O-18:0_20:4),SLM:000070157,SLM:Molecular_Subspecies,PE O- 18:0;0-20:4;0
+Phosphatidylethanolamine (O-16:1_22:4),SLM:000069969,SLM:Molecular_Subspecies,PE O- 16:1;0-22:4;0
+Phosphatidylethanolamine (O-18:1_20:4),SLM:000070222,SLM:Molecular_Subspecies,PE O- 18:1;0-20:4;0
+Phosphatidylethanolamine (O-16:1_22:5),SLM:000069970,SLM:Molecular_Subspecies,PE O- 16:1;0-22:5;0
+Phosphatidylethanolamine (O-18:2_20:4),SLM:000070287,SLM:Molecular_Subspecies,PE O- 18:2;0-20:4;0
+Phosphatidylethanolamine (O-16:1_22:6),SLM:000069971,SLM:Molecular_Subspecies,PE O- 16:1;0-22:6;0
+Phosphatidylethanolamine (O-18:0_22:4),SLM:000070164,SLM:Molecular_Subspecies,PE O- 18:0;0-22:4;0
+Phosphatidylethanolamine (O-18:1_22:4),SLM:000070229,SLM:Molecular_Subspecies,PE O- 18:1;0-22:4;0
+Phosphatidylethanolamine (O-18:0_22:6),SLM:000070166,SLM:Molecular_Subspecies,PE O- 18:0;0-22:6;0
+Phosphatidylethanolamine (O-18:1_22:5),SLM:000070230,SLM:Molecular_Subspecies,PE O- 18:1;0-22:5;0
+Phosphatidylethanolamine (O-18:1_22:6),SLM:000070231,SLM:Molecular_Subspecies,PE O- 18:1;0-22:6;0
+Phosphatidylglycerol (16:0_16:0),SLM:000071652,SLM:Molecular_Subspecies,PG 16:0;0-16:0;0
+Phosphatidylglycerol (16:0_18:1),SLM:000071657,SLM:Molecular_Subspecies,PG 16:0;0-18:1;0
+Phosphatidylglycerol (16:0_18:2),SLM:000071658,SLM:Molecular_Subspecies,PG 16:0;0-18:2;0
+Phosphatidylinositol (16:0_18:1),SLM:000073801,SLM:Molecular_Subspecies,PI 16:0;0-18:1;0
+Phosphatidylinositol (16:0_18:2),SLM:000073802,SLM:Molecular_Subspecies,PI 16:0;0-18:2;0
+Phosphatidylinositol (18:0_18:1),SLM:000074007,SLM:Molecular_Subspecies,PI 18:0;0-18:1;0
+Phosphatidylinositol (18:0_18:2),SLM:000074008,SLM:Molecular_Subspecies,PI 18:0;0-18:2;0
+Phosphatidylinositol (18:1_18:1),SLM:000074056,SLM:Molecular_Subspecies,PI 18:1;0-18:1;0
+Phosphatidylinositol (16:0_20:3),SLM:000073809,SLM:Molecular_Subspecies,PI 16:0;0-20:3;0
+Phosphatidylinositol (18:1_18:2),SLM:000074057,SLM:Molecular_Subspecies,PI 18:1;0-18:2;0
+Phosphatidylinositol (16:0_20:4),SLM:000073810,SLM:Molecular_Subspecies,PI 16:0;0-20:4;0
+Phosphatidylinositol (18:2_18:2),SLM:000074105,SLM:Molecular_Subspecies,PI 18:2;0-18:2;0
+Phosphatidylinositol (17:0_20:4),SLM:000073966,SLM:Molecular_Subspecies,PI 17:0;0-20:4;0
+Phosphatidylinositol (18:0_20:3),SLM:000074015,SLM:Molecular_Subspecies,PI 18:0;0-20:3;0
+Phosphatidylinositol (16:0_22:4),SLM:000073817,SLM:Molecular_Subspecies,PI 16:0;0-22:4;0
+Phosphatidylinositol (18:0_20:4),SLM:000074016,SLM:Molecular_Subspecies,PI 18:0;0-20:4;0
+Phosphatidylinositol (18:1_20:3),SLM:000074064,SLM:Molecular_Subspecies,PI 18:1;0-20:3;0
+Phosphatidylinositol (16:0_22:5),SLM:000073818,SLM:Molecular_Subspecies,PI 16:0;0-22:5;0
+Phosphatidylinositol (18:1_20:4),SLM:000074065,SLM:Molecular_Subspecies,PI 18:1;0-20:4;0
+Phosphatidylinositol (18:2_20:4),SLM:000074113,SLM:Molecular_Subspecies,PI 18:2;0-20:4;0
+Phosphatidylinositol (19:0_20:4),SLM:000074251,SLM:Molecular_Subspecies,PI 19:0;0-20:4;0
+Phosphatidylinositol (18:0_22:4),SLM:000074023,SLM:Molecular_Subspecies,PI 18:0;0-22:4;0
+Phosphatidylinositol (20:0_20:4),SLM:000074295,SLM:Molecular_Subspecies,PI 20:0;0-20:4;0
+Phosphatidylinositol (18:0_22:5),SLM:000074024,SLM:Molecular_Subspecies,PI 18:0;0-22:5;0
+Phosphatidylinositol (18:0_22:6),SLM:000074025,SLM:Molecular_Subspecies,PI 18:0;0-22:6;0
+Sphingomyelin (d34:1),SLM:000390714,SLM:Species,SM 34:1;2
+Sphingomyelin (d34:2),SLM:000390712,SLM:Species,SM 34:2;2
+Sphingomyelin (d36:1),SLM:000390739,SLM:Species,SM 36:1;2
+Sphingomyelin (d38:1),SLM:000390767,SLM:Species,SM 38:1;2
+Sphingomyelin (d40:1),SLM:000390797,SLM:Species,SM 40:1;2
+Sphingomyelin (d40:2),SLM:000390795,SLM:Species,SM 40:2;2
+Sphingomyelin (t42:1),SLM:000390840,SLM:Species,SM 42:1;3
+Sphingomyelin (d42:2),SLM:000390823,SLM:Species,SM 42:2;2
+Sphingomyelin (t42:2),SLM:000390837,SLM:Species,SM 42:2;3
+cholesterol,SLM:000000287,SLM:Isomeric_Subspecies,ST 27:1;0
+Triacylglycerol (44:0),SLM:000308231,SLM:Species,TAG 44:0;0
+Triacylglycerol (46:0),SLM:000308243,SLM:Species,TAG 46:0;0
+Triacylglycerol (46:1),SLM:000308244,SLM:Species,TAG 46:1;0
+Triacylglycerol (46:2),SLM:000308245,SLM:Species,TAG 46:2;0
+Triacylglycerol (47:0),SLM:000308250,SLM:Species,TAG 47:0;0
+Triacylglycerol (47:1),SLM:000308251,SLM:Species,TAG 47:1;0
+Triacylglycerol (47:2),SLM:000308252,SLM:Species,TAG 47:2;0
+Triacylglycerol (48:0),SLM:000308257,SLM:Species,TAG 48:0;0
+Triacylglycerol (48:1),SLM:000308258,SLM:Species,TAG 48:1;0
+Triacylglycerol (48:2),SLM:000308259,SLM:Species,TAG 48:2;0
+Triacylglycerol (48:3),SLM:000308260,SLM:Species,TAG 48:3;0
+Triacylglycerol (49:0),SLM:000308266,SLM:Species,TAG 49:0;0
+Triacylglycerol (49:1),SLM:000308267,SLM:Species,TAG 49:1;0
+Triacylglycerol (49:2),SLM:000308268,SLM:Species,TAG 49:2;0
+Triacylglycerol (49:3),SLM:000308269,SLM:Species,TAG 49:3;0
+Triacylglycerol (50:0),SLM:000308275,SLM:Species,TAG 50:0;0
+Triacylglycerol (50:1),SLM:000308276,SLM:Species,TAG 50:1;0
+Triacylglycerol (50:2),SLM:000308277,SLM:Species,TAG 50:2;0
+Triacylglycerol (50:3),SLM:000308278,SLM:Species,TAG 50:3;0
+Triacylglycerol (50:4),SLM:000308279,SLM:Species,TAG 50:4;0
+Triacylglycerol (50:5),SLM:000308280,SLM:Species,TAG 50:5;0
+Triacylglycerol (51:2),SLM:000308287,SLM:Species,TAG 51:2;0
+Triacylglycerol (51:3),SLM:000308288,SLM:Species,TAG 51:3;0
+Triacylglycerol (51:4),SLM:000308289,SLM:Species,TAG 51:4;0
+Triacylglycerol (52:0),SLM:000308295,SLM:Species,TAG 52:0;0
+Triacylglycerol (52:2),SLM:000308298,SLM:Species,TAG 52:2;0
+Triacylglycerol (52:3),SLM:000308299,SLM:Species,TAG 52:3;0
+Triacylglycerol (52:4),SLM:000308300,SLM:Species,TAG 52:4;0
+Triacylglycerol (52:5),SLM:000308301,SLM:Species,TAG 52:5;0
+Triacylglycerol (52:6),SLM:000308302,SLM:Species,TAG 52:6;0
+Triacylglycerol (52:7),SLM:000308303,SLM:Species,TAG 52:7;0
+Triacylglycerol (53:2),SLM:000308309,SLM:Species,TAG 53:2;0
+Triacylglycerol (53:3),SLM:000308310,SLM:Species,TAG 53:3;0
+Triacylglycerol (53:4),SLM:000308311,SLM:Species,TAG 53:4;0
+Triacylglycerol (53:5),SLM:000308312,SLM:Species,TAG 53:5;0
+Triacylglycerol (53:6),SLM:000308313,SLM:Species,TAG 53:6;0
+Triacylglycerol (54:0),SLM:000308317,SLM:Species,TAG 54:0;0
+Triacylglycerol (54:2),SLM:000308322,SLM:Species,TAG 54:2;0
+Triacylglycerol (54:3),SLM:000308323,SLM:Species,TAG 54:3;0
+Triacylglycerol (54:4),SLM:000308324,SLM:Species,TAG 54:4;0
+Triacylglycerol (54:5),SLM:000308325,SLM:Species,TAG 54:5;0
+Triacylglycerol (54:6),SLM:000308326,SLM:Species,TAG 54:6;0
+Triacylglycerol (54:7),SLM:000308327,SLM:Species,TAG 54:7;0
+Triacylglycerol (54:8),SLM:000308328,SLM:Species,TAG 54:8;0
+Triacylglycerol (55:3),SLM:000308335,SLM:Species,TAG 55:3;0
+Triacylglycerol (55:4),SLM:000308336,SLM:Species,TAG 55:4;0
+Triacylglycerol (55:5),SLM:000308337,SLM:Species,TAG 55:5;0
+Triacylglycerol (56:2),SLM:000308348,SLM:Species,TAG 56:2;0
+Triacylglycerol (56:3),SLM:000308349,SLM:Species,TAG 56:3;0
+Triacylglycerol (56:4),SLM:000308350,SLM:Species,TAG 56:4;0
+Triacylglycerol (56:5),SLM:000308351,SLM:Species,TAG 56:5;0
+Triacylglycerol (56:6),SLM:000308352,SLM:Species,TAG 56:6;0
+Triacylglycerol (56:7),SLM:000308353,SLM:Species,TAG 56:7;0
+Triacylglycerol (56:8),SLM:000308354,SLM:Species,TAG 56:8;0
+Triacylglycerol (56:9),SLM:000308355,SLM:Species,TAG 56:9;0
+Triacylglycerol (58:2),SLM:000308376,SLM:Species,TAG 58:2;0
+Triacylglycerol (58:3),SLM:000308377,SLM:Species,TAG 58:3;0
+Triacylglycerol (58:4),SLM:000308378,SLM:Species,TAG 58:4;0
+Triacylglycerol (58:5),SLM:000308379,SLM:Species,TAG 58:5;0
+Triacylglycerol (58:6),SLM:000308380,SLM:Species,TAG 58:6;0
+Triacylglycerol (58:7),SLM:000308381,SLM:Species,TAG 58:7;0
+Triacylglycerol (58:8),SLM:000308382,SLM:Species,TAG 58:8;0
+Triacylglycerol (58:9),SLM:000308383,SLM:Species,TAG 58:9;0
+Triacylglycerol (58:10),SLM:000308371,SLM:Species,TAG 58:10;0
+Triacylglycerol (58:11),SLM:000308372,SLM:Species,TAG 58:11;0
+Triacylglycerol (60:4),SLM:000308407,SLM:Species,TAG 60:4;0
+Triacylglycerol (60:8),SLM:000308411,SLM:Species,TAG 60:8;0
+Triacylglycerol (60:9),SLM:000308412,SLM:Species,TAG 60:9;0
+Triacylglycerol (60:10),SLM:000308399,SLM:Species,TAG 60:10;0
+Triacylglycerol (60:11),SLM:000308400,SLM:Species,TAG 60:11;0
+Triacylglycerol (60:12),SLM:000308401,SLM:Species,TAG 60:12;0
+Ceramide (t42:0),SLM:000391365,SLM:Species,Cer 42:0;3
+Diacylglycerol (18:0_18:2),SLM:000308985,SLM:Molecular_Subspecies,DAG 18:0;0-18:2;0
+Phosphatidylethanolamine (22:6_0:0),SLM:000068676,SLM:Molecular_Subspecies,LPE 22:6;0
+Phosphatidylinositol (18:0_0:0),SLM:000074005,SLM:Molecular_Subspecies,LPI 18:0;0
+Phosphatidylserine (20:4_0:0),SLM:000078424,SLM:Molecular_Subspecies,LPS 20:4;0
+Phosphatidate (18:0_20:4),SLM:000059980,SLM:Molecular_Subspecies,PA 18:0;0-20:4;0
+Phosphatidylcholine (14:0_18:0),SLM:000063563,SLM:Molecular_Subspecies,PC 14:0;0-18:0;0
+Phosphatidylcholine (15:0_18:0),SLM:000063674,SLM:Molecular_Subspecies,PC 15:0;0-18:0;0
+Phosphatidylcholine (14:0_20:4),SLM:000063573,SLM:Molecular_Subspecies,PC 14:0;0-20:4;0
+Phosphatidylcholine (17:0_18:0),SLM:000063884,SLM:Molecular_Subspecies,PC 17:0;0-18:0;0
+Phosphatidylcholine (16:0_20:0),SLM:000063734,SLM:Molecular_Subspecies,PC 16:0;0-20:0;0
+Phosphatidylcholine (18:1_19:0),SLM:000063988,SLM:Molecular_Subspecies,PC 18:1;0-19:0;0
+Phosphatidylcholine (16:0_22:1),SLM:000063742,SLM:Molecular_Subspecies,PC 16:0;0-22:1;0
+Phosphatidylcholine (18:1_20:0),SLM:000063989,SLM:Molecular_Subspecies,PC 18:1;0-20:0;0
+Phosphatidylcholine (16:0_22:2),SLM:000063743,SLM:Molecular_Subspecies,PC 16:0;0-22:2;0
+Phosphatidylcholine (16:0_22:3),SLM:000063744,SLM:Molecular_Subspecies,PC 16:0;0-22:3;0
+Phosphatidylcholine (16:0_24:4),SLM:000063750,SLM:Molecular_Subspecies,PC 16:0;0-24:4;0
+Phosphatidylcholine (18:2_22:4),SLM:000064048,SLM:Molecular_Subspecies,PC 18:2;0-22:4;0
+Phosphatidylcholine (18:2_22:5),SLM:000064049,SLM:Molecular_Subspecies,PC 18:2;0-22:5;0
+Phosphatidylcholine (18:2_22:6),SLM:000064050,SLM:Molecular_Subspecies,PC 18:2;0-22:6;0
+Phosphatidylcholine (20:4_20:4),SLM:000064389,SLM:Molecular_Subspecies,PC 20:4;0-20:4;0
+Phosphatidylcholine (O-16:0_14:0),SLM:000065916,SLM:Molecular_Subspecies,PC O- 16:0;0-14:0;0
+Phosphatidylcholine (O-18:0_12:0),SLM:000066174,SLM:Molecular_Subspecies,PC O- 18:0;0-12:0;0
+Phosphatidylcholine (O-16:1_14:0),SLM:000065981,SLM:Molecular_Subspecies,PC O- 16:1;0-14:0;0
+Phosphatidylcholine (O-17:0_15:0),SLM:000066048,SLM:Molecular_Subspecies,PC O- 17:0;0-15:0;0
+Phosphatidylcholine (O-16:0_16:1),SLM:000065920,SLM:Molecular_Subspecies,PC O- 16:0;0-16:1;0
+Phosphatidylcholine (O-16:0_18:0),SLM:000065923,SLM:Molecular_Subspecies,PC O- 16:0;0-18:0;0
+Phosphatidylcholine (O-18:0_16:0),SLM:000066179,SLM:Molecular_Subspecies,PC O- 18:0;0-16:0;0
+Phosphatidylcholine (O-16:1_18:0),SLM:000065988,SLM:Molecular_Subspecies,PC O- 16:1;0-18:0;0
+Phosphatidylcholine (O-18:0_18:2),SLM:000066185,SLM:Molecular_Subspecies,PC O- 18:0;0-18:2;0
+Phosphatidylethanolamine (16:0_16:0),SLM:000067688,SLM:Molecular_Subspecies,PE 16:0;0-16:0;0
+Phosphatidylethanolamine (16:0_18:0),SLM:000067692,SLM:Molecular_Subspecies,PE 16:0;0-18:0;0
+Phosphatidylethanolamine (16:1_18:1),SLM:000067746,SLM:Molecular_Subspecies,PE 16:1;0-18:1;0
+Phosphatidylethanolamine (16:1_18:2),SLM:000067747,SLM:Molecular_Subspecies,PE 16:1;0-18:2;0
+Phosphatidylethanolamine (17:0_18:2),SLM:000067850,SLM:Molecular_Subspecies,PE 17:0;0-18:2;0
+Phosphatidylethanolamine (16:0_20:1),SLM:000067699,SLM:Molecular_Subspecies,PE 16:0;0-20:1;0
+Phosphatidylethanolamine (16:0_20:2),SLM:000067700,SLM:Molecular_Subspecies,PE 16:0;0-20:2;0
+Phosphatidylethanolamine (16:0_20:3),SLM:000067701,SLM:Molecular_Subspecies,PE 16:0;0-20:3;0
+Phosphatidylethanolamine (16:1_20:3),SLM:000067754,SLM:Molecular_Subspecies,PE 16:1;0-20:3;0
+Phosphatidylethanolamine (18:1_18:3),SLM:000067950,SLM:Molecular_Subspecies,PE 18:1;0-18:3;0
+Phosphatidylethanolamine (16:0_20:5),SLM:000067703,SLM:Molecular_Subspecies,PE 16:0;0-20:5;0
+Phosphatidylethanolamine (16:1_20:4),SLM:000067755,SLM:Molecular_Subspecies,PE 16:1;0-20:4;0
+Phosphatidylethanolamine (18:2_18:3),SLM:000067998,SLM:Molecular_Subspecies,PE 18:2;0-18:3;0
+Phosphatidylethanolamine (17:0_20:4),SLM:000067858,SLM:Molecular_Subspecies,PE 17:0;0-20:4;0
+Phosphatidylethanolamine (18:1_20:1),SLM:000067954,SLM:Molecular_Subspecies,PE 18:1;0-20:1;0
+Phosphatidylethanolamine (16:0_22:3),SLM:000067708,SLM:Molecular_Subspecies,PE 16:0;0-22:3;0
+Phosphatidylethanolamine (18:1_20:2),SLM:000067955,SLM:Molecular_Subspecies,PE 18:1;0-20:2;0
+Phosphatidylethanolamine (18:2_20:2),SLM:000068003,SLM:Molecular_Subspecies,PE 18:2;0-20:2;0
+Phosphatidylethanolamine (16:1_22:4),SLM:000067762,SLM:Molecular_Subspecies,PE 16:1;0-22:4;0
+Phosphatidylethanolamine (18:0_20:5),SLM:000067909,SLM:Molecular_Subspecies,PE 18:0;0-20:5;0
+Phosphatidylethanolamine (18:2_20:3),SLM:000068004,SLM:Molecular_Subspecies,PE 18:2;0-20:3;0
+Phosphatidylethanolamine (16:1_22:5),SLM:000067763,SLM:Molecular_Subspecies,PE 16:1;0-22:5;0
+Phosphatidylethanolamine (18:1_20:5),SLM:000067958,SLM:Molecular_Subspecies,PE 18:1;0-20:5;0
+Phosphatidylethanolamine (16:1_22:6),SLM:000067764,SLM:Molecular_Subspecies,PE 16:1;0-22:6;0
+Phosphatidylethanolamine (18:3_20:4),SLM:000068052,SLM:Molecular_Subspecies,PE 18:3;0-20:4;0
+Phosphatidylethanolamine (18:0_22:4),SLM:000067915,SLM:Molecular_Subspecies,PE 18:0;0-22:4;0
+Phosphatidylethanolamine (18:1_22:3),SLM:000067963,SLM:Molecular_Subspecies,PE 18:1;0-22:3;0
+Phosphatidylethanolamine (18:2_22:2),SLM:000068010,SLM:Molecular_Subspecies,PE 18:2;0-22:2;0
+Phosphatidylethanolamine (18:0_22:5),SLM:000067916,SLM:Molecular_Subspecies,PE 18:0;0-22:5;0
+Phosphatidylethanolamine (18:1_22:4),SLM:000067964,SLM:Molecular_Subspecies,PE 18:1;0-22:4;0
+Phosphatidylethanolamine (20:1_20:4),SLM:000068230,SLM:Molecular_Subspecies,PE 20:1;0-20:4;0
+Phosphatidylethanolamine (18:1_22:5),SLM:000067965,SLM:Molecular_Subspecies,PE 18:1;0-22:5;0
+Phosphatidylethanolamine (18:2_22:4),SLM:000068012,SLM:Molecular_Subspecies,PE 18:2;0-22:4;0
+Phosphatidylethanolamine (20:2_20:4),SLM:000068272,SLM:Molecular_Subspecies,PE 20:2;0-20:4;0
+Phosphatidylethanolamine (18:1_22:6),SLM:000067966,SLM:Molecular_Subspecies,PE 18:1;0-22:6;0
+Phosphatidylethanolamine (18:2_22:5),SLM:000068013,SLM:Molecular_Subspecies,PE 18:2;0-22:5;0
+Phosphatidylethanolamine (20:3_20:4),SLM:000068313,SLM:Molecular_Subspecies,PE 20:3;0-20:4;0
+Phosphatidylethanolamine (18:2_22:6),SLM:000068014,SLM:Molecular_Subspecies,PE 18:2;0-22:6;0
+Phosphatidylethanolamine (20:3_22:5),SLM:000068321,SLM:Molecular_Subspecies,PE 20:3;0-22:5;0
+Phosphatidylethanolamine (20:4_22:4),SLM:000068360,SLM:Molecular_Subspecies,PE 20:4;0-22:4;0
+Phosphatidylethanolamine (20:4_22:5),SLM:000068361,SLM:Molecular_Subspecies,PE 20:4;0-22:5;0
+Phosphatidylethanolamine (20:4_22:6),SLM:000068362,SLM:Molecular_Subspecies,PE 20:4;0-22:6;0
+Phosphatidylethanolamine (O-16:1_16:0),SLM:000069948,SLM:Molecular_Subspecies,PE O- 16:1;0-16:0;0
+Phosphatidylethanolamine (O-16:0_18:2),SLM:000069889,SLM:Molecular_Subspecies,PE O- 16:0;0-18:2;0
+Phosphatidylethanolamine (O-18:2_16:0),SLM:000070273,SLM:Molecular_Subspecies,PE O- 18:2;0-16:0;0
+Phosphatidylethanolamine (O-18:1_18:1),SLM:000070213,SLM:Molecular_Subspecies,PE O- 18:1;0-18:1;0
+Phosphatidylethanolamine (O-18:2_18:1),SLM:000070278,SLM:Molecular_Subspecies,PE O- 18:2;0-18:1;0
+Phosphatidylethanolamine (O-16:0_20:4),SLM:000069897,SLM:Molecular_Subspecies,PE O- 16:0;0-20:4;0
+Phosphatidylethanolamine (O-16:1_20:3),SLM:000069961,SLM:Molecular_Subspecies,PE O- 16:1;0-20:3;0
+Phosphatidylethanolamine (O-17:1_20:4),SLM:000070092,SLM:Molecular_Subspecies,PE O- 17:1;0-20:4;0
+Phosphatidylethanolamine (O-18:1_20:1),SLM:000070219,SLM:Molecular_Subspecies,PE O- 18:1;0-20:1;0
+Phosphatidylethanolamine (O-16:0_22:4),SLM:000069904,SLM:Molecular_Subspecies,PE O- 16:0;0-22:4;0
+Phosphatidylethanolamine (O-16:1_22:3),SLM:000069968,SLM:Molecular_Subspecies,PE O- 16:1;0-22:3;0
+Phosphatidylethanolamine (O-18:1_20:3),SLM:000070221,SLM:Molecular_Subspecies,PE O- 18:1;0-20:3;0
+Phosphatidylethanolamine (O-16:0_22:5),SLM:000069905,SLM:Molecular_Subspecies,PE O- 16:0;0-22:5;0
+Phosphatidylethanolamine (O-18:2_20:3),SLM:000070286,SLM:Molecular_Subspecies,PE O- 18:2;0-20:3;0
+Phosphatidylethanolamine (O-16:0_22:6),SLM:000069906,SLM:Molecular_Subspecies,PE O- 16:0;0-22:6;0
+Phosphatidylethanolamine (O-18:1_22:3),SLM:000070228,SLM:Molecular_Subspecies,PE O- 18:1;0-22:3;0
+Phosphatidylethanolamine (O-16:1_24:4),SLM:000069974,SLM:Molecular_Subspecies,PE O- 16:1;0-24:4;0
+Phosphatidylethanolamine (O-18:0_22:5),SLM:000070165,SLM:Molecular_Subspecies,PE O- 18:0;0-22:5;0
+Phosphatidylethanolamine (O-18:2_22:4),SLM:000070294,SLM:Molecular_Subspecies,PE O- 18:2;0-22:4;0
+Phosphatidylethanolamine (O-18:2_22:5),SLM:000070295,SLM:Molecular_Subspecies,PE O- 18:2;0-22:5;0
+Phosphatidylethanolamine (O-18:2_22:6),SLM:000070296,SLM:Molecular_Subspecies,PE O- 18:2;0-22:6;0
+Phosphatidylethanolamine (O-18:2_24:4),SLM:000070299,SLM:Molecular_Subspecies,PE O- 18:2;0-24:4;0
+Phosphatidylglycerol (16:0_18:0),SLM:000071656,SLM:Molecular_Subspecies,PG 16:0;0-18:0;0
+Phosphatidylinositol (16:0_18:0),SLM:000073800,SLM:Molecular_Subspecies,PI 16:0;0-18:0;0
+Phosphatidylinositol (16:1_18:0),SLM:000073853,SLM:Molecular_Subspecies,PI 16:1;0-18:0;0
+Phosphatidylinositol (16:1_18:1),SLM:000073854,SLM:Molecular_Subspecies,PI 16:1;0-18:1;0
+Phosphatidylinositol (18:0_20:5),SLM:000074017,SLM:Molecular_Subspecies,PI 18:0;0-20:5;0
+Phosphatidylinositol (16:0_22:6),SLM:000073819,SLM:Molecular_Subspecies,PI 16:0;0-22:6;0
+Phosphatidylserine (16:0_18:0),SLM:000077764,SLM:Molecular_Subspecies,PS 16:0;0-18:0;0
+Phosphatidylserine (16:0_18:1),SLM:000077765,SLM:Molecular_Subspecies,PS 16:0;0-18:1;0
+Phosphatidylserine (16:0_18:2),SLM:000077766,SLM:Molecular_Subspecies,PS 16:0;0-18:2;0
+Phosphatidylserine (18:0_18:1),SLM:000077971,SLM:Molecular_Subspecies,PS 18:0;0-18:1;0
+Phosphatidylserine (18:0_18:2),SLM:000077972,SLM:Molecular_Subspecies,PS 18:0;0-18:2;0
+Phosphatidylserine (16:0_20:3),SLM:000077773,SLM:Molecular_Subspecies,PS 16:0;0-20:3;0
+Phosphatidylserine (18:1_18:2),SLM:000078021,SLM:Molecular_Subspecies,PS 18:1;0-18:2;0
+Phosphatidylserine (16:0_20:4),SLM:000077774,SLM:Molecular_Subspecies,PS 16:0;0-20:4;0
+Phosphatidylserine (18:2_18:2),SLM:000078069,SLM:Molecular_Subspecies,PS 18:2;0-18:2;0
+Phosphatidylserine (17:0_20:4),SLM:000077930,SLM:Molecular_Subspecies,PS 17:0;0-20:4;0
+Phosphatidylserine (18:0_20:3),SLM:000077979,SLM:Molecular_Subspecies,PS 18:0;0-20:3;0
+Phosphatidylserine (16:0_22:4),SLM:000077781,SLM:Molecular_Subspecies,PS 16:0;0-22:4;0
+Phosphatidylserine (18:0_20:4),SLM:000077980,SLM:Molecular_Subspecies,PS 18:0;0-20:4;0
+Phosphatidylserine (18:1_20:3),SLM:000078028,SLM:Molecular_Subspecies,PS 18:1;0-20:3;0
+Phosphatidylserine (18:1_20:4),SLM:000078029,SLM:Molecular_Subspecies,PS 18:1;0-20:4;0
+Phosphatidylserine (18:2_20:3),SLM:000078076,SLM:Molecular_Subspecies,PS 18:2;0-20:3;0
+Phosphatidylserine (16:0_22:6),SLM:000077783,SLM:Molecular_Subspecies,PS 16:0;0-22:6;0
+Phosphatidylserine (18:2_20:4),SLM:000078077,SLM:Molecular_Subspecies,PS 18:2;0-20:4;0
+Phosphatidylserine (19:0_20:4),SLM:000078215,SLM:Molecular_Subspecies,PS 19:0;0-20:4;0
+Phosphatidylserine (18:0_22:4),SLM:000077987,SLM:Molecular_Subspecies,PS 18:0;0-22:4;0
+Phosphatidylserine (18:0_22:5),SLM:000077988,SLM:Molecular_Subspecies,PS 18:0;0-22:5;0
+Phosphatidylserine (18:1_22:4),SLM:000078036,SLM:Molecular_Subspecies,PS 18:1;0-22:4;0
+Phosphatidylserine (20:1_20:4),SLM:000078302,SLM:Molecular_Subspecies,PS 20:1;0-20:4;0
+Phosphatidylserine (18:0_22:6),SLM:000077989,SLM:Molecular_Subspecies,PS 18:0;0-22:6;0
+Phosphatidylserine (18:1_22:5),SLM:000078037,SLM:Molecular_Subspecies,PS 18:1;0-22:5;0
+Phosphatidylserine (18:2_22:4),SLM:000078084,SLM:Molecular_Subspecies,PS 18:2;0-22:4;0
+Phosphatidylserine (18:1_22:6),SLM:000078038,SLM:Molecular_Subspecies,PS 18:1;0-22:6;0
+Phosphatidylserine (18:2_22:5),SLM:000078085,SLM:Molecular_Subspecies,PS 18:2;0-22:5;0
+Phosphatidylserine (20:3_20:4),SLM:000078385,SLM:Molecular_Subspecies,PS 20:3;0-20:4;0
+Phosphatidylserine (18:2_22:6),SLM:000078086,SLM:Molecular_Subspecies,PS 18:2;0-22:6;0
+Phosphatidylserine (20:4_20:4),SLM:000078425,SLM:Molecular_Subspecies,PS 20:4;0-20:4;0
+Phosphatidylserine (20:4_20:5),SLM:000078426,SLM:Molecular_Subspecies,PS 20:4;0-20:5;0
+Phosphatidylserine (20:3_22:6),SLM:000078394,SLM:Molecular_Subspecies,PS 20:3;0-22:6;0
+Phosphatidylserine (20:4_22:5),SLM:000078433,SLM:Molecular_Subspecies,PS 20:4;0-22:5;0
+Phosphatidylserine (20:4_22:6),SLM:000078434,SLM:Molecular_Subspecies,PS 20:4;0-22:6;0
+Sphingomyelin (d34:0),SLM:000390716,SLM:Species,SM 34:0;2
+Sphingomyelin (d36:2),SLM:000390737,SLM:Species,SM 36:2;2
+Sphingomyelin (d38:2),SLM:000390765,SLM:Species,SM 38:2;2
+Sphingomyelin (d42:1),SLM:000390824,SLM:Species,SM 42:1;2
+Triacylglycerol (40:0),SLM:000308215,SLM:Species,TAG 40:0;0
+Triacylglycerol (44:1),SLM:000308232,SLM:Species,TAG 44:1;0
+Triacylglycerol (52:1),SLM:000308296,SLM:Species,TAG 52:1;0
+Triacylglycerol (54:1),SLM:000308318,SLM:Species,TAG 54:1;0
+Ceramide (t34:0),SLM:000391253,SLM:Species,Cer 34:0;3
+Diacylglycerol (14:0_16:0),SLM:000308755,SLM:Molecular_Subspecies,DAG 14:0;0-16:0;0
+Diacylglycerol (14:0_18:1),SLM:000308760,SLM:Molecular_Subspecies,DAG 14:0;0-18:1;0
+Diacylglycerol (14:0_18:2),SLM:000308761,SLM:Molecular_Subspecies,DAG 14:0;0-18:2;0
+Diacylglycerol (16:1_16:1),SLM:000308890,SLM:Molecular_Subspecies,DAG 16:1;0-16:1;0
+Diacylglycerol (16:0_18:3),SLM:000308864,SLM:Molecular_Subspecies,DAG 16:0;0-18:3;0
+Diacylglycerol (16:2_18:1),SLM:000308925,SLM:Molecular_Subspecies,DAG 16:2;0-18:1;0
+Diacylglycerol (16:1_18:3),SLM:000308896,SLM:Molecular_Subspecies,DAG 16:1;0-18:3;0
+Diacylglycerol (16:2_18:2),SLM:000308926,SLM:Molecular_Subspecies,DAG 16:2;0-18:2;0
+Diacylglycerol (18:1_20:1),SLM:000309018,SLM:Molecular_Subspecies,DAG 18:1;0-20:1;0
+Diacylglycerol (18:0_20:4),SLM:000308993,SLM:Molecular_Subspecies,DAG 18:0;0-20:4;0
+Diacylglycerol (18:2_20:4),SLM:000309048,SLM:Molecular_Subspecies,DAG 18:2;0-20:4;0
+Phosphatidate (16:0_18:0),SLM:000059764,SLM:Molecular_Subspecies,PA 16:0;0-18:0;0
+Triacylglycerol (36:0),SLM:000308209,SLM:Species,TAG 36:0;0
+Triacylglycerol (38:0),SLM:000308211,SLM:Species,TAG 38:0;0
+Triacylglycerol (40:1),SLM:000308216,SLM:Species,TAG 40:1;0
+Triacylglycerol (40:2),SLM:000308217,SLM:Species,TAG 40:2;0
+Triacylglycerol (42:0),SLM:000308221,SLM:Species,TAG 42:0;0
+Triacylglycerol (42:1),SLM:000308222,SLM:Species,TAG 42:1;0
+Triacylglycerol (42:2),SLM:000308223,SLM:Species,TAG 42:2;0
+Triacylglycerol (46:3),SLM:000308246,SLM:Species,TAG 46:3;0
+Triacylglycerol (48:4),SLM:000308261,SLM:Species,TAG 48:4;0
+Triacylglycerol (48:5),SLM:000308262,SLM:Species,TAG 48:5;0
+Triacylglycerol (49:4),SLM:000308270,SLM:Species,TAG 49:4;0
+Triacylglycerol (50:6),SLM:000308281,SLM:Species,TAG 50:6;0
+Triacylglycerol (51:1),SLM:000308286,SLM:Species,TAG 51:1;0
+Triacylglycerol (51:5),SLM:000308290,SLM:Species,TAG 51:5;0
+Triacylglycerol (53:1),SLM:000308307,SLM:Species,TAG 53:1;0
+Triacylglycerol (55:2),SLM:000308334,SLM:Species,TAG 55:2;0
+Triacylglycerol (55:6),SLM:000308338,SLM:Species,TAG 55:6;0
+Triacylglycerol (56:1),SLM:000308343,SLM:Species,TAG 56:1;0
+Triacylglycerol (57:3),SLM:000308362,SLM:Species,TAG 57:3;0
+Triacylglycerol (57:4),SLM:000308363,SLM:Species,TAG 57:4;0
+Triacylglycerol (60:3),SLM:000308406,SLM:Species,TAG 60:3;0
+Triacylglycerol (60:5),SLM:000308408,SLM:Species,TAG 60:5;0
+Ceramide (d34:0),SLM:000391238,SLM:Species,Cer 34:0;2
+Ceramide (d34:1),SLM:000391236,SLM:Species,Cer 34:1;2
+Ceramide (d34:2),SLM:000391234,SLM:Species,Cer 34:2;2
+Ceramide (d36:1),SLM:000391261,SLM:Species,Cer 36:1;2
+Ceramide (d36:2),SLM:000391259,SLM:Species,Cer 36:2;2
+Ceramide (d38:1),SLM:000391289,SLM:Species,Cer 38:1;2
+Ceramide (d38:2),SLM:000391287,SLM:Species,Cer 38:2;2
+Ceramide (t40:0),SLM:000391338,SLM:Species,Cer 40:0;3
+Ceramide (d40:2),SLM:000391317,SLM:Species,Cer 40:2;2
+Ceramide (t42:1),SLM:000391362,SLM:Species,Cer 42:1;3
+Diacylglycerol (14:0_16:1),SLM:000308756,SLM:Molecular_Subspecies,DAG 14:0;0-16:1;0
+Diacylglycerol (14:1_18:1),SLM:000308795,SLM:Molecular_Subspecies,DAG 14:1;0-18:1;0
+Diacylglycerol (14:0_18:3),SLM:000308762,SLM:Molecular_Subspecies,DAG 14:0;0-18:3;0
+Diacylglycerol (14:1_18:2),SLM:000308796,SLM:Molecular_Subspecies,DAG 14:1;0-18:2;0
+Diacylglycerol (15:0_18:2),SLM:000308830,SLM:Molecular_Subspecies,DAG 15:0;0-18:2;0
+Diacylglycerol (16:1_18:0),SLM:000308893,SLM:Molecular_Subspecies,DAG 16:1;0-18:0;0
+Diacylglycerol (17:0_18:1),SLM:000308955,SLM:Molecular_Subspecies,DAG 17:0;0-18:1;0
+Diacylglycerol (17:0_18:2),SLM:000308956,SLM:Molecular_Subspecies,DAG 17:0;0-18:2;0
+Diacylglycerol (16:0_20:1),SLM:000308868,SLM:Molecular_Subspecies,DAG 16:0;0-20:1;0
+Diacylglycerol (16:0_20:2),SLM:000308869,SLM:Molecular_Subspecies,DAG 16:0;0-20:2;0
+Diacylglycerol (16:1_20:1),SLM:000308900,SLM:Molecular_Subspecies,DAG 16:1;0-20:1;0
+Diacylglycerol (16:0_20:3),SLM:000308870,SLM:Molecular_Subspecies,DAG 16:0;0-20:3;0
+Diacylglycerol (18:0_18:3),SLM:000308986,SLM:Molecular_Subspecies,DAG 18:0;0-18:3;0
+Diacylglycerol (16:0_20:4),SLM:000308871,SLM:Molecular_Subspecies,DAG 16:0;0-20:4;0
+Diacylglycerol (16:1_20:3),SLM:000308902,SLM:Molecular_Subspecies,DAG 16:1;0-20:3;0
+Diacylglycerol (16:1_20:4),SLM:000308903,SLM:Molecular_Subspecies,DAG 16:1;0-20:4;0
+Diacylglycerol (18:2_19:0),SLM:000309043,SLM:Molecular_Subspecies,DAG 18:2;0-19:0;0
+Diacylglycerol (18:0_20:1),SLM:000308990,SLM:Molecular_Subspecies,DAG 18:0;0-20:1;0
+Diacylglycerol (18:1_20:0),SLM:000309017,SLM:Molecular_Subspecies,DAG 18:1;0-20:0;0
+Diacylglycerol (18:0_20:3),SLM:000308992,SLM:Molecular_Subspecies,DAG 18:0;0-20:3;0
+Diacylglycerol (18:1_20:2),SLM:000309019,SLM:Molecular_Subspecies,DAG 18:1;0-20:2;0
+Diacylglycerol (18:2_20:1),SLM:000309045,SLM:Molecular_Subspecies,DAG 18:2;0-20:1;0
+Diacylglycerol (16:0_22:4),SLM:000308878,SLM:Molecular_Subspecies,DAG 16:0;0-22:4;0
+Diacylglycerol (16:0_22:5),SLM:000308879,SLM:Molecular_Subspecies,DAG 16:0;0-22:5;0
+Diacylglycerol (16:0_22:6),SLM:000308880,SLM:Molecular_Subspecies,DAG 16:0;0-22:6;0
+Diacylglycerol (18:1_22:0),SLM:000309024,SLM:Molecular_Subspecies,DAG 18:1;0-22:0;0
+Diacylglycerol (18:0_22:4),SLM:000309000,SLM:Molecular_Subspecies,DAG 18:0;0-22:4;0
+Diacylglycerol (18:1_22:4),SLM:000309028,SLM:Molecular_Subspecies,DAG 18:1;0-22:4;0
+Diacylglycerol (18:0_22:6),SLM:000309002,SLM:Molecular_Subspecies,DAG 18:0;0-22:6;0
+Diacylglycerol (18:1_22:5),SLM:000309029,SLM:Molecular_Subspecies,DAG 18:1;0-22:5;0
+Diacylglycerol (18:2_22:4),SLM:000309055,SLM:Molecular_Subspecies,DAG 18:2;0-22:4;0
+Diacylglycerol (18:1_24:0),SLM:000309031,SLM:Molecular_Subspecies,DAG 18:1;0-24:0;0
+Hexosyl ceramide (t34:0),SLM:000390323,SLM:Species,HexCer 34:0;3
+Hexosyl ceramide (d34:1),SLM:000390308,SLM:Species,HexCer 34:1;2
+Hexosyl ceramide (t34:1),SLM:000390320,SLM:Species,HexCer 34:1;3
+Hexosyl ceramide (d36:1),SLM:000390331,SLM:Species,HexCer 36:1;2
+Hexosyl ceramide (t36:1),SLM:000390346,SLM:Species,HexCer 36:1;3
+Hexosyl ceramide (d38:1),SLM:000390358,SLM:Species,HexCer 38:1;2
+Hexosyl ceramide (t38:1),SLM:000390374,SLM:Species,HexCer 38:1;3
+Hexosyl ceramide (d40:0),SLM:000390390,SLM:Species,HexCer 40:0;2
+Hexosyl ceramide (t40:0),SLM:000390404,SLM:Species,HexCer 40:0;3
+Hexosyl ceramide (t40:1),SLM:000390402,SLM:Species,HexCer 40:1;3
+Hexosyl ceramide (d40:2),SLM:000390385,SLM:Species,HexCer 40:2;2
+Hexosyl ceramide (t40:2),SLM:000390399,SLM:Species,HexCer 40:2;3
+Hexosyl ceramide (d42:0),SLM:000390415,SLM:Species,HexCer 42:0;2
+Hexosyl ceramide (t42:0),SLM:000390427,SLM:Species,HexCer 42:0;3
+Hexosyl ceramide (d42:1),SLM:000390412,SLM:Species,HexCer 42:1;2
+Hexosyl ceramide (t42:1),SLM:000390425,SLM:Species,HexCer 42:1;3
+Hexosyl ceramide (t44:1),SLM:000390446,SLM:Species,HexCer 44:1;3
+Phosphatidate (18:0_0:0),SLM:000059969,SLM:Molecular_Subspecies,LPA 18:0;0
+Phosphatidylcholine (14:1_0:0),SLM:000063612,SLM:Molecular_Subspecies,LPC 14:1;0
+Phosphatidylcholine (16:2_0:0),SLM:000063830,SLM:Molecular_Subspecies,LPC 16:2;0
+Phosphatidylcholine (O-16:1_0:0),SLM:000065977,SLM:Molecular_Subspecies,LPC O- 16:1;0
+Phosphatidylcholine (O-18:1_0:0),SLM:000066237,SLM:Molecular_Subspecies,LPC O- 18:1;0
+Phosphatidylcholine (O-18:2_0:0),SLM:000066302,SLM:Molecular_Subspecies,LPC O- 18:2;0
+Phosphatidylethanolamine (16:1_0:0),SLM:000067741,SLM:Molecular_Subspecies,LPE 16:1;0
+Phosphatidylethanolamine (20:0_0:0),SLM:000068182,SLM:Molecular_Subspecies,LPE 20:0;0
+Phosphatidylethanolamine (20:1_0:0),SLM:000068226,SLM:Molecular_Subspecies,LPE 20:1;0
+Phosphatidylethanolamine (O-16:0_0:0),SLM:000069876,SLM:Molecular_Subspecies,LPE O- 16:0;0
+Phosphatidylethanolamine (O-16:1_0:0),SLM:000069941,SLM:Molecular_Subspecies,LPE O- 16:1;0
+Phosphatidylethanolamine (O-18:0_0:0),SLM:000070136,SLM:Molecular_Subspecies,LPE O- 18:0;0
+Phosphatidylethanolamine (O-18:1_0:0),SLM:000070201,SLM:Molecular_Subspecies,LPE O- 18:1;0
+Phosphatidylethanolamine (O-18:2_0:0),SLM:000070266,SLM:Molecular_Subspecies,LPE O- 18:2;0
+Phosphatidylglycerol (16:0_0:0),SLM:000071651,SLM:Molecular_Subspecies,LPG 16:0;0
+Phosphatidylglycerol (18:1_0:0),SLM:000071911,SLM:Molecular_Subspecies,LPG 18:1;0
+Phosphatidylinositol (16:0_0:0),SLM:000073795,SLM:Molecular_Subspecies,LPI 16:0;0
+Phosphatidylinositol (22:6_0:0),SLM:000074784,SLM:Molecular_Subspecies,LPI 22:6;0
+Phosphatidylserine (16:2_0:0),SLM:000077866,SLM:Molecular_Subspecies,LPS 16:2;0
+Phosphatidylserine (18:2_0:0),SLM:000078068,SLM:Molecular_Subspecies,LPS 18:2;0
+Phosphatidylserine (20:0_0:0),SLM:000078254,SLM:Molecular_Subspecies,LPS 20:0;0
+Phosphatidylserine (20:1_0:0),SLM:000078298,SLM:Molecular_Subspecies,LPS 20:1;0
+Phosphatidylserine (22:0_0:0),SLM:000078541,SLM:Molecular_Subspecies,LPS 22:0;0
+Phosphatidylserine (22:1_0:0),SLM:000078578,SLM:Molecular_Subspecies,LPS 22:1;0
+Phosphatidylserine (22:6_0:0),SLM:000078748,SLM:Molecular_Subspecies,LPS 22:6;0
+Phosphatidylserine (24:0_0:0),SLM:000078779,SLM:Molecular_Subspecies,LPS 24:0;0
+Phosphatidate (16:0_16:0),SLM:000059760,SLM:Molecular_Subspecies,PA 16:0;0-16:0;0
+Phosphatidate (16:0_16:1),SLM:000059761,SLM:Molecular_Subspecies,PA 16:0;0-16:1;0
+Phosphatidate (16:0_18:1),SLM:000059765,SLM:Molecular_Subspecies,PA 16:0;0-18:1;0
+Phosphatidate (16:1_18:0),SLM:000059817,SLM:Molecular_Subspecies,PA 16:1;0-18:0;0
+Phosphatidate (16:0_18:2),SLM:000059766,SLM:Molecular_Subspecies,PA 16:0;0-18:2;0
+Phosphatidate (18:0_18:1),SLM:000059971,SLM:Molecular_Subspecies,PA 18:0;0-18:1;0
+Phosphatidate (18:0_18:2),SLM:000059972,SLM:Molecular_Subspecies,PA 18:0;0-18:2;0
+Phosphatidate (18:1_18:1),SLM:000060020,SLM:Molecular_Subspecies,PA 18:1;0-18:1;0
+Phosphatidate (18:1_18:2),SLM:000060021,SLM:Molecular_Subspecies,PA 18:1;0-18:2;0
+Phosphatidate (18:2_18:2),SLM:000060069,SLM:Molecular_Subspecies,PA 18:2;0-18:2;0
+Phosphatidate (18:0_22:4),SLM:000059987,SLM:Molecular_Subspecies,PA 18:0;0-22:4;0
+Phosphatidate (18:0_22:6),SLM:000059989,SLM:Molecular_Subspecies,PA 18:0;0-22:6;0
+Phosphatidylcholine (14:0_14:0),SLM:000063556,SLM:Molecular_Subspecies,PC 14:0;0-14:0;0
+Phosphatidylcholine (12:0_18:0),SLM:000063448,SLM:Molecular_Subspecies,PC 12:0;0-18:0;0
+Phosphatidylcholine (15:0_15:0),SLM:000063669,SLM:Molecular_Subspecies,PC 15:0;0-15:0;0
+Phosphatidylcholine (15:0_16:1),SLM:000063671,SLM:Molecular_Subspecies,PC 15:0;0-16:1;0
+Phosphatidylcholine (14:1_18:1),SLM:000063620,SLM:Molecular_Subspecies,PC 14:1;0-18:1;0
+Phosphatidylcholine (16:0_16:2),SLM:000063726,SLM:Molecular_Subspecies,PC 16:0;0-16:2;0
+Phosphatidylcholine (16:1_17:0),SLM:000063780,SLM:Molecular_Subspecies,PC 16:1;0-17:0;0
+Phosphatidylcholine (14:0_20:3),SLM:000063572,SLM:Molecular_Subspecies,PC 14:0;0-20:3;0
+Phosphatidylcholine (16:1_20:0),SLM:000063787,SLM:Molecular_Subspecies,PC 16:1;0-20:0;0
+Phosphatidylcholine (16:1_20:1),SLM:000063788,SLM:Molecular_Subspecies,PC 16:1;0-20:1;0
+Phosphatidylcholine (16:1_22:4),SLM:000063798,SLM:Molecular_Subspecies,PC 16:1;0-22:4;0
+Phosphatidylcholine (16:1_22:5),SLM:000063799,SLM:Molecular_Subspecies,PC 16:1;0-22:5;0
+Phosphatidylcholine (16:1_22:6),SLM:000063800,SLM:Molecular_Subspecies,PC 16:1;0-22:6;0
+Phosphatidylcholine (18:3_20:4),SLM:000064088,SLM:Molecular_Subspecies,PC 18:3;0-20:4;0
+Phosphatidylcholine (18:0_22:1),SLM:000063948,SLM:Molecular_Subspecies,PC 18:0;0-22:1;0
+Phosphatidylcholine (18:1_22:0),SLM:000063996,SLM:Molecular_Subspecies,PC 18:1;0-22:0;0
+Phosphatidylcholine (18:1_22:1),SLM:000063997,SLM:Molecular_Subspecies,PC 18:1;0-22:1;0
+Phosphatidylcholine (18:1_24:0),SLM:000064003,SLM:Molecular_Subspecies,PC 18:1;0-24:0;0
+Phosphatidylcholine (O-18:1_14:0),SLM:000066241,SLM:Molecular_Subspecies,PC O- 18:1;0-14:0;0
+Phosphatidylcholine (O-16:1_16:1),SLM:000065985,SLM:Molecular_Subspecies,PC O- 16:1;0-16:1;0
+Phosphatidylcholine (O-17:0_16:1),SLM:000066050,SLM:Molecular_Subspecies,PC O- 17:0;0-16:1;0
+Phosphatidylcholine (O-17:1_16:0),SLM:000066114,SLM:Molecular_Subspecies,PC O- 17:1;0-16:0;0
+Phosphatidylcholine (O-18:0_16:1),SLM:000066180,SLM:Molecular_Subspecies,PC O- 18:0;0-16:1;0
+Phosphatidylcholine (O-16:1_18:1),SLM:000065989,SLM:Molecular_Subspecies,PC O- 16:1;0-18:1;0
+Phosphatidylcholine (O-18:1_16:1),SLM:000066245,SLM:Molecular_Subspecies,PC O- 18:1;0-16:1;0
+Phosphatidylcholine (O-16:0_18:3),SLM:000065926,SLM:Molecular_Subspecies,PC O- 16:0;0-18:3;0
+Phosphatidylcholine (O-18:0_18:1),SLM:000066184,SLM:Molecular_Subspecies,PC O- 18:0;0-18:1;0
+Phosphatidylcholine (O-18:1_18:1),SLM:000066249,SLM:Molecular_Subspecies,PC O- 18:1;0-18:1;0
+Phosphatidylcholine (O-18:2_18:0),SLM:000066313,SLM:Molecular_Subspecies,PC O- 18:2;0-18:0;0
+Phosphatidylcholine (O-16:0_20:3),SLM:000065932,SLM:Molecular_Subspecies,PC O- 16:0;0-20:3;0
+Phosphatidylcholine (O-18:1_18:2),SLM:000066250,SLM:Molecular_Subspecies,PC O- 18:1;0-18:2;0
+Phosphatidylcholine (O-18:2_18:1),SLM:000066314,SLM:Molecular_Subspecies,PC O- 18:2;0-18:1;0
+Phosphatidylcholine (O-16:1_20:3),SLM:000065997,SLM:Molecular_Subspecies,PC O- 16:1;0-20:3;0
+Phosphatidylcholine (O-18:1_18:3),SLM:000066251,SLM:Molecular_Subspecies,PC O- 18:1;0-18:3;0
+Phosphatidylcholine (O-17:0_20:1),SLM:000066060,SLM:Molecular_Subspecies,PC O- 17:0;0-20:1;0
+Phosphatidylcholine (O-17:0_20:2),SLM:000066061,SLM:Molecular_Subspecies,PC O- 17:0;0-20:2;0
+Phosphatidylcholine (O-17:1_20:1),SLM:000066125,SLM:Molecular_Subspecies,PC O- 17:1;0-20:1;0
+Phosphatidylcholine (O-17:1_20:4),SLM:000066128,SLM:Molecular_Subspecies,PC O- 17:1;0-20:4;0
+Phosphatidylcholine (O-16:0_22:4),SLM:000065940,SLM:Molecular_Subspecies,PC O- 16:0;0-22:4;0
+Phosphatidylcholine (O-18:1_20:3),SLM:000066257,SLM:Molecular_Subspecies,PC O- 18:1;0-20:3;0
+Phosphatidylcholine (O-16:0_22:5),SLM:000065941,SLM:Molecular_Subspecies,PC O- 16:0;0-22:5;0
+Phosphatidylcholine (O-16:1_22:4),SLM:000066005,SLM:Molecular_Subspecies,PC O- 16:1;0-22:4;0
+Phosphatidylcholine (O-16:1_22:5),SLM:000066006,SLM:Molecular_Subspecies,PC O- 16:1;0-22:5;0
+Phosphatidylcholine (O-16:1_22:6),SLM:000066007,SLM:Molecular_Subspecies,PC O- 16:1;0-22:6;0
+Phosphatidylcholine (O-17:0_22:6),SLM:000066072,SLM:Molecular_Subspecies,PC O- 17:0;0-22:6;0
+Phosphatidylcholine (O-16:0_24:4),SLM:000065945,SLM:Molecular_Subspecies,PC O- 16:0;0-24:4;0
+Phosphatidylcholine (O-18:0_22:4),SLM:000066200,SLM:Molecular_Subspecies,PC O- 18:0;0-22:4;0
+Phosphatidylcholine (O-18:1_22:4),SLM:000066265,SLM:Molecular_Subspecies,PC O- 18:1;0-22:4;0
+Phosphatidylcholine (O-18:0_22:6),SLM:000066202,SLM:Molecular_Subspecies,PC O- 18:0;0-22:6;0
+Phosphatidylcholine (O-18:1_22:6),SLM:000066267,SLM:Molecular_Subspecies,PC O- 18:1;0-22:6;0
+Phosphatidylcholine (O-18:2_22:6),SLM:000066332,SLM:Molecular_Subspecies,PC O- 18:2;0-22:6;0
+Phosphatidylethanolamine (16:0_16:1),SLM:000067689,SLM:Molecular_Subspecies,PE 16:0;0-16:1;0
+Phosphatidylethanolamine (16:1_18:0),SLM:000067745,SLM:Molecular_Subspecies,PE 16:1;0-18:0;0
+Phosphatidylethanolamine (16:0_18:3),SLM:000067695,SLM:Molecular_Subspecies,PE 16:0;0-18:3;0
+Phosphatidylethanolamine (18:0_18:3),SLM:000067901,SLM:Molecular_Subspecies,PE 18:0;0-18:3;0
+Phosphatidylethanolamine (18:2_19:0),SLM:000068000,SLM:Molecular_Subspecies,PE 18:2;0-19:0;0
+Phosphatidylethanolamine (18:0_20:1),SLM:000067905,SLM:Molecular_Subspecies,PE 18:0;0-20:1;0
+Phosphatidylethanolamine (18:1_20:0),SLM:000067953,SLM:Molecular_Subspecies,PE 18:1;0-20:0;0
+Phosphatidylethanolamine (18:0_20:2),SLM:000067906,SLM:Molecular_Subspecies,PE 18:0;0-20:2;0
+Phosphatidylethanolamine (18:2_20:0),SLM:000068001,SLM:Molecular_Subspecies,PE 18:2;0-20:0;0
+Phosphatidylethanolamine (18:2_20:1),SLM:000068002,SLM:Molecular_Subspecies,PE 18:2;0-20:1;0
+Phosphatidylethanolamine (17:0_22:4),SLM:000067865,SLM:Molecular_Subspecies,PE 17:0;0-22:4;0
+Phosphatidylethanolamine (19:0_20:4),SLM:000068143,SLM:Molecular_Subspecies,PE 19:0;0-20:4;0
+Phosphatidylethanolamine (17:0_22:5),SLM:000067866,SLM:Molecular_Subspecies,PE 17:0;0-22:5;0
+Phosphatidylethanolamine (17:0_22:6),SLM:000067867,SLM:Molecular_Subspecies,PE 17:0;0-22:6;0
+Phosphatidylethanolamine (20:0_20:4),SLM:000068187,SLM:Molecular_Subspecies,PE 20:0;0-20:4;0
+Phosphatidylethanolamine (22:4_22:6),SLM:000068614,SLM:Molecular_Subspecies,PE 22:4;0-22:6;0
+Phosphatidylethanolamine (O-16:1_16:1),SLM:000069949,SLM:Molecular_Subspecies,PE O- 16:1;0-16:1;0
+Phosphatidylethanolamine (O-16:0_18:1),SLM:000069888,SLM:Molecular_Subspecies,PE O- 16:0;0-18:1;0
+Phosphatidylethanolamine (O-18:1_16:0),SLM:000070208,SLM:Molecular_Subspecies,PE O- 18:1;0-16:0;0
+Phosphatidylethanolamine (O-18:1_16:1),SLM:000070209,SLM:Molecular_Subspecies,PE O- 18:1;0-16:1;0
+Phosphatidylethanolamine (O-18:2_16:1),SLM:000070274,SLM:Molecular_Subspecies,PE O- 18:2;0-16:1;0
+Phosphatidylethanolamine (O-18:0_18:1),SLM:000070148,SLM:Molecular_Subspecies,PE O- 18:0;0-18:1;0
+Phosphatidylethanolamine (O-16:1_20:1),SLM:000069959,SLM:Molecular_Subspecies,PE O- 16:1;0-20:1;0
+Phosphatidylethanolamine (O-16:1_20:2),SLM:000069960,SLM:Molecular_Subspecies,PE O- 16:1;0-20:2;0
+Phosphatidylethanolamine (O-18:2_18:3),SLM:000070280,SLM:Molecular_Subspecies,PE O- 18:2;0-18:3;0
+Phosphatidylethanolamine (O-18:0_20:1),SLM:000070154,SLM:Molecular_Subspecies,PE O- 18:0;0-20:1;0
+Phosphatidylethanolamine (O-18:1_20:0),SLM:000070218,SLM:Molecular_Subspecies,PE O- 18:1;0-20:0;0
+Phosphatidylethanolamine (O-16:1_22:1),SLM:000069966,SLM:Molecular_Subspecies,PE O- 16:1;0-22:1;0
+Phosphatidylethanolamine (O-18:2_20:0),SLM:000070283,SLM:Molecular_Subspecies,PE O- 18:2;0-20:0;0
+Phosphatidylethanolamine (O-18:0_20:3),SLM:000070156,SLM:Molecular_Subspecies,PE O- 18:0;0-20:3;0
+Phosphatidylethanolamine (O-18:1_20:2),SLM:000070220,SLM:Molecular_Subspecies,PE O- 18:1;0-20:2;0
+Phosphatidylethanolamine (O-18:2_20:1),SLM:000070284,SLM:Molecular_Subspecies,PE O- 18:2;0-20:1;0
+Phosphatidylethanolamine (O-18:2_20:2),SLM:000070285,SLM:Molecular_Subspecies,PE O- 18:2;0-20:2;0
+Phosphatidylethanolamine (O-17:1_22:4),SLM:000070099,SLM:Molecular_Subspecies,PE O- 17:1;0-22:4;0
+Phosphatidylethanolamine (O-17:1_22:6),SLM:000070101,SLM:Molecular_Subspecies,PE O- 17:1;0-22:6;0
+Phosphatidylethanolamine (O-18:1_22:1),SLM:000070226,SLM:Molecular_Subspecies,PE O- 18:1;0-22:1;0
+Phosphatidylethanolamine (O-18:1_22:2),SLM:000070227,SLM:Molecular_Subspecies,PE O- 18:1;0-22:2;0
+Phosphatidylethanolamine (O-18:2_22:1),SLM:000070291,SLM:Molecular_Subspecies,PE O- 18:2;0-22:1;0
+Phosphatidylethanolamine (O-18:2_22:2),SLM:000070292,SLM:Molecular_Subspecies,PE O- 18:2;0-22:2;0
+Phosphatidylethanolamine (O-18:2_22:3),SLM:000070293,SLM:Molecular_Subspecies,PE O- 18:2;0-22:3;0
+Phosphatidylethanolamine (O-18:1_24:4),SLM:000070234,SLM:Molecular_Subspecies,PE O- 18:1;0-24:4;0
+Phosphatidylglycerol (14:0_16:0),SLM:000071487,SLM:Molecular_Subspecies,PG 14:0;0-16:0;0
+Phosphatidylglycerol (16:0_16:1),SLM:000071653,SLM:Molecular_Subspecies,PG 16:0;0-16:1;0
+Phosphatidylglycerol (16:1_18:1),SLM:000071710,SLM:Molecular_Subspecies,PG 16:1;0-18:1;0
+Phosphatidylglycerol (16:1_18:2),SLM:000071711,SLM:Molecular_Subspecies,PG 16:1;0-18:2;0
+Phosphatidylglycerol (18:0_18:1),SLM:000071863,SLM:Molecular_Subspecies,PG 18:0;0-18:1;0
+Phosphatidylglycerol (16:0_20:2),SLM:000071664,SLM:Molecular_Subspecies,PG 16:0;0-20:2;0
+Phosphatidylglycerol (18:0_18:2),SLM:000071864,SLM:Molecular_Subspecies,PG 18:0;0-18:2;0
+Phosphatidylglycerol (18:1_18:1),SLM:000071912,SLM:Molecular_Subspecies,PG 18:1;0-18:1;0
+Phosphatidylglycerol (16:0_20:3),SLM:000071665,SLM:Molecular_Subspecies,PG 16:0;0-20:3;0
+Phosphatidylglycerol (18:1_18:2),SLM:000071913,SLM:Molecular_Subspecies,PG 18:1;0-18:2;0
+Phosphatidylglycerol (16:0_20:4),SLM:000071666,SLM:Molecular_Subspecies,PG 16:0;0-20:4;0
+Phosphatidylglycerol (18:2_18:2),SLM:000071961,SLM:Molecular_Subspecies,PG 18:2;0-18:2;0
+Phosphatidylglycerol (18:0_20:4),SLM:000071872,SLM:Molecular_Subspecies,PG 18:0;0-20:4;0
+Phosphatidylglycerol (16:0_22:5),SLM:000071674,SLM:Molecular_Subspecies,PG 16:0;0-22:5;0
+Phosphatidylglycerol (18:1_20:4),SLM:000071921,SLM:Molecular_Subspecies,PG 18:1;0-20:4;0
+Phosphatidylglycerol (18:2_20:4),SLM:000071969,SLM:Molecular_Subspecies,PG 18:2;0-20:4;0
+Phosphatidylglycerol (18:1_22:4),SLM:000071928,SLM:Molecular_Subspecies,PG 18:1;0-22:4;0
+Phosphatidylglycerol (18:1_22:5),SLM:000071929,SLM:Molecular_Subspecies,PG 18:1;0-22:5;0
+Phosphatidylglycerol (18:2_22:4),SLM:000071976,SLM:Molecular_Subspecies,PG 18:2;0-22:4;0
+Phosphatidylglycerol (18:2_22:5),SLM:000071977,SLM:Molecular_Subspecies,PG 18:2;0-22:5;0
+Phosphatidylglycerol (20:3_20:4),SLM:000072277,SLM:Molecular_Subspecies,PG 20:3;0-20:4;0
+Phosphatidylglycerol (20:4_20:4),SLM:000072317,SLM:Molecular_Subspecies,PG 20:4;0-20:4;0
+Phosphatidylglycerol (20:4_22:4),SLM:000072324,SLM:Molecular_Subspecies,PG 20:4;0-22:4;0
+Phosphatidylglycerol (22:6_22:6),SLM:000072641,SLM:Molecular_Subspecies,PG 22:6;0-22:6;0
+Phosphatidylinositol (15:0_16:0),SLM:000073742,SLM:Molecular_Subspecies,PI 15:0;0-16:0;0
+Phosphatidylinositol (16:0_16:1),SLM:000073797,SLM:Molecular_Subspecies,PI 16:0;0-16:1;0
+Phosphatidylinositol (17:0_17:0),SLM:000073955,SLM:Molecular_Subspecies,PI 17:0;0-17:0;0
+Phosphatidylinositol (17:0_18:2),SLM:000073958,SLM:Molecular_Subspecies,PI 17:0;0-18:2;0
+Phosphatidylinositol (16:0_20:1),SLM:000073807,SLM:Molecular_Subspecies,PI 16:0;0-20:1;0
+Phosphatidylinositol (16:0_20:2),SLM:000073808,SLM:Molecular_Subspecies,PI 16:0;0-20:2;0
+Phosphatidylinositol (16:1_22:4),SLM:000073870,SLM:Molecular_Subspecies,PI 16:1;0-22:4;0
+Phosphatidylinositol (18:1_22:4),SLM:000074072,SLM:Molecular_Subspecies,PI 18:1;0-22:4;0
+Phosphatidylinositol (20:2_20:4),SLM:000074380,SLM:Molecular_Subspecies,PI 20:2;0-20:4;0
+Phosphatidylserine (16:0_16:0),SLM:000077760,SLM:Molecular_Subspecies,PS 16:0;0-16:0;0
+Phosphatidylserine (16:0_16:1),SLM:000077761,SLM:Molecular_Subspecies,PS 16:0;0-16:1;0
+Phosphatidylserine (16:1_18:0),SLM:000077817,SLM:Molecular_Subspecies,PS 16:1;0-18:0;0
+Phosphatidylserine (17:0_18:1),SLM:000077921,SLM:Molecular_Subspecies,PS 17:0;0-18:1;0
+Phosphatidylserine (17:0_18:2),SLM:000077922,SLM:Molecular_Subspecies,PS 17:0;0-18:2;0
+Phosphatidylserine (16:0_20:1),SLM:000077771,SLM:Molecular_Subspecies,PS 16:0;0-20:1;0
+Phosphatidylserine (16:0_20:2),SLM:000077772,SLM:Molecular_Subspecies,PS 16:0;0-20:2;0
+Phosphatidylserine (18:1_18:1),SLM:000078020,SLM:Molecular_Subspecies,PS 18:1;0-18:1;0
+Phosphatidylserine (18:1_19:0),SLM:000078024,SLM:Molecular_Subspecies,PS 18:1;0-19:0;0
+Phosphatidylserine (18:0_20:1),SLM:000077977,SLM:Molecular_Subspecies,PS 18:0;0-20:1;0
+Phosphatidylserine (18:1_20:0),SLM:000078025,SLM:Molecular_Subspecies,PS 18:1;0-20:0;0
+Phosphatidylserine (16:1_22:1),SLM:000077831,SLM:Molecular_Subspecies,PS 16:1;0-22:1;0
+Phosphatidylserine (18:0_20:2),SLM:000077978,SLM:Molecular_Subspecies,PS 18:0;0-20:2;0
+Phosphatidylserine (18:1_20:1),SLM:000078026,SLM:Molecular_Subspecies,PS 18:1;0-20:1;0
+Phosphatidylserine (18:2_20:0),SLM:000078073,SLM:Molecular_Subspecies,PS 18:2;0-20:0;0
+Phosphatidylserine (17:0_22:4),SLM:000077937,SLM:Molecular_Subspecies,PS 17:0;0-22:4;0
+Phosphatidylserine (18:1_22:0),SLM:000078032,SLM:Molecular_Subspecies,PS 18:1;0-22:0;0
+Phosphatidylserine (18:1_22:1),SLM:000078033,SLM:Molecular_Subspecies,PS 18:1;0-22:1;0
+Phosphatidylserine (18:1_22:2),SLM:000078034,SLM:Molecular_Subspecies,PS 18:1;0-22:2;0
+Phosphatidylserine (20:0_20:4),SLM:000078259,SLM:Molecular_Subspecies,PS 20:0;0-20:4;0
+Phosphatidylserine (18:1_24:0),SLM:000078039,SLM:Molecular_Subspecies,PS 18:1;0-24:0;0
+Phosphatidylserine (18:1_24:1),SLM:000078040,SLM:Molecular_Subspecies,PS 18:1;0-24:1;0
+Phosphatidylserine (22:5_22:5),SLM:000078717,SLM:Molecular_Subspecies,PS 22:5;0-22:5;0
+Sphingomyelin (t34:1),SLM:000390728,SLM:Species,SM 34:1;3
+Sphingomyelin (d36:0),SLM:000390741,SLM:Species,SM 36:0;2
+Sphingomyelin (t40:0),SLM:000390816,SLM:Species,SM 40:0;3
+Triacylglycerol (42:3),SLM:000308224,SLM:Species,TAG 42:3;0
+Triacylglycerol (44:2),SLM:000308233,SLM:Species,TAG 44:2;0
+Triacylglycerol (44:3),SLM:000308234,SLM:Species,TAG 44:3;0
+Triacylglycerol (46:4),SLM:000308247,SLM:Species,TAG 46:4;0
+Triacylglycerol (47:3),SLM:000308253,SLM:Species,TAG 47:3;0
+Triacylglycerol (57:2),SLM:000308361,SLM:Species,TAG 57:2;0
+Triacylglycerol (59:4),SLM:000308391,SLM:Species,TAG 59:4;0
+Triacylglycerol (60:6),SLM:000308409,SLM:Species,TAG 60:6;0
+Sterol ester (27:1/17:1),,,CE 27:1;0-17:1;0
+Sterol ester (27:1/19:1),,,CE 27:1;0-19:1;0
+Sterol ester (27:1/19:3),,,CE 27:1;0-19:3;0
+Sterol ester (27:1/21:4),,,CE 27:1;0-21:4;0
+Sterol ester (27:1/21:5),,,CE 27:1;0-21:5;0
+Sterol ester (27:1/23:6),,,CE 27:1;0-23:6;0
+Sterol ester (27:1/24:2),,,CE 27:1;0-24:2;0
+Phosphatidylcholine (16:0_17:1),,,PC 16:0;0-17:1;0
+Phosphatidylcholine (16:0_19:1),,,PC 16:0;0-19:1;0
+Phosphatidylcholine (16:0_19:2),,,PC 16:0;0-19:2;0
+Phosphatidylcholine (17:1_18:1),,,PC 17:1;0-18:1;0
+Phosphatidylcholine (17:1_18:2),,,PC 17:1;0-18:2;0
+Phosphatidylcholine (18:2_19:1),,,PC 18:2;0-19:1;0
+Phosphatidylcholine (17:1_20:4),,,PC 17:1;0-20:4;0
+Phosphatidylcholine (19:1_20:4),,,PC 19:1;0-20:4;0
+Phosphatidylcholine (O-16:2_16:0),,,PC O- 16:2;0-16:0;0
+Ceramide (m32:0),,,Cer 32:0;1
+Phosphatidylcholine (16:0_17:2),,,PC 16:0;0-17:2;0
+Phosphatidylcholine (16:1_17:1),,,PC 16:1;0-17:1;0
+Phosphatidylcholine (17:1_22:4),,,PC 17:1;0-22:4;0
+Phosphatidylcholine (O-16:2_14:0),,,PC O- 16:2;0-14:0;0
+Phosphatidylcholine (O-16:2_16:1),,,PC O- 16:2;0-16:1;0
+Phosphatidylcholine (O-16:2_18:0),,,PC O- 16:2;0-18:0;0
+Phosphatidylcholine (O-16:2_18:1),,,PC O- 16:2;0-18:1;0
+Phosphatidylcholine (O-16:2_18:2),,,PC O- 16:2;0-18:2;0
+Phosphatidylcholine (O-16:2_20:4),,,PC O- 16:2;0-20:4;0
+Phosphatidylethanolamine (17:1_18:1),,,PE 17:1;0-18:1;0
+Phosphatidylethanolamine (17:1_18:2),,,PE 17:1;0-18:2;0
+Cardiolipins,,,CL 72:2;0
+Triacylglycerol (34:0),,,TAG 34:0;0
+Cardiolipins,,,CL 68:2;0
+Cardiolipins,,,CL 70:4;0
+Cardiolipins,,,CL 70:5;0
+Cardiolipins,,,CL 70:6;0
+Cardiolipins,,,CL 70:7;0
+Cardiolipins,,,CL 72:5;0
+Cardiolipins,,,CL 72:6;0
+Cardiolipins,,,CL 72:7;0
+Cardiolipins,,,CL 72:8;0
+Cardiolipins,,,CL 74:8;0
+Cardiolipins,,,CL 74:9;0
+Cardiolipins,,,CL 74:10;0
+Cardiolipins,,,CL 76:8;0
+Cardiolipins,,,CL 76:9;0
+Cardiolipins,,,CL 76:10;0
+Cardiolipins,,,CL 76:11;0
+Cardiolipins,,,CL 76:12;0
+Diacylglycerol (16:0_17:1),,,DAG 16:0;0-17:1;0
+Diacylglycerol (17:1_18:1),,,DAG 17:1;0-18:1;0
+Diacylglycerol (17:1_18:2),,,DAG 17:1;0-18:2;0
+Diacylglycerol (18:1_19:1),,,DAG 18:1;0-19:1;0
+Diacylglycerol (18:2_19:1),,,DAG 18:2;0-19:1;0
+Hexosyl ceramide (q34:0),,,HexCer 34:0;4
+Hexosyl ceramide (q38:0),,,HexCer 38:0;4
+Hexosyl ceramide (q40:0),,,HexCer 40:0;4
+Hexosyl ceramide (q42:0),,,HexCer 42:0;4
+Hexosyl ceramide (q42:1),,,HexCer 42:1;4
+Hexosyl ceramide (t42:2),,,HexCer 42:2;3
+Hexosyl ceramide (t44:2),,,HexCer 44:2;3
+Phosphatidylcholine (O-16:2_0:0),,,LPC O- 16:2;0
+Phosphatidylcholine (14:0_17:1),,,PC 14:0;0-17:1;0
+Phosphatidylcholine (15:1_16:0),,,PC 15:1;0-16:0;0
+Phosphatidylcholine (15:0_17:1),,,PC 15:0;0-17:1;0
+Phosphatidylcholine (17:1_18:0),,,PC 17:1;0-18:0;0
+Phosphatidylcholine (O-17:0_17:1),,,PC O- 17:0;0-17:1;0
+Phosphatidylcholine (O-17:2_18:2),,,PC O- 17:2;0-18:2;0
+Phosphatidylcholine (O-16:2_20:3),,,PC O- 16:2;0-20:3;0
+Phosphatidylcholine (O-17:2_20:4),,,PC O- 17:2;0-20:4;0
+Phosphatidylcholine (O-16:2_22:4),,,PC O- 16:2;0-22:4;0
+Phosphatidylethanolamine (17:1_22:5),,,PE 17:1;0-22:5;0
+Phosphatidylethanolamine (O-17:2_20:3),,,PE O- 17:2;0-20:3;0
+Phosphatidylserine (18:1_24:2),,,PS 18:1;0-24:2;0
