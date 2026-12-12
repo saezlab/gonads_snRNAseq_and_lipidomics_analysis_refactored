@@ -2053,6 +2053,8 @@
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "950e93ce05c3836fdcccbc6d40361c46f674af99993a039297cfb7559fd1d140",
       "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
+      "scripts/figures": "613d7536a647b60f3212d8b9af997b818eb1da0505b9643a125ed4258501e310",
+      "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
       "scripts/maintenance": "96e9bff0bdb09dbe01370a0c8afe78a43e95191e0b1e2af5d7b4325ef5d7266a",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",

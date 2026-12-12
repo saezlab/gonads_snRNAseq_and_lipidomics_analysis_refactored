@@ -1,0 +1,69 @@
+# Manuscript figure scripts
+
+The scripts that render every main and supplementary figure panel of the manuscript,
+and that carry several analyses which exist nowhere else in this repository. Copied
+from the local copies as they stood on 2026-12-04, with two later changes:
+
+- 2026-12-08: the dead `source()` path to the old local script folder was replaced.
+  Each script now finds its own folder (`FCGL_FIGDIR` environment variable, else
+  `--file=`, else `getwd()`) and sources `fcgl_theme.R` from there; a comment at each
+  replacement records the old path.
+- 2026-12-09: `figure_s1.R` and `figure_s7.R` drop their manual `logFC` negation and
+  invert their sign assertions, following the contrast fix in `3c7a135`.
+
+The data folders these scripts name by absolute path (`fcgl_paper/figure_panels/`,
+`fcgl_paper/figure_source_data/`, the cohort folders) were moved locally on 2026-12-12
+and are not in this repository; see "Inputs and runtime status" below.
+
+`fcgl_theme.R` holds the shared ggplot theme; `figure_1.R` ... `figure_6.R` and
+`figure_s1.R` ... `figure_s24.R` render the panels; `assemble/` lays the supplementary
+panels out into sheets; `run_on_cluster.sh` submits the heavy scripts to LSF.
+
+## Why these matter beyond rendering
+
+`results/current_panels.md` marks 26 panels "External handoff" and 27 "Partial trace",
+meaning this repository could not reproduce them from its own code. For most of those,
+the analysis is implemented here. Verified mappings:
+
+| Analysis previously absent | Script | Panels / tables |
+| --- | --- | --- |
+| AR and ERα binding-site overlap (Li et al. 2012, E-MTAB-805) | `figure_s7.R` | Figure S7E, Table S7 |
+| Liver-selective ERα knockout reanalysis (GSE36514, Matic et al. 2013) | `figure_s7.R` | Discussion statement; no panel |
+| Human plasma lipidome comparison (Beyene et al. 2020) | `figure_1.R`, `figure_s3.R` | Figures 1I–1L, S3A |
+| Knockdown off-target assessment | `figure_s15.R` | Figures S15C–S15D, Tables S19, S20 |
+| MALDI-MS imaging zonation and sex bias | `figure_4.R`, `figure_s22.R` | Figures 4G–4J, S22A–S22C |
+| Spatially sorted hepatocytes | `figure_s22.R`, `figure_s3.R`, `figure_s24.R` | Figures S22D–S22E, S3B |
+| Cyp2c38 hetKO proteomics | `figure_3.R` | Figure 3I |
+| Cyp2c38 hetKO body and liver weight | `figure_s16.R` | Figure S16B |
+| XO versus XX lipidomics | `figure_s2.R` | Figure S2B |
+| Chromosome assignment from Xist and Y-linked expression | `figure_s4.R` | Figure S4E |
+| Cell-type composition by gonadal sex | `figure_s6.R` | Figure S6A |
+
+Reproducibility spot-check (2026-12-07): the AR/ERα enrichment in `figure_s7.R`
+recomputed from `figure_source_data/TableS7_AR_ERa_binding_overlap.csv` gives
+1.2705-fold (AR) and 1.2253-fold (ERα) over 19,584 of 20,123 expressed genes matched to
+GENCODE vM23, reproducing the 1.27- and 1.23-fold values reported in the Results.
+
+## Inputs and runtime status
+
+These scripts were written for the original analysis environment and use absolute
+project paths. They read:
+
+- this repository's `results/current/` tables and `data/`;
+- the cohort objects produced by Workflows 00B–00F;
+- `figure_source_data/`, which holds inputs that are not in this repository, including
+  the published data sets under `figure_source_data/published/` (E-MTAB-805,
+  Beyene 2020, Surma 2021, Soares 2017) with per-file SHA-256 sums in each
+  `PROVENANCE.md`, and the GEO series matrix under `figure_source_data/GSE36514/`.
+
+They are not wired into `PIPELINE.md` and are not a turnkey entry point: paths need
+editing for any other environment. They are published for transparency of method and
+because they are the only implementation of the analyses listed above.
+
+Several load the 2.7 GB `pcppheps_score.rds` and run Seurat over 466,412 nuclei
+(`figure_4.R`, `figure_s4.R`, `figure_s5.R`, `figure_s6.R`, `figure_s18.R`,
+`figure_s19.R`); run those through `run_on_cluster.sh`, since a local run is
+OOM-killed and the half-written panels then feed the assembler.
+
+`.cluster_logs/` from the original folder is deliberately not included: LSF job logs
+carrying internal hostnames, of no scientific value.
