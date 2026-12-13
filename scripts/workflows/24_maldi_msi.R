@@ -117,7 +117,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
-  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id), "Figure4H", 62, 62,
+  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure4H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
   save(maldi_image_panel(pixels, sections, "4I"), "FigureS22I", 80, 95)

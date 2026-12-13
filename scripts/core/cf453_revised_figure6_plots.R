@@ -59,9 +59,11 @@ cf6_revised_plot_b <- function(data) {
       force = 2, force_pull = .5, max.iter = 5000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
-    ggplot2::labs(title = "Bulk lipids", x = expression(atop("Male \u2212 female difference", "in " * log[2] * "(WD / SD)")),
+    # First-submission style: no in-panel title (the legend names the bulk lipidome) and a two-line,
+    # bold-keyword x title drawn as markdown (plotmath atop() left a wide gap between the lines).
+    ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD / SD)",
       y = expression(-log[10] * "(BH q)")) +
-    cf6_revised_theme()
+    cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05))
 }
 
 cf6_revised_plot_c <- function(data) {

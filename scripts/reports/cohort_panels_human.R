@@ -183,15 +183,15 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
   d$zone <- factor(d$contrast, levels = c("sex_overall", "sex_in_pc", "sex_in_pp"),
     labels = c("Overall", "Pericentral", "Periportal"))
-  d$p_label <- ifelse(is.na(d$p_binomial), "", sprintf("p = %.2g", d$p_binomial))
+  d$p_label <- msp_p_plotmath(d$p_binomial)
   pd <- ggplot2::position_dodge(width = .48)
   colours <- stats::setNames(c("black", "grey62"), levels(d$age))
   plot <- ggplot2::ggplot(d, ggplot2::aes(x = if (zonal) zone else age, y = agreement, colour = age)) +
     ggplot2::geom_hline(yintercept = .5, linetype = "dashed", linewidth = .3, colour = "grey55") +
     ggplot2::geom_errorbar(ggplot2::aes(ymin = conf_low, ymax = conf_high), width = .12, position = pd) +
     ggplot2::geom_point(size = 1.7, position = pd) +
-    ggplot2::geom_text(ggplot2::aes(y = conf_high, label = p_label), position = pd, vjust = -.62,
-      family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, show.legend = FALSE) +
+    ggplot2::geom_text(ggplot2::aes(y = conf_high, label = p_label), position = pd, vjust = -.62, parse = TRUE,
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt, show.legend = FALSE) +
     ggplot2::scale_colour_manual(values = colours, name = "Donor age", guide = if (zonal) "legend" else "none") +
     ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .2))) +
     ggplot2::labs(x = if (zonal) "Mouse contrast" else "Donor age", y = "Mouse-biased genes with\nmatching human direction") +
@@ -202,8 +202,8 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
     top <- max(d$conf_high) + .022
     plot <- plot + ggplot2::annotate("segment", x = c(1, 1, 2), xend = c(2, 1, 2), y = top, yend = c(top, top - .006, top - .006),
         linewidth = .3, colour = "black") +
-      ggplot2::annotate("text", x = 1.5, y = top, vjust = -.5, label = sprintf("p = %.2g", test$p_mcnemar_exact),
-        family = manuscript_panel_font, size = 6.2 / ggplot2::.pt)
+      ggplot2::annotate("text", x = 1.5, y = top, vjust = -.5, label = msp_p_plotmath(test$p_mcnemar_exact),
+        parse = TRUE, family = manuscript_panel_font, size = 7 / ggplot2::.pt)
     d <- list(points = d, age_difference = test)
   }
   msp_panel(plot, d, if (zonal) 92 else 48, 62)
@@ -221,7 +221,7 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
       ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
         vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
-        family = manuscript_panel_font, size = 6.3 / ggplot2::.pt) +
+        family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
@@ -234,7 +234,7 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
     ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
     ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
       vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
-      family = manuscript_panel_font, size = 6.3 / ggplot2::.pt) +
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
     ggplot2::scale_fill_manual(values = c(Gonadal = "grey25", Chromosomal = "grey70"), name = NULL) +
     ggplot2::labs(x = "Donor age", y = "Spearman ρ with human sex t") +
@@ -254,19 +254,22 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
   stats <- summary[summary$run %in% d$run & summary$contrast %in% d$contrast, ]
   stats$facet <- if (by_age) human_age_runs[stats$run] else c(fcg_gonadal = "Gonadal", fcg_chromosomal = "Chromosomal")[stats$contrast]
   stats$facet <- factor(stats$facet, levels = levels(d$facet))
+  # Styled like Figure 2D: no reference lines, 2D's point size, a black fit with a grey confidence band,
+  # bold-keyword axis titles, sparse ticks and plain facet strips.
   plot <- ggplot2::ggplot(d, ggplot2::aes(mouse_t, human_t, colour = bias)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_point(size = .36, alpha = .56, stroke = 0) +
-    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, linewidth = .35,
+    ggplot2::geom_point(size = .62, alpha = .60, stroke = 0) +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = TRUE, linewidth = .38, fill = "grey65",
       mapping = ggplot2::aes(group = 1), colour = "black") +
     ggplot2::geom_text(data = stats, ggplot2::aes(x = -Inf, y = Inf, label = sprintf("ρ = %.2f", spearman_rho)),
-      inherit.aes = FALSE, hjust = -.12, vjust = 1.26, size = 6.8 / ggplot2::.pt, family = manuscript_panel_font) +
+      inherit.aes = FALSE, hjust = -.12, vjust = 1.26, size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::scale_colour_manual(values = c(get_color_palette("gonadal"), Other = "grey73"), guide = "none") +
     ggplot2::facet_wrap(~facet, nrow = 1) +
+    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20)) +
+    ggplot2::scale_y_continuous(breaks = if (by_age) c(-5, 0, 5) else c(-6, 0, 6)) +
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
-    ggplot2::labs(x = if (by_age) "Mouse gonadal t" else "Mouse gonadal or chromosome t",
-      y = "Human sex t (male − female)") + msp_theme()
+    ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-value)") else
+        msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-value)"),
+      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() + msp_plain_strips()
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {
     bar <- human_correlation_plot(summary)

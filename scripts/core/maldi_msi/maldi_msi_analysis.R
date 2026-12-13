@@ -237,10 +237,33 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 
 # ---- panels ----
 
+# Labels for the four ions shown in 4I-J. In the main figure they sit at fixed positions in a margin left
+# of the data (PI 36:2 to its lower right) with long straight connectors, so each label is unambiguously
+# tied to its point; the supplementary version keeps the compact repelled labels.
+maldi_scatter_labels <- function(labels, main_figure) {
+  labels$label_colour <- ifelse(grepl("only|Not", labels$category), "grey30",
+    MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])
+  if (!main_figure) {
+    return(msp_labels(labels, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, label = label),
+      colour = labels$label_colour))
+  }
+  spots <- data.frame(label = c("PI 40:6", "CerP 40:1;O2", "SM 40:1;O2", "PI 36:2"),
+    text_x = c(-.56, -.56, -.56, .30), text_y = c(-.30, -.78, -1.22, -1.38), hjust = c(1, 1, 1, 0))
+  stopifnot(setequal(spots$label, labels$label))
+  labels <- merge(labels, spots, by = "label")
+  labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
+  list(
+    ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
+      yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
+    ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
+      colour = labels$label_colour, size = 6.5 / ggplot2::.pt, family = manuscript_panel_font, inherit.aes = FALSE),
+    ggplot2::coord_cartesian(xlim = c(-.92, NA), ylim = c(-1.45, NA), clip = "off"))
+}
+
 # Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
 # where they do in 4C-D (female PC top left dark red, male PC bottom left dark blue). The saved
 # zonation_log2fc_combined column stays log2 PC / PP; only the plotted axis is negated.
-maldi_scatter <- function(table, title_n, label_ids) {
+maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
   shown <- table[table$category != "Excluded (QC flag)", , drop = FALSE]
   shown$category <- factor(shown$category, levels = rev(names(MALDI_ZONE_SEX_COLOURS)))
   shown <- shown[order(shown$category), ]
@@ -251,10 +274,14 @@ maldi_scatter <- function(table, title_n, label_ids) {
     ggplot2::geom_vline(xintercept = c(-1, 1) * MALDI_ZONE_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-1, 1) * MALDI_SEX_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(size = 1.05) +
-    msp_labels(labels, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, label = label),
-      colour = ifelse(grepl("only|Not", labels$category), "grey30", MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])) +
+    maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
-    ggplot2::labs(x = "MALDI zonation log2FC (PP vs PC)", y = "MALDI sex log2FC (female vs male)", title = title_n) +
+    # Axis titles follow Figure 4D and first-submission 4G. The main-figure panel (4H) also drops the
+    # in-panel title, which its legend states, and uses 4D's sparse ticks; S22G keeps its title to tell
+    # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
+    (if (main_figure) ggplot2::scale_y_continuous(breaks = c(-1, 0, 1))) +
+    ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
+      title = if (!main_figure) title_n) +
     msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
 }
 

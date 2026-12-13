@@ -18,7 +18,9 @@ plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
 plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
   stats <- data$statistics
   meno <- stats$contrast == "meno"
-  y <- if (meno) "Human plasma log2\n(post / pre)" else "Human plasma log2\n(men / women)"
+  # Bold-keyword, two-line axis titles and dashed zero lines follow first-submission Figure 1C-D.
+  y <- if (meno) msp_axis_title("Human plasma", "menopause effect (log2FC)", TRUE) else
+    msp_axis_title("Human plasma", "sex bias (log2FC)", TRUE)
   title <- if (meno) "Menopause (ages 40–60)" else "Human sex"
   annotation <- if (supplementary) {
     p <- if (stats$p_spearman < .001) "p < 0.001" else sprintf("p = %.2g", stats$p_spearman)
@@ -27,18 +29,19 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
     sprintf("ρ = %.2f\n%.0f%% agree", stats$rho, stats$agree_pct)
   }
   ggplot2::ggplot(data$points, ggplot2::aes(fcg_log2FC, human_log2FC)) +
-    ggplot2::geom_hline(yintercept = 0, colour = "grey70", linewidth = .25) +
-    ggplot2::geom_vline(xintercept = 0, colour = "grey70", linewidth = .25) +
+    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .75, stroke = 0, alpha = .9) +
     ggplot2::annotate("text", label = annotation, x = -Inf, y = Inf, hjust = -.06, vjust = 1.12,
-      size = 6.3 / ggplot2::.pt, family = manuscript_panel_font) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::scale_colour_manual(values = c(palette, discordant = "grey73"), guide = "none") +
     ggplot2::scale_x_continuous(n.breaks = 4) +
     ggplot2::scale_y_continuous(breaks = scales::breaks_extended(n = 4),
       expand = ggplot2::expansion(mult = c(.05, if (supplementary) .44 else .26))) +
-    ggplot2::labs(x = "Mouse liver log2\n(Testes / ovaries)", y = y, title = if (supplementary) title) +
-    msp_theme(7) +
-    ggplot2::theme(plot.title = ggplot2::element_text(size = 8, hjust = .5), axis.text = ggplot2::element_text(size = 6))
+    ggplot2::labs(x = msp_axis_title("Mouse liver", "gonadal sex bias (log2FC)", TRUE), y = y,
+      title = if (supplementary) title) +
+    msp_theme(7) + msp_markdown_titles() +
+    ggplot2::theme(plot.title = ggplot2::element_text(size = 8, hjust = .5))
 }
 
 plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
@@ -69,10 +72,11 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_fill_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 24, 2)) +
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    ggplot2::labs(x = "N-acyl carbons", y = "log2 ratio", title = if (supplementary) "SM chain length") +
+    ggplot2::labs(x = "N-acyl carbons", y = "log2 ratio",
+      title = if (supplementary) "SM chain length") +
     msp_theme(7) +
-    ggplot2::theme(axis.text = ggplot2::element_text(size = 6), strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
+    ggplot2::theme(strip.background = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(size = 7, lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
   msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), 39, 66)
@@ -94,8 +98,8 @@ plasma_class_panel <- function(matched, palette) {
   agreement <- dplyr::mutate(classes, class = factor(class, levels = classes$class),
     heading = "n    Agree (%)\n      Sex | Meno\n ")
 
-  theme <- msp_theme(7) + ggplot2::theme(axis.text = ggplot2::element_text(size = 5.7),
-    strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 6.2, lineheight = .95),
+  theme <- msp_theme(7) + ggplot2::theme(axis.text = ggplot2::element_text(size = 6.2),
+    strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
     panel.spacing.x = grid::unit(1.2, "mm"))
   means <- ggplot2::ggplot(effects, ggplot2::aes(percent, class)) +
     ggplot2::geom_col(ggplot2::aes(fill = ifelse(percent > 0, "positive", "negative")), width = .72) +
@@ -107,9 +111,9 @@ plasma_class_panel <- function(matched, palette) {
     ggplot2::theme(plot.margin = ggplot2::margin(2, .6, 2, 2, "mm"))
   concordance <- ggplot2::ggplot(agreement, ggplot2::aes(y = class)) +
     ggplot2::geom_text(ggplot2::aes(x = 0, label = sprintf("%d", n)), family = manuscript_panel_font,
-      size = 5.5 / ggplot2::.pt) +
+      size = 6 / ggplot2::.pt) +
     ggplot2::geom_text(ggplot2::aes(x = 1, label = sprintf("%.0f | %.0f", agree_sex_pct, agree_meno_pct)),
-      family = manuscript_panel_font, size = 5.5 / ggplot2::.pt) +
+      family = manuscript_panel_font, size = 6 / ggplot2::.pt) +
     ggplot2::facet_grid(~heading) +
     ggplot2::scale_x_continuous(limits = c(-.38, 1.67), breaks = 1, labels = "") +
     ggplot2::labs(x = " ", y = NULL) + theme +
