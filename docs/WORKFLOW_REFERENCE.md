@@ -44,6 +44,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [27](#workflow-27) | Executable; verified run 12 December 2026 | [27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R) | [27_gonadectomy_reversal.md](workflow_plans/27_gonadectomy_reversal.md) |
 | [28](#workflow-28) | Executable; verified run 12 December 2026 | [28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R) | [28_zonation_sex_permutation.md](workflow_plans/28_zonation_sex_permutation.md) |
 | [29](#workflow-29) | Executable; verified run 12 December 2026 | [29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R) | [29_zonation_sex_neutral_markers.md](workflow_plans/29_zonation_sex_neutral_markers.md) |
+| [30](#workflow-30) | Executable; verified run 13 December 2026 | [30_table_s30.py](../scripts/workflows/30_table_s30.py) | [30_table_s30.md](workflow_plans/30_table_s30.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1392,7 +1393,7 @@ Replay December cohort, FCG nucleus QC, phenotype and local assay panels, compar
 | Cleaned FCG lipids and paired RNA mouse roster<br>The original 1,254 lipid features and the 43 mice used to sum abundances and fit the mouse gonadal effect. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`<br>`data/Suppl_Table_1_OverviewData.xlsx`<br>`data/RNA/meta_data_df.csv` | curated<br>plasma and mouse | Shipped in Git<br> |
 | Beyene 2020 plasma lipidomics supplements<br>S5 Table supplies sex effects for the shared published measures. S1 Data supplies the menopause effects and an independent check of the AusDiab sex estimates. | `<beyene-input>/journal.pbio.3000870.s024.xlsx`<br>`<beyene-input>/journal.pbio.3000870.s037.xlsx` | external<br>plasma | External / runtime-supplied<br>Public PLOS Biology workbooks. The workflow plan links to the supplements and gives commands to download them under results/runs/. |
 | Soares Figure 5 and Surma Lipidomes workbook<br>The vector PDF supplies Soares class and species means. Supplementary Data 1 supplies the per-mouse liver amounts, sex, diet and strain for Surma. | `<published-mouse-input>/soares2017_nbm3761.pdf`<br>`<published-mouse-input>/41598_2021_98702_MOESM1_ESM.xlsx` | external<br>mouse | External / runtime-supplied<br>Public EPFL PDF and Scientific Reports supplement available via Europe PMC. The workflow plan gives the local download commands. |
-| XO and XX female curated lipidomics archives<br>Curated TIC abundance and matched sample assignments for the XO minus XX fit. The same archives supply the BMIS sensitivity columns. | `<xo-input>/20260619_Lipidomics_YS_XXvsXO_neg.zip`<br>`<xo-input>/20260619_Lipidomics_YS_XXvsXO_pos.zip` | external<br>xo | External / runtime-supplied<br>Local 8 December handoff under large_transfer/xo_lipidomics. Keep the archives outside Git. |
+| XO and XX female curated lipidomics tables<br>Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns. | `data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/`<br>`data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/` | curated<br>xo | Local-only; restore or regenerate<br>Tracked: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (data/lipidomics_xo/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed. |
 | Released FCG chromosome lipid fit<br>FCG species IDs and XY minus XX moderated t and nominal p values for Figure S2B. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>xo | Shipped in Git<br> |
 | Executed B1 two-marker and score-based zonation comparison<br>Fitted t and FDR values for the seven contrasts and reference summary values for Figure S19B and Table S23. | `<assignment-input>/TableS23_score_vs_two_marker_per_gene_t.csv.gz`<br>`<assignment-input>/TableS23_score_vs_two_marker_summary.csv` | external<br>assignment | External / runtime-supplied<br>Local 8 December handoff under exports. |
 | Primary-hepatocyte zonation marker set<br>Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot and the TFN29 marker-label check. | `data/RNA/zonation/current/Zonation_Genes.csv` | curated<br>assays S23C and sorted S22D | Shipped in Git<br> |
@@ -1457,7 +1458,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse --input=r
 Fit XO minus XX on the curated TIC exports, match the FCG chromosome effects and export S2B and Table S5.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --input=XO_ARCHIVES --output=results/runs/xo_lipidomics
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --output=results/runs/xo_lipidomics
 ```
 
 Check all seven assignment summaries and export S19B and both Table S23 files.
@@ -1887,6 +1888,52 @@ FCGL_ROOT=/path/to/local/data Rscript scripts/workflows/29_zonation_sex_neutral_
 - Sex-neutral markers (6 PC / 13 PP): pericentral fraction 0.428 vs 0.389 of all nuclei, p = 0.32; 0.531 vs 0.520 of assigned nuclei, p = 0.91.
 
 **Code checked:** [scripts/workflows/29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R).
+
+
+## Workflow 30
+
+**Table S30: panel to dataset, strain, platform and sample-number map — Executable; verified run 13 December 2026**
+
+Map every main and supplementary panel and table to its dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked file the panel uses.
+
+**Entry:** `scripts/workflows/30_table_s30.py`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Table S30](../results/current_panels.md#tables30).
+
+**Validation:** Stops if any input is missing, if the panel list differs from the figures in docs/manuscript_index.json, if the table count differs, or if the two XO ion-mode rosters disagree. Records the SHA-256 of every input.
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data, docs or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Tracked rosters, sample sheets, data headers and the manuscript index<br>Sample counts, groups and exclusions for the panels that use them. | `data/RNA/meta_data_df.csv`<br>`data/RNA/meta_data_df_gdxhr.csv`<br>`data/RNA/zonation/current/fcg/meta_data_df_zonation.csv`<br>`data/Suppl_Table_1_OverviewData.xlsx`<br>`data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv`<br>`data/cohorts/p14/sex_assignment.csv`<br>`data/human_gse210077/human_rahman_fitted_donors.csv`<br>`data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt`<br>`data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt`<br>`data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv`<br>`data/maldi_msi/expt2/sections.csv`<br>`data/maldi_msi/expt4/msms_identifications.csv`<br>`data/maldi_msi/expt4/samples.csv`<br>`data/metabolomics/Lipid_data_file_JPC_cleaned.csv`<br>`data/metabolomics/enzyme_knockdown/samples.csv`<br>`data/metabolomics/lipid_treatment/samples.csv`<br>`data/metabolomics/lipidomics_20250423transfections.csv`<br>`data/metabolomics/lipidomics_gdxhr.csv`<br>`data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv`<br>`data/proteomics/metadata.csv`<br>`docs/manuscript_index.json`<br>`docs/provenance/gh_stat5_public_tables.csv`<br>`support/human_gse210077_donors.csv` | curated<br>all | Mixed: some files are local-only<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 10 Xenium sex-by-core check<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv` | 10<br>all | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| Cyp2c38 hetKO protein-lipid pairing manifest<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv` | 07b<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 19 Table S19 and sorted-hepatocyte statistics<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv` | 19<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 23 FISH per-section table<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv` | 23<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 24 MALDI ion and matching summaries<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22H_summary.csv` | 24<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 14 CF453 roster<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv` | 14<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Table S30 and its companions | `<output>/TableS30.csv`<br>`<output>/TableS30_cohorts.csv`<br>`<output>/TableS30_discrepancies.csv`<br>`<output>/TableS30_inputs.csv` | --output |
+| Published 13 December 2026 run | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30.csv` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Writes the four CSV files in a few seconds (standard library only).
+
+```sh
+python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_table_s30
+```
+
+**Important distinctions:**
+
+- --manuscript=TXT prints whether each quoted legend or Methods phrase in TableS30_discrepancies.csv occurs in a plain-text manuscript export; nothing from the manuscript is written.
+
+**Code checked:** [scripts/workflows/30_table_s30.py](../scripts/workflows/30_table_s30.py).
 
 
 ## Workflow 05b

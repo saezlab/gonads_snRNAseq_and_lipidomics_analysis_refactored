@@ -701,18 +701,19 @@ headers give the same sample IDs and assignments for 14 XO and 10 XX samples
 and nine pooled QC injections. The Workflow 03 saved XY minus XX contrast
 supplies the FCG axis.
 
-| File under the input directory | Override |
+| Input (default `--input=data/lipidomics_xo`) | Override |
 | --- | --- |
-| `20260619_Lipidomics_YS_XXvsXO_neg.zip` | `--xo-neg` |
-| `20260619_Lipidomics_YS_XXvsXO_pos.zip` | `--xo-pos` |
+| `20260619_Lipidomics_YS_XXvsXO_neg/` (curated TIC and BMIS tables) | `--xo-neg` (directory or original ZIP) |
+| `20260619_Lipidomics_YS_XXvsXO_pos/` (curated TIC and BMIS tables) | `--xo-pos` (directory or original ZIP) |
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
-  --input="$handoff/large_transfer/xo_lipidomics" --output=results/runs/workflow19_xo_lipidomics_20261208_verified
+  --output=results/runs/workflow19_xo_lipidomics_FRESH
 ```
 
-The replay reads the curated tables inside the ZIPs. It removes internal
+The four curated tables are tracked under `data/lipidomics_xo/` (extracted byte for byte from the two
+delivered ZIPs; see its README). Rebuilding from them reproduces Table S5 and S2B exactly (2026-12-13).
+The replay reads the curated tables. It removes internal
 standards and selects one feature per full lipid name by highest mean QC
 abundance across the two ion modes. It fits log2 TIC abundance with limma,
 using XX as the reference and testing one BH family of 942 lipids.

@@ -303,9 +303,9 @@ and matches the saved FCG chromosome contrast. The second checks the seven
 contrast summaries from the executed B1 comparison.
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
-  --input="$handoff/large_transfer/xo_lipidomics" --output=results/runs/workflow19_xo_lipidomics_20261208_verified
+  --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/lipidomics_xo
+handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```

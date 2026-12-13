@@ -2046,10 +2046,12 @@
     {
       "refs": ["TableS30"],
       "sections": ["06", "01", "02", "03", "04", "05"],
-      "title": "Panel source datasets, assay platforms and sample counts",
-      "state": "partial",
+      "title": "Panel source datasets, strains, assay platforms and sample counts",
+      "state": "output",
+      "producer": "30",
       "workflows": [],
-      "note": "Applies across all sections. The 8 December rosters and ledgers supply counts for the XO cohort, zonation assignments, perturbation RNA, organ collection and TFN29. Verify and record the exclusions and fitted sample counts for each analysis before finalizing the table."
+      "assets": ["scripts/workflows/30_table_s30.py", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30.csv", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_cohorts.csv", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_discrepancies.csv", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_inputs.csv"],
+      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) maps all 140 panels and 32 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (127 panels verified from data). It checks its panel and table lists against this index. TableS30_inputs.csv records the SHA-256 of every input; TableS30_discrepancies.csv lists legend or Methods statements to check. XYZ remains where no tracked file gives the number (Xenium mice per core, published-study n, positive-mode MALDI) or where Methods has a strain placeholder."
     },
     {
       "refs": ["TableS31"],
@@ -2208,7 +2210,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "4babfd52daa35dbff0f80751d8af4e43b44f64e01543f2101246e7cf03e6e095",
+      "19": "49951f5c079ce596c200823191c6468836ed6a6981d4f29376f7b17c26444d1b",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "61cd3d692ac05bf7e4961c8ba6eacd7f812de96392d468aa778f8f6a539fa592",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2216,6 +2218,7 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
+      "30": "97e8126f2884d3ddf5f673bb2f88bc1b23e63e678261f409be13ef1f91654aee",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

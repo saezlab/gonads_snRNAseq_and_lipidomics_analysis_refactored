@@ -3308,12 +3308,12 @@
           "availability_note": "Public EPFL PDF and Scientific Reports supplement available via Europe PMC. The workflow plan gives the local download commands."
         },
         {
-          "name": "XO and XX female curated lipidomics archives",
-          "paths": ["<xo-input>/20260619_Lipidomics_YS_XXvsXO_neg.zip", "<xo-input>/20260619_Lipidomics_YS_XXvsXO_pos.zip"],
-          "producer": "external",
+          "name": "XO and XX female curated lipidomics tables",
+          "paths": ["data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/", "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/"],
+          "producer": "curated",
           "mode": "xo",
-          "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The same archives supply the BMIS sensitivity columns.",
-          "availability_note": "Local 8 December handoff under large_transfer/xo_lipidomics. Keep the archives outside Git."
+          "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns.",
+          "availability_note": "Tracked: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (data/lipidomics_xo/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
         },
         {
           "name": "Released FCG chromosome lipid fit",
@@ -3473,7 +3473,7 @@
           "effect": "Digitize Soares Figure 5, fit the matched Surma liver comparison and export Table S3a and S2C."
         },
         {
-          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --input=XO_ARCHIVES --output=results/runs/xo_lipidomics",
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --output=results/runs/xo_lipidomics",
           "effect": "Fit XO minus XX on the curated TIC exports, match the FCG chromosome effects and export S2B and Table S5."
         },
         {
@@ -4180,6 +4180,153 @@
       ],
       "evidence": [
         "scripts/workflows/29_zonation_sex_neutral_markers.R"
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Table S30: panel to dataset, strain, platform and sample-number map",
+      "entrypoints": [
+        "scripts/workflows/30_table_s30.py"
+      ],
+      "plan": "docs/workflow_plans/30_table_s30.md",
+      "purpose": "Map every main and supplementary panel and table to its dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked file the panel uses.",
+      "status": "Executable; verified run 13 December 2026",
+      "inputs": [
+        {
+          "name": "Tracked rosters, sample sheets, data headers and the manuscript index",
+          "paths": [
+            "data/RNA/meta_data_df.csv",
+            "data/RNA/meta_data_df_gdxhr.csv",
+            "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv",
+            "data/Suppl_Table_1_OverviewData.xlsx",
+            "data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv",
+            "data/cohorts/p14/sex_assignment.csv",
+            "data/human_gse210077/human_rahman_fitted_donors.csv",
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv",
+            "data/maldi_msi/expt2/sections.csv",
+            "data/maldi_msi/expt4/msms_identifications.csv",
+            "data/maldi_msi/expt4/samples.csv",
+            "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+            "data/metabolomics/enzyme_knockdown/samples.csv",
+            "data/metabolomics/lipid_treatment/samples.csv",
+            "data/metabolomics/lipidomics_20250423transfections.csv",
+            "data/metabolomics/lipidomics_gdxhr.csv",
+            "data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv",
+            "data/proteomics/metadata.csv",
+            "docs/manuscript_index.json",
+            "docs/provenance/gh_stat5_public_tables.csv",
+            "support/human_gse210077_donors.csv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 10 Xenium sex-by-core check",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv"
+          ],
+          "registry_keys": [],
+          "producer": "10",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Cyp2c38 hetKO protein-lipid pairing manifest",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv"
+          ],
+          "registry_keys": [],
+          "producer": "07b",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 19 Table S19 and sorted-hepatocyte statistics",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv"
+          ],
+          "registry_keys": [],
+          "producer": "19",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 23 FISH per-section table",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv"
+          ],
+          "registry_keys": [],
+          "producer": "23",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 24 MALDI ion and matching summaries",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22H_summary.csv"
+          ],
+          "registry_keys": [],
+          "producer": "24",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 14 CF453 roster",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+          ],
+          "registry_keys": [],
+          "producer": "14",
+          "mode": "all",
+          "role": "Sample counts, groups and exclusions for the panels that use them.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Table S30 and its companions",
+          "paths": [
+            "<output>/TableS30.csv",
+            "<output>/TableS30_cohorts.csv",
+            "<output>/TableS30_discrepancies.csv",
+            "<output>/TableS30_inputs.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 13 December 2026 run",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30.csv"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "Stops if any input is missing, if the panel list differs from the figures in docs/manuscript_index.json, if the table count differs, or if the two XO ion-mode rosters disagree. Records the SHA-256 of every input.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data, docs or scripts.",
+      "commands": [
+        {
+          "command": "python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_table_s30",
+          "effect": "Writes the four CSV files in a few seconds (standard library only)."
+        }
+      ],
+      "notes": [
+        "--manuscript=TXT prints whether each quoted legend or Methods phrase in TableS30_discrepancies.csv occurs in a plain-text manuscript export; nothing from the manuscript is written."
+      ],
+      "evidence": [
+        "scripts/workflows/30_table_s30.py"
       ]
     },
     {
