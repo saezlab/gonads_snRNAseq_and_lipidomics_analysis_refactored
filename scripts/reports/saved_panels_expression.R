@@ -164,9 +164,10 @@ msp_xenium <- function(panel, io, paths) {
       ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey72"), breaks = names(GONADAL_COLORS), name = NULL) +
       ggplot2::scale_x_continuous(position = "top", breaks = c(0, 100, 200), labels = c("0", "100", "≥200")) +
       ggplot2::scale_y_reverse(breaks = c(-5, 0, 5)) +
-      ggplot2::labs(x = expression(-log[10]("adjusted p")), y = "Xenium sex logFC (testes vs ovaries)") +
-      msp_theme() + ggplot2::theme(legend.position = "bottom")
-    return(msp_panel(p, list(points = d, labels = examples), 61, 62))
+      ggplot2::labs(x = expression(atop(-log[10], "(adjusted p)")), y = "Xenium sex logFC (testes vs ovaries)") +
+      msp_theme() + ggplot2::theme(legend.position = "bottom", legend.direction = "vertical",
+        plot.margin = ggplot2::margin(4, 6, 4, 4))
+    return(msp_panel(p, list(points = d, labels = examples), 30.5, 62))
   }
   zone <- io$sheet(paths$xenium, "Portal_vs_Central")
   msp_require(zone, c("logfoldchanges", "pvals_adj"), "names")
