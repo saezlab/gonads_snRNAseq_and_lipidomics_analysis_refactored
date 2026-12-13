@@ -1754,9 +1754,10 @@
       "assets": [
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_p14_gonad_dependent_sex_bias.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_interval_exclusion_by_adult_effect.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/README.md"
       ],
-      "note": "The six-mouse fit exports matched effects and intervals, direction agreement, sex-chromosome markers, adult-reference counts and the four-row interval-exclusion summary used by Figure S8B."
+      "note": "The six-mouse fit exports matched effects and intervals, direction agreement, sex-chromosome markers, adult-reference counts and the four-row interval-exclusion summary used by Figure S8B. Promoted from the 13 December 2026 Workflow 19 run (3,220 genes; 364 at |adult log2FC| ≥ 1; bands 96.4 / 87.3 / 81.9 / 68.5%); inputs are local pseudobulk objects whose SHA-256 are in TableS9_input_sha256.csv."
     },
     {
       "refs": ["TableS10"],

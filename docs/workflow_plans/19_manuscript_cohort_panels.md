@@ -229,6 +229,8 @@ All three runs use count filtering, TMM, voom and limma. The adult FCG contrast
 is testes minus ovaries, the GDX contrast is male GDX minus male sham, and
 the six P14 profiles are fit male minus female with three mice per group.
 The gonad-dependent set uses adult FCG q < 0.05 and a reversed male GDX t.
+The Table S9 files in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/` and the S8A–B source tables in `p14/workflow19_source_data/` come from the 13 December 2026 run (`--cohort=p14` with the local P14, FCG and GDX pseudobulk objects; checksums in `TableS9_input_sha256.csv`).
+
 S8A shows the 364 matched genes with absolute adult log2 fold change ≥ 1 and
 five sex-chromosome markers. Of these 364 genes, 340 meet the nominal effect-size
 threshold and 325 of those have P14 intervals excluding the adult point
