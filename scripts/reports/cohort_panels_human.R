@@ -185,7 +185,7 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
     labels = c("Overall", "Pericentral", "Periportal"))
   d$p_label <- ifelse(is.na(d$p_binomial), "", sprintf("p = %.2g", d$p_binomial))
   pd <- ggplot2::position_dodge(width = .48)
-  colours <- stats::setNames(c("#e54141", "#7a7a7a"), levels(d$age))
+  colours <- stats::setNames(c("black", "grey62"), levels(d$age))
   plot <- ggplot2::ggplot(d, ggplot2::aes(x = if (zonal) zone else age, y = agreement, colour = age)) +
     ggplot2::geom_hline(yintercept = .5, linetype = "dashed", linewidth = .3, colour = "grey55") +
     ggplot2::geom_errorbar(ggplot2::aes(ymin = conf_low, ymax = conf_high), width = .12, position = pd) +
@@ -223,7 +223,7 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
         vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
         family = manuscript_panel_font, size = 6.3 / ggplot2::.pt) +
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
-      ggplot2::scale_fill_manual(values = stats::setNames(c("#e54141", "#7a7a7a"), levels(d$age)), name = "Donor age") +
+      ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
       msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
         legend.title = ggplot2::element_text(hjust = .5))

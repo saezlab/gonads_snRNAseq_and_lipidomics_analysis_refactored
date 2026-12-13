@@ -36,10 +36,10 @@
 <g clip-path='url(#cpMzEuMzZ8MTE3LjY0fDQxLjUxfDE1MC44OQ==)'>
 <rect x='31.36' y='41.51' width='86.28' height='109.38' style='stroke-width: 0.78; stroke: none; fill: #FFFFFF;' />
 <line x1='31.36' y1='135.26' x2='117.64' y2='135.26' style='stroke-width: 0.55; stroke-linecap: butt;' />
-<rect x='94.11' y='125.16' width='12.35' height='10.10' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A7A7A;' />
-<rect x='54.89' y='114.28' width='12.35' height='20.99' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A7A7A;' />
-<rect x='81.75' y='131.31' width='12.35' height='3.96' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E54141;' />
-<rect x='42.54' y='57.14' width='12.35' height='78.13' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E54141;' />
+<rect x='94.11' y='125.16' width='12.35' height='10.10' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #9E9E9E;' />
+<rect x='54.89' y='114.28' width='12.35' height='20.99' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #9E9E9E;' />
+<rect x='81.75' y='131.31' width='12.35' height='3.96' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
+<rect x='42.54' y='57.14' width='12.35' height='78.13' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
 <text x='100.28' y='123.13' text-anchor='middle' style='font-size: 6.30px; font-family: "Arial";' textLength='12.25px' lengthAdjust='spacingAndGlyphs'>0.02</text>
 <text x='61.07' y='112.25' text-anchor='middle' style='font-size: 6.30px; font-family: "Arial";' textLength='12.25px' lengthAdjust='spacingAndGlyphs'>0.04</text>
 <text x='87.93' y='129.28' text-anchor='middle' style='font-size: 6.30px; font-family: "Arial";' textLength='12.25px' lengthAdjust='spacingAndGlyphs'>0.01</text>
@@ -65,9 +65,9 @@
 <rect x='40.34' y='5.67' width='68.32' height='27.88' style='stroke-width: 0.78; stroke: none; fill: #FFFFFF;' />
 <text x='74.50' y='16.23' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='37.39px' lengthAdjust='spacingAndGlyphs'>Donor age</text>
 <rect x='44.32' y='21.06' width='8.50' height='8.50' style='stroke-width: 0.78; stroke: none; fill: #FFFFFF;' />
-<rect x='44.84' y='21.57' width='7.47' height='7.47' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E54141;' />
+<rect x='44.84' y='21.57' width='7.47' height='7.47' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
 <rect x='76.37' y='21.06' width='8.50' height='8.50' style='stroke-width: 0.78; stroke: none; fill: #FFFFFF;' />
-<rect x='76.89' y='21.57' width='7.47' height='7.47' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #7A7A7A;' />
+<rect x='76.89' y='21.57' width='7.47' height='7.47' style='stroke-width: 0.78; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #9E9E9E;' />
 <text x='56.81' y='27.60' style='font-size: 6.40px; font-family: "Arial";' textLength='15.58px' lengthAdjust='spacingAndGlyphs'>≤50 y</text>
 <text x='88.86' y='27.60' style='font-size: 6.40px; font-family: "Arial";' textLength='15.81px' lengthAdjust='spacingAndGlyphs'>&gt;50 y</text>
 </g>
