@@ -1878,9 +1878,11 @@
       "assets": [
         "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/threshold_grid_results.csv",
         "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers6_lower_thresholds/threshold_grid_results.csv",
-        "docs/workflow_plans/moon_factor1_manuscript_panels.md"
+        "docs/workflow_plans/moon_factor1_manuscript_panels.md",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
       ],
-      "note": "Methods source table for S13A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status."
+      "note": "Methods source table for S13A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status. TableS17.csv is the 13 December 2026 render (cosmosR b2ed195): the signed route is retained in 32 pairs; the selected 6-layer network has node Jaccard 0.80 with the selected 4-layer network."
     },
     {
       "refs": ["TableS18"],
