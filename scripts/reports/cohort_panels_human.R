@@ -209,10 +209,25 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
   msp_panel(plot, d, if (zonal) 92 else 48, 62)
 }
 
-human_correlation_plot <- function(summary) {
+# by_sex_type = TRUE (Fig. 2J): sex type on x, donor age as fill (the 2I age colours).
+# FALSE (the Fig. S9B inset): donor age on x, sex type as grey fill.
+human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   d <- summary[summary$run != "all_ages" & summary$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
   d$comparison <- factor(d$contrast, c("fcg_gonadal", "fcg_chromosomal"), c("Gonadal", "Chromosomal"))
+  if (by_sex_type) {
+    plot <- ggplot2::ggplot(d, ggplot2::aes(comparison, spearman_rho, fill = age)) +
+      ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
+      ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
+      ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
+        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
+        family = manuscript_panel_font, size = 6.3 / ggplot2::.pt) +
+      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
+      ggplot2::scale_fill_manual(values = stats::setNames(c("#e54141", "#7a7a7a"), levels(d$age)), name = "Donor age") +
+      ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
+      msp_theme() + ggplot2::theme(legend.position = "top")
+    return(msp_panel(plot, d, 58, 62))
+  }
   plot <- ggplot2::ggplot(d, ggplot2::aes(age, spearman_rho, fill = comparison)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
     ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
@@ -331,7 +346,7 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
       TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
       TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")), TableS14_age_comparison = age_test)
     for (p in setdiff(panels, "S21A")) out$panels[[p]] <- switch(p,
-      `2I` = human_agreement_plot(summary, age_test = age_test), `2J` = human_correlation_plot(summary),
+      `2I` = human_agreement_plot(summary, age_test = age_test), `2J` = human_correlation_plot(summary, by_sex_type = TRUE),
       `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
       S9B = human_scatter_plot(pairs, summary, "S9B"), S21B = human_agreement_plot(summary, zonal = TRUE))
   }
