@@ -1,0 +1,4 @@
+"contrast","n_shared","both_agree","le50_only","gt50_only","neither","p_mcnemar_exact"
+"sex_overall",845,315,190,169,171,0.29115705117853
+"sex_in_pc",873,303,268,145,157,1.47504073936067e-09
+"sex_in_pp",653,225,124,154,150,0.0817953951442398

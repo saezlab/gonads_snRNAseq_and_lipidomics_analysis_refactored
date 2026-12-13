@@ -794,7 +794,7 @@ agreement is 505/855 = 59.1% (p = 1.3 × 10⁻⁷) instead of the cited 508/855 
 (p = 4.1 × 10⁻⁸), and 485/845 instead of 484/845 for donors over 50. The inputs and code are
 unchanged; see `FOUR_NUMBERS_INVESTIGATION_20261209.md` in the local backlog. Table S14 is now
 tracked from a limma 3.68.5 run (Bioconductor 3.23 source, installed in a separate library
-ahead of the default one via `R_LIBS`); it gives the cited 508/855 and 484/845. Track S9 and
+ahead of the default one via `R_LIBS`); it gives the cited 508/855 and 484/845. Fig. 2I also carries an age-group comparison (13 December 2026): an exact McNemar test over the 845 genes mouse-biased in both age runs (190 agree only for ≤50 y, 169 only for >50 y; p = 0.29), saved as `TableS14_age_comparison.csv`. Track S9 and
 S10 likewise so that they agree with the panels and the text. The S9 values
 match the text either way: Xist −10.06 (FDR 7.0 × 10⁻⁷), interval exclusion 68.2% in the
 bottom half. The largest-effect decile is 96.7%, which the letter rounds down to 96%.

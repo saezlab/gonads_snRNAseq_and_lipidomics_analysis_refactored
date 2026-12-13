@@ -54,7 +54,7 @@ differs slightly from the limma 3.68.5 run behind the canonical panels and the t
 
 Table S14 is tracked as `02_…/supplementary_tables/TableS14_*.csv` from a Workflow 19
 `--cohort=human` run with limma 3.68.5 (12 December 2026): 508/855 = 59.4% (p = 4.1 × 10⁻⁸,
-≤50 y) and 484/845 (>50 y), as cited; panels 2I, 2J, S9A, S21A and S21B are byte-identical
+≤50 y) and 484/845 (>50 y), as cited, plus `TableS14_age_comparison.csv`, the exact McNemar test between the age groups drawn in Fig. 2I (p = 0.29 over 845 shared genes); panels 2I, 2J, S9A, S21A and S21B are byte-identical
 to the canonical ones and 2K and S9B differ only by anti-aliasing. The other S14-row files
 are the per-gene human limma and mouse–human tables that the figure scripts read (derived
 from public GEO GSE210077); they are not that export and give 465/806 (≤50 y) with the
