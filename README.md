@@ -16,6 +16,7 @@ Start with:
 - [Result lookup guide](docs/AGENT_GUIDE.md): concise query map.
 - [Provenance and archive map](docs/REPOSITORY_ORGANIZATION.md): original paths, archive locations, hashes and restoration.
 - [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md): what is included, what is external and the pre-commit check.
+- [Push handoffs](docs/handoffs/README.md): one dated note per push listing every change since the previous push.
 - [Corrections log](docs/corrections/README.md): one dated note for each mistake found in code, saved results or panels, with the fixing commit.
 - [Parallel manuscript results replay](docs/MANUSCRIPT_RESULTS_REPLAY.md): subsection layout, handoffs and comparison procedure.
 
