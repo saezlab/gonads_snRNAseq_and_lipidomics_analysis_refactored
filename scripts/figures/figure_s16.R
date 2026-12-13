@@ -4,7 +4,7 @@
 #
 # Sections in this file:
 #   S16A
-#   S16B
+#   S16B  (historical 53-record version; canonical S16B is Workflow 19)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -193,6 +193,15 @@ ggsave(
 
 ### Fig. S16 - Cyp2c38 hetKO liver and body weight (S16B) ###
 #
+# HISTORICAL (superseded 13 December 2026). This section renders the first
+# 53-record whole-cohort version and is not the canonical Figure S16B. The
+# canonical S16B shows the 32 omics mice of Figure 3H-K (8/8 females, 7/9
+# males): Workflow 19 --cohort=phenotype with the CSB327 key
+# (scripts/reports/cohort_panels_phenotype.R; selection rationale in
+# results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md).
+# Table S30 uses the same selection. The note below that the labels "cannot be
+# linked" predates that join and is kept as written.
+#
 # Liver and body weight of female and male wild-type (+/+) and Cyp2c38
 # heterozygous KO (+/-) mice, from the organ-collection database of both
 # collection batches (columns 1-5; replaces the exploratory boxplot in
@@ -211,6 +220,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
+message("Figure S16B here is the historical 53-record version; canonical S16B = Workflow 19 --cohort=phenotype (32 omics mice).")
 s7h_raw <- read.csv(
   fcgl_path("fcgl_paper/cyp2c38_ko_phenotyping/Organ-collection-database---both-batches.csv"),
   check.names = FALSE, stringsAsFactors = FALSE

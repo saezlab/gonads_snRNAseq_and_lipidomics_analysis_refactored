@@ -301,11 +301,30 @@ org = rd("data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.cs
 oc = Counter((r["Sex"], r["Genotype"]) for r in org)
 labs = Counter((r["Sex"], r["Label"]) for r in org)
 dup = [f"{s}/{l}" for (s, l), n in labs.items() if n > 1]
-C["KO_PHENO"] = dict(ds="Cyp2c38 hetKO full phenotyping cohort (2 collection batches)", pl="Body and liver weight", unit="mice (records)",
-                     n=f"F WT {oc[('f','ctrl')]}, F hetKO {oc[('f','ko')]}, M WT {oc[('m','ctrl')]}, M hetKO {oc[('m','ko')]}", total=str(len(org)),
-                     ex="None. " + (f"Label(s) {', '.join(dup)} occur twice with different measurements; both kept. " if dup else "") +
-                        "No documented join to the 32-mouse omics subset.",
-                     conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv")
+# Figure S16B shows the 32 omics mice, selected exactly as in Workflow 19
+# (scripts/reports/cohort_panels_phenotype.R, phenotype_omics_subset): batch-1
+# organ rows 1-32 joined to the CSB327 sample key; row 8 (a second label 19) is
+# inferred to be label 20; labels 23, 24 and 27 take the key's genotype.
+key = rd("data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv", "CSB327 omics sample key (S16B selection)")
+b1 = org[:len(key)]
+assert len(key) == 32 and len({r["mouse_label"] for r in key}) == 32 and len(org) > 32
+assert not any(r["Label"] in {k["mouse_label"] for k in key} for r in org[32:])
+assert [i for i, r in enumerate(b1, 1) if r["Label"] == "19"] == [4, 8] and not any(r["Label"] == "20" for r in b1)
+b1_labels = [r["Label"] for r in b1]; b1_labels[7] = "20"
+kbl = {k["mouse_label"]: k for k in key}
+assert set(b1_labels) == set(kbl)
+gflip = sorted(int(l) for r, l in zip(b1, b1_labels) if ("KO" if r["Genotype"] == "ko" else "WT") != kbl[l]["genotype"])
+assert all(r["Sex"].upper() == kbl[l]["sex"] for r, l in zip(b1, b1_labels)) and gflip == [23, 24, 27]
+sc = Counter((kbl[l]["sex"], kbl[l]["genotype"]) for l in b1_labels)
+assert [sc[("F", "WT")], sc[("F", "KO")], sc[("M", "WT")], sc[("M", "KO")]] == [8, 8, 7, 9]
+S16B_N = f"females {sc[('F','WT')]} WT, {sc[('F','KO')]} hetKO; males {sc[('M','WT')]} WT, {sc[('M','KO')]} hetKO"
+C["KO_PHENO"] = dict(ds="Cyp2c38 hetKO omics mice (CSB327 key; batch-1 organ records)", pl="Body and liver weight", unit="mice",
+                     n=f"F WT {sc[('F','WT')]}, F hetKO {sc[('F','KO')]}, M WT {sc[('M','WT')]}, M hetKO {sc[('M','KO')]}", total=str(len(b1)),
+                     ex=f"Batch-2 records ({len(org) - len(b1)}) not plotted (historical 53-record version: --omics-key=all). "
+                        "Organ row 8 carries a second label 19; inferred to be label 20 (pending confirmation). "
+                        f"Labels {', '.join(map(str, gflip))}: organ-table genotype disagrees with the key; key (protein-verified) used, pending confirmation.",
+                     conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv; data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv; "
+                        "results/current/03_*/cyp2c38_organ_weights/FigureS16B_collection_records.csv")
 
 # ---------------------------------------------------------------- knockdowns and treatments
 def kd_cols(path, why):
@@ -523,7 +542,7 @@ PANELS = [
  ("S15", "C", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS15C"),
  ("S15", "D", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS15D"),
  ("S16", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS16A"),
- ("S16", "B", "Liver and body weight, hetKO full cohort", ["KO_PHENO"], "females 13 WT, 13 hetKO; males 14 WT, 13 hetKO", "FigS16B"),
+ ("S16", "B", "Liver and body weight, hetKO omics mice (Fig 3H-K)", ["KO_PHENO"], S16B_N, "FigS16B"),
  ("S17", "A", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS17A"),
  ("S17", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS17B"),
  ("S18", "A", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS18A"),
@@ -639,7 +658,8 @@ disc("Fig S8C-D / Table S10", "38 mice were analysed", C["GDX_HR"]["n"], "Total 
 disc("Fig S24A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Phenotype sheet not in the repository; not re-checked.", "low")
 disc("Fig 1I-L, S3A", "n = 1,920", "published summary statistics only", "Men-versus-women contrast participant n not stated.", "low")
 disc("Fig S16B vs 3H", "This cohort is larger than the subset submitted for lipidomics and proteomics", C["KO_PHENO"]["n"],
-     "n matches. " + (f"Duplicate label(s) {', '.join(dup)}; " if dup else "") + "no documented join to the 32 omics mice.", "low")
+     "S16B now shows the 32 omics mice of Fig 3H-K (Workflow 19), so the legend sentence describes the historical 53-record version and should be revised. "
+     "Join assumptions pending confirmation: organ row 8 (second label 19) taken as label 20; labels 23, 24 and 27 use the key's genotype, not the organ table's.", "medium")
 disc("Methods: strains", "XO and XX female mice (XYZ; XYZ weeks old", "strain/source placeholders for XO, P14 and Western-diet cohorts",
      "Strain column carries XYZ where Methods does.", "medium")
 
