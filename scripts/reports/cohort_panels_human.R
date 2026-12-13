@@ -178,7 +178,7 @@ human_agreement_plot <- function(summary, zonal = FALSE) {
     ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .2))) +
     ggplot2::labs(x = if (zonal) "Mouse contrast" else "Donor age", y = "Mouse-biased genes with\nmatching human direction") +
     msp_theme() + ggplot2::theme(legend.position = "top")
-  msp_panel(plot, d, if (zonal) 92 else 60, 62)
+  msp_panel(plot, d, if (zonal) 92 else 48, 62)
 }
 
 human_correlation_plot <- function(summary) {
