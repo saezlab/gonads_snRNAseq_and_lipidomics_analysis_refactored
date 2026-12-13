@@ -1616,10 +1616,12 @@
       "sections": ["01"],
       "title": "FCG lipidomics by gonadal sex",
       "state": "output",
-      "workflows": [],
+      "workflows": ["31"],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_summary.csv"
       ],
+      "note": "Workflow 31 rebuilds the 1,254-species FCG matrix that Workflow 03 fits from the facility's mTIC-normalised, mode-merged export: 132 features in 18 non-analysed ontologies are dropped, and every lipid name and all but one cell match the tracked matrix to rounding.",
       "producer": "03"
     },
     {
@@ -2221,6 +2223,7 @@
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
       "30": "97e8126f2884d3ddf5f673bb2f88bc1b23e63e678261f409be13ef1f91654aee",
+      "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

@@ -4330,6 +4330,68 @@
       ]
     },
     {
+      "id": "31",
+      "name": "FCG lipid matrix rebuilt from the facility export",
+      "entrypoints": [
+        "scripts/workflows/31_fcg_lipid_matrix.py"
+      ],
+      "plan": "docs/workflow_plans/31_fcg_lipid_matrix.md",
+      "purpose": "Rebuild the 1,254-species FCG liver lipid matrix (data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.",
+      "status": "Executable; verified run 13 December 2026",
+      "inputs": [
+        {
+          "name": "FCG lipidomics facility export and the tracked analysis matrix",
+          "paths": [
+            "data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv",
+            "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "The export is rebuilt into the matrix; the matrix is the comparison target.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Rebuilt matrix, feature ledger and agreement check",
+          "paths": [
+            "<output>/fcg_lipid_matrix_rebuilt.csv",
+            "<output>/fcg_lipid_feature_ledger.csv",
+            "<output>/fcg_lipid_matrix_check.csv",
+            "<output>/fcg_lipid_matrix_summary.csv",
+            "<output>/input_sha256.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 13 December 2026 run (rebuilt matrix omitted: it equals the tracked matrix to rounding)",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_feature_ledger.csv",
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_check.csv",
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_summary.csv",
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/input_sha256.csv"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "Stops if the export repeats a lipid name, if two kept features share a name, if the rebuilt and tracked name sets differ, or if more than one cell differs beyond the two files' rounding (3 significant figures; 10 decimal places).",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data, docs or scripts.",
+      "commands": [
+        {
+          "command": "python3 -I scripts/workflows/31_fcg_lipid_matrix.py --output=results/runs/workflow31_fcg_lipid_matrix",
+          "effect": "Writes five CSV files in seconds (standard library only)."
+        }
+      ],
+      "notes": [
+        "TIC normalisation, the merge of negative- and positive-mode alignments and the one-ion-per-lipid curation were done by the lipidomics facility before export; the per-mode raw alignments were not delivered, so those steps are documented, not rerun."
+      ],
+      "evidence": [
+        "scripts/workflows/31_fcg_lipid_matrix.py"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [

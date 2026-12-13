@@ -45,6 +45,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [28](#workflow-28) | Executable; verified run 12 December 2026 | [28_zonation_sex_permutation.R](../scripts/workflows/28_zonation_sex_permutation.R) | [28_zonation_sex_permutation.md](workflow_plans/28_zonation_sex_permutation.md) |
 | [29](#workflow-29) | Executable; verified run 12 December 2026 | [29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R) | [29_zonation_sex_neutral_markers.md](workflow_plans/29_zonation_sex_neutral_markers.md) |
 | [30](#workflow-30) | Executable; verified run 13 December 2026 | [30_table_s30.py](../scripts/workflows/30_table_s30.py) | [30_table_s30.md](workflow_plans/30_table_s30.md) |
+| [31](#workflow-31) | Executable; verified run 13 December 2026 | [31_fcg_lipid_matrix.py](../scripts/workflows/31_fcg_lipid_matrix.py) | [31_fcg_lipid_matrix.md](workflow_plans/31_fcg_lipid_matrix.md) |
 | [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
 | [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
@@ -1934,6 +1935,46 @@ python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_ta
 - --manuscript=TXT prints whether each quoted legend or Methods phrase in TableS30_discrepancies.csv occurs in a plain-text manuscript export; nothing from the manuscript is written.
 
 **Code checked:** [scripts/workflows/30_table_s30.py](../scripts/workflows/30_table_s30.py).
+
+
+## Workflow 31
+
+**FCG lipid matrix rebuilt from the facility export — Executable; verified run 13 December 2026**
+
+Rebuild the 1,254-species FCG liver lipid matrix (data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.
+
+**Entry:** `scripts/workflows/31_fcg_lipid_matrix.py`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01)
+
+**Manuscript references** — [Table S1](../results/current_panels.md#tables1).
+
+**Validation:** Stops if the export repeats a lipid name, if two kept features share a name, if the rebuilt and tracked name sets differ, or if more than one cell differs beyond the two files' rounding (3 significant figures; 10 decimal places).
+
+**Writes / overwrite behavior:** Refuses an existing output directory and any path under results/current, results/figure_panels, data, docs or scripts.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG lipidomics facility export and the tracked analysis matrix<br>The export is rebuilt into the matrix; the matrix is the comparison target. | `data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv`<br>`data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Rebuilt matrix, feature ledger and agreement check | `<output>/fcg_lipid_matrix_rebuilt.csv`<br>`<output>/fcg_lipid_feature_ledger.csv`<br>`<output>/fcg_lipid_matrix_check.csv`<br>`<output>/fcg_lipid_matrix_summary.csv`<br>`<output>/input_sha256.csv` | --output |
+| Published 13 December 2026 run (rebuilt matrix omitted: it equals the tracked matrix to rounding) | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_feature_ledger.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_check.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_summary.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/input_sha256.csv` | promoted copy |
+
+**Command examples** (not executed by this documentation audit):
+
+Writes five CSV files in seconds (standard library only).
+
+```sh
+python3 -I scripts/workflows/31_fcg_lipid_matrix.py --output=results/runs/workflow31_fcg_lipid_matrix
+```
+
+**Important distinctions:**
+
+- TIC normalisation, the merge of negative- and positive-mode alignments and the one-ion-per-lipid curation were done by the lipidomics facility before export; the per-mode raw alignments were not delivered, so those steps are documented, not rerun.
+
+**Code checked:** [scripts/workflows/31_fcg_lipid_matrix.py](../scripts/workflows/31_fcg_lipid_matrix.py).
 
 
 ## Workflow 05b
