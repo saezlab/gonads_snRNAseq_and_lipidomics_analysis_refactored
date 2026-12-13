@@ -6,5 +6,4 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
-| 13 December 2026 | `90a4d6d..` this push (50 commits) | [2026-12-13_since_90a4d6d.md](2026-12-13_since_90a4d6d.md) |
-| 12 December 2026 | up to `90a4d6d` | No note was written for this push. |
+| 13 December 2026 | `origin/main..` (`38db275..`): the 12 and 13 December pushes, as one pull request | [2026-12-13_since_90a4d6d.md](2026-12-13_since_90a4d6d.md) (part 1: up to `90a4d6d`; part 2: after it) |
