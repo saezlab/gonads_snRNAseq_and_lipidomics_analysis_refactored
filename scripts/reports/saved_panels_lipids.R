@@ -283,7 +283,7 @@ msp_lipids <- function(panel, io, paths) {
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),
     S1D = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
-      GONADAL_COLORS, direction = -1, labels = 8L),
+      GONADAL_COLORS, labels = 8L),
     S1E = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
       "Lipid log2FC (FCG XYT versus WT XYT)", stats::setNames(unname(GONADAL_COLORS), c("WT XYT", "FCG XYT")), labels = 8L))
   msp_panel(result$plot, result$data, if (panel == "S1B") 53 else 76, if (panel == "S1B") 48 else 64)

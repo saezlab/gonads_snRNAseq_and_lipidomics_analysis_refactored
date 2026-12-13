@@ -1,0 +1,17 @@
+"model","contrast","n_mice","tested","FDR_le_005","rise_with_CYP2C38","fall_with_CYP2C38"
+"genotype_adjusted_within_group","female_slope",29,1237,0,0,0
+"primary_measured_sex_weighted","female_slope",29,1237,0,0,0
+"undetected_at_floor_all_32","female_slope",32,1237,0,0,0
+"unweighted_measured","female_slope",29,1237,0,0,0
+"genotype_adjusted_within_group","interaction_M_minus_F_slope",29,1237,0,0,0
+"primary_measured_sex_weighted","interaction_M_minus_F_slope",29,1237,0,0,0
+"undetected_at_floor_all_32","interaction_M_minus_F_slope",32,1237,0,0,0
+"unweighted_measured","interaction_M_minus_F_slope",29,1237,0,0,0
+"genotype_adjusted_within_group","male_slope",29,1237,1,1,0
+"primary_measured_sex_weighted","male_slope",29,1237,0,0,0
+"undetected_at_floor_all_32","male_slope",32,1237,0,0,0
+"unweighted_measured","male_slope",29,1237,0,0,0
+"genotype_adjusted_within_group","pooled_slope",29,1237,0,0,0
+"primary_measured_sex_weighted","pooled_slope",29,1237,0,0,0
+"undetected_at_floor_all_32","pooled_slope",32,1237,0,0,0
+"unweighted_measured","pooled_slope",29,1237,2,2,0

@@ -54,6 +54,7 @@ flowchart TD
   W04 --> MOON[Optional MOON and PKN extension]
   MOON --> MS[Figure S12B, S13A and Table S17 replay]
   W03 -->|S12B lipid colour| MS
+  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 4B]
 ```
 
 Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
@@ -198,6 +199,16 @@ Use `--panels=4A,S17B` for the compact FCG replay. The full FCG replay also
 uses the scored object's expression and count layers. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 
+The [all-nucleus QC and cell-type panels](docs/workflow_plans/19_manuscript_cohort_panels.md#fcg-all-nucleus-qc-and-cell-types)
+(S4A–E, S5A, S5C and S6A) read compact exports of the annotated FCG object.
+Write them once on the HPC with `00b_fcg_nucleus_exports.R`; rendering then
+needs neither Seurat nor the object.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
+  --input=results/runs/fcg_nucleus_exports_20261209 --output=results/runs/fcg_atlas
+```
+
 ### Local assay panel replay
 
 Workflow 19 also renders 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A
@@ -231,8 +242,8 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
 
 ### December phenotype, siRNA and sorting replays
 
-Workflow 19 renders [4B and S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#rna-fish-core-areas-and-cyp2c38-organ-weights)
-from the core-area and organ-weight tables. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+Workflow 19 renders [S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
+from the organ-weight table. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
 The [S22D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
@@ -245,18 +256,18 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/workflow19_sirna_efficiency_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
-  --input=../original_datasets \
   --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
-  --input=../original_datasets --output=results/runs/workflow19_sorted_lipids_20261209
+  --output=results/runs/workflow19_s22e_20261209
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
-is in the current Results tree. S22E supplies source analyses for the
-catalog while the class-association comparison remains pending.
+is in the current Results tree. S22E plots the per-mouse PC / PP ratios of
+PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
+lipidome-wide relative fits as source tables.
 
 ### Published human plasma lipid replay
 
@@ -292,11 +303,45 @@ and matches the saved FCG chromosome contrast. The second checks the seven
 contrast summaries from the executed B1 comparison.
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
-  --input="$handoff/large_transfer/xo_lipidomics" --output=results/runs/workflow19_xo_lipidomics_20261208_verified
+  --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/lipidomics_xo
+handoff=../James_code_base/3_requested_by_aurelien_20261208
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
+```
+
+### Whole-section RNA FISH zonation
+
+[Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md) segments one
+Cyp2e1/Cyp2f2 RNA FISH section from each of 17 csb177 mice into pericentral and
+periportal tissue and renders Figure 4B. The segmentation does not depend on
+staining intensity. A full run reads the raw slides from the analysis share and
+uses one LSF job per slide. Without the images, `--from-segmentation` re-runs the
+statistics and figures from the published label maps. Use that mode to produce the
+Workflow 23 run for the consolidated replay index; it reproduces the published
+tables and panel PNG byte for byte.
+
+```sh
+bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
+  --vsi=/omics/odcf/analysis/OE0538_projects/DO-0012/imaging/dkfz/20261204_gdx_fish \
+  --scheduler=lsf --output=results/runs/workflow23_gdx_rna_fish_20261209
+bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
+  --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
+  --output=results/runs/workflow23_figures_20261209
+```
+
+### MALDI-MSI lipid zonation
+
+[Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
+zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
+sex, one tissue-microarray core each) gives Figure 4H, S22F and Table S26;
+Experiment 2 (one whole section per sex) gives the whole-section images S22I–J, S22A
+and S22G; S22H compares the two. It reads only the derived tables in `data/maldi_msi/`
+and checks every statistic against the collaborator's notebook tables.
+
+```sh
+Rscript scripts/workflows/24_maldi_msi.R --validate-only
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261210
 ```
 
 ### Consolidated manuscript replay index
@@ -308,7 +353,28 @@ each result to its workflow and input provenance. Provide one `--run` per
 completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
-replay and source links.
+replay and source links. Table S15 has two components told apart by file name:
+S15a (enzyme panel, Workflow 26, Figure S10A-C) and S15b (enzyme knockdowns,
+Workflow 07, Figure S11C-D). Tables S18 and S29 are saved results that no run
+exports under those numbers (`"replay_export": false` in the manuscript index),
+so `--run 07` does not ask for them.
+
+Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
+(path and SHA-256) and write tables to `tables/`. The indexer accepts that
+layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
+every input. Workflow 19 supplies only Figure S16B from the phenotype cohort, so
+Workflow 23 alone supplies Figure 4B. Make the runs for 07, 24, 26 and S16B with:
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd_20261211
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
+Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S16B \
+  --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
+  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
+  --output=results/runs/workflow19_s16b_omics_20261213
+```
 
 ```sh
 run_dir=results/runs
@@ -328,10 +394,16 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_binding_overlap_20261208_verified" \
   --run 19 "$run_dir/workflow19_xo_lipidomics_20261208_verified" \
   --run 19 "$run_dir/workflow19_zonation_assignment_20261208_verified" \
-  --run 19 "$run_dir/workflow19_phenotypes_20261209_verified" \
+  --run 19 "$run_dir/workflow19_s16b_omics_20261213" \
   --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
   --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
-  --output "$run_dir/manuscript_replay_20261209_handoff"
+  --run 19 "$run_dir/workflow19_atlas_20261209_final" \
+  --run 23 "$run_dir/workflow23_figures_20261209" \
+  --run 07 "$run_dir/workflow07_enzyme_kd_20261211" \
+  --run 07 "$run_dir/workflow07_lipid_treatment" \
+  --run 24 "$run_dir/workflow24_maldi_20261213_review" \
+  --run 26 "$run_dir/workflow26_enzyme_panel_20261213" \
+  --output "$run_dir/manuscript_replay_20261213_review"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -349,8 +421,7 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261209_handoff \
-  --partial-run results/runs/workflow19_sorted_lipids_20261209 \
+  --replay results/runs/manuscript_replay_20261213_review \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 
@@ -421,7 +492,7 @@ Validation is workflow-specific. The complete reference describes its exact scop
 | --- | --- | --- |
 | Historical12/13 and phase wrappers05b/05c | Original two-marker inputs/networks selected by explicit historical registry keys | Do not substitute current zones; CF459 lacks matching expanded-marker input |
 | Independent11 and wrappers07b/07c | Whole-hepatocyte FCG, frozen04 pairs, independent KO data | No expanded-marker zonation dependency |
-| Historical human bulk liver (09) and Xenium (10) | External raw inputs and software/resources | The bulk liver comparison is archived. Xenium requires code and input review before end-to-end execution. |
+| Historical human bulk liver (09) and Xenium (10) | External raw inputs and software/resources | The bulk liver comparison is archived. Xenium (10) rebuilds its tables from the public BioImage Archive deposit S-BIAD3448 and checks them against the retained workbooks; its environment is `scripts/core/xenium/environment.yml`. |
 | COSMOS/MOON/PKN | Frozen factors/priors/extraction states and branch-specific references | Active optional extension; see [causal map](docs/CAUSAL_ANALYSIS_MAP.md); full fits have a separate pinned environment |
 
 [Organization/provenance](docs/REPOSITORY_ORGANIZATION.md) maps archived inputs/results and recovery by recorded path/SHA256. Historical manifests retain their original embedded paths and hashes. Strict historical code/plan snapshot QA may report drift after documentation edits; that differs from checking preserved scientific bytes or ordinary parent-cache validity. Do not update frozen hashes to conceal a mismatch.

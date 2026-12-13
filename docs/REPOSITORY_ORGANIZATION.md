@@ -61,6 +61,91 @@ records the previous and archived paths, sizes and SHA256 hashes for the files
 retired from `scripts/`. The release resolver maps the recorded source paths to
 the [archive](../miscellaneous/older_code/retired_20261203/README.md).
 
+On 9 December 2026 the whole-section RNA FISH zonation of 17 sham-operated and
+gonadectomised csb177 livers was added as [Workflow 23](workflow_plans/23_gdx_rna_fish_zonation.md).
+Its code and section metadata are byte-identical copies of the original analysis
+folder. Its published results under
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
+from a verified rerun in this repository. That run's panel replaced the six-core
+Figure 4B formerly rendered by Workflow 19. The superseded intensity-dependent
+readouts are archived in
+[`miscellaneous/older_code/gdx_rna_fish_superseded_20261209/`](../miscellaneous/older_code/gdx_rna_fish_superseded_20261209/README.md).
+The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each
+file's origin, size and SHA-256, and whether the rerun reproduced it.
+
+On 10 December 2026 the MALDI-MSI analysis was added as
+[Workflow 24](workflow_plans/24_maldi_msi.md). Its inputs in `data/maldi_msi/` are
+derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
+[data README](../data/maldi_msi/README.md)); its published results under
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` are recorded in
+`docs/provenance/maldi_msi_import_20261210.csv`.
+
+On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
+[Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
+as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are the curated
+MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
+delivered and stored hashes of each file, and of the published results under
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
+and `results/figure_panels/FigureS11/FigureS11{C,D}.*`, are in
+`docs/provenance/enzyme_knockdown_import_20261211.csv`.
+
+On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
+[Workflow 07](workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
+as `--lipid-treatment-only`. Its inputs in `data/metabolomics/lipid_treatment/` are the
+curated MS-DIAL exports of the second delivery of `20261113_Lipidomics_Hepatocytes_Exp3.tar`
+(CRLF converted to LF); the delivered and stored hashes of each file, and of the published
+results under
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/`,
+are in `docs/provenance/lipid_treatment_import_20261212.csv`.
+
+Also on 12 December 2026, the GH/STAT5 public reanalysis cited in the reviewer letter
+became [Workflow 25](workflow_plans/25_gh_stat5_public_reanalysis.md). Its four GEO
+workbooks are not shipped: `--fetch` places them in the gitignored
+`data/RNA/public_gh_stat5/`, and each run verifies them against
+`docs/provenance/gh_stat5_public_tables.csv`. The published run is
+`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.
+
+The chain-length enzyme panel followed as [Workflow 26](workflow_plans/26_enzyme_panel.md).
+It needs raw counts, so `scripts/maintenance/export_cell_type_counts.R` added two
+counts-only exports, `data/RNA/cell_type_counts/{fcg,gdx}_cell_types/` (17.6 MB), from
+the local `fcg_sci/fcg_pseudobulks.rds` and `gdx_sci/gdx_pseudobulks.rds`, with an exact
+round trip; see [the pseudobulk input guide](PSEUDOBULK_CSV_INPUTS.md#counts-only-cell-type-exports).
+The panel list is `data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, and the published run is
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
+
+[Workflow 27](workflow_plans/27_gonadectomy_reversal.md) scripts the gonadectomy reversal
+numbers in Results section 2 (85.0%, GO modules, TF activity) from tracked Workflow 02
+outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/`.
+
+Three tracked-output gaps were closed the same day. Table S4 had no tracked file,
+so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/`.
+Figure S22E's statistics existed only in the gitignored `results/runs/`, so they are
+now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
+`lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
+744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
+`ttop_full_list.RData` for lipid counts.
+
+[Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
+permutation for the 173 sex-polarised zonation genes; its run is in
+`results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
+[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 4A
+hepatocyte zones without sex-biased markers; its run is in
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
+Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
+`supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
+(reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14
+are not tracked yet because the cluster limma (3.62.2) differs from the one that rendered
+the panels (3.68.5); see the [Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
+[SUPPLEMENTARY_TABLE_FILES.md](SUPPLEMENTARY_TABLE_FILES.md) maps each table number to its
+tracked file.
+
+Also on 9 December 2026, [Workflow 10](workflow_plans/10_xenium_analysis.md) became a
+single script that rebuilds the Xenium workbooks from the public BioImage Archive deposit
+S-BIAD3448 and checks them against the retained ones. The collaborator's four scripts it
+replaces moved, unchanged, to
+[`miscellaneous/older_code/xenium_collaborator_superseded_20261209/`](../miscellaneous/older_code/xenium_collaborator_superseded_20261209/README.md);
+the [script relocation ledger](provenance/script_relocations_20261203.csv) records them.
+
 ## Archive map
 
 | Original location | New location | Dependency/status |

@@ -14,9 +14,13 @@ use their literal/default paths; `DATASETS` is not selected.
 
 This branch needs only the supplied lipid CSV and overview workbook plus R
 packages (including `car`). It has no RNA, zonation, Workflow02/03 result or MOFA
-input. Unlike03's43-mouse RNA intersection,08 retains all48 measured lipid mice:
-21 ovaries,22 FCG testes and five WT testes in the supplied roster. These are
-metadata counts verified in this audit, not a regenerated statistical result.
+input. Like Workflow 03, it uses only the 43 FCG mice (21 ovaries, 22 testes).
+Since 9 December 2026 it drops the five XYT-WT males with
+`load_metadata(exclude_wt = TRUE)` and stops unless 43 mice remain. Those males are
+reserved for the XYT versus XYT-WT comparison (Figure S1E). The earlier saved
+results counted them as testes (27). The rerun lowers the testis CVs. Two lipids
+still pass FDR < 0.05, but SHexCer(34:2;O2) is replaced by ST(27:0;O;S), and the
+class-level paired t-test p value moves from 0.086 to 0.040.
 
 CV is computed on supplied log2 abundances, and class values are per-mouse means
 of those log2 lipid values for classes with at least two species. The global

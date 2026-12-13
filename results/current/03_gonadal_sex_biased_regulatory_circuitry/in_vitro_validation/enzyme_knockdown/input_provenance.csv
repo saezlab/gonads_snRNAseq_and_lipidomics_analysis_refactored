@@ -1,0 +1,5 @@
+"path","bytes","sha256"
+"data/metabolomics/enzyme_knockdown/samples.csv",858,"2c5ea2afbdeff90a25d7db3b9dd509b5f735678c73eb7cf15c7b996e45902692"
+"data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",720655,"50ddd4fb5b868e625143edfd0563bac9181682b1e76c770f2e7f6c480ee26185"
+"data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",863370,"9b9d5f4c127ef458435dda4c969fea7643df74d21dbde6d73395cc60d39d7cf3"
+"results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",382310,"e756ae20a2b1f2518ef447ce410b373a0edf9fe1ce61eed6d03623e46eecad79"

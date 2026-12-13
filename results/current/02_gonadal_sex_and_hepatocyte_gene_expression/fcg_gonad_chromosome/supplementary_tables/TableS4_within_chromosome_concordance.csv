@@ -1,0 +1,5 @@
+"selection","assay","features","pearson_r_effect","pearson_r_moderated_t"
+"all_tested","lipid_species",1254,0.929526798018259,0.964912598779151
+"gonad_q_lt_05","lipid_species",744,0.953625021540299,0.977690487684519
+"all_tested","hepatocyte_genes",20123,0.682687811155179,0.709178112169315
+"gonad_q_lt_05","hepatocyte_genes",4069,0.903534650724556,0.905767164741045

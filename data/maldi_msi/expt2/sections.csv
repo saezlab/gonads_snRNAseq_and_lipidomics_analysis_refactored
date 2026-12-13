@@ -1,0 +1,3 @@
+section,sex,fish_image,affine_matrix,cyp2f2_threshold
+slide2_sec3_female,Female,slide2_section3.tif,slide2_sec3_female_affine_transform.txt,13500
+slide5_sec2_male,Male,slide5_section2.tif,slide5_sec2_male_affine_transform.txt,7500

@@ -1,0 +1,13 @@
+"method","group_a","group_b","n_genes","r"
+"original","f.g.v","f.s.v",12381,0.834
+"original","f.g.v","m.g.v",12381,0.806
+"original","f.g.v","m.s.v",12381,0.764
+"original","f.s.v","m.g.v",12381,0.816
+"original","f.s.v","m.s.v",12381,0.776
+"original","m.g.v","m.s.v",12381,0.813
+"alternate","f.g.v","f.s.v",12883,0.815
+"alternate","f.g.v","m.g.v",12883,0.783
+"alternate","f.g.v","m.s.v",12883,0.735
+"alternate","f.s.v","m.g.v",12883,0.797
+"alternate","f.s.v","m.s.v",12883,0.753
+"alternate","m.g.v","m.s.v",12883,0.803

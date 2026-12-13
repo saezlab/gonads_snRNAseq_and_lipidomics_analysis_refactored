@@ -16,6 +16,8 @@ Start with:
 - [Result lookup guide](docs/AGENT_GUIDE.md): concise query map.
 - [Provenance and archive map](docs/REPOSITORY_ORGANIZATION.md): original paths, archive locations, hashes and restoration.
 - [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md): what is included, what is external and the pre-commit check.
+- [Push handoffs](docs/handoffs/README.md): one dated note per push listing every change since the previous push.
+- [Corrections log](docs/corrections/README.md): one dated note for each mistake found in code, saved results or panels, with the fixing commit.
 - [Parallel manuscript results replay](docs/MANUSCRIPT_RESULTS_REPLAY.md): subsection layout, handoffs and comparison procedure.
 
 The executable release registry is [scripts/config/analysis_release.json](scripts/config/analysis_release.json). Current scientific outputs and historical reference inputs are different entries; they must not be substituted for one another.
@@ -65,7 +67,7 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12B and S13A and Table S17 in a fresh run |
 | Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2C, 1J–L, S3A and Tables S3a–b from the published lipidomes |
 
-Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) and collaborator Xenium scripts (10) need external inputs. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. Workflow10 has known execution blockers documented in its plan. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
+Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) needs external inputs; Xenium (10) downloads its six input files from BioImage Archive S-BIAD3448. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
 
 ## Figures and interpretation
 
@@ -83,8 +85,30 @@ Workflow 19's local assay replay links the original RNA-seq, sorted-cell
 lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
-The December phenotype, siRNA and sorting replays produce Figures 4B, S16B,
-S15C and S22D and the current Table S19.
+The December phenotype, siRNA and sorting replays produce Figures S16B,
+S15C and S22D and the current Table S19. Figure 4B, the whole-section RNA FISH
+zonation of sham-operated and gonadectomised livers, is produced by
+[Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
+panels (Figure 4H–J, S22A, S22F–H) and Table S26 are produced by
+[Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
+(Figure S11C–D and the knockdown component of Table S15) is
+[Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
+`--enzyme-kd-only`; the lipid-treatment lipidomics (Table S31) is
+[Workflow 07](docs/workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
+`--lipid-treatment-only`. The reviewer-letter reanalysis of public GH/STAT5
+perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
+[Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
+fetched with `--fetch` and are not shipped. The chain-length enzyme panel
+(Figure S10A–C and the panel part of Table S15) is
+[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports.
+The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
+TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
+The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
+genes is [Workflow 28](docs/workflow_plans/28_zonation_sex_permutation.md).
+The Figure 4A composition rescored without sex-biased zonation markers is
+[Workflow 29](docs/workflow_plans/29_zonation_sex_neutral_markers.md).
+[Supplementary table files](docs/SUPPLEMENTARY_TABLE_FILES.md) lists the tracked file
+for each supplementary table.
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
 The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.

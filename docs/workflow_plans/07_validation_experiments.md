@@ -13,6 +13,8 @@ not a maintained direct execution entry.
 | Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
+| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S11C–D and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
+| `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
 and saved KD files without writing. The fit later opens the structural reference.
@@ -60,6 +62,137 @@ Exact current full-network basenames are
 `cormat_Ovaries_portal_full_SIF.csv`, `cormat_ova_central_full_SIF.csv`.
 All are in `networks/` next to the selected checkpoint. Old `results/zonation/`
 paths occur only inside the frozen engine and are redirected by the zonal adapter.
+
+## Enzyme-knockdown lipidomics (Figure S11C–D)
+
+`--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
+hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
+Neg2, Cers6, Elovl3, Elovl6, Scd1 and Sgms1 siRNA, 48 h. 80% of each well was used for
+lipidomics and 20% for the CSB334 RNA-seq of Table S20a / S19. Inputs, delivery hashes
+and the roster are described in
+[`data/metabolomics/enzyme_knockdown/README.md`](../../data/metabolomics/enzyme_knockdown/README.md).
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd
+```
+
+**Intake.** Only the curated `Normalized_TIC` tables are read. The roster in `samples.csv`
+must match both ion-mode headers (class labels and injection order). Negative and positive
+mode are stacked (544 + 626 features, 9 pooled QCs each) and cleaned as the FCG and GDX
+lipid inputs were: internal standards (14) dropped; where one annotation is measured more
+than once the ion with the higher mean QC intensity is kept (212 dropped); names are
+canonicalised with `wp1_canonical_lipid()`; the repository-excluded classes and the
+acyl-sphingolipid ontologies are dropped (54). 890 lipids remain. `feature_ledger.csv`
+records every feature's fate.
+
+**Model.** limma on log2 TIC, one coefficient per siRNA plus an additive block for the four
+replicate sets (wells 1–6, 7–12, 13–18, 19–24), the design of the paired CSB334 RNA fit.
+Each knockdown is contrasted with Neg2; BH within each contrast. The unblocked fit (the
+April 2025 design) is kept as a sensitivity; its t statistics correlate 0.99 with the
+primary fit. Unlike the April analysis, the values are log2-transformed.
+
+**Statistics.**
+
+- `prespecified_chain_tests.csv`: two-sided Wilcoxon rank-sum tests of the knockdown t of
+  a species set against a reference set, with chains parsed by the Figure S11A–B rule
+  (`saved_panels_lipids.R::msp_lipid_chains`). Cers6: C16:0 N-acyl sphingolipids against
+  the other N-acyl-resolved sphingolipids. Sgms1: SM against all other lipids, and the
+  C16:0 N-acyl test. Scd1: chain-resolved glycerolipids carrying 16:1 or 18:1 against the
+  other chain-resolved glycerolipids. Each test is also applied to every other siRNA
+  (`prespecified = FALSE`) to separate a gene-specific effect from the shared transfection
+  response.
+- `fcg_gonadal_effect_spearman.csv`: Spearman correlation of each knockdown's t with the
+  FCG gonadal t (testes − ovaries, `ttop_full_list.RData`) over the 495 exactly matched
+  canonical names. A negative ρ means the knockdown moves the lipidome towards the
+  gonadal-female state.
+
+**Panels.** S11C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
+ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
+±20 for display. S11D: every species' knockdown t by lipid class (classes with ≥ 5
+species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
+ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
+CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
+9.0 × 10⁻¹⁶, Table S20a), so the manuscript reports it as an Elovl1 knockdown.
+
+**Results (run of 11 December 2026, primary model).**
+
+| Test | Set | Reference | Median t, set vs reference | p |
+| --- | --- | --- | --- | --- |
+| Cers6: C16:0 N-acyl sphingolipids | 10 | 85 | −10.7 vs +3.0 | 9.3 × 10⁻⁷ |
+| Sgms1: SM vs all other lipids | 48 | 842 | −6.0 vs +0.4 | 2.8 × 10⁻¹⁴ |
+| Sgms1: C16:0 N-acyl sphingolipids | 10 | 85 | −1.6 vs −0.9 | 0.58 |
+| Scd1: glycerolipids with 16:1 or 18:1 | 304 | 249 | −3.8 vs +3.2 | 1.6 × 10⁻²³ |
+
+Spearman ρ against the FCG gonadal effect (495 lipids): Scd1 −0.22 (p = 7.4 × 10⁻⁷),
+Elovl6 +0.16 (p = 4.3 × 10⁻⁴), Elovl3 −0.08 (0.08), Cers6 −0.04 (0.39), Sgms1 0.00 (1.0).
+
+**Specificity.** Each prespecified signature is far strongest in its own knockdown. The
+C16:0 sphingolipid decrease reaches p = 0.004 at most in another arm (Elovl6, median −3.7).
+SM falls with Sgms1 (median −6.0) and less with Elovl6 (−2.0, p = 2.8 × 10⁻⁸), and rises
+with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with Elovl3 against
+1.6 × 10⁻²³ with Scd1.
+
+**Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
+are wells, not animals, and many lipids pass BH in every contrast (404–684 of 890). That
+includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
+PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a description of this
+experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for
+gene-specific claims. The facility's own pairwise t-tests in the delivery are per ion mode
+and undeduplicated, and are not used.
+
+## Lipid-treatment lipidomics (Table S31)
+
+`--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
+experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
+Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S16A
+and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
+[`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
+```
+
+**Intake.** Identical to `--enzyme-kd-only`, reusing its reader, merge and chain annotation
+(`ekd_read_mode()`, `ekd_merge()` and `ekd_chains()`, which take the delivery's expected
+counts as an argument). Only `Normalized_TIC` is read. Negative and positive mode are
+stacked (408 + 704 features, 10 pooled QCs each): internal standards (18) dropped; the
+higher-QC ion kept where one annotation is measured more than once (237 dropped);
+repository-excluded classes dropped (21); one canonical-name collision resolved. 835 lipids
+remain. `feature_ledger.csv` records every feature's fate.
+
+**Model.** limma on log2 TIC, one coefficient per arm plus an additive block for the four
+replicate sets; each arm contrasted with vehicle, BH within each contrast. The unblocked fit
+is kept as a sensitivity; its t statistics correlate ≥ 0.996 with the primary fit in every
+arm.
+
+**Uptake.** `applied_species_uptake.csv` looks up each arm's applied species by its
+canonical name (`LTX_APPLIED`) rather than reporting the top mover, so a mislabelled arm
+fails instead of being confirmed. The run stops if LPS(18:0) appears.
+
+**Results (run of 12 December 2026, primary model).**
+
+| Arm | Applied species | Fold change | q | Rank by \|logFC\| in class | Lipids changed (q ≤ 0.05) | of which other classes |
+| --- | --- | --- | --- | --- | --- | --- |
+| C16-Cer | Cer(18:1;O2/16:0) | 5.2 | 4.2 × 10⁻¹⁴ | 1 of 39 | 1 | 0 |
+| C18-Cer | Cer(18:1;O2/18:0) | 39.8 | 2.7 × 10⁻¹⁸ | 1 of 39 | 3 | 1 |
+| C22-Cer | Cer(18:1;O2/22:0) | 23.8 | 1.2 × 10⁻¹⁸ | 1 of 39 | 285 (30 up, 255 down) | 272 |
+| C24-Cer | Cer(18:1;O2/24:1) | 6.2 | 1.1 × 10⁻⁴ | 1 of 39 | 25 | 17 |
+| SM | SM(18:0;O2/16:0) | 23.6 | 1.8 × 10⁻²¹ | 2 of 46 | 10 | 8 |
+| LPS | LPS(18:0) | not detected | — | — | 0 (lowest q = 0.46) | 0 |
+
+Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the values the
+manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
+mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
+response (Figure S16A).
+
+**Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
+LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
+treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated by the SM
+arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
+changed lipids.
 
 ## Figure 3F–G from saved inputs
 

@@ -27,16 +27,36 @@ wp1$wp1_ulm_run <- function(args, previous, intake) {
   stopifnot("--validate-only" %in% args, identical(intake, raw_intake))
   "validated"
 }
+wp1$wp1_pairing_run <- function(args, intake) {
+  calls[[length(calls) + 1L]] <<- list(phase = "pairing", args = args)
+  stopifnot(identical(intake, raw_intake))
+  "paired"
+}
 wp1$wp1_package_run(c("--validate-only", "--output=never_created_wp1",
   "--bootstraps=29", "--base-bootstraps=19", "--permutations=39", "--workers=1"))
-stopifnot(identical(vapply(calls, `[[`, character(1L), "phase"), c("intake", "ULM")),
+stopifnot(identical(vapply(calls, `[[`, character(1L), "phase"), c("intake", "ULM", "pairing")),
   get_option(calls[[1L]]$args, "bootstraps") == "19",
   get_option(calls[[2L]]$args, "bootstraps") == "29",
   get_option(calls[[1L]]$args, "permutations") == "39",
   get_option(calls[[2L]]$args, "output") == "never_created_wp1/ulm_followup",
-  calls[[2L]]$previous == "never_created_wp1", !dir.exists("never_created_wp1"))
+  calls[[2L]]$previous == "never_created_wp1", !dir.exists("never_created_wp1"),
+  "--validate-only" %in% calls[[3L]]$args,
+  get_option(calls[[3L]]$args, "output") == "never_created_wp1/protein_lipid_pairing",
+  get_option(calls[[3L]]$args, "permutations") == "39",
+  get_option(calls[[3L]]$args, "seed") == "20261209")
+calls <- list()
+wp1$wp1_package_run(c("--pairing-only", "--output=never_created_wp1", "--permutations=39",
+  "--pairing-permutations=59", "--pairing-seed=7", "--workers=1"))
+stopifnot(identical(vapply(calls, `[[`, character(1L), "phase"), c("intake", "pairing")),
+  "--validate-only" %in% calls[[1L]]$args, !"--validate-only" %in% calls[[2L]]$args,
+  get_option(calls[[2L]]$args, "output") == "never_created_wp1/protein_lipid_pairing",
+  get_option(calls[[2L]]$args, "permutations") == "59",
+  get_option(calls[[2L]]$args, "seed") == "7", !dir.exists("never_created_wp1"))
 expect_error(wp1$wp1_package_run("--unexpected"), "Unknown Workflow 11 option")
 expect_error(wp1$wp1_package_run(c("--output=a", "--output=b")), "Duplicate option")
+pairing_env <- new.env(parent = globalenv())
+sys.source("scripts/core/wp1_workflow.R", envir = pairing_env)
+expect_error(pairing_env$wp1_pairing_run("--bootstraps=9"), "Unknown protein-pairing option")
 
 wp2 <- new.env(parent = globalenv())
 sys.source("scripts/core/wp2_workflow.R", envir = wp2)

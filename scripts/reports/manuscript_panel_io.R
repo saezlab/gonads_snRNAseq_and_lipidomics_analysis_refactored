@@ -29,6 +29,38 @@ msp_theme <- function(size = 8) {
       legend.key.size = grid::unit(3, "mm"), plot.margin = ggplot2::margin(2, 2, 2, 2, "mm"))
 }
 
+# First-submission axis titles put the defining word in bold ("**Zonation** bias (logFC)"). With
+# second_line = TRUE the plain part goes on its own line, as in the original Figure 1C and 2D; that form is
+# ggtext markdown (plotmath atop() leaves a wide gap between lines), so the plot must also add
+# msp_markdown_titles() for that axis. The one-line form is plotmath and needs nothing extra.
+msp_axis_title <- function(bold, rest, second_line = FALSE) {
+  if (second_line) paste0("**", bold, "**<br>", rest) else bquote(bold(.(bold)) ~ .(rest))
+}
+
+msp_markdown_titles <- function(axes = c("x", "y")) {
+  elements <- list(x = ggtext::element_markdown(lineheight = 1.05),
+    y = ggtext::element_markdown(lineheight = 1.05, angle = 90))
+  do.call(ggplot2::theme, stats::setNames(elements[axes], paste0("axis.title.", axes)))
+}
+
+# P values as in the first-submission panels: italic p, two significant figures, and
+# "1.1 × 10^-6" rather than "1.1e-06" below 0.001. Returns plotmath; draw with parse = TRUE.
+msp_p_plotmath <- function(p) {
+  vapply(p, function(x) {
+    if (is.na(x)) return('""')
+    if (x >= .001) return(sprintf('italic(p) == "%s"', format(signif(x, 2), scientific = FALSE)))
+    e <- floor(log10(x)); m <- signif(x / 10^e, 2)
+    if (m >= 10) { m <- m / 10; e <- e + 1 }
+    sprintf('italic(p) == "%s" %%*%% 10^%d', format(m, nsmall = 1), e)
+  }, "")
+}
+
+# Facet strips as plain centred text, without the theme_classic box.
+msp_plain_strips <- function(size = 7) {
+  ggplot2::theme(strip.background = ggplot2::element_blank(),
+    strip.text = ggplot2::element_text(size = size, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
+}
+
 msp_require <- function(data, columns, key = NULL) {
   stopifnot(all(columns %in% names(data)), nrow(data) > 0)
   if (length(key)) stopifnot(all(key %in% names(data)), !anyNA(data[key]), !anyDuplicated(data[key]))

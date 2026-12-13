@@ -1,0 +1,13 @@
+"method","contrast","n_group_biased","n_zonation_biased","n_also_zonation_biased","pct"
+"original","female.wd_vs_female.sd",433,6755,318,73.4
+"original","male.sd_vs_female.sd",1334,6755,957,71.7
+"original","male.wd_vs_female.sd",2302,6755,1560,67.8
+"original","male.sd_vs_female.wd",1295,6755,962,74.3
+"original","male.wd_vs_female.wd",1030,6755,772,75
+"original","male.wd_vs_male.sd",910,6755,646,71
+"alternate","female.wd_vs_female.sd",532,7161,388,72.9
+"alternate","male.sd_vs_female.sd",1414,7161,1025,72.5
+"alternate","male.wd_vs_female.sd",2432,7161,1671,68.7
+"alternate","male.sd_vs_female.wd",1401,7161,1026,73.2
+"alternate","male.wd_vs_female.wd",1138,7161,857,75.3
+"alternate","male.wd_vs_male.sd",899,7161,630,70.1

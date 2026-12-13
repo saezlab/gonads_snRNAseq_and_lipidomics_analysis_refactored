@@ -1,0 +1,7 @@
+"population","summary","female","male","female_relative_to_male_percent","n_female_mice","n_male_mice","p_wilcox_per_mouse"
+"43 FCG mice","Median of per-mouse proportions",0.141668317812562,0.106688892217418,32.7863799765219,21,22,8.24005196473601e-05
+"43 FCG mice","Mean of per-mouse proportions",0.148139903141412,0.110560093297156,33.9903926665942,21,22,8.24005196473601e-05
+"43 FCG mice","Pooled nuclei",0.145090158538457,0.106204073015013,36.6144954892137,21,22,8.24005196473601e-05
+"43 FCG mice and 5 XYT-WT males, as figure_s6.R counted","Median of per-mouse proportions",0.141668317812562,0.107175090252708,32.1839967463736,21,27,0.00012845857552042
+"43 FCG mice and 5 XYT-WT males, as figure_s6.R counted","Mean of per-mouse proportions",0.148139903141412,0.113694114490611,30.2968969019457,21,27,0.00012845857552042
+"43 FCG mice and 5 XYT-WT males, as figure_s6.R counted","Pooled nuclei",0.145090158538457,0.10960401544752,32.3766815896698,21,27,0.00012845857552042

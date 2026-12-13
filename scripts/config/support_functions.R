@@ -341,13 +341,25 @@ magicPlotMaker <- function(df, outpath = ".", targets = NULL, no_pca_label = FAL
 #'@param targets A n*2 dataframe, where n is the number of samples. First column correspond to samples, second column correspond to conditions.
 #'@param comparisons a list of numeric vectors. Each vector represent which condition should be conpared. Example :
 #'c(2,-1) means that the first condition should be substracted from second condition. Vectors can be more than two element for complex contrasts.
+#'A character vector names the conditions instead: c("XXT", "XXO") means XXT minus XXO
+#'(first name positive, the others negative). Names are matched against the same
+#'first-appearance order the design matrix uses, so they do not depend on sample order.
 #'@return a contrast matrix
 makeContrastsAlt <- function(targets, comparisons)
 {
-  cont.matrix <- matrix(0,nrow = length(unique(targets$condition)), ncol = length(comparisons))
+  conditions <- unique(targets$condition)
+  cont.matrix <- matrix(0,nrow = length(conditions), ncol = length(comparisons))
   i <- 1
   for (comparison in comparisons)
   {
+    if (is.character(comparison))
+    {
+      positions <- match(comparison, conditions)
+      if (anyNA(positions))
+        stop("Unknown condition(s) in contrast: ", paste(comparison[is.na(positions)], collapse = ", "),
+             ". Available: ", paste(conditions, collapse = ", "))
+      comparison <- c(positions[1], -positions[-1])
+    }
     for (j in 1:length(comparison))
     {
       cont.matrix[abs(comparison[j]),i] <- cont.matrix[abs(comparison[j]),i]+(comparison[j]/abs(comparison[j]))

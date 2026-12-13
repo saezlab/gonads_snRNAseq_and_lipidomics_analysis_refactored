@@ -25,7 +25,7 @@ The runner builds a private working directory with links to the current inputs a
 
 Workflow01 writes isolated RNA exports. The shipped split CSVs and metadata remain the inputs to the downstream whole-cell workflows, so a different local RNA object cannot silently replace the release inputs. The replay records the re-export checksums for comparison. Workflow04 uses the exact retained 5–15 factor HDF5 set in read-only reuse mode and verifies the files' checksums after execution.
 
-Workflow 00 documents the original external preprocessing. Xenium 10 requires collaborator imaging inputs and runtime. The [manuscript index](../results/current_panels.md) identifies retained assay results, external handoffs and the component panels and tables for figures assembled outside the replay. Workflow 09 is archived for the earlier human bulk liver comparison.
+Workflow 00 documents the original external preprocessing. Xenium 10 rebuilds its tables from the public BioImage Archive deposit S-BIAD3448; the saved-panel renderer draws Figures 2F and 4D from such a run with `--input-root`. The [manuscript index](../results/current_panels.md) identifies retained assay results, external handoffs and the component panels and tables for figures assembled outside the replay. Workflow 09 is archived for the earlier human bulk liver comparison.
 
 ## Local comparison
 

@@ -1,0 +1,14 @@
+measure,value
+export_features,1386
+excluded_ontology_features,132
+excluded_ontologies,18
+kept_lipids,1254
+samples,48
+tracked_matrix_lipids,1254
+lipids_only_in_tracked,0
+lipids_only_in_rebuilt,0
+lipids_within_export_rounding,1253
+lipids_with_a_value_beyond_rounding,1
+cells_beyond_rounding,1
+cells_agreeing_only_on_ten_decimal_rounding,42
+largest_relative_difference,"0.49 (PI(18:0_22:1), sx42-35)"

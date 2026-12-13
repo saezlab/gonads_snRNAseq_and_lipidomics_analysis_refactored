@@ -47,7 +47,26 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   result
 }
 
+# The curated exports are tracked under data/metabolomics/spatial_sorting/<delivery>/<mode>/;
+# the original core-facility tar (one zip per ion mode) is still accepted.
+SORTED_DELIVERIES <- c(metabolites = "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
+  lipids = "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1")
+
+sorted_input_files <- function(paths) {
+  unlist(lapply(paths, function(path) {
+    if (dir.exists(path)) sort(list.files(path, recursive = TRUE, full.names = TRUE)) else path
+  }), use.names = FALSE)
+}
+
+cohort_file_provenance <- function(paths) {
+  files <- sorted_input_files(paths)
+  data.frame(path = files, resolved_path = files,
+    sha256 = unname(vapply(files, digest::digest, character(1L), file = TRUE, algo = "sha256")),
+    sha256_scope = "file_bytes", verification = "direct_file_bytes")
+}
+
 assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/RawData_curated_raw.txt") {
+  if (dir.exists(path)) return(readLines(file.path(path, mode, export), warn = FALSE))
   if (!endsWith(path, ".tar")) return(readLines(path, warn = FALSE))
   archive_dir <- tempfile("sorted_lipids_")
   dir.create(archive_dir)
@@ -58,9 +77,11 @@ assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/Ra
   status <- utils::untar(path, files = member, exdir = archive_dir)
   zip <- file.path(archive_dir, member)
   stopifnot(status == 0L, file.exists(zip))
-  input <- unz(zip, export, open = "r")
-  on.exit(close(input), add = TRUE, after = FALSE)
-  readLines(input, warn = FALSE)
+  # Extract the member to a file: some R builds cannot stream a zip member
+  # through unz() ("seek not enabled for this connection").
+  extracted <- utils::unzip(zip, files = export, exdir = archive_dir)
+  stopifnot(length(extracted) == 1L, file.exists(extracted))
+  readLines(extracted, warn = FALSE)
 }
 
 assay_sorted_lipid_panel <- function(path, reference) {

@@ -165,8 +165,9 @@ msp_xenium <- function(panel, io, paths) {
       ggplot2::scale_x_continuous(position = "top", breaks = c(0, 100, 200), labels = c("0", "100", "≥200")) +
       ggplot2::scale_y_reverse(breaks = c(-5, 0, 5)) +
       ggplot2::labs(x = expression(-log[10]("adjusted p")), y = "Xenium sex logFC (testes vs ovaries)") +
-      msp_theme() + ggplot2::theme(legend.position = "bottom")
-    return(msp_panel(p, list(points = d, labels = examples), 61, 62))
+      msp_theme() + ggplot2::theme(legend.position = "bottom", legend.direction = "vertical",
+        plot.margin = ggplot2::margin(4, 6, 4, 4))
+    return(msp_panel(p, list(points = d, labels = examples), 38, 62))
   }
   zone <- io$sheet(paths$xenium, "Portal_vs_Central")
   msp_require(zone, c("logfoldchanges", "pvals_adj"), "names")
@@ -202,7 +203,7 @@ msp_expression <- function(panel, io, paths) {
   if (panel == "S6B") return(msp_pathway_heatmap(io, paths))
   if (panel == "S7B") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Hepatocyte log2FC (XXT vs XXO)",
-      stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", direction = -1, cap = 25)
+      stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", cap = 25)
   } else {
     genes <- io$csv(paths$xenium_panel)
     effects <- msp_rna_effects(io, paths, "Testes vs Ovaries")

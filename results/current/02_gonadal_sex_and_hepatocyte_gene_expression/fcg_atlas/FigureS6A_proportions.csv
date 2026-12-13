@@ -1,0 +1,21 @@
+"axis","grp","cell_type","n_nuclei","proportion"
+"Chromosomal sex","XX","Cholangiocytes",1567,0.00770266816099412
+"Chromosomal sex","XX","Endothelial cells",29076,0.142924556125759
+"Chromosomal sex","XX","Hepatocytes",135751,0.667290941622918
+"Chromosomal sex","XX","Immune cells",24546,0.12065711083584
+"Chromosomal sex","XX","Stellate cells",12496,0.0614247232544879
+"Chromosomal sex","XY","Cholangiocytes",1561,0.00721116089989375
+"Chromosomal sex","XY","Endothelial cells",29674,0.13708135076454
+"Chromosomal sex","XY","Hepatocytes",144869,0.669233612047859
+"Chromosomal sex","XY","Immune cells",27906,0.128913937266134
+"Chromosomal sex","XY","Stellate cells",12460,0.0575599390215734
+"Gonadal sex","Ovaries","Cholangiocytes",1596,0.00789969955403325
+"Gonadal sex","Ovaries","Endothelial cells",27293,0.135091791934981
+"Gonadal sex","Ovaries","Hepatocytes",132149,0.654096113011241
+"Gonadal sex","Ovaries","Immune cells",29313,0.145090158538457
+"Gonadal sex","Ovaries","Stellate cells",11682,0.0578222369612885
+"Gonadal sex","Testes","Cholangiocytes",1532,0.00703161933787115
+"Gonadal sex","Testes","Endothelial cells",31457,0.144382277748964
+"Gonadal sex","Testes","Hepatocytes",148471,0.681456628402785
+"Gonadal sex","Testes","Immune cells",23139,0.106204073015013
+"Gonadal sex","Testes","Stellate cells",13274,0.0609254014953666

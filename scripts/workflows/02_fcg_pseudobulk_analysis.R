@@ -323,7 +323,19 @@ cat("\n")
 # Save results
 cat("Saving differential expression results...\n")
 save(ttop_full_list, file = "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData")
-cat("  Saved: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData\n\n")
+cat("  Saved: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData\n")
+
+# The same tables in long format (one row per gene, contrast and cell type).
+ttop_full_long <- do.call(rbind, lapply(names(ttop_full_list), function(contrast_name) {
+  do.call(rbind, lapply(names(ttop_full_list[[contrast_name]]), function(cell_type) {
+    table <- ttop_full_list[[contrast_name]][[cell_type]]
+    data.frame(gene = table$ID, contrast = contrast_name, cell_type = cell_type, logFC = table$logFC,
+      AveExpr = table$AveExpr, P.Value = table$P.Value, adj.P.Val = table$adj.P.Val, B = table$B)
+  }))
+}))
+write.csv(ttop_full_long, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv",
+  row.names = FALSE)
+cat("  Saved: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv\n\n")
 
 # ==============================================================================
 # STEP 3B: Gonadosectomy (GDX) Differential Analysis

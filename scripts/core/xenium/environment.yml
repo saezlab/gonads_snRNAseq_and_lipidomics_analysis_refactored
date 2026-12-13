@@ -1,0 +1,19 @@
+# Environment for Workflow 10 (Xenium). Versions are pinned close to the collaborator's
+# 2024 analysis: pandas < 2 (the original used ExcelWriter.save) and scanpy 1.9, which
+# needs matplotlib < 3.9.
+name: fcgl-xenium
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - scipy=1.11
+  - pandas=1.5.3
+  - anndata=0.10.5
+  - scanpy=1.9.8
+  - matplotlib=3.8
+  - statsmodels
+  - h5py
+  - shapely=2.0
+  - openpyxl=3.1

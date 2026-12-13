@@ -1,0 +1,16 @@
+"id","cited","reproduced","matches"
+"sex_biased_genes",4103,4103,TRUE
+"opposite_sign_genes",3486,3486,TRUE
+"opposite_sign_pct",85,85,TRUE
+"tf_tested",367,367,TRUE
+"tf_reversal_pearson_r",-0.65,-0.65,TRUE
+"tf_Nr1i3_sex_score",-5.43,-5.43,TRUE
+"tf_Ppara_sex_score",-5.81,-5.81,TRUE
+"tf_Dbp_sex_score",-4.72,-4.72,TRUE
+"tf_Nr1i3_sex_fdr",1e-05,1e-05,TRUE
+"tf_Ppara_sex_fdr",2.3e-06,2.3e-06,TRUE
+"tf_Dbp_sex_fdr",0.00029,0.00029,TRUE
+"gene_Cux2_sex_t",-5.85,-5.85,TRUE
+"gene_Cux2_male_gdx_t",3.62,3.62,TRUE
+"gene_Bcl6_sex_t",3.92,3.92,TRUE
+"gene_Bcl6_male_gdx_t",-1.53,-1.53,TRUE

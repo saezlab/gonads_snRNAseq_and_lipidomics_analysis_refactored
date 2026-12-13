@@ -1,6 +1,6 @@
-# Guard nucleus denominators, P14 rank bands, pump roster and donor eligibility.
+# Guard nucleus denominators, P14 rank bands, pump roster, donor eligibility and atlas summaries.
 source("scripts/workflows/19_manuscript_cohort_panels.R")
-for (cohort in c("fcg", "gdx", "human", "p14")) {
+for (cohort in c("atlas", "fcg", "gdx", "human", "p14")) {
   source(file.path("scripts/reports", paste0("cohort_panels_", cohort, ".R")))
 }
 
@@ -21,6 +21,23 @@ points <- composition$data$points
 stopifnot(points$proportion[points$sample_name == "fixture1" & points$zone == "Pericentral"] == 2 / 5,
   composition$data$per_mouse$n_unassigned[1] == 2,
   sum(composition$data$wilcoxon$n_female) == 4)
+
+cells <- data.frame(sample_name = rep(c("f1", "f2", "m1", "m2"), c(4, 2, 5, 3)),
+  group = rep(c("XXO", "XYO", "XXT", "XYT"), c(4, 2, 5, 3)),
+  gonadal_type = rep(c("Ovaries", "Testes"), c(6, 8)), allosome_type = rep(c("XX", "XY", "XX", "XY"), c(4, 2, 5, 3)),
+  cell_type = c("Immune cells", rep("Hepatocytes", 3), "Immune cells", "Stellate cells",
+    "Immune cells", rep("Hepatocytes", 4), rep("Endothelial cells", 3)),
+  nCount_RNA = c(100, 200, 300, 400, 50, 70, 10, 20, 30, 40, 50, 5, 6, 7), nFeature_RNA = 5,
+  percent_mt = 1, xist_counts = c(rep(3, 4), 0, 0, rep(3, 5), 0, 0, 0), chrY_counts = c(rep(0, 4), 2, 2, rep(0, 5), 1, 1, 1))
+qc <- atlas_sample_qc(cells)
+stopifnot(identical(as.character(qc$group), atlas_groups), identical(qc$n_nuclei, c(4L, 2L, 5L, 3L)),
+  identical(qc$median_umis, c(250, 60, 30, 6)), identical(qc$chrY_counts, c(0, 4, 0, 3)))
+immune <- atlas_immune_summary(cells, "fixture")
+stopifnot(isTRUE(all.equal(immune$female, c(.375, .375, 1 / 3))), isTRUE(all.equal(immune$male, c(.1, .1, 1 / 8))),
+  isTRUE(all.equal(immune$female_relative_to_male_percent[3L], 100 * (8 / 3 - 1))), all(immune$n_female_mice == 2L))
+pooled <- atlas_composition_panel(cells)$data$proportions
+stopifnot(all(abs(tapply(pooled$proportion, paste(pooled$axis, pooled$grp), sum) - 1) < 1e-12),
+  isTRUE(all.equal(pooled$proportion[pooled$grp == "Ovaries" & pooled$cell_type == "Immune cells"], 1 / 3)))
 
 gdx <- data.frame(sequencing_name = paste0("csb177_", seq_len(38L)),
   group = rep(names(gdx_hormone_group_sizes), gdx_hormone_group_sizes), pump_status = "yes")
@@ -51,4 +68,4 @@ stopifnot(nrow(geo) == 40L, nrow(eligible) == 36L,
   sum(eligible$sex == "male" & eligible$age_upper <= 50) == 5L)
 stopifnot(nrow(human_join_roster(eligible, geo)) == 36L,
   inherits(try(human_join_roster(geo[!geo$eligible, ], geo), silent = TRUE), "try-error"))
-cat("PASS: nucleus CSV identifiers and denominator, GDX pump roster, P14 rank-band denominators and GEO donor eligibility.\n")
+cat("PASS: nucleus CSV identifiers and denominator, atlas per-mouse and immune summaries, GDX pump roster, P14 rank-band denominators and GEO donor eligibility.\n")

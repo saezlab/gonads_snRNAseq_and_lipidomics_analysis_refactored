@@ -1,0 +1,4 @@
+"path","resolved_path","sha256","sha256_scope","verification"
+"$FCGL_ROOT/p14_sci/p14_pseudobulks.rds","$FCGL_ROOT/p14_sci/p14_pseudobulks.rds","82e237f0c3eb063e99480ae888efdf012682a78d31a1edd67bf5ac6189c31151","file_bytes","direct_file_bytes"
+"$FCGL_ROOT/fcg_sci/fcg_pseudobulks.rds","$FCGL_ROOT/fcg_sci/fcg_pseudobulks.rds","acba13798b3485d31d1175132975a265cde26dbbca1b254cdc2211bc951ceeb5","file_bytes","direct_file_bytes"
+"$FCGL_ROOT/gdx_sci/gdx_pseudobulks.rds","$FCGL_ROOT/gdx_sci/gdx_pseudobulks.rds","6b3d58eafafb95207f0f760f6acb0c0d3668f6192e0bf2d50fa5fba6d325a9af","file_bytes","direct_file_bytes"

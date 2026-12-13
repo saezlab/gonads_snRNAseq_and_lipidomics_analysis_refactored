@@ -1,0 +1,9 @@
+"cohort","description","method","n_female","n_male","difference","se","p_wilcox_saved","p_z","I2","tau2","fcg_fixed_weight","difference_points"
+"fcg","FCG, gonadal females vs males","alternate",21,22,0.0417690219035588,0.0138924212623059,0.00301427590306251,NA,NA,NA,NA,4.17690219035588
+"fcg","FCG, gonadal females vs males","original",21,22,0.168915941392194,0.0180235678979253,1.27370434861192e-10,NA,NA,NA,NA,16.8915941392194
+"gdx","Gonadectomy cohort, sham females vs sham males","alternate",6,6,0.0272117981543362,0.0358619133562112,0.588744588744589,NA,NA,NA,NA,2.72117981543362
+"gdx","Gonadectomy cohort, sham females vs sham males","original",6,6,0.132041423211885,0.0605680902954468,0.0649350649350649,NA,NA,NA,NA,13.2041423211885
+"cf453","CF453, standard-diet females vs males","alternate",7,7,-0.023369831871866,0.0293221617657859,1,NA,NA,NA,NA,-2.3369831871866
+"cf453","CF453, standard-diet females vs males","original",7,7,0.109386204560462,0.0251548163474924,0.00233100233100233,NA,NA,NA,NA,10.9386204560462
+"pooled_fixed","Inverse-variance fixed effect","alternate",34,35,0.0295420437378332,0.0118494737312262,NA,0.0126629540815509,0.504343859186361,0.000661237797099617,0.727515477262576,2.95420437378333
+"pooled_random","DerSimonian-Laird random effects","alternate",34,35,0.0202876306014051,0.0206653330738079,NA,0.326236383203285,0.504343859186361,0.000661237797099617,0.727515477262576,2.02876306014051

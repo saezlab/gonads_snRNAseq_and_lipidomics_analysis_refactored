@@ -1,0 +1,446 @@
+"gene","group","cell_type","value"
+"Aacs","Acyl-CoA pool","Hepatocytes",6.18044890477793
+"Abcd3","Acyl-CoA pool","Hepatocytes",9.34655741922673
+"Acaa2","Acyl-CoA pool","Hepatocytes",8.07298560396669
+"Acnat1","Acyl-CoA pool","Hepatocytes",5.26220905038592
+"Acnat2","Acyl-CoA pool","Hepatocytes",5.57401372977921
+"Acot1","Acyl-CoA pool","Hepatocytes",3.53564698131043
+"Acot11","Acyl-CoA pool","Hepatocytes",3.75172321560882
+"Acot12","Acyl-CoA pool","Hepatocytes",8.57412368720767
+"Acot13","Acyl-CoA pool","Hepatocytes",4.792637909116
+"Acot2","Acyl-CoA pool","Hepatocytes",2.6021181480006
+"Acot3","Acyl-CoA pool","Hepatocytes",3.04465001596387
+"Acot4","Acyl-CoA pool","Hepatocytes",5.77129229834434
+"Acot6","Acyl-CoA pool","Hepatocytes",1.34926895832302
+"Acot7","Acyl-CoA pool","Hepatocytes",4.94815943500724
+"Acot8","Acyl-CoA pool","Hepatocytes",3.78730517439129
+"Acot9","Acyl-CoA pool","Hepatocytes",2.38041972214784
+"Acsbg1","Acyl-CoA pool","Hepatocytes",1.65750752823447
+"Acsbg2","Acyl-CoA pool","Hepatocytes",1.48235862254907
+"Acsbg3","Acyl-CoA pool","Hepatocytes",2.4441346336453
+"Acsf2","Acyl-CoA pool","Hepatocytes",7.10113552070558
+"Acsf3","Acyl-CoA pool","Hepatocytes",3.45893048555976
+"Acsl1","Acyl-CoA pool","Hepatocytes",10.2704655293593
+"Acsl3","Acyl-CoA pool","Hepatocytes",6.77881170585141
+"Acsl4","Acyl-CoA pool","Hepatocytes",7.20482147176766
+"Acsl5","Acyl-CoA pool","Hepatocytes",7.43749681839334
+"Acsm1","Acyl-CoA pool","Hepatocytes",8.50941605330041
+"Acsm2","Acyl-CoA pool","Hepatocytes",1.01322449543472
+"Acsm3","Acyl-CoA pool","Hepatocytes",6.02112865924775
+"Acsm5","Acyl-CoA pool","Hepatocytes",7.62595815728054
+"Acss1","Acyl-CoA pool","Hepatocytes",0.549764296992793
+"Acss2","Acyl-CoA pool","Hepatocytes",8.66107484232835
+"Acss3","Acyl-CoA pool","Hepatocytes",8.24366369167335
+"Baat","Acyl-CoA pool","Hepatocytes",7.71742198999722
+"Cln5","Acyl-CoA pool","Hepatocytes",3.04168726392777
+"Desi1","Acyl-CoA pool","Hepatocytes",5.73028446476954
+"Desi2","Acyl-CoA pool","Hepatocytes",7.99339292135895
+"Hadha","Acyl-CoA pool","Hepatocytes",7.42762572126525
+"Hibch","Acyl-CoA pool","Hepatocytes",7.03620252472881
+"Hnf4a","Acyl-CoA pool","Hepatocytes",8.30640789246167
+"Mblac2","Acyl-CoA pool","Hepatocytes",5.60174829969679
+"Pla2g6","Acyl-CoA pool","Hepatocytes",4.79828243689458
+"Ppt1","Acyl-CoA pool","Hepatocytes",3.51489219805096
+"Ppt2","Acyl-CoA pool","Hepatocytes",2.07103653725376
+"Slc27a1","Acyl-CoA pool","Hepatocytes",2.3244065160354
+"Slc27a2","Acyl-CoA pool","Hepatocytes",9.92266683827737
+"Slc27a3","Acyl-CoA pool","Hepatocytes",0.850781736511611
+"Slc27a4","Acyl-CoA pool","Hepatocytes",2.99292735292658
+"Slc27a5","Acyl-CoA pool","Hepatocytes",6.58165807853725
+"Slc27a6","Acyl-CoA pool","Hepatocytes",3.44337585863212
+"Them4","Acyl-CoA pool","Hepatocytes",6.78023981915362
+"Them7","Acyl-CoA pool","Hepatocytes",7.10916396858852
+"Acaca","De novo synthesis","Hepatocytes",10.0714884531966
+"Acacb","De novo synthesis","Hepatocytes",7.47562191923181
+"Cbr4","De novo synthesis","Hepatocytes",3.75656038284177
+"Fasn","De novo synthesis","Hepatocytes",7.50857895693785
+"Oxsm","De novo synthesis","Hepatocytes",3.34891736258265
+"Cyb5a","Desaturation","Hepatocytes",8.58246151895352
+"Degs1","Desaturation","Hepatocytes",4.0461430496966
+"Fads1","Desaturation","Hepatocytes",6.27605333747403
+"Fads2","Desaturation","Hepatocytes",8.7484054017269
+"Peds1","Desaturation","Hepatocytes",2.42139570659579
+"Scd1","Desaturation","Hepatocytes",8.29867540345286
+"Scd2","Desaturation","Hepatocytes",0.489650592270947
+"Scd3","Desaturation","Hepatocytes",1.19777114596792
+"Elovl1","Elongation cycle","Hepatocytes",3.41333866171107
+"Elovl2","Elongation cycle","Hepatocytes",8.59496713803847
+"Elovl3","Elongation cycle","Hepatocytes",3.84419103745981
+"Elovl4","Elongation cycle","Hepatocytes",0.989758345833564
+"Elovl5","Elongation cycle","Hepatocytes",8.8967854515019
+"Elovl6","Elongation cycle","Hepatocytes",9.03017330393961
+"Elovl7","Elongation cycle","Hepatocytes",1.52210925590452
+"Hacd1","Elongation cycle","Hepatocytes",4.02844595638283
+"Hacd2","Elongation cycle","Hepatocytes",8.32165169792025
+"Hacd3","Elongation cycle","Hepatocytes",7.71484668321955
+"Hacd4","Elongation cycle","Hepatocytes",0.536874045135606
+"Hsd17b12","Elongation cycle","Hepatocytes",7.8641987409859
+"Pecr","Elongation cycle","Hepatocytes",7.17574537543004
+"Tecr","Elongation cycle","Hepatocytes",6.13442165495397
+"Cers2","Sphingoid base and N-acyl length","Hepatocytes",4.28621141161926
+"Cers3","Sphingoid base and N-acyl length","Hepatocytes",1.73895186413143
+"Cers4","Sphingoid base and N-acyl length","Hepatocytes",0.752846292677395
+"Cers5","Sphingoid base and N-acyl length","Hepatocytes",2.25709897677718
+"Cers6","Sphingoid base and N-acyl length","Hepatocytes",8.30670775944341
+"Sptlc1","Sphingoid base and N-acyl length","Hepatocytes",4.88138414148911
+"Sptlc2","Sphingoid base and N-acyl length","Hepatocytes",6.25960577044735
+"Sptlc3","Sphingoid base and N-acyl length","Hepatocytes",2.64647933661544
+"Sptssa","Sphingoid base and N-acyl length","Hepatocytes",4.711337690135
+"Sptssb","Sphingoid base and N-acyl length","Hepatocytes",0.853644424351925
+"Tlcd3b","Sphingoid base and N-acyl length","Hepatocytes",1.09155326766833
+"Aacs","Acyl-CoA pool","Endothelial cells",4.13512186071763
+"Abcd3","Acyl-CoA pool","Endothelial cells",7.26875628394185
+"Acaa2","Acyl-CoA pool","Endothelial cells",6.46916200240918
+"Acnat1","Acyl-CoA pool","Endothelial cells",2.76828658485561
+"Acnat2","Acyl-CoA pool","Endothelial cells",2.95128746114128
+"Acot1","Acyl-CoA pool","Endothelial cells",2.04727007835885
+"Acot11","Acyl-CoA pool","Endothelial cells",4.38081489514527
+"Acot12","Acyl-CoA pool","Endothelial cells",5.55007858047762
+"Acot13","Acyl-CoA pool","Endothelial cells",4.11436280470171
+"Acot2","Acyl-CoA pool","Endothelial cells",2.70743524713538
+"Acot3","Acyl-CoA pool","Endothelial cells",2.24161216573216
+"Acot4","Acyl-CoA pool","Endothelial cells",3.67684869235883
+"Acot6","Acyl-CoA pool","Endothelial cells",1.06647385852278
+"Acot7","Acyl-CoA pool","Endothelial cells",3.38688075074071
+"Acot8","Acyl-CoA pool","Endothelial cells",3.47274801504985
+"Acot9","Acyl-CoA pool","Endothelial cells",5.91035800743976
+"Acsbg1","Acyl-CoA pool","Endothelial cells",1.59105700279174
+"Acsbg2","Acyl-CoA pool","Endothelial cells",1.49928404604031
+"Acsbg3","Acyl-CoA pool","Endothelial cells",2.41178072482663
+"Acsf2","Acyl-CoA pool","Endothelial cells",6.18301273612646
+"Acsf3","Acyl-CoA pool","Endothelial cells",3.0521965369961
+"Acsl1","Acyl-CoA pool","Endothelial cells",7.82543142431926
+"Acsl3","Acyl-CoA pool","Endothelial cells",4.82742640498792
+"Acsl4","Acyl-CoA pool","Endothelial cells",6.13603004143357
+"Acsl5","Acyl-CoA pool","Endothelial cells",6.45944507940136
+"Acsm1","Acyl-CoA pool","Endothelial cells",5.74918599272405
+"Acsm2","Acyl-CoA pool","Endothelial cells",0.40279650022687
+"Acsm3","Acyl-CoA pool","Endothelial cells",3.24232201629045
+"Acsm5","Acyl-CoA pool","Endothelial cells",4.84154904834656
+"Acss1","Acyl-CoA pool","Endothelial cells",1.82602871291331
+"Acss2","Acyl-CoA pool","Endothelial cells",6.18287206852057
+"Acss3","Acyl-CoA pool","Endothelial cells",5.40249424695123
+"Baat","Acyl-CoA pool","Endothelial cells",5.00310134426123
+"Cln5","Acyl-CoA pool","Endothelial cells",3.15233984896875
+"Desi1","Acyl-CoA pool","Endothelial cells",5.20519966619693
+"Desi2","Acyl-CoA pool","Endothelial cells",7.66235375613991
+"Hadha","Acyl-CoA pool","Endothelial cells",6.66056664958188
+"Hibch","Acyl-CoA pool","Endothelial cells",5.54263663073594
+"Hnf4a","Acyl-CoA pool","Endothelial cells",5.98944876382105
+"Mblac2","Acyl-CoA pool","Endothelial cells",4.28717775118648
+"Pla2g6","Acyl-CoA pool","Endothelial cells",3.87054004458388
+"Ppt1","Acyl-CoA pool","Endothelial cells",5.08368470245966
+"Ppt2","Acyl-CoA pool","Endothelial cells",1.91416627312751
+"Slc27a1","Acyl-CoA pool","Endothelial cells",1.05971899094957
+"Slc27a2","Acyl-CoA pool","Endothelial cells",7.13488743051849
+"Slc27a3","Acyl-CoA pool","Endothelial cells",2.19974573353057
+"Slc27a4","Acyl-CoA pool","Endothelial cells",2.70918371228024
+"Slc27a5","Acyl-CoA pool","Endothelial cells",4.92878037305369
+"Slc27a6","Acyl-CoA pool","Endothelial cells",3.42901933653079
+"Them4","Acyl-CoA pool","Endothelial cells",4.79572580161402
+"Them7","Acyl-CoA pool","Endothelial cells",4.15131814730478
+"Acaca","De novo synthesis","Endothelial cells",7.61174743872016
+"Acacb","De novo synthesis","Endothelial cells",5.64599200838987
+"Cbr4","De novo synthesis","Endothelial cells",3.30248585209784
+"Fasn","De novo synthesis","Endothelial cells",5.95093736352222
+"Oxsm","De novo synthesis","Endothelial cells",2.35409124899268
+"Cyb5a","Desaturation","Endothelial cells",7.42081699961924
+"Degs1","Desaturation","Endothelial cells",6.14968587978242
+"Fads1","Desaturation","Endothelial cells",5.23234125075521
+"Fads2","Desaturation","Endothelial cells",6.44719328915708
+"Peds1","Desaturation","Endothelial cells",3.05233495933941
+"Scd1","Desaturation","Endothelial cells",8.4096454359519
+"Scd2","Desaturation","Endothelial cells",2.49561591539585
+"Scd3","Desaturation","Endothelial cells",1.0806453091357
+"Elovl1","Elongation cycle","Endothelial cells",3.41425242144292
+"Elovl2","Elongation cycle","Endothelial cells",6.08345657670123
+"Elovl3","Elongation cycle","Endothelial cells",2.89194071418413
+"Elovl4","Elongation cycle","Endothelial cells",1.08732230944188
+"Elovl5","Elongation cycle","Endothelial cells",7.13492369501847
+"Elovl6","Elongation cycle","Endothelial cells",6.56666484346816
+"Elovl7","Elongation cycle","Endothelial cells",2.15156549236452
+"Hacd1","Elongation cycle","Endothelial cells",4.02370073527025
+"Hacd2","Elongation cycle","Endothelial cells",5.98558086319025
+"Hacd3","Elongation cycle","Endothelial cells",6.18016847246709
+"Hacd4","Elongation cycle","Endothelial cells",3.05194514874492
+"Hsd17b12","Elongation cycle","Endothelial cells",6.50640978248138
+"Pecr","Elongation cycle","Endothelial cells",4.62067443147671
+"Tecr","Elongation cycle","Endothelial cells",5.19839038924838
+"Cers2","Sphingoid base and N-acyl length","Endothelial cells",3.3807275998668
+"Cers3","Sphingoid base and N-acyl length","Endothelial cells",1.83260935594721
+"Cers4","Sphingoid base and N-acyl length","Endothelial cells",7.22933255191975
+"Cers5","Sphingoid base and N-acyl length","Endothelial cells",5.79537789839869
+"Cers6","Sphingoid base and N-acyl length","Endothelial cells",5.78898872851041
+"Sptlc1","Sphingoid base and N-acyl length","Endothelial cells",5.57654408610527
+"Sptlc2","Sphingoid base and N-acyl length","Endothelial cells",8.53086470681104
+"Sptlc3","Sphingoid base and N-acyl length","Endothelial cells",2.04551486995706
+"Sptssa","Sphingoid base and N-acyl length","Endothelial cells",4.80815813291166
+"Sptssb","Sphingoid base and N-acyl length","Endothelial cells",0.804439860864159
+"Tlcd3b","Sphingoid base and N-acyl length","Endothelial cells",2.54794391301933
+"Aacs","Acyl-CoA pool","Stellate cells",4.18273833699305
+"Abcd3","Acyl-CoA pool","Stellate cells",7.31799669295594
+"Acaa2","Acyl-CoA pool","Stellate cells",7.1754813986702
+"Acnat1","Acyl-CoA pool","Stellate cells",2.58918338900656
+"Acnat2","Acyl-CoA pool","Stellate cells",2.88470207481482
+"Acot1","Acyl-CoA pool","Stellate cells",2.14545382041542
+"Acot11","Acyl-CoA pool","Stellate cells",4.49225346744236
+"Acot12","Acyl-CoA pool","Stellate cells",5.67030618520223
+"Acot13","Acyl-CoA pool","Stellate cells",3.56511391907117
+"Acot2","Acyl-CoA pool","Stellate cells",2.78784517156916
+"Acot3","Acyl-CoA pool","Stellate cells",2.02023741507828
+"Acot4","Acyl-CoA pool","Stellate cells",3.5323269859733
+"Acot6","Acyl-CoA pool","Stellate cells",1.56860213074195
+"Acot7","Acyl-CoA pool","Stellate cells",4.1474720168529
+"Acot8","Acyl-CoA pool","Stellate cells",3.08144145026525
+"Acot9","Acyl-CoA pool","Stellate cells",5.63989856717985
+"Acsbg1","Acyl-CoA pool","Stellate cells",1.80892413068995
+"Acsbg2","Acyl-CoA pool","Stellate cells",1.21258672428642
+"Acsbg3","Acyl-CoA pool","Stellate cells",2.72187216385548
+"Acsf2","Acyl-CoA pool","Stellate cells",5.9914479072654
+"Acsf3","Acyl-CoA pool","Stellate cells",2.60405956937743
+"Acsl1","Acyl-CoA pool","Stellate cells",7.7521329017176
+"Acsl3","Acyl-CoA pool","Stellate cells",4.97300140900561
+"Acsl4","Acyl-CoA pool","Stellate cells",7.35137564016926
+"Acsl5","Acyl-CoA pool","Stellate cells",6.61262291953618
+"Acsm1","Acyl-CoA pool","Stellate cells",5.59094063628163
+"Acsm2","Acyl-CoA pool","Stellate cells",0.446445292299403
+"Acsm3","Acyl-CoA pool","Stellate cells",3.19663579746492
+"Acsm5","Acyl-CoA pool","Stellate cells",4.68720084524777
+"Acss1","Acyl-CoA pool","Stellate cells",2.6123310022231
+"Acss2","Acyl-CoA pool","Stellate cells",6.2446673874843
+"Acss3","Acyl-CoA pool","Stellate cells",5.49272268681974
+"Baat","Acyl-CoA pool","Stellate cells",4.81081995879482
+"Cln5","Acyl-CoA pool","Stellate cells",3.02309907191381
+"Desi1","Acyl-CoA pool","Stellate cells",4.95651037741057
+"Desi2","Acyl-CoA pool","Stellate cells",7.33078130705841
+"Hadha","Acyl-CoA pool","Stellate cells",6.46740460282069
+"Hibch","Acyl-CoA pool","Stellate cells",5.51311446652862
+"Hnf4a","Acyl-CoA pool","Stellate cells",5.8980052083693
+"Mblac2","Acyl-CoA pool","Stellate cells",4.27112219760359
+"Pla2g6","Acyl-CoA pool","Stellate cells",3.60117034644576
+"Ppt1","Acyl-CoA pool","Stellate cells",4.67884835229178
+"Ppt2","Acyl-CoA pool","Stellate cells",2.23304433912519
+"Slc27a1","Acyl-CoA pool","Stellate cells",2.03473692975072
+"Slc27a2","Acyl-CoA pool","Stellate cells",7.02501995228175
+"Slc27a3","Acyl-CoA pool","Stellate cells",0.984170893296613
+"Slc27a4","Acyl-CoA pool","Stellate cells",2.91096019617087
+"Slc27a5","Acyl-CoA pool","Stellate cells",4.7809732090812
+"Slc27a6","Acyl-CoA pool","Stellate cells",3.7667036010766
+"Them4","Acyl-CoA pool","Stellate cells",4.80397121966463
+"Them7","Acyl-CoA pool","Stellate cells",4.7567855355922
+"Acaca","De novo synthesis","Stellate cells",8.2731573930294
+"Acacb","De novo synthesis","Stellate cells",5.48877423048805
+"Cbr4","De novo synthesis","Stellate cells",3.25206419766668
+"Fasn","De novo synthesis","Stellate cells",6.00642560480578
+"Oxsm","De novo synthesis","Stellate cells",2.33559027113491
+"Cyb5a","Desaturation","Stellate cells",6.601891805885
+"Degs1","Desaturation","Stellate cells",4.06087628882425
+"Fads1","Desaturation","Stellate cells",5.16552217090865
+"Fads2","Desaturation","Stellate cells",6.94560326675993
+"Peds1","Desaturation","Stellate cells",3.10679497340149
+"Scd1","Desaturation","Stellate cells",8.4245570520874
+"Scd2","Desaturation","Stellate cells",3.951102881546
+"Scd3","Desaturation","Stellate cells",1.10900738390175
+"Elovl1","Elongation cycle","Stellate cells",3.17629227691104
+"Elovl2","Elongation cycle","Stellate cells",5.95290873966459
+"Elovl3","Elongation cycle","Stellate cells",2.65054987791688
+"Elovl4","Elongation cycle","Stellate cells",1.18135005999883
+"Elovl5","Elongation cycle","Stellate cells",6.60667380542138
+"Elovl6","Elongation cycle","Stellate cells",6.4415646429242
+"Elovl7","Elongation cycle","Stellate cells",1.68360757081444
+"Hacd1","Elongation cycle","Stellate cells",4.19129951656423
+"Hacd2","Elongation cycle","Stellate cells",5.73566270167846
+"Hacd3","Elongation cycle","Stellate cells",5.93946657434768
+"Hacd4","Elongation cycle","Stellate cells",3.20546849105276
+"Hsd17b12","Elongation cycle","Stellate cells",6.126633063284
+"Pecr","Elongation cycle","Stellate cells",4.85006719822743
+"Tecr","Elongation cycle","Stellate cells",5.24447389201293
+"Cers2","Sphingoid base and N-acyl length","Stellate cells",3.66738279266822
+"Cers3","Sphingoid base and N-acyl length","Stellate cells",1.74403897766398
+"Cers4","Sphingoid base and N-acyl length","Stellate cells",7.05846012248935
+"Cers5","Sphingoid base and N-acyl length","Stellate cells",6.0497373031968
+"Cers6","Sphingoid base and N-acyl length","Stellate cells",6.31299826555453
+"Sptlc1","Sphingoid base and N-acyl length","Stellate cells",5.03201104762296
+"Sptlc2","Sphingoid base and N-acyl length","Stellate cells",7.00187527599738
+"Sptlc3","Sphingoid base and N-acyl length","Stellate cells",2.17924127622529
+"Sptssa","Sphingoid base and N-acyl length","Stellate cells",4.08719197735271
+"Sptssb","Sphingoid base and N-acyl length","Stellate cells",2.53593090800011
+"Tlcd3b","Sphingoid base and N-acyl length","Stellate cells",1.93903230514548
+"Aacs","Acyl-CoA pool","Immune cells",4.49099335519229
+"Abcd3","Acyl-CoA pool","Immune cells",7.49077707802583
+"Acaa2","Acyl-CoA pool","Immune cells",6.43146071060925
+"Acnat1","Acyl-CoA pool","Immune cells",3.16880222208894
+"Acnat2","Acyl-CoA pool","Immune cells",3.32987341911855
+"Acot1","Acyl-CoA pool","Immune cells",2.96338631665443
+"Acot11","Acyl-CoA pool","Immune cells",4.12179556548731
+"Acot12","Acyl-CoA pool","Immune cells",6.15511890087435
+"Acot13","Acyl-CoA pool","Immune cells",4.1735900247688
+"Acot2","Acyl-CoA pool","Immune cells",3.09916940917275
+"Acot3","Acyl-CoA pool","Immune cells",2.08340172277539
+"Acot4","Acyl-CoA pool","Immune cells",3.94694772692732
+"Acot6","Acyl-CoA pool","Immune cells",0.871251599191527
+"Acot7","Acyl-CoA pool","Immune cells",4.41837239197012
+"Acot8","Acyl-CoA pool","Immune cells",4.02075210743925
+"Acot9","Acyl-CoA pool","Immune cells",6.0401041970975
+"Acsbg1","Acyl-CoA pool","Immune cells",2.61446464825081
+"Acsbg2","Acyl-CoA pool","Immune cells",1.53189629181785
+"Acsbg3","Acyl-CoA pool","Immune cells",2.36598816824075
+"Acsf2","Acyl-CoA pool","Immune cells",6.17427613283353
+"Acsf3","Acyl-CoA pool","Immune cells",3.2099868345965
+"Acsl1","Acyl-CoA pool","Immune cells",8.25268468037059
+"Acsl3","Acyl-CoA pool","Immune cells",5.26440240415683
+"Acsl4","Acyl-CoA pool","Immune cells",7.4477454565116
+"Acsl5","Acyl-CoA pool","Immune cells",6.81638600193663
+"Acsm1","Acyl-CoA pool","Immune cells",6.12372718569855
+"Acsm2","Acyl-CoA pool","Immune cells",0.571031868044961
+"Acsm3","Acyl-CoA pool","Immune cells",3.69546231625244
+"Acsm5","Acyl-CoA pool","Immune cells",5.22390592219182
+"Acss1","Acyl-CoA pool","Immune cells",5.45023933910862
+"Acss2","Acyl-CoA pool","Immune cells",6.76459162402385
+"Acss3","Acyl-CoA pool","Immune cells",5.93778783258687
+"Baat","Acyl-CoA pool","Immune cells",5.39309790608007
+"Cln5","Acyl-CoA pool","Immune cells",3.47686015594977
+"Desi1","Acyl-CoA pool","Immune cells",4.96539033830303
+"Desi2","Acyl-CoA pool","Immune cells",7.27329198067706
+"Hadha","Acyl-CoA pool","Immune cells",6.60550671402297
+"Hibch","Acyl-CoA pool","Immune cells",5.70625638407875
+"Hnf4a","Acyl-CoA pool","Immune cells",6.1838832799333
+"Mblac2","Acyl-CoA pool","Immune cells",4.91527167184046
+"Pla2g6","Acyl-CoA pool","Immune cells",3.97036286718033
+"Ppt1","Acyl-CoA pool","Immune cells",5.75561235324574
+"Ppt2","Acyl-CoA pool","Immune cells",3.64252470294701
+"Slc27a1","Acyl-CoA pool","Immune cells",3.48394590546818
+"Slc27a2","Acyl-CoA pool","Immune cells",7.55836451367806
+"Slc27a3","Acyl-CoA pool","Immune cells",2.1035685694537
+"Slc27a4","Acyl-CoA pool","Immune cells",2.96946911730263
+"Slc27a5","Acyl-CoA pool","Immune cells",4.93952266034134
+"Slc27a6","Acyl-CoA pool","Immune cells",4.54381190402343
+"Them4","Acyl-CoA pool","Immune cells",4.88397087031772
+"Them7","Acyl-CoA pool","Immune cells",4.66457482058042
+"Acaca","De novo synthesis","Immune cells",8.24127729294494
+"Acacb","De novo synthesis","Immune cells",5.27099675822439
+"Cbr4","De novo synthesis","Immune cells",3.38577922474004
+"Fasn","De novo synthesis","Immune cells",6.02950118724252
+"Oxsm","De novo synthesis","Immune cells",2.72046503971074
+"Cyb5a","Desaturation","Immune cells",6.85850004229209
+"Degs1","Desaturation","Immune cells",4.14083324596161
+"Fads1","Desaturation","Immune cells",5.0815968880804
+"Fads2","Desaturation","Immune cells",6.5687592086049
+"Peds1","Desaturation","Immune cells",3.79002540343777
+"Scd1","Desaturation","Immune cells",8.05236727034573
+"Scd2","Desaturation","Immune cells",3.66800912249052
+"Scd3","Desaturation","Immune cells",1.18111750373538
+"Elovl1","Elongation cycle","Immune cells",4.35570634237629
+"Elovl2","Elongation cycle","Immune cells",6.37051195292311
+"Elovl3","Elongation cycle","Immune cells",2.67204770062751
+"Elovl4","Elongation cycle","Immune cells",0.930712183932243
+"Elovl5","Elongation cycle","Immune cells",7.36251666507753
+"Elovl6","Elongation cycle","Immune cells",7.00490679333196
+"Elovl7","Elongation cycle","Immune cells",2.05185404271474
+"Hacd1","Elongation cycle","Immune cells",2.84200726553019
+"Hacd2","Elongation cycle","Immune cells",6.69820216561632
+"Hacd3","Elongation cycle","Immune cells",6.20855226948993
+"Hacd4","Elongation cycle","Immune cells",6.18720522080234
+"Hsd17b12","Elongation cycle","Immune cells",7.04845520092135
+"Pecr","Elongation cycle","Immune cells",5.12608362972721
+"Tecr","Elongation cycle","Immune cells",5.58857972401223
+"Cers2","Sphingoid base and N-acyl length","Immune cells",3.6491494289288
+"Cers3","Sphingoid base and N-acyl length","Immune cells",1.82196137258251
+"Cers4","Sphingoid base and N-acyl length","Immune cells",5.98262281650654
+"Cers5","Sphingoid base and N-acyl length","Immune cells",6.1629220657155
+"Cers6","Sphingoid base and N-acyl length","Immune cells",9.71681407588661
+"Sptlc1","Sphingoid base and N-acyl length","Immune cells",5.28961809278659
+"Sptlc2","Sphingoid base and N-acyl length","Immune cells",7.81393847393734
+"Sptlc3","Sphingoid base and N-acyl length","Immune cells",1.99595299050117
+"Sptssa","Sphingoid base and N-acyl length","Immune cells",4.38186239351338
+"Sptssb","Sphingoid base and N-acyl length","Immune cells",0.802996954715233
+"Tlcd3b","Sphingoid base and N-acyl length","Immune cells",1.2513016884927
+"Aacs","Acyl-CoA pool","Cholangiocytes",4.38749068013627
+"Abcd3","Acyl-CoA pool","Cholangiocytes",8.13447520357494
+"Acaa2","Acyl-CoA pool","Cholangiocytes",6.7925295881268
+"Acnat1","Acyl-CoA pool","Cholangiocytes",4.03051919601646
+"Acnat2","Acyl-CoA pool","Cholangiocytes",3.62584687135748
+"Acot1","Acyl-CoA pool","Cholangiocytes",2.53018492903155
+"Acot11","Acyl-CoA pool","Cholangiocytes",2.97613226029198
+"Acot12","Acyl-CoA pool","Cholangiocytes",6.12750456852483
+"Acot13","Acyl-CoA pool","Cholangiocytes",4.10220542829978
+"Acot2","Acyl-CoA pool","Cholangiocytes",2.38398553911227
+"Acot3","Acyl-CoA pool","Cholangiocytes",1.55933715194878
+"Acot4","Acyl-CoA pool","Cholangiocytes",3.92934718985038
+"Acot6","Acyl-CoA pool","Cholangiocytes",1.43014959099717
+"Acot7","Acyl-CoA pool","Cholangiocytes",3.45633599241169
+"Acot8","Acyl-CoA pool","Cholangiocytes",2.74401749426523
+"Acot9","Acyl-CoA pool","Cholangiocytes",4.01120427085349
+"Acsbg1","Acyl-CoA pool","Cholangiocytes",0.831739091293923
+"Acsbg2","Acyl-CoA pool","Cholangiocytes",0.311734337257299
+"Acsbg3","Acyl-CoA pool","Cholangiocytes",1.57747404612337
+"Acsf2","Acyl-CoA pool","Cholangiocytes",6.04648581147945
+"Acsf3","Acyl-CoA pool","Cholangiocytes",3.1249257310283
+"Acsl1","Acyl-CoA pool","Cholangiocytes",8.42267605119935
+"Acsl3","Acyl-CoA pool","Cholangiocytes",5.96281630644835
+"Acsl4","Acyl-CoA pool","Cholangiocytes",6.83102475862416
+"Acsl5","Acyl-CoA pool","Cholangiocytes",6.83835750179927
+"Acsm1","Acyl-CoA pool","Cholangiocytes",6.0619386842978
+"Acsm2","Acyl-CoA pool","Cholangiocytes",0.133894595033589
+"Acsm3","Acyl-CoA pool","Cholangiocytes",5.94916017599676
+"Acsm5","Acyl-CoA pool","Cholangiocytes",5.11193375667119
+"Acss1","Acyl-CoA pool","Cholangiocytes",3.56080640263969
+"Acss2","Acyl-CoA pool","Cholangiocytes",7.58147870548657
+"Acss3","Acyl-CoA pool","Cholangiocytes",7.78435444834065
+"Baat","Acyl-CoA pool","Cholangiocytes",5.3242243442092
+"Cln5","Acyl-CoA pool","Cholangiocytes",2.03703129651813
+"Desi1","Acyl-CoA pool","Cholangiocytes",4.85691685608445
+"Desi2","Acyl-CoA pool","Cholangiocytes",7.88107979108897
+"Hadha","Acyl-CoA pool","Cholangiocytes",6.98184903471262
+"Hibch","Acyl-CoA pool","Cholangiocytes",5.83168909613312
+"Hnf4a","Acyl-CoA pool","Cholangiocytes",6.64420436201844
+"Mblac2","Acyl-CoA pool","Cholangiocytes",5.75495958725404
+"Pla2g6","Acyl-CoA pool","Cholangiocytes",4.02075734004292
+"Ppt1","Acyl-CoA pool","Cholangiocytes",4.27126054938696
+"Ppt2","Acyl-CoA pool","Cholangiocytes",1.39219316617218
+"Slc27a1","Acyl-CoA pool","Cholangiocytes",5.81716411493806
+"Slc27a2","Acyl-CoA pool","Cholangiocytes",7.58049412166596
+"Slc27a3","Acyl-CoA pool","Cholangiocytes",0.850898939381574
+"Slc27a4","Acyl-CoA pool","Cholangiocytes",2.4345090256363
+"Slc27a5","Acyl-CoA pool","Cholangiocytes",4.93485238247995
+"Slc27a6","Acyl-CoA pool","Cholangiocytes",2.93112218369564
+"Them4","Acyl-CoA pool","Cholangiocytes",5.47293624593481
+"Them7","Acyl-CoA pool","Cholangiocytes",4.95192899835352
+"Acaca","De novo synthesis","Cholangiocytes",8.54921599721317
+"Acacb","De novo synthesis","Cholangiocytes",5.72611379924798
+"Cbr4","De novo synthesis","Cholangiocytes",3.48110339107892
+"Fasn","De novo synthesis","Cholangiocytes",6.54636502071795
+"Oxsm","De novo synthesis","Cholangiocytes",1.85550918172412
+"Cyb5a","Desaturation","Cholangiocytes",7.0033874990938
+"Degs1","Desaturation","Cholangiocytes",4.19483059725117
+"Fads1","Desaturation","Cholangiocytes",5.68137373671907
+"Fads2","Desaturation","Cholangiocytes",7.94212640861859
+"Peds1","Desaturation","Cholangiocytes",1.37409678257751
+"Scd1","Desaturation","Cholangiocytes",8.35490963934342
+"Scd2","Desaturation","Cholangiocytes",5.61513339010494
+"Scd3","Desaturation","Cholangiocytes",0.781289791489862
+"Elovl1","Elongation cycle","Cholangiocytes",2.70320327519934
+"Elovl2","Elongation cycle","Cholangiocytes",6.7434090453345
+"Elovl3","Elongation cycle","Cholangiocytes",2.17066340292769
+"Elovl4","Elongation cycle","Cholangiocytes",0.284017411402647
+"Elovl5","Elongation cycle","Cholangiocytes",7.11519194561357
+"Elovl6","Elongation cycle","Cholangiocytes",8.16995462839042
+"Elovl7","Elongation cycle","Cholangiocytes",7.09327360555373
+"Hacd1","Elongation cycle","Cholangiocytes",4.80839023083411
+"Hacd2","Elongation cycle","Cholangiocytes",6.68603871786206
+"Hacd3","Elongation cycle","Cholangiocytes",6.7857607364217
+"Hacd4","Elongation cycle","Cholangiocytes",3.0775618426197
+"Hsd17b12","Elongation cycle","Cholangiocytes",6.70475568315428
+"Pecr","Elongation cycle","Cholangiocytes",5.36345830284014
+"Tecr","Elongation cycle","Cholangiocytes",6.53693582740056
+"Cers2","Sphingoid base and N-acyl length","Cholangiocytes",3.63014869541211
+"Cers3","Sphingoid base and N-acyl length","Cholangiocytes",1.31849010888394
+"Cers4","Sphingoid base and N-acyl length","Cholangiocytes",6.22104232092846
+"Cers5","Sphingoid base and N-acyl length","Cholangiocytes",5.60478795902374
+"Cers6","Sphingoid base and N-acyl length","Cholangiocytes",8.25728444138641
+"Sptlc1","Sphingoid base and N-acyl length","Cholangiocytes",5.22638364937208
+"Sptlc2","Sphingoid base and N-acyl length","Cholangiocytes",7.65322927360166
+"Sptlc3","Sphingoid base and N-acyl length","Cholangiocytes",1.23591659130823
+"Sptssa","Sphingoid base and N-acyl length","Cholangiocytes",5.17423696258873
+"Sptssb","Sphingoid base and N-acyl length","Cholangiocytes",1.59227879525233
+"Tlcd3b","Sphingoid base and N-acyl length","Cholangiocytes",0.343857094344986

@@ -1,0 +1,216 @@
+"sample_name","group","gonadal_type","allosome_type","cell_type","n_nuclei","proportion"
+"sx42-1","XXO","Ovaries","XX","Cholangiocytes",102,0.0101938836697981
+"sx42-1","XXO","Ovaries","XX","Endothelial cells",1252,0.125124925044973
+"sx42-1","XXO","Ovaries","XX","Hepatocytes",7062,0.705776534079552
+"sx42-1","XXO","Ovaries","XX","Immune cells",1055,0.105436737957226
+"sx42-1","XXO","Ovaries","XX","Stellate cells",535,0.0534679192484509
+"sx42-10","XYT","Testes","XY","Cholangiocytes",58,0.0102130656805776
+"sx42-10","XYT","Testes","XY","Endothelial cells",786,0.138404648705758
+"sx42-10","XYT","Testes","XY","Hepatocytes",3803,0.669660151435112
+"sx42-10","XYT","Testes","XY","Immune cells",695,0.12238070082761
+"sx42-10","XYT","Testes","XY","Stellate cells",337,0.0593414333509421
+"sx42-11","XXO","Ovaries","XX","Cholangiocytes",30,0.00340136054421769
+"sx42-11","XXO","Ovaries","XX","Endothelial cells",1066,0.120861678004535
+"sx42-11","XXO","Ovaries","XX","Hepatocytes",5726,0.649206349206349
+"sx42-11","XXO","Ovaries","XX","Immune cells",1533,0.173809523809524
+"sx42-11","XXO","Ovaries","XX","Stellate cells",465,0.0527210884353742
+"sx42-12","XYO","Ovaries","XY","Cholangiocytes",77,0.00905775791083402
+"sx42-12","XYO","Ovaries","XY","Endothelial cells",1058,0.124455946359252
+"sx42-12","XYO","Ovaries","XY","Hepatocytes",5153,0.606163980708152
+"sx42-12","XYO","Ovaries","XY","Immune cells",1733,0.203858369603576
+"sx42-12","XYO","Ovaries","XY","Stellate cells",480,0.0564639454181861
+"sx42-13","XXT","Testes","XX","Cholangiocytes",78,0.00712719298245614
+"sx42-13","XXT","Testes","XX","Endothelial cells",1585,0.144828216374269
+"sx42-13","XXT","Testes","XX","Hepatocytes",7484,0.683845029239766
+"sx42-13","XXT","Testes","XX","Immune cells",1148,0.104897660818713
+"sx42-13","XXT","Testes","XX","Stellate cells",649,0.0593019005847953
+"sx42-14","XYT","Testes","XY","Cholangiocytes",53,0.00556839672200042
+"sx42-14","XYT","Testes","XY","Endothelial cells",1430,0.150241647404917
+"sx42-14","XYT","Testes","XY","Hepatocytes",6189,0.650241647404917
+"sx42-14","XYT","Testes","XY","Immune cells",1374,0.144358058415634
+"sx42-14","XYT","Testes","XY","Stellate cells",472,0.049590250052532
+"sx42-16","XXO","Ovaries","XX","Cholangiocytes",48,0.00533926585094549
+"sx42-16","XXO","Ovaries","XX","Endothelial cells",1464,0.162847608453838
+"sx42-16","XXO","Ovaries","XX","Hepatocytes",5325,0.592324805339266
+"sx42-16","XXO","Ovaries","XX","Immune cells",1587,0.176529477196885
+"sx42-16","XXO","Ovaries","XX","Stellate cells",566,0.0629588431590656
+"sx42-17","XXT","Testes","XX","Cholangiocytes",57,0.00579916573405229
+"sx42-17","XXT","Testes","XX","Endothelial cells",1636,0.166446230542273
+"sx42-17","XXT","Testes","XX","Hepatocytes",6411,0.652253535456303
+"sx42-17","XXT","Testes","XX","Immune cells",1049,0.106724997456506
+"sx42-17","XXT","Testes","XX","Stellate cells",676,0.0687760708108658
+"sx42-18","XYO","Ovaries","XY","Cholangiocytes",62,0.00769135343009552
+"sx42-18","XYO","Ovaries","XY","Endothelial cells",1181,0.146507877434561
+"sx42-18","XYO","Ovaries","XY","Hepatocytes",5201,0.645205309514948
+"sx42-18","XYO","Ovaries","XY","Immune cells",1103,0.136831658603151
+"sx42-18","XYO","Ovaries","XY","Stellate cells",514,0.0637638010172435
+"sx42-19","XYT","Testes","XY","Cholangiocytes",53,0.00589150733659404
+"sx42-19","XYT","Testes","XY","Endothelial cells",1394,0.154957759004002
+"sx42-19","XYT","Testes","XY","Hepatocytes",5697,0.633281458425967
+"sx42-19","XYT","Testes","XY","Immune cells",1250,0.138950644730992
+"sx42-19","XYT","Testes","XY","Stellate cells",602,0.0669186305024455
+"sx42-2","XYO","Ovaries","XY","Cholangiocytes",145,0.0111684510513749
+"sx42-2","XYO","Ovaries","XY","Endothelial cells",1470,0.113224986520835
+"sx42-2","XYO","Ovaries","XY","Hepatocytes",8878,0.68381729954556
+"sx42-2","XYO","Ovaries","XY","Immune cells",1946,0.149888315489486
+"sx42-2","XYO","Ovaries","XY","Stellate cells",544,0.0419009473927444
+"sx42-21","XXO","Ovaries","XX","Cholangiocytes",53,0.00887177770338132
+"sx42-21","XXO","Ovaries","XX","Endothelial cells",862,0.144291931704051
+"sx42-21","XXO","Ovaries","XX","Hepatocytes",3643,0.609809173083361
+"sx42-21","XXO","Ovaries","XX","Immune cells",1102,0.184466019417476
+"sx42-21","XXO","Ovaries","XX","Stellate cells",314,0.0525610980917308
+"sx42-22","XYO","Ovaries","XY","Cholangiocytes",52,0.00700431034482759
+"sx42-22","XYO","Ovaries","XY","Endothelial cells",1123,0.151266163793103
+"sx42-22","XYO","Ovaries","XY","Hepatocytes",4576,0.616379310344828
+"sx42-22","XYO","Ovaries","XY","Immune cells",1179,0.158809267241379
+"sx42-22","XYO","Ovaries","XY","Stellate cells",494,0.0665409482758621
+"sx42-23","XYT","Testes","XY","Cholangiocytes",35,0.00520755839904776
+"sx42-23","XYT","Testes","XY","Endothelial cells",1172,0.174378812676685
+"sx42-23","XYT","Testes","XY","Hepatocytes",4147,0.617021276595745
+"sx42-23","XYT","Testes","XY","Immune cells",953,0.141794375836929
+"sx42-23","XYT","Testes","XY","Stellate cells",414,0.0615979764915935
+"sx42-24","XXT","Testes","XX","Cholangiocytes",85,0.0155677655677656
+"sx42-24","XXT","Testes","XX","Endothelial cells",1046,0.191575091575092
+"sx42-24","XXT","Testes","XX","Hepatocytes",3295,0.603479853479853
+"sx42-24","XXT","Testes","XX","Immune cells",660,0.120879120879121
+"sx42-24","XXT","Testes","XX","Stellate cells",374,0.0684981684981685
+"sx42-25","XXO","Ovaries","XX","Cholangiocytes",112,0.0100864553314121
+"sx42-25","XXO","Ovaries","XX","Endothelial cells",1481,0.133375360230548
+"sx42-25","XXO","Ovaries","XX","Hepatocytes",7386,0.665165706051873
+"sx42-25","XXO","Ovaries","XX","Immune cells",1517,0.136617435158501
+"sx42-25","XXO","Ovaries","XX","Stellate cells",608,0.0547550432276657
+"sx42-27","XYO","Ovaries","XY","Cholangiocytes",80,0.00785006378176823
+"sx42-27","XYO","Ovaries","XY","Endothelial cells",1541,0.15121185359631
+"sx42-27","XYO","Ovaries","XY","Hepatocytes",6661,0.653615935629477
+"sx42-27","XYO","Ovaries","XY","Immune cells",1324,0.129918555588264
+"sx42-27","XYO","Ovaries","XY","Stellate cells",585,0.0574035914041802
+"sx42-28","XXT","Testes","XX","Cholangiocytes",60,0.00511378164152391
+"sx42-28","XXT","Testes","XX","Endothelial cells",1669,0.14224835932839
+"sx42-28","XXT","Testes","XX","Hepatocytes",8125,0.692491263956362
+"sx42-28","XXT","Testes","XX","Immune cells",1140,0.0971618511889542
+"sx42-28","XXT","Testes","XX","Stellate cells",739,0.0629847438847694
+"sx42-29","XYT","Testes","XY","Cholangiocytes",57,0.00421441774491682
+"sx42-29","XYT","Testes","XY","Endothelial cells",1964,0.145212569316081
+"sx42-29","XYT","Testes","XY","Hepatocytes",9386,0.693974121996303
+"sx42-29","XYT","Testes","XY","Immune cells",1348,0.0996672828096118
+"sx42-29","XYT","Testes","XY","Stellate cells",770,0.0569316081330869
+"sx42-3","XXT","Testes","XX","Cholangiocytes",60,0.00596480763495377
+"sx42-3","XXT","Testes","XX","Endothelial cells",1587,0.157769161944527
+"sx42-3","XXT","Testes","XX","Hepatocytes",6735,0.669549657023561
+"sx42-3","XXT","Testes","XX","Immune cells",1032,0.102594691321205
+"sx42-3","XXT","Testes","XX","Stellate cells",645,0.0641216820757531
+"sx42-30","XXO","Ovaries","XX","Cholangiocytes",66,0.00677270395074397
+"sx42-30","XXO","Ovaries","XX","Endothelial cells",1318,0.135248845561827
+"sx42-30","XXO","Ovaries","XX","Hepatocytes",6294,0.645869676757311
+"sx42-30","XXO","Ovaries","XX","Immune cells",1513,0.155259107234479
+"sx42-30","XXO","Ovaries","XX","Stellate cells",554,0.0568496664956388
+"sx42-31","XYO","Ovaries","XY","Cholangiocytes",71,0.00757414124173245
+"sx42-31","XYO","Ovaries","XY","Endothelial cells",1178,0.125666737785364
+"sx42-31","XYO","Ovaries","XY","Hepatocytes",6254,0.667164497546405
+"sx42-31","XYO","Ovaries","XY","Immune cells",1303,0.139001493492639
+"sx42-31","XYO","Ovaries","XY","Stellate cells",568,0.0605931299338596
+"sx42-32","XXT","Testes","XX","Cholangiocytes",92,0.0100119708346937
+"sx42-32","XXT","Testes","XX","Endothelial cells",1401,0.152464903689194
+"sx42-32","XXT","Testes","XX","Hepatocytes",6250,0.680161062139515
+"sx42-32","XXT","Testes","XX","Immune cells",716,0.0779192512787028
+"sx42-32","XXT","Testes","XX","Stellate cells",730,0.0794428120578953
+"sx42-33","XYT","Testes","XY","Cholangiocytes",40,0.00459822968157259
+"sx42-33","XYT","Testes","XY","Endothelial cells",1491,0.171399011380618
+"sx42-33","XYT","Testes","XY","Hepatocytes",5622,0.646281181745028
+"sx42-33","XYT","Testes","XY","Immune cells",1076,0.123692378434303
+"sx42-33","XYT","Testes","XY","Stellate cells",470,0.054029198758478
+"sx42-34","XXO","Ovaries","XX","Cholangiocytes",63,0.00727566693613581
+"sx42-34","XXO","Ovaries","XX","Endothelial cells",1252,0.144589444508604
+"sx42-34","XXO","Ovaries","XX","Hepatocytes",5773,0.666705162258921
+"sx42-34","XXO","Ovaries","XX","Immune cells",1013,0.116988104861993
+"sx42-34","XXO","Ovaries","XX","Stellate cells",558,0.0644416214343458
+"sx42-35","XYO","Ovaries","XY","Cholangiocytes",54,0.00534971270061423
+"sx42-35","XYO","Ovaries","XY","Endothelial cells",1357,0.134436298791361
+"sx42-35","XYO","Ovaries","XY","Hepatocytes",6694,0.663166237368734
+"sx42-35","XYO","Ovaries","XY","Immune cells",1430,0.141668317812562
+"sx42-35","XYO","Ovaries","XY","Stellate cells",559,0.0553794333267287
+"sx42-36","XXT","Testes","XX","Cholangiocytes",71,0.00627319314366496
+"sx42-36","XXT","Testes","XX","Endothelial cells",1646,0.145432055133416
+"sx42-36","XXT","Testes","XX","Hepatocytes",7949,0.702332567591447
+"sx42-36","XXT","Testes","XX","Immune cells",974,0.0860576073511221
+"sx42-36","XXT","Testes","XX","Stellate cells",678,0.0599045767803499
+"sx42-37","XXO","Ovaries","XX","Cholangiocytes",111,0.00953035116338971
+"sx42-37","XXO","Ovaries","XX","Endothelial cells",1392,0.119515755130076
+"sx42-37","XXO","Ovaries","XX","Hepatocytes",8190,0.703185369623079
+"sx42-37","XXO","Ovaries","XX","Immune cells",1257,0.107924787498927
+"sx42-37","XXO","Ovaries","XX","Stellate cells",697,0.0598437365845282
+"sx42-38","XYT","Testes","XY","Cholangiocytes",70,0.00662439670672849
+"sx42-38","XYT","Testes","XY","Endothelial cells",1299,0.122929876029147
+"sx42-38","XYT","Testes","XY","Hepatocytes",7422,0.702375319390556
+"sx42-38","XYT","Testes","XY","Immune cells",1127,0.106652786978329
+"sx42-38","XYT","Testes","XY","Stellate cells",649,0.0614176208952399
+"sx42-39","XYO","Ovaries","XY","Cholangiocytes",97,0.0110680054769512
+"sx42-39","XYO","Ovaries","XY","Endothelial cells",1241,0.141602008215427
+"sx42-39","XYO","Ovaries","XY","Hepatocytes",5617,0.640917389319945
+"sx42-39","XYO","Ovaries","XY","Immune cells",1243,0.141830214513921
+"sx42-39","XYO","Ovaries","XY","Stellate cells",566,0.0645823824737563
+"sx42-4","XYT","Testes","XY","Cholangiocytes",42,0.00569259962049336
+"sx42-4","XYT","Testes","XY","Endothelial cells",1154,0.156410951477365
+"sx42-4","XYT","Testes","XY","Hepatocytes",4666,0.632420710219572
+"sx42-4","XYT","Testes","XY","Immune cells",1098,0.148820818650041
+"sx42-4","XYT","Testes","XY","Stellate cells",418,0.0566549200325291
+"sx42-40","XXT","Testes","XX","Cholangiocytes",43,0.00447217888715549
+"sx42-40","XXT","Testes","XX","Endothelial cells",1579,0.164222568902756
+"sx42-40","XXT","Testes","XX","Hepatocytes",5815,0.604784191367655
+"sx42-40","XXT","Testes","XX","Immune cells",1549,0.161102444097764
+"sx42-40","XXT","Testes","XX","Stellate cells",629,0.0654186167446698
+"sx42-41","XYT","Testes","XY","Cholangiocytes",120,0.00600390253664882
+"sx42-41","XYT","Testes","XY","Endothelial cells",2090,0.104567969179967
+"sx42-41","XYT","Testes","XY","Hepatocytes",15366,0.768799719817882
+"sx42-41","XYT","Testes","XY","Immune cells",1333,0.0666933506779407
+"sx42-41","XYT","Testes","XY","Stellate cells",1078,0.0539350577875619
+"sx42-42","XXO","Ovaries","XX","Cholangiocytes",53,0.00417849258908862
+"sx42-42","XXO","Ovaries","XX","Endothelial cells",1713,0.135052034058657
+"sx42-42","XXO","Ovaries","XX","Hepatocytes",8387,0.66122674235257
+"sx42-42","XXO","Ovaries","XX","Immune cells",1718,0.135446231472722
+"sx42-42","XXO","Ovaries","XX","Stellate cells",813,0.0640964995269631
+"sx42-43","XYO","Ovaries","XY","Cholangiocytes",91,0.00589378238341969
+"sx42-43","XYO","Ovaries","XY","Endothelial cells",1946,0.126036269430052
+"sx42-43","XYO","Ovaries","XY","Hepatocytes",10711,0.693717616580311
+"sx42-43","XYO","Ovaries","XY","Immune cells",1819,0.117810880829016
+"sx42-43","XYO","Ovaries","XY","Stellate cells",873,0.0565414507772021
+"sx42-44","XXT","Testes","XX","Cholangiocytes",114,0.0104654365188653
+"sx42-44","XXT","Testes","XX","Endothelial cells",1432,0.131460571008905
+"sx42-44","XXT","Testes","XX","Hepatocytes",7678,0.704856329753052
+"sx42-44","XXT","Testes","XX","Immune cells",948,0.0870283668410906
+"sx42-44","XXT","Testes","XX","Stellate cells",721,0.0661892958780868
+"sx42-45","XYT","Testes","XY","Cholangiocytes",74,0.00707727620504973
+"sx42-45","XYT","Testes","XY","Endothelial cells",1297,0.124043611323642
+"sx42-45","XYT","Testes","XY","Hepatocytes",7457,0.713179035960214
+"sx42-45","XYT","Testes","XY","Immune cells",995,0.0951606732976282
+"sx42-45","XYT","Testes","XY","Stellate cells",633,0.060539403213466
+"sx42-46","XYO","Ovaries","XY","Cholangiocytes",94,0.0120389344262295
+"sx42-46","XYO","Ovaries","XY","Endothelial cells",1182,0.151383196721311
+"sx42-46","XYO","Ovaries","XY","Hepatocytes",4904,0.628073770491803
+"sx42-46","XYO","Ovaries","XY","Immune cells",1078,0.138063524590164
+"sx42-46","XYO","Ovaries","XY","Stellate cells",550,0.0704405737704918
+"sx42-47","XXT","Testes","XX","Cholangiocytes",115,0.0104659628685839
+"sx42-47","XXT","Testes","XX","Endothelial cells",1460,0.13287222424463
+"sx42-47","XXT","Testes","XX","Hepatocytes",7852,0.714597742992355
+"sx42-47","XXT","Testes","XX","Immune cells",896,0.0815435020021842
+"sx42-47","XXT","Testes","XX","Stellate cells",665,0.0605205678922461
+"sx42-48","XYT","Testes","XY","Cholangiocytes",63,0.00845070422535211
+"sx42-48","XYT","Testes","XY","Endothelial cells",1090,0.146210596914822
+"sx42-48","XYT","Testes","XY","Hepatocytes",5034,0.675251509054326
+"sx42-48","XYT","Testes","XY","Immune cells",828,0.111066398390342
+"sx42-48","XYT","Testes","XY","Stellate cells",440,0.0590207914151576
+"sx42-6","XXO","Ovaries","XX","Cholangiocytes",62,0.00896601590744758
+"sx42-6","XXO","Ovaries","XX","Endothelial cells",986,0.142588575560376
+"sx42-6","XXO","Ovaries","XX","Hepatocytes",4283,0.619378163412871
+"sx42-6","XXO","Ovaries","XX","Immune cells",1189,0.171945046999277
+"sx42-6","XXO","Ovaries","XX","Stellate cells",395,0.0571221981200289
+"sx42-7","XYO","Ovaries","XY","Cholangiocytes",73,0.00824951971974234
+"sx42-7","XYO","Ovaries","XY","Endothelial cells",1230,0.138998756921686
+"sx42-7","XYO","Ovaries","XY","Hepatocytes",5431,0.613741665724941
+"sx42-7","XYO","Ovaries","XY","Immune cells",1671,0.188834896598486
+"sx42-7","XYO","Ovaries","XY","Stellate cells",444,0.0501751610351452
+"sx42-8","XXT","Testes","XX","Cholangiocytes",92,0.0103790613718412
+"sx42-8","XXT","Testes","XX","Endothelial cells",1249,0.140907039711191
+"sx42-8","XXT","Testes","XX","Hepatocytes",6088,0.686823104693141
+"sx42-8","XXT","Testes","XX","Immune cells",950,0.107175090252708
+"sx42-8","XXT","Testes","XX","Stellate cells",485,0.0547157039711191

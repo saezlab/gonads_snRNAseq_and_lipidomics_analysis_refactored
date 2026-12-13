@@ -108,6 +108,42 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
   plot <- patchwork::wrap_plots(count_plot, heatmap_plot, family_plot, widths = c(1, 1.13, .85), nrow = 1)
   rosters <- dplyr::bind_rows(transform(april_fit$metadata, assay = rounds[1L]),
     transform(csb_fit$metadata, assay = rounds[2L], block_source = "CSB336 count header"))
+  april <- assay_april_shared_component(dplyr::filter(classifications, assay == rounds[1L]))
   msp_panel(plot, list(counts = counts, markers = heatmap, cyp2c_family = family, classifications = classifications,
-    rosters = rosters), width = 175, height = 90)
+    rosters = rosters, april_knockdown_summary = april$summary, april_pairwise_correlation = april$pairwise,
+    april_lipid_enzymes = april$enzymes), width = 175, height = 90)
+}
+
+# Response letter, Reviewer 2 point 5: how much of each April knockdown's
+# transcript response is shared. The shared component of a gene is its mean
+# log2FC over the five targeting siRNAs; a target-specific change is a gene
+# significant in that knockdown (BH FDR < 0.05) whose log2FC departs from the
+# shared component by more than 1.
+assay_april_shared_component <- function(april) {
+  wide <- tidyr::pivot_wider(april, id_cols = c(gene_id, gene_name), names_from = contrast,
+    values_from = c(logFC, significant))
+  kd <- as.character(unique(april$contrast))
+  lfc <- as.matrix(wide[paste0("logFC_", kd)]); colnames(lfc) <- kd
+  sig <- as.matrix(wide[paste0("significant_", kd)]); colnames(sig) <- kd
+  stopifnot(!anyNA(lfc), !anyNA(sig))
+  shared <- rowMeans(lfc)
+  residual <- lfc - shared
+  ifn <- c("Ifit1", "Ifit3", "Isg15", "Irf7", "Oasl1", "Rsad2")
+  ifn_rows <- wide$gene_name %in% ifn
+  stopifnot(sum(ifn_rows) == length(ifn))
+  summary <- data.frame(knockdown = kd, genes_tested = nrow(lfc), genes_fdr_05 = colSums(sig),
+    r_with_shared_component = vapply(kd, function(k) stats::cor(lfc[, k], shared), 0),
+    interferon_median_log2FC = vapply(kd, function(k) stats::median(lfc[ifn_rows, k]), 0),
+    interferon_genes = paste(ifn, collapse = ";"),
+    target_specific_genes = colSums(sig & abs(residual) > 1),
+    target_log2FC = vapply(kd, function(k) lfc[match(k, wide$gene_name), k], 0), row.names = NULL)
+  pairs <- utils::combn(kd, 2)
+  pairwise <- data.frame(a = pairs[1, ], b = pairs[2, ],
+    r = apply(pairs, 2, function(x) stats::cor(lfc[, x[1]], lfc[, x[2]])))
+  pairwise <- rbind(pairwise, data.frame(a = "mean of pairs", b = "", r = mean(pairwise$r)))
+  enzymes <- c("Cers6", "Sgms1", "Ugcg", "Elovl1", "Sptlc2", "B4galt5", "Cyp2a4", "Cyp2a5", "Cyp2c29", "Cyp2c37")
+  enz <- dplyr::filter(april, gene_name %in% enzymes) |>
+    dplyr::select(gene_name, knockdown = contrast, logFC, adj.P.Val, significant) |>
+    dplyr::arrange(gene_name, knockdown)
+  list(summary = summary, pairwise = pairwise, enzymes = as.data.frame(enz))
 }

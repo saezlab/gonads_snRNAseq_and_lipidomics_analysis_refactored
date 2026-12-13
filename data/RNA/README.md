@@ -5,6 +5,9 @@ Only aggregated pseudobulk CSV inputs are distributed in the Git tree. Every RNA
 - `scaled_RNA_{1,2,3}.csv`, metadata: existing main-study pseudobulk interfaces.
 - `scaled_RNA_gdxhr_{1,2,3}.csv`, metadata: existing whole-cell-type validation interfaces.
 - `pseudobulk_csv/`: seven manifest-verified exports of supplied counts, normalized/scaled values and aggregate-profile metadata, including the current expanded-marker inputs.
+- `cell_type_counts/`: counts-only exports of the FCG and GDX whole-cell-type pseudobulks for the enzyme panel (Workflow 26).
+- `enzyme_panel/`: the 97-enzyme chain-length and saturation panel list, with the as-run t and FDR kept for comparison.
+- `public_gh_stat5/`: gitignored download target for Workflow 25's public GEO workbooks.
 - `zonation/current/`: local original expanded-marker objects, public scoring provenance and small compatibility CSVs.
 - `wd/`, `wdsd/`: local original comparison-cohort objects; corresponding public exports are in `pseudobulk_csv/`.
 

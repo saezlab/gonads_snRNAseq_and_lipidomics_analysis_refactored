@@ -1,9 +1,18 @@
 # Independent XO minus XX liver lipid effects and their FCG chromosome matches.
 xo_curated_lipids <- function(path, mode, normalization) {
   member <- sprintf("Normalized_%s/Normalized-%s_curated.txt", normalization, normalization)
-  connection <- unz(path, member, open = "rt")
-  on.exit(close(connection), add = TRUE)
-  lines <- readLines(connection, warn = FALSE)
+  # The repository tracks the curated members as plain text under
+  # data/lipidomics_xo/<archive name>/; an original MS-DIAL zip is still accepted.
+  if (dir.exists(path)) {
+    lines <- readLines(file.path(path, member), warn = FALSE)
+  } else {
+    # Let readLines open the member itself: reading a whole member from a
+    # connection pre-opened with open = "rt" fails with "seek not enabled" on
+    # some R builds.
+    connection <- unz(path, member)
+    on.exit(close(connection), add = TRUE)
+    lines <- readLines(connection, warn = FALSE)
+  }
   groups <- strsplit(lines[1L], "\t", fixed = TRUE)[[1L]]
   data <- utils::read.delim(text = lines[-seq_len(4L)], check.names = FALSE, quote = "")
   msp_require(data, c("Metabolite name", "Alignment ID", "Ontology"), "Alignment ID")
@@ -99,12 +108,17 @@ xo_lipid_panel <- function(table, tic) {
 }
 
 xo_cohort_panels <- function(input, panels, overrides = character()) {
-  files <- c("xo-neg" = "20260619_Lipidomics_YS_XXvsXO_neg.zip", "xo-pos" = "20260619_Lipidomics_YS_XXvsXO_pos.zip")
+  # Default input: the curated TIC and BMIS tables extracted from the two
+  # MS-DIAL archives (data/lipidomics_xo; provenance in data/lipidomics_xo/README.md).
+  if (identical(input, ".")) input <- "data/lipidomics_xo"
+  files <- c("xo-neg" = "20260619_Lipidomics_YS_XXvsXO_neg", "xo-pos" = "20260619_Lipidomics_YS_XXvsXO_pos")
   paths <- c(cohort_paths(input, files, overrides),
     "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"))
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
-  provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
-    sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
+  hashed <- unlist(lapply(paths, function(path) if (dir.exists(path)) sort(list.files(path, recursive = TRUE, full.names = TRUE)) else path),
+    use.names = FALSE)
+  provenance <- data.frame(path = hashed, resolved_path = hashed,
+    sha256 = unname(vapply(hashed, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   tic <- xo_lipid_fit(paths, "TIC")
   bmis <- xo_lipid_fit(paths, "BMIS")

@@ -1,0 +1,8 @@
+"contrast","n_genes","fdr05_up","fdr05_down"
+"f_e2_vs_veh",14959,0,0
+"f_gdx_vs_sham",14959,0,1
+"f_testo_vs_veh",14959,1,1
+"m_e2_vs_veh",14959,6,1
+"m_gdx_vs_sham",14959,23,34
+"m_testo_vs_veh",14959,6,6
+"sham_sex",14959,513,389

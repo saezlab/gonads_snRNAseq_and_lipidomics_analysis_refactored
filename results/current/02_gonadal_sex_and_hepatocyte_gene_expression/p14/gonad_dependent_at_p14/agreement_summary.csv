@@ -1,0 +1,5 @@
+"set","n_genes","pct_same_direction","binom_p","spearman_rho","spearman_p","median_abs_t_p14","n_fdr05_p14"
+"all genes tested (background)",13620,51.9,1.19e-05,0.06,2.76e-12,0.64,6
+"adult sex-biased (FCG FDR < 0.05)",3909,55.1,1.52e-10,0.079,6.95e-07,0.61,0
+"gonad-dependent (sex-biased + GDX-reversed)",3216,54.9,2.71e-08,0.083,2.16e-06,0.61,0
+"gonad-dependent, top |t| quartile",885,54.6,0.00713,0.123,0.000239,0.6,0

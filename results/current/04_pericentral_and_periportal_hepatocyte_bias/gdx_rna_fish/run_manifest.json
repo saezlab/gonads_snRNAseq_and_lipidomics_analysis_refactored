@@ -1,0 +1,19 @@
+{
+  "workflow": "23",
+  "created": "2026-12-09T16:22:15+01:00",
+  "repository_commit": "05bc313a6b1c75bbd4377389b60b6d67aeafd1ca",
+  "uncommitted_workflow_code_or_inputs": false,
+  "scheduler": "lsf",
+  "vsi_dir": null,
+  "level13_dir": "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gdx_fish/work/level13",
+  "from_segmentation": null,
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "skimage": "0.26.0",
+    "tifffile": "2026.11.26",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  }
+}

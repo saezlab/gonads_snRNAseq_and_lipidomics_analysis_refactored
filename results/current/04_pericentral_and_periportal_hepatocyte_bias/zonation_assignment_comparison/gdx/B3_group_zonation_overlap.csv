@@ -1,0 +1,13 @@
+"method","contrast","n_group_biased","n_zonation_biased","n_also_zonation_biased","pct"
+"original","f.s.v_vs_f.g.v",0,4449,0,0
+"original","m.g.v_vs_f.g.v",69,4449,44,63.8
+"original","m.s.v_vs_f.g.v",605,4449,401,66.3
+"original","m.g.v_vs_f.s.v",96,4449,63,65.6
+"original","m.s.v_vs_f.s.v",923,4449,565,61.2
+"original","m.s.v_vs_m.g.v",202,4449,137,67.8
+"alternate","f.s.v_vs_f.g.v",0,4540,0,0
+"alternate","m.g.v_vs_f.g.v",57,4540,33,57.9
+"alternate","m.s.v_vs_f.g.v",627,4540,408,65.1
+"alternate","m.g.v_vs_f.s.v",100,4540,65,65
+"alternate","m.s.v_vs_f.s.v",999,4540,596,59.7
+"alternate","m.s.v_vs_m.g.v",204,4540,131,64.2

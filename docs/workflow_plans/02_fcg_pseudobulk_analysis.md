@@ -136,16 +136,28 @@ RNA FDR or both use different denominators.
 
 ## Contrasts
 
-1. `gonadal_type` -> `Testes vs Ovaries`
-2. `allosome_type` -> `XY vs XX`
-3. `XXT_vs_XXO`
-4. `XYT_vs_XYO`
-5. `XYO_vs_XXO`
-6. `XYT_vs_XXT`
+Each contrast names its groups in `scripts/config/contrasts.R`, first minus the
+rest; `makeContrastsAlt()` matches the names against the design columns, so the
+sign does not depend on sample order. Positive logFC means higher in the first
+group.
+
+1. `gonadal_type` -> `Testes vs Ovaries` (Testes minus Ovaries)
+2. `allosome_type` -> `XY vs XX` (XY minus XX)
+3. `XXT_vs_XXO` (XXT minus XXO)
+4. `XYT_vs_XYO` (XYT minus XYO)
+5. `XYO_vs_XXO` (XYO minus XXO)
+6. `XYT_vs_XXT` (XYT minus XXT)
+
+Before 9 December 2026 these were numeric positions that assumed the group
+order XXO, XXT, XYO, XYT, while the design used the sample order XXO, XYT, XYO,
+XXT. Contrasts 3–5 were therefore stored with the opposite sign (magnitudes and
+p values were right); they were rerun in
+`results/runs/contrast_fix_20261209` and promoted. Testes vs Ovaries, XY vs XX
+and XYT vs XXT were unchanged.
 
 ## Notes for Context Restoration
 
-1. `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` is the primary RNA DE archive. The current script does not write `ttop_full_long.csv`.
+1. `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData` is the primary RNA DE archive. `ttop_full_long.csv` holds the same tables in long format (gene, contrast, cell type).
 2. Pathway enrichment intentionally uses `minsize = 5` to match the legacy/default decoupleR behavior.
 3. TF activity uses `minsize = 20`.
 4. GDX validation expects the workflow 01 GDX CSVs and writes into `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdxrh/` (spelled `gdxrh` in the script).

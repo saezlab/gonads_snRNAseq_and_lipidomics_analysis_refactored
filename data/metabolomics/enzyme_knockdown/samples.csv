@@ -1,0 +1,25 @@
+sample_id,csb334_well,sirna,delivery_class,replicate_block,injection_order
+CSB334 1,1,Neg2,Control_KD,1,27
+CSB334 2,2,Cers6,Cers6_KD,1,34
+CSB334 3,3,Elovl3,Elovl3_KD,1,10
+CSB334 4,4,Elovl6,Elovl6_KD,1,16
+CSB334 5,5,Scd1,Scd1_KD,1,15
+CSB334 6,6,Sgms1,Sgms1_KD,1,19
+CSB334 7,7,Neg2,Control_KD,2,29
+CSB334 8,8,Cers6,Cers6_KD,2,33
+CSB334 9,9,Elovl3,Elovl3_KD,2,20
+CSB334 10,10,Elovl6,Elovl6_KD,2,11
+CSB334 11,11,Scd1,Scd1_KD,2,14
+CSB334 12,12,Sgms1,Sgms1_KD,2,31
+CSB334 13,13,Neg2,Control_KD,3,26
+CSB334 14,14,Cers6,Cers6_KD,3,9
+CSB334 15,15,Elovl3,Elovl3_KD,3,7
+CSB334 16,16,Elovl6,Elovl6_KD,3,28
+CSB334 17,17,Scd1,Scd1_KD,3,23
+CSB334 18,18,Sgms1,Sgms1_KD,3,13
+CSB334 19,19,Neg2,Control_KD,4,8
+CSB334 20,20,Cers6,Cers6_KD,4,21
+CSB334 21,21,Elovl3,Elovl3_KD,4,25
+CSB334 22,22,Elovl6,Elovl6_KD,4,17
+CSB334 23,23,Scd1,Scd1_KD,4,22
+CSB334 24,24,Sgms1,Sgms1_KD,4,32

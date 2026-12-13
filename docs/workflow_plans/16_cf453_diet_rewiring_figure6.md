@@ -323,3 +323,46 @@ Eight original analysis/panel/source/bundle files have retained SHA256 records.
 Use `Rscript scripts/reports/cf453_figure6a_layouts.R` to regenerate only these
 candidate layouts, followed by `scripts/reports/review_cf453_figure6a_layouts.py`
 with the bundled Python runtime for rendering and optional `--package`.
+
+### Persistence of the 40 anchor selections: audit of the manuscript text (12 December 2026)
+
+The December manuscript says that "33 of 40 selections retained both the sex
+bias and the zonal assignment of their sex polarisation on the opposite diet
+(versus 67% for random zonated genes, exact binomial p = 0.04), and only 10 of
+the 35 genes showed a direct diet × sex × zone interaction at BH q ≤ 0.05".
+
+- **33 of 40 reproduces** from `source_data/Fig6A_anchor_gene_shifts.csv` with
+  this rule: on the opposite diet, the selected sex's PP-minus-PC effect keeps
+  its sign *and* stays larger in magnitude than the other sex's. Keeping the
+  sign alone gives 36 of 40. 35 distinct genes, and 10 `supported` direct
+  three-way tests, also reproduce.
+- **The 67% baseline has no tracked code and does not reproduce under any
+  definition tried.** Applying the same rule to every gene in a pool, from the
+  `rna_results` of a fresh Workflow 14 `--models-only` fit (all four sex ×
+  diet anchors pooled):
+
+  | Pool | Genes | Retained |
+  | --- | ---: | ---: |
+  | Zonated in the selected sex (zone q ≤ 0.05) | 13,537 | 56.6% |
+  | ... and \|t\| < 1 in the other sex | 2,472 | 64.1% |
+  | Zonated in either sex | 19,746 | 45.8% |
+  | Full anchor-eligible pool (all gates, before top-5) | 362 | 81.2% |
+
+  The two-sided binomial p for 33/40 is 0.043 against 0.67, 0.013 against
+  0.641 and 1.00 against 0.812. In particular, the top five per bin persist
+  at the same rate as the whole eligible pool they were drawn from. The text
+  should either name its baseline or use one of these.
+
+The pooled rates count a gene once per sex × diet anchor. Reproduce them with
+the `cfdr_anchors()` contrasts (`zone_<sex>_<diet>`, `sex_zone_<diet>`) from a
+Workflow 14 model object.
+
+Resolution (12 December 2026): the manuscript now drops the unsupported 67%
+baseline and reports the split instead (all 20 selections made on standard
+diet and 13 of 20 made on Western diet are retained). The eight-gene
+"concordance 0.54/0.58 (Cyp2c38 0.62/0.64)" sentence, which had no code or
+definition and did not reproduce, was removed. The counts are computed by
+[`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
+from the tracked Figure 6A source data and published in
+`results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
+(`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).

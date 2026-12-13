@@ -24,6 +24,26 @@ All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry ma
 
 The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All seven source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 
+## Counts-only cell-type exports
+
+Two further exports, added on 12 December 2026 for the enzyme panel
+([Workflow 26](workflow_plans/26_enzyme_panel.md)), carry **only the raw counts
+layer** of whole-cell-type pseudobulks, so that edgeR filtering, TMM and voom can
+be rerun. They live under `data/RNA/cell_type_counts/` and are written and
+verified by `scripts/maintenance/export_cell_type_counts.R`
+(reader: `scripts/core/cell_type_counts.R`).
+
+| Role / folder | Aggregated profiles | Source object (local, `$FCGL_ROOT`) | Use |
+| --- | --- | --- | --- |
+| `fcg_cell_types` | 215 (43 mice × 5 cell types) | `fcg_sci/fcg_pseudobulks.rds` | FCG hepatocyte voom fit and expression across cell types |
+| `gdx_cell_types` | 110 (22 vehicle mice × 5 cell types) | `gdx_sci/gdx_pseudobulks.rds` | Male-gonadectomy voom fit |
+
+Each folder has `counts.csv` (genes × profiles, integers), `profiles.csv` (profile
+metadata in column order) and `manifest.json` (source SHA256, a digest of the
+integer matrix and per-file hashes). Export requires the read-back matrix,
+dimnames and metadata to be identical to the source object. The `data` and
+`scale.data` layers are not exported; they derive from the counts.
+
 ## Contents and matrix orientation
 
 Each export has a JSON manifest, a CSV file index, ordered CSV parts for the supplied `counts`, normalized `data`, and `scale.data` layers, and aggregate-profile metadata/identity CSVs. The manifests specify filenames, dimensions, ordering, types and hashes; use them rather than globbing and guessing part order.

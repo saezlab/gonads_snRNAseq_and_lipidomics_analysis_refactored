@@ -1,0 +1,10 @@
+"transition","female_sd","female_wd","male_sd","male_wd","pct_female_sd","pct_female_wd","pct_male_sd","pct_male_wd","total"
+"Pericentral -> Pericentral",27476,24137,25849,19174,40.69,42.53,40.28,37.89,96636
+"Periportal -> Periportal",12547,8379,16921,13326,18.58,14.76,26.37,26.33,51173
+"none -> Periportal",11257,9753,7902,7144,16.67,17.18,12.31,14.12,36056
+"none -> Pericentral",3369,3364,3977,3963,4.99,5.93,6.2,7.83,14673
+"Pericentral -> Periportal",5315,5281,1702,1238,7.87,9.3,2.65,2.45,13536
+"none -> none",3940,3207,3130,2245,5.83,5.65,4.88,4.44,12522
+"Periportal -> none",3081,2334,3895,2906,4.56,4.11,6.07,5.74,12216
+"Pericentral -> none",336,122,446,262,0.5,0.21,0.7,0.52,1166
+"Periportal -> Pericentral",203,180,346,344,0.3,0.32,0.54,0.68,1073
