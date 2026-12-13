@@ -4466,6 +4466,31 @@
           "mode": "all",
           "role": "Figure 6D class bootstrap intervals.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Primary hepatocyte Salmon counts (CSB334, CSB335, CSB336)",
+          "paths": [
+            "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
+            "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv",
+            "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Receptor and TF expression in primary hepatocytes (letter, Reviewer 1 point 2).",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "FCG cell-type pseudobulk counts",
+          "paths": [
+            "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+            "data/RNA/cell_type_counts/fcg_cell_types/profiles.csv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Lyso-PS receptor expression in hepatic immune cells and hepatocytes.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
       "outputs": [
@@ -4492,7 +4517,7 @@
       "commands": [
         {
           "command": "Rscript scripts/workflows/32_derived_statistics.R --output=results/runs/workflow32_derived_statistics",
-          "effect": "Writes derived_statistics.csv in seconds (base R)."
+          "effect": "Writes derived_statistics.csv in seconds (base R and edgeR)."
         }
       ],
       "notes": [],

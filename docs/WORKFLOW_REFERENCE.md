@@ -2002,6 +2002,8 @@ Compute statistics the manuscript or response letter quotes that follow from oth
 | anchor_persistence_summary.csv<br>Figure 6C retained selections. | `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv` | 6BE_revised<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | lipid_results.csv<br>Per-lipid diet, sex and interaction contrasts. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv` | 15<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | class_summary.csv<br>Figure 6D class bootstrap intervals. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv` | 16<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Primary hepatocyte Salmon counts (CSB334, CSB335, CSB336)<br>Receptor and TF expression in primary hepatocytes (letter, Reviewer 1 point 2). | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv`<br>`data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv`<br>`data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| FCG cell-type pseudobulk counts<br>Lyso-PS receptor expression in hepatic immune cells and hepatocytes. | `data/RNA/cell_type_counts/fcg_cell_types/counts.csv`<br>`data/RNA/cell_type_counts/fcg_cell_types/profiles.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -2010,7 +2012,7 @@ Compute statistics the manuscript or response letter quotes that follow from oth
 
 **Command examples** (not executed by this documentation audit):
 
-Writes derived_statistics.csv in seconds (base R).
+Writes derived_statistics.csv in seconds (base R and edgeR).
 
 ```sh
 Rscript scripts/workflows/32_derived_statistics.R --output=results/runs/workflow32_derived_statistics

@@ -6,8 +6,8 @@
 #   Rscript scripts/workflows/32_derived_statistics.R --output=FRESH_DIRECTORY
 #
 # Each statistic is one row of derived_statistics.csv with the claim it backs,
-# the value, and the tracked file(s) it is computed from. Base R only; reads no
-# RDS objects. The promoted copy lives in results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/derived_statistics/ (it spans all sections).
+# the value, and the tracked file(s) it is computed from. Base R plus edgeR (TMM); reads no
+# RDS objects; edgeR supplies TMM normalisation. The promoted copy lives in results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/derived_statistics/ (it spans all sections).
 
 args <- commandArgs(trailingOnly = TRUE)
 out <- sub("^--output=", "", grep("^--output=", args, value = TRUE))
@@ -100,6 +100,40 @@ add("fig6d_bootstrap", claimb, "valid_range", paste(range(cs$bootstrap_valid), c
 add("fig6d_bootstrap", claimb, "intervals", nrow(cs), pcs)
 add("fig6d_bootstrap", claimb, "intervals_including_zero",
     sum(cs$bootstrap_low <= 0 & cs$bootstrap_high >= 0, na.rm = TRUE), pcs)
+
+## 6. Letter, Reviewer 1 point 2: receptor and TF expression ----------------
+# Primary hepatocytes: TMM-normalised CPM (edgeR) in each delivery, over all
+# wells and over the control wells (Neg2 siRNA or vehicle only).
+claimh <- "Letter R1 pt2: upstream TFs (Nr2f1, Nr4a2, Vdr) and lyso-PS receptors (Gpr34, P2ry10, Gpr174) barely expressed in primary hepatocytes"
+genes_h <- c("Nr2f1", "Nr4a2", "Vdr", "Gpr34", "P2ry10", "Gpr174")
+for (b in c("csb334", "csb335", "csb336")) {
+  f <- sprintf("data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_%s.tsv", b)
+  if (!file.exists(f)) stop("missing input: ", f)
+  inputs <- union(inputs, f)
+  grp <- strsplit(readLines(f, 1), "\t")[[1]][-(1:2)]
+  x <- read.delim(f, skip = 1, check.names = FALSE)
+  m <- as.matrix(x[, -(1:2)]); stopifnot(length(grp) == ncol(m))
+  cpm <- edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(m)))
+  ctrl <- grp %in% c("Neg2", "VO")
+  for (g in genes_h) {
+    i <- which(x$gene_name == g)[1]
+    add("hepatocyte_receptor_cpm", claimh, sprintf("%s_%s_all_wells_tmm_cpm", g, b), fmt(mean(cpm[i, ]), 3), f, paste(ncol(m), "wells"))
+    add("hepatocyte_receptor_cpm", claimh, sprintf("%s_%s_control_wells_tmm_cpm", g, b), fmt(mean(cpm[i, ctrl]), 3), f,
+        paste(sum(ctrl), "control wells (", paste(unique(grp[ctrl]), collapse = ","), ")"))
+  }
+}
+# FCG liver cell types: mean per-profile CPM of the pseudobulk counts.
+pct <- "data/RNA/cell_type_counts/fcg_cell_types/counts.csv"; ppr <- "data/RNA/cell_type_counts/fcg_cell_types/profiles.csv"
+ct <- rd(pct); pr <- rd(ppr)
+cm <- as.matrix(ct[, -1]); rownames(cm) <- ct$gene
+stopifnot(identical(colnames(cm), pr$profile_id))
+cpm_ct <- t(t(cm) / colSums(cm)) * 1e6
+claimi <- "Letter R1 pt2: lyso-PS receptors expressed in hepatic immune cells (P2ry10 22.5, Gpr174 40.1, Gpr34 3.18 CPM)"
+for (g in c("Gpr34", "P2ry10", "Gpr174")) for (type in c("Immune cells", "Hepatocytes")) {
+  add("liver_celltype_receptor_cpm", claimi, sprintf("%s_%s_mean_profile_cpm", g, gsub(" ", "_", type)),
+      fmt(mean(cpm_ct[g, pr$cell_type == type]), 3), paste(pct, ppr, sep = "; "),
+      paste(sum(pr$cell_type == type), "mouse pseudobulk profiles"))
+}
 
 res <- do.call(rbind, rows)
 write.csv(res, file.path(out, "derived_statistics.csv"), row.names = FALSE)
