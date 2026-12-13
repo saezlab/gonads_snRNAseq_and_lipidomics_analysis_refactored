@@ -293,7 +293,7 @@
       "sections": ["02"],
       "title": "Mouse and human single-nucleus RNA-seq comparison design",
       "state": "schematic",
-      "workflows": ["02"]
+      "workflows": ["02", "32"]
     },
     {
       "refs": ["Fig2I", "Fig2J", "Fig2K"],
@@ -527,7 +527,7 @@
       "sections": ["05"],
       "title": "Sex-polarised zonation selection and interaction statistics",
       "state": "output",
-      "workflows": ["05"],
+      "workflows": ["05", "32"],
       "assets": [
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv",
@@ -630,7 +630,7 @@
       "sections": ["06"],
       "title": "Bidirectional tracking of sex-polarised genes across diets",
       "state": "output",
-      "workflows": ["14", "15", "16"],
+      "workflows": ["14", "15", "16", "32"],
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv", "scripts/reports/cf453_anchor_persistence.R", "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
       ],
@@ -642,7 +642,7 @@
       "sections": ["06"],
       "title": "Diet shift in lipid class association enrichment",
       "state": "output",
-      "workflows": ["03", "14", "15", "16"],
+      "workflows": ["03", "14", "15", "16", "32"],
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
@@ -2224,6 +2224,7 @@
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
       "30": "97e8126f2884d3ddf5f673bb2f88bc1b23e63e678261f409be13ef1f91654aee",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
+      "32": "867864c15f0a71a90f72b60a772c713a9f26cb047795c2a18a71533696d83544",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
       "6BE_revised": "063516c9cc20084f82e9a9bde5fc6ff7d37dc6eedb1e1b055243e60c774ca561",

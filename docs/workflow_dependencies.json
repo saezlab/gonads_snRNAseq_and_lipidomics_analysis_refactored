@@ -4392,6 +4392,115 @@
       ]
     },
     {
+      "id": "32",
+      "name": "Derived manuscript statistics from saved results",
+      "entrypoints": [
+        "scripts/workflows/32_derived_statistics.R"
+      ],
+      "plan": "docs/workflow_plans/32_derived_statistics.md",
+      "purpose": "Compute statistics the manuscript or response letter quotes that follow from other workflows' tracked outputs (tests, intervals and counts that no producer writes), each with the claim it backs and its source file.",
+      "status": "Executable; verified run 13 December 2026",
+      "inputs": [
+        {
+          "name": "t_table_zonation.csv",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
+          ],
+          "registry_keys": [],
+          "producer": "05",
+          "mode": "all",
+          "role": "Male and female zonation t-statistics (Figure 5A correlation).",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "TableS14_concordance_summary.csv",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv"
+          ],
+          "registry_keys": [],
+          "producer": "19",
+          "mode": "all",
+          "role": "Human-mouse gonadal Spearman rho by donor age group.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "human_rahman_fitted_donors.csv",
+          "paths": [
+            "data/human_gse210077/human_rahman_fitted_donors.csv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Donors fitted in each age group (Fisher z n).",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "anchor_persistence_summary.csv",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
+          ],
+          "registry_keys": [],
+          "producer": "6BE_revised",
+          "mode": "all",
+          "role": "Figure 6C retained selections.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "lipid_results.csv",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+          ],
+          "registry_keys": [],
+          "producer": "15",
+          "mode": "all",
+          "role": "Per-lipid diet, sex and interaction contrasts.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "class_summary.csv",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
+          ],
+          "registry_keys": [],
+          "producer": "16",
+          "mode": "all",
+          "role": "Figure 6D class bootstrap intervals.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Derived statistics",
+          "paths": [
+            "<output>/derived_statistics.csv",
+            "<output>/input_sha256.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 13 December 2026 run",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/derived_statistics/derived_statistics.csv",
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/derived_statistics/input_sha256.csv"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "Stops if an input is missing. Records the SHA-256 of every input and of the script.",
+      "overwrite": "Refuses a non-empty output directory and any path under results/current, results/figure_panels, data, scripts or docs.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/32_derived_statistics.R --output=results/runs/workflow32_derived_statistics",
+          "effect": "Writes derived_statistics.csv in seconds (base R)."
+        }
+      ],
+      "notes": [],
+      "evidence": [
+        "scripts/workflows/32_derived_statistics.R"
+      ]
+    },
+    {
       "id": "05b",
       "name": "WP2 zonation/diet phase",
       "entrypoints": [
