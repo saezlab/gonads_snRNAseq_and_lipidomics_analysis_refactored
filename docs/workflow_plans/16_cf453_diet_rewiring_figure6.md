@@ -50,8 +50,7 @@ Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with `--full-edges=PATH` and a fresh `--output=PATH`. The renderer adapts the
 Figure 6B–E sections of James's `figure_6.R` (source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces the four standalone panels for the 3 December
-manuscript. The study-design and PP–PC schematics are separately assembled.
+saved tables and produces 6B–D plus the separate Network6E_reference graphic. The study-design and PP–PC schematics are separately assembled.
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |
@@ -59,7 +58,7 @@ See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 | 6B | Workflow 15 `tables/lipid_results.csv` (`--lipids`) | `sex_diet` log₂ effect and BH q. Positive means a more positive WD-minus-SD change in males. Label the three smallest q values per significant signed group, using the saved row order at ties. |
 | 6C | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | SD-selected and WD-selected trajectories with female and male PP-minus-PC moderated t statistics. Open SD and filled WD. Solid arrows and labels use direct diet × sex × zone BH q ≤ 0.05. |
 | 6D | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order with FAHFA replacing LPG. Labels round saved signed percentage-point shifts. Shading caps the magnitude at 25. The source export preserves all class estimates and intervals. |
-| 6E | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
+| Network reference | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
 
 The defaults use the five shipped CSVs. Supply the matching full ledger from a
 local result or a new Workflow 16 run. The shipped `tables/network_edges.csv`
@@ -79,7 +78,13 @@ and legacy trees are protected. See the replay examples in
 `Rscript tests/test_cf453_revised_figure6.R` with an optional full current edge
 ledger path to check the saved estimates and reject inconsistent inputs.
 
-## November A4 alternatives for 6B and 6E
+## Manuscript Figure 6E and November A4 layouts
+
+Index the correlation-by-diet `Figure6E` export under `6BE_manuscript` and
+6B–D under `6BE_revised`. Use fresh runs of both renderers. Older network runs
+claim Figure6E and conflict with the manuscript assignment. The 6E ledger
+retains the input basename and adds the path required for replay validation.
+The restyled 6B renderer also needs ggtext.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
 the Workflow15 `tables/lipid_results.csv` and Workflow16

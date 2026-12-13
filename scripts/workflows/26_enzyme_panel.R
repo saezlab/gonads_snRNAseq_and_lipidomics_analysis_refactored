@@ -17,8 +17,11 @@
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/core/cell_type_counts.R")
+source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 
+EP_REFERENCE <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel",
+  "figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv")
 EP_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
 EP_TRACKED <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
 EP_GH <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/fcg_vs_gh_stat5_genes.csv"
@@ -90,6 +93,19 @@ ep_table <- function(fits) {
   # The as-run list must agree on membership and calls.
   stopifnot(identical(expressed, panel$expressed == "True"),
     identical(biased[expressed], panel$sex_biased[expressed] == "True"))
+  # Compare only after reproducing the precision and direction labels of the handoff.
+  ref <- utils::read.csv(EP_REFERENCE, stringsAsFactors = FALSE)
+  stopifnot(!anyDuplicated(ref$gene), setequal(ref$gene, out$gene))
+  ref <- ref[match(out$gene, ref$gene), ]
+  check <- out
+  check$direction <- ifelse(is.na(biased) | !biased, "", paste0(out$direction, "-biased"))
+  check$sex_t_panel_csv <- out$as_run_t
+  for (k in c("sex_t", "sex_logFC", "gdx_t", colnames(ct))) check[[k]] <- round(check[[k]], 3L)
+  for (k in c("sex_FDR", "gdx_FDR")) check[[k]] <- signif(check[[k]], 3L)
+  rownames(check) <- rownames(ref) <- NULL
+  delta <- all.equal(check[names(ref)], ref, tolerance = 1e-10)
+  if (!isTRUE(delta)) stop("Table S15 handoff mismatch: ", paste(delta, collapse = ". "))
+  message("Verified all 97 Table S15 expression rows at handoff precision.")
   out
 }
 
@@ -184,47 +200,117 @@ ep_check <- function(st, tab) {
   check
 }
 
-ep_panels <- function(tab, stem) {
+enzyme_groups <- c("De novo synthesis" = "De novo\nsynthesis", "Elongation cycle" = "Elongation\ncycle",
+  "Desaturation" = "Desaturation", "Sphingoid base and N-acyl length" = "Sphingoid base\n& N-acyl length",
+  "Acyl-CoA pool" = "Acyl-CoA pool")
+
+enzyme_gonadal_panel <- function(points, colours) {
+  levels <- names(enzyme_groups)
+  points$group <- factor(points$group, levels = levels)
+  counts <- points |>
+    dplyr::group_by(group, .drop = FALSE) |>
+    dplyr::summarise(n_tested = dplyr::n(), n_bh = sum(sex_biased), .groups = "drop")
+  points$plot_x <- as.integer(points$group) + withr::with_seed(106L, stats::runif(nrow(points), -.24, .24))
+  points$label <- ifelse(points$gene %in% EP_NAMED, points$gene, "")
+  plot <- ggplot2::ggplot(points, ggplot2::aes(plot_x, sex_t, colour = direction)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .28, colour = "grey56") +
+    ggplot2::geom_point(size = 1.4) +
+    msp_labels(points, ggplot2::aes(x = plot_x, y = sex_t, label = label, colour = direction),
+      italic = TRUE, size = 7) +
+    ggplot2::scale_colour_manual(values = colours, breaks = names(colours),
+      labels = c("Female-biased", "Male-biased", "BH q ≥ 0.05"), name = NULL) +
+    ggplot2::scale_x_continuous(breaks = seq_along(levels),
+      labels = sprintf("%s\n(n = %d)", enzyme_groups, counts$n_tested),
+      expand = ggplot2::expansion(add = .55)) +
+    ggplot2::scale_y_continuous(breaks = seq(-15, 10, by = 5), expand = ggplot2::expansion(mult = .12)) +
+    ggplot2::labs(x = NULL, y = "Hepatocyte gonadal sex bias t\n(Testes − Ovaries)") +
+    msp_theme(8) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank(), legend.position = "top")
+  msp_panel(plot, list(points = points, group_counts = counts), 170, 66)
+}
+
+enzyme_gdx_panel <- function(points, colours) {
+  points <- points[points$sex_biased, ]
+  r <- stats::cor.test(points$sex_t, points$gdx_t, method = "pearson")
+  annotation <- sprintf("Pearson r = %.2f, p = %.2g", r$estimate, r$p.value)
+  plot <- ggplot2::ggplot(points, ggplot2::aes(sex_t, gdx_t)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .24, colour = "grey68") +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .24, colour = "grey68") +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40", linewidth = .35) +
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.35) +
+    ggrepel::geom_text_repel(ggplot2::aes(label = gene, colour = direction), seed = 706,
+      family = manuscript_panel_font, fontface = "italic", size = 6.5 / ggplot2::.pt,
+      bg.color = "white", bg.r = .08, point.padding = .22,
+      box.padding = .32, segment.size = .18, min.segment.length = 0, max.overlaps = Inf,
+      max.iter = 15000L, max.time = Inf, force = 3) +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = seq(-10, 10, by = 5), expand = ggplot2::expansion(mult = .17)) +
+    ggplot2::scale_y_continuous(n.breaks = 5, expand = ggplot2::expansion(mult = .17)) +
+    ggplot2::labs(x = "Hepatocyte gonadal sex bias t\n(Testes − Ovaries)",
+      y = "Male gonadectomy t (GDX − sham)", subtitle = annotation) +
+    msp_theme(8) + ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 8, hjust = .5))
+  msp_panel(plot, points, 120, 90)
+}
+
+enzyme_expression_panel <- function(points, means, colours) {
+  cell_types <- colnames(means)
+  points$group <- factor(points$group, levels = names(enzyme_groups), labels = unname(enzyme_groups))
+  points <- points[order(points$group, points$gene), ]
+  means <- means[points$gene, , drop = FALSE]
+  peak <- data.frame(gene = points$gene, highest_cell_type = cell_types[max.col(means, ties.method = "first")])
+  points$gene <- factor(points$gene, levels = points$gene)
+  values <- cbind(points[c("gene", "group")], as.data.frame(means)) |>
+    tidyr::pivot_longer(dplyr::all_of(cell_types), names_to = "cell_type", values_to = "mean_log2_cpm_plus_one") |>
+    dplyr::mutate(row = match(cell_type, rev(cell_types)))
+  colours["not biased"] <- "grey18"
+  strip <- function(groups) {
+    selected <- values[values$group %in% groups, ]
+    genes <- points[points$group %in% groups, ]
+    ggplot2::ggplot(selected, ggplot2::aes(gene, row)) +
+      ggplot2::geom_tile(ggplot2::aes(fill = mean_log2_cpm_plus_one), colour = "white", linewidth = .17) +
+      ggplot2::geom_text(data = genes, ggplot2::aes(x = gene, y = .43, label = gene, colour = direction),
+        inherit.aes = FALSE, hjust = 1, angle = 90, size = 6.4 / ggplot2::.pt,
+        family = manuscript_panel_font, fontface = "italic") +
+      ggplot2::facet_grid(cols = ggplot2::vars(group), scales = "free_x", space = "free_x") +
+      ggplot2::scale_fill_viridis_c(option = "mako", direction = -1,
+        limits = range(values$mean_log2_cpm_plus_one), breaks = seq(0, 12, 3),
+        name = expression("Mean log"[2] * "(CPM + 1)")) +
+      ggplot2::scale_colour_manual(values = colours, guide = "none") +
+      ggplot2::scale_x_discrete(expand = c(0, 0)) +
+      ggplot2::scale_y_continuous(breaks = seq_along(cell_types), labels = rev(cell_types),
+        limits = c(-2.7, length(cell_types) + .5), expand = c(0, 0)) +
+      ggplot2::labs(x = NULL, y = NULL) +
+      msp_theme(8) +
+      ggplot2::theme(axis.text.x = ggplot2::element_blank(), axis.line = ggplot2::element_blank(),
+        axis.ticks = ggplot2::element_blank(), panel.spacing.x = grid::unit(1, "mm"),
+        strip.background = ggplot2::element_blank())
+  }
+  plot <- patchwork::wrap_plots(strip(enzyme_groups[1:4]), strip(enzyme_groups[5]),
+    ncol = 1, guides = "collect") &
+    ggplot2::theme(legend.position = "bottom", legend.key.width = grid::unit(10, "mm"))
+  msp_panel(plot, list(heatmap_values = values, highest_cell_type = peak), 174, 95)
+}
+
+ep_panels <- function(tab, fits, stem) {
   ex <- tab[tab$expressed_hepatocytes, ]
-  ex$group <- factor(ex$group, EP_GROUPS)
-  ex$bias <- factor(ifelse(ex$direction == "", "Not biased", ifelse(ex$direction == "female", "Female-biased", "Male-biased")),
-    c("Female-biased", "Male-biased", "Not biased"))
-  cols <- c("Female-biased" = "#e54141", "Male-biased" = "#4173d8", "Not biased" = "grey70")
-  set.seed(1)
-  ex$x <- as.integer(ex$group) + stats::runif(nrow(ex), -.25, .25)
-  a <- ggplot2::ggplot(ex, ggplot2::aes(x, sex_t)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_point(ggplot2::aes(colour = bias), size = 1.1) +
-    msp_labels(ex[ex$gene %in% EP_NAMED, ], ggplot2::aes(label = gene, colour = bias), italic = TRUE) +
-    ggplot2::scale_colour_manual(values = cols, name = NULL) +
-    ggplot2::scale_x_continuous(breaks = seq_along(EP_GROUPS), labels = gsub(" and ", "\n& ", EP_GROUPS)) +
-    ggplot2::labs(x = NULL, y = "Hepatocyte gonadal t (testes vs ovaries)") + msp_theme() +
-    ggplot2::theme(legend.position = "top")
   sb <- ex[ex$sex_biased, ]
-  r <- stats::cor.test(sb$sex_t, sb$gdx_t)
-  b <- ggplot2::ggplot(sb, ggplot2::aes(sex_t, gdx_t)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40", linewidth = .4) +
-    ggplot2::geom_point(ggplot2::aes(colour = bias), size = 1.2) +
-    msp_labels(sb, ggplot2::aes(label = gene, colour = bias), italic = TRUE) +
-    ggplot2::scale_colour_manual(values = cols, guide = "none") +
-    ggplot2::labs(x = "Gonadal sex t (testes vs ovaries)", y = "Male gonadectomy t (GDX vs sham)",
-      subtitle = sprintf("Pearson r = %.2f, p = %.1e, n = %d", r$estimate, r$p.value, nrow(sb))) + msp_theme()
-  long <- do.call(rbind, lapply(EP_CELL_TYPES, function(ct) data.frame(gene = ex$gene, group = ex$group,
-    cell_type = ct, value = ex[[paste0("log2CPM_", gsub(" ", "_", ct))]])))
-  long$gene <- factor(long$gene, ex$gene[order(ex$group, ex$gene)])
-  long$cell_type <- factor(long$cell_type, rev(EP_CELL_TYPES))
-  c <- ggplot2::ggplot(long, ggplot2::aes(gene, cell_type, fill = value)) + ggplot2::geom_tile() +
-    ggplot2::facet_grid(~group, scales = "free_x", space = "free_x", labeller = ggplot2::label_wrap_gen(14)) +
-    ggplot2::scale_fill_viridis_c(name = "Mean log2(CPM + 1)") +
-    ggplot2::labs(x = NULL, y = NULL) + msp_theme(6) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = .5, face = "italic", size = 5),
-      legend.position = "top", strip.text = ggplot2::element_text(size = 5.5))
-  manuscript_panel_graphics(a, paste0(stem, "FigureS10A"), 180, 70)
-  manuscript_panel_graphics(b, paste0(stem, "FigureS10B"), 90, 80)
-  manuscript_panel_graphics(c, paste0(stem, "FigureS10C"), 180, 70)
-  list(A = ex[, c("gene", "group", "sex_t", "sex_FDR", "direction")],
+  points <- ex[c("gene", "group", "sex_t", "sex_biased", "gdx_t")]
+  points$direction <- ifelse(ex$sex_biased, paste0(ex$direction, "-biased"), "not biased")
+  palette <- get_color_palette("gonadal")
+  colours <- c("female-biased" = palette[["Ovaries"]], "male-biased" = palette[["Testes"]], "not biased" = "grey68")
+  panels <- list(A = enzyme_gonadal_panel(points, colours), B = enzyme_gdx_panel(points, colours),
+    C = enzyme_expression_panel(points, fits$cell_types, colours))
+  for (id in names(panels)) {
+    panel <- panels[[id]]
+    manuscript_panel_graphics(panel$plot, paste0(stem, "FigureS10", id), panel$width, panel$height)
+  }
+  background <- data.frame(gene = rownames(fits$sex), sex_t = fits$sex$t, sex_FDR = fits$sex$adj.P.Val,
+    in_panel = rownames(fits$sex) %in% ex$gene, bh_hit = fits$sex$adj.P.Val < EP_FDR)
+  long <- panels$C$data$heatmap_values
+  long$group <- EP_GROUPS[match(long$group, enzyme_groups)]
+  long$value <- long$mean_log2_cpm_plus_one
+  list(A_background = background, A_group_counts = panels$A$data$group_counts,
+    C_highest_cell_type = panels$C$data$highest_cell_type,
+    A = ex[, c("gene", "group", "sex_t", "sex_FDR", "direction")],
     B = sb[, c("gene", "group", "sex_t", "gdx_t", "gdx_FDR", "direction")],
     C = long[, c("gene", "group", "cell_type", "value")])
 }
@@ -251,12 +337,13 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
   for (d in c("tables", "panels", "source_data")) dir.create(file.path(staging, d), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
-  src <- ep_panels(tab, file.path(staging, "panels", ""))
+  src <- ep_panels(tab, fits, file.path(staging, "panels", ""))
   for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS10", p, ".csv")), row.names = FALSE, na = "")
   utils::write.csv(tab, file.path(staging, "tables", "TableS15_enzyme_panel.csv"), row.names = FALSE, na = "")
   utils::write.csv(st, file.path(staging, "tables", "enzyme_panel_statistics.csv"), row.names = FALSE, na = "")
   utils::write.csv(check, file.path(staging, "tables", "enzyme_panel_cited_values.csv"), row.names = FALSE, na = "")
-  paths <- c(EP_PANEL, EP_TRACKED, file.path(CTC_ROOT, c("fcg_cell_types", "gdx_cell_types"), "counts.csv"), EP_GH)
+  paths <- c(EP_PANEL, EP_REFERENCE, EP_TRACKED, EP_GH, unlist(lapply(c("fcg_cell_types", "gdx_cell_types"),
+    function(role) file.path(CTC_ROOT, role, c("counts.csv", "profiles.csv", "manifest.json")))))
   utils::write.csv(data.frame(path = paths, sha256 = vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
