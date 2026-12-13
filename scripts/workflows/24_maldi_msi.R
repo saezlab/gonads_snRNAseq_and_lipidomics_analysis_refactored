@@ -1,7 +1,8 @@
 #!/usr/bin/env Rscript
 # Workflow 24: MALDI-MSI lipid zonation by sex.
 #   Figure 4H  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts
-#   Figure 4I-J Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids)
+#   S22I-J      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids);
+#               the zoomed Figure 4I-J crops are assembled outside this workflow
 #   S22A        Experiment 2 FISH and Leiden zone assignments
 #   S22F        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction
 #   S22G        Experiment 2 zonation x sex scatter (one section per sex)
@@ -119,8 +120,8 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id), "Figure4H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
-  save(maldi_image_panel(pixels, sections, "4I"), "Figure4I", 80, 95)
-  save(maldi_image_panel(pixels, sections, "4J"), "Figure4J", 80, 95)
+  save(maldi_image_panel(pixels, sections, "4I"), "FigureS22I", 80, 95)
+  save(maldi_image_panel(pixels, sections, "4J"), "FigureS22J", 80, 95)
   save(maldi_zone_panel(pixels, sections), "FigureS22A", 100, 62)
   save(interaction$plot, "FigureS22F", 100, 58, list(points = interaction$points, stats = interaction$stats))
   save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS22G", 62, 62,

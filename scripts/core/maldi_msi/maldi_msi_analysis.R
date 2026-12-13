@@ -237,23 +237,25 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 
 # ---- panels ----
 
+# Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
+# where they do in 4C-D (female PC top left dark red, male PC bottom left dark blue). The saved
+# zonation_log2fc_combined column stays log2 PC / PP; only the plotted axis is negated.
 maldi_scatter <- function(table, title_n, label_ids) {
   shown <- table[table$category != "Excluded (QC flag)", , drop = FALSE]
   shown$category <- factor(shown$category, levels = rev(names(MALDI_ZONE_SEX_COLOURS)))
   shown <- shown[order(shown$category), ]
+  shown$zonation_pp_vs_pc <- -shown$zonation_log2fc_combined
   labels <- shown[match(label_ids, shown$id), , drop = FALSE]
   labels$label <- MALDI_FIG4$lipid
-  theme <- msp_theme(7) + ggplot2::theme(legend.position = "none")
-  ggplot2::ggplot(shown, ggplot2::aes(zonation_log2fc_combined, sex_log2fc_combined, colour = category)) +
-    ggplot2::geom_hline(yintercept = c(-1, 1) * MALDI_SEX_THRESHOLD, linetype = "dashed", linewidth = .25, colour = "grey45") +
-    ggplot2::geom_vline(xintercept = c(-1, 1) * MALDI_ZONE_THRESHOLD, linetype = "dashed", linewidth = .25, colour = "grey45") +
-    ggplot2::geom_point(size = .9, stroke = 0) +
-    ggplot2::geom_point(data = labels, shape = 21, size = 1.6, stroke = .35, colour = "black", fill = NA) +
-    msp_labels(labels, ggplot2::aes(label = label), size = 6.2, colour = "black") +
-    ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS) +
-    ggplot2::labs(x = expression("Zonation bias," ~ log[2] ~ "PC / PP"), y = expression("Sex bias," ~ log[2] ~ "F / M"),
-      title = title_n) +
-    theme + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
+  ggplot2::ggplot(shown, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, colour = category)) +
+    ggplot2::geom_vline(xintercept = c(-1, 1) * MALDI_ZONE_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_hline(yintercept = c(-1, 1) * MALDI_SEX_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_point(size = 1.05) +
+    msp_labels(labels, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, label = label),
+      colour = ifelse(grepl("only|Not", labels$category), "grey30", MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])) +
+    ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
+    ggplot2::labs(x = "MALDI zonation log2FC (PP vs PC)", y = "MALDI sex log2FC (female vs male)", title = title_n) +
+    msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
 }
 
 maldi_per_mouse_panel <- function(stats4, samples) {

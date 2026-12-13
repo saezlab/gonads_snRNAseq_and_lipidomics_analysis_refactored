@@ -28,7 +28,7 @@
     "S19": "ABC",
     "S20": "AB",
     "S21": "AB",
-    "S22": "ABCDEFGH",
+    "S22": "ABCDEFGHIJ",
     "S23": "ABC",
     "S24": "AB"
   },
@@ -512,17 +512,15 @@
       "producer": "24",
       "workflows": [],
       "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/README.md"],
-      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation log2 PC / PP against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). The axis is PC / PP, not periportal versus pericentral."
+      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 4D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 4C-D; the saved zonation_log2fc_combined column remains log2 PC / PP."
     },
     {
       "refs": ["Fig4I", "Fig4J"],
       "sections": ["04"],
       "title": "Registered examples of lipid zonation, sex bias and inversion",
-      "state": "output",
-      "producer": "24",
-      "workflows": [],
-      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/expt2/pixels.csv.gz"],
-      "note": "Workflow 24 renders the Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. 4I: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). 4J: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55)."
+      "state": "external",
+      "workflows": ["24"],
+      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S22I-J."
     },
     {
       "refs": ["Fig5A"],
@@ -1534,6 +1532,16 @@
       "note": "Workflow 24 compares per-sex zonation and per-zone sex log2FC on 283 one-to-one matched, unflagged ions (< 5 mDa, no second ion within 10 mDa): r = 0.91 for zonation in each sex, 0.74–0.75 for sex."
     },
     {
+      "refs": ["FigS22I", "FigS22J"],
+      "sections": ["04"],
+      "title": "Whole Experiment 2 sections: Cyp2f2 FISH and the Figure 4 lipids",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/expt2/pixels.csv.gz"],
+      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S22I: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22J: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; the main figure now shows zoomed crops."
+    },
+    {
       "refs": [
         "FigS23A"
       ],
@@ -2202,7 +2210,7 @@
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
       "19": "4babfd52daa35dbff0f80751d8af4e43b44f64e01543f2101246e7cf03e6e095",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
-      "24": "0d42173810d3564de47f5c2a7db80020128889810707d181a2b37c7d0c519a9e",
+      "24": "61cd3d692ac05bf7e4961c8ba6eacd7f812de96392d468aa778f8f6a539fa592",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
       "26": "aac995c153d87ce945253ce0c85709742f63584363f4fdfe607a406e451217d2",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",

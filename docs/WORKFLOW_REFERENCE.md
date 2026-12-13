@@ -1581,13 +1581,13 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/c
 
 **MALDI-MSI lipid zonation by sex — Executable; verified run 10 December 2026**
 
-Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22F and Table S26, Experiment 2 (one section per sex) for Figure 4I-J, S22A and S22G, and their agreement for S22H.
+Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22F and Table S26, Experiment 2 (one section per sex) for Figure S22A, S22G and S22I-J, and their agreement for S22H.
 
 **Entry:** `scripts/workflows/24_maldi_msi.R`
 
 **Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
 
-**Manuscript references** — [Figure 4H](../results/current_panels.md#fig4h), [Figure 4I](../results/current_panels.md#fig4i), [Figure 4J](../results/current_panels.md#fig4j), [Figure S22A](../results/current_panels.md#figs22a), [Figure S22F](../results/current_panels.md#figs22f), [Figure S22G](../results/current_panels.md#figs22g), [Figure S22H](../results/current_panels.md#figs22h), [Table S26](../results/current_panels.md#tables26).
+**Manuscript references** — [Figure 4H](../results/current_panels.md#fig4h), [Figure 4I](../results/current_panels.md#fig4i), [Figure 4J](../results/current_panels.md#fig4j), [Figure S22A](../results/current_panels.md#figs22a), [Figure S22F](../results/current_panels.md#figs22f), [Figure S22G](../results/current_panels.md#figs22g), [Figure S22H](../results/current_panels.md#figs22h), [Figure S22I](../results/current_panels.md#figs22i), [Figure S22J](../results/current_panels.md#figs22j), [Table S26](../results/current_panels.md#tables26).
 
 **Validation:** --validate-only recomputes the Experiment 4 per-sex and per-zone tests and stops if they differ from both notebooks (log2FC 1e-4, p within 0.05 on the log10 scale), checks the Experiment 2 log2FCs against the notebook bootstrap (0.01) and stops unless the text-rule counts are 54/50/55/42; writes nothing.
 
