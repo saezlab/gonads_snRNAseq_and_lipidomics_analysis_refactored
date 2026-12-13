@@ -1851,11 +1851,15 @@
         "07",
         "02"
       ],
+      "replay_components": {
+        "TableS15a": {"title": "Enzyme panel: hepatocyte sex bias, gonadectomy effect and cell-type expression", "sections": ["03", "02", "01"], "producer": "26", "workflows": ["02"], "replay_file": "TableS15_enzyme_panel", "panels": ["FigS10A", "FigS10B", "FigS10C"]},
+        "TableS15b": {"title": "Enzyme knockdown lipid effects (five CSB334 knockdowns versus Neg2)", "sections": ["03"], "producer": "07", "workflows": ["03"], "replay_file": "TableS15_enzyme_knockdown_lipid_effects", "panels": ["FigS11C", "FigS11D"]}
+      },
       "assets": [
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Panel component from Workflow 26 (97 enzymes; voom and Workflow 02 scaled fits side by side, gonadectomy effect, expression by cell type); knockdown component from Workflow 07 --enzyme-kd-only (five CSB334 knockdowns versus Neg2). The old zonal validation files named TableS15 now belong with Table S29.",
+      "note": "Panel component from Workflow 26 (97 enzymes; voom and Workflow 02 scaled fits side by side, gonadectomy effect, expression by cell type); knockdown component from Workflow 07 --enzyme-kd-only (five CSB334 knockdowns versus Neg2). The old zonal validation files named TableS15 now belong with Table S29. The replay index keeps the two components apart (S15a and S15b are replay labels only, matched by file name), each with its own producer and panels.",
       "producer": "26"
     },
     {
@@ -1893,6 +1897,7 @@
       "sections": ["03"],
       "title": "Global hepatocyte network validation scores",
       "state": "output",
+      "replay_export": false,
       "workflows": ["04"],
       "assets": [
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv",
@@ -2047,6 +2052,7 @@
       "sections": ["05"],
       "title": "Zonal network validation scores",
       "state": "output",
+      "replay_export": false,
       "workflows": ["05", "17"],
       "assets": [
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS15_zonation_network_validation_scores.csv",
@@ -2224,13 +2230,13 @@
       "18": "4867082ffaa6d894b7bad8503f109ae0b7708ca083a86fa11a03c08d9575bd73",
       "19": "2d2f9211a16adc4d4844b4721a1e63ed689f1911ef9792a41b4230de02c7f50e",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
-      "24": "154bd55b9818d1ec22a01dd8cb5cb5267af9b4714821f9adb15b03c040d64afb",
+      "24": "14ef46dd0638c67d4a7a51be09eecb98b25337c6b815aa8629c16c6b7ff287a2",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
-      "26": "aac995c153d87ce945253ce0c85709742f63584363f4fdfe607a406e451217d2",
+      "26": "54b4f415b9d6b5fb2a5fd9a00dafe58181b88a7c014d63c20ae3f5227fd3e9ad",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "97e8126f2884d3ddf5f673bb2f88bc1b23e63e678261f409be13ef1f91654aee",
+      "30": "e7e211df5b3e3bfecbece8eeadcbfdacaffcdbdd20686037f563fe3ede78b9b7",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
@@ -2256,13 +2262,13 @@
       "scripts/config": "950e93ce05c3836fdcccbc6d40361c46f674af99993a039297cfb7559fd1d140",
       "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "d4ac438eedb367b1bff114a7810b443248fc6fa944a24232751554a1255f13af",
+      "scripts/figures": "6220fa6d9e1be9dfbe1d13c92f536069967b8e426aba234e9b3c6dbe02009631",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
-      "scripts/maintenance": "96e9bff0bdb09dbe01370a0c8afe78a43e95191e0b1e2af5d7b4325ef5d7266a",
+      "scripts/maintenance": "5d299e4c10be0bc3eba590c0f357f76303fac9038cc53a7106d3a2b0cc9387c8",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "a0256a2518295b25b966fdd8c34efee96ae7337c11575cb50ff3ee5551cd8eab",
+      "scripts/reports": "18e50d9558d18e63d1f6a891e78c877cad4e6281f72f108c28992c2cc8ba007b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "f21ca1441c5c0b54e6e6649c7a76802096ec51feb6dddd1811aeb1837edf4d94"

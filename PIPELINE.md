@@ -353,7 +353,28 @@ each result to its workflow and input provenance. Provide one `--run` per
 completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
-replay and source links.
+replay and source links. Table S15 has two components told apart by file name:
+S15a (enzyme panel, Workflow 26, Figure S10A-C) and S15b (enzyme knockdowns,
+Workflow 07, Figure S11C-D). Tables S18 and S29 are saved results that no run
+exports under those numbers (`"replay_export": false` in the manuscript index),
+so `--run 07` does not ask for them.
+
+Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
+(path and SHA-256) and write tables to `tables/`. The indexer accepts that
+layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
+every input. Workflow 19 supplies only Figure S16B from the phenotype cohort, so
+Workflow 23 alone supplies Figure 4B. Make the runs for 07, 24, 26 and S16B with:
+
+```sh
+Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd_20261211
+Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
+Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S16B \
+  --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
+  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
+  --output=results/runs/workflow19_s16b_omics_20261213
+```
 
 ```sh
 run_dir=results/runs
@@ -373,12 +394,16 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 19 "$run_dir/workflow19_binding_overlap_20261208_verified" \
   --run 19 "$run_dir/workflow19_xo_lipidomics_20261208_verified" \
   --run 19 "$run_dir/workflow19_zonation_assignment_20261208_verified" \
-  --run 19 "$run_dir/workflow19_phenotypes_20261209_verified" \
+  --run 19 "$run_dir/workflow19_s16b_omics_20261213" \
   --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
   --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
   --run 19 "$run_dir/workflow19_atlas_20261209_final" \
   --run 23 "$run_dir/workflow23_figures_20261209" \
-  --output "$run_dir/manuscript_replay_20261209_handoff"
+  --run 07 "$run_dir/workflow07_enzyme_kd_20261211" \
+  --run 07 "$run_dir/workflow07_lipid_treatment" \
+  --run 24 "$run_dir/workflow24_maldi_20261213_review" \
+  --run 26 "$run_dir/workflow26_enzyme_panel_20261213" \
+  --output "$run_dir/manuscript_replay_20261213_review"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -396,7 +421,7 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261209_handoff \
+  --replay results/runs/manuscript_replay_20261213_review \
   --assembly results/runs/revised_figure_assembly_20261204
 ```
 

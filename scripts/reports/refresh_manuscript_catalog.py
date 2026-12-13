@@ -11,7 +11,8 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import FORMATS, ROOT, RUNS, replay_entries, replay_reference
+from index_manuscript_replays import (FORMATS, ROOT, RUNS, input_ledger, replay_entries, replay_reference,
+                                      table_directories)
 
 
 MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
@@ -52,7 +53,7 @@ def read_replay(replay, entries):
                 or row["related_workflows"].split() != entry["workflows"]
                 or row["placement"] != entry.get("placement", "Results")):
             raise ValueError(f"Replay and manuscript index disagree for {ref}")
-        if (source in seen or replay_reference(source, entries) != ref or run not in source.parents
+        if (source in seen or replay_reference(source, entries, table_directories(run)) != ref or run not in source.parents
                 or not source.is_file() or not source.stat().st_size):
             raise ValueError(f"Invalid or repeated replay artifact for {ref}: {source}")
         seen.add(source)
@@ -73,7 +74,7 @@ def panel_paths(figures):
 
 def add_partial_sources(directories, entries, panels):
     for run in directories:
-        if RUNS.resolve() not in run.parents or not read_csv(run / "input_sha256.csv"):
+        if RUNS.resolve() not in run.parents or not read_csv(input_ledger(run)):
             raise ValueError(f"Expected a local source run with input provenance: {run}")
         source_run = repo_path(run)
         references = {"Fig" + row["panel"] for row in read_csv(run / "panel_inputs.csv")}
@@ -116,6 +117,7 @@ def describe(entry):
     return {"title": entry["title"], "sections": entry["sections"], "placement": entry.get("placement", "Results"),
             "producer": entry.get("producer"), "related_workflows": entry["workflows"],
             "manuscript_state": entry["state"], "repository_assets": entry.get("assets", []),
+            "panels": entry.get("panels", []),
             "note": entry.get("note", "")}
 
 
@@ -199,7 +201,7 @@ def build_catalog(replay, assembly, partial_runs=()):
         inputs["assembly"] = artifact(assembly / "panel_assembly.csv")
     run_ledgers = {}
     for run in sorted({run for run, _ in replays.values()}.union(partial_runs)):
-        ledgers = {"input_provenance": artifact(run / "input_sha256.csv")}
+        ledgers = {"input_provenance": artifact(input_ledger(run))}
         if (run / "panel_inputs.csv").is_file():
             ledgers["panel_inputs"] = artifact(run / "panel_inputs.csv")
         run_ledgers[repo_path(run)] = ledgers

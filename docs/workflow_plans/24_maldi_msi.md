@@ -68,7 +68,7 @@ Only PI 36:2 changes sign between the sexes; PI 40:6 is zonated in females only,
 
 ## Images
 
-Figure S22I–J show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S22F, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope.
+Figure S22I–J show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S22F, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope. Their source data (`FigureS22I_display.csv`, `FigureS22J_display.csv`) give, per section and channel, the pixel column read from `data/maldi_msi/expt2/pixels.csv.gz` and the display limits; `FigureS22A_zone_pixels.csv` gives the plotted pixel count per section, method and zone. The per-pixel values stay in the tracked pixel table rather than being copied per panel.
 
 ## Commands
 

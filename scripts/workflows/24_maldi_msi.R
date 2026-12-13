@@ -120,9 +120,38 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure4H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
-  save(maldi_image_panel(pixels, sections, "4I"), "FigureS22I", 80, 95)
-  save(maldi_image_panel(pixels, sections, "4J"), "FigureS22J", 80, 95)
-  save(maldi_zone_panel(pixels, sections), "FigureS22A", 100, 62)
+  # S22A, S22I and S22J are pixel images of the tracked Experiment 2 pixel table
+  # (data/maldi_msi/expt2/pixels.csv.gz). Their source data give the plotted
+  # pixel counts per zone and the per-section display limits, with the pixel
+  # columns each image reads, rather than a second copy of every pixel.
+  pixel_input <- "data/maldi_msi/expt2/pixels.csv.gz"
+  zone_counts <- do.call(rbind, lapply(seq_len(nrow(sections)), function(i) {
+    part <- pixels[pixels$section == sections$section[i], , drop = FALSE]
+    do.call(rbind, lapply(c("fish_zone", "maldi_zone"), function(column) {
+      zone <- ifelse(part$tissue_pixel == 1, part[[column]], "Excluded")
+      tab <- table(zone)
+      data.frame(section = sections$section[i], sex = sections$sex[i],
+        method = if (column == "fish_zone") "Cyp2f2 RNA FISH zones" else "MALDI Leiden zones",
+        pixel_column = column, zone = names(tab), pixels = as.integer(tab), pixel_input = pixel_input)
+    }))
+  }))
+  image_limits <- function(panel) {
+    ions <- MALDI_FIG4[MALDI_FIG4$panel == panel, , drop = FALSE]
+    do.call(rbind, lapply(seq_len(nrow(sections)), function(i) {
+      part <- pixels[pixels$section == sections$section[i], , drop = FALSE]
+      q <- stats::quantile(part$fish_cyp2f2, c(.01, .995))
+      rbind(data.frame(section = sections$section[i], sex = sections$sex[i], channel = "Cyp2f2",
+          pixel_column = "fish_cyp2f2", display_min = unname(q[1]), display_max = unname(q[2]),
+          scaling = "1st-99.5th percentile of the section", pixels = nrow(part), pixel_input = pixel_input),
+        data.frame(section = sections$section[i], sex = sections$sex[i], channel = ions$lipid,
+          pixel_column = ions$expt2_pixel_column, display_min = 0,
+          display_max = vapply(ions$expt2_pixel_column, function(cl) unname(stats::quantile(part[[cl]], .995)), numeric(1)),
+          scaling = "0 to the section's 99.5th percentile", pixels = nrow(part), pixel_input = pixel_input))
+    }))
+  }
+  save(maldi_image_panel(pixels, sections, "4I"), "FigureS22I", 80, 95, list(display = image_limits("4I")))
+  save(maldi_image_panel(pixels, sections, "4J"), "FigureS22J", 80, 95, list(display = image_limits("4J")))
+  save(maldi_zone_panel(pixels, sections), "FigureS22A", 100, 62, list(zone_pixels = zone_counts))
   save(interaction$plot, "FigureS22F", 100, 58, list(points = interaction$points, stats = interaction$stats))
   save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS22G", 62, 62,
     list(points = expt2[c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")], counts = summary[3, ]))

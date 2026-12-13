@@ -1,0 +1,7 @@
+"section","sex","channel","pixel_column","display_min","display_max","scaling","pixels","pixel_input"
+"slide2_sec3_female","Female","Cyp2f2","fish_cyp2f2",1891,64900.55,"1st-99.5th percentile of the section",165691,"data/maldi_msi/expt2/pixels.csv.gz"
+"slide2_sec3_female","Female","PI 36:2","rms_861.54",0,320.554999999999,"0 to the section's 99.5th percentile",165691,"data/maldi_msi/expt2/pixels.csv.gz"
+"slide2_sec3_female","Female","PI 40:6","rms_909.54",0,199.654999999999,"0 to the section's 99.5th percentile",165691,"data/maldi_msi/expt2/pixels.csv.gz"
+"slide5_sec2_male","Male","Cyp2f2","fish_cyp2f2",1120,45075.13,"1st-99.5th percentile of the section",215259,"data/maldi_msi/expt2/pixels.csv.gz"
+"slide5_sec2_male","Male","PI 36:2","rms_861.54",0,926.270999999999,"0 to the section's 99.5th percentile",215259,"data/maldi_msi/expt2/pixels.csv.gz"
+"slide5_sec2_male","Male","PI 40:6","rms_909.54",0,307.5,"0 to the section's 99.5th percentile",215259,"data/maldi_msi/expt2/pixels.csv.gz"

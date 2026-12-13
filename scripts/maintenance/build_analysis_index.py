@@ -99,9 +99,17 @@ def build_manuscript_index(workflows, current_root, inventory=None):
                 "Table components require a supplementary table producer", parent
             )
             for ref, component in declared.items():
+                # Optional: a component exported by another workflow names its own producer and
+                # related workflows, the file-name prefix that identifies it, and its panels.
+                optional = {"producer", "workflows", "replay_file", "panels"}
                 assert (re.fullmatch(re.escape(parent) + "[a-z]", ref) and ref not in components
-                        and set(component) == {"title", "sections"} and component["title"] and component["sections"]
-                        and set(component["sections"]) <= set(entry["sections"])), ("Invalid table component", ref)
+                        and {"title", "sections"} <= set(component) <= {"title", "sections"} | optional
+                        and component["title"] and component["sections"]
+                        and set(component["sections"]) <= set(entry["sections"])
+                        and component.get("producer", entry["producer"]) in workflows
+                        and all(w in workflows for w in component.get("workflows", []))
+                        and all(p in expected for p in component.get("panels", []))
+                        and str(component.get("replay_file", parent)).startswith(parent)), ("Invalid table component", ref)
                 components.add(ref)
     seen = set()
     entries_by_section = {key: [] for key in sections}

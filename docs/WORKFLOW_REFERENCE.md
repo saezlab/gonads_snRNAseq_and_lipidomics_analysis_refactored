@@ -1652,7 +1652,7 @@ Test whether the FCG gonadal hepatocyte programme is relayed by GH/STAT5 against
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | FCG hepatocyte pseudobulk contrasts<br>Testes vs Ovaries for every test; the other five contrasts for the gonadal-versus-chromosomal attenuation comparison. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Tracked. |
-| Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)<br>Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca. | `data/RNA/public_gh_stat5/`<br>`docs/provenance/gh_stat5_public_tables.csv` | external<br>all | Shipped in Git; incomplete: declared paths absent<br>Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest. |
+| Public GEO differential-expression workbooks (GSE103885, GSE93381, GSE93379, GSE196015)<br>Waxman-laboratory edgeR tables: hepatocyte Stat5a/b knockout, GH pulse in two library preparations and AAV8 STAT5ca. | `data/RNA/public_gh_stat5/`<br>`docs/provenance/gh_stat5_public_tables.csv` | external<br>all | Mixed: some files are local-only<br>Public GEO supplementary files, not shipped; --fetch downloads them and every run verifies bytes and SHA-256 against the manifest. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
