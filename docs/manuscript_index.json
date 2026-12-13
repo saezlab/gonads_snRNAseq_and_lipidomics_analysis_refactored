@@ -658,13 +658,15 @@
       "state": "output",
       "workflows": ["14", "15", "16"],
       "assets": [
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/source_data/Figure6E_source.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
       ],
-      "note": "The selected pairs and SD/WD correlations come from Workflow 16. Rendering also requires that run's complete tables/edges.csv to verify the conditional correlation family. The selected changes are exploratory.",
-      "producer": "6BE_revised"
+      "note": "Arrows run from each selected pair's SD to its WD Pearson correlation, placed at the within-sex whole-liver lipid log2(WD/SD) (Workflow 15). The selected pairs and correlations come from Workflow 16, whose complete edge table defines the pooled conditional correlation family. Workflow 6BE_revised still renders the same pairs as a network for reference. The selected changes are exploratory.",
+      "producer": "6BE_manuscript"
     },
     {
       "refs": ["FigS1A"],
@@ -2153,7 +2155,7 @@
     {
       "workflows": ["6BE_manuscript"],
       "sections": ["06"],
-      "role": "November A4 alternatives. The script renders a within-sex t-statistic scatter and correlation trajectories, using the data behind the revised Figure 6B volcano and Figure 6E networks."
+      "role": "Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use."
     },
     {
       "workflows": ["PKN"],
@@ -2232,8 +2234,8 @@
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "2c60691f9188689d9325368b631d673162c740da6acdc47d01275351d297ffa3",
-      "6BE_revised": "4e3c0f52013f96a6b758c079754831db863944c87b51821b2f99ad7928fc9e8b",
+      "6BE_manuscript": "71fd94c66e41c99470b1a847a5a5fd62a66cadb84c67459e1310c11b2e63be2c",
+      "6BE_revised": "6b455d394a9f7d827ac16c8b22b05d1d2e9dcc5cb0949629ee4cf73d5981534f",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",

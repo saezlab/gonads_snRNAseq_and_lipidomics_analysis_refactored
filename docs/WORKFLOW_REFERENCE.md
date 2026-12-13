@@ -52,7 +52,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
 | [07c](#workflow-07c) | compatibility wrapper; historical scientific definition | [07c_cyp2c38_ulm_resampling.R](../scripts/workflows/07c_cyp2c38_ulm_resampling.R) | [07c_cyp2c38_ulm_resampling.md](workflow_plans/07c_cyp2c38_ulm_resampling.md) |
 | [6A_layouts](#workflow-6a_layouts) | current optional display entry | [cf453_figure6a_layouts.R](../scripts/reports/cf453_figure6a_layouts.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
-| [6BE_manuscript](#workflow-6be_manuscript) | November plot-only alternatives for the diet section | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
+| [6BE_manuscript](#workflow-6be_manuscript) | Plot-only producer of the manuscript Figure 6E; its Figure 6B layout is an unused November alternative | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [6BE_revised](#workflow-6be_revised) | Plot-only entry for the revised Results section on chronic Western diet | [cf453_revised_figure6.R](../scripts/reports/cf453_revised_figure6.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [saved_manuscript_panels](#workflow-saved_manuscript_panels) | Plot-only entry for the December manuscript. | [render_saved_manuscript_panels.R](../scripts/reports/render_saved_manuscript_panels.R) | [saved_manuscript_panels.md](workflow_plans/saved_manuscript_panels.md) |
 | [MOON_EXPANDED](#workflow-moon_expanded) | Active optional sensitivity; retained preferred outputs differ from runner defaults. | [audit_measured_lipid_reaction_targets.py](../scripts/pkn/audit_measured_lipid_reaction_targets.py)<br>[build_expanded_lipid_rules.py](../scripts/pkn/build_expanded_lipid_rules.py)<br>[prepare_expanded_factor1_mapping.py](../scripts/moon/ancillary/prepare_expanded_factor1_mapping.py)<br>[build_currency_traversal_policy.py](../scripts/moon/ancillary/build_currency_traversal_policy.py)<br>[run_expanded_factor1_tf_to_lipid.R](../scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R)<br>[reextract_expanded_factor1_thresholds.R](../scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R)<br>[export_expanded_factor1_network.py](../scripts/moon/ancillary/export_expanded_factor1_network.py) | [moon_factor1_tf_to_lipid_expanded_species.md](workflow_plans/moon_factor1_tf_to_lipid_expanded_species.md) |
@@ -2249,7 +2249,7 @@ Rscript scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/cf16/rewi
 
 ## Workflow 6BE_manuscript
 
-**November Figure 6B and 6E A4 layouts — November plot-only alternatives for the diet section**
+**Manuscript Figure 6E and the November Figure 6B A4 layout — Plot-only producer of the manuscript Figure 6E; its Figure 6B layout is an unused November alternative**
 
 Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.
 
@@ -2257,7 +2257,9 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Supporting role** — November A4 alternatives. The script renders a within-sex t-statistic scatter and correlation trajectories, using the data behind the revised Figure 6B volcano and Figure 6E networks. See [section 06](../results/current_panels.md#section-06).
+**Manuscript references** — [Figure 6E](../results/current_panels.md#fig6e).
+
+**Supporting role** — Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use. See [section 06](../results/current_panels.md#section-06).
 
 **Validation:** Checks unique lipid joins, the signed diet-by-sex contrast, within-sex effect matching and available representatives. Source loading defines the runner. Figures reuse saved estimates and selection.
 
@@ -2270,11 +2272,11 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Two A4 vector and PNG panels with source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
+| Canonical Figure 6E (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
 
 **Command examples** (not executed by this documentation audit):
 
-Render the November A4 layouts from the two shipped tables.
+Render the manuscript Figure 6E and the November A4 layouts from the two shipped tables.
 
 ```sh
 Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript
@@ -2284,22 +2286,22 @@ Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_
 
 - Workflow17 passes both --lipids and --edges from its own run.
 - Figure 6B carries over the fixed Figure 5A t thresholds. Figure 6E preserves every saved pair and its fixed x coordinate.
-- The A4 t-statistic and correlation-trajectory layouts are November alternatives. The December manuscript uses the direct interaction volcano and network panels. The Workflow 16 source filenames retain their original labels.
+- The manuscript Figure 6E is this correlation-trajectory panel, exported as panels/Figure6E in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6B is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels.
 
 **Code checked:** [scripts/reports/cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R), [scripts/core/cf453_manuscript_panels.R](../scripts/core/cf453_manuscript_panels.R), [tests/test_cf453_manuscript_panels.R](../tests/test_cf453_manuscript_panels.R).
 
 
 ## Workflow 6BE_revised
 
-**Revised manuscript Figure 6B–E — Plot-only entry for the revised Results section on chronic Western diet**
+**Revised manuscript Figure 6B–D and the 6E network reference — Plot-only entry for the revised Results section on chronic Western diet**
 
-Render the December whole-liver lipid interaction, anchor trajectories, class heatmap and gene–lipid network panels from saved tables.
+Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6E pairs for reference.
 
 **Entry:** `scripts/reports/cf453_revised_figure6.R`
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e).
+**Manuscript references** — [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d).
 
 **Validation:** Checks the lipid contrast sign and BH family, bidirectional anchor endpoints, class coverage, the complete pooled correlation family and agreement with all selected pairs.
 
@@ -2308,13 +2310,13 @@ Render the December whole-liver lipid interaction, anchor trajectories, class he
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | Whole-liver lipid contrasts<br>6B effect, BH family and eligible lipid IDs | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv` | 15<br>plot-only | Shipped in Git<br>Shipped by default. Pass --lipids for a different saved Workflow 15 run. |
-| Anchor trajectories, class shifts and selected network pairs<br>Saved estimates and selections for 6C, 6D and 6E | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv` | 16<br>plot-only | Shipped in Git<br>Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run. |
-| Complete gene–lipid edge ledger<br>6E selected-pair identity and pooled conditional correlation tests | `<workflow16-output>/tables/edges.csv` | 16<br>plot-only | External / runtime-supplied<br>Local or regenerated. Pass --full-edges explicitly. A complete Workflow 16 execution writes this ledger alongside the saved source tables. |
+| Anchor trajectories, class shifts and selected network pairs<br>Saved estimates and selections for 6C, 6D and the 6E network reference | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv` | 16<br>plot-only | Shipped in Git<br>Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run. |
+| Complete gene–lipid edge ledger<br>Selected-pair identity and pooled conditional correlation tests for the 6E network reference | `<workflow16-output>/tables/edges.csv` | 16<br>plot-only | External / runtime-supplied<br>Local or regenerated. Pass --full-edges explicitly. A complete Workflow 16 execution writes this ledger alongside the saved source tables. |
 | Figure 1 lipid-class order<br>Display order for 6D | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>plot-only | Shipped in Git<br>Shipped by default. Optional --class-order chooses another saved class order. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Four PDF, SVG and PNG panels with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
+| Three PDF, SVG and PNG panels and the 6E network reference, with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 

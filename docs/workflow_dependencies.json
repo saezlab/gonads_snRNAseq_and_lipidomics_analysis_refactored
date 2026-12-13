@@ -5121,13 +5121,13 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "November Figure 6B and 6E A4 layouts",
+      "name": "Manuscript Figure 6E and the November Figure 6B A4 layout",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.",
-      "status": "November plot-only alternatives for the diet section",
+      "status": "Plot-only producer of the manuscript Figure 6E; its Figure 6B layout is an unused November alternative",
       "inputs": [
         {
           "name": "Saved whole-liver lipid contrasts",
@@ -5152,7 +5152,7 @@
       ],
       "outputs": [
         {
-          "name": "Two A4 vector and PNG panels with source tables and input hashes",
+          "name": "Canonical Figure 6E (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
           ],
@@ -5165,13 +5165,13 @@
       "commands": [
         {
           "command": "Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript",
-          "effect": "Render the November A4 layouts from the two shipped tables."
+          "effect": "Render the manuscript Figure 6E and the November A4 layouts from the two shipped tables."
         }
       ],
       "notes": [
         "Workflow17 passes both --lipids and --edges from its own run.",
         "Figure 6B carries over the fixed Figure 5A t thresholds. Figure 6E preserves every saved pair and its fixed x coordinate.",
-        "The A4 t-statistic and correlation-trajectory layouts are November alternatives. The December manuscript uses the direct interaction volcano and network panels. The Workflow 16 source filenames retain their original labels."
+        "The manuscript Figure 6E is this correlation-trajectory panel, exported as panels/Figure6E in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6B is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
       ],
       "evidence": [
         "scripts/reports/cf453_manuscript_panels.R",
@@ -5181,10 +5181,10 @@
     },
     {
       "id": "6BE_revised",
-      "name": "Revised manuscript Figure 6B–E",
+      "name": "Revised manuscript Figure 6B–D and the 6E network reference",
       "entrypoints": ["scripts/reports/cf453_revised_figure6.R"],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories, class heatmap and gene–lipid network panels from saved tables.",
+      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6E pairs for reference.",
       "status": "Plot-only entry for the revised Results section on chronic Western diet",
       "inputs": [
         {
@@ -5204,7 +5204,7 @@
           ],
           "producer": "16",
           "mode": "plot-only",
-          "role": "Saved estimates and selections for 6C, 6D and 6E",
+          "role": "Saved estimates and selections for 6C, 6D and the 6E network reference",
           "availability_note": "Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run."
         },
         {
@@ -5212,7 +5212,7 @@
           "paths": ["<workflow16-output>/tables/edges.csv"],
           "producer": "16",
           "mode": "plot-only",
-          "role": "6E selected-pair identity and pooled conditional correlation tests",
+          "role": "Selected-pair identity and pooled conditional correlation tests for the 6E network reference",
           "availability_note": "Local or regenerated. Pass --full-edges explicitly. A complete Workflow 16 execution writes this ledger alongside the saved source tables."
         },
         {
@@ -5226,7 +5226,7 @@
       ],
       "outputs": [
         {
-          "name": "Four PDF, SVG and PNG panels with source tables, placement manifest, input hashes and counts",
+          "name": "Three PDF, SVG and PNG panels and the 6E network reference, with source tables, placement manifest, input hashes and counts",
           "paths": ["<figure6-output>/"],
           "mode": "plot-only"
         }
