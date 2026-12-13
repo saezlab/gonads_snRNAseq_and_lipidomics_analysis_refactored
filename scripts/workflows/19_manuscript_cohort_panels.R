@@ -24,7 +24,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
     sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference"),
-    assignment = c("per-gene", "summary"), phenotype = "organ-weights",
+    assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
       "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "table-s19"))
   usage <- paste(

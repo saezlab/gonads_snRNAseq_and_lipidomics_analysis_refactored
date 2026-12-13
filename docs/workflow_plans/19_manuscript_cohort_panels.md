@@ -374,28 +374,35 @@ for S15C and Table S19.
 
 ## Cyp2c38 organ weights
 
-`--cohort=phenotype` reads the organ-collection table from the 8 December
-handoff.
+`--cohort=phenotype` reads the tracked organ-collection table and the CSB327
+omics sample key.
 [Figure S16B](../../results/current_panels.md#figs16b) belongs to
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
-to [Workflow 11](11_cyp2c38_in_vivo_validation.md). The figure uses all
-53 organ-collection records across the two collection batches. There are
-13 wild-type and 13 heterozygote female records and 14 wild-type and 13
-heterozygote male records. Two male heterozygote records share label 19
-and have different measurements. The replay preserves both and uses the
-source row as its key. The six two-sided Wilcoxon rank-sum tests compare
-genotypes within sex for body weight, liver weight and liver weight as
-a percentage of body weight. These are nominal p values. The collection
-labels have no documented join to the 32-mouse omics subset.
+to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
+figure shows only the 32 mice whose liver went to the lipidomics and
+proteomics of Figure 3H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
+and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
+both carry label 19 (label 20 is absent); both are male heterozygotes, and row 8
+is taken as label 20. Labels 23, 24 and 27 have opposite genotypes in the organ
+table and the key; the key's genotypes are used because the proteomics agrees
+with them (see the
+[organ-weight README](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md)).
+The six two-sided Wilcoxon rank-sum tests compare genotypes within sex for
+body weight, liver weight and liver weight as a percentage of body weight
+(nominal p, 0.23-0.84). `--omics-key=all` renders the earlier whole-cohort
+version from all 53 records (13 and 13 females, 14 and 13 males; both label-19
+records kept).
 
 | File under the input directory | Override |
 | --- | --- |
 | `Organ-collection-database---both-batches.csv` | `--organ-weights` |
+| `P4562_sample_key_csb327.csv` | `--omics-key` (`all` for the whole cohort) |
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
-  --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. \
+  --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
+  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
+  --output=results/runs/workflow19_phenotypes_20261213_omics
 ```
 
 The replay exports the input hash, plotted records and tests.

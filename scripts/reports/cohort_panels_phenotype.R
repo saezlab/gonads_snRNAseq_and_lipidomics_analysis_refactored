@@ -1,19 +1,56 @@
-# Whole-cohort Cyp2c38 organ weights (Figure S16B).
+# Cyp2c38 organ weights of the 32 omics mice (Figure S16B).
 # The six-core RNA FISH area panel formerly rendered here as Figure 4B was retired on
 # 9 December 2026: Figure 4B is now the whole-section segmentation of Workflow 23.
-phenotype_organ_weight_panel <- function(path) {
+# The 53 organ-collection records hold two batches. Rows 1-32 (batch 1) are the 32
+# mice of the CSB327 omics sample key, which supplied tissue for the lipidomics and
+# proteomics of Figure 3H-K. Two batch-1 rows carry label 19 and none carries label 20;
+# both rows are male hetKO in both tables, so row 8 is taken as label 20 (the key's
+# Cyp-8; rows otherwise follow the key's Cyp numbers, except that Cyp-1 and Cyp-5
+# are swapped). Labels 23, 24 and 27 have opposite genotypes in the two tables. The
+# key is used: the proteomics agrees with it (every female hetKO in the key has less
+# CYP2C38 than every female WT, and Cyp-11, label 27, sits at the male hetKO level;
+# data/proteomics/cyp2c38ko/README.md).
+phenotype_omics_subset <- function(records, key) {
+  msp_require(key, c("mouse_id", "mouse_label", "sex", "genotype"))
+  batch1 <- seq_len(nrow(key))
+  stopifnot(nrow(key) == 32L, !anyDuplicated(key$mouse_label), nrow(records) > 32L,
+    !any(records$Label[-batch1] %in% key$mouse_label),
+    identical(which(records$Label[batch1] == 19), c(4L, 8L)), !any(records$Label[batch1] == 20))
+  label <- records$Label[batch1]
+  label[8L] <- 20L
+  stopifnot(setequal(label, key$mouse_label))
+  matched <- key[match(label, key$mouse_label), ]
+  stopifnot(identical(toupper(records$Sex[batch1]), matched$sex))
+  genotype_record <- ifelse(records$Genotype[batch1] == "ko", "KO", "WT")
+  stopifnot(identical(sort(matched$mouse_label[genotype_record != matched$genotype]), c(23L, 24L, 27L)))
+  data.frame(collection_row = batch1, collection_label = records$Label[batch1], mouse_label = label,
+    mouse_id = matched$mouse_id, collection_genotype = records$Genotype[batch1],
+    key_genotype = matched$genotype, genotype_corrected = genotype_record != matched$genotype,
+    Sex = records$Sex[batch1], Genotype = ifelse(matched$genotype == "KO", "ko", "ctrl"),
+    body_g = records[["BW (g)"]][batch1], liver_g = records[["LW (g)"]][batch1])
+}
+
+phenotype_organ_weight_panel <- function(path, key_path = NULL) {
   records <- cohort_csv(path)
   msp_require(records, c("Label", "Sex", "Genotype", "BW (g)", "LW (g)"))
   stopifnot(!anyNA(records[c("Label", "Sex", "Genotype")]), all(records$Sex %in% c("f", "m")),
     all(records$Genotype %in% c("ctrl", "ko")))
-  animals <- data.frame(collection_row = seq_len(nrow(records)), collection_label = records$Label,
-    sex = factor(records$Sex, levels = c("f", "m"), labels = c("Female", "Male")),
-    genotype = factor(records$Genotype, levels = c("ctrl", "ko"), labels = c("+/+", "+/\u2212")),
-    body_g = records[["BW (g)"]], liver_g = records[["LW (g)"]])
-  stopifnot(identical(as.integer(table(animals$genotype, animals$sex)), c(13L, 13L, 14L, 13L)),
+  if (is.null(key_path)) {
+    selected <- data.frame(collection_row = seq_len(nrow(records)), collection_label = records$Label,
+      Sex = records$Sex, Genotype = records$Genotype, body_g = records[["BW (g)"]], liver_g = records[["LW (g)"]])
+    expected <- c(13L, 13L, 14L, 13L)
+  } else {
+    selected <- phenotype_omics_subset(records, cohort_csv(key_path))
+    expected <- c(8L, 8L, 7L, 9L)
+  }
+  animals <- data.frame(selected[setdiff(names(selected), c("Sex", "Genotype", "body_g", "liver_g"))],
+    sex = factor(selected$Sex, levels = c("f", "m"), labels = c("Female", "Male")),
+    genotype = factor(selected$Genotype, levels = c("ctrl", "ko"), labels = c("+/+", "+/\u2212")),
+    body_g = selected$body_g, liver_g = selected$liver_g)
+  stopifnot(identical(as.integer(table(animals$genotype, animals$sex)), expected),
     all(is.finite(animals$body_g) & animals$body_g > 0),
     all(is.finite(animals$liver_g) & animals$liver_g > 0 & animals$liver_g < animals$body_g))
-  # A collection label can recur across records. Keep both measurements.
+  # Whole cohort only: a collection label can recur across records. Keep both measurements.
   animals$repeated_label <- duplicated(animals$collection_label) | duplicated(animals$collection_label, fromLast = TRUE)
   animals$liver_body_pct <- 100 * animals$liver_g / animals$body_g
   measures <- c(body_g = "Body (g)", liver_g = "Liver (g)", liver_body_pct = "Liver/body (%)")
@@ -54,19 +91,25 @@ phenotype_organ_weight_panel <- function(path) {
 
 phenotype_cohort_panels <- function(input, panels, overrides = character()) {
   keys <- c(S16B = "organ-weights")
-  defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv")
-  selected <- unname(keys[panels])
-  paths <- cohort_paths(input, defaults[selected], overrides[names(overrides) %in% selected])
+  defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv",
+    "omics-key" = "P4562_sample_key_csb327.csv")
+  # S16B shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
+  whole_cohort <- identical(unname(overrides["omics-key"]), "all")
+  selected <- c(unname(keys[panels]), if (!whole_cohort) "omics-key")
+  overrides <- overrides[names(overrides) %in% selected]
+  paths <- cohort_paths(input, defaults[selected], overrides)
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
-  render <- list(S16B = phenotype_organ_weight_panel)
+  key_path <- if (whole_cohort) NULL else paths[["omics-key"]]
+  render <- list(S16B = function(path) phenotype_organ_weight_panel(path, key_path))
   output <- stats::setNames(lapply(panels, function(panel) render[[panel]](paths[[keys[[panel]]]])), panels)
   list(panels = output,
     panel_sections = c(S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
-    provenance = provenance, panel_inputs = data.frame(panel = panels, input = selected, path = unname(paths[selected])),
+    provenance = provenance, panel_inputs = data.frame(panel = rep(panels, length(selected)), input = selected, path = unname(paths[selected])),
     title = "Cyp2c38 organ weights",
     description = c(
-      "Figure S16B uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained."))
+      if (whole_cohort) "Figure S16B (whole cohort) uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained." else
+        "Figure S16B uses the 32 omics mice of the CSB327 sample key (batch-1 organ records; genotypes from the key) and the within-sex genotype contrasts."))
 }
