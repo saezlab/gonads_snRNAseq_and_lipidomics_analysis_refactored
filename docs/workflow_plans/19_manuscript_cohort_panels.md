@@ -548,6 +548,9 @@ core-facility tar files.
   mouse-level average for sex and PC minus PP within each mouse for the two
   zone contrasts and their interaction. Each ion mode and contrast has its
   own BH family. These are relative abundance estimates.
+- In S22E, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are cleaned as for the FCG lipidome (internal standards, labelled and excluded classes removed; one ion per name, highest pooled-QC mean), giving 914 lipids, 580 of them Figure 5 partners and 304 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 46 of 112 genes agree (41.1%), against a null of 40.2% (95% range 30.4–50.9%; p = 0.93), and no gene class departs from its null (TPC 25/56, TPP 12/29, OPC 3/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table.
+  The code is `scripts/reports/cohort_panels_sorted_inferred.R` (port of the
+  13 December 2026 python check; values identical).
 
 Run S22E with:
 

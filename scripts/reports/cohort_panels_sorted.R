@@ -1,6 +1,7 @@
 # Source analyses for the October paired hepatocyte sorting and optional S22D replay.
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
+source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
 
 sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, deduplicate = FALSE) {
   lines <- assay_sorted_fraction_lines(path, mode, export)
@@ -147,7 +148,12 @@ sorted_lipid_zonation_panel <- function(path) {
     ggplot2::labs(x = NULL, y = expression("Sorted hepatocytes" ~ log[2] ~ "PC / PP")) + theme
   message(sprintf("S22E: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
     stats$interaction_exact_p))
-  msp_panel(plot, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats), 70, 58)
+  inferred <- sorted_inferred_zone_agreement(path)
+  combined <- patchwork::wrap_plots(plot, sorted_inferred_zone_plot(inferred), widths = c(1.15, 1))
+  msp_panel(combined, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats,
+    inferred_zone_summary = inferred$summary, inferred_zone_per_gene = inferred$per_gene,
+    inferred_zone_per_edge = inferred$per_edge, inferred_zone_per_lipid = inferred$per_lipid,
+    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 130, 58)
 }
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
@@ -183,6 +189,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     title = "Figure S22 sorted-fraction analyses",
     description = c("S22D reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
       "S22E plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
+      "S22E (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
       "The S22E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S22D RNA benchmark uses the executed TFN29 paired contrast."))
 }

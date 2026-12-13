@@ -1491,15 +1491,17 @@
         "04",
         "05"
       ],
-      "title": "PI 36:2 and PI 40:6 zonation in sorted hepatocytes",
+      "title": "PI 36:2 and PI 40:6 zonation in sorted hepatocytes; inferred vs measured lipid zones",
       "state": "output",
       "producer": "19",
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv",
+        "scripts/reports/cohort_panels_sorted_inferred.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_inferred_zone_summary.csv"
       ],
-      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical)."
+      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 46 of 112 genes agree (41.1%), null 40.2% (95% range 30.4–50.9%), permutation p = 0.93; no gene class departs from its null."
     },
     {
       "refs": ["FigS22F"],
@@ -2210,7 +2212,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1cb53da380a26d1cd89c4d4638123df8ff327f3d5aecaf8e976440031c8c70ec",
-      "19": "49951f5c079ce596c200823191c6468836ed6a6981d4f29376f7b17c26444d1b",
+      "19": "41256e503d474f6ff68d2cbd1a534e07446931f8c823d684eaefc6fd1af3bc11",
       "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
       "24": "61cd3d692ac05bf7e4961c8ba6eacd7f812de96392d468aa778f8f6a539fa592",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2248,7 +2250,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "85b9406260252b0f9e2168888624c092c9c997e6fa310432e457189eda340d4f",
+      "scripts/reports": "61d5386ada8f862efa246d6738ca08ce3c7cd685491b24b2237f06594977461b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "f21ca1441c5c0b54e6e6649c7a76802096ec51feb6dddd1811aeb1837edf4d94"

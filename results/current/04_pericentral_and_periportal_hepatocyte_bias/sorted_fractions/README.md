@@ -12,6 +12,15 @@ The rerun is byte-identical to the 9 December run behind the promoted
 - `FigureS22E_sorted_lipid_zonation_points.csv`: per-mouse log2 PC / PP.
 - `FigureS22E_lipid_relative_fits.csv`, `FigureS22E_lipid_samples.csv`: the
   lipidome-wide relative-abundance fits and the sample table.
+- `FigureS22E_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
+  inferred (Figure 5) vs measured (sorted) zone agreement with permutation
+  nulls; 46 of 112 genes agree (41.1%; null 40.2%, p = 0.93).
+- `FigureS22E_sorted_lipidome_zonation.csv`, `FigureS22E_sorted_lipidome_ledger.csv`:
+  the cleaned two-mode sorted lipidome (914 lipids) with per-sex PC − PP, and
+  the fate of every measured feature.
+
+The inferred-zone tables and the two-part panel were added on 13 December 2026;
+the four earlier tables were unchanged by that rerun.
 
 Rerun:
 
