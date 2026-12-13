@@ -28,7 +28,13 @@ the manuscript, not on the Workflow 02 scaled-expression fit:
 - **Sex bias.** FCG hepatocytes, 43 mice. edgeR `filterByExpr(group = gonad)`,
   TMM (`keep.lib.sizes = FALSE`), voom, `~ gonadal_type`, coefficient Testes.
   "Expressed in hepatocytes" means passing that filter (13,827 genes); "sex-biased"
-  means BH FDR < 0.05.
+  means BH FDR < 0.05. The 8 panel enzymes that fail the filter were not tested:
+  Table S15 leaves their `sex_biased` empty (NA), distinct from the 63 tested non-hits.
+- **voom trend pinned.** `voom(span = 0.5, adaptive.span = FALSE)`; `adaptive.span`
+  is passed only when the installed limma has it. Newer limma releases default to an
+  adaptive span, which under limma 3.68.5 gave 4,011 background hits and a GDX
+  reversal p of 2.1e-8. Pinned, limma 3.62.2 gives 4,005/13,827 and p = 1.94e-8,
+  and `--validate-only` checks both counts exactly.
 - **Male gonadectomy.** GDX hepatocytes, 22 vehicle mice, same steps,
   `~ 0 + group`, contrast `m_g_v − m_s_v`.
 - **Cell types.** Mean `log2(CPM + 1)` over the 43 FCG mice in each of five cell

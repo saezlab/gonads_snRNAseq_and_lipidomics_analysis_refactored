@@ -32,7 +32,12 @@ ep_voom <- function(counts, group, design) {
   y <- edgeR::DGEList(counts)
   keep <- edgeR::filterByExpr(y, group = group)
   y <- edgeR::calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  limma::lmFit(limma::voom(y, design), design)
+  # Pin the voom mean-variance trend: limma >= 3.64 changed the lowess span
+  # default (adaptive), which moved the background to 4,011 hits and the GDX
+  # reversal p to 2.1e-8 under limma 3.68.5.
+  vargs <- list(y, design, span = 0.5)
+  if ("adaptive.span" %in% names(formals(limma::voom))) vargs$adaptive.span <- FALSE
+  limma::lmFit(do.call(limma::voom, vargs), design)
 }
 
 ep_fits <- function() {
@@ -71,7 +76,8 @@ ep_table <- function(fits) {
   k <- match(panel$gene, tracked$ID)
   ct <- fits$cell_types[match(panel$gene, rownames(fits$cell_types)), , drop = FALSE]
   expressed <- panel$gene %in% rownames(fits$sex)
-  biased <- expressed & s$adj.P.Val < EP_FDR
+  # NA, not FALSE, for the enzymes that fail filterByExpr: they were not tested.
+  biased <- ifelse(expressed, s$adj.P.Val < EP_FDR, NA)
   out <- data.frame(gene = panel$gene, group = panel$group, expressed_hepatocytes = expressed,
     sex_logFC = s$logFC, sex_t = s$t, sex_FDR = s$adj.P.Val, sex_biased = biased,
     direction = ifelse(!biased, "", ifelse(s$t > 0, "male", "female")),
@@ -152,7 +158,7 @@ ep_statistics <- function(tab, fits) {
 # Values the manuscript (Results, Figure S10 legend) and the reviewer letter
 # (major point 5, R1.12) cite. The run stops if any moves.
 EP_EXPECTED <- list(panel_enzymes = 97, expressed_in_hepatocytes = 89, sex_biased = 26, sex_biased_pct = 29.2,
-  background_sex_biased_pct = 29.0, panel_vs_background_or_conditional = 1.01,
+  background_expressed_genes = 13827, background_sex_biased = 4005, background_sex_biased_pct = 29.0, panel_vs_background_or_conditional = 1.01,
   step_elongation_cycle = 7, step_desaturation = 2, step_de_novo_synthesis = 1,
   step_sphingoid_base_and_n_acyl_length = 2, step_acyl_coa_pool = 14,
   elongation_vs_expressed_background_or_conditional = 2.45,
