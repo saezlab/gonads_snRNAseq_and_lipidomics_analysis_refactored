@@ -869,7 +869,7 @@
       "producer": "19",
       "workflows": ["00", "00b"],
       "assets": ["scripts/reports/cohort_panels_atlas.R", "scripts/workflows/00b_fcg_nucleus_exports.R"],
-      "note": "Workflow 19 plots one value per FCG mouse (43 mice, 419,906 nuclei): median recorded UMIs, genes and % mitochondrial reads per nucleus, and nuclei per mouse. The compact nucleus export is written from the annotated object by 00b_fcg_nucleus_exports.R."
+      "note": "Workflow 19 plots one value per FCG mouse (43 mice, 419,906 nuclei): median recorded UMIs, genes and % mitochondrial reads per nucleus, and nuclei per mouse. The compact nucleus export is written from the annotated object by 00b_fcg_nucleus_exports.R. The counts and per-mouse QC are saved in results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/ (13 December 2026 run)."
     },
     {
       "refs": ["FigS4E"],
@@ -912,7 +912,7 @@
       "producer": "19",
       "workflows": ["00", "00b"],
       "assets": ["scripts/reports/cohort_panels_atlas.R", "scripts/workflows/00b_fcg_nucleus_exports.R"],
-      "note": "Pooled cell-type proportions of the 43 FCG mice by gonadal and chromosomal sex, with per-mouse proportions. The Results' 32% higher immune proportion in gonadal females (ratio of per-mouse medians) is 32.8% for the 43 FCG mice and 32.2% with the five XYT-WT males that figure_s6.R also counted."
+      "note": "Pooled cell-type proportions of the 43 FCG mice by gonadal and chromosomal sex, with per-mouse proportions. The Results' 32% higher immune proportion in gonadal females (ratio of per-mouse medians) is 32.8% for the 43 FCG mice and 32.2% with the five XYT-WT males that figure_s6.R also counted. Both are saved in results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/fcg_atlas_immune_proportion.csv (Wilcoxon p = 8.2e-5 across mice)."
     },
     {
       "refs": ["FigS6B"],
