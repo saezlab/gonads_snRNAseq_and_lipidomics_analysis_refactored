@@ -91,3 +91,4 @@ data/phenotyping/** -text !eol
 data/maldi_msi/expt2/derived/** -text !eol
 data/Xenium/Xenium_Zonation_JPC.csv -text !eol
 data/Xenium/genes.csv -text !eol
+data/lipidomics_xo/**/*.txt -text !eol
