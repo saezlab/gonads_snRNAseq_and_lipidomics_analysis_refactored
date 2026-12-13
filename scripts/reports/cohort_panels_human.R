@@ -225,8 +225,9 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("#e54141", "#7a7a7a"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
-      msp_theme() + ggplot2::theme(legend.position = "top")
-    return(msp_panel(plot, d, 58, 62))
+      msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
+        legend.title = ggplot2::element_text(hjust = .5))
+    return(msp_panel(plot, d, 43.5, 62))
   }
   plot <- ggplot2::ggplot(d, ggplot2::aes(age, spearman_rho, fill = comparison)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
