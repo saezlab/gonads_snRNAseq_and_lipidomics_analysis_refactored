@@ -10,4 +10,5 @@
 "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv","9042d7932411c30333df44a3d6f5503d88e6aaf515d3b5b9711d1426cfd5b63a"
 "data/RNA/cell_type_counts/fcg_cell_types/counts.csv","47989fad535ff4067f9ed317d9b37edf8b491c008f8619c42aef46cff79bb0e2"
 "data/RNA/cell_type_counts/fcg_cell_types/profiles.csv","436f5b14d7a01f1a5e93b4ad4210bf9045b393b36cbb215b83ec43dad3c98584"
-"scripts/workflows/32_derived_statistics.R","25aabedd5d58a3a182beceb54fce9602833398c453a668ed15de09b007425011"
+"data/cohorts/p14/sex_assignment.csv","f758a74dde361243daaba960a920c846d1aef39974981d6cca1e1d0404ca54be"
+"scripts/workflows/32_derived_statistics.R","3a24772319e14eddbc2ac5112510c537f4cbd1dac68fcaabea358e92dfaa7e6d"

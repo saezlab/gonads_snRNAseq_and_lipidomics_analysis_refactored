@@ -135,6 +135,15 @@ for (g in c("Gpr34", "P2ry10", "Gpr174")) for (type in c("Immune cells", "Hepato
       paste(sum(pr$cell_type == type), "mouse pseudobulk profiles"))
 }
 
+## 7. Methods: P14 cohort size -----------------------------------------------
+pp14 <- "data/cohorts/p14/sex_assignment.csv"
+p14 <- rd(pp14)
+claimp <- "Methods: P14 sci-RNA-seq of 6 mice (3 male, 3 female), 94,535 nuclei"
+add("p14_nuclei", claimp, "mice", nrow(p14), pp14)
+add("p14_nuclei", claimp, "male_female", paste0(sum(p14$sex_called == "male"), "/", sum(p14$sex_called == "female")), pp14,
+    "sex called from chrY and Xist counts; agrees with the recorded sex for every mouse")
+add("p14_nuclei", claimp, "nuclei", sum(p14$n_nuclei), pp14, "post-QC nuclei, all cell types (Workflow 00f)")
+
 res <- do.call(rbind, rows)
 write.csv(res, file.path(out, "derived_statistics.csv"), row.names = FALSE)
 sha <- vapply(c(inputs, "scripts/workflows/32_derived_statistics.R"), function(f)

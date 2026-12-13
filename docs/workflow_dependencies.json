@@ -4491,6 +4491,17 @@
           "mode": "all",
           "role": "Lyso-PS receptor expression in hepatic immune cells and hepatocytes.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "P14 sex assignment and nucleus counts",
+          "paths": [
+            "data/cohorts/p14/sex_assignment.csv"
+          ],
+          "registry_keys": [],
+          "producer": "00f",
+          "mode": "all",
+          "role": "P14 cohort size and nuclei (Methods).",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
       "outputs": [
