@@ -41,11 +41,11 @@ flowchart TD
   D14 --> D15[15 direct diet interactions]
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
-  D15 --> REVISED[Revised Figure 6B–E]
+  D15 --> REVISED[Figure 6B–D and network reference]
   D16 --> REVISED
   W03 -->|6D display order| REVISED
   D16 --> LAYOUT[Two alternative anchor layouts]
-  D15 --> MANUSCRIPT[November A4 alternatives for 6B and 6E]
+  D15 --> MANUSCRIPT[Figure 6E and alternate 6B]
   D16 --> MANUSCRIPT
   W04 --> W11[11 independent Cyp2c38 validation]
   RNA --> W11
@@ -70,7 +70,7 @@ flowchart LR
   W17 -. invokes .-> D15[15 models-only]
   W17 -. invokes .-> D16[16 full presentation]
   W17 -. invokes .-> A[Anchor layouts and QA]
-  W17 -. invokes .-> M[November A4 alternatives for 6B and 6E]
+  W17 -. invokes .-> M[Figure 6E and alternate 6B]
   D14 --> D15
   D14 --> D16
   D15 --> D16
@@ -143,14 +143,18 @@ Rscript scripts/reports/cf453_revised_figure6.R \
   --network=results/runs/diet_rewiring/source_data/Fig6C_network_gain_loss.csv \
   --full-edges=results/runs/diet_rewiring/tables/edges.csv \
   --output=results/runs/figure6_revised
+Rscript scripts/reports/cf453_manuscript_panels.R \
+  --lipids=results/runs/diet_direct/tables/lipid_results.csv \
+  --edges=results/runs/diet_rewiring/source_data/Fig6C_network_gain_loss.csv \
+  --output=results/runs/figure6_manuscript
 ```
 
 To render the shipped panel sources, pass only `--output` and `--full-edges`
 with a matching local or regenerated complete Workflow 16 ledger. The output
-includes all four panels, their source CSVs and a verification summary. See the
+includes 6B–D and the Network6E_reference graphic, their source CSVs and a verification summary. See the
 [revised Figure 6 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6).
 
-The November A4 layout report also accepts `--output` on its own to read its
+The correlation-by-diet renderer for 6E also accepts `--output` on its own to read its
 two shipped sources. The earlier example shows explicit paths for a fresh run.
 
 ### Revised manuscript panel replay
@@ -254,14 +258,14 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
   --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/workflow19_sirna_efficiency_20261209_verified
+  --output=results/runs/dec13_sirna
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
   --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
-  --output=results/runs/workflow19_s22e_20261209
+  --output=results/runs/dec13_s22e
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
@@ -278,7 +282,7 @@ gives the download commands, contrast columns and matching rules.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
-  --input=results/runs/beyene_2020 --output=results/runs/workflow19_beyene_plasma_20261208_verified
+  --input=results/runs/beyene_2020 --output=results/runs/dec13_plasma
 ```
 
 ### Published mouse liver lipid replay
@@ -363,9 +367,22 @@ Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
 every input. Workflow 19 supplies only Figure S16B from the phenotype cohort, so
-Workflow 23 alone supplies Figure 4B. Make the runs for 07, 24, 26 and S16B with:
+Workflow 23 alone supplies Figure 4B. Use fresh 6B–D and 6E exports because the previous network replay claimed
+the 6E filename. The example uses the matching local full Workflow 16 ledger.
+Replace the run names with your own fresh directories throughout. For an atlas
+and FISH handoff without the original runs, stage the reviewed panels with
+the released CSVs and input ledgers. This step only copies existing results.
+S5A includes the cell-type centres. Individual nucleus coordinates require
+the original 00b export. You can also supply full atlas and FISH runs directly.
 
 ```sh
+python3 scripts/reports/stage_archived_panels.py --output results/runs/archived_panels_dec13
+Rscript scripts/reports/cf453_revised_figure6.R \
+  --full-edges=results/runs/native_expanded_markers_20261125/cf453_rewiring/tables/edges.csv \
+  --output=results/runs/figure6bcd_20261213
+Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6e_20261213
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=human \
+  --input=../James_code_base/for_aurelien_20261204/5_human_snrnaseq --output=results/runs/dec13_human
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd_20261211
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
@@ -380,30 +397,32 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --inp
 run_dir=results/runs
 cohort_run="$run_dir/workflow19_james_20261204"
 python3 scripts/reports/index_manuscript_replays.py \
-  --run 6BE_revised "$run_dir/revised_figure6_20261203" \
+  --run 6BE_revised "$run_dir/figure6bcd_20261213" \
+  --run 6BE_manuscript "$run_dir/figure6e_20261213" \
   --run saved_manuscript_panels "$run_dir/revised_saved_panels_20261204" \
   --run saved_manuscript_panels "$run_dir/revised_saved_network_20261208_verified" \
   --run 18 "$run_dir/revised_fcg_factorial_verified_20261204" \
   --run MOON_MANUSCRIPT "$run_dir/revised_moon_panels_verified_20261204" \
   --run 19 "$cohort_run/fcg" --run 19 "$cohort_run/gdx_verified" \
-  --run 19 "$cohort_run/cf453_assembly" --run 19 "$cohort_run/p14_assembly" --run 19 "$cohort_run/human_verified" \
+  --run 19 "$cohort_run/cf453_assembly" --run 19 "$cohort_run/p14_assembly" --run 19 "$run_dir/dec13_human" \
   --run 19 "$run_dir/workflow19_local_assays_20261208_verified" \
-  --run 19 "$run_dir/workflow19_beyene_plasma_20261208_verified" \
+  --run 19 "$run_dir/dec13_plasma" \
   --run 19 "$run_dir/workflow19_mouse_lipidomes_20261208_verified" \
   --run 19 "$run_dir/workflow19_sirna_responses_20261208_final" \
   --run 19 "$run_dir/workflow19_binding_overlap_20261208_verified" \
   --run 19 "$run_dir/workflow19_xo_lipidomics_20261208_verified" \
   --run 19 "$run_dir/workflow19_zonation_assignment_20261208_verified" \
   --run 19 "$run_dir/workflow19_s16b_omics_20261213" \
-  --run 19 "$run_dir/workflow19_sirna_efficiency_20261209_verified" \
+  --run 19 "$run_dir/dec13_sirna" \
   --run 19 "$run_dir/workflow19_sorting_qc_20261209_verified" \
-  --run 19 "$run_dir/workflow19_atlas_20261209_final" \
-  --run 23 "$run_dir/workflow23_figures_20261209" \
+  --run 19 "$run_dir/dec13_s22e" \
+  --run 19 "$run_dir/archived_panels_dec13/atlas" \
+  --run 23 "$run_dir/archived_panels_dec13/fish" \
   --run 07 "$run_dir/workflow07_enzyme_kd_20261211" \
   --run 07 "$run_dir/workflow07_lipid_treatment" \
   --run 24 "$run_dir/workflow24_maldi_20261213_review" \
   --run 26 "$run_dir/workflow26_enzyme_panel_20261213" \
-  --output "$run_dir/manuscript_replay_20261213_review"
+  --output "$run_dir/manuscript_replay_20261213_consolidated"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -421,9 +440,18 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261213_review \
-  --assembly results/runs/revised_figure_assembly_20261204
+  --replay results/runs/manuscript_replay_20261213_consolidated \
+  --assembly results/runs/revised_figure_assembly_20261204 \
+  --promote-only FigS10A,FigS10B,FigS10C
 ```
+
+This example promotes the three reviewed S10 panels. Change the selection for
+other panels or omit `--promote-only` to replace every panel after reviewing
+the entire replay. A selective refresh still requires complete coverage of
+existing canon panels. It checks the full manifest and records a different
+candidate render with `retained` and `replay_sha256` alongside the canon hash.
+Confirm that replay sources match retained artwork before using this option.
+Keep the catalog and all run folders local.
 
 The refresh checks the replay checksums, copies the artwork and records the
 copy checksums in `results/figure_panels/panel_manifest.csv`. A complete

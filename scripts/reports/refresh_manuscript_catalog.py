@@ -176,7 +176,26 @@ def catalog_entries(spec, entries, replays, paths):
     return panels, tables, figures
 
 
-def build_catalog(replay, assembly, partial_runs=()):
+def retain_reviewed_artwork(panels, promote):
+    """Keep the reviewed bytes for other panels, recording replay differences separately."""
+    if not promote or not promote <= {ref for ref, p in panels.items() if p["files"]}:
+        raise ValueError("Every selected panel must be present in the verified replay")
+    existing = {row["file"]: row for row in read_csv(PANEL_ROOT / PANEL_MANIFEST)}
+    for ref, panel in panels.items():
+        if ref in promote:
+            continue
+        for fmt, file in panel["files"].items():
+            path = Path(file["path"]).relative_to(PANEL_ROOT.relative_to(ROOT))
+            row = existing.get(path.as_posix())
+            if not row or row["reference"] != ref or row["format"] != fmt:
+                raise ValueError(f"New artwork requires explicit promotion: {ref} ({fmt})")
+            if file["sha256"] != row["sha256"]:
+                file["replay_sha256"] = file["sha256"]
+                file["sha256"] = row["sha256"]
+                file["retained"] = True
+
+
+def build_catalog(replay, assembly, partial_runs=(), promote=None):
     spec = json.loads(MANUSCRIPT_SPEC.read_text(encoding="utf-8"))
     workflow_spec = json.loads(WORKFLOW_SPEC.read_text(encoding="utf-8"))
     entries = replay_entries(spec)
@@ -184,6 +203,8 @@ def build_catalog(replay, assembly, partial_runs=()):
     replays = read_replay(replay, entries)
     panels, tables, figures = catalog_entries(spec, entries, replays, paths)
     add_partial_sources(partial_runs, entries, panels)
+    if promote is not None:
+        retain_reviewed_artwork(panels, promote)
     assemblies, outdated = get_assemblies(assembly, spec["figures"], panels)
     for figure, proof in assemblies.items():
         figures[figure]["assembled_figure"] = proof
@@ -254,9 +275,10 @@ def write_shelf(staging, catalog, files):
         for path, (ref, fmt, file) in files.items():
             target = staging / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / file["replay_file"], target)
+            source = file["path"] if file.get("retained") else file["replay_file"]
+            shutil.copyfile(ROOT / source, target)
             if sha256(target) != file["sha256"]:
-                raise ValueError(f"Panel changed while copying {ref}: {file['replay_file']}")
+                raise ValueError(f"Panel changed while copying {ref}: {source}")
             writer.writerow((ref, fmt, path.as_posix(), file["sha256"]))
     for ref, panel in catalog["panels"].items():
         if panel["files"]:
@@ -277,7 +299,7 @@ def refresh(catalog):
         check_existing_shelf(catalog, files)
         with tempfile.TemporaryDirectory(prefix=".manuscript-catalog-", dir=RUNS) as local:
             pending = Path(local) / CATALOG.name
-            work = Path(tempfile.mkdtemp(prefix=".figure-panels-", dir=PANEL_ROOT.parent))
+            work = Path(tempfile.mkdtemp(prefix=".figure-panels-", dir=RUNS))
             staged = work / "panels"
             previous = work / "previous"
             try:
@@ -307,12 +329,15 @@ def main():
     parser.add_argument("--assembly", type=Path, help="Optional assembly directory with panel_assembly.csv")
     parser.add_argument("--partial-run", type=Path, action="append", default=[],
                         help="Link verified source CSVs while keeping their unfinished panels flagged")
+    parser.add_argument("--promote-only", help="Comma-separated references (e.g. FigS10A,FigS10B). "
+                        "Verify the complete replay and retain other reviewed graphics.")
     args = parser.parse_args()
     try:
         partial_runs = tuple(path.resolve() for path in args.partial_run)
         if len(set(partial_runs)) != len(partial_runs):
             raise ValueError("Supply each partial source run once")
-        catalog = build_catalog(args.replay.resolve(), args.assembly.resolve() if args.assembly else None, partial_runs)
+        catalog = build_catalog(args.replay.resolve(), args.assembly.resolve() if args.assembly else None, partial_runs,
+                                set(args.promote_only.split(",")) if args.promote_only is not None else None)
         refresh(catalog)
     except (KeyError, OSError, ValueError) as error:
         parser.error(str(error))

@@ -3526,6 +3526,7 @@
         "scripts/reports/cohort_panel_io.R",
         "scripts/reports/cohort_panels_assignment.R",
         "scripts/reports/cohort_panels_atlas.R",
+        "scripts/reports/stage_archived_panels.py",
         "scripts/reports/cohort_panels_fcg.R",
         "scripts/reports/cohort_panels_gdx.R",
         "scripts/reports/cohort_panels_cf453.R",
@@ -3649,6 +3650,7 @@
       ],
       "evidence": [
         "scripts/workflows/23_gdx_rna_fish_zonation.sh",
+        "scripts/reports/stage_archived_panels.py",
         "scripts/core/gdx_rna_fish/export_level.sh",
         "scripts/core/gdx_rna_fish/fish_zone_segment.py",
         "scripts/core/gdx_rna_fish/fish_zone_segment_summary.py",
@@ -3847,13 +3849,14 @@
       "status": "Executable; verified run 12 December 2026",
       "inputs": [
         {
-          "name": "Enzyme panel list",
+          "name": "Enzyme list and figure-script Table S15 reference",
           "paths": [
-            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv"
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "97 genes in five groups, with the November 2026 as-run t, FDR and calls for comparison.",
+          "role": "97 genes in five groups and the independent handoff used to verify all expression and gonadectomy rows at reported precision.",
           "availability_note": "Tracked."
         },
         {
@@ -3902,7 +3905,10 @@
           "name": "Figure S10A-C panels and source data",
           "paths": [
             "<output>/panels/FigureS10{A,B,C}.{pdf,svg,png}",
-            "<output>/source_data/FigureS10{A,B,C}.csv"
+            "<output>/source_data/FigureS10{A,B,C}.csv",
+            "<output>/source_data/FigureS10A_background.csv",
+            "<output>/source_data/FigureS10A_group_counts.csv",
+            "<output>/source_data/FigureS10C_highest_cell_type.csv"
           ],
           "mode": "--output"
         },
@@ -3934,10 +3940,12 @@
       "notes": [
         "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure S10A use voom; Elovl5 and Hacd3 are significant only on voom.",
         "The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).",
-        "Panels are plain renders; published artwork comes from the untracked figure_s10.R and is not promoted."
+        "Workflow 26 produces the S10 canon and the Table S15 expression component. Workflow 07 produces the knockdown component."
       ],
       "evidence": [
         "scripts/workflows/26_enzyme_panel.R",
+        "scripts/config/plotting_themes.R",
+        "scripts/reports/manuscript_panel_io.R",
         "scripts/core/cell_type_counts.R",
         "scripts/maintenance/export_cell_type_counts.R",
         "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"

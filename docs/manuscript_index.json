@@ -1133,14 +1133,16 @@
       "workflows": [
         "02"
       ],
+      "replay_source_tables": ["TableS15a"],
       "assets": [
         "scripts/workflows/26_enzyme_panel.R",
         "data/RNA/enzyme_panel/enzyme_panel_97_list.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A_background.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10B.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10C.csv"
       ],
-      "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. Panels are plain renders; the published artwork is not promoted.",
+      "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. The canonical panels use the verified Table S15 expression fit. The two-sided Fisher test compares 26/89 eligible enzymes with 3,979/13,738 other tested genes.",
       "producer": "26"
     },
     {
@@ -1162,6 +1164,7 @@
       "state": "output",
       "producer": "07",
       "workflows": ["03"],
+      "replay_source_tables": ["TableS15b"],
       "assets": ["scripts/core/validation_enzyme_kd.R", "data/metabolomics/enzyme_knockdown/README.md", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv", "scripts/reports/csb334_elovl_arm_depletion.R", "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"],
       "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 890 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 495 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
     },
@@ -2228,11 +2231,11 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "4867082ffaa6d894b7bad8503f109ae0b7708ca083a86fa11a03c08d9575bd73",
-      "19": "2d2f9211a16adc4d4844b4721a1e63ed689f1911ef9792a41b4230de02c7f50e",
-      "23": "04d4a6c381487d93d7712ae8007c5b55bfaf94ccfabd62ea28e8ea3c36ad61fb",
+      "19": "9355699244b07890f7bfb8e42e75052ad91711e0383f534f9c05d9b162828a38",
+      "23": "f55947ecb1522afcf82793444baa3f869116ed37683c84256ed836d3a4cfecb4",
       "24": "14ef46dd0638c67d4a7a51be09eecb98b25337c6b815aa8629c16c6b7ff287a2",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
-      "26": "54b4f415b9d6b5fb2a5fd9a00dafe58181b88a7c014d63c20ae3f5227fd3e9ad",
+      "26": "77f971975220921dae73253d859859fc6c08242c93bc5789d5d8b09ad00ff8a6",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
@@ -2240,7 +2243,7 @@
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "71fd94c66e41c99470b1a847a5a5fd62a66cadb84c67459e1310c11b2e63be2c",
+      "6BE_manuscript": "88782dc932771814ceaee36d6cdcac08b7b9f45b3cb4e2bfdcb8d166cae87a6e",
       "6BE_revised": "6b455d394a9f7d827ac16c8b22b05d1d2e9dcc5cb0949629ee4cf73d5981534f",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
@@ -2259,7 +2262,7 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "950e93ce05c3836fdcccbc6d40361c46f674af99993a039297cfb7559fd1d140",
+      "scripts/config": "032f7a04f054c00a56fe52a64a572c3e9d288051eaad4134f58127f9ad6b42bc",
       "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
       "scripts/figures": "6220fa6d9e1be9dfbe1d13c92f536069967b8e426aba234e9b3c6dbe02009631",
@@ -2268,10 +2271,10 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "85f05303cae368b36c8877f87281656843082061a1800dcbde6b2ce1de8e0ac3",
+      "scripts/reports": "1edfa11a62780cfc133b03ee0596f544e79cf8affe32f4eaf6e12ec0b43d274e",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "f21ca1441c5c0b54e6e6649c7a76802096ec51feb6dddd1811aeb1837edf4d94"
+      "tests": "d67c8e9a4e91e357eef9aa7d6e8978975b11822c91792659bce9b283d716be5f"
     }
   }
 }

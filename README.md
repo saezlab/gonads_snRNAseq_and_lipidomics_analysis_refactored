@@ -40,9 +40,9 @@ the checkpoint and networks from the FCG run, together with the saved knockdown
 effects. Use `--parent=PATH` to use an FCG checkpoint from a different output root.
 
 For standalone diet analysis, Workflow 14 reads the expanded-marker diet profiles
-and supplies the model cache to Workflows 15 and 16. The revised Figure 6B–E
-renderer reads their saved tables and uses the complete Workflow 16 edge ledger
-to verify Figure 6E. See the [command sequence](PIPELINE.md#standalone-diet-execution).
+and supplies the model cache to Workflows 15 and 16. The 6B–D renderer uses the full
+Workflow 16 edge ledger for the separate network reference. The manuscript
+6E renderer plots correlations by diet from the two shipped source tables. See the [command sequence](PIPELINE.md#standalone-diet-execution).
 
 Workflow 17 is an optional batch entry that runs these branches together with
 release QA and diet panel exports. Scientific reruns use the shipped derived
@@ -71,9 +71,9 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 ## Figures and interpretation
 
-The manuscript index uses the 3 December 2026 labels. The saved-panel renderer reproduces the indexed layouts from the released data and model results. Figure 6B–E uses a companion renderer with an explicit complete Workflow 16 edge ledger. Both export plotted source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
+The saved-panel renderer reproduces the indexed layouts from the released data and model results. For Figure 6, index 6B–D under `6BE_revised` and 6E under `6BE_manuscript`. Both renderers export source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
-The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF, SVG and PNG for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps.
+The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF, SVG and PNG for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
 outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
@@ -100,7 +100,7 @@ perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 [Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
 fetched with `--fetch` and are not shipped. The chain-length enzyme panel
 (Figure S10A–C and the panel part of Table S15) is
-[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports.
+[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports. Workflow 07 supplies the knockdown component of Table S15 for S11C–D.
 The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation

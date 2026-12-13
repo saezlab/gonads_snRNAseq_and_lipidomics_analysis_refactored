@@ -79,7 +79,7 @@ cf453_manuscript_panels_run <- function(args = commandArgs(TRUE)) {
   utils::write.csv(manifest, file.path(staged, "panel_manifest.csv"), row.names = FALSE)
   inputs <- data.frame(
     role = c("WF15 lipid contrasts", "WF16 selected gene-lipid pairs"),
-    file = basename(input_paths), bytes = file.info(input_paths)$size,
+    path = input_paths, file = basename(input_paths), bytes = file.info(input_paths)$size,
     sha256 = unname(vapply(input_paths, digest::digest, character(1L), file = TRUE, algo = "sha256"))
   )
   utils::write.csv(inputs, file.path(staged, "input_sha256.csv"), row.names = FALSE)
