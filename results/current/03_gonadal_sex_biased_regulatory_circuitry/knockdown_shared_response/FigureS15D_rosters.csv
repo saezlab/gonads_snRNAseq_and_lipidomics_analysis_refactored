@@ -1,0 +1,49 @@
+"sample","condition","well","block","public_sdrf_verified","block_source","assay","metadata_crosscheck"
+"AS-1537102-LR-80048","neg2",1,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537114-LR-80048","neg2",7,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537126-LR-80048","neg2",13,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537138-LR-80048","neg2",19,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537104-LR-80048","cyp2b9",2,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537116-LR-80048","cyp2b9",8,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537128-LR-80048","cyp2b9",14,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537140-LR-80048","cyp2b9",20,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537106-LR-80048","cyp2c38",3,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537118-LR-80048","cyp2c38",9,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537130-LR-80048","cyp2c38",15,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537142-LR-80048","cyp2c38",21,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537108-LR-80048","cyp2d9",4,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537120-LR-80048","cyp2d9",10,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537132-LR-80048","cyp2d9",16,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537144-LR-80048","cyp2d9",22,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537110-LR-80048","sult3a1",5,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537122-LR-80048","sult3a1",11,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537134-LR-80048","sult3a1",17,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537146-LR-80048","sult3a1",23,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537112-LR-80048","mtmr11",6,"1",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537124-LR-80048","mtmr11",12,"2",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537136-LR-80048","mtmr11",18,"3",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"AS-1537148-LR-80048","mtmr11",24,"4",FALSE,"consecutive sequencing sample IDs and condition header","2025-04-23",
+"CSB336_01","Neg2",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_02","Pld1",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_03","Pld1 + Pld2",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_04","Rxra",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_05","Cebpb",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_06","Pla2g4a",,"1",,"CSB336 count header","CSB336",FALSE
+"CSB336_07","Neg2",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_08","Pld1",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_09","Pld1 + Pld2",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_10","Rxra",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_11","Cebpb",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_12","Pla2g4a",,"2",,"CSB336 count header","CSB336",FALSE
+"CSB336_13","Neg2",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_14","Pld1",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_15","Pld1 + Pld2",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_16","Rxra",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_17","Cebpb",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_18","Pla2g4a",,"3",,"CSB336 count header","CSB336",FALSE
+"CSB336_19","Neg2",,"4",,"CSB336 count header","CSB336",FALSE
+"CSB336_20","Pld1",,"4",,"CSB336 count header","CSB336",FALSE
+"CSB336_21","Pld1 + Pld2",,"4",,"CSB336 count header","CSB336",FALSE
+"CSB336_22","Rxra",,"4",,"CSB336 count header","CSB336",FALSE
+"CSB336_23","Cebpb",,"4",,"CSB336 count header","CSB336",FALSE
+"CSB336_24","Pla2g4a",,"4",,"CSB336 count header","CSB336",FALSE
