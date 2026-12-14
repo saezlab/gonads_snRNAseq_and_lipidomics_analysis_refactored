@@ -421,8 +421,9 @@ python3 scripts/reports/index_manuscript_replays.py \
   --run 07 "$run_dir/workflow07_enzyme_kd_20261211" \
   --run 07 "$run_dir/workflow07_lipid_treatment" \
   --run 24 "$run_dir/workflow24_maldi_20261213_review" \
+  --run 25 results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis \
   --run 26 "$run_dir/workflow26_enzyme_panel_20261213" \
-  --output "$run_dir/manuscript_replay_20261213_consolidated"
+  --output "$run_dir/manuscript_replay_20261214_stat5"
 ```
 
 The example uses the local December replay names. The index places the MOON
@@ -440,12 +441,13 @@ refresh the panel folder and the local JSON catalog from that index.
 
 ```sh
 python3 scripts/reports/refresh_manuscript_catalog.py \
-  --replay results/runs/manuscript_replay_20261213_consolidated \
+  --replay results/runs/manuscript_replay_20261214_stat5 \
   --assembly results/runs/revised_figure_assembly_20261204 \
-  --promote-only FigS10A,FigS10B,FigS10C
+  --promote-only FigS7G,FigS7H,FigS7I,FigS7J
 ```
 
-This example promotes the three reviewed S10 panels. Change the selection for
+This example promotes the four reviewed S7G–J panels. Use a fresh replay directory
+for each new index and pass that same path to the refresh. Change the selection for
 other panels or omit `--promote-only` to replace every panel after reviewing
 the entire replay. A selective refresh still requires complete coverage of
 existing canon panels. It checks the full manifest and records a different
