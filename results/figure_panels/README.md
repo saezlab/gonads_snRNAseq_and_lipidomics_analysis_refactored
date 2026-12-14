@@ -80,6 +80,10 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S7D](../current_panels.md#figs7d) | [PDF](FigureS7/FigureS7D.pdf) · [PNG](FigureS7/FigureS7D.png) · [SVG](FigureS7/FigureS7D.svg) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
 | [S7E](../current_panels.md#figs7e) | [PDF](FigureS7/FigureS7E.pdf) · [PNG](FigureS7/FigureS7E.png) · [SVG](FigureS7/FigureS7E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S7F](../current_panels.md#figs7f) | [PDF](FigureS7/FigureS7F.pdf) · [PNG](FigureS7/FigureS7F.png) · [SVG](FigureS7/FigureS7F.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S7G](../current_panels.md#figs7g) | [PDF](FigureS7/FigureS7G.pdf) · [PNG](FigureS7/FigureS7G.png) · [SVG](FigureS7/FigureS7G.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7H](../current_panels.md#figs7h) | [PDF](FigureS7/FigureS7H.pdf) · [PNG](FigureS7/FigureS7H.png) · [SVG](FigureS7/FigureS7H.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7I](../current_panels.md#figs7i) | [PDF](FigureS7/FigureS7I.pdf) · [PNG](FigureS7/FigureS7I.png) · [SVG](FigureS7/FigureS7I.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7J](../current_panels.md#figs7j) | [PDF](FigureS7/FigureS7J.pdf) · [PNG](FigureS7/FigureS7J.png) · [SVG](FigureS7/FigureS7J.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
 | [S8A](../current_panels.md#figs8a) | [PDF](FigureS8/FigureS8A.pdf) · [PNG](FigureS8/FigureS8A.png) · [SVG](FigureS8/FigureS8A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S8B](../current_panels.md#figs8b) | [PDF](FigureS8/FigureS8B.pdf) · [PNG](FigureS8/FigureS8B.png) · [SVG](FigureS8/FigureS8B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S8C](../current_panels.md#figs8c) | [PDF](FigureS8/FigureS8C.pdf) · [PNG](FigureS8/FigureS8C.png) · [SVG](FigureS8/FigureS8C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
