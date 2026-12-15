@@ -222,7 +222,8 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
         vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.80),
         family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
-      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
+      # The axis starts at zero; a negative correlation would still get room below it.
+      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(if (any(d$spearman_rho < 0)) .20 else 0, .12))) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
       msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
