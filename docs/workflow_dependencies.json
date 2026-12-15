@@ -3360,7 +3360,7 @@
           "mode": "gdx"
         },
         {
-          "name": "CF453 S24A animal-level QC",
+          "name": "CF453 S24A animal-level QC and the Figure 6B, 6C and 6E phenotype plots (body weight, liver weight, pathology score)",
           "paths": ["<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"],
           "mode": "cf453"
         },
@@ -4450,7 +4450,7 @@
           "registry_keys": [],
           "producer": "6BE_revised",
           "mode": "all",
-          "role": "Figure 6C retained selections.",
+          "role": "Figure 6G retained selections.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -4472,7 +4472,7 @@
           "registry_keys": [],
           "producer": "16",
           "mode": "all",
-          "role": "Figure 6D class bootstrap intervals.",
+          "role": "Figure 6H class bootstrap intervals.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -5059,7 +5059,7 @@
     },
     {
       "id": "6A_layouts",
-      "name": "Figure 6C saved-anchor visual alternatives",
+      "name": "Figure 6G saved-anchor visual alternatives",
       "entrypoints": [
         "scripts/reports/cf453_figure6a_layouts.R"
       ],
@@ -5129,13 +5129,13 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "Manuscript Figure 6E and the November Figure 6B A4 layout",
+      "name": "Manuscript Figure 6I and the November Figure 6F A4 layout",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.",
-      "status": "Plot-only producer of the manuscript Figure 6E; its Figure 6B layout is an unused November alternative",
+      "status": "Plot-only producer of the manuscript Figure 6I; its Figure 6F layout is an unused November alternative",
       "inputs": [
         {
           "name": "Saved whole-liver lipid contrasts",
@@ -5160,7 +5160,7 @@
       ],
       "outputs": [
         {
-          "name": "Canonical Figure 6E (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes",
+          "name": "Canonical Figure 6I (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
           ],
@@ -5173,13 +5173,13 @@
       "commands": [
         {
           "command": "Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript",
-          "effect": "Render the manuscript Figure 6E and the November A4 layouts from the two shipped tables."
+          "effect": "Render the manuscript Figure 6I and the November A4 layouts from the two shipped tables."
         }
       ],
       "notes": [
         "Workflow17 passes both --lipids and --edges from its own run.",
-        "Figure 6B carries over the fixed Figure 5A t thresholds. Figure 6E preserves every saved pair and its fixed x coordinate.",
-        "The manuscript Figure 6E is this correlation-trajectory panel, exported as panels/Figure6E in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6B is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
+        "Figure 6F carries over the fixed Figure 5A t thresholds. Figure 6I preserves every saved pair and its fixed x coordinate.",
+        "The manuscript Figure 6I is this correlation-trajectory panel, exported as panels/Figure6I in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
       ],
       "evidence": [
         "scripts/reports/cf453_manuscript_panels.R",
@@ -5189,10 +5189,10 @@
     },
     {
       "id": "6BE_revised",
-      "name": "Revised manuscript Figure 6B–D and the 6E network reference",
+      "name": "Revised manuscript Figure 6F–H and the 6I network reference",
       "entrypoints": ["scripts/reports/cf453_revised_figure6.R"],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6E pairs for reference.",
+      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6I pairs for reference.",
       "status": "Plot-only entry for the revised Results section on chronic Western diet",
       "inputs": [
         {
@@ -5200,7 +5200,7 @@
           "paths": ["results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"],
           "producer": "15",
           "mode": "plot-only",
-          "role": "6B effect, BH family and eligible lipid IDs",
+          "role": "6F effect, BH family and eligible lipid IDs",
           "availability_note": "Shipped by default. Pass --lipids for a different saved Workflow 15 run."
         },
         {
@@ -5212,7 +5212,7 @@
           ],
           "producer": "16",
           "mode": "plot-only",
-          "role": "Saved estimates and selections for 6C, 6D and the 6E network reference",
+          "role": "Saved estimates and selections for 6G, 6H and the 6I network reference",
           "availability_note": "Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run."
         },
         {
@@ -5220,21 +5220,21 @@
           "paths": ["<workflow16-output>/tables/edges.csv"],
           "producer": "16",
           "mode": "plot-only",
-          "role": "Selected-pair identity and pooled conditional correlation tests for the 6E network reference",
-          "availability_note": "Local or regenerated. Pass --full-edges explicitly. A complete Workflow 16 execution writes this ledger alongside the saved source tables."
+          "role": "Selected-pair identity and pooled conditional correlation tests for the 6I network reference",
+          "availability_note": "Local or regenerated. Optional: pass --full-edges to verify the plotted estimates against the complete ledger and draw the network reference. A complete Workflow 16 execution writes this ledger alongside the saved source tables."
         },
         {
           "name": "Figure 1 lipid-class order",
           "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"],
           "producer": "03",
           "mode": "plot-only",
-          "role": "Display order for 6D",
+          "role": "Display order for 6H",
           "availability_note": "Shipped by default. Optional --class-order chooses another saved class order."
         }
       ],
       "outputs": [
         {
-          "name": "Three PDF, SVG and PNG panels and the 6E network reference, with source tables, placement manifest, input hashes and counts",
+          "name": "Three PDF, SVG and PNG panels and the 6I network reference, with source tables, placement manifest, input hashes and counts",
           "paths": ["<figure6-output>/"],
           "mode": "plot-only"
         }
@@ -5249,7 +5249,7 @@
         }
       ],
       "notes": [
-        "Adapted from the Figure 6B–E sections of James's figure_6.R. Figure 6A and the PP–PC schematics are assembly assets.",
+        "Adapted from the Figure 6B–E sections (now 6F–I) of James's figure_6.R. Figure 6A, 6D and the PP–PC schematics are assembly assets.",
         "The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.",
         "The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory."
       ],

@@ -35,11 +35,11 @@ test_cf453_manuscript_panels <- function() {
   manifest <- utils::read.csv(file.path(output, "panel_manifest.csv"))
   sources <- unique(manifest$source_table)
   stopifnot(
-    nrow(manifest) == 7L, all(c("PDF", "SVG", "PNG") %in% manifest$format[manifest$panel == "Figure6E"]), all(file.exists(file.path(output, manifest$file))),
+    nrow(manifest) == 7L, all(c("PDF", "SVG", "PNG") %in% manifest$format[manifest$panel == "Figure6I"]), all(file.exists(file.path(output, manifest$file))),
     identical(unname(tools::md5sum(file.path(output, sources))),
               unname(tools::md5sum(file.path(release, sources))))
   )
-  cat("Figure 6B and 6E source replay, selection and arrow geometry passed.\n")
+  cat("Figure 6F and 6I source replay, selection and arrow geometry passed.\n")
 }
 
 test_cf453_manuscript_panels()

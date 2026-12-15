@@ -65,7 +65,7 @@ add("human_fisher_z", claimz, "z", fmt(zdiff, 4), paste(ps14, pdon, sep = "; "))
 add("human_fisher_z", claimz, "p_two_sided", fmt(2 * pnorm(-abs(zdiff)), 3), paste(ps14, pdon, sep = "; "),
     "Fisher z with donor numbers as n, as the text describes")
 
-## 3. Figure 6C: 33 of 40 selections retained ---------------------------------
+## 3. Figure 6G: 33 of 40 selections retained ---------------------------------
 pap <- "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
 ap <- rd(pap); k <- ap$value[ap$id == "retained"]; n <- ap$value[ap$id == "selections"]
 w <- prop.test(k, n, correct = FALSE)$conf.int; cp <- binom.test(k, n)$conf.int
@@ -90,10 +90,10 @@ add("fig6_diet_by_sex", claimd, "interaction_more_positive_in_males", sum(ia$eff
 add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_males", sum(abs(ia$effect.diet_male) > abs(ia$effect.diet_female)), pdl)
 add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_females", sum(abs(ia$effect.diet_male) < abs(ia$effect.diet_female)), pdl)
 
-## 5. Figure 6D: bootstrap draws behind the class intervals -----------------
+## 5. Figure 6H: bootstrap draws behind the class intervals -----------------
 pcs <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
 cs <- rd(pcs)
-claimb <- "Figure 6D legend: bootstrap intervals (999 resamples); every interval includes zero"
+claimb <- "Figure 6H legend: bootstrap intervals (999 resamples); every interval includes zero"
 add("fig6d_bootstrap", claimb, "requested", paste(unique(cs$bootstrap_requested), collapse = ";"), pcs)
 add("fig6d_bootstrap", claimb, "valid_range", paste(range(cs$bootstrap_valid), collapse = "-"), pcs,
     "draws in which the class statistic is defined")

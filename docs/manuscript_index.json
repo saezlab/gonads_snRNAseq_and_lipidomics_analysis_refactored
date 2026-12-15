@@ -6,7 +6,7 @@
     "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEF",
-    "6": "ABCDE",
+    "6": "ABCDEFGHI",
     "S1": "ABCDEFGH",
     "S2": "ABCD",
     "S3": "AB",
@@ -611,25 +611,65 @@
     {
       "refs": ["Fig6A"],
       "sections": ["06"],
-      "title": "Diet cohort design, liver histology and phenotype",
+      "title": "Standalone standard and Western diet study design",
+      "state": "schematic",
+      "workflows": ["14"],
+      "assets": [
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+      ],
+      "note": "The study-design cartoon is artwork. The model metadata trace the independent diet cohort."
+    },
+    {
+      "refs": ["Fig6B"],
+      "sections": ["06"],
+      "title": "Body weight",
       "state": "output",
       "producer": "19",
       "workflows": ["14"],
       "assets": [
-        "scripts/reports/cohort_panels_cf453.R",
-        "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6A_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6A_stats.csv",
-        "scripts/reports/cf453_histology_tiles.py",
-        "data/cohorts/cf453/histology/cf453_histology_panel.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6A_HE_M-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+        "scripts/reports/cohort_panels_cf453.R", "data/cohorts/cf453/Mouse_phenotypes.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6A) plots the composite pathology score, body weight and liver weight of the 28 mice with the diet x sex interaction p of a linear model (6.8e-4, 9.6e-4 and 0.019; one female WD liver weight missing). The study-design schematic is artwork. The four H&E tiles are cut unchanged from the tracked histology panel by cf453_histology_tiles.py (100 um scale bars burned in) and placed in the figure by hand."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (9.6e-4)."
     },
     {
-      "refs": ["Fig6B"],
+      "refs": ["Fig6C"],
+      "sections": ["06"],
+      "title": "Liver weight",
+      "state": "output",
+      "producer": "19",
+      "workflows": ["14"],
+      "assets": [
+        "scripts/reports/cohort_panels_cf453.R", "data/cohorts/cf453/Mouse_phenotypes.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
+      ],
+      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (0.019). One female WD liver weight is missing (n = 6)."
+    },
+    {
+      "refs": ["Fig6D"],
+      "sections": ["06"],
+      "title": "Representative livers, H&E and Sirius Red per sex and diet",
+      "gap_category": "external_artwork",
+      "next_action": "Assemble the twelve tracked tiles in Illustrator. Rerun cf453_histology_tiles.py only if the source panel changes.",
+      "state": "external",
+      "workflows": ["14"],
+      "assets": [
+        "scripts/reports/cf453_histology_tiles.py", "data/cohorts/cf453/histology/cf453_histology_panel.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-WD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-WD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-WD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-WD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-WD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
+      ],
+      "note": "Assembled by hand from the twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel; 100 um scale bars burned in. Histopathology scored blind by Tanja Poth (CMCP)."
+    },
+    {
+      "refs": ["Fig6E"],
+      "sections": ["06"],
+      "title": "Composite liver pathology score",
+      "state": "output",
+      "producer": "19",
+      "workflows": ["14"],
+      "assets": [
+        "scripts/reports/cohort_panels_cf453.R", "data/cohorts/cf453/Mouse_phenotypes.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv", "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
+      ],
+      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (6.8e-4)."
+    },
+    {
+      "refs": ["Fig6F"],
       "sections": ["06"],
       "title": "Diet × sex interaction in whole-liver lipids",
       "state": "output",
@@ -641,7 +681,7 @@
       "producer": "6BE_revised"
     },
     {
-      "refs": ["Fig6C"],
+      "refs": ["Fig6G"],
       "sections": ["06"],
       "title": "Bidirectional tracking of sex-polarised genes across diets",
       "state": "output",
@@ -653,7 +693,7 @@
       "producer": "6BE_revised"
     },
     {
-      "refs": ["Fig6D"],
+      "refs": ["Fig6H"],
       "sections": ["06"],
       "title": "Diet shift in lipid class association enrichment",
       "state": "output",
@@ -667,13 +707,13 @@
       "producer": "6BE_revised"
     },
     {
-      "refs": ["Fig6E"],
+      "refs": ["Fig6I"],
       "sections": ["06"],
       "title": "Selected diet-dependent gene–lipid associations",
       "state": "output",
       "workflows": ["14", "15", "16"],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/source_data/Figure6E_source.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/source_data/Figure6I_source.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv",
@@ -2258,7 +2298,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "4867082ffaa6d894b7bad8503f109ae0b7708ca083a86fa11a03c08d9575bd73",
-      "19": "599ec7e354f779c53d4d306fc9de1d42362c4b4754ee1caeccb8938f0a1b43e4",
+      "19": "3255a6e7f14122568f279564558be1ef02bbb75270c677b741f03d5115db6564",
       "23": "f55947ecb1522afcf82793444baa3f869116ed37683c84256ed836d3a4cfecb4",
       "24": "fbfdd911ba5f5732fa702364147038c8cd97ca04161234ac5940ce87e3453681",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2266,12 +2306,12 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "b8f03ef8472a8023e07609b087376eca386cf79206b8800660611eafe692cdb0",
+      "30": "8234035959ab2e6acff7b67aefc7ea8fe85e7d4810fd8cc04ae97a3b8dc926ee",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
-      "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
+      "32": "4c80a695195567d9aa7a464d275d74c6293e84bc74fc3d3a00b1720e44a9bc5f",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "88782dc932771814ceaee36d6cdcac08b7b9f45b3cb4e2bfdcb8d166cae87a6e",
-      "6BE_revised": "6b455d394a9f7d827ac16c8b22b05d1d2e9dcc5cb0949629ee4cf73d5981534f",
+      "6BE_manuscript": "3c332a6b28b2672485b1db276332da6a1de35b52e0076b1007de42f12b90b729",
+      "6BE_revised": "5f173152caee19270ec9c458fef0d756a6b8156173aa229261d152f66b608559",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -2298,7 +2338,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "6ca84bb97dac7c5b48af7b423b39f256445c63296fece6e2dad61eb14e6cd9bf",
+      "scripts/reports": "cffbddf09c055c5e45511d944d7087f7bd08891a2c25f4d335836fcae2dc794e",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "ef2fc3f7d83361a9c71fe63eda3195c75385826e079144f1684d4b43f9c48c12"

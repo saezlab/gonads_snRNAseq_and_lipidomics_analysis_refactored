@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Cut the four H&E tiles for Figure 6A from the tracked CF453 histology panel.
+"""Cut the twelve Figure 6D tiles (Live, H&E, Sirius Red per group) from the tracked CF453 histology panel.
 
 The panel (data/cohorts/cf453/histology/cf453_histology_panel.png, 600 dpi) is a 3 x 4 grid: rows Live,
 H&E and Sirius Red; columns F-SD, F-WD, M-SD and M-WD. The tiles are found as the non-white runs of the
-grid, so no coordinate is hard-coded, and the H&E row is written unchanged (no resampling) with its
-burned-in 100 um scale bars. A crops.csv records each box and SHA-256.
+grid, so no coordinate is hard-coded, and every tile is written unchanged (no resampling); the H&E and
+Sirius Red tiles keep their burned-in 100 um scale bars and the Live photographs their 5 mm grid paper.
+A crops.csv records each box and SHA-256.
 
     python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
 """
@@ -18,6 +19,7 @@ from PIL import Image
 
 PANEL = Path("data/cohorts/cf453/histology/cf453_histology_panel.png")
 ROWS = ("live", "he", "sirius_red")
+ROW_NAMES = {"live": "Live", "he": "HE", "sirius_red": "SiriusRed"}
 GROUPS = ("F-SD", "F-WD", "M-SD", "M-WD")
 
 
@@ -45,23 +47,25 @@ def main():
     rows = runs(tissue[:, 200:].mean(axis=1))
     if len(rows) != len(ROWS):
         raise SystemExit(f"Expected {len(ROWS)} tile rows, found {rows}")
-    top, bottom = rows[ROWS.index("he")]
-    columns = runs(tissue[top:bottom].mean(axis=0))
-    if len(columns) != len(GROUPS):
-        raise SystemExit(f"Expected {len(GROUPS)} tile columns, found {columns}")
+    boxes = []
+    for row, (top, bottom) in zip(ROWS, rows):
+        columns = runs(tissue[top:bottom].mean(axis=0))
+        if len(columns) != len(GROUPS):
+            raise SystemExit(f"Expected {len(GROUPS)} tile columns in the {row} row, found {columns}")
+        boxes += [(row, group, left, top, right, bottom) for group, (left, right) in zip(GROUPS, columns)]
     args.output.mkdir(parents=True)
     records = []
-    for group, (left, right) in zip(GROUPS, columns):
-        name = f"Figure6A_HE_{group}.png"
+    for row, group, left, top, right, bottom in boxes:
+        name = f"Figure6D_{ROW_NAMES[row]}_{group}.png"
         image.crop((left, top, right, bottom)).save(args.output / name, dpi=(600, 600))
         digest = hashlib.sha256((args.output / name).read_bytes()).hexdigest()
-        records.append(dict(file=name, group=group, left=left, top=top, right=right, bottom=bottom,
+        records.append(dict(file=name, row=row, group=group, left=left, top=top, right=right, bottom=bottom,
                             width_mm=round((right - left) / 600 * 25.4, 2), sha256=digest))
     with (args.output / "crops.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
-    print(f"Wrote {len(records)} H&E tiles to {args.output}")
+    print(f"Wrote {len(records)} tiles to {args.output}")
 
 
 if __name__ == "__main__":

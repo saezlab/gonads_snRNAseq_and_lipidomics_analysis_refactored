@@ -191,7 +191,9 @@ matched R session record, so the source of the differences is unresolved.
 
 ## CF453 Western-diet QC and phenotype
 
-[Figure 6A](../../results/current_panels.md#fig6a) (phenotype plots) and
+[Figure 6B](../../results/current_panels.md#fig6b) (body weight),
+[6C](../../results/current_panels.md#fig6c) (liver weight),
+[6E](../../results/current_panels.md#fig6e) (composite pathology score) and
 [S24A](../../results/current_panels.md#figs24a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
 `preprocessing_03_wdsd_snrnaseq.R` and `figure_s24.R` supply the nucleus
@@ -209,17 +211,21 @@ The tracked `data/cohorts/cf453/` holds every input, so the run needs no handoff
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
-  --input=data/cohorts/cf453 --output=results/runs/cf453_fig6a
+  --input=data/cohorts/cf453 --output=results/runs/cf453_fig6
 python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
 ```
 
-Figure 6A plots the composite pathology score, body weight and liver weight per
-mouse (open circles SD, filled WD; bars, medians) with the diet × sex
-interaction p of `lm(value ~ diet * sex)`: 6.8 × 10⁻⁴, 9.6 × 10⁻⁴ and 0.019.
-`Figure6A_stats.csv` also gives group medians and two-sided Wilcoxon WD-versus-SD
-p within each sex. The H&E tiles beside the plots are cut unchanged from
+Figure 6B, 6C and 6E plot body weight, liver weight and the composite pathology
+score per mouse in the Figure 3E/3I format: boxes filled with the gonadal colour,
+one black point per mouse, female and male facets and SD/WD on the x axis. The
+bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex and the panel
+title the diet × sex interaction p of `lm(value ~ diet * sex)`: 9.6 × 10⁻⁴,
+0.019 and 6.8 × 10⁻⁴. p values carry two significant figures. `Figure6{B,C,E}_points.csv`
+and `Figure6{B,C,E}_stats.csv` hold the plotted values, group medians and tests.
+Figure 6A (design cartoon) and 6D (livers, H&E and Sirius Red per sex and diet)
+are artwork. The tiles script cuts all twelve 6D images unchanged from
 `data/cohorts/cf453/histology/cf453_histology_panel.png`; `crops.csv` records
-each box and checksum. The design schematic and tile placement are artwork.
+each box, row and checksum.
 
 The entry checks the one-to-one map from RNA library to CF453 mouse, the
 matching sex/diet labels, the seven mice per group, and the all-nucleus count

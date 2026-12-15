@@ -101,9 +101,9 @@ Lines connect SD/WD group means; they never imply the same animals changed diet.
 D. One whole-liver lipid plot: female WD-SD versus male WD-SD, identity line
 and direct diet x sex FDR highlighting. Labels rank by interaction q/p/ID.
 
-Revised manuscript Figure 6B takes the `sex_diet` effect and BH q directly
+Revised manuscript Figure 6F takes the `sex_diet` effect and BH q directly
 from `tables/lipid_results.csv` and displays them as a volcano plot. The
-[Figure 6B–E render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
+[Figure 6F–I render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
 defines the saved-table handoff.
 
 Figure S24B uses the two within-sex WD-versus-SD estimates and the FCG lipid

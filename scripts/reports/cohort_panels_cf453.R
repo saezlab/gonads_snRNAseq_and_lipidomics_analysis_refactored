@@ -1,4 +1,5 @@
-# CF453 per-animal QC (Figure S24A) and the phenotype plots in Figure 6A.
+# CF453 per-animal QC (Figure S24A) and the phenotype plots in Figure 6B, 6C and 6E. Figure 6D (liver images and
+# histology) is artwork; its H&E tiles are written by cf453_histology_tiles.py.
 cf453_quality_data <- function(cells, hepatocytes, external_qc, phenotype, lipids) {
   msp_require(cells, c("sample", "cell_type_scanvi", "sex", "diet"))
   msp_require(hepatocytes, c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA", "zonation_type_score"))
@@ -79,9 +80,9 @@ cf453_quality_panel <- function(per_mouse) {
   msp_panel(plot, list(points = points, per_mouse = per_mouse), 148, 99)
 }
 
-# Figure 6A (phenotype plots): composite pathology score, body weight and liver weight per mouse. The
+# Figure 6B, 6C and 6E (phenotype plots): composite pathology score, body weight and liver weight per mouse. The
 # statistics are the diet x sex interaction of a linear model and two-sided Wilcoxon WD-versus-SD tests
-# within each sex; the H&E images beside these plots in 6A are artwork, not drawn here.
+# within each sex.
 cf453_phenotype_stats <- function(per_mouse, metrics) {
   sex <- sub("_.*", "", as.character(per_mouse$group))
   diet <- toupper(sub(".*_", "", as.character(per_mouse$group)))
@@ -102,36 +103,52 @@ cf453_phenotype_stats <- function(per_mouse, metrics) {
   }))
 }
 
-cf453_phenotype_panel <- function(per_mouse) {
-  metrics <- c(pathology_score = "Pathology score", body_weight = "Body weight (g)", liver_weight = "Liver weight (g)")
-  stats <- cf453_phenotype_stats(per_mouse, metrics)
-  points <- tidyr::pivot_longer(per_mouse[, c("mouse_id", "group", names(metrics))], dplyr::all_of(names(metrics)),
-    names_to = "metric", values_to = "value", values_drop_na = TRUE)
-  points$diet <- toupper(sub(".*_", "", as.character(points$group)))
-  points$metric <- factor(points$metric, levels = names(metrics), labels = unname(metrics))
-  p_label <- function(p) {
-    if (p >= .001) return(sprintf("italic(p)[int] == \"%.3f\"", p))
-    e <- floor(log10(p)); sprintf("italic(p)[int] == \"%.1f × \"*10^%d", p / 10^e, e)
-  }
-  labels <- data.frame(metric = factor(unname(metrics), levels = unname(metrics)),
-    label = vapply(stats$p_diet_sex_interaction, p_label, character(1)))
-  colors <- get_color_palette("zonation_gonad")
-  colors <- stats::setNames(unname(colors[c("OPP", "OPC", "TPP", "TPC")]), levels(per_mouse$group))
-  plot <- ggplot2::ggplot(points, ggplot2::aes(group, value, colour = group, shape = diet)) +
-    ggplot2::stat_summary(fun = stats::median, fun.min = stats::median, fun.max = stats::median, geom = "crossbar",
-      width = .55, linewidth = .28, colour = "black") +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), size = .8, stroke = .4) +
-    ggplot2::geom_text(data = labels, ggplot2::aes(x = 2.5, y = Inf, label = label), inherit.aes = FALSE,
-      vjust = 1.3, size = 6 / ggplot2::.pt, family = manuscript_panel_font, parse = TRUE) +
-    ggplot2::facet_wrap(~metric, nrow = 1, scales = "free_y") +
-    ggplot2::scale_colour_manual(values = colors, guide = "none") +
-    ggplot2::scale_shape_manual(values = c(SD = 1, WD = 16), guide = "none") +
-    ggplot2::scale_x_discrete(labels = c(female_sd = "SD", female_wd = "WD", male_sd = "SD", male_wd = "WD")) +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .2))) +
-    ggplot2::labs(x = NULL, y = NULL) + msp_theme() +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.clip = "off",
-      strip.text = ggplot2::element_text(size = 7, face = "bold"), axis.text = ggplot2::element_text(size = 6.5))
-  msp_panel(plot, list(points = points, stats = stats), 98, 33)
+cf453_phenotype_metrics <- c(pathology_score = "Pathology score", body_weight = "Body weight (g)",
+  liver_weight = "Liver weight (g)")
+
+# Two significant figures throughout (0.0020, not 0.002); below 0.001 as a power of ten (plotmath).
+cf453_p_text <- function(p) {
+  if (p >= .001) return(formatC(signif(p, 2), digits = 2, format = "fg", flag = "#"))
+  e <- floor(log10(p)); sprintf("%.1f × 10^%d", p / 10^e, e)
+}
+
+# One phenotype per panel (6B body weight, 6C liver weight, 6E pathology score) in the Figure 3E/3I box
+# format: Female and Male facets, SD versus WD boxes filled with the sex colour, black points and the
+# within-sex Wilcoxon WD-versus-SD p, with the diet x sex interaction p of lm(y ~ diet * sex) above.
+cf453_phenotype_panel <- function(per_mouse, metric) {
+  stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)
+  stats <- stats[stats$metric == metric, ]
+  keep <- !is.na(per_mouse[[metric]])
+  points <- data.frame(mouse_id = per_mouse$mouse_id[keep], group = per_mouse$group[keep], value = per_mouse[[metric]][keep])
+  points$metric <- metric
+  points$facet <- factor(ifelse(startsWith(as.character(points$group), "female"), "Female", "Male"), levels = c("Female", "Male"))
+  points$diet <- factor(toupper(sub(".*_", "", as.character(points$group))), levels = c("SD", "WD"))
+  top <- max(points$value)
+  tests <- data.frame(facet = factor(c("Female", "Male"), levels = c("Female", "Male")),
+    p_value = c(stats$p_wd_vs_sd_female, stats$p_wd_vs_sd_male))
+  tests$label <- paste("p =", vapply(tests$p_value, cf453_p_text, character(1)))
+  bracket <- data.frame(facet = tests$facet, x = 1, xend = 2, y = top * 1.08)
+  labels <- transform(tests, x = 1.5, y = top * 1.12)
+  colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
+  p_int <- strsplit(cf453_p_text(stats$p_diet_sex_interaction), " × 10\\^")[[1]]
+  title <- if (length(p_int) == 2L) {
+    bquote(italic(p)[diet %*% sex] == .(p_int[1]) %*% 10^.(as.integer(p_int[2])))
+  } else bquote(italic(p)[diet %*% sex] == .(p_int[1]))
+  plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
+    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), size = .95) +
+    ggplot2::geom_segment(data = bracket, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
+      inherit.aes = FALSE, linewidth = .2) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label),
+      inherit.aes = FALSE, family = manuscript_panel_font, size = 6.3 / ggplot2::.pt, vjust = 0) +
+    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::coord_cartesian(ylim = c(0, top * 1.24)) +
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]], title = title) + msp_theme(7.5) +
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "bold"),
+      plot.title = ggplot2::element_text(size = 6.3, hjust = .5, margin = ggplot2::margin(b = 1)),
+      axis.line = ggplot2::element_line(linewidth = .15), axis.ticks = ggplot2::element_line(linewidth = .15))
+  msp_panel(plot, list(points = points, stats = stats), 44, 45)
 }
 
 # The tracked Mouse_phenotypes.csv is the "Mouse_phenotypes" sheet of the handoff workbook
@@ -149,9 +166,12 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   per_mouse <- cf453_quality_data(cohort_csv(path[["cells"]]), cohort_csv(path[["scores"]]),
     cohort_csv(path[["qc"]]), cf453_read_phenotype(path[["phenotype"]]),
     cohort_csv(model))
-  rendered <- list(S24A = function() cf453_quality_panel(per_mouse), `6A` = function() cf453_phenotype_panel(per_mouse))
+  rendered <- list(S24A = function() cf453_quality_panel(per_mouse),
+    `6B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
+    `6C` = function() cf453_phenotype_panel(per_mouse, "liver_weight"),
+    `6E` = function() cf453_phenotype_panel(per_mouse, "pathology_score"))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S24A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
-      "6A plots the composite pathology score, body weight and liver weight per mouse with the diet x sex interaction p."))
+      "6B, 6C and 6E plot the composite pathology score, body weight and liver weight per mouse with the diet x sex interaction p."))
 }

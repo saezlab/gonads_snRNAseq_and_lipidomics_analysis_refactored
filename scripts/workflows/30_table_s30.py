@@ -479,11 +479,15 @@ PANELS = [
  ("5", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig5D"),
  ("5", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig5E"),
  ("5", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig5F"),
- ("6", "A", "Diet cohort design, liver H&E, pathology score, body and liver weight", ["WD"], "n = 7 mice per sex and diet; liver weight n = 6 for female WD", "Fig6A"),
- ("6", "B", "Diet x sex interaction, whole-liver lipids", ["WD"], "-", "Fig6B"),
- ("6", "C", "Stability of sex-polarised zonation across diets", ["WD"], "-", "Fig6C"),
- ("6", "D", "Diet shift in lipid-class enrichment of zonal gene-lipid pairs", ["WD", "FCG_LIP"], "-", "Fig6D"),
- ("6", "E", "Example diet-dependent gene-lipid associations", ["WD"], "n = 7 mice per sex and diet", "Fig6E"),
+ ("6", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig6A"),
+ ("6", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6B"),
+ ("6", "C", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "Fig6C"),
+ ("6", "D", "Representative livers, H&E and Sirius Red", ["WD"], "representative", "Fig6D"),
+ ("6", "E", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6E"),
+ ("6", "F", "Diet x sex interaction, whole-liver lipids", ["WD"], "-", "Fig6F"),
+ ("6", "G", "Stability of sex-polarised zonation across diets", ["WD"], "-", "Fig6G"),
+ ("6", "H", "Diet shift in lipid-class enrichment of zonal gene-lipid pairs", ["WD", "FCG_LIP"], "-", "Fig6H"),
+ ("6", "I", "Example diet-dependent gene-lipid associations", ["WD"], "n = 7 mice per sex and diet", "Fig6I"),
  ("S1", "A", "Lipid PCA by chromosomal sex", ["FCG_LIP_CHR"], "-", "FigS1A"),
  ("S1", "B", "Lipid DA, XY vs XX", ["FCG_LIP_CHR"], "-", "FigS1B"),
  ("S1", "C", "Male and female GDX lipid t vs FCG gonadal t", ["FCG_LIP", "GDX_LIP"], "-", "FigS1C"),
@@ -572,10 +576,10 @@ PANELS = [
 
 SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
- ("6", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
+ ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S20", "B"): dict(ex_add=" Cyp2c38 hetKO vs WT male arm (n = 6 per genotype): FISH images pending, not yet in the repository."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

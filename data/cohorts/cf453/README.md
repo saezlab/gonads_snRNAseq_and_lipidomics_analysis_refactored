@@ -1,8 +1,8 @@
 # CF453 chronic Western diet cohort: per-mouse inputs
 
 F1 hybrid mice (*M. m. castaneus* mothers × C57BL/6J fathers), standard or Western diet for 32 weeks,
-n = 7 per sex and diet (28 mice). The files here feed Workflow 19 `--cohort=cf453` (Figure 6A plots and
-S24A) and the Figure 6A histology tiles.
+n = 7 per sex and diet (28 mice). The files here feed Workflow 19 `--cohort=cf453` (Figure 6B, 6C and 6E plots and
+S24A) and the Figure 6D histology tiles.
 
 | File | Content |
 | --- | --- |
@@ -15,5 +15,7 @@ Histopathology (H&E and Sirius Red) was scored by Tanja Poth (Center for Model S
 Pathology, Institute of Pathology, Heidelberg University Hospital), as described for the composite score
 in `Mouse_phenotypes.csv`.
 
-Figure 6A uses only the H&E row. `scripts/reports/cf453_histology_tiles.py` cuts it unchanged into
-`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`.
+Figure 6D (artwork, assembled by hand) uses all three rows. `scripts/reports/cf453_histology_tiles.py` cuts
+the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
+`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
+in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.
