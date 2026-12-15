@@ -1,6 +1,7 @@
 """Selective promotion must preserve an existing canon and its integrity checks."""
 
 import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -9,6 +10,40 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/reports"))
 import refresh_manuscript_catalog as catalog
+
+
+class PanelGapTest(unittest.TestCase):
+    def test_tracked_panel_metadata(self):
+        spec = json.loads(catalog.MANUSCRIPT_SPEC.read_text())
+        entries = catalog.replay_entries(spec)
+        paths = catalog.panel_paths(spec["figures"])
+        panels, _, _ = catalog.catalog_entries(spec, entries, {}, paths)
+        groups = catalog.classify_panel_gaps(panels, entries)
+        grouped = [ref for refs in groups.values() for ref in refs]
+        self.assertCountEqual(grouped, [r for r, p in panels.items() if p["status"] != "schematic"])
+
+    def test_partial_and_external_are_independent_of_reason(self):
+        entries = {
+            "Fig1A": {"state": "output"}, "Fig1B": {"state": "schematic"},
+            "Fig1C": {"state": "external", "gap_category": "external_artwork", "next_action": "Use crop"},
+            "Fig1D": {"state": "external", "gap_category": "pending_experimental_data", "next_action": "Get data"},
+            "Fig1E": {"state": "partial", "gap_category": "pending_experimental_data", "next_action": "Get key"},
+            "Fig1F": {"state": "output"},
+        }
+        statuses = ["missing", "schematic", "external_handoff", "external_handoff", "missing", "ready"]
+        panels = {r: {"status": status} for r, status in zip(entries, statuses)}
+        self.assertEqual(catalog.classify_panel_gaps(panels, entries), {
+            "missing_computational_results": ["Fig1A"], "external_artwork": ["Fig1C"],
+            "pending_experimental_data": ["Fig1D", "Fig1E"]})
+        self.assertEqual(panels["Fig1C"]["next_action"], "Use crop")
+        for ref in ("Fig1B", "Fig1F"):
+            self.assertNotIn("gap_category", panels[ref])
+
+    def test_rejects_unclassified_or_stale_metadata(self):
+        for entry in ({"state": "external"}, {"state": "partial", "gap_category": "typo", "next_action": "Check"},
+                      {"state": "output", "gap_category": "external_artwork"}):
+            with self.assertRaisesRegex(ValueError, "Fig1A"):
+                catalog.classify_panel_gaps({"Fig1A": {"status": "missing"}}, {"Fig1A": entry})
 
 
 class PromotionTest(unittest.TestCase):

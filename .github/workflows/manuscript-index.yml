@@ -46,3 +46,5 @@ jobs:
         run: python3 scripts/maintenance/build_workflow_documentation.py --check-shared
       - name: Test the index checks
         run: python3 tests/test_workflow_documentation.py
+      - name: Test panel classifications and canon promotion
+        run: python3 tests/test_catalog_promotion.py

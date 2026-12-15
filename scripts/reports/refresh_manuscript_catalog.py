@@ -20,6 +20,7 @@ WORKFLOW_SPEC = ROOT / "docs/workflow_dependencies.json"
 PANEL_ROOT = ROOT / "results/figure_panels"
 CATALOG = RUNS / "manuscript_catalog.json"
 PANEL_MANIFEST = "panel_manifest.csv"
+GAP_CATEGORIES = ("missing_computational_results", "external_artwork", "pending_experimental_data")
 
 
 def sha256(path):
@@ -121,6 +122,27 @@ def describe(entry):
             "note": entry.get("note", "")}
 
 
+def classify_panel_gaps(panels, entries):
+    """Classify non-canon results independently of the legacy replay status."""
+    groups = {key: [] for key in GAP_CATEGORIES}
+    for ref, panel in panels.items():
+        entry = entries[ref]
+        category = entry.get("gap_category")
+        action = entry.get("next_action")
+        if entry["state"] in {"external", "partial"}:
+            if category not in groups or not isinstance(action, str) or not action.strip():
+                raise ValueError(f"{ref} needs a valid gap_category and next_action")
+        elif category is not None or action is not None:
+            raise ValueError(f"Remove stale gap metadata from {ref}")
+        if panel["status"] in {"ready", "schematic"}:
+            continue
+        category = category or "missing_computational_results"
+        groups[category].append(ref)
+        panel.update(gap_category=category, next_action=action or
+                     "Check the workflow output and include the verified export in the replay.")
+    return groups
+
+
 def catalog_entries(spec, entries, replays, paths):
     tables = {}
     for ref, entry in entries.items():
@@ -203,6 +225,7 @@ def build_catalog(replay, assembly, partial_runs=(), promote=None):
     replays = read_replay(replay, entries)
     panels, tables, figures = catalog_entries(spec, entries, replays, paths)
     add_partial_sources(partial_runs, entries, panels)
+    gaps = classify_panel_gaps(panels, entries)
     if promote is not None:
         retain_reviewed_artwork(panels, promote)
     assemblies, outdated = get_assemblies(assembly, spec["figures"], panels)
@@ -226,12 +249,12 @@ def build_catalog(replay, assembly, partial_runs=(), promote=None):
         if (run / "panel_inputs.csv").is_file():
             ledgers["panel_inputs"] = artifact(run / "panel_inputs.csv")
         run_ledgers[repo_path(run)] = ledgers
-    return {"schema_version": 1, "manuscript_revision": spec["revision"], "path_base": "repository_root",
+    return {"schema_version": 2, "manuscript_revision": spec["revision"], "path_base": "repository_root",
             "inputs": inputs, "replay_runs": run_ledgers,
             "sections": {section["id"]: section for section in spec["sections"]},
             "workflows": workflows, "figures": figures, "panels": panels, "supplementary_tables": tables,
-            "missing_result_panels": [ref for ref, item in panels.items()
-                                      if item["status"] in {"missing", "external_handoff"}],
+            "panel_gaps": gaps,
+            "missing_result_panels": [ref for ref, item in panels.items() if "gap_category" in item],
             "outdated_assemblies": outdated}
 
 
@@ -343,7 +366,9 @@ def main():
         parser.error(str(error))
     total = sum(panel["status"] == "ready" for panel in catalog["panels"].values())
     print(f"Refreshed {total} individual panels in {PANEL_ROOT}")
-    print(f"Wrote {CATALOG} with {len(catalog['missing_result_panels'])} missing result panels")
+    print(f"Wrote {CATALOG}")
+    for reason, refs in catalog["panel_gaps"].items():
+        print(f"{reason.replace('_', ' ').capitalize()} ({len(refs)})", ", ".join(refs))
     if catalog["outdated_assemblies"]:
         print("Older assembly proofs: " + ", ".join(catalog["outdated_assemblies"]))
 
