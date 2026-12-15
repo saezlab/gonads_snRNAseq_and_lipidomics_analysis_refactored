@@ -270,7 +270,8 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
     ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-value)") else
         msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-value)"),
-      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() + msp_plain_strips()
+      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() +
+      (if (by_age) msp_plain_strips(10, "bold") else msp_plain_strips())
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {
     bar <- human_correlation_plot(summary)

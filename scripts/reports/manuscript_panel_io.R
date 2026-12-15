@@ -157,9 +157,9 @@ msp_p_plotmath <- function(p) {
 }
 
 # Facet strips as plain centred text, without the theme_classic box.
-msp_plain_strips <- function(size = 7) {
+msp_plain_strips <- function(size = 7, face = "plain") {
   ggplot2::theme(strip.background = ggplot2::element_blank(),
-    strip.text = ggplot2::element_text(size = size, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
+    strip.text = ggplot2::element_text(size = size, face = face, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
 }
 
 msp_require <- function(data, columns, key = NULL) {
