@@ -45,13 +45,40 @@ the marker-based annotation and 20 scANVI epochs.
 - **Polyploidy data.** Step 01 also loads a sorted-nuclei reference. It is used to inspect the mitochondrial score
   distribution and limits the genes used for that score. It does not enter the labelled object.
 
+### Nuclei and hepatocytes in Figure 6
+
+| Step | Nuclei | Hepatocytes |
+| --- | --- | --- |
+| Labelled in `cell_metadata.csv` | 293,481 | 239,337 |
+| Found in `imported.rds` and analysed | 293,189 | **239,051** |
+| Assigned a zone (112,382 pericentral, 100,765 periportal) | | 213,147 |
+
+The 292 labelled nuclei without counts in `imported.rds` (286 of them hepatocytes) are dropped when 00d joins the two
+files. `scripts/reports/verify_cf453_hepatocytes.R` reproduces these numbers and identities from the files in
+`data/cohorts/cf453/`. With `--imported=` it also repeats the match against the count object. Both modes passed on
+2026-12-15.
+
+**What can be reproduced.** From the label file onwards, the nuclei are reproduced exactly. From raw counts, the
+scripts repeat the method but not the exact set: scVI training depends on hardware and software, and the clusters to
+remove and their cell types were chosen by hand for one run. Reproducing the labels exactly needs the saved EMBL
+objects (the per-nucleus tables of steps 01 to 05).
+
+**Agreement with the later DKFZ rerun** (compared on 2026-12-15, by nucleus):
+
+- 293,469 of the 293,481 labelled nuclei pass the same count, gene and mitochondrial-percentage filters.
+- 9,538 of them have a mitochondrial gene score above 0 in the rerun, mostly close to 0 (median 0.07). The score
+  depends on the gene set and reference nuclei used, which differed between the runs.
+- The four clusters that the rerun removed contain 796 labelled nuclei (21,165 nuclei in total), so both runs
+  removed nearly the same clusters.
+- 233,467 of the 239,337 labelled hepatocytes (97.5%) are also hepatocytes in the rerun, which has 246,796.
+- 1,142 labelled nuclei are Scrublet calls in the rerun, which fits removal by cluster and not by call.
+
 ### Open points
 
-- The archived run is the most likely source of `cell_metadata.csv` (293,481 nuclei), judged from its dates,
-  column names and labels. Its outputs are on EMBL storage and have not been compared with the file. The later
-  rerun in the same project gives 303,546 nuclei, so it is not the source.
-- The archived `00_load_starsolo.py` is dated 11 March 2026, after the label file (8 March). The filters match
-  those described for the run, but the exact copy that was executed is not confirmed.
+- The archived run is the best-supported source of `cell_metadata.csv`, but its outputs are on EMBL storage and have
+  not been compared with the file. The later DKFZ rerun gives 303,546 nuclei, so it is not the source.
+- The archived `00_load_starsolo.py` is dated 11 March 2026, after the label file (8 March). The exact copy that was
+  executed is not confirmed.
 - The step that wrote `cell_metadata.csv` from the final AnnData object was not found.
 - The manuscript Methods say that nuclei called as doublets by Scrublet were removed. The scripts do not show
   this step; to be confirmed with Jusung Lee.
