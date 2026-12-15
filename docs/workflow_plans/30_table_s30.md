@@ -35,10 +35,10 @@ datasets it joins.
 | Gonadectomy RNA FISH (17 sections) | Workflow 23 `segment_per_slide.csv` |
 | P14 (6 mice) | `data/cohorts/p14/sex_assignment.csv` |
 | XO and XX (24 mice) | class row of `data/lipidomics_xo/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
-| Sorted hepatocytes (10 mice) | Workflow 19 `FigureS22E_sorted_lipid_zonation_stats.csv` |
+| Sorted hepatocytes (10 mice) | Workflow 19 `FigureS22D_sorted_lipid_zonation_stats.csv` |
 | Xenium (10 cores) | Workflow 10 `xenium/checks/sex_by_core_xist.csv` |
-| MALDI experiment 4 (Fig 4H, S22B, S22F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
-| MALDI experiment 2 (Fig 4I–J, S22A, S22G, S22I–J; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
+| MALDI experiment 4 (Fig 4H, S22B, S22E; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
+| MALDI experiment 2 (Fig 4I–J, S22A, S22F, S22H–I; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/metadata.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (53) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
 | siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `data/metabolomics/lipidomics_20250423transfections.csv`; `data/metabolomics/enzyme_knockdown/samples.csv`; `data/metabolomics/lipid_treatment/samples.csv` |
@@ -54,7 +54,7 @@ P14 source), the strain column is XYZ.
 - `verified-from-data`: counted from the roster or data file the panel uses.
 - `from-legend-only`: no tracked file gives the n; taken from the legend or Methods (published human plasma data).
 - `from-repo-doc`: stated in a workflow plan but not counted (published mouse lipidomes, Ben-Moshe reference, GH/STAT5 studies).
-- `unknown`: no source gives the n (ChIP-seq peak sets in S7E, positive-mode MALDI in S22C).
+- `unknown`: no source gives the n (ChIP-seq peak sets in S7E).
 
 ## Checks
 
@@ -67,6 +67,6 @@ manuscript is not part of the repository, so nothing from it is written.
 ## Caveats
 
 - Xenium: the unit is the TMA core; mice per core are not documented (XYZ). Tests are cell-level.
-- Fig 4I–J are crops of the Experiment 2 sections, unchanged since the first submission apart from the lipid names; S22I–J show the whole sections.
+- Fig 4I–J are crops of the Experiment 2 sections, unchanged since the first submission apart from the lipid names; S22H–I show the whole sections.
 - Knockdown and lipid-treatment n are wells from one hepatocyte preparation pooled from two mice, so they are technical replicates.
 - The gonadectomy vehicle arms keep the vehicle mice without a pump, which the hormone-replacement analysis excludes (see the discrepancies file).

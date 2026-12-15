@@ -277,7 +277,7 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
     # Axis titles follow Figure 4D and first-submission 4G. The main-figure panel (4H) also drops the
-    # in-panel title, which its legend states, and uses 4D's sparse ticks; S22G keeps its title to tell
+    # in-panel title, which its legend states, and uses 4D's sparse ticks; S22F keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
     (if (main_figure) ggplot2::scale_y_continuous(breaks = c(-1, 0, 1))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
@@ -353,7 +353,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S22F, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S22E, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)

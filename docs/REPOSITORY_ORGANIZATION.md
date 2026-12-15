@@ -119,7 +119,7 @@ outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expre
 
 Three tracked-output gaps were closed the same day. Table S4 had no tracked file,
 so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/`.
-Figure S22E's statistics existed only in the gitignored `results/runs/`, so they are
+Figure S22D's statistics existed only in the gitignored `results/runs/`, so they are
 now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 `lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
 744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to

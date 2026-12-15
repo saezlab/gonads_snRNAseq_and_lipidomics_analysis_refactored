@@ -1,4 +1,4 @@
-# Source analyses for the October paired hepatocyte sorting and optional S22D replay.
+# Source analyses for the October paired hepatocyte sorting and optional S22C replay.
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
@@ -95,7 +95,7 @@ sorted_lipid_sources <- function(path) {
     lipid_samples = dplyr::bind_rows(lapply(fits, function(x) x$samples)))
 }
 
-# Figure S22E: the two Figure 4J lipids in the sorted fractions. Negative-ion
+# Figure S22D: the two Figure 4J lipids in the sorted fractions. Negative-ion
 # [M-H]- TIC-normalised areas, as for the FCG and GDX lipidomics; a lipid
 # measured twice keeps the ion with the higher pooled-QC mean. For each mouse,
 # log2 PC / PP; the sex x zone interaction compares the five female and five
@@ -146,7 +146,7 @@ sorted_lipid_zonation_panel <- function(path) {
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
     ggplot2::labs(x = NULL, y = expression("Sorted hepatocytes" ~ log[2] ~ "PC / PP")) + theme
-  message(sprintf("S22E: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
+  message(sprintf("S22D: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
     stats$interaction_exact_p))
   inferred <- sorted_inferred_zone_agreement(path)
   combined <- patchwork::wrap_plots(plot, sorted_inferred_zone_plot(inferred), widths = c(1.15, 1))
@@ -157,13 +157,13 @@ sorted_lipid_zonation_panel <- function(path) {
 }
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
-  keys <- c(S22D = "sorted-metabolites", S22E = "sorted-lipids")
+  keys <- c(S22C = "sorted-metabolites", S22D = "sorted-lipids")
   files <- stats::setNames(unname(SORTED_DELIVERIES[c("metabolites", "lipids")]), unname(keys))
   extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
-  render <- "S22D" %in% panels && "sorted-rna" %in% extras
-  if (length(extras) && !render) stop("Input overrides for the S22D checks require S22D and --sorted-rna.", call. = FALSE)
+  render <- "S22C" %in% panels && "sorted-rna" %in% extras
+  if (length(extras) && !render) stop("Input overrides for the S22C checks require S22C and --sorted-rna.", call. = FALSE)
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
-  panel_keys <- list(S22D = c(keys[["S22D"]], if (render) c(extras, "zone-markers")), S22E = keys[["S22E"]])
+  panel_keys <- list(S22C = c(keys[["S22C"]], if (render) c(extras, "zone-markers")), S22D = keys[["S22D"]])
   required <- unlist(panel_keys[panels], use.names = FALSE)
   paths <- stats::setNames(files[keys[panels]], keys[panels])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
@@ -173,12 +173,12 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   archives <- paths[keys[panels]]
   stopifnot(all(endsWith(archives, ".tar") | dir.exists(archives)), !any(dir.exists(paths[setdiff(names(paths), keys)])))
   provenance <- cohort_file_provenance(unname(paths))
-  sources <- list(S22D = sorted_metabolite_sources, S22E = sorted_lipid_sources)
+  sources <- list(S22C = sorted_metabolite_sources, S22D = sorted_lipid_sources)
   calculated <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
-  rendered <- if (render) list(S22D = sorted_qc_panel(calculated[["S22D"]], as.list(paths))) else list()
-  if ("S22E" %in% panels) {
-    rendered$S22E <- sorted_lipid_zonation_panel(paths[[keys[["S22E"]]]])
-    rendered$S22E$data <- c(rendered$S22E$data, calculated[["S22E"]])
+  rendered <- if (render) list(S22C = sorted_qc_panel(calculated[["S22C"]], as.list(paths))) else list()
+  if ("S22D" %in% panels) {
+    rendered$S22D <- sorted_lipid_zonation_panel(paths[[keys[["S22D"]]]])
+    rendered$S22D$data <- c(rendered$S22D$data, calculated[["S22D"]])
   }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
@@ -187,9 +187,9 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   list(panels = rendered, partial_sources = calculated[setdiff(names(calculated), names(rendered))],
     section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
     title = "Figure S22 sorted-fraction analyses",
-    description = c("S22D reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
-      "S22E plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
-      "S22E (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
-      "The S22E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
-      "The S22D RNA benchmark uses the executed TFN29 paired contrast."))
+    description = c("S22C reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
+      "S22D plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
+      "S22D (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
+      "The S22D source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
+      "The S22C RNA benchmark uses the executed TFN29 paired contrast."))
 }

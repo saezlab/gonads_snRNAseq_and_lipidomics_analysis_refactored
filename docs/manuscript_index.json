@@ -28,7 +28,7 @@
     "S19": "ABC",
     "S20": "AB",
     "S21": "AB",
-    "S22": "ABCDEFGHIJ",
+    "S22": "ABCDEFGHI",
     "S23": "ABC",
     "S24": "AB"
   },
@@ -523,10 +523,10 @@
       "sections": ["04"],
       "title": "Registered examples of lipid zonation, sex bias and inversion",
       "gap_category": "external_artwork",
-      "next_action": "Keep the manually assembled Experiment 2 crops in revised Figure 4. Confirm the source crops if rebuilding. S22I–J show whole sections.",
+      "next_action": "Keep the manually assembled Experiment 2 crops in revised Figure 4. Confirm the source crops if rebuilding. S22H–I show whole sections.",
       "state": "external",
       "workflows": ["24"],
-      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S22I-J."
+      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S22H-I."
     },
     {
       "refs": ["Fig5A"],
@@ -1444,11 +1444,11 @@
       "sections": ["04"],
       "title": "FISH-derived zonal tissue proportions across groups",
       "gap_category": "pending_experimental_data",
-      "next_action": "Confirm whether the hetKO versus wild-type arm is retained. If so, obtain the RNA-FISH images and sample key.",
+      "next_action": "Add the male wild-type versus Cyp2c38 hetKO RNA-FISH sections (n = 6 per genotype; images and sample key expected the week of 14 December 2026) to Workflow 23, then render S20B.",
       "state": "partial",
       "workflows": ["23"],
       "assets": ["results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv"],
-      "note": "Workflow 23 supplies the female versus male sham and male gonadectomy versus sham proportions from the 17 sections behind Figure 4B. No S20B artwork has been made. The legend's Cyp2c38 hetKO versus wild-type arm has no imaging among the 18 acquired slides."
+      "note": "Workflow 23 supplies the female versus male sham and male gonadectomy versus sham proportions from the 17 sections behind Figure 4B. No S20B artwork has been made. The hetKO versus wild-type arm is retained (decision of 15 December 2026); its sections are not among the 18 slides acquired so far."
     },
     {
       "refs": ["FigS21A", "FigS21B"],
@@ -1491,16 +1491,6 @@
     },
     {
       "refs": ["FigS22C"],
-      "sections": ["04"],
-      "title": "Positive-ion MALDI-MSI coverage",
-      "gap_category": "pending_experimental_data",
-      "next_action": "Obtain positive-ion MALDI coverage, annotations and specimen-to-core mapping.",
-      "state": "external",
-      "workflows": ["24"],
-      "note": "The positive-ion MALDI data have not been delivered. The negative-mode results cannot establish positive-ion coverage."
-    },
-    {
-      "refs": ["FigS22D"],
       "sections": ["04", "01"],
       "title": "Magnetic sorting checks against reference hepatocytes",
       "state": "output",
@@ -1509,8 +1499,8 @@
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
         "scripts/reports/cohort_panels_sorting_qc.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_zone.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_metabolomics_sex.csv",
         "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/RawData/RawData_curated_raw.txt",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
         "data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
@@ -1519,7 +1509,7 @@
     },
     {
       "refs": [
-        "FigS22E"
+        "FigS22D"
       ],
       "sections": [
         "04",
@@ -1531,14 +1521,14 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_sorted_lipid_zonation_stats.csv",
         "scripts/reports/cohort_panels_sorted_inferred.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_inferred_zone_summary.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_inferred_zone_summary.csv"
       ],
       "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 46 of 112 genes agree (41.1%), null 40.2% (95% range 30.4–50.9%), permutation p = 0.93; no gene class departs from its null."
     },
     {
-      "refs": ["FigS22F"],
+      "refs": ["FigS22E"],
       "sections": ["04"],
       "title": "Per-mouse MALDI zonation of the Figure 4 lipids",
       "state": "output",
@@ -1548,7 +1538,7 @@
       "note": "Workflow 24: Experiment 4 per-mouse log2 PC / PP for CerP 40:1;O2, SM 40:1;O2, PI 36:2 and PI 40:6, sex × zone interaction by pooled t-test across 3 female and 3 male mice (p = 0.0055, 0.0038, 0.0023, 0.0072). Leiden-zone values are kept as a source table."
     },
     {
-      "refs": ["FigS22G"],
+      "refs": ["FigS22F"],
       "sections": ["04"],
       "title": "Experiment 2 MALDI lipid zonation and sex-bias scatter",
       "state": "output",
@@ -1558,7 +1548,7 @@
       "note": "Workflow 24 replots the 373 Experiment 2 ions (one section per sex) from exact section × zone means; the text thresholds give 54 / 50 / 55 / 42, as in the notebook's bootstrap table."
     },
     {
-      "refs": ["FigS22H"],
+      "refs": ["FigS22G"],
       "sections": ["04"],
       "title": "Agreement between the two MALDI-MSI experiments",
       "state": "output",
@@ -1568,14 +1558,14 @@
       "note": "Workflow 24 compares per-sex zonation and per-zone sex log2FC on 283 one-to-one matched, unflagged ions (< 5 mDa, no second ion within 10 mDa): r = 0.91 for zonation in each sex, 0.74–0.75 for sex."
     },
     {
-      "refs": ["FigS22I", "FigS22J"],
+      "refs": ["FigS22H", "FigS22I"],
       "sections": ["04"],
       "title": "Whole Experiment 2 sections: Cyp2f2 FISH and the Figure 4 lipids",
       "state": "output",
       "producer": "24",
       "workflows": [],
       "assets": ["scripts/workflows/24_maldi_msi.R", "scripts/core/maldi_msi/maldi_msi_analysis.R", "data/maldi_msi/expt2/pixels.csv.gz"],
-      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S22I: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22J: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; the main figure now shows zoomed crops."
+      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S22H: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22I: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; the main figure now shows zoomed crops."
     },
     {
       "refs": [
@@ -2259,15 +2249,15 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "4867082ffaa6d894b7bad8503f109ae0b7708ca083a86fa11a03c08d9575bd73",
-      "19": "9355699244b07890f7bfb8e42e75052ad91711e0383f534f9c05d9b162828a38",
+      "19": "cdfc1d7be7fa53d4f7bda7443ec3690919c5fd1354205e5af6f1d7b843c2748a",
       "23": "f55947ecb1522afcf82793444baa3f869116ed37683c84256ed836d3a4cfecb4",
-      "24": "14ef46dd0638c67d4a7a51be09eecb98b25337c6b815aa8629c16c6b7ff287a2",
+      "24": "fbfdd911ba5f5732fa702364147038c8cd97ca04161234ac5940ce87e3453681",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
       "26": "77f971975220921dae73253d859859fc6c08242c93bc5789d5d8b09ad00ff8a6",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "e7e211df5b3e3bfecbece8eeadcbfdacaffcdbdd20686037f563fe3ede78b9b7",
+      "30": "f6009d7ee1fd9985253489e2f8ac89bbffe72a6b4dce5c8f1df1a1c33aad6e20",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
@@ -2293,13 +2283,13 @@
       "scripts/config": "032f7a04f054c00a56fe52a64a572c3e9d288051eaad4134f58127f9ad6b42bc",
       "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "6220fa6d9e1be9dfbe1d13c92f536069967b8e426aba234e9b3c6dbe02009631",
+      "scripts/figures": "5cb193dd949b14c18ed80d543aaa5132bcfc63a76179155502eeafe844f34d3e",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
       "scripts/maintenance": "5d299e4c10be0bc3eba590c0f357f76303fac9038cc53a7106d3a2b0cc9387c8",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "6a80183ef612b924d994d882ffa6eeec7cafe42da258194fc19561309ca9f710",
+      "scripts/reports": "4ea7c45c96233f9cc6bf03c0b395ae8a9a97d903f2789ef3588fbec01dcaf4a4",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "ef2fc3f7d83361a9c71fe63eda3195c75385826e079144f1684d4b43f9c48c12"

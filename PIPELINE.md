@@ -249,7 +249,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
 Workflow 19 renders [S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
 from the organ-weight table. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
-The [S22D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
+The [S22C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
 
 ```sh
@@ -259,17 +259,17 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/dec13_sirna
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
-  --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22C \
+  --sorted-rna="$handoff/exports/FigS22C_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
+  --metabolite-reference="$handoff/exports/FigS22C_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --output=results/runs/dec13_s22e
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
-is in the current Results tree. S22E plots the per-mouse PC / PP ratios of
+is in the current Results tree. S22D plots the per-mouse PC / PP ratios of
 PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
 lipidome-wide relative fits as source tables.
 
@@ -338,9 +338,9 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
 zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
-sex, one tissue-microarray core each) gives Figure 4H, S22F and Table S26;
-Experiment 2 (one whole section per sex) gives the whole-section images S22I–J, S22A
-and S22G; S22H compares the two. It reads only the derived tables in `data/maldi_msi/`
+sex, one tissue-microarray core each) gives Figure 4H, S22E and Table S26;
+Experiment 2 (one whole section per sex) gives the whole-section images S22H–I, S22A
+and S22F; S22G compares the two. It reads only the derived tables in `data/maldi_msi/`
 and checks every statistic against the collaborator's notebook tables.
 
 ```sh

@@ -9,7 +9,7 @@ Use `--validate-only` for the same input and numerical checks in memory or
 `--output=FRESH_DIRECTORY` for a render. The output contains section-organized
 PDF, SVG and 300 dpi PNG panels, plotted source CSVs, supplementary tables,
 input SHA-256 values, and R session information. Sorted-fraction mode renders
-S22D when the executed RNA fit is supplied and exports the S22E lipid source data.
+S22C when the executed RNA fit is supplied and exports the S22D lipid source data.
 
 The five subdirectories of `../James_code_base/for_aurelien_20261204` supply
 the production handoff. The [handoff manifest](../provenance/james_cohort_inputs_20261204.csv)
@@ -510,10 +510,10 @@ BiocGenerics as well as the shared graphics packages.
 
 ```sh
 handoff=../James_code_base/3_requested_by_aurelien_20261208
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
-  --sorted-rna="$handoff/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv" \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22C \
+  --sorted-rna="$handoff/exports/FigS22C_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv" \
+  --metabolite-reference="$handoff/exports/FigS22C_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
 ```
 
@@ -523,7 +523,7 @@ The sorted inputs are the tracked curated exports in
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
 
-- [S22D](../../results/current_panels.md#figs22d) uses the executed paired
+- [S22C](../../results/current_panels.md#figs22d) uses the executed paired
   TFN29 limma-voom fit supplied by James for ten mice. The marker display
   includes 34 tested PC and PP markers after excluding Cdh1. Twenty-eight
   meet BH q < 0.05 in the expected direction. The optional FACS cross-check
@@ -533,15 +533,15 @@ core-facility tar files.
   agree in direction, Spearman ρ is 0.859 and the slope through the origin
   is 0.271. All plotted gene values, fitted RNA rows and summary statistics
   are exported.
-- S22D replays negative-ion small-molecule fits by zone and normalization
+- S22C replays negative-ion small-molecule fits by zone and normalization
   with five mice per sex. The primary raw-area values are log2 areas centred
   on the sample median after removing internal standards. All 468 fitted
   rows reproduce the optional reference. The plotted paired PC–PP effects
   are for glutamine, cholic acid and taurocholic acid. The four-marker
   source table also retains glutamic acid, the paired t-tests and pooled-QC
-  CV. Supply `--panels=S22D` without the RNA override to export just the
+  CV. Supply `--panels=S22C` without the RNA override to export just the
   metabolite source analysis.
-- [S22E](../../results/current_panels.md#figs22e) shows the two Figure 4J
+- [S22D](../../results/current_panels.md#figs22e) shows the two Figure 4J
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -552,27 +552,27 @@ core-facility tar files.
   +0.08, male −0.29, interaction p = 0.0022 (exact 0.0079). PI 40:6: female
   +0.24, male +0.08, p = 0.19 (exact 0.19). The plotted values and the
   statistics are exported with the figure.
-- The S22E source tables also keep the lipidome-wide fits on log2 raw areas
+- The S22D source tables also keep the lipidome-wide fits on log2 raw areas
   centred on each sample's median, both ion modes independently, with one
   mouse-level average for sex and PC minus PP within each mouse for the two
   zone contrasts and their interaction. Each ion mode and contrast has its
   own BH family. These are relative abundance estimates.
-- In S22E, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are cleaned as for the FCG lipidome (internal standards, labelled and excluded classes removed; one ion per name, highest pooled-QC mean), giving 914 lipids, 580 of them Figure 5 partners and 304 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 46 of 112 genes agree (41.1%), against a null of 40.2% (95% range 30.4–50.9%; p = 0.93), and no gene class departs from its null (TPC 25/56, TPP 12/29, OPC 3/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table.
+- In S22D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are cleaned as for the FCG lipidome (internal standards, labelled and excluded classes removed; one ion per name, highest pooled-QC mean), giving 914 lipids, 580 of them Figure 5 partners and 304 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 46 of 112 genes agree (41.1%), against a null of 40.2% (95% range 30.4–50.9%; p = 0.93), and no gene class departs from its null (TPC 25/56, TPP 12/29, OPC 3/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table.
   The code is `scripts/reports/cohort_panels_sorted_inferred.R` (port of the
   13 December 2026 python check; values identical).
 
-Run S22E with:
+Run S22D with:
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --output=results/runs/workflow19_s22e_20261209
 ```
 
-The S22E source tables and statistics are published at
+The S22D source tables and statistics are published at
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
 from a 12 December 2026 rerun, byte-identical to the 9 December run.
 
-S22D belongs in the consolidated verified replay index.
+S22C belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison
 

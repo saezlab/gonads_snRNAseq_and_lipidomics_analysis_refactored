@@ -3,12 +3,12 @@
 # MALDI-MS imaging and magnetically sorted pericentral/periportal hepatocytes.
 #
 # Sections in this file:
-#   Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22D)
-#   Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22D)
-#   Data 3: sorted hepatocytes, zonal marker gene expression, paired RNA-seq (S22D)
-#   S22D:   sorting check (marker genes, FACS benchmark, zonal metabolites)
+#   Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22C)
+#   Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22C)
+#   Data 3: sorted hepatocytes, zonal marker gene expression, paired RNA-seq (S22C)
+#   S22C:   sorting check (marker genes, FACS benchmark, zonal metabolites)
 #
-# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22C, S22E.
+# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22D. (The positive-ion panel was dropped on 15 December 2026, and the former S22D-J are now S22C-I.)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -21,7 +21,7 @@
 # to their section and renaming them would have touched far more code.
 
 
-### Fig. S22 - Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22D) ###
+### Fig. S22 - Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22C) ###
 #
 # Added 2026-12-01. Spatially (magnetically) sorted pericentral (PC) and
 # periportal (PP) hepatocytes, 5 male (M1-M5) and 5 female (M6-M10) mice, both
@@ -122,7 +122,7 @@ write.csv(res_s22d, fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepa
           row.names = FALSE)
 
 
-### Fig. S22 - Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22D) ###
+### Fig. S22 - Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22C) ###
 #
 # Added 2026-12-01. Purpose of the small-molecule block: confirm that the PC and
 # PP fractions are enriched for the intended zones. Paired within mouse
@@ -159,7 +159,7 @@ print(chk_s22c)
 stopifnot(chk_s22c$n_PC_higher[chk_s22c$metabolite == "Glutamine"] == 10)
 
 
-### Fig. S22 - Data 3: sorted hepatocytes, zonal marker gene expression (S22D) ###
+### Fig. S22 - Data 3: sorted hepatocytes, zonal marker gene expression (S22C) ###
 #
 # Added 2026-12-01. Paired bulk RNA-seq of the same sorted fractions as the
 # metabolomics (TFN29: 10 mice, M1-M5 male, M6-M10 female, one PC and one PP
@@ -259,7 +259,7 @@ write.csv(out_s22e[order(out_s22e$P.Value), ],
           fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv"), row.names = FALSE)
 
 
-### Fig. S22 - Sorting check: zonal markers, FACS benchmark, zonal metabolites (S22D) ###
+### Fig. S22 - Sorting check: zonal markers, FACS benchmark, zonal metabolites (S22C) ###
 #
 # Added 2026-12-01. Three sub-panels from Data 2 and Data 3 (10 mice, 5 per sex):
 #   left   log2 PC/PP (limma-voom, paired) of the paper's zonal marker genes,
