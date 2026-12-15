@@ -9,7 +9,7 @@ source("scripts/core/followup_pseudobulk.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   panel_sets <- list(fcg = c("4A", "S17B", "S18A", "S19A"), atlas = c("S4A", "S4B", "S4C", "S4D", "S4E", "S5A", "S5C", "S6A"),
-    cf453 = "S24A",
+    cf453 = c("6A", "S24A"),
     gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"),
     assays = c("3E", "3I", "5E", "S3B", "S6C", "S7F", "S14A", "S14B", "S15B", "S15D", "S16A", "S23C"),
     plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S7E",

@@ -1,0 +1,4 @@
+"metric","label","n_female_sd","n_female_wd","n_male_sd","n_male_wd","median_female_sd","median_female_wd","median_male_sd","median_male_wd","p_wd_vs_sd_female","p_wd_vs_sd_male","p_diet_sex_interaction"
+"pathology_score","Pathology score",7,7,7,7,3,6,1,12,0.137322858274425,0.00199838294475787,0.000675227297235319
+"body_weight","Body weight (g)",7,7,7,7,19.97,23.44,28.32,40.39,0.0409135529844968,0.00216502933303838,0.000960948454864905
+"liver_weight","Liver weight (g)",7,6,7,7,0.821,1.02025,1.1175,1.5003,0.018416160576304,0.00216502933303838,0.0187354743880739

@@ -189,9 +189,10 @@ The S8C panel and Table S10a use the local fit. The December S8C legend still
 cites 902. The author-script benchmarks lack a
 matched R session record, so the source of the differences is unresolved.
 
-## CF453 Western-diet QC
+## CF453 Western-diet QC and phenotype
 
-[S24A](../../results/current_panels.md#figs24a) belongs to
+[Figure 6A](../../results/current_panels.md#fig6a) (phenotype plots) and
+[S24A](../../results/current_panels.md#figs24a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
 `preprocessing_03_wdsd_snrnaseq.R` and `figure_s24.R` supply the nucleus
 handoff and presentation. [Workflow 14](14_cf453_standalone_figure6.md)
@@ -202,7 +203,23 @@ supplies the released lipid intake and sex-by-diet metadata for 28 mice.
 | `cell_metadata.csv` for all nuclei and scANVI labels | `--cells` |
 | `zonation_score_per_nucleus.csv.gz` for hepatocyte nuclei and the sequencing sample-to-animal map | `--scores` |
 | `qc_cells_per_sample.csv` for the independent nuclei-count cross-check | `--qc` |
-| `Supplementary_file_1.xlsx`, sheet `Mouse_phenotypes` | `--phenotype` |
+| `Mouse_phenotypes.csv` (or `Supplementary_file_1.xlsx`, sheet `Mouse_phenotypes`) | `--phenotype` |
+
+The tracked `data/cohorts/cf453/` holds every input, so the run needs no handoff folder:
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
+  --input=data/cohorts/cf453 --output=results/runs/cf453_fig6a
+python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
+```
+
+Figure 6A plots the composite pathology score, body weight and liver weight per
+mouse (open circles SD, filled WD; bars, medians) with the diet × sex
+interaction p of `lm(value ~ diet * sex)`: 6.8 × 10⁻⁴, 9.6 × 10⁻⁴ and 0.019.
+`Figure6A_stats.csv` also gives group medians and two-sided Wilcoxon WD-versus-SD
+p within each sex. The H&E tiles beside the plots are cut unchanged from
+`data/cohorts/cf453/histology/cf453_histology_panel.png`; `crops.csv` records
+each box and checksum. The design schematic and tile placement are artwork.
 
 The entry checks the one-to-one map from RNA library to CF453 mouse, the
 matching sex/diet labels, the seven mice per group, and the all-nucleus count

@@ -611,13 +611,22 @@
     {
       "refs": ["Fig6A"],
       "sections": ["06"],
-      "title": "Standalone standard and Western diet study design",
-      "state": "schematic",
+      "title": "Diet cohort design, liver histology and phenotype",
+      "state": "output",
+      "producer": "19",
       "workflows": ["14"],
       "assets": [
+        "scripts/reports/cohort_panels_cf453.R",
+        "data/cohorts/cf453/Mouse_phenotypes.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6A_points.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6A_stats.csv",
+        "scripts/reports/cf453_histology_tiles.py",
+        "data/cohorts/cf453/histology/cf453_histology_panel.png",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6A_HE_M-WD.png",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
       ],
-      "note": "The model metadata trace the independent diet cohort."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6A) plots the composite pathology score, body weight and liver weight of the 28 mice with the diet x sex interaction p of a linear model (6.8e-4, 9.6e-4 and 0.019; one female WD liver weight missing). The study-design schematic is artwork. The four H&E tiles are cut unchanged from the tracked histology panel by cf453_histology_tiles.py (100 um scale bars burned in) and placed in the figure by hand."
     },
     {
       "refs": ["Fig6B"],
@@ -2249,7 +2258,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "4867082ffaa6d894b7bad8503f109ae0b7708ca083a86fa11a03c08d9575bd73",
-      "19": "cdfc1d7be7fa53d4f7bda7443ec3690919c5fd1354205e5af6f1d7b843c2748a",
+      "19": "599ec7e354f779c53d4d306fc9de1d42362c4b4754ee1caeccb8938f0a1b43e4",
       "23": "f55947ecb1522afcf82793444baa3f869116ed37683c84256ed836d3a4cfecb4",
       "24": "fbfdd911ba5f5732fa702364147038c8cd97ca04161234ac5940ce87e3453681",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2257,7 +2266,7 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "f6009d7ee1fd9985253489e2f8ac89bbffe72a6b4dce5c8f1df1a1c33aad6e20",
+      "30": "b8f03ef8472a8023e07609b087376eca386cf79206b8800660611eafe692cdb0",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "eb754a7617f1ff8c0859ed3bffdccc699316d674439250a72eec0e9faafafc4a",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
@@ -2289,7 +2298,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "4ea7c45c96233f9cc6bf03c0b395ae8a9a97d903f2789ef3588fbec01dcaf4a4",
+      "scripts/reports": "6ca84bb97dac7c5b48af7b423b39f256445c63296fece6e2dad61eb14e6cd9bf",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "ef2fc3f7d83361a9c71fe63eda3195c75385826e079144f1684d4b43f9c48c12"
