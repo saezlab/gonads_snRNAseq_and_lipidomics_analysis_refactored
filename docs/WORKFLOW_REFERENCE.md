@@ -185,7 +185,7 @@ Import, QC and annotation of the gonadectomy cohort with UCell zone assignment a
 
 **CF453 Western-diet hepatocyte zonation preprocessing — optional_external_inactive_reference**
 
-Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The scANVI run is not part of this script.
+Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the reference scripts in scripts/core/cf453_scanvi_labels/.
 
 **Entry:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`
 
@@ -199,7 +199,7 @@ Attach the collaborator's scANVI labels to the imported CF453 object, extract he
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Imported CF453 object and scANVI labels<br>Raw-count Seurat import and per-nucleus scANVI cell-type labels. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds`<br>`<cf453-handoff>/cell_metadata.csv` | external<br>all | External / runtime-supplied<br>Collaborator-supplied; cell_metadata.csv is also in the 3_cf453_qc handoff. The import step is not in this repository. |
+| Imported CF453 object and scANVI labels<br>Raw-count Seurat import and per-nucleus scANVI cell-type labels. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds`<br>`<cf453-handoff>/cell_metadata.csv` | external<br>all | External / runtime-supplied<br>Collaborator-supplied; cell_metadata.csv is also in the 3_cf453_qc handoff. The scripts that make the labels are in scripts/core/cf453_scanvi_labels/. The import step for imported.rds is not in this repository. |
 | Zonation marker candidates<br>Marker panel scored with UCell. | `/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
 
 | Output | Location | Mode |
@@ -208,9 +208,10 @@ Attach the collaborator's scANVI labels to the imported CF453 object, extract he
 **Important distinctions:**
 
 - Of the 3_cf453_qc handoff it produces only zonation_score_per_nucleus.csv.gz; cell_metadata.csv is its input.
-- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.
+- Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Code unmodified from the run that produced them; only comments were added.
+- The upstream scVI/scANVI scripts are reference code with cluster paths. The archived run is the most likely source of cell_metadata.csv, not a verified one.
 
-**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R).
+**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R), [scripts/core/cf453_scanvi_labels/00_load_starsolo.py](../scripts/core/cf453_scanvi_labels/00_load_starsolo.py), [scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py](../scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py), [scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py](../scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py), [scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py](../scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py), [scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py](../scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py), [scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py](../scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py).
 
 
 ## Workflow 00e

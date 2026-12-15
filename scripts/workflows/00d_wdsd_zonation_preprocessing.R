@@ -2,13 +2,26 @@
 # Workflow 00D: CF453 Western-diet hepatocyte zonation preprocessing
 ################################################################################
 #
-# Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The scANVI run itself is not part of this script.
+# Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The labels come from the scVI/scANVI steps in scripts/core/cf453_scanvi_labels/ (see "Upstream" below).
 #
 # Named outputs (written under the cohort's own directory):
 #   - wdsd_heps_zonation_score.rds
 #   - wdsd_zonation_pseudobulks_score.rds
 #   - zonation_score_marker_detection.csv
 #   - zonation_score_per_nucleus.csv.gz
+#
+# Upstream. Jusung Lee's scripts in scripts/core/cf453_scanvi_labels/ take the
+# STARsolo counts of the two sequencing runs to the per-nucleus labels in
+# cell_metadata.csv (added 2026-12-15, code unchanged):
+#   00  count, gene and mitochondrial-percentage filters per sample
+#   01  merge of the runs, mitochondrial gene score filter, Scrublet scores
+#   02  first scVI integration and Leiden clustering
+#   03  removal of doublet clusters, second scVI integration
+#   04  removal of one further doublet cluster, scVI settings compared
+#   05  cell types from marker genes, refined with scANVI (cell_type_scanvi)
+# Scrublet calls are stored but no step filters on them; doublets are removed as
+# whole clusters. Only the nucleus selection and labels come from this route. The
+# counts analysed below come from imported.rds.
 #
 # Provenance. Added to the repository on 2026-12-07. This is the producer of the
 # collaborator handoff recorded under `3_cf453_qc/` in
@@ -21,8 +34,8 @@
 # absolute project paths that are not part of this repository, and it is not wired
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
-# turnkey entry point, and its body is unmodified from the version that produced
-# the manuscript results.
+# turnkey entry point, and its code is unmodified from the version that produced
+# the manuscript results; comments were updated on 2026-12-15.
 #
 # Original filename: preprocessing_03_wdsd_snrnaseq.R
 ################################################################################
@@ -39,7 +52,8 @@
 # Part 0 below attaches the scANVI labels (cell_metadata.csv) to imported.rds,
 # extracts hepatocytes (cell_type_scanvi == "Hep") and writes
 # wdsd_sci/wdsd_heps.rds and the per-animal hepatocyte pseudobulks
-# wdsd_hep_pseudobulks.rds. The scANVI run itself is not part of this script.
+# wdsd_hep_pseudobulks.rds. The scANVI labels are made by
+# scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py.
 #
 # The original two-gene Cyp2e1/Cyp2f2 zonation assignment, and the comparison
 # of it with the score-based assignment, have been removed.
