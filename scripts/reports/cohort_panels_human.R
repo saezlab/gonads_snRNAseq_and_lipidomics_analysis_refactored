@@ -218,9 +218,9 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   if (by_sex_type) {
     plot <- ggplot2::ggplot(d, ggplot2::aes(comparison, spearman_rho, fill = age)) +
       ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
-      ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
+      ggplot2::geom_col(width = .80, position = ggplot2::position_dodge(.80)) +
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
-        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
+        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.80),
         family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +

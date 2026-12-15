@@ -190,6 +190,14 @@ msp_xenium <- function(panel, io, paths) {
     ix <- which(d$category == context)
     d$labelled[head(ix[order(-abs(d$zonation_logfc[ix]) - abs(d$sex_logfc[ix]))], 3L)] <- TRUE
   }
+  # Fixed label positions, clear of the points and threshold lines.
+  placement <- data.frame(
+    gene = c("Tafa2", "Slc22a27", "Cyp2c38", "Nipal1", "Sybu", "Stambpl1", "Lama3", "Abcg2", "Slco1a1", "Ncam2", "Col5a3", "Chrm3"),
+    label_x = c(-2.5, -1.28, -4.35, 1.02, .92, 3.5, -1.5, -2.02, -2.04, 2.77, 1.12, 2.92),
+    label_y = c(4.97, 4.06, 1.11, 4.85, 3.95, 3.25, -.98, -1.67, -2.45, -1.05, -2.2, -2.98),
+    hjust = c(1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1),
+    lead_x = c(NA, NA, NA, NA, NA, 2.3, NA, NA, NA, NA, NA, NA), lead_y = c(NA, NA, NA, NA, NA, 2.9, NA, NA, NA, NA, NA, NA))
+  stopifnot(setequal(placement$gene, d$gene[d$labelled]))
   colours <- c(Other = "#DEDEDE", `PP only` = "#D3D3D3", `PC only` = "#C3C3C3",
     `Ovaries only` = "#EABDB9", `Testes only` = "#BBCAF0", msp_zonal_colours)
   d <- d[order(match(d$category, names(colours))), ]
@@ -197,7 +205,7 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::geom_vline(xintercept = c(-threshold, threshold), linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(size = 1.05) +
-    msp_labels(transform(d, label = ifelse(labelled, gene, "")), ggplot2::aes(zonation_logfc, sex_logfc, label = label, colour = category), italic = TRUE) +
+    msp_placed_labels(d, placement, "gene", "zonation_logfc", "sex_logfc", colours, gap = .06, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
     ggplot2::scale_y_continuous(breaks = seq(-4, 8, 2), labels = msp_sparse_labels(c(-4, 0, 4, 8)), limits = c(-4, NA)) +

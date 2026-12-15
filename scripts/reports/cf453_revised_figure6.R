@@ -106,7 +106,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
     "- [6H · Lipid-class association shifts](panels/Figure6H.pdf). Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order with FAHFA replacing LPG.",
     "- [Network reference for 6I · Selected gene–lipid networks](panels/Network6I_reference.pdf). The manuscript Figure 6I is the correlation-by-diet panel from workflow 6BE_manuscript; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6H and 6I are exploratory.",
     "", "Red indicates female and blue indicates male. PC is darker and PP is lighter. RNA is zone-specific and lipids are measured in whole liver.",
-    "", "The [panel manifest](panel_manifest.csv) lists vector and PNG exports, placement dimensions and plotted CSVs. The [input hashes](input_sha256.csv) identify the saved inputs. The [panel checks](panel_checks.csv) contain the counts computed from those inputs."
+    "", "The [panel manifest](panel_manifest.csv) lists PDF exports, placement dimensions and plotted CSVs. The [input hashes](input_sha256.csv) identify the saved inputs. The [panel checks](panel_checks.csv) contain the counts computed from those inputs."
   ), file.path(staged, "README.md"), useBytes = TRUE)
 
   if (file.exists(output) || !file.rename(staged, output)) {

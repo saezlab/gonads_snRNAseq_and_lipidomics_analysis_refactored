@@ -2298,7 +2298,7 @@
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "06c8f9b7f80cb8b41482501cbdf75469a8ef35e21603a4e7f4a97381c9957bbb",
-      "19": "208622f14f2c8af8641a4d74b6669c6ce4235437763fab419aeb621f95c9ae3e",
+      "19": "0019bf797892538fae421bbe7ba749c13bcf0ca700da41bf9b7805eb52729564",
       "23": "ea4c9da4c125bb5feb98c84ef18bfaa9774682bf31432ef33f0b4ceae514163f",
       "24": "28840eeea72fcbda191722844289a4e88f56e3ae0f299e68c895f7eee09dc097",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2311,7 +2311,7 @@
       "32": "4c80a695195567d9aa7a464d275d74c6293e84bc74fc3d3a00b1720e44a9bc5f",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "295d22fa51c8febf7aa0087aa912f7bb93a1a3e041535729060dd9717a305756",
-      "6BE_revised": "22de29bb3f6e30254acd4fe56299da59adc97402ad444367b765175ece02c3f2",
+      "6BE_revised": "9d764adfc9b2612ff62bc61e29f56f4d361100822cce0ff29f355928f04d856c",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -2319,7 +2319,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "685550afde6850a19e53ec9bb332ecd188855bd0a8fa6d4fbdcc66d072a84ece"
+      "saved_manuscript_panels": "f412c314d385c902c23721bedae009bbe96078173c789cf50aec71834259e3f9"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

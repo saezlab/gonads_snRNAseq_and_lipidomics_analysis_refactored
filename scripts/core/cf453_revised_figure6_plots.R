@@ -32,8 +32,15 @@ cf6_revised_plot_b <- function(data) {
     diff(range(female_y)) < .055 * ylim && min(female_y) > .20 * ylim && max(female_y) < .80 * ylim
   rows <- if (clustered) female_labels else integer()
   fixed <- labels[rows, ]
-  fixed$text_x <- c(-.11, -.11, -.39)[seq_along(rows)] * xlim
-  fixed$text_y <- fixed$minus_log10_q + c(.14, .07, -.026)[seq_along(rows)] * ylim
+  if (clustered) {
+    # Of the two strongest, the right-hand point takes the upper label with a leader straight down; the other
+    # label ends further left, so the leaders cross neither each other nor the text.
+    upper <- which.max(fixed$diet_sex_male_minus_female[1:2])
+    fixed$text_x <- c(ifelse(1:2 == upper, -.10, -.205), -.39) * xlim
+    fixed$text_y <- fixed$minus_log10_q + c(ifelse(1:2 == upper, .20, .10), -.026) * ylim
+    fixed$lead_x <- c(ifelse(1:2 == upper, -.125, -.19), -.37) * xlim
+    fixed$lead_y <- fixed$text_y - c(ifelse(1:2 == upper, .035, .01), 0) * ylim
+  } else fixed$text_x <- fixed$text_y <- fixed$lead_x <- fixed$lead_y <- numeric()
   labels$plot_label[rows] <- ""
   nudge_x <- nudge_y <- numeric(nrow(labels))
   nudge_x[female_labels] <- -.25 * xlim
@@ -48,7 +55,7 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
-    ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = text_x + .06 * xlim, yend = text_y),
+    ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = lead_x, yend = lead_y),
       colour = colours[["female"]], linewidth = .22) +
     ggplot2::geom_text(data = fixed, ggplot2::aes(text_x, text_y, label = lipid_label), hjust = 1,
       colour = colours[["female"]], size = 6.5, size.unit = "pt", family = cf6_revised_font) +

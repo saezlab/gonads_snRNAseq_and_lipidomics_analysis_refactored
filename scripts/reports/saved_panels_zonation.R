@@ -64,24 +64,27 @@ msp_zone_scatter <- function(panel, io, paths) {
   d$labelled <- d$gene %in% genes
   bg <- subset(d, category == "Other")
   foreground <- subset(d, category != "Other")
-  obstacles <- d[d$labelled | (d$category != "Other" & (seq_len(nrow(d)) %% 4L == 0L | panel == "5A")), ]
-  obstacles$label <- ifelse(obstacles$labelled, obstacles$gene, "")
+  # Fixed label positions in the order of genes, as laid out in the first submission: 5A clear of both bands,
+  # 4C clear of the points, with two labels above the capped genes at the top.
+  placement <- if (panel == "5A") data.frame(gene = genes,
+    label_x = c(-15.4, -15.4, -15.4, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
+    label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
+    hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
+    lead_x = c(-14.6, NA, -15.5, 15, NA, 15, NA, NA, NA, NA, NA, NA, NA), lead_y = c(1.8, NA, -3.7, 3.1, NA, -2, NA, NA, NA, NA, NA, NA, NA)) else
+    data.frame(gene = genes,
+      label_x = c(-18.7, -16.4, -18.7, 19, 14.6, 16.9, -10, -20.3, -17.4, 19.7, 15, 20.4),
+      label_y = c(20.7, 18.5, 15.2, 21.9, 20, 17.3, -18.2, -20.3, -18.2, -18.2, -14, -20.2),
+      hjust = c(0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1),
+      lead_x = c(NA, NA, NA, 19.3, NA, NA, NA, -20, -16.7, 18.7, NA, 20), lead_y = c(NA, NA, NA, 21.5, NA, NA, NA, -19.3, -17.5, -17, NA, -19))
   bounds <- c(-1, 1) * (low + .8)
   plot <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
     ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
-    # 5A: fixed positions clear of both bands, as laid out in the first submission.
-    (if (panel == "5A") msp_placed_labels(d, data.frame(gene = genes,
-      label_x = c(-15.4, -15.4, -15.4, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
-      label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
-      hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
-      lead_x = c(-14.6, NA, -15.5, 15, NA, 15, NA, NA, NA, NA, NA, NA, NA), lead_y = c(1.8, NA, -3.7, 3.1, NA, -2, NA, NA, NA, NA, NA, NA, NA)),
-      "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic") else
-    msp_labels(obstacles, ggplot2::aes(plot_x, plot_y, label = label, colour = category), italic = TRUE, size = 6.25)) +
+    msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
-    ggplot2::coord_fixed(xlim = bounds, ylim = bounds, expand = FALSE) +
+    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "4C") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme()
   msp_panel(plot, c(list(points = d), output_tables), if (panel == "4C") 70 else 62, 68)
 }
