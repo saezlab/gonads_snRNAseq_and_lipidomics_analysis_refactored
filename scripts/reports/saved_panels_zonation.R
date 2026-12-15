@@ -29,7 +29,7 @@ msp_zone_scatter <- function(panel, io, paths) {
     annotations <- list(
       ggplot2::geom_vline(xintercept = c(-1, 1) * counts$zonation_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"),
       ggplot2::geom_hline(yintercept = c(-1, 1) * counts$sex_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"))
-    axis_names <- c("Zonation bias (t, PP vs PC)", "Gonadal sex bias (t, ovaries vs testes)")
+    axis_names <- list(msp_axis_title("Zonation", "bias (t-value)"), msp_axis_title("Gonadal sex", "bias (t-value)"))
     output_tables <- list(counts = counts)
   } else {
     data <- io$csv(file.path(paths$zone, "t_table_zonation.csv"))
@@ -49,9 +49,12 @@ msp_zone_scatter <- function(panel, io, paths) {
     genes <- c("Cyp2b13", "Sult3a1", "Rnf170", "Setbp1", "Fmo3", "Stambpl1", "Elovl3", "Kitl", "Esco2",
       "Cyp2u1", "Grm8", "Mtmr11", "Aox3")
     annotations <- list(
-      ggplot2::annotate("rect", xmin = -16, xmax = 16, ymin = -1, ymax = 1, fill = "#F7D5D5", alpha = .84),
-      ggplot2::annotate("rect", xmin = -1, xmax = 1, ymin = -16, ymax = 16, fill = "#D5E1FC", alpha = .82))
-    axis_names <- c("Ovaries zonation bias (t)", "Testes zonation bias (t)")
+      # Faint bands with dotted edges, so the background genes stay visible underneath (first submission).
+      ggplot2::annotate("rect", xmin = -16, xmax = 16, ymin = -1, ymax = 1, fill = ZONATION_GONAD_COLORS[["OPP"]], alpha = .16),
+      ggplot2::annotate("rect", xmin = -1, xmax = 1, ymin = -16, ymax = 16, fill = ZONATION_GONAD_COLORS[["TPP"]], alpha = .16),
+      ggplot2::geom_hline(yintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["OPC"]]),
+      ggplot2::geom_vline(xintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["TPC"]]))
+    axis_names <- list(msp_axis_title("Female", "zonation bias (t-value)"), msp_axis_title("Male", "zonation bias (t-value)"))
     output_tables <- list(selected = selected, threshold = data.frame(interaction_t = threshold, opposing_abs_t = 1))
   }
   msp_require(d, c("x", "y", "category"), "gene")
@@ -65,13 +68,21 @@ msp_zone_scatter <- function(panel, io, paths) {
   obstacles$label <- ifelse(obstacles$labelled, obstacles$gene, "")
   bounds <- c(-1, 1) * (low + .8)
   plot <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
-    ggplot2::geom_point(data = bg, colour = "#CECECE", size = .51, stroke = 0) + annotations +
-    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = .65, stroke = 0) +
-    msp_labels(obstacles, ggplot2::aes(plot_x, plot_y, label = label, colour = category), italic = TRUE, size = 6.25) +
+    ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
+    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
+    # 5A: fixed positions clear of both bands, as laid out in the first submission.
+    (if (panel == "5A") msp_placed_labels(d, data.frame(gene = genes,
+      label_x = c(-15.4, -15.4, -15.4, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
+      label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
+      hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
+      lead_x = c(-14.6, NA, -15.5, 15, NA, 15, NA, NA, NA, NA, NA, NA, NA), lead_y = c(1.8, NA, -3.7, 3.1, NA, -2, NA, NA, NA, NA, NA, NA, NA)),
+      "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic") else
+    msp_labels(obstacles, ggplot2::aes(plot_x, plot_y, label = label, colour = category), italic = TRUE, size = 6.25)) +
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
-    ggplot2::scale_x_continuous(breaks = c(-low, 0, low)) + ggplot2::scale_y_continuous(breaks = c(-low, 0, low)) +
+    ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
+    ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::coord_fixed(xlim = bounds, ylim = bounds, expand = FALSE) +
-    ggplot2::labs(x = axis_names[1L], y = axis_names[2L]) + msp_theme()
+    ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme()
   msp_panel(plot, c(list(points = d), output_tables), if (panel == "4C") 70 else 62, 68)
 }
 
@@ -116,44 +127,52 @@ msp_zone_classes <- function(io, paths) {
   cols <- c(Ovaries.pericentral = ZONATION_GONAD_COLORS[["OPC"]], Ovaries.periportal = ZONATION_GONAD_COLORS[["OPP"]],
     Testes.pericentral = ZONATION_GONAD_COLORS[["TPC"]], Testes.periportal = ZONATION_GONAD_COLORS[["TPP"]],
     Ovaries.both = "grey74", Testes.both = "grey74", Ovaries.no_association = "white", Testes.no_association = "white")
+  # First-submission layout: 0-1 axes on the right under one shared title, sex-bias strip axis on the left,
+  # and a key for the two fills that carry no sex or zone colour.
   bars <- function(gonad) {
     top <- gonad == "Ovaries"
     data <- p[p$gonad_bias == gonad, ]
-    axis <- if (top) ggplot2::scale_y_continuous(breaks = 1, expand = c(0, 0)) else
-      ggplot2::scale_y_reverse(breaks = 1, expand = c(0, 0))
-    theme <- if (top) ggplot2::theme(axis.text.x.top = ggplot2::element_text(angle = 90, hjust = 0, size = 6.6)) else
+    scale <- if (top) ggplot2::scale_y_continuous else ggplot2::scale_y_reverse
+    axis <- scale(breaks = c(0, 1), expand = c(0, 0), position = "right")
+    theme <- if (top) ggplot2::theme(axis.text.x.top = ggplot2::element_text(angle = 90, hjust = 0, vjust = .5, size = 8)) else
       ggplot2::theme(axis.text.x = ggplot2::element_blank())
     ggplot2::ggplot(data, ggplot2::aes(lipid_class, proportion, fill = key, group = zonation)) +
-      ggplot2::geom_col(width = .8, colour = "grey28", linewidth = .15) +
+      ggplot2::geom_col(width = .76, colour = "black", linewidth = .2) +
       ggplot2::scale_fill_manual(values = cols, guide = "none") + axis +
       ggplot2::scale_x_discrete(position = if (top) "top" else "bottom", drop = FALSE) +
-      ggplot2::labs(x = NULL, y = if (top) "Ovaries\nfraction" else "Testes\nfraction") + msp_theme(7) + theme +
-      ggplot2::theme(plot.margin = ggplot2::margin(0, 2, 0, 2, "mm"), axis.ticks.x = ggplot2::element_blank())
+      ggplot2::labs(x = NULL, y = NULL) + msp_theme() + theme +
+      ggplot2::theme(plot.margin = ggplot2::margin(0, 1, 0, 2, "mm"), axis.ticks.x = ggplot2::element_blank(),
+        axis.line.x = ggplot2::element_blank())
   }
   strip <- ggplot2::ggplot(d, ggplot2::aes(lipid_class, plot_t, colour = gonad_bias)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .22, height = 0, seed = 1), size = .42, stroke = 0) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .22, height = 0, seed = 1), size = .7, stroke = 0) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_x_discrete(drop = FALSE) + ggplot2::scale_y_continuous(breaks = c(-20, 20)) +
-    ggplot2::labs(x = NULL, y = "Sex bias (t)") + msp_theme(7) +
-    ggplot2::theme(axis.text.x = ggplot2::element_blank(), axis.ticks.x = ggplot2::element_blank(),
-      plot.margin = ggplot2::margin(0, 2, 0, 2, "mm"))
-  plot <- patchwork::wrap_plots(bars("Ovaries"), strip, bars("Testes"), ncol = 1, heights = c(1.2, .68, 1)) +
-    patchwork::plot_annotation(caption = "Dark = PC · Light = PP · Grey = both · White = no association",
-      theme = ggplot2::theme(plot.caption = ggplot2::element_text(family = manuscript_panel_font, size = 6.5, hjust = .5)))
-  msp_panel(plot, list(proportions = p, species = d), 89, 67)
+    ggplot2::scale_x_discrete(drop = FALSE) +
+    ggplot2::scale_y_continuous(breaks = c(-20, 20), labels = msp_sparse_labels(c(-20, 20)),
+      sec.axis = ggplot2::sec_axis(~ ., breaks = NULL, name = "Proportion of lipid species")) +
+    ggplot2::labs(x = NULL, y = "Gonadal\nsex bias") + msp_theme() +
+    ggplot2::theme(axis.text.x = ggplot2::element_blank(), axis.ticks.x = ggplot2::element_blank(), axis.line.x = ggplot2::element_blank(),
+      axis.line.y.right = ggplot2::element_blank(), plot.margin = ggplot2::margin(1, 1, 1, 2, "mm"))
+  legend <- data.frame(x = c(.10, .62), fill = c("grey74", "white"), label = c("PC- and PP-associated", "No association"))
+  key <- ggplot2::ggplot(legend) +
+    ggplot2::geom_tile(ggplot2::aes(x, 0, fill = fill), width = .03, height = .75, colour = "black", linewidth = .2) +
+    ggplot2::geom_text(ggplot2::aes(x + .025, 0, label = label), hjust = 0, family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
+    ggplot2::scale_fill_identity() + ggplot2::coord_cartesian(xlim = c(0, 1), ylim = c(-.7, .7), expand = FALSE) + ggplot2::theme_void()
+  plot <- patchwork::wrap_plots(bars("Ovaries"), strip, bars("Testes"), key, ncol = 1, heights = c(1, .6, 1, .16))
+  msp_panel(plot, list(proportions = p, species = d), 92, 72)
 }
 
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
-    x = c(3.3, 9.95, 3.3, 9.95), y = c(11.03, 11.03, 4.8, 4.8))
+    x = c(22.6, 69.4, 22.6, 69.4), y = c(58.2, 58.2, 25.2, 25.2))  # mm; the gap between rows takes the lobule wedges
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
-  genes$text <- ifelse(endsWith(genes$context, "PP"), "#151515", "white")
+  genes$text <- "white"
   wrap <- function(s) {
-    if (nchar(s) <= 12L) return(s)
+    if (nchar(s) <= 11L) return(s)
     p <- gregexpr("[;_/]", s)[[1L]]
-    p <- max(c(0, p[p <= 12L & p > 2L]))
-    if (!p) p <- 12L
+    p <- max(c(0, p[p <= 11L & p > 2L]))
+    if (!p) p <- 11L
     paste0(substr(s, 1L, p), "\n", substring(s, p + 1L))
   }
   nodes <- do.call(rbind, lapply(seq_len(nrow(genes)), function(i) {
@@ -164,8 +183,8 @@ msp_zonal_boxes <- function(io, paths) {
       length(unique(data$n_animals)) == 1L)
     data <- data[order(-abs(data$r_new)), ]
     k <- seq_len(nrow(data))
-    data$box_x <- g$x + c(-1, 0, 1, -1, 0, 1)[k] * 2.15
-    data$box_y <- g$y - 2 - c(0, 0, 0, 1, 1, 1)[k] * 1.25
+    data$box_x <- g$x + c(-1, 0, 1, -1, 0, 1)[k] * 15.1
+    data$box_y <- g$y - 10.6 - c(0, 0, 0, 1, 1, 1)[k] * 7
     data$gene_x <- g$x
     data$gene_y <- g$y
     data$fill <- g$fill
@@ -174,22 +193,23 @@ msp_zonal_boxes <- function(io, paths) {
     data$correlation_sign <- ifelse(data$r_new >= 0, "Positive r", "Negative r")
     data
   }))
-  key <- data.frame(x = c(.3, 4.3), xend = c(1.1, 5.1), y = .46, correlation_sign = c("Positive r", "Negative r"))
+  key <- data.frame(x = c(.5, 27), xend = c(6.5, 33), y = 1.6, correlation_sign = c("Positive r", "Negative r"))
+  boxes <- msp_round_box(transform(nodes, x = box_x, y = box_y), width = 14.4, height = 6.2, radius = 1)
   plot <- ggplot2::ggplot() +
-    ggplot2::geom_segment(data = nodes, ggplot2::aes(gene_x, gene_y - .3, xend = box_x, yend = box_y + .575, linetype = correlation_sign), linewidth = .25) +
-    ggplot2::geom_tile(data = nodes, ggplot2::aes(box_x, box_y, fill = fill), width = 2.05, height = 1.15, colour = "grey18", linewidth = .15) +
+    ggplot2::geom_segment(data = nodes, ggplot2::aes(gene_x, gene_y - 2.6, xend = box_x, yend = box_y + 3.1, linetype = correlation_sign), linewidth = .25) +
+    ggplot2::geom_polygon(data = boxes, ggplot2::aes(x, y, group = box, fill = fill), colour = "black", linewidth = .15) +
     ggplot2::geom_text(data = nodes, ggplot2::aes(box_x, box_y, label = display_label, colour = text),
-      size = 7, size.unit = "pt", lineheight = .90, family = manuscript_panel_font) +
-    ggplot2::geom_polygon(data = msp_ellipse(genes, 1.05, .36), ggplot2::aes(x, y, group = gene, fill = fill), colour = "grey18", linewidth = .15) +
+      size = 6.5, size.unit = "pt", lineheight = .88, family = manuscript_panel_font) +
+    ggplot2::geom_polygon(data = msp_ellipse(genes, 7.6, 2.7), ggplot2::aes(x, y, group = gene, fill = fill), colour = "black", linewidth = .25) +
     ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = gene, colour = text),
-      size = 8.5, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
+      size = 8, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
     ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = xend, yend = y, linetype = correlation_sign), linewidth = .25) +
-    ggplot2::geom_text(data = key, ggplot2::aes(xend + .15, y, label = correlation_sign), hjust = 0,
+    ggplot2::geom_text(data = key, ggplot2::aes(xend + 1, y, label = correlation_sign), hjust = 0,
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_linetype_manual(values = c(`Positive r` = "solid", `Negative r` = "22"), guide = "none") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
-    ggplot2::coord_fixed(xlim = c(0, 13.25), ylim = c(0, 11.65), expand = FALSE) + ggplot2::theme_void(base_family = manuscript_panel_font)
-  msp_panel(plot, list(pairs = nodes, representative_genes = genes), 121, 106)
+    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 61.5), expand = FALSE) + ggplot2::theme_void(base_family = manuscript_panel_font)
+  msp_panel(plot, list(pairs = nodes, representative_genes = genes), 92, 61.5)
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {

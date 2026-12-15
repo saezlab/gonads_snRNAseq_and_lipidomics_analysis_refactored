@@ -33,14 +33,14 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .75, stroke = 0, alpha = .9) +
     ggplot2::annotate("text", label = annotation, x = -Inf, y = Inf, hjust = -.06, vjust = 1.12,
-      size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
+      size = (if (supplementary) 7 else 8) / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::scale_colour_manual(values = c(palette, discordant = "grey73"), guide = "none") +
     ggplot2::scale_x_continuous(n.breaks = 4) +
     ggplot2::scale_y_continuous(breaks = scales::breaks_extended(n = 4),
       expand = ggplot2::expansion(mult = c(.05, if (supplementary) .44 else .26))) +
     ggplot2::labs(x = msp_axis_title("Mouse liver", "gonadal sex bias (log2FC)", TRUE), y = y,
       title = if (supplementary) title) +
-    msp_theme(7) + msp_markdown_titles() +
+    msp_theme(if (supplementary) 7 else 7.5) + msp_markdown_titles() +
     ggplot2::theme(plot.title = ggplot2::element_text(size = 8, hjust = .5))
 }
 
@@ -70,13 +70,13 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_fill_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(14, 24, 2)) +
+    ggplot2::scale_x_continuous(breaks = if (supplementary) seq(14, 24, 2) else c(14, 18, 22)) +
     ggplot2::scale_y_continuous(n.breaks = 3) +
     ggplot2::labs(x = "N-acyl carbons", y = "log2 ratio",
       title = if (supplementary) "SM chain length") +
-    msp_theme(7) +
+    msp_theme(if (supplementary) 7 else 8.5) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 7, lineheight = .95),
+      strip.text = ggplot2::element_text(size = if (supplementary) 7 else 8, lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
   msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), 39, 66)

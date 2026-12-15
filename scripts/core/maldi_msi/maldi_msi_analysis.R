@@ -256,8 +256,8 @@ maldi_scatter_labels <- function(labels, main_figure) {
     ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
     ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = labels$label_colour, size = 6.5 / ggplot2::.pt, family = manuscript_panel_font, inherit.aes = FALSE),
-    ggplot2::coord_cartesian(xlim = c(-.92, NA), ylim = c(-1.45, NA), clip = "off"))
+      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = "bold", family = manuscript_panel_font, inherit.aes = FALSE),
+    ggplot2::coord_cartesian(xlim = c(-1.14, NA), ylim = c(-1.55, 1.55), clip = "off"))
 }
 
 # Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
@@ -277,9 +277,11 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
     # Axis titles follow Figure 4D and first-submission 4G. The main-figure panel (4H) also drops the
-    # in-panel title, which its legend states, and uses 4D's sparse ticks; S22F keeps its title to tell
+    # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; S22F keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
-    (if (main_figure) ggplot2::scale_y_continuous(breaks = c(-1, 0, 1))) +
+    (if (main_figure) list(
+      ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))),
+      ggplot2::scale_y_continuous(breaks = seq(-1.5, 1.5, .75), labels = msp_sparse_labels(c(-1.5, 0, 1.5))))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
       title = if (!main_figure) title_n) +
     msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))

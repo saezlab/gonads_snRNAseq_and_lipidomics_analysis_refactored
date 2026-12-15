@@ -1,20 +1,13 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-assay_scaled_box <- function(points, tests, colours, axis_title, width, height) {
-  bracket <- data.frame(facet = tests$facet, x = 1, xend = 2, y = 1.08)
-  labels <- transform(tests, x = 1.5, y = 1.12)
+assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE) {
+  p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value), sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, scaled, fill = facet)) +
-    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .25) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, seed = 1L), size = .95) +
-    ggplot2::geom_segment(data = bracket, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
-      inherit.aes = FALSE, linewidth = .25) +
-    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label),
-      inherit.aes = FALSE, family = manuscript_panel_font, size = 6.3 / ggplot2::.pt, vjust = 0) +
-    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1) +
-    ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1)) +
-    ggplot2::coord_cartesian(ylim = c(0, 1.24)) +
-    ggplot2::labs(x = NULL, y = axis_title) + msp_theme(7.5) +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "bold"))
+    ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
+    msp_box_bracket(tests$facet, p_label, y = 1.14, drop = .04, size = if (any(tests$p_value < .001)) 6.2 else 7) +
+    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
+    ggplot2::coord_cartesian(ylim = c(0, 1.3), clip = "off") +
+    ggplot2::labs(x = NULL, y = axis_title) + msp_theme() + msp_box_format(colours, italic)
   msp_panel(plot, list(points = points, tests = tests), width, height)
 }
 

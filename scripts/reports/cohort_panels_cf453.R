@@ -126,28 +126,20 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
   top <- max(points$value)
   tests <- data.frame(facet = factor(c("Female", "Male"), levels = c("Female", "Male")),
     p_value = c(stats$p_wd_vs_sd_female, stats$p_wd_vs_sd_male))
-  tests$label <- paste("p =", vapply(tests$p_value, cf453_p_text, character(1)))
-  bracket <- data.frame(facet = tests$facet, x = 1, xend = 2, y = top * 1.08)
-  labels <- transform(tests, x = 1.5, y = top * 1.12)
+  tests$label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
+    sprintf('italic(p) == "%s"', vapply(tests$p_value, cf453_p_text, character(1))))
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
   p_int <- strsplit(cf453_p_text(stats$p_diet_sex_interaction), " × 10\\^")[[1]]
   title <- if (length(p_int) == 2L) {
     bquote(italic(p)[diet %*% sex] == .(p_int[1]) %*% 10^.(as.integer(p_int[2])))
   } else bquote(italic(p)[diet %*% sex] == .(p_int[1]))
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
-    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), size = .95) +
-    ggplot2::geom_segment(data = bracket, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
-      inherit.aes = FALSE, linewidth = .2) +
-    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label),
-      inherit.aes = FALSE, family = manuscript_panel_font, size = 6.3 / ggplot2::.pt, vjust = 0) +
-    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1) +
-    ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::coord_cartesian(ylim = c(0, top * 1.24)) +
-    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]], title = title) + msp_theme(7.5) +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "bold"),
-      plot.title = ggplot2::element_text(size = 6.3, hjust = .5, margin = ggplot2::margin(b = 1)),
-      axis.line = ggplot2::element_line(linewidth = .15), axis.ticks = ggplot2::element_line(linewidth = .15))
+    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
+    msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
+    ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]], title = title) + msp_theme() + msp_box_format(colours) +
+    ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5, margin = ggplot2::margin(b = 1)))
   msp_panel(plot, list(points = points, stats = stats), 44, 45)
 }
 

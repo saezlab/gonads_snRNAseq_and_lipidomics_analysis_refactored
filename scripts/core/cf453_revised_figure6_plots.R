@@ -59,10 +59,10 @@ cf6_revised_plot_b <- function(data) {
       force = 2, force_pull = .5, max.iter = 5000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
-    # No in-panel title (the legend names the bulk lipidome); a one-line x title in the Figure 6 style.
-    ggplot2::labs(x = expression("Male" ~ "\u2212" ~ "female" ~ Delta * log[2] * "(WD/SD)"),
+    # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
+    ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD/SD)",
       y = expression(-log[10] * "(BH" ~ italic(q) * ")")) +
-    cf6_revised_theme()
+    cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05))
 }
 
 cf6_revised_plot_c <- function(data) {
@@ -147,8 +147,9 @@ cf6_revised_plot_c <- function(data) {
     ggplot2::facet_wrap(~anchor_diet, nrow = 1, drop = FALSE, labeller = ggplot2::as_labeller(c(
       SD = "Selected on SD \u2192 WD", WD = "Selected on WD \u2192 SD"
     ))) +
-    ggplot2::labs(x = expression("Female zonation" ~ italic(t) ~ "(PP" ~ "\u2212" ~ "PC)"),
-      y = expression("Male zonation" ~ italic(t) ~ "(PP" ~ "\u2212" ~ "PC)")) +
+    # Axis titles as in Figure 5A, which plots the same two statistics.
+    ggplot2::labs(x = expression(bold("Female") ~ "zonation bias (t-value)"),
+      y = expression(bold("Male") ~ "zonation bias (t-value)")) +
     ggplot2::guides(linetype = ggplot2::guide_legend(order = 1, override.aes = list(alpha = c(1, .4))),
       shape = ggplot2::guide_legend(order = 2)) +
     cf6_revised_theme() +

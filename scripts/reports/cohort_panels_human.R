@@ -276,7 +276,7 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
     plot <- patchwork::wrap_plots(plot, bar$plot, widths = c(2.2, 1))
     plot_data$correlations_by_age <- bar$data$points
   }
-  msp_panel(plot, plot_data, if (by_age) 86 else 155, 62)
+  msp_panel(plot, plot_data, if (by_age) 72 else 155, 62)
 }
 
 human_zone_composition <- function(cells, roster) {

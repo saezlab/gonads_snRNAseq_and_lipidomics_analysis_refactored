@@ -43,6 +43,77 @@ msp_markdown_titles <- function(axes = c("x", "y")) {
   do.call(ggplot2::theme, stats::setNames(elements[axes], paste0("axis.title.", axes)))
 }
 
+# Gene name as the coloured, bold-italic keyword of a first-submission axis title ("Cyp2d9 in vitro
+# knockdown effect"). ggtext markdown; the plot also needs msp_markdown_titles().
+msp_gene_markdown <- function(gene, colour) sprintf("<span style='color:%s'>***%s***</span>", colour, gene)
+
+# First-submission axes label only the ends and zero and leave the ticks between them unlabelled.
+# Use as labels = msp_sparse_labels(c(-10, 0, 10)) with breaks that include the unlabelled ticks.
+msp_sparse_labels <- function(labelled) {
+  function(x) ifelse(vapply(x, function(v) any(abs(v - labelled) < 1e-9), TRUE), sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE)), "")
+}
+
+# Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
+# column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
+# the text, or at lead_x, lead_y where those are given.
+msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain") {
+  d <- merge(points, placement, by = key)
+  stopifnot(nrow(d) == nrow(placement))
+  colours <- if (length(colour) == 1L) rep(colour, nrow(d)) else unname(colour[as.character(d$category)])
+  faces <- if ("face" %in% names(d)) d$face else rep(face, nrow(d))
+  beside <- if ("lead_x" %in% names(d)) is.na(d$lead_x) else rep(TRUE, nrow(d))
+  leaders <- data.frame(x = d$label_x + ifelse(d$hjust == 1, gap, -gap), y = d$label_y, xend = d[[x]], yend = d[[y]])
+  if (any(!beside)) leaders[!beside, c("x", "y")] <- d[!beside, c("lead_x", "lead_y")]
+  list(
+    ggplot2::geom_segment(data = leaders, ggplot2::aes(x, y, xend = xend, yend = yend), inherit.aes = FALSE,
+      colour = colours, linewidth = .2),
+    ggplot2::annotate("text", x = d$label_x, y = d$label_y, label = d[[key]], hjust = d$hjust, colour = colours,
+      fontface = faces, family = manuscript_panel_font, size = size, size.unit = "pt"))
+}
+
+# Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
+# rotate a lone symbol character on some panels, so it is not set as text.
+msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
+  mm <- function(v) grid::unit(v * size, "mm")
+  strokes <- if (sex == "female") list(x0 = c(0, -.8), y0 = c(-1, -1.9), x1 = c(0, .8), y1 = c(-2.9, -1.9)) else
+    list(x0 = c(.71, 2, 2), y0 = c(.71, 2, 2), x1 = c(2, .9, 2), y1 = c(2, 2, .9))
+  gp <- grid::gpar(col = colour, fill = NA, lwd = .8)
+  ggplot2::annotation_custom(grid::grobTree(grid::circleGrob(x, y, mm(1), gp = gp),
+    grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp)))
+}
+
+# Rectangles with rounded corners (first-submission network boxes), as polygon vertices in data units.
+msp_round_box <- function(nodes, width, height, radius) {
+  theta <- c(seq(0, pi / 2, length.out = 9L), seq(pi / 2, pi, length.out = 9L),
+    seq(pi, 3 * pi / 2, length.out = 9L), seq(3 * pi / 2, 2 * pi, length.out = 9L))
+  cx <- rep(c(1, -1, -1, 1), each = 9L) * (width / 2 - radius)
+  cy <- rep(c(1, 1, -1, -1), each = 9L) * (height / 2 - radius)
+  corners <- nodes[rep(seq_len(nrow(nodes)), each = length(theta)), , drop = FALSE]
+  corners$box <- rep(seq_len(nrow(nodes)), each = length(theta))
+  corners$x <- corners$x + rep(cx + radius * cos(theta), nrow(nodes))
+  corners$y <- corners$y + rep(cy + radius * sin(theta), nrow(nodes))
+  corners
+}
+
+# First-submission box format: group name in colour below the x axis, 0 and 1 the only labelled ticks, thin
+# medians, a bracket with drops and an italic p.
+msp_box_format <- function(colours, italic = FALSE) {
+  mark <- if (italic) "***" else "**"
+  strips <- stats::setNames(sprintf("<span style='color:%s'>%s%s%s</span>", colours, mark, names(colours), mark), names(colours))
+  list(ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)),
+    ggplot2::scale_fill_manual(values = colours, guide = "none"),
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
+      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(.5, 0, 0, 0, "mm")),
+      panel.spacing.x = grid::unit(1.5, "mm")))
+}
+
+msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
+  path <- data.frame(facet = rep(facet, each = 4L), x = rep(c(1, 1, 2, 2), length(facet)), y = rep(y + c(-drop, 0, 0, -drop), length(facet)))
+  list(ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE, linewidth = .2),
+    ggplot2::geom_text(data = data.frame(facet = facet, x = 1.5, y = y, label = p_label), ggplot2::aes(x, y, label = label), parse = TRUE,
+      inherit.aes = FALSE, family = manuscript_panel_font, size = size, size.unit = "pt", vjust = -.35))
+}
+
 # P values as in the first-submission panels: italic p, two significant figures, and
 # "1.1 × 10^-6" rather than "1.1e-06" below 0.001. Returns plotmath; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {

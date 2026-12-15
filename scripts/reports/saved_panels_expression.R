@@ -155,19 +155,26 @@ msp_xenium <- function(panel, io, paths) {
     }
     d$labelled <- d$gene %in% examples$gene
     d <- d[order(d$group != "Other"), ]
+    gate <- data.frame(x = rep(c(206, -log10(.05), -log10(.05)), 2L), y = c(-threshold, -threshold, -5.1, threshold, threshold, 5.1),
+      side = rep(c("Ovaries", "Testes"), each = 3L))
+    # Bold: the genes whose Xenium images are shown in Figure 2G.
+    examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "Nipal1", "C8a", "Slco1a1"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
-      ggplot2::geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", colour = "grey35", linewidth = .25) +
-      ggplot2::geom_point(size = 1.25) +
+      # Solid outline of the two significant regions, drawn exactly at the cut-offs (|logFC| > 0.5, q < 0.05).
+      ggplot2::geom_path(data = gate, ggplot2::aes(x, y, group = side), inherit.aes = FALSE, colour = "grey20", linewidth = .25) +
+      ggplot2::geom_point(size = 1.1) +
       ggplot2::geom_segment(data = examples, ggplot2::aes(x = 145, y = label_effect, xend = plot_logq, yend = plot_effect), linewidth = .23) +
-      ggplot2::geom_text(data = examples, ggplot2::aes(x = 141, y = label_effect, label = gene), size = 7,
-        size.unit = "pt", hjust = 1, fontface = "italic", family = manuscript_panel_font, show.legend = FALSE) +
-      ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey72"), breaks = names(GONADAL_COLORS), name = NULL) +
-      ggplot2::scale_x_continuous(position = "top", breaks = c(0, 100, 200), labels = c("0", "100", "≥200")) +
-      ggplot2::scale_y_reverse(breaks = c(-5, 0, 5)) +
-      ggplot2::labs(x = expression(-log[10]("adjusted p")), y = "Xenium sex logFC (testes vs ovaries)") +
-      msp_theme() + ggplot2::theme(legend.position = "bottom", legend.direction = "vertical",
-        plot.margin = ggplot2::margin(4, 6, 4, 4))
-    return(msp_panel(p, list(points = d, labels = examples), 38, 62))
+      ggplot2::geom_text(data = examples, ggplot2::aes(x = 141, y = label_effect, label = gene, fontface = face), size = 7,
+        size.unit = "pt", hjust = 1, family = manuscript_panel_font, show.legend = FALSE) +
+      ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey60"), guide = "none") +
+      msp_sex_symbol("female", grid::unit(-7.5, "mm"), grid::unit(.80, "npc"), GONADAL_COLORS[["Ovaries"]]) +
+      msp_sex_symbol("male", grid::unit(-7.5, "mm"), grid::unit(.20, "npc"), GONADAL_COLORS[["Testes"]]) +
+      ggplot2::scale_x_continuous(position = "top", breaks = seq(0, 200, 50), labels = msp_sparse_labels(c(0, 100, 200))) +
+      ggplot2::scale_y_reverse(breaks = seq(-5, 5, 2.5), labels = msp_sparse_labels(c(-5, 0, 5))) +
+      ggplot2::coord_cartesian(xlim = c(-5, 210), ylim = c(5.1, -5.1), expand = FALSE, clip = "off") +
+      ggplot2::labs(x = "\u2212log10(adjusted p)", y = "logFC") +
+      msp_theme() + ggplot2::theme(plot.margin = ggplot2::margin(2, 2, 2, 2, "mm"))
+    return(msp_panel(p, list(points = d, labels = examples[names(examples) != "face"]), 42, 62))
   }
   zone <- io$sheet(paths$xenium, "Portal_vs_Central")
   msp_require(zone, c("logfoldchanges", "pvals_adj"), "names")
@@ -192,7 +199,9 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::geom_point(size = 1.05) +
     msp_labels(transform(d, label = ifelse(labelled, gene, "")), ggplot2::aes(zonation_logfc, sex_logfc, label = label, colour = category), italic = TRUE) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::labs(x = "Xenium zonation logFC (PP vs PC)", y = "Xenium sex logFC (ovaries vs testes)") + msp_theme()
+    ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
+    ggplot2::scale_y_continuous(breaks = seq(-4, 8, 2), labels = msp_sparse_labels(c(-4, 0, 4, 8)), limits = c(-4, NA)) +
+    ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   msp_panel(p, d, 64, 61)
 }
 
