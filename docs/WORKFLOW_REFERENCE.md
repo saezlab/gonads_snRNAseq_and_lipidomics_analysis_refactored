@@ -2272,7 +2272,7 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Canonical Figure 6I (PDF and SVG), two A4 PDF panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
+| Canonical Figure 6I (PDF), two A4 PDF panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
 
 **Command examples** (not executed by this documentation audit):
 

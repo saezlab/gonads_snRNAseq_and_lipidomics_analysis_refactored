@@ -73,7 +73,7 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 The saved-panel renderer reproduces the indexed layouts from the released data and model results. For Figure 6, index 6B–D under `6BE_revised` and 6E under `6BE_manuscript`. Both renderers export source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
-The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF (Figures 5D and 6I also as SVG) for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
+The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF (Figure 5D also as SVG) for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
 outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
