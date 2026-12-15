@@ -463,10 +463,22 @@ manuscript index. Keep manually polished figures in your assembly workspace.
 The Git-ignored `results/runs/manuscript_catalog.json` uses repository-relative
 paths and manuscript IDs such as `FigS8B` and `TableS9`. Panel entries link
 to section and workflow IDs, source CSVs, supplementary tables, the replay's
-input ledger and an assembled proof when available. `missing_result_panels`
-includes gaps in result artwork and pending external handoffs. Schematics
-have their own status. `--partial-run` links the source CSVs and input ledger
-for panels such as S22E that still need other inputs. The optional `--assembly` argument links existing
+input ledger and an assembled proof when available. In schema v2, use
+`panel_gaps` to identify the work remaining for panels outside the canon.
+
+| Category | What to check |
+| --- | --- |
+| `missing_computational_results` | Check for an omitted replay or an analysis or export that still needs to run. |
+| `external_artwork` | Check the selected images or manual assembly. Artwork can already be verified outside the canon. |
+| `pending_experimental_data` | Obtain experimental inputs or confirm whether the comparison remains in scope. |
+
+Each listed panel has a `gap_category` and `next_action`. For partial and
+external panels, maintain both fields in `docs/manuscript_index.json`. Split
+grouped entries if actions differ. Remove both fields when moving to a workflow
+output. Ready panels and schematics stay out of all three lists. The legacy
+`missing_result_panels` list combines the three groups in manuscript order.
+It is not a count of unfinished analyses. `--partial-run` links source CSVs
+and input ledgers for unfinished panels. The optional `--assembly` argument links existing
 proofs whose panel order, labels and PDF hashes match the selected replay.
 
 ### Optional figure assembly proofs
