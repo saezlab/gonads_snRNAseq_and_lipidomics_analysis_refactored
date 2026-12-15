@@ -1320,7 +1320,7 @@ Fit the formal gonad × chromosome tests and render Figures S2D and S7D from the
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Figures S2D and S7D as PDF, SVG and PNG | `<factorial-output>/<section>/panels/Figure{S2D,S7D}.{pdf,svg,png}` | fit and render |
+| Figures S2D and S7D as PDF | `<factorial-output>/<section>/panels/Figure{S2D,S7D}.pdf` | fit and render |
 | Table S4, term summaries, within-chromosome correlations, sample roster and provenance | `<factorial-output>/supplementary_tables/TableS4*.csv`<br>`<factorial-output>/samples.csv`<br>`<factorial-output>/input_sha256.csv` | fit and render |
 
 **Command examples** (not executed by this documentation audit):
@@ -1545,7 +1545,7 @@ Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periport
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Figure 4B and its source data | `<output>/panels/Figure4B.{pdf,svg,png}`<br>`<output>/source_data/Figure4B_{points,summary,fields}.csv` | all |
+| Figure 4B and its source data | `<output>/panels/Figure4B.pdf`<br>`<output>/source_data/Figure4B_{points,summary,fields}.csv` | all |
 | Segmentation, tests and tile summaries | `<output>/tables/`<br>`<output>/segment_maps/`<br>`<output>/qc_segment/` | all |
 | Rule comparison, overview and dot-plot figures | `<output>/figures/` | all |
 | Published 9 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` | promoted copy |
@@ -1603,7 +1603,7 @@ Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Panels | `<output>/panels/Figure4{H,I,J}.{pdf,svg,png}`<br>`<output>/panels/FigureS22{A,F,G,H}.{pdf,svg,png}` | all |
+| Panels | `<output>/panels/Figure4{H,I,J}.pdf`<br>`<output>/panels/FigureS22{A,F,G,H}.pdf` | all |
 | Tables and source data | `<output>/tables/TableS26_expt4_ion_statistics.csv`<br>`<output>/tables/TableS26_expt2_ion_statistics.csv`<br>`<output>/tables/msms_identifications_linked.csv`<br>`<output>/tables/category_counts.csv`<br>`<output>/tables/S22E_interaction_statistics.csv`<br>`<output>/tables/expt2_expt4_agreement.csv`<br>`<output>/source_data/` | all |
 | Published 10 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` | promoted copy |
 
@@ -1715,7 +1715,7 @@ Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonad
 | Output | Location | Mode |
 | --- | --- | --- |
 | Table S15 panel component, statistics and checks | `<output>/tables/TableS15_enzyme_panel.csv`<br>`<output>/tables/enzyme_panel_statistics.csv`<br>`<output>/tables/enzyme_panel_cited_values.csv` | --output |
-| Figure S10A-C panels and source data | `<output>/panels/FigureS10{A,B,C}.{pdf,svg,png}`<br>`<output>/source_data/FigureS10{A,B,C}.csv`<br>`<output>/source_data/FigureS10A_background.csv`<br>`<output>/source_data/FigureS10A_group_counts.csv`<br>`<output>/source_data/FigureS10C_highest_cell_type.csv` | --output |
+| Figure S10A-C panels and source data | `<output>/panels/FigureS10{A,B,C}.pdf`<br>`<output>/source_data/FigureS10{A,B,C}.csv`<br>`<output>/source_data/FigureS10A_background.csv`<br>`<output>/source_data/FigureS10A_group_counts.csv`<br>`<output>/source_data/FigureS10C_highest_cell_type.csv` | --output |
 | Published 12 December 2026 run | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/` | promoted copy |
 
 **Command examples** (not executed by this documentation audit):
@@ -2272,7 +2272,7 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Canonical Figure 6I (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
+| Canonical Figure 6I (PDF and SVG), two A4 PDF panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2316,7 +2316,7 @@ Render the December whole-liver lipid interaction, anchor trajectories and class
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three PDF, SVG and PNG panels and the 6I network reference, with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
+| Three PDF panels and the 6I network reference, with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2370,7 +2370,7 @@ Render 46 revised figure labels from released estimates, retained assay results 
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Section-organized PDF, SVG, 300-dpi PNG, plot data, upstream-file ledger and SHA256 manifest | `<saved-panel-output>/` | all or selected labels |
+| Section-organized PDF (and SVG for Figure 5D), plot data, upstream-file ledger and SHA256 manifest | `<saved-panel-output>/` | all or selected labels |
 
 **Command examples** (not executed by this documentation audit):
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import ROOT, RUNS, input_ledger
+from index_manuscript_replays import ROOT, RUNS, input_ledger, panel_formats
 
 
 def stage(destination):
@@ -34,7 +34,7 @@ def stage(destination):
             for label in labels.split():
                 files = [r for r in rows if r["reference"] == "Fig" + label]
                 data = list(sources.glob(f"Figure{label}_*.csv"))
-                if not data or sorted(r["format"] for r in files) != ["pdf", "png", "svg"]:
+                if not data or sorted(r["format"] for r in files) != sorted(panel_formats("Fig" + label)):
                     raise ValueError(f"Incomplete release for {label}")
                 for path in data:
                     shutil.copy(path, run / "source_data")

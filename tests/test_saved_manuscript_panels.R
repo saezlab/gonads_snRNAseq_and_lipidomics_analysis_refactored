@@ -57,6 +57,19 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
   msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
 
+# Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
+local({
+  folder <- tempfile("panel_formats_")
+  dir.create(folder)
+  on.exit(unlink(folder, recursive = TRUE), add = TRUE)
+  plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
+    ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
+  for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
+  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5D.svg", "Figure5F.pdf")))
+  svg <- readLines(file.path(folder, "Figure5D.svg"))
+  stopifnot(sum(grepl("<text", svg)) == 2L, sum(grepl("one</tspan><tspan[^>]*>label</tspan></text>", svg)) == 1L)
+})
+
 args <- commandArgs(TRUE)
 stopifnot(length(args) <= 1L)
 if (length(args)) {
@@ -65,10 +78,11 @@ if (length(args)) {
   source <- io$csv(file.path(out, "panel_sources.csv"))
   inputs <- io$csv(file.path(out, "panel_inputs.csv"))
   hashes <- io$csv(file.path(out, "input_sha256.csv"))
-  stopifnot(setequal(manifest$panel, expected), nrow(manifest) == 3L * length(expected),
+  stopifnot(setequal(manifest$panel, expected), nrow(manifest) == length(expected) + sum(paste0("Figure", expected) %in% manuscript_svg_panels),
     setequal(source$panel, expected), setequal(inputs$panel, expected), setequal(inputs$path, hashes$path),
     all(file.exists(file.path(out, c(manifest$file, source$path)))), !anyDuplicated(manifest$file),
-    all(vapply(split(manifest$format, manifest$panel), setequal, logical(1L), c("PDF", "SVG", "PNG"))),
+    all(expected %in% manifest$panel[manifest$format == "PDF"]),
+    setequal(paste0("Figure", manifest$panel[manifest$format != "PDF"]), intersect(paste0("Figure", expected), manuscript_svg_panels)),
     all(vapply(hashes$path, digest::digest, character(1L), algo = "sha256", file = TRUE, USE.NAMES = FALSE) == hashes$sha256))
 }
 cat("Saved manuscript panel source checks passed.\n")

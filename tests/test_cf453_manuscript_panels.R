@@ -35,7 +35,7 @@ test_cf453_manuscript_panels <- function() {
   manifest <- utils::read.csv(file.path(output, "panel_manifest.csv"))
   sources <- unique(manifest$source_table)
   stopifnot(
-    nrow(manifest) == 7L, all(c("PDF", "SVG", "PNG") %in% manifest$format[manifest$panel == "Figure6I"]), all(file.exists(file.path(output, manifest$file))),
+    nrow(manifest) == 4L, setequal(manifest$format[manifest$panel == "Figure6I"], c("PDF", "SVG")), all(file.exists(file.path(output, manifest$file))),
     identical(unname(tools::md5sum(file.path(output, sources))),
               unname(tools::md5sum(file.path(release, sources))))
   )

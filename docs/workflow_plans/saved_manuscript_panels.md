@@ -61,7 +61,8 @@ Each output uses the first Results section assigned to that label in the
 
 ## Exports and prerequisites
 
-Each panel has PDF, SVG and 300-dpi PNG files and one or more plotted CSVs.
+Each panel has a PDF and one or more plotted CSVs. Figure 5D also has an SVG in which
+each multi-line label is one text object, because Illustrator splits the labels of its PDF.
 The run writes `panel_manifest.csv`, `panel_sources.csv`, `panel_inputs.csv`,
 `input_sha256.csv` and R session information. It rechecks the inputs after
 rendering and moves the complete export to the fresh destination on success.

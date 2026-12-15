@@ -4,9 +4,9 @@
 usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
 reads  <parts_dir>/*.map.npz from fish_zone_segment.py (label 0 background,
        1 excluded tissue, 2 PC, 3 PP; 5.2 um/px)
-writes <out_prefix>.pdf/.svg/.png       full panel: black rectangle with a
+writes <out_prefix>.pdf       full panel: black rectangle with a
                                         3 mm field of every section + dot plot below
-       <out_prefix>_plot.pdf/.svg/.png  dot plot only
+       <out_prefix>_plot.pdf  dot plot only
        <out_prefix>_points.csv, <out_prefix>_summary.csv, <out_prefix>_fields.csv
 
 Same layout as the original 4B (segmented tissue on black above, one dot per
@@ -194,18 +194,14 @@ axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2, solid_capstyle="butt
 axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS - 1.5)
 axp = fig.add_axes([left, 0.36 / fig_h * 1.0 + 0.0, right - left, (plot_h - 0.45) / fig_h])
 draw_plot(axp, FS)
-for ext in ("pdf", "svg"):
-    fig.savefig(f"{out}.{ext}", dpi=600)
-fig.savefig(f"{out}.png", dpi=600)
+fig.savefig(f"{out}.pdf", dpi=600)
 plt.close(fig)
 
 # plot only
 fig, ax = plt.subplots(figsize=(62 / 25.4, 50 / 25.4))
 fig.subplots_adjust(left=left, right=right, top=0.97, bottom=0.2)
 draw_plot(ax, FS)
-for ext in ("pdf", "svg"):
-    fig.savefig(f"{out}_plot.{ext}")
-fig.savefig(f"{out}_plot.png", dpi=300)
+fig.savefig(f"{out}_plot.pdf")
 plt.close(fig)
 
 pts.to_csv(f"{out}_points.csv", index=False)

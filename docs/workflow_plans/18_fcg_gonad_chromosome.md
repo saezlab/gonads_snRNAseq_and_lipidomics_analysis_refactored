@@ -51,10 +51,10 @@ Rscript scripts/workflows/18_fcg_gonad_chromosome.R --validate-only
 Use a fresh destination for the render. Validation fits both models and
 cross-checks both parameterizations in memory. The public split CSVs, lipid
 matrix and shared metadata supply the models. Packages are limma, readr, readxl, dplyr, ggplot2,
-ggrepel, patchwork, scales, digest, jsonlite, svglite and ragg.
+ggrepel, patchwork, scales, digest, jsonlite, and svglite.
 
-- `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2D.{pdf,svg,png}`
-- `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS7D.{pdf,svg,png}`
+- `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2D.pdf`
+- `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS7D.pdf`
 - `supplementary_tables/TableS4.csv` with one row per assay and feature,
   residual SD before moderation and all five contrasts. The two panels use the main-effect and interaction
   columns from this same table.

@@ -284,9 +284,8 @@ cf453_manuscript_figure6e <- function(lipids, network) {
       labeller = ggplot2::as_labeller(strip_titles, default = ggplot2::label_parsed)
     ) +
     ggplot2::labs(
-      # Literal subscript two: plotmath subscripts break apart on the Illustrator import.
-      # plotmath subscript: Arial has no U+2082, which the PDF draws as an empty box
-      x = expression("Whole-liver lipid abundance, " * log[2] * "(WD/SD)"),
+      # Plain "log2": a plotmath subscript breaks apart in Illustrator, and Arial has no subscript two.
+      x = "Whole-liver lipid abundance, log2(WD/SD)",
       y = expression("Pearson correlation (" * italic(r) * ")")
     ) +
     # Figure 6 house style: 7 pt type, no in-panel title or footnote (both live in the legend).

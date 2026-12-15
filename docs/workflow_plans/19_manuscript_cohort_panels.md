@@ -7,7 +7,7 @@ Each cohort is independent. Select particular panels with `--panels=CSV` and
 set an input filename explicitly with the corresponding `--KEY=PATH`.
 Use `--validate-only` for the same input and numerical checks in memory or
 `--output=FRESH_DIRECTORY` for a render. The output contains section-organized
-PDF, SVG and 300 dpi PNG panels, plotted source CSVs, supplementary tables,
+PDF panels, plotted source CSVs, supplementary tables,
 input SHA-256 values, and R session information. Sorted-fraction mode renders
 S22C when the executed RNA fit is supplied and exports the S22D lipid source data.
 
@@ -331,7 +331,7 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 ## Local assay replay
 
 `--cohort=assays` replays twelve panels from James's figure scripts using
-the project-local source files. It exports the panel PDFs, SVGs and PNGs
+the project-local source files. It exports the panel PDFs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
 

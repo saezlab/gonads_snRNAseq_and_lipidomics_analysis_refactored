@@ -90,8 +90,8 @@ together with igraph, ggplot2, scales, digest, jsonlite, svglite and ragg.
 Validation re-extracts the grid and verifies the selected networks and diagram
 sources in memory. The render publishes to a fresh destination.
 
-- Section 03's `panels/FigureS12B.{pdf,svg,png}` and
-  `panels/FigureS13A.{pdf,svg,png}`.
+- Section 03's `panels/FigureS12B.pdf` and
+  `panels/FigureS13A.pdf`.
 - `source_data/FigureS12B_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
 - `supplementary_tables/TableS17.csv` and `TableS17_node_membership.csv`.
 - `run_manifest.json`, `input_sha256.csv` and `sessionInfo.txt` at the run root.

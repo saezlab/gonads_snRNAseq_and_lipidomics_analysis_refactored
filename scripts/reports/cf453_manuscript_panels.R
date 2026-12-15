@@ -10,7 +10,6 @@ source("scripts/reports/manuscript_panel_io.R")
 cf453_manuscript_export <- function(panel, output) {
   source_table <- file.path("source_data", paste0(panel$stem, "_source.csv"))
   pdf <- file.path("panels", paste0(panel$stem, "_A4.pdf"))
-  png <- file.path("panels", paste0(panel$stem, "_A4.png"))
   utils::write.csv(panel$source, file.path(output, source_table), row.names = FALSE)
   # Cairo/Quartz PDF (as for the canonical panels): WinAnsi cannot encode the subscript two in log2.
   ggplot2::ggsave(
@@ -18,21 +17,16 @@ cf453_manuscript_export <- function(panel, output) {
     width = panel$width_mm, height = panel$height_mm, units = "mm",
     device = function(filename, width, height, ...) manuscript_panel_pdf(filename, width, height, "white")
   )
-  ggplot2::ggsave(
-    file.path(output, png), panel$plot,
-    width = panel$width_mm, height = panel$height_mm, units = "mm",
-    device = ragg::agg_png, dpi = panel$dpi, bg = "white"
-  )
   data.frame(
     panel = sub("_.*$", "", panel$stem),
-    file = c(pdf, png), format = c("PDF", "PNG"),
+    file = pdf, format = "PDF",
     width_mm = panel$width_mm, height_mm = panel$height_mm,
     source_table = source_table
   )
 }
 
 # The canonical manuscript Figure 6I: the same plot as the A4 layout, with every text layer in the
-# manuscript panel font and exported as PDF, SVG and PNG for results/figure_panels.
+# manuscript panel font and exported as PDF and SVG for results/figure_panels.
 cf453_manuscript_canonical_6e <- function(panel, output) {
   plot <- panel$plot + ggplot2::theme(text = ggplot2::element_text(family = manuscript_panel_font))
   for (index in seq_along(plot$layers)) {

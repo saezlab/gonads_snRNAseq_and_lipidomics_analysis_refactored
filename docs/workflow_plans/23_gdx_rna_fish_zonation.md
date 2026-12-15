@@ -90,15 +90,15 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.{pdf,svg,png}` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
+| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |
 | `tables/segment_tiles.csv`, `tables/segment_tile_summary.csv` | % PP per 1 mm tile and per-section tile summaries |
 | `tables/segment_summary_stdout.txt` | Group means and the printed test tables |
-| `figures/fish_zone_segment.{pdf,png}` | % PP under the three rules, and tile distributions per mouse |
+| `figures/fish_zone_segment.pdf` | % PP under the three rules, and tile distributions per mouse |
 | `figures/gdx_fish_segmentation_overview.jpg` | All 17 segmented sections at one scale |
-| `figures/Figure4B_dotplot_only.{pdf,svg,png}` | The Figure 4B dot plot without the image fields |
+| `figures/Figure4B_dotplot_only.pdf` | The Figure 4B dot plot without the image fields |
 | `segment_maps/*.map.npz` | Label maps (5.2 µm per pixel): input for `--from-segmentation` |
 | `qc_segment/*.png` | Per slide: raw composite, segmentation and % PP per tile (full runs only) |
 | `input_sha256.csv`, `run_manifest.json` | Input hashes, repository commit, scheduler and package versions |

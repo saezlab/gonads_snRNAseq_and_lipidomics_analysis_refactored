@@ -151,16 +151,14 @@ fi
 
 # statistics, overview and Figure 4B (all read the segmentation only)
 $RUNPY code/fish_zone_segment_summary.py tables > tables/segment_summary_stdout.txt
-mv tables/fish_zone_segment.pdf tables/fish_zone_segment.png figures/
+mv tables/fish_zone_segment.pdf figures/
 $RUNPY code/fish_overview_figure.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
   figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
 mkdir -p work/figure4b
 $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
   tables/segment_tests.csv work/figure4b/Figure4B > logs/figure4b_stdout.txt
-for e in pdf svg png; do
-  mv "work/figure4b/Figure4B.$e" panels/
-  mv "work/figure4b/Figure4B_plot.$e" "figures/Figure4B_dotplot_only.$e"
-done
+mv work/figure4b/Figure4B.pdf panels/
+mv work/figure4b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
 mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/figure4b/Figure4B_fields.csv source_data/
 [ -z "$(ls -A qc_segment)" ] && rmdir qc_segment
 

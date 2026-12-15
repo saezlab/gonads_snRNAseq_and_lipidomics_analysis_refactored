@@ -3021,8 +3021,8 @@
       ],
       "outputs": [
         {
-          "name": "Figures S2D and S7D as PDF, SVG and PNG",
-          "paths": ["<factorial-output>/<section>/panels/Figure{S2D,S7D}.{pdf,svg,png}"],
+          "name": "Figures S2D and S7D as PDF",
+          "paths": ["<factorial-output>/<section>/panels/Figure{S2D,S7D}.pdf"],
           "mode": "fit and render"
         },
         {
@@ -3596,7 +3596,7 @@
         {
           "name": "Figure 4B and its source data",
           "paths": [
-            "<output>/panels/Figure4B.{pdf,svg,png}",
+            "<output>/panels/Figure4B.pdf",
             "<output>/source_data/Figure4B_{points,summary,fields}.csv"
           ],
           "mode": "all"
@@ -3703,8 +3703,8 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/Figure4{H,I,J}.{pdf,svg,png}",
-            "<output>/panels/FigureS22{A,F,G,H}.{pdf,svg,png}"
+            "<output>/panels/Figure4{H,I,J}.pdf",
+            "<output>/panels/FigureS22{A,F,G,H}.pdf"
           ],
           "mode": "all"
         },
@@ -3904,7 +3904,7 @@
         {
           "name": "Figure S10A-C panels and source data",
           "paths": [
-            "<output>/panels/FigureS10{A,B,C}.{pdf,svg,png}",
+            "<output>/panels/FigureS10{A,B,C}.pdf",
             "<output>/source_data/FigureS10{A,B,C}.csv",
             "<output>/source_data/FigureS10A_background.csv",
             "<output>/source_data/FigureS10A_group_counts.csv",
@@ -5160,7 +5160,7 @@
       ],
       "outputs": [
         {
-          "name": "Canonical Figure 6I (PDF, SVG, PNG), two A4 vector and PNG panels, source tables and input hashes",
+          "name": "Canonical Figure 6I (PDF and SVG), two A4 PDF panels, source tables and input hashes",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
           ],
@@ -5234,7 +5234,7 @@
       ],
       "outputs": [
         {
-          "name": "Three PDF, SVG and PNG panels and the 6I network reference, with source tables, placement manifest, input hashes and counts",
+          "name": "Three PDF panels and the 6I network reference, with source tables, placement manifest, input hashes and counts",
           "paths": ["<figure6-output>/"],
           "mode": "plot-only"
         }
@@ -5435,7 +5435,7 @@
       ],
       "outputs": [
         {
-          "name": "Section-organized PDF, SVG, 300-dpi PNG, plot data, upstream-file ledger and SHA256 manifest",
+          "name": "Section-organized PDF (and SVG for Figure 5D), plot data, upstream-file ledger and SHA256 manifest",
           "paths": [
             "<saved-panel-output>/"
           ],

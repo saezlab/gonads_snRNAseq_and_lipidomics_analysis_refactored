@@ -4,6 +4,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Canonical panels are PDF. These two also have an SVG, because Illustrator splits the text of their PDF.
+# Keep in step with manuscript_svg_panels in scripts/reports/manuscript_panel_io.R.
+SVG_PANELS = {"Fig5D", "Fig6I"}
+
+
+def panel_formats(reference):
+    return {"pdf", "svg"} if reference in SVG_PANELS else {"pdf"}
+
 
 def release(root=ROOT):
     return json.loads((Path(root) / "scripts/config/analysis_release.json").read_text())

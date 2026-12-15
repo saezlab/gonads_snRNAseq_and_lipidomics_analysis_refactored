@@ -135,7 +135,7 @@ selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
 `stat5ca_feminisation.csv`, `gonadal_vs_chromosomal_attenuation.csv`,
 `named_enzymes.csv`, `gh_pulse_library_agreement.csv` and
 `TableS32_gh_stat5_public_reanalysis.csv` (Table S32: the per-gene columns of
-the merged table); panels `panels/FigureS7G`–`J` (PDF, PNG, SVG; plain renders
+the merged table); panels `panels/FigureS7G`–`J` (PDF; plain renders
 from the tables above: G same axis with Elovl3 and Cers6 circled, H gonadal
 versus chromosomal attenuation, I GH-pulse enrichment by expression decile,
 J STAT5ca feminisation) with their data in `source_data/FigureS7G.csv`–`J.csv`;

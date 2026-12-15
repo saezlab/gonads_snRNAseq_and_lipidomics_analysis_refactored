@@ -10,13 +10,43 @@ manuscript_panel_pdf <- function(filename, width, height, bg) {
   }
 }
 
+# Panels are exported as PDF. These two also need SVG: in Illustrator their PDF text splits into pieces. Keep
+# the list in step with SVG_PANELS in scripts/maintenance/repository_paths.py.
+manuscript_svg_panels <- c("Figure5D", "Figure6I")
+
+# R devices write each line of a label as its own text object. Join consecutive lines that share a position and
+# style into one <text> with a <tspan> per line, so that Illustrator opens each label as one object.
+manuscript_panel_merge_svg_labels <- function(file) {
+  svg <- readLines(file, encoding = "UTF-8", warn = FALSE)
+  svg <- gsub(" textLength='[^']*' lengthAdjust='[^']*'", "", svg)
+  pattern <- "^<text x='([^']*)' y='([^']*)'([^>]*)>(.*)</text>$"
+  is_text <- grepl(pattern, svg)
+  part <- function(i) ifelse(is_text, sub(pattern, paste0("\\", i), svg), NA)
+  x <- part(1L); y <- suppressWarnings(as.numeric(part(2L))); style <- part(3L); label <- part(4L)
+  size <- suppressWarnings(as.numeric(sub(".*font-size: ([0-9.]+)px.*", "\\1", style)))
+  n <- length(svg)
+  step <- c(NA, diff(y))
+  joined <- c(FALSE, is_text[-1L] & is_text[-n]) & x == c(NA, x[-n]) & style == c(NA, style[-n]) &
+    step > 0 & step < 1.6 * size
+  joined[is.na(joined)] <- FALSE
+  for (group in split(seq_len(n), cumsum(!joined))) {
+    if (length(group) < 2L) next
+    spans <- sprintf("<tspan x='%s' y='%s'>%s</tspan>", x[group], part(2L)[group], label[group])
+    svg[group[1L]] <- sprintf("<text x='%s' y='%s'%s>%s</text>", x[group[1L]], part(2L)[group[1L]],
+      style[group[1L]], paste(spans, collapse = ""))
+  }
+  writeLines(svg[!joined], file, useBytes = TRUE)
+}
+
 manuscript_panel_graphics <- function(plot, stem, width, height) {
-  devices <- list(pdf = manuscript_panel_pdf, svg = svglite::svglite, png = ragg::agg_png)
+  devices <- list(pdf = manuscript_panel_pdf)
+  if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
   for (index in seq_along(devices)) {
     ggplot2::ggsave(files[index], plot, width = width, height = height,
-      units = "mm", device = devices[[index]], dpi = 300, bg = "white")
+      units = "mm", device = devices[[index]], bg = "white")
   }
+  if ("svg" %in% names(devices)) manuscript_panel_merge_svg_labels(paste0(stem, ".svg"))
   invisible(files)
 }
 

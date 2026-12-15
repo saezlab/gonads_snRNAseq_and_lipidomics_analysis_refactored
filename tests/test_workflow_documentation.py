@@ -130,13 +130,13 @@ class ManuscriptIndex(unittest.TestCase):
             with (root / index.CANON / "panel_manifest.csv").open("w", newline="") as stream:
                 writer = csv.writer(stream)
                 writer.writerow(("reference", "format", "file", "sha256"))
-                for fmt in ("pdf", "svg", "png"):
+                for fmt in ("pdf",):
                     relative = f"FigureS7/FigureS7E.{fmt}"
                     data = fmt.encode()
                     (root / index.CANON / relative).write_bytes(data)
                     inventory.add(f"{index.CANON}/{relative}")
                     writer.writerow(("FigS7E", fmt, relative, hashlib.sha256(data).hexdigest()))
-            self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 3)
+            self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
             (asset_dir / "FigureS7E.pdf").write_bytes(b"edited")

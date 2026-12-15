@@ -2297,12 +2297,12 @@
       "15": "16cfb5efddcd493c7c67505cc80e6b81da3a34291b4bb63030a4a1ad72c7dfc4",
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
-      "18": "2a10143aaf1b74b96e3543178a57f97c3c4d151775d945c54227b0eca7ce082f",
-      "19": "4cd9ede4a3ae764b4fa94c64e62ee537d9aaedce3ee2d485fa14df7039673367",
-      "23": "f55947ecb1522afcf82793444baa3f869116ed37683c84256ed836d3a4cfecb4",
+      "18": "06c8f9b7f80cb8b41482501cbdf75469a8ef35e21603a4e7f4a97381c9957bbb",
+      "19": "208622f14f2c8af8641a4d74b6669c6ce4235437763fab419aeb621f95c9ae3e",
+      "23": "ea4c9da4c125bb5feb98c84ef18bfaa9774682bf31432ef33f0b4ceae514163f",
       "24": "28840eeea72fcbda191722844289a4e88f56e3ae0f299e68c895f7eee09dc097",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
-      "26": "6c196970cf130d89d14a2708cd283714a2ddd5f92f87a5f385979dc9ea26d1b3",
+      "26": "adbfee830342e43c05f0abb79f6ba879d815e946732a89d52fbd8c4f3c9766ee",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
@@ -2310,16 +2310,16 @@
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "4c80a695195567d9aa7a464d275d74c6293e84bc74fc3d3a00b1720e44a9bc5f",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "f4107c5c63ac92bc5c8f4e56ef8650400301e2b896470b152ae726f9bf4622c3",
-      "6BE_revised": "ca659f4535d4dd6ff95e8fc954db9dd647e41c907d2a1c1c53de91dd503c4375",
+      "6BE_manuscript": "295d22fa51c8febf7aa0087aa912f7bb93a1a3e041535729060dd9717a305756",
+      "6BE_revised": "22de29bb3f6e30254acd4fe56299da59adc97402ad444367b765175ece02c3f2",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "10205432f670907bc7566ca37e68f93d44f10a04aebb4fd43835b68366a5d49f",
+      "MOON_MANUSCRIPT": "1cec2856c92798dc1a8061dafffb9167e1b848b0944cd175d62a99c14459ddf5",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "5c1bfd889e8336c73376b5105ad2611383fd1c55aa49062db6648801bd2a38e5"
+      "saved_manuscript_panels": "685550afde6850a19e53ec9bb332ecd188855bd0a8fa6d4fbdcc66d072a84ece"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -2334,14 +2334,14 @@
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
       "scripts/figures": "5cb193dd949b14c18ed80d543aaa5132bcfc63a76179155502eeafe844f34d3e",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
-      "scripts/maintenance": "5d299e4c10be0bc3eba590c0f357f76303fac9038cc53a7106d3a2b0cc9387c8",
+      "scripts/maintenance": "233139d746e36f9ece5d6e7fa581c1ef76a6b3d16557bdef2fa97f2699e4371b",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "cffbddf09c055c5e45511d944d7087f7bd08891a2c25f4d335836fcae2dc794e",
+      "scripts/reports": "4e57330e2cfca854642abcd360e6e5f3e40ff100d039f3959cd91e7bd5f11ca9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "ef2fc3f7d83361a9c71fe63eda3195c75385826e079144f1684d4b43f9c48c12"
+      "tests": "e56961c46301cf7dce93bf0a19fc0a16774a529891fc62a1a54be2a3a89aeaba"
     }
   }
 }

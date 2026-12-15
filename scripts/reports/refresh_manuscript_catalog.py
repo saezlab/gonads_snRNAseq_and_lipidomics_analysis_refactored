@@ -11,8 +11,8 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import (FORMATS, ROOT, RUNS, input_ledger, replay_entries, replay_reference,
-                                      table_directories)
+from index_manuscript_replays import (FORMATS, ROOT, RUNS, input_ledger, replay_entries, panel_formats,
+                                      replay_reference, table_directories)
 
 
 MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
@@ -169,6 +169,8 @@ def catalog_entries(spec, entries, replays, paths):
         for source, digest in files:
             if source.suffix in FORMATS:
                 fmt = source.suffix[1:]
+                if fmt not in panel_formats(ref):
+                    continue
                 if fmt in graphics:
                     raise ValueError(f"Repeated {fmt} panel for {ref}")
                 graphics[fmt] = dict(artifact(PANEL_ROOT / path.with_suffix(source.suffix), digest),
@@ -177,8 +179,8 @@ def catalog_entries(spec, entries, replays, paths):
                 data.append(artifact(source, digest))
         source_tables = entry.get("replay_source_tables", [])
         if run:
-            if set(graphics) != {fmt[1:] for fmt in FORMATS}:
-                raise ValueError(f"Expected a verified PDF, SVG and PNG for {ref}")
+            if set(graphics) != panel_formats(ref):
+                raise ValueError(f"Expected a verified file per format for {ref}: {sorted(panel_formats(ref))}")
             if any(not tables[table]["files"] for table in source_tables) or not (data or source_tables):
                 raise ValueError(f"Missing replay source data for {ref}")
             if not data:
