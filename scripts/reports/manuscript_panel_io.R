@@ -83,6 +83,21 @@ msp_sparse_labels <- function(labelled) {
   function(x) ifelse(vapply(x, function(v) any(abs(v - labelled) < 1e-9), TRUE), sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE)), "")
 }
 
+# First-submission corner labels for a sex-by-zonation scatter: the pericentral and periportal ends of the
+# x axis named in each corner, coloured by the sex the half belongs to (ovaries above, testes below).
+msp_zone_corner_labels <- function(size = 7) {
+  corners <- data.frame(label = c("PC", "PP", "PC", "PP"), x = c(-Inf, Inf, -Inf, Inf), y = c(Inf, Inf, -Inf, -Inf),
+    hjust = c(-.45, 1.45, -.45, 1.45), vjust = c(1.5, 1.5, -.7, -.7),
+    colour = unname(GONADAL_COLORS[c("Ovaries", "Ovaries", "Testes", "Testes")]))
+  ggplot2::geom_text(data = corners, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+    colour = corners$colour, hjust = corners$hjust, vjust = corners$vjust, size = size, size.unit = "pt",
+    family = manuscript_panel_font)
+}
+
+# Minus signs as the typographic U+2212 used everywhere else in the panels, for axes whose breaks are all
+# labelled (msp_sparse_labels already does this for the sparse first-submission axes).
+msp_minus_labels <- function(x) sub("^-", "−", format(x, trim = TRUE, drop0trailing = TRUE))
+
 # Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
 # column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
 # the text, or at lead_x, lead_y where those are given.

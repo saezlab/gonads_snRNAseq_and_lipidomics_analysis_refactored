@@ -6,6 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
+| 16 December 2026 (same branch, before its push) | after `669c256` (branch `james/first-submission-style`) | [2026-12-16_first_submission_panel_typography.md](2026-12-16_first_submission_panel_typography.md) (1C, 2D, S6A minus signs; 4D corner labels and x axis; 5F labels and score precision) |
 | 16 December 2026 (same branch, before its push) | after `3898489` (branch `james/first-submission-style`) | [2026-12-16_supplement_renumbering.md](2026-12-16_supplement_renumbering.md) (supplementary figures combined, 24 to 19; old-to-new table) |
 | 16 December 2026 (same branch, before its push) | `882c728..` (branch `james/first-submission-style`) | [2026-12-16_figure6_gene_lipid.md](2026-12-16_figure6_gene_lipid.md) (Figure 6H–K: stable and diet-sensitive gene-lipid associations; class panel moved to S24D, now S19D) |
 | 15 December 2026 (stacked on the Figure 6 restyle pull request) | `81a2a76..` (branch `james/first-submission-style`) | [2026-12-15_since_81a2a76.md](2026-12-15_since_81a2a76.md) (main-figure panels restyled to the first-submission format) |

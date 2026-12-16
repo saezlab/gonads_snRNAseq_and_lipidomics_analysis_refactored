@@ -52,7 +52,9 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   d$contrast <- factor(d$contrast, levels = names(titles))
   line$contrast <- factor(line$contrast, levels = names(titles))
   s$contrast <- factor(s$contrast, levels = names(titles))
-  s$label <- if (supplementary) sprintf("r = %.3f\np = %s", s$r, msp_format_p(s$p_value)) else sprintf("r = %.3f", s$r)
+  # Typographic minus, as on the axis ticks.
+  s$label <- if (supplementary) sprintf("r = %s\np = %s", sub("^-", "−", sprintf("%.3f", s$r)), msp_format_p(s$p_value)) else
+    sprintf("r = %s", sub("^-", "−", sprintf("%.3f", s$r)))
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
     ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
       fill = "grey70", alpha = .58) +
@@ -61,6 +63,8 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     ggplot2::geom_text(data = s, ggplot2::aes(label = label), x = Inf, y = Inf, inherit.aes = FALSE,
       hjust = 1.10, vjust = 1.2, family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+    ggplot2::scale_x_continuous(labels = msp_minus_labels) +
+    ggplot2::scale_y_continuous(labels = msp_minus_labels) +
     ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Gonadectomy vs intact (t)") + msp_theme()
   if (supplementary) {
     p <- p + ggplot2::facet_wrap(~contrast, labeller = ggplot2::as_labeller(titles)) +

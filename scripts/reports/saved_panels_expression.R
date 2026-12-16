@@ -85,9 +85,12 @@ msp_expression_agreement <- function(panel, io, paths) {
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = .62, stroke = 0, alpha = .60) +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black", fill = "grey65", linewidth = .38) +
-    ggplot2::annotate("text", x = -Inf, y = Inf, label = sprintf("Pearson r = %.2f", summary$r),
+    # Typographic minus, as on the axis ticks.
+    ggplot2::annotate("text", x = -Inf, y = Inf, label = sprintf("Pearson r = %s", sub("^-", "−", sprintf("%.2f", summary$r))),
       hjust = -.1, vjust = 1.3, family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+    ggplot2::scale_x_continuous(labels = msp_minus_labels) +
+    ggplot2::scale_y_continuous(labels = msp_minus_labels) +
     ggplot2::labs(x = "FCG hepatocyte gonadal sex bias (t)",
       y = if (gdx) "Male gonadectomy vs intact (t)" else "Bulk-liver protein sex bias (t)") + msp_theme()
   if (gdx) {
@@ -206,8 +209,12 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(size = 1.05) +
     msp_placed_labels(d, placement, "gene", "zonation_logfc", "sex_logfc", colours, gap = .06, size = 7, face = "italic") +
+    # First-submission corner labels: they name the end of the zonation axis each corner belongs to,
+    # red above the sex-bias threshold (ovaries) and blue below it (testes).
+    msp_zone_corner_labels() +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
+    # Label the positive end at 2: the data stop short of 4, so the 4 break is never drawn.
+    ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 2))) +
     ggplot2::scale_y_continuous(breaks = seq(-4, 8, 2), labels = msp_sparse_labels(c(-4, 0, 4, 8)), limits = c(-4, NA)) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   msp_panel(p, d, 64, 61)

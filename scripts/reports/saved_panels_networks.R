@@ -254,8 +254,10 @@ msp_lipid_validation <- function(panel, io, paths) {
     ticks <- list(x = c(-.7, 0, .7), y = c(-15, 0, 15))
     labels <- c("BMP(22:6_22:6)", "PC(18:0_18:1)", "PI(18:0_18:1)", "PI(36:1)", "PS(18:0_18:1)")
     y_axis <- c("in vitro", "knockdown effect (t-value)")
-    placement <- data.frame(lipid = labels, label_x = c(-.70, .74, .31, .46, .13), label_y = c(15.5, -13.3, -17.9, -15.8, -15.6),
-      hjust = c(0, 1, 1, 0, 1), lead_x = c(-.45, .50, NA, NA, NA), lead_y = c(14.5, -12.3, NA, NA, NA))
+    # The three PI/PS points sit together at the lower cap, so their labels are spread down the left and
+    # right margins instead of stacking on top of one another as they did in the revised draft.
+    placement <- data.frame(lipid = labels, label_x = c(-.70, .74, -.18, .74, -.18), label_y = c(15.5, -13.3, -18.4, -16.2, -16.6),
+      hjust = c(0, 1, 1, 1, 1), lead_x = c(-.45, .50, NA, .55, NA), lead_y = c(14.5, -12.3, NA, -15.4, NA))
   }
   msp_require(points, c("x", "t", "plot_t"), "lipid")
   stopifnot(nrow(stats) == 1L, all(is.finite(points$x) & abs(points$x) <= 1 & is.finite(points$t)),
@@ -277,7 +279,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
     ggplot2::geom_point(colour = colour, shape = 16, size = .95) +
-    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf("%.2g", score))),
+    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf("%.3g", score))),
       family = manuscript_panel_font, size = 7, size.unit = "pt", hjust = .5, vjust = 1, linewidth = .16,
       label.padding = grid::unit(1, "mm"), label.r = grid::unit(0, "mm")) +
     ggplot2::scale_x_continuous(breaks = seq(ticks$x[1L], ticks$x[3L], length.out = 5L), labels = msp_sparse_labels(ticks$x)) +
