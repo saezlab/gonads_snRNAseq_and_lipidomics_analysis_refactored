@@ -1173,7 +1173,7 @@ Rscript scripts/workflows/15_cf453_diet_impact_figure6.R --models-only --parent=
 - Public clone must regenerate ignored14/15 caches.
 - --plot-only ignores parent choice for loading: reads output/diet_analysis.rds.
 
-**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_lipid_response_pathology.R](../scripts/reports/cf453_lipid_response_pathology.R), [scripts/reports/cf453_sex_bias_by_diet.R](../scripts/reports/cf453_sex_bias_by_diet.R).
+**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_lipid_response_pathology.R](../scripts/reports/cf453_lipid_response_pathology.R), [scripts/reports/cf453_sex_bias_by_diet.R](../scripts/reports/cf453_sex_bias_by_diet.R), [scripts/reports/cf453_study_design_panel.R](../scripts/reports/cf453_study_design_panel.R).
 
 
 ## Workflow 16
