@@ -61,13 +61,13 @@ Each output uses the first Results section assigned to that label in the
   2026, so that S19 fits one page; the names are in `FigureS19B_matched.csv`). These summaries are conditional and descriptive.
 
 - Typography aligned with the first submission on 16 December 2026, with no change to
-  any plotted value: Figures 1C, 2D and S6A write the correlation annotation and their
-  axis tick labels with the typographic minus used elsewhere in the panels; Figure 4D
-  regains the four PC/PP corner labels (pericentral left, periportal right, ovary red
-  above and testis blue below the sex threshold) and labels its x axis at 2, the last
-  break the data reach; Figure 5F spreads the three lipid labels that share the lower
-  display cap along the panel margins, and its score box prints three significant
-  digits so that it matches the value quoted in the legend.
+  any plotted value: Figure 4D regains the four PC/PP corner labels (pericentral left,
+  periportal right, ovary red above and testis blue below the sex threshold) and labels
+  its x axis at 2, the last break the data reach; Figure 5F spreads the three lipid
+  labels that share the lower display cap along the panel margins, and its score box
+  prints three significant digits so that it matches the value quoted in the legend.
+  Figures 1C, 2D and S6A keep the hyphen of their published panels: James prefers those
+  exports and they stay on the shelf unchanged.
 
 ## Exports and prerequisites
 

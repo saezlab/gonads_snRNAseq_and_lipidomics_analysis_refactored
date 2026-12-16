@@ -85,12 +85,9 @@ msp_expression_agreement <- function(panel, io, paths) {
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = .62, stroke = 0, alpha = .60) +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black", fill = "grey65", linewidth = .38) +
-    # Typographic minus, as on the axis ticks.
-    ggplot2::annotate("text", x = -Inf, y = Inf, label = sprintf("Pearson r = %s", sub("^-", "−", sprintf("%.2f", summary$r))),
+    ggplot2::annotate("text", x = -Inf, y = Inf, label = sprintf("Pearson r = %.2f", summary$r),
       hjust = -.1, vjust = 1.3, family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_x_continuous(labels = msp_minus_labels) +
-    ggplot2::scale_y_continuous(labels = msp_minus_labels) +
     ggplot2::labs(x = "FCG hepatocyte gonadal sex bias (t)",
       y = if (gdx) "Male gonadectomy vs intact (t)" else "Bulk-liver protein sex bias (t)") + msp_theme()
   if (gdx) {

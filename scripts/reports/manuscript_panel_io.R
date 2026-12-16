@@ -94,10 +94,6 @@ msp_zone_corner_labels <- function(size = 7) {
     family = manuscript_panel_font)
 }
 
-# Minus signs as the typographic U+2212 used everywhere else in the panels, for axes whose breaks are all
-# labelled (msp_sparse_labels already does this for the sparse first-submission axes).
-msp_minus_labels <- function(x) sub("^-", "−", format(x, trim = TRUE, drop0trailing = TRUE))
-
 # Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
 # column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
 # the text, or at lead_x, lead_y where those are given.
