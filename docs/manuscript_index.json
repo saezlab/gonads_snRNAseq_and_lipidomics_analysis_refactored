@@ -612,15 +612,15 @@
       "refs": ["Fig6A"],
       "sections": ["06"],
       "title": "Standalone standard and Western diet study design",
-      "state": "schematic",
+      "state": "output",
+      "producer": "15",
       "workflows": ["14"],
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
         "scripts/reports/cf453_study_design_panel.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/Figure6A_diet_by_sex.pdf",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "The study-design cartoon is artwork. cf453_study_design_panel.R draws its diet-by-sex grid: liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
+      "note": "cf453_study_design_panel.R draws the diet-by-sex grid; the assay icons added below it are artwork. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
     },
     {
       "refs": ["Fig6B"],
@@ -2346,7 +2346,7 @@
       "12": "7b4d9147a443008f9064d2a86b2b0b02d574788dce536136b6f1a67bceb18324",
       "13": "d872d010e43bfaa6d9f3ea821403e48309ff640cb5ebcdf747443f0942e2f70f",
       "14": "0eb0ec3dbd6b448933bc91f1b6abee7fecd76c48fa1340488ce8d4b0570f68e8",
-      "15": "8d605583e40a6beb6f58c679096eb52f8dd4c813c4690d0771c645ad20fcc03d",
+      "15": "c64f8b4281c0c4064bb874cdf2126e29d09d1ba374469de89c6ab0b935ddec20",
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1a3bdcde7164c8964246524fd4747b151e7828bfc5d96a31e8fb289ff44ef1fa",

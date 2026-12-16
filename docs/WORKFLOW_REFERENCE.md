@@ -1139,7 +1139,7 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24B](../results/current_panels.md#figs24b), [Figure S24C](../results/current_panels.md#figs24c).
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24B](../results/current_panels.md#figs24b), [Figure S24C](../results/current_panels.md#figs24c).
 
 **Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
 

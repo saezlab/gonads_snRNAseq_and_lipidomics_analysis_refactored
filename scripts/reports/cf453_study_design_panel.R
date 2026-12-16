@@ -124,7 +124,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE)
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
-  manuscript_panel_graphics(sdp_plot(groups), file.path(output, "Figure6A_diet_by_sex"), 36, 41.6)
+  manuscript_panel_graphics(sdp_plot(groups), file.path(output, "Figure6A"), 36, 41.6)
   print(groups)
 }
 sdp_run()
