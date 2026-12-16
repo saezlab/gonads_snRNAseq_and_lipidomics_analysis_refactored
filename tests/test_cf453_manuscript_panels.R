@@ -39,7 +39,7 @@ test_cf453_manuscript_panels <- function() {
     identical(unname(tools::md5sum(file.path(output, sources))),
               unname(tools::md5sum(file.path(release, sources))))
   )
-  cat("Figure 6F and 6I source replay, selection and arrow geometry passed.\n")
+  cat("Figure 6F and 6K source replay, selection and arrow geometry passed.\n")
 }
 
 test_cf453_manuscript_panels()

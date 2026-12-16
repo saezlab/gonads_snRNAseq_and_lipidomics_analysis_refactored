@@ -1,4 +1,4 @@
-# Manuscript Figure 6F and 6I from saved CF453 results.
+# Manuscript Figure 6F and 6K from saved CF453 results.
 # Figure numbers here refer to the manuscript, and upstream CSV names retain Workflow 16 numbering.
 
 cf453_manuscript_lipid_contrasts <- function(tests) {
@@ -143,7 +143,7 @@ cf453_manuscript_figure6b <- function(lipids) {
        width_mm = 64, height_mm = 69, dpi = 600)
 }
 
-# Figure 6 sex x zone colours (dark = pericentral, light = periportal), shared with 6G and 6H.
+# Figure 6 sex x zone colours (dark = pericentral, light = periportal), shared with 6I and 6J.
 cf6e_colours <- c(female_PC = ZONATION_GONAD_COLORS[["OPC"]], female_PP = ZONATION_GONAD_COLORS[["OPP"]],
                   male_PC = ZONATION_GONAD_COLORS[["TPC"]], male_PP = ZONATION_GONAD_COLORS[["TPP"]])
 

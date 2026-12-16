@@ -7,7 +7,7 @@ folder holds the individual artwork for manual figure assembly.
 | Group | Tools | Current behavior |
 | --- | --- | --- |
 | Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 46 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
-| Revised Figure 6F–I | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
+| Revised Figure 6F and 6I–K | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
 | Local assay replay | `cohort_panels_assays.R` and its assay helpers | Workflow 19 `--cohort=assays` renders eleven panels from original assay files and saves the plotted values, fit tables and panel input map |
 | Published plasma lipid comparison | `cohort_panels_plasma.R` | Workflow 19 `--cohort=plasma` matches the published Beyene plasma contrasts to FCG liver lipidomics and renders 1J–L and S3A from Table S3b |
 | Published mouse liver lipid comparison | `cohort_panels_mouse.R`, `digitize_soares_figure5.py` | Workflow 19 `--cohort=mouse` rebuilds Table S3a and S2C from the Soares vector bars, the Surma workbook and the FCG fit |
@@ -15,7 +15,7 @@ folder holds the individual artwork for manual figure assembly.
 | Current individual figure panels | `refresh_manuscript_catalog.py` | Promotes verified PDF, SVG and PNG files to `results/figure_panels/` and refreshes the local JSON catalog and gap list |
 | Optional figure assembly proofs | `assemble_manuscript_figures.py` | Reads a verified replay index, labels its panels in manuscript order and exports one vector PDF per complete figure with a source and placement manifest |
 | Optional batch and retrospective stages | `stage_zonation_marker_update.R`, `run_zonation_update_fcg.R`, `run_zonation_update_gdx.R` | Workflow 17 stages current inputs and uses the FCG and GDX report drivers for old/new comparisons |
-| Standalone Figure 6G layout alternatives | `cf453_figure6a_layouts.R` | Reads a saved Workflow 16 result and writes the heatmap and paired-dot layouts under their original Figure 6A names |
+| Standalone Figure 6I layout alternatives | `cf453_figure6a_layouts.R` | Reads a saved Workflow 16 result and writes the heatmap and paired-dot layouts under their original Figure 6A names |
 | Current tables | `prepare_zonation_update_report_sources.py --tables-only` | Public source-table copies; no manuscript required |
 | Current Figure6 delivery / visual review | `package_cf453_diet_rewiring.py`, `render_cf453_diet_rewiring.py`, `review_cf453_figure6a_layouts.py` | Defaults follow current release components; recorded manifest paths are resolved externally |
 | Optional November manuscript audit | `zonation_update_manuscript_audit.py`, `build_zonation_update_report.py`, `package_zonation_marker_update.py`, `compare_cf453_zonation_update.R` | Explicit Workflow 17 audit mode, using the November draft and historical comparison inputs |

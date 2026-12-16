@@ -48,16 +48,16 @@ edits. Preserve approved manifests/results; do not refresh them to hide that dri
 
 Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with a fresh `--output=PATH`; add `--full-edges=PATH` to verify against the complete ledger and draw the network reference. The renderer adapts the
-Figure 6B–E sections (now 6F–I) of James's `figure_6.R` (source SHA256
+Figure 6B–E sections (now 6F and 6I–K) of James's `figure_6.R` (source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces 6F–H plus the separate Network6I_reference graphic when the full ledger is given. Figure 6A (design cartoon) and 6D (liver images and histology) are artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
+saved tables and produces 6F, 6I and 6J plus the separate Network6K_reference graphic when the full ledger is given. Figure 6A (design cartoon) and 6D (liver images and histology) are artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |
 | --- | --- | --- |
 | 6F | Workflow 15 `tables/lipid_results.csv` (`--lipids`) | `sex_diet` log₂ effect and BH q. Positive means a more positive WD-minus-SD change in males. Label the three smallest q values per significant signed group, using the saved row order at ties. Plain plotmath axis titles (no ggtext). |
-| 6G | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | SD-selected and WD-selected trajectories with female and male PP-minus-PC moderated t statistics. Open SD and filled WD. Solid arrows and labels use direct diet × sex × zone BH q ≤ 0.05; dashed arrows are faded. Labels use a fixed placement table with leader lines, falling back to ggrepel if the selected genes change. |
-| 6H | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order with FAHFA replacing LPG. Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
+| 6I | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | SD-selected and WD-selected trajectories with female and male PP-minus-PC moderated t statistics. Open SD and filled WD. Solid arrows and labels use direct diet × sex × zone BH q ≤ 0.05; dashed arrows are faded. Labels use a fixed placement table with leader lines, falling back to ggrepel if the selected genes change. |
+| 6J | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order with FAHFA replacing LPG. Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
 | Network reference | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
 
 The defaults use the five shipped CSVs. Supply the matching full ledger from a
@@ -66,8 +66,8 @@ is a selected subset. The renderer checks complete coverage of the eligible
 lipids crossed with the selected context/gene programmes, reproduces the pooled
 BH adjustment from saved p values and verifies the plotted correlations and
 p/q values against the ledger. Those tests concern within-diet correlations.
-The changes in 6H and 6I are exploratory. Workflow 03 contributes class order to
-6H and all association estimates come from the standalone diet cohort.
+The changes in 6J and 6K are exploratory. Workflow 03 contributes class order to
+6J and all association estimates come from the standalone diet cohort.
 
 Each run writes PDF, SVG and 300-dpi PNG files, plotted CSVs, a panel manifest
 with placement dimensions, input SHA256 hashes, verification counts and R session
@@ -78,11 +78,11 @@ and legacy trees are protected. See the replay examples in
 `Rscript tests/test_cf453_revised_figure6.R` with an optional full current edge
 ledger path to check the saved estimates and reject inconsistent inputs.
 
-## Manuscript Figure 6I and November A4 layouts
+## Manuscript Figure 6K and November A4 layouts
 
-Index the correlation-by-diet `Figure6I` export (formerly `Figure6E`) under `6BE_manuscript` and
-6F–H under `6BE_revised`. Use fresh runs of both renderers. Older network runs
-claim Figure6E and predate the 15 December relettering. The 6I ledger
+Index the correlation-by-diet `Figure6K` export (formerly `Figure6E`) under `6BE_manuscript` and
+6F, 6I and 6J under `6BE_revised`. Use fresh runs of both renderers. Older network runs
+claim Figure6E and predate the 15 December relettering. The 6K ledger
 retains the input basename and adds the path required for replay validation.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
@@ -367,18 +367,18 @@ diet and 13 of 20 made on Western diet are retained). The eight-gene
 "concordance 0.54/0.58 (Cyp2c38 0.62/0.64)" sentence, which had no code or
 definition and did not reproduce, was removed. The counts are computed by
 [`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
-from the tracked Figure 6G source data (`Fig6A_anchor_gene_shifts.csv`) and published in
+from the tracked Figure 6I source data (`Fig6A_anchor_gene_shifts.csv`) and published in
 `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
-**Reprocessed hepatocytes (16 December 2026).** The tracked 6G, 6H and 6I results now come from the hepatocytes of
+**Reprocessed hepatocytes (16 December 2026).** The tracked 6I, 6J and 6K results now come from the hepatocytes of
 `scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The counts above (33 of 40, 35 genes, 10 interaction genes) did
 not change, and 35 of the 40 selections are the same. The programmes hold 8 female PC, 9 female PP, 10 male PC and 8 male PP
-genes (39,515 pairs, 79,030 tests, none at q ≤ 0.05). One 6I pair changed: *Osbpl3* with TG(15:0_16:1_18:2) replaces
+genes (39,515 pairs, 79,030 tests, none at q ≤ 0.05). One 6K pair changed: *Osbpl3* with TG(15:0_16:1_18:2) replaces
 BMP(18:1_20:3). Older counts in this plan refer to the original labels. The quality-control images, completion manifest
 and bundle check of the November run were removed with the results they described; both independent QA tables were rerun.
 
 **All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 299 of 357 selections (84%,
 312 genes, 178 on SD and 179 on WD) are retained; with the original labels it was 294 of 362 (81%). `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
 Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`. The same script
-compares Figure 6G-I between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).
+compares Figure 6I–K between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).

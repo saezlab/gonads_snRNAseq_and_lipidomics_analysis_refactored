@@ -1,5 +1,5 @@
-"diet","type","lipids"
-"SD","both",308
-"SD","one",130
-"WD","both",308
-"WD","one",349
+"diet","higher_in","lipids","on_both_diets"
+"SD","female",220,308
+"SD","male",218,308
+"WD","female",245,308
+"WD","male",412,308

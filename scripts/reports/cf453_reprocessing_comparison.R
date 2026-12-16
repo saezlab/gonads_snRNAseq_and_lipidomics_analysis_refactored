@@ -82,7 +82,7 @@ for (name in names(runs)) {
   utils::write.csv(shift, file.path(output, paste0("class_shift_", name, ".csv")), row.names = FALSE)
   finite <- is.finite(shift$new) & is.finite(shift$published)
 
-  # Correlations in the new run for the published Figure 6I pairs, whether or not they are selected again.
+  # Correlations in the new run for the published Figure 6K pairs, whether or not they are selected again.
   # Correlations exist only for genes among the new run's 40 selections.
   edge_file <- file.path(run, c("rewiring/tables/edges.csv", "rewiring/source_data/cf453_rewiring_edges.csv"))
   edges <- read(edge_file[file.exists(edge_file)][1L])
@@ -91,7 +91,7 @@ for (name in names(runs)) {
     new_SD = edges$r_SD[at], new_WD = edges$r_WD[at], selected_again = pair(p_pair) %in% pair(network))
   utils::write.csv(pairs, file.path(output, paste0("network_pairs_", name, ".csv")), row.names = FALSE, na = "")
 
-  # The published Figure 6I pairs with the new correlations, in the format cf453_manuscript_panels.R --edges reads.
+  # The published Figure 6K pairs with the new correlations, in the format cf453_manuscript_panels.R --edges reads.
   panel_input <- read(published_root, "Fig6C_network_gain_loss.csv")
   chosen <- panel_input$row_type == "selected_edge"
   if (!anyNA(at)) {

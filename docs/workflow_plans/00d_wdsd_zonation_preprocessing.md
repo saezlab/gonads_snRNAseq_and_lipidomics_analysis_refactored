@@ -114,7 +114,7 @@ without a zone). "Published" below means the original labels.
 
 `scripts/reports/cf453_reprocessing.R` processes `imported.rds` again up to the zone pseudobulks without using the
 published labels. It combines the collaborator's nucleus QC with the Seurat steps of the other mouse data sets
-(00b, 00c and 00f). `scripts/reports/cf453_reprocessing_comparison.R` then compares Figure 6G-I from fresh runs of
+(00b, 00c and 00f). `scripts/reports/cf453_reprocessing_comparison.R` then compares Figure 6I–K from fresh runs of
 Workflows 14 to 16.
 
 | Step | Setting |
@@ -136,14 +136,14 @@ Two nucleus sets were used: `rebuilt` repeats the QC from the counts, with the g
 | New hepatocytes that are also in the published set | | 86.8% | 92.0% |
 | Same zone, for nuclei in both | | 99.4% | 99.7% |
 | Lowest correlation of a zone pseudobulk with the published one | | 0.9995 | 0.9997 |
-| Figure 6G: retained on the opposite diet | 33 of 40 | 33 of 40 | 33 of 40 |
-| Figure 6G: selections shared with the published 40 | | 35 | 37 |
-| Figure 6G: genes with a direct interaction (q at most 0.05) | 10 of 35 | the same 10 | the same 10 |
+| Figure 6I: retained on the opposite diet | 33 of 40 | 33 of 40 | 33 of 40 |
+| Figure 6I: selections shared with the published 40 | | 35 | 37 |
+| Figure 6I: genes with a direct interaction (q at most 0.05) | 10 of 35 | the same 10 | the same 10 |
 | All eligible selections retained | 294 of 362 (81%) | 299 of 357 (84%) | 288 of 353 (82%) |
-| Figure 6H: correlation of the class shifts with the published ones | | 0.96 | 0.96 |
-| Figure 6H: class shifts in the same direction | | 89% | 93% |
-| Figure 6I: published pairs that change in the same direction | | 24 of 24 | 24 of 24 |
-| Figure 6I: published pairs selected again | | 23 of 24 | 17 of 24 |
+| Figure 6J: correlation of the class shifts with the published ones | | 0.96 | 0.96 |
+| Figure 6J: class shifts in the same direction | | 89% | 93% |
+| Figure 6K: published pairs that change in the same direction | | 24 of 24 | 24 of 24 |
+| Figure 6K: published pairs selected again | | 23 of 24 | 17 of 24 |
 
 **Limits.**
 

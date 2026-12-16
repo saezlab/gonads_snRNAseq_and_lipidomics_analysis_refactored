@@ -45,7 +45,7 @@ cf6_revised_anchors <- function(data) {
       !all(data$y_start == ifelse(sd, data$y_SD, data$y_WD)) ||
       !all(data$x_end == ifelse(sd, data$x_WD, data$x_SD)) ||
       !all(data$y_end == ifelse(sd, data$y_WD, data$y_SD))) {
-    stop("Figure 6G requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
+    stop("Figure 6I requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
   }
   data$labelled <- data$threeway_q <= cf6_revised_q
   data$arrow_style <- ifelse(data$labelled, "solid", "dashed")
@@ -63,14 +63,14 @@ cf6_revised_classes <- function(data, class_order, lipids, programmes) {
       nrow(data) != length(n_genes) * length(n_lipids) ||
       !isTRUE(all(data$n_genes == n_genes[data$context] & data$n_lipids == n_lipids[data$lipid_class])) ||
       !all(is.finite(data$delta_percentage_points))) {
-    stop("Figure 6H class estimates must cover the same lipid and anchor programmes as Figures 6F and 6G.",
+    stop("Figure 6J class estimates must cover the same lipid and anchor programmes as Figures 6F and 6I.",
          call. = FALSE)
   }
   class_sequence <- class_order$lipid_class
   class_sequence[class_sequence == "LPG"] <- "FAHFA"
   if (length(class_sequence) < 2L || anyNA(class_sequence) || anyDuplicated(class_sequence) ||
       any(!class_sequence %in% data$lipid_class)) {
-    stop("Figure 6H needs a unique display order of classes present in the saved estimates.", call. = FALSE)
+    stop("Figure 6J needs a unique display order of classes present in the saved estimates.", call. = FALSE)
   }
   # Ordering only affects the display. Keep the estimates and intervals for all classes.
   data$display_order <- match(data$lipid_class, class_sequence)
@@ -117,7 +117,7 @@ cf6_revised_network <- function(network, full, lipids, programmes) {
       anyNA(data[keys]) || anyDuplicated(data[keys]) || any(!data$context %in% cf6_revised_contexts) ||
       anyNA(data$lipid_label) || !isTRUE(all(data$gene == selected_gene)) ||
       any(!data$display_rank %in% seq_len(6L)) || anyDuplicated(data[c("context", "display_rank")])) {
-    stop("Figure 6I requires one representative per context and up to six distinct saved partners.", call. = FALSE)
+    stop("Figure 6K requires one representative per context and up to six distinct saved partners.", call. = FALSE)
   }
   full_key <- paste(full$context, full$gene, full$lipid, sep = "\t")
   rows <- match(paste(data$context, data$gene, data$lipid, sep = "\t"), full_key)
@@ -126,7 +126,7 @@ cf6_revised_network <- function(network, full, lipids, programmes) {
         tolerance = 1e-12, check.attributes = FALSE)) ||
       !all(data$lipid_label == lipids$lipid_label[match(data$lipid, lipids$lipid)]) ||
       !isTRUE(all(strength_change != 0 & data$plot_direction == ifelse(strength_change > 0, "gained", "lost"))))) {
-    stop("The selected Figure 6I edges or their saved statistics differ from the full Workflow 16 ledger.",
+    stop("The selected Figure 6K edges or their saved statistics differ from the full Workflow 16 ledger.",
          call. = FALSE)
   }
   data <- data[order(data$context, data$plot_direction, data$display_rank), ]
