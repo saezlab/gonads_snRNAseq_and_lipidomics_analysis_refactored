@@ -210,7 +210,7 @@ cf453_manuscript_figure6e <- function(lipids, network) {
   male_PC    WDSD_0852 WD         0.10   0.510  0
   male_PC    WDSD_0382 WD         0.62  -1.104  0.5
   male_PC    WDSD_0997 SD         2.93   1.045  1
-  male_PC    WDSD_0590 SD         2.95  -0.690  1
+  male_PC    WDSD_0951 WD         2.95  -0.350  1
   ")
 
   label_key <- paste(label_placement$context, label_placement$lipid)

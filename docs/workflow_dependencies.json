@@ -252,7 +252,7 @@
         "scripts/workflows/00d_wdsd_zonation_preprocessing.R"
       ],
       "plan": "docs/workflow_plans/00d_wdsd_zonation_preprocessing.md",
-      "purpose": "Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the reference scripts in scripts/core/cf453_scanvi_labels/.",
+      "purpose": "Attach the collaborator's scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the reference scripts in scripts/core/cf453_scanvi_labels/. Since 16 December 2026 Figure 6 uses scripts/reports/cf453_reprocessing.R instead, which selects the hepatocytes from the counts without those labels and then runs the zonation section of this script.",
       "status": "optional_external_inactive_reference",
       "inputs": [
         {
@@ -2601,6 +2601,16 @@
           ],
           "registry_keys": [],
           "mode": "full or saved --plot-only"
+        },
+        {
+          "name": "Figure 6J and Figure S24C with their tables",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
+          ],
+          "registry_keys": [
+            "current_root"
+          ],
+          "mode": "scripts/reports/cf453_sex_bias_by_diet.R, after this workflow"
         }
       ],
       "calls": [],
@@ -2621,7 +2631,8 @@
       "evidence": [
         "scripts/core/cf453_diet_impact.R",
         "scripts/config/analysis_release.R",
-        "scripts/reports/cf453_lipid_response_pathology.R"
+        "scripts/reports/cf453_lipid_response_pathology.R",
+        "scripts/reports/cf453_sex_bias_by_diet.R"
       ]
     },
     {
@@ -3118,13 +3129,13 @@
           "role": "Cross-checks overlapping feature IDs, ontology and intensities in the hormone-arm lipid input."
         },
         {
-          "name": "CF453 all-nucleus QC, hepatocyte scores, independent counts and phenotype sheet",
-          "paths": ["<cf453-handoff>/cell_metadata.csv", "<cf453-handoff>/zonation_score_per_nucleus.csv.gz",
-            "<cf453-handoff>/qc_cells_per_sample.csv", "<cf453-handoff>/Supplementary_file_1.xlsx"],
+          "name": "CF453 all-nucleus QC, hepatocyte scores and phenotype sheet",
+          "paths": ["data/cohorts/cf453/reprocessed/nuclei.csv.gz", "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz",
+            "data/cohorts/cf453/Mouse_phenotypes.csv"],
           "producer": "external",
           "mode": "cf453",
-          "role": "RNA library-to-mouse pairing, all-nucleus and hepatocyte QC, independent count comparison and liver/body weights.",
-          "availability_note": "Supplied in 3_cf453_qc from the author run and phenotype workbook."
+          "role": "RNA library-to-mouse pairing, all-nucleus and hepatocyte QC and liver/body weights.",
+          "availability_note": "Tracked. The nucleus tables come from scripts/reports/cf453_reprocessing.R (workflow 00d plan); the phenotype sheet was supplied in 3_cf453_qc."
         },
         {
           "name": "CF453 28-mouse lipid model intake",

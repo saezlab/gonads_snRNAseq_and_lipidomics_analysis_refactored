@@ -1,28 +1,22 @@
 # CF453 per-animal QC (Figure S24A) and the phenotype plots in Figure 6B, 6C and 6E. Figure 6D (liver images and
 # histology) is artwork; its H&E tiles are written by cf453_histology_tiles.py.
-cf453_quality_data <- function(cells, hepatocytes, external_qc, phenotype, lipids) {
-  msp_require(cells, c("sample", "cell_type_scanvi", "sex", "diet"))
+cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
+  msp_require(cells, c("sample", "cell_type", "sex", "diet"))
   msp_require(hepatocytes, c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA", "zonation_type_score"))
-  msp_require(external_qc, c("sample", "n_cells"))
   msp_require(lipids, c("sex", "diet", "total_primary_lipid_intensity", "median_primary_log2_intensity"), "mouse_id")
   msp_require(phenotype, c("Group", "Body weight (g)", "Liver absolute weight (g)", "Composite pathology score"), "Cf, library index")
-  stopifnot(!anyNA(cells[c("sample", "cell_type_scanvi", "sex", "diet")]),
+  stopifnot(!anyNA(cells[c("sample", "cell_type", "sex", "diet")]),
     !anyNA(hepatocytes[c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA")]),
-    all(external_qc$n_cells >= 0), all(nzchar(lipids$mouse_id)),
+    all(nzchar(lipids$mouse_id)),
     all(hepatocytes$zonation_type_score[!is.na(hepatocytes$zonation_type_score)] %in% c("Pericentral", "Periportal")))
-  qc_tot <- dplyr::summarise(dplyr::group_by(external_qc, sample),
-    n_external = sum(n_cells), .groups = "drop")
   all_nuclei <- dplyr::summarise(dplyr::group_by(cells, sample, sex, diet),
-    n_nuclei = dplyr::n(), n_hep = sum(cell_type_scanvi == "Hep"), .groups = "drop")
+    n_nuclei = dplyr::n(), n_hep = sum(cell_type == "Hepatocytes"), .groups = "drop")
   all_nuclei$pct_hep <- 100 * all_nuclei$n_hep / all_nuclei$n_nuclei
   map <- unique(hepatocytes[c("sample_name", "cf453_id")])
   stopifnot(!anyDuplicated(map$sample_name), !anyDuplicated(map$cf453_id),
-    !anyDuplicated(all_nuclei$sample), setequal(all_nuclei$sample, qc_tot$sample),
+    !anyDuplicated(all_nuclei$sample),
     setequal(all_nuclei$sample, map$sample_name), setequal(lipids$mouse_id, map$cf453_id),
     setequal(lipids$mouse_id, phenotype[["Cf, library index"]]))
-  all_nuclei$n_external <- qc_tot$n_external[match(all_nuclei$sample, qc_tot$sample)]
-  all_nuclei$relative_count_difference <- abs(all_nuclei$n_external - all_nuclei$n_nuclei) / all_nuclei$n_nuclei
-  stopifnot(all(all_nuclei$relative_count_difference < .01))
   hep <- dplyr::summarise(dplyr::group_by(hepatocytes, cf453_id, sample_name),
     med_umi = stats::median(nCount_RNA), med_genes = stats::median(nFeature_RNA),
     n_pc = sum(zonation_type_score %in% "Pericentral"), n_pp = sum(zonation_type_score %in% "Periportal"),
@@ -32,6 +26,7 @@ cf453_quality_data <- function(cells, hepatocytes, external_qc, phenotype, lipid
   all_nuclei <- all_nuclei[match(hep$sample_name, all_nuclei$sample), ]
   phenotype <- phenotype[match(lipids$mouse_id, phenotype[["Cf, library index"]]), ]
   stopifnot(identical(hep$cf453_id, lipids$mouse_id), identical(hep$sample_name, all_nuclei$sample),
+    all(hep$n_hepatocyte_score_rows == all_nuclei$n_hep),
     all(tolower(all_nuclei$sex) == tolower(lipids$sex)), all(toupper(all_nuclei$diet) == toupper(lipids$diet)),
     all(tolower(phenotype$Group) == paste(tolower(lipids$sex), tolower(lipids$diet), sep = "-")))
   body_weight <- as.numeric(phenotype[["Body weight (g)"]])
@@ -42,8 +37,7 @@ cf453_quality_data <- function(cells, hepatocytes, external_qc, phenotype, lipid
   stopifnot(all(is.finite(body_weight) & body_weight > 0), all(liver_weight[!is.na(liver_weight)] > 0),
     !anyNA(group), all(table(group) == 7L), all(is.finite(pathology_score) & pathology_score >= 0))
   data.frame(mouse_id = lipids$mouse_id, group, pathology_score, body_weight, liver_weight,
-    liver_body_pct = 100 * liver_weight / body_weight, all_nuclei[, c("sample", "n_nuclei", "n_hep",
-      "pct_hep", "n_external", "relative_count_difference")],
+    liver_body_pct = 100 * liver_weight / body_weight, all_nuclei[, c("sample", "n_nuclei", "n_hep", "pct_hep")],
     hep[, c("med_umi", "med_genes", "n_pc", "n_pp", "n_hepatocyte_score_rows")],
     lipids[, c("total_primary_lipid_intensity", "median_primary_log2_intensity")], row.names = NULL)
 }
@@ -53,25 +47,17 @@ cf453_quality_panel <- function(per_mouse) {
     n_nuclei = "Nuclei per animal", pct_hep = "Hepatocytes\n(% of nuclei)", med_umi = "Median hepatocyte\nUMIs",
     med_genes = "Median hepatocyte\ngenes", n_pc = "Pericentral\nhepatocytes", n_pp = "Periportal\nhepatocytes",
     total_primary_lipid_intensity = "Total normalised\nlipid intensity",
-    median_primary_log2_intensity = "Median log₂\nlipid intensity")
+    median_primary_log2_intensity = "Median log2\nlipid intensity")
   points <- tidyr::pivot_longer(per_mouse[, c("mouse_id", "group", names(labels))], dplyr::all_of(names(labels)),
     names_to = "metric", values_to = "value", values_drop_na = TRUE)
   points$metric <- factor(points$metric, levels = names(labels), labels = unname(labels))
-  # Draw the subscript as plotmath so it survives the Quartz PDF export.
-  strips <- function(facets) {
-    labels_for_plot <- as.list(as.character(facets$metric))
-    labels_for_plot[facets$metric == labels[["median_primary_log2_intensity"]]] <- list(
-      expression(atop("Median log"[2], "lipid intensity")))
-    list(metric = labels_for_plot)
-  }
-  class(strips) <- "labeller"
   colors <- get_color_palette("zonation_gonad")
   colors <- stats::setNames(unname(colors[c("OPP", "OPC", "TPP", "TPC")]), levels(per_mouse$group))
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, value, colour = group)) +
     ggplot2::stat_summary(fun = stats::median, fun.min = stats::median, fun.max = stats::median, geom = "crossbar",
       width = .55, linewidth = .28, colour = "black") +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), size = .9) +
-    ggplot2::facet_wrap(~metric, ncol = 4, scales = "free_y", labeller = strips) +
+    ggplot2::facet_wrap(~metric, ncol = 4, scales = "free_y") +
     ggplot2::scale_colour_manual(values = colors, guide = "none") +
     ggplot2::scale_x_discrete(labels = c(female_sd = "F SD", female_wd = "F WD", male_sd = "M SD", male_wd = "M WD")) +
     ggplot2::scale_y_continuous(labels = scales::label_comma()) +
@@ -151,12 +137,12 @@ cf453_read_phenotype <- function(path) {
 }
 
 cf453_cohort_panels <- function(input, panels, overrides = character()) {
-  path <- cohort_paths(input, c(cells = "cell_metadata.csv", scores = "zonation_score_per_nucleus.csv.gz",
-    qc = "qc_cells_per_sample.csv", phenotype = "Mouse_phenotypes.csv"), overrides)
+  path <- cohort_paths(input, c(cells = "reprocessed/nuclei.csv.gz",
+    scores = "reprocessed/zonation_score_per_nucleus.csv.gz", phenotype = "Mouse_phenotypes.csv"), overrides)
   model <- analysis_current("cf453_models/tables/metadata.csv", mustWork = TRUE)
   provenance <- analysis_provenance(c(path, model))
   per_mouse <- cf453_quality_data(cohort_csv(path[["cells"]]), cohort_csv(path[["scores"]]),
-    cohort_csv(path[["qc"]]), cf453_read_phenotype(path[["phenotype"]]),
+    cf453_read_phenotype(path[["phenotype"]]),
     cohort_csv(model))
   rendered <- list(S24A = function() cf453_quality_panel(per_mouse),
     `6B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),

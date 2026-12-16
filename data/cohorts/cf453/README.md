@@ -8,7 +8,8 @@ S24A) and the Figure 6D histology tiles.
 | --- | --- |
 | `Mouse_phenotypes.csv` | Per-mouse phenotype table (the `Mouse_phenotypes` sheet of the handoff workbook `Supplementary_file_1.xlsx`): composite pathology score, body weight, absolute liver weight (missing for one female WD mouse) and the individual histopathology scores. |
 | `Supplementary_file_1.csv` | The same table as exported earlier; kept because `scripts/figures/figure_s24.R` reads it. |
-| `cell_metadata.csv`, `qc_cells_per_sample.csv`, `zonation_score_per_nucleus.csv.gz`, `zonation_score_marker_detection.csv` | sci-RNA-seq nucleus metadata, QC counts and zonation scores for S24A. |
+| `reprocessed/` | Nuclei behind Figure 6 and S24A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
+| `cell_metadata.csv`, `qc_cells_per_sample.csv`, `zonation_score_per_nucleus.csv.gz`, `zonation_score_marker_detection.csv` | The same information with the collaborator's original labels. Kept for comparison. |
 | `mt_score_genes.csv` | Ensembl IDs of the 28,857 genes allowed in the mitochondrial gene score (the genes of the collaborator's merged object). Read by `scripts/reports/cf453_reprocessing.R`. |
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
 

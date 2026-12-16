@@ -6,7 +6,7 @@
     "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEF",
-    "6": "ABCDEFGHI",
+    "6": "ABCDEFGHIJ",
     "S1": "ABCDEFGH",
     "S2": "ABCD",
     "S3": "AB",
@@ -30,7 +30,7 @@
     "S21": "AB",
     "S22": "ABCDEFGHI",
     "S23": "ABC",
-    "S24": "AB"
+    "S24": "ABC"
   },
   "table_count": 32,
   "sections": [
@@ -722,6 +722,31 @@
       ],
       "note": "Arrows run from each selected pair's SD to its WD Pearson correlation, placed at the within-sex whole-liver lipid log2(WD/SD) (Workflow 15). The selected pairs and correlations come from Workflow 16, whose complete edge table defines the pooled conditional correlation family. Workflow 6BE_revised still renders the same pairs as a network for reference. The selected changes are exploratory.",
       "producer": "6BE_manuscript"
+    },
+    {
+      "refs": [
+        "Fig6J"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Gonadal sex differences in genes and lipids on each diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "02",
+        "03",
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/main.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/by_side.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sensitivity.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
+      ],
+      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (454) in CF453: half the gap between male-biased and female-biased features, with a bootstrap interval and a diet permutation within sex. The bars count Workflow 15 lipids with a sex difference at q <= 0.05 on each diet."
     },
     {
       "refs": ["FigS1A"],
@@ -1666,10 +1691,9 @@
       "workflows": ["14"],
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
-        "data/cohorts/cf453/cell_metadata.csv",
-        "data/cohorts/cf453/qc_cells_per_sample.csv",
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "data/cohorts/cf453/Supplementary_file_1.csv",
-        "data/cohorts/cf453/zonation_score_per_nucleus.csv.gz"
+        "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
       ],
       "note": "The panel joins RNA QC, phenotype and Workflow 14 lipid intake for 28 CF453 mice. One mouse lacks a liver weight measurement."
     },
@@ -1685,6 +1709,27 @@
       ],
       "note": "The renderer matches species by exact name and averages the two saved within-sex WD effects. Concordant effects in both sexes define the remodelling subset.",
       "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "FigS24C"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Diet-by-sex lipid effects adjusted for body weight",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "data/cohorts/cf453/Mouse_phenotypes.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight_summary.csv"
+      ],
+      "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 267 lipids with a diet-by-sex interaction."
     },
     {
       "refs": ["TableS1"],
@@ -2273,7 +2318,7 @@
       "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
       "00b": "be32b610cd141b704b3d1c8b4b5c5bca6947fd1d1498af00acc48641fa7274e6",
       "00c": "7f6be71a62378bd340797f32a0a32d0f56475ec07219e5868624d782914f74b8",
-      "00d": "6feb36992e70c83e2c445804673ca7c04c2dd83b2f3271b05cc396a7bcda8239",
+      "00d": "63a3152a275b43b66bdebd1f8d9575474420aa96022d874efe63a36b5123a346",
       "00e": "8a6cd5ccccbbed776535604fa6ab3c6a2a7710ce81db9bcc3c49e4d419638433",
       "00f": "f887a3b45e689d98cff1ccc7d731e7dace39a6599204681f4cb74bc5ee73dbc3",
       "01": "03883f029e4a07a690b6a431cd925057c0d57388abf2f4560c9b515d50c18e7f",
@@ -2281,8 +2326,8 @@
       "03": "8b332d71b9c85f4ef07b2dc9d4159926d7239c852c4b6bd10eecf6b8c3966ae5",
       "04": "bc996240ec774fb8c4f3382ac0f33256a0bf43efb31b8352be1004592a58c235",
       "05": "faadcbd949e9a1780655bbcea0d4d1873bd45572801d8346100f760eb3aa3ebb",
-      "05b": "7b99167ea5a8a8ee4905e99a9e78875da57ed0033caef75e1aba02a92d272774",
-      "05c": "edcb7beebfb8bcea3d1941524baa9805dae6450d0c647bdc4c05d0a0905f8128",
+      "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
+      "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
       "07": "c7732bb6caf3c4a6c5efa902a9fe2aa98ff76bc48b9f55eec94dec58d7c3c380",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
@@ -2291,14 +2336,14 @@
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "2e76b2b7dd26f29df74a923c0cfffcc4a10857ff5145fd90dd4318d12ab45387",
       "11": "ccf701553c630bc19afe2e6fadd733ecb81861142517a3d3fcac9163ef85ee40",
-      "12": "cc9eebaae4c8ccc9d194a3262f21199300c9d5917125fe724f3d0a4cacdffcbd",
-      "13": "dbd82b8b570604e5d21b711aad9d79ccf7698950e310b4e6ca6e6a8afad1f583",
+      "12": "7b4d9147a443008f9064d2a86b2b0b02d574788dce536136b6f1a67bceb18324",
+      "13": "d872d010e43bfaa6d9f3ea821403e48309ff640cb5ebcdf747443f0942e2f70f",
       "14": "0eb0ec3dbd6b448933bc91f1b6abee7fecd76c48fa1340488ce8d4b0570f68e8",
-      "15": "77c8d96f56a13e396106b8c456a8fa67119e01c46d1f23282660247e2a153193",
+      "15": "683d748bbbed625ea5cbbb98d6eb713523937c0578e5dad60c878877325635a6",
       "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1a3bdcde7164c8964246524fd4747b151e7828bfc5d96a31e8fb289ff44ef1fa",
-      "19": "c07f159853fa80d77e9af1e701303d4a6bf6c6b1cabcb5f41df1cad8bace859e",
+      "19": "eef5f51b8d98430610a16e3b4bf8a3efa910a182d9fb2eda2fee6ce788a532e8",
       "23": "ea4c9da4c125bb5feb98c84ef18bfaa9774682bf31432ef33f0b4ceae514163f",
       "24": "28840eeea72fcbda191722844289a4e88f56e3ae0f299e68c895f7eee09dc097",
       "25": "767537bc390e326c055e3b5c619fa352512ac47fd42afd9bd70e61a2b43533cb",
@@ -2306,12 +2351,12 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "8234035959ab2e6acff7b67aefc7ea8fe85e7d4810fd8cc04ae97a3b8dc926ee",
+      "30": "cdbf413b48e161765cf5747861af809a783baa25a2698d4388863438099a5d5b",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "4c80a695195567d9aa7a464d275d74c6293e84bc74fc3d3a00b1720e44a9bc5f",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "ecc75a9e82ad32efed45a11218018fc99e668740e7880c19da26573f2abef08d",
-      "6BE_revised": "d36d828e5743ef6b5c8350f423915ea48aed026c4ca3a56ddbb8fa4933741ffa",
+      "6BE_manuscript": "d44e3a6ea56bf7f68b47f114f303662512c1f1c1e697d800e1e5dce4eb10fcbd",
+      "6BE_revised": "53f0d819d59bdb99221aa128f8c242c1a46fd593962df36081eb316e076db885",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -2329,12 +2374,12 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "032f7a04f054c00a56fe52a64a572c3e9d288051eaad4134f58127f9ad6b42bc",
+      "scripts/config": "42d98509f0ec1694dfe9b5ed5ee45ef8965976eede6ac966906029cd757db278",
       "scripts/core": "9ac483831ae62bfc35f657ce246950d56ad7d062273b617fe1772578f780fefb",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "5cb193dd949b14c18ed80d543aaa5132bcfc63a76179155502eeafe844f34d3e",
+      "scripts/figures": "5b1c544a469a95c29119a605bfe22a5b2a54138159186b33829c6c17e4d49297",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
-      "scripts/maintenance": "733f4b7398ff9e81cdc33678ab1b7da9c9673aa4dbde0ad56bb310a24e0d1e5b",
+      "scripts/maintenance": "802e0bdbc6a39bee1927cc992e18b44cc7bb4b9cd8d200edb637f487ed544fda",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",

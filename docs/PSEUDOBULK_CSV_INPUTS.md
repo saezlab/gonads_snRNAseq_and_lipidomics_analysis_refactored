@@ -10,19 +10,21 @@ The default readers prefer the verified CSV manifests even when local original o
 
 ## Where to find them
 
-All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
+All nine exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
 
 | Role / folder | Aggregated profiles | Scientific use |
 | --- | --- | --- |
 | `current_fcg_zonation` | 86 | Expanded-marker FCG, 43 paired mice; current Figure5/zonation branch |
 | `current_gdx_zonation` | 44 | Expanded-marker sham/GDX, 22 paired mice; supporting analysis |
-| `current_wdsd_zonation` | 56 | Expanded-marker standard/Western-diet cohort; current standalone Figure6 |
-| `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles in the standard/Western-diet cohort |
+| `current_wdsd_zonation` | 56 | Standard/Western-diet cohort, hepatocytes selected from the counts (16 December 2026); current Figure 6 |
+| `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles of the same nuclei |
+| `published_labels_wdsd_zonation` | 56 | The same cohort with the collaborator's original labels; used for Figure 6 until 16 December 2026, kept for comparison |
+| `published_labels_wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles with the original labels; read by the historical Workflows 05b, 12 and 13 |
 | `historical_wdsd_zonation` | 56 | Original zone definition, retained for frozen comparison workflows |
 | `wd_cell_types` | 40 | Cell-type pseudobulks from the WD comparison cohort; this object is not hepatocyte-only |
 | `wd_zonation` | 16 | Original zone profiles from the WD comparison cohort |
 
-The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All seven source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
+The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All nine source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 
 ## Counts-only cell-type exports
 

@@ -199,3 +199,43 @@ the unrelated version-root name `results/current/`.
 a higher composite pathology score (14 animals, 7 per sex). It finds no clear relation: the rank correlation within sex is
 0.36 (females 0.76, males -0.05; permutation p = 0.24). The lipid response varies little between animals (93% to 105% of the
 average for their sex), and the test has little power. Supporting check only: it is not used in a figure or in the text.
+
+## Reprocessed hepatocytes (16 December 2026)
+
+Workflows 14 to 16 were rerun on the hepatocytes of `scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The direct
+tests now give 148 diet-by-sex, 332 diet-by-zone and 133 three-way discoveries (163, 333 and 140 with the original labels).
+The lipid results are unchanged: 267 interactions, with a largest difference of 1e-13 in any estimate. The independent QA
+passes 170 check groups.
+
+## Figure 6J and Figure S24C (16 December 2026)
+
+`scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet.
+
+**6J, left.** The gonadal sex-biased features of the FCG cohort (q ≤ 0.05) are measured in CF453: 4,097 hepatocyte genes
+(TMM log2 CPM of whole-hepatocyte pseudobulks) and 454 lipids, matched by name. The statistic is half the gap between the
+mean male-minus-female log2 difference of the male-biased features and that of the female-biased features. A shift of all
+features towards one sex cancels out. Selecting in another cohort avoids regression to the mean. Intervals: bootstrap over
+mice within sex and diet. Test: diet labels permuted within sex (4,999 permutations).
+
+| | SD | WD | Change | p |
+| --- | --- | --- | --- | ---: |
+| Genes | 0.45 (0.37-0.54) | 0.30 (0.24-0.38) | -32% | 0.023 |
+| Lipids | 0.48 (0.34-0.61) | 0.74 (0.66-0.81) | +52% | 0.022 |
+
+The result holds for genes with FCG |t| > 4 (p = 0.003), for log-normalised expression (p = 0.017) and without
+triglycerides (p = 0.032).
+
+**6J, right.** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 438 on SD and 657 on WD, 308 on both.
+
+**S24C.** The Workflow 14 lipid model with body weight added. All 267 interaction effects keep their direction and the median
+effect keeps 89% of its size, but only 75 of the 267 stay at q ≤ 0.05. Body weight differs by sex and diet and is partly a
+result of the diet, so the adjusted test has less power and is a sensitivity check.
+
+**Limits.**
+
+- The wider lipid difference comes from the male-biased lipids (0.43 to 0.94). The female-biased lipids do not change
+  (0.54 on both diets).
+- Genes and lipids within a set are correlated. The tests resample mice, so this is accounted for, but each p value rests on
+  seven mice per group.
+- The expression data are from hepatocytes and the lipid data from whole liver.
+- The analysis was chosen after seeing the main results and is exploratory.

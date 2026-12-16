@@ -31,7 +31,8 @@ ARCHIVE_SUFFIXES = {".gz", ".bz2", ".xz", ".zst", ".zip", ".tar", ".tgz"}
 SINGLE_CELL_FORMATS = {".h5ad", ".h5seurat", ".h5mu", ".loom", ".zarr"}
 SINGLE_CELL_NAME = re.compile(r"seurat|single.?cell|snrna|scrna|pseudobulk|anndata|cell.?ranger|(?:raw|filtered)_feature_bc_matrix", re.I)
 TRANSPORT_ROLES = ("current_fcg_zonation", "current_gdx_zonation", "current_wdsd_zonation",
-                   "wdsd_hepatocytes", "historical_wdsd_zonation", "wd_cell_types", "wd_zonation")
+                   "wdsd_hepatocytes", "published_labels_wdsd_zonation",
+                   "published_labels_wdsd_hepatocytes", "historical_wdsd_zonation", "wd_cell_types", "wd_zonation")
 LOCAL = re.compile(
     r"(^|/)(?:\.DS_Store|\.Rhistory|\.Rapp\.history|\.RData|Rplots\.pdf)$"
     r"|(^|/)(?:__pycache__|\.pytest_cache|\.Rproj\.user|\.venv)(?:/|$)"
@@ -462,7 +463,7 @@ def main() -> int:
               dict(check="No obvious single-cell objects elsewhere under data", passed=not rna_policy["obvious_single_cell_objects_elsewhere"]),
               dict(check="No obvious single-cell containers or raw sparse bundles anywhere in candidate tree", passed=not rna_policy["obvious_single_cell_inputs_anywhere"]),
               dict(check="No undeclared serialized payloads hidden in archived code/quick-test areas", passed=not rna_policy["undeclared_serialized_payloads_in_code_archives"]),
-              dict(check="All seven CSV transports have complete included/hash-verified layers and metadata", passed=transports["complete"]),
+              dict(check="All nine CSV transports have complete included/hash-verified layers and metadata", passed=transports["complete"]),
               dict(check="All declared active MOON frozen dependencies included with exact hashes", passed=frozen_complete),
               dict(check="All reachable historical blobs below100MiB", passed=not history.get("over_100MiB", [])),
               dict(check="Git index unchanged by audit", passed=index_before == git("ls-files", "--stage", "-z", binary=True)),

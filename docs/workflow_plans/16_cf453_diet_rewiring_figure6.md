@@ -371,7 +371,14 @@ from the tracked Figure 6G source data (`Fig6A_anchor_gene_shifts.csv`) and publ
 `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
-**All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 294 of 362 selections (81%,
-312 genes, 181 selections per diet) are retained. `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
-Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_published.csv`. The same script
-repeats Figure 6G-I on independently reprocessed hepatocytes (see the workflow 00d plan).
+**Reprocessed hepatocytes (16 December 2026).** The tracked 6G, 6H and 6I results now come from the hepatocytes of
+`scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The counts above (33 of 40, 35 genes, 10 interaction genes) did
+not change, and 35 of the 40 selections are the same. The programmes hold 8 female PC, 9 female PP, 10 male PC and 8 male PP
+genes (39,515 pairs, 79,030 tests, none at q ≤ 0.05). One 6I pair changed: *Osbpl3* with TG(15:0_16:1_18:2) replaces
+BMP(18:1_20:3). Older counts in this plan refer to the original labels. The quality-control images, completion manifest
+and bundle check of the November run were removed with the results they described; both independent QA tables were rerun.
+
+**All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 299 of 357 selections (84%,
+312 genes, 178 on SD and 179 on WD) are retained; with the original labels it was 294 of 362 (81%). `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
+Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`. The same script
+compares Figure 6G-I between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).

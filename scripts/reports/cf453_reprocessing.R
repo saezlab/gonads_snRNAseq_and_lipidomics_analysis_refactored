@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 # Independent processing of the CF453 nuclei, from counts to zone pseudobulks, without the
-# published cell-type labels (Figure 6 robustness check; workflow 00d, "Independent reprocessing").
+# collaborator's cell-type labels. Source of the hepatocytes in Figure 6 since 16 December 2026 (workflow 00d plan,
+# "Independent reprocessing").
 #
 # 1. Nucleus QC of the collaborator's scripts (scripts/core/cf453_scanvi_labels/00-01): at least
 #    500 counts, at least 200 genes, under 5% mitochondrial counts and a mitochondrial gene score
@@ -183,7 +184,8 @@ zone_profiles <- function(...) {
     values
   }))
 }
-zones_old <- zone_profiles()
+zones_old <- zone_profiles(input_hepatocytes = analysis_path("published_labels_wdsd_hepatocytes_transport"),
+  input_zonation = analysis_path("published_labels_wdsd_zonation_transport"))
 zones_new <- zone_profiles(input_zonation = file.path(directory, "wdsd_zonation_pseudobulks_score.rds"))
 zones_new <- zones_new[rownames(zones_old), colnames(zones_old)]
 expressed <- rowMeans(zones_old) > 0.1

@@ -17,14 +17,14 @@ Arrows track the same genes across diets even if their destination classificatio
 
 | context | fixed_union_genes |
 | --- | --- |
-| female_PC | 7 |
+| female_PC | 8 |
 | female_PP | 9 |
 | male_PC | 10 |
-| male_PP | 9 |
+| male_PP | 8 |
 
-Both diets use the same per-context union of anchor genes and 1,129 eligible lipid features. Across the class/context cells, ΔE ranges from -27.13 to 72.96 percentage points. Defined bootstrap draws range from 991 to 993 of 999 per context; intervals and directional fractions condition on those defined draws.
+Both diets use the same per-context union of anchor genes and 1,129 eligible lipid features. Across the class/context cells, ΔE ranges from -23.69 to 89.08 percentage points. Defined bootstrap draws range from 991 to 993 of 999 per context; intervals and directional fractions condition on those defined draws.
 
-0/120 conditional 95% percentile ranges exclude zero; 2 cells meet the descriptive ≥0.90 directional marker. The largest absolute displayed change is LPG in female PC (1 measured lipid). Small class denominators can generate extreme rates; marker stability is not class-level significance.
+0/120 conditional 95% percentile ranges exclude zero; 1 cells meet the descriptive ≥0.90 directional marker. The largest absolute displayed change is LPG in female PC (1 measured lipid). Small class denominators can generate extreme rates; marker stability is not class-level significance.
 
 For class C, E is its fraction of gene–lipid pairs with |r|≥0.65 minus the corresponding fraction across all other lipid classes. Panel B shows ΔE=E_WD−E_SD. Positive ΔE means increased relative association-display density, not increased lipid abundance or spatial localization.
 

@@ -488,6 +488,7 @@ PANELS = [
  ("6", "G", "Stability of sex-polarised zonation across diets", ["WD"], "-", "Fig6G"),
  ("6", "H", "Diet shift in lipid-class enrichment of zonal gene-lipid pairs", ["WD", "FCG_LIP"], "-", "Fig6H"),
  ("6", "I", "Example diet-dependent gene-lipid associations", ["WD"], "n = 7 mice per sex and diet", "Fig6I"),
+ ("6", "J", "Gonadal sex differences in genes and lipids on each diet", ["WD", "FCG_RNA", "FCG_LIP"], "n = 7 mice per sex and diet", "Fig6J"),
  ("S1", "A", "Lipid PCA by chromosomal sex", ["FCG_LIP_CHR"], "-", "FigS1A"),
  ("S1", "B", "Lipid DA, XY vs XX", ["FCG_LIP_CHR"], "-", "FigS1B"),
  ("S1", "C", "Male and female GDX lipid t vs FCG gonadal t", ["FCG_LIP", "GDX_LIP"], "-", "FigS1C"),
@@ -572,6 +573,7 @@ PANELS = [
  ("S23", "C", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS23C"),
  ("S24", "A", "WD cohort QC: weights, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS24A"),
  ("S24", "B", "Baseline FCG sex bias of WD-remodelled lipids", ["WD", "FCG_LIP"], "-", "FigS24B"),
+ ("S24", "C", "Diet x sex lipid effects adjusted for body weight", ["WD"], "n = 7 mice per sex and diet", "FigS24C"),
 ]
 
 SPECIAL = {  # per-panel overrides on top of the cohort join

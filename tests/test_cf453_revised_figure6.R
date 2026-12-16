@@ -37,7 +37,7 @@ fahfa <- subset(visible, lipid_class == "FAHFA" & context == "male_PP")
 stopifnot(nrow(d) == 120L, all(d$bootstrap_includes_zero), nrow(visible) == 80L,
   identical(d$delta_percentage_points, class_table$delta_percentage_points),
   fahfa$display_order == match("LPG", class_order$lipid_class),
-  fahfa$display_shading_magnitude == 25, fahfa$display_label == "\u221225",
+  fahfa$display_shading_magnitude < 25, fahfa$display_label == "\u221224",
   !"LPG" %in% visible$lipid_class)
 
 network <- read_csv(paths[["network"]])

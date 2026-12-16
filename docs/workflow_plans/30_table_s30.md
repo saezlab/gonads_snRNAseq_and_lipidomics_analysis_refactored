@@ -16,7 +16,7 @@ RDS or h5ad object. The promoted copy is in
 
 | File | Content |
 | --- | --- |
-| `TableS30.csv` | One row per panel (140) and per supplementary table (S1–S32): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
+| `TableS30.csv` | One row per panel (145) and per supplementary table (S1–S32): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
 | `TableS30_cohorts.csv` | One row per dataset, with the same fields and the file the count came from |
 | `TableS30_discrepancies.csv` | Legend or Methods statements set against the data, with a severity |
 | `TableS30_inputs.csv` | Every file read, with its SHA-256 |

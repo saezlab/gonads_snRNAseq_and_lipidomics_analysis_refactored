@@ -240,3 +240,10 @@ Historical inputs, caches, results and panels are preserved. Old/new eligibility
 contrast, named-gene and selection comparisons are exported separately under
 the version root's `comparisons/cf453_*.csv`; see Workflow 17 for the overall
 update audit. These new counts replace no historical records.
+
+## Reprocessed hepatocytes (16 December 2026)
+
+The default inputs `current_wdsd_zonation` and `wdsd_hepatocytes` now hold the hepatocytes selected from the counts by
+`scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The pseudobulks with the original labels stay available as
+`published_labels_wdsd_zonation_transport` and `published_labels_wdsd_hepatocytes_transport`. The historical Workflows 05b, 12
+and 13 read the original whole-hepatocyte profiles, so their frozen results can still be reproduced.

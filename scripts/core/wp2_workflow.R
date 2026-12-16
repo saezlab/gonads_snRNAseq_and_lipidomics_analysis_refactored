@@ -20,7 +20,7 @@ wp2_pooled_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   for (file in c("cyp2c38_reference.R", "wdsd_intake.R", "wdsd_pooled_reference.R",
                  "wdsd_lipid_overlap_audit.R", "wdsd_network_statistics.R",
                  "wdsd_pooled_statistics.R", "wdsd_pooled_setup.R")) source(file.path("scripts/core", file))
-  data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
+  data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"),input_hepatocytes=analysis_path("published_labels_wdsd_hepatocytes_transport"))
   reference <- wp2_pooled_reference()
   audit <- wp2_load_lipid_overlap_audit(data = data)
   strict <- wp2_prepare_pooled_context(data, reference, audit$safe_map)
@@ -149,7 +149,7 @@ wp2_run <- function(args = commandArgs(trailingOnly = TRUE), allow_pooled = FALS
   source("scripts/core/wdsd_reference.R")
   source("scripts/core/wdsd_network_statistics.R")
   source("scripts/core/wdsd_comparison_setup.R")
-  data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
+  data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"),input_hepatocytes=analysis_path("published_labels_wdsd_hepatocytes_transport"))
   reference <- wp2_load_reference()
   setup <- wp2_prepare_contexts(data, reference)
   contexts <- setup$contexts

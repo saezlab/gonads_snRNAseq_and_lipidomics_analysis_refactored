@@ -196,15 +196,14 @@ matched R session record, so the source of the differences is unresolved.
 [6E](../../results/current_panels.md#fig6e) (composite pathology score) and
 [S24A](../../results/current_panels.md#figs24a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
-`preprocessing_03_wdsd_snrnaseq.R` and `figure_s24.R` supply the nucleus
-handoff and presentation. [Workflow 14](14_cf453_standalone_figure6.md)
+Since 16 December 2026 the nuclei come from `scripts/reports/cf453_reprocessing.R`
+([workflow 00d plan](00d_wdsd_zonation_preprocessing.md)), which replaces the handoff tables. [Workflow 14](14_cf453_standalone_figure6.md)
 supplies the released lipid intake and sex-by-diet metadata for 28 mice.
 
 | Filename under `--input` | Override |
 | --- | --- |
-| `cell_metadata.csv` for all nuclei and scANVI labels | `--cells` |
-| `zonation_score_per_nucleus.csv.gz` for hepatocyte nuclei and the sequencing sample-to-animal map | `--scores` |
-| `qc_cells_per_sample.csv` for the independent nuclei-count cross-check | `--qc` |
+| `reprocessed/nuclei.csv.gz` for all nuclei and cell types | `--cells` |
+| `reprocessed/zonation_score_per_nucleus.csv.gz` for hepatocyte nuclei and the sequencing sample-to-animal map | `--scores` |
 | `Mouse_phenotypes.csv` (or `Supplementary_file_1.xlsx`, sheet `Mouse_phenotypes`) | `--phenotype` |
 
 The tracked `data/cohorts/cf453/` holds every input, so the run needs no handoff folder:
@@ -228,13 +227,11 @@ are artwork. The tiles script cuts all twelve 6D images unchanged from
 each box, row and checksum.
 
 The entry checks the one-to-one map from RNA library to CF453 mouse, the
-matching sex/diet labels, the seven mice per group, and the all-nucleus count
-difference against the independent QC export. Body and liver weights, nucleus
-and assignment counts, hepatocyte UMI and feature medians, and lipid intensity
-metrics are displayed per mouse. The handoff contains 293,481 all-nucleus
-records. The maximum relative count difference from the independent QC export
-is 0.48%. One missing liver weight affects the liver-weight and liver/body facets.
-The log₂ intensity facet uses a mathematical subscript in the vector export.
+matching sex/diet labels, the seven mice per group, and that each mouse has the
+same number of hepatocytes in both nucleus tables. Body and liver weights,
+nucleus and assignment counts, hepatocyte UMI and feature medians, and lipid
+intensity metrics are displayed per mouse (345,861 nuclei, 272,037 hepatocytes).
+One missing liver weight affects the liver-weight and liver/body facets.
 
 ## P14 pre-pubertal hepatocytes
 

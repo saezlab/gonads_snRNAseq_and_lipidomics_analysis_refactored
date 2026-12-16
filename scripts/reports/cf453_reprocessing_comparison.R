@@ -4,7 +4,7 @@
 # Each input is a directory holding the fresh outputs of Workflows 14, 15 and 16 as
 # models/models.rds, direct/diet_analysis.rds and rewiring/ (see
 # docs/workflow_plans/00d_wdsd_zonation_preprocessing.md, "Independent reprocessing").
-# The published side is the tracked tables under results/current/06_*/.
+# The published side is the tables from the original labels, kept under cf453_reprocessing/published_labels/.
 #
 # Writes: figure6_summary.csv (one row per number, one column per run), and for each run
 # anchors_all_eligible_<name>.csv, class_shift_<name>.csv, network_pairs_<name>.csv
@@ -25,7 +25,7 @@ output <- analysis_assert_not_approved_output(sub("^--output=", "", args[startsW
 if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
 runs <- args[!startsWith(args, "--output=")]
 runs <- stats::setNames(sub("^[^=]*=", "", runs), sub("=.*$", "", runs))
-published_root <- "results/current/06_western_diet_and_gene_lipid_circuitry"
+published_root <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/published_labels"
 read <- function(...) utils::read.csv(file.path(...), stringsAsFactors = FALSE)
 
 effects <- function(run) {
@@ -60,9 +60,9 @@ selected_pairs <- function(d) d[d$row_type == "selected_edge", ]
 selection <- function(a) paste(a$anchor_diet, a$context, a$gene)
 pair <- function(e) paste(e$context, e$gene, e$lipid)
 
-p_anchor <- read(published_root, "cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv")
-p_class <- read(published_root, "cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv")
-p_pair <- selected_pairs(read(published_root, "cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"))
+p_anchor <- read(published_root, "Fig6A_anchor_gene_shifts.csv")
+p_class <- read(published_root, "Fig6B_lipid_class_shift.csv")
+p_pair <- selected_pairs(read(published_root, "Fig6C_network_gain_loss.csv"))
 
 dir.create(output, recursive = TRUE)
 columns <- list()
@@ -92,7 +92,7 @@ for (name in names(runs)) {
   utils::write.csv(pairs, file.path(output, paste0("network_pairs_", name, ".csv")), row.names = FALSE, na = "")
 
   # The published Figure 6I pairs with the new correlations, in the format cf453_manuscript_panels.R --edges reads.
-  panel_input <- read(published_root, "cf453_rewiring/source_data/Fig6C_network_gain_loss.csv")
+  panel_input <- read(published_root, "Fig6C_network_gain_loss.csv")
   chosen <- panel_input$row_type == "selected_edge"
   if (!anyNA(at)) {
     for (column in intersect(names(panel_input)[vapply(panel_input, is.numeric, logical(1L))], names(edges))) {

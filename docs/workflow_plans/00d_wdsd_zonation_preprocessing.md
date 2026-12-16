@@ -45,7 +45,7 @@ the marker-based annotation and 20 scANVI epochs.
 - **Polyploidy data.** Step 01 also loads a sorted-nuclei reference. It is used to inspect the mitochondrial score
   distribution and limits the genes used for that score. It does not enter the labelled object.
 
-### Nuclei and hepatocytes in Figure 6
+### Nuclei and hepatocytes with the original labels (Figure 6 until 16 December 2026)
 
 | Step | Nuclei | Hepatocytes |
 | --- | --- | --- |
@@ -98,12 +98,24 @@ Originals are in `scirnaseq3_gem_processing/_archive/`. Removing the added heade
 
 ## Independent reprocessing (16 December 2026)
 
+**This is the source of the hepatocytes in Figure 6 since 16 December 2026** (the `rebuilt` set below). The original label
+file cannot be regenerated exactly, whereas this route runs from the counts with the code in this repository.
+
+| Input of Workflows 14 to 16 | Folder |
+| --- | --- |
+| Zone and whole-hepatocyte pseudobulks | `data/RNA/pseudobulk_csv/current_wdsd_zonation/`, `data/RNA/pseudobulk_csv/wdsd_hepatocytes/` |
+| Per-nucleus cell types and zones (Figure S24A) | `data/cohorts/cf453/reprocessed/` |
+| The same pseudobulks with the original labels | `data/RNA/pseudobulk_csv/published_labels_*` |
+
+The final set holds 345,861 nuclei, of which 272,037 are hepatocytes (128,479 pericentral, 112,015 periportal and 31,543
+without a zone). "Published" below means the original labels.
+
 **Question.** Do the Figure 6 results depend on a label file that cannot be regenerated exactly?
 
 `scripts/reports/cf453_reprocessing.R` processes `imported.rds` again up to the zone pseudobulks without using the
 published labels. It combines the collaborator's nucleus QC with the Seurat steps of the other mouse data sets
 (00b, 00c and 00f). `scripts/reports/cf453_reprocessing_comparison.R` then compares Figure 6G-I from fresh runs of
-Workflows 14 to 16. The published labels stay the default for Figure 6.
+Workflows 14 to 16.
 
 | Step | Setting |
 | --- | --- |
