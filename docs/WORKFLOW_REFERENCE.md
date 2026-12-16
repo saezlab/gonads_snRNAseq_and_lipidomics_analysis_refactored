@@ -52,7 +52,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
 | [07c](#workflow-07c) | compatibility wrapper; historical scientific definition | [07c_cyp2c38_ulm_resampling.R](../scripts/workflows/07c_cyp2c38_ulm_resampling.R) | [07c_cyp2c38_ulm_resampling.md](workflow_plans/07c_cyp2c38_ulm_resampling.md) |
 | [6A_layouts](#workflow-6a_layouts) | current optional display entry | [cf453_figure6a_layouts.R](../scripts/reports/cf453_figure6a_layouts.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
-| [6BE_manuscript](#workflow-6be_manuscript) | Plot-only producer of the manuscript Figure 6K; its Figure 6F layout is an unused November alternative | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
+| [6BE_manuscript](#workflow-6be_manuscript) | Plot-only alternative views; workflow 16 and 6BE_revised draw the manuscript panels | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [6BE_revised](#workflow-6be_revised) | Plot-only entry for the revised Results section on chronic Western diet | [cf453_revised_figure6.R](../scripts/reports/cf453_revised_figure6.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [saved_manuscript_panels](#workflow-saved_manuscript_panels) | Plot-only entry for the December manuscript. | [render_saved_manuscript_panels.R](../scripts/reports/render_saved_manuscript_panels.R) | [saved_manuscript_panels.md](workflow_plans/saved_manuscript_panels.md) |
 | [MOON_EXPANDED](#workflow-moon_expanded) | Active optional sensitivity; retained preferred outputs differ from runner defaults. | [audit_measured_lipid_reaction_targets.py](../scripts/pkn/audit_measured_lipid_reaction_targets.py)<br>[build_expanded_lipid_rules.py](../scripts/pkn/build_expanded_lipid_rules.py)<br>[prepare_expanded_factor1_mapping.py](../scripts/moon/ancillary/prepare_expanded_factor1_mapping.py)<br>[build_currency_traversal_policy.py](../scripts/moon/ancillary/build_currency_traversal_policy.py)<br>[run_expanded_factor1_tf_to_lipid.R](../scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R)<br>[reextract_expanded_factor1_thresholds.R](../scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R)<br>[export_expanded_factor1_network.py](../scripts/moon/ancillary/export_expanded_factor1_network.py) | [moon_factor1_tf_to_lipid_expanded_species.md](workflow_plans/moon_factor1_tf_to_lipid_expanded_species.md) |
@@ -391,7 +391,7 @@ Fit lipid mean-abundance contrasts, class enrichment, optional GDX lipid compari
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 1K](../results/current_panels.md#fig1k), [Figure 1L](../results/current_panels.md#fig1l), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 5C](../results/current_panels.md#fig5c), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6J](../results/current_panels.md#fig6j), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S3A](../results/current_panels.md#figs3a), [Figure S3B](../results/current_panels.md#figs3b), [Figure S8D](../results/current_panels.md#figs8d), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S24B](../results/current_panels.md#figs24b), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10).
+**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 1K](../results/current_panels.md#fig1k), [Figure 1L](../results/current_panels.md#fig1l), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 5C](../results/current_panels.md#fig5c), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6J](../results/current_panels.md#fig6j), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S3A](../results/current_panels.md#figs3a), [Figure S3B](../results/current_panels.md#figs3b), [Figure S8D](../results/current_panels.md#figs8d), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11C](../results/current_panels.md#figs11c), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S24B](../results/current_panels.md#figs24b), [Figure S24D](../results/current_panels.md#figs24d), [Figure S24E](../results/current_panels.md#figs24e), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10).
 
 **Validation:** No CLI/source guard/validate-only; source/Rscript executes body.
 
@@ -494,9 +494,9 @@ Run the FCG zonation models, networks and panels, or the paired gonadectomy mode
 
 **Entry:** `scripts/workflows/05_zonation_analysis.R`
 
-**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 2K](../results/current_panels.md#fig2k), [Figure 4A](../results/current_panels.md#fig4a), [Figure 4C](../results/current_panels.md#fig4c), [Figure 5A](../results/current_panels.md#fig5a), [Figure 5B](../results/current_panels.md#fig5b), [Figure 5C](../results/current_panels.md#fig5c), [Figure 5D](../results/current_panels.md#fig5d), [Figure 5F](../results/current_panels.md#fig5f), [Figure S9A](../results/current_panels.md#figs9a), [Figure S9B](../results/current_panels.md#figs9b), [Figure S17B](../results/current_panels.md#figs17b), [Figure S18A](../results/current_panels.md#figs18a), [Figure S19A](../results/current_panels.md#figs19a), [Figure S19B](../results/current_panels.md#figs19b), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Figure S23A](../results/current_panels.md#figs23a), [Table S14](../results/current_panels.md#tables14), [Table S22](../results/current_panels.md#tables22), [Table S23](../results/current_panels.md#tables23), [Table S24](../results/current_panels.md#tables24), [Table S27](../results/current_panels.md#tables27), [Table S28](../results/current_panels.md#tables28), [Table S29](../results/current_panels.md#tables29).
+**Manuscript references** — [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 2K](../results/current_panels.md#fig2k), [Figure 4A](../results/current_panels.md#fig4a), [Figure 4C](../results/current_panels.md#fig4c), [Figure 5A](../results/current_panels.md#fig5a), [Figure 5B](../results/current_panels.md#fig5b), [Figure 5C](../results/current_panels.md#fig5c), [Figure 5D](../results/current_panels.md#fig5d), [Figure 5F](../results/current_panels.md#fig5f), [Figure S9A](../results/current_panels.md#figs9a), [Figure S9B](../results/current_panels.md#figs9b), [Figure S17B](../results/current_panels.md#figs17b), [Figure S18A](../results/current_panels.md#figs18a), [Figure S19A](../results/current_panels.md#figs19a), [Figure S19B](../results/current_panels.md#figs19b), [Figure S19C](../results/current_panels.md#figs19c), [Figure S20A](../results/current_panels.md#figs20a), [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Figure S23A](../results/current_panels.md#figs23a), [Figure S24E](../results/current_panels.md#figs24e), [Table S14](../results/current_panels.md#tables14), [Table S22](../results/current_panels.md#tables22), [Table S23](../results/current_panels.md#tables23), [Table S24](../results/current_panels.md#tables24), [Table S27](../results/current_panels.md#tables27), [Table S28](../results/current_panels.md#tables28), [Table S29](../results/current_panels.md#tables29).
 
 **Supporting role** — Paired gonadectomy mode supplies a separate within-mouse RNA comparison. Saved outputs are in the section 04 gdx_zonation folder. See [section 04](../results/current_panels.md#section-04).
 
@@ -1085,7 +1085,7 @@ Fit current diet models directly from the expanded-marker zone profiles and live
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24A](../results/current_panels.md#figs24a), [Figure S24C](../results/current_panels.md#figs24c).
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24A](../results/current_panels.md#figs24a), [Figure S24C](../results/current_panels.md#figs24c), [Figure S24D](../results/current_panels.md#figs24d), [Figure S24E](../results/current_panels.md#figs24e).
 
 **Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
 
@@ -1139,7 +1139,7 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24B](../results/current_panels.md#figs24b), [Figure S24C](../results/current_panels.md#figs24c).
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24B](../results/current_panels.md#figs24b), [Figure S24C](../results/current_panels.md#figs24c), [Figure S24D](../results/current_panels.md#figs24d).
 
 **Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
 
@@ -1156,7 +1156,7 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 | --- | --- | --- |
 | Direct model evidence | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/provenance_sha256.csv`<br>`registry:current_root → results/current` | full or --models-only |
 | Four-panel alternative | `<output>/panels/`<br>`<output>/source_data/`<br>`<output>/panel_manifest.csv` | full or saved --plot-only |
-| Figures 6G, 6H and S24C with their tables | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/`<br>`registry:current_root → results/current` | scripts/reports/cf453_sex_bias_by_diet.R, after this workflow |
+| Figures 6G, S24C and S24D with their tables | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/`<br>`registry:current_root → results/current` | scripts/reports/cf453_sex_bias_by_diet.R, after this workflow |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -1186,7 +1186,7 @@ Select zonation anchors and compute fixed-programme class/network displays
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k).
+**Manuscript references** — [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S24E](../results/current_panels.md#figs24e).
 
 **Validation:** No --validate-only. --models-only computes complete999-bootstrap/LOO statistics, not just models or validation.
 
@@ -1202,6 +1202,7 @@ Select zonation anchors and compute fixed-programme class/network displays
 | --- | --- | --- |
 | Selected-programme statistics | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/provenance_sha256.csv`<br>`registry:current_root → results/current` | full or --models-only |
 | Three main panel groups | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panel_manifest.csv`<br>`registry:current_root → results/current` | full or --plot-only |
+| Figures 6I, 6J, 6K and S24E with their tables | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/`<br>`registry:current_root → results/current` | scripts/reports/cf453_gene_lipid_stability.R, after this workflow |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -1219,7 +1220,7 @@ Rscript scripts/workflows/16_cf453_diet_rewiring_figure6.R --parent=results/runs
 - Association thresholds/bootstrap ranges are descriptive and exploratory.
 - Normal parent verification checks data identities; strict historical source-snapshot exportQA separately checks mutable code/plan hashes.
 
-**Code checked:** [scripts/core/cf453_diet_rewiring.R](../scripts/core/cf453_diet_rewiring.R), [scripts/core/cf453_diet_rewiring_plots.R](../scripts/core/cf453_diet_rewiring_plots.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R).
+**Code checked:** [scripts/core/cf453_diet_rewiring.R](../scripts/core/cf453_diet_rewiring.R), [scripts/core/cf453_diet_rewiring_plots.R](../scripts/core/cf453_diet_rewiring_plots.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_gene_lipid_stability.R](../scripts/reports/cf453_gene_lipid_stability.R).
 
 
 ## Workflow 17
@@ -1990,7 +1991,7 @@ Compute statistics the manuscript or response letter quotes that follow from oth
 
 **Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 2H](../results/current_panels.md#fig2h), [Figure 5A](../results/current_panels.md#fig5a), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j).
+**Manuscript references** — [Figure 2H](../results/current_panels.md#fig2h), [Figure 5A](../results/current_panels.md#fig5a), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6J](../results/current_panels.md#fig6j).
 
 **Validation:** Stops if an input is missing. Records the SHA-256 of every input and of the script.
 
@@ -2001,7 +2002,7 @@ Compute statistics the manuscript or response letter quotes that follow from oth
 | t_table_zonation.csv<br>Male and female zonation t-statistics (Figure 5A correlation). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv` | 05<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | TableS14_concordance_summary.csv<br>Human-mouse gonadal Spearman rho by donor age group. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv` | 19<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | human_rahman_fitted_donors.csv<br>Donors fitted in each age group (Fisher z n). | `data/human_gse210077/human_rahman_fitted_donors.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
-| anchor_persistence_summary.csv<br>Figure 6I retained selections. | `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv` | 6BE_revised<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| anchor_persistence_summary.csv<br>Figure 6H retained selections. | `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv` | 6BE_revised<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | lipid_results.csv<br>Per-lipid diet, sex and interaction contrasts. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv` | 15<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | class_summary.csv<br>Figure 6J class bootstrap intervals. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv` | 16<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Primary hepatocyte Salmon counts (CSB334, CSB335, CSB336)<br>Receptor and TF expression in primary hepatocytes (letter, Reviewer 1 point 2). | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv`<br>`data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv`<br>`data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
@@ -2209,7 +2210,7 @@ Rscript scripts/workflows/07c_cyp2c38_ulm_resampling.R --validate-only
 
 ## Workflow 6A_layouts
 
-**Figure 6I saved-anchor visual alternatives — current optional display entry**
+**Figure 6H saved-anchor visual alternatives — current optional display entry**
 
 Replot saved anchor effects as four-state heatmap and paired dots without reselection
 
@@ -2251,15 +2252,13 @@ Rscript scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/cf16/rewi
 
 ## Workflow 6BE_manuscript
 
-**Manuscript Figure 6K and the November Figure 6F A4 layout — Plot-only producer of the manuscript Figure 6K; its Figure 6F layout is an unused November alternative**
+**Trajectory view of the Figure 6K diet-sensitive links and the November Figure 6F A4 layout — Plot-only alternative views; workflow 16 and 6BE_revised draw the manuscript panels**
 
 Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.
 
 **Entry:** `scripts/reports/cf453_manuscript_panels.R`
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
-
-**Manuscript references** — [Figure 6K](../results/current_panels.md#fig6k).
 
 **Supporting role** — Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use. See [section 06](../results/current_panels.md#section-06).
 
@@ -2274,11 +2273,11 @@ Render A4-size manuscript panels for diet response specificity and selected gene
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Canonical Figure 6K (PDF), two A4 PDF panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
+| Trajectory view (PDF), two A4 PDF panels, source tables and input hashes | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/` | plot-only by design |
 
 **Command examples** (not executed by this documentation audit):
 
-Render the manuscript Figure 6K and the November A4 layouts from the two shipped tables.
+Render the trajectory view and the November A4 layouts from the two shipped tables.
 
 ```sh
 Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript
@@ -2287,15 +2286,15 @@ Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_
 **Important distinctions:**
 
 - Workflow17 passes both --lipids and --edges from its own run.
-- Figure 6F carries over the fixed Figure 5A t thresholds. Figure 6K preserves every saved pair and its fixed x coordinate.
-- The manuscript Figure 6K is this correlation-trajectory panel, exported as panels/Figure6K in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels.
+- Figure 6F carries over the fixed Figure 5A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.
+- The trajectory view was the manuscript Figure 6K until 16 December 2026 and is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 6F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels.
 
 **Code checked:** [scripts/reports/cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R), [scripts/core/cf453_manuscript_panels.R](../scripts/core/cf453_manuscript_panels.R), [tests/test_cf453_manuscript_panels.R](../tests/test_cf453_manuscript_panels.R).
 
 
 ## Workflow 6BE_revised
 
-**Revised manuscript Figure 6F, 6I and 6J and the 6K network reference — Plot-only entry for the revised Results section on chronic Western diet**
+**Revised manuscript Figure 6F and 6H, with reference views of 6J and 6K — Plot-only entry for the revised Results section on chronic Western diet**
 
 Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6K pairs for reference.
 
@@ -2303,7 +2302,7 @@ Render the December whole-liver lipid interaction, anchor trajectories and class
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6F](../results/current_panels.md#fig6f), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j).
+**Manuscript references** — [Figure 6F](../results/current_panels.md#fig6f), [Figure 6H](../results/current_panels.md#fig6h).
 
 **Validation:** Checks the lipid contrast sign and BH family, bidirectional anchor endpoints, class coverage, the complete pooled correlation family and agreement with all selected pairs.
 
@@ -2312,13 +2311,13 @@ Render the December whole-liver lipid interaction, anchor trajectories and class
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | Whole-liver lipid contrasts<br>6F effect, BH family and eligible lipid IDs | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv` | 15<br>plot-only | Shipped in Git<br>Shipped by default. Pass --lipids for a different saved Workflow 15 run. |
-| Anchor trajectories, class shifts and selected network pairs<br>Saved estimates and selections for 6I, 6J and the 6K network reference | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv` | 16<br>plot-only | Shipped in Git<br>Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run. |
+| Anchor trajectories, class shifts and selected network pairs<br>Saved estimates and selections for 6H and the 6J and 6K network reference | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv` | 16<br>plot-only | Shipped in Git<br>Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run. |
 | Complete gene–lipid edge ledger<br>Selected-pair identity and pooled conditional correlation tests for the 6K network reference | `<workflow16-output>/tables/edges.csv` | 16<br>plot-only | External / runtime-supplied<br>Local or regenerated. Optional: pass --full-edges to verify the plotted estimates against the complete ledger and draw the network reference. A complete Workflow 16 execution writes this ledger alongside the saved source tables. |
-| Figure 1 lipid-class order<br>Display order for 6J | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>plot-only | Shipped in Git<br>Shipped by default. Optional --class-order chooses another saved class order. |
+| Figure 1 lipid-class order<br>Display order for the 6J reference | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>plot-only | Shipped in Git<br>Shipped by default. Optional --class-order chooses another saved class order. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three PDF panels and the 6K network reference, with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
+| Two PDF panels and the 6J and 6K reference views, with source tables, placement manifest, input hashes and counts | `<figure6-output>/` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2330,7 +2329,7 @@ Rscript scripts/reports/cf453_revised_figure6.R --full-edges=results/runs/diet_r
 
 **Important distinctions:**
 
-- Adapted from the Figure 6B–E sections (now 6F and 6I–K) of James's figure_6.R. Figure 6A, 6D and the PP–PC schematics are assembly assets.
+- Adapted from the Figure 6B–E sections (now 6F, 6H, 6J and 6K) of James's figure_6.R. Figure 6A, 6D and the PP–PC schematics are assembly assets.
 - The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.
 - The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory.
 

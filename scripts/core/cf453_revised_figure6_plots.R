@@ -161,7 +161,7 @@ cf6_revised_plot_c <- function(data) {
       shape = ggplot2::guide_legend(order = 2)) +
     cf6_revised_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7),
-      legend.position = "bottom", legend.key.width = grid::unit(3, "mm"),
+      legend.position = "right", legend.key.width = grid::unit(3, "mm"), legend.title = ggplot2::element_text(size = 7),
       legend.key.height = grid::unit(2.5, "mm"), legend.spacing.x = grid::unit(.7, "mm"),
       legend.margin = ggplot2::margin(0, 0, 0, 0, "mm"), panel.spacing.x = grid::unit(2, "mm"))
 }

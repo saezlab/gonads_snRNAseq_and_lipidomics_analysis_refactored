@@ -45,7 +45,7 @@ cf6_revised_anchors <- function(data) {
       !all(data$y_start == ifelse(sd, data$y_SD, data$y_WD)) ||
       !all(data$x_end == ifelse(sd, data$x_WD, data$x_SD)) ||
       !all(data$y_end == ifelse(sd, data$y_WD, data$y_SD))) {
-    stop("Figure 6I requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
+    stop("Figure 6H requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
   }
   data$labelled <- data$threeway_q <= cf6_revised_q
   data$arrow_style <- ifelse(data$labelled, "solid", "dashed")
@@ -63,7 +63,7 @@ cf6_revised_classes <- function(data, class_order, lipids, programmes) {
       nrow(data) != length(n_genes) * length(n_lipids) ||
       !isTRUE(all(data$n_genes == n_genes[data$context] & data$n_lipids == n_lipids[data$lipid_class])) ||
       !all(is.finite(data$delta_percentage_points))) {
-    stop("Figure 6J class estimates must cover the same lipid and anchor programmes as Figures 6F and 6I.",
+    stop("Figure 6J class estimates must cover the same lipid and anchor programmes as Figures 6F and 6H.",
          call. = FALSE)
   }
   class_sequence <- class_order$lipid_class

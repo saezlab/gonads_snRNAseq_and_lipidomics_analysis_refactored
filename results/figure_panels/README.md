@@ -51,10 +51,10 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [6E](../current_panels.md#fig6e) | [PDF](Figure6/Figure6E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6F](../current_panels.md#fig6f) | [PDF](Figure6/Figure6F.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
 | [6G](../current_panels.md#fig6g) | [PDF](Figure6/Figure6G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
-| [6H](../current_panels.md#fig6h) | [PDF](Figure6/Figure6H.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
-| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [6J](../current_panels.md#fig6j) | [PDF](Figure6/Figure6J.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [6K](../current_panels.md#fig6k) | [PDF](Figure6/Figure6K.pdf) | [6BE_manuscript](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_manuscript) |
+| [6H](../current_panels.md#fig6h) | [PDF](Figure6/Figure6H.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
+| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [6J](../current_panels.md#fig6j) | [PDF](Figure6/Figure6J.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [6K](../current_panels.md#fig6k) | [PDF](Figure6/Figure6K.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
 | [S1A](../current_panels.md#figs1a) | [PDF](FigureS1/FigureS1A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S1B](../current_panels.md#figs1b) | [PDF](FigureS1/FigureS1B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S1C](../current_panels.md#figs1c) | [PDF](FigureS1/FigureS1C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -134,3 +134,5 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S24A](../current_panels.md#figs24a) | [PDF](FigureS24/FigureS24A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S24B](../current_panels.md#figs24b) | [PDF](FigureS24/FigureS24B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S24C](../current_panels.md#figs24c) | [PDF](FigureS24/FigureS24C.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S24D](../current_panels.md#figs24d) | [PDF](FigureS24/FigureS24D.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S24E](../current_panels.md#figs24e) | [PDF](FigureS24/FigureS24E.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |

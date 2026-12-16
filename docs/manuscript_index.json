@@ -30,7 +30,7 @@
     "S21": "AB",
     "S22": "ABCDEFGHI",
     "S23": "ABC",
-    "S24": "ABC"
+    "S24": "ABCDE"
   },
   "table_count": 32,
   "sections": [
@@ -703,58 +703,66 @@
     {
       "refs": ["Fig6H"],
       "sections": ["06"],
-      "title": "Sex difference of each lipid class on each diet",
-      "state": "output",
-      "producer": "15",
-      "workflows": ["03", "14"],
-      "assets": [
-        "scripts/reports/cf453_sex_bias_by_diet.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/classes.csv"
-      ],
-      "note": "Mean male-minus-female log2 difference of all lipids in each of 20 classes, with bootstrap intervals. Stars: diet x sex interaction at BH q <= 0.05 over the classes. Workflow 03 contributes the class order."
-    },
-    {
-      "refs": ["Fig6I"],
-      "sections": ["06"],
       "title": "Bidirectional tracking of sex-polarised genes across diets",
       "state": "output",
       "workflows": ["14", "15", "16", "32"],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv", "scripts/reports/cf453_anchor_persistence.R", "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
+        "scripts/reports/cf453_anchor_persistence.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
       ],
       "note": "The source filename retains Workflow 16's original panel letter. Arrow direction follows the anchor diet and line style uses direct diet × sex × zone tests from Workflow 15.",
       "producer": "6BE_revised"
+    },
+    {
+      "refs": ["Fig6I"],
+      "sections": ["06"],
+      "title": "Agreement of gene–lipid associations between diets",
+      "state": "output",
+      "producer": "16",
+      "workflows": ["14"],
+      "assets": [
+        "scripts/reports/cf453_gene_lipid_stability.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_between_diets.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_sensitivity.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/change_between_diets.csv"
+      ],
+      "note": "Correlation between the SD and WD gene–lipid correlations in each sex and zone, with the 95% range after reassigning whole lipid profiles among the WD mice. BH over the four blocks."
     },
     {
       "refs": ["Fig6J"],
       "sections": ["06"],
       "title": "Diet shift in lipid class association enrichment",
       "state": "output",
-      "workflows": ["03", "14", "15", "16", "32"],
+      "workflows": ["03", "14", "15", "32"],
       "assets": [
+        "scripts/reports/cf453_gene_lipid_stability.R",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "The two heatmap blocks show Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only.",
-      "producer": "6BE_revised"
+      "note": "The heatmap shows Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only. Every bootstrap interval includes zero.",
+      "producer": "16"
     },
     {
       "refs": ["Fig6K"],
       "sections": ["06"],
-      "title": "Selected diet-dependent gene–lipid associations",
+      "title": "Stable and diet-sensitive gene–lipid links",
       "state": "output",
-      "workflows": ["14", "15", "16"],
+      "workflows": ["14", "15"],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/source_data/Figure6K_source.csv",
+        "scripts/reports/cf453_gene_lipid_stability.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/network_links.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_links.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_link_counts.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
       ],
-      "note": "Arrows run from each selected pair's SD to its WD Pearson correlation, placed at the within-sex whole-liver lipid log2(WD/SD) (Workflow 15). The selected pairs and correlations come from Workflow 16, whose complete edge table defines the pooled conditional correlation family. Workflow 6BE_revised still renders the same pairs as a network for reference. The selected changes are exploratory.",
-      "producer": "6BE_manuscript"
+      "note": "Stable links have an uncorrected p <= 0.05 on both diets in the same direction; the gene with the most in each sex and zone is shown. Diet-sensitive links are the saved Workflow 16 examples. No single correlation passes BH q <= 0.05. Workflow 6BE_manuscript draws the diet-sensitive links as trajectories against the lipid response.",
+      "producer": "16"
     },
     {
       "refs": ["FigS1A"],
@@ -1740,6 +1748,32 @@
       "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 267 lipids with a diet-by-sex interaction."
     },
     {
+      "refs": ["FigS24D"],
+      "sections": ["06"],
+      "title": "Sex difference of each lipid class on each diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": ["03", "14"],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/classes.csv"
+      ],
+      "note": "Mean male-minus-female log2 difference of all lipids in each of 20 classes, with bootstrap intervals. Stars: diet x sex interaction at BH q <= 0.05 over the classes. Workflow 03 contributes the class order."
+    },
+    {
+      "refs": ["FigS24E"],
+      "sections": ["06"],
+      "title": "Agreement of gene–lipid associations with the FCG cohort",
+      "state": "output",
+      "producer": "16",
+      "workflows": ["03", "05", "14"],
+      "assets": [
+        "scripts/reports/cf453_gene_lipid_stability.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
+      ],
+      "note": "The Figure 3 network and the Figure 5 genes with the sexes pooled, and the Figure 5 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
+    },
+    {
       "refs": ["TableS1"],
       "sections": ["01"],
       "title": "FCG lipidomics by gonadal sex",
@@ -2347,8 +2381,8 @@
       "12": "7b4d9147a443008f9064d2a86b2b0b02d574788dce536136b6f1a67bceb18324",
       "13": "d872d010e43bfaa6d9f3ea821403e48309ff640cb5ebcdf747443f0942e2f70f",
       "14": "0eb0ec3dbd6b448933bc91f1b6abee7fecd76c48fa1340488ce8d4b0570f68e8",
-      "15": "1f8aef54a2f5e57e7d9d72fdfa3f583c6462a01ea87c1fd682a4ba31fc527d4c",
-      "16": "aecd52bb6fa8a7919f2700dcb38dca86cbab01c32cf13ad98ca32cf19ff30c7f",
+      "15": "c7489083dfba5b2ae5558a95b2a40906aa3a6a9438cb95339931d00e6634b020",
+      "16": "5d6a11e5efd904b73bae031c7d3a8baee3973683780b6c39928b3cb565af89bf",
       "17": "16905362f8e79aaae964f3745abdce670d1cdb21b3db1f77e69a19c7c3e965d7",
       "18": "1a3bdcde7164c8964246524fd4747b151e7828bfc5d96a31e8fb289ff44ef1fa",
       "19": "eef5f51b8d98430610a16e3b4bf8a3efa910a182d9fb2eda2fee6ce788a532e8",
@@ -2359,12 +2393,12 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "d19b6bd99867f0326722dee3e3aebbaf7e05afe658a5110b0ff7802513f23db6",
+      "30": "af93f7456ceba9d665a8f4d01ea654574460551bd24002d645aaacbd58034240",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "ab2e20cb7126d26be17a95c1b9ce8e7c8654824fe34bdd273d45fbcd472d1db7",
-      "6BE_revised": "8c40e805f805ba042c396f1011d0980c73670de533ed07319a04cae6a93592fa",
+      "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
+      "6BE_revised": "a7989fc3a024e8162ae805b6f35254ed7414274b8177577d989030bda158f6fe",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",

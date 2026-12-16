@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures 6G, 6H and S24C: do sex differences grow or shrink on Western diet, in which lipid classes, and does body
+# Figures 6G, S24C and S24D: do sex differences grow or shrink on Western diet, in which lipid classes, and does body
 # weight explain them?
 #
 # 6G, left. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
@@ -8,7 +8,7 @@
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
 #   Genes: whole-hepatocyte pseudobulk counts, TMM log2 CPM. Lipids: log2 abundance.
 # 6G, right. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05).
-# 6H. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the 20 classes of the
+# S24D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the 20 classes of the
 #   association heatmap. All lipids count, not only those with a sex bias in FCG. BH over the 20 classes.
 # Tests: diet x sex term of lm(mean per mouse ~ sex * diet), as for the phenotypes in 6B, 6C and 6E. Freedman-Lane
 #   permutation p values (residuals of the additive model) are saved beside them. Shuffling the diet labels themselves
@@ -159,7 +159,7 @@ sbd_analysis <- function(paths) {
     interaction_patterns = patterns, body_weight = body_weight, body_weight_summary = weight_summary)
 }
 
-# Colours of Figure 6F: blue, higher in males; red, higher in females. Open points SD, filled points WD, as in 6I and 6K.
+# Colours of Figure 6F: blue, higher in males; red, higher in females. Open points SD, filled points WD, as in 6H.
 sbd_sex_colours <- function() stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("female", "male"))
 sbd_points <- function(d, x_SD, x_WD, ...) {
   rbind(data.frame(x = x_SD, y = d$SD, low = d$SD_low, high = d$SD_high, diet = "SD", ...),
@@ -207,7 +207,7 @@ sbd_panel_6g <- function(result) {
   patchwork::wrap_plots(left, right, widths = c(1.75, 1))
 }
 
-sbd_panel_6h <- function(result) {
+sbd_panel_s24d <- function(result) {
   colours <- sbd_sex_colours()
   d <- result$classes
   d$x <- seq_len(nrow(d))
@@ -266,11 +266,11 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"), 84, 46)
-  manuscript_panel_graphics(sbd_panel_6h(result), file.path(output, "panels/Figure6H"), 101, 46)
+  manuscript_panel_graphics(sbd_panel_s24d(result), file.path(output, "panels/FigureS24D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s24c(result), file.path(output, "panels/FigureS24C"), 62, 70)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 6G, Figure 6H, Figure S24C and their tables to ", output)
+  message("Wrote Figure 6G, Figure S24C, Figure S24D and their tables to ", output)
   invisible(result)
 }
 

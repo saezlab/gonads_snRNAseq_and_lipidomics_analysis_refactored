@@ -6,6 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
+| 16 December 2026 (same branch, before its push) | `882c728..` (branch `james/first-submission-style`) | [2026-12-16_figure6_gene_lipid.md](2026-12-16_figure6_gene_lipid.md) (Figure 6H–K: stable and diet-sensitive gene-lipid associations; class panel moved to S24D) |
 | 15 December 2026 (stacked on the Figure 6 restyle pull request) | `81a2a76..` (branch `james/first-submission-style`) | [2026-12-15_since_81a2a76.md](2026-12-15_since_81a2a76.md) (main-figure panels restyled to the first-submission format) |
 | 15 December 2026 (stacked on the Figure 6A pull request) | `72b0edb..` (branch `james/fig6-restyle`) | [2026-12-15_since_72b0edb.md](2026-12-15_since_72b0edb.md) (Figure 6 relettered A–I to match the assembled figure; plots restyled) |
 | 15 December 2026 (stacked on the S22 pull request) | `b0d828d..` (branch `james/fig6a-phenotype`) | [2026-12-15_since_b0d828d.md](2026-12-15_since_b0d828d.md) (Figure 6A: CF453 H&E, pathology score, body and liver weight) |

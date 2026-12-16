@@ -103,7 +103,7 @@ and direct diet x sex FDR highlighting. Labels rank by interaction q/p/ID.
 
 Revised manuscript Figure 6F takes the `sex_diet` effect and BH q directly
 from `tables/lipid_results.csv` and displays them as a volcano plot. The
-[Figure 6F and 6I–K render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
+[Figure 6F and 6H render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
 defines the saved-table handoff.
 
 Figure S24B uses the two within-sex WD-versus-SD estimates and the FCG lipid
@@ -207,7 +207,7 @@ tests now give 148 diet-by-sex, 332 diet-by-zone and 133 three-way discoveries (
 The lipid results are unchanged: 267 interactions, with a largest difference of 1e-13 in any estimate. The independent QA
 passes 170 check groups.
 
-## Figures 6G, 6H and S24C (16 December 2026)
+## Figures 6G, S24C and S24D (16 December 2026)
 
 `scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet, and in which lipid
 classes.
@@ -228,7 +228,7 @@ triglycerides (p = 0.007).
 **6G, right.** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 438 on SD (218 higher in males) and
 657 on WD (412 higher in males), 308 on both.
 
-**6H.** Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 6J. The change is
+**S24D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 6J. The change is
 significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
 the other way (q = 0.052).
 

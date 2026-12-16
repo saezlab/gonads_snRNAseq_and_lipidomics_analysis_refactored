@@ -1,4 +1,4 @@
-# Render revised manuscript Figure 6F and 6I–K from the saved Workflow 15 and 16 tables.
+# Render revised manuscript Figure 6F and 6H from the saved Workflow 15 and 16 tables.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -9,7 +9,7 @@ source("scripts/reports/manuscript_panel_io.R")
 
 cf6_revised_usage <- paste(
   "Rscript scripts/reports/cf453_revised_figure6.R --output=FRESH_DIR [--full-edges=WF16/tables/edges.csv]",
-  "Without --full-edges the 6K network reference is skipped; 6F, 6I and 6J need only the shipped tables.",
+  "Without --full-edges the 6K network reference is skipped; 6F and 6H need only the shipped tables.",
   "Optional overrides for saved CSVs: --lipids=PATH --anchors=PATH --classes=PATH --network=PATH --class-order=PATH",
   sep = "\n"
 )
@@ -77,8 +77,8 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
 
   manifest <- rbind(
     cf6_revised_export("Figure6F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
-    cf6_revised_export("Figure6I", cf6_revised_plot_c(c), c, "anchors", 78, 56, staged),
-    cf6_revised_export("Figure6J", cf6_revised_plot_d(d), d, c("classes", "class-order"), 118, 70, staged),
+    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 118, 56, staged),
+    cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_plot_d(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
   )
@@ -100,11 +100,11 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
     file.path(staged, "panel_checks.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staged, "sessionInfo.txt"))
   writeLines(c(
-    "# Revised manuscript Figure 6F and 6I–K", "",
+    "# Revised manuscript Figure 6F and 6H", "",
     "- [6F · Diet × sex interaction in whole-liver lipids](panels/Figure6F.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family.",
-    "- [6I · Bidirectional tracking of sex-polarised zonation](panels/Figure6I.pdf). Arrows run from the selection diet to the tracked diet. Open circles are SD and filled circles are WD. Solid arrows and labels mark direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
-    "- [6J · Lipid-class association shifts](panels/Figure6J.pdf). Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order with FAHFA replacing LPG.",
-    "- [Network reference for 6K · Selected gene–lipid networks](panels/Network6K_reference.pdf). The manuscript Figure 6K is the correlation-by-diet panel from workflow 6BE_manuscript; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6J and 6K are exploratory.",
+    "- [6H · Bidirectional tracking of sex-polarised zonation](panels/Figure6H.pdf). Arrows run from the selection diet to the tracked diet. Open circles are SD and filled circles are WD. Solid arrows and labels mark direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
+    "- [Two-block layout of 6J · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 6J. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order with FAHFA replacing LPG.",
+    "- [Network reference for 6K · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 6K; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6J and 6K are exploratory.",
     "", "Red indicates female and blue indicates male. PC is darker and PP is lighter. RNA is zone-specific and lipids are measured in whole liver.",
     "", "The [panel manifest](panel_manifest.csv) lists PDF exports, placement dimensions and plotted CSVs. The [input hashes](input_sha256.csv) identify the saved inputs. The [panel checks](panel_checks.csv) contain the counts computed from those inputs."
   ), file.path(staged, "README.md"), useBytes = TRUE)
@@ -112,7 +112,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   if (file.exists(output) || !file.rename(staged, output)) {
     stop("Could not move the completed render to a fresh directory: ", output, call. = FALSE)
   }
-  message("Rendered revised Figure 6F and 6I–K to ", output)
+  message("Rendered revised Figure 6F and 6H to ", output)
   invisible(manifest)
 }
 

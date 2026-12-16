@@ -2603,7 +2603,7 @@
           "mode": "full or saved --plot-only"
         },
         {
-          "name": "Figures 6G, 6H and S24C with their tables",
+          "name": "Figures 6G, S24C and S24D with their tables",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
           ],
@@ -2711,6 +2711,16 @@
             "current_root"
           ],
           "mode": "full or --plot-only"
+        },
+        {
+          "name": "Figures 6I, 6J, 6K and S24E with their tables",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
+          ],
+          "registry_keys": [
+            "current_root"
+          ],
+          "mode": "scripts/reports/cf453_gene_lipid_stability.R, after this workflow"
         }
       ],
       "calls": [],
@@ -2732,7 +2742,8 @@
       "evidence": [
         "scripts/core/cf453_diet_rewiring.R",
         "scripts/core/cf453_diet_rewiring_plots.R",
-        "scripts/config/analysis_release.R"
+        "scripts/config/analysis_release.R",
+        "scripts/reports/cf453_gene_lipid_stability.R"
       ]
     },
     {
@@ -4473,7 +4484,7 @@
           "registry_keys": [],
           "producer": "6BE_revised",
           "mode": "all",
-          "role": "Figure 6I retained selections.",
+          "role": "Figure 6H retained selections.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -5082,7 +5093,7 @@
     },
     {
       "id": "6A_layouts",
-      "name": "Figure 6I saved-anchor visual alternatives",
+      "name": "Figure 6H saved-anchor visual alternatives",
       "entrypoints": [
         "scripts/reports/cf453_figure6a_layouts.R"
       ],
@@ -5152,13 +5163,13 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "Manuscript Figure 6K and the November Figure 6F A4 layout",
+      "name": "Trajectory view of the Figure 6K diet-sensitive links and the November Figure 6F A4 layout",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render A4-size manuscript panels for diet response specificity and selected gene-lipid correlations.",
-      "status": "Plot-only producer of the manuscript Figure 6K; its Figure 6F layout is an unused November alternative",
+      "status": "Plot-only alternative views; workflow 16 and 6BE_revised draw the manuscript panels",
       "inputs": [
         {
           "name": "Saved whole-liver lipid contrasts",
@@ -5183,7 +5194,7 @@
       ],
       "outputs": [
         {
-          "name": "Canonical Figure 6K (PDF), two A4 PDF panels, source tables and input hashes",
+          "name": "Trajectory view (PDF), two A4 PDF panels, source tables and input hashes",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
           ],
@@ -5196,13 +5207,13 @@
       "commands": [
         {
           "command": "Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6_manuscript",
-          "effect": "Render the manuscript Figure 6K and the November A4 layouts from the two shipped tables."
+          "effect": "Render the trajectory view and the November A4 layouts from the two shipped tables."
         }
       ],
       "notes": [
         "Workflow17 passes both --lipids and --edges from its own run.",
-        "Figure 6F carries over the fixed Figure 5A t thresholds. Figure 6K preserves every saved pair and its fixed x coordinate.",
-        "The manuscript Figure 6K is this correlation-trajectory panel, exported as panels/Figure6K in Arial. The A4 t-statistic layout is a November alternative; the manuscript Figure 6F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
+        "Figure 6F carries over the fixed Figure 5A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.",
+        "The trajectory view was the manuscript Figure 6K until 16 December 2026 and is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 6F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
       ],
       "evidence": [
         "scripts/reports/cf453_manuscript_panels.R",
@@ -5212,7 +5223,7 @@
     },
     {
       "id": "6BE_revised",
-      "name": "Revised manuscript Figure 6F, 6I and 6J and the 6K network reference",
+      "name": "Revised manuscript Figure 6F and 6H, with reference views of 6J and 6K",
       "entrypoints": ["scripts/reports/cf453_revised_figure6.R"],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6K pairs for reference.",
@@ -5235,7 +5246,7 @@
           ],
           "producer": "16",
           "mode": "plot-only",
-          "role": "Saved estimates and selections for 6I, 6J and the 6K network reference",
+          "role": "Saved estimates and selections for 6H and the 6J and 6K network reference",
           "availability_note": "Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run."
         },
         {
@@ -5251,13 +5262,13 @@
           "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"],
           "producer": "03",
           "mode": "plot-only",
-          "role": "Display order for 6J",
+          "role": "Display order for the 6J reference",
           "availability_note": "Shipped by default. Optional --class-order chooses another saved class order."
         }
       ],
       "outputs": [
         {
-          "name": "Three PDF panels and the 6K network reference, with source tables, placement manifest, input hashes and counts",
+          "name": "Two PDF panels and the 6J and 6K reference views, with source tables, placement manifest, input hashes and counts",
           "paths": ["<figure6-output>/"],
           "mode": "plot-only"
         }
@@ -5272,7 +5283,7 @@
         }
       ],
       "notes": [
-        "Adapted from the Figure 6B–E sections (now 6F and 6I–K) of James's figure_6.R. Figure 6A, 6D and the PP–PC schematics are assembly assets.",
+        "Adapted from the Figure 6B–E sections (now 6F, 6H, 6J and 6K) of James's figure_6.R. Figure 6A, 6D and the PP–PC schematics are assembly assets.",
         "The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.",
         "The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory."
       ],
