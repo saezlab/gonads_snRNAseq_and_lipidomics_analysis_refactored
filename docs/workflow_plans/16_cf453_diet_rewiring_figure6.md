@@ -50,7 +50,7 @@ Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with a fresh `--output=PATH`; add `--full-edges=PATH` to verify against the complete ledger and draw the network reference. The renderer adapts the
 Figure 6B–E sections (now 6F and 6I–K) of James's `figure_6.R` (source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces 6F, 6I and 6J plus the separate Network6K_reference graphic when the full ledger is given. Figure 6A (design cartoon) and 6D (liver images and histology) are artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
+saved tables and produces 6F, 6I and 6J plus the separate Network6K_reference graphic when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (liver images and histology) is artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |
