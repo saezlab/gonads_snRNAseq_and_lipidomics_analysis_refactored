@@ -370,3 +370,8 @@ definition and did not reproduce, was removed. The counts are computed by
 from the tracked Figure 6G source data (`Fig6A_anchor_gene_shifts.csv`) and published in
 `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
+
+**All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 294 of 362 selections (81%,
+312 genes, 181 selections per diet) are retained. `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
+Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_published.csv`. The same script
+repeats Figure 6G-I on independently reprocessed hepatocytes (see the workflow 00d plan).

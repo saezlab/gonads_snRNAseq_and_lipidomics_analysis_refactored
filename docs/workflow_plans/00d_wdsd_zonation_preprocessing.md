@@ -96,6 +96,57 @@ Originals are in `scirnaseq3_gem_processing/_archive/`. Removing the added heade
 | `04_scvi_param_sweep.py` | `merge_cf453/04_scvi_param_sweep.py` | `bb72da971f7f53e0ef91c84392aa691e735c072b2461688bf893baca7ff771db` |
 | `05_scanvi_after_initial_celltype_annotation.py` | `merge_cf453/05_scanvi_after_initial_celltype_annotation.py` | `b6d009c10289ce4d954a75161402ee0f3c1c368e437d11396d5792fc4f9868f6` |
 
+## Independent reprocessing (16 December 2026)
+
+**Question.** Do the Figure 6 results depend on a label file that cannot be regenerated exactly?
+
+`scripts/reports/cf453_reprocessing.R` processes `imported.rds` again up to the zone pseudobulks without using the
+published labels. It combines the collaborator's nucleus QC with the Seurat steps of the other mouse data sets
+(00b, 00c and 00f). `scripts/reports/cf453_reprocessing_comparison.R` then compares Figure 6G-I from fresh runs of
+Workflows 14 to 16. The published labels stay the default for Figure 6.
+
+| Step | Setting |
+| --- | --- |
+| Nucleus QC | At least 500 counts and 200 genes, under 5% mitochondrial counts, mitochondrial gene score at most 0; no upper count limit |
+| Clustering | 2,000 variable genes, 20 PCs, no integration between the two runs |
+| Removed as whole clusters (resolution 1) | Markers of two or more cell lineages, or median below 300 genes |
+| Hepatocytes | Marker genes per cluster at resolution 0.03 |
+| Zones | The zonation section of 00d, run unchanged |
+
+Two nucleus sets were used: `rebuilt` repeats the QC from the counts, with the gene list in
+`data/cohorts/cf453/mt_score_genes.csv`. `rerun` takes the 330,391 nuclei that passed the collaborator's later rerun
+(`--nuclei=`; that list is not in the repository).
+
+| | Published | `rebuilt` | `rerun` |
+| --- | ---: | ---: | ---: |
+| Hepatocytes | 239,051 | 272,037 | 255,852 |
+| Published hepatocytes found again | | 98.7% | 98.5% |
+| New hepatocytes that are also in the published set | | 86.8% | 92.0% |
+| Same zone, for nuclei in both | | 99.4% | 99.7% |
+| Lowest correlation of a zone pseudobulk with the published one | | 0.9995 | 0.9997 |
+| Figure 6G: retained on the opposite diet | 33 of 40 | 33 of 40 | 33 of 40 |
+| Figure 6G: selections shared with the published 40 | | 35 | 37 |
+| Figure 6G: genes with a direct interaction (q at most 0.05) | 10 of 35 | the same 10 | the same 10 |
+| All eligible selections retained | 294 of 362 (81%) | 299 of 357 (84%) | 288 of 353 (82%) |
+| Figure 6H: correlation of the class shifts with the published ones | | 0.96 | 0.96 |
+| Figure 6H: class shifts in the same direction | | 89% | 93% |
+| Figure 6I: published pairs that change in the same direction | | 24 of 24 | 24 of 24 |
+| Figure 6I: published pairs selected again | | 23 of 24 | 17 of 24 |
+
+**Limits.**
+
+- The published number, 239,051, is not reproduced. Only the label file gives it. The new sets hold 7% to 14% more
+  hepatocytes, which are absent from the published set.
+- This is the same experiment and count matrix, so the check covers nucleus selection and labelling, not biology.
+- Cluster thresholds were chosen on this data set after looking at its clusters, before Figure 6 was rerun. A first rule
+  (genes per count below 0.5) was rejected because it falls with sequencing depth and removed more than half of the published
+  hepatocytes.
+- Without the collaborator's QC, the pipeline of the other cohorts does not work here: large clusters of nuclei with few
+  genes remain. Its limit of 10,000 counts would also remove 10% to 25% of the published hepatocytes, depending on the group.
+- In `rerun`, cholangiocytes fall in the stellate cluster. Hepatocytes are not affected.
+
+Results: `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
+
 ## Named outputs
 
 - `wdsd_heps_zonation_score.rds`

@@ -211,7 +211,7 @@ Attach the collaborator's scANVI labels to the imported CF453 object, extract he
 - Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Code unmodified from the run that produced them; only comments were added.
 - The upstream scVI/scANVI scripts are reference code with cluster paths. The archived run is the most likely source of cell_metadata.csv, not a verified one.
 
-**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R), [scripts/core/cf453_scanvi_labels/00_load_starsolo.py](../scripts/core/cf453_scanvi_labels/00_load_starsolo.py), [scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py](../scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py), [scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py](../scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py), [scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py](../scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py), [scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py](../scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py), [scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py](../scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py), [scripts/reports/verify_cf453_hepatocytes.R](../scripts/reports/verify_cf453_hepatocytes.R).
+**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R), [scripts/core/cf453_scanvi_labels/00_load_starsolo.py](../scripts/core/cf453_scanvi_labels/00_load_starsolo.py), [scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py](../scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py), [scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py](../scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py), [scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py](../scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py), [scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py](../scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py), [scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py](../scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py), [scripts/reports/verify_cf453_hepatocytes.R](../scripts/reports/verify_cf453_hepatocytes.R), [scripts/reports/cf453_reprocessing.R](../scripts/reports/cf453_reprocessing.R), [scripts/reports/cf453_reprocessing_comparison.R](../scripts/reports/cf453_reprocessing_comparison.R).
 
 
 ## Workflow 00e
@@ -1172,7 +1172,7 @@ Rscript scripts/workflows/15_cf453_diet_impact_figure6.R --models-only --parent=
 - Public clone must regenerate ignored14/15 caches.
 - --plot-only ignores parent choice for loading: reads output/diet_analysis.rds.
 
-**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R).
+**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_lipid_response_pathology.R](../scripts/reports/cf453_lipid_response_pathology.R).
 
 
 ## Workflow 16
