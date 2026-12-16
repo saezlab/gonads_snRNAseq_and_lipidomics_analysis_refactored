@@ -26,5 +26,5 @@ The earlier 6K view is still drawn by `scripts/reports/cf453_manuscript_panels.R
 - No block changes between diets more than by chance, so the text should call the diet-sensitive links candidates.
 - The Figure 5 links are not reproduced within one sex in this cohort. This bears on the wording for Figure 5 as well.
 
-Method and numbers: [workflow 16 plan](../workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-6i-6j-6k-and-s24e-16-december-2026).
+Method and numbers: [workflow 16 plan](../workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-6i-6j-6k-and-s19e-16-december-2026).
 Script: `scripts/reports/cf453_gene_lipid_stability.R`.

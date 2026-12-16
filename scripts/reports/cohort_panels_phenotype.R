@@ -1,4 +1,4 @@
-# Cyp2c38 organ weights of the 32 omics mice (Figure S16B).
+# Cyp2c38 organ weights of the 32 omics mice (Figure S14B).
 # The six-core RNA FISH area panel formerly rendered here as Figure 4B was retired on
 # 9 December 2026: Figure 4B is now the whole-section segmentation of Workflow 23.
 # The 53 organ-collection records hold two batches. Rows 1-32 (batch 1) are the 32
@@ -90,10 +90,10 @@ phenotype_organ_weight_panel <- function(path, key_path = NULL) {
 }
 
 phenotype_cohort_panels <- function(input, panels, overrides = character()) {
-  keys <- c(S16B = "organ-weights")
+  keys <- c(S14B = "organ-weights")
   defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv",
     "omics-key" = "P4562_sample_key_csb327.csv")
-  # S16B shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
+  # S14B shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
   whole_cohort <- identical(unname(overrides["omics-key"]), "all")
   selected <- c(unname(keys[panels]), if (!whole_cohort) "omics-key")
   overrides <- overrides[names(overrides) %in% selected]
@@ -103,13 +103,13 @@ phenotype_cohort_panels <- function(input, panels, overrides = character()) {
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   key_path <- if (whole_cohort) NULL else paths[["omics-key"]]
-  render <- list(S16B = function(path) phenotype_organ_weight_panel(path, key_path))
+  render <- list(S14B = function(path) phenotype_organ_weight_panel(path, key_path))
   output <- stats::setNames(lapply(panels, function(panel) render[[panel]](paths[[keys[[panel]]]])), panels)
   list(panels = output,
-    panel_sections = c(S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
+    panel_sections = c(S14B = "03_gonadal_sex_biased_regulatory_circuitry"),
     provenance = provenance, panel_inputs = data.frame(panel = rep(panels, length(selected)), input = selected, path = unname(paths[selected])),
     title = "Cyp2c38 organ weights",
     description = c(
-      if (whole_cohort) "Figure S16B (whole cohort) uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained." else
-        "Figure S16B uses the 32 omics mice of the CSB327 sample key (batch-1 organ records; genotypes from the key) and the within-sex genotype contrasts."))
+      if (whole_cohort) "Figure S14B (whole cohort) uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained." else
+        "Figure S14B uses the 32 omics mice of the CSB327 sample key (batch-1 organ records; genotypes from the key) and the within-sex genotype contrasts."))
 }

@@ -13,7 +13,7 @@ not a maintained direct execution entry.
 | Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
-| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S11C–D and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
+| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S10C–D and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
 | `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
@@ -32,8 +32,8 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S14A–B, S15B, S15D and
-S23C. S15D uses the April and CSB336 blocked fits to classify shared and
+renders the companion RNA-seq measurements in 3E, 5E, S12B–C, S13B, S13D and
+S18C. S13D uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -63,7 +63,7 @@ Exact current full-network basenames are
 All are in `networks/` next to the selected checkpoint. Old `results/zonation/`
 paths occur only inside the frozen engine and are redirected by the zonal adapter.
 
-## Enzyme-knockdown lipidomics (Figure S11C–D)
+## Enzyme-knockdown lipidomics (Figure S10C–D)
 
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
@@ -95,7 +95,7 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 **Statistics.**
 
 - `prespecified_chain_tests.csv`: two-sided Wilcoxon rank-sum tests of the knockdown t of
-  a species set against a reference set, with chains parsed by the Figure S11A–B rule
+  a species set against a reference set, with chains parsed by the Figure S10A–B rule
   (`saved_panels_lipids.R::msp_lipid_chains`). Cers6: C16:0 N-acyl sphingolipids against
   the other N-acyl-resolved sphingolipids. Sgms1: SM against all other lipids, and the
   C16:0 N-acyl test. Scd1: chain-resolved glycerolipids carrying 16:1 or 18:1 against the
@@ -107,9 +107,9 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
   canonical names. A negative ρ means the knockdown moves the lipidome towards the
   gonadal-female state.
 
-**Panels.** S11C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
+**Panels.** S10C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
 ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
-±20 for display. S11D: every species' knockdown t by lipid class (classes with ≥ 5
+±20 for display. S10D: every species' knockdown t by lipid class (classes with ≥ 5
 species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
 ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
 CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
@@ -146,7 +146,7 @@ and undeduplicated, and are not used.
 `--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
 experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
-wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S16A
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S14A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
 [`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
 
@@ -186,7 +186,7 @@ fails instead of being confirmed. The run stops if LPS(18:0) appears.
 Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
-response (Figure S16A).
+response (Figure S14A).
 
 **Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
 LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
@@ -264,7 +264,7 @@ retrospective FCG report driver/Workflow17 audit mode, not to the plain07 wrappe
 
 ## Method and interpretation contracts
 
-[Figure S15C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+[Figure S13C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 use the saved April global-network on-target ULM scores from this workflow.
 Workflow 19 refits the five RNA-seq rounds and pairs the outcomes with the
 transcript efficiency measurements.

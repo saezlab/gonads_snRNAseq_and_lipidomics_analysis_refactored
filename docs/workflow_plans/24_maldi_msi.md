@@ -2,7 +2,7 @@
 
 **Script:** `scripts/workflows/24_maldi_msi.R`<br>
 **Code:** `scripts/core/maldi_msi/` (R analysis; Python scripts that derive the committed inputs once)<br>
-**Purpose:** Test whether lipid zonation differs between female and male livers with MALDI mass spectrometry imaging and same-section Cyp2f2 RNA FISH, and render Figure 4H–J, Figure S22A and S22E–G and Table S26.
+**Purpose:** Test whether lipid zonation differs between female and male livers with MALDI mass spectrometry imaging and same-section Cyp2f2 RNA FISH, and render Figure 4H–J, Figure S17A and S17E–G and Table S26.
 
 **Runtime status:** Executable. It reads only the derived tables in `data/maldi_msi/` (about 9 MB) and runs in under a minute. The tables were derived once from the analysed AnnData files (see [Deriving the inputs](#deriving-the-inputs)).
 
@@ -18,20 +18,20 @@
 | Unit of replication | Mouse | None: one section per sex, so effects are descriptive |
 | Analysis notebook | `Cleland_expt4_fish_zones.ipynb`, `Cleland_expt4_leiden_zones.ipynb` | `Cleland_analysis_expt2_recal.ipynb` |
 
-The on-tissue MS/MS identifications (Figure S22B) were acquired on Experiment 4 core 04 (male). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
+The on-tissue MS/MS identifications (Figure S17B) were acquired on Experiment 4 core 04 (male). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
 
-Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I–J (zoomed crops) and S22H–I (whole sections) use Experiment 2, whose sections show the lobular pattern better than 3 mm cores.
+Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I–J (zoomed crops) and S17H–I (whole sections) use Experiment 2, whose sections show the lobular pattern better than 3 mm cores.
 
 ## Manuscript
 
 | Reference | Role |
 | --- | --- |
 | [Figure 4H](../../results/current_panels.md#fig4h) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions. |
-| [Figure S22H–I](../../results/current_panels.md#figs22i) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S22H: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22I: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J; the main figure now shows zoomed crops assembled outside this workflow. |
-| [Figure S22A](../../results/current_panels.md#figs22a) | Producer. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
-| Figure S22E | Producer (new panel). Experiment 4 per-mouse log2 PC / PP of the four Figure 4 lipids and the sex × zone interaction test. |
-| Figure S22F | Producer (new panel). Experiment 2 zonation × sex scatter, 373 ions; reproduces 54 / 50 / 55 / 42. |
-| Figure S22G | Producer (new panel). Agreement between the experiments on 283 one-to-one matched, unflagged ions. |
+| [Figure S17H–I](../../results/current_panels.md#figs17i) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S17H: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S17I: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J; the main figure now shows zoomed crops assembled outside this workflow. |
+| [Figure S17A](../../results/current_panels.md#figs17a) | Producer. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
+| Figure S17E | Producer (new panel). Experiment 4 per-mouse log2 PC / PP of the four Figure 4 lipids and the sex × zone interaction test. |
+| Figure S17F | Producer (new panel). Experiment 2 zonation × sex scatter, 373 ions; reproduces 54 / 50 / 55 / 42. |
+| Figure S17G | Producer (new panel). Agreement between the experiments on 283 one-to-one matched, unflagged ions. |
 | [Table S26](../../results/current_panels.md#tables26) | Producer. Ion statistics for both experiments, with MS1 candidate annotations, MS/MS status and the cross-experiment match. |
 | Table SXYZ (MS/MS) | Producer. `msms_identifications_linked.csv`: each fragment with its Experiment 4 ion and matched Experiment 2 ion. |
 | Figure S22B | Not produced. S22B is the MS/MS report figure (spectra and mobilograms; no raw export). The positive-ion panel (former S22C) was dropped on 15 December 2026 because zones cannot be assigned by FISH/IF after positive-mode MALDI-MSI. |
@@ -40,7 +40,7 @@ Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of 
 
 **Experiment 4.** One mean raw intensity per ion, mouse and zone over the tissue pixels. Per sex, zonation is log2 of the mean over mice of the PC means against the PP means, tested by paired t-test across the three mice. Per zone, the sex effect is log2 F / M, tested by Welch t-test. BH across all 564 ions. This is the notebook's analysis and the workflow stops if it differs from the notebook's saved results (log2FC to 1e-4; p-values within 0.05 on the log10 scale, because the notebook averaged float32 intensities and paired tests on three mice amplify that rounding).
 
-The sex × zone interaction is new to this workflow: for each mouse, d = log2 (PC mean / PP mean); the female and male d are compared by a pooled-variance t-test (as for the sorted hepatocytes, S22D), BH across the 497 unflagged ions. With 3 versus 3 the exact relabelling test has 20 labellings and cannot go below p = 0.10, so the t-test is reported; `complete_separation` records whether every female d lies above (or below) every male d.
+The sex × zone interaction is new to this workflow: for each mouse, d = log2 (PC mean / PP mean); the female and male d are compared by a pooled-variance t-test (as for the sorted hepatocytes, S17D), BH across the 497 unflagged ions. With 3 versus 3 the exact relabelling test has 20 labellings and cannot go below p = 0.10, so the t-test is reported; `complete_separation` records whether every female d lies above (or below) every male d.
 
 **Experiment 2.** log2 ratios of the section × zone mean intensities. The notebook reported the mean of 1,000 pixel bootstraps; the exact ratios differ by at most 0.005 and no ion changes category. With one section per sex, the effects describe effect size only.
 
@@ -68,7 +68,7 @@ Only PI 36:2 changes sign between the sexes; PI 40:6 is zonated in females only,
 
 ## Images
 
-Figure S22H–I show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S22E, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope. Their source data (`FigureS22H_display.csv`, `FigureS22I_display.csv`) give, per section and channel, the pixel column read from `data/maldi_msi/expt2/pixels.csv.gz` and the display limits; `FigureS22A_zone_pixels.csv` gives the plotted pixel count per section, method and zone. The per-pixel values stay in the tracked pixel table rather than being copied per panel.
+Figure S17H–I show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S17E, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope. Their source data (`FigureS17H_display.csv`, `FigureS17I_display.csv`) give, per section and channel, the pixel column read from `data/maldi_msi/expt2/pixels.csv.gz` and the display limits; `FigureS17A_zone_pixels.csv` gives the plotted pixel count per section, method and zone. The per-pixel values stay in the tracked pixel table rather than being copied per panel.
 
 ## Commands
 

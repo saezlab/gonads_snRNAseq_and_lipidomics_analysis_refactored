@@ -132,14 +132,14 @@ p14_cohort_panels <- function(input, panels, overrides = character()) {
   comparison <- p14_comparison(adult$features, fit)
   interval <- p14_interval_summary(comparison$features)
   plots <- list()
-  if ("S8A" %in% panels) plots$S8A <- p14_adult_panel(comparison)
-  if ("S8B" %in% panels) plots$S8B <- p14_interval_panel(interval)
+  if ("S7A" %in% panels) plots$S7A <- p14_adult_panel(comparison)
+  if ("S7B" %in% panels) plots$S7B <- p14_interval_panel(interval)
   list(panels = plots, provenance = provenance,
     tables = list(TableS9_p14_gonad_dependent_sex_bias = comparison$features,
       TableS9_interval_exclusion_by_adult_effect = interval,
       TableS9_direction_agreement = comparison$summary, TableS9_positive_control = comparison$controls,
       TableS9_adult_reversal_check = adult$check, TableS9_all_P14_genes = fit),
     title = "P14 hepatocyte gene expression", section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    description = c("S8A compares adult and P14 effects and labels five sex-chromosome markers.",
-      "S8B uses the four adult effect-size rank bands in Table S9 and reports interval exclusion among genes meeting the nominal P14 threshold."))
+    description = c("S7A compares adult and P14 effects and labels five sex-chromosome markers.",
+      "S7B uses the four adult effect-size rank bands in Table S9 and reports interval exclusion among genes meeting the nominal P14 threshold."))
 }

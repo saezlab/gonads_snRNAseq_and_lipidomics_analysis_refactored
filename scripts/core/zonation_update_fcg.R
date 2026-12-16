@@ -593,7 +593,7 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
   add("Fig5C",file.path(base,"lipid_class_zonation_proportions_horizontal.pdf"),
     file.path(source,"Fig5C_faithful_butterfly_proportions_old_vs_new.csv"),
     "Faithful historical display: lipid DA gonad direction, with PP/PC associations pooled across gene-sex contexts.")
-  add("FigS5A",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
+  add("FigS4F",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
   for(g in c("Fmo3","Sult3a1","Mtmr11","Kitl")){
     z<-comparison$examples[comparison$examples$gene==g,];context<-unique(z$context)
     selected<-g %in% checkpoint$candidates[[context]]
@@ -781,7 +781,7 @@ zmu_metric_ledger <- function(output_root) {
   }
   add("Fig5A","selected_genes_total",sum(cs$n_genes[cs$version=="historical"]),
     sum(cs$n_genes[cs$version=="revised_reoptimized"]),sum(cs$n_genes[cs$version=="revised_fixed_historical_threshold"]))
-  add("FigS5A","interaction_threshold",5.4,4.4,5.4,"absolute t")
+  add("FigS4F","interaction_threshold",5.4,4.4,5.4,"absolute t")
   claim<-read.csv(file.path(dir,"Fig4B_claim_denominator_definition_audit.csv"))
   for(definition in unique(claim$sex_gene_set))for(metric in c("n_sex_biased","n_also_zone_FDR05","PC","PP","proportion_zone")){
     z<-claim[claim$sex_gene_set==definition,];v<-setNames(z[[metric]],z$version)

@@ -534,19 +534,19 @@ cf6_make_panels <- function(analysis, output) {
         ifelse(n_pairs == 1L, 4.8, max(4.4, 1.8 + 2.5 * ceiling(n_pairs / 2))), "F", context = context)
   }
   for (kind in unique(analysis$qc_pca$kind)) add(cf6_plot_pca(analysis$qc_pca, kind),
-    paste0("FigS6_PCA_", kind), 6.8, 5.4, "supplementary_QC")
+    paste0("FigS5_PCA_", kind), 6.8, 5.4, "supplementary_QC")
   for (contrast in unique(analysis$lipid_results$contrast)) add(cf6_plot_lipid_effect(analysis$lipid_results, contrast),
-    paste0("FigS6_lipid_", contrast), 6.8, 5.4, "supplementary_lipid")
+    paste0("FigS5_lipid_", contrast), 6.8, 5.4, "supplementary_lipid")
   if (nrow(analysis$thresholds)) add(cf6_plot_thresholds(analysis$thresholds),
-    "FigS6_display_threshold", 6.8, 4.9, "supplementary_threshold")
+    "FigS5_display_threshold", 6.8, 4.9, "supplementary_threshold")
   if (!is.null(analysis$quality_sensitivity) && nrow(analysis$quality_sensitivity))
-    add(cf6_plot_quality(analysis$quality_sensitivity), "FigS6_lipid_quality", 7.8, 5.0, "supplementary_quality")
+    add(cf6_plot_quality(analysis$quality_sensitivity), "FigS5_lipid_quality", 7.8, 5.0, "supplementary_quality")
   marker_file <- file.path(output, "QA", "provenance", "marker_expression.csv")
   markers <- if (!is.null(analysis$marker_expression)) analysis$marker_expression else
     if (file.exists(marker_file)) utils::read.csv(marker_file, stringsAsFactors = FALSE) else NULL
   if (is.null(markers) && !is.null(analysis$input_qc$marker_by_profile))
     markers <- analysis$input_qc$marker_by_profile
-  if (!is.null(markers)) add(cf6_plot_markers(markers), "FigS6_zonation_markers", 7.2, 9.2, "supplementary_QC")
+  if (!is.null(markers)) add(cf6_plot_markers(markers), "FigS5_zonation_markers", 7.2, 9.2, "supplementary_QC")
   out <- do.call(rbind, manifest)
   rownames(out) <- NULL
   utils::write.csv(out, file.path(output, "panel_manifest.csv"), row.names = FALSE, na = "")

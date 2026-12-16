@@ -3,7 +3,7 @@
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 1,129
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
-# 6K (stable and diet-sensitive links) and S24E (agreement with the FCG cohort).
+# 6K (stable and diet-sensitive links) and S19E (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -291,7 +291,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()
 }
 
-gls_panel_s24e <- function(fcg) {
+gls_panel_s19e <- function(fcg) {
   d <- fcg; name <- unique(d$comparison)
   d$y <- 3 - match(d$comparison, name) + 1 + ifelse(d$diet == "SD", .18, -.18)
   d$text <- sprintf("italic(p) == '%s'", gls_number(d$p))
@@ -327,10 +327,10 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw(gls_panel_6i(main), "Figure6I", 60, 46)
   draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
   draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
-  draw(gls_panel_s24e(tables$agreement_with_fcg), "FigureS24E", 90, 60)
+  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS19E", 90, 60)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 6I, 6J, 6K and S24E with their tables to ", output)
+  message("Wrote Figures 6I, 6J, 6K and S19E with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

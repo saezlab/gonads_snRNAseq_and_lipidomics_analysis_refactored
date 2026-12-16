@@ -1,4 +1,4 @@
-# Eight-group hormone replacement fits (S8C–D and Table S10).
+# Eight-group hormone replacement fits (S7C–D and Table S10).
 gdx_hormone_group_sizes <- c(f_g_e = 6L, f_g_t = 6L, f_g_v = 5L, f_s_v = 6L,
   m_g_e = 3L, m_g_t = 4L, m_g_v = 4L, m_s_v = 4L)
 gdx_hormone_contrasts <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g_v - f_s_v",
@@ -106,11 +106,11 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   roster_file <- "gdx_hormone_roster_44mice_pump_status.csv"
   if (!file.exists(file.path(input, roster_file))) roster_file <- "sci_metadata.xlsx"
   needed <- c(metadata = roster_file)
-  if ("S8C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
-  if ("S8D" %in% panels) needed <- c(needed, lipids = "lipidomics_gdxhr_merged_38mice.csv")
+  if ("S7C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
+  if ("S7D" %in% panels) needed <- c(needed, lipids = "lipidomics_gdxhr_merged_38mice.csv")
   path <- cohort_paths(input, needed, overrides)
   vehicle <- "data/metabolomics/lipidomics_gdxhr.csv"
-  provenance <- analysis_provenance(c(path, if ("S8D" %in% panels) vehicle))
+  provenance <- analysis_provenance(c(path, if ("S7D" %in% panels) vehicle))
   metadata <- if (endsWith(tolower(path[["metadata"]]), ".xlsx")) {
     as.data.frame(readxl::read_excel(path[["metadata"]], sheet = "metadata"))
   } else cohort_csv(path[["metadata"]])
@@ -118,22 +118,22 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   included <- roster[roster$included, ]
   out <- list(panels = list(), tables = list(TableS10_mouse_roster = roster), provenance = provenance,
     title = "Hormone replacement after gonadectomy", section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    description = "The 38-mouse hormone replacement series supplies S8C–D and Table S10.")
-  if ("S8C" %in% panels) {
+    description = "The 38-mouse hormone replacement series supplies S7C–D and Table S10.")
+  if ("S7C" %in% panels) {
     x <- followup_hepatocyte_counts(path[["rna"]])
     id <- gsub("-", "_", x$metadata$sample_name)
     i <- match(included$mouse_id, id)
     stopifnot(!anyDuplicated(id), setequal(id, included$mouse_id),
       identical(gsub("-", "_", x$metadata$group[i]), included$group))
     fit <- gdx_hormone_fit(x$counts[, i, drop = FALSE], included$group, "gene")
-    out$panels[["S8C"]] <- gdx_restoration_panel(fit$summary, "Hepatocyte genes")
+    out$panels[["S7C"]] <- gdx_restoration_panel(fit$summary, "Hepatocyte genes")
     out$tables[["TableS10a_hormone_replacement_hepatocyte_genes"]] <- fit$table
   }
-  if ("S8D" %in% panels) {
+  if ("S7D" %in% panels) {
     x <- gdx_hormone_lipids(cohort_csv(path[["lipids"]]), roster, cohort_csv(vehicle))
     fit <- gdx_hormone_fit(x$matrix, included$group, "lipid")
     fit$table$class <- unname(x$class[fit$table$lipid])
-    out$panels[["S8D"]] <- gdx_restoration_panel(fit$summary, "Lipids")
+    out$panels[["S7D"]] <- gdx_restoration_panel(fit$summary, "Lipids")
     out$tables[["TableS10b_hormone_replacement_lipids"]] <- fit$table
     out$tables[["TableS10b_vehicle_input_comparison"]] <- x$audit
   }

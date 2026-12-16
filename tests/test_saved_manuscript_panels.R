@@ -30,7 +30,7 @@ rna <- load_rna_data(verbose = FALSE)
 metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
 hep <- subset(metadata, cell_type == "Hepatocytes")
 rna_direction <- groups(rna, hep$group, hep$sample)
-s7b <- msp_expression("S7B", io, paths)$data$points
+s7b <- msp_expression("S6B", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
 two_f <- msp_expression("2F", io, paths)$data$points
@@ -38,7 +38,7 @@ four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S12A", io, paths)$data
+s12a <- msp_networks("S11A", io, paths)$data
 stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
@@ -55,7 +55,7 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("5C", io, paths)$data$species) == 1232L,
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
-  msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
+  msp_zonation("S18A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
 local({

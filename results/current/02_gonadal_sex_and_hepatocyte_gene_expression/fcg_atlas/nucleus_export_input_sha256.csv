@@ -1,4 +1,4 @@
 "path","resolved_path","sha256","sha256_scope","verification","role"
 "$FCGL_ROOT/fcg_sci/annotated.rds","$FCGL_ROOT/fcg_sci/annotated.rds","94d0603f7960d14d133e59747601fafff5580f88fc9c15203f8a42c6ea663aa6","file_bytes","direct_file_bytes","annotated FCG Seurat object"
-"$FCGL_ROOT/figure_source_data/FigS5C_celltype_markers.csv","$FCGL_ROOT/figure_source_data/FigS5C_celltype_markers.csv","f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176","file_bytes","direct_file_bytes","executed all-nuclei FindAllMarkers table (reference for S5C)"
+"$FCGL_ROOT/figure_source_data/FigS4H_celltype_markers.csv","$FCGL_ROOT/figure_source_data/FigS4H_celltype_markers.csv","f10d656fcb0c9cd53497739e5bf6bbce70d58c726cfc1a098a2ce63b8b1bb176","file_bytes","direct_file_bytes","executed all-nuclei FindAllMarkers table (reference for S5C)"
 "$FCGL_ROOT/figure_source_data/genes_Y.csv","$FCGL_ROOT/figure_source_data/genes_Y.csv","22d82664d93bb33788a4b2e952cae488e5aa63ad5c03fa0501c6fa2eddbd2310","file_bytes","direct_file_bytes","executed Y-linked gene list (S4E)"

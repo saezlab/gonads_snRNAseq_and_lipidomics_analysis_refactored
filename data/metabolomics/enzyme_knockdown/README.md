@@ -1,7 +1,7 @@
 # Enzyme-knockdown lipidomics in primary hepatocytes (CSB334)
 
 Input of [Workflow 07](../../../docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
-`--enzyme-kd-only` (Figure S11C–D, the knockdown component of Table S15).
+`--enzyme-kd-only` (Figure S10C–D, the knockdown component of Table S15).
 
 **Design.** Hepatocytes from two wild-type female C57BL/6J mice, pooled and plated at
 200,000 cells per collagen-coated 6-well well, were transfected with one siRNA per well:

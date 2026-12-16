@@ -20,7 +20,7 @@
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 
 COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"
-S20A <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+S15E <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
 OUT <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm"
 ARMS <- c("Elovl3", "Cers6", "Elovl6", "Scd1", "Sgms1")
 GENES <- c("Elovl1", "Elovl3", "Elovl6", "Elovl7", "Cers6", "Scd1", "Sgms1")
@@ -38,7 +38,7 @@ cpm <- t(t(counts) / colSums(counts)) * 1e6
 stopifnot(mean(cpm["Elovl3", labels == "Neg2"]) < 0.1)  # Table S19: not expressed
 log_cpm1 <- log2(cpm + 1)
 tmm <- edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(counts)), log = TRUE, prior.count = 1)
-s20a <- utils::read.csv(S20A)
+s20a <- utils::read.csv(S15E)
 
 rows <- list()
 for (arm in ARMS) for (gene in GENES) {
@@ -70,7 +70,7 @@ message(sprintf("Elovl3-ordered siRNA: Elovl1 at %.1f%% of Neg2 (log2FC %.3f, pa
 
 dir.create(file.path(OUT, "tables"), recursive = TRUE, showWarnings = FALSE)
 utils::write.csv(result, file.path(OUT, "tables/elovl_arm_depletion.csv"), row.names = FALSE)
-utils::write.csv(data.frame(path = c(COUNTS, S20A),
-  sha256 = vapply(c(COUNTS, S20A), digest::digest, character(1L), file = TRUE, algo = "sha256")),
+utils::write.csv(data.frame(path = c(COUNTS, S15E),
+  sha256 = vapply(c(COUNTS, S15E), digest::digest, character(1L), file = TRUE, algo = "sha256")),
   file.path(OUT, "input_provenance.csv"), row.names = FALSE)
 message("Wrote ", file.path(OUT, "tables/elovl_arm_depletion.csv"))

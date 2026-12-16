@@ -1,8 +1,8 @@
 # Table S4: FCG gonad × chromosome fits
 
 Workflow 18 (`--output`), run on 12 December 2026 and copied here so that Table S4
-is a tracked file. Figures S2D and S7D come from the same fits; their canonical
-renders are in `results/figure_panels/` (the rerun S2D is byte-identical; in S7D
+is a tracked file. Figures S2D and S6D come from the same fits; their canonical
+renders are in `results/figure_panels/` (the rerun S2D is byte-identical; in S6D
 only the ggrepel leader lines move).
 
 - [Table S4](supplementary_tables/TableS4.csv): one row per assay and feature,

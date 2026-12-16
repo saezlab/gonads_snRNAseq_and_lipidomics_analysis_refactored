@@ -2,7 +2,7 @@
 
 ## Current execution contract (audited 18 November 2026)
 
-Figures 2B–C and S5B use the released scaled pseudobulks and metadata. The
+Figures 2B–C and S4G use the released scaled pseudobulks and metadata. The
 lipid PCA uses the same mouse roster for matching. See the [saved-panel replay](saved_manuscript_panels.md).
 
 The full entry is a local preparation script: it immediately reads the ignored

@@ -1,4 +1,4 @@
-# Figure S22C from the executed TFN29 fit and paired metabolite measurements.
+# Figure S17C from the executed TFN29 fit and paired metabolite measurements.
 sorted_qc_facs_reference <- function(path) {
   input <- cohort_csv(path)
   msp_require(input, "external_gene_name", "ens_name")
@@ -131,7 +131,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::labs(x = NULL, y = expression(log[2] ~ "PC / PP"), title = "Zonal metabolites") +
     theme + ggplot2::theme(legend.position = "bottom", axis.ticks.x = ggplot2::element_blank())
 
-  message("S22C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,
+  message("S17C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,
     " clearly zonated FACS matches.")
   plot <- patchwork::wrap_plots(marker_plot, facs_plot, metabolite_plot, nrow = 1, widths = c(1, 1.32, 1.17))
   msp_panel(plot, c(list(rna_fits = rna, markers = markers, marker_summary = marker_summary,

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Workflow 28: sex-label permutation null for the 173 sex-polarised zonation
 # genes (manuscript Results section 5, "empirical false discovery rate < 1% by
-# sex-label permutation"; Figure S23A).
+# sex-label permutation"; Figure S18A).
 #
 # The observed set uses the Workflow 05/17 rule on the current expanded-marker
 # FCG zonation pseudobulks (data/RNA/zonation/current/fcg/, 43 mice x 2 zones):

@@ -28,7 +28,7 @@ The first four are in the `5_human_snrnaseq/` handoff. `human_rahman_fitted_dono
 
 ## Downstream use
 
-Figures 2I-2K and S21, and the human paragraphs of the Results and Discussion.
+Figures 2I-2K and S8, and the human paragraphs of the Results and Discussion.
 
 ## Caveats
 

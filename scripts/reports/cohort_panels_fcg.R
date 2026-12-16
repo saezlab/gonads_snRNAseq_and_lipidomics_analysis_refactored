@@ -1,4 +1,4 @@
-# FCG hepatocyte nucleus assignments and composition (4A, S17B, S18A, S19A; Table S22).
+# FCG hepatocyte nucleus assignments and composition (4A, S15B, S15C, S16A; Table S22).
 fcg_zone_labels <- c("Pericentral", "Periportal")
 fcg_gonad_labels <- c(Ovaries = "Gonadal female", Testes = "Gonadal male")
 
@@ -231,11 +231,11 @@ fcg_marker_panel <- function(d, candidates, expression) {
 
 fcg_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(scores = "zonation_score_per_nucleus.csv.gz", markers = "zonation_score_marker_detection.csv")
-  if (any(panels %in% c("S18A", "S19A"))) needed <- c(needed, object = "pcppheps_score.rds")
+  if (any(panels %in% c("S15C", "S16A"))) needed <- c(needed, object = "pcppheps_score.rds")
   path <- cohort_paths(input, needed, overrides)
   reference <- file.path(dirname(analysis_path("current_fcg_zonation_transport", mustWork = TRUE)), "metadata_part001.csv")
   candidates <- "data/RNA/zonation/current/Zonation_Genes.csv"
-  provenance <- analysis_provenance(c(path, reference, if ("S18A" %in% panels) candidates))
+  provenance <- analysis_provenance(c(path, reference, if ("S15C" %in% panels) candidates))
   nuclei <- fcg_scored_nuclei(path[["scores"]], cohort_csv(reference))
   marker_table <- cohort_csv(path[["markers"]])
   markers <- fcg_executed_markers(marker_table)
@@ -248,10 +248,10 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(fcg_executed_marker_detection = marker_table,
     fcg_zonation_assignment_coverage = coverage),
     title = "FCG nucleus zonation and composition", section = "04_pericentral_and_periportal_hepatocyte_bias",
-    description = c("4A uses all hepatocyte nuclei per mouse. S19A uses the nuclei assigned under each rule.",
+    description = c("4A uses all hepatocyte nuclei per mouse. S16A uses the nuclei assigned under each rule.",
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
   if ("4A" %in% panels) out$panels[["4A"]] <- fcg_composition_panel(nuclei)
-  if ("S17B" %in% panels) out$panels[["S17B"]] <- fcg_score_panel(nuclei)
+  if ("S15B" %in% panels) out$panels[["S15B"]] <- fcg_score_panel(nuclei)
   if ("object" %in% names(path)) {
     message("Loading the scored FCG hepatocyte object.")
     object <- readRDS(path[["object"]])
@@ -259,22 +259,22 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
     stopifnot(all(nuclei$cell %in% colnames(object)),
       identical(as.character(md$zonation_type_score), nuclei$zonation_type_score),
       all(md$nCount_RNA == nuclei$nCount_RNA), all(md$nFeature_RNA == nuclei$nFeature_RNA))
-    if ("S18A" %in% panels) {
+    if ("S15C" %in% panels) {
       genes <- cohort_csv(candidates)
       layers <- object[["RNA"]]
       expression <- SeuratObject::LayerData(layers, layer = "data",
         features = intersect(genes[["Gene name"]], rownames(layers)))
-      out$panels[["S18A"]] <- fcg_marker_panel(nuclei, genes, expression)
+      out$panels[["S15C"]] <- fcg_marker_panel(nuclei, genes, expression)
       rm(layers, expression)
     }
-    if ("S19A" %in% panels) {
+    if ("S16A" %in% panels) {
       raw <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
       rm(object)
       invisible(gc())
       message("Re-scoring FCG nuclei without the top marker from each pole.")
       variants <- fcg_variant_counts(nuclei, markers, raw)
       panel <- fcg_variants_panel(variants$per_mouse)
-      out$panels[["S19A"]] <- panel$panel
+      out$panels[["S16A"]] <- panel$panel
       out$tables[["TableS22_zonation_assignment_robustness_per_mouse"]] <- variants$per_mouse
       out$tables[["TableS22_zonation_assignment_robustness_summary"]] <- panel$summary
       out$tables[["TableS22_removed_markers"]] <- data.frame(zone = names(markers$top), gene = unname(markers$top))

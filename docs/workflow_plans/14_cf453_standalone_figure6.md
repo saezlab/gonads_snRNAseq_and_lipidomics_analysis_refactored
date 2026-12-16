@@ -124,7 +124,7 @@ export continuous effect plots and honest empty network panels.
 
 [Workflow 19's CF453 QC](19_manuscript_cohort_panels.md#cf453-western-diet-qc)
 joins this workflow's 28-mouse lipid metadata with nucleus QC and phenotyping
-for Figure S24A.
+for Figure S19A.
 
 A: female x male zonation-statistic scatter, separate SD/WD.
 B: CF453 design/matching schematic.

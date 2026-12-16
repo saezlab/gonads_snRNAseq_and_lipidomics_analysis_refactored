@@ -1,12 +1,12 @@
-# Factor 1 MOON · Figures S12B and S13A and Table S17
+# Factor 1 MOON · Figures S11B and S12A and Table S17
 
 The Results section **Gonadal sex-biased gene-lipid associations in hepatocytes**
 focuses on the selected four-layer Factor 1 network at 0.75/0.75, linked to
-[Figure S12B](../../results/current_panels.md#figs12b). The cutoff and depth
-comparison supports [Methods](#methods-sensitivity-for-s13a-and-table-s17)
-through [Figure S13A](../../results/current_panels.md#figs13a) and
+[Figure S11B](../../results/current_panels.md#figs11b). The cutoff and depth
+comparison supports [Methods](#methods-sensitivity-for-s12a-and-table-s17)
+through [Figure S12A](../../results/current_panels.md#figs12a) and
 [Table S17](../../results/current_panels.md#tables17). This is the repository
-entry for James's `figure_s12.R` (S12B) and `figure_s13.R` (S13A).
+entry for James's `figure_s12.R` (S11B) and `figure_s13.R` (S12A).
 
 ## Upstream handoff
 
@@ -27,11 +27,11 @@ fitting assumptions. The present entry uses only adjacent-level edges to
 extract networks from the existing scores. It performs no new scoring.
 
 [Workflow 03](03_fcg_lipidomic_analysis.md) supplies the signed FCG gonadal
-t-statistics from `TableS1_FCG_lipids_as_run.csv` for the S12B lipid colours.
+t-statistics from `TableS1_FCG_lipids_as_run.csv` for the S11B lipid colours.
 The signed MOON scores supply the gene and TF colours. The workflow checks
 the sign of each displayed lipid's t-statistic against its saved Factor 1 weight.
 
-## S12B · Route and perturbation evidence
+## S11B · Route and perturbation evidence
 
 - Compare the four- and six-layer networks at the saved 0.75/0.75 cutoffs.
   The main path uses Nr2f1 or Nr4a2, Rxra, Pld1 and the three measured PA
@@ -46,11 +46,11 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   extension has no fitted MOON score or level. Its position is for layout.
   The audit and raw source files retain the original signed network.
 - Mark the Rxra and Cebpb transcript outcomes as unsupported according to the
-  December draft's Figure S15B description. The drawing uses qualitative
+  December draft's Figure S13B description. The drawing uses qualitative
   annotations. The pending enzyme lipid readouts are labelled as knockdown
   tests. These labels support experimental interpretation of hypotheses.
 
-## Methods sensitivity for S13A and Table S17
+## Methods sensitivity for S12A and Table S17
 
 Replay all 165 valid primary ≥ secondary combinations at each depth and
 compare edge, node, TF and measured-lipid counts to the saved grids.
@@ -90,9 +90,9 @@ together with igraph, ggplot2, scales, digest, jsonlite, svglite and ragg.
 Validation re-extracts the grid and verifies the selected networks and diagram
 sources in memory. The render publishes to a fresh destination.
 
-- Section 03's `panels/FigureS12B.pdf` and
-  `panels/FigureS13A.pdf`.
-- `source_data/FigureS12B_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
+- Section 03's `panels/FigureS11B.pdf` and
+  `panels/FigureS12A.pdf`.
+- `source_data/FigureS11B_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
 - `supplementary_tables/TableS17.csv` and `TableS17_node_membership.csv`.
 - `run_manifest.json`, `input_sha256.csv` and `sessionInfo.txt` at the run root.
 

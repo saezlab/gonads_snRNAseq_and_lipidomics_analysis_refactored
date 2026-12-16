@@ -19,7 +19,7 @@ def stage(destination):
     current = ROOT / "results/current"
     releases = [
         ("atlas", current / "02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas",
-         "S4A S4B S4C S4D S4E S5A S5C S6A"),
+         "S4A S4B S4C S4D S4E S4F S4H S5A"),
         ("fish", current / "04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish", "4B"),
     ]
     destination.parent.mkdir(parents=True, exist_ok=True)

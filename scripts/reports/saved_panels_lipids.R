@@ -242,21 +242,11 @@ msp_diet_reference <- function(io, paths) {
   d$top <- seq_len(nrow(d)) %in% top
   d$group <- ifelse(d$fcg_t > 0, "Testes", "Ovaries")
   selected <- subset(d, top)
-  selected$species <- stats::reorder(selected$lipid_label, selected$fcg_t)
-  selected$WD_direction <- ifelse(selected$pooled_WD > 0, "\u25b2", "\u25bc")
   summary <- do.call(rbind, lapply(list(Remodelled = subset(d, remodelled), `Top 50` = selected), function(x) {
     test <- stats::cor.test(x$pooled_WD, x$fcg_t)
     data.frame(n = nrow(x), r = unname(test$estimate), p = test$p.value)
   }))
   summary$group <- row.names(summary)
-  lower <- min(c(0, selected$fcg_t)) - 4
-  bar <- ggplot2::ggplot(selected, ggplot2::aes(fcg_t, species, fill = group)) +
-    ggplot2::geom_col(width = .76) + ggplot2::geom_vline(xintercept = 0, linewidth = .25) +
-    ggplot2::geom_text(ggplot2::aes(x = lower, label = WD_direction), family = manuscript_panel_font, size = 6, size.unit = "pt") +
-    ggplot2::scale_fill_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::labs(title = sprintf("Top %d · %d male-biased", nrow(selected), sum(selected$fcg_t > 0)),
-      subtitle = "\u25b2 / \u25bc WD up / down", x = "FCG gonadal sex bias (t)", y = NULL) + msp_theme(7.5) +
-    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 5.8), axis.ticks.y = ggplot2::element_blank())
   d$display_group <- ifelse(d$top, d$group, ifelse(d$remodelled, "Remodelled", "Other"))
   d <- d[order(d$top), ]
   pts <- ggplot2::ggplot(d, ggplot2::aes(pooled_WD, fcg_t, colour = display_group)) +
@@ -264,10 +254,11 @@ msp_diet_reference <- function(io, paths) {
     ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey55") +
     ggplot2::geom_point(size = .9, stroke = 0) +
     ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Remodelled = "grey52", Other = "grey82"), name = NULL) +
-    ggplot2::labs(title = sprintf("%d lipids matched by name", nrow(d)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
+    ggplot2::labs(title = sprintf("Top %d diet-responsive: %d male-biased", nrow(selected), sum(selected$fcg_t > 0)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
       subtitle = paste(sprintf("%s (n = %d) · r = %.2f · p = %.2f", summary$group, summary$n, summary$r, summary$p), collapse = "\n")) +
-    msp_theme(7.5) + ggplot2::theme(legend.position = "bottom")
-  msp_panel(patchwork::wrap_plots(bar, pts, widths = c(1, 1.1)), list(matched = d, correlation = summary), 155, 129)
+    msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))
+  # 78 x 70 mm, so that the whole of Figure S19 fits one page. The source table names every lipid.
+  msp_panel(pts, list(matched = d, correlation = summary), 78, 70)
 }
 
 msp_lipids <- function(panel, io, paths) {
@@ -277,8 +268,8 @@ msp_lipids <- function(panel, io, paths) {
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
   if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))
-  if (panel %in% c("S11A", "S11B")) return(msp_lipid_chains(io, paths, panel == "S11B"))
-  if (panel == "S24B") return(msp_diet_reference(io, paths))
+  if (panel %in% c("S10A", "S10B")) return(msp_lipid_chains(io, paths, panel == "S10B"))
+  if (panel == "S19B") return(msp_diet_reference(io, paths))
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),

@@ -28,7 +28,7 @@ msp_rna_pca <- function(io, paths, pooled) {
 }
 
 msp_expression_pca <- function(panel, io, paths) {
-  if (panel == "S5B") {
+  if (panel == "S4G") {
     fit <- msp_rna_pca(io, paths, pooled = TRUE)
     points <- fit$points
     centres <- stats::aggregate(cbind(PC1, PC2) ~ cell_type, data = points, FUN = mean)
@@ -214,11 +214,11 @@ msp_xenium <- function(panel, io, paths) {
 }
 
 msp_expression <- function(panel, io, paths) {
-  if (panel %in% c("2B", "2C", "S5B")) return(msp_expression_pca(panel, io, paths))
-  if (panel %in% c("2D", "S7A")) return(msp_expression_agreement(panel, io, paths))
+  if (panel %in% c("2B", "2C", "S4G")) return(msp_expression_pca(panel, io, paths))
+  if (panel %in% c("2D", "S6A")) return(msp_expression_agreement(panel, io, paths))
   if (panel %in% c("2F", "4D")) return(msp_xenium(panel, io, paths))
-  if (panel == "S6B") return(msp_pathway_heatmap(io, paths))
-  if (panel == "S7B") {
+  if (panel == "S5B") return(msp_pathway_heatmap(io, paths))
+  if (panel == "S6B") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Hepatocyte log2FC (XXT vs XXO)",
       stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", cap = 25)
   } else {

@@ -14,7 +14,7 @@ environment, without the images.
 | Reference | Role |
 | --- | --- |
 | [Figure 4B](../../results/current_panels.md#fig4b) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
-| [Figure S20B](../../results/current_panels.md#figs20b) | Partial. Supplies the female versus male and gonadectomy versus sham proportions. The legend also names a Cyp2c38 hetKO versus wild-type arm; no imaging for that arm exists. |
+| [Figure S15F](../../results/current_panels.md#figs15f) | Partial. Supplies the female versus male and gonadectomy versus sham proportions. The legend also names a Cyp2c38 hetKO versus wild-type arm; no imaging for that arm exists. |
 | Results, section 04 | Female versus male sham: no difference. Male GDX versus male sham: % PP 52.8 versus 49.7, p = 0.051. |
 | Methods, whole-section zonation | Describes this segmentation. |
 

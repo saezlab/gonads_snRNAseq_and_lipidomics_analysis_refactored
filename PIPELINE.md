@@ -52,8 +52,8 @@ flowchart TD
   W02 --> W11
   KO[Independent KO lipid measurements] --> W11
   W04 --> MOON[Optional MOON and PKN extension]
-  MOON --> MS[Figure S12B, S13A and Table S17 replay]
-  W03 -->|S12B lipid colour| MS
+  MOON --> MS[Figure S11B, S12A and Table S17 replay]
+  W03 -->|S11B lipid colour| MS
   FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 4B]
 ```
 
@@ -161,7 +161,7 @@ two shipped sources. The earlier example shows explicit paths for a fresh run.
 
 The saved-result report renders the FCG lipid and RNA panels, retained Xenium
 assay panels, MOFA and validation panels, expanded-marker zonation panels and
-S24B. Its PCA panels reproduce the released coordinate calculations. It reads
+S19B. Its PCA panels reproduce the released coordinate calculations. It reads
 saved differential and association results for the other panels.
 
 ```sh
@@ -182,10 +182,10 @@ Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --output=resul
 ```
 
 [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) fits the
-matched FCG lipid and hepatocyte factorial models for Figures S2D and S7D
+matched FCG lipid and hepatocyte factorial models for Figures S2D and S6D
 and Table S4. The [MOON replay](docs/workflow_plans/moon_factor1_manuscript_panels.md)
-re-extracts the four- and six-layer expanded Factor 1 states for Figures S12B
-and S13A and Table S17. Both accept `--validate-only` for the numerical
+re-extracts the four- and six-layer expanded Factor 1 states for Figures S11B
+and S12A and Table S17. Both accept `--validate-only` for the numerical
 checks in memory and write panel and table files to fresh destinations.
 
 ### Nucleus and follow-up cohort handoffs
@@ -199,12 +199,12 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
 Use `--cohort=cf453`, `gdx`, `p14` or `human` for the independent
 follow-ups. The [Workflow 19 plan](docs/workflow_plans/19_manuscript_cohort_panels.md)
 lists the five supplied inputs, manuscript outputs and verified comparisons.
-Use `--panels=4A,S17B` for the compact FCG replay. The full FCG replay also
+Use `--panels=4A,S15B` for the compact FCG replay. The full FCG replay also
 uses the scored object's expression and count layers. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 
 The [all-nucleus QC and cell-type panels](docs/workflow_plans/19_manuscript_cohort_panels.md#fcg-all-nucleus-qc-and-cell-types)
-(S4A–E, S5A, S5C and S6A) read compact exports of the annotated FCG object.
+(S4A–E, S4F, S4H and S5A) read compact exports of the annotated FCG object.
 Write them once on the HPC with `00b_fcg_nucleus_exports.R`; rendering then
 needs neither Seurat nor the object.
 
@@ -215,41 +215,41 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
 
 ### Local assay panel replay
 
-Workflow 19 also renders 3E, 3I, 5E, S3B, S6C, S7F, S14A–B, S15B, S16A
-and S23C, together with Tables S8 and S21. The S15D run adds the blocked
+Workflow 19 also renders 3E, 3I, 5E, S3B, S5C, S6F, S12B–C, S13B, S14A
+and S18C, together with Tables S8 and S21. The S13D run adds the blocked
 siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
 lists the project-local inputs, overrides and related workflows.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=3E,3I,5E,S3B,S6C,S7F,S14A,S14B,S15B,S16A,S23C \
+  --panels=3E,3I,5E,S3B,S5C,S6F,S12B,S12C,S13B,S14A,S18C \
   --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=S15D --input=../original_datasets \
+  --panels=S13D --input=../original_datasets \
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/workflow19_sirna_responses_20261208_final
 ```
 
 The [binding-site replay](docs/workflow_plans/19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
-combines public liver ChIP peaks with the FCG hepatocyte contrasts for S7E
+combines public liver ChIP peaks with the FCG hepatocyte contrasts for S6E
 and Table S7.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=binding \
   --input=results/runs/public_binding_sources_20261208 \
   --output=results/runs/workflow19_binding_overlap_20261208_verified
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S12A \
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S11A \
   --output=results/runs/revised_saved_network_20261208_verified
 ```
 
 ### December phenotype, siRNA and sorting replays
 
-Workflow 19 renders [S16B](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
-from the organ-weight table. The [S15C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+Workflow 19 renders [S14B](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
+from the organ-weight table. The [S13C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
-The [S22C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
+The [S17C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
 
 ```sh
@@ -259,17 +259,17 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/dec13_sirna
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22C \
-  --sorted-rna="$handoff/exports/FigS22C_sorted_hepatocyte_rnaseq_zone.csv" \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S17C \
+  --sorted-rna="$handoff/exports/FigS17C_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS22C_sorted_hepatocyte_metabolomics_sex.csv" \
+  --metabolite-reference="$handoff/exports/FigS17C_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S17D \
   --output=results/runs/dec13_s22e
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
-is in the current Results tree. S22D plots the per-mouse PC / PP ratios of
+is in the current Results tree. S17D plots the per-mouse PC / PP ratios of
 PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
 lipidome-wide relative fits as source tables.
 
@@ -301,7 +301,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
 ### XO lipidomics and zonation assignment handoff
 
 Workflow 19 uses the 8 December handoff for [S2B and Table S5](docs/workflow_plans/19_manuscript_cohort_panels.md#xo-versus-xx-female-liver-lipidomics)
-and [S19B and Table S23](docs/workflow_plans/19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation).
+and [S16B and Table S23](docs/workflow_plans/19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation).
 The first refits both lipid ion modes with the roster from the TIC headers
 and matches the saved FCG chromosome contrast. The second checks the seven
 contrast summaries from the executed B1 comparison.
@@ -338,9 +338,9 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
 zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
-sex, one tissue-microarray core each) gives Figure 4H, S22E and Table S26;
-Experiment 2 (one whole section per sex) gives the whole-section images S22H–I, S22A
-and S22F; S22G compares the two. It reads only the derived tables in `data/maldi_msi/`
+sex, one tissue-microarray core each) gives Figure 4H, S17E and Table S26;
+Experiment 2 (one whole section per sex) gives the whole-section images S17H–I, S17A
+and S17F; S17G compares the two. It reads only the derived tables in `data/maldi_msi/`
 and checks every statistic against the collaborator's notebook tables.
 
 ```sh
@@ -358,21 +358,21 @@ completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
 replay and source links. Table S15 has two components told apart by file name:
-S15a (enzyme panel, Workflow 26, Figure S10A-C) and S15b (enzyme knockdowns,
-Workflow 07, Figure S11C-D). Tables S18 and S29 are saved results that no run
+S15a (enzyme panel, Workflow 26, Figure S9A-C) and S15b (enzyme knockdowns,
+Workflow 07, Figure S10C-D). Tables S18 and S29 are saved results that no run
 exports under those numbers (`"replay_export": false` in the manuscript index),
 so `--run 07` does not ask for them.
 
 Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
-every input. Workflow 19 supplies only Figure S16B from the phenotype cohort, so
+every input. Workflow 19 supplies only Figure S14B from the phenotype cohort, so
 Workflow 23 alone supplies Figure 4B. Use fresh 6B–D and 6E exports because the previous network replay claimed
 the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
 and FISH handoff without the original runs, stage the reviewed panels with
 the released CSVs and input ledgers. This step only copies existing results.
-S5A includes the cell-type centres. Individual nucleus coordinates require
+S4F includes the cell-type centres. Individual nucleus coordinates require
 the original 00b export. You can also supply full atlas and FISH runs directly.
 
 ```sh
@@ -387,7 +387,7 @@ Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S16B \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S14B \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
   --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
   --output=results/runs/workflow19_s16b_omics_20261213
@@ -427,7 +427,7 @@ python3 scripts/reports/index_manuscript_replays.py \
 ```
 
 The example uses the local December replay names. The index places the MOON
-cutoff and depth comparison (S13A and Table S17) under Methods. The selected
+cutoff and depth comparison (S12A and Table S17) under Methods. The selected
 four-layer Factor 1 network remains the Results reference.
 
 ### Refresh the current figure panels and catalog
@@ -444,10 +444,10 @@ refresh the panel folder and the local JSON catalog from that index.
 python3 scripts/reports/refresh_manuscript_catalog.py \
   --replay results/runs/manuscript_replay_20261214_stat5 \
   --assembly results/runs/revised_figure_assembly_20261204 \
-  --promote-only FigS7G,FigS7H,FigS7I,FigS7J
+  --promote-only FigS6G,FigS6H,FigS6I,FigS6J
 ```
 
-This example promotes the four reviewed S7G–J panels. Use a fresh replay directory
+This example promotes the four reviewed S6G–J panels. Use a fresh replay directory
 for each new index and pass that same path to the refresh. Change the selection for
 other panels or omit `--promote-only` to replace every panel after reviewing
 the entire replay. A selective refresh still requires complete coverage of
@@ -462,7 +462,7 @@ selection retains previously promoted panels whose labels are still in the
 manuscript index. Keep manually polished figures in your assembly workspace.
 
 The Git-ignored `results/runs/manuscript_catalog.json` uses repository-relative
-paths and manuscript IDs such as `FigS8B` and `TableS9`. Panel entries link
+paths and manuscript IDs such as `FigS7B` and `TableS9`. Panel entries link
 to section and workflow IDs, source CSVs, supplementary tables, the replay's
 input ledger and an assembled proof when available. In schema v2, use
 `panel_gaps` to identify the work remaining for panels outside the canon.
@@ -498,8 +498,8 @@ python3 scripts/reports/assemble_manuscript_figures.py \
   --output results/runs/revised_figure_assembly_20261204
 ```
 
-This report uses `pypdf` and `reportlab`. Use `--figure S8` to assemble just
-S8 in a fresh directory. Its layout follows James's grouping, with A and B
+This report uses `pypdf` and `reportlab`. Use `--figure S7` to assemble just
+S7 in a fresh directory. Its layout follows James's grouping, with A and B
 on individual rows and the RNA and lipid hormone-replacement panels C and D
 paired on the last row.
 

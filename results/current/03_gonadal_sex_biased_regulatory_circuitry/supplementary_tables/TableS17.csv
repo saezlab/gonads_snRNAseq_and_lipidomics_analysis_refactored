@@ -1,4 +1,4 @@
-"layers","primary","secondary","valid_pair","status","edges","nodes","upstream_tfs","observed_lipids","validated","eligible","selected","route_nodes_present","signed_route_retained","nr2f1_route_retained","nr4a2_route_retained","node_jaccard_vs_4_layer_reference","is_jaccard_reference","displayed_in_S13A"
+"layers","primary","secondary","valid_pair","status","edges","nodes","upstream_tfs","observed_lipids","validated","eligible","selected","route_nodes_present","signed_route_retained","nr2f1_route_retained","nr4a2_route_retained","node_jaccard_vs_4_layer_reference","is_jaccard_reference","displayed_in_S12A"
 4,0.25,0,TRUE,"ok",1187,657,13,45,TRUE,FALSE,FALSE,TRUE,TRUE,TRUE,TRUE,0.143074581430746,FALSE,TRUE
 4,0.5,0,TRUE,"ok",298,199,10,35,TRUE,TRUE,FALSE,TRUE,TRUE,TRUE,TRUE,0.472361809045226,FALSE,TRUE
 4,0.75,0,TRUE,"ok",160,107,10,13,TRUE,TRUE,FALSE,TRUE,TRUE,TRUE,TRUE,0.878504672897196,FALSE,TRUE
