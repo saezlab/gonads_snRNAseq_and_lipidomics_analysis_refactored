@@ -6,6 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
+| 17 December 2026 (same branch, before its push) | after `4aea0fd` (branch `james/first-submission-style`) | [2026-12-17_c22_chain_specificity.md](2026-12-17_c22_chain_specificity.md) (Figure 3L and S14C–E: the sex-biased N-acyl chain is the bioactive one; C24 arm label correction) |
 | 16 December 2026 (same branch, before its push) | after `669c256` (branch `james/first-submission-style`) | [2026-12-16_first_submission_panel_typography.md](2026-12-16_first_submission_panel_typography.md) (4D corner labels and x axis; 5F labels and score precision) |
 | 16 December 2026 (same branch, before its push) | after `3898489` (branch `james/first-submission-style`) | [2026-12-16_supplement_renumbering.md](2026-12-16_supplement_renumbering.md) (supplementary figures combined, 24 to 19; old-to-new table) |
 | 16 December 2026 (same branch, before its push) | `882c728..` (branch `james/first-submission-style`) | [2026-12-16_figure6_gene_lipid.md](2026-12-16_figure6_gene_lipid.md) (Figure 6H–K: stable and diet-sensitive gene-lipid associations; class panel moved to S24D, now S19D) |

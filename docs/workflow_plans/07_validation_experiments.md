@@ -188,6 +188,37 @@ manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the li
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
 response (Figure S14A).
 
+### Chain specificity of the C22:0 response (Figure 3L, Figures S14C-E)
+
+`scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
+tables of this section together with the FCG lipid effect and the CF453 diet results, and
+refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
+
+- **3L.** Over the 148 chain-resolved sphingolipids of the FCG lipidome (chain rule as
+  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S11), C22 is the only
+  N-acyl length whose median gonadal t is positive (+4.56, n = 24); every other length with
+  n >= 3 is female-biased. C22 is also the only applied chain that changed transcription.
+- **S14C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+  male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
+  diet.
+- **S14D.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
+  vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0.
+- **S14E.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+  unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
+  fatty-acid metabolism down.
+
+**Not supported by these data.** The C22:0 response does not masculinise the hepatocyte
+transcriptome: against the FCG gonadal hepatocyte effect, Spearman rho is +0.06 over all
+13,163 matched genes but +0.02 (p = 0.7) over the 388 robustly sex-biased ones, and
+male- and female-biased sets shift alike (median t -0.44 and -0.62, p = 0.73). It does not
+reproduce the in vivo Western-diet response either (rho -0.09 to +0.04). Masculinisation of
+the lipidome is weak though the strongest of the six arms (rho +0.16, p = 4e-04). Write the
+claim as chain-specific bioactivity, not as recapitulation of the male liver.
+
+**Rejected analysis.** decoupleR ULM on the MSigDB GTRD collection returns 194 of 409 TFs at
+BH < 0.05 for this arm, led by chromatin factors (HSD17B8, DIDO1, KAT5, SETD1A). That is the
+promoter-proximity bias of GTRD, not a regulatory result, and it is not reported.
+
 **Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
 LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
 treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated by the SM

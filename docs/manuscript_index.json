@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJKL",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJK",
+    "3": "ABCDEFGHIJKL",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEF",
     "6": "ABCDEFGHIJK",
@@ -20,7 +20,7 @@
     "S11": "AB",
     "S12": "ABC",
     "S13": "ABCD",
-    "S14": "AB",
+    "S14": "ABCDE",
     "S15": "ABCDEF",
     "S16": "ABC",
     "S17": "ABCDEFGHI",
@@ -2242,6 +2242,36 @@
       "workflows": ["02"],
       "assets": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_gh_stat5_public_reanalysis.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/gh_stat5_statistics.csv"],
       "note": "Per-gene FCG gonadal log2FC and FDR alongside intact and Stat5a/b-knockout male-female log2FC, GH-pulse responses at 30, 90 and 240 min and STAT5ca log2FC for the 17,920 merged genes; summary statistics are in gh_stat5_statistics.csv."
+    },
+    {
+      "refs": [
+        "Fig3L",
+        "FigS14C",
+        "FigS14D",
+        "FigS14E"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "C22:0 ceramide chain specificity: the sex-biased N-acyl chain is the bioactive one",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/delivery_versus_response.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/c22_hallmark_gsea.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+      ],
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3L: C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S14C: the same C22 peak in CF453 on both diets. S14D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S14E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S11. Panel letters are provisional until James places them."
     }
   ],
   "support": [
@@ -2366,7 +2396,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "90e29dfed002743131bd12882ebc6c9af2d3e0ae695b9efb60167b691e1ff589",
+      "07": "273305bbe59f8c7d31b50c820a1bfaff8cefe60a01b29b2fb1778246597896ea",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
@@ -2380,7 +2410,7 @@
       "16": "db306707a422268434d80035eb6642f7688adb4b30dbe4a8170e92d753b0abfb",
       "17": "2126f1942baac0db58dd68dd7ed5b819cc69e59797852569cdb2d2ff9e3c1702",
       "18": "edc9a320a5bd61d87f68e386cbd94e693124530bc00b9f291e0cfabaec0e94ed",
-      "19": "b8d35f5480d147bbff25ea44638510c3976e6e2d1eb4f4cdaa754099eddc7c5b",
+      "19": "4f96d592252850a81fcc64cc7621eeebac4c909836627ac46300ad80cc4bffc1",
       "23": "b99ccf83cdc1bd640b722cdba489f429f423375285fdb9b874ff029a7097bf44",
       "24": "093d531ec1cc3f5f9e4fe86c96a6975bb0cc3b17a4000e57311be8e2c51ad2db",
       "25": "b1e4dca96e30516323e4fa59e64c307352f9c654f0f8862977099703ae79e205",
@@ -2414,7 +2444,7 @@
       "scripts/config": "42d98509f0ec1694dfe9b5ed5ee45ef8965976eede6ac966906029cd757db278",
       "scripts/core": "64d9ae1370400c0c5dee6e25c853b8cc77e2a9d36a8cff9da280f2062b5480b4",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "5b1c544a469a95c29119a605bfe22a5b2a54138159186b33829c6c17e4d49297",
+      "scripts/figures": "065da02dd0722b8809ccc7e498765f6139fbbb06e220878dc770e9b57c931ebb",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
       "scripts/maintenance": "802e0bdbc6a39bee1927cc992e18b44cc7bb4b9cd8d200edb637f487ed544fda",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",

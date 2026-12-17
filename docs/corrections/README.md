@@ -16,3 +16,4 @@ dated addendum at the end.
 |---|---|---|---|
 | 2026-12-05 | [Inverted sign of three FCG pair contrasts](2026-12-05_fcg_pair_contrast_sign_inversion.md) | `3c7a135` | Workflows 02, 03; Table S1; RNA and lipid DE archives |
 | 2026-12-09 | [XYT-WT mice included in Workflow 08 and the S4H markers](2026-12-09_xyt_wt_in_primary_analyses.md) | `d5f8bd9` | Workflow 08 outputs; Figure S4H marker table |
+| 2026-12-17 | [The C24 lipid-treatment arm is labelled C24:0 but received C24:1](2026-12-17_c24_ceramide_arm_mislabelled.md) | this branch | Figure S14A arm label; `figure_s16.R`, `cohort_panels_assay_transcripts.R` |

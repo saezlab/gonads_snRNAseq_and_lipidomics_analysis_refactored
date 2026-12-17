@@ -1523,6 +1523,7 @@
         "scripts/core/validation_fig3fg.R",
         "scripts/core/validation_enzyme_kd.R",
         "scripts/core/validation_lipid_treatment.R",
+        "scripts/reports/c22_ceramide_chain_specificity.R",
         "scripts/core/engines/07_validation_experiments_legacy.R"
       ]
     },

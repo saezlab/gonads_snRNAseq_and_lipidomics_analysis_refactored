@@ -214,7 +214,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
 
 assay_lipid_treatment_panel <- function(fit) {
   treatment_names <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
-    "C24-Cer" = "C24:0 Cer", SM = "SM", LPS = "LPS")
+    "C24-Cer" = "C24:1 Cer", SM = "SM", LPS = "LPS")
   table <- dplyr::mutate(fit$table, treatment = factor(treatment_names[contrast], levels = treatment_names))
   summary <- table |>
     dplyr::group_by(treatment) |>
