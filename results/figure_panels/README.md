@@ -34,7 +34,6 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3L](../current_panels.md#fig3l) | [PDF](Figure3/Figure3L.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -119,6 +118,7 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S14C](../current_panels.md#figs14c) | [PDF](FigureS14/FigureS14C.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S14D](../current_panels.md#figs14d) | [PDF](FigureS14/FigureS14D.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S14E](../current_panels.md#figs14e) | [PDF](FigureS14/FigureS14E.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
+| [S14F](../current_panels.md#figs14f) | [PDF](FigureS14/FigureS14F.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15C](../current_panels.md#figs15c) | [PDF](FigureS15/FigureS15C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15E](../current_panels.md#figs15e) | [PDF](FigureS15/FigureS15E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJKL",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJKL",
+    "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEFGH",
     "6": "ABCDEFGHIJK",
@@ -20,7 +20,7 @@
     "S11": "AB",
     "S12": "ABC",
     "S13": "ABCD",
-    "S14": "ABCDE",
+    "S14": "ABCDEF",
     "S15": "ABCDEF",
     "S16": "ABC",
     "S17": "ABCDEFGHI",
@@ -3448,10 +3448,10 @@
     },
     {
       "refs": [
-        "Fig3L",
         "FigS14C",
         "FigS14D",
-        "FigS14E"
+        "FigS14E",
+        "FigS14F"
       ],
       "sections": [
         "03"
@@ -3474,7 +3474,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3L: C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S14C: the same C22 peak in CF453 on both diets. S14D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S14E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S11. Panel letters are provisional until James places them."
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. S14F: C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S14C: the same C22 peak in CF453 on both diets. S14D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S14E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S11. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged."
     },
     {
       "refs": [
@@ -3770,7 +3770,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "273305bbe59f8c7d31b50c820a1bfaff8cefe60a01b29b2fb1778246597896ea",
+      "07": "921025cc60297aa55d88b12547a61bdd2e56ab486968fc3a04a5f8fce8e6b01d",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
@@ -3792,7 +3792,7 @@
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "12f76d797a67e09cec3f8d348e7981075e8c96d234ae961fc8d39d50bf49c518",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "08d5ebf0f9d22a6dec3f16399670b3c18f2b9cc7ca6fe3c6d1eccc615778a91a",
+      "30": "3efcf2b3ca126b413fd4067339bb485ff7506b4ce9445c96900b5497ab5f22cc",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "521e21cbcabeead58f955575bf9303052206a055ed82b9a283ac39899ed663f9",

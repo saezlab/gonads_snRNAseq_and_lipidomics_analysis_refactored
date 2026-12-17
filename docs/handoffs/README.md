@@ -7,6 +7,7 @@ the reviewer of the pull request should check. Newest first.
 | Date | Commits | Note |
 | --- | --- | --- |
 | 17 December 2026 (added to the open pull request) | after `804d6f0` (branch `james/first-submission-style`) | [2026-12-17_figure_s14a_label.md](2026-12-17_figure_s14a_label.md) (Figure S14A regenerated: C24:1 label, counts now equal Table S21) |
+| 17 December 2026 (same branch) | after `6e45f38` (branch `james/first-submission-style`) | [2026-12-17_figure3l_to_s14f.md](2026-12-17_figure3l_to_s14f.md) (Figure 3L moved to Figure S14F; panel bytes unchanged) |
 | 17 December 2026 (same branch, before its push) | after `18e25db` (branch `james/first-submission-style`) | [2026-12-17_hetko_fish_and_hormone_zonation.md](2026-12-17_hetko_fish_and_hormone_zonation.md) (Figure S15F hetKO FISH; Workflow 33 with Figures 5G, 5H and S7E; Table S30 for all new panels) |
 | 17 December 2026 (same branch, before its push) | after `4aea0fd` (branch `james/first-submission-style`) | [2026-12-17_c22_chain_specificity.md](2026-12-17_c22_chain_specificity.md) (Figure 3L and S14C–E: the sex-biased N-acyl chain is the bioactive one; C24 arm label correction) |
 | 16 December 2026 (same branch, before its push) | after `669c256` (branch `james/first-submission-style`) | [2026-12-16_first_submission_panel_typography.md](2026-12-16_first_submission_panel_typography.md) (4D corner labels and x axis; 5F labels and score precision) |

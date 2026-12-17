@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3L, Figures S14C-E) ###
+### C22:0 ceramide chain specificity (Figures S14C-F) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -7,7 +7,7 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3L   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
+#   S14F C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and it is the only applied chain that changed transcription.
 #   S14C The same male bias at C22 replicates in CF453, an independent cohort, on
 #        both diets.
@@ -33,7 +33,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/{Figure5,FigureS14}/ and tables to
+# Writes panels to results/figure_panels/FigureS14/ and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/
 # chain_specificity/tables/.
 
@@ -58,7 +58,6 @@ repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
-panel_main <- repo("results/figure_panels/Figure3")
 panel_supp <- repo("results/figure_panels/FigureS14")
 
 ## Palette: the repository convention is ovaries red, testes blue
@@ -164,8 +163,8 @@ p_bot <- ggplot(applied, aes(C, total)) +
   fcgl_theme() +
   theme(plot.margin = margin(0, 1, 1, 1))
 
-p3l <- p_top / p_bot + plot_layout(heights = c(1.25, 1))
-fcgl_save(p3l, "Figure3L.pdf", 72, 64, dir = panel_main)
+p_s14f <- p_top / p_bot + plot_layout(heights = c(1.25, 1))
+fcgl_save(p_s14f, "FigureS14F.pdf", 72, 64, dir = panel_supp)
 
 ## ---- S14C: the male bias at C22 replicates in CF453 ------------------------
 
