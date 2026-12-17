@@ -192,6 +192,14 @@ if hr:
 else:
     C["GDX_HR"] = dict(ds="Gonadectomy + hormone replacement cohort", pl="sci-RNA-seq + lipidomics", unit="mice", n="XYZ", total="38",
                        ex="6 mice with failed hormone delivery", conf=L, ev="Methods")
+# Zone-resolved and whole-hepatocyte profiles of the same arms (Workflow 33), counted from the profile rosters
+for k, role, pl in (("GDX_HR_ZON", "gdx_hormone_zonation", "sci-RNA-seq, paired pericentral/periportal hepatocyte pseudobulk per mouse"),
+                    ("GDX_HR_PROG", "gdx_hormone_cell_types", "sci-RNA-seq, hepatocyte pseudobulk per mouse (all hepatocytes and by zone)")):
+    path = f"data/RNA/cell_type_counts/{role}/profiles.csv"
+    mice = {(r["sample_name"], r["group"].replace("-", "_")) for r in rd(path, "Hormone-replacement pseudobulk profiles")}
+    mc = Counter(g for _, g in mice)
+    C[k] = dict(C["GDX_HR"], pl=pl, total=str(len(mice)), conf=V, ev=path,
+                n=fmt(mc, ["f_s_v", "f_g_v", "f_g_e", "f_g_t", "m_s_v", "m_g_v", "m_g_e", "m_g_t"]) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)")
 
 # ---------------------------------------------------------------- FISH
 seg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig 4B FISH per-section table")
@@ -206,6 +214,17 @@ if seg:
                      conf=V, ev="results/current/04_*/gdx_rna_fish/tables/segment_per_slide.csv")
 else:
     C["FISH"] = dict(ds="GDX FISH", pl="RNA FISH", unit="sections", n="F sham 6, M sham 6, M GDX 5", total="17", ex="XYZ", conf=L, ev="legend")
+
+kseg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv", "Fig S15F FISH per-section table")
+if kseg:
+    kf = Counter({"m_wt": "M WT", "m_hetko": "M hetKO"}[r["group"]] for r in kseg)
+    C["FISH_KO"] = dict(ds="Cyp2c38 hetKO cohort csb327, whole-section RNA FISH (Cyp2e1 PC / Cyp2f2 PP)",
+                        pl="RNA FISH (Cyp2e1, Cyp2f2), Olympus VS200 slide scanner, pixel-level segmentation",
+                        unit="sections (1 per mouse)", n=fmt(kf, ["M WT", "M hetKO"]), total=str(len(kseg)),
+                        ex="No scan excluded. Edge band, brightest 0.5% pixels and slide-edge artefacts masked.",
+                        conf=V, ev="results/current/04_*/cyp2c38ko_rna_fish/tables/segment_per_slide.csv")
+else:
+    C["FISH_KO"] = dict(ds="Cyp2c38 hetKO FISH", pl="RNA FISH", unit="sections", n="M WT 6, M hetKO 6", total="12", ex="XYZ", conf=L, ev="legend")
 
 # ---------------------------------------------------------------- P14
 p14 = rd("data/cohorts/p14/sex_assignment.csv", "P14 sex assignment")
@@ -412,7 +431,7 @@ B6J = "C57BL/6J wild type (Janvier Labs)"
 STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG on C57BL/6J background (JAX 010905); wild-type C57BL/6J males (Janvier Labs)",
           "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": "C57BL/6J wild type (source XYZ)",
           "XO": "XYZ", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
-          "KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
+          "KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "FISH_KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published"}
 for k, c in C.items():
@@ -464,6 +483,7 @@ PANELS = [
  ("3", "I", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig3I"),
  ("3", "J", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig3J"),
  ("3", "K", "Male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "22 gonadal male FCG; male 7 v 9", "Fig3K"),
+ ("3", "L", "Sex bias by sphingolipid N-acyl chain length, and genes changed by each applied lipid", ["FCG_LIP", "LIPTREAT"], "-", "Fig3L"),
  ("4", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig4A"),
  ("4", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig4B"),
  ("4", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig4C"),
@@ -480,6 +500,8 @@ PANELS = [
  ("5", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig5D"),
  ("5", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig5E"),
  ("5", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig5F"),
+ ("5", "G", "Hormone replacement and sex-biased zonation", ["GDX_HR_ZON"], "-", "Fig5G"),
+ ("5", "H", "Figure 5 sex-polarised zonation genes in the gonadectomy cohort", ["FCG_ZON", "GDX_HR_ZON"], "-", "Fig5H"),
  ("6", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig6A"),
  ("6", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6B"),
  ("6", "C", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "Fig6C"),
@@ -530,6 +552,7 @@ PANELS = [
  ("S7", "B", "P14 CI exclusion by adult effect-size band", ["P14", "FCG_RNA"], "as S7A", "FigS7B"),
  ("S7", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes)", ["GDX_HR"], "no n in legend; Methods: 38 after excluding 6", "FigS7C"),
  ("S7", "D", "Hormone replacement: lipids (380 sex-biased lipids)", ["GDX_HR"], "as S7C", "FigS7D"),
+ ("S7", "E", "Hormone replacement and the gonadal sex-biased regulatory programme (MOFA Factor 1)", ["FCG_RNA", "FCG_LIP", "GDX_HR_PROG"], "-", "FigS7E"),
  ("S8", "A", "Direction agreement in human hepatocytes (repeat of 2I)", ["FCG_RNA", "HUMAN"], "-", "FigS8A"),
  ("S8", "B", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS8B"),
  ("S8", "C", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS8C"),
@@ -552,12 +575,15 @@ PANELS = [
  ("S13", "D", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS13D"),
  ("S14", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS14A"),
  ("S14", "B", "Liver and body weight, hetKO omics mice (Fig 3H-K)", ["KO_PHENO"], S14B_N, "FigS14B"),
+ ("S14", "C", "Sex bias by sphingolipid N-acyl chain length on each diet", ["WD"], "-", "FigS14C"),
+ ("S14", "D", "Lipid delivery against transcriptional response", ["LIPTREAT"], "-", "FigS14D"),
+ ("S14", "E", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS14E"),
  ("S15", "A", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS15A"),
  ("S15", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS15B"),
  ("S15", "C", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS15C"),
  ("S15", "D", "Xenium segmentation examples", ["XEN"], "representative", "FigS15D"),
  ("S15", "E", "Wnt/beta-catenin and HIF2a-VHL programme sex bias", ["FCG_ZON"], "-", "FigS15E"),
- ("S15", "F", "FISH PC/PP proportions: F vs M, GDX vs sham, male hetKO vs WT", ["FISH"], "hetKO arm: n = 6 per genotype (images pending)", "FigS15F"),
+ ("S15", "F", "Whole-section FISH PC/PP tissue area: male Cyp2c38 hetKO vs WT", ["FISH_KO"], "6 male wild type, 6 male hetKO", "FigS15F"),
  ("S16", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS16A"),
  ("S16", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS16B"),
  ("S16", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS16C"),
@@ -583,7 +609,6 @@ PANELS = [
 SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S19", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
- ("S15", "F"): dict(ex_add=" Cyp2c38 hetKO vs WT male arm (n = 6 per genotype): FISH images pending, not yet in the repository."),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A")}
 
@@ -651,8 +676,6 @@ disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S15A, S15D, S18B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores; mice per core not documented; tests treat cells as replicates.", "medium")
-disc("Fig S15F", "Cyp2c38 hetKO versus wild-type male livers (n = 6 per genotype)", "no hetKO FISH sections in the repository yet",
-     "Arm retained; images and sample key expected the week of 14 December 2026. Add to Workflow 23 when delivered.", "high")
 disc("Fig 3E, 3F-G, 5E-F, S10C-D, S12B, S18C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
      "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends.", "low")
 disc("Fig S13C / Table S19", "no samples were excluded", C["KD_ALL"]["n"],

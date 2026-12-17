@@ -3047,7 +3047,9 @@
         },
         {
           "name": "Factorial and presentation packages",
-          "resources": ["limma, readr, readxl, dplyr, ggplot2, ggrepel, patchwork, scales, digest, jsonlite, svglite, ragg"],
+          "resources": [
+            "limma, readr, readxl, dplyr, ggplot2, ggrepel, patchwork, scales, digest, jsonlite, svglite, ragg"
+          ],
           "producer": "external",
           "mode": "fit, validation and rendering",
           "role": "Moderation, data loading, input provenance and shared panel export.",
@@ -3057,12 +3059,18 @@
       "outputs": [
         {
           "name": "Figures S2D and S6D as PDF",
-          "paths": ["<factorial-output>/<section>/panels/Figure{S2D,S6D}.pdf"],
+          "paths": [
+            "<factorial-output>/<section>/panels/Figure{S2D,S6D}.pdf"
+          ],
           "mode": "fit and render"
         },
         {
           "name": "Table S4, term summaries, within-chromosome correlations, sample roster and provenance",
-          "paths": ["<factorial-output>/supplementary_tables/TableS4*.csv", "<factorial-output>/samples.csv", "<factorial-output>/input_sha256.csv"],
+          "paths": [
+            "<factorial-output>/supplementary_tables/TableS4*.csv",
+            "<factorial-output>/samples.csv",
+            "<factorial-output>/input_sha256.csv"
+          ],
           "mode": "fit and render"
         }
       ],
@@ -3093,14 +3101,18 @@
     {
       "id": "19",
       "name": "Manuscript nucleus, follow-up cohort, assay and published data replays",
-      "entrypoints": ["scripts/workflows/19_manuscript_cohort_panels.R"],
+      "entrypoints": [
+        "scripts/workflows/19_manuscript_cohort_panels.R"
+      ],
       "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
       "purpose": "Replay December cohort, FCG nucleus QC, phenotype and local assay panels, compare lipidomes, verify zonation assignments and sorted-fraction checks, and quantify liver binding-site overlap.",
       "status": "Verified collaborator cohort, local assay and published data replays",
       "inputs": [
         {
           "name": "Verified handoff manifest",
-          "paths": ["docs/provenance/james_cohort_inputs_20261204.csv"],
+          "paths": [
+            "docs/provenance/james_cohort_inputs_20261204.csv"
+          ],
           "producer": "curated",
           "mode": "all",
           "role": "Identifies the production input payloads and verification files by handoff-relative path and SHA-256.",
@@ -3108,8 +3120,11 @@
         },
         {
           "name": "FCG scored nuclei, marker filter ledger and scored Seurat object",
-          "paths": ["<fcg-handoff>/zonation_score_per_nucleus.csv.gz", "<fcg-handoff>/zonation_score_marker_detection.csv",
-            "<fcg-handoff>/pcppheps_score.rds"],
+          "paths": [
+            "<fcg-handoff>/zonation_score_per_nucleus.csv.gz",
+            "<fcg-handoff>/zonation_score_marker_detection.csv",
+            "<fcg-handoff>/pcppheps_score.rds"
+          ],
           "producer": "external",
           "mode": "fcg",
           "role": "4A and S15B use nucleus scores and the executed marker ledger. S15C and S16A use the object for expression and the UCell rerun.",
@@ -3127,8 +3142,11 @@
         },
         {
           "name": "GDX hormone-arm metadata, RNA counts and merged lipids",
-          "paths": ["<gdx-handoff>/gdx_hormone_roster_44mice_pump_status.csv", "<gdx-handoff>/gdx_pseudobulks_8group.rds",
-            "<gdx-handoff>/lipidomics_gdxhr_merged_38mice.csv"],
+          "paths": [
+            "<gdx-handoff>/gdx_hormone_roster_44mice_pump_status.csv",
+            "<gdx-handoff>/gdx_pseudobulks_8group.rds",
+            "<gdx-handoff>/lipidomics_gdxhr_merged_38mice.csv"
+          ],
           "producer": "external",
           "mode": "gdx",
           "role": "Linked 38-mouse cohort, with six failed-pump exclusions from the full 44-mouse cohort.",
@@ -3136,15 +3154,20 @@
         },
         {
           "name": "Released GDX vehicle-only lipid table",
-          "paths": ["data/metabolomics/lipidomics_gdxhr.csv"],
+          "paths": [
+            "data/metabolomics/lipidomics_gdxhr.csv"
+          ],
           "producer": "curated",
           "mode": "gdx S7D",
           "role": "Cross-checks overlapping feature IDs, ontology and intensities in the hormone-arm lipid input."
         },
         {
           "name": "CF453 all-nucleus QC, hepatocyte scores and phenotype sheet",
-          "paths": ["data/cohorts/cf453/reprocessed/nuclei.csv.gz", "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz",
-            "data/cohorts/cf453/Mouse_phenotypes.csv"],
+          "paths": [
+            "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
+            "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz",
+            "data/cohorts/cf453/Mouse_phenotypes.csv"
+          ],
           "producer": "external",
           "mode": "cf453",
           "role": "RNA library-to-mouse pairing, all-nucleus and hepatocyte QC and liver/body weights.",
@@ -3152,14 +3175,19 @@
         },
         {
           "name": "CF453 28-mouse lipid model intake",
-          "paths": ["results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"],
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+          ],
           "producer": "14",
           "mode": "cf453",
           "role": "Group roster and lipid normalization metrics for S19A."
         },
         {
           "name": "Adult FCG and vehicle GDX whole-cell count objects",
-          "paths": ["data/RNA/fcg_pseudobulks.rds", "data/RNA/gdx_pseudobulks.rds"],
+          "paths": [
+            "data/RNA/fcg_pseudobulks.rds",
+            "data/RNA/gdx_pseudobulks.rds"
+          ],
           "producer": "external",
           "mode": "p14 and assays S5C/S6F",
           "role": "Receptor CPM and shared count-based FCG gonad and male GDX contrasts for S6F and the adult-reference reversal calculation.",
@@ -3167,7 +3195,9 @@
         },
         {
           "name": "Pre-pubertal hepatocyte count transport",
-          "paths": ["<p14-handoff>/p14_pseudobulks.rds"],
+          "paths": [
+            "<p14-handoff>/p14_pseudobulks.rds"
+          ],
           "producer": "external",
           "mode": "p14",
           "role": "Six P14 mice, with three per sex, used for S7A–B and Table S9.",
@@ -3175,7 +3205,10 @@
         },
         {
           "name": "Human public metadata and provenance",
-          "paths": ["support/human_gse210077_donors.csv", "docs/provenance/human_gse210077_snapshot.json"],
+          "paths": [
+            "support/human_gse210077_donors.csv",
+            "docs/provenance/human_gse210077_snapshot.json"
+          ],
           "producer": "curated",
           "mode": "human",
           "role": "Pinned GEO sample metadata and age brackets, with hashes for the delivered human PDFs.",
@@ -3183,8 +3216,12 @@
         },
         {
           "name": "Human processed donor-zone counts, resolved orthology, nucleus scores and fitted roster",
-          "paths": ["<human-handoff>/human_rahman_zone_pseudobulk.rds", "<human-handoff>/human_rahman_orthologs_resolved.csv",
-            "<human-handoff>/human_rahman_cells.csv.gz", "<human-handoff>/human_rahman_fitted_donors.csv"],
+          "paths": [
+            "<human-handoff>/human_rahman_zone_pseudobulk.rds",
+            "<human-handoff>/human_rahman_orthologs_resolved.csv",
+            "<human-handoff>/human_rahman_cells.csv.gz",
+            "<human-handoff>/human_rahman_fitted_donors.csv"
+          ],
           "producer": "external",
           "mode": "human",
           "role": "GSE210077 hepatocyte counts by donor and zone, orthologue matching, S8C nucleus assignments and the 36-to-35 donor reconciliation.",
@@ -3192,24 +3229,30 @@
         },
         {
           "name": "Whole-hepatocyte mouse effects",
-          "paths": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv"],
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv"
+          ],
           "producer": "02",
           "mode": "human",
           "role": "Mouse gonadal and chromosome t-statistics for Figures 2J–K and S8B."
         },
         {
           "name": "Paired mouse zonation effects",
-          "paths": ["results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"],
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+          ],
           "producer": "05",
           "mode": "human",
           "role": "Overall and zonal sex t-statistics for age-specific direction agreement."
         },
         {
           "name": "April primary-hepatocyte RNA counts and CSB334/335/336 length-scaled counts",
-          "paths": ["<assay-input>/bulk_rnaseq/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+          "paths": [
+            "<assay-input>/bulk_rnaseq/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
             "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv",
             "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb335.tsv",
-            "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv"],
+            "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv"
+          ],
           "producer": "external",
           "mode": "assays 3E, 5E, S12B–C, S13B, S13D, S14A, S18C and Table S20, plus sirna CSB334/336",
           "role": "Knockdown, marker expression, blocked shared-response and lipid treatment RNA panels. CSB headers supply the sample IDs and blocked condition order.",
@@ -3217,7 +3260,9 @@
         },
         {
           "name": "Published April RNA sample metadata",
-          "paths": ["<published-april-input>/E-MTAB-17079.sdrf.txt"],
+          "paths": [
+            "<published-april-input>/E-MTAB-17079.sdrf.txt"
+          ],
           "producer": "external",
           "mode": "assays S13D and sirna",
           "role": "Optional check of condition and replicate block for the 16 deposited April RNA libraries.",
@@ -3225,7 +3270,9 @@
         },
         {
           "name": "Organ collection weights",
-          "paths": ["<handoff>/exports/Organ-collection-database---both-batches.csv"],
+          "paths": [
+            "<handoff>/exports/Organ-collection-database---both-batches.csv"
+          ],
           "producer": "external",
           "mode": "phenotype",
           "role": "53 organ-collection records for Figure S14B.",
@@ -3233,9 +3280,12 @@
         },
         {
           "name": "FCG all-nucleus exports",
-          "paths": ["<fcg-nucleus-exports>/fcg_all_nuclei.csv.gz", "<fcg-nucleus-exports>/genes_Y.csv",
+          "paths": [
+            "<fcg-nucleus-exports>/fcg_all_nuclei.csv.gz",
+            "<fcg-nucleus-exports>/genes_Y.csv",
             "<fcg-nucleus-exports>/FigS4H_celltype_markers.csv",
-            "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz"],
+            "<fcg-nucleus-exports>/fcg_marker_expression_by_mouse.csv.gz"
+          ],
           "producer": "00b",
           "mode": "atlas",
           "role": "Per-nucleus QC metrics, Xist and Y-linked counts, cell types and UMAP for S4A–E, S4F and S5A; per-mouse marker sums and the 43-mouse FindAllMarkers table for S4H.",
@@ -3243,17 +3293,22 @@
         },
         {
           "name": "Released FCG mouse roster",
-          "paths": ["data/Suppl_Table_1_OverviewData.xlsx", "data/RNA/meta_data_df.csv"],
+          "paths": [
+            "data/Suppl_Table_1_OverviewData.xlsx",
+            "data/RNA/meta_data_df.csv"
+          ],
           "producer": "curated",
           "mode": "atlas",
           "role": "Cross-checks the 43 FCG mice and their gonad and chromosome assignment in the nucleus exports."
         },
         {
           "name": "March and April hepatocyte siRNA RNA-seq and Table S19 reference",
-          "paths": ["<handoff>/large_transfer/primary_heps_rnaseq/20250319transfections/",
+          "paths": [
+            "<handoff>/large_transfer/primary_heps_rnaseq/20250319transfections/",
             "<handoff>/large_transfer/primary_heps_rnaseq/20250325transfections/",
             "<handoff>/large_transfer/primary_heps_rnaseq/20250423transfections/",
-            "<handoff>/exports/TableS19_knockdown_efficiency_all_rounds.csv"],
+            "<handoff>/exports/TableS19_knockdown_efficiency_all_rounds.csv"
+          ],
           "producer": "external",
           "mode": "sirna",
           "role": "Symbol count matrices and sample sheets for the two March rounds and the April round. The executed Table S19 supplies the five-round comparison.",
@@ -3261,15 +3316,19 @@
         },
         {
           "name": "Released April knockdown lipid ULM outcomes",
-          "paths": ["results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"],
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
+          ],
           "producer": "07",
           "mode": "sirna",
           "role": "The saved on-target global-network ULM rows for Figure S13C and Table S19. The filename predates the current supplement numbering."
         },
         {
           "name": "P4562 Cyp2c38 heterozygous KO intensities and weighted limma contrasts",
-          "paths": ["<assay-input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv",
-            "<assay-input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Limma_results_V1.csv"],
+          "paths": [
+            "<assay-input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv",
+            "<assay-input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Limma_results_V1.csv"
+          ],
           "producer": "external",
           "mode": "assays 3I",
           "role": "Facility-normalised observed protein levels and nominal p values for the two within-sex KO contrasts.",
@@ -3277,8 +3336,10 @@
         },
         {
           "name": "Sorted-hepatocyte small molecules and lipids",
-          "paths": ["data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
-            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"],
+          "paths": [
+            "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
+            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"
+          ],
           "producer": "curated",
           "mode": "assays S3B and sorted S17C/S17D",
           "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S17C uses the negative-mode small molecules. S17D plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas.",
@@ -3286,9 +3347,11 @@
         },
         {
           "name": "Executed TFN29 fit and sorting benchmarks",
-          "paths": ["<handoff>/exports/FigS17C_sorted_hepatocyte_rnaseq_zone.csv",
+          "paths": [
+            "<handoff>/exports/FigS17C_sorted_hepatocyte_rnaseq_zone.csv",
             "<handoff>/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv",
-            "<handoff>/exports/FigS17C_sorted_hepatocyte_metabolomics_sex.csv"],
+            "<handoff>/exports/FigS17C_sorted_hepatocyte_metabolomics_sex.csv"
+          ],
           "producer": "external",
           "mode": "sorted S17C",
           "role": "TFN29 paired PC minus PP effects and marker labels for S17C, with optional independent FACS and metabolite fit checks.",
@@ -3296,8 +3359,12 @@
         },
         {
           "name": "Liver ChIP peak and coordinate reference",
-          "paths": ["<binding-input>/kkzl_183_3_rd_v_pool_1_glitr.gz", "<binding-input>/kkzl_183_1_rd_v_pool_p5_glitr.gz",
-            "<binding-input>/gencode.vM23.annotation.gtf.gz", "<binding-input>/mm9ToMm10.over.chain.gz"],
+          "paths": [
+            "<binding-input>/kkzl_183_3_rd_v_pool_1_glitr.gz",
+            "<binding-input>/kkzl_183_1_rd_v_pool_p5_glitr.gz",
+            "<binding-input>/gencode.vM23.annotation.gtf.gz",
+            "<binding-input>/mm9ToMm10.over.chain.gz"
+          ],
           "producer": "external",
           "mode": "binding",
           "role": "Wild-type liver AR and ERα peaks, mm9-to-mm10 coordinate chain and GENCODE M23 gene intervals for S6E.",
@@ -3305,29 +3372,39 @@
         },
         {
           "name": "Released hepatocyte gonadal contrasts",
-          "paths": ["results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"],
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
+          ],
           "producer": "02",
           "mode": "binding",
           "role": "BH family, bias direction and expressed gene background for Figure S6E and Table S7."
         },
         {
           "name": "Released FCG gonadal lipid effects",
-          "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"],
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+          ],
           "producer": "03",
           "mode": "assays S3B, plasma and mouse",
           "role": "FCG Testes vs Ovaries feature IDs, moderated t and BH values for S3B. Feature-level log2 effects cross-check both published comparisons before sum-composition refitting."
         },
         {
           "name": "Cleaned FCG lipids and paired RNA mouse roster",
-          "paths": ["data/metabolomics/Lipid_data_file_JPC_cleaned.csv", "data/Suppl_Table_1_OverviewData.xlsx",
-            "data/RNA/meta_data_df.csv"],
+          "paths": [
+            "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+            "data/Suppl_Table_1_OverviewData.xlsx",
+            "data/RNA/meta_data_df.csv"
+          ],
           "producer": "curated",
           "mode": "plasma and mouse",
           "role": "The original 1,254 lipid features and the 43 mice used to sum abundances and fit the mouse gonadal effect."
         },
         {
           "name": "Beyene 2020 plasma lipidomics supplements",
-          "paths": ["<beyene-input>/journal.pbio.3000870.s024.xlsx", "<beyene-input>/journal.pbio.3000870.s037.xlsx"],
+          "paths": [
+            "<beyene-input>/journal.pbio.3000870.s024.xlsx",
+            "<beyene-input>/journal.pbio.3000870.s037.xlsx"
+          ],
           "producer": "external",
           "mode": "plasma",
           "role": "S5 Table supplies sex effects for the shared published measures. S1 Data supplies the menopause effects and an independent check of the AusDiab sex estimates.",
@@ -3335,8 +3412,10 @@
         },
         {
           "name": "Soares Figure 5 and Surma Lipidomes workbook",
-          "paths": ["<published-mouse-input>/soares2017_nbm3761.pdf",
-            "<published-mouse-input>/41598_2021_98702_MOESM1_ESM.xlsx"],
+          "paths": [
+            "<published-mouse-input>/soares2017_nbm3761.pdf",
+            "<published-mouse-input>/41598_2021_98702_MOESM1_ESM.xlsx"
+          ],
           "producer": "external",
           "mode": "mouse",
           "role": "The vector PDF supplies Soares class and species means. Supplementary Data 1 supplies the per-mouse liver amounts, sex, diet and strain for Surma.",
@@ -3344,7 +3423,10 @@
         },
         {
           "name": "XO and XX female curated lipidomics tables",
-          "paths": ["data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/", "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/"],
+          "paths": [
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/",
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/"
+          ],
           "producer": "curated",
           "mode": "xo",
           "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns.",
@@ -3352,15 +3434,19 @@
         },
         {
           "name": "Released FCG chromosome lipid fit",
-          "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"],
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+          ],
           "producer": "03",
           "mode": "xo",
           "role": "FCG species IDs and XY minus XX moderated t and nominal p values for Figure S2B."
         },
         {
           "name": "Executed B1 two-marker and score-based zonation comparison",
-          "paths": ["<assignment-input>/TableS23_score_vs_two_marker_per_gene_t.csv.gz",
-            "<assignment-input>/TableS23_score_vs_two_marker_summary.csv"],
+          "paths": [
+            "<assignment-input>/TableS23_score_vs_two_marker_per_gene_t.csv.gz",
+            "<assignment-input>/TableS23_score_vs_two_marker_summary.csv"
+          ],
           "producer": "external",
           "mode": "assignment",
           "role": "Fitted t and FDR values for the seven contrasts and reference summary values for Figure S16B and Table S23.",
@@ -3368,15 +3454,20 @@
         },
         {
           "name": "Primary-hepatocyte zonation marker set",
-          "paths": ["data/RNA/zonation/current/Zonation_Genes.csv"],
+          "paths": [
+            "data/RNA/zonation/current/Zonation_Genes.csv"
+          ],
           "producer": "curated",
           "mode": "assays S18C and sorted S17C",
           "role": "Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot and the TFN29 marker-label check."
         },
         {
           "name": "Analysis and graphics libraries",
-          "resources": ["limma, edgeR, statmod, SeuratObject, Matrix, UCell, BiocParallel, readxl, tidyverse panel code and shared graphics devices",
-            "Python with pdfplumber for Soares Figure 5", "rtracklayer and Bioconductor genomic range packages for S6E"],
+          "resources": [
+            "limma, edgeR, statmod, SeuratObject, Matrix, UCell, BiocParallel, readxl, tidyverse panel code and shared graphics devices",
+            "Python with pdfplumber for Soares Figure 5",
+            "rtracklayer and Bioconductor genomic range packages for S6E"
+          ],
           "producer": "external",
           "mode": "cohort-specific",
           "role": "Pseudobulk modelling, optional nucleus rescoring, input and panel export.",
@@ -3386,96 +3477,131 @@
       "outputs": [
         {
           "name": "FCG 4A, S15B, S15C, S16A and Table S22",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"],
+          "paths": [
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
+          ],
           "mode": "fcg"
         },
         {
           "name": "GDX S7C, S7D and Table S10",
-          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
+          "paths": [
+            "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"
+          ],
           "mode": "gdx"
         },
         {
           "name": "CF453 S19A animal-level QC and the Figure 6B, 6C and 6E phenotype plots (body weight, liver weight, pathology score)",
-          "paths": ["<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"],
+          "paths": [
+            "<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"
+          ],
           "mode": "cf453"
         },
         {
           "name": "P14 S7A–B and Table S9, including the four rank bands",
-          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
+          "paths": [
+            "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"
+          ],
           "mode": "p14"
         },
         {
           "name": "Human 2I–K, S8A–B, S8C–D and Table S14",
-          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"],
+          "paths": [
+            "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
+          ],
           "mode": "human"
         },
         {
           "name": "3E, 3I, 5E, S3B, S5C, S6F, S12B–C, S13B, S13D, S14A, S18C and Tables S8, S20 and S21",
-          "paths": ["<cohort-output>/section/panels/", "<cohort-output>/section/source_data/",
-            "<cohort-output>/section/supplementary_tables/", "<cohort-output>/panel_inputs.csv",
-            "<cohort-output>/input_sha256.csv"],
+          "paths": [
+            "<cohort-output>/section/panels/",
+            "<cohort-output>/section/source_data/",
+            "<cohort-output>/section/supplementary_tables/",
+            "<cohort-output>/panel_inputs.csv",
+            "<cohort-output>/input_sha256.csv"
+          ],
           "mode": "assays"
         },
         {
           "name": "Figure 1J–L and S3A, matched Table S3b, plotted data and input provenance",
-          "paths": ["<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
+          "paths": [
+            "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv",
-            "<cohort-output>/panel_inputs.csv", "<cohort-output>/input_sha256.csv"],
+            "<cohort-output>/panel_inputs.csv",
+            "<cohort-output>/input_sha256.csv"
+          ],
           "mode": "plasma"
         },
         {
           "name": "Figure S2C, matched Table S3a, digitization and model audit",
-          "paths": ["<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
+          "paths": [
+            "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3a_published_lipidome_comparison.csv",
-            "<cohort-output>/panel_inputs.csv", "<cohort-output>/input_sha256.csv"],
+            "<cohort-output>/panel_inputs.csv",
+            "<cohort-output>/input_sha256.csv"
+          ],
           "mode": "mouse"
         },
         {
           "name": "Figure S2B, Table S5 and the lipid feature and sample audits",
-          "paths": ["<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2B.pdf",
+          "paths": [
+            "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2B.pdf",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv",
-            "<cohort-output>/panel_inputs.csv", "<cohort-output>/input_sha256.csv"],
+            "<cohort-output>/panel_inputs.csv",
+            "<cohort-output>/input_sha256.csv"
+          ],
           "mode": "xo"
         },
         {
           "name": "Figure S16B and Table S23 per-gene and contrast summaries",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS16B.pdf",
+          "paths": [
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS16B.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"],
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
+          ],
           "mode": "assignment"
         },
         {
           "name": "Figure S6E, Table S7 and peak and enrichment audits",
-          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
+          "paths": [
+            "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"
+          ],
           "mode": "binding"
         },
         {
           "name": "Figure S14B, points and analysis summaries",
-          "paths": ["<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS14B.pdf",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"],
+          "paths": [
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS14B.pdf",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"
+          ],
           "mode": "phenotype"
         },
         {
           "name": "FCG S4A–E, S4F, S4H and S5A, nucleus totals and immune proportions",
-          "paths": ["<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"],
+          "paths": [
+            "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/"
+          ],
           "mode": "atlas"
         },
         {
           "name": "Figure S13C, Table S19 and RNA sample ledger",
-          "paths": ["<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS13C.pdf",
+          "paths": [
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS13C.pdf",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"],
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
+          ],
           "mode": "sirna"
         },
         {
           "name": "Figure S17C, sorting benchmark data and S17D lipid source data",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS17C.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"],
+          "paths": [
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS17C.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
+          ],
           "mode": "sorted"
         }
       ],
@@ -3585,13 +3711,13 @@
     },
     {
       "id": "23",
-      "name": "Whole-section RNA FISH zonation in sham and gonadectomised livers",
+      "name": "Whole-section RNA FISH zonation in gonadectomised and Cyp2c38 hetKO livers",
       "entrypoints": [
         "scripts/workflows/23_gdx_rna_fish_zonation.sh"
       ],
       "plan": "docs/workflow_plans/23_gdx_rna_fish_zonation.md",
-      "purpose": "Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periportal tissue with a gain- and offset-invariant local rule, compare % of each between female sham, male sham and male GDX, and render Figure 4B.",
-      "status": "Executable; verified rerun 9 December 2026",
+      "purpose": "Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periportal tissue with a gain- and offset-invariant local rule, compare % of each between female sham, male sham and male GDX, and render Figure 4B. With --cohort=cyp2c38ko, compare male csb327 hetKO with wild type and render Figure S15F.",
+      "status": "Executable; csb177 verified rerun 9 December 2026, csb327 run 17 December 2026",
       "inputs": [
         {
           "name": "Raw RNA FISH slides or their level-13 export",
@@ -3625,6 +3751,19 @@
           "producer": "23",
           "mode": "--from-segmentation",
           "role": "Label maps and per-section tables from a completed run; re-runs the statistics and figures without the images."
+        },
+        {
+          "name": "Cyp2c38 hetKO slides and section metadata",
+          "paths": [
+            "<vsi-dir>/*.vsi",
+            "data/RNA_FISH/cyp2c38ko_csb327/csb327_fish_samples.csv",
+            "data/RNA_FISH/cyp2c38ko_csb327/acquisition.tsv",
+            "data/RNA_FISH/cyp2c38ko_csb327/excluded_scans.csv"
+          ],
+          "producer": "curated",
+          "mode": "--cohort=cyp2c38ko",
+          "role": "12 Olympus VS200 scans (DAPI, FITC = Cyp2e1, Cy3 = Cyp2f2), 6 male wild type and 6 male hetKO; none excluded.",
+          "availability_note": "Slides on the DKFZ analysis share (imaging/dkfz/20261217_cyp2c38ko_fish, 2.5 GB); not distributed."
         }
       ],
       "outputs": [
@@ -3658,6 +3797,15 @@
             "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/"
           ],
           "mode": "promoted copy"
+        },
+        {
+          "name": "Figure S15F and the published 17 December 2026 hetKO run",
+          "paths": [
+            "<output>/panels/FigureS15F.pdf",
+            "<output>/source_data/FigureS15F_{points,summary,fields}.csv",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/"
+          ],
+          "mode": "--cohort=cyp2c38ko"
         }
       ],
       "calls": [],
@@ -3675,13 +3823,18 @@
         {
           "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish --output=results/runs/workflow23_figures_DATE",
           "effect": "Re-runs the statistics, overview and Figure 4B from the published segmentation."
+        },
+        {
+          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --cohort=cyp2c38ko --vsi=/path/to/20261217_cyp2c38ko_fish --scheduler=lsf --output=results/runs/workflow23_hetko_rna_fish_DATE",
+          "effect": "Full hetKO run: export, segmentation, tests and Figure S15F."
         }
       ],
       "notes": [
         "The segmentation is invariant to per-slide gain and offset, so lower Cyp2f2 expression in male GDX does not by itself shrink the periportal call.",
         "No positive control (synthetic periportal shrinkage) has been run; the local centring pulls the two-probe rule towards 50%.",
         "All female shams were scanned on a different day from the males; male GDX and male sham share scan days.",
-        "Supersedes the six-core female and male RNA FISH Figure 4B formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/."
+        "Supersedes the six-core female and male RNA FISH Figure 4B formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/.",
+        "csb327 Cy3 exposure differs between genotypes; the result is unchanged after exposure normalisation (hetko_exposure_check.py). Never compare absolute intensity between sections."
       ],
       "evidence": [
         "scripts/workflows/23_gdx_rna_fish_zonation.sh",
@@ -3692,7 +3845,11 @@
         "scripts/core/gdx_rna_fish/fish_overview_figure.py",
         "scripts/core/gdx_rna_fish/figure_4b_gdx.py",
         "scripts/core/gdx_rna_fish/stats_util.py",
-        "scripts/core/gdx_rna_fish/environment.yml"
+        "scripts/core/gdx_rna_fish/environment.yml",
+        "scripts/core/gdx_rna_fish/hetko_zone_summary.py",
+        "scripts/core/gdx_rna_fish/hetko_exposure_check.py",
+        "scripts/core/gdx_rna_fish/hetko_quality_sheet.py",
+        "scripts/core/gdx_rna_fish/hetko_full_sections.py"
       ]
     },
     {
@@ -5225,14 +5382,18 @@
     {
       "id": "6BE_revised",
       "name": "Revised manuscript Figure 6F and 6H, with reference views of 6J and 6K",
-      "entrypoints": ["scripts/reports/cf453_revised_figure6.R"],
+      "entrypoints": [
+        "scripts/reports/cf453_revised_figure6.R"
+      ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
       "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6K pairs for reference.",
       "status": "Plot-only entry for the revised Results section on chronic Western diet",
       "inputs": [
         {
           "name": "Whole-liver lipid contrasts",
-          "paths": ["results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"],
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+          ],
           "producer": "15",
           "mode": "plot-only",
           "role": "6F effect, BH family and eligible lipid IDs",
@@ -5252,7 +5413,9 @@
         },
         {
           "name": "Complete gene–lipid edge ledger",
-          "paths": ["<workflow16-output>/tables/edges.csv"],
+          "paths": [
+            "<workflow16-output>/tables/edges.csv"
+          ],
           "producer": "16",
           "mode": "plot-only",
           "role": "Selected-pair identity and pooled conditional correlation tests for the 6K network reference",
@@ -5260,7 +5423,9 @@
         },
         {
           "name": "Figure 1 lipid-class order",
-          "paths": ["results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"],
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
+          ],
           "producer": "03",
           "mode": "plot-only",
           "role": "Display order for the 6J reference",
@@ -5270,7 +5435,9 @@
       "outputs": [
         {
           "name": "Two PDF panels and the 6J and 6K reference views, with source tables, placement manifest, input hashes and counts",
-          "paths": ["<figure6-output>/"],
+          "paths": [
+            "<figure6-output>/"
+          ],
           "mode": "plot-only"
         }
       ],
@@ -5682,14 +5849,18 @@
         },
         {
           "name": "Reviewed perturbation source evidence",
-          "paths": ["docs/cosmos_factor1_ko_validation_targets.md"],
+          "paths": [
+            "docs/cosmos_factor1_ko_validation_targets.md"
+          ],
           "producer": "MOON_KO",
           "mode": "S11B annotation",
           "role": "Source corrections and hypothesis ledger for the literature extension and recorded test annotations."
         },
         {
           "name": "Saved extraction implementation and plotting libraries",
-          "resources": ["cosmosR 1.21.2 at saved Git commit, igraph, ggplot2, scales, digest, jsonlite, svglite, ragg"],
+          "resources": [
+            "cosmosR 1.21.2 at saved Git commit, igraph, ggplot2, scales, digest, jsonlite, svglite, ragg"
+          ],
           "producer": "external",
           "mode": "re-extract, validate and render",
           "role": "Runs the repository's guarded extraction and shared devices.",
@@ -5699,13 +5870,18 @@
       "outputs": [
         {
           "name": "Figures S11B and S12A in three formats, with signed fitted-path source and annotation tables",
-          "paths": ["<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/{panels,source_data}/"],
+          "paths": [
+            "<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/{panels,source_data}/"
+          ],
           "mode": "re-extract and render"
         },
         {
           "name": "Table S17, node memberships and run provenance",
-          "paths": ["<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17*.csv",
-            "<moon-panel-output>/run_manifest.json", "<moon-panel-output>/input_sha256.csv"],
+          "paths": [
+            "<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17*.csv",
+            "<moon-panel-output>/run_manifest.json",
+            "<moon-panel-output>/input_sha256.csv"
+          ],
           "mode": "re-extract and render"
         }
       ],
@@ -6220,6 +6396,123 @@
         "scripts/pkn/map_lipids.py",
         "scripts/pkn/build_stitch_directional.py",
         "scripts/pkn/validate_export.R"
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Hormone replacement zonation and programme",
+      "entrypoints": [
+        "scripts/workflows/33_gdx_hormone_zonation.R"
+      ],
+      "plan": "docs/workflow_plans/33_gdx_hormone_zonation.md",
+      "purpose": "Test whether testosterone or estradiol restore sex-biased liver zonation after gonadectomy, whether the 173 Figure 5 sex-polarised zonation genes reproduce in that independent cohort, and whether the hormones induce the Figure 2-3 regulatory programme zonally (manuscript Results sections 3 and 5; Figures 5G, 5H and S7E).",
+      "status": "Executable; verified run 17 December 2026",
+      "inputs": [
+        {
+          "name": "Hormone-cohort zone pseudobulk counts",
+          "paths": [
+            "data/RNA/cell_type_counts/gdx_hormone_zonation/counts.csv",
+            "data/RNA/cell_type_counts/gdx_hormone_zonation/profiles.csv",
+            "data/RNA/cell_type_counts/gdx_hormone_zonation/manifest.json"
+          ],
+          "producer": "00c",
+          "mode": "all",
+          "role": "Paired pericentral/periportal pseudobulks, 76 profiles from 38 mice in eight groups.",
+          "availability_note": "Tracked; exported and round-trip verified by scripts/maintenance/export_cell_type_counts.R."
+        },
+        {
+          "name": "Hormone-cohort cell-type pseudobulk counts",
+          "paths": [
+            "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv",
+            "data/RNA/cell_type_counts/gdx_hormone_cell_types/profiles.csv",
+            "data/RNA/cell_type_counts/gdx_hormone_cell_types/manifest.json"
+          ],
+          "producer": "00c",
+          "mode": "all",
+          "role": "Whole-cell-type pseudobulks of the same mice; only Hepatocytes are used. Refits Table S10a.",
+          "availability_note": "Tracked. A different cohort from gdx_cell_types, which holds the 22 vehicle mice only."
+        },
+        {
+          "name": "Figure 5 sex-polarised zonation genes",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+          ],
+          "producer": "05",
+          "mode": "all",
+          "role": "The 173 genes of Figure 5A-B (manuscript Table S27), tested in the gonadectomy cohort.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "FCG sex fit, MOFA weights and TF regulons",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
+            "support/TF_regulons.RData"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Reference gonadal sex programme: FCG hepatocyte sex t, MOFA Factor 1 gene and TF weights, ULM regulons.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Zonation, replication and programme tables",
+          "paths": [
+            "<output>/tables/zonation_contrast_statistics.csv",
+            "<output>/tables/zonation_restoration.csv",
+            "<output>/tables/zonation_amplitude.csv",
+            "<output>/tables/fig5_zonation_replication.csv",
+            "<output>/tables/fig5_zonation_genes.csv",
+            "<output>/tables/hormone_zonation_statistics.csv",
+            "<output>/tables/hormone_zonation_regression_values.csv",
+            "<output>/tables/programme_factor1.csv",
+            "<output>/tables/programme_tf_activity.csv",
+            "<output>/tables/programme_tf_scores.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Panels",
+          "paths": [
+            "<output>/panels/Figure5G.pdf",
+            "<output>/panels/Figure5H.pdf",
+            "<output>/panels/FigureS7E.pdf"
+          ],
+          "mode": "--output (skipped by --no-panels)"
+        },
+        {
+          "name": "Published 17 December 2026 run",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/"
+          ],
+          "mode": "promoted copy"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only stops unless 14,149 genes, 57 sham sex-biased zonation genes, the male and female restoration rho (-0.841, +0.779, +0.606) and the Figure 5 replication (160 genes, rho 0.686 and 0.594) reproduce; writes nothing. The programme section additionally stops unless the hepatocyte refit still gives 14,959 genes and 902 sham sex-biased genes, and hz_fig5 stops if the Table S27 polarity convention changes.",
+      "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/33_gdx_hormone_zonation.R --validate-only",
+          "effect": "Recomputes and checks; writes nothing."
+        },
+        {
+          "command": "Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workflow33_hormone_zonation_DATE",
+          "effect": "Writes the tables and the three panels (about 3 min)."
+        }
+      ],
+      "notes": [
+        "The zone profiles were written by Workflow 00c in December 2026 and read by no analysis until this workflow.",
+        "Group sizes are 3-6 mice, so the aggregate correlations carry the result; only one gene reaches FDR < 0.05 in any hormone arm. Do not report per-gene counts from the hormone arms.",
+        "Factor 1 induction is equal in both zones (pericentral +0.233, periportal +0.216 for male GDX + T), so the programme result belongs with Figure 3, not Figure 5.",
+        "zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it."
+      ],
+      "evidence": [
+        "scripts/workflows/33_gdx_hormone_zonation.R",
+        "scripts/core/hormone_zonation_panels.R",
+        "scripts/core/cell_type_counts.R",
+        "scripts/maintenance/export_cell_type_counts.R"
       ]
     }
   ]

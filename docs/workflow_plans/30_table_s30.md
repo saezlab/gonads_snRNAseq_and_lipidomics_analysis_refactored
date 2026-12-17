@@ -16,7 +16,7 @@ RDS or h5ad object. The promoted copy is in
 
 | File | Content |
 | --- | --- |
-| `TableS30.csv` | One row per panel (145) and per supplementary table (S1–S32): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
+| `TableS30.csv` | One row per panel (155) and per supplementary table (S1–S32): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
 | `TableS30_cohorts.csv` | One row per dataset, with the same fields and the file the count came from |
 | `TableS30_discrepancies.csv` | Legend or Methods statements set against the data, with a severity |
 | `TableS30_inputs.csv` | Every file read, with its SHA-256 |
@@ -32,7 +32,8 @@ datasets it joins.
 | FCG lipidomics and sci-RNA-seq (43 mice) | `data/Suppl_Table_1_OverviewData.xlsx` ∩ `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` ∩ `data/RNA/meta_data_df.csv` |
 | FCG zonal pseudobulks | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` |
 | Gonadectomy vehicle arms; hormone replacement (38 of 44) | `data/metabolomics/lipidomics_gdxhr.csv`, `data/RNA/meta_data_df_gdxhr.csv`, `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` |
-| Gonadectomy RNA FISH (17 sections) | Workflow 23 `segment_per_slide.csv` |
+| Gonadectomy RNA FISH (17 sections); *Cyp2c38* hetKO RNA FISH (12 sections) | Workflow 23 `segment_per_slide.csv` of each cohort |
+| Hormone replacement profiles of Figures 5G, 5H and S7E (38 mice) | `data/RNA/cell_type_counts/gdx_hormone_{zonation,cell_types}/profiles.csv` |
 | P14 (6 mice) | `data/cohorts/p14/sex_assignment.csv` |
 | XO and XX (24 mice) | class row of `data/lipidomics_xo/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
 | Sorted hepatocytes (10 mice) | Workflow 19 `FigureS17D_sorted_lipid_zonation_stats.csv` |

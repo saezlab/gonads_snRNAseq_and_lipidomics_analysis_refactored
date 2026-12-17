@@ -334,6 +334,19 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
   --output=results/runs/workflow23_figures_20261209
 ```
 
+The same entry with `--cohort=cyp2c38ko` segments the 12 male csb327 sections (*Cyp2c38* hetKO versus wild type) and renders
+Figure S15F.
+
+### Hormone replacement and zonation
+
+[Workflow 33](docs/workflow_plans/33_gdx_hormone_zonation.md) tests whether testosterone or estradiol restores the sex bias of
+zonation after gonadectomy (Figures 5G and 5H) and the gonadal regulatory programme (Figure S7E). It runs from tracked
+pseudobulk counts in about 3 minutes.
+
+```sh
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workflow33_hormone_zonation_DATE
+```
+
 ### MALDI-MSI lipid zonation
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
