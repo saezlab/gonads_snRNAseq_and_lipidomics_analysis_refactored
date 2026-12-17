@@ -60,3 +60,22 @@ Workflow 19 run that was out of scope for this branch.
 - Outside the repository: check the manuscript Figure S14 legend, the Results
   sentence listing the six applied lipids and the Methods for "C24:0"; the
   Methods already name Cer(d18:1/24:1(15Z)) per the Workflow 07 plan.
+
+## Addendum, 17 December 2026: Figure S14A regenerated
+
+The canonical `FigureS14A.pdf` and its manifest hash are replaced from a Workflow 19 run restricted to S14A, using the tracked
+CSB335 counts and sample sheet. The C24 arm now reads "C24:1 Cer" on both axes.
+
+The run also showed that the previous PDF was out of step with Table S21. It was drawn on 8 December, and Table S21 was
+refreshed on 12 December. The panel therefore printed counts that differ by one gene in two arms:
+
+| Arm | Previous panel | Table S21 and new panel |
+| --- | --- | --- |
+| C16:0 ceramide | 3 | 2 |
+| C22:0 ceramide | 1,725 | 1,726 (807 up, 919 down) |
+
+The other four arms are unchanged. The new run reproduces all 93,432 rows of Table S21 exactly (logFC, t, p and BH FDR). A few
+volcano gene labels also change (Mthfd1l replaces Crct1).
+
+Still to do, outside the repository: replace the panel in the assembled Figure S14, and check the text and legend for "C24:0",
+for "1,725" and for three C16:0 genes.
