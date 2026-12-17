@@ -1,0 +1,135 @@
+# Workflow 33 · Hormone replacement, sex-biased zonation and the gonadal programme
+
+The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in eight
+groups) reached the manuscript only as Figure S7C–D and Table S10: whole-hepatocyte
+genes and whole-liver lipids. Its **zone-resolved** profiles were written by
+[Workflow 00c](00c_gdx_zonation_preprocessing.md) as
+`gdx_zonation_pseudobulks_score_8group.rds` and, until 17 December 2026, were read
+by nothing. This workflow analyses them, and asks in addition whether the hormones
+induce the Figure 2–3 regulatory programme and whether that induction is zonal.
+
+Run [Workflow 33](../../scripts/workflows/33_gdx_hormone_zonation.R) from the repository root.
+
+## Inputs
+
+| Input | Content |
+| --- | --- |
+| `data/RNA/cell_type_counts/gdx_hormone_zonation/` | Paired pericentral/periportal pseudobulk counts, 76 profiles from 38 mice |
+| `data/RNA/cell_type_counts/gdx_hormone_cell_types/` | Whole-cell-type pseudobulk counts of the same mice, 190 profiles; only Hepatocytes are used |
+| `results/current/05_…/supplementary_tables/TableS13_selected_zonation_genes.csv` | The 173 FCG sex-polarised zonation genes of Figure 5 (manuscript Table S27) |
+| `results/current/02_…/pseudobulk/ttop_full_list.RData` | FCG hepatocyte gonadal sex fit, the reference programme |
+| `results/current/03_…/mofa/main_model_RNA_lipid_weight.RData` | MOFA Factor 1 hepatocyte gene and TF weights |
+| `support/TF_regulons.RData` | Regulons used by `run_tf_activity` |
+
+Both transports are written and round-trip verified by
+`scripts/maintenance/export_cell_type_counts.R`. They are a **different cohort**
+from `gdx_cell_types`, which holds the 22 vehicle mice only; never substitute one
+for the other.
+
+## Method
+
+- **Zonation fit.** edgeR `filterByExpr` on the 16 group × zone levels, TMM, then
+  `voom` with `duplicateCorrelation` blocking on mouse (consensus 0.673), iterated
+  once. 14,149 genes. Contrasts are differences of (pericentral − periportal)
+  between groups, so a gene scores only if its *zonation* differs.
+- **Restoration statistic**, as Figure S7C–D: over the genes with sex-biased
+  zonation in the shams (FDR < 0.05), the Spearman ρ between each contrast's t and
+  the sham zonation sex t, the percentage moving towards the male pattern, and the
+  slope of the contrast logFC on the sham sex logFC (the fraction of the axis
+  traversed, with a 95% interval).
+- **Zonation amplitude.** Per group, the SD of the (pericentral − periportal) logFC
+  over the 2,000 most zonated genes, and that profile's ρ with the sham males'.
+  This separates loss of the *sex bias* from loss of zonation itself.
+- **Figure 5 replication.** The 173 genes of Table S27, tested here. Table S27
+  scores zonation periportal-minus-pericentral, the opposite polarity to this fit,
+  so its `interaction_t` is negated; `hz_fig5` stops if that convention changes.
+- **Programme induction.** The whole-hepatocyte eight-group fit (this refits
+  Table S10a and is checked against its published 14,959 genes and 902 sham
+  sex-biased genes), scored against MOFA Factor 1 gene weights, and decoupleR ULM
+  TF activity scored against both the FCG gonadal sex TF profile and the Factor 1
+  TF weights. Each is repeated on the group contrast taken **within** each zone.
+
+## Results (run 17 December 2026)
+
+Sex-biased zonation in the shams: **57 genes** at FDR < 0.05.
+
+| Contrast | ρ with sham zonation sex bias | % towards male | Slope (95% CI) |
+| --- | --- | --- | --- |
+| Male GDX vs sham | −0.841 | 1.8 | −0.562 (−0.627, −0.497) |
+| **Male GDX + T** | **+0.779** | **87.7** | +0.317 (0.256, 0.379) |
+| Male GDX + E2 | +0.178 | 57.9 | +0.078 (0.010, 0.145) |
+| Female GDX vs sham | +0.446 | 73.7 | +0.116 (0.072, 0.161) |
+| **Female GDX + T** | **+0.606** | **77.2** | +0.221 (0.150, 0.292) |
+| Female GDX + E2 | +0.024 | 49.1 | +0.041 (−0.010, 0.092) |
+
+Zonation amplitude is unchanged across all eight groups (SD 1.008–1.202), so
+gonadectomy removes the sex-specific component without flattening zonation. This
+agrees with the Figure 4B RNA-FISH result, where compartment proportions did not
+differ between sham females and males.
+
+The 173 Figure 5 genes, 160 of them expressed here, against the FCG interaction t:
+
+| Contrast | ρ | % same direction | Binomial p |
+| --- | --- | --- | --- |
+| Sham sex axis | **+0.686** | 88.8 | 4.3 × 10⁻²⁵ |
+| Male GDX | −0.513 | 23.1 | 5.5 × 10⁻¹² |
+| **Male GDX + T** | **+0.594** | 86.2 | 9.8 × 10⁻²² |
+| Male GDX + E2 | +0.079 | 58.8 | 0.033 |
+| **Female GDX + T** | **+0.345** | 65.6 | 9.5 × 10⁻⁵ |
+| Female GDX + E2 | +0.093 | 53.8 | 0.39 |
+
+This is the first independent-cohort support for Figure 5, which otherwise rests on
+the FCG mice alone, and it tests the manuscript's previously untested claim that
+testosterone amplifies zonation-biased specialisation.
+
+Programme induction (question 4), ρ with MOFA Factor 1 hepatocyte weights:
+
+| Contrast | All hepatocytes | Pericentral | Periportal |
+| --- | --- | --- | --- |
+| Sham sex | +0.439 | +0.401 | +0.422 |
+| Male GDX | −0.396 | −0.361 | −0.362 |
+| **Male GDX + T** | **+0.246** | **+0.233** | **+0.216** |
+| Male GDX + E2 | −0.087 | −0.100 | −0.098 |
+| Female GDX + T | +0.113 | — | — |
+
+TF activity (278 TFs), ρ with the FCG gonadal sex TF profile: sham sex +0.754 (an
+independent replication of the Figure 2–3 programme), male GDX −0.698 (Workflow 27
+gives −0.65 on the 22-mouse cohort), male GDX + T +0.202, male GDX + E2 −0.230.
+Against the Factor 1 TF weights, male GDX + T is +0.296.
+
+**The induction is not zonal.** Factor 1 agreement is the same in both zones, so the
+result belongs with Figure 3 rather than Figure 5, and it is a separate layer from
+the zonation restoration above.
+
+## Vulnerabilities and notes for the text
+
+- Group sizes are 3–6 mice (m_g_e 3; m_g_t, m_g_v, m_s_v 4). The aggregate
+  correlations carry the result; per-gene calls in the hormone arms do not (1 gene
+  at FDR < 0.05 in `zon_m_testo`, none in the other arms). Do not report per-gene
+  counts from the hormone arms.
+- The TF-level induction looks periportally weighted (male GDX + T: pericentral
+  +0.095, periportal +0.290), but the difference between two correlations is not
+  tested and the gene-level Factor 1 result shows no zonal difference. Do not claim
+  a zonal difference in the programme.
+- `zon_m_gdx` and `zon_f_gdx` share the sham group with the sham sex axis, so their
+  |ρ| is inflated by shared noise. The hormone contrasts share no group with it and
+  are the cleaner estimate — worth a Methods sentence if the GDX ρ is quoted.
+- `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
+  fit changes, update it, this plan and `docs/corrections/` together.
+
+## Rerun and outputs
+
+```sh
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --validate-only
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workflow33_hormone_zonation_DATE
+```
+
+Runs in about 3 minutes. Packages: edgeR, limma, decoupleR, ggplot2, digest.
+`--no-panels` skips the figure output. Outputs under `tables/`:
+`zonation_contrast_statistics.csv`, `zonation_restoration.csv`,
+`zonation_amplitude.csv`, `fig5_zonation_replication.csv`, `fig5_zonation_genes.csv`,
+`hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
+`programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
+plus `panels/Figure5G.pdf`, `panels/Figure5H.pdf`, `panels/FigureS7E.pdf`,
+`input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
+at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

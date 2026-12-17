@@ -1,0 +1,138 @@
+# Figures 5G and 5H and Figure S7E: hormone replacement, sex-biased liver
+# zonation and the gonadal sex-biased regulatory programme.
+# Called by scripts/workflows/33_gdx_hormone_zonation.R; see
+# docs/workflow_plans/33_gdx_hormone_zonation.md.
+#
+# These are main-figure panels. Figure 5 ends at 5F and is the only main figure
+# with free space (James, 17 December 2026), and both panels speak to Figure 5's
+# own claim: 5G asks whether sex-biased zonation is restored by testosterone or
+# estradiol after gonadectomy, 5H tests the 173 sex-polarised zonation genes of
+# 5A-B in the independent wild-type gonadectomy cohort.
+#
+# 5G repeats the lollipop encoding of S7C-D (scripts/figures/figure_s8.R) so the
+# restoration panels read as one series: one row per contrast, grouped by the
+# sex of the animals, Spearman correlation with the sham zonation sex axis on
+# the x axis, blue towards the male pattern and red towards the female, and the
+# percentage of genes moving towards male printed at the right.
+# 5H keeps the four-class palette of 5A-B and D (ovaries red, testes blue;
+# darker pericentral, lighter periportal).
+
+HZ_SEX_COLS <- c(male = "#4a7fd6", female = "#e04848")
+HZ_CLASS_COLS <- c(
+  "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
+  "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
+HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX", zon_m_e2 = "GDX + E2 vs GDX",
+  zon_f_gdx = "GDX vs sham", zon_f_testo = "GDX + T vs GDX", zon_f_e2 = "GDX + E2 vs GDX")
+HZ_W5G <- 62; HZ_H5G <- 50
+HZ_W5H <- 55; HZ_H5H <- 55
+HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
+# S7E names the group contrasts, which drop the zon_ prefix of the 5H rows.
+HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
+  f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
+
+hz_panels <- function(rest, fig5, prog, outdir) {
+  suppressPackageStartupMessages(library(ggplot2))
+  # fcgl_theme.R sets FCGL_FIGDIR and then sources fcgl_paths.R in the global
+  # environment, so it has to be sourced globally too, as the figure scripts do.
+  figdir <- "scripts/figures"
+  Sys.setenv(FCGL_FIGDIR = normalizePath(figdir))
+  source(file.path(figdir, "fcgl_theme.R"))
+
+  save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = p,
+    width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
+
+  ## 5G - restoration of the sham zonation sex axis
+  r <- rest[rest$contrast %in% names(HZ_LABELS), ]
+  r$sex <- factor(ifelse(substr(r$contrast, 5L, 5L) == "m", "Males", "Females"), levels = c("Males", "Females"))
+  r$lab <- factor(HZ_LABELS[r$contrast], levels = rev(unique(HZ_LABELS)))
+  r$dir <- ifelse(r$rho_with_sex > 0, "male", "female")
+  g <- ggplot(r, aes(rho_with_sex, lab)) +
+    geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey50") +
+    geom_segment(aes(x = 0, xend = rho_with_sex, yend = lab, colour = dir), linewidth = 0.6) +
+    geom_point(aes(colour = dir), size = 1.6) +
+    geom_text(aes(x = 1.04, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
+      family = FCG$family, size = pt(FCG$annot)) +
+    facet_grid(sex ~ ., switch = "y") +
+    scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
+    scale_x_continuous(limits = c(-1, 1.32), breaks = c(-1, -0.5, 0, 0.5, 1),
+      labels = c("−1", "−0.5", "0", "0.5", "1")) +
+    geom_text(data = data.frame(sex = factor("Males", levels = c("Males", "Females"))),
+      aes(x = 1.04, y = Inf, label = "% to male"), inherit.aes = FALSE, hjust = 0, vjust = -0.5,
+      family = FCG$family, size = pt(FCG$annot_small)) +
+    labs(x = "ρ with sham zonation sex bias", y = NULL) +
+    coord_cartesian(clip = "off") +
+    fcgl_theme() +
+    theme(axis.ticks.y = element_blank(), axis.line.y = element_blank(),
+      strip.text.y.left = element_text(size = FCG$strip_text, angle = 90),
+      strip.placement = "outside",
+      plot.margin = margin(4, 9, 1, 1, "mm"))
+  save(g, "Figure5G.pdf", HZ_W5G, HZ_H5G)
+
+  ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort
+  d <- fig5$genes
+  # Table S27 polarity is periportal-minus-pericentral; negate so both axes read
+  # as pericentral-minus-periportal, male-polarised to the right.
+  # Drawn at +/- 15 as in 5A and 5F. Clamping is cosmetic: rho and the direction
+  # agreement in the label come from the unclamped statistics table.
+  d$fcg <- pmax(pmin(-d$fcg_interaction_t, HZ_CLAMP), -HZ_CLAMP)
+  d$zon_m_testo <- pmax(pmin(d$zon_m_testo, HZ_CLAMP), -HZ_CLAMP)
+  d$class <- factor(d$fcg_category, levels = names(HZ_CLASS_COLS))
+  s <- fig5$summary
+  lab <- sprintf("ρ = %.2f\n%.0f%% same direction",
+    s$rho_with_fcg_interaction[s$contrast == "zon_m_testo"], s$pct_same_direction[s$contrast == "zon_m_testo"])
+  h <- ggplot(d, aes(fcg, zon_m_testo)) +
+    geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey60") +
+    geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey60") +
+    geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
+      se = TRUE, fill = "grey85") +
+    geom_point(aes(colour = class), size = 0.8, shape = 16) +
+    annotate("text", x = -Inf, y = Inf, label = lab, hjust = -0.08, vjust = 1.15,
+      family = FCG$family, size = pt(FCG$annot), lineheight = 1.05) +
+    scale_colour_manual(values = HZ_CLASS_COLS, name = NULL, drop = FALSE,
+      guide = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 1.4))) +
+    labs(x = "FCG sex × zone interaction t", y = "GDX + T vs GDX zonation t") +
+    fcgl_theme() +
+    theme(legend.position = "bottom", legend.key.size = unit(2.6, "mm"),
+      legend.text = element_text(size = FCG$annot_small),
+      legend.margin = margin(-2, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
+      plot.margin = margin(2, 2, 1, 1, "mm"))
+  save(h, "Figure5H.pdf", HZ_W5H, HZ_H5H)
+
+  ## S7E - is the Figure 2-3 regulatory programme induced, and is it zonal?
+  # One row per contrast, grouped by the sex of the animals. Filled circle, all
+  # hepatocytes; open circles, the same contrast taken within the pericentral
+  # and the periportal profiles. The three agreeing is the point of the panel:
+  # the hormones move the programme without acting through one zone.
+  p <- prog$factor1[prog$factor1$contrast %in% names(HZ_LABELS2), ]
+  p$sex <- factor(ifelse(substr(p$contrast, 1L, 1L) == "m", "Males", "Females"), levels = c("Males", "Females"))
+  p$lab <- factor(HZ_LABELS2[p$contrast], levels = rev(unique(HZ_LABELS2)))
+  p$scope <- factor(p$scope, levels = c("hepatocytes", "pericentral", "periportal"),
+    labels = c("All hepatocytes", "Pericentral", "Periportal"))
+  seg <- p[p$scope == "All hepatocytes", ]
+  s7e <- ggplot(p, aes(rho_with_factor1, lab)) +
+    geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey50") +
+    geom_segment(data = seg, aes(x = 0, xend = rho_with_factor1, yend = lab,
+      colour = ifelse(rho_with_factor1 > 0, "male", "female")), linewidth = 0.5) +
+    geom_point(aes(shape = scope, colour = ifelse(rho_with_factor1 > 0, "male", "female")),
+      size = 1.5, stroke = 0.4) +
+    facet_grid(sex ~ ., switch = "y") +
+    scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
+    scale_shape_manual(values = c("All hepatocytes" = 16, "Pericentral" = 1, "Periportal" = 2),
+      name = NULL, guide = guide_legend(nrow = 2, byrow = TRUE)) +
+    scale_x_continuous(limits = c(-0.5, 0.5), breaks = c(-0.4, -0.2, 0, 0.2, 0.4),
+      labels = c("−0.4", "−0.2", "0", "0.2", "0.4")) +
+    labs(x = "ρ with MOFA Factor 1 weights", y = NULL) +
+    fcgl_theme_supp() +
+    theme(axis.text = element_text(size = FCG$annot_small, colour = "black"),
+      axis.title = element_text(size = FCG$axis_text),
+      axis.ticks.y = element_blank(), axis.line.y = element_blank(),
+      strip.text.y.left = element_text(size = FCG$annot_small, angle = 90),
+      strip.placement = "outside", strip.background = element_blank(),
+      legend.position = "bottom", legend.key.size = unit(2.6, "mm"),
+      legend.text = element_text(size = FCG$annot_small),
+      legend.margin = margin(-3, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
+      plot.margin = margin(3, 3, 1, 1, "mm"))
+  save(s7e, "FigureS7E.pdf", SUPP$half, 56)
+
+  invisible(c("Figure5G.pdf", "Figure5H.pdf", "FigureS7E.pdf"))
+}

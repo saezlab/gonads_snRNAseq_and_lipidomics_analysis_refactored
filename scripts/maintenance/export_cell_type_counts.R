@@ -8,6 +8,12 @@
 # edgeR filterByExpr, TMM and voom can be rerun. Only the counts layer is
 # exported: `data` and `scale.data` derive from it and would add ~250 MB.
 #
+# The two eight-group roles were added on 17 December 2026 for the hormone
+# replacement arm of the gonadectomy cohort (38 mice; Workflow 33). They are a
+# different cohort from gdx_cell_types, which holds the 22 vehicle mice only:
+# never substitute one for the other. `gdx_hormone_zonation` is zone-level
+# (paired pericentral/periportal per mouse), not cell-type level.
+#
 # Sources are local, untracked Seurat objects; set FCGL_ROOT to the folder
 # holding fcg_sci/ and gdx_sci/ (default: the fcgl_paper misc/data folder).
 #   Rscript scripts/maintenance/export_cell_type_counts.R             # write if missing, then verify
@@ -22,7 +28,9 @@ source("scripts/core/cell_type_counts.R")
 args <- commandArgs(trailingOnly = TRUE)
 if (any(!args %in% "--validate-only")) stop("Usage: export_cell_type_counts.R [--validate-only]")
 root <- Sys.getenv("FCGL_ROOT", "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data")
-sources <- c(fcg_cell_types = "fcg_sci/fcg_pseudobulks.rds", gdx_cell_types = "gdx_sci/gdx_pseudobulks.rds")
+sources <- c(fcg_cell_types = "fcg_sci/fcg_pseudobulks.rds", gdx_cell_types = "gdx_sci/gdx_pseudobulks.rds",
+  gdx_hormone_cell_types = "gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds",
+  gdx_hormone_zonation = "gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds")
 
 source_counts <- function(path) {
   o <- readRDS(path)

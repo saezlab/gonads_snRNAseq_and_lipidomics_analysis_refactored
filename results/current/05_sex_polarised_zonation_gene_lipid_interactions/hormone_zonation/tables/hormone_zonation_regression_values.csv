@@ -1,0 +1,9 @@
+"id","expected","reproduced","matches"
+"genes_tested",14149,14149,TRUE
+"sham_sex_zonation_genes",57,57,TRUE
+"rho_m_gdx",-0.841,-0.841,TRUE
+"rho_m_testo",0.779,0.779,TRUE
+"rho_f_testo",0.606,0.606,TRUE
+"fig5_testable",160,160,TRUE
+"fig5_sham_sex_rho",0.686,0.686,TRUE
+"fig5_m_testo_rho",0.594,0.594,TRUE
