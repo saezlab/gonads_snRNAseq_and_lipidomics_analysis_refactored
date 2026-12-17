@@ -324,7 +324,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(staging, "tables"), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
   w <- function(d, file) utils::write.csv(d, file.path(staging, "tables", file), row.names = FALSE, na = "")
-  w(long, "zonation_contrast_statistics.csv")
+  w(long, "TableS10c_hormone_replacement_zonation.csv")
   w(rest, "zonation_restoration.csv")
   w(amp, "zonation_amplitude.csv")
   w(fig5$summary, "fig5_zonation_replication.csv")

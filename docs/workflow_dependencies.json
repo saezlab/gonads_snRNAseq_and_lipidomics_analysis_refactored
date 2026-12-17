@@ -6459,7 +6459,7 @@
         {
           "name": "Zonation, replication and programme tables",
           "paths": [
-            "<output>/tables/zonation_contrast_statistics.csv",
+            "<output>/tables/TableS10c_hormone_replacement_zonation.csv",
             "<output>/tables/zonation_restoration.csv",
             "<output>/tables/zonation_amplitude.csv",
             "<output>/tables/fig5_zonation_replication.csv",

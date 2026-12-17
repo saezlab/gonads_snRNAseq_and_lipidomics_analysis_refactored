@@ -2820,7 +2820,7 @@ Test whether testosterone or estradiol restore sex-biased liver zonation after g
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Zonation, replication and programme tables | `<output>/tables/zonation_contrast_statistics.csv`<br>`<output>/tables/zonation_restoration.csv`<br>`<output>/tables/zonation_amplitude.csv`<br>`<output>/tables/fig5_zonation_replication.csv`<br>`<output>/tables/fig5_zonation_genes.csv`<br>`<output>/tables/hormone_zonation_statistics.csv`<br>`<output>/tables/hormone_zonation_regression_values.csv`<br>`<output>/tables/programme_factor1.csv`<br>`<output>/tables/programme_tf_activity.csv`<br>`<output>/tables/programme_tf_scores.csv` | --output |
+| Zonation, replication and programme tables | `<output>/tables/TableS10c_hormone_replacement_zonation.csv`<br>`<output>/tables/zonation_restoration.csv`<br>`<output>/tables/zonation_amplitude.csv`<br>`<output>/tables/fig5_zonation_replication.csv`<br>`<output>/tables/fig5_zonation_genes.csv`<br>`<output>/tables/hormone_zonation_statistics.csv`<br>`<output>/tables/hormone_zonation_regression_values.csv`<br>`<output>/tables/programme_factor1.csv`<br>`<output>/tables/programme_tf_activity.csv`<br>`<output>/tables/programme_tf_scores.csv` | --output |
 | Panels | `<output>/panels/Figure5G.pdf`<br>`<output>/panels/Figure5H.pdf`<br>`<output>/panels/FigureS7E.pdf` | --output (skipped by --no-panels) |
 | Published 17 December 2026 run | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/` | promoted copy |
 
