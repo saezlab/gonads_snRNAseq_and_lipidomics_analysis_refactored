@@ -31,8 +31,8 @@ the analysis is implemented here. Verified mappings:
 | Liver-selective ERα knockout reanalysis (GSE36514, Matic et al. 2013) | `figure_s7.R` | Discussion statement; no panel |
 | Human plasma lipidome comparison (Beyene et al. 2020) | `figure_1.R`, `figure_s3.R` | Figures 1I–1L, S3A |
 | Knockdown off-target assessment | `figure_s15.R` | Figures S15C–S15D, Tables S19, S20 |
-| MALDI-MS imaging zonation and sex bias | `figure_4.R`, `figure_s22.R` | Figures 4G–4J, S22A–S22C |
-| Spatially sorted hepatocytes | `figure_s22.R`, `figure_s3.R`, `figure_s24.R` | Figures S22D–S22E, S3B |
+| MALDI-MS imaging zonation and sex bias | `figure_4.R`, `figure_s22.R` | Figures 4G–4J, S22A–S22B |
+| Spatially sorted hepatocytes | `figure_s22.R`, `figure_s3.R`, `figure_s24.R` | Figures S22C–S22D, S3B |
 | Cyp2c38 hetKO proteomics | `figure_3.R` | Figure 3I |
 | Cyp2c38 hetKO body and liver weight | `figure_s16.R` | Figure S16B |
 | XO versus XX lipidomics | `figure_s2.R` | Figure S2B |
@@ -55,10 +55,10 @@ SHA-256 of the imported files are in
 CSV: two roster sheets are read with `read.csv()`, and the Beyene 2020 and Surma 2021
 workbooks through `fcgl_read_sheet()`, which gives the same data frames as `readxl`
 on the original files. Tables the scripts write (S3a–c, S8, S10a–b, the S7D, S11,
-S22D, P14, hormone-replacement and Figure 6 source tables) are written to their
+S22C, P14, hormone-replacement and Figure 6 source tables) are written to their
 tracked copies.
 The TFN29 sorted-hepatocyte counts and the Ben-Moshe 2019 CPM table that
-`figure_s22.R` reads for S22D are tracked in `data/RNA/sorted_hepatocytes/tfn29/` and
+`figure_s22.R` reads for S22C are tracked in `data/RNA/sorted_hepatocytes/tfn29/` and
 `data/published/ben_moshe_2019/` (released with Oskar's agreement, 12 December 2026).
 
 Paths not in the map resolve to the local folders (`FCGL_ROOT`, default

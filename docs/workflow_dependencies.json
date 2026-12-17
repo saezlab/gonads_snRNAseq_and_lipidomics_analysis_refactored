@@ -3245,18 +3245,18 @@
           "paths": ["data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
             "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"],
           "producer": "curated",
-          "mode": "assays S3B and sorted S22D/S22E",
-          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S22D uses the negative-mode small molecules. S22E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas.",
+          "mode": "assays S3B and sorted S22C/S22D",
+          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S22C uses the negative-mode small molecules. S22D plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas.",
           "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
         },
         {
           "name": "Executed TFN29 fit and sorting benchmarks",
-          "paths": ["<handoff>/exports/FigS22D_sorted_hepatocyte_rnaseq_zone.csv",
+          "paths": ["<handoff>/exports/FigS22C_sorted_hepatocyte_rnaseq_zone.csv",
             "<handoff>/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv",
-            "<handoff>/exports/FigS22D_sorted_hepatocyte_metabolomics_sex.csv"],
+            "<handoff>/exports/FigS22C_sorted_hepatocyte_metabolomics_sex.csv"],
           "producer": "external",
-          "mode": "sorted S22D",
-          "role": "TFN29 paired PC minus PP effects and marker labels for S22D, with optional independent FACS and metabolite fit checks.",
+          "mode": "sorted S22C",
+          "role": "TFN29 paired PC minus PP effects and marker labels for S22C, with optional independent FACS and metabolite fit checks.",
           "availability_note": "Use the fitted RNA export and reference tables from the local 8 December handoff."
         },
         {
@@ -3335,7 +3335,7 @@
           "name": "Primary-hepatocyte zonation marker set",
           "paths": ["data/RNA/zonation/current/Zonation_Genes.csv"],
           "producer": "curated",
-          "mode": "assays S23C and sorted S22D",
+          "mode": "assays S23C and sorted S22C",
           "role": "Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot and the TFN29 marker-label check."
         },
         {
@@ -3438,14 +3438,14 @@
           "mode": "sirna"
         },
         {
-          "name": "Figure S22D, sorting benchmark data and S22E lipid source data",
-          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS22D.pdf",
+          "name": "Figure S22C, sorting benchmark data and S22D lipid source data",
+          "paths": ["<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS22C.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"],
           "mode": "sorted"
         }
       ],
       "calls": [],
-      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. Atlas checks the exported mice against the released roster, the complete Xist and Y-linked separation of XX and XY mice, and the marker sums against the nucleus counts. Phenotype checks the organ weight group sizes. The siRNA replay verifies sample blocks and all 27 Table S19 rows. S22D checks marker labels and paired samples and can verify the two benchmark tables. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. XO verifies the roster across ion modes and normalizations. The assignment comparison recalculates and verifies the seven supplied contrast summaries. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
+      "validation": "Checks the required inputs, mouse and donor joins, FCG marker detection, GDX pump flags and vehicle overlap, CF453 count agreement, and human nucleus counts and fitted roster. Atlas checks the exported mice against the released roster, the complete Xist and Y-linked separation of XX and XY mice, and the marker sums against the nucleus counts. Phenotype checks the organ weight group sizes. The siRNA replay verifies sample blocks and all 27 Table S19 rows. S22C checks marker labels and paired samples and can verify the two benchmark tables. The published lipid modes verify source labels, released mouse coefficients and matched sum compositions. The mouse mode also checks Soares bar calibration and Surma animal membership. XO verifies the roster across ion modes and normalizations. The assignment comparison recalculates and verifies the seven supplied contrast summaries. Binding checks the released expression background and reports peak liftover and matching. --validate-only exercises the selected calculations in memory.",
       "overwrite": "Writes to a new staged output directory outside the approved and legacy release roots.",
       "commands": [
         {
@@ -3497,12 +3497,12 @@
           "effect": "Refit the five RNA rounds, match the April ULM outcomes and verify S15C and Table S19."
         },
         {
-          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D --input=ORIGINAL_DATASETS --sorted-rna=TFN29_FIT_CSV --output=results/runs/sorting_qc",
-          "effect": "Render the zonal marker, FACS benchmark and paired metabolite checks for S22D."
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22C --input=ORIGINAL_DATASETS --sorted-rna=TFN29_FIT_CSV --output=results/runs/sorting_qc",
+          "effect": "Render the zonal marker, FACS benchmark and paired metabolite checks for S22C."
         },
         {
-          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E --input=ORIGINAL_DATASETS --output=results/runs/sorted_lipid_sources",
-          "effect": "Export the lipid source analysis while retaining the S22E handoff in the index."
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D --input=ORIGINAL_DATASETS --output=results/runs/sorted_lipid_sources",
+          "effect": "Export the lipid source analysis while retaining the S22D handoff in the index."
         }
       ],
       "notes": [
@@ -3515,7 +3515,7 @@
         "Table S3b matches on lipid class and sum composition. 1K uses all matched sphingomyelins by chain length. S3A shows the subset with one total double bond.",
         "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
         "S2B uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S19B uses the executed B1 gene universe.",
-        "S15C fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S22D uses the executed TFN29 RNA fit."
+        "S15C fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S22C uses the executed TFN29 RNA fit."
       ],
       "evidence": [
         "scripts/core/beyene_plasma_lipidomics.R",
@@ -3667,7 +3667,7 @@
         "scripts/workflows/24_maldi_msi.R"
       ],
       "plan": "docs/workflow_plans/24_maldi_msi.md",
-      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22F and Table S26, Experiment 2 (one section per sex) for Figure S22A, S22G and S22I-J, and their agreement for S22H.",
+      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22E and Table S26, Experiment 2 (one section per sex) for Figure S22A, S22F and S22H-I, and their agreement for S22G.",
       "status": "Executable; verified run 10 December 2026",
       "inputs": [
         {
@@ -3715,7 +3715,7 @@
             "<output>/tables/TableS26_expt2_ion_statistics.csv",
             "<output>/tables/msms_identifications_linked.csv",
             "<output>/tables/category_counts.csv",
-            "<output>/tables/S22F_interaction_statistics.csv",
+            "<output>/tables/S22E_interaction_statistics.csv",
             "<output>/tables/expt2_expt4_agreement.csv",
             "<output>/source_data/"
           ],
@@ -3746,7 +3746,7 @@
         "Experiment 4 leads Figure 4H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.",
         "The sex x zone interaction test and the Experiment 4 text-rule categories are additions to the collaborator's notebooks.",
         "PI 36:2 is shown at m/z 861.55; the previous 4J image and the Experiment 4 notebook showcase list used the 862.55 isotope.",
-        "Image contrast is set per section; sex differences in abundance are read from 4H and S22F."
+        "Image contrast is set per section; sex differences in abundance are read from 4H and S22E."
       ],
       "evidence": [
         "scripts/workflows/24_maldi_msi.R",
@@ -4259,7 +4259,7 @@
           "name": "Workflow 19 Table S19 and sorted-hepatocyte statistics",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv"
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_sorted_lipid_zonation_stats.csv"
           ],
           "registry_keys": [],
           "producer": "19",
@@ -4282,7 +4282,7 @@
           "name": "Workflow 24 MALDI ion and matching summaries",
           "paths": [
             "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22H_summary.csv"
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22G_summary.csv"
           ],
           "registry_keys": [],
           "producer": "24",

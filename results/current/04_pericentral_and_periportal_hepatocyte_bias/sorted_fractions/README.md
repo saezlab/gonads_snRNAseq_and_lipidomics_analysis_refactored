@@ -1,21 +1,21 @@
-# Figure S22E source data (sorted hepatocyte fractions)
+# Figure S22D source data (sorted hepatocyte fractions)
 
-Workflow 19 `--cohort=sorted --panels=S22E`, rerun on 12 December 2026 from the
+Workflow 19 `--cohort=sorted --panels=S22D`, rerun on 12 December 2026 from the
 negative-ion export archive `20261106_Lipidomics_Hepatocytes_Exp1.tar`
 (SHA256 `565c08c6…1143574`, kept locally under `fcgl_paper/misc/data/spatial_sorting_metabolomics/`).
 The rerun is byte-identical to the 9 December run behind the promoted
-`results/figure_panels/FigureS22/FigureS22E.*`.
+`results/figure_panels/FigureS22/FigureS22D.*`.
 
-- `FigureS22E_sorted_lipid_zonation_stats.csv`: PI 36:2 and PI 40:6, sex × zone
+- `FigureS22D_sorted_lipid_zonation_stats.csv`: PI 36:2 and PI 40:6, sex × zone
   interaction across 5 female and 5 male mice (pooled t-test and exact
   relabelling p). PI 36:2 p = 0.0022 (exact 0.0079); PI 40:6 p = 0.19.
-- `FigureS22E_sorted_lipid_zonation_points.csv`: per-mouse log2 PC / PP.
-- `FigureS22E_lipid_relative_fits.csv`, `FigureS22E_lipid_samples.csv`: the
+- `FigureS22D_sorted_lipid_zonation_points.csv`: per-mouse log2 PC / PP.
+- `FigureS22D_lipid_relative_fits.csv`, `FigureS22D_lipid_samples.csv`: the
   lipidome-wide relative-abundance fits and the sample table.
-- `FigureS22E_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
+- `FigureS22D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
   inferred (Figure 5) vs measured (sorted) zone agreement with permutation
   nulls; 46 of 112 genes agree (41.1%; null 40.2%, p = 0.93).
-- `FigureS22E_sorted_lipidome_zonation.csv`, `FigureS22E_sorted_lipidome_ledger.csv`:
+- `FigureS22D_sorted_lipidome_zonation.csv`, `FigureS22D_sorted_lipidome_ledger.csv`:
   the cleaned two-mode sorted lipidome (914 lipids) with per-sex PC − PP, and
   the fate of every measured feature.
 
@@ -25,6 +25,6 @@ the four earlier tables were unchanged by that rerun.
 Rerun:
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --sorted-lipids=PATH/20261106_Lipidomics_Hepatocytes_Exp1.tar --output=results/runs/NEW_DIR
 ```

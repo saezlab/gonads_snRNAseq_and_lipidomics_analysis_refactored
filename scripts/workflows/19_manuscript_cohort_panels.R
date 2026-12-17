@@ -13,7 +13,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"),
     assays = c("3E", "3I", "5E", "S3B", "S6C", "S7F", "S14A", "S14B", "S15B", "S15D", "S16A", "S23C"),
     plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S7E",
-    sorted = c("S22D", "S22E"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
+    sorted = c("S22C", "S22D"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "qc", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
@@ -30,7 +30,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   usage <- paste(
     "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
-    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S22D in sorted mode.")
+    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S22C in sorted mode.")
   if (identical(args, "--help")) {
     cat(usage, "\n")
     for (cohort in names(panel_sets)) cat(cohort, paste(panel_sets[[cohort]], collapse = ", "), "\n")

@@ -232,13 +232,13 @@ C["XO"] = dict(ds="XO and XX female mice (ovaries in both), whole-liver lipidomi
                ev="data/lipidomics_xo/*/Normalized_TIC/Normalized-TIC_curated.txt class row (both modes agree)")
 
 # ---------------------------------------------------------------- sorted hepatocytes
-s22 = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv", "S22E sorted-lipid stats (n_female/n_male)")
+s22 = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_sorted_lipid_zonation_stats.csv", "S22D sorted-lipid stats (n_female/n_male)")
 nf, nm = s22[0]["n_female"], s22[0]["n_male"]
 C["SORT"] = dict(ds="Wild-type mice, magnetically sorted hepatocytes (PC-enriched and PP-enriched fractions per mouse; cohort TFN29)",
                  pl="Bulk LC-MS lipidomics, small-molecule metabolomics and bulk RNA-seq on the same sort",
                  unit="mice (x 2 fractions)", n=f"female {nf}, male {nm}", total=str(int(nf) + int(nm)),
                  ex="None recorded. Lipids: internal standards and lower-QC duplicate ions removed (feature-level, not samples).",
-                 conf=V, ev="results/current/04_*/sorted_fractions/source_data/FigureS22E_sorted_lipid_zonation_stats.csv (n_female, n_male)")
+                 conf=V, ev="results/current/04_*/sorted_fractions/source_data/FigureS22D_sorted_lipid_zonation_stats.csv (n_female, n_male)")
 
 # ---------------------------------------------------------------- Xenium
 xc = rd("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv", "Xenium sex-by-core Xist check (Workflow 10)")
@@ -273,10 +273,10 @@ C["MALDI4"] = dict(ds="Wild-type liver tissue microarray, MALDI experiment 4 (ne
                    unit="mice (one TMA core each)", n=f"female {cs['female']}, male {cs['male']} mice; {nion4} unflagged ions",
                    total=f"{len(cores)} mice", ex="No core excluded; flagged ions removed (Workflow 24).",
                    conf=V, ev="data/maldi_msi/expt4/samples.csv; results/current/04_*/maldi_msi/source_data/Figure4H_points.csv")
-mh = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22H_summary.csv", "S22H matched ions")
+mh = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS22G_summary.csv", "S22G matched ions")
 C["MALDI24"] = dict(C["MALDI4"], ds="MALDI experiments 2 and 4 (ions matched by m/z)", unit="mice per experiment; matched ions",
                     n=f"experiment 4: {C['MALDI4']['n'].split(';')[0]}; experiment 2: female {ss['female']}, male {ss['male']}; {mh[0]['n_ions']} matched ions",
-                    total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS22H_summary.csv")
+                    total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS22G_summary.csv")
 msms = rd("data/maldi_msi/expt4/msms_identifications.csv", "on-tissue MS/MS identifications (S22B)")
 C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of the four Fig 4I-J lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
                  unit="mice (one TMA core)", n="male 1 (core 04)", total="1 mouse", ex="Not applicable (identification, not a group comparison).",
@@ -551,19 +551,18 @@ PANELS = [
  ("S19", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS19B"),
  ("S19", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS19C"),
  ("S20", "A", "Wnt/beta-catenin and HIF2a-VHL programme sex bias", ["FCG_ZON"], "-", "FigS20A"),
- ("S20", "B", "FISH PC/PP proportions: F vs M, GDX vs sham, hetKO vs WT", ["FISH"], "no n stated; hetKO arm has no imaging", "FigS20B"),
+ ("S20", "B", "FISH PC/PP proportions: F vs M, GDX vs sham, male hetKO vs WT", ["FISH"], "hetKO arm: n = 6 per genotype (images pending)", "FigS20B"),
  ("S21", "A", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS21A"),
  ("S21", "B", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS21B"),
  ("S22", "A", "Zone assignment (FISH threshold vs MALDI Leiden) of the 4I-J sections", ["MALDI2"], "-", "FigS22A"),
  ("S22", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "one TMA core from one male mouse of the Fig 4H experiment", "FigS22B"),
- ("S22", "C", "Positive-ion MALDI of the same sections", [], "-", "FigS22C"),
- ("S22", "D", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS22D"),
- ("S22", "E", "Sorted-fraction lipidomes: sex x zone of Fig 4J lipids and Fig 5C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS22E"),
- ("S22", "F", "Per-mouse zonation of the four Fig 4I-J lipids in the Fig 4H cores", ["MALDI4"], "three mice per sex", "FigS22F"),
- ("S22", "G", "As Fig 4H, for the experiment 2 whole sections (373 ions)", ["MALDI2"], "one section per sex; 373 ions", "FigS22G"),
- ("S22", "H", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS22H"),
- ("S22", "I", "Whole sections behind Fig 4I (FISH, CerP 40:1;O2, SM 40:1;O2)", ["MALDI2"], "-", "FigS22I"),
- ("S22", "J", "Whole sections behind Fig 4J (FISH, PI 36:2, PI 40:6)", ["MALDI2"], "-", "FigS22J"),
+ ("S22", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS22C"),
+ ("S22", "D", "Sorted-fraction lipidomes: sex x zone of Fig 4J lipids and Fig 5C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS22D"),
+ ("S22", "E", "Per-mouse zonation of the four Fig 4I-J lipids in the Fig 4H cores", ["MALDI4"], "three mice per sex", "FigS22E"),
+ ("S22", "F", "As Fig 4H, for the experiment 2 whole sections (373 ions)", ["MALDI2"], "one section per sex; 373 ions", "FigS22F"),
+ ("S22", "G", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS22G"),
+ ("S22", "H", "Whole sections behind Fig 4I (FISH, CerP 40:1;O2, SM 40:1;O2)", ["MALDI2"], "-", "FigS22H"),
+ ("S22", "I", "Whole sections behind Fig 4J (FISH, PI 36:2, PI 40:6)", ["MALDI2"], "-", "FigS22I"),
  ("S23", "A", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS23A"),
  ("S23", "B", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS23B"),
  ("S23", "C", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS23C"),
@@ -572,10 +571,8 @@ PANELS = [
 ]
 
 SPECIAL = {  # per-panel overrides on top of the cohort join
- ("S22", "C"): dict(ds="Wild-type liver, MALDI positive ion mode (same sections)", pl="MALDI-TIMS-MSI positive mode", unit="sections",
-                    n="XYZ", total="XYZ", ex="Male positive-mode section lacks a FISH image. Positive-mode data not in the repository.", conf=U, ev="manuscript_index S22C note"),
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
- ("S20", "B"): dict(ex_add=" Cyp2c38 hetKO vs WT arm: no FISH images in the repository."),
+ ("S20", "B"): dict(ex_add=" Cyp2c38 hetKO vs WT male arm (n = 6 per genotype): FISH images pending, not yet in the repository."),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A")}
 
@@ -643,10 +640,8 @@ disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S17A, S18B, S23B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores; mice per core not documented; tests treat cells as replicates.", "medium")
-disc("Fig S20B", "Cyp2c38 hetKO versus wild-type livers", "no hetKO FISH sections in the repository",
-     "Legend describes an arm with no data in the repository.", "high")
-disc("Fig S22C", "Positive-ion-mode MALDI-MS imaging of the same sections", "no positive-mode data in the repository",
-     "Data not in the repository.", "medium")
+disc("Fig S20B", "Cyp2c38 hetKO versus wild-type male livers (n = 6 per genotype)", "no hetKO FISH sections in the repository yet",
+     "Arm retained; images and sample key expected the week of 14 December 2026. Add to Workflow 23 when delivered.", "high")
 disc("Fig 3E, 3F-G, 5E-F, S11C-D, S14A, S23C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
      "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends.", "low")
 disc("Fig S15C / Table S19", "no samples were excluded", C["KD_ALL"]["n"],

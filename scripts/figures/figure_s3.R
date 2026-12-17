@@ -339,7 +339,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # carried by hepatocytes themselves.
 # Sorted cohort: wild-type mice, 5 male + 5 female; hepatocytes were
 # magnetically sorted into two fractions per liver (the pericentral/periportal
-# fractions of Figure S22D). Here the fractions are POOLED per mouse, so this
+# fractions of Figure S22C). Here the fractions are POOLED per mouse, so this
 # panel makes no zonal statement (zonation is introduced later in the paper):
 # raw areas, internal standards removed, duplicates by name -> feature with the
 # highest mean QC intensity, log2, centred on each sample's median (the two
