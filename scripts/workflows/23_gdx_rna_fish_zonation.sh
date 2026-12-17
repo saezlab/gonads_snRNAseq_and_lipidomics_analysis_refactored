@@ -16,6 +16,8 @@
 #   --from-segmentation=DIR   a completed run or the published result folder: re-runs the
 #                             statistics and figures from its segment_maps/ and tables/
 # Options:
+#   --cohort=gdx|cyp2c38ko    gdx (default): csb177, Figure 4B. cyp2c38ko: csb327 male WT versus
+#                             hetKO (n = 6 per genotype), Figure S15F hetKO arm
 #   --scheduler=local|lsf     per-slide segmentation sequentially (default) or one LSF job per slide
 #   --lsf-queue=long --lsf-mem=40G
 #   --python=PATH             Python of the environment in scripts/core/gdx_rna_fish/environment.yml
@@ -25,14 +27,19 @@
 # can exceed a per-user memory limit, and the workers then die without an error: use LSF.
 set -euo pipefail
 
-usage() { sed -n '9,24p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
+usage() { sed -n '9,26p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
 die() { echo "Workflow 23: $*" >&2; exit 1; }
 
 WF=scripts/workflows/23_gdx_rna_fish_zonation.sh
 CORE=scripts/core/gdx_rna_fish
-DATA=data/RNA_FISH/gdx_csb177
+COHORT=gdx
+for arg in "$@"; do case $arg in --cohort=*) COHORT=${arg#*=} ;; esac; done
+case $COHORT in
+  gdx) DATA=data/RNA_FISH/gdx_csb177; SAMPLES=$DATA/csb177_fish_samples.csv; NEXP=17 ;;
+  cyp2c38ko) DATA=data/RNA_FISH/cyp2c38ko_csb327; SAMPLES=$DATA/csb327_fish_samples.csv; NEXP=12 ;;
+  *) die "--cohort must be gdx or cyp2c38ko" ;;
+esac
 ACQ=$DATA/acquisition.tsv
-SAMPLES=$DATA/csb177_fish_samples.csv
 EXCLUDED=$DATA/excluded_scans.csv
 [ -f "$WF" ] && [ -d "$CORE" ] || die "run from the repository root"
 ROOT=$PWD
@@ -43,6 +50,7 @@ BF=${BF:-$(dirname "$(command -v bfconvert 2>/dev/null || echo /missing/bfconver
 for arg in "$@"; do
   case $arg in
     --output=*) OUTPUT=${arg#*=} ;;
+    --cohort=*) ;;
     --vsi=*) VSI=${arg#*=} ;;
     --level-dir=*) LEVEL_DIR=${arg#*=} ;;
     --from-segmentation=*) FROM_SEG=${arg#*=} ;;
@@ -68,11 +76,11 @@ for f in "$ACQ" "$SAMPLES" "$EXCLUDED"; do [ -s "$f" ] || die "missing $f"; done
 
 SLIDES=$(tail -n +2 "$ACQ" | cut -f1 | grep -vxF -f <(tail -n +2 "$EXCLUDED" | cut -d, -f1))
 N=$(echo "$SLIDES" | wc -l)
-[ "$N" -eq 17 ] || die "expected 17 sections after exclusions, found $N"
+[ "$N" -eq "$NEXP" ] || die "expected $NEXP sections after exclusions, found $N"
 
 if [ -n "$FROM_SEG" ]; then
   FROM_SEG=$(cd "$FROM_SEG" && pwd)
-  [ "$(ls "$FROM_SEG"/segment_maps/*.map.npz 2>/dev/null | wc -l)" -eq 17 ] || die "$FROM_SEG/segment_maps needs 17 maps"
+  [ "$(ls "$FROM_SEG"/segment_maps/*.map.npz 2>/dev/null | wc -l)" -eq "$NEXP" ] || die "$FROM_SEG/segment_maps needs $NEXP maps"
   for t in segment_per_slide.csv segment_tiles.csv; do [ -s "$FROM_SEG/tables/$t" ] || die "missing $FROM_SEG/tables/$t"; done
 elif [ -n "$LEVEL_DIR" ]; then
   LEVEL_DIR=$(cd "$LEVEL_DIR" && pwd)
@@ -144,22 +152,26 @@ else
     cmp -s work/acquisition.tsv "$ROOT/$ACQ" || echo "NOTE: exported acquisition table differs from $ACQ" >&2
   fi
   per_slide_segment "$LEVEL_DIR"
-  $RUNPY code/fish_zone_segment.py --gather work/parts tables
+  $RUNPY code/fish_zone_segment.py --gather work/parts tables "$NEXP"
   mv work/parts/*.map.npz segment_maps/
   INPUT_FILES=$(for f in $SLIDES; do echo "$LEVEL_DIR/$f.ome.tif"; done)
 fi
 
 # statistics, overview and Figure 4B (all read the segmentation only)
-$RUNPY code/fish_zone_segment_summary.py tables > tables/segment_summary_stdout.txt
-mv tables/fish_zone_segment.pdf figures/
-$RUNPY code/fish_overview_figure.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
-  figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
-mkdir -p work/figure4b
-$RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
-  tables/segment_tests.csv work/figure4b/Figure4B > logs/figure4b_stdout.txt
-mv work/figure4b/Figure4B.pdf panels/
-mv work/figure4b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
-mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/figure4b/Figure4B_fields.csv source_data/
+if [ "$COHORT" = cyp2c38ko ]; then
+  $RUNPY code/hetko_zone_summary.py "$OUT" "$ROOT/$SAMPLES" > tables/segment_summary_stdout.txt
+else
+  $RUNPY code/fish_zone_segment_summary.py tables > tables/segment_summary_stdout.txt
+  mv tables/fish_zone_segment.pdf figures/
+  $RUNPY code/fish_overview_figure.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
+    figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
+  mkdir -p work/figure4b
+  $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
+    tables/segment_tests.csv work/figure4b/Figure4B > logs/figure4b_stdout.txt
+  mv work/figure4b/Figure4B.pdf panels/
+  mv work/figure4b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
+  mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/figure4b/Figure4B_fields.csv source_data/
+fi
 [ -z "$(ls -A qc_segment)" ] && rmdir qc_segment
 
 # provenance
@@ -173,12 +185,12 @@ mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/fig
     echo "$role,$f,$(stat -c %s "$f"),$(sha256sum "$f" | cut -c1-64)"
   done
 } > input_sha256.csv
-"$PY" -I - "$COMMIT" "$DIRTY" "$SCHED" "${VSI:-}" "${LEVEL_DIR:-}" "${FROM_SEG:-}" > run_manifest.json <<'PYEOF'
+"$PY" -I - "$COMMIT" "$DIRTY" "$SCHED" "${VSI:-}" "${LEVEL_DIR:-}" "${FROM_SEG:-}" "$COHORT" > run_manifest.json <<'PYEOF'
 import json, platform, sys, datetime
 import numpy, scipy, skimage, tifffile, pandas, matplotlib
-commit, dirty, sched, vsi, level, from_seg = sys.argv[1:7]
+commit, dirty, sched, vsi, level, from_seg, cohort = sys.argv[1:8]
 print(json.dumps({
-    "workflow": "23", "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+    "workflow": "23", "cohort": cohort, "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
     "repository_commit": commit, "uncommitted_workflow_code_or_inputs": int(dirty) > 0,
     "scheduler": sched, "vsi_dir": vsi or None, "level13_dir": level or None, "from_segmentation": from_seg or None,
     "python": platform.python_version(),
