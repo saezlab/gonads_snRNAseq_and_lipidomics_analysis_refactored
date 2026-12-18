@@ -79,10 +79,10 @@ fcg_composition_panel <- function(d) {
   points$row <- factor(points$gonad_zone, levels = rows)
   stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
   edge <- max(points$proportion)
-  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.025, .068))
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .078))
   brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
   brackets$label <- paste("p =", formatC(brackets$p, digits = 2, format = "g"))
-  tick <- .008
+  tick <- .006
   plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
     ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, linewidth = .25, width = .62,
       orientation = "y") +
@@ -98,12 +98,15 @@ fcg_composition_panel <- function(d) {
     ggplot2::scale_y_discrete(labels = row_labels) +
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
-    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .08), clip = "off") +
-    ggplot2::labs(x = "Proportion of all hepatocyte\nnuclei per mouse", y = NULL) + msp_theme() +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
+    ggplot2::labs(x = "Proportion of all\nhepatocyte nuclei\nper mouse", y = NULL) + msp_theme() +
     ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
-      axis.ticks.y = ggplot2::element_blank())
-  # 30% taller than the first 48 mm draft, to fill the space of the earlier panel; left axis line drawn.
-  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50, 48 * 1.3)
+      axis.ticks.y = ggplot2::element_blank(),
+      # Axes at 0.2 pt: ggplot line widths are in units of 72.27 / 25.4 * 0.75 pt.
+      axis.line = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)),
+      axis.ticks.x = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)))
+  # 50 mm less 20% wide; 30% taller than the first 48 mm draft, to fill the space of the earlier panel.
+  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50 * .8, 48 * 1.3)
 }
 
 fcg_score_panel <- function(d) {
