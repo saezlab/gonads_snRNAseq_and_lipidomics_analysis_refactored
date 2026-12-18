@@ -79,7 +79,7 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), 39, 66)
+  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 39 * 1.2, 66)  # 1K 20% wider
 }
 
 # Figure 1L shows the class means only; the per-class n and direction agreement stay in its source data.
@@ -155,7 +155,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   if (any(c("1L", "S3A") %in% panels)) classes <- plasma_class_panel(matched, palette)
   if ("1J" %in% panels) {
     meno <- plasma_scatter_data(matched, "meno")
-    result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42, 66)
+    result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42 * 1.2, 66)  # 20% wider
   }
   if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
   if ("1L" %in% panels) result$panels[["1L"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
