@@ -116,9 +116,10 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
     sprintf('italic(p) == "%s"', vapply(tests$p_value, cf453_p_text, character(1))))
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
   p_int <- strsplit(cf453_p_text(stats$p_diet_sex_interaction), " × 10\\^")[[1]]
+  # No subscript: plotmath subscripts fall apart into separate text objects in Illustrator.
   title <- if (length(p_int) == 2L) {
-    bquote(italic(p)[diet %*% sex] == .(p_int[1]) %*% 10^.(as.integer(p_int[2])))
-  } else bquote(italic(p)[diet %*% sex] == .(p_int[1]))
+    bquote("Diet" %*% "sex" ~ italic(p) == .(p_int[1]) %*% 10^.(as.integer(p_int[2])))
+  } else bquote("Diet" %*% "sex" ~ italic(p) == .(p_int[1]))
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
     ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +

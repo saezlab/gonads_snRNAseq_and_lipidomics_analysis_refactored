@@ -198,12 +198,14 @@ sbd_panel_6g <- function(result) {
       family = manuscript_panel_font, colour = "white") +
     ggplot2::geom_text(data = totals, ggplot2::aes(diet, lipids, label = lipids), vjust = -.5, size = 6.5, size.unit = "pt",
       family = manuscript_panel_font, inherit.aes = FALSE) +
-    ggplot2::scale_fill_manual(values = colours, breaks = c("male", "female"), labels = c("higher in males", "higher in females"), name = NULL) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::scale_y_continuous(limits = c(0, 760), breaks = seq(0, 600, 200), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "**Sex-biased lipids**") + msp_theme(7) + msp_markdown_titles("y") +
-    ggplot2::theme(legend.position = "top", legend.direction = "vertical", legend.text = ggplot2::element_text(size = 6.5),
-      legend.key.size = grid::unit(2.2, "mm"), legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"),
-      legend.key.spacing.y = grid::unit(.3, "mm"))
+    # Key as coloured words rather than legend boxes, as in the first-submission panels.
+    ggplot2::labs(x = NULL, y = "**Sex-biased lipids**", title = sprintf(
+      "<span style='color:%s'>Higher in males</span><br><span style='color:%s'>Higher in females</span>",
+      colours[["male"]], colours[["female"]])) + msp_theme(7) + msp_markdown_titles("y") +
+    ggplot2::theme(plot.title = ggtext::element_markdown(size = 6.5, hjust = .5, lineheight = 1.1,
+      margin = ggplot2::margin(b = 2)), plot.title.position = "panel")
   patchwork::wrap_plots(left, right, widths = c(1.75, 1))
 }
 

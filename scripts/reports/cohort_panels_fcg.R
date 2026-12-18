@@ -60,6 +60,9 @@ fcg_fraction_test <- function(x, gonad) {
     p_wilcox = stats::wilcox.test(f, m)$p.value)
 }
 
+# First-submission 4A layout: horizontal boxes in the order of the zone wedges drawn at assembly (female PP,
+# female PC, male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male
+# Wilcoxon p rotated beside a bracket on the right (inner bracket PC, outer bracket PP).
 fcg_composition_panel <- function(d) {
   counts <- fcg_zone_counts(d, d$zonation_type_score)
   counts$n_unassigned <- with(counts, n_nuclei - n_pc - n_pp)
@@ -70,17 +73,36 @@ fcg_composition_panel <- function(d) {
   points$gonad <- unname(fcg_gonad_labels[points$gonadal_type])
   tests <- dplyr::group_modify(dplyr::group_by(points, zone),
     function(g, key) fcg_fraction_test(g$proportion, g$gonadal_type))
-  plot <- ggplot2::ggplot(points, ggplot2::aes(gonad, proportion, fill = gonad_zone)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, linewidth = .3, width = .57) +
-    ggplot2::geom_point(size = .86, position = ggplot2::position_jitter(width = .11, height = 0, seed = 1)) +
-    ggplot2::geom_text(data = tests, ggplot2::aes(x = 1.5, y = Inf,
-      label = sprintf("Wilcoxon p = %.2g", p_wilcox)), inherit.aes = FALSE,
-      family = manuscript_panel_font, size = 6.8 / ggplot2::.pt, vjust = 1.3) +
-    ggplot2::facet_wrap(~zone) +
-    ggplot2::scale_fill_manual(values = get_color_palette("zonation_gonad", alternative = TRUE), guide = "none") +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .22))) +
-    ggplot2::labs(x = NULL, y = "Proportion of all hepatocyte nuclei per mouse") + msp_theme()
-  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 105, 61)
+  rows <- c("Testes_Periportal", "Testes_Pericentral", "Ovaries_Pericentral", "Ovaries_Periportal")
+  row_labels <- c("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP")
+  colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
+  points$row <- factor(points$gonad_zone, levels = rows)
+  stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
+  edge <- max(points$proportion)
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.025, .068))
+  brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
+  brackets$label <- paste("p =", formatC(brackets$p, digits = 2, format = "g"))
+  tick <- .008
+  plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, linewidth = .25, width = .62,
+      orientation = "y") +
+    ggplot2::geom_point(size = .7, colour = "black",
+      position = ggplot2::position_jitter(width = 0, height = .13, seed = 1)) +
+    ggplot2::geom_segment(data = brackets, ggplot2::aes(x = x, xend = x, y = y, yend = yend),
+      inherit.aes = FALSE, linewidth = .25) +
+    ggplot2::geom_segment(data = rbind(transform(brackets, yy = y), transform(brackets, yy = yend)),
+      ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = .25) +
+    ggplot2::geom_text(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
+      inherit.aes = FALSE, angle = -90, vjust = 0, family = manuscript_panel_font, size = 6.5 / ggplot2::.pt) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_y_discrete(labels = row_labels) +
+    ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
+      expand = ggplot2::expansion(mult = c(.04, .02))) +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .08), clip = "off") +
+    ggplot2::labs(x = "Proportion of all hepatocyte\nnuclei per mouse", y = NULL) + msp_theme() +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
+      axis.line.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank())
+  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50, 48)
 }
 
 fcg_score_panel <- function(d) {

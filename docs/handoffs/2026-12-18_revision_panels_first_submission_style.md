@@ -1,0 +1,59 @@
+# Revision panels brought into the first-submission style (18 December 2026)
+
+James asked for the panels added in the revision to follow the style of the first submission. Every
+main-figure panel was laid out at true size next to the first-submission figure pages and measured
+(fonts, text sizes, line widths, text colours). The first-submission panels share one style
+(`msp_theme`: Arial, black text, 7–8 pt axis titles with a bold keyword, 6–6.4 pt ticks, 7 pt in-panel
+labels, thin axes, no boxed strips, colour keys written as coloured words). These revision panels
+departed from it and were redrawn. No plotted value changes.
+
+| Panel | Drift | Fix |
+| --- | --- | --- |
+| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The panel is now 50 × 48 mm (was 105 × 61 mm) |
+| 5G | Drawn in `fcgl_theme` (8.5 pt titles, grey zero line, plain "Males/Females" strips) unlike the rest of Figure 5 | `msp_theme`; Male and Female written bold in their colours; dashed zero line; ticks labelled at −1, 0 and 1; bold-keyword x title |
+| 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys; dashed zero lines; bold-keyword axis titles; sparse tick labels |
+| 6B, 6C, 6E | Interaction p written with a plotmath subscript (p<sub>diet×sex</sub>), which Illustrator opens as separate pieces | "Diet × sex p = …" on one baseline |
+| 6F | y title −log<sub>10</sub>(BH q) as plotmath | Plain "−log10(BH q)", as the other panels write log2 |
+| 6G | Legend keys "higher in males / higher in females" | Legend removed; "Higher in males" and "Higher in females" written in blue and red above the bars |
+| 1J | Correlation annotation at 8 pt, larger than the 7 pt used for in-panel text elsewhere | 7 pt |
+| 1K | Base size 8.5 (titles 8.5 pt, ticks 6.8 pt, strips in grey10), y title without a keyword | Base 8 like the first-submission panels, black 7 pt strips, y title "**SM** log2 ratio" |
+
+## Checks
+
+- Tables written by each render are byte-identical to the tracked ones (Workflow 33 all ten tables;
+  CF453 phenotype source data; `cf453_sex_bias_by_diet` tables). The 1J and 1K source data equal those of
+  the 13 December render, and 4A prints the same p values (1.1e-06, 0.62).
+- `tests/test_cf453_revised_figure6.R` and `tests/test_manuscript_cohort_panels.R` pass.
+- `pdffonts` reports Arial only in every replaced PDF.
+
+## Not changed, and why
+
+- **2K** (facet titles in 10 pt bold) was not regenerated. Re-running the human GSE210077 fit gives human t
+  values that differ by up to 0.23 from the run behind the shelf panel, and the 2I agreement counts move
+  (379 versus 381 genes over 50 y). That is a reproducibility question for the human fit, not a style
+  change, so the shelf panel stays as it is; the facet titles can be set to 8 pt in Illustrator.
+- **S7E** shares a file with 5G and 5H but its code is unchanged and its shelf PDF was left in place.
+- Other remaining differences from the first submission are in the Illustrator layer (wedge artwork and
+  panel titles; see the 16 December typography note).
+
+## Main-figure panels to replace in Illustrator
+
+`results/figure_panels/`: Figure1/Figure1J.pdf, Figure1/Figure1K.pdf, Figure4/Figure4A.pdf,
+Figure5/Figure5G.pdf, Figure5/Figure5H.pdf, Figure6/Figure6B.pdf, Figure6/Figure6C.pdf,
+Figure6/Figure6E.pdf, Figure6/Figure6F.pdf, Figure6/Figure6G.pdf.
+
+## How it was rendered
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg --input=data/cohorts/fcg --panels=4A \
+  --output=results/runs/style_20261218/fcg
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 --input=data/cohorts/cf453 \
+  --panels=6B,6C,6E --output=results/runs/style_20261218/cf453
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
+  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1J,1K --output=results/runs/style_20261218/plasma
+Rscript scripts/reports/cf453_revised_figure6.R --output=results/runs/style_20261218/fig6_revised
+Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/style_20261218/sex_bias_by_diet
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/workflow33
+```
+
+The PDFs were copied to `results/figure_panels/` and their rows in `panel_manifest.csv` rehashed.

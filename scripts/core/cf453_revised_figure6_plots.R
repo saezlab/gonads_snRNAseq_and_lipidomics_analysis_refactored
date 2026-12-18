@@ -68,7 +68,7 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
     # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
     ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD/SD)",
-      y = expression(-log[10] * "(BH" ~ italic(q) * ")")) +
+      y = "\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05))
 }
 

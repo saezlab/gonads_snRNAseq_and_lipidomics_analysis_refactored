@@ -17,7 +17,7 @@
 # 5H keeps the four-class palette of 5A-B and D (ovaries red, testes blue;
 # darker pericentral, lighter periportal).
 
-HZ_SEX_COLS <- c(male = "#4a7fd6", female = "#e04848")
+HZ_SEX_COLS <- c(male = "#4173d8", female = "#e54141")  # GONADAL_COLORS
 HZ_CLASS_COLS <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
@@ -41,31 +41,39 @@ hz_panels <- function(rest, fig5, prog, outdir) {
   save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = p,
     width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
 
+  # 5G and 5H are main-figure panels, so they follow the first-submission panels of Figure 5 (msp_theme:
+  # 8 pt titles with a bold keyword, 6.4 pt ticks, 7 pt labels, no legend keys). S7E stays in fcgl_theme_supp.
+  source("scripts/reports/manuscript_panel_io.R", local = TRUE)
+  font <- manuscript_panel_font
+  minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE))
+
   ## 5G - restoration of the sham zonation sex axis
   r <- rest[rest$contrast %in% names(HZ_LABELS), ]
+  sex_strip <- c(Males = sprintf("<span style='color:%s'>**Male**</span>", HZ_SEX_COLS[["male"]]),
+    Females = sprintf("<span style='color:%s'>**Female**</span>", HZ_SEX_COLS[["female"]]))
   r$sex <- factor(ifelse(substr(r$contrast, 5L, 5L) == "m", "Males", "Females"), levels = c("Males", "Females"))
   r$lab <- factor(HZ_LABELS[r$contrast], levels = rev(unique(HZ_LABELS)))
   r$dir <- ifelse(r$rho_with_sex > 0, "male", "female")
   g <- ggplot(r, aes(rho_with_sex, lab)) +
-    geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey50") +
-    geom_segment(aes(x = 0, xend = rho_with_sex, yend = lab, colour = dir), linewidth = 0.6) +
-    geom_point(aes(colour = dir), size = 1.6) +
-    geom_text(aes(x = 1.04, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
-      family = FCG$family, size = pt(FCG$annot)) +
-    facet_grid(sex ~ ., switch = "y") +
-    scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
-    scale_x_continuous(limits = c(-1, 1.32), breaks = c(-1, -0.5, 0, 0.5, 1),
-      labels = c("−1", "−0.5", "0", "0.5", "1")) +
+    geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
+    geom_segment(aes(x = 0, xend = rho_with_sex, yend = lab, colour = dir), linewidth = 0.5) +
+    geom_point(aes(colour = dir), size = 1.4) +
+    geom_text(aes(x = 1.08, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
+      family = font, size = 7, size.unit = "pt") +
     geom_text(data = data.frame(sex = factor("Males", levels = c("Males", "Females"))),
-      aes(x = 1.04, y = Inf, label = "% to male"), inherit.aes = FALSE, hjust = 0, vjust = -0.5,
-      family = FCG$family, size = pt(FCG$annot_small)) +
-    labs(x = "ρ with sham zonation sex bias", y = NULL) +
-    coord_cartesian(clip = "off") +
-    fcgl_theme() +
+      aes(x = 1.08, y = Inf, label = "Towards\nmale"), inherit.aes = FALSE, hjust = 0, vjust = -0.25,
+      lineheight = 0.9, family = font, size = 6.5, size.unit = "pt") +
+    facet_grid(sex ~ ., switch = "y", labeller = as_labeller(sex_strip)) +
+    scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
+    scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5, 1), labels = msp_sparse_labels(c(-1, 0, 1))) +
+    labs(x = msp_axis_title("Zonation", "sex bias restored (\u03c1)"), y = NULL) +
+    coord_cartesian(xlim = c(-1, 1), clip = "off") +
+    msp_theme() +
     theme(axis.ticks.y = element_blank(), axis.line.y = element_blank(),
-      strip.text.y.left = element_text(size = FCG$strip_text, angle = 90),
-      strip.placement = "outside",
-      plot.margin = margin(4, 9, 1, 1, "mm"))
+      axis.text.y = element_text(size = 7, colour = "black"),
+      strip.text.y.left = ggtext::element_markdown(size = 8, angle = 90),
+      strip.placement = "outside", strip.background = element_blank(),
+      panel.spacing.y = unit(2.5, "mm"), plot.margin = margin(6, 10, 2, 2, "mm"))
   save(g, "Figure5G.pdf", HZ_W5G, HZ_H5G)
 
   ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort
@@ -78,24 +86,27 @@ hz_panels <- function(rest, fig5, prog, outdir) {
   d$zon_m_testo <- pmax(pmin(d$zon_m_testo, HZ_CLAMP), -HZ_CLAMP)
   d$class <- factor(d$fcg_category, levels = names(HZ_CLASS_COLS))
   s <- fig5$summary
-  lab <- sprintf("ρ = %.2f\n%.0f%% same direction",
+  lab <- sprintf("\u03c1 = %.2f\n%.0f%% same direction",
     s$rho_with_fcg_interaction[s$contrast == "zon_m_testo"], s$pct_same_direction[s$contrast == "zon_m_testo"])
+  # The four classes of 5A-B named in their colours, in place of a legend key, as in 5B.
+  key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
+    c("Ovaries PC", "Ovaries PP", "Testes PC", "Testes PP")), collapse = "\u2003")
   h <- ggplot(d, aes(fcg, zon_m_testo)) +
-    geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey60") +
-    geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey60") +
+    geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
+    geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
     geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
       se = TRUE, fill = "grey85") +
-    geom_point(aes(colour = class), size = 0.8, shape = 16) +
-    annotate("text", x = -Inf, y = Inf, label = lab, hjust = -0.08, vjust = 1.15,
-      family = FCG$family, size = pt(FCG$annot), lineheight = 1.05) +
-    scale_colour_manual(values = HZ_CLASS_COLS, name = NULL, drop = FALSE,
-      guide = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 1.4))) +
-    labs(x = "FCG sex × zone interaction t", y = "GDX + T vs GDX zonation t") +
-    fcgl_theme() +
-    theme(legend.position = "bottom", legend.key.size = unit(2.6, "mm"),
-      legend.text = element_text(size = FCG$annot_small),
-      legend.margin = margin(-2, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
-      plot.margin = margin(2, 2, 1, 1, "mm"))
+    geom_point(aes(colour = class), size = 0.7, shape = 16) +
+    annotate("text", x = -HZ_CLAMP, y = Inf, label = lab, hjust = 0, vjust = 1.15,
+      family = font, size = 7, size.unit = "pt", lineheight = 1.05) +
+    scale_colour_manual(values = HZ_CLASS_COLS, guide = "none", drop = FALSE) +
+    scale_x_continuous(limits = c(-HZ_CLAMP, HZ_CLAMP), breaks = seq(-15, 15, 5), labels = msp_sparse_labels(c(-15, 0, 15))) +
+    scale_y_continuous(breaks = -4:4, labels = msp_sparse_labels(c(-4, 0, 2))) +
+    labs(x = msp_axis_title("FCG", "sex \u00d7 zone interaction (t-value)"),
+      y = msp_axis_title("GDX + T", "zonation (t-value)"), caption = key) +
+    msp_theme() +
+    theme(plot.caption = ggtext::element_markdown(size = 6.5, hjust = 0.5, margin = margin(2, 0, 0, 0)),
+      plot.caption.position = "plot")
   save(h, "Figure5H.pdf", HZ_W5H, HZ_H5H)
 
   ## S7E - is the Figure 2-3 regulatory programme induced, and is it zonal?
