@@ -16,7 +16,7 @@ departed from it and were redrawn. No plotted value changes.
 | 6F | y title −log<sub>10</sub>(BH q) as plotmath | Plain "−log10(BH q)", as the other panels write log2 |
 | 6G | Legend keys "higher in males / higher in females" | Legend removed; "Higher in males" and "Higher in females" written in blue and red above the bars |
 | 1J | Correlation annotation at 8 pt, larger than the 7 pt used for in-panel text elsewhere | 7 pt |
-| 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only and is 58 mm wide (was 78 mm). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
+| 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only, draws the left axis line and is 58 × 86 mm (was 78 × 66 mm: 30% taller to fill the space of the old panel). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
 | 1K | Base size 8.5 (titles 8.5 pt, ticks 6.8 pt, strips in grey10), y title without a keyword | Base 8 like the first-submission panels, black 7 pt strips, y title "**SM** log2 ratio" |
 
 ## Checks
@@ -53,7 +53,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 --input=d
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
   --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1J,1K --output=results/runs/style_20261218/plasma
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
-  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1L --output=results/runs/style_20261218/plasma_1L
+  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1L --output=results/runs/style_20261218/plasma_1L_tall
 Rscript scripts/reports/cf453_revised_figure6.R --output=results/runs/style_20261218/fig6_revised
 Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/style_20261218/sex_bias_by_diet
 Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/workflow33
