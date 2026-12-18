@@ -167,3 +167,16 @@ schematic) needs a lipid-treatment arm.
 
 `figure_4b_gdx.py`: the black rectangle of section fields keeps its size but is now centred over the
 dot-plot axes (it was left-aligned with them and ran past their right end). Plotted values unchanged.
+
+## Gene name in the y-axis title of 3E, 5E and S12D (late)
+
+James: fold the coloured gene name into the y-axis title. Single-gene knockdown-efficiency panels
+(`assay_april_efficiency()` with one gene) now read "*Cyp2c38* expression (max-normalised)" with the gene in
+its colour, and the gene label under the boxes is gone (`fold_gene` in `assay_scaled_box()`); 3I and the
+two-gene layout are unchanged. Plotted values unchanged.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=3E,5E,S12D \
+  --april=data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
+  --output=results/runs/fold_gene_20261218
+```

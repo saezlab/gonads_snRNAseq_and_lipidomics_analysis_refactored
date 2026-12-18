@@ -1,5 +1,7 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE) {
+# fold_gene = TRUE (single-gene panels such as 3E, 5E, S12D; James, 18 Dec 2026): the coloured gene name moves
+# from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
+assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE, fold_gene = FALSE) {
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value), sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, scaled, fill = facet)) +
     ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
@@ -8,6 +10,13 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
     ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
     ggplot2::coord_cartesian(ylim = c(0, 1.3), clip = "off") +
     ggplot2::labs(x = NULL, y = axis_title) + msp_theme() + msp_box_format(colours, italic)
+  if (fold_gene) {
+    stopifnot(length(colours) == 1L)
+    mark <- if (italic) "***" else "**"
+    plot <- plot + ggplot2::labs(y = sprintf("<span style='color:%s'>%s%s%s</span> %s", colours, mark, names(colours), mark,
+      sub("\n", "<br>", axis_title, fixed = TRUE))) +
+      msp_markdown_titles("y") + ggplot2::theme(strip.text = ggplot2::element_blank())
+  }
   msp_panel(plot, list(points = points, tests = tests), width, height)
 }
 

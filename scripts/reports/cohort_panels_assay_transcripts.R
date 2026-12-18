@@ -30,8 +30,9 @@ assay_april_efficiency <- function(input, genes) {
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
-  assay_scaled_box(points, tests, colours[genes], "Gene expression\n(max-normalised)",
-    if (length(genes) > 1L) 44 else 30, 42, italic = TRUE)
+  single <- length(genes) == 1L
+  assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
+    if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
