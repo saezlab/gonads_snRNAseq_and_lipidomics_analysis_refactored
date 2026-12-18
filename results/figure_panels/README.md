@@ -133,7 +133,10 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S17F](../current_panels.md#figs17g) | [PDF](FigureS17/FigureS17F.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S17G](../current_panels.md#figs17h) | [PDF](FigureS17/FigureS17G.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S17H](../current_panels.md#figs17i) | [PDF](FigureS17/FigureS17H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S17I](../current_panels.md#figs17j) | [PDF](FigureS17/FigureS17I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S17I](../current_panels.md#figs17i) | [PDF](FigureS17/FigureS17I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S17J](../current_panels.md#figs17j) | [PDF](FigureS17/FigureS17J.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S17K](../current_panels.md#figs17k) | [PDF](FigureS17/FigureS17K.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S17L](../current_panels.md#figs17l) | [PDF](FigureS17/FigureS17L.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S18C](../current_panels.md#figs18c) | [PDF](FigureS18/FigureS18C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S19A](../current_panels.md#figs19a) | [PDF](FigureS19/FigureS19A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

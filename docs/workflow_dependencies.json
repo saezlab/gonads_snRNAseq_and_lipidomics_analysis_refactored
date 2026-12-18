@@ -3865,7 +3865,7 @@
         "scripts/workflows/24_maldi_msi.R"
       ],
       "plan": "docs/workflow_plans/24_maldi_msi.md",
-      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S17E and Table S26, Experiment 2 (one section per sex) for Figure S17A, S17F and S17H-I, and their agreement for S17G.",
+      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S17E and Table S26, Experiment 2 (one section per sex) for Figure S17A, S17F and S17H-I, their agreement for S17G, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S17J-L.",
       "status": "Executable; verified run 10 December 2026",
       "inputs": [
         {
@@ -3876,12 +3876,13 @@
             "data/maldi_msi/expt4/notebook_results_fish.csv",
             "data/maldi_msi/expt4/notebook_results_leiden.csv",
             "data/maldi_msi/expt4/scils_annotations_readable.csv",
-            "data/maldi_msi/expt4/msms_identifications.csv"
+            "data/maldi_msi/expt4/msms_identifications.csv",
+            "data/maldi_msi/expt4/pixels.csv.gz"
           ],
           "producer": "curated",
           "mode": "all",
           "role": "Three female and three male tissue-microarray cores; the notebook tables supply the QC flags and are the reference the statistics are checked against.",
-          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights."
+          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. pixels.csv.gz (per-pixel zones, Leiden cluster and taurocholate) by scripts/core/maldi_msi/derive_expt4_pixels.py."
         },
         {
           "name": "Experiment 2 section x zone means, notebook ion table and per-pixel images",
@@ -3901,8 +3902,8 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/Figure4{H,I,J}.pdf",
-            "<output>/panels/FigureS17{A,F,G,H}.pdf"
+            "<output>/panels/Figure4H.pdf",
+            "<output>/panels/FigureS17{A,E,F,G,H,I,J,K,L}.pdf"
           ],
           "mode": "all"
         },
@@ -3915,6 +3916,10 @@
             "<output>/tables/category_counts.csv",
             "<output>/tables/S17E_interaction_statistics.csv",
             "<output>/tables/expt2_expt4_agreement.csv",
+            "<output>/tables/S17J_taurocholate_orientation.csv",
+            "<output>/tables/S17K_zone_agreement.csv",
+            "<output>/tables/S17L_fish_vs_leiden_summary.csv",
+            "<output>/tables/S17L_category_changes.csv",
             "<output>/source_data/"
           ],
           "mode": "all"

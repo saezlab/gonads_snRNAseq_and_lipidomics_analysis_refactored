@@ -10,6 +10,7 @@ Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files ar
 | `core_zone_means.csv` | Mean raw intensity of each of 564 ions per core and zone over tissue pixels, for FISH zones (`fish_zone`) and Leiden zones (`maldi_zone`), with pixel counts | `scripts/core/maldi_msi/derive_expt4_means.py` on `anndatas/expt4_analysed_fish_20260803.h5ad` and `..._leiden_20260803.h5ad` inside `Expt4_new/anndatas.zip` |
 | `notebook_results_fish.csv`, `notebook_results_leiden.csv` | The analysis notebooks' ion tables: QC flags (blank ratio, vessel score), Moran's I and the per-sex and per-zone tests | Unchanged copies of `results/fish/expt4_var_results_fish_20260803.csv` and `results/leiden/expt4_var_results_leiden_20260803.csv` |
 | `scils_annotations_readable.csv` | MS1 candidate annotations from SCiLS | `results/scils_annotations_readable.csv`, byte-order mark removed |
+| `pixels.csv.gz` | Every pixel of cores 01-06: coordinates, tissue flag, FISH zone, Leiden pass-2 cluster and Leiden zone, RMS-normalised taurocholate (m/z 514.28) | `scripts/core/maldi_msi/derive_expt4_pixels.py` on both analysed AnnData files inside `Expt4_new/anndatas.zip`; checked against extracted copies (zones and clusters identical, taurocholate within float32 rounding) |
 | `msms_identifications.csv` | On-tissue iPRM-PASEF MS/MS: precursor, ion form, mobility window, diagnostic fragments and errors | Transcribed from Table Sx of `validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx` |
 
 ## Experiment 2 (`expt2/`): one whole section per sex

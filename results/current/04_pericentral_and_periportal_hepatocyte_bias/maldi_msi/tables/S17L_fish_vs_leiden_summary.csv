@@ -1,0 +1,5 @@
+"measure","n_ions","pearson_r","same_sign_fraction"
+"Zonation, female (log2 PC / PP)",497,0.963419290707064,0.885311871227364
+"Zonation, male (log2 PC / PP)",497,0.977664163916289,0.915492957746479
+"Sex, pericentral (log2 F / M)",497,0.976102234265092,0.967806841046278
+"Sex, periportal (log2 F / M)",497,0.996553538943944,0.981891348088531

@@ -7,6 +7,8 @@
 #   S17E        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction
 #   S17F        Experiment 2 zonation x sex scatter (one section per sex)
 #   S17G        Agreement between the experiments on one-to-one matched ions
+#   S17J-L      Experiment 4 zoned without Cyp2f2: Leiden clusters of the lipid images oriented by bile-duct
+#               (taurocholate) distance; zone maps, orientation and agreement per mouse, FISH vs Leiden ion effects
 #   Table S26   Ion statistics for both experiments; MS/MS identification table
 # Inputs are the small derived tables under data/maldi_msi (see its README for how they were made).
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -156,6 +158,43 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS17F", 62, 62,
     list(points = expt2[c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")], counts = summary[3, ]))
   save(maldi_agreement_panel(agreement), "FigureS17G", 170, 52, list(points = agreement$points, summary = agreement$summary))
+
+  # S17J-L: Cyp2f2-free zoning of Experiment 4 (per-pixel table data/maldi_msi/expt4/pixels.csv.gz).
+  pixels4 <- maldi_read_expt4_pixels(paths[["expt4/pixels.csv.gz"]])
+  orientation <- expt4_taurocholate_orientation(pixels4, samples)
+  invisible(expt4_leiden_zones(pixels4, orientation))
+  zone_agreement <- expt4_zone_agreement(pixels4, samples)
+  zoning <- expt4_zoning_comparison(expt4, stats4$maldi_zone)
+  sex_p <- function(column) stats::t.test(zone_agreement[[column]] ~ zone_agreement$sex)$p.value
+  message(sprintf("S17J: Leiden cluster 1 farther from bile ducts in %d of %d core x threshold combinations (AUC %.3f-%.3f); stored Leiden zones reproduced",
+    sum(orientation$auc_cluster1_farther > .5), nrow(orientation), min(orientation$auc_cluster1_farther), max(orientation$auc_cluster1_farther)))
+  message(paste(sprintf("S17K core %s (%s): agreement %.3f, kappa %.3f, periportal FISH %.2f, Leiden %.2f", zone_agreement$core, zone_agreement$sex,
+    zone_agreement$agreement, zone_agreement$cohens_kappa, zone_agreement$periportal_fraction_fish, zone_agreement$periportal_fraction_leiden), collapse = "\n"))
+  message(sprintf("S17K Welch p, female vs male: agreement %.3g, kappa %.3g, periportal fraction FISH %.3g, Leiden %.3g",
+    sex_p("agreement"), sex_p("cohens_kappa"), sex_p("periportal_fraction_fish"), sex_p("periportal_fraction_leiden")))
+  message(paste(sprintf("S17L %s: r = %.3f, same sign %.1f%%", zoning$summary$measure, zoning$summary$pearson_r,
+    100 * zoning$summary$same_sign_fraction), collapse = "\n"))
+  category_change <- as.data.frame.matrix(table(fish = zoning$categories$fish_category, leiden = zoning$categories$leiden_category))
+  category_change <- data.frame(fish_category = rownames(category_change), category_change, check.names = FALSE)
+  pixel_input4 <- "data/maldi_msi/expt4/pixels.csv.gz"
+  map_counts <- do.call(rbind, lapply(maldi_core_order(samples), function(core) {
+    part <- pixels4[pixels4$core == core, , drop = FALSE]
+    do.call(rbind, lapply(c("fish_zone", "maldi_zone"), function(column) {
+      tab <- table(ifelse(part$tissue_pixel == 1, part[[column]], "Excluded"))
+      data.frame(core = core, sex = samples$sex[samples$core == core], pixel_column = column, zone = names(tab),
+        pixels = as.integer(tab), taurocholate_display_max = unname(stats::quantile(part[[MALDI_TAUROCHOLATE_COLUMN]], .995)),
+        pixel_input = pixel_input4)
+    }))
+  }))
+  write(orientation, "tables/S17J_taurocholate_orientation.csv")
+  write(zone_agreement, "tables/S17K_zone_agreement.csv")
+  write(zoning$summary, "tables/S17L_fish_vs_leiden_summary.csv")
+  write(category_change, "tables/S17L_category_changes.csv")
+  save(maldi_expt4_zone_maps(pixels4, samples), "FigureS17J", 170, 100, list(zone_pixels = map_counts))
+  save(maldi_expt4_orientation_panel(orientation, zone_agreement, samples), "FigureS17K", 170, 50,
+    list(orientation = orientation, agreement = zone_agreement))
+  save(maldi_expt4_zoning_comparison_panel(zoning), "FigureS17L", 170, 52,
+    list(points = zoning$points, summary = zoning$summary, categories = zoning$categories))
 
   provenance <- data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1)))
