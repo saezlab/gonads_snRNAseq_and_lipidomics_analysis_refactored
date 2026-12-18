@@ -1,5 +1,5 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-# fold_gene = TRUE (single-gene panels such as 3E, 5E, S12D; James, 18 Dec 2026): the coloured gene name moves
+# fold_gene = TRUE (single-gene panels such as 3E, 5E, S14D; James, 18 Dec 2026): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
 assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE, fold_gene = FALSE) {
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value), sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))

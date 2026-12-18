@@ -1,4 +1,4 @@
-# Data and signed-path audits for revised Figures S11B and S12A and Table S17.
+# Data and signed-path audits for revised Figures S13B and S14A and Table S17.
 # Keep calculation IDs in the frozen uncompressed space; translate at display.
 
 moon_ms_threshold <- .75
@@ -145,9 +145,9 @@ moon_ms_grid <- function(replays) {
     if (length(ids)) length(intersect(ids, reference)) / length(union(ids, reference)) else NA_real_
   }, numeric(1L))
   grid$is_jaccard_reference <- grid$layers == 4L & grid$selected
-  grid$displayed_in_S12A <- grid$primary <= 1.25 & grid$secondary <= 1
+  grid$displayed_in_S14A <- grid$primary <= 1.25 & grid$secondary <= 1
   stopifnot(grid$node_jaccard_vs_4_layer_reference[grid$is_jaccard_reference] == 1,
-    all(grid$nodes[!grid$displayed_in_S12A] == 0),
+    all(grid$nodes[!grid$displayed_in_S14A] == 0),
     all(grid$nodes[grid$primary > 1 | grid$secondary > .75] == 0))
   row <- rep(seq_len(nrow(grid)), lengths(membership))
   nodes <- data.frame(grid[row, c("layers", "primary", "secondary")],
@@ -211,7 +211,7 @@ moon_ms_display_edges <- function(replays) {
   shown$evidence <- ifelse(shown$in_4_layers, "fitted_four_and_six_layers",
     ifelse(shown$in_6_layers, "fitted_six_layers", "unscored_literature_extension"))
   shown$knockdown_readout <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
-    "Pld1 transcript check unsupported (draft Figure S13B)",
+    "Pld1 transcript check unsupported (draft Figure S15B)",
     ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "lipid outcome pending", ""))
   shown$style <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
     ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "tested",
@@ -222,6 +222,6 @@ moon_ms_display_edges <- function(replays) {
   designs <- data.frame(design = c("Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
     annotation = c("lipid outcome pending", "lipid outcome pending",
-      rep("Pld1 transcript check unsupported (draft Figure S13B)", 2), "lipid outcome pending"))
+      rep("Pld1 transcript check unsupported (draft Figure S15B)", 2), "lipid outcome pending"))
   list(edges = shown, raw_paths = raw, source_audit = notes, knockdown_designs = designs)
 }

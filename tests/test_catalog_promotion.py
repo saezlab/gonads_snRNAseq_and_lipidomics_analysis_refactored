@@ -63,10 +63,10 @@ class PromotionTest(unittest.TestCase):
         self.addCleanup(mock.stop)
         self.panels = {ref: {"files": {"pdf": {"sha256": "candidate",
                        "path": f"results/figure_panels/{folder}/Figure{ref[3:]}.pdf"}}}
-                       for ref, folder in [("Fig6E", "Figure6"), ("FigS9A", "FigureS9")]}
+                       for ref, folder in [("Fig6E", "Figure6"), ("FigS10A", "FigureS10")]}
 
     def check(self):
-        catalog.retain_reviewed_artwork(self.panels, {"FigS9A"})
+        catalog.retain_reviewed_artwork(self.panels, {"FigS10A"})
         data = {"panels": self.panels}
         catalog.check_existing_shelf(data, catalog.current_shelf_files(data))
 
@@ -76,7 +76,7 @@ class PromotionTest(unittest.TestCase):
         self.assertEqual(retained["sha256"], self.digest)
         self.assertEqual(retained["replay_sha256"], "candidate")
         self.assertTrue(retained["retained"])
-        self.assertEqual(self.panels["FigS9A"]["files"]["pdf"]["sha256"], "candidate")
+        self.assertEqual(self.panels["FigS10A"]["files"]["pdf"]["sha256"], "candidate")
 
     def test_rejects_unselected_addition_and_unknown_selection(self):
         for refs in ({"Fig6E"}, {"Fig99Z"}, set()):

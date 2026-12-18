@@ -1,19 +1,19 @@
 #!/usr/bin/env Rscript
 # Workflow 33: does gonadal hormone replacement restore the sex-biased liver
 # programmes of this paper? (Manuscript Results sections 3 and 5; Figures 5G
-# and 5H and Figure S7E.)
+# and 5H and Figure S8E.)
 #
 # The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in
 # eight groups) was profiled with paired pericentral/periportal pseudobulks per
 # mouse, but until 17 December 2026 nothing downstream read them: workflow 00c
 # wrote gdx_zonation_pseudobulks_score_8group.rds and no analysis consumed it.
-# Figure S7C-D used only the whole-hepatocyte and lipid arms of the same mice.
+# Figure S8C-D used only the whole-hepatocyte and lipid arms of the same mice.
 #
 # This workflow asks three questions of those zone profiles:
 #   1. Which genes carry sex-biased ZONATION in the sham-operated mice, i.e. a
 #      different pericentral-minus-periportal contrast in males and females.
 #   2. Does gonadectomy abolish that sex bias, and do testosterone or estradiol
-#      restore it? Same restoration statistic as Figure S7C-D: Spearman rho
+#      restore it? Same restoration statistic as Figure S8C-D: Spearman rho
 #      between each contrast and the sham sex axis, the percentage of features
 #      moving towards the male pattern, and the slope of the contrast logFC on
 #      the sham sex logFC (the fraction of the sex axis traversed).
@@ -118,7 +118,7 @@ hz_contrasts <- function(f, contrasts) {
   list(logFC = grab("logFC"), t = grab("t"), FDR = grab("adj.P.Val"))
 }
 
-# The restoration statistic of Figure S7C-D, applied to zonation.
+# The restoration statistic of Figure S8C-D, applied to zonation.
 hz_restoration <- function(x, reference = "zon_sham_sex") {
   sb <- x$FDR[, reference] < HZ_FDR
   s <- sign(x$t[sb, reference])

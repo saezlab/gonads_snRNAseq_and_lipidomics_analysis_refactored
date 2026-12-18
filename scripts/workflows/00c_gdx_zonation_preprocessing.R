@@ -49,7 +49,7 @@
 # packages).
 #
 # Part 1 (end of file) re-processes the full eight-group csb177 cohort with the
-# hormone-replacement arms into gdx_sci/hormone_arms/ (Figure S7C, Table S10).
+# hormone-replacement arms into gdx_sci/hormone_arms/ (Figure S8C, Table S10).
 
 ## Part 0: upstream processing ##
 #
@@ -409,12 +409,12 @@ rm(heps_score, heps_score_zoned, counts_mat); gc()
 # vehicle (g_v), gonadectomy + estradiol (g_e) and gonadectomy + testosterone
 # (g_t), hormone or vehicle delivered by pump. Parts 0 and the score-based
 # section above process the 22 vehicle mice from the original alignment; every
-# GDX number in the paper outside Figure S7C-D / Table S10 comes from those and
+# GDX number in the paper outside Figure S8C-D / Table S10 comes from those and
 # is unchanged. This part re-processes all groups from the re-aligned 20261103
 # run (the original alignment path no longer exists) and writes ONLY to
 # gdx_sci/hormone_arms/ (annotated_8group.rds, gdx_pseudobulks_8group.rds,
 # pcppheps_score_8group.rds, gdx_zonation_pseudobulks_score_8group.rds and QC
-# tables/plots). Used by figure_s8.R (S7C).
+# tables/plots). Used by figure_s8.R (S8C).
 # Mice: the 6 with pump_status == "no" in sci_metadata.xlsx (failed pumps) are
 # dropped -> 38 mice (f_g_e 6, f_g_t 6, f_g_v 5, f_s_v 6, m_g_e 3, m_g_t 4,
 # m_g_v 4, m_s_v 4).

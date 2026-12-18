@@ -106,7 +106,7 @@ from `tables/lipid_results.csv` and displays them as a volcano plot. The
 [Figure 6F and 6H render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
 defines the saved-table handoff.
 
-Figure S19B uses the two within-sex WD-versus-SD estimates and the FCG lipid
+Figure S24B uses the two within-sex WD-versus-SD estimates and the FCG lipid
 reference for the descriptive matched-lipid comparison. See the [saved-panel replay](saved_manuscript_panels.md).
 
 Four panel files in PDF, plus alternative SVG/PNG formats (12 graphic exports),
@@ -207,7 +207,7 @@ tests now give 148 diet-by-sex, 332 diet-by-zone and 133 three-way discoveries (
 The lipid results are unchanged: 267 interactions, with a largest difference of 1e-13 in any estimate. The independent QA
 passes 170 check groups.
 
-## Figures 6G, S19C and S19D (16 December 2026)
+## Figures 6G, S24C and S24D (16 December 2026)
 
 `scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet, and in which lipid
 classes.
@@ -228,7 +228,7 @@ triglycerides (p = 0.007).
 **6G, right.** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 438 on SD (218 higher in males) and
 657 on WD (412 higher in males), 308 on both.
 
-**S19D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 6J. The change is
+**S24D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 6J. The change is
 significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
 the other way (q = 0.052).
 
@@ -237,7 +237,7 @@ within sex and diet. Freedman-Lane permutation p values are saved beside the mod
 version of 6G shuffled the diet labels within each sex. That also shuffles the diet effect that both sexes share, which makes
 the test too conservative, so it was replaced.
 
-**S19C.** The Workflow 14 lipid model with body weight added. All 267 interaction effects keep their direction and the median
+**S24C.** The Workflow 14 lipid model with body weight added. All 267 interaction effects keep their direction and the median
 effect keeps 89% of its size, but only 75 of the 267 stay at q ≤ 0.05. Body weight differs by sex and diet and is partly a
 result of the diet, so the adjusted test has less power and is a sensitivity check.
 
@@ -253,7 +253,7 @@ result of the diet, so the adjusted test has less power and is a sensitivity che
 ## Lipid class harmonisation (18 December 2026)
 
 See the Workflow 14 plan. Workflow 15 estimates are unchanged; only the class column of `tables/lipid_results.csv` changed.
-**S19D** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
+**S24D** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
 and FA includes the 15 FAHFA species (70 lipids). BH runs over the 18 classes shown. The p values of the classes that stay are
 unchanged. Nine classes now reach q ≤ 0.05: the same eight towards higher levels in males (TG, PI, PE, LPE, DG, LPC, PS, Cer) and
 CE towards higher levels in females (q = 0.046, before 0.052; p = 0.023 in both). FA: p = 0.26 (FA without FAHFA 0.43).

@@ -210,7 +210,7 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
 }
 
 # by_sex_type = TRUE (Fig. 2J): sex type on x, donor age as fill (the 2I age colours).
-# FALSE (the Fig. S8B inset): donor age on x, sex type as grey fill.
+# FALSE (the Fig. S9B inset): donor age on x, sex type as grey fill.
 human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   d <- summary[summary$run != "all_ages" & summary$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
@@ -243,7 +243,7 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   msp_panel(plot, d, 58, 62)
 }
 
-human_scatter_plot <- function(pairs, summary, mode = c("2K", "S8B")) {
+human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
   mode <- match.arg(mode)
   by_age <- mode == "2K"
   d <- pairs[pairs$run != "all_ages" & pairs$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
@@ -303,10 +303,10 @@ human_zone_composition <- function(cells, roster) {
 }
 
 human_cohort_panels <- function(input, panels, overrides = character()) {
-  need_model <- any(panels != "S8C")
+  need_model <- any(panels != "S9C")
   needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
     orthologs = "human_rahman_orthologs_resolved.csv") else character()
-  if ("S8C" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
+  if ("S9C" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
   donor_export <- "human_rahman_fitted_donors.csv"
   if (file.exists(file.path(input, donor_export))) needed <- c(needed, donors = donor_export)
   paths <- cohort_paths(input, needed, overrides)
@@ -320,14 +320,14 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(), provenance = provenance,
     title = "Human GSE210077 and FCG cross-species comparison",
     section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    panel_sections = list(S8C = "04_pericentral_and_periportal_hepatocyte_bias",
-      S8D = "04_pericentral_and_periportal_hepatocyte_bias"),
+    panel_sections = list(S9C = "04_pericentral_and_periportal_hepatocyte_bias",
+      S9D = "04_pericentral_and_periportal_hepatocyte_bias"),
     description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
-      "The human models use donor-by-zone counts and donor blocking. S8C uses assigned hepatocyte nuclei."))
-  if ("S8C" %in% panels) {
+      "The human models use donor-by-zone counts and donor blocking. S9C uses assigned hepatocyte nuclei."))
+  if ("S9C" %in% panels) {
     cells <- cohort_csv(paths[["cells"]])
     if (check_handoff) human_check_handoff_counts(roster, cells, from_nuclei = TRUE)
-    out$panels[["S8C"]] <- human_zone_composition(cells, roster)
+    out$panels[["S9C"]] <- human_zone_composition(cells, roster)
   }
   if (need_model) {
     input <- readRDS(paths[["pseudobulk"]])
@@ -351,10 +351,10 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
     out$tables <- list(TableS14_matched_gene_statistics = pairs, TableS14_concordance_summary = summary,
       TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
       TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")), TableS14_age_comparison = age_test)
-    for (p in setdiff(panels, "S8C")) out$panels[[p]] <- switch(p,
+    for (p in setdiff(panels, "S9C")) out$panels[[p]] <- switch(p,
       `2I` = human_agreement_plot(summary, age_test = age_test), `2J` = human_correlation_plot(summary, by_sex_type = TRUE),
-      `2K` = human_scatter_plot(pairs, summary, "2K"), S8A = human_agreement_plot(summary),
-      S8B = human_scatter_plot(pairs, summary, "S8B"), S8D = human_agreement_plot(summary, zonal = TRUE))
+      `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
+      S9B = human_scatter_plot(pairs, summary, "S9B"), S9D = human_agreement_plot(summary, zonal = TRUE))
   }
   out
 }

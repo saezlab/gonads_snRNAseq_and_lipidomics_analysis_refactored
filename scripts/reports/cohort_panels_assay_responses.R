@@ -1,4 +1,4 @@
-# Figure S13D uses one replicate block per six consecutive April library IDs
+# Figure S15D uses one replicate block per six consecutive April library IDs
 # and the explicit blocks in the CSB336 count header.
 assay_april_blocked_counts <- function(input, sdrf_path = NULL) {
   samples <- colnames(input$counts)

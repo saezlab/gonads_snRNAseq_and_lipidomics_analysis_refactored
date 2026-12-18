@@ -1,4 +1,4 @@
-# Figures 5G and 5H and Figure S7E: hormone replacement, sex-biased liver
+# Figures 5G and 5H and Figure S8E: hormone replacement, sex-biased liver
 # zonation and the gonadal sex-biased regulatory programme.
 # Called by scripts/workflows/33_gdx_hormone_zonation.R; see
 # docs/workflow_plans/33_gdx_hormone_zonation.md.
@@ -9,7 +9,7 @@
 # estradiol after gonadectomy, 5H tests the 173 sex-polarised zonation genes of
 # 5A-B in the independent wild-type gonadectomy cohort.
 #
-# 5G repeats the lollipop encoding of S7C-D (scripts/figures/figure_s8.R) so the
+# 5G repeats the lollipop encoding of S8C-D (scripts/figures/figure_s8.R) so the
 # restoration panels read as one series: one row per contrast, grouped by the
 # sex of the animals, Spearman correlation with the sham zonation sex axis on
 # the x axis, blue towards the male pattern and red towards the female, and the
@@ -26,7 +26,7 @@ HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX", zon_m_
 HZ_W5G <- 62; HZ_H5G <- 50
 HZ_W5H <- 55; HZ_H5H <- 55
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
-# S7E names the group contrasts, which drop the zon_ prefix of the 5H rows.
+# S8E names the group contrasts, which drop the zon_ prefix of the 5H rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
 
@@ -42,7 +42,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
     width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
 
   # 5G and 5H are main-figure panels, so they follow the first-submission panels of Figure 5 (msp_theme:
-  # 8 pt titles with a bold keyword, 6.4 pt ticks, 7 pt labels, no legend keys). S7E stays in fcgl_theme_supp.
+  # 8 pt titles with a bold keyword, 6.4 pt ticks, 7 pt labels, no legend keys). S8E stays in fcgl_theme_supp.
   source("scripts/reports/manuscript_panel_io.R", local = TRUE)
   font <- manuscript_panel_font
   minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE))
@@ -109,7 +109,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
       plot.caption.position = "plot")
   save(h, "Figure5H.pdf", HZ_W5H, HZ_H5H)
 
-  ## S7E - is the Figure 2-3 regulatory programme induced, and is it zonal?
+  ## S8E - is the Figure 2-3 regulatory programme induced, and is it zonal?
   # One row per contrast, grouped by the sex of the animals. Filled circle, all
   # hepatocytes; open circles, the same contrast taken within the pericentral
   # and the periportal profiles. The three agreeing is the point of the panel:
@@ -143,7 +143,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
       legend.text = element_text(size = FCG$annot_small),
       legend.margin = margin(-3, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
       plot.margin = margin(3, 3, 1, 1, "mm"))
-  save(s7e, "FigureS7E.pdf", SUPP$half, 56)
+  save(s7e, "FigureS8E.pdf", SUPP$half, 56)
 
-  invisible(c("Figure5G.pdf", "Figure5H.pdf", "FigureS7E.pdf"))
+  invisible(c("Figure5G.pdf", "Figure5H.pdf", "FigureS8E.pdf"))
 }

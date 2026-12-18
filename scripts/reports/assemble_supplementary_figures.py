@@ -2,9 +2,9 @@
 """Assemble full supplementary figures from the checksummed panels in results/figure_panels.
 
 Each figure is one A4 page that places the vector panel PDFs in manuscript order with
-their printed letters. Figures too long for one page are split into separate,
-consecutively numbered supplementary figures (SPLITS); every later figure is
-renumbered and the panels of a split figure are relettered from A. A panel without a repository PDF (external artwork or
+their printed letters. A figure listed in SPLITS is divided into separate,
+consecutively numbered figures (every later figure is renumbered and the parts are
+relettered from A); SPLITS is empty since the manuscript adopted that split. A panel without a repository PDF (external artwork or
 pending data) becomes a labelled grey placeholder, so the layout shows what still
 has to be added by hand. The pages are layout proofs: publication assembly uses
 the individual panels.
@@ -42,12 +42,8 @@ TITLE_SIZE = 12
 TITLE_SPACE = 9 * mm
 PLACEHOLDER = (80 * mm, 55 * mm)
 # Manuscript figure -> letter groups that each become their own supplementary figure.
-SPLITS = {
-    "S6": ("ABCDE", "FGHIJ"),      # hepatocyte sex bias, chromosome and AR/ERa | GH/STAT5
-    "S10": ("AB", "CD"),           # acyl-chain decomposition | lipid-structure enzyme knockdowns
-    "S15": ("ABCD", "EF"),         # Xenium zone assignment | Wnt/HIF bias and hetKO FISH
-    "S17": ("ABCD", "EFGHI", "JKL"),  # MALDI zone assignment and validation | Experiment 2 | Experiment 4 without Cyp2f2
-}
+# Empty since 18 December 2026, when the manuscript itself split old S6, S10, S15 and S17 (19 -> 24 figures).
+SPLITS = {}
 
 
 class Slot:
@@ -210,10 +206,9 @@ def write_index(staging, layout, placements):
             out.writerow((*item[:10], *(f"{value:.4f}" for value in item[10:])))
     lines = ["# Full supplementary figures", "",
              "Layout proofs: each PDF is one A4 page with the vector panels from the folder above, in manuscript",
-             "order with their printed letters. Figures S6, S10, S15 and S17 of the manuscript index are too long",
-             "for one page, so they are split into separate figures and every later figure is renumbered; the",
-             "table maps each assembled figure back to its manuscript panels. Panels that have no repository PDF",
-             "are grey placeholders. Publication assembly uses the individual panels; rebuild these pages after",
+             "order with their printed letters. Any figure listed in SPLITS (none at present) is split into separate,",
+             "renumbered figures; the table maps each assembled figure back to its manuscript panels. Panels that",
+             "have no repository PDF are grey placeholders. Publication assembly uses the individual panels; rebuild these pages after",
              "any panel changes with", "", "```sh", "python3 scripts/reports/assemble_supplementary_figures.py",
              "```", "",
              f"[Manuscript index]({quote_rel(INDEX)}) · [Panel placement, scale and source hashes](assembly.csv)", "",

@@ -38,17 +38,17 @@ four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S11A", io, paths)$data
+s12a <- msp_networks("S13A", io, paths)$data
 stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
-for (label in c("3F", "S12E", "3J", "3K", "5F")) {
+for (label in c("3F", "S14E", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `3F` = 210L, S12E = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
-  # 3F is the Cyp2c38 knockdown, S12E the Cyp2d9 knockdown (formerly 3G and 3F)
-  if (label %in% c("3F", "S12E")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", S12E = "Cyp2d9")[[label]]))
+  n <- switch(label, `3F` = 210L, S14E = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  # 3F is the Cyp2c38 knockdown, S14E the Cyp2d9 knockdown (formerly 3G and 3F)
+  if (label %in% c("3F", "S14E")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", S14E = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
 }
@@ -57,7 +57,7 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("5C", io, paths)$data$species) == 1232L,
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
-  msp_zonation("S18A", io, paths)$data$selected$threshold == 4.4)
+  msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
 local({

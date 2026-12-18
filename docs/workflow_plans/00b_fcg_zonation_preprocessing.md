@@ -27,7 +27,7 @@ Three of these are the complete `1_fcg_zonation/` handoff: `pcppheps_score.rds`,
 
 ## Downstream use
 
-Figures S15C and S16A; the FCG side of Workflows 17 and 19.
+Figures S17C and S19A; the FCG side of Workflows 17 and 19.
 
 ## Nucleus exports for Workflow 19
 

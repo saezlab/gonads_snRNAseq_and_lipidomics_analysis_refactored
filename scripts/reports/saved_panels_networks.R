@@ -111,7 +111,7 @@ msp_sparse_network <- function(panel, io, paths) {
     box <- c(.088, .0275)
     ellipse <- c(.04125, .01925)
     nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
-  } else if (panel == "S11A") {
+  } else if (panel == "S13A") {
     layout <- io$read(file.path(paths$mofa, "networks/cor_networks_MOFA.cys"),
       msp_cytoscape_full_layout, "full Cytoscape network view")
     loc <- match(nodes$node, layout$nodes$node)
@@ -168,7 +168,7 @@ msp_sparse_network <- function(panel, io, paths) {
   edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
   lipid_nodes <- subset(nodes, type == "lipid")
   genes <- subset(nodes, type != "lipid")
-  edge_width <- c(`3B` = .08, `3C` = .26, S11A = .077)[[panel]]
+  edge_width <- c(`3B` = .08, `3C` = .26, S13A = .077)[[panel]]
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = edge_width) + ggplot2::scale_alpha_identity() +
@@ -186,7 +186,7 @@ msp_sparse_network <- function(panel, io, paths) {
         family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
       ggplot2::annotate("text", x = 3.35, y = c(1.2, .45), label = c("Genes", "Lipids"), angle = 270,
         family = manuscript_panel_font, size = 7, size.unit = "pt")
-  } else if (panel == "S11A") {
+  } else if (panel == "S13A") {
     p <- p + ggplot2::geom_text(data = lipid_nodes,
       ggplot2::aes(x, y, label = node), size = 4.15, size.unit = "pt",
       colour = "white", family = manuscript_panel_font) +
@@ -198,10 +198,10 @@ msp_sparse_network <- function(panel, io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "S12E")) {
+  if (panel %in% c("3F", "S14E")) {
     # Workflow 07 still labels the knockdown rows by their original panels: F = Cyp2d9, G = Cyp2c38. Since
-    # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S12E.
-    letter <- c(`3F` = "G", S12E = "F")[[panel]]
+    # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S14E.
+    letter <- c(`3F` = "G", S14E = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -277,8 +277,8 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
-  # Figure 3 scatters (and S12E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
-  fig3 <- panel %in% c("3F", "3J", "3K", "S12E")
+  # Figure 3 scatters (and S14E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
+  fig3 <- panel %in% c("3F", "3J", "3K", "S14E")
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
@@ -301,6 +301,6 @@ msp_lipid_validation <- function(panel, io, paths) {
 
 msp_networks <- function(panel, io, paths) {
   if (panel == "3A") return(msp_mofa_factors(io, paths))
-  if (panel %in% c("3B", "3C", "S11A")) return(msp_sparse_network(panel, io, paths))
+  if (panel %in% c("3B", "3C", "S13A")) return(msp_sparse_network(panel, io, paths))
   msp_lipid_validation(panel, io, paths)
 }

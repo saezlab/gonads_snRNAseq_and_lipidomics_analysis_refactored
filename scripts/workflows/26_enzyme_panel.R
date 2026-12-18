@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Workflow 26: chain-length and saturation enzyme panel (Figure S9A-C and the
+# Workflow 26: chain-length and saturation enzyme panel (Figure S10A-C and the
 # panel component of Table S15).
 #
 # The a priori panel of 97 enzymes (data/RNA/enzyme_panel/) is scored on
@@ -171,7 +171,7 @@ ep_statistics <- function(tab, fits) {
   do.call(rbind, rows)
 }
 
-# Values the manuscript (Results, Figure S9 legend) and the reviewer letter
+# Values the manuscript (Results, Figure S10 legend) and the reviewer letter
 # (major point 5, R1.12) cite. The run stops if any moves.
 EP_EXPECTED <- list(panel_enzymes = 97, expressed_in_hepatocytes = 89, sex_biased = 26, sex_biased_pct = 29.2,
   background_expressed_genes = 13827, background_sex_biased = 4005, background_sex_biased_pct = 29.0, panel_vs_background_or_conditional = 1.01,
@@ -301,7 +301,7 @@ ep_panels <- function(tab, fits, stem) {
     C = enzyme_expression_panel(points, fits$cell_types, colours))
   for (id in names(panels)) {
     panel <- panels[[id]]
-    manuscript_panel_graphics(panel$plot, paste0(stem, "FigureS9", id), panel$width, panel$height)
+    manuscript_panel_graphics(panel$plot, paste0(stem, "FigureS10", id), panel$width, panel$height)
   }
   background <- data.frame(gene = rownames(fits$sex), sex_t = fits$sex$t, sex_FDR = fits$sex$adj.P.Val,
     in_panel = rownames(fits$sex) %in% ex$gene, bh_hit = fits$sex$adj.P.Val < EP_FDR)
@@ -338,7 +338,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   for (d in c("tables", "panels", "source_data")) dir.create(file.path(staging, d), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
   src <- ep_panels(tab, fits, file.path(staging, "panels", ""))
-  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS9", p, ".csv")), row.names = FALSE, na = "")
+  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS10", p, ".csv")), row.names = FALSE, na = "")
   utils::write.csv(tab, file.path(staging, "tables", "TableS15_enzyme_panel.csv"), row.names = FALSE, na = "")
   utils::write.csv(st, file.path(staging, "tables", "enzyme_panel_statistics.csv"), row.names = FALSE, na = "")
   utils::write.csv(check, file.path(staging, "tables", "enzyme_panel_cited_values.csv"), row.names = FALSE, na = "")
@@ -348,7 +348,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote Figure S9A-C and the Table S15 enzyme panel to ", output)
+  message("Wrote Figure S10A-C and the Table S15 enzyme panel to ", output)
 }
 
 if (sys.nframe() == 0L) run_enzyme_panel()

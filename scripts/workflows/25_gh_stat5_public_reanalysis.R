@@ -409,7 +409,7 @@ gh_check <- function(res) {
 
 
 # ------------------------------------------------------------------ panels
-# Figure S6G-J and Table S32. Panels read only the analysed tables above.
+# Figure S7B-E and Table S32. Panels read only the analysed tables above.
 GH_NAMED <- c("Elovl3", "Cers6")
 GH_TABLE_S32 <- c("gene", "fcg_logFC", "fcg_fdr", "fcg_sig", "wx_ctrl_l2fc", "wx_ctrl_fdr", "wx_ko_l2fc", "wx_ko_fdr",
   "gh_l2fc30", "gh_fdr30", "gh_l2fc90", "gh_fdr90", "gh_l2fc240", "gh_fdr240", "gh_any_fdr", "ghpolya_any_fdr",
@@ -465,12 +465,12 @@ gh_panels <- function(res, stem) {
     ggplot2::labs(x = "FCG hepatocyte gonadal bias", y = "STAT5ca-responsive genes (FDR < 0.05)",
       subtitle = sprintf("Odds ratio = %.2f, Fisher p = %.1e", stat("stat5ca_or_unmatched"), stat("stat5ca_or_unmatched", "p"))) +
     msp_theme() + ggplot2::theme(legend.position = "top")
-  manuscript_panel_graphics(pG, paste0(stem, "FigureS6G"), 90, 85)
-  manuscript_panel_graphics(pH, paste0(stem, "FigureS6H"), 90, 70)
-  manuscript_panel_graphics(pI, paste0(stem, "FigureS6I"), 90, 70)
-  manuscript_panel_graphics(pJ, paste0(stem, "FigureS6J"), 70, 75)
-  list(G = g[, c("gene", "fcg_logFC", "fcg_fdr", "wx_ctrl_l2fc", "wx_ctrl_fdr", "bias")],
-    H = hl, I = d, J = fl)
+  manuscript_panel_graphics(pG, paste0(stem, "FigureS7B"), 90, 85)
+  manuscript_panel_graphics(pH, paste0(stem, "FigureS7C"), 90, 70)
+  manuscript_panel_graphics(pI, paste0(stem, "FigureS7D"), 90, 70)
+  manuscript_panel_graphics(pJ, paste0(stem, "FigureS7E"), 70, 75)
+  list(B = g[, c("gene", "fcg_logFC", "fcg_fdr", "wx_ctrl_l2fc", "wx_ctrl_fdr", "bias")],
+    C = hl, D = d, E = fl)
 }
 
 # --------------------------------------------------------------------- run
@@ -501,7 +501,7 @@ run_gh_stat5_public <- function(args = commandArgs(TRUE)) {
   for (d in c("tables", "panels", "source_data")) dir.create(file.path(staging, d), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
   src <- gh_panels(res, file.path(staging, "panels", ""))
-  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS6", p, ".csv")), row.names = FALSE, na = "")
+  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS7", p, ".csv")), row.names = FALSE, na = "")
   utils::write.csv(res$merged[, GH_TABLE_S32], file.path(staging, "tables", "TableS32_gh_stat5_public_reanalysis.csv"), row.names = FALSE, na = "")
   out <- list(
     gh_stat5_statistics = res$statistics, gh_stat5_cited_values = check,

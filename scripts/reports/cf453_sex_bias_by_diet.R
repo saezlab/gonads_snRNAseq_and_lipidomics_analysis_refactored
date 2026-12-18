@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures 6G, S19C and S19D: do sex differences grow or shrink on Western diet, in which lipid classes, and does body
+# Figures 6G, S24C and S24D: do sex differences grow or shrink on Western diet, in which lipid classes, and does body
 # weight explain them?
 #
 # 6G, left. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
@@ -8,14 +8,14 @@
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
 #   Genes: whole-hepatocyte pseudobulk counts, TMM log2 CPM. Lipids: log2 abundance.
 # 6G, right. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05).
-# S19D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
+# S24D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
 #   least five species in CF453 (scripts/core/lipid_classes.R). All lipids count, not only those with a sex bias in FCG.
 #   BH over the classes shown.
 # Tests: diet x sex term of lm(mean per mouse ~ sex * diet), as for the phenotypes in 6B, 6C and 6E. Freedman-Lane
 #   permutation p values (residuals of the additive model) are saved beside them. Shuffling the diet labels themselves
 #   is not valid here: it also shuffles the diet effect that both sexes share, which makes the test too conservative.
 # Intervals: 95% percentile bootstrap over mice within sex and diet.
-# S19C. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
+# S24C. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
 #   sensitivity check and not a better estimate.
 #
 # Usage: Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=FRESH_DIR | --validate-only
@@ -271,11 +271,11 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"), 84, 46)
-  manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS19D"), 101, 46)
-  manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS19C"), 62, 70)
+  manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS24D"), 101, 46)
+  manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS24C"), 62, 70)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 6G, Figure S19C, Figure S19D and their tables to ", output)
+  message("Wrote Figure 6G, Figure S24C, Figure S24D and their tables to ", output)
   invisible(result)
 }
 

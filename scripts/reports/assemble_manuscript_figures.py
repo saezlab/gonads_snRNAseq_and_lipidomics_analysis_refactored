@@ -24,10 +24,10 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
-    "S7": ("A", "B", "CD"),
-    "S1": ("AB", "C", "DE", "FG", "H"),
     "S8": ("A", "B", "CD"),
-    "S19": ("A", "B"),
+    "S1": ("AB", "C", "DE", "FG", "H"),
+    "S9": ("A", "B", "CD"),
+    "S24": ("A", "B"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm
@@ -177,7 +177,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path, required=True, help="Verified replay directory containing artifacts.csv")
     parser.add_argument("--output", type=Path, required=True, help="Fresh assembly directory under results/runs")
-    parser.add_argument("--figure", action="append", metavar="FIGURE", help="Figure to assemble, such as S7. Repeat for several.")
+    parser.add_argument("--figure", action="append", metavar="FIGURE", help="Figure to assemble, such as S8. Repeat for several.")
     args = parser.parse_args()
     replay, output = args.replay.resolve(), args.output.resolve()
     if RUNS.resolve() not in output.parents or output.exists():
@@ -189,7 +189,7 @@ def main():
         records = read_panel_records(replay, entries)
         missing = {figure: [letter for letter in letters if f"Fig{figure}{letter}" not in records]
                    for figure, letters in figures.items()}
-        selected = args.figure or sorted((figure for figure in figures if not missing[figure]), key=lambda f: f != "S7")
+        selected = args.figure or sorted((figure for figure in figures if not missing[figure]), key=lambda f: f != "S8")
         if not selected or len(set(selected)) != len(selected):
             raise ValueError("Select at least one complete figure and list each figure only once")
         for figure in selected:

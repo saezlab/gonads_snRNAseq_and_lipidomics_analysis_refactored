@@ -1,6 +1,6 @@
 # CF453 hepatocytes: original labels against reprocessing
 
-Since 16 December 2026 the manuscript Figure 6G, 6I–K and S19A use hepatocytes selected from the counts by
+Since 16 December 2026 the manuscript Figure 6G, 6I–K and S24A use hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (the `rebuilt` set). This folder compares them with the collaborator's original labels
 ("published"). Method, thresholds and limits: [workflow 00d plan](../../../../docs/workflow_plans/00d_wdsd_zonation_preprocessing.md),
 "Independent reprocessing".

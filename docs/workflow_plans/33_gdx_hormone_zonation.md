@@ -1,7 +1,7 @@
 # Workflow 33 · Hormone replacement, sex-biased zonation and the gonadal programme
 
 The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in eight
-groups) reached the manuscript only as Figure S7C–D and Table S10: whole-hepatocyte
+groups) reached the manuscript only as Figure S8C–D and Table S10: whole-hepatocyte
 genes and whole-liver lipids. Its **zone-resolved** profiles were written by
 [Workflow 00c](00c_gdx_zonation_preprocessing.md) as
 `gdx_zonation_pseudobulks_score_8group.rds` and, until 17 December 2026, were read
@@ -32,7 +32,7 @@ for the other.
   `voom` with `duplicateCorrelation` blocking on mouse (consensus 0.673), iterated
   once. 14,149 genes. Contrasts are differences of (pericentral − periportal)
   between groups, so a gene scores only if its *zonation* differs.
-- **Restoration statistic**, as Figure S7C–D: over the genes with sex-biased
+- **Restoration statistic**, as Figure S8C–D: over the genes with sex-biased
   zonation in the shams (FDR < 0.05), the Spearman ρ between each contrast's t and
   the sham zonation sex t, the percentage moving towards the male pattern, and the
   slope of the contrast logFC on the sham sex logFC (the fraction of the axis
@@ -130,6 +130,6 @@ Runs in about 3 minutes. Packages: edgeR, limma, decoupleR, ggplot2, digest.
 `zonation_amplitude.csv`, `fig5_zonation_replication.csv`, `fig5_zonation_genes.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
-plus `panels/Figure5G.pdf`, `panels/Figure5H.pdf`, `panels/FigureS7E.pdf`,
+plus `panels/Figure5G.pdf`, `panels/Figure5H.pdf`, `panels/FigureS8E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
 at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

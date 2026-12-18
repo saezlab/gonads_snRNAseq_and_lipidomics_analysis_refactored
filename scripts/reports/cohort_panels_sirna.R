@@ -1,4 +1,4 @@
-# All-round primary-hepatocyte knockdown checks for Figure S13C and Table S19.
+# All-round primary-hepatocyte knockdown checks for Figure S15C and Table S19.
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
 
@@ -93,13 +93,13 @@ sirna_efficiency_table <- function(summary, ulm_path, reference_path) {
   stopifnot(nrow(reference) == nrow(table))
   reference <- dplyr::left_join(table[key], reference, by = key, relationship = "one-to-one")[names(table)]
   # CSB334 lipidomics arrived after the handoff (Workflow 07 --enzyme-kd-only;
-  # Figure S10C-D, Table S15). The siRNA ordered against Elovl3 (not expressed)
+  # Figure S12A-B, Table S15). The siRNA ordered against Elovl3 (not expressed)
   # depletes Elovl1 and is reported as an Elovl1 knockdown
   # (scripts/reports/csb334_elovl_arm_depletion.R). The handoff check skips this
   # one column for these rows.
   csb334 <- table$round == "CSB334 (2026-10)"
   table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
-    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S10C\u2013D")
+    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S12A\u2013D")
   reference$lipid_outcome[csb334] <- table$lipid_outcome[csb334]
   difference <- all.equal(table, reference, tolerance = 1e-8)
   if (!isTRUE(difference)) stop("Recomputed Table S19 differs from the handoff: ", paste(difference, collapse = "; "),
@@ -201,7 +201,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
   points <- dplyr::bind_rows(lapply(results, function(round) round$points))
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
-  list(panels = list(S13C = sirna_efficiency_panel(table, points, roster)),
+  list(panels = list(S15C = sirna_efficiency_panel(table, points, roster)),
     tables = list(TableS19_knockdown_efficiency_all_rounds = table), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",

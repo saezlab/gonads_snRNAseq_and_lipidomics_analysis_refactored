@@ -104,7 +104,7 @@ file cannot be regenerated exactly, whereas this route runs from the counts with
 | Input of Workflows 14 to 16 | Folder |
 | --- | --- |
 | Zone and whole-hepatocyte pseudobulks | `data/RNA/pseudobulk_csv/current_wdsd_zonation/`, `data/RNA/pseudobulk_csv/wdsd_hepatocytes/` |
-| Per-nucleus cell types and zones (Figure S19A) | `data/cohorts/cf453/reprocessed/` |
+| Per-nucleus cell types and zones (Figure S24A) | `data/cohorts/cf453/reprocessed/` |
 | The same pseudobulks with the original labels | `data/RNA/pseudobulk_csv/published_labels_*` |
 
 The final set holds 345,861 nuclei, of which 272,037 are hepatocytes (128,479 pericentral, 112,015 periportal and 31,543

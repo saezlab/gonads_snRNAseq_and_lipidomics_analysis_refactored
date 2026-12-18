@@ -2,7 +2,7 @@
 
 Outputs of [Workflow 23](../../../../docs/workflow_plans/23_gdx_rna_fish_zonation.md)
 for [Figure 4B](../../../current_panels.md#fig4b) and the proportions behind
-[Figure S15F](../../../current_panels.md#figs15f). One Cyp2e1/Cyp2f2 RNA FISH section
+[Figure S18B](../../../current_panels.md#figs18b). One Cyp2e1/Cyp2f2 RNA FISH section
 from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX) is segmented into
 pericentral and periportal tissue with a gain- and offset-invariant local rule.
 

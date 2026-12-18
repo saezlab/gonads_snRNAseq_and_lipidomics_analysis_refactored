@@ -1,7 +1,7 @@
-### C22:0 ceramide chain specificity (Figures 3G and S14C-E) ###
+### C22:0 ceramide chain specificity (Figures 3G and S16C-E) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
-# experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
+# experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
 # only Cer(d18:1/22:0) remodels the hepatocyte transcriptome and lipidome. On its
 # own that is an isolated in vitro observation. The analyses here supply the
 # missing premise and the controls that make it a claim about sex-biased lipid
@@ -9,11 +9,11 @@
 #
 #   3G   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and it is the only applied chain that changed transcription.
-#   S14C The same male bias at C22 replicates in CF453, an independent cohort, on
+#   S16C The same male bias at C22 replicates in CF453, an independent cohort, on
 #        both diets.
-#   S14D Delivery does not explain the specificity: C18:0 ceramide was delivered
+#   S16D Delivery does not explain the specificity: C18:0 ceramide was delivered
 #        harder than C22:0 and changed nothing.
-#   S14E What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   S16E What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
@@ -33,7 +33,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure3/ (3G) and FigureS14/ (C-E) and tables to
+# Writes panels to results/figure_panels/Figure3/ (3G) and FigureS16/ (C-E) and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/
 # chain_specificity/tables/.
 
@@ -58,13 +58,13 @@ repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
-panel_supp <- repo("results/figure_panels/FigureS14")
+panel_supp <- repo("results/figure_panels/FigureS16")
 panel_main <- repo("results/figure_panels/Figure3")
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: the repository convention is ovaries red, testes blue
 ## (scripts/figures/figure_s3.R, figure_s11.R). Up/down of a treatment effect
-## keeps the Figure S14A red/blue.
+## keeps the Figure S16A red/blue.
 MALE   <- "#4173d8"
 FEMALE <- "#e54141"
 UP     <- "#B2182B"
@@ -72,7 +72,7 @@ DOWN   <- "#2166AC"
 GREY   <- "grey75"
 
 ## N-acyl chain length, by the same rule as the published chain panels
-## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S11): a
+## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S13): a
 ## sphingolipid is chain-resolved when its inner name splits into exactly two
 ## chains across "_" or "/" and contains "/"; the N-acyl chain is the second,
 ## stripped of ";O"/"(2OH)" suffixes and of an O-/P- prefix. Species given only
@@ -174,7 +174,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
 p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 59, 67)
 
-## ---- S14C: the male bias at C22 replicates in CF453 ------------------------
+## ---- S16C: the male bias at C22 replicates in CF453 ------------------------
 
 cf <- cf453[!is.na(n_acyl_carbons(cf453$lipid_label)) & cf453$contrast %in% c("sex_SD", "sex_WD"), ]
 cf$C <- n_acyl_carbons(cf$lipid_label)
@@ -198,15 +198,15 @@ p_s14c <- ggplot(cf_chain, aes(C, median_t, shape = diet, fill = diet)) +
   fcgl_theme() +
   theme(legend.position = "inside", legend.position.inside = c(0.76, 0.18))
 
-fcgl_save(p_s14c, "FigureS14C.pdf", 66, 52, dir = panel_supp)
+fcgl_save(p_s14c, "FigureS16C.pdf", 66, 52, dir = panel_supp)
 
-## ---- S14D: delivery does not explain the response --------------------------
+## ---- S16D: delivery does not explain the response --------------------------
 
 lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_lip, sum)
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
 resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", by.y = "treatment")
 ## The C24 arm received Cer(d18:1/24:1), not C24:0: see applied_species_uptake.csv
-## and data/metabolomics/lipid_treatment/README.md. Figure S14A and its Table S21
+## and data/metabolomics/lipid_treatment/README.md. Figure S16A and its Table S21
 ## labels call it "C24:0 Cer"; that is wrong and is recorded in docs/corrections/.
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]
@@ -223,12 +223,12 @@ p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
   labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
   fcgl_theme()
 
-fcgl_save(p_s14d, "FigureS14D.pdf", 62, 52, dir = panel_supp)
+fcgl_save(p_s14d, "FigureS16D.pdf", 62, 52, dir = panel_supp)
 
-## ---- S14E: what the C22:0 response is --------------------------------------
+## ---- S16E: what the C22:0 response is --------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure S14E")
+  message("msigdbr/fgsea unavailable: skipping Figure S16E")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -258,7 +258,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     theme(axis.text.y = element_text(size = FCG$annot_small),
           legend.position = "bottom", legend.margin = margin(t = -4))
 
-  fcgl_save(p_s14e, "FigureS14E.pdf", 80, 64, dir = panel_supp)
+  fcgl_save(p_s14e, "FigureS16E.pdf", 80, 64, dir = panel_supp)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------

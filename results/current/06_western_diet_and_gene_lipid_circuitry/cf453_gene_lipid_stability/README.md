@@ -1,4 +1,4 @@
-# Gene-lipid associations on each diet (Figures 6I, 6K and S19E)
+# Gene-lipid associations on each diet (Figures 6I, 6K and S24E)
 
 Written by `scripts/reports/cf453_gene_lipid_stability.R`. Method, results and limits:
 [workflow 16 plan](../../../../docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-6i-6j-6k-and-s19e-16-december-2026).
@@ -11,4 +11,4 @@ Written by `scripts/reports/cf453_gene_lipid_stability.R`. Method, results and l
 | `tables/stable_link_counts.csv` | Links strong on both diets in the same direction, and the number expected by chance |
 | `tables/stable_links.csv`, `tables/link_totals.csv` | All stable links, and their number beside the diet-sensitive links of Workflow 16 |
 | `tables/network_links.csv` | Links drawn in Figure 6K |
-| `tables/agreement_with_fcg.csv` | Figure S19E: agreement with the FCG cohort |
+| `tables/agreement_with_fcg.csv` | Figure S24E: agreement with the FCG cohort |

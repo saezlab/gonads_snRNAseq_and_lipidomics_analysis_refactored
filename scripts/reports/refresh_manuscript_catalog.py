@@ -359,7 +359,7 @@ def main():
     parser.add_argument("--assembly", type=Path, help="Optional assembly directory with panel_assembly.csv")
     parser.add_argument("--partial-run", type=Path, action="append", default=[],
                         help="Link verified source CSVs while keeping their unfinished panels flagged")
-    parser.add_argument("--promote-only", help="Comma-separated references (e.g. FigS9A,FigS9B). "
+    parser.add_argument("--promote-only", help="Comma-separated references (e.g. FigS10A,FigS10B). "
                         "Verify the complete replay and retain other reviewed graphics.")
     args = parser.parse_args()
     try:

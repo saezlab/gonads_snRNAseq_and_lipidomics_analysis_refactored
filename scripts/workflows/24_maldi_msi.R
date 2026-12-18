@@ -1,13 +1,13 @@
 #!/usr/bin/env Rscript
 # Workflow 24: MALDI-MSI lipid zonation by sex.
 #   Figure 4H  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts
-#   S17H-I      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids);
+#   S21D-E      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids);
 #               the zoomed Figure 4I-J crops are assembled outside this workflow
-#   S17A        Experiment 2 FISH and Leiden zone assignments
-#   S17E        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction
-#   S17F        Experiment 2 zonation x sex scatter (one section per sex)
-#   S17G        Agreement between the experiments on one-to-one matched ions
-#   S17J-L      Experiment 4 zoned without Cyp2f2: Leiden clusters of the lipid images oriented by bile-duct
+#   S20A        Experiment 2 FISH and Leiden zone assignments
+#   S21A        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction
+#   S21B        Experiment 2 zonation x sex scatter (one section per sex)
+#   S21C        Agreement between the experiments on one-to-one matched ions
+#   S22A-C      Experiment 4 zoned without Cyp2f2: Leiden clusters of the lipid images oriented by bile-duct
 #               (taurocholate) distance; zone maps, orientation and agreement per mouse, FISH vs Leiden ion effects
 #   Table S26   Ion statistics for both experiments; MS/MS identification table
 # Inputs are the small derived tables under data/maldi_msi (see its README for how they were made).
@@ -69,9 +69,9 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   names(summary)[3:6] <- gsub(" ", "_", levels4)
   interaction <- maldi_per_mouse_panel(expt4, samples)
   message(sprintf("Figure 4H (Expt4, %d ions): %s", summary$ions_tested[1], paste(summary[1, 3:6], collapse = "/")))
-  message(sprintf("S17F (Expt2, %d ions): %s", nrow(expt2), paste(counts2, collapse = "/")))
-  message(paste(sprintf("S17E %s: interaction p = %.3g", MALDI_FIG4$lipid, interaction$stats$pval_interaction), collapse = "\n"))
-  message(paste(sprintf("S17G %s: n = %d, r = %.2f, same sign %.0f%%", agreement$summary$measure, agreement$summary$n_ions,
+  message(sprintf("S21B (Expt2, %d ions): %s", nrow(expt2), paste(counts2, collapse = "/")))
+  message(paste(sprintf("S21A %s: interaction p = %.3g", MALDI_FIG4$lipid, interaction$stats$pval_interaction), collapse = "\n"))
+  message(paste(sprintf("S21C %s: n = %d, r = %.2f, same sign %.0f%%", agreement$summary$measure, agreement$summary$n_ions,
     agreement$summary$pearson_r, 100 * agreement$summary$same_sign_fraction), collapse = "\n"))
   if (validate) {
     message("Validation passed: Expt4 statistics reproduce the notebook (FISH and Leiden), Expt2 reproduces 54/50/55/42, ",
@@ -109,10 +109,10 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   write(summary, "tables/category_counts.csv")
   write(matches, "tables/expt2_expt4_ion_matches.csv")
   write(agreement$summary, "tables/expt2_expt4_agreement.csv")
-  write(interaction$stats, "tables/S17E_interaction_statistics.csv")
+  write(interaction$stats, "tables/S21A_interaction_statistics.csv")
   write(stats4$maldi_zone[match(MALDI_FIG4$expt4_id, stats4$maldi_zone$id),
     c("id", "mz", "log2fc_pericentral_vs_periportal_female", "log2fc_pericentral_vs_periportal_male", "pval_interaction")],
-    "tables/S17E_interaction_statistics_leiden.csv")
+    "tables/S21A_interaction_statistics_leiden.csv")
 
   save <- function(plot, name, width, height, data = list()) {
     manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
@@ -122,7 +122,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure4H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
-  # S17A, S17H and S17I are pixel images of the tracked Experiment 2 pixel table
+  # S20A, S21D and S21E are pixel images of the tracked Experiment 2 pixel table
   # (data/maldi_msi/expt2/pixels.csv.gz). Their source data give the plotted
   # pixel counts per zone and the per-section display limits, with the pixel
   # columns each image reads, rather than a second copy of every pixel.
@@ -151,28 +151,28 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
           scaling = "0 to the section's 99.5th percentile", pixels = nrow(part), pixel_input = pixel_input))
     }))
   }
-  save(maldi_image_panel(pixels, sections, "4I"), "FigureS17H", 80, 95, list(display = image_limits("4I")))
-  save(maldi_image_panel(pixels, sections, "4J"), "FigureS17I", 80, 95, list(display = image_limits("4J")))
-  save(maldi_zone_panel(pixels, sections), "FigureS17A", 100, 62, list(zone_pixels = zone_counts))
-  save(interaction$plot, "FigureS17E", 100, 58, list(points = interaction$points, stats = interaction$stats))
-  save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS17F", 62, 62,
+  save(maldi_image_panel(pixels, sections, "4I"), "FigureS21D", 80, 95, list(display = image_limits("4I")))
+  save(maldi_image_panel(pixels, sections, "4J"), "FigureS21E", 80, 95, list(display = image_limits("4J")))
+  save(maldi_zone_panel(pixels, sections), "FigureS20A", 100, 62, list(zone_pixels = zone_counts))
+  save(interaction$plot, "FigureS21A", 100, 58, list(points = interaction$points, stats = interaction$stats))
+  save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS21B", 62, 62,
     list(points = expt2[c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")], counts = summary[3, ]))
-  save(maldi_agreement_panel(agreement), "FigureS17G", 170, 52, list(points = agreement$points, summary = agreement$summary))
+  save(maldi_agreement_panel(agreement), "FigureS21C", 170, 52, list(points = agreement$points, summary = agreement$summary))
 
-  # S17J-L: Cyp2f2-free zoning of Experiment 4 (per-pixel table data/maldi_msi/expt4/pixels.csv.gz).
+  # S22A-C: Cyp2f2-free zoning of Experiment 4 (per-pixel table data/maldi_msi/expt4/pixels.csv.gz).
   pixels4 <- maldi_read_expt4_pixels(paths[["expt4/pixels.csv.gz"]])
   orientation <- expt4_taurocholate_orientation(pixels4, samples)
   invisible(expt4_leiden_zones(pixels4, orientation))
   zone_agreement <- expt4_zone_agreement(pixels4, samples)
   zoning <- expt4_zoning_comparison(expt4, stats4$maldi_zone)
   sex_p <- function(column) stats::t.test(zone_agreement[[column]] ~ zone_agreement$sex)$p.value
-  message(sprintf("S17J: Leiden cluster 1 farther from bile ducts in %d of %d core x threshold combinations (AUC %.3f-%.3f); stored Leiden zones reproduced",
+  message(sprintf("S22A: Leiden cluster 1 farther from bile ducts in %d of %d core x threshold combinations (AUC %.3f-%.3f); stored Leiden zones reproduced",
     sum(orientation$auc_cluster1_farther > .5), nrow(orientation), min(orientation$auc_cluster1_farther), max(orientation$auc_cluster1_farther)))
-  message(paste(sprintf("S17K core %s (%s): agreement %.3f, kappa %.3f, periportal FISH %.2f, Leiden %.2f", zone_agreement$core, zone_agreement$sex,
+  message(paste(sprintf("S22B core %s (%s): agreement %.3f, kappa %.3f, periportal FISH %.2f, Leiden %.2f", zone_agreement$core, zone_agreement$sex,
     zone_agreement$agreement, zone_agreement$cohens_kappa, zone_agreement$periportal_fraction_fish, zone_agreement$periportal_fraction_leiden), collapse = "\n"))
-  message(sprintf("S17K Welch p, female vs male: agreement %.3g, kappa %.3g, periportal fraction FISH %.3g, Leiden %.3g",
+  message(sprintf("S22B Welch p, female vs male: agreement %.3g, kappa %.3g, periportal fraction FISH %.3g, Leiden %.3g",
     sex_p("agreement"), sex_p("cohens_kappa"), sex_p("periportal_fraction_fish"), sex_p("periportal_fraction_leiden")))
-  message(paste(sprintf("S17L %s: r = %.3f, same sign %.1f%%", zoning$summary$measure, zoning$summary$pearson_r,
+  message(paste(sprintf("S22C %s: r = %.3f, same sign %.1f%%", zoning$summary$measure, zoning$summary$pearson_r,
     100 * zoning$summary$same_sign_fraction), collapse = "\n"))
   category_change <- as.data.frame.matrix(table(fish = zoning$categories$fish_category, leiden = zoning$categories$leiden_category))
   category_change <- data.frame(fish_category = rownames(category_change), category_change, check.names = FALSE)
@@ -186,14 +186,14 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
         pixel_input = pixel_input4)
     }))
   }))
-  write(orientation, "tables/S17J_taurocholate_orientation.csv")
-  write(zone_agreement, "tables/S17K_zone_agreement.csv")
-  write(zoning$summary, "tables/S17L_fish_vs_leiden_summary.csv")
-  write(category_change, "tables/S17L_category_changes.csv")
-  save(maldi_expt4_zone_maps(pixels4, samples), "FigureS17J", 170, 100, list(zone_pixels = map_counts))
-  save(maldi_expt4_orientation_panel(orientation, zone_agreement, samples), "FigureS17K", 170, 50,
+  write(orientation, "tables/S22A_taurocholate_orientation.csv")
+  write(zone_agreement, "tables/S22B_zone_agreement.csv")
+  write(zoning$summary, "tables/S22C_fish_vs_leiden_summary.csv")
+  write(category_change, "tables/S22C_category_changes.csv")
+  save(maldi_expt4_zone_maps(pixels4, samples), "FigureS22A", 170, 100, list(zone_pixels = map_counts))
+  save(maldi_expt4_orientation_panel(orientation, zone_agreement, samples), "FigureS22B", 170, 50,
     list(orientation = orientation, agreement = zone_agreement))
-  save(maldi_expt4_zoning_comparison_panel(zoning), "FigureS17L", 170, 52,
+  save(maldi_expt4_zoning_comparison_panel(zoning), "FigureS22C", 170, 52,
     list(points = zoning$points, summary = zoning$summary, categories = zoning$categories))
 
   provenance <- data.frame(path = unname(paths), bytes = file.size(paths),

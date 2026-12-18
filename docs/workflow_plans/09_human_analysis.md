@@ -11,7 +11,7 @@ This Python script defines its own helpers and does not source the R helper
 stack used by workflows 00-08. It is not self-contained in a public checkout.
 
 This archived entry reproduces the earlier bulk-liver analysis. The revised
-Figure 2I–K, Figures S8 and S8 and Table S14 use human single-nucleus data.
+Figure 2I–K, Figures S9 and S8 and Table S14 use human single-nucleus data.
 See the [revised manuscript index](../../results/current_panels.md#section-02).
 The archived analysis uses a whole-hepatocyte mouse signature and external
 human bulk data.

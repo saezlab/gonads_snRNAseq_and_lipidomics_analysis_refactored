@@ -515,7 +515,7 @@ def manuscript_statistics(cells, de: pd.DataFrame, panel: pd.DataFrame, pairs_st
     for gene in ["Aox3", "Cyp2c38", "C9"]:
         for subset in ["female", "male"]:
             r = de.query("analysis == 'zonation_within_sex' and subset == @subset and gene == @gene").iloc[0]
-            rows.append(("Figure S18B" if gene == "Aox3" else "Figure 4E-F", f"{gene} portal vs central, {subset}",
+            rows.append(("Figure S23B" if gene == "Aox3" else "Figure 4E-F", f"{gene} portal vs central, {subset}",
                          round(float(r["logfc"]), 3), f"adjusted p = {r['p_adj']:.3g}"))
     return pd.DataFrame(rows, columns=["item", "statistic", "value", "note"])
 

@@ -9,7 +9,7 @@ file are not copied: cite the accession (pinned metadata in
 
 | File | Content | Used for |
 | --- | --- | --- |
-| `human_rahman_cells.csv.gz` | per nucleus: GEO donor title, sex and age band, QC depth, hepatocyte score, zonation score and call | Figure S8C |
+| `human_rahman_cells.csv.gz` | per nucleus: GEO donor title, sex and age band, QC depth, hepatocyte score, zonation score and call | Figure S9C |
 | `human_rahman_fitted_donors.csv`, `human_rahman_samples.csv` | GEO sample list (GSM, title, sex, age band, disease) and the nuclei counts and fit membership per donor | Figures 2I–K, S8, S8; Table S14 |
 | `human_rahman_orthologs_resolved.csv` | mouse–human orthologue resolution | Figures 2J–K, S8; Table S14 |
 | `human_rahman_marker_detection.csv`, `human_rahman_run_summary.csv` | executed marker detection, run summary | Methods |

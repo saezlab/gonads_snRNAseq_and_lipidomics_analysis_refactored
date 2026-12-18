@@ -1,4 +1,4 @@
-# Human GSE210077 gene-level results behind Figures 2I–K, S8 and S8D
+# Human GSE210077 gene-level results behind Figures 2I–K, S8 and S9D
 
 The limma fits and mouse–human comparison tables read by the figure scripts
 `scripts/figures/figure_2.R`, `figure_s9.R` and `figure_s21.R`, for the two
@@ -15,9 +15,9 @@ the Workflow 19 plan), whose Table S14 output is tracked in `../supplementary_ta
 
 | File | Figure |
 | --- | --- |
-| `human_rahman_limma_all_contrasts_age_{le50,gt50}_min20.csv` | 2J–K, S8B (all contrasts, per gene) |
-| `human_rahman_mousehuman_sex_overall_age_{le50,gt50}_min20.csv` | 2I, S8A |
-| `human_rahman_mousehuman_sex_in_{pc,pp}_age_{le50,gt50}_min20.csv` | S8D |
+| `human_rahman_limma_all_contrasts_age_{le50,gt50}_min20.csv` | 2J–K, S9B (all contrasts, per gene) |
+| `human_rahman_mousehuman_sex_overall_age_{le50,gt50}_min20.csv` | 2I, S9A |
+| `human_rahman_mousehuman_sex_in_{pc,pp}_age_{le50,gt50}_min20.csv` | S9D |
 | `human_rahman_mouse_human_sexbias_age_le50_min20.csv` | consistency check in `figure_s9.R` |
 
 The ≥50-nuclei and all-ages variants of the same run are not used by any figure

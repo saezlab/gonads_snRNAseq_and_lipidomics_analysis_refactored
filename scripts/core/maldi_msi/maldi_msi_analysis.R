@@ -278,7 +278,7 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
     # Axis titles follow Figure 4D and first-submission 4G. The main-figure panel (4H) also drops the
-    # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; S17F keeps its title to tell
+    # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; S21B keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
     (if (main_figure) list(
       ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))),
@@ -356,7 +356,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S17E, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S21A, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)
@@ -385,7 +385,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
   patchwork::wrap_plots(plots, ncol = 2, byrow = TRUE)
 }
 
-# S17A: FISH zone assignment and Leiden zones on the two Expt2 sections.
+# S20A: FISH zone assignment and Leiden zones on the two Expt2 sections.
 maldi_zone_panel <- function(pixels, sections) {
   data <- dplyr::bind_rows(lapply(seq_len(nrow(sections)), function(i) {
     part <- pixels[pixels$section == sections$section[i], , drop = FALSE]
@@ -407,7 +407,7 @@ maldi_zone_panel <- function(pixels, sections) {
       strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(1, 1, 1, 1, "mm")))
 }
 
-# ---- Cyp2f2-free zoning check (Experiment 4; Figure S17J-L) ----
+# ---- Cyp2f2-free zoning check (Experiment 4; Figure S22A-C) ----
 #
 # The reported Experiment 4 zones come from Cyp2e1/Cyp2f2 RNA FISH. Because Cyp2f2 expression is male-biased, the
 # check re-zones every core from the lipid images alone: the Leiden pass-2 clusters of the analysis notebook (computed
@@ -508,7 +508,7 @@ maldi_core_label <- function(core, samples) paste(samples$sex[match(core, sample
 
 maldi_core_order <- function(samples) c(samples$core[samples$sex == "Female"], samples$core[samples$sex == "Male"])
 
-# S17J: per core, taurocholate image (bile ducts), FISH zones and lipid-only Leiden zones.
+# S22A: per core, taurocholate image (bile ducts), FISH zones and lipid-only Leiden zones.
 maldi_expt4_zone_maps <- function(pixels, samples) {
   order <- maldi_core_order(samples)
   pixels <- pixels[pixels$core %in% order, , drop = FALSE]
@@ -546,7 +546,7 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
     ggplot2::theme(legend.position = "bottom", legend.box = "horizontal")
 }
 
-# S17K: bile-duct orientation of the Leiden clusters, and agreement of the two zonings per mouse.
+# S22B: bile-duct orientation of the Leiden clusters, and agreement of the two zonings per mouse.
 maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
   palette <- get_color_palette("gonadal")
   sex_colours <- c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])
@@ -589,7 +589,7 @@ maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
   patchwork::wrap_plots(a, b, c, nrow = 1, widths = c(1.1, 1.25, .6))
 }
 
-# S17L: ion effects with FISH zones (x) and lipid-only Leiden zones (y); the four Figure 4 lipids marked.
+# S22C: ion effects with FISH zones (x) and lipid-only Leiden zones (y); the four Figure 4 lipids marked.
 maldi_expt4_zoning_comparison_panel <- function(comparison) {
   summary <- comparison$summary
   summary$measure <- factor(summary$measure, levels = levels(comparison$points$measure))
