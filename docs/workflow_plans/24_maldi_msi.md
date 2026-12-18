@@ -82,6 +82,8 @@ So the sex differences do not depend on Cyp2f2, and the Leiden zones, if anythin
 
 ## Images
 
+Figure 4J, PI 36:2 row (18 December 2026): the hand-made crops were exported from the ¹³C isotope (m/z 862.55; located on the 862.55 image at r = 0.87 female and 0.97 male, against 0.49 and 0.78 at 861.55). `scripts/core/maldi_msi/export_fig4j_pi362_tiles.py` writes replacement tiles at the MS/MS-confirmed m/z 861.55 for the same fields, with the crops' inverted grey scale reproduced as a look-up from section quantile, to `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/figure4_artwork/`. Not part of the workflow run.
+
 Figure S17H–I show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S17E, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope. Their source data (`FigureS17H_display.csv`, `FigureS17I_display.csv`) give, per section and channel, the pixel column read from `data/maldi_msi/expt2/pixels.csv.gz` and the display limits; `FigureS17A_zone_pixels.csv` gives the plotted pixel count per section, method and zone. The per-pixel values stay in the tracked pixel table rather than being copied per panel.
 
 ## Commands

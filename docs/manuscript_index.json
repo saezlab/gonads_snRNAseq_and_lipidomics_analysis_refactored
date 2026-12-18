@@ -825,7 +825,7 @@
       "workflows": [
         "24"
       ],
-      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S17H-I."
+      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S17H-I. The 4J PI 36:2 crops were exported from the 13C isotope (m/z 862.55); replacement tiles at the MS/MS-confirmed m/z 861.55, same fields and grey scale, are in results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/figure4_artwork/ (scripts/core/maldi_msi/export_fig4j_pi362_tiles.py; 18 December 2026)."
     },
     {
       "refs": [
@@ -3911,7 +3911,7 @@
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "42d98509f0ec1694dfe9b5ed5ee45ef8965976eede6ac966906029cd757db278",
       "scripts/core": "64d9ae1370400c0c5dee6e25c853b8cc77e2a9d36a8cff9da280f2062b5480b4",
-      "scripts/core/maldi_msi": "afbf7e9fa0573e9a896bb31e8536dfe3c9051f0ba3daa31ec5010f79814fb4b8",
+      "scripts/core/maldi_msi": "36b3fc13084fde07d59efd99734576cf148378dea883eca599ce4a2242837a94",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
       "scripts/figures": "1e8f66a31af051d2e322b1e93b16204ea2169acf3c1962f2cb12883e65d0a5ef",
       "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",

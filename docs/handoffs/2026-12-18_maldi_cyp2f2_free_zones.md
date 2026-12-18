@@ -41,7 +41,9 @@ reply to Reviewer 3 point 3. The Methods previously said that all zones came fro
 true of Experiment 2 only.
 
 Figure 4I–J stay the hand-assembled crops (James). They are Experiment 2 with an inverted grey scale. The 4J PI 36:2 crops match
-the ¹³C isotope m/z 862.55 better than 861.55 (male r 0.97 against 0.78), while the legend says 861.55; open for James.
+the ¹³C isotope m/z 862.55 better than 861.55 (male r 0.97 against 0.78), while the legend says 861.55. Second commit:
+replacement tiles at 861.55 (the MS/MS precursor), same fields and grey scale, in `results/current/04_.../maldi_msi/figure4_artwork/`
+from the new `export_fig4j_pi362_tiles.py`, for James to place in Illustrator (main figure 4J, PI 36:2 row).
 
 ## Checks
 
