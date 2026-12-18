@@ -67,7 +67,9 @@ def check_canonical_panels(spec, inventory):
     assert panels, "Canonical panel manifest is empty"
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
         "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
-    actual = {path for path in inventory if path.startswith(CANON + "/")}
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels.
+    actual = {path for path in inventory if path.startswith(CANON + "/")
+              and not path.startswith(CANON + "/full_supp_figures/")}
     extra = actual - recorded - {ledger, f"{CANON}/README.md"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}

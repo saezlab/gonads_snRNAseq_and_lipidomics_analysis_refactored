@@ -4,7 +4,7 @@ These individual panels are ready for manual figure assembly and final polishing
 The [manuscript index](../current_panels.md) links panels to analyses. The local catalog at
 `results/runs/manuscript_catalog.json` links plotted data and any matching assembled proofs.
 
-[Panel file checksums](panel_manifest.csv)
+[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)
 
 | Panel | Formats | Workflow |
 | --- | --- | --- |

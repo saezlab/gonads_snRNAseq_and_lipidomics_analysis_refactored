@@ -516,6 +516,26 @@ S7 in a fresh directory. Its layout follows James's grouping, with A and B
 on individual rows and the RNA and lipid hormone-replacement panels C and D
 paired on the last row.
 
+### Full supplementary figure proofs
+
+This report reads the current panels in `results/figure_panels/`, checks each
+PDF against `panel_manifest.csv` and places them in manuscript order, with
+panel letters, on one A4 page per figure in
+`results/figure_panels/full_supp_figures/`. Manuscript figures S6, S10, S15
+and S17 are too long for one page, so `SPLITS` in the script divides them into
+separate figures at their scientific boundaries; later figures are renumbered
+(24 assembled figures from 19) and the README maps every assembled figure back
+to its manuscript panels. Panels without a repository PDF (external artwork or
+pending data in `docs/manuscript_index.json`) become labelled grey
+placeholders. `assembly.csv` records each placement, scale and source hash.
+The catalog refresh keeps this folder; rerun the report after panels change.
+
+```sh
+python3 scripts/reports/assemble_supplementary_figures.py
+```
+
+It needs `pypdf` and `reportlab`.
+
 ### Batch reproduction and manuscript audit
 
 ```sh
