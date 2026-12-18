@@ -156,7 +156,7 @@ def draw_plot(ax, fs):
         ax.text(-0.17, 1 - (2 * i + 1) / len(rows), GLAB[grp], transform=ax.transAxes,
                 ha="right", va="center", fontsize=fs)
     ax.set_ylim(len(rows) - 0.4, -0.6)
-    ax.axvline(50, color="0.75", lw=0.5, ls=(0, (2, 2)), zorder=0)
+    ax.axvline(50, color="0.75", lw=0.5, ls=(0, (2, 2)), zorder=4)  # dashed reference line above the points
     ax.set_xlabel("% analysed tissue area")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)

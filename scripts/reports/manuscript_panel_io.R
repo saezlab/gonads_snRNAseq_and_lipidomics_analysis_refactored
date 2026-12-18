@@ -38,7 +38,28 @@ manuscript_panel_merge_svg_labels <- function(file) {
   writeLines(svg[!joined], file, useBytes = TRUE)
 }
 
+# Dashed reference lines (thresholds, zero lines, identity lines drawn with geom_hline, geom_vline or geom_abline)
+# go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
+# lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
+# patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
+msp_reference_lines_on_top <- function(plot) {
+  if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
+    plot$patches$plots <- lapply(plot$patches$plots, msp_reference_lines_on_top)
+  }
+  if (!ggplot2::is_ggplot(plot) || !length(plot$layers)) return(plot)
+  dashed <- function(layer) {
+    lt <- layer$aes_params$linetype
+    !is.null(lt) && !identical(as.character(lt), "solid") && !identical(as.character(lt), "1") &&
+      !identical(as.character(lt), "blank") && !identical(as.character(lt), "0")
+  }
+  reference <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
+  if (any(reference)) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
+  plot
+}
+
 manuscript_panel_graphics <- function(plot, stem, width, height) {
+  plot <- msp_reference_lines_on_top(plot)
   devices <- list(pdf = manuscript_panel_pdf)
   if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))

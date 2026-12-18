@@ -38,7 +38,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
   Sys.setenv(FCGL_FIGDIR = normalizePath(figdir))
   source(file.path(figdir, "fcgl_theme.R"))
 
-  save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = p,
+  save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = msp_reference_lines_on_top(p),
     width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
 
   # 5G and 5H are main-figure panels, so they follow the first-submission panels of Figure 5 (msp_theme:
@@ -88,9 +88,9 @@ hz_panels <- function(rest, fig5, prog, outdir) {
   s <- fig5$summary
   lab <- sprintf("\u03c1 = %.2f\n%.0f%% same direction",
     s$rho_with_fcg_interaction[s$contrast == "zon_m_testo"], s$pct_same_direction[s$contrast == "zon_m_testo"])
-  # The four classes of 5A-B named in their colours, in place of a legend key, as in 5B.
+  # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and male).
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
-    c("Ovaries PC", "Ovaries PP", "Testes PC", "Testes PP")), collapse = "\u2003")
+    c("Female PC", "Female PP", "Male PC", "Male PP")), collapse = "\u2003")
   h <- ggplot(d, aes(fcg, zon_m_testo)) +
     geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
     geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +

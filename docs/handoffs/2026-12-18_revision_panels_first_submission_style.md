@@ -9,15 +9,43 @@ departed from it and were redrawn. No plotted value changes.
 
 | Panel | Drift | Fix |
 | --- | --- | --- |
-| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn, and both axes are 0.2 pt. The panel is now 40 × 62 mm (was 105 × 61 mm), with the axis title on two lines centred on the whole panel (a plot title, so the first line does not run past the right edge) |
+| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn, and both axes are 0.2 pt. The panel is now 40 × 62 mm (was 105 × 61 mm), with the axis title (7 pt) on two lines centred on the whole panel (a plot title, so the first line does not run past the right edge) |
 | 5G | Drawn in `fcgl_theme` (8.5 pt titles, grey zero line, plain "Males/Females" strips) unlike the rest of Figure 5 | `msp_theme`; Male and Female written bold in their colours; dashed zero line; ticks labelled at −1, 0 and 1; bold-keyword x title |
-| 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys; dashed zero lines; bold-keyword axis titles; sparse tick labels |
+| 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys (Female PC, Female PP, Male PC, Male PP); dashed zero lines; bold-keyword axis titles; sparse tick labels |
 | 6B, 6C, 6E | Interaction p written with a plotmath subscript (p<sub>diet×sex</sub>), which Illustrator opens as separate pieces | "Diet × sex p = …" on one baseline |
 | 6F | y title −log<sub>10</sub>(BH q) as plotmath | Plain "−log10(BH q)", as the other panels write log2 |
 | 6G | Legend keys "higher in males / higher in females" | Legend removed; "Higher in males" and "Higher in females" written in blue and red above the bars |
 | 1J | Correlation annotation at 8 pt, larger than the 7 pt used for in-panel text elsewhere | 7 pt; 20% wider at James's request (50 × 66 mm, was 42 × 66 mm) |
 | 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only and is 71 × 66 mm (was 78 × 66 mm; the bars are 22% wider than in the bars-only first draft). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
 | 1K | Base size 8.5 (titles 8.5 pt, ticks 6.8 pt, strips in grey10), y title without a keyword | Base 8 like the first-submission panels, black 7 pt strips, y title "**SM** log2 ratio"; 20% wider at James's request (47 × 66 mm, was 39 × 66 mm; the S3A copy keeps 39 mm) |
+
+## Dashed reference lines drawn above the data
+
+James asked for dashed reference lines (zero lines, thresholds, the 50% line of 4B) to be brought to the front
+across all plots, as dense points often hid them. `msp_reference_lines_on_top()` in
+`scripts/reports/manuscript_panel_io.R` moves dashed `geom_hline`, `geom_vline` and `geom_abline` layers to the
+top; `manuscript_panel_graphics()` applies it to every panel it saves (patchwork subplots included) and Workflow 33
+calls it in its own save. Dashed lines that encode data (non-significant arrows in 6H, network edges in 5D and
+6K) are not reference lines and keep their place. Figure 4B (matplotlib) draws its 50% line at `zorder=4`.
+
+A scan of every PDF for filled marks drawn over a dashed line now finds none in 1J, 4A, 4B, 4C, 4D, 4H, 5A, 5C,
+5G, 5H, 6F and S17F, which were re-rendered and shelved. Their pixels differ from the previous PDFs only along
+the dashed lines (4A also has its smaller title). Source data are unchanged (Workflow 24 and 33 tables equal the
+tracked ones; 4C, 4D, 5A and 5C equal earlier renders; 4B equals its 9 December run).
+
+Figure 1D was not replaced: the shelf PDF is the original first-submission export, whose thicker dashed line
+already reads above the points, and a fresh render draws a thinner line.
+
+```sh
+Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/style_20261218/dash/saved \
+  --panels=1D,4C,4D,5A,5C
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/style_20261218/dash/maldi
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/dash/workflow33b
+python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py results/runs/workflow23_gdx_rna_fish_20261209/segment_maps \
+  data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv results/runs/workflow23_gdx_rna_fish_20261209/tables/segment_per_slide.csv \
+  results/runs/workflow23_gdx_rna_fish_20261209/tables/segment_tests.csv results/runs/style_20261218/fig4b/Figure4B
+```
+(1J, 4A and 6F as above, into `results/runs/style_20261218/dash/`.)
 
 ## Checks
 
@@ -39,7 +67,7 @@ departed from it and were redrawn. No plotted value changes.
 
 ## Main-figure panels to replace in Illustrator
 
-`results/figure_panels/`: Figure1/Figure1J.pdf, Figure1/Figure1K.pdf, Figure1/Figure1L.pdf, Figure4/Figure4A.pdf,
+`results/figure_panels/`: Figure1/Figure1J.pdf, Figure1/Figure1K.pdf, Figure1/Figure1L.pdf, Figure4/Figure4A.pdf, Figure4/Figure4B.pdf, Figure4/Figure4C.pdf, Figure4/Figure4D.pdf, Figure4/Figure4H.pdf, Figure5/Figure5A.pdf, Figure5/Figure5C.pdf,
 Figure5/Figure5G.pdf, Figure5/Figure5H.pdf, Figure6/Figure6B.pdf, Figure6/Figure6C.pdf,
 Figure6/Figure6E.pdf, Figure6/Figure6F.pdf, Figure6/Figure6G.pdf.
 
