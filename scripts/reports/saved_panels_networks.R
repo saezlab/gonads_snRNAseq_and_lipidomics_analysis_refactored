@@ -198,24 +198,26 @@ msp_sparse_network <- function(panel, io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "3G")) {
-    letter <- substring(panel, 2L)
+  if (panel %in% c("3F", "S12E")) {
+    # Workflow 07 still labels the knockdown rows by their original panels: F = Cyp2d9, G = Cyp2c38. Since
+    # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S12E.
+    letter <- c(`3F` = "G", S12E = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
     score <- stats$ULM_score
     nominal <- stats$nominal_ULM_p
     gene <- stats$gene
-    colour <- GONADAL_COLORS[[if (panel == "3F") "Testes" else "Ovaries"]]
+    colour <- GONADAL_COLORS[[if (letter == "F") "Testes" else "Ovaries"]]
     limits <- c(-1, 1, -10.7, 14.8) # headroom keeps the score box off the points capped at 10
     ticks <- list(x = c(-1, 0, 1), y = c(-10, 0, 10))
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
       sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == gene))
-    labels <- if (panel == "3F") "PC(18:0_20:4)" else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
     y_axis <- c("in vitro", "knockdown effect (t-value)")
-    placement <- if (panel == "3G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
+    placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
       label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
   } else if (panel %in% c("3J", "3K")) {
@@ -275,11 +277,13 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
+  # Figure 3 scatters (and S12E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
+  fig3 <- panel %in% c("3F", "3J", "3K", "S12E")
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
     ggplot2::geom_point(colour = colour, shape = 16, size = .95) +
-    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf("%.3g", score))),
+    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf(if (fig3) "%.2g" else "%.3g", score))),
       family = manuscript_panel_font, size = 7, size.unit = "pt", hjust = .5, vjust = 1, linewidth = .16,
       label.padding = grid::unit(1, "mm"), label.r = grid::unit(0, "mm")) +
     ggplot2::scale_x_continuous(breaks = seq(ticks$x[1L], ticks$x[3L], length.out = 5L), labels = msp_sparse_labels(ticks$x)) +
@@ -292,7 +296,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
     tables$fixed_labels <- merge(points, placement, by = "lipid")[c("lipid", "x", "plot_t", "label_x", "label_y")]
   }
-  msp_panel(p, tables, 59, 62)
+  msp_panel(p, tables, 59, if (fig3) 67 else 62)
 }
 
 msp_networks <- function(panel, io, paths) {

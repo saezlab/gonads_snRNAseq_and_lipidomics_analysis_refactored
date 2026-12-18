@@ -18,9 +18,9 @@
     "S9": "ABC",
     "S10": "ABCD",
     "S11": "AB",
-    "S12": "ABC",
+    "S12": "ABCDE",
     "S13": "ABCD",
-    "S14": "ABCDEF",
+    "S14": "ABCDE",
     "S15": "ABCDEF",
     "S16": "ABC",
     "S17": "ABCDEFGHI",
@@ -574,7 +574,7 @@
       "sections": [
         "03"
       ],
-      "title": "Cyp2d9 and Cyp2c38 knockdown RNA expression",
+      "title": "Cyp2c38 knockdown RNA expression",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -583,7 +583,7 @@
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R"
       ],
-      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test."
+      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Cyp2c38 only since 18 December 2026; Cyp2d9 is Figure S12D."
     },
     {
       "refs": [
@@ -592,7 +592,7 @@
       "sections": [
         "03"
       ],
-      "title": "Cyp2d9 in vitro lipid concordance",
+      "title": "Cyp2c38 in vitro lipid concordance",
       "state": "output",
       "workflows": [
         "04",
@@ -612,18 +612,20 @@
       "sections": [
         "03"
       ],
-      "title": "Cyp2c38 in vitro lipid concordance",
+      "title": "The sex-biased N-acyl chain is the bioactive chain",
       "state": "output",
+      "producer": "07",
       "workflows": [
-        "04",
-        "07"
+        "19"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score.",
-      "producer": "saved_manuscript_panels"
+      "note": "Formerly Figure S14F; moved into Figure 3 on 18 December 2026 in place of the Cyp2d9 knockdown scatter, now drawn in the first-submission style at 59 x 67 mm. From saved tables; nothing refitted."
     },
     {
       "refs": [
@@ -2124,6 +2126,44 @@
     },
     {
       "refs": [
+        "FigS12D"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Cyp2d9 knockdown RNA expression",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_assay_transcripts.R"
+      ],
+      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Split from Figure 3E on 18 December 2026 with the Cyp2d9 scatter (now S12E)."
+    },
+    {
+      "refs": [
+        "FigS12E"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Cyp2d9 in vitro lipid concordance",
+      "state": "output",
+      "workflows": [
+        "04",
+        "07"
+      ],
+      "assets": [
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+      ],
+      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. Moved from Figure 3F to S12E on 18 December 2026, when the C22:0 ceramide panel took the Figure 3 slot.",
+      "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
         "FigS13A"
       ],
       "sections": [
@@ -3450,8 +3490,7 @@
       "refs": [
         "FigS14C",
         "FigS14D",
-        "FigS14E",
-        "FigS14F"
+        "FigS14E"
       ],
       "sections": [
         "03"
@@ -3474,7 +3513,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. S14F: C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S14C: the same C22 peak in CF453 on both diets. S14D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S14E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S11. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged."
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3G (formerly S14F): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S14C: the same C22 peak in CF453 on both diets. S14D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S14E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S11. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged."
     },
     {
       "refs": [
@@ -3770,7 +3809,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "921025cc60297aa55d88b12547a61bdd2e56ab486968fc3a04a5f8fce8e6b01d",
+      "07": "03d2b1bc7453c824fb2590902252bb9bc42236eac8613bac52a6cb3607c7d320",
       "07b": "06e94547a01ef1cb1cf790c6013958625a6bef6ebbba043ac3c496d93ca4ac8d",
       "07c": "af6caf1c2bb5513c3b01c482367376022b5fb5f64cf39f8af882e00b08b56f51",
       "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
@@ -3783,30 +3822,30 @@
       "15": "90290fbf552d7e6b86e15664de517337cdad7351ad5dd8df072ffba2fcf63343",
       "16": "db306707a422268434d80035eb6642f7688adb4b30dbe4a8170e92d753b0abfb",
       "17": "2126f1942baac0db58dd68dd7ed5b819cc69e59797852569cdb2d2ff9e3c1702",
-      "18": "e2c830baca891b3c393dc51a1af57c08ef5ce2eed002e40e3cc5df85ef7f8fac",
-      "19": "895e63756f89e57855935e205b999a9b1b71c406d8b2f6919389c082008c0b2d",
-      "23": "9e181bd0b7b581d0418e33d24b960af36e99f831d35ec505e995dcee71a57ba3",
+      "18": "5dc6184e2511547c2358a8246d24b1cc487244a74a2ca0de014a32c13c58332e",
+      "19": "b29d9afe1c0068745e8c97eae5df2603748957b7997c8b17bc9da48979c86883",
+      "23": "0534e193e14e8bedcae6ae59d189cd9b72fd54dc2e23a208cbd54f5cf57a9d35",
       "24": "093d531ec1cc3f5f9e4fe86c96a6975bb0cc3b17a4000e57311be8e2c51ad2db",
       "25": "b1e4dca96e30516323e4fa59e64c307352f9c654f0f8862977099703ae79e205",
-      "26": "28199c200d6ce1fb191c65dfcff8744bf8abed0d9cd7d20b9ed77f3c5002d50e",
+      "26": "e07d08f757541627d4d2af002b8e6272ea2533399c44d271b6303f2ba0bfba4a",
       "27": "965a03ca2c72a03ae6f09b6e8057a213db86c9d7f3e8ec745ce77dfefc1a1f28",
       "28": "12f76d797a67e09cec3f8d348e7981075e8c96d234ae961fc8d39d50bf49c518",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "3efcf2b3ca126b413fd4067339bb485ff7506b4ce9445c96900b5497ab5f22cc",
+      "30": "dddd88458cf623f7676bff54eb1d43de3b50da4f22232a43df3866dce39a0013",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "e37b87eb5dcd8ef79aeb1d115aff607f9f618d21eb0ffdbc75afa74f14257ca4",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
-      "6BE_revised": "8265fdd4430ee60051d423c2b88ad9b89f67b9aecb2f5c3c465a95e3647f82a1",
+      "6BE_revised": "b533a867dbf7a2df9830b943241d688be5a49869f78c97e6f124c69eb1ec75e2",
       "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "b981be46a8231ec42fae9dadecda5e8ac7501741f99f6254bb3509185a85ca3d",
+      "MOON_MANUSCRIPT": "148419cba378790ab59fcb5fe3b3b801c0490e9cc5873c988eb0c22ae41164d0",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "998846cab8ed36d0f692a4bee8fa324564981b8339979ccdb59fedbbbf446d06"
+      "saved_manuscript_panels": "50cf2a26d663f97153b0b30c2c02c4281d8dd11f9000a30d2c3a683ad167212d"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

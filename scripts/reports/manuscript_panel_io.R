@@ -52,6 +52,21 @@ msp_reference_lines_on_top <- function(plot) {
     !is.null(lt) && !identical(as.character(lt), "solid") && !identical(as.character(lt), "1") &&
       !identical(as.character(lt), "blank") && !identical(as.character(lt), "0")
   }
+  # Confidence bands (geom_smooth with its band, geom_ribbon) go just above the last point layer so that dense
+  # points do not hide them (James, 18 December 2026); labels and segments drawn after the points stay on top.
+  band <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, "GeomRibbon") || (inherits(layer$stat, "StatSmooth") && !isFALSE(layer$stat_params$se)),
+    logical(1))
+  points <- which(vapply(plot$layers, function(layer) inherits(layer$geom, "GeomPoint"), logical(1)))
+  if (any(band) && length(points)) {
+    last <- max(points)
+    order <- seq_along(plot$layers)
+    moved <- which(band & order < last)
+    if (length(moved)) {
+      kept <- setdiff(order, moved)
+      plot$layers <- plot$layers[append(kept, moved, after = which(kept == last))]
+    }
+  }
   reference <- vapply(plot$layers, function(layer)
     inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
   if (any(reference)) plot$layers <- c(plot$layers[!reference], plot$layers[reference])

@@ -476,9 +476,9 @@ PANELS = [
  ("3", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig3B"),
  ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
  ("3", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "-", "Fig3D"),
- ("3", "E", "Cyp2d9 / Cyp2c38 knockdown RNA levels", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
- ("3", "F", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3F"),
- ("3", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3G"),
+ ("3", "E", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
+ ("3", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3F"),
+ ("3", "G", "Sex bias by sphingolipid N-acyl chain length, and genes changed by each applied lipid", ["FCG_LIP", "LIPTREAT"], "-", "Fig3G"),
  ("3", "H", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig3H"),
  ("3", "I", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig3I"),
  ("3", "J", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig3J"),
@@ -568,6 +568,8 @@ PANELS = [
  ("S12", "A", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS12B"),
  ("S12", "C", "KD efficiency of 5 prespecified designs", ["KD_CSB336"], "-", "FigS12C"),
+ ("S12", "D", "Cyp2d9 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "FigS12D"),
+ ("S12", "E", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "FigS12E"),
  ("S13", "A", "Lipidomic KD response scored vs network prediction", ["KD_ALL"], "-", "FigS13A"),
  ("S13", "B", "Transcript checks of prespecified designs", ["KD_CSB336"], "-", "FigS13B"),
  ("S13", "C", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS13C"),
@@ -577,7 +579,6 @@ PANELS = [
  ("S14", "C", "Sex bias by sphingolipid N-acyl chain length on each diet", ["WD"], "-", "FigS14C"),
  ("S14", "D", "Lipid delivery against transcriptional response", ["LIPTREAT"], "-", "FigS14D"),
  ("S14", "E", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS14E"),
- ("S14", "F", "Sex bias by sphingolipid N-acyl chain length, and genes changed by each applied lipid", ["FCG_LIP", "LIPTREAT"], "-", "FigS14F"),
  ("S15", "A", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS15A"),
  ("S15", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS15B"),
  ("S15", "C", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS15C"),
@@ -676,7 +677,7 @@ disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S15A, S15D, S18B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores; mice per core not documented; tests treat cells as replicates.", "medium")
-disc("Fig 3E, 3F-G, 5E-F, S10C-D, S12B, S18C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+disc("Fig 3E-F, 5E-F, S10C-D, S12B, S12D-E, S18C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
      "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends.", "low")
 disc("Fig S13C / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions), but n differs between rounds; not stated in the legend.", "low")

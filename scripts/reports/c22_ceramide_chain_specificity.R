@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figures S14C-F) ###
+### C22:0 ceramide chain specificity (Figures 3G and S14C-E) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -7,7 +7,7 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   S14F C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
+#   3G   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and it is the only applied chain that changed transcription.
 #   S14C The same male bias at C22 replicates in CF453, an independent cohort, on
 #        both diets.
@@ -33,7 +33,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/FigureS14/ and tables to
+# Writes panels to results/figure_panels/Figure3/ (3G) and FigureS14/ (C-E) and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/
 # chain_specificity/tables/.
 
@@ -59,6 +59,8 @@ out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_supp <- repo("results/figure_panels/FigureS14")
+panel_main <- repo("results/figure_panels/Figure3")
+source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: the repository convention is ovaries red, testes blue
 ## (scripts/figures/figure_s3.R, figure_s11.R). Up/down of a treatment effect
@@ -131,40 +133,46 @@ applied <- de[!is.na(de$C), ]           # the four ceramide arms; SM and LPS are
 write.csv(applied[, c("contrast", "C", "up", "down", "total")],
           file.path(out_tab, "applied_chain_transcriptional_response.csv"), row.names = FALSE)
 
-x_lim <- c(13.4, 26.6)
-x_brk <- seq(14, 26, 2)
+## Figure 3G (was S14F until 18 Dec 2026, when it replaced the Cyp2d9 knockdown
+## scatter in Figure 3): first-submission panel style (msp_theme, Arial, plain
+## axis titles at James's request, sparse tick labels, colour key as coloured words),
+## 59 x 67 mm like Figure 3F.
+x_lim <- c(15, 27)
+x_brk <- seq(16, 26, 2)
+msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
+sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
 p_top <- ggplot(chain, aes(C, median_t)) +
-  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey50") +
-  geom_line(linewidth = 0.4, colour = "grey45") +
-  geom_point(aes(fill = bias), shape = 21, size = 1.7, stroke = 0.3, colour = "black") +
-  scale_fill_manual(values = c(Male = MALE, Female = FEMALE), name = NULL) +
+  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_line(linewidth = 0.35, colour = "grey45") +
+  geom_point(aes(colour = bias), shape = 16, size = 1.4) +
+  scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
   annotate("text", x = 22, y = chain$median_t[chain$C == 22], label = "C22", colour = MALE,
-           vjust = -1.1, size = pt(FCG$annot), family = FCG$family, fontface = "bold") +
+           vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
+  annotate("text", x = 27, y = c(-14.2, -17.4), hjust = 1, size = msp_fs, family = manuscript_panel_font,
+           label = c("male-biased", "female-biased"), colour = c(MALE, FEMALE)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
-  scale_y_continuous(labels = function(y) sub("-", "−", y),
-                     expand = expansion(mult = c(0.08, 0.30))) +
+  scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5), labels = sparse(c(-15, 0, 5))) +
   labs(x = NULL, y = "Sex effect in vivo\n(median t)") +
-  fcgl_theme() +
-  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
-        axis.line.x = element_blank(),
-        legend.position = "inside", legend.position.inside = c(0.13, 0.80),
-        plot.margin = margin(1, 1, 0, 1))
+  msp_theme() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
+        plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
 p_bot <- ggplot(applied, aes(C, total)) +
-  geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.4, colour = "grey45") +
-  geom_point(aes(fill = C == 22), shape = 21, size = 1.7, stroke = 0.3, colour = "black") +
-  geom_text(aes(label = format(total, big.mark = ","), vjust = ifelse(total > 100, -0.7, -0.9)),
-            size = pt(FCG$annot_small), family = FCG$family) +
-  scale_fill_manual(values = c("TRUE" = MALE, "FALSE" = GREY), guide = "none") +
-  scale_x_continuous(limits = x_lim, breaks = x_brk) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.22))) +
+  geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
+  geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
+  geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
+            family = manuscript_panel_font) +
+  scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
+  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
+  scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
+                     expand = expansion(mult = c(0, 0))) +
   labs(x = "N-acyl chain length (carbons)", y = "Genes changed\nin vitro") +
-  fcgl_theme() +
-  theme(plot.margin = margin(0, 1, 1, 1))
+  msp_theme() +
+  theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
-p_s14f <- p_top / p_bot + plot_layout(heights = c(1.25, 1))
-fcgl_save(p_s14f, "FigureS14F.pdf", 72, 64, dir = panel_supp)
+p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
+manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 59, 67)
 
 ## ---- S14C: the male bias at C22 replicates in CF453 ------------------------
 

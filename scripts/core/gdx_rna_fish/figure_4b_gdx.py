@@ -18,6 +18,8 @@ analysed tissue, and among positions within 1% of that, the one closest to the
 tissue centroid. Each field's own % PP is written to <out_prefix>_fields.csv
 next to the section's. Excluded tissue (edge band, folds, debris) is black,
 like the background.
+Dot-plot rows: PC block (female sham, male sham, male GDX), then PP block in the
+same order, so the GDX vs male sham PP comparison sits on adjacent rows.
 Bars are group means, which is what the Welch test compares (the original used
 medians). Open circles = GDX. PC = 100 - PP of the analysed tissue (two-probe
 local-z rule). The p value is the Welch test in segment_tests.csv (GDX vs male
@@ -74,7 +76,8 @@ assert len(maps) == 17
 um = maps[0]["um"]
 assert all(abs(m["um"] / um - 1) < 1e-3 for m in maps)
 
-rows = [(grp, z) for grp in GROUPS for z in ("PC", "PP")]
+rows = [(grp, z) for z in ("PC", "PP") for grp in GROUPS]      # PC block, then PP block
+YPOS = [0, 1, 2, 3.6, 4.6, 5.6]                                  # gap between the two blocks
 pts = []
 for i, (grp, z) in enumerate(rows):
     for _, r in seg.loc[seg.group == grp].iterrows():
@@ -142,30 +145,30 @@ def draw_plot(ax, fs):
     for i, (grp, z) in enumerate(rows):
         col = PAL[grp][0 if z == "PC" else 1]
         d = pts.loc[pts.row == i]
-        y = i + rng.uniform(-0.1, 0.1, len(d))
-        ax.scatter(d.pct_area, y, s=12, linewidths=0.9, zorder=3,
+        y = YPOS[i] + rng.uniform(-0.15, 0.15, len(d))
+        ax.scatter(d.pct_area, y, s=22, linewidths=1.0, zorder=3,
                    facecolors="white" if grp == "m_g_v" else col, edgecolors=col)
         m = summ.loc[summ.row == i, "mean_pct"].iloc[0]
-        ax.plot([m, m], [i - 0.32, i + 0.32], color=col, lw=1.2, zorder=2)
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([z for _, z in rows])
+        ax.plot([m, m], [YPOS[i] - 0.38, YPOS[i] + 0.38], color=col, lw=1.6, zorder=2)
+    ax.set_yticks(YPOS)
+    ax.set_yticklabels([GLAB[g] for g, _ in rows])
     for t, (grp, z) in zip(ax.get_yticklabels(), rows):
         t.set_color(PAL[grp][0 if z == "PC" else 1])
     ax.tick_params(axis="y", length=0, pad=2)
-    for i, grp in enumerate(GROUPS):
-        ax.text(-0.17, 1 - (2 * i + 1) / len(rows), GLAB[grp], transform=ax.transAxes,
-                ha="right", va="center", fontsize=fs)
-    ax.set_ylim(len(rows) - 0.4, -0.6)
+    for z, ys in (("PC", YPOS[:3]), ("PP", YPOS[3:])):
+        ax.text(-0.40, 1 - (np.mean(ys) + 0.6) / (YPOS[-1] + 1.2), z, transform=ax.transAxes,
+                ha="center", va="center", rotation=90, fontsize=fs, fontweight="bold")
+    ax.set_ylim(YPOS[-1] + 0.6, -0.6)
     ax.axvline(50, color="0.75", lw=0.5, ls=(0, (2, 2)), zorder=4)  # dashed reference line above the points
     ax.set_xlabel("% analysed tissue area")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     x = pts.pct_area.max() + 0.6
-    ya, yb = rows.index(("m_s_v", "PP")), rows.index(("m_g_v", "PP"))
-    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5)
-    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs - 1)
-    ax.set_xlim(41, 66)
-    ax.set_xticks([45, 50, 55, 60])
+    ya, yb = YPOS[rows.index(("m_s_v", "PP"))], YPOS[rows.index(("m_g_v", "PP"))]
+    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5, clip_on=False)
+    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs - 1, clip_on=False)
+    ax.set_xlim(41, 59)
+    ax.set_xticks([45, 50, 55])
 
 
 FS = 7.5
@@ -177,10 +180,12 @@ fig_w = 62 / 25.4
 left, right = 0.27, 0.97
 img_w = (right - left) * fig_w
 img_h = img_w * CH / CW
-plot_h = 44 / 25.4
+plot_h = 50 / 25.4
+plot_right = 0.83                       # room for the p value right of the axis
 fig_h = img_h + plot_h + 0.12
 fig = plt.figure(figsize=(fig_w, fig_h))
-axi = fig.add_axes([left, 1 - (img_h + 0.04) / fig_h, right - left, img_h / fig_h])
+img_left = (left + plot_right) / 2 - (right - left) / 2   # image centred over the dot-plot axes, same size
+axi = fig.add_axes([img_left, 1 - (img_h + 0.04) / fig_h, right - left, img_h / fig_h])
 axi.imshow(comp, interpolation="none", aspect="equal")
 axi.set_axis_off()
 for r_i, grp in enumerate(GROUPS):
@@ -192,14 +197,14 @@ x1 = CW - gap - w / 2 + bar / 2
 yb_ = CH - gap - h / 2
 axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2, solid_capstyle="butt")
 axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS - 1.5)
-axp = fig.add_axes([left, 0.36 / fig_h * 1.0 + 0.0, right - left, (plot_h - 0.45) / fig_h])
+axp = fig.add_axes([left, 0.36 / fig_h, plot_right - left, (plot_h - 0.45) / fig_h])
 draw_plot(axp, FS)
 fig.savefig(f"{out}.pdf", dpi=600)
 plt.close(fig)
 
 # plot only
-fig, ax = plt.subplots(figsize=(62 / 25.4, 50 / 25.4))
-fig.subplots_adjust(left=left, right=right, top=0.97, bottom=0.2)
+fig, ax = plt.subplots(figsize=(62 / 25.4, 56 / 25.4))
+fig.subplots_adjust(left=left, right=plot_right, top=0.97, bottom=0.18)
 draw_plot(ax, FS)
 fig.savefig(f"{out}_plot.pdf")
 plt.close(fig)

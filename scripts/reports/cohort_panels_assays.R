@@ -18,7 +18,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("3E" = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
+  required <- list("3E" = "april", S12D = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
     S3B = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S6F = c("fcg", "gdx"),
     S12B = "april", S12C = "csb336", S13B = "csb336", S13D = c("april", "csb336"),
     S14A = "csb335", S18C = c("april", "markers"))
@@ -58,7 +58,9 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, c("Cyp2d9", "Cyp2c38"))
+    # Since 18 December 2026 Figure 3E shows Cyp2c38 only; the Cyp2d9 knockdown is Figure S12D.
+    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, "Cyp2c38")
+    if ("S12D" %in% panels) result$panels[["S12D"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S12B" %in% panels) result$panels[["S12B"]] <- assay_april_markers(counts)
     if ("S18C" %in% panels) result$panels[["S18C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))

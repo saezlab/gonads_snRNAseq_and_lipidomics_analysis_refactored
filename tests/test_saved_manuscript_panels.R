@@ -44,9 +44,11 @@ stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
-for (label in c("3F", "3G", "3J", "3K", "5F")) {
+for (label in c("3F", "S12E", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  n <- switch(label, `3F` = 210L, S12E = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  # 3F is the Cyp2c38 knockdown, S12E the Cyp2d9 knockdown (formerly 3G and 3F)
+  if (label %in% c("3F", "S12E")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", S12E = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
 }

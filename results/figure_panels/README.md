@@ -30,7 +30,7 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -110,6 +110,8 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S12A](../current_panels.md#figs12a) | [PDF](FigureS12/FigureS12A.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
 | [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S12C](../current_panels.md#figs12c) | [PDF](FigureS12/FigureS12C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S12D](../current_panels.md#figs12d) | [PDF](FigureS12/FigureS12D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S12E](../current_panels.md#figs12e) | [PDF](FigureS12/FigureS12E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S13B](../current_panels.md#figs13b) | [PDF](FigureS13/FigureS13B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S13C](../current_panels.md#figs13c) | [PDF](FigureS13/FigureS13C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S13D](../current_panels.md#figs13d) | [PDF](FigureS13/FigureS13D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -118,7 +120,6 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S14C](../current_panels.md#figs14c) | [PDF](FigureS14/FigureS14C.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S14D](../current_panels.md#figs14d) | [PDF](FigureS14/FigureS14D.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S14E](../current_panels.md#figs14e) | [PDF](FigureS14/FigureS14E.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
-| [S14F](../current_panels.md#figs14f) | [PDF](FigureS14/FigureS14F.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
 | [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15C](../current_panels.md#figs15c) | [PDF](FigureS15/FigureS15C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15E](../current_panels.md#figs15e) | [PDF](FigureS15/FigureS15E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

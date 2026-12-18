@@ -88,3 +88,82 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_
 ```
 
 The PDFs were copied to `results/figure_panels/` and their rows in `panel_manifest.csv` rehashed.
+
+## Figure 4B dot plot regrouped (afternoon)
+
+`scripts/core/gdx_rna_fish/figure_4b_gdx.py`: the six dot-plot rows are now a PC block (♀ sham, ♂ sham,
+♂ GDX) and a PP block in the same order, with a gap between blocks and bold vertical PC/PP labels; row
+labels are the group names in the zone colour. Larger dots (s = 22) and mean bars, x axis 41–59 (ticks
+45/50/55); the GDX vs male sham PP bracket now joins adjacent rows. The section images above are unchanged.
+Plotted values are identical to the previous shelf panel (points, fields and summary compared; only the
+`row` index in `Figure4B_points.csv`/`Figure4B_summary.csv` follows the new order). Re-rendered from the
+saved segmentation with the fish env:
+
+```sh
+D=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish
+python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py $D/segment_maps data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv \
+  $D/tables/segment_per_slide.csv $D/tables/segment_tests.csv <out>/Figure4B
+```
+
+## Figures 3F, 3G, 3J, 3K taller (afternoon)
+
+`scripts/reports/saved_panels_networks.R` (`msp_lipid_validation`): the four Figure 3 concordance scatters
+are now 59 × 67 mm (were 59 × 62) to fill the row height next to D/E and H/I, and their ULM score boxes
+use two significant figures (−0.37, −4.3, 0.33, −5.7), as the manuscript text and the previous shelf
+panels do; the code had printed three since 73602a9 but these panels had not been re-shelved since.
+Figure 5F uses the same function and is unchanged (62 mm, −6.79). Panel text is otherwise identical.
+
+```sh
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=3F,3G,3J,3K,5F --output=results/runs/fig3_taller_20261218c
+```
+
+## Figure 3 reorganised: C22 ceramide in, Cyp2d9 to the supplement (evening)
+
+James (18 Dec): replace the Cyp2d9 knockdown scatter with the C22 ceramide result, in the in vitro row
+after the Cyp2c38 knockdown (that is where the text describes it); move the Cyp2d9 half of 3E to the
+supplement as well. No values change; only panels move.
+
+| Now | Was | Producer |
+| --- | --- | --- |
+| 3E Cyp2c38 knockdown RNA (30 × 42 mm) | 3E right half | Workflow 19 `--cohort=assays` |
+| 3F Cyp2c38 knockdown lipid concordance | 3G | saved_manuscript_panels (data rows still labelled G in `Fig3FG_matched_*.csv`) |
+| 3G C22 chain specificity (59 × 67 mm, msp_theme, plain axis titles) | S14F | `c22_ceramide_chain_specificity.R` |
+| S12D Cyp2d9 knockdown RNA | 3E left half | Workflow 19 `--cohort=assays` |
+| S12E Cyp2d9 knockdown lipid concordance | 3F | saved_manuscript_panels |
+| S14 ends at E | S14F removed | |
+
+Index, `current_panels.md`, panel README, Workflow 07 plan, tests and Table S30 (regenerated and
+promoted; its input hash matches the final index) follow the new letters. Running the C22 script also
+re-saves S14C–E; they were pixel-identical to the committed files and were restored.
+
+## Confidence bands above the points (evening)
+
+James: "bring the error bands … to the front". `msp_reference_lines_on_top()` in
+`manuscript_panel_io.R` now also moves confidence bands (`geom_ribbon`, `geom_smooth` with its band) to just
+above the last point layer, so they cover dense points; labels drawn after the points stay on top and dashed
+reference lines stay topmost. It runs for every panel saved by `manuscript_panel_graphics()` and for
+Workflow 33. Re-rendered and shelved, text unchanged: 1C, 1E–H, S1C, S1F–H, S2A, 2D, S6A, 3F, 3J, 3K, 5F,
+S12E (saved_manuscript_panels) and 5H (Workflow 33).
+
+**Not re-rendered: 2K and S8B.** Their Workflow 19 human path refits GSE210077, which is not
+reproducible run to run (human t moves by up to 0.23), so re-rendering would change plotted values. They
+get bands on top at the next deliberate human re-run.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=3E,S12D \
+  --april=data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
+  --output=results/runs/fig3e_split_20261218
+Rscript scripts/reports/c22_ceramide_chain_specificity.R
+Rscript scripts/reports/render_saved_manuscript_panels.R \
+  --panels=1C,1E,1F,1G,1H,S1C,S1F,S1G,S1H,S2A,2D,S6A,3F,3J,3K,5F,S12E --output=results/runs/bands_front_20261218
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/bands_front_20261218_w33
+python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_table_s30_20261218_fig3c
+```
+
+Main-figure panels for Illustrator: 1C, 1E–H, 2D, 3E, 3F, 3G, 3J, 3K, 4B, 5F, 5H. Panel 3D (manual
+schematic) needs a lipid-treatment arm.
+
+## Figure 4B section images centred over the dot plot (late)
+
+`figure_4b_gdx.py`: the black rectangle of section fields keeps its size but is now centred over the
+dot-plot axes (it was left-aligned with them and ran past their right end). Plotted values unchanged.
