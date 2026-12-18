@@ -121,9 +121,8 @@ plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
-  # 1L: 30% taller than the 66 mm of the combined panel, with the left axis line drawn.
-  if (!agreement_text) return(msp_panel(means + ggplot2::theme(axis.line.y = ggplot2::element_line(linewidth = .25)),
-    list(classes = classes), 58, 66 * 1.3))
+  # 1L: 22% wider than the 58 mm of the bars alone.
+  if (!agreement_text) return(msp_panel(means, list(classes = classes), 58 * 1.22, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
 }

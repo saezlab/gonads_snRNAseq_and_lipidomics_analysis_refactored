@@ -9,14 +9,14 @@ departed from it and were redrawn. No plotted value changes.
 
 | Panel | Drift | Fix |
 | --- | --- | --- |
-| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The panel is now 50 × 48 mm (was 105 × 61 mm) |
+| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn. The panel is now 50 × 62 mm (was 105 × 61 mm) |
 | 5G | Drawn in `fcgl_theme` (8.5 pt titles, grey zero line, plain "Males/Females" strips) unlike the rest of Figure 5 | `msp_theme`; Male and Female written bold in their colours; dashed zero line; ticks labelled at −1, 0 and 1; bold-keyword x title |
 | 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys; dashed zero lines; bold-keyword axis titles; sparse tick labels |
 | 6B, 6C, 6E | Interaction p written with a plotmath subscript (p<sub>diet×sex</sub>), which Illustrator opens as separate pieces | "Diet × sex p = …" on one baseline |
 | 6F | y title −log<sub>10</sub>(BH q) as plotmath | Plain "−log10(BH q)", as the other panels write log2 |
 | 6G | Legend keys "higher in males / higher in females" | Legend removed; "Higher in males" and "Higher in females" written in blue and red above the bars |
 | 1J | Correlation annotation at 8 pt, larger than the 7 pt used for in-panel text elsewhere | 7 pt |
-| 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only, draws the left axis line and is 58 × 86 mm (was 78 × 66 mm: 30% taller to fill the space of the old panel). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
+| 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only and is 71 × 66 mm (was 78 × 66 mm; the bars are 22% wider than in the bars-only first draft). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
 | 1K | Base size 8.5 (titles 8.5 pt, ticks 6.8 pt, strips in grey10), y title without a keyword | Base 8 like the first-submission panels, black 7 pt strips, y title "**SM** log2 ratio" |
 
 ## Checks
@@ -47,13 +47,13 @@ Figure6/Figure6E.pdf, Figure6/Figure6F.pdf, Figure6/Figure6G.pdf.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg --input=data/cohorts/fcg --panels=4A \
-  --output=results/runs/style_20261218/fcg
+  --output=results/runs/style_20261218/fcg_tall
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 --input=data/cohorts/cf453 \
   --panels=6B,6C,6E --output=results/runs/style_20261218/cf453
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
   --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1J,1K --output=results/runs/style_20261218/plasma
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
-  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1L --output=results/runs/style_20261218/plasma_1L_tall
+  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1L --output=results/runs/style_20261218/plasma_1L_wide
 Rscript scripts/reports/cf453_revised_figure6.R --output=results/runs/style_20261218/fig6_revised
 Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/style_20261218/sex_bias_by_diet
 Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/workflow33

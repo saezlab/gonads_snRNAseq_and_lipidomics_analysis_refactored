@@ -101,8 +101,9 @@ fcg_composition_panel <- function(d) {
     ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .08), clip = "off") +
     ggplot2::labs(x = "Proportion of all hepatocyte\nnuclei per mouse", y = NULL) + msp_theme() +
     ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
-      axis.line.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank())
-  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50, 48)
+      axis.ticks.y = ggplot2::element_blank())
+  # 30% taller than the first 48 mm draft, to fill the space of the earlier panel; left axis line drawn.
+  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50, 48 * 1.3)
 }
 
 fcg_score_panel <- function(d) {
