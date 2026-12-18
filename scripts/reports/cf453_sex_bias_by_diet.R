@@ -8,8 +8,9 @@
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
 #   Genes: whole-hepatocyte pseudobulk counts, TMM log2 CPM. Lipids: log2 abundance.
 # 6G, right. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05).
-# S19D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the 20 classes of the
-#   association heatmap. All lipids count, not only those with a sex bias in FCG. BH over the 20 classes.
+# S19D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
+#   least five species in CF453 (scripts/core/lipid_classes.R). All lipids count, not only those with a sex bias in FCG.
+#   BH over the classes shown.
 # Tests: diet x sex term of lm(mean per mouse ~ sex * diet), as for the phenotypes in 6B, 6C and 6E. Freedman-Lane
 #   permutation p values (residuals of the additive model) are saved beside them. Shuffling the diet labels themselves
 #   is not valid here: it also shuffles the diet effect that both sexes share, which makes the test too conservative.
@@ -24,6 +25,7 @@ source("scripts/support_functions.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/core/wdsd_intake.R")
+source("scripts/core/lipid_classes.R")
 source("scripts/core/pseudobulk_csv.R")
 
 sbd_paths <- function() c(
@@ -78,10 +80,11 @@ sbd_gap <- function(name, x, direction, male, western) {
     features = c(length(direction), sum(direction > 0), sum(direction < 0)), d, change_percent = 100 * (d$WD / d$SD - 1))
 }
 
-# Classes in the order of Figure 1 and the association heatmap: FAHFA takes the place of LPG, which has one species here.
+# Classes in the order of Figure 1 (FCG class enrichment), kept when they have at least lipid_class_min_species species
+# here (scripts/core/lipid_classes.R). FAHFA species are in FA.
 sbd_classes <- function(lipid, lipid_class, order, male, western, interaction_q) {
-  order[order == "LPG"] <- "FAHFA"
-  stopifnot(length(order) == 20L, !anyDuplicated(order), all(order %in% lipid_class))
+  order <- order[order %in% names(which(table(lipid_class) >= lipid_class_min_species))]
+  stopifnot(length(order) >= 15L, !anyDuplicated(order))
   member <- vapply(order, function(k) (lipid_class == k) / sum(lipid_class == k), numeric(nrow(lipid)))
   d <- sbd_test(crossprod(member, lipid), male, western)
   data.frame(lipid_class = order, lipids = as.integer(table(factor(lipid_class, order))), d, q = stats::p.adjust(d$p, "BH"),

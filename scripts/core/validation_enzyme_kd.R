@@ -3,6 +3,7 @@
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
+source("scripts/core/lipid_classes.R")
 EKD_ROOT <- "data/metabolomics/enzyme_knockdown"
 EKD_DELIVERY <- file.path(EKD_ROOT, "20261111_Lipidomics_Hepatocytes_Exp2")
 EKD_SAMPLES <- file.path(EKD_ROOT, "samples.csv")
@@ -71,7 +72,7 @@ ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
   ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
   values <- do.call(rbind, lapply(parts, `[[`, "values"))
   ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
+  ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
   fate <- rep("", nrow(ledger))
   fate[startsWith(ledger$metabolite_name, "IS") | ledger$ontology == "IS"] <- "internal_standard"
   fate[fate == "" & grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", ledger$metabolite_name)] <- "isotope_labelled"

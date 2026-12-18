@@ -1,4 +1,5 @@
 # Saved-table validation and display data for the revised manuscript Figure 6.
+source("scripts/core/lipid_classes.R")
 cf6_revised_contexts <- c("female_PC", "female_PP", "male_PC", "male_PP")
 cf6_revised_q <- 0.05
 
@@ -66,8 +67,9 @@ cf6_revised_classes <- function(data, class_order, lipids, programmes) {
     stop("Figure 6J class estimates must cover the same lipid and anchor programmes as Figures 6F and 6H.",
          call. = FALSE)
   }
+  # Figure 1 class order, classes with at least lipid_class_min_species species (scripts/core/lipid_classes.R).
   class_sequence <- class_order$lipid_class
-  class_sequence[class_sequence == "LPG"] <- "FAHFA"
+  class_sequence <- class_sequence[class_sequence %in% names(n_lipids)[n_lipids >= lipid_class_min_species]]
   if (length(class_sequence) < 2L || anyNA(class_sequence) || anyDuplicated(class_sequence) ||
       any(!class_sequence %in% data$lipid_class)) {
     stop("Figure 6J needs a unique display order of classes present in the saved estimates.", call. = FALSE)

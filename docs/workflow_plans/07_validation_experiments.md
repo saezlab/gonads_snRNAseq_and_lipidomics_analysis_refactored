@@ -365,3 +365,14 @@ It uses the documented normal-theory t interval (mean plus/minus the
 t-quantile times its standard error) and was checked against `stats::t.test`.
 This is a rendering dependency repair; ULM and regression calculations are
 unchanged. Final warning logs contain no failed statistical plotting layers.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`validation_enzyme_kd.R` uses it for CSB334 and CSB335; there it only merges CoQ8 and CoQ9. Tables S15 and S31 keep the old CoQ8/CoQ9 labels until the next run of `--enzyme-kd-only` and `--lipid-treatment-only`; no panel shows these classes.

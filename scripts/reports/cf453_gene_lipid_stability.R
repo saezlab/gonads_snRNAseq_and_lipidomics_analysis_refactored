@@ -21,6 +21,7 @@ source("scripts/core/pseudobulk_csv.R")
 source("scripts/core/cf453_diet_impact.R")
 source("scripts/core/cf453_revised_figure6.R")
 source("scripts/core/cf453_revised_figure6_plots.R")
+source("scripts/core/lipid_classes.R")
 
 gls_blocks <- data.frame(context = c("female_PC", "female_PP", "male_PC", "male_PP"),
   male = c(FALSE, FALSE, TRUE, TRUE), zone = c("Pericentral", "Periportal", "Pericentral", "Periportal"),
@@ -233,7 +234,7 @@ gls_panel_6i <- function(result) {
 
 gls_panel_6j <- function(classes, class_order) {
   order <- unique(class_order$lipid_class)
-  order <- ifelse(order == "LPG", "FAHFA", order); order <- order[order %in% classes$lipid_class]
+  order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
   n <- d$n_lipids[match(order, d$lipid_class)]
   d$x <- match(d$lipid_class, order); d$y <- 5L - match(d$context, gls_blocks$context)

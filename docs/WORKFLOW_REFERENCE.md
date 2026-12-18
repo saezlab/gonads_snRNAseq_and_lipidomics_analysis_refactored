@@ -549,7 +549,7 @@ Rscript scripts/workflows/05_zonation_analysis.R --cohort=gdx --output=results/r
 - Workflow 07 uses the expanded-marker FCG result. Workflow 17 offers a batch run.
 - Retrospective comparisons and Workflows 12/13 use explicit archive references.
 
-**Code checked:** [scripts/workflows/05_zonation_analysis.R](../scripts/workflows/05_zonation_analysis.R), [scripts/core/zonation_inputs.R](../scripts/core/zonation_inputs.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/zonation_update_gdx.R](../scripts/core/zonation_update_gdx.R).
+**Code checked:** [scripts/workflows/05_zonation_analysis.R](../scripts/workflows/05_zonation_analysis.R), [scripts/core/zonation_inputs.R](../scripts/core/zonation_inputs.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R), [scripts/core/zonation_update_gdx.R](../scripts/core/zonation_update_gdx.R).
 
 
 ## Workflow 06
@@ -707,7 +707,7 @@ Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --o
 - --enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels.
 - --lipid-treatment-only reuses the CSB334 reader, merge and chain annotation with the CSB335 expected counts, fits each lipid arm against vehicle with the same four-replicate-set block, and looks up each applied species by canonical name. LPS(18:0) is not detected in either ion mode.
 
-**Code checked:** [scripts/workflows/07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/validation_global.R](../scripts/core/validation_global.R), [scripts/core/validation_fig3fg.R](../scripts/core/validation_fig3fg.R), [scripts/core/validation_enzyme_kd.R](../scripts/core/validation_enzyme_kd.R), [scripts/core/validation_lipid_treatment.R](../scripts/core/validation_lipid_treatment.R), [scripts/reports/c22_ceramide_chain_specificity.R](../scripts/reports/c22_ceramide_chain_specificity.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R).
+**Code checked:** [scripts/workflows/07_validation_experiments.R](../scripts/workflows/07_validation_experiments.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/validation_global.R](../scripts/core/validation_global.R), [scripts/core/validation_fig3fg.R](../scripts/core/validation_fig3fg.R), [scripts/core/validation_enzyme_kd.R](../scripts/core/validation_enzyme_kd.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R), [scripts/core/validation_lipid_treatment.R](../scripts/core/validation_lipid_treatment.R), [scripts/reports/c22_ceramide_chain_specificity.R](../scripts/reports/c22_ceramide_chain_specificity.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R).
 
 
 ## Workflow 08
@@ -937,7 +937,7 @@ Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --pairing-only --outpu
 - Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the Figure 3H-K text and are exploratory, not pre-registered.
 - limma prints 'Partial NA coefficients for 27 probes' in the arachidonate panel: proteins detected in only one sex, such as the male-specific Cyp4a12 proteins, are left as NA instead of imputed.
 
-**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/cyp2c38_reference.R](../scripts/core/cyp2c38_reference.R), [scripts/core/cyp2c38_sex_networks.R](../scripts/core/cyp2c38_sex_networks.R), [scripts/core/cyp2c38_protein_pairing.R](../scripts/core/cyp2c38_protein_pairing.R).
+**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R), [scripts/core/cyp2c38_reference.R](../scripts/core/cyp2c38_reference.R), [scripts/core/cyp2c38_sex_networks.R](../scripts/core/cyp2c38_sex_networks.R), [scripts/core/cyp2c38_protein_pairing.R](../scripts/core/cyp2c38_protein_pairing.R).
 
 
 ## Workflow 12
@@ -1075,7 +1075,7 @@ Rscript scripts/workflows/13_wd_crosscohort_robustness.R --report-only --output=
 - Extension-only rejects bootstrap-count overrides and reuses saved counts.
 - Retain user-corrected ages and conditional, descriptive interpretation.
 
-**Code checked:** [scripts/core/wd_crosscohort_workflow.R](../scripts/core/wd_crosscohort_workflow.R), [scripts/core/wd_crosscohort_setup.R](../scripts/core/wd_crosscohort_setup.R), [scripts/core/wd_crosscohort_presentation.R](../scripts/core/wd_crosscohort_presentation.R), [scripts/core/wd_fcg_comparison.R](../scripts/core/wd_fcg_comparison.R), [scripts/core/wd_intake.R](../scripts/core/wd_intake.R).
+**Code checked:** [scripts/core/wd_crosscohort_workflow.R](../scripts/core/wd_crosscohort_workflow.R), [scripts/core/wd_crosscohort_setup.R](../scripts/core/wd_crosscohort_setup.R), [scripts/core/wd_crosscohort_presentation.R](../scripts/core/wd_crosscohort_presentation.R), [scripts/core/wd_fcg_comparison.R](../scripts/core/wd_fcg_comparison.R), [scripts/core/wd_intake.R](../scripts/core/wd_intake.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
 
 
 ## Workflow 14
@@ -1129,7 +1129,7 @@ Rscript scripts/workflows/14_cf453_standalone_figure6.R --finish --output=FRESH_
 - Options --input-zonation for fresh fit only, --bootstraps=999, --seed=20261030.
 - Source-loading does not run pipeline; saved caches excluded from public Git.
 
-**Code checked:** [scripts/core/cf453_standalone.R](../scripts/core/cf453_standalone.R), [scripts/core/wdsd_intake.R](../scripts/core/wdsd_intake.R), [scripts/core/pseudobulk_csv.R](../scripts/core/pseudobulk_csv.R).
+**Code checked:** [scripts/core/cf453_standalone.R](../scripts/core/cf453_standalone.R), [scripts/core/wdsd_intake.R](../scripts/core/wdsd_intake.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R), [scripts/core/pseudobulk_csv.R](../scripts/core/pseudobulk_csv.R).
 
 
 ## Workflow 15
@@ -1299,7 +1299,7 @@ Rscript scripts/workflows/17_expanded_marker_zonation_update.R --report-only --o
 - James retains nucleus-composition panels and exact executed marker-list confirmation.
 - The direct Workflow 05 and 14 entries support individual reruns from the same expanded-marker inputs.
 
-**Code checked:** [scripts/workflows/17_expanded_marker_zonation_update.R](../scripts/workflows/17_expanded_marker_zonation_update.R), [scripts/reports/stage_zonation_marker_update.R](../scripts/reports/stage_zonation_marker_update.R), [scripts/reports/run_zonation_update_fcg.R](../scripts/reports/run_zonation_update_fcg.R), [scripts/reports/run_zonation_update_gdx.R](../scripts/reports/run_zonation_update_gdx.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/zonation_update_gdx.R](../scripts/core/zonation_update_gdx.R), [scripts/core/engines/05_zonation_analysis_legacy.R](../scripts/core/engines/05_zonation_analysis_legacy.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R), [scripts/reports/prepare_zonation_update_report_sources.py](../scripts/reports/prepare_zonation_update_report_sources.py), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R).
+**Code checked:** [scripts/workflows/17_expanded_marker_zonation_update.R](../scripts/workflows/17_expanded_marker_zonation_update.R), [scripts/reports/stage_zonation_marker_update.R](../scripts/reports/stage_zonation_marker_update.R), [scripts/reports/run_zonation_update_fcg.R](../scripts/reports/run_zonation_update_fcg.R), [scripts/reports/run_zonation_update_gdx.R](../scripts/reports/run_zonation_update_gdx.R), [scripts/core/zonation_update_fcg.R](../scripts/core/zonation_update_fcg.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R), [scripts/core/zonation_update_gdx.R](../scripts/core/zonation_update_gdx.R), [scripts/core/engines/05_zonation_analysis_legacy.R](../scripts/core/engines/05_zonation_analysis_legacy.R), [scripts/core/engines/07_validation_experiments_legacy.R](../scripts/core/engines/07_validation_experiments_legacy.R), [scripts/reports/prepare_zonation_update_report_sources.py](../scripts/reports/prepare_zonation_update_report_sources.py), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R).
 
 
 ## Workflow 18
@@ -1808,7 +1808,7 @@ Rscript scripts/workflows/27_gonadectomy_reversal.R --output=results/runs/workfl
 - The GO-module figures in the documents (2,391 modules, median r -0.78, 12 above -0.4) do not reproduce; GOBP with at least 15 sex-biased genes gives 1,855 modules, median -0.769, 8 above -0.4.
 - Fills the letter's DBP placeholder: male-gonadectomy score +3.38, FDR 0.038.
 
-**Code checked:** [scripts/workflows/27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R), [scripts/core/enrichment_analysis.R](../scripts/core/enrichment_analysis.R).
+**Code checked:** [scripts/workflows/27_gonadectomy_reversal.R](../scripts/workflows/27_gonadectomy_reversal.R), [scripts/core/enrichment_analysis.R](../scripts/core/enrichment_analysis.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
 
 
 ## Workflow 28
@@ -2170,7 +2170,7 @@ Rscript scripts/workflows/07b_cyp2c38_in_vivo_validation.R --validate-only
 
 - Permutations1999,bootstrap999,seed20261006,workers3; no ULMfollowup/report-only.
 
-**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R).
+**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
 
 
 ## Workflow 07c
@@ -2217,7 +2217,7 @@ Rscript scripts/workflows/07c_cyp2c38_ulm_resampling.R --validate-only
 - --output changes destination only; no --parent/--previous CLI.
 - Complete11 avoids standalone saved-parent validation dependency by passing raw intake.
 
-**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R).
+**Code checked:** [scripts/core/wp1_workflow.R](../scripts/core/wp1_workflow.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
 
 
 ## Workflow 6A_layouts

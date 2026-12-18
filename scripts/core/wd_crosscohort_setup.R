@@ -1,4 +1,5 @@
 source("scripts/config/analysis_release.R")
+source("scripts/core/lipid_classes.R")
 # WP3 strict molecular join and fixed male WD context setup.
 # Source support functions and the WP2 reference/setup/statistics helpers first.
 wp3_prepare_contexts <- function(cf453, cf459, reference, root = ".") {
@@ -74,7 +75,7 @@ wp3_prepare_contexts <- function(cf453, cf459, reference, root = ".") {
     e$feature_id <- e$reference_lipid
     e$feature_id_CF453 <- map$feature_id_CF453; e$feature_id_CF459 <- map$feature_id_CF459
     e$CF453_QC30 <- map$CF453_QC30; e$CF453_Fill50 <- map$CF453_Fill50
-    e$lipid_class <- sub("\\(.*$", "", map$canonical_lipid)
+    e$lipid_class <- harmonised_lipid_class(map$canonical_lipid)
     e$edge_id <- paste(name, e$gene, e$reference_lipid, sep = "::")
     e$not_strictly_shared <- !map$shared_primary
     e$nonfinite_reference <- !is.finite(e$r_reference)

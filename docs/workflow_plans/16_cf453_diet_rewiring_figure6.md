@@ -57,7 +57,7 @@ See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 | --- | --- | --- |
 | 6F | Workflow 15 `tables/lipid_results.csv` (`--lipids`) | `sex_diet` log₂ effect and BH q. Positive means a more positive WD-minus-SD change in males. Label the three smallest q values per significant signed group, using the saved row order at ties. Plain plotmath axis titles (no ggtext). |
 | 6H | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | SD-selected and WD-selected trajectories with female and male PP-minus-PC moderated t statistics. Open SD and filled WD. Solid arrows and labels use direct diet × sex × zone BH q ≤ 0.05; dashed arrows are faded. Labels use a fixed placement table with leader lines, falling back to ggrepel if the selected genes change. |
-| 6J, two-block reference | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order with FAHFA replacing LPG. Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
+| 6J, two-block reference | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order and show classes with at least five species (FAHFA species are in FA; 18 December 2026). Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
 | Network reference | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
 
 The defaults use the five shipped CSVs. Supply the matching full ledger from a
@@ -420,3 +420,13 @@ that genes and lipids share. Within one sex, the 776 matched Figure 5 links are 
 added because the results pointed towards stability. Pooled partial correlations over all 28 mice gave no link at q <= 0.05.
 
 **6J** shows the same estimates as before in one block of four rows.
+
+## Lipid class harmonisation (18 December 2026)
+
+See the Workflow 14 plan. The independent QA replays pass (`qa_cf453_diet_impact.R` 170 check groups,
+`qa_cf453_diet_rewiring.R` 678). `--exports-only` was not rerun: it needs a `QA/cli_replay` copy that the 16 December release
+did not keep either, so `QA/independent_actual/independent_export_checks.csv` is still the 16 December file.
+The class summary has 108 rows (27 classes x 4 contexts) instead of 120. Every class other than FA and CoQ has identical estimates.
+FA (70 species) in Figure 6J: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
+-1, -8, +18 and -24. CoQ (3 species) is computed but not shown. All 108 bootstrap ranges include zero. LPI (3 species) is no
+longer shown in 6J. Edges, gains, losses, networks and 6K are unchanged; two 6K/6C edges now carry class FA instead of FAHFA.

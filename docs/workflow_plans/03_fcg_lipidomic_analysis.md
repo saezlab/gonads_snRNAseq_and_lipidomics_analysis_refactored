@@ -145,3 +145,14 @@ lipid in every contrast, one `<contrast>_tval` column each.
 1. WF03's `ttop_full_list.RData` is nested (`contrast -> comparison`) and is handled tolerantly in workflow 05.
 2. LINEX2 outputs are in `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/`; older root-level network CSVs may exist but are not written by the current script.
 3. Bubble plots use `data/metabolomics/for_bubbles/`, while workflow 06 parses lipid names directly from limma results.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`run_lipid_class_enrichment()` now uses it by default. In FCG this only merges CoQ8 and CoQ9 (one species each, below the minimum size), so the saved enrichment is unchanged and was not rerun.

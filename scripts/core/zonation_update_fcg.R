@@ -1,4 +1,5 @@
 source("scripts/config/analysis_release.R")
+source("scripts/core/lipid_classes.R")
 # Current FCG zonation models, panels and zonation-dependent validation.
 zmu_require <- function() {
   if (dir.exists(".local/R-library")) .libPaths(c(".local/R-library", .libPaths()))
@@ -444,7 +445,7 @@ zmu_class_sources <- function(output_root,checkpoint,versions=c("historical","re
       unique(z$node2[z$node2 %in% rownames(checkpoint$lipids)])
     })
     s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-    s$lipid_class<-sub("\\(.*","",s$lipid)
+    s$lipid_class<-harmonised_lipid_class(s$lipid)
     for(c in names(sets))s[[c]]<-s$lipid %in% sets[[c]]
     s$n_contexts<-rowSums(s[,names(sets)])
     pp<-s$TPP|s$OPP;pc<-s$TPC|s$OPC
@@ -694,7 +695,7 @@ zmu_fixed_threshold_membership <- function(output_root,checkpoint) {
   old<-zmu_old();cand<-zmu_candidates(checkpoint$t_table,old$threshold)
   stems<-c(TPP="cormat_testes_portal",TPC="cormat_testes_central",OPP="cormat_Ovaries_portal",OPC="cormat_ova_central")
   s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-  s$lipid_class<-sub("\\(.*","",s$lipid)
+  s$lipid_class<-harmonised_lipid_class(s$lipid)
   for(context in names(stems)){
     net<-read.csv(file.path(output_root,"fcg05","networks",paste0(stems[[context]],"_full_SIF.csv")),check.names=FALSE)
     net<-net[net$node1 %in% cand$gene[cand$context==context] & net$node2 %in% rownames(checkpoint$lipids) & abs(net$weight)>=.65,]

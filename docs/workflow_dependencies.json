@@ -1183,6 +1183,7 @@
         "scripts/workflows/05_zonation_analysis.R",
         "scripts/core/zonation_inputs.R",
         "scripts/core/zonation_update_fcg.R",
+        "scripts/core/lipid_classes.R",
         "scripts/core/zonation_update_gdx.R"
       ]
     },
@@ -1522,6 +1523,7 @@
         "scripts/core/validation_global.R",
         "scripts/core/validation_fig3fg.R",
         "scripts/core/validation_enzyme_kd.R",
+        "scripts/core/lipid_classes.R",
         "scripts/core/validation_lipid_treatment.R",
         "scripts/reports/c22_ceramide_chain_specificity.R",
         "scripts/core/engines/07_validation_experiments_legacy.R"
@@ -1970,6 +1972,7 @@
       ],
       "evidence": [
         "scripts/core/wp1_workflow.R",
+        "scripts/core/lipid_classes.R",
         "scripts/core/cyp2c38_reference.R",
         "scripts/core/cyp2c38_sex_networks.R",
         "scripts/core/cyp2c38_protein_pairing.R"
@@ -2425,7 +2428,8 @@
         "scripts/core/wd_crosscohort_setup.R",
         "scripts/core/wd_crosscohort_presentation.R",
         "scripts/core/wd_fcg_comparison.R",
-        "scripts/core/wd_intake.R"
+        "scripts/core/wd_intake.R",
+        "scripts/core/lipid_classes.R"
       ]
     },
     {
@@ -2539,6 +2543,7 @@
       "evidence": [
         "scripts/core/cf453_standalone.R",
         "scripts/core/wdsd_intake.R",
+        "scripts/core/lipid_classes.R",
         "scripts/core/pseudobulk_csv.R"
       ]
     },
@@ -3008,6 +3013,7 @@
         "scripts/reports/run_zonation_update_fcg.R",
         "scripts/reports/run_zonation_update_gdx.R",
         "scripts/core/zonation_update_fcg.R",
+        "scripts/core/lipid_classes.R",
         "scripts/core/zonation_update_gdx.R",
         "scripts/core/engines/05_zonation_analysis_legacy.R",
         "scripts/core/engines/07_validation_experiments_legacy.R",
@@ -4225,7 +4231,8 @@
       ],
       "evidence": [
         "scripts/workflows/27_gonadectomy_reversal.R",
-        "scripts/core/enrichment_analysis.R"
+        "scripts/core/enrichment_analysis.R",
+        "scripts/core/lipid_classes.R"
       ]
     },
     {
@@ -5115,7 +5122,8 @@
         "Permutations1999,bootstrap999,seed20261006,workers3; no ULMfollowup/report-only."
       ],
       "evidence": [
-        "scripts/core/wp1_workflow.R"
+        "scripts/core/wp1_workflow.R",
+        "scripts/core/lipid_classes.R"
       ]
     },
     {
@@ -5246,7 +5254,8 @@
         "Complete11 avoids standalone saved-parent validation dependency by passing raw intake."
       ],
       "evidence": [
-        "scripts/core/wp1_workflow.R"
+        "scripts/core/wp1_workflow.R",
+        "scripts/core/lipid_classes.R"
       ]
     },
     {

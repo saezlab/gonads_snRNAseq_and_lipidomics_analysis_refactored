@@ -91,6 +91,7 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   input_paths <- vapply(input_paths, normalizePath, character(1L), mustWork = TRUE)
   canonical_helpers <- new.env(parent = baseenv())
   sys.source(file.path(root, "scripts/core/cyp2c38_reference.R"), envir = canonical_helpers)
+  sys.source(file.path(root, "scripts/core/lipid_classes.R"), envir = canonical_helpers)
 
   raw <- utils::read.csv(input_paths[["lipidomics"]], check.names = FALSE,
                          stringsAsFactors = FALSE)
@@ -113,7 +114,7 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   ledger <- raw[, setdiff(names(raw), c(lipid_samples, qc_columns)), drop = FALSE]
   ledger$feature_id <- sprintf("WDSD_%04d", seq_len(nrow(raw)))
   ledger$canonical_lipid <- canonical_helpers$wp1_canonical_lipid(names_raw)
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
+  ledger$lipid_class <- canonical_helpers$harmonised_lipid_class(ledger$canonical_lipid)
   ledger$internal_standard <- grepl("^IS:", names_raw) | raw$Ontology == "IS"
   ledger$isotope_labelled <- grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", names_raw)
   excluded_classes <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")

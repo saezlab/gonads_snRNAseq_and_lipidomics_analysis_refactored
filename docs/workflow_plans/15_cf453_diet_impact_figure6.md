@@ -249,3 +249,11 @@ result of the diet, so the adjusted test has less power and is a sensitivity che
   p value rests on seven mice per group.
 - The expression data are from hepatocytes and the lipid data from whole liver.
 - The analysis was chosen after seeing the main results and is exploratory.
+
+## Lipid class harmonisation (18 December 2026)
+
+See the Workflow 14 plan. Workflow 15 estimates are unchanged; only the class column of `tables/lipid_results.csv` changed.
+**S19D** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
+and FA includes the 15 FAHFA species (70 lipids). BH runs over the 18 classes shown. The p values of the classes that stay are
+unchanged. Nine classes now reach q ≤ 0.05: the same eight towards higher levels in males (TG, PI, PE, LPE, DG, LPC, PS, Cer) and
+CE towards higher levels in females (q = 0.046, before 0.052; p = 0.023 in both). FA: p = 0.26 (FA without FAHFA 0.43).
