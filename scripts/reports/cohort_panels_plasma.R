@@ -82,7 +82,9 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
   msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), 39, 66)
 }
 
-plasma_class_panel <- function(matched, palette) {
+# Figure 1L shows the class means only; the per-class n and direction agreement stay in its source data.
+# Figure S3A keeps them as a text block beside the bars (agreement = TRUE).
+plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
   classes <- matched |>
     dplyr::group_by(class) |>
     dplyr::summarise(n = dplyr::n(), mouse_pct = 100 * (2^mean(fcg_log2FC) - 1),
@@ -119,6 +121,7 @@ plasma_class_panel <- function(matched, palette) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
+  if (!agreement_text) return(msp_panel(means, list(classes = classes), 58, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
 }
@@ -154,7 +157,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
     result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42, 66)
   }
   if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
-  if ("1L" %in% panels) result$panels[["1L"]] <- classes
+  if ("1L" %in% panels) result$panels[["1L"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)

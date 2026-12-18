@@ -6,7 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
-| 18 December 2026 (same branch) | after `c989c56` (branch `james/first-submission-style`) | [2026-12-18_revision_panels_first_submission_style.md](2026-12-18_revision_panels_first_submission_style.md) (revision panels 1J, 1K, 4A, 5G, 5H, 6B, 6C, 6E, 6F and 6G redrawn in the first-submission style; no plotted value changes) |
+| 18 December 2026 (same branch) | after `c989c56` (branch `james/first-submission-style`) | [2026-12-18_revision_panels_first_submission_style.md](2026-12-18_revision_panels_first_submission_style.md) (revision panels 1J, 1K, 1L, 4A, 5G, 5H, 6B, 6C, 6E, 6F and 6G redrawn in the first-submission style; no plotted value changes) |
 | 17 December 2026 (added to the open pull request) | after `804d6f0` (branch `james/first-submission-style`) | [2026-12-17_figure_s14a_label.md](2026-12-17_figure_s14a_label.md) (Figure S14A regenerated: C24:1 label, counts now equal Table S21) |
 | 17 December 2026 (same branch) | after `34f2e4b` (branch `james/first-submission-style`) | [2026-12-17_table_s10c_export.md](2026-12-17_table_s10c_export.md) (Table S10c given its published name; S26 and S32 rows corrected) |
 | 17 December 2026 (same branch) | after `6e45f38` (branch `james/first-submission-style`) | [2026-12-17_figure3l_to_s14f.md](2026-12-17_figure3l_to_s14f.md) (Figure 3L moved to Figure S14F; panel bytes unchanged) |
