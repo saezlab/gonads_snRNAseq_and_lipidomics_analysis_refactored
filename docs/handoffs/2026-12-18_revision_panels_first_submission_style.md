@@ -9,7 +9,7 @@ departed from it and were redrawn. No plotted value changes.
 
 | Panel | Drift | Fix |
 | --- | --- | --- |
-| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn, and both axes are 0.2 pt. The panel is now 40 × 62 mm (was 105 × 61 mm), with the axis title on three lines to fit |
+| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn, and both axes are 0.2 pt. The panel is now 40 × 62 mm (was 105 × 61 mm), with the axis title on two lines centred on the whole panel (a plot title, so the first line does not run past the right edge) |
 | 5G | Drawn in `fcgl_theme` (8.5 pt titles, grey zero line, plain "Males/Females" strips) unlike the rest of Figure 5 | `msp_theme`; Male and Female written bold in their colours; dashed zero line; ticks labelled at −1, 0 and 1; bold-keyword x title |
 | 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys; dashed zero lines; bold-keyword axis titles; sparse tick labels |
 | 6B, 6C, 6E | Interaction p written with a plotmath subscript (p<sub>diet×sex</sub>), which Illustrator opens as separate pieces | "Diet × sex p = …" on one baseline |
@@ -47,7 +47,7 @@ Figure6/Figure6E.pdf, Figure6/Figure6F.pdf, Figure6/Figure6G.pdf.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg --input=data/cohorts/fcg --panels=4A \
-  --output=results/runs/style_20261218/fcg_narrow20b
+  --output=results/runs/style_20261218/fcg_title2
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 --input=data/cohorts/cf453 \
   --panels=6B,6C,6E --output=results/runs/style_20261218/cf453
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \

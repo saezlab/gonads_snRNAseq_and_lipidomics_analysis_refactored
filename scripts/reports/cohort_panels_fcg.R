@@ -99,9 +99,13 @@ fcg_composition_panel <- function(d) {
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
     ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
-    ggplot2::labs(x = "Proportion of all\nhepatocyte nuclei\nper mouse", y = NULL) + msp_theme() +
+    # The axis title is set as a plot title centred on the whole 40 mm panel: centred on the plot area,
+    # as an axis title is, its first line would run past the right edge.
+    ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme() +
     ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
       axis.ticks.y = ggplot2::element_blank(),
+      plot.title = ggplot2::element_text(size = 8, hjust = .5, lineheight = .95, margin = ggplot2::margin(b = 1.5, unit = "mm")),
+      plot.title.position = "plot",
       # Axes at 0.2 pt: ggplot line widths are in units of 72.27 / 25.4 * 0.75 pt.
       axis.line = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)),
       axis.ticks.x = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)))
