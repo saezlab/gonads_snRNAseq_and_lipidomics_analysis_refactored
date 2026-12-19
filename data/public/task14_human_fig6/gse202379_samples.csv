@@ -1,0 +1,60 @@
+"sample","patient_id","disease_status","non_nafld_disease","lobe","saf_score","steatosis","ballooning","inflammation","sex","age","bmi","ethnic_group","n_nuclei_total","n_nuclei_hepatocyte"
+"SLX-19591-SIGAA4","57","NASH w/o cirrhosis","","Right","S2A3F2","2","2","1","F",53,38.94,"White British",1357,470
+"SLX-19693-SIGAH11","11","NASH w/o cirrhosis","","Right","S2A4F3","2","2","2","M",63,44.08,"White British",1058,989
+"SLX-19693-SIGAH3","3","NASH w/o cirrhosis","","Right","S2A3F1","2","2","1","M",56,38.01,"White British",1531,1441
+"SLX-19750-SITTC3","72","NASH w/o cirrhosis","","Right","S2A3F3","2","2","1","M",41,33.16,"White British",2761,676
+"SLX-19750-SITTD3","73","NASH w/o cirrhosis","","Right","S2A3F1","2","2","1","F",59,37.08,"White British",2503,1071
+"SLX-19940-SITTA2","CL18","end stage","","Left","end stage","end stage","end stage","end stage","F",68,30.13,"White British",4114,3433
+"SLX-19940-SITTC2","CL18","end stage","","Caudate","end stage","end stage","end stage","end stage","F",68,30.13,"White British",3667,3034
+"SLX-19940-SITTE11","CL17","end stage","","Left","end stage","end stage","end stage","end stage","M",72,26.36,"White British",2183,1837
+"SLX-19940-SITTF11","CL17","end stage","","Right","end stage","end stage","end stage","end stage","M",72,26.36,"White British",1527,1305
+"SLX-19940-SITTG11","CL17","end stage","","Caudate","end stage","end stage","end stage","end stage","M",72,26.36,"White British",1607,1163
+"SLX-20150-SITTA5","55","NAFLD","","Right","S1A1F2","1","0","1","M",21,45.14,"White British",1119,646
+"SLX-20150-SITTB5","56","NAFLD","","Right","S1A1F1","1","0","1","F",47,42.95,"White British",1242,505
+"SLX-20150-SITTH12","CL18","end stage","","Right","end stage","end stage","end stage","end stage","F",68,30.13,"White British",2971,2183
+"SLX-20266-SITTC1","HL1","Healthy control","","Right","healthy control","healthy control","healthy control","healthy control","M",38,32,"White British",561,310
+"SLX-20266-SITTD1","HL1","Healthy control","","Left","healthy control","healthy control","healthy control","healthy control","M",38,32,"White British",1330,741
+"SLX-20266-SITTE1","HL1","Healthy control","","Caudate","healthy control","healthy control","healthy control","healthy control","M",38,32,"White British",1953,589
+"SLX-20266-SITTG12","84","NAFLD","","Right","S1A0F3","1","0","0","M",56,28,"White British",529,301
+"SLX-20270-SITTA3","70","NASH w/o cirrhosis","","Right","S2A3F3","2","2","1","M",59,35.49,"White British",654,243
+"SLX-20270-SITTA8","48","NASH w/o cirrhosis","","Right","S1A2F2","1","1","1","F",44,30.8,"White British",917,803
+"SLX-20270-SITTB8","77","NASH w/o cirrhosis","","Right","S1A3F2","1","2","1","F",62,31.25,"White British",1301,762
+"SLX-20270-SITTC8","78","NAFLD","","Right","S1A1F0","1","1","0","M",53,32.48,"White British",1216,1121
+"SLX-20270-SITTD3","62","NASH w/o cirrhosis","","Right","S2A3F3","2","2","1","M",60,34.41,"White British",442,408
+"SLX-20270-SITTD8","12","NASH with cirrhosis","","Right","S2A3F4","2","2","1","F",48,45.9,"White British",654,568
+"SLX-20270-SITTE8","22","NASH with cirrhosis","","Right","S1A3F4","1","2","1","M",55,29.4,"other white background (Portugal)",2314,2073
+"SLX-20270-SITTF12","83","NASH w/o cirrhosis","","Right","S2A4F2","2","2","2","M",56,33.5,"White British",419,225
+"SLX-20270-SITTF3","67","NASH w/o cirrhosis","","Right","S2A2F3","2","1","1","F",67,28.83,"White British",1614,1496
+"SLX-20289-SITTD9","52","NASH w/o cirrhosis","","Right","S2A2F1","2","1","1","M",49,31.96,"White British",508,148
+"SLX-20289-SITTE9","53","NASH w/o cirrhosis","","Right","S2A4F3","2","2","2","M",57,28.37,"White British",371,105
+"SLX-20289-SITTF9","54","NASH w/o cirrhosis","","Right","S3A3F2","3","2","1","F",61,37.73,"White British",1375,838
+"SLX-20289-SITTG1","71","NASH w/o cirrhosis","","Right","S2A4F2","2","2","2","F",32,42.79,"White British",182,137
+"SLX-20290-SITTA6","64","NASH w/o cirrhosis","","Right","S3A3F1","3","1","2","F",55,37.41,"White British",1038,750
+"SLX-20290-SITTA7","6","NAFLD","","Right","S1A1F1","1","0","1","M",57,31.85,"White British",3427,2811
+"SLX-20290-SITTA9","49","NASH w/o cirrhosis","","Right","S1A3F2","1","2","1","F",55,31.35,"White British",2211,1775
+"SLX-20290-SITTB9","50","NASH w/o cirrhosis","","Right","S3A3F2","3","2","1","M",45,29.5,"White British",1632,789
+"SLX-20290-SITTC9","51","NAFLD","","Right","S1A1F1","1","1","0","M",57,38.84,"White British",1734,786
+"SLX-20290-SITTD5","68","NASH with cirrhosis","","Right","S1A3F4","1","2","1","F",66,42.91,"White British",1127,518
+"SLX-20290-SITTE5","75","NASH with cirrhosis","","Right","S1A3F4","1","2","1","M",60,37.49,"White British",1202,444
+"SLX-20290-SITTF5","76","NASH w/o cirrhosis","","Right","S1A3F2","1","2","1","M",55,34.81,"White British",1502,718
+"SLX-20290-SITTG5","60","NAFLD","","Right","S1A1F0","1","1","0","M",53,33.53,"White British",1121,903
+"SLX-20793-SITTB5","7","NASH w/o cirrhosis","","Right","S3A4F2","3","2","2","M",47,34.46,"White British",2377,2096
+"SLX-20793-SITTB6","19","NASH w/o cirrhosis","","Right","S1A4F3","1","2","2","M",76,26.62,"White British",1538,1387
+"SLX-20793-SITTC5","8","NASH w/o cirrhosis","","Right","S2A4F3","2","2","2","M",65,32.46,"White British",3605,2876
+"SLX-20793-SITTC6","20","NASH w/o cirrhosis","","Right","S2A3F3","2","2","1","F",71,48.96,"White British",3606,2811
+"SLX-20793-SITTD5","9","NASH w/o cirrhosis","","Right","S2A2F1","2","1","1","M",50,36.68,"White British",3606,2917
+"SLX-20793-SITTD6","21","NASH w/o cirrhosis","","Right","S2A3F2","2","2","1","M",60,34.46,"White British",3898,2847
+"SLX-20793-SITTD9","HL2","Healthy control","","Right","healthy control","healthy control","healthy control","healthy control","F",74,NA,NA,1332,849
+"SLX-20793-SITTE9","CL103","end stage","","Right","end stage","end stage","end stage","end stage","M",59,43.57,"White British",1770,523
+"SLX-20793-SITTF5","15","NASH w/o cirrhosis","","Right","S2A4F3","2","2","2","M",65,44.9,"White British",1074,976
+"SLX-20793-SITTF9","CL103","end stage","","Left","end stage","end stage","end stage","end stage","M",59,43.57,"White British",920,347
+"SLX-20793-SITTG5","16","NASH w/o cirrhosis","","Right","S1A4F3","1","2","2","F",70,27.41,"White British",2450,2149
+"SLX-20985-SITTD3","CL103","end stage","","Caudate","end stage","end stage","end stage","end stage","M",59,43.57,"White British",2214,1195
+"SLX-21151-SITTB7","30","Healthy control","",NA,"S0A1F0","0","0","1","M",49,26.16,"White British",1068,964
+"SLX-21151-SITTF7","98","Healthy control","Biliary stone disease",NA,"S1A1F1","1","0","0","M",57,33.9,"Nigerian",860,297
+"SLX-21153-SITTB12","CL16","end stage","","Right","end stage","end stage","end stage","end stage","M",63,53,"White British",3664,2874
+"SLX-21153-SITTC12","CL16","end stage","","Left","end stage","end stage","end stage","end stage","M",63,53,"White British",1125,1018
+"SLX-21153-SITTD12","CL16","end stage","","Caudate","end stage","end stage","end stage","end stage","M",63,53,"White British",2802,2225
+"SLX-21155-SITTD1","CL104","end stage","","Left","end stage","end stage","end stage","end stage","F",59,32,"White British",1160,434
+"SLX-21155-SITTE1","CL104","end stage","","Right","end stage","end stage","end stage","end stage","F",59,32,"White British",981,846
+"SLX-21155-SITTF1","CL104","end stage","","Caudate","end stage","end stage","end stage","end stage","F",59,32,"White British",785,680
