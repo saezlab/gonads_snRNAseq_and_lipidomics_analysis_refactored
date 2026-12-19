@@ -7879,7 +7879,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "The 11 Thermo Fisher Silencer Select duplexes used in the paper, sense and antisense; supplies each guide seed. Also the Key Resources Table entry for these reagents.",
+          "role": "The 11 Thermo Fisher Scientific Silencer Select duplexes used in the paper, sense and antisense; supplies each guide seed. The manuscript's Key Resources Table already carried the matching Silencer Select IDs but not the sequences.",
           "availability_note": "Tracked. Confirmed by James on 19 December 2026 that the April 2025 round reused the March duplexes for the five shared targets."
         },
         {

@@ -25,9 +25,10 @@ tracked, but the derived match matrix is, so **every statistic in this workflow 
 reproducible from the repository alone**; `--gencode` is only needed to rebuild it.
 
 James confirmed on 19 December 2026 that the April 2025 round reused the same
-Silencer Select duplexes as the March rounds for the five shared targets. The
-duplex table is also the Key Resources Table entry for these reagents, which the
-repository previously did not record anywhere.
+Silencer Select duplexes as the March rounds for the five shared targets. The duplex table is the repository's record of these reagents, which it previously
+held nowhere. The manuscript's Key Resources Table already carried the Silencer
+Select IDs and they match the sequences exactly; what it lacked, and now gains by
+suggestion, is the sequences themselves.
 
 ## Plan and decision rule, fixed before any result was printed
 
