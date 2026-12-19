@@ -1,0 +1,62 @@
+"part","quantity","value","detail","seed","bootstrap_resamples"
+"roster","a priori enzymes expressed and in the network",62,"of 97 in the panel",20261219,10000
+"roster","network lipids measured in both cohorts",481,"of 828 network targets",20261219,10000
+"roster","pairs tested",886,"22 enzymes x 210 lipids at |network r| >= 0.65",20261219,10000
+"FCG","max |ACME + ADE - total effect|",2.66453525910038e-15,"exact identity check",20261219,10000
+"FCG","max |a*b - a*sigma1*rho*/sigma2|",1.4432899320127e-15,"Imai Theorem 2 closed-form check",20261219,10000
+"FCG","degenerate pair-resamples",0,"of 8860000 pair x resample cells",20261219,10000
+"GDX_A","max |ACME + ADE - total effect|",2.22044604925031e-15,"exact identity check",20261219,10000
+"GDX_A","max |a*b - a*sigma1*rho*/sigma2|",8.88178419700125e-16,"Imai Theorem 2 closed-form check",20261219,10000
+"GDX_A","degenerate pair-resamples",0,"of 8860000 pair x resample cells",20261219,10000
+"GDX_B","max |ACME + ADE - total effect|",1.33226762955019e-15,"exact identity check",20261219,10000
+"GDX_B","max |a*b - a*sigma1*rho*/sigma2|",1.11022302462516e-15,"Imai Theorem 2 closed-form check",20261219,10000
+"GDX_B","degenerate pair-resamples",0,"of 8860000 pair x resample cells",20261219,10000
+"GDX_C","max |ACME + ADE - total effect|",8.88178419700125e-16,"exact identity check",20261219,10000
+"GDX_C","max |a*b - a*sigma1*rho*/sigma2|",6.66133814775094e-16,"Imai Theorem 2 closed-form check",20261219,10000
+"GDX_C","degenerate pair-resamples",0,"of 8860000 pair x resample cells",20261219,10000
+"FCG","pairs with BH q < 0.05 for ACME",247,"of 886",20261219,10000
+"FCG","pairs whose 95% bootstrap CI for ACME excludes zero",352,"of 886",20261219,10000
+"FCG","median proportion mediated",0.154591646102399,NA,20261219,10000
+"FCG","median |ACME|",0.170063031985735,"log2 lipid units per exposure level",20261219,10000
+"FCG","median |ADE|",0.810563424199991,"log2 lipid units per exposure level",20261219,10000
+"FCG","median |rho*|, all pairs",0.23864880720143,"error correlation at which the ACME crosses zero",20261219,10000
+"FCG","median |rho*|, BH-significant pairs",0.448041241030737,NA,20261219,10000
+"FCG","median R2* product (residual variance)",0.0569534928275499,"rho*^2",20261219,10000
+"FCG","median R2~ product (total variance)",0.00347968327088912,"rho*^2 (1-R2_M)(1-R2_Y)",20261219,10000
+"GDX_A","pairs with BH q < 0.05 for ACME",0,"of 886",20261219,10000
+"GDX_A","pairs whose 95% bootstrap CI for ACME excludes zero",75,"of 886",20261219,10000
+"GDX_A","median proportion mediated",0.033260824945821,NA,20261219,10000
+"GDX_A","median |ACME|",0.150603226733814,"log2 lipid units per exposure level",20261219,10000
+"GDX_A","median |ADE|",0.789511937829654,"log2 lipid units per exposure level",20261219,10000
+"GDX_A","median |rho*|, all pairs",0.225922073001235,"error correlation at which the ACME crosses zero",20261219,10000
+"GDX_A","median |rho*|, BH-significant pairs",NA,NA,20261219,10000
+"GDX_A","median R2* product (residual variance)",0.0510409006000415,"rho*^2",20261219,10000
+"GDX_A","median R2~ product (total variance)",0.00867745454834031,"rho*^2 (1-R2_M)(1-R2_Y)",20261219,10000
+"GDX_A","share of pairs whose ACME sign matches FCG",0.554176072234763,"of 886",20261219,10000
+"GDX_B","pairs with BH q < 0.05 for ACME",0,"of 886",20261219,10000
+"GDX_B","pairs whose 95% bootstrap CI for ACME excludes zero",62,"of 886",20261219,10000
+"GDX_B","median proportion mediated",-0.0121766590590593,NA,20261219,10000
+"GDX_B","median |ACME|",0.167687613950905,"log2 lipid units per exposure level",20261219,10000
+"GDX_B","median |ADE|",0.625903928658251,"log2 lipid units per exposure level",20261219,10000
+"GDX_B","median |rho*|, all pairs",0.272021364916265,"error correlation at which the ACME crosses zero",20261219,10000
+"GDX_B","median |rho*|, BH-significant pairs",NA,NA,20261219,10000
+"GDX_B","median R2* product (residual variance)",0.0739956577645802,"rho*^2",20261219,10000
+"GDX_B","median R2~ product (total variance)",0.0177782643335721,"rho*^2 (1-R2_M)(1-R2_Y)",20261219,10000
+"GDX_B","share of pairs whose ACME sign matches FCG",0.520316027088036,"of 886",20261219,10000
+"GDX_C","pairs with BH q < 0.05 for ACME",0,"of 886",20261219,10000
+"GDX_C","pairs whose 95% bootstrap CI for ACME excludes zero",2,"of 886",20261219,10000
+"GDX_C","median proportion mediated",-4.85821054190516e-05,NA,20261219,10000
+"GDX_C","median |ACME|",0.0273454746192948,"log2 lipid units per exposure level",20261219,10000
+"GDX_C","median |ADE|",0.249116175820149,"log2 lipid units per exposure level",20261219,10000
+"GDX_C","median |rho*|, all pairs",0.187869641482947,"error correlation at which the ACME crosses zero",20261219,10000
+"GDX_C","median |rho*|, BH-significant pairs",NA,NA,20261219,10000
+"GDX_C","median R2* product (residual variance)",0.0352953853493389,"rho*^2",20261219,10000
+"GDX_C","median R2~ product (total variance)",0.0237405875190586,"rho*^2 (1-R2_M)(1-R2_Y)",20261219,10000
+"GDX_C","share of pairs whose ACME sign matches FCG",0.468397291196388,"of 886",20261219,10000
+"decision","D1, FCG share BH-significant with matching sign",0.27765237020316,"threshold >= 0.50",20261219,10000
+"decision","D2, GDX_A share BH-significant with FCG sign",0,"threshold >= 0.25",20261219,10000
+"decision","D2, GDX_A share nominally significant with FCG sign",0.04627539503386,"reported only",20261219,10000
+"decision","D2, sign concordance FCG vs GDX_A",0.554176072234763,"491 of 886, exact binomial p = 0.0014",20261219,10000
+"decision","D3, median |rho*| over FCG-significant pairs",0.448027755767151,"mixed",20261219,10000
+"decision","claim gate open",0,"D1 and D2 and D3 not fragile",20261219,10000
+"sensitivity example","Acot12 -> DG(28:4), ACME at rho = 0",1.63595096065349,"rho* = -0.536; ACME at rho = 0.3 is 2.4465",20261219,10000

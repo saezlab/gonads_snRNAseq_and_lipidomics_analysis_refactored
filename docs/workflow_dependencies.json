@@ -8109,6 +8109,180 @@
         "results/revision_controls/task08_maldi_resampling/G_figure4g_n.csv",
         "results/revision_controls/REPORT.md"
       ]
+    },
+    {
+      "id": "43",
+      "name": "Mediation of gonadal sex on the lipidome through sex-biased enzymes (revision control, Task 9)",
+      "entrypoints": [
+        "scripts/workflows/43_mediation_sex_enzyme_lipid.R"
+      ],
+      "plan": "docs/workflow_plans/43_mediation_sex_enzyme_lipid.md",
+      "purpose": "Asks formally whether the a priori lipid-metabolic enzymes carry the gonadal-sex effect on the lipidome, or merely accompany it. Fits a linear structural equation model per enzyme-lipid pair in the FCG cohort, where exposure, mediator and outcome are measured in the same animal, bootstraps the indirect effect, derives the Imai sensitivity parameter rho*, and repeats the whole thing out of sample in the gonadectomy cohort.",
+      "status": "Executable; verified run 19 December 2026. Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows.",
+      "inputs": [
+        {
+          "name": "FCG per-mouse linkage",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "43 mice (21 ovaries, 22 testes; XX 21, XY 22) with rna_sample_id and lipid_sample_id side by side. This table is what makes mediation possible at all: without a per-mouse link between the transcriptome and the lipidome there is no exposure-mediator-outcome triple.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "FCG hepatocyte pseudobulk expression",
+          "paths": [
+            "data/RNA/scaled_RNA_1.csv",
+            "data/RNA/scaled_RNA_2.csv",
+            "data/RNA/scaled_RNA_3.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Mediator. Split across three parts by column; merged on the gene column and subset to the enzyme roster.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "FCG lipid intensities",
+          "paths": [
+            "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Outcome, one row per mouse; log2 transformed in the script.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "FCG RNA metadata",
+          "paths": [
+            "data/RNA/meta_data_df.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Independent cross-check that the gonadal type attached to each RNA sample matches the linkage table; the run stops if it does not.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "GDX hepatocyte pseudobulk expression",
+          "paths": [
+            "data/RNA/scaled_RNA_gdxhr_1.csv",
+            "data/RNA/scaled_RNA_gdxhr_2.csv",
+            "data/RNA/scaled_RNA_gdxhr_3.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Mediator in the out-of-sample cohort; 22 vehicle mice with hepatocyte columns.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "GDX lipid intensities",
+          "paths": [
+            "data/metabolomics/lipidomics_gdxhr.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Outcome in the out-of-sample cohort, one column per mouse; the mouse identity and group are recovered from the column names and checked against the RNA metadata.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "GDX RNA metadata",
+          "paths": [
+            "data/RNA/meta_data_df_gdxhr.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Group per mouse; the second, independent route to the GDX linkage.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "A priori enzyme panel",
+          "paths": [
+            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "The 97 lipid-metabolic enzymes of Figure S10 and Table S15, with the hepatocyte expression flag. Fixes the mediator roster before any estimate, so the pairs are not chosen on the mediation result.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Published gene-lipid network",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "The full 769 x 828 coefficient matrix, not a thresholded edge list; used only to choose which enzyme-lipid pairs to test, at |r| >= 0.65.",
+          "availability_note": "Tracked. This filter is computed in the FCG animals, so the FCG estimates are post-selection and the GDX cohort is the out-of-sample test. The plan says so before any result."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Roster and linkage",
+          "paths": [
+            "<output>/pair_roster.csv",
+            "<output>/sample_linkage.csv",
+            "<output>/input_inventory.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Per-pair estimates",
+          "paths": [
+            "<output>/mediation_estimates.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Summaries and decision",
+          "paths": [
+            "<output>/contrast_summary.csv",
+            "<output>/decision_rule.csv",
+            "<output>/sensitivity_curve_example.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Tidy statistics, panel and provenance",
+          "paths": [
+            "<output>/all_statistics.csv",
+            "<output>/Task9_mediation.pdf",
+            "<output>/sessionInfo.txt"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "calls": [],
+      "validation": "Two algebraic identities are checked in every contrast and must hold to machine precision: ACME + ADE = total effect (largest observed gap 2.7e-15 across 3,544 pair-contrast rows) and a * sigma1 * rho-tilde / sigma2 = a * b, the Imai Theorem 2 form of the indirect effect (1.4e-15). The per-mouse linkage of both cohorts is asserted before any model is fitted, and the run stops rather than pairing animals by assumption.",
+      "overwrite": "Writes only into --output; creates it if absent. Reads every input read-only.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --boot=200",
+          "effect": "Fast pass over all 886 pairs and four contrasts; minutes."
+        },
+        {
+          "command": "Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --output=results/revision_controls/task09_mediation",
+          "effect": "Full run: 10,000 bootstrap resamples of mice stratified by exposure group, seed 20261219."
+        }
+      ],
+      "notes": [
+        "Roster, fixed before any estimate: 97 a priori enzymes -> 89 expressed -> 62 also in the network; 828 network lipids -> 481 measured in both cohorts; of 29,822 candidate pairs, the 886 at |network r| >= 0.65 (22 enzymes x 210 lipids). The same 886 pairs are tested in every contrast.",
+        "Prespecified decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.",
+        "FCG (n = 43): 247 of 886 pairs reach BH q < 0.05, but the median proportion mediated is only 0.155 and 762 of 886 direct effects still exclude zero. D1 = 0.278, not supported.",
+        "GDX replication is null in all three contrasts: 0 of 886 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.177), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 491 of 886 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.",
+        "Sensitivity: rho*, the error correlation at which the indirect effect crosses zero, is cor(e1, e2) in the linear model (Imai, Keele & Yamamoto 2010, Theorem 2). Its median is 0.448 over the FCG-significant pairs and only 105 of 886 pairs reach 0.5, so a moderate unmeasured confounder abolishes the indirect effect. Even the strongest pair in the data, Acot12 -> DG(28:4) with proportion mediated 0.890, has rho* = -0.536.",
+        "The claim gate is therefore CLOSED. These enzymes should be described as candidate effectors, not as the channel through which gonadal sex acts on the lipidome.",
+        "The mediation package is not installed in this library; the bootstrap and the rho sensitivity are implemented in the script rather than installing anything. The closed-form Frisch-Waugh-Lovell solution was checked against naive per-pair lm() fits on 25 random pairs: a, b, c', the total effect, the ACME and rho* all agree to within 6e-15.",
+        "The same conclusion is reached by a different route in revision-control Task 5 (Workflow 39): the gonadal-sex axis dominates and within-pair coupling is weak. The two sections should be written to agree rather than counted as independent evidence."
+      ],
+      "evidence": [
+        "results/revision_controls/task09_mediation/all_statistics.csv",
+        "results/revision_controls/task09_mediation/decision_rule.csv",
+        "results/revision_controls/task09_mediation/contrast_summary.csv",
+        "results/revision_controls/task09_mediation/mediation_estimates.csv",
+        "results/revision_controls/task09_mediation/pair_roster.csv",
+        "results/revision_controls/task09_mediation/sample_linkage.csv",
+        "results/revision_controls/REPORT.md"
+      ]
     }
   ]
 }
