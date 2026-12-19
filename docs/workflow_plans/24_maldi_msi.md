@@ -26,7 +26,7 @@ Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of 
 
 | Reference | Role |
 | --- | --- |
-| [Figure 4H](../../results/current_panels.md#fig4h) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions. |
+| [Figure 4H](../../results/current_panels.md#fig4h) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions (mouse-level bootstrap 95% intervals 104-126 / 41-78 / 15-34 / 30-62; see [Workflow 42](42_maldi_resampled_contrasts.md)). |
 | [Figure 4I–J](../../results/current_panels.md#fig4i) | Producer (19 December 2026). Female core 05 and male core 02 of Experiment 4: same-section Cyp2e1/Cyp2f2 RNA FISH, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 and PI 40:6 (4J), every scale shared between the sexes. See [Figure 4I–J](#figure-4ij). |
 | [Figure S21D–E](../../results/current_panels.md#figs21e) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S21D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S21E: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J, then hand-assembled zoomed crops of them until 19 December 2026. |
 | [Figure S22A–C](../../results/current_panels.md#figs22a) | Producer (18 December 2026). Experiment 4 zoned without Cyp2f2: zone maps (A), bile-duct orientation and per-mouse FISH–Leiden agreement (B), ion effects under both zonings (C). See [Cyp2f2-free zoning check](#cyp2f2-free-zoning-check). |
@@ -56,6 +56,7 @@ The sex × zone interaction is new to this workflow: for each mouse, d = log2 (P
 | --- | --- | --- | --- |
 | Ions | 497 | 497 | 373 |
 | F-PC / F-PP / M-PC / M-PP | 115 / 57 / 22 / 41 | 108 / 66 / 25 / 41 | 54 / 50 / 55 / 42 |
+| Bootstrap 95% interval over mice (Workflow 42) | 104-126 / 41-78 / 15-34 / 30-62 | 95-114 / 47-94 / 15-39 / 38-62 | not resampled (1 mouse per sex) |
 
 Sex × zone interaction in Experiment 4 (FISH zones; Leiden zones in brackets), per-mouse log2 PC / PP:
 
