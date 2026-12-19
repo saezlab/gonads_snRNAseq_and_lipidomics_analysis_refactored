@@ -2250,7 +2250,8 @@
         "07"
       ],
       "replay_source_tables": [
-        "TableS20b"
+        "TableS20b",
+        "TableS20c"
       ],
       "assets": [
         "scripts/reports/cohort_panels_assay_responses.R",
@@ -3321,16 +3322,25 @@
           "sections": [
             "03"
           ]
+        },
+        "TableS20c": {
+          "title": "April 2025 per-contrast RNA-seq fits",
+          "sections": [
+            "03"
+          ]
         }
       },
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R",
+        "scripts/reports/cohort_panels_assays.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
-        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
+        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
+        "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"
       ],
-      "note": "Both components give per-gene blocked limma-voom contrasts versus Neg2. The April/CSB336 shared-response classifications are in the Figure S15D source CSV."
+      "note": "All three components give per-gene blocked limma-voom contrasts versus Neg2. Table S20c is the April 2025 round (Cyp2b9, Cyp2c38, Cyp2d9, Mtmr11, Sult3a1), 16,351 genes per contrast, the fit behind Figure S15D and the hit counts the response letter quotes for Reviewer 2 point 5. The April/CSB336 shared-response classifications are in the Figure S15D source CSV."
     },
     {
       "refs": [
@@ -3915,7 +3925,7 @@
       "16": "661cd5aefd64f4863add01509ddad46ed7ca71feb62c4040cd1a14230ed34d76",
       "17": "8eee3c38e771221bb588af3f86257af754e8b58ee4902200708adcece9c8ab5c",
       "18": "5dc6184e2511547c2358a8246d24b1cc487244a74a2ca0de014a32c13c58332e",
-      "19": "d5336ef10a3658c6963a3ad0e103fb6b7d6e5e25a29edd4368e52859193d0b31",
+      "19": "8bf573adca7613a10fe5da3e8c03b658de49a4fd091618818b394a6dbd0a3a88",
       "23": "ff42815d0fbdc5adf7324f3b000462aea04880d26f6c165befeabca2622937a0",
       "24": "012011fbd697d1fe35a880f81fafb7eea4dd79639c20931a740d2ec5d0db5300",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
@@ -3923,7 +3933,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "ac9642118dbe0cf8a7169ae04637c39e0342c4cf486443ee20ce8c84952b7ec6",
+      "30": "e47a41a8ce237d80ce9c196d43b534d48074e430499dca692309604ee7df75a4",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "fc257df80532c2e4cd4c471832f784a7172afbb83dbf10c222eb084d3ea56ed0",

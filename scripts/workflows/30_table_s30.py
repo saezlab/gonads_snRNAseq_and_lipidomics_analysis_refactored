@@ -374,6 +374,13 @@ rows = [r for r in s19 if r["round"] == "CSB336 (2026-11)"]
 C["KD_CSB336"] = dict(C["KD_ALL"], ds="Primary hepatocyte siRNA, prespecified COSMOS+ designs (Pld1, Pld1+Pld2, Rxra, Cebpb, Pla2g4a), CSB336", pl="Bulk RNA-seq",
                       n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in rows})),
                       total=f"{(len({r['sirna'] for r in rows}) + 1) * int(rows[0]['n_control'])} wells ({len({r['sirna'] for r in rows})} designs + 1 shared control arm)")
+apr_rows = [r for r in s19 if r["round"] == "2025-04-23"]
+C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
+                       ds="Primary hepatocyte siRNA, April 2025 round ("
+                          + ", ".join(sorted(r["gene"] for r in apr_rows)) + "); one preparation pooled from two female mice",
+                       n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in apr_rows})),
+                       total=f"{(len({r['sirna'] for r in apr_rows}) + 1) * int(apr_rows[0]['n_control'])} wells "
+                             f"({len({r['sirna'] for r in apr_rows})} targets + 1 shared control arm)")
 ek = rd("data/metabolomics/enzyme_knockdown/samples.csv", "CSB334 enzyme-knockdown lipidomics wells")
 ekc = Counter(r["sirna"] for r in ek)
 C["KD_CSB334"] = dict(ds="Primary hepatocyte siRNA, enzyme knockdown (Cers6, Sgms1, Scd1, Elovl6; Elovl3 not expressed, not shown), CSB334; one preparation pooled from two female mice",
@@ -654,7 +661,7 @@ TABLES = [
  ("S12", "Proteomics", ["PROT", "KO"]), ("S13", "Xenium sex DE by cell type", ["XEN"]), ("S14", "Human snRNA-seq cross-species", ["HUMAN", "FCG_RNA"]),
  ("S15", "Chain-length/saturation enzyme panel", ["FCG_RNA", "GDX_RNA_M", "KD_CSB334"]), ("S16", "Hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"]),
  ("S17", "COSMOS+ stability", ["FCG_RNA", "FCG_LIP"]), ("S18", "Hepatocyte network validation scores", ["KD_ALL"]),
- ("S19", "KD efficiency and lipid outcomes, all siRNA rounds", ["KD_ALL"]), ("S20", "Shared/target-specific KD responses", ["KD_CSB336"]),
+ ("S19", "KD efficiency and lipid outcomes, all siRNA rounds", ["KD_ALL"]), ("S20", "Shared/target-specific KD responses", ["KD_CSB334", "KD_CSB336", "KD_APR2504"]),
  ("S21", "Lipid treatment transcriptional response", ["LIPTREAT"]), ("S22", "Robustness of zonal assignment", ["FCG_ZON"]),
  ("S23", "Score-based vs two-marker assignments", ["FCG_ZON"]), ("S24", "Zonation FCG sci-RNA-seq", ["FCG_ZON"]),
  ("S25", "Zonation Xenium", ["XEN"]), ("S26", "Zonation MALDI-MSI", ["MALDI4", "MALDI2"]), ("S27", "Sex-polarised zonation genes", ["FCG_ZON"]),

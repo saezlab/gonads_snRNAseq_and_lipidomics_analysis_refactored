@@ -55,6 +55,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS8_hormone_receptor_expression_by_celltype = section_for("TableS8"),
       TableS20a_csb334_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS20b_csb336_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
+      TableS20c_april_round_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
@@ -91,6 +92,15 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     if ("S15D" %in% panels) {
       result$panels[["S15D"]] <- assay_shared_response(april_response, rna, paths[["april-sdrf"]])
       result$tables$TableS20b_csb336_knockdowns_limma_vs_Neg2 <- fit$table
+      # Table S20c: the April 2025 round (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11), the five
+      # knockdowns Reviewer 2 point 5 is about. The fit is the one Figure S15D classifies; before
+      # 19 December 2026 it reached the repository only inside that panel's source data, so the
+      # documents' promise of "all 16,351 genes in Table S20" had no Table S20 file behind it.
+      april_classified <- result$panels[["S15D"]]$data$classifications
+      result$tables$TableS20c_april_round_knockdowns_limma_vs_Neg2 <-
+        april_classified[april_classified$assay == "2025-04-23",
+          c("contrast", "control", "gene_id", "gene_name", "logFC", "AveExpr", "t",
+            "P.Value", "adj.P.Val", "significant", "shared", "category")]
       rm(april_response)
     }
     rm(rna, fit)
