@@ -6,6 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
+| 19 December 2026 (same branch, consolidation of three sessions) | `618be4a..` (branch `james/revision-20261219`) | [2026-12-19_integration_s20e_fig4ij.md](2026-12-19_integration_s20e_fig4ij.md) (Figure S20E: sorted hepatocytes vs MALDI-MSI lipid by lipid; Figure 4I–J from Experiment 4 cores; shared generated files rebuilt once) |
 | 19 December 2026 (same branch) | `42df21a`, `3344fe0`, `b4dbb84`, `a48f165` (branch `james/revision-20261219`) | [2026-12-19_figure6k_spacing.md](2026-12-19_figure6k_spacing.md) (Figure 6K spaced into four even blocks; a narrowing to the diet-sensitive links alone was applied and then reverted in full, so both halves stand) |
 | 19 December 2026 (new branch, stacked on the MALDI branch) | after `70b8744` (branch `james/maldi-cyp2f2-free-zones`) | [2026-12-19_workflow34_chain_length.md](2026-12-19_workflow34_chain_length.md) (Workflow 34: the acyl chain-length signature retested under gonadectomy, hormone replacement and X dosage; reproduces the published S11A/B table before comparing cohorts) |
 | 18 December 2026 (same branch) | after `e37d40e` (branch `james/maldi-cyp2f2-free-zones`) | [2026-12-18_supplement_renumbering_19_to_24.md](2026-12-18_supplement_renumbering_19_to_24.md) (one supplementary figure per page: S6, S10, S15 and S17 split, 19 to 24; old-to-new table) |

@@ -33,7 +33,7 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | [Figure S17](FigureS17.pdf) | ABCD | S17 | 84% |
 | [Figure S18](FigureS18.pdf) | AB | S18 | 100% |
 | [Figure S19](FigureS19.pdf) | ABC | S19 | 99% |
-| [Figure S20](FigureS20.pdf) | ABCD | S20 | 100% |
+| [Figure S20](FigureS20.pdf) | ABECD | S20 | 100% |
 | [Figure S21](FigureS21.pdf) | ABCDE | S21 | 100% |
 | [Figure S22](FigureS22.pdf) | ABC | S22 | 100% |
 | [Figure S23](FigureS23.pdf) | ABC | S23 | 100% |

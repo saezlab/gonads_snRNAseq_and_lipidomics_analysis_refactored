@@ -39,6 +39,8 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4H](../current_panels.md#fig4h) | [PDF](Figure4/Figure4H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [4I](../current_panels.md#fig4i) | [PDF](Figure4/Figure4I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [4J](../current_panels.md#fig4j) | [PDF](Figure4/Figure4J.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [5A](../current_panels.md#fig5a) | [PDF](Figure5/Figure5A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [5B](../current_panels.md#fig5b) | [PDF](Figure5/Figure5B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [5C](../current_panels.md#fig5c) | [PDF](Figure5/Figure5C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -128,7 +130,8 @@ The [manuscript index](../current_panels.md) links panels to analyses. The local
 | [S19C](../current_panels.md#figs19c) | [PDF](FigureS19/FigureS19C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S20A](../current_panels.md#figs20a) | [PDF](FigureS20/FigureS20A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S20C](../current_panels.md#figs20d) | [PDF](FigureS20/FigureS20C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S20D](../current_panels.md#figs21a) | [PDF](FigureS20/FigureS20D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S20D](../current_panels.md#figs20d) | [PDF](FigureS20/FigureS20D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S20E](../current_panels.md#figs20e) | [PDF](FigureS20/FigureS20E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S21A](../current_panels.md#figs21b) | [PDF](FigureS21/FigureS21A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S21B](../current_panels.md#figs21c) | [PDF](FigureS21/FigureS21B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S21C](../current_panels.md#figs21d) | [PDF](FigureS21/FigureS21C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |

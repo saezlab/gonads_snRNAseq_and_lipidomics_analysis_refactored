@@ -26,7 +26,7 @@
     "S17": "ABCD",
     "S18": "AB",
     "S19": "ABC",
-    "S20": "ABCD",
+    "S20": "ABCDE",
     "S21": "ABCDE",
     "S22": "ABC",
     "S23": "ABC",
@@ -2563,6 +2563,25 @@
     },
     {
       "refs": [
+        "FigS20E"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Sex × zone interaction in sorted hepatocytes versus MALDI-MSI, lipid by lipid",
+      "state": "output",
+      "producer": "19",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/cohort_panels_sorted_maldi.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_ions.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_summary.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+      ],
+      "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 121 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.008); of 16 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 3 in the opposite one (one-sided Fisher p = 0.041). No sorted interaction survives BH over the lipidome (lowest q = 0.47). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8."
+    },
+    {
+      "refs": [
         "FigS21A"
       ],
       "sections": [
@@ -3896,15 +3915,15 @@
       "16": "661cd5aefd64f4863add01509ddad46ed7ca71feb62c4040cd1a14230ed34d76",
       "17": "8eee3c38e771221bb588af3f86257af754e8b58ee4902200708adcece9c8ab5c",
       "18": "5dc6184e2511547c2358a8246d24b1cc487244a74a2ca0de014a32c13c58332e",
-      "19": "6e354e36cc06faf2918c6a718dde664db82a723347e3b97e9717ca11c4a2cb75",
+      "19": "d5336ef10a3658c6963a3ad0e103fb6b7d6e5e25a29edd4368e52859193d0b31",
       "23": "ff42815d0fbdc5adf7324f3b000462aea04880d26f6c165befeabca2622937a0",
-      "24": "6b7987f5b813342e3a03f4a98d2c9063b283ad40fa4e479df47fbdfcc47968c6",
+      "24": "1d27ecdd7d58b04105448529f437596f1805cc52ea39504eb93fae338569a0a4",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
       "26": "f210fe3b1ca5b931a3cc1ea668f5cbdeb7bd2ddcbbe9ab5ab5bb31de0ed3da07",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "6d43e3b4c1df4d4563bd17e684c4f177b45be5404c906b130a599718d1c0ebb4",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "e6d846cd5b4553b1f4fbc0869cbf899607c350f51b5b2fda003152411718cf18",
+      "30": "ac9642118dbe0cf8a7169ae04637c39e0342c4cf486443ee20ce8c84952b7ec6",
       "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "fc257df80532c2e4cd4c471832f784a7172afbb83dbf10c222eb084d3ea56ed0",
@@ -3939,7 +3958,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "98b2fd21a9f20977c0ac7b4e538c8a665719f8a2c97a6855e0a829cc54bfe0a9",
+      "scripts/reports": "e9eebb564ea81a9ebeb94b9f4b595a9e5789a4271d275a1d5d79a7e615bffe71",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "04483fb4c4597da20ce38602919d1cd98e503bd4ed0d4d7d55fab3beb43322a0"
