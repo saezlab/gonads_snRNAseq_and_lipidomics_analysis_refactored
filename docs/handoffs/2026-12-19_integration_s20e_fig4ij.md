@@ -60,3 +60,7 @@ superseded but kept. Table S30 rows 4I/4J now describe Experiment 4.
 - Manuscript and letter text for S20E and for the Experiment 4 Figure 4I–J (legend, 4G legend,
   Results citation of the whole sections) go in as suggestions in the Google Docs.
 - Push: `git push -u origin james/revision-20261219` from a terminal with credentials, then one PR.
+
+## Addendum: Figure 4I–J sex symbols (19 December 2026, later)
+
+At James's request the column titles of Figure 4I–J are now the sex symbols ♀ and ♂ (in the female and male pericentral colours), as in the rest of Figure 4, instead of the words "Female" and "Male". Only `scripts/core/maldi_msi/figure_4ij_expt4.py` changed (a `SYMBOL` map, title font 9 pt). Re-rendered from `data/maldi_msi/expt4/figure4ij_cores.npz`; `Figure4IJ_display.csv` is byte-identical. Arial carries both glyphs (no fallback font in the PDFs). Updated with it: `panel_manifest.csv` hashes, the code snapshot in `docs/manuscript_index.json` (shared-mode build), and the index hash in `TableS30_inputs.csv`.

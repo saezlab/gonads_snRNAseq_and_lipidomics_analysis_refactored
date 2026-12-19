@@ -24,6 +24,7 @@ import matplotlib.pyplot as plt
 
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
+SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
@@ -91,7 +92,7 @@ for panel, lipids in PANELS.items():
             for spine in ax.spines.values():
                 spine.set_visible(False)
             if i == 0:
-                ax.set_title(sex, fontsize=7, color=COLOURS[sex][0])
+                ax.set_title(SYMBOL[sex], fontsize=9, color=COLOURS[sex][0])   # sex symbols, as in the rest of Figure 4
             if j == 0:
                 ax.set_ylabel("RNA FISH" if row == "FISH" else f"{row}\nm/z {MZ[row]}", fontsize=6)
             limits = fish_limits if row == "FISH" else None
