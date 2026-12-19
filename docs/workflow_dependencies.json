@@ -3347,7 +3347,7 @@
             "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"
           ],
           "producer": "curated",
-          "mode": "assays S3B and sorted S20C/S20D",
+          "mode": "assays S3B and sorted S20C/S20D/S20E",
           "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3B uses negative-mode lipid raw areas. S20C uses the negative-mode small molecules. S20D plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas.",
           "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
         },
@@ -3603,9 +3603,10 @@
           "mode": "sirna"
         },
         {
-          "name": "Figure S20C, sorting benchmark data and S20D lipid source data",
+          "name": "Figure S20C, sorting benchmark data, S20D lipid source data and S20E sorted vs MALDI-MSI comparison",
           "paths": [
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20C.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20E.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
           ],
           "mode": "sorted"
@@ -3670,6 +3671,10 @@
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S20D --input=ORIGINAL_DATASETS --output=results/runs/sorted_lipid_sources",
           "effect": "Export the lipid source analysis while retaining the S20D handoff in the index."
+        },
+        {
+          "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S20E --output=results/runs/sorted_maldi",
+          "effect": "Match the sorted lipidome to the Workflow 24 MALDI-MSI ion tables by m/z and compare the sex x zone interaction ion by ion (S20E)."
         }
       ],
       "notes": [

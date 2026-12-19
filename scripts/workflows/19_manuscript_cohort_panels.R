@@ -13,7 +13,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S9C", "S9D"),
     assays = c("3E", "3I", "5E", "S3B", "S5C", "S7A", "S14B", "S14C", "S14D", "S15B", "S15D", "S16A", "S23C"),
     plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S6E",
-    sorted = c("S20C", "S20D"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
+    sorted = c("S20C", "S20D", "S20E"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
@@ -23,7 +23,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     plasma = c("sex-effects", "figure-data"), mouse = c("soares-pdf", "surma-data"),
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
-    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference"),
+    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2"),
     assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
       "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "table-s19"))

@@ -592,6 +592,34 @@ The S20D source tables and statistics are published at
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
 from a 12 December 2026 rerun, byte-identical to the 9 December run.
 
+S20E (added 19 December 2026, `scripts/reports/cohort_panels_sorted_maldi.R`)
+compares, lipid by lipid, the sex × zone interaction in the sorted fractions
+with MALDI-MSI. Sorted side: every species of both ion modes, TIC-normalised,
+one feature per name (higher pooled-QC mean), per-mouse log2 PC / PP, female
+minus male, tested as in S20D (pooled t-test and exact relabelling test). MALDI
+side: the Workflow 24 ion tables (Table S26, FISH zones); Experiment 4 (three
+cores per sex, unflagged ions) carries the interaction test and Experiment 2
+(one section per sex) is a sign check. Matching is by m/z: species with a
+negative-mode [M-H]- ion at their reference m/z (primary); species without one
+(PC, SM, Cer ...) at [M+Cl]-, PC and SM also at [M-CH3]- (tentative); target
+inside the ion's m/z bin widened by 5 ppm; one species per ion (primary first,
+then lower QC CV). Result: 121 Experiment 4 ions (103 primary); Spearman
+rho = 0.24 (p = 0.008) between the two interaction estimates; of the 16 ions
+with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 3
+in the opposite one (one-sided Fisher p = 0.041 for the overlap). No sorted
+interaction survives BH over the lipidome (lowest q = 0.47), so the panel
+argues from cross-platform agreement, not from either test alone. The
+concordant ten are PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6,
+PE 42:6, PE 39:6, PE 38:7 and CL 74:8.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S20E \
+  --output=results/runs/sorted_maldi_20261219_v2
+```
+
+S20E reads the published Workflow 24 tables (`--maldi-expt4`, `--maldi-expt2`
+override them); rerun it after any Workflow 24 change to Table S26.
+
 S20C belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison

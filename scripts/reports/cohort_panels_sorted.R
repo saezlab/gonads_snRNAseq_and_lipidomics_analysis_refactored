@@ -2,6 +2,7 @@
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
+source("scripts/reports/cohort_panels_sorted_maldi.R", local = TRUE)
 
 sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, deduplicate = FALSE) {
   lines <- assay_sorted_fraction_lines(path, mode, export)
@@ -159,26 +160,35 @@ sorted_lipid_zonation_panel <- function(path) {
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
   keys <- c(S20C = "sorted-metabolites", S20D = "sorted-lipids")
   files <- stats::setNames(unname(SORTED_DELIVERIES[c("metabolites", "lipids")]), unname(keys))
+  files[c("maldi-expt4", "maldi-expt2")] <- unname(SORTED_MALDI_TABLES[c("expt4", "expt2")])
   extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
   render <- "S20C" %in% panels && "sorted-rna" %in% extras
   if (length(extras) && !render) stop("Input overrides for the S20C checks require S20C and --sorted-rna.", call. = FALSE)
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
-  panel_keys <- list(S20C = c(keys[["S20C"]], if (render) c(extras, "zone-markers")), S20D = keys[["S20D"]])
-  required <- unlist(panel_keys[panels], use.names = FALSE)
-  paths <- stats::setNames(files[keys[panels]], keys[panels])
+  panel_keys <- list(S20C = c(keys[["S20C"]], if (render) c(extras, "zone-markers")), S20D = keys[["S20D"]],
+    S20E = c(keys[["S20D"]], "maldi-expt4", "maldi-expt2"))
+  required <- unique(unlist(panel_keys[panels], use.names = FALSE))
+  data_keys <- unique(unname(keys[intersect(c(panels, if ("S20E" %in% panels) "S20D"), names(keys))]))
+  paths <- stats::setNames(files[data_keys], data_keys)
+  if ("S20E" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths[required])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
-  archives <- paths[keys[panels]]
+  archives <- paths[data_keys]
   stopifnot(all(endsWith(archives, ".tar") | dir.exists(archives)), !any(dir.exists(paths[setdiff(names(paths), keys)])))
   provenance <- cohort_file_provenance(unname(paths))
   sources <- list(S20C = sorted_metabolite_sources, S20D = sorted_lipid_sources)
-  calculated <- stats::setNames(lapply(panels, function(panel) sources[[panel]](paths[[keys[[panel]]]])), panels)
+  computed <- intersect(panels, names(sources))
+  calculated <- stats::setNames(lapply(computed, function(panel) sources[[panel]](paths[[keys[[panel]]]])), computed)
   rendered <- if (render) list(S20C = sorted_qc_panel(calculated[["S20C"]], as.list(paths))) else list()
   if ("S20D" %in% panels) {
     rendered$S20D <- sorted_lipid_zonation_panel(paths[[keys[["S20D"]]]])
     rendered$S20D$data <- c(rendered$S20D$data, calculated[["S20D"]])
+  }
+  if ("S20E" %in% panels) {
+    rendered$S20E <- sorted_maldi_panel(paths[[keys[["S20D"]]]],
+      c(expt4 = paths[["maldi-expt4"]], expt2 = paths[["maldi-expt2"]]))
   }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
@@ -191,5 +201,6 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "S20D plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
       "S20D (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
       "The S20D source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
-      "The S20C RNA benchmark uses the executed TFN29 paired contrast."))
+      "The S20C RNA benchmark uses the executed TFN29 paired contrast.",
+      "S20E compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S20D) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative)."))
 }
