@@ -66,7 +66,7 @@ def lipid_tile(core, name):
 def scale_bar(ax, side_px, um_per_px, colour):
     length = BAR_UM / um_per_px
     x1, y = side_px * 0.95, side_px * 0.94
-    ax.plot([x1 - length, x1], [y, y], color=colour, lw=1.5, solid_capstyle="butt")
+    ax.plot([x1 - length, x1], [y, y], color=colour, lw=3, solid_capstyle="butt")
 
 
 os.makedirs(os.path.join(OUT, "panels"), exist_ok=True)
@@ -82,8 +82,8 @@ for panel, lipids in PANELS.items():
                 tile = fish_tile(core, sex)
                 ax.imshow(tile, interpolation="none")
                 scale_bar(ax, tile.shape[0], pixel_um / up, "white")
-                ax.text(0.02, 0.98, "Cyp2e1", color=COLOURS[sex][0], transform=ax.transAxes, va="top", ha="left", fontsize=5, fontweight="bold")
-                ax.text(0.98, 0.98, "Cyp2f2", color=COLOURS[sex][1], transform=ax.transAxes, va="top", ha="right", fontsize=5, fontweight="bold")
+                ax.text(0.02, 0.98, "Cyp2e1", color=COLOURS[sex][0], transform=ax.transAxes, va="top", ha="left", fontsize=5, fontstyle="italic")
+                ax.text(0.98, 0.98, "Cyp2f2", color=COLOURS[sex][1], transform=ax.transAxes, va="top", ha="right", fontsize=5, fontstyle="italic")
             else:
                 tile = lipid_tile(core, row)
                 ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")

@@ -64,3 +64,5 @@ superseded but kept. Table S30 rows 4I/4J now describe Experiment 4.
 ## Addendum: Figure 4I–J sex symbols (19 December 2026, later)
 
 At James's request the column titles of Figure 4I–J are now the sex symbols ♀ and ♂ (in the female and male pericentral colours), as in the rest of Figure 4, instead of the words "Female" and "Male". Only `scripts/core/maldi_msi/figure_4ij_expt4.py` changed (a `SYMBOL` map, title font 9 pt). Re-rendered from `data/maldi_msi/expt4/figure4ij_cores.npz`; `Figure4IJ_display.csv` is byte-identical. Arial carries both glyphs (no fallback font in the PDFs). Updated with it: `panel_manifest.csv` hashes, the code snapshot in `docs/manuscript_index.json` (shared-mode build), and the index hash in `TableS30_inputs.csv`.
+
+Later the same day: the scale bars of Figure 4I–J were doubled in width (line width 1.5 → 3 pt in `scale_bar()`), at James's request, and the FISH gene labels Cyp2e1 and Cyp2f2 set in italic rather than bold; nothing else changed, `Figure4IJ_display.csv` again byte-identical. Manifest hashes, code snapshot and the Table S30 index hash updated with it.
