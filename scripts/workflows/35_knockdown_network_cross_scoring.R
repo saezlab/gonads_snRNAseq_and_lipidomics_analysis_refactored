@@ -25,21 +25,30 @@
 #    two tracked decoupleR outputs before using it (max |difference| must be
 #    below 1e-6 or the run aborts).
 #
-# 2. Two networks, because no single one holds all five knockdown genes.
-#    Zonal: the 173 sex-polarised zonation-biased genes, each with its complete
-#      1,251-lipid correlation vector in its own gonad x zone context network
-#      (the context the paper itself scores it in). Holds Cyp2b9, Mtmr11,
-#      Sult3a1 -- not Cyp2c38 or Cyp2d9.
-#    Global: the Figure 3 hepatocyte gene-lipid network, 769 genes x 827 lipids.
-#      Holds Cyp2b9, Cyp2c38, Cyp2d9 -- not Mtmr11 or Sult3a1.
-#    Each network is analysed separately end to end. The 5 x 5 matrices are
-#    submatrices of the two full matrices and carry NA where the gene has no set
-#    in that network. Six arms have an own-gene set in total.
+# 2. Two networks, because the round-2 experiment was designed to follow up BOTH
+#    the Figure 3 network and the Figure 5 network. The split is the design, not
+#    a gap: docs/workflow_plans/07_validation_experiments.md records it as
+#    "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
+#    Sult3a1/Mtmr11 when available."
+#    Global (Figure 3): hepatocyte gene-lipid network, 769 genes x 827 lipids.
+#      Design network for Cyp2b9, Cyp2c38 and Cyp2d9.
+#    Zonal (Figure 5): the 173 sex-polarised zonation-biased genes, each with its
+#      complete 1,251-lipid correlation vector in its own gonad x zone context.
+#      Design network for Mtmr11 and Sult3a1.
+#    Each knockdown is scored against EVERY gene set in BOTH networks, so the
+#    5 x 5 design matrix -- each column taken from that gene's design network --
+#    has a complete diagonal. Cyp2b9 also has a zonal set; that arm is reported
+#    as off-design and is not the arm of record.
 #
-# 3. Double-centring, within each network:
+# 3. Double-centring:
 #       S_resid[k, g] = S[k, g] - rowmean(k) - colmean(g) + grandmean
-#    Own-gene residual = S_resid at the diagonal cell. z and rank are taken
-#    against the off-diagonal entries of that knockdown's own row.
+#    applied twice, for two different questions.
+#    (i) Within the 5 x 5 design matrix, which is what the task asks to print.
+#        With only four off-diagonal entries per row this is a description, not
+#        a test.
+#    (ii) Within each gene's design network background (769 or 173 columns),
+#        which is where z, rank and the permutation p come from. Own-gene
+#        residual = the diagonal cell of that background matrix.
 #
 # 4. Permutation null. 10,000 draws. Each draw applies ONE permutation of the
 #    lipid labels to the whole knockdown t matrix (all five knockdowns share the
@@ -53,8 +62,11 @@
 #    associations (Figure 3F/3G Cyp2d9 -0.37 and Cyp2c38 -4.27, Figure 5F
 #    Mtmr11 -6.79 are all stated as negative scores). A gene-lipid link counts
 #    as gene-specific if its own-gene residual has one-sided permutation
-#    p < 0.05 after Benjamini-Hochberg across the six arms tested. Two-sided p
-#    is reported alongside but is not the criterion.
+#    p < 0.05 after Benjamini-Hochberg across the FIVE DESIGN ARMS. The
+#    off-design Cyp2b9 zonal arm is reported but excluded from the BH family,
+#    because adding an arm the experiment was not designed around would change
+#    the other five genes' q values. Two-sided p is reported alongside but is
+#    not the criterion.
 #
 # 6. Every negative is reported in full: all 5 x 173 and 5 x 769 scores are
 #    written out, and every arm appears in the decision table whatever its
@@ -91,6 +103,14 @@ stopifnot(is.finite(NPERM), NPERM >= 100L, is.finite(SEED))
 KD <- c("cyp2b9", "cyp2c38", "cyp2d9", "mtmr11", "sult3a1")
 KD_GENE <- c(cyp2b9 = "Cyp2b9", cyp2c38 = "Cyp2c38", cyp2d9 = "Cyp2d9",
              mtmr11 = "Mtmr11", sult3a1 = "Sult3a1")
+
+# The round-2 design. docs/workflow_plans/07_validation_experiments.md:
+# "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
+# Sult3a1/Mtmr11 when available." Each gene's set is taken from the network that
+# nominated it; that is what makes the 5 x 5 diagonal complete.
+DESIGN <- c(Cyp2b9 = "global", Cyp2c38 = "global", Cyp2d9 = "global",
+            Mtmr11 = "zonal", Sult3a1 = "zonal")
+DESIGN_FIGURE <- c(global = "Figure 3", zonal = "Figure 5")
 
 P_KD   <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
 P_GLOB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
@@ -219,6 +239,19 @@ own_z <- own_gene(Sz)   # gene -> knockdown, zonal
 own_g <- own_gene(Sg)   # gene -> knockdown, global
 cat("Own-gene sets available -- zonal: ", paste(names(own_z), collapse = ", "),
     "; global: ", paste(names(own_g), collapse = ", "), "\n", sep = "")
+stopifnot(all(names(DESIGN)[DESIGN == "global"] %in% names(own_g)),
+          all(names(DESIGN)[DESIGN == "zonal"] %in% names(own_z)))
+
+# ----------------------------- 5a. the 5 x 5 design matrix, complete diagonal
+# Column g is taken from the network that nominated g, so every knockdown is
+# scored against every round-2 gene's own in vivo set.
+GENES5 <- unname(KD_GENE)
+S_design <- matrix(NA_real_, 5L, 5L, dimnames = list(GENES5, GENES5))
+for (g in GENES5) {
+  S_design[, g] <- if (DESIGN[[g]] == "global") Sg[KD, g] else Sz[KD, g]
+}
+R_design5 <- double_centre(S_design)     # double-centred within the 5 x 5 itself
+stopifnot(!anyNA(S_design))
 
 # ------------------------------------------------------- 5. permutation null
 set.seed(SEED)
@@ -244,8 +277,12 @@ arm_row <- function(network, S_t, R_t, null, own_map, n_set, context_of) {
     own_raw <- S_t[kd, gene]; own_res <- R_t[kd, gene]
     off <- R_t[kd, setdiff(colnames(R_t), gene)]
     nd <- null[, gene]
+    net_key <- if (startsWith(network, "zonal")) "zonal" else "global"
     data.frame(
       network = network, knockdown = KD_GENE[[kd]], own_gene = gene,
+      design_network = DESIGN[[gene]],
+      nominated_by = unname(DESIGN_FIGURE[[DESIGN[[gene]]]]),
+      arm_of_record = DESIGN[[gene]] == net_key,
       context = context_of(gene), n_lipids_in_set = unname(n_set[gene]),
       n_genes_in_network = ncol(R_t),
       own_ULM_raw = own_raw,
@@ -267,9 +304,14 @@ decision <- rbind(
           n_set_zonal, function(g) unname(gene_context[g])),
   arm_row("global (769-gene Figure 3 network)", Sg, R_global, null_g, own_g,
           n_set_global, function(g) "global"))
-decision$BH_q_one_sided <- stats::p.adjust(decision$perm_p_one_sided_negative, "BH")
-decision$gene_specific_by_rule <- decision$BH_q_one_sided < 0.05
-decision <- decision[order(decision$network, decision$own_gene), ]
+# BH over the five design arms only; the off-design arm is reported but is not
+# allowed to move the other genes' q values.
+rec <- decision$arm_of_record
+stopifnot(sum(rec) == 5L, sum(!rec) == 1L)
+decision$BH_q_one_sided <- NA_real_
+decision$BH_q_one_sided[rec] <- stats::p.adjust(decision$perm_p_one_sided_negative[rec], "BH")
+decision$gene_specific_by_rule <- ifelse(rec, decision$BH_q_one_sided < 0.05, NA)
+decision <- decision[order(!decision$arm_of_record, decision$design_network, decision$own_gene), ]
 
 # ----------------------------------------------------------------- 7. outputs
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
@@ -314,6 +356,13 @@ five <- function(S_t, R_t, network) {
 }
 w(five(Sz, R_zonal, "zonal"), "scores_5x5_zonal.csv")
 w(five(Sg, R_global, "global"), "scores_5x5_global.csv")
+w(rbind(
+  data.frame(quantity = "ULM score", knockdown = rownames(S_design), S_design, check.names = FALSE),
+  data.frame(quantity = "double-centred within the 5 x 5", knockdown = rownames(R_design5), R_design5, check.names = FALSE),
+  data.frame(quantity = "set taken from", knockdown = "-",
+             as.data.frame(t(setNames(paste0(DESIGN_FIGURE[DESIGN[GENES5]], " (", DESIGN[GENES5], ")"), GENES5)),
+                           check.names = FALSE), check.names = FALSE)),
+  "scores_5x5_design.csv")
 w(decision, "own_gene_specificity.csv")
 
 tidy <- rbind(
@@ -378,6 +427,28 @@ ph <- patchwork::wrap_plots(
 ggplot2::ggsave(file.path(OUT, "Task1_cross_scoring_heatmap.pdf"), ph,
                 width = 7.2, height = 5.0, device = cairo_pdf, bg = "white")
 
+d5 <- expand.grid(knockdown = GENES5, gene_set = GENES5, stringsAsFactors = FALSE)
+d5$raw <- S_design[cbind(match(d5$knockdown, rownames(S_design)), match(d5$gene_set, colnames(S_design)))]
+d5$value <- R_design5[cbind(match(d5$knockdown, rownames(R_design5)), match(d5$gene_set, colnames(R_design5)))]
+d5$knockdown <- factor(d5$knockdown, levels = rev(GENES5))
+d5$gene_set <- factor(d5$gene_set, levels = GENES5)
+d5$own <- as.character(d5$knockdown) == as.character(d5$gene_set)
+lim_d <- max(abs(d5$value))
+p_design <- ggplot2::ggplot(d5, ggplot2::aes(gene_set, knockdown, fill = value)) +
+  ggplot2::geom_tile(colour = "white", linewidth = .4) +
+  ggplot2::geom_tile(data = d5[d5$own, ], fill = NA, colour = "black", linewidth = .6) +
+  ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", raw)), size = 7, size.unit = "pt") +
+  ggplot2::scale_fill_gradient2(low = "#4173d8", mid = "white", high = "#e54141",
+    midpoint = 0, limits = c(-lim_d, lim_d), name = "ULM, double-centred within the 5 x 5") +
+  ggplot2::scale_x_discrete(position = "top", labels = function(x)
+    sprintf("%s\n(%s)", x, DESIGN_FIGURE[DESIGN[x]])) +
+  ggplot2::labs(x = "In vivo gene-lipid set, from the network that nominated the gene",
+                y = "Knockdown",
+                title = "Round-2 design matrix: cells are raw ULM scores, outline marks the own-gene cell") +
+  msp() + ggplot2::theme(legend.position = "bottom")
+ggplot2::ggsave(file.path(OUT, "Task1_design_5x5.pdf"), p_design,
+                width = 5.0, height = 3.8, device = cairo_pdf, bg = "white")
+
 five_long <- function(S_t, R_t, network) {
   g <- intersect(unname(KD_GENE), colnames(R_t))
   d <- expand.grid(knockdown = KD_GENE[rownames(R_t)], gene_set = g, stringsAsFactors = FALSE)
@@ -404,13 +475,19 @@ ggplot2::ggsave(file.path(OUT, "Task1_5x5_heatmaps.pdf"), p5,
 
 writeLines(utils::capture.output(utils::sessionInfo()), file.path(OUT, "sessionInfo.txt"))
 
-cat("\n--- 5 x 5, zonal (rows knockdown, cols gene set; raw ULM) ---\n")
+cat("\n--- 5 x 5 DESIGN matrix (each column from the network that nominated the gene) ---\n")
+cat("    set from: ", paste(sprintf("%s=%s", GENES5, DESIGN_FIGURE[DESIGN[GENES5]]), collapse = "  "), "\n")
+print(round(S_design, 3))
+cat("\n--- the same, double-centred within the 5 x 5 ---\n")
+print(round(R_design5, 3))
+cat("\n--- 5 x 5, zonal block (rows knockdown, cols gene set; raw ULM) ---\n")
 print(round(Sz[, intersect(unname(KD_GENE), colnames(Sz)), drop = FALSE], 3))
-cat("\n--- 5 x 5, global ---\n")
+cat("\n--- 5 x 5, global block ---\n")
 print(round(Sg[, intersect(unname(KD_GENE), colnames(Sg)), drop = FALSE], 3))
-cat("\n--- own-gene specificity ---\n")
-print(decision[, c("network", "knockdown", "context", "n_lipids_in_set", "own_ULM_raw",
-                   "own_residual", "z_vs_offdiagonal", "rank_in_row_most_negative_first",
+cat("\n--- own-gene specificity (z, rank and p from the design network background) ---\n")
+print(decision[, c("knockdown", "nominated_by", "arm_of_record", "context", "n_lipids_in_set",
+                   "own_ULM_raw", "own_residual", "z_vs_offdiagonal",
+                   "rank_in_row_most_negative_first", "n_genes_in_network",
                    "perm_p_one_sided_negative", "BH_q_one_sided", "gene_specific_by_rule")],
       row.names = FALSE, digits = 4)
 cat("\nWritten to ", OUT, "\n", sep = "")

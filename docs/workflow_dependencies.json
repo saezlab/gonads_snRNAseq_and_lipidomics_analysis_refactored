@@ -6709,7 +6709,7 @@
         "scripts/workflows/35_knockdown_network_cross_scoring.R"
       ],
       "plan": "docs/workflow_plans/35_knockdown_network_cross_scoring.md",
-      "purpose": "Quantify how gene-specific the siRNA lipid responses are: score each of the five round-2 knockdowns against every in vivo gene-lipid set the paper defines, double-centre the matrix and test the own-gene cell against a lipid-label permutation null. Answers the specificity concession in the Results and the reviewer question behind it.",
+      "purpose": "Quantify how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1), so each gene is scored against every gene set in both, the 5 x 5 design matrix takes each column from the network that nominated that gene, and the own-gene cell is tested against a lipid-label permutation null in its design network. Answers the specificity concession in the Results and the reviewer question behind it.",
       "status": "Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219)",
       "inputs": [
         {
@@ -6790,8 +6790,9 @@
           "mode": "--output"
         },
         {
-          "name": "5 x 5 blocks and the decision table",
+          "name": "Design matrix, per-network blocks and the decision table",
           "paths": [
+            "<output>/scores_5x5_design.csv",
             "<output>/scores_5x5_zonal.csv",
             "<output>/scores_5x5_global.csv",
             "<output>/own_gene_specificity.csv",
@@ -6802,6 +6803,7 @@
         {
           "name": "Figures",
           "paths": [
+            "<output>/Task1_design_5x5.pdf",
             "<output>/Task1_cross_scoring_heatmap.pdf",
             "<output>/Task1_5x5_heatmaps.pdf"
           ],
@@ -6809,7 +6811,7 @@
         }
       ],
       "calls": [],
-      "validation": "The closed-form ULM is compared with every tracked decoupleR score before anything else runs: 865 zonal and 3,845 global values, maximum absolute difference 6.0e-14 and 9.8e-15. A difference above 1e-6 stops the workflow. The manuscript's quoted cross-scores (Cyp2d9 -7.661 on the Mtmr11 set, Mtmr11 -6.791 on its own) and its \"133 of 173 networks\" both reproduce.",
+      "validation": "The closed-form ULM is compared with every tracked decoupleR score before anything else runs: 865 zonal and 3,845 global values, maximum absolute difference 6.0e-14 and 9.8e-15. A difference above 1e-6 stops the workflow. The manuscript's quoted cross-scores (Cyp2d9 -7.661 on the Mtmr11 set, Mtmr11 -6.791 on its own) and its \"133 of 173 networks\" both reproduce. The run also asserts that every design gene has an own-gene set in the network that nominated it, so the 5 x 5 diagonal is complete.",
       "overwrite": "Writes only under --output; existing files in that directory are replaced.",
       "commands": [
         {
@@ -6822,11 +6824,12 @@
         }
       ],
       "notes": [
-        "No single network holds in vivo lipid sets for all five round-2 genes. The zonal networks hold Cyp2b9, Mtmr11 and Sult3a1; the global network holds Cyp2b9, Cyp2c38 and Cyp2d9. The 5 x 5 matrices are therefore 5 x 3 blocks with NA elsewhere, and six arms have an own-gene cell.",
+        "The round-2 experiment follows up BOTH networks and docs/workflow_plans/07_validation_experiments.md records the split: \"Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are Sult3a1/Mtmr11 when available.\" The 5 x 5 design matrix therefore has a complete diagonal. Cyp2b9 also falls inside the 173 zonal genes; that arm is reported as off-design and kept out of the BH family so it cannot move the other genes' q values.",
         "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.66 against -8.31). The matched-lipid variant is what Figures 3F-G report (Cyp2c38 -4.27, Cyp2d9 -0.366); the whole-matrix variant is what the saved validation score tables carry (-4.00, -0.46). Both are correct for what they are; do not mix them.",
         "Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.",
-        "The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Cyp2b9 and Sult3a1 score positively on their own zonal sets and are failures under that rule, not nulls; their two-sided p values are 0.79 and 0.66.",
-        "Cyp2d9 is nominally null on its own global set (-0.46, p = 0.65) but significant after double-centring (q = 2.4e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim."
+        "Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.66) than the Mtmr11 knockdown does (-6.79). Mtmr11 wins its row but not its column. Cyp2b9 and Sult3a1 win neither, and Sult3a1 scores positively on its own set.",
+        "The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.66 and 0.79.",
+        "Cyp2d9 is nominally null on its own Figure 3 set (-0.46, p = 0.65) but significant after double-centring (q = 2.0e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim."
       ],
       "evidence": [
         "results/revision_controls/REPORT.md",

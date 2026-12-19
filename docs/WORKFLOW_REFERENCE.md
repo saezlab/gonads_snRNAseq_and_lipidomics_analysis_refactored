@@ -2922,15 +2922,15 @@ Rscript scripts/workflows/34_chain_length_cohorts.R --output=results/runs/chain_
 
 **Knockdown x network cross-scoring (revision control, Task 1) — Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219)**
 
-Quantify how gene-specific the siRNA lipid responses are: score each of the five round-2 knockdowns against every in vivo gene-lipid set the paper defines, double-centre the matrix and test the own-gene cell against a lipid-label permutation null. Answers the specificity concession in the Results and the reviewer question behind it.
+Quantify how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1), so each gene is scored against every gene set in both, the 5 x 5 design matrix takes each column from the network that nominated that gene, and the own-gene cell is tested against a lipid-label permutation null in its design network. Answers the specificity concession in the Results and the reviewer question behind it.
 
 **Entry:** `scripts/workflows/35_knockdown_network_cross_scoring.R`
 
 **Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Supporting role** — Revision control: how gene-specific the siRNA lipid responses are. Cross-scores the five round-2 knockdowns against all 173 sex-polarised zonation gene-lipid sets and all 769 global ones, double-centres the matrices and tests the own-gene cell against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its "133 of 173 networks" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Revision control: how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1); each knockdown is cross-scored against all 769 global and all 173 sex-polarised zonation gene-lipid sets, the 5 x 5 design matrix takes each column from the nominating network, and the own-gene cell is tested against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its "133 of 173 networks" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
 
-**Validation:** The closed-form ULM is compared with every tracked decoupleR score before anything else runs: 865 zonal and 3,845 global values, maximum absolute difference 6.0e-14 and 9.8e-15. A difference above 1e-6 stops the workflow. The manuscript's quoted cross-scores (Cyp2d9 -7.661 on the Mtmr11 set, Mtmr11 -6.791 on its own) and its "133 of 173 networks" both reproduce.
+**Validation:** The closed-form ULM is compared with every tracked decoupleR score before anything else runs: 865 zonal and 3,845 global values, maximum absolute difference 6.0e-14 and 9.8e-15. A difference above 1e-6 stops the workflow. The manuscript's quoted cross-scores (Cyp2d9 -7.661 on the Mtmr11 set, Mtmr11 -6.791 on its own) and its "133 of 173 networks" both reproduce. The run also asserts that every design gene has an own-gene set in the network that nominated it, so the 5 x 5 diagonal is complete.
 
 **Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
 
@@ -2946,8 +2946,8 @@ Quantify how gene-specific the siRNA lipid responses are: score each of the five
 | --- | --- | --- |
 | Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
 | Full cross-scoring matrices | `<output>/scores_zonal_long.csv`<br>`<output>/scores_zonal_wide.csv`<br>`<output>/scores_zonal_wide_double_centred.csv`<br>`<output>/scores_global_long.csv`<br>`<output>/scores_global_wide.csv`<br>`<output>/scores_global_wide_double_centred.csv` | --output |
-| 5 x 5 blocks and the decision table | `<output>/scores_5x5_zonal.csv`<br>`<output>/scores_5x5_global.csv`<br>`<output>/own_gene_specificity.csv`<br>`<output>/all_statistics.csv` | --output |
-| Figures | `<output>/Task1_cross_scoring_heatmap.pdf`<br>`<output>/Task1_5x5_heatmaps.pdf` | --output |
+| Design matrix, per-network blocks and the decision table | `<output>/scores_5x5_design.csv`<br>`<output>/scores_5x5_zonal.csv`<br>`<output>/scores_5x5_global.csv`<br>`<output>/own_gene_specificity.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figures | `<output>/Task1_design_5x5.pdf`<br>`<output>/Task1_cross_scoring_heatmap.pdf`<br>`<output>/Task1_5x5_heatmaps.pdf` | --output |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2965,10 +2965,11 @@ Rscript scripts/workflows/35_knockdown_network_cross_scoring.R --output=<fresh_d
 
 **Important distinctions:**
 
-- No single network holds in vivo lipid sets for all five round-2 genes. The zonal networks hold Cyp2b9, Mtmr11 and Sult3a1; the global network holds Cyp2b9, Cyp2c38 and Cyp2d9. The 5 x 5 matrices are therefore 5 x 3 blocks with NA elsewhere, and six arms have an own-gene cell.
+- The round-2 experiment follows up BOTH networks and docs/workflow_plans/07_validation_experiments.md records the split: "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are Sult3a1/Mtmr11 when available." The 5 x 5 design matrix therefore has a complete diagonal. Cyp2b9 also falls inside the 173 zonal genes; that arm is reported as off-design and kept out of the BH family so it cannot move the other genes' q values.
 - decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.66 against -8.31). The matched-lipid variant is what Figures 3F-G report (Cyp2c38 -4.27, Cyp2d9 -0.366); the whole-matrix variant is what the saved validation score tables carry (-4.00, -0.46). Both are correct for what they are; do not mix them.
 - Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.
-- The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Cyp2b9 and Sult3a1 score positively on their own zonal sets and are failures under that rule, not nulls; their two-sided p values are 0.79 and 0.66.
-- Cyp2d9 is nominally null on its own global set (-0.46, p = 0.65) but significant after double-centring (q = 2.4e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim.
+- Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.66) than the Mtmr11 knockdown does (-6.79). Mtmr11 wins its row but not its column. Cyp2b9 and Sult3a1 win neither, and Sult3a1 scores positively on its own set.
+- The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.66 and 0.79.
+- Cyp2d9 is nominally null on its own Figure 3 set (-0.46, p = 0.65) but significant after double-centring (q = 2.0e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim.
 
 **Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv](../results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv).
