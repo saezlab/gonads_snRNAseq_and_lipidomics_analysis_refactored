@@ -64,6 +64,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [PKN](#workflow-pkn) | Optional resource generation; retained priors/evidence ship; full source rebuild has additional packages/raw prerequisites. | [run_build.py](../scripts/pkn/run_build.py)<br>[build_stitch_directional.py](../scripts/pkn/build_stitch_directional.py)<br>[validate_export.R](../scripts/pkn/validate_export.R) | [CAUSAL_ANALYSIS_MAP.md](CAUSAL_ANALYSIS_MAP.md) |
 | [33](#workflow-33) | Executable; verified run 17 December 2026 | [33_gdx_hormone_zonation.R](../scripts/workflows/33_gdx_hormone_zonation.R) | [33_gdx_hormone_zonation.md](workflow_plans/33_gdx_hormone_zonation.md) |
 | [34](#workflow-34) | Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218) | [34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R) | [34_chain_length_cohorts.md](workflow_plans/34_chain_length_cohorts.md) |
+| [35](#workflow-35) | Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219) | [35_knockdown_network_cross_scoring.R](../scripts/workflows/35_knockdown_network_cross_scoring.R) | [35_knockdown_network_cross_scoring.md](workflow_plans/35_knockdown_network_cross_scoring.md) |
 
 ## Workflow 00
 
@@ -2915,3 +2916,59 @@ Rscript scripts/workflows/34_chain_length_cohorts.R --output=results/runs/chain_
 - SE and SL classes and glycerolipid tokens above 26 carbons (TG estolide branches) are excluded so the cohorts stay comparable with the FCG reference; stage 1 only exercises the FCG lipidome, so changing those constants will not be caught there.
 
 **Code checked:** [scripts/workflows/34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R), [scripts/core/chain_decomposition.R](../scripts/core/chain_decomposition.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
+
+
+## Workflow 35
+
+**Knockdown x network cross-scoring (revision control, Task 1) — Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219)**
+
+Quantify how gene-specific the siRNA lipid responses are: score each of the five round-2 knockdowns against every in vivo gene-lipid set the paper defines, double-centre the matrix and test the own-gene cell against a lipid-label permutation null. Answers the specificity concession in the Results and the reviewer question behind it.
+
+**Entry:** `scripts/workflows/35_knockdown_network_cross_scoring.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control: how gene-specific the siRNA lipid responses are. Cross-scores the five round-2 knockdowns against all 173 sex-polarised zonation gene-lipid sets and all 769 global ones, double-centres the matrices and tests the own-gene cell against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its "133 of 173 networks" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** The closed-form ULM is compared with every tracked decoupleR score before anything else runs: 865 zonal and 3,845 global values, maximum absolute difference 6.0e-14 and 9.8e-15. A difference above 1e-6 stops the workflow. The manuscript's quoted cross-scores (Cyp2d9 -7.661 on the Mtmr11 set, Mtmr11 -6.791 on its own) and its "133 of 173 networks" both reproduce.
+
+**Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
+| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | <br>Tracked. |
+| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+| Full cross-scoring matrices | `<output>/scores_zonal_long.csv`<br>`<output>/scores_zonal_wide.csv`<br>`<output>/scores_zonal_wide_double_centred.csv`<br>`<output>/scores_global_long.csv`<br>`<output>/scores_global_wide.csv`<br>`<output>/scores_global_wide_double_centred.csv` | --output |
+| 5 x 5 blocks and the decision table | `<output>/scores_5x5_zonal.csv`<br>`<output>/scores_5x5_global.csv`<br>`<output>/own_gene_specificity.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figures | `<output>/Task1_cross_scoring_heatmap.pdf`<br>`<output>/Task1_5x5_heatmaps.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: the two matrices, the decision table and both figures (about 18 minutes, dominated by the permutations).
+
+```sh
+Rscript scripts/workflows/35_knockdown_network_cross_scoring.R --output=results/revision_controls/task01_knockdown_cross_scoring --permutations=10000
+```
+
+Fast check: identical point estimates, coarser permutation p (about 20 seconds).
+
+```sh
+Rscript scripts/workflows/35_knockdown_network_cross_scoring.R --output=<fresh_dir> --permutations=200
+```
+
+**Important distinctions:**
+
+- No single network holds in vivo lipid sets for all five round-2 genes. The zonal networks hold Cyp2b9, Mtmr11 and Sult3a1; the global network holds Cyp2b9, Cyp2c38 and Cyp2d9. The 5 x 5 matrices are therefore 5 x 3 blocks with NA elsewhere, and six arms have an own-gene cell.
+- decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.66 against -8.31). The matched-lipid variant is what Figures 3F-G report (Cyp2c38 -4.27, Cyp2d9 -0.366); the whole-matrix variant is what the saved validation score tables carry (-4.00, -0.46). Both are correct for what they are; do not mix them.
+- Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.
+- The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Cyp2b9 and Sult3a1 score positively on their own zonal sets and are failures under that rule, not nulls; their two-sided p values are 0.79 and 0.66.
+- Cyp2d9 is nominally null on its own global set (-0.46, p = 0.65) but significant after double-centring (q = 2.4e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv](../results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv).
