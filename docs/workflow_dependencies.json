@@ -7958,6 +7958,157 @@
         "results/revision_controls/sirna_seed_offtarget/duplex_seeds.csv",
         "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
       ]
+    },
+    {
+      "id": "42",
+      "name": "MALDI-MSI contrasts resampled at the core and mouse level (revision control, Task 8)",
+      "entrypoints": [
+        "scripts/workflows/42_maldi_resampled_contrasts.R"
+      ],
+      "plan": "docs/workflow_plans/42_maldi_resampled_contrasts.md",
+      "purpose": "Asks whether the Figure 4H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 4H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 4G from tracked tables.",
+      "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 4H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five prespecified rules pass; R3 fails and is reported in full.",
+      "inputs": [
+        {
+          "name": "Experiment 4 sample sheet",
+          "paths": [
+            "data/maldi_msi/expt4/samples.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "6 rows, core to sex. One tissue-microarray core per mouse, so core and mouse are the same resampling unit in this experiment.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Experiment 4 core-zone means",
+          "paths": [
+            "data/maldi_msi/expt4/core_zone_means.csv"
+          ],
+          "producer": "24",
+          "mode": "all",
+          "role": "13,536 rows = 2 zone methods x 6 cores x 2 zones x 564 ions, with pixel counts; the unit every Figure 4H statistic is built on.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Experiment 4 notebook results",
+          "paths": [
+            "data/maldi_msi/expt4/notebook_results_fish.csv",
+            "data/maldi_msi/expt4/notebook_results_leiden.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "QC flags and the published tests; 497 of 564 ions are unflagged under both zone methods.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Experiment 4 pixels",
+          "paths": [
+            "data/maldi_msi/expt4/pixels.csv.gz"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 4G pixel counts.",
+          "availability_note": "Tracked. Carries only one ion, which is why a pixel-level recomputation across all 564 ions is impossible from the repository."
+        },
+        {
+          "name": "Experiment 2 sections and pixels",
+          "paths": [
+            "data/maldi_msi/expt2/sections.csv",
+            "data/maldi_msi/expt2/section_zone_means.csv",
+            "data/maldi_msi/expt2/pixels.csv.gz"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "One whole section per sex; supplies the Experiment 2 half of the Figure 4G n.",
+          "availability_note": "Tracked. n = 1 mouse per sex, so no between-mouse resample exists there."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unit audit and reproduction",
+          "paths": [
+            "<output>/A_unit_audit_pixels_per_mean.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Mouse-level bootstrap",
+          "paths": [
+            "<output>/B_bootstrap_category_counts_fish_zone.csv",
+            "<output>/B_bootstrap_category_counts_maldi_zone.csv",
+            "<output>/B_bootstrap_ions_fish_zone.csv",
+            "<output>/B_bootstrap_ions_maldi_zone.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Leave-one-mouse-out",
+          "paths": [
+            "<output>/C_leave_one_mouse_out_fish_zone.csv",
+            "<output>/C_leave_one_mouse_out_maldi_zone.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Weighting and pseudo-replication",
+          "paths": [
+            "<output>/D_pixel_weighted_fish_zone.csv",
+            "<output>/D_pixel_weighted_maldi_zone.csv",
+            "<output>/E_pixel_vs_mouse_level.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Power, Figure 4G n, rules",
+          "paths": [
+            "<output>/F_mouse_level_power_fish_zone.csv",
+            "<output>/F_mouse_level_power_maldi_zone.csv",
+            "<output>/G_figure4g_n.csv",
+            "<output>/prespecified_rules_outcome.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Tidy statistics, panel and provenance",
+          "paths": [
+            "<output>/task08_statistics.csv",
+            "<output>/panels/Task08_resampling.pdf",
+            "<output>/input_provenance.csv",
+            "<output>/session_info.txt"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "calls": [],
+      "validation": "Rule R1: the reproduction of Figure 4H from the tracked core-zone means must match the published log2FC to better than 1e-4. Observed 4.66e-15 with 0 of 497 ions changing category, so the published panel is confirmed to be a mouse-level statistic before any resampling is done.",
+      "overwrite": "Writes only into --output; creates it if absent. Never writes to data/maldi_msi.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/42_maldi_resampled_contrasts.R --validate-only",
+          "effect": "Input inventory and the R1 reproduction only; seconds."
+        },
+        {
+          "command": "Rscript scripts/workflows/42_maldi_resampled_contrasts.R --output=results/revision_controls/task08_maldi_resampling",
+          "effect": "Full run including 2,000 mouse-level bootstrap replicates, seed 42."
+        }
+      ],
+      "notes": [
+        "The concern the task was written to address does not apply: Workflow 24 already aggregates to one mean per ion x mouse x zone before testing. The task was therefore run as the stronger control, asking whether the six-mouse design survives mouse-level resampling.",
+        "Bootstrap intervals, Figure 4H FISH zones, published count [95% percentile interval]: female pericentral 115 [104-126], female periportal 57 [41-78], male pericentral 22 [15-34], male periportal 41 [30-62]. R2a 0.978 and R2b 0.996 both pass.",
+        "R3 FAILS and is reported in full: the largest relative change in a category count over the six leave-one-mouse-out refits is 0.409 against a rule of 0.25 (0.320 with Leiden zones), driven by the two smallest categories. The continuous effects are unmoved (Pearson r >= 0.998 zonation, >= 0.985 sex, in every refit), so what is fragile is the threshold rule on small counts, not the measurement. The threshold was not revised.",
+        "Pseudo-replication quantified on real data: for taurocholate, female versus male pericentral is null between mice (p = 0.85) but reaches p = 1.5e-113 if pixels are treated as replicates; effect sizes agree and only the p values differ. R5 reports 303.6 orders of magnitude after flooring an underflowed p at .Machine$double.xmin.",
+        "Figure 4G n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
+        "SKIPPED, declared before any result: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex."
+      ],
+      "evidence": [
+        "results/revision_controls/task08_maldi_resampling/task08_statistics.csv",
+        "results/revision_controls/task08_maldi_resampling/prespecified_rules_outcome.csv",
+        "results/revision_controls/task08_maldi_resampling/B_bootstrap_category_counts_fish_zone.csv",
+        "results/revision_controls/task08_maldi_resampling/C_leave_one_mouse_out_fish_zone.csv",
+        "results/revision_controls/task08_maldi_resampling/E_pixel_vs_mouse_level.csv",
+        "results/revision_controls/task08_maldi_resampling/G_figure4g_n.csv",
+        "results/revision_controls/REPORT.md"
+      ]
     }
   ]
 }

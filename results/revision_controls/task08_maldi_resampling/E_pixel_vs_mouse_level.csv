@@ -1,0 +1,19 @@
+"experiment","ion","contrast","scope","level","n_units","estimate","ci_low","ci_high","p_value","log2fc"
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Female","pixel (pseudo-replicated)",242003,-1302.80291281468,-1318.07967325934,-1287.52615237002,0,-0.831527052455272
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Female","mouse (Figure 4H design)",3,-1275.9131648326,-2244.9736968669,-306.852632798303,0.0297746269121103,-0.824536666849947
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Male","pixel (pseudo-replicated)",235401,-1276.37429815185,-1288.64725277334,-1264.10134353035,0,-0.782604741937372
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Male","mouse (Figure 4H design)",3,-1266.16113935945,-1749.84655726502,-782.475721453877,0.00779071021891064,-0.773168957875386
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Both sexes","pixel (pseudo-replicated)",477404,-1297.33317553755,-1307.06100112782,-1287.60534994727,0,-0.81196357844612
+"Experiment 4","taurocholate m/z 514.28","pericentral vs periportal","Both sexes","mouse (Figure 4H design)",6,-1271.03715209602,-1560.46888295623,-981.605421235821,9.53341018779002e-05,-0.798104538127241
+"Experiment 4","taurocholate m/z 514.28","female vs male","pericentral","pixel (pseudo-replicated)",259838,-100.980622808363,-109.715796262601,-92.2454493541251,1.51250755024595e-113,-0.0846419561530861
+"Experiment 4","taurocholate m/z 514.28","female vs male","pericentral","mouse (Figure 4H design)",6,-130.837936194936,-2665.61030514214,2403.93443275227,0.851017002039701,-0.109772917447838
+"Experiment 4","taurocholate m/z 514.28","female vs male","periportal","pixel (pseudo-replicated)",217566,-74.5520081455293,-92.0933912393467,-57.0106250517119,8.1330160421208e-17,-0.0357196456351855
+"Experiment 4","taurocholate m/z 514.28","female vs male","periportal","mouse (Figure 4H design)",6,-121.085910721779,-3342.3344785593,3100.16265711575,0.888625054752217,-0.058405208473277
+"Experiment 2","CerP 40:1;O2","pericentral vs periportal","Female","pixel (pseudo-replicated; n = 1 mouse)",149486,-1.38065106482605,-1.71026664717744,-1.05103548247466,2.24136849509636e-16,-0.0343631040605988
+"Experiment 2","CerP 40:1;O2","pericentral vs periportal","Male","pixel (pseudo-replicated; n = 1 mouse)",192212,24.8448931144456,24.4303558766778,25.2594303522134,0,0.256388235956511
+"Experiment 2","SM 40:1;O2","pericentral vs periportal","Female","pixel (pseudo-replicated; n = 1 mouse)",149486,-1.15771238413485,-1.59003475805185,-0.725390010217862,1.53521883823731e-07,-0.0147385640542503
+"Experiment 2","SM 40:1;O2","pericentral vs periportal","Male","pixel (pseudo-replicated; n = 1 mouse)",192212,48.8257479219775,48.1449153333984,49.5065805105567,0,0.254601739030016
+"Experiment 2","PI 36:2","pericentral vs periportal","Female","pixel (pseudo-replicated; n = 1 mouse)",149486,45.7715962430826,45.2409556584972,46.302236827668,0,0.37316739686614
+"Experiment 2","PI 36:2","pericentral vs periportal","Male","pixel (pseudo-replicated; n = 1 mouse)",192212,-154.113822209355,-155.179199449247,-153.048444969463,0,-0.427217393588481
+"Experiment 2","PI 40:6","pericentral vs periportal","Female","pixel (pseudo-replicated; n = 1 mouse)",149486,48.2790577911802,47.8210666765014,48.737048905859,0,0.824935212569352
+"Experiment 2","PI 40:6","pericentral vs periportal","Male","pixel (pseudo-replicated; n = 1 mouse)",192212,-15.093819028753,-15.5084720720078,-14.6791659854983,0,-0.114042316025472
