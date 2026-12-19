@@ -8470,6 +8470,165 @@
         "results/revision_controls/task07_internal_standard/species_level_results.csv",
         "results/revision_controls/task07_internal_standard/ulm_class_scores.csv"
       ]
+    },
+    {
+      "id": "46",
+      "name": "Sex-biased, GH-responsive liver chromatin behind the gonadal-sex and sex-polarised zonation programmes (revision control, Task 11)",
+      "entrypoints": [
+        "scripts/workflows/46_waxman_dhs_sex_chromatin.R"
+      ],
+      "plan": "docs/workflow_plans/46_waxman_dhs_sex_chromatin.md",
+      "purpose": "Tests the manuscript's gonadal-sex-biased hepatocyte programme and its sex-polarised zonation programme against the best-characterised published driver of mouse liver sex bias, the sex difference in growth hormone secretion acting through STAT5, using the Rampersaud et al. (eLife 2023;12:RP91367) reference set of 70,211 mouse liver DNase-hypersensitive sites. Uses the same gene-assignment rule as Figure S7E so the GH/STAT5 chromatin result is directly comparable with the AR and ERalpha cistrome result the reviewer is pressing on.",
+      "status": "Executable; verified run 19 December 2026 (27 s, single-threaded). Mixed: R1, R3 and R4 supported, R2 returned 'no GH specificity detected' and runs inverted; all reported in full.",
+      "inputs": [
+        {
+          "name": "eLife 91367 Supplementary File 1A DHS reference set",
+          "paths": [
+            "data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz"
+          ],
+          "producer": "public",
+          "mode": "all",
+          "role": "70,211 mouse liver DHS in mm9 with sex specificity, GH-pulse dynamic/static class, STAT5 occupancy, hypophysectomy and GH-injection responses, DHS class, the authors' own TAD-based target gene and sex-bias call, and RiPPM-normalised read counts per condition. 2,729 male-biased (834 dynamic / 1,895 static), 1,366 female-biased, 66,116 sex-independent.",
+          "availability_note": "Tracked as a 34-column gzipped slice (3.1 MB). The workflow itself reads the source workbook from an untrusted download directory (--downloads), so a re-run needs the public download; every number quoted anywhere rests on the tracked slice and the tracked result tables."
+        },
+        {
+          "name": "GSE130912 B6/CAST liver DNase-seq merged peak sets",
+          "paths": [],
+          "producer": "public",
+          "mode": "all",
+          "role": "Strain check only: whether the sex-biased DHS are detectable in Mus musculus castaneus as well as C57BL/6J, since the Western-diet cohort is a CAST x B6 F1. Merged peak lists with no differential statistics, so presence/absence is the only answerable question.",
+          "availability_note": "Not copied into the repository; read from the download directory. Every derived number is in results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv."
+        },
+        {
+          "name": "AR / ERalpha binding overlap table",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "Supplies the 20,123-gene universe, the gonadal-sex limma t / logFC / adjusted p, the GENCODE-match flag and the AR and ERalpha site flags, so the head-to-head in R4 runs on an identical universe and rule.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Zonation gene statistics",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_all_gene_t_statistics.csv",
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_selected_zonation_genes.csv"
+          ],
+          "producer": "05",
+          "mode": "all",
+          "role": "The zone-by-sex interaction t, the sex-free portal-versus-central t used as a specificity control, and the 173 sex-polarised zonation genes (170 in the matched universe).",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "A priori enzyme panel",
+          "paths": [
+            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "The 97-enzyme lipid-metabolic panel, 94 of which fall in the matched universe; a secondary test with no decision rule.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "GENCODE vM23 gene models and mm9 to mm10 chain",
+          "paths": [
+            "data/published/annotation/gencode_vM23_genes_mm10.tsv.gz",
+            "data/published/annotation/mm9ToMm10.over.chain.gz"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Gene loci for the +/-10 kb rule and the liftOver chain. Both already tracked for Figure S7E, so nothing was improvised: 70,210 of 70,211 DHS lifted, the one failure dropped rather than guessed.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inventory and genome-build determination",
+          "paths": [
+            "<output>/input_inventory.csv",
+            "<output>/genome_build_check.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Gene-level and DHS-level annotated tables",
+          "paths": [
+            "<output>/gene_level_table.csv",
+            "<output>/sex_biased_dhs_annotated.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Tests, multiplicity and the decision rule as it fell",
+          "paths": [
+            "<output>/enrichment_tests.csv",
+            "<output>/multiplicity_primary.csv",
+            "<output>/decision_rule.csv",
+            "<output>/strain_b6_cast.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Tidy statistics, panel and provenance",
+          "paths": [
+            "<output>/all_statistics.csv",
+            "<output>/Task11_waxman_dhs.pdf",
+            "<output>/sessionInfo.txt",
+            "<output>/SECTION.md"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Public input slice",
+          "paths": [
+            "data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz",
+            "data/public/task11_waxman_dhs/README.md"
+          ],
+          "mode": "--public"
+        }
+      ],
+      "validation": "The genome build was established from the files rather than assumed: for the 14,387 DHS target-gene transcription start sites matching exactly one protein-coding GENCODE vM23 locus on the same chromosome, the median absolute offset is 187,362 bp as published and 27 bp after lifting mm9 to mm10, and the GSE130912 peaks overlap the DHS set at 76.9-84.9 per cent in mm9 against 9.4-10.0 per cent after lifting. The AR and ERalpha recomputation reproduces the Figure S7E note exactly: 1,137 of 4,042 sex-biased genes with an AR site (28.1 per cent, p = 6.7e-24) and 2,314 with an ERalpha site (57.2 per cent, p = 3.5e-51), and dividing by the rate in all matched genes rather than in the complement recovers the published 1.27-fold and 1.23-fold, which is the whole of the difference between the two fold columns. Every gene-level and DHS-level statistic in SECTION.md was independently recomputed from the tracked result tables in Python on 19 December 2026 and matched.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --stage=inventory",
+          "effect": "Inventories the 28 candidate files with bytes and sha256 and determines the genome build, without computing any estimand. This stage was run first, as the plan requires."
+        },
+        {
+          "command": "Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --output=results/revision_controls/task11_waxman_dhs",
+          "effect": "Full run: liftOver, gene assignment, 25 enrichment tests, the continuous and adjusted analyses, the strain check and the four-panel figure. 27 s single-threaded."
+        }
+      ],
+      "notes": [
+        "One fixed annotation rule, taken unchanged from Figure S7E: a gene carries a site if any peak overlaps its GENCODE vM23 locus extended by 10 kb on both sides. Not a new rule, which is what makes the head-to-head against AR and ERalpha fair: same universe, same windows, same chain, same test, only the peak set changes.",
+        "Prespecified rule, fixed in writing after the inventory and the build determination and before any estimand was computed, never revised: R1 sex-bias alignment (both tests odds ratio above 1 with the interval lower bound above 1), R2 GH-responsiveness (at least 2 of 3 DHS-level contrasts likewise), R3 zonation (adjusted odds ratio with the interval excluding 1), R4 head-to-head (sex-biased-DHS fold lower bound above both steroid point estimates). BH over exactly seven primaries; the largest adjusted p is 5.3e-05.",
+        "R1 supported. Male-biased genes carry a male-biased DHS at odds ratio 2.68 (2.35-3.07) and female-biased genes a female-biased DHS at 5.97 (5.04-7.05). Directional: the discordant pairings go the other way (0.50) or are far weaker (1.46), the robust tier strengthens both, and locus-width adjustment changes nothing material. Continuous and monotone across all ten deciles: Spearman rho 0.226 (0.210-0.242) between the gonadal-sex t and the gene's chromatin sex score over 15,190 genes.",
+        "R2 returned 'no GH specificity detected' and the association runs inverted. Within the 2,729 male-biased DHS, the pulse-dynamic (0.62, 0.51-0.76), STAT5-bound (0.57, 0.48-0.69) and hypophysectomy-responsive (0.69, 0.57-0.83) subsets are less likely to land at one of our male-biased genes than their counterparts. Zero of three contrasts qualified.",
+        "The inverted R2 is not an artefact of the annotation rule. Labelled post-hoc diagnostics, recorded in section 12 of the plan and carrying no decision: window reachability is identical (77.7 per cent for dynamic and for static), conditioning on reaching a window leaves the result where it was (0.59, 0.57, 0.68), median distance to the transcription start site is comparable (26,122 vs 24,026 bp), and the same direction is present inside the published resource using the authors' own TAD-based target gene and their own sex-bias call, with none of our data (0.80, 0.63-1.00, p = 0.052).",
+        "What must not be overstated in either direction: both classes of sex-biased chromatin are enriched at our male-biased genes (dynamic 2.28, static 2.89). The GH-pulse-driven fraction is associated with the programme; it is simply not preferentially so. The GH-pulse score correlates with our t at rho 0.010 (p = 0.23, null) and adds nothing in a joint model (0.004, -0.155 to 0.162, p = 0.96), while pituitary dependence (-0.073) and acute GH response (+0.052) are non-null in the GH-consistent direction but a twentieth the size of the sex axis.",
+        "R3 supported, and it was the test expected to be under-powered. The 170 sex-polarised zonation genes carry a sex-biased DHS at odds ratio 4.56 (3.24-6.34), and 2.40 (1.65-3.48, p = 4.0e-06) after adjustment for the gene's own absolute gonadal-sex t and log10 locus width. Directional: testes-zonated genes with male-biased DHS 3.98 (2.49-6.16), ovaries-zonated with female-biased 21.0 (10.6-41.2).",
+        "The zonation specificity control is not clean and is reported as such: the sex-free portal-versus-central t correlates with the chromatin sex score at rho 0.039 (0.022-0.056, p = 1.5e-06). Tiny, and six times smaller than the sex axis, but not zero, so part of the zonation association may be a general property of zonated loci.",
+        "R4 supported. On the identical universe and rule, sex-biased DHS enrich at our 4,042 sex-biased genes 2.21-fold (2.04-2.41) against AR 1.37 and ERalpha 1.30, with non-overlapping intervals on the odds-ratio scale too (2.48 against 1.51 and 1.71).",
+        "The sex-independent DHS control row must not be read as 'AR is no better than nothing': its 1.31-fold sits against an arithmetic ceiling of 1.385 at a 72.2 per cent baseline, so the odds-ratio column is the scale-free comparison.",
+        "Claim gate. The letter may say the gonadal-sex programme, and the sex-polarised zonation programme beyond its own sex bias, sits at sex-biased liver chromatin, far more strongly than at the AR or ERalpha cistromes. It may not say the GH-pulse-responsive fraction carries it. A draft sentence saying exactly that is in SECTION.md.",
+        "Could not be checked, each stated rather than worked around: whether these DHS are sex-biased in CAST (GSE130912 carries presence/absence only; of male-biased DHS detected in B6, 74.5 per cent are detectable in CAST, female 57.8 per cent, and nothing in R1-R4 depends on it because Table S13 is the FCG cohort, not the F1 Western-diet cohort); chromatin in our own animals (no ATAC or DNase in either cohort); and which gene each DHS actually regulates (no contact data in the repository).",
+        "Of 28 inventoried files, 17 were inventoried and not used, each with its reason recorded: eLife supplementary files 2-10 and the eight GSE131848 / GSE131852 per-sample workbooks are the raw or per-sample forms of annotations sheet 1A already carries, summary tables, a gene-list comparison rather than the chromatin question, or a different mechanism. Nothing needed was missing, and no proxy, simulation or reconstruction was used anywhere."
+      ],
+      "evidence": [
+        "scripts/workflows/46_waxman_dhs_sex_chromatin.R",
+        "docs/workflow_plans/46_waxman_dhs_sex_chromatin.md",
+        "data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz",
+        "results/revision_controls/task11_waxman_dhs/SECTION.md",
+        "results/revision_controls/task11_waxman_dhs/all_statistics.csv",
+        "results/revision_controls/task11_waxman_dhs/decision_rule.csv",
+        "results/revision_controls/task11_waxman_dhs/enrichment_tests.csv",
+        "results/revision_controls/task11_waxman_dhs/gene_level_table.csv",
+        "results/revision_controls/task11_waxman_dhs/genome_build_check.csv",
+        "results/revision_controls/task11_waxman_dhs/input_inventory.csv",
+        "results/revision_controls/task11_waxman_dhs/multiplicity_primary.csv",
+        "results/revision_controls/task11_waxman_dhs/sex_biased_dhs_annotated.csv",
+        "results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv"
+      ]
     }
   ]
 }
