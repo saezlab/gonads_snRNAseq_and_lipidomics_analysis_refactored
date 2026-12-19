@@ -21,10 +21,12 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as patheffects
 
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
 SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
+SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
@@ -66,7 +68,7 @@ def lipid_tile(core, name):
 def scale_bar(ax, side_px, um_per_px, colour):
     length = BAR_UM / um_per_px
     x1, y = side_px * 0.95, side_px * 0.94
-    ax.plot([x1 - length, x1], [y, y], color=colour, lw=3, solid_capstyle="butt")
+    ax.plot([x1 - length, x1], [y, y], color=colour, lw=1.5, solid_capstyle="butt")
 
 
 os.makedirs(os.path.join(OUT, "panels"), exist_ok=True)
@@ -92,7 +94,10 @@ for panel, lipids in PANELS.items():
             for spine in ax.spines.values():
                 spine.set_visible(False)
             if i == 0:
-                ax.set_title(SYMBOL[sex], fontsize=9, color=COLOURS[sex][0])   # sex symbols, as in the rest of Figure 4
+                # sex symbols, as in the rest of Figure 4; a same-colour outline of SYMBOL_STROKE_PT doubles Arial's
+                # 9 pt stroke (about 0.26 pt, measured), so the symbols read at twice their normal line weight
+                ax.set_title(SYMBOL[sex], fontsize=9, color=COLOURS[sex][0],
+                             path_effects=[patheffects.withStroke(linewidth=SYMBOL_STROKE_PT, foreground=COLOURS[sex][0])])
             if j == 0:
                 ax.set_ylabel("RNA FISH" if row == "FISH" else f"{row}\nm/z {MZ[row]}", fontsize=6)
             limits = fish_limits if row == "FISH" else None
