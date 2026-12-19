@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from repository_paths import ROOT
+from repository_paths import ROOT, panel_formats
 
 
 SPEC = ROOT / "docs/manuscript_index.json"
@@ -41,7 +41,6 @@ def check_canonical_panels(spec, inventory):
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
     stems = {f"Fig{figure}{letter}": f"Figure{figure}/Figure{figure}{letter}"
              for figure, letters in spec["figures"].items() for letter in letters}
-    formats = {"pdf", "png", "svg"}
     ledger = f"{CANON}/panel_manifest.csv"
     recorded = set()
     panels = {}
@@ -51,7 +50,7 @@ def check_canonical_panels(spec, inventory):
             assert ref in stems and entries[ref].get("producer"), (
                 "Canonical panel requires an indexed workflow producer", ref
             )
-            assert fmt in formats and row["file"] == f"{stems[ref]}.{fmt}", (
+            assert fmt in panel_formats(ref) and row["file"] == f"{stems[ref]}.{fmt}", (
                 "Canonical panel path or format disagrees with the manuscript label", row
             )
             path = f"{CANON}/{row['file']}"
@@ -66,8 +65,11 @@ def check_canonical_panels(spec, inventory):
             recorded.add(path)
             panels.setdefault(ref, set()).add(fmt)
     assert panels, "Canonical panel manifest is empty"
-    assert all(available == formats for available in panels.values()), "Canonical panels require PDF, PNG and SVG"
-    actual = {path for path in inventory if path.startswith(CANON + "/")}
+    assert all(available == panel_formats(ref) for ref, available in panels.items()), (
+        "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels.
+    actual = {path for path in inventory if path.startswith(CANON + "/")
+              and not path.startswith(CANON + "/full_supp_figures/")}
     extra = actual - recorded - {ledger, f"{CANON}/README.md"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}

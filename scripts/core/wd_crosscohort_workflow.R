@@ -69,7 +69,7 @@ wp3_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   if (!"--validate-only" %in% args && file.exists(out) &&
       (!dir.exists(out) || length(list.files(out, all.files = TRUE, no.. = TRUE)))) stop("Output directory is not empty; select a fresh --output or explicit --report-only.")
   cat("\n2. INTAKE, FIXED REFERENCES AND STRICT MATCHING\n")
-  cf453 <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")); cf459 <- wd_load_inputs(); reference <- wp2_load_reference()
+  cf453 <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"),input_hepatocytes=analysis_path("published_labels_wdsd_hepatocytes_transport")); cf459 <- wd_load_inputs(); reference <- wp2_load_reference()
   setup <- wp3_prepare_contexts(cf453, cf459, reference)
   check <- wp3_check_native_ULM(setup$contexts)
   if ("--validate-only" %in% args) {

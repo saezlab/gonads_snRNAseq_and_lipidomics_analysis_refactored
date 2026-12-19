@@ -21,12 +21,10 @@
 #
 # Per-animal QC metrics, one point per mouse, grouped by sex x diet
 # (horizontal bar = median). Sources:
-#   - sci-RNA-seq, all nuclei: fcgl_paper/wdsd_sci/cell_metadata.csv
-#     (scANVI cell type per nucleus; nuclei per animal and % hepatocytes).
-#     Cross-checked against james_misc/alix/cf453/analysis/tables/
-#     qc_cells_per_sample.csv (cell_metadata has 292 more of 293,481 nuclei,
-#     mostly hepatocytes; at most 45 nuclei / 0.5% per sample).
-#   - sci-RNA-seq, hepatocyte nuclei: fcgl_paper/wdsd_sci/
+#   - sci-RNA-seq, all nuclei: data/cohorts/cf453/reprocessed/nuclei.csv.gz
+#     (cell type per nucleus; nuclei per animal and % hepatocytes), from
+#     scripts/reports/cf453_reprocessing.R since 2026-12-16.
+#   - sci-RNA-seq, hepatocyte nuclei: data/cohorts/cf453/reprocessed/
 #     zonation_score_per_nucleus.csv.gz (median UMIs and genes per hepatocyte
 #     nucleus; pericentral / periportal hepatocyte counts from the UCell
 #     zonation score, zonation_type_score; unassigned nuclei not counted).
@@ -59,29 +57,20 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-s12a_sci <- "fcgl_paper/wdsd_sci"  # old-path key; files resolved by fcgl_path()
 s12a_repo <- FCGL_REPO
+s12a_sci <- file.path(s12a_repo, "data/cohorts/cf453/reprocessed")
 
 ## ---- sci-RNA-seq: all nuclei ----
-s12a_cells <- read.csv(fcgl_path(s12a_sci, "cell_metadata.csv"))
+s12a_cells <- read.csv(file.path(s12a_sci, "nuclei.csv.gz"))
 s12a_nuc <- s12a_cells %>%
   dplyr::group_by(sample) %>%
   dplyr::summarise(n_nuclei = dplyr::n(),
-                   n_hep = sum(cell_type_scanvi == "Hep"),
+                   n_hep = sum(cell_type == "Hepatocytes"),
                    pct_hep = 100 * n_hep / n_nuclei, .groups = "drop")
 stopifnot(nrow(s12a_nuc) == 28)
 
-# cross-check against Alix's per-sample cell counts
-s12a_qc <- read.csv(fcgl_path("james_misc/alix/cf453/analysis/tables/qc_cells_per_sample.csv"))
-s12a_qc_tot <- s12a_qc %>% dplyr::group_by(sample) %>% dplyr::summarise(n = sum(n_cells), .groups = "drop")
-s12a_chk <- dplyr::inner_join(s12a_nuc, s12a_qc_tot, by = "sample")
-# the two tables differ by a few nuclei per sample (292 of 293,481 in total,
-# mostly hepatocytes; max 0.5% per sample)
-stopifnot(nrow(s12a_chk) == 28, all(abs(s12a_chk$n - s12a_chk$n_nuclei) / s12a_chk$n_nuclei < 0.01))
-cat(sprintf("S13A: cell_metadata %d nuclei vs qc_cells_per_sample %d\n", sum(s12a_chk$n_nuclei), sum(s12a_chk$n)))
-
 ## ---- sci-RNA-seq: hepatocyte nuclei ----
-s12a_z <- read.csv(fcgl_path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
+s12a_z <- read.csv(file.path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
 s12a_map <- unique(s12a_z[, c("sample_name", "cf453_id")])
 stopifnot(nrow(s12a_map) == 28, !anyDuplicated(s12a_map$sample_name), !anyDuplicated(s12a_map$cf453_id))
 s12a_hep <- s12a_z %>%

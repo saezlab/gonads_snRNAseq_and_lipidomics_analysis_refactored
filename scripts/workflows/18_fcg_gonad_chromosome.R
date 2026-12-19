@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Revised Figures S2D and S7D and Table S4.
+# Revised Figures S2D and S6D and Table S4.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -168,7 +168,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
   dir.create(staging)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
   panels <- c(S2D = "01_gonadal_sex_and_hepatic_lipid_homeostasis",
-    S7D = "02_gonadal_sex_and_hepatocyte_gene_expression")
+    S6D = "02_gonadal_sex_and_hepatocyte_gene_expression")
   for (panel in names(panels)) dir.create(file.path(staging, panels[[panel]], "panels"), recursive = TRUE)
   stems <- file.path(staging, panels, "panels", paste0("Figure", names(panels)))
   manuscript_panel_graphics(factorial_panel(lipid), stems[[1L]], 148, 74)
@@ -192,7 +192,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
     file.path(staging, "README.md"), useBytes = TRUE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote Figures S2D and S7D and Table S4 to ", output)
+  message("Wrote Figures S2D and S6D and Table S4 to ", output)
 }
 
 if (sys.nframe() == 0L) run_fcg_gonad_chromosome()

@@ -1,4 +1,4 @@
-# FCG hepatocyte nucleus assignments and composition (4A, S17B, S18A, S19A; Table S22).
+# FCG hepatocyte nucleus assignments and composition (4A, S17B, S17C, S19A; Table S22).
 fcg_zone_labels <- c("Pericentral", "Periportal")
 fcg_gonad_labels <- c(Ovaries = "Gonadal female", Testes = "Gonadal male")
 
@@ -60,6 +60,9 @@ fcg_fraction_test <- function(x, gonad) {
     p_wilcox = stats::wilcox.test(f, m)$p.value)
 }
 
+# First-submission 4A layout: horizontal boxes in the order of the zone wedges drawn at assembly (female PP,
+# female PC, male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male
+# Wilcoxon p rotated beside a bracket on the right (inner bracket PC, outer bracket PP).
 fcg_composition_panel <- function(d) {
   counts <- fcg_zone_counts(d, d$zonation_type_score)
   counts$n_unassigned <- with(counts, n_nuclei - n_pc - n_pp)
@@ -70,17 +73,44 @@ fcg_composition_panel <- function(d) {
   points$gonad <- unname(fcg_gonad_labels[points$gonadal_type])
   tests <- dplyr::group_modify(dplyr::group_by(points, zone),
     function(g, key) fcg_fraction_test(g$proportion, g$gonadal_type))
-  plot <- ggplot2::ggplot(points, ggplot2::aes(gonad, proportion, fill = gonad_zone)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, linewidth = .3, width = .57) +
-    ggplot2::geom_point(size = .86, position = ggplot2::position_jitter(width = .11, height = 0, seed = 1)) +
-    ggplot2::geom_text(data = tests, ggplot2::aes(x = 1.5, y = Inf,
-      label = sprintf("Wilcoxon p = %.2g", p_wilcox)), inherit.aes = FALSE,
-      family = manuscript_panel_font, size = 6.8 / ggplot2::.pt, vjust = 1.3) +
-    ggplot2::facet_wrap(~zone) +
-    ggplot2::scale_fill_manual(values = get_color_palette("zonation_gonad", alternative = TRUE), guide = "none") +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .22))) +
-    ggplot2::labs(x = NULL, y = "Proportion of all hepatocyte nuclei per mouse") + msp_theme()
-  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 105, 61)
+  rows <- c("Testes_Periportal", "Testes_Pericentral", "Ovaries_Pericentral", "Ovaries_Periportal")
+  row_labels <- c("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP")
+  colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
+  points$row <- factor(points$gonad_zone, levels = rows)
+  stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
+  edge <- max(points$proportion)
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .078))
+  brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
+  brackets$label <- paste("p =", formatC(brackets$p, digits = 2, format = "g"))
+  tick <- .006
+  plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, linewidth = .25, width = .62,
+      orientation = "y") +
+    ggplot2::geom_point(size = .7, colour = "black",
+      position = ggplot2::position_jitter(width = 0, height = .13, seed = 1)) +
+    ggplot2::geom_segment(data = brackets, ggplot2::aes(x = x, xend = x, y = y, yend = yend),
+      inherit.aes = FALSE, linewidth = .25) +
+    ggplot2::geom_segment(data = rbind(transform(brackets, yy = y), transform(brackets, yy = yend)),
+      ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = .25) +
+    ggplot2::geom_text(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
+      inherit.aes = FALSE, angle = -90, vjust = 0, family = manuscript_panel_font, size = 6.5 / ggplot2::.pt) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_y_discrete(labels = row_labels) +
+    ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
+      expand = ggplot2::expansion(mult = c(.04, .02))) +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
+    # The axis title is set as a plot title centred on the whole 40 mm panel: centred on the plot area,
+    # as an axis title is, its first line would run past the right edge.
+    ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme() +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
+      axis.ticks.y = ggplot2::element_blank(),
+      plot.title = ggplot2::element_text(size = 7, hjust = .5, lineheight = .95, margin = ggplot2::margin(b = 1.5, unit = "mm")),
+      plot.title.position = "plot",
+      # Axes at 0.2 pt: ggplot line widths are in units of 72.27 / 25.4 * 0.75 pt.
+      axis.line = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)),
+      axis.ticks.x = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)))
+  # 50 mm less 20% wide; 30% taller than the first 48 mm draft, to fill the space of the earlier panel.
+  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 50 * .8, 48 * 1.3)
 }
 
 fcg_score_panel <- function(d) {
@@ -231,11 +261,11 @@ fcg_marker_panel <- function(d, candidates, expression) {
 
 fcg_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(scores = "zonation_score_per_nucleus.csv.gz", markers = "zonation_score_marker_detection.csv")
-  if (any(panels %in% c("S18A", "S19A"))) needed <- c(needed, object = "pcppheps_score.rds")
+  if (any(panels %in% c("S17C", "S19A"))) needed <- c(needed, object = "pcppheps_score.rds")
   path <- cohort_paths(input, needed, overrides)
   reference <- file.path(dirname(analysis_path("current_fcg_zonation_transport", mustWork = TRUE)), "metadata_part001.csv")
   candidates <- "data/RNA/zonation/current/Zonation_Genes.csv"
-  provenance <- analysis_provenance(c(path, reference, if ("S18A" %in% panels) candidates))
+  provenance <- analysis_provenance(c(path, reference, if ("S17C" %in% panels) candidates))
   nuclei <- fcg_scored_nuclei(path[["scores"]], cohort_csv(reference))
   marker_table <- cohort_csv(path[["markers"]])
   markers <- fcg_executed_markers(marker_table)
@@ -259,12 +289,12 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
     stopifnot(all(nuclei$cell %in% colnames(object)),
       identical(as.character(md$zonation_type_score), nuclei$zonation_type_score),
       all(md$nCount_RNA == nuclei$nCount_RNA), all(md$nFeature_RNA == nuclei$nFeature_RNA))
-    if ("S18A" %in% panels) {
+    if ("S17C" %in% panels) {
       genes <- cohort_csv(candidates)
       layers <- object[["RNA"]]
       expression <- SeuratObject::LayerData(layers, layer = "data",
         features = intersect(genes[["Gene name"]], rownames(layers)))
-      out$panels[["S18A"]] <- fcg_marker_panel(nuclei, genes, expression)
+      out$panels[["S17C"]] <- fcg_marker_panel(nuclei, genes, expression)
       rm(layers, expression)
     }
     if ("S19A" %in% panels) {

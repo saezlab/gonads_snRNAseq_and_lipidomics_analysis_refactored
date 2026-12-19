@@ -21,7 +21,7 @@ This repository analyses gonadal versus chromosome effects in Four Core Genotype
 - Original RNA/Seurat RDS objects remain local and must not be allowed into the commit; readers prefer verified CSV manifests. Preserve source-object SHA256 separately from CSV payload hashes.
 - Current result root: `results/current/`. Consult `analysis_current(component)` for release components and the relocation ledger for frozen original paths.
 - Standalone diet analysis: Workflow 14 reads the expanded-marker diet transport directly and feeds 15 and 16.
-- Revised Figure 6B uses the direct Workflow 15 `sex_diet` contrast. Workflow 16 supplies Figure 6C–E. The November A4 alternatives and the anchor exports retain their original filenames.
+- Figure 6B, 6C and 6E (body weight, liver weight, pathology score) come from Workflow 19; 6A (design cartoon) is drawn by `cf453_study_design_panel.R`, and 6D (liver images and histology) is artwork. Revised Figure 6F uses the direct Workflow 15 `sex_diet` contrast. Workflow 16 supplies Figure 6I–K. The November A4 alternatives and the anchor exports retain their original filenames.
 - Old 05/07 bodies are implementation engines under `scripts/core/engines/`; use the maintained public entries/adapters, not an unreviewed legacy source call.
 - Historical two-marker inputs/results and 12/13 comparisons resolve through explicit historical registry keys. Never point those keys at current data.
 - Main whole-cell RNA, lipid, MOFA, structural and independent validation results retain their documented roots. Workflow11 is the independent Cyp2c38 in-vivo branch.

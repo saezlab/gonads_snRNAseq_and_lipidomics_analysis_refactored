@@ -31,7 +31,13 @@ px = re.search(r"<Pixels [^>]*>", b).group(0)
 g = lambda k: re.search(r" " + k + r"=\"([^\"]+)\"", px).group(1)
 ch = re.findall(r"<Channel [^>]*Name=\"([^\"]+)\"", b)
 ex = re.findall(r"ExposureTime=\"([^\"]+)\"", b)
-print("\t".join([name, m.group(1), g("SizeX"), g("SizeY"), g("PhysicalSizeX"), ch[0], ch[1], ex[0], ex[1]]))
+# probes are picked by name: csb327 scans carry DAPI as channel 0. The plane indices are
+# written only for scans with more than the two probe channels (csb177 output unchanged).
+i, j = ch.index("FITC"), ch.index("Cy3")
+row = [name, m.group(1), g("SizeX"), g("SizeY"), g("PhysicalSizeX"), ch[i], ch[j], ex[i], ex[j]]
+print("\t".join(row + ([str(i), str(j)] if len(ch) > 2 else [])))
 ' "$(basename "$f" .vsi)" >> "$WORK/acquisition.tsv"
 done
+# name the two plane-index columns when present
+awk -F'\t' 'NR==2{exit !(NF==11)}' "$WORK/acquisition.tsv" && sed -i '1s/$/\tplane0\tplane1/' "$WORK/acquisition.tsv"
 echo "exported $(ls "$OUT"/*.ome.tif | wc -l) slides to $OUT"

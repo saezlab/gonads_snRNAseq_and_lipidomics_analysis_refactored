@@ -42,7 +42,7 @@ comparisons, so their t statistics should correlate strongly and positively with
   contrast volcanoes.
 - **Table S1** (`TableS1_FCG_lipids_as_run.csv`): the three columns were
   inverted. No script produced this table before the fix.
-- Figures S1D and S7B: their renderers flipped the stored sign to compensate.
+- Figures S1D and S6B: their renderers flipped the stored sign to compensate.
   The plotted panels were correct and are unchanged after the fix, which removes
   the compensating flip.
 

@@ -240,3 +240,23 @@ Historical inputs, caches, results and panels are preserved. Old/new eligibility
 contrast, named-gene and selection comparisons are exported separately under
 the version root's `comparisons/cf453_*.csv`; see Workflow 17 for the overall
 update audit. These new counts replace no historical records.
+
+## Reprocessed hepatocytes (16 December 2026)
+
+The default inputs `current_wdsd_zonation` and `wdsd_hepatocytes` now hold the hepatocytes selected from the counts by
+`scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The pseudobulks with the original labels stay available as
+`published_labels_wdsd_zonation_transport` and `published_labels_wdsd_hepatocytes_transport`. The historical Workflows 05b, 12
+and 13 read the original whole-hepatocyte profiles, so their frozen results can still be reproduced.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`wdsd_intake.R` writes the harmonised class into the CF453 lipid ledger. Workflows 14-16 were rerun under
+`results/runs/cf453_release_20261218` and replace the tracked files. Every species-level table is identical to the 16 December
+release (maximum difference 0); only `lipid_class` changed for the 15 FAHFA and 3 CoQ species (27 classes instead of 30).

@@ -1,0 +1,182 @@
+# Revision panels brought into the first-submission style (18 December 2026)
+
+James asked for the panels added in the revision to follow the style of the first submission. Every
+main-figure panel was laid out at true size next to the first-submission figure pages and measured
+(fonts, text sizes, line widths, text colours). The first-submission panels share one style
+(`msp_theme`: Arial, black text, 7–8 pt axis titles with a bold keyword, 6–6.4 pt ticks, 7 pt in-panel
+labels, thin axes, no boxed strips, colour keys written as coloured words). These revision panels
+departed from it and were redrawn. No plotted value changes.
+
+| Panel | Drift | Fix |
+| --- | --- | --- |
+| 4A | Vertical boxes in boxed facet strips headed "Wilcoxon p = …", black group names, a percentage axis | First-submission layout: horizontal boxes in the order of the zone wedges (♀ PP, ♀ PC, ♂ PC, ♂ PP from the top), group names in their zone colours, proportions on a top axis, and each zone's female-versus-male p rotated beside a bracket (inner PC, outer PP). The wedge artwork of the first submission fits the rows again. The left axis line is drawn, and both axes are 0.2 pt. The panel is now 40 × 62 mm (was 105 × 61 mm), with the axis title (7 pt) on two lines centred on the whole panel (a plot title, so the first line does not run past the right edge) |
+| 5G | Drawn in `fcgl_theme` (8.5 pt titles, grey zero line, plain "Males/Females" strips) unlike the rest of Figure 5 | `msp_theme`; Male and Female written bold in their colours; dashed zero line; ticks labelled at −1, 0 and 1; bold-keyword x title |
+| 5H | `fcgl_theme` with a four-key legend below the plot | `msp_theme`; the four 5A–B classes named in their colours under the plot instead of legend keys (Female PC, Female PP, Male PC, Male PP); dashed zero lines; bold-keyword axis titles; sparse tick labels |
+| 6B, 6C, 6E | Interaction p written with a plotmath subscript (p<sub>diet×sex</sub>), which Illustrator opens as separate pieces | "Diet × sex p = …" on one baseline |
+| 6F | y title −log<sub>10</sub>(BH q) as plotmath | Plain "−log10(BH q)", as the other panels write log2 |
+| 6G | Legend keys "higher in males / higher in females" | Legend removed; "Higher in males" and "Higher in females" written in blue and red above the bars |
+| 1J | Correlation annotation at 8 pt, larger than the 7 pt used for in-panel text elsewhere | 7 pt; 20% wider at James's request (50 × 66 mm, was 42 × 66 mm) |
+| 1L | A text block right of the bars (n per class and the sex and menopause agreement percentages) | Removed at James's request; the panel shows the class means only and is 71 × 66 mm (was 78 × 66 mm; the bars are 22% wider than in the bars-only first draft). The n and agreement values remain in the source data (`Figure1L_classes.csv`, unchanged) and Figure S3A keeps the text block (`agreement_text = TRUE`) |
+| 1K | Base size 8.5 (titles 8.5 pt, ticks 6.8 pt, strips in grey10), y title without a keyword | Base 8 like the first-submission panels, black 7 pt strips, y title "**SM** log2 ratio"; 20% wider at James's request (47 × 66 mm, was 39 × 66 mm; the S3A copy keeps 39 mm) |
+
+## Dashed reference lines drawn above the data
+
+James asked for dashed reference lines (zero lines, thresholds, the 50% line of 4B) to be brought to the front
+across all plots, as dense points often hid them. `msp_reference_lines_on_top()` in
+`scripts/reports/manuscript_panel_io.R` moves dashed `geom_hline`, `geom_vline` and `geom_abline` layers to the
+top; `manuscript_panel_graphics()` applies it to every panel it saves (patchwork subplots included) and Workflow 33
+calls it in its own save. Dashed lines that encode data (non-significant arrows in 6H, network edges in 5D and
+6K) are not reference lines and keep their place. Figure 4B (matplotlib) draws its 50% line at `zorder=4`.
+
+A scan of every PDF for filled marks drawn over a dashed line now finds none in 1J, 4A, 4B, 4C, 4D, 4H, 5A, 5C,
+5G, 5H, 6F and S17F, which were re-rendered and shelved. Their pixels differ from the previous PDFs only along
+the dashed lines (4A also has its smaller title). Source data are unchanged (Workflow 24 and 33 tables equal the
+tracked ones; 4C, 4D, 5A and 5C equal earlier renders; 4B equals its 9 December run).
+
+Figure 1D was not replaced: the shelf PDF is the original first-submission export, whose thicker dashed line
+already reads above the points, and a fresh render draws a thinner line.
+
+```sh
+Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/style_20261218/dash/saved \
+  --panels=1D,4C,4D,5A,5C
+Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/style_20261218/dash/maldi
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/dash/workflow33b
+python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py results/runs/workflow23_gdx_rna_fish_20261209/segment_maps \
+  data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv results/runs/workflow23_gdx_rna_fish_20261209/tables/segment_per_slide.csv \
+  results/runs/workflow23_gdx_rna_fish_20261209/tables/segment_tests.csv results/runs/style_20261218/fig4b/Figure4B
+```
+(1J, 4A and 6F as above, into `results/runs/style_20261218/dash/`.)
+
+## Checks
+
+- Tables written by each render are byte-identical to the tracked ones (Workflow 33 all ten tables;
+  CF453 phenotype source data; `cf453_sex_bias_by_diet` tables). The 1J and 1K source data equal those of
+  the 13 December render, and 4A prints the same p values (1.1e-06, 0.62).
+- `tests/test_cf453_revised_figure6.R` and `tests/test_manuscript_cohort_panels.R` pass.
+- `pdffonts` reports Arial only in every replaced PDF.
+
+## Not changed, and why
+
+- **2K** (facet titles in 10 pt bold) was not regenerated. Re-running the human GSE210077 fit gives human t
+  values that differ by up to 0.23 from the run behind the shelf panel, and the 2I agreement counts move
+  (379 versus 381 genes over 50 y). That is a reproducibility question for the human fit, not a style
+  change, so the shelf panel stays as it is; the facet titles can be set to 8 pt in Illustrator.
+- **S7E** shares a file with 5G and 5H but its code is unchanged and its shelf PDF was left in place.
+- Other remaining differences from the first submission are in the Illustrator layer (wedge artwork and
+  panel titles; see the 16 December typography note).
+
+## Main-figure panels to replace in Illustrator
+
+`results/figure_panels/`: Figure1/Figure1J.pdf, Figure1/Figure1K.pdf, Figure1/Figure1L.pdf, Figure4/Figure4A.pdf, Figure4/Figure4B.pdf, Figure4/Figure4C.pdf, Figure4/Figure4D.pdf, Figure4/Figure4H.pdf, Figure5/Figure5A.pdf, Figure5/Figure5C.pdf,
+Figure5/Figure5G.pdf, Figure5/Figure5H.pdf, Figure6/Figure6B.pdf, Figure6/Figure6C.pdf,
+Figure6/Figure6E.pdf, Figure6/Figure6F.pdf, Figure6/Figure6G.pdf.
+
+## How it was rendered
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg --input=data/cohorts/fcg --panels=4A \
+  --output=results/runs/style_20261218/fcg_title2
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 --input=data/cohorts/cf453 \
+  --panels=6B,6C,6E --output=results/runs/style_20261218/cf453
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
+  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1J,1K --output=results/runs/style_20261218/plasma_1JK_wide
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
+  --input=../misc/data/figure_source_data/published/beyene_2020 --panels=1L --output=results/runs/style_20261218/plasma_1L_wide
+Rscript scripts/reports/cf453_revised_figure6.R --output=results/runs/style_20261218/fig6_revised
+Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/style_20261218/sex_bias_by_diet
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/style_20261218/workflow33
+```
+
+The PDFs were copied to `results/figure_panels/` and their rows in `panel_manifest.csv` rehashed.
+
+## Figure 4B dot plot regrouped (afternoon)
+
+`scripts/core/gdx_rna_fish/figure_4b_gdx.py`: the six dot-plot rows are now a PC block (♀ sham, ♂ sham,
+♂ GDX) and a PP block in the same order, with a gap between blocks and bold vertical PC/PP labels; row
+labels are the group names in the zone colour. Larger dots (s = 22) and mean bars, x axis 41–59 (ticks
+45/50/55); the GDX vs male sham PP bracket now joins adjacent rows. The section images above are unchanged.
+Plotted values are identical to the previous shelf panel (points, fields and summary compared; only the
+`row` index in `Figure4B_points.csv`/`Figure4B_summary.csv` follows the new order). Re-rendered from the
+saved segmentation with the fish env:
+
+```sh
+D=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish
+python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py $D/segment_maps data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv \
+  $D/tables/segment_per_slide.csv $D/tables/segment_tests.csv <out>/Figure4B
+```
+
+## Figures 3F, 3G, 3J, 3K taller (afternoon)
+
+`scripts/reports/saved_panels_networks.R` (`msp_lipid_validation`): the four Figure 3 concordance scatters
+are now 59 × 67 mm (were 59 × 62) to fill the row height next to D/E and H/I, and their ULM score boxes
+use two significant figures (−0.37, −4.3, 0.33, −5.7), as the manuscript text and the previous shelf
+panels do; the code had printed three since 73602a9 but these panels had not been re-shelved since.
+Figure 5F uses the same function and is unchanged (62 mm, −6.79). Panel text is otherwise identical.
+
+```sh
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=3F,3G,3J,3K,5F --output=results/runs/fig3_taller_20261218c
+```
+
+## Figure 3 reorganised: C22 ceramide in, Cyp2d9 to the supplement (evening)
+
+James (18 Dec): replace the Cyp2d9 knockdown scatter with the C22 ceramide result, in the in vitro row
+after the Cyp2c38 knockdown (that is where the text describes it); move the Cyp2d9 half of 3E to the
+supplement as well. No values change; only panels move.
+
+| Now | Was | Producer |
+| --- | --- | --- |
+| 3E Cyp2c38 knockdown RNA (30 × 42 mm) | 3E right half | Workflow 19 `--cohort=assays` |
+| 3F Cyp2c38 knockdown lipid concordance | 3G | saved_manuscript_panels (data rows still labelled G in `Fig3FG_matched_*.csv`) |
+| 3G C22 chain specificity (59 × 67 mm, msp_theme, plain axis titles) | S14F | `c22_ceramide_chain_specificity.R` |
+| S12D Cyp2d9 knockdown RNA | 3E left half | Workflow 19 `--cohort=assays` |
+| S12E Cyp2d9 knockdown lipid concordance | 3F | saved_manuscript_panels |
+| S14 ends at E | S14F removed | |
+
+Index, `current_panels.md`, panel README, Workflow 07 plan, tests and Table S30 (regenerated and
+promoted; its input hash matches the final index) follow the new letters. Running the C22 script also
+re-saves S14C–E; they were pixel-identical to the committed files and were restored.
+
+## Confidence bands above the points (evening)
+
+James: "bring the error bands … to the front". `msp_reference_lines_on_top()` in
+`manuscript_panel_io.R` now also moves confidence bands (`geom_ribbon`, `geom_smooth` with its band) to just
+above the last point layer, so they cover dense points; labels drawn after the points stay on top and dashed
+reference lines stay topmost. It runs for every panel saved by `manuscript_panel_graphics()` and for
+Workflow 33. Re-rendered and shelved, text unchanged: 1C, 1E–H, S1C, S1F–H, S2A, 2D, S6A, 3F, 3J, 3K, 5F,
+S12E (saved_manuscript_panels) and 5H (Workflow 33).
+
+**Not re-rendered: 2K and S8B.** Their Workflow 19 human path refits GSE210077, which is not
+reproducible run to run (human t moves by up to 0.23), so re-rendering would change plotted values. They
+get bands on top at the next deliberate human re-run.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=3E,S12D \
+  --april=data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
+  --output=results/runs/fig3e_split_20261218
+Rscript scripts/reports/c22_ceramide_chain_specificity.R
+Rscript scripts/reports/render_saved_manuscript_panels.R \
+  --panels=1C,1E,1F,1G,1H,S1C,S1F,S1G,S1H,S2A,2D,S6A,3F,3J,3K,5F,S12E --output=results/runs/bands_front_20261218
+Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/bands_front_20261218_w33
+python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_table_s30_20261218_fig3c
+```
+
+Main-figure panels for Illustrator: 1C, 1E–H, 2D, 3E, 3F, 3G, 3J, 3K, 4B, 5F, 5H. Panel 3D (manual
+schematic) needs a lipid-treatment arm.
+
+## Figure 4B section images centred over the dot plot (late)
+
+`figure_4b_gdx.py`: the black rectangle of section fields keeps its size but is now centred over the
+dot-plot axes (it was left-aligned with them and ran past their right end). Plotted values unchanged.
+
+## Gene name in the y-axis title of 3E, 5E and S12D (late)
+
+James: fold the coloured gene name into the y-axis title. Single-gene knockdown-efficiency panels
+(`assay_april_efficiency()` with one gene) now read "*Cyp2c38* expression (max-normalised)" with the gene in
+its colour, and the gene label under the boxes is gone (`fold_gene` in `assay_scaled_box()`); 3I and the
+two-gene layout are unchanged. Plotted values unchanged.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=3E,5E,S12D \
+  --april=data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
+  --output=results/runs/fold_gene_20261218
+```

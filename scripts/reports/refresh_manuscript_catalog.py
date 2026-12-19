@@ -11,13 +11,14 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import (FORMATS, ROOT, RUNS, input_ledger, replay_entries, replay_reference,
-                                      table_directories)
+from index_manuscript_replays import (FORMATS, ROOT, RUNS, input_ledger, replay_entries, panel_formats,
+                                      replay_reference, table_directories)
 
 
 MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
 WORKFLOW_SPEC = ROOT / "docs/workflow_dependencies.json"
 PANEL_ROOT = ROOT / "results/figure_panels"
+ASSEMBLED_SUPPLEMENT = "full_supp_figures"
 CATALOG = RUNS / "manuscript_catalog.json"
 PANEL_MANIFEST = "panel_manifest.csv"
 GAP_CATEGORIES = ("missing_computational_results", "external_artwork", "pending_experimental_data")
@@ -169,6 +170,8 @@ def catalog_entries(spec, entries, replays, paths):
         for source, digest in files:
             if source.suffix in FORMATS:
                 fmt = source.suffix[1:]
+                if fmt not in panel_formats(ref):
+                    continue
                 if fmt in graphics:
                     raise ValueError(f"Repeated {fmt} panel for {ref}")
                 graphics[fmt] = dict(artifact(PANEL_ROOT / path.with_suffix(source.suffix), digest),
@@ -177,8 +180,8 @@ def catalog_entries(spec, entries, replays, paths):
                 data.append(artifact(source, digest))
         source_tables = entry.get("replay_source_tables", [])
         if run:
-            if set(graphics) != {fmt[1:] for fmt in FORMATS}:
-                raise ValueError(f"Expected a verified PDF, SVG and PNG for {ref}")
+            if set(graphics) != panel_formats(ref):
+                raise ValueError(f"Expected a verified file per format for {ref}: {sorted(panel_formats(ref))}")
             if any(not tables[table]["files"] for table in source_tables) or not (data or source_tables):
                 raise ValueError(f"Missing replay source data for {ref}")
             if not data:
@@ -274,7 +277,8 @@ def check_existing_shelf(catalog, files):
     if len(recorded) != len(rows) or any(path.is_absolute() or ".." in path.parts for path in recorded):
         raise ValueError(f"Invalid file paths in {manifest}")
     actual = {path.relative_to(PANEL_ROOT) for path in PANEL_ROOT.rglob("*")
-              if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"}
+              if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"
+              and path.relative_to(PANEL_ROOT).parts[0] != ASSEMBLED_SUPPLEMENT}
     extra = actual - recorded.keys() - {Path("README.md"), Path(PANEL_MANIFEST)}
     if extra:
         raise ValueError("The panel folder also contains files outside the manifest: " + ", ".join(map(str, sorted(extra))))
@@ -291,7 +295,7 @@ def write_shelf(staging, catalog, files):
              "These individual panels are ready for manual figure assembly and final polishing.",
              "The [manuscript index](../current_panels.md) links panels to analyses. The local catalog at",
              "`results/runs/manuscript_catalog.json` links plotted data and any matching assembled proofs.", "",
-             "[Panel file checksums](panel_manifest.csv)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
+             "[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
     with (staging / PANEL_MANIFEST).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("reference", "format", "file", "sha256"))
@@ -328,6 +332,9 @@ def refresh(catalog):
             try:
                 staged.mkdir()
                 write_shelf(staged, catalog, files)
+                # Assembled supplementary proofs are rebuilt by assemble_supplementary_figures.py; keep them.
+                if (PANEL_ROOT / ASSEMBLED_SUPPLEMENT).is_dir():
+                    shutil.copytree(PANEL_ROOT / ASSEMBLED_SUPPLEMENT, staged / ASSEMBLED_SUPPLEMENT)
                 pending.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 if PANEL_ROOT.exists():
                     PANEL_ROOT.rename(previous)

@@ -14,7 +14,7 @@ environment, without the images.
 | Reference | Role |
 | --- | --- |
 | [Figure 4B](../../results/current_panels.md#fig4b) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
-| [Figure S20B](../../results/current_panels.md#figs20b) | Partial. Supplies the female versus male and gonadectomy versus sham proportions. The legend also names a Cyp2c38 hetKO versus wild-type arm; no imaging for that arm exists. |
+| [Figure S18B](../../results/current_panels.md#figs18b) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 4B. |
 | Results, section 04 | Female versus male sham: no difference. Male GDX versus male sham: % PP 52.8 versus 49.7, p = 0.051. |
 | Methods, whole-section zonation | Describes this segmentation. |
 
@@ -63,6 +63,27 @@ t-test, for all mice and for mice with a pump. `figure_4b_gdx.py` recomputes the
 Figure 4B p value with SciPy and stops if it disagrees with `segment_tests.csv`; it
 and `fish_overview_figure.py` also check every map against `segment_per_slide.csv`.
 
+## Cyp2c38 hetKO arm (`--cohort=cyp2c38ko`)
+
+Male wild type (csb327-3, 7, 15, 23, 27, 31) versus male hetKO (4, 8, 11, 16, 28, 32), one section each, scanned on
+17 December 2026 ([data README](../../data/RNA_FISH/cyp2c38ko_csb327/README.md)). Segmentation and parameters are those of
+the csb177 arm. These scans carry DAPI as channel 0, so the probes are selected by name through the `plane0` and `plane1`
+columns of `acquisition.tsv`. `hetko_zone_summary.py` runs the Welch tests and draws `panels/FigureS18B.pdf`.
+
+| % periportal, mean ± SD | Wild type | hetKO | hetKO − wild type (95% CI) | Welch p |
+| --- | --- | --- | --- | --- |
+| Two-probe | 53.8 ± 2.8 | 53.1 ± 1.5 | −0.7 (−3.7 to 2.3) | 0.61 |
+| Cyp2e1-only | 64.3 ± 3.5 | 62.7 ± 1.8 | −1.6 (−5.4 to 2.1) | 0.34 |
+| Cyp2f2-only | 44.4 ± 3.2 | 44.2 ± 1.6 | −0.3 (−3.7 to 3.2) | 0.86 |
+| Median of 1 mm tiles | 53.9 ± 3.1 | 53.4 ± 2.1 | −0.5 (−4.0 to 3.0) | 0.74 |
+
+No difference was detected. The interval does not exclude a shift of up to about 3 to 4 points. Sections are smaller than
+in csb177 (16 to 35 mm² analysed, 18 to 37 tiles).
+
+Adding this arm changed channel selection, the sample-name pattern and the section count in the shared code. One csb177
+slide (CSB177_26), re-exported and re-segmented with the changed code, reproduced its published label map and table row
+exactly, and `--from-segmentation` reproduced the published csb177 test tables byte for byte.
+
 ## Commands
 
 Run from the repository root with the environment in
@@ -71,6 +92,10 @@ Run from the repository root with the environment in
 ```sh
 # check the inputs only
 bash scripts/workflows/23_gdx_rna_fish_zonation.sh --validate-only --vsi=/path/to/20261204_gdx_fish
+
+# Cyp2c38 hetKO arm, full run
+bash scripts/workflows/23_gdx_rna_fish_zonation.sh --cohort=cyp2c38ko \
+  --vsi=/path/to/20261217_cyp2c38ko_fish --scheduler=lsf --output=results/runs/workflow23_hetko_rna_fish_<date>
 
 # full run from the raw slides, one LSF job per slide
 bash scripts/workflows/23_gdx_rna_fish_zonation.sh --vsi=/path/to/20261204_gdx_fish \
@@ -90,15 +115,15 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.{pdf,svg,png}` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
+| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |
 | `tables/segment_tiles.csv`, `tables/segment_tile_summary.csv` | % PP per 1 mm tile and per-section tile summaries |
 | `tables/segment_summary_stdout.txt` | Group means and the printed test tables |
-| `figures/fish_zone_segment.{pdf,png}` | % PP under the three rules, and tile distributions per mouse |
+| `figures/fish_zone_segment.pdf` | % PP under the three rules, and tile distributions per mouse |
 | `figures/gdx_fish_segmentation_overview.jpg` | All 17 segmented sections at one scale |
-| `figures/Figure4B_dotplot_only.{pdf,svg,png}` | The Figure 4B dot plot without the image fields |
+| `figures/Figure4B_dotplot_only.pdf` | The Figure 4B dot plot without the image fields |
 | `segment_maps/*.map.npz` | Label maps (5.2 µm per pixel): input for `--from-segmentation` |
 | `qc_segment/*.png` | Per slide: raw composite, segmentation and % PP per tile (full runs only) |
 | `input_sha256.csv`, `run_manifest.json` | Input hashes, repository commit, scheduler and package versions |
@@ -128,6 +153,20 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
 
 ## Vulnerabilities and decisions
 
+- **Autoexposure: never compare absolute intensity between sections.** All slide-scanner images were acquired with
+  autoexposure (James, 17 December 2026).
+- **csb327: Cy3 exposure is fully confounded with genotype.** All wild-type sections were imaged at 0.445 s and all hetKO
+  sections at 0.726 s, so a Cyp2f2 intensity difference cannot be attributed to genotype, and no statistical adjustment
+  can separate the two. The local standardisation cancels gain and offset, but not differences in noise or saturation.
+  FITC exposure was 1.0 s on every slide, so the Cyp2e1-only rule, which never reads Cy3, is the check that does not
+  depend on the confounded channel: it also shows no difference (p = 0.34).
+  `hetko_exposure_check.py` re-segments every section, tissue mask included, after normalising both channels to counts per
+  second or to their tissue median, and after adding the shot noise of the shorter exposure to the hetKO sections. No
+  section moved by more than 0.55 points and the comparison stayed null (p = 0.49 to 0.61). The camera offset (100 counts)
+  and gain used are nominal values, not measured. Tables: `results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/`.
+- **csb327 section quality.** csb327-7 (wild type) has large tears, csb327-31 and -32 smaller ones, and csb327-15 (wild
+  type) is small and runs into the slide edge. All are kept. Leaving out 7, 15 or all four keeps the result null
+  (p = 0.18 to 1.00).
 - **No positive control yet.** Centring each probe on its local mean pulls the
   two-probe rule towards 50%. Synthetic shrinkage of the periportal domain in sham
   sections, to show that a real change of a few points would be detected, has not
@@ -143,7 +182,7 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
 - **Superseded readouts.** An Otsu threshold area and a lobular-profile readout both
   depend on staining intensity and were replaced. Their code and results at the time
   are in `miscellaneous/older_code/gdx_rna_fish_superseded_20261209/`.
-- **Provenance.** The code in `scripts/core/gdx_rna_fish/` is byte-identical to the
+- **Provenance.** Until 17 December 2026 the code in `scripts/core/gdx_rna_fish/` was byte-identical to the
   original `fcgl_paper/gdx_fish/scripts/`; `export_level.sh` keeps that folder's
   default bftools path, which the workflow always overrides. The
   [import ledger](../provenance/gdx_rna_fish_import_20261209.csv) lists every

@@ -1,4 +1,5 @@
 source("scripts/config/analysis_release.R")
+source("scripts/core/lipid_classes.R")
 # Current FCG zonation models, panels and zonation-dependent validation.
 zmu_require <- function() {
   if (dir.exists(".local/R-library")) .libPaths(c(".local/R-library", .libPaths()))
@@ -444,7 +445,7 @@ zmu_class_sources <- function(output_root,checkpoint,versions=c("historical","re
       unique(z$node2[z$node2 %in% rownames(checkpoint$lipids)])
     })
     s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-    s$lipid_class<-sub("\\(.*","",s$lipid)
+    s$lipid_class<-harmonised_lipid_class(s$lipid)
     for(c in names(sets))s[[c]]<-s$lipid %in% sets[[c]]
     s$n_contexts<-rowSums(s[,names(sets)])
     pp<-s$TPP|s$OPP;pc<-s$TPC|s$OPC
@@ -593,7 +594,7 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
   add("Fig5C",file.path(base,"lipid_class_zonation_proportions_horizontal.pdf"),
     file.path(source,"Fig5C_faithful_butterfly_proportions_old_vs_new.csv"),
     "Faithful historical display: lipid DA gonad direction, with PP/PC associations pooled across gene-sex contexts.")
-  add("FigS5A",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
+  add("FigS4F",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
   for(g in c("Fmo3","Sult3a1","Mtmr11","Kitl")){
     z<-comparison$examples[comparison$examples$gene==g,];context<-unique(z$context)
     selected<-g %in% checkpoint$candidates[[context]]
@@ -694,7 +695,7 @@ zmu_fixed_threshold_membership <- function(output_root,checkpoint) {
   old<-zmu_old();cand<-zmu_candidates(checkpoint$t_table,old$threshold)
   stems<-c(TPP="cormat_testes_portal",TPC="cormat_testes_central",OPP="cormat_Ovaries_portal",OPC="cormat_ova_central")
   s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-  s$lipid_class<-sub("\\(.*","",s$lipid)
+  s$lipid_class<-harmonised_lipid_class(s$lipid)
   for(context in names(stems)){
     net<-read.csv(file.path(output_root,"fcg05","networks",paste0(stems[[context]],"_full_SIF.csv")),check.names=FALSE)
     net<-net[net$node1 %in% cand$gene[cand$context==context] & net$node2 %in% rownames(checkpoint$lipids) & abs(net$weight)>=.65,]
@@ -781,7 +782,7 @@ zmu_metric_ledger <- function(output_root) {
   }
   add("Fig5A","selected_genes_total",sum(cs$n_genes[cs$version=="historical"]),
     sum(cs$n_genes[cs$version=="revised_reoptimized"]),sum(cs$n_genes[cs$version=="revised_fixed_historical_threshold"]))
-  add("FigS5A","interaction_threshold",5.4,4.4,5.4,"absolute t")
+  add("FigS4F","interaction_threshold",5.4,4.4,5.4,"absolute t")
   claim<-read.csv(file.path(dir,"Fig4B_claim_denominator_definition_audit.csv"))
   for(definition in unique(claim$sex_gene_set))for(metric in c("n_sex_biased","n_also_zone_FDR05","PC","PP","proportion_zone")){
     z<-claim[claim$sex_gene_set==definition,];v<-setNames(z[[metric]],z$version)

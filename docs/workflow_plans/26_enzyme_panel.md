@@ -90,12 +90,12 @@ Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enz
 `--validate-only` fits both cohorts and stops unless every value above that the
 documents cite reproduces, membership and calls match the as-run panel and the
 voom t-values stay within 0.11 of it. It writes nothing and takes under 10 seconds.
-Packages include edgeR, limma, digest, jsonlite, ggplot2, ggrepel, svglite, ragg, dplyr, tidyr, withr and patchwork.
+Packages include edgeR, limma, digest, jsonlite, ggplot2, ggrepel, svglite, dplyr, tidyr, withr and patchwork.
 
 Outputs: `tables/TableS15_enzyme_panel.csv` (97 rows: both fits, gonadectomy
 effect, mean expression per cell type, highest cell type),
 `tables/enzyme_panel_statistics.csv`, `tables/enzyme_panel_cited_values.csv`,
-`panels/FigureS10{A,B,C}.{pdf,svg,png}`, `source_data/FigureS10{A,B,C}.csv`,
+`panels/FigureS10{A,B,C}.pdf`, `source_data/FigureS10{A,B,C}.csv`,
 `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
 published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 The original renders there document the December run. Use the reviewed
@@ -108,5 +108,5 @@ The source exports also include `FigureS10A_background.csv` (all 13,827 tested
 genes with panel membership and BH calls), `FigureS10A_group_counts.csv`
 and `FigureS10C_highest_cell_type.csv`. The Fisher comparison is 26 hits and
 63 non-hits versus 3,979 hits and 9,759 non-hits. Eight untested enzymes
-retain missing calls. The catalog links S10A–C to TableS15a and S11C–D to
+retain missing calls. The catalog links S10A–C to TableS15a and S12A–B to
 TableS15b. These identifiers distinguish the two producers within Table S15.

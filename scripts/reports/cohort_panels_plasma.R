@@ -40,7 +40,7 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
       expand = ggplot2::expansion(mult = c(.05, if (supplementary) .44 else .26))) +
     ggplot2::labs(x = msp_axis_title("Mouse liver", "gonadal sex bias (log2FC)", TRUE), y = y,
       title = if (supplementary) title) +
-    msp_theme(7) + msp_markdown_titles() +
+    msp_theme(if (supplementary) 7 else 7.5) + msp_markdown_titles() +
     ggplot2::theme(plot.title = ggplot2::element_text(size = 8, hjust = .5))
 }
 
@@ -70,19 +70,21 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_fill_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(14, 24, 2)) +
+    ggplot2::scale_x_continuous(breaks = if (supplementary) seq(14, 24, 2) else c(14, 18, 22)) +
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    ggplot2::labs(x = "N-acyl carbons", y = "log2 ratio",
+    ggplot2::labs(x = "N-acyl carbons", y = if (supplementary) "log2 ratio" else msp_axis_title("SM", "log2 ratio"),
       title = if (supplementary) "SM chain length") +
-    msp_theme(7) +
+    msp_theme(if (supplementary) 7 else 8) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 7, lineheight = .95),
+      strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), 39, 66)
+  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 39 * 1.2, 66)  # 1K 20% wider
 }
 
-plasma_class_panel <- function(matched, palette) {
+# Figure 1L shows the class means only; the per-class n and direction agreement stay in its source data.
+# Figure S3A keeps them as a text block beside the bars (agreement = TRUE).
+plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
   classes <- matched |>
     dplyr::group_by(class) |>
     dplyr::summarise(n = dplyr::n(), mouse_pct = 100 * (2^mean(fcg_log2FC) - 1),
@@ -119,6 +121,8 @@ plasma_class_panel <- function(matched, palette) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
+  # 1L: 22% wider than the 58 mm of the bars alone.
+  if (!agreement_text) return(msp_panel(means, list(classes = classes), 58 * 1.22, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
 }
@@ -151,10 +155,10 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   if (any(c("1L", "S3A") %in% panels)) classes <- plasma_class_panel(matched, palette)
   if ("1J" %in% panels) {
     meno <- plasma_scatter_data(matched, "meno")
-    result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42, 66)
+    result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42 * 1.2, 66)  # 20% wider
   }
   if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
-  if ("1L" %in% panels) result$panels[["1L"]] <- classes
+  if ("1L" %in% panels) result$panels[["1L"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)

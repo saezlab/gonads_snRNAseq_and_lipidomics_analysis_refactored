@@ -4,8 +4,8 @@ The reviewer letter (Reviewer 1 point 12, Reviewer 2 points 2 and 6) tests
 whether the gonadal hepatocyte programme is relayed by the growth hormone
 (GH) / STAT5 axis, using three public perturbations of that relay that we did
 not generate. The letter promises the code in this repository. The workflow
-produces the new Figure S7G–J (extending the GH-responsive transcription
-factor panel S7F) and Table S32.
+produces the new Figure S7B–E (extending the GH-responsive transcription
+factor panel S7A) and Table S32.
 
 Run [Workflow 25](../../scripts/workflows/25_gh_stat5_public_reanalysis.R)
 from the repository root.
@@ -135,10 +135,10 @@ selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
 `stat5ca_feminisation.csv`, `gonadal_vs_chromosomal_attenuation.csv`,
 `named_enzymes.csv`, `gh_pulse_library_agreement.csv` and
 `TableS32_gh_stat5_public_reanalysis.csv` (Table S32: the per-gene columns of
-the merged table); panels `panels/FigureS7G`–`J` (PDF, PNG, SVG; plain renders
+the merged table); panels `panels/FigureS7B`–`J` (PDF; plain renders
 from the tables above: G same axis with Elovl3 and Cers6 circled, H gonadal
 versus chromosomal attenuation, I GH-pulse enrichment by expression decile,
-J STAT5ca feminisation) with their data in `source_data/FigureS7G.csv`–`J.csv`;
+J STAT5ca feminisation) with their data in `source_data/FigureS7B.csv`–`J.csv`;
 plus `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run,
 with the panels added the same evening (tables byte-identical), is published at
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.

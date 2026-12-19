@@ -77,6 +77,7 @@ wd_load_inputs <- function(root = ".",input_cell_types=NULL,input_zonation=NULL)
   input_paths <- vapply(input_paths, normalizePath, character(1L), mustWork = TRUE)
   helpers <- new.env(parent = baseenv())
   sys.source(file.path(root, "scripts/core/cyp2c38_reference.R"), envir = helpers)
+  sys.source(file.path(root, "scripts/core/lipid_classes.R"), envir = helpers)
   sys.source(file.path(root, "scripts/core/wdsd_intake.R"), envir = helpers)
 
   # read.csv2 is intentional: semicolons, decimal commas, scientific notation,
@@ -101,7 +102,7 @@ wd_load_inputs <- function(root = ".",input_cell_types=NULL,input_zonation=NULL)
   ledger <- raw[, c("Alignment ID", "Metabolite name"), drop = FALSE]
   ledger$feature_id <- sprintf("WD_%04d", seq_len(nrow(raw)))
   ledger$canonical_lipid <- helpers$wp1_canonical_lipid(annotation)
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
+  ledger$lipid_class <- helpers$harmonised_lipid_class(ledger$canonical_lipid)
   ledger$internal_standard <- grepl("^IS:", annotation)
   ledger$isotope_labelled <- grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", annotation)
   excluded_classes <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")

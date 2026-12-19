@@ -520,8 +520,8 @@ fcgl_save(p6c, "Fig6C_anchor_zonation_shifts.pdf", W6C, H6C, dir = panel_dir)
 # union and 1,129 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
 # percentage points; n = lipid species per class. All 120 conditional bootstrap
 # intervals include zero. Data as the 2026-11-20 PI-meeting redraw. Shown: the
-# Fig. 1 classes in Fig. 1 order, with FAHFA (15 species) in place of LPG (a
-# single species in CF453, which dominated the colour scale); shading = |change|.
+# Fig. 1 classes in Fig. 1 order with at least 5 species in CF453
+# (scripts/core/lipid_classes.R; FAHFA species are in FA); shading = |change|.
 
 library(dplyr)
 library(ggplot2)
@@ -536,17 +536,15 @@ W6D <- 110; H6D <- 76
 cls6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv"))
 n_cls <- cls6 %>% group_by(lipid_class) %>% summarise(n = first(n_lipids), .groups = "drop")
 stopifnot(
-  nrow(cls6) == 120, nrow(n_cls) == 30, sum(n_cls$n) == 1129,
+  nrow(cls6) == 4 * nrow(n_cls), sum(n_cls$n) == 1129,
   all(cls6$bootstrap_low <= 0 & cls6$bootstrap_high >= 0)
 )
-# Display the Fig. 1 lipid classes in Fig. 1 order, with FAHFA in place of LPG
-# (1 species in CF453). Values are unchanged: E is still computed against all
-# 1,129 eligible lipids, so the bootstrap intervals above remain valid.
+# Display the Fig. 1 lipid classes in Fig. 1 order that have at least 5 species
+# in CF453. E is still computed against all 1,129 eligible lipids.
+source("scripts/core/lipid_classes.R")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
-stopifnot(length(cls_f1) == 20, all(cls_f1 %in% n_cls$lipid_class))
-ord6 <- replace(cls_f1, cls_f1 == "LPG", "FAHFA")
-stopifnot(length(ord6) == 20, all(ord6 %in% n_cls$lipid_class))
+ord6 <- cls_f1[cls_f1 %in% n_cls$lipid_class[n_cls$n >= lipid_class_min_species]]
 stopifnot(length(ord6) %% 2 == 0) # two equal columns of tiles (10 + 10)
 n_half <- length(ord6) / 2
 tile6 <- cls6 %>%
@@ -568,7 +566,7 @@ p6d <- ggplot(tile6, aes(x = context, y = row, fill = abs(delta_percentage_point
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey10"), guide = "none") +
   # unidirectional white-to-black scale on the magnitude |WD - SD|; the sign is
   # given by the printed tile values. The cap at 25 keeps the scale readable:
-  # values above 25 are drawn at 25 (currently only FAHFA male PP, -25.4), while
+  # values above 25 are drawn at 25, while
   # the printed labels keep the true values
   scale_fill_gradient(
     low = "white", high = "black",

@@ -1,0 +1,116 @@
+"""Figure 4I-J: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
+
+Row 1 of each panel is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light
+zone colour of each sex (Figure 4 colours), added on black. Rows 2-3 are RMS-normalised lipid images in an inverted grey
+scale (black = high). 4I: CerP 40:1;O2 and SM 40:1;O2; 4J: PI 36:2 and PI 40:6.
+
+All six cores are on one slide and were imaged in one MALDI run and one FISH scan, so every scale is shared between the
+sexes: each lipid runs from 0 to the 99.5th percentile of its RMS intensity over both cores, and each FISH channel from
+the 90th percentile of its stored values in the opposite zone (black point) to the 90th percentile in its own zone, over
+the tissue pixels of both cores, with gamma 0.7. Cyp2e1 is drawn at 65% of full brightness so that pericentral reads
+darker than periportal. The FISH sets display only; the zones of record are the pixel calls used by Workflow 24.
+
+The cores were chosen as those closest to their sex's mean per-mouse log2 PC / PP over the four lipids (female 05; male
+02, as close as 04, whose FISH has a fibre across it). Each tile is the same 400 x 400 MALDI-pixel square (6.0 mm)
+centred on the core; scale bars are 500 um.
+
+Usage: python figure_4ij_expt4.py INPUT_NPZ OUTPUT_DIR
+"""
+import csv, os, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.patheffects as patheffects
+
+NPZ, OUT = sys.argv[1:3]
+COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
+SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
+SYMBOL_STROKE_PT = 0.26
+MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
+PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
+LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
+plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 7, "pdf.fonttype": 42})
+
+d = np.load(NPZ)
+cores, sexes, names = list(d["cores"]), list(d["sexes"]), list(d["ion_names"])
+pixel_um, up = float(d["pixel_um"]), int(d["upsample"])
+rgb = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+
+fish_limits = {}
+for key, own, other in (("Cyp2e1", "pericentral", "periportal"), ("Cyp2f2", "periportal", "pericentral")):
+    fish_limits[key] = (float(np.percentile(d[f"stored_{key}_{other}"], FISH_QUANTILE)),
+                        float(np.percentile(d[f"stored_{key}_{own}"], FISH_QUANTILE)))
+lipid_limits = {}
+for k, name in enumerate(names):
+    values = np.concatenate([d[f"ions_{c}"][k][d[f"core_{c}"]] for c in cores])
+    lipid_limits[name] = float(np.percentile(values, LIPID_QUANTILE))
+
+
+def fish_tile(core, sex):
+    mask = np.kron(d[f"core_{core}"], np.ones((up, up), bool))
+    image = np.zeros(mask.shape + (3,))
+    for key, brightness, colour in (("Cyp2e1", CYP2E1_BRIGHTNESS, COLOURS[sex][0]), ("Cyp2f2", 1.0, COLOURS[sex][1])):
+        lo, hi = fish_limits[key]
+        level = np.clip((d[f"fish_{key}_{core}"].astype(float) - lo) / (hi - lo), 0, 1) ** GAMMA
+        image += brightness * level[..., None] * rgb(colour)
+    image[~mask] = 0
+    return np.clip(image, 0, 1)
+
+
+def lipid_tile(core, name):
+    values = d[f"ions_{core}"][names.index(name)]
+    grey = 1 - np.clip(values / lipid_limits[name], 0, 1)
+    grey[~d[f"core_{core}"]] = 1
+    return grey
+
+
+def scale_bar(ax, side_px, um_per_px, colour):
+    length = BAR_UM / um_per_px
+    x1, y = side_px * 0.95, side_px * 0.94
+    ax.plot([x1 - length, x1], [y, y], color=colour, lw=1.5, solid_capstyle="butt")
+
+
+os.makedirs(os.path.join(OUT, "panels"), exist_ok=True)
+os.makedirs(os.path.join(OUT, "source_data"), exist_ok=True)
+log = []
+for panel, lipids in PANELS.items():
+    rows = ["FISH"] + lipids
+    fig, axes = plt.subplots(len(rows), 2, figsize=(2.6, len(rows) * 1.15 + 0.15))
+    for j, (core, sex) in enumerate(zip(cores, sexes)):
+        for i, row in enumerate(rows):
+            ax = axes[i, j]
+            if row == "FISH":
+                tile = fish_tile(core, sex)
+                ax.imshow(tile, interpolation="none")
+                scale_bar(ax, tile.shape[0], pixel_um / up, "white")
+                ax.text(0.02, 0.98, "Cyp2e1", color=COLOURS[sex][0], transform=ax.transAxes, va="top", ha="left", fontsize=5, fontstyle="italic")
+                ax.text(0.98, 0.98, "Cyp2f2", color=COLOURS[sex][1], transform=ax.transAxes, va="top", ha="right", fontsize=5, fontstyle="italic")
+            else:
+                tile = lipid_tile(core, row)
+                ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")
+                scale_bar(ax, tile.shape[0], pixel_um, "black")
+            ax.set_xticks([]); ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            if i == 0:
+                # sex symbols, as in the rest of Figure 4; a same-colour outline of SYMBOL_STROKE_PT doubles Arial's
+                # 9 pt stroke (about 0.26 pt, measured), so the symbols read at twice their normal line weight
+                ax.set_title(SYMBOL[sex], fontsize=9, color=COLOURS[sex][0],
+                             path_effects=[patheffects.withStroke(linewidth=SYMBOL_STROKE_PT, foreground=COLOURS[sex][0])])
+            if j == 0:
+                ax.set_ylabel("RNA FISH" if row == "FISH" else f"{row}\nm/z {MZ[row]}", fontsize=6)
+            limits = fish_limits if row == "FISH" else None
+            log.append(dict(panel=panel, core=core, sex=sex, row=row,
+                            display_low="; ".join(f"{k} {v[0]:.6g}" for k, v in limits.items()) if limits else "0",
+                            display_high="; ".join(f"{k} {v[1]:.6g}" for k, v in limits.items()) if limits else f"{lipid_limits[row]:.6g}",
+                            square_origin_row=int(d[f"origin_{core}"][0]), square_origin_column=int(d[f"origin_{core}"][1]),
+                            square_maldi_pixels=int(d["square"]), image_pixels=tile.shape[0],
+                            um_per_image_pixel=pixel_um / up if row == "FISH" else pixel_um))
+    plt.subplots_adjust(wspace=0.04, hspace=0.04, left=0.2, right=0.98, top=0.95, bottom=0.01)
+    fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"))
+    plt.close(fig)
+    print("wrote", panel)
+with open(os.path.join(OUT, "source_data", "Figure4IJ_display.csv"), "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(log[0]), lineterminator="\n")
+    w.writeheader(); w.writerows(log)

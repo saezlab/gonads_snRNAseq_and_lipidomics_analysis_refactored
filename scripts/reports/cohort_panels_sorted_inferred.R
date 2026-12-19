@@ -1,4 +1,4 @@
-# Figure S22D (right) and the letter's sorted-fraction test of the Figure 5
+# Figure S20D (right) and the letter's sorted-fraction test of the Figure 5
 # zone associations: does the zone a lipid is ASSOCIATED with through its
 # sex-polarised partner gene (Figure 5B-C, Table S28) match the zone in which
 # the lipid is MEASURED in the magnetically sorted PC and PP fractions?
@@ -153,7 +153,7 @@ sorted_inferred_zone_agreement <- function(path) {
   }))
   summary <- rbind(summary, lipid_summary)
   primary <- summary[summary$comparison == "unsigned, all matched partners (primary)" & startsWith(summary$level, "gene"), ]
-  message(sprintf("S22D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of 580 lipids matched",
+  message(sprintf("S20D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of 580 lipids matched",
     primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(lipids)))
   list(summary = summary, per_gene = as.data.frame(per_gene),
     per_edge = matched[c("node1", "node2", "category", "sex", "zone", "correlation", "sorted_log2_PC_PP", "sorted_p",

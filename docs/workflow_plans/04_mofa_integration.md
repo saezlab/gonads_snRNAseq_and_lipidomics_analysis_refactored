@@ -8,12 +8,12 @@
 
 The December Figure 3A–C presentation uses the retained 12-factor HDF5,
 gonadal enrichment statistics and sparse graph exports. The [saved-panel replay](saved_manuscript_panels.md)
-also renders the full 112-node, 267-edge species network for Figure S12A
+also renders the full 112-node, 267-edge species network for Figure S13A
 from the released edge and node tables and the full Cytoscape view.
 
 The [December MOON replay](moon_factor1_manuscript_panels.md) uses the
 expanded TF-to-lipid models fitted from the preserved, testes-positive Factor 1
-for Figures S12B and S13A and Table S17.
+for Figures S13B and S14A and Table S17.
 
 The full body runs under `source()` and `Rscript`, with no source guard,
 validate-only or fresh-output option. A normal execution prepares and saves `MOFA_data.RData`

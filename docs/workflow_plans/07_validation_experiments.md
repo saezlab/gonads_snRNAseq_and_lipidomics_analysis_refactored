@@ -13,7 +13,7 @@ not a maintained direct execution entry.
 | Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
-| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S11C–D and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
+| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S12A–B and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
 | `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
@@ -32,7 +32,7 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S14A–B, S15B, S15D and
+renders the companion RNA-seq measurements in 3E, 5E, S14B–C, S15B, S15D and
 S23C. S15D uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
@@ -63,7 +63,7 @@ Exact current full-network basenames are
 All are in `networks/` next to the selected checkpoint. Old `results/zonation/`
 paths occur only inside the frozen engine and are redirected by the zonal adapter.
 
-## Enzyme-knockdown lipidomics (Figure S11C–D)
+## Enzyme-knockdown lipidomics (Figure S12A–B)
 
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
@@ -107,9 +107,9 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
   canonical names. A negative ρ means the knockdown moves the lipidome towards the
   gonadal-female state.
 
-**Panels.** S11C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
+**Panels.** S12A: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
 ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
-±20 for display. S11D: every species' knockdown t by lipid class (classes with ≥ 5
+±20 for display. S12B: every species' knockdown t by lipid class (classes with ≥ 5
 species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
 ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
 CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
@@ -187,6 +187,37 @@ Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the value
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
 response (Figure S16A).
+
+### Chain specificity of the C22:0 response (Figures S16C–E)
+
+`scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
+tables of this section together with the FCG lipid effect and the CF453 diet results, and
+refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
+
+- **3G** (Figure S14F until 18 December 2026). Over the 148 chain-resolved sphingolipids of the FCG lipidome (chain rule as
+  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S13), C22 is the only
+  N-acyl length whose median gonadal t is positive (+4.56, n = 24); every other length with
+  n >= 3 is female-biased. C22 is also the only applied chain that changed transcription.
+- **S16C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+  male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
+  diet.
+- **S16D.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
+  vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0.
+- **S16E.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+  unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
+  fatty-acid metabolism down.
+
+**Not supported by these data.** The C22:0 response does not masculinise the hepatocyte
+transcriptome: against the FCG gonadal hepatocyte effect, Spearman rho is +0.06 over all
+13,163 matched genes but +0.02 (p = 0.7) over the 388 robustly sex-biased ones, and
+male- and female-biased sets shift alike (median t -0.44 and -0.62, p = 0.73). It does not
+reproduce the in vivo Western-diet response either (rho -0.09 to +0.04). Masculinisation of
+the lipidome is weak though the strongest of the six arms (rho +0.16, p = 4e-04). Write the
+claim as chain-specific bioactivity, not as recapitulation of the male liver.
+
+**Rejected analysis.** decoupleR ULM on the MSigDB GTRD collection returns 194 of 409 TFs at
+BH < 0.05 for this arm, led by chromatin factors (HSD17B8, DIDO1, KAT5, SETD1A). That is the
+promoter-proximity bias of GTRD, not a regulatory result, and it is not reported.
 
 **Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
 LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
@@ -334,3 +365,14 @@ It uses the documented normal-theory t interval (mean plus/minus the
 t-quantile times its standard error) and was checked against `stats::t.test`.
 This is a rendering dependency repair; ULM and regression calculations are
 unchanged. Final warning logs contain no failed statistical plotting layers.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`validation_enzyme_kd.R` uses it for CSB334 and CSB335; there it only merges CoQ8 and CoQ9. Tables S15 and S31 keep the old CoQ8/CoQ9 labels until the next run of `--enzyme-kd-only` and `--lipid-treatment-only`; no panel shows these classes.

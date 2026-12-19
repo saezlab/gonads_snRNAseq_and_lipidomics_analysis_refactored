@@ -1,0 +1,3 @@
+file,section,ion_column,window_y0,window_x0,window_rows,window_cols,orientation,png_pixels_per_maldi_pixel,grey_scale,crop_match_r_at_862,pixel_input
+Figure4J_PI36-2_mz861.54_female.png,slide2_sec3_female,rms_861.54,71,248,69,69,MALDI grid turned 90 degrees anticlockwise,10,inverted; look-up from section quantile fitted to the hand-made 862.55 crop,0.87,data/maldi_msi/expt2/pixels.csv.gz
+Figure4J_PI36-2_mz861.54_male.png,slide5_sec2_male,rms_861.54,174,261,69,69,MALDI grid turned 90 degrees anticlockwise,10,inverted; look-up from section quantile fitted to the hand-made 862.55 crop,0.969,data/maldi_msi/expt2/pixels.csv.gz

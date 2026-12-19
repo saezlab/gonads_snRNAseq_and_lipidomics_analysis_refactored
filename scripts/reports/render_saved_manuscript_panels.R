@@ -12,9 +12,9 @@ source("scripts/reports/saved_panels_networks.R")
 source("scripts/reports/saved_panels_zonation.R")
 
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", paste0("S1", LETTERS[1:8]),
-  "S2A", "S11A", "S11B", "S24B"), expression = c("2B", "2C", "2D", "2F", "4D", "S5B", "S6B", "S7A", "S7B", "S7C"),
-  networks = c("3A", "3B", "3C", "3F", "3G", "3J", "3K", "5F", "S12A"),
-  zonation = c("4C", "5A", "5B", "5C", "5D", "S19C", "S20A", "S23A"))
+  "S2A", "S11A", "S11B", "S24B"), expression = c("2B", "2C", "2D", "2F", "4D", "S4G", "S5B", "S6A", "S6B", "S6C"),
+  networks = c("3A", "3B", "3C", "3F", "3J", "3K", "5F", "S13A", "S14E"),
+  zonation = c("4C", "5A", "5B", "5C", "5D", "S19C", "S18A", "S23A"))
 
 saved_panel_usage <- function() {
   paste0("Rscript scripts/reports/render_saved_manuscript_panels.R --output=FRESH_DIR",

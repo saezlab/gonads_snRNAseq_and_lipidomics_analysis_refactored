@@ -1,4 +1,4 @@
-# Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S9, S21, Table S14).
+# Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S8, Table S14).
 human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
 human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
 human_compare_contrasts <- c(zonation = "portal_vs_Central", sex_overall = "testes_vs_ova",
@@ -218,11 +218,12 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   if (by_sex_type) {
     plot <- ggplot2::ggplot(d, ggplot2::aes(comparison, spearman_rho, fill = age)) +
       ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
-      ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
+      ggplot2::geom_col(width = .80, position = ggplot2::position_dodge(.80)) +
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
-        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
+        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.80),
         family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
-      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
+      # The axis starts at zero; a negative correlation would still get room below it.
+      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(if (any(d$spearman_rho < 0)) .20 else 0, .12))) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
       msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
@@ -269,14 +270,15 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
     ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-value)") else
         msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-value)"),
-      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() + msp_plain_strips()
+      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() +
+      (if (by_age) msp_plain_strips(10, "bold") else msp_plain_strips())
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {
     bar <- human_correlation_plot(summary)
     plot <- patchwork::wrap_plots(plot, bar$plot, widths = c(2.2, 1))
     plot_data$correlations_by_age <- bar$data$points
   }
-  msp_panel(plot, plot_data, if (by_age) 86 else 155, 62)
+  msp_panel(plot, plot_data, if (by_age) 72 else 155, 62)
 }
 
 human_zone_composition <- function(cells, roster) {
@@ -301,10 +303,10 @@ human_zone_composition <- function(cells, roster) {
 }
 
 human_cohort_panels <- function(input, panels, overrides = character()) {
-  need_model <- any(panels != "S21A")
+  need_model <- any(panels != "S9C")
   needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
     orthologs = "human_rahman_orthologs_resolved.csv") else character()
-  if ("S21A" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
+  if ("S9C" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
   donor_export <- "human_rahman_fitted_donors.csv"
   if (file.exists(file.path(input, donor_export))) needed <- c(needed, donors = donor_export)
   paths <- cohort_paths(input, needed, overrides)
@@ -318,14 +320,14 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(), provenance = provenance,
     title = "Human GSE210077 and FCG cross-species comparison",
     section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    panel_sections = list(S21A = "04_pericentral_and_periportal_hepatocyte_bias",
-      S21B = "04_pericentral_and_periportal_hepatocyte_bias"),
+    panel_sections = list(S9C = "04_pericentral_and_periportal_hepatocyte_bias",
+      S9D = "04_pericentral_and_periportal_hepatocyte_bias"),
     description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
-      "The human models use donor-by-zone counts and donor blocking. S21A uses assigned hepatocyte nuclei."))
-  if ("S21A" %in% panels) {
+      "The human models use donor-by-zone counts and donor blocking. S9C uses assigned hepatocyte nuclei."))
+  if ("S9C" %in% panels) {
     cells <- cohort_csv(paths[["cells"]])
     if (check_handoff) human_check_handoff_counts(roster, cells, from_nuclei = TRUE)
-    out$panels[["S21A"]] <- human_zone_composition(cells, roster)
+    out$panels[["S9C"]] <- human_zone_composition(cells, roster)
   }
   if (need_model) {
     input <- readRDS(paths[["pseudobulk"]])
@@ -349,10 +351,10 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
     out$tables <- list(TableS14_matched_gene_statistics = pairs, TableS14_concordance_summary = summary,
       TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
       TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")), TableS14_age_comparison = age_test)
-    for (p in setdiff(panels, "S21A")) out$panels[[p]] <- switch(p,
+    for (p in setdiff(panels, "S9C")) out$panels[[p]] <- switch(p,
       `2I` = human_agreement_plot(summary, age_test = age_test), `2J` = human_correlation_plot(summary, by_sex_type = TRUE),
       `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
-      S9B = human_scatter_plot(pairs, summary, "S9B"), S21B = human_agreement_plot(summary, zonal = TRUE))
+      S9B = human_scatter_plot(pairs, summary, "S9B"), S9D = human_agreement_plot(summary, zonal = TRUE))
   }
   out
 }

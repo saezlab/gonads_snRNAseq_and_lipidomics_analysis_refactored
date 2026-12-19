@@ -111,7 +111,7 @@ msp_sparse_network <- function(panel, io, paths) {
     box <- c(.088, .0275)
     ellipse <- c(.04125, .01925)
     nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
-  } else if (panel == "S12A") {
+  } else if (panel == "S13A") {
     layout <- io$read(file.path(paths$mofa, "networks/cor_networks_MOFA.cys"),
       msp_cytoscape_full_layout, "full Cytoscape network view")
     loc <- match(nodes$node, layout$nodes$node)
@@ -168,7 +168,7 @@ msp_sparse_network <- function(panel, io, paths) {
   edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
   lipid_nodes <- subset(nodes, type == "lipid")
   genes <- subset(nodes, type != "lipid")
-  edge_width <- c(`3B` = .08, `3C` = .26, S12A = .077)[[panel]]
+  edge_width <- c(`3B` = .08, `3C` = .26, S13A = .077)[[panel]]
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = edge_width) + ggplot2::scale_alpha_identity() +
@@ -186,7 +186,7 @@ msp_sparse_network <- function(panel, io, paths) {
         family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
       ggplot2::annotate("text", x = 3.35, y = c(1.2, .45), label = c("Genes", "Lipids"), angle = 270,
         family = manuscript_panel_font, size = 7, size.unit = "pt")
-  } else if (panel == "S12A") {
+  } else if (panel == "S13A") {
     p <- p + ggplot2::geom_text(data = lipid_nodes,
       ggplot2::aes(x, y, label = node), size = 4.15, size.unit = "pt",
       colour = "white", family = manuscript_panel_font) +
@@ -198,22 +198,28 @@ msp_sparse_network <- function(panel, io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "3G")) {
-    letter <- substring(panel, 2L)
+  if (panel %in% c("3F", "S14E")) {
+    # Workflow 07 still labels the knockdown rows by their original panels: F = Cyp2d9, G = Cyp2c38. Since
+    # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S14E.
+    letter <- c(`3F` = "G", S14E = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
     score <- stats$ULM_score
     nominal <- stats$nominal_ULM_p
-    title <- stats$gene
-    colour <- GONADAL_COLORS[[if (panel == "3F") "Testes" else "Ovaries"]]
-    limits <- c(-1, 1, -10.7, 10.7)
+    gene <- stats$gene
+    colour <- GONADAL_COLORS[[if (letter == "F") "Testes" else "Ovaries"]]
+    limits <- c(-1, 1, -10.7, 14.8) # headroom keeps the score box off the points capped at 10
+    ticks <- list(x = c(-1, 0, 1), y = c(-10, 0, 10))
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
-      sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == title))
-    labels <- if (panel == "3F") character() else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+      sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == gene))
+    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
-    y_axis <- "In vitro knockdown effect (t)"
+    y_axis <- c("in vitro", "knockdown effect (t-value)")
+    placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
+      label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
+      data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
   } else if (panel %in% c("3J", "3K")) {
     sex <- if (panel == "3J") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
@@ -224,12 +230,17 @@ msp_lipid_validation <- function(panel, io, paths) {
     points <- transform(data, x = reference_r, lipid = canonical_lipid, plot_t = t)
     score <- stats$ULM_score
     nominal <- stats$ULM_p_value
-    title <- if (sex == "female") "Cyp2c38 · female" else "Cyp2c38 · male"
+    gene <- "Cyp2c38"
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
-    limits <- c(-1, 1, min(-4.4, points$t), max(4.4, points$t))
+    limits <- c(-1, 1, min(-5.4, points$t), max(4.8, points$t))
+    ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
     labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
       c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
-    y_axis <- "In vivo KO versus WT effect (t)"
+    y_axis <- c("in vivo hetKO", sprintf("effect in %ss (t-value)", sex))
+    placement <- if (sex == "female") data.frame(lipid = labels, label_x = c(.70, .98, -.95),
+      label_y = c(-4.45, -5.15, 3.1), hjust = c(1, 1, 0), lead_x = c(.44, .95, -.42), lead_y = c(-4.2, -4.9, 2.85)) else
+      data.frame(lipid = labels, label_x = c(.70, -.95, .98), label_y = c(-3.8, 3.6, -4.6), hjust = c(1, 0, 1),
+        lead_x = c(.49, -.54, .95), lead_y = c(-3.55, 3.35, -4.35))
     stopifnot(nrow(points) == stats$n_matched_lipids)
   } else {
     data <- io$csv(file.path(paths$zonal_validation, "Mtmr11_male_PP_prespecified_source.csv"))
@@ -239,11 +250,16 @@ msp_lipid_validation <- function(panel, io, paths) {
       all(points$gene == "Mtmr11" & points$context == "TPP"), stats$n_KD_background >= nrow(points))
     score <- stats$score
     nominal <- stats$p_value
-    title <- "Mtmr11 · male PP"
+    gene <- "Mtmr11"
     colour <- ZONATION_GONAD_COLORS[["TPP"]]
-    limits <- c(-.75, .75, -18.5, 16)
+    limits <- c(-.75, .75, -19, 17)
+    ticks <- list(x = c(-.7, 0, .7), y = c(-15, 0, 15))
     labels <- c("BMP(22:6_22:6)", "PC(18:0_18:1)", "PI(18:0_18:1)", "PI(36:1)", "PS(18:0_18:1)")
-    y_axis <- "In vitro knockdown effect (t)"
+    y_axis <- c("in vitro", "knockdown effect (t-value)")
+    # The three PI/PS points sit together at the lower cap, so their labels are spread down the left and
+    # right margins instead of stacking on top of one another as they did in the revised draft.
+    placement <- data.frame(lipid = labels, label_x = c(-.70, .74, -.18, .74, -.18), label_y = c(15.5, -13.3, -18.4, -16.2, -16.6),
+      hjust = c(0, 1, 1, 1, 1), lead_x = c(-.45, .50, NA, .55, NA), lead_y = c(14.5, -12.3, NA, -15.4, NA))
   }
   msp_require(points, c("x", "t", "plot_t"), "lipid")
   stopifnot(nrow(stats) == 1L, all(is.finite(points$x) & abs(points$x) <= 1 & is.finite(points$t)),
@@ -257,37 +273,34 @@ msp_lipid_validation <- function(panel, io, paths) {
   # James's Mtmr11 display trend follows the capped points. Other display trends
   # follow the original t statistics. The displayed score always comes from upstream.
   points$trend_t <- if (panel == "5F") points$plot_t else points$t
+  # First-submission layout: no in-panel title, the coloured gene name opens both two-line axis titles,
+  # only the end and zero ticks are labelled, and the score box is centred text.
+  name <- msp_gene_markdown(gene, colour)
+  box_x <- limits[2L] - .16 * diff(limits[1:2])
+  # Figure 3 scatters (and S14E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
+  fig3 <- panel %in% c("3F", "3J", "3K", "S14E")
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
-      colour = "grey35", fill = "grey65", alpha = .45, linewidth = .3) +
-    ggplot2::geom_point(colour = colour, size = .87) +
-    ggplot2::annotate("label", x = Inf, y = Inf, label = sprintf("ULM score\n%.2g", score),
-      family = manuscript_panel_font, size = 6.5, size.unit = "pt", hjust = 1.1, vjust = 1.15, linewidth = .16,
-      label.padding = grid::unit(.8, "mm"), label.r = grid::unit(0, "mm")) +
-    ggplot2::coord_cartesian(xlim = limits[1:2], ylim = limits[3:4]) +
-    ggplot2::labs(title = title, x = "In vivo association (Pearson r)", y = y_axis) + msp_theme(7.5) +
-    ggplot2::theme(plot.title = ggplot2::element_text(face = "italic", colour = if (panel %in% c("3J", "3K")) "black" else colour))
+      colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
+    ggplot2::geom_point(colour = colour, shape = 16, size = .95) +
+    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf(if (fig3) "%.2g" else "%.3g", score))),
+      family = manuscript_panel_font, size = 7, size.unit = "pt", hjust = .5, vjust = 1, linewidth = .16,
+      label.padding = grid::unit(1, "mm"), label.r = grid::unit(0, "mm")) +
+    ggplot2::scale_x_continuous(breaks = seq(ticks$x[1L], ticks$x[3L], length.out = 5L), labels = msp_sparse_labels(ticks$x)) +
+    ggplot2::scale_y_continuous(breaks = seq(ticks$y[1L], ticks$y[3L], length.out = 5L), labels = msp_sparse_labels(ticks$y)) +
+    ggplot2::coord_cartesian(xlim = limits[1:2], ylim = limits[3:4], clip = "off") +
+    ggplot2::labs(x = paste0(name, " in vivo association<br>(correlation coefficient)"),
+      y = paste0(name, " ", y_axis[1L], "<br>", y_axis[2L])) + msp_theme() + msp_markdown_titles()
   tables <- list(points = points, ULM = stats)
-  display <- labels
-  if (panel == "3G") {
-    # The three long labels near the bottom share the same small display area.
-    placement <- data.frame(lipid = c("HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)"),
-      label_x = .35, label_y = c(-6.4, -8.0, -9.6))
-    bottom <- dplyr::inner_join(points, placement, by = "lipid")
-    p <- p + ggplot2::geom_segment(data = bottom, ggplot2::aes(x, plot_t,
-      xend = label_x + .05, yend = label_y), linewidth = .22, colour = colour) +
-      ggplot2::geom_text(data = bottom, ggplot2::aes(label_x, label_y, label = lipid), hjust = 1,
-        family = manuscript_panel_font, size = 6.2, size.unit = "pt", colour = colour)
-    display <- setdiff(display, placement$lipid)
-    tables$fixed_labels <- bottom[c("lipid", "x", "plot_t", "label_x", "label_y")]
+  if (length(labels)) {
+    p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
+    tables$fixed_labels <- merge(points, placement, by = "lipid")[c("lipid", "x", "plot_t", "label_x", "label_y")]
   }
-  if (length(display)) p <- p + msp_labels(transform(points, label = ifelse(lipid %in% display, lipid, "")),
-    ggplot2::aes(x, plot_t, label = label), colour = colour, size = 6.2)
-  msp_panel(p, tables, 59, 62)
+  msp_panel(p, tables, 59, if (fig3) 67 else 62)
 }
 
 msp_networks <- function(panel, io, paths) {
   if (panel == "3A") return(msp_mofa_factors(io, paths))
-  if (panel %in% c("3B", "3C", "S12A")) return(msp_sparse_network(panel, io, paths))
+  if (panel %in% c("3B", "3C", "S13A")) return(msp_sparse_network(panel, io, paths))
   msp_lipid_validation(panel, io, paths)
 }

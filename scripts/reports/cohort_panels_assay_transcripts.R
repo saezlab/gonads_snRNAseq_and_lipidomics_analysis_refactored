@@ -30,7 +30,9 @@ assay_april_efficiency <- function(input, genes) {
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
-  assay_scaled_box(points, tests, colours[genes], "Gene expression\n(max-normalised)", 44, 42)
+  single <- length(genes) == 1L
+  assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
+    if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
@@ -213,7 +215,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
 
 assay_lipid_treatment_panel <- function(fit) {
   treatment_names <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
-    "C24-Cer" = "C24:0 Cer", SM = "SM", LPS = "LPS")
+    "C24-Cer" = "C24:1 Cer", SM = "SM", LPS = "LPS")
   table <- dplyr::mutate(fit$table, treatment = factor(treatment_names[contrast], levels = treatment_names))
   summary <- table |>
     dplyr::group_by(treatment) |>

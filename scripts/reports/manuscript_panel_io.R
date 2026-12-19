@@ -10,13 +10,79 @@ manuscript_panel_pdf <- function(filename, width, height, bg) {
   }
 }
 
+# Panels are exported as PDF. Figure 5D also needs SVG: in Illustrator its PDF labels split into pieces. Keep
+# the list in step with SVG_PANELS in scripts/maintenance/repository_paths.py.
+manuscript_svg_panels <- "Figure5D"
+
+# R devices write each line of a label as its own text object. Join consecutive lines that share a position and
+# style into one <text> with a <tspan> per line, so that Illustrator opens each label as one object.
+manuscript_panel_merge_svg_labels <- function(file) {
+  svg <- readLines(file, encoding = "UTF-8", warn = FALSE)
+  svg <- gsub(" textLength='[^']*' lengthAdjust='[^']*'", "", svg)
+  pattern <- "^<text x='([^']*)' y='([^']*)'([^>]*)>(.*)</text>$"
+  is_text <- grepl(pattern, svg)
+  part <- function(i) ifelse(is_text, sub(pattern, paste0("\\", i), svg), NA)
+  x <- part(1L); y <- suppressWarnings(as.numeric(part(2L))); style <- part(3L); label <- part(4L)
+  size <- suppressWarnings(as.numeric(sub(".*font-size: ([0-9.]+)px.*", "\\1", style)))
+  n <- length(svg)
+  step <- c(NA, diff(y))
+  joined <- c(FALSE, is_text[-1L] & is_text[-n]) & x == c(NA, x[-n]) & style == c(NA, style[-n]) &
+    step > 0 & step < 1.6 * size
+  joined[is.na(joined)] <- FALSE
+  for (group in split(seq_len(n), cumsum(!joined))) {
+    if (length(group) < 2L) next
+    spans <- sprintf("<tspan x='%s' y='%s'>%s</tspan>", x[group], part(2L)[group], label[group])
+    svg[group[1L]] <- sprintf("<text x='%s' y='%s'%s>%s</text>", x[group[1L]], part(2L)[group[1L]],
+      style[group[1L]], paste(spans, collapse = ""))
+  }
+  writeLines(svg[!joined], file, useBytes = TRUE)
+}
+
+# Dashed reference lines (thresholds, zero lines, identity lines drawn with geom_hline, geom_vline or geom_abline)
+# go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
+# lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
+# patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
+msp_reference_lines_on_top <- function(plot) {
+  if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
+    plot$patches$plots <- lapply(plot$patches$plots, msp_reference_lines_on_top)
+  }
+  if (!ggplot2::is_ggplot(plot) || !length(plot$layers)) return(plot)
+  dashed <- function(layer) {
+    lt <- layer$aes_params$linetype
+    !is.null(lt) && !identical(as.character(lt), "solid") && !identical(as.character(lt), "1") &&
+      !identical(as.character(lt), "blank") && !identical(as.character(lt), "0")
+  }
+  # Confidence bands (geom_smooth with its band, geom_ribbon) go just above the last point layer so that dense
+  # points do not hide them (James, 18 December 2026); labels and segments drawn after the points stay on top.
+  band <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, "GeomRibbon") || (inherits(layer$stat, "StatSmooth") && !isFALSE(layer$stat_params$se)),
+    logical(1))
+  points <- which(vapply(plot$layers, function(layer) inherits(layer$geom, "GeomPoint"), logical(1)))
+  if (any(band) && length(points)) {
+    last <- max(points)
+    order <- seq_along(plot$layers)
+    moved <- which(band & order < last)
+    if (length(moved)) {
+      kept <- setdiff(order, moved)
+      plot$layers <- plot$layers[append(kept, moved, after = which(kept == last))]
+    }
+  }
+  reference <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
+  if (any(reference)) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
+  plot
+}
+
 manuscript_panel_graphics <- function(plot, stem, width, height) {
-  devices <- list(pdf = manuscript_panel_pdf, svg = svglite::svglite, png = ragg::agg_png)
+  plot <- msp_reference_lines_on_top(plot)
+  devices <- list(pdf = manuscript_panel_pdf)
+  if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
   for (index in seq_along(devices)) {
     ggplot2::ggsave(files[index], plot, width = width, height = height,
-      units = "mm", device = devices[[index]], dpi = 300, bg = "white")
+      units = "mm", device = devices[[index]], bg = "white")
   }
+  if ("svg" %in% names(devices)) manuscript_panel_merge_svg_labels(paste0(stem, ".svg"))
   invisible(files)
 }
 
@@ -43,6 +109,88 @@ msp_markdown_titles <- function(axes = c("x", "y")) {
   do.call(ggplot2::theme, stats::setNames(elements[axes], paste0("axis.title.", axes)))
 }
 
+# Gene name as the coloured, bold-italic keyword of a first-submission axis title ("Cyp2d9 in vitro
+# knockdown effect"). ggtext markdown; the plot also needs msp_markdown_titles().
+msp_gene_markdown <- function(gene, colour) sprintf("<span style='color:%s'>***%s***</span>", colour, gene)
+
+# First-submission axes label only the ends and zero and leave the ticks between them unlabelled.
+# Use as labels = msp_sparse_labels(c(-10, 0, 10)) with breaks that include the unlabelled ticks.
+msp_sparse_labels <- function(labelled) {
+  function(x) ifelse(vapply(x, function(v) any(abs(v - labelled) < 1e-9), TRUE), sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE)), "")
+}
+
+# First-submission corner labels for a sex-by-zonation scatter: the pericentral and periportal ends of the
+# x axis named in each corner, coloured by the sex the half belongs to (ovaries above, testes below).
+msp_zone_corner_labels <- function(size = 7) {
+  corners <- data.frame(label = c("PC", "PP", "PC", "PP"), x = c(-Inf, Inf, -Inf, Inf), y = c(Inf, Inf, -Inf, -Inf),
+    hjust = c(-.45, 1.45, -.45, 1.45), vjust = c(1.5, 1.5, -.7, -.7),
+    colour = unname(GONADAL_COLORS[c("Ovaries", "Ovaries", "Testes", "Testes")]))
+  ggplot2::geom_text(data = corners, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+    colour = corners$colour, hjust = corners$hjust, vjust = corners$vjust, size = size, size.unit = "pt",
+    family = manuscript_panel_font)
+}
+
+# Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
+# column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
+# the text, or at lead_x, lead_y where those are given.
+msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain") {
+  d <- merge(points, placement, by = key)
+  stopifnot(nrow(d) == nrow(placement))
+  colours <- if (length(colour) == 1L) rep(colour, nrow(d)) else unname(colour[as.character(d$category)])
+  faces <- if ("face" %in% names(d)) d$face else rep(face, nrow(d))
+  beside <- if ("lead_x" %in% names(d)) is.na(d$lead_x) else rep(TRUE, nrow(d))
+  leaders <- data.frame(x = d$label_x + ifelse(d$hjust == 1, gap, -gap), y = d$label_y, xend = d[[x]], yend = d[[y]])
+  if (any(!beside)) leaders[!beside, c("x", "y")] <- d[!beside, c("lead_x", "lead_y")]
+  list(
+    ggplot2::geom_segment(data = leaders, ggplot2::aes(x, y, xend = xend, yend = yend), inherit.aes = FALSE,
+      colour = colours, linewidth = .2),
+    ggplot2::annotate("text", x = d$label_x, y = d$label_y, label = d[[key]], hjust = d$hjust, colour = colours,
+      fontface = faces, family = manuscript_panel_font, size = size, size.unit = "pt"))
+}
+
+# Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
+# rotate a lone symbol character on some panels, so it is not set as text.
+msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
+  mm <- function(v) grid::unit(v * size, "mm")
+  strokes <- if (sex == "female") list(x0 = c(0, -.8), y0 = c(-1, -1.9), x1 = c(0, .8), y1 = c(-2.9, -1.9)) else
+    list(x0 = c(.71, 2, 2), y0 = c(.71, 2, 2), x1 = c(2, .9, 2), y1 = c(2, 2, .9))
+  gp <- grid::gpar(col = colour, fill = NA, lwd = .8)
+  ggplot2::annotation_custom(grid::grobTree(grid::circleGrob(x, y, mm(1), gp = gp),
+    grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp)))
+}
+
+# Rectangles with rounded corners (first-submission network boxes), as polygon vertices in data units.
+msp_round_box <- function(nodes, width, height, radius) {
+  theta <- c(seq(0, pi / 2, length.out = 9L), seq(pi / 2, pi, length.out = 9L),
+    seq(pi, 3 * pi / 2, length.out = 9L), seq(3 * pi / 2, 2 * pi, length.out = 9L))
+  cx <- rep(c(1, -1, -1, 1), each = 9L) * (width / 2 - radius)
+  cy <- rep(c(1, 1, -1, -1), each = 9L) * (height / 2 - radius)
+  corners <- nodes[rep(seq_len(nrow(nodes)), each = length(theta)), , drop = FALSE]
+  corners$box <- rep(seq_len(nrow(nodes)), each = length(theta))
+  corners$x <- corners$x + rep(cx + radius * cos(theta), nrow(nodes))
+  corners$y <- corners$y + rep(cy + radius * sin(theta), nrow(nodes))
+  corners
+}
+
+# First-submission box format: group name in colour below the x axis, 0 and 1 the only labelled ticks, thin
+# medians, a bracket with drops and an italic p.
+msp_box_format <- function(colours, italic = FALSE) {
+  mark <- if (italic) "***" else "**"
+  strips <- stats::setNames(sprintf("<span style='color:%s'>%s%s%s</span>", colours, mark, names(colours), mark), names(colours))
+  list(ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)),
+    ggplot2::scale_fill_manual(values = colours, guide = "none"),
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
+      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(.5, 0, 0, 0, "mm")),
+      panel.spacing.x = grid::unit(1.5, "mm")))
+}
+
+msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
+  path <- data.frame(facet = rep(facet, each = 4L), x = rep(c(1, 1, 2, 2), length(facet)), y = rep(y + c(-drop, 0, 0, -drop), length(facet)))
+  list(ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE, linewidth = .2),
+    ggplot2::geom_text(data = data.frame(facet = facet, x = 1.5, y = y, label = p_label), ggplot2::aes(x, y, label = label), parse = TRUE,
+      inherit.aes = FALSE, family = manuscript_panel_font, size = size, size.unit = "pt", vjust = -.35))
+}
+
 # P values as in the first-submission panels: italic p, two significant figures, and
 # "1.1 × 10^-6" rather than "1.1e-06" below 0.001. Returns plotmath; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
@@ -56,9 +204,9 @@ msp_p_plotmath <- function(p) {
 }
 
 # Facet strips as plain centred text, without the theme_classic box.
-msp_plain_strips <- function(size = 7) {
+msp_plain_strips <- function(size = 7, face = "plain") {
   ggplot2::theme(strip.background = ggplot2::element_blank(),
-    strip.text = ggplot2::element_text(size = size, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
+    strip.text = ggplot2::element_text(size = size, face = face, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
 }
 
 msp_require <- function(data, columns, key = NULL) {

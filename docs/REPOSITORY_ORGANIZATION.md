@@ -86,7 +86,7 @@ as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are t
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
-and `results/figure_panels/FigureS11/FigureS11{C,D}.*`, are in
+and `results/figure_panels/FigureS12/FigureS12{A,B}.*`, are in
 `docs/provenance/enzyme_knockdown_import_20261211.csv`.
 
 On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
@@ -119,7 +119,7 @@ outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expre
 
 Three tracked-output gaps were closed the same day. Table S4 had no tracked file,
 so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/`.
-Figure S22D's statistics existed only in the gitignored `results/runs/`, so they are
+Figure S20D's statistics existed only in the gitignored `results/runs/`, so they are
 now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 `lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
 744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to

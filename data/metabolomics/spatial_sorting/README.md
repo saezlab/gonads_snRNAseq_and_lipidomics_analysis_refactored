@@ -21,7 +21,7 @@ Each `<delivery>/<mode>/` folder holds `RawData/RawData_curated_raw.txt`,
 spectra are to be deposited at MetaboLights with the other bulk lipidomics.
 
 Used by Workflow 19: S3B (`--cohort=assays`, negative-ion lipid raw areas),
-S22C (negative-ion small molecules) and S22D (`--cohort=sorted`; negative-ion
+S20C (negative-ion small molecules) and S20D (`--cohort=sorted`; negative-ion
 TIC areas for the panel, both ion modes' raw areas for the relative fits). The
 `--sorted-metabolites` and `--sorted-lipids` options still accept the original
 tar files.

@@ -4,126 +4,146 @@ These individual panels are ready for manual figure assembly and final polishing
 The [manuscript index](../current_panels.md) links panels to analyses. The local catalog at
 `results/runs/manuscript_catalog.json` links plotted data and any matching assembled proofs.
 
-[Panel file checksums](panel_manifest.csv)
+[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)
 
 | Panel | Formats | Workflow |
 | --- | --- | --- |
-| [1B](../current_panels.md#fig1b) | [PDF](Figure1/Figure1B.pdf) · [PNG](Figure1/Figure1B.png) · [SVG](Figure1/Figure1B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1C](../current_panels.md#fig1c) | [PDF](Figure1/Figure1C.pdf) · [PNG](Figure1/Figure1C.png) · [SVG](Figure1/Figure1C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1D](../current_panels.md#fig1d) | [PDF](Figure1/Figure1D.pdf) · [PNG](Figure1/Figure1D.png) · [SVG](Figure1/Figure1D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1E](../current_panels.md#fig1e) | [PDF](Figure1/Figure1E.pdf) · [PNG](Figure1/Figure1E.png) · [SVG](Figure1/Figure1E.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1F](../current_panels.md#fig1f) | [PDF](Figure1/Figure1F.pdf) · [PNG](Figure1/Figure1F.png) · [SVG](Figure1/Figure1F.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1G](../current_panels.md#fig1g) | [PDF](Figure1/Figure1G.pdf) · [PNG](Figure1/Figure1G.png) · [SVG](Figure1/Figure1G.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1H](../current_panels.md#fig1h) | [PDF](Figure1/Figure1H.pdf) · [PNG](Figure1/Figure1H.png) · [SVG](Figure1/Figure1H.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [1J](../current_panels.md#fig1j) | [PDF](Figure1/Figure1J.pdf) · [PNG](Figure1/Figure1J.png) · [SVG](Figure1/Figure1J.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [1K](../current_panels.md#fig1k) | [PDF](Figure1/Figure1K.pdf) · [PNG](Figure1/Figure1K.png) · [SVG](Figure1/Figure1K.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [1L](../current_panels.md#fig1l) | [PDF](Figure1/Figure1L.pdf) · [PNG](Figure1/Figure1L.png) · [SVG](Figure1/Figure1L.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [2B](../current_panels.md#fig2b) | [PDF](Figure2/Figure2B.pdf) · [PNG](Figure2/Figure2B.png) · [SVG](Figure2/Figure2B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [2C](../current_panels.md#fig2c) | [PDF](Figure2/Figure2C.pdf) · [PNG](Figure2/Figure2C.png) · [SVG](Figure2/Figure2C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [2D](../current_panels.md#fig2d) | [PDF](Figure2/Figure2D.pdf) · [PNG](Figure2/Figure2D.png) · [SVG](Figure2/Figure2D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [2F](../current_panels.md#fig2f) | [PDF](Figure2/Figure2F.pdf) · [PNG](Figure2/Figure2F.png) · [SVG](Figure2/Figure2F.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [2I](../current_panels.md#fig2i) | [PDF](Figure2/Figure2I.pdf) · [PNG](Figure2/Figure2I.png) · [SVG](Figure2/Figure2I.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [2J](../current_panels.md#fig2j) | [PDF](Figure2/Figure2J.pdf) · [PNG](Figure2/Figure2J.png) · [SVG](Figure2/Figure2J.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [2K](../current_panels.md#fig2k) | [PDF](Figure2/Figure2K.pdf) · [PNG](Figure2/Figure2K.png) · [SVG](Figure2/Figure2K.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [3A](../current_panels.md#fig3a) | [PDF](Figure3/Figure3A.pdf) · [PNG](Figure3/Figure3A.png) · [SVG](Figure3/Figure3A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) · [PNG](Figure3/Figure3B.png) · [SVG](Figure3/Figure3B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) · [PNG](Figure3/Figure3C.png) · [SVG](Figure3/Figure3C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) · [PNG](Figure3/Figure3E.png) · [SVG](Figure3/Figure3E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) · [PNG](Figure3/Figure3F.png) · [SVG](Figure3/Figure3F.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) · [PNG](Figure3/Figure3G.png) · [SVG](Figure3/Figure3G.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) · [PNG](Figure3/Figure3I.png) · [SVG](Figure3/Figure3I.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) · [PNG](Figure3/Figure3J.png) · [SVG](Figure3/Figure3J.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) · [PNG](Figure3/Figure3K.png) · [SVG](Figure3/Figure3K.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) · [PNG](Figure4/Figure4A.png) · [SVG](Figure4/Figure4A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) · [PNG](Figure4/Figure4B.png) · [SVG](Figure4/Figure4B.svg) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
-| [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) · [PNG](Figure4/Figure4C.png) · [SVG](Figure4/Figure4C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) · [PNG](Figure4/Figure4D.png) · [SVG](Figure4/Figure4D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [4H](../current_panels.md#fig4h) | [PDF](Figure4/Figure4H.pdf) · [PNG](Figure4/Figure4H.png) · [SVG](Figure4/Figure4H.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [5A](../current_panels.md#fig5a) | [PDF](Figure5/Figure5A.pdf) · [PNG](Figure5/Figure5A.png) · [SVG](Figure5/Figure5A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [5B](../current_panels.md#fig5b) | [PDF](Figure5/Figure5B.pdf) · [PNG](Figure5/Figure5B.png) · [SVG](Figure5/Figure5B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [5C](../current_panels.md#fig5c) | [PDF](Figure5/Figure5C.pdf) · [PNG](Figure5/Figure5C.png) · [SVG](Figure5/Figure5C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [5D](../current_panels.md#fig5d) | [PDF](Figure5/Figure5D.pdf) · [PNG](Figure5/Figure5D.png) · [SVG](Figure5/Figure5D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [5E](../current_panels.md#fig5e) | [PDF](Figure5/Figure5E.pdf) · [PNG](Figure5/Figure5E.png) · [SVG](Figure5/Figure5E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [5F](../current_panels.md#fig5f) | [PDF](Figure5/Figure5F.pdf) · [PNG](Figure5/Figure5F.png) · [SVG](Figure5/Figure5F.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [6B](../current_panels.md#fig6b) | [PDF](Figure6/Figure6B.pdf) · [PNG](Figure6/Figure6B.png) · [SVG](Figure6/Figure6B.svg) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [6C](../current_panels.md#fig6c) | [PDF](Figure6/Figure6C.pdf) · [PNG](Figure6/Figure6C.png) · [SVG](Figure6/Figure6C.svg) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [6D](../current_panels.md#fig6d) | [PDF](Figure6/Figure6D.pdf) · [PNG](Figure6/Figure6D.png) · [SVG](Figure6/Figure6D.svg) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [6E](../current_panels.md#fig6e) | [PDF](Figure6/Figure6E.pdf) · [PNG](Figure6/Figure6E.png) · [SVG](Figure6/Figure6E.svg) | [6BE_manuscript](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_manuscript) |
-| [S1A](../current_panels.md#figs1a) | [PDF](FigureS1/FigureS1A.pdf) · [PNG](FigureS1/FigureS1A.png) · [SVG](FigureS1/FigureS1A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1B](../current_panels.md#figs1b) | [PDF](FigureS1/FigureS1B.pdf) · [PNG](FigureS1/FigureS1B.png) · [SVG](FigureS1/FigureS1B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1C](../current_panels.md#figs1c) | [PDF](FigureS1/FigureS1C.pdf) · [PNG](FigureS1/FigureS1C.png) · [SVG](FigureS1/FigureS1C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1D](../current_panels.md#figs1d) | [PDF](FigureS1/FigureS1D.pdf) · [PNG](FigureS1/FigureS1D.png) · [SVG](FigureS1/FigureS1D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1E](../current_panels.md#figs1e) | [PDF](FigureS1/FigureS1E.pdf) · [PNG](FigureS1/FigureS1E.png) · [SVG](FigureS1/FigureS1E.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1F](../current_panels.md#figs1f) | [PDF](FigureS1/FigureS1F.pdf) · [PNG](FigureS1/FigureS1F.png) · [SVG](FigureS1/FigureS1F.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1G](../current_panels.md#figs1g) | [PDF](FigureS1/FigureS1G.pdf) · [PNG](FigureS1/FigureS1G.png) · [SVG](FigureS1/FigureS1G.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S1H](../current_panels.md#figs1h) | [PDF](FigureS1/FigureS1H.pdf) · [PNG](FigureS1/FigureS1H.png) · [SVG](FigureS1/FigureS1H.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S2A](../current_panels.md#figs2a) | [PDF](FigureS2/FigureS2A.pdf) · [PNG](FigureS2/FigureS2A.png) · [SVG](FigureS2/FigureS2A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S2B](../current_panels.md#figs2b) | [PDF](FigureS2/FigureS2B.pdf) · [PNG](FigureS2/FigureS2B.png) · [SVG](FigureS2/FigureS2B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S2C](../current_panels.md#figs2c) | [PDF](FigureS2/FigureS2C.pdf) · [PNG](FigureS2/FigureS2C.png) · [SVG](FigureS2/FigureS2C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S2D](../current_panels.md#figs2d) | [PDF](FigureS2/FigureS2D.pdf) · [PNG](FigureS2/FigureS2D.png) · [SVG](FigureS2/FigureS2D.svg) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
-| [S3A](../current_panels.md#figs3a) | [PDF](FigureS3/FigureS3A.pdf) · [PNG](FigureS3/FigureS3A.png) · [SVG](FigureS3/FigureS3A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S3B](../current_panels.md#figs3b) | [PDF](FigureS3/FigureS3B.pdf) · [PNG](FigureS3/FigureS3B.png) · [SVG](FigureS3/FigureS3B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S4A](../current_panels.md#figs4a) | [PDF](FigureS4/FigureS4A.pdf) · [PNG](FigureS4/FigureS4A.png) · [SVG](FigureS4/FigureS4A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S4B](../current_panels.md#figs4b) | [PDF](FigureS4/FigureS4B.pdf) · [PNG](FigureS4/FigureS4B.png) · [SVG](FigureS4/FigureS4B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S4C](../current_panels.md#figs4c) | [PDF](FigureS4/FigureS4C.pdf) · [PNG](FigureS4/FigureS4C.png) · [SVG](FigureS4/FigureS4C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S4D](../current_panels.md#figs4d) | [PDF](FigureS4/FigureS4D.pdf) · [PNG](FigureS4/FigureS4D.png) · [SVG](FigureS4/FigureS4D.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S4E](../current_panels.md#figs4e) | [PDF](FigureS4/FigureS4E.pdf) · [PNG](FigureS4/FigureS4E.png) · [SVG](FigureS4/FigureS4E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S5A](../current_panels.md#figs5a) | [PDF](FigureS5/FigureS5A.pdf) · [PNG](FigureS5/FigureS5A.png) · [SVG](FigureS5/FigureS5A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S5B](../current_panels.md#figs5b) | [PDF](FigureS5/FigureS5B.pdf) · [PNG](FigureS5/FigureS5B.png) · [SVG](FigureS5/FigureS5B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S5C](../current_panels.md#figs5c) | [PDF](FigureS5/FigureS5C.pdf) · [PNG](FigureS5/FigureS5C.png) · [SVG](FigureS5/FigureS5C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S6A](../current_panels.md#figs6a) | [PDF](FigureS6/FigureS6A.pdf) · [PNG](FigureS6/FigureS6A.png) · [SVG](FigureS6/FigureS6A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S6B](../current_panels.md#figs6b) | [PDF](FigureS6/FigureS6B.pdf) · [PNG](FigureS6/FigureS6B.png) · [SVG](FigureS6/FigureS6B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S6C](../current_panels.md#figs6c) | [PDF](FigureS6/FigureS6C.pdf) · [PNG](FigureS6/FigureS6C.png) · [SVG](FigureS6/FigureS6C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S7A](../current_panels.md#figs7a) | [PDF](FigureS7/FigureS7A.pdf) · [PNG](FigureS7/FigureS7A.png) · [SVG](FigureS7/FigureS7A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S7B](../current_panels.md#figs7b) | [PDF](FigureS7/FigureS7B.pdf) · [PNG](FigureS7/FigureS7B.png) · [SVG](FigureS7/FigureS7B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S7C](../current_panels.md#figs7c) | [PDF](FigureS7/FigureS7C.pdf) · [PNG](FigureS7/FigureS7C.png) · [SVG](FigureS7/FigureS7C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S7D](../current_panels.md#figs7d) | [PDF](FigureS7/FigureS7D.pdf) · [PNG](FigureS7/FigureS7D.png) · [SVG](FigureS7/FigureS7D.svg) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
-| [S7E](../current_panels.md#figs7e) | [PDF](FigureS7/FigureS7E.pdf) · [PNG](FigureS7/FigureS7E.png) · [SVG](FigureS7/FigureS7E.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S7F](../current_panels.md#figs7f) | [PDF](FigureS7/FigureS7F.pdf) · [PNG](FigureS7/FigureS7F.png) · [SVG](FigureS7/FigureS7F.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S7G](../current_panels.md#figs7g) | [PDF](FigureS7/FigureS7G.pdf) · [PNG](FigureS7/FigureS7G.png) · [SVG](FigureS7/FigureS7G.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
-| [S7H](../current_panels.md#figs7h) | [PDF](FigureS7/FigureS7H.pdf) · [PNG](FigureS7/FigureS7H.png) · [SVG](FigureS7/FigureS7H.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
-| [S7I](../current_panels.md#figs7i) | [PDF](FigureS7/FigureS7I.pdf) · [PNG](FigureS7/FigureS7I.png) · [SVG](FigureS7/FigureS7I.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
-| [S7J](../current_panels.md#figs7j) | [PDF](FigureS7/FigureS7J.pdf) · [PNG](FigureS7/FigureS7J.png) · [SVG](FigureS7/FigureS7J.svg) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
-| [S8A](../current_panels.md#figs8a) | [PDF](FigureS8/FigureS8A.pdf) · [PNG](FigureS8/FigureS8A.png) · [SVG](FigureS8/FigureS8A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S8B](../current_panels.md#figs8b) | [PDF](FigureS8/FigureS8B.pdf) · [PNG](FigureS8/FigureS8B.png) · [SVG](FigureS8/FigureS8B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S8C](../current_panels.md#figs8c) | [PDF](FigureS8/FigureS8C.pdf) · [PNG](FigureS8/FigureS8C.png) · [SVG](FigureS8/FigureS8C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S8D](../current_panels.md#figs8d) | [PDF](FigureS8/FigureS8D.pdf) · [PNG](FigureS8/FigureS8D.png) · [SVG](FigureS8/FigureS8D.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S9A](../current_panels.md#figs9a) | [PDF](FigureS9/FigureS9A.pdf) · [PNG](FigureS9/FigureS9A.png) · [SVG](FigureS9/FigureS9A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S9B](../current_panels.md#figs9b) | [PDF](FigureS9/FigureS9B.pdf) · [PNG](FigureS9/FigureS9B.png) · [SVG](FigureS9/FigureS9B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S10A](../current_panels.md#figs10a) | [PDF](FigureS10/FigureS10A.pdf) · [PNG](FigureS10/FigureS10A.png) · [SVG](FigureS10/FigureS10A.svg) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
-| [S10B](../current_panels.md#figs10b) | [PDF](FigureS10/FigureS10B.pdf) · [PNG](FigureS10/FigureS10B.png) · [SVG](FigureS10/FigureS10B.svg) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
-| [S10C](../current_panels.md#figs10c) | [PDF](FigureS10/FigureS10C.pdf) · [PNG](FigureS10/FigureS10C.png) · [SVG](FigureS10/FigureS10C.svg) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
-| [S11A](../current_panels.md#figs11a) | [PDF](FigureS11/FigureS11A.pdf) · [PNG](FigureS11/FigureS11A.png) · [SVG](FigureS11/FigureS11A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) · [PNG](FigureS11/FigureS11B.png) · [SVG](FigureS11/FigureS11B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S11C](../current_panels.md#figs11c) | [PDF](FigureS11/FigureS11C.pdf) · [PNG](FigureS11/FigureS11C.png) · [SVG](FigureS11/FigureS11C.svg) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
-| [S11D](../current_panels.md#figs11d) | [PDF](FigureS11/FigureS11D.pdf) · [PNG](FigureS11/FigureS11D.png) · [SVG](FigureS11/FigureS11D.svg) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
-| [S12A](../current_panels.md#figs12a) | [PDF](FigureS12/FigureS12A.pdf) · [PNG](FigureS12/FigureS12A.png) · [SVG](FigureS12/FigureS12A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) · [PNG](FigureS12/FigureS12B.png) · [SVG](FigureS12/FigureS12B.svg) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
-| [S13A](../current_panels.md#figs13a) | [PDF](FigureS13/FigureS13A.pdf) · [PNG](FigureS13/FigureS13A.png) · [SVG](FigureS13/FigureS13A.svg) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
-| [S14A](../current_panels.md#figs14a) | [PDF](FigureS14/FigureS14A.pdf) · [PNG](FigureS14/FigureS14A.png) · [SVG](FigureS14/FigureS14A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S14B](../current_panels.md#figs14b) | [PDF](FigureS14/FigureS14B.pdf) · [PNG](FigureS14/FigureS14B.png) · [SVG](FigureS14/FigureS14B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) · [PNG](FigureS15/FigureS15B.png) · [SVG](FigureS15/FigureS15B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S15C](../current_panels.md#figs15c) | [PDF](FigureS15/FigureS15C.pdf) · [PNG](FigureS15/FigureS15C.png) · [SVG](FigureS15/FigureS15C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S15D](../current_panels.md#figs15d) | [PDF](FigureS15/FigureS15D.pdf) · [PNG](FigureS15/FigureS15D.png) · [SVG](FigureS15/FigureS15D.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S16A](../current_panels.md#figs16a) | [PDF](FigureS16/FigureS16A.pdf) · [PNG](FigureS16/FigureS16A.png) · [SVG](FigureS16/FigureS16A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S16B](../current_panels.md#figs16b) | [PDF](FigureS16/FigureS16B.pdf) · [PNG](FigureS16/FigureS16B.png) · [SVG](FigureS16/FigureS16B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S17B](../current_panels.md#figs17b) | [PDF](FigureS17/FigureS17B.pdf) · [PNG](FigureS17/FigureS17B.png) · [SVG](FigureS17/FigureS17B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) · [PNG](FigureS18/FigureS18A.png) · [SVG](FigureS18/FigureS18A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S19A](../current_panels.md#figs19a) | [PDF](FigureS19/FigureS19A.pdf) · [PNG](FigureS19/FigureS19A.png) · [SVG](FigureS19/FigureS19A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S19B](../current_panels.md#figs19b) | [PDF](FigureS19/FigureS19B.pdf) · [PNG](FigureS19/FigureS19B.png) · [SVG](FigureS19/FigureS19B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S19C](../current_panels.md#figs19c) | [PDF](FigureS19/FigureS19C.pdf) · [PNG](FigureS19/FigureS19C.png) · [SVG](FigureS19/FigureS19C.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S20A](../current_panels.md#figs20a) | [PDF](FigureS20/FigureS20A.pdf) · [PNG](FigureS20/FigureS20A.png) · [SVG](FigureS20/FigureS20A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S21A](../current_panels.md#figs21a) | [PDF](FigureS21/FigureS21A.pdf) · [PNG](FigureS21/FigureS21A.png) · [SVG](FigureS21/FigureS21A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S21B](../current_panels.md#figs21b) | [PDF](FigureS21/FigureS21B.pdf) · [PNG](FigureS21/FigureS21B.png) · [SVG](FigureS21/FigureS21B.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S22A](../current_panels.md#figs22a) | [PDF](FigureS22/FigureS22A.pdf) · [PNG](FigureS22/FigureS22A.png) · [SVG](FigureS22/FigureS22A.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S22C](../current_panels.md#figs22d) | [PDF](FigureS22/FigureS22C.pdf) · [PNG](FigureS22/FigureS22C.png) · [SVG](FigureS22/FigureS22C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S22D](../current_panels.md#figs22e) | [PDF](FigureS22/FigureS22D.pdf) · [PNG](FigureS22/FigureS22D.png) · [SVG](FigureS22/FigureS22D.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S22E](../current_panels.md#figs22f) | [PDF](FigureS22/FigureS22E.pdf) · [PNG](FigureS22/FigureS22E.png) · [SVG](FigureS22/FigureS22E.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S22F](../current_panels.md#figs22g) | [PDF](FigureS22/FigureS22F.pdf) · [PNG](FigureS22/FigureS22F.png) · [SVG](FigureS22/FigureS22F.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S22G](../current_panels.md#figs22h) | [PDF](FigureS22/FigureS22G.pdf) · [PNG](FigureS22/FigureS22G.png) · [SVG](FigureS22/FigureS22G.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S22H](../current_panels.md#figs22i) | [PDF](FigureS22/FigureS22H.pdf) · [PNG](FigureS22/FigureS22H.png) · [SVG](FigureS22/FigureS22H.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S22I](../current_panels.md#figs22j) | [PDF](FigureS22/FigureS22I.pdf) · [PNG](FigureS22/FigureS22I.png) · [SVG](FigureS22/FigureS22I.svg) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [S23A](../current_panels.md#figs23a) | [PDF](FigureS23/FigureS23A.pdf) · [PNG](FigureS23/FigureS23A.png) · [SVG](FigureS23/FigureS23A.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [S23C](../current_panels.md#figs23c) | [PDF](FigureS23/FigureS23C.pdf) · [PNG](FigureS23/FigureS23C.png) · [SVG](FigureS23/FigureS23C.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S24A](../current_panels.md#figs24a) | [PDF](FigureS24/FigureS24A.pdf) · [PNG](FigureS24/FigureS24A.png) · [SVG](FigureS24/FigureS24A.svg) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S24B](../current_panels.md#figs24b) | [PDF](FigureS24/FigureS24B.pdf) · [PNG](FigureS24/FigureS24B.png) · [SVG](FigureS24/FigureS24B.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1B](../current_panels.md#fig1b) | [PDF](Figure1/Figure1B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1C](../current_panels.md#fig1c) | [PDF](Figure1/Figure1C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1D](../current_panels.md#fig1d) | [PDF](Figure1/Figure1D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1E](../current_panels.md#fig1e) | [PDF](Figure1/Figure1E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1F](../current_panels.md#fig1f) | [PDF](Figure1/Figure1F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1G](../current_panels.md#fig1g) | [PDF](Figure1/Figure1G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1H](../current_panels.md#fig1h) | [PDF](Figure1/Figure1H.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [1J](../current_panels.md#fig1j) | [PDF](Figure1/Figure1J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [1K](../current_panels.md#fig1k) | [PDF](Figure1/Figure1K.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [1L](../current_panels.md#fig1l) | [PDF](Figure1/Figure1L.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [2B](../current_panels.md#fig2b) | [PDF](Figure2/Figure2B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2C](../current_panels.md#fig2c) | [PDF](Figure2/Figure2C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2D](../current_panels.md#fig2d) | [PDF](Figure2/Figure2D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2F](../current_panels.md#fig2f) | [PDF](Figure2/Figure2F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2I](../current_panels.md#fig2i) | [PDF](Figure2/Figure2I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [2J](../current_panels.md#fig2j) | [PDF](Figure2/Figure2J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [2K](../current_panels.md#fig2k) | [PDF](Figure2/Figure2K.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [3A](../current_panels.md#fig3a) | [PDF](Figure3/Figure3A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
+| [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
+| [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [4H](../current_panels.md#fig4h) | [PDF](Figure4/Figure4H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [4I](../current_panels.md#fig4i) | [PDF](Figure4/Figure4I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [4J](../current_panels.md#fig4j) | [PDF](Figure4/Figure4J.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [5A](../current_panels.md#fig5a) | [PDF](Figure5/Figure5A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [5B](../current_panels.md#fig5b) | [PDF](Figure5/Figure5B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [5C](../current_panels.md#fig5c) | [PDF](Figure5/Figure5C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [5D](../current_panels.md#fig5d) | [PDF](Figure5/Figure5D.pdf) · [SVG](Figure5/Figure5D.svg) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [5E](../current_panels.md#fig5e) | [PDF](Figure5/Figure5E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [5F](../current_panels.md#fig5f) | [PDF](Figure5/Figure5F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [6A](../current_panels.md#fig6a) | [PDF](Figure6/Figure6A.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [6B](../current_panels.md#fig6b) | [PDF](Figure6/Figure6B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [6C](../current_panels.md#fig6c) | [PDF](Figure6/Figure6C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [6E](../current_panels.md#fig6e) | [PDF](Figure6/Figure6E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [6F](../current_panels.md#fig6f) | [PDF](Figure6/Figure6F.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
+| [6G](../current_panels.md#fig6g) | [PDF](Figure6/Figure6G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [6H](../current_panels.md#fig6h) | [PDF](Figure6/Figure6H.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
+| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [6J](../current_panels.md#fig6j) | [PDF](Figure6/Figure6J.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [6K](../current_panels.md#fig6k) | [PDF](Figure6/Figure6K.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [S1A](../current_panels.md#figs1a) | [PDF](FigureS1/FigureS1A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1B](../current_panels.md#figs1b) | [PDF](FigureS1/FigureS1B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1C](../current_panels.md#figs1c) | [PDF](FigureS1/FigureS1C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1D](../current_panels.md#figs1d) | [PDF](FigureS1/FigureS1D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1E](../current_panels.md#figs1e) | [PDF](FigureS1/FigureS1E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1F](../current_panels.md#figs1f) | [PDF](FigureS1/FigureS1F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1G](../current_panels.md#figs1g) | [PDF](FigureS1/FigureS1G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S1H](../current_panels.md#figs1h) | [PDF](FigureS1/FigureS1H.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S2A](../current_panels.md#figs2a) | [PDF](FigureS2/FigureS2A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S2B](../current_panels.md#figs2b) | [PDF](FigureS2/FigureS2B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S2C](../current_panels.md#figs2c) | [PDF](FigureS2/FigureS2C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S2D](../current_panels.md#figs2d) | [PDF](FigureS2/FigureS2D.pdf) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
+| [S3A](../current_panels.md#figs3a) | [PDF](FigureS3/FigureS3A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S3B](../current_panels.md#figs3b) | [PDF](FigureS3/FigureS3B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4A](../current_panels.md#figs4a) | [PDF](FigureS4/FigureS4A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4B](../current_panels.md#figs4b) | [PDF](FigureS4/FigureS4B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4C](../current_panels.md#figs4c) | [PDF](FigureS4/FigureS4C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4D](../current_panels.md#figs4d) | [PDF](FigureS4/FigureS4D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4E](../current_panels.md#figs4e) | [PDF](FigureS4/FigureS4E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4F](../current_panels.md#figs4f) | [PDF](FigureS4/FigureS4F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S4G](../current_panels.md#figs4g) | [PDF](FigureS4/FigureS4G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S4H](../current_panels.md#figs4h) | [PDF](FigureS4/FigureS4H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S5A](../current_panels.md#figs5a) | [PDF](FigureS5/FigureS5A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S5B](../current_panels.md#figs5b) | [PDF](FigureS5/FigureS5B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S5C](../current_panels.md#figs5c) | [PDF](FigureS5/FigureS5C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S6A](../current_panels.md#figs6a) | [PDF](FigureS6/FigureS6A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S6B](../current_panels.md#figs6b) | [PDF](FigureS6/FigureS6B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S6C](../current_panels.md#figs6c) | [PDF](FigureS6/FigureS6C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S6D](../current_panels.md#figs6d) | [PDF](FigureS6/FigureS6D.pdf) | [18](../../docs/WORKFLOW_REFERENCE.md#workflow-18) |
+| [S6E](../current_panels.md#figs6e) | [PDF](FigureS6/FigureS6E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S7A](../current_panels.md#figs7a) | [PDF](FigureS7/FigureS7A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S7B](../current_panels.md#figs7b) | [PDF](FigureS7/FigureS7B.pdf) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7C](../current_panels.md#figs7c) | [PDF](FigureS7/FigureS7C.pdf) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7D](../current_panels.md#figs7d) | [PDF](FigureS7/FigureS7D.pdf) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S7E](../current_panels.md#figs7e) | [PDF](FigureS7/FigureS7E.pdf) | [25](../../docs/WORKFLOW_REFERENCE.md#workflow-25) |
+| [S8A](../current_panels.md#figs8a) | [PDF](FigureS8/FigureS8A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S8B](../current_panels.md#figs8b) | [PDF](FigureS8/FigureS8B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S8C](../current_panels.md#figs8c) | [PDF](FigureS8/FigureS8C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S8D](../current_panels.md#figs8d) | [PDF](FigureS8/FigureS8D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S9A](../current_panels.md#figs9a) | [PDF](FigureS9/FigureS9A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S9B](../current_panels.md#figs9b) | [PDF](FigureS9/FigureS9B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S9C](../current_panels.md#figs9c) | [PDF](FigureS9/FigureS9C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S9D](../current_panels.md#figs9d) | [PDF](FigureS9/FigureS9D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S10A](../current_panels.md#figs10a) | [PDF](FigureS10/FigureS10A.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
+| [S10B](../current_panels.md#figs10b) | [PDF](FigureS10/FigureS10B.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
+| [S10C](../current_panels.md#figs10c) | [PDF](FigureS10/FigureS10C.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
+| [S11A](../current_panels.md#figs11a) | [PDF](FigureS11/FigureS11A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S12A](../current_panels.md#figs12a) | [PDF](FigureS12/FigureS12A.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S13A](../current_panels.md#figs13a) | [PDF](FigureS13/FigureS13A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S13B](../current_panels.md#figs13b) | [PDF](FigureS13/FigureS13B.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
+| [S14A](../current_panels.md#figs14a) | [PDF](FigureS14/FigureS14A.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
+| [S14B](../current_panels.md#figs14b) | [PDF](FigureS14/FigureS14B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S14C](../current_panels.md#figs14c) | [PDF](FigureS14/FigureS14C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S14D](../current_panels.md#figs14d) | [PDF](FigureS14/FigureS14D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S14E](../current_panels.md#figs14e) | [PDF](FigureS14/FigureS14E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S15C](../current_panels.md#figs15c) | [PDF](FigureS15/FigureS15C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S15D](../current_panels.md#figs15d) | [PDF](FigureS15/FigureS15D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S16A](../current_panels.md#figs16a) | [PDF](FigureS16/FigureS16A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S16B](../current_panels.md#figs16b) | [PDF](FigureS16/FigureS16B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S16C](../current_panels.md#figs16c) | [PDF](FigureS16/FigureS16C.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
+| [S16D](../current_panels.md#figs16d) | [PDF](FigureS16/FigureS16D.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
+| [S16E](../current_panels.md#figs16e) | [PDF](FigureS16/FigureS16E.pdf) | [c22_ceramide_chain_specificity](../../scripts/reports/c22_ceramide_chain_specificity.R) |
+| [S17B](../current_panels.md#figs17b) | [PDF](FigureS17/FigureS17B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S17C](../current_panels.md#figs17c) | [PDF](FigureS17/FigureS17C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S19A](../current_panels.md#figs19a) | [PDF](FigureS19/FigureS19A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S19B](../current_panels.md#figs19b) | [PDF](FigureS19/FigureS19B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S19C](../current_panels.md#figs19c) | [PDF](FigureS19/FigureS19C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S20A](../current_panels.md#figs20a) | [PDF](FigureS20/FigureS20A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S20C](../current_panels.md#figs20d) | [PDF](FigureS20/FigureS20C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S20D](../current_panels.md#figs20d) | [PDF](FigureS20/FigureS20D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S20E](../current_panels.md#figs20e) | [PDF](FigureS20/FigureS20E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S21A](../current_panels.md#figs21b) | [PDF](FigureS21/FigureS21A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S21B](../current_panels.md#figs21c) | [PDF](FigureS21/FigureS21B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S21C](../current_panels.md#figs21d) | [PDF](FigureS21/FigureS21C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S21D](../current_panels.md#figs21e) | [PDF](FigureS21/FigureS21D.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S21E](../current_panels.md#figs21e) | [PDF](FigureS21/FigureS21E.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S22A](../current_panels.md#figs22a) | [PDF](FigureS22/FigureS22A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S22B](../current_panels.md#figs22b) | [PDF](FigureS22/FigureS22B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S22C](../current_panels.md#figs22c) | [PDF](FigureS22/FigureS22C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
+| [S23A](../current_panels.md#figs23a) | [PDF](FigureS23/FigureS23A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S23C](../current_panels.md#figs23c) | [PDF](FigureS23/FigureS23C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S24A](../current_panels.md#figs24a) | [PDF](FigureS24/FigureS24A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S24B](../current_panels.md#figs24b) | [PDF](FigureS24/FigureS24B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S24C](../current_panels.md#figs24c) | [PDF](FigureS24/FigureS24C.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S24D](../current_panels.md#figs24d) | [PDF](FigureS24/FigureS24D.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S24E](../current_panels.md#figs24e) | [PDF](FigureS24/FigureS24E.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |

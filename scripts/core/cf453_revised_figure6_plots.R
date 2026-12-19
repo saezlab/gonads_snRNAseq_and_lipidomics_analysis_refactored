@@ -32,8 +32,15 @@ cf6_revised_plot_b <- function(data) {
     diff(range(female_y)) < .055 * ylim && min(female_y) > .20 * ylim && max(female_y) < .80 * ylim
   rows <- if (clustered) female_labels else integer()
   fixed <- labels[rows, ]
-  fixed$text_x <- c(-.11, -.11, -.39)[seq_along(rows)] * xlim
-  fixed$text_y <- fixed$minus_log10_q + c(.14, .07, -.026)[seq_along(rows)] * ylim
+  if (clustered) {
+    # Of the two strongest, the right-hand point takes the upper label with a leader straight down; the other
+    # label ends further left, so the leaders cross neither each other nor the text.
+    upper <- which.max(fixed$diet_sex_male_minus_female[1:2])
+    fixed$text_x <- c(ifelse(1:2 == upper, -.10, -.205), -.39) * xlim
+    fixed$text_y <- fixed$minus_log10_q + c(ifelse(1:2 == upper, .20, .10), -.026) * ylim
+    fixed$lead_x <- c(ifelse(1:2 == upper, -.125, -.19), -.37) * xlim
+    fixed$lead_y <- fixed$text_y - c(ifelse(1:2 == upper, .035, .01), 0) * ylim
+  } else fixed$text_x <- fixed$text_y <- fixed$lead_x <- fixed$lead_y <- numeric()
   labels$plot_label[rows] <- ""
   nudge_x <- nudge_y <- numeric(nrow(labels))
   nudge_x[female_labels] <- -.25 * xlim
@@ -48,7 +55,7 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
-    ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = text_x + .06 * xlim, yend = text_y),
+    ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = lead_x, yend = lead_y),
       colour = colours[["female"]], linewidth = .22) +
     ggplot2::geom_text(data = fixed, ggplot2::aes(text_x, text_y, label = lipid_label), hjust = 1,
       colour = colours[["female"]], size = 6.5, size.unit = "pt", family = cf6_revised_font) +
@@ -59,10 +66,9 @@ cf6_revised_plot_b <- function(data) {
       force = 2, force_pull = .5, max.iter = 5000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
-    # First-submission style: no in-panel title (the legend names the bulk lipidome) and a two-line,
-    # bold-keyword x title drawn as markdown (plotmath atop() left a wide gap between the lines).
-    ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD / SD)",
-      y = expression(-log[10] * "(BH q)")) +
+    # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
+    ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD/SD)",
+      y = "\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05))
 }
 
@@ -70,8 +76,8 @@ cf6_revised_plot_c <- function(data) {
   data$anchor_diet <- factor(data$anchor_diet, levels = c("SD", "WD"))
   data <- data[order(data$labelled), ]
   endpoints <- rbind(
-    data.frame(data[c("anchor_diet", "context")], x = data$x_SD, y = data$y_SD, diet = "SD"),
-    data.frame(data[c("anchor_diet", "context")], x = data$x_WD, y = data$y_WD, diet = "WD")
+    data.frame(data[c("anchor_diet", "context", "arrow_style")], x = data$x_SD, y = data$y_SD, diet = "SD"),
+    data.frame(data[c("anchor_diet", "context", "arrow_style")], x = data$x_WD, y = data$y_WD, diet = "WD")
   )
   # Empty labels reserve space around the trajectory so gene names clear nearby arrows.
   fractions <- seq(0, 1, length.out = 9L)
@@ -91,35 +97,71 @@ cf6_revised_plot_c <- function(data) {
   y_direction <- ifelse(labels$y >= -.02 * extent, 1, -1)
   nudge_y <- ifelse(has_label & abs(labels$y) < .45 * extent, y_direction * .09 * extent, 0)
   cutpoints <- scales::breaks_width(10)
+  # Hand-placed labels for the current selections (text only moves; arrows keep their coordinates).
+  # Any other selection set falls back to the repelled labels below.
+  placed <- utils::read.table(header = TRUE, text = "
+  anchor_diet gene    text_x text_y hjust
+  SD          Bmper     16.4   19.0  0.5
+  SD          Cyp17a1    9.1    6.0  0.5
+  SD          Tafa2    -12.0    3.5  0.5
+  SD          Dpy19l3   -5.0   10.5  1
+  WD          Sult1e1   -9.0   -9.0  0.5
+  WD          Slc4a10    8.0    3.5  0.5
+  WD          Clic5     -3.0   14.0  1
+  WD          Meg3      -4.0  -20.8  1
+  WD          Cyp3a11   -5.5    6.5  1
+  WD          Osbpl3     4.0   -6.5  0
+  ")
+  shown <- data[data$labelled, ]
+  manual <- nrow(shown) > 0L && setequal(paste(shown$anchor_diet, shown$gene), paste(placed$anchor_diet, placed$gene))
+  if (manual) {
+    placed <- placed[match(paste(shown$anchor_diet, shown$gene), paste(placed$anchor_diet, placed$gene)), ]
+    placed$anchor_diet <- factor(placed$anchor_diet, levels = levels(data$anchor_diet))
+    placed$context <- shown$context
+    placed$x <- shown$x_end
+    placed$y <- shown$y_end
+    placed$lead_x <- placed$text_x + ifelse(placed$hjust == 1, .5, ifelse(placed$hjust == 0, -.5, 0))
+    placed$lead_y <- placed$text_y - ifelse(placed$hjust == .5, sign(placed$text_y - placed$y) * 1.3, 0)
+    labels$plot_label <- ""
+  }
   ggplot2::ggplot(data) +
     ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey66", linetype = "dashed", linewidth = .22) +
     ggplot2::geom_segment(ggplot2::aes(x_start, y_start, xend = x_end, yend = y_end,
-      colour = context, linetype = arrow_style), linewidth = .28,
-      arrow = grid::arrow(length = grid::unit(1.05, "mm"), type = "closed")) +
-    ggplot2::geom_point(data = endpoints, ggplot2::aes(x, y, colour = context, shape = diet),
-      fill = "white", size = 1.05, stroke = .34) +
+      colour = context, linetype = arrow_style, alpha = arrow_style), linewidth = .28,
+      arrow = grid::arrow(length = grid::unit(.9, "mm"), type = "closed")) +
+    ggplot2::geom_point(data = endpoints, ggplot2::aes(x, y, colour = context, shape = diet, alpha = arrow_style),
+      fill = "white", size = .95, stroke = .32) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(x, y, label = plot_label, colour = context),
       size = 6.5 / ggplot2::.pt, family = cf6_revised_font, fontface = "italic", seed = 1607,
       nudge_x = nudge_x, nudge_y = nudge_y,
       point.size = .7, point.padding = grid::unit(.4, "mm"), box.padding = grid::unit(.65, "mm"),
       segment.size = .22, min.segment.length = 0, max.overlaps = Inf,
       force = 2, force_pull = .5, max.iter = 5000, max.time = Inf, show.legend = FALSE) +
+    {if (manual) list(
+      ggplot2::geom_segment(data = placed, ggplot2::aes(x, y, xend = lead_x, yend = lead_y, colour = context),
+        linewidth = .22),
+      ggplot2::geom_text(data = placed, ggplot2::aes(text_x, text_y, label = gene, colour = context, hjust = hjust),
+        size = 6.5, size.unit = "pt", family = cf6_revised_font, fontface = "italic", show.legend = FALSE))} +
     ggplot2::scale_colour_manual(values = cf6_revised_colours, guide = "none") +
     ggplot2::scale_linetype_manual(values = c(solid = "solid", dashed = "22"),
       limits = c("solid", "dashed"), labels = c("q \u2264 0.05", "q > 0.05"), name = "Direct test") +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 16), name = NULL) +
+    # Selections without a direct diet x sex x zone change recede so the significant ones carry the panel.
+    ggplot2::scale_alpha_manual(values = c(solid = 1, dashed = .4), guide = "none") +
     ggplot2::scale_x_continuous(breaks = cutpoints) +
     ggplot2::scale_y_continuous(breaks = cutpoints) +
     ggplot2::coord_fixed(xlim = c(-extent, extent), ylim = c(-extent, extent), expand = FALSE) +
     ggplot2::facet_wrap(~anchor_diet, nrow = 1, drop = FALSE, labeller = ggplot2::as_labeller(c(
       SD = "Selected on SD \u2192 WD", WD = "Selected on WD \u2192 SD"
     ))) +
-    ggplot2::labs(title = "Zone-biased gene expression", x = "Female zonation bias (t-statistic)",
-      y = "Male zonation bias (t-statistic)") +
-    ggplot2::guides(linetype = ggplot2::guide_legend(order = 1), shape = ggplot2::guide_legend(order = 2)) +
+    # Axis titles as in Figure 5A, which plots the same two statistics.
+    ggplot2::labs(x = expression(bold("Female") ~ "zonation bias (t-value)"),
+      y = expression(bold("Male") ~ "zonation bias (t-value)")) +
+    ggplot2::guides(linetype = ggplot2::guide_legend(order = 1, override.aes = list(alpha = c(1, .4))),
+      shape = ggplot2::guide_legend(order = 2)) +
     cf6_revised_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7),
-      legend.position = "bottom", legend.key.width = grid::unit(3, "mm"),
+      legend.position = "right", legend.key.width = grid::unit(3, "mm"), legend.title = ggplot2::element_text(size = 7),
       legend.key.height = grid::unit(2.5, "mm"), legend.spacing.x = grid::unit(.7, "mm"),
       legend.margin = ggplot2::margin(0, 0, 0, 0, "mm"), panel.spacing.x = grid::unit(2, "mm"))
 }
@@ -134,24 +176,24 @@ cf6_revised_plot_d <- function(data) {
   header$colour <- unname(cf6_revised_colours[as.character(header$context)])
 
   ggplot2::ggplot(data, ggplot2::aes(context, row_label)) +
-    ggplot2::geom_tile(ggplot2::aes(fill = display_shading_magnitude)) +
+    ggplot2::geom_tile(ggplot2::aes(fill = display_shading_magnitude), colour = "white", linewidth = .3) +
     ggplot2::geom_text(ggplot2::aes(label = display_label, colour = display_text_colour),
       size = 6.5, size.unit = "pt", family = cf6_revised_font) +
     ggplot2::geom_text(data = header, ggplot2::aes(context, y = Inf, label = label, colour = colour),
       inherit.aes = FALSE, vjust = 1.2, size = 7, size.unit = "pt", family = cf6_revised_font) +
     ggplot2::scale_colour_identity() +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 25), breaks = seq(0, 25, 5),
-      labels = c("0", "5", "10", "15", "20", "\u2265 25"), name = "|WD \u2212 SD| (% points)") +
+      labels = c("0", "5", "10", "15", "20", "\u2265 25"), name = "|WD \u2212 SD|\n(% points)") +
     ggplot2::scale_x_discrete(limits = cf6_revised_contexts, expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(.5, 1.3))) +
     ggplot2::facet_wrap(~display_block, scales = "free_y", nrow = 1) +
     ggplot2::labs(x = NULL, y = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_colourbar(title.position = "left", display = "rectangles",
-      barwidth = grid::unit(30, "mm"), barheight = grid::unit(2.2, "mm"))) +
+    ggplot2::guides(fill = ggplot2::guide_colourbar(title.position = "top", title.hjust = 0, display = "gradient",
+      barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(24, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = cf6_revised_font) +
     ggplot2::theme(strip.text = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_blank(), axis.text.y = ggplot2::element_text(colour = "black"),
-      legend.position = "bottom", panel.spacing.x = grid::unit(5, "mm"),
+      legend.position = "right", legend.title = ggplot2::element_text(size = 6.5), panel.spacing.x = grid::unit(5, "mm"),
       plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 

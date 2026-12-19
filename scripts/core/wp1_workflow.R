@@ -3,6 +3,7 @@
 
 wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   source("scripts/core/cyp2c38_reference.R")
+  source("scripts/core/lipid_classes.R")
   source("scripts/core/cyp2c38_models.R")
   option <- function(key, default) {
     a <- args[startsWith(args, paste0("--", key, "="))]
@@ -37,7 +38,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   ledger <- raw[, setdiff(names(raw), c(samples, qc)), drop = FALSE]
   ledger$feature_id <- sprintf("KO_%04d", seq_len(nrow(raw)))
   ledger$canonical_lipid <- wp1_canonical_lipid(raw[["Metabolite name"]])
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
+  ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
   ledger$internal_standard <- grepl("^IS:", raw[["Metabolite name"]]) | raw$Ontology == "IS"
   ledger$isotope_labelled <- grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", raw[["Metabolite name"]])
   excluded_classes <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")

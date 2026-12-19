@@ -16,7 +16,7 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
 | Figures 4E–F and S23B | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38, C9 and Aox3. The tissue images are not reproduced. |
-| Figures 2G, S17A and S18B | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
+| Figures 2G, S17A and S17D | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
 | Figure 2E | Schematic of the microarray and assay. |
 
 The tissue-image panels were left out by decision on 9 December 2026: the workflow
@@ -160,7 +160,7 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 - The canonical Figure 2F and 4D files were rendered on macOS from the retained workbooks.
   Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
   metrics), so the comparison above is between two renders on the same machine.
-- The tissue-image panels (2G, 4E, 4F, S17A, S18B, S23B) and the collaborator's
+- The tissue-image panels (2G, 4E, 4F, S17A, S17D, S23B) and the collaborator's
   cell-type composition plots are not reproduced.
 
 ## Superseded code

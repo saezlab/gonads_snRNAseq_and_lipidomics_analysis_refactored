@@ -30,7 +30,7 @@ rna <- load_rna_data(verbose = FALSE)
 metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
 hep <- subset(metadata, cell_type == "Hepatocytes")
 rna_direction <- groups(rna, hep$group, hep$sample)
-s7b <- msp_expression("S7B", io, paths)$data$points
+s7b <- msp_expression("S6B", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
 two_f <- msp_expression("2F", io, paths)$data$points
@@ -38,15 +38,17 @@ four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S12A", io, paths)$data
+s12a <- msp_networks("S13A", io, paths)$data
 stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
-for (label in c("3F", "3G", "3J", "3K", "5F")) {
+for (label in c("3F", "S14E", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  n <- switch(label, `3F` = 210L, S14E = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  # 3F is the Cyp2c38 knockdown, S14E the Cyp2d9 knockdown (formerly 3G and 3F)
+  if (label %in% c("3F", "S14E")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", S14E = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
 }
@@ -57,6 +59,19 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
   msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
 
+# Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
+local({
+  folder <- tempfile("panel_formats_")
+  dir.create(folder)
+  on.exit(unlink(folder, recursive = TRUE), add = TRUE)
+  plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
+    ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
+  for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
+  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5D.svg", "Figure5F.pdf")))
+  svg <- readLines(file.path(folder, "Figure5D.svg"))
+  stopifnot(sum(grepl("<text", svg)) == 2L, sum(grepl("one</tspan><tspan[^>]*>label</tspan></text>", svg)) == 1L)
+})
+
 args <- commandArgs(TRUE)
 stopifnot(length(args) <= 1L)
 if (length(args)) {
@@ -65,10 +80,11 @@ if (length(args)) {
   source <- io$csv(file.path(out, "panel_sources.csv"))
   inputs <- io$csv(file.path(out, "panel_inputs.csv"))
   hashes <- io$csv(file.path(out, "input_sha256.csv"))
-  stopifnot(setequal(manifest$panel, expected), nrow(manifest) == 3L * length(expected),
+  stopifnot(setequal(manifest$panel, expected), nrow(manifest) == length(expected) + sum(paste0("Figure", expected) %in% manuscript_svg_panels),
     setequal(source$panel, expected), setequal(inputs$panel, expected), setequal(inputs$path, hashes$path),
     all(file.exists(file.path(out, c(manifest$file, source$path)))), !anyDuplicated(manifest$file),
-    all(vapply(split(manifest$format, manifest$panel), setequal, logical(1L), c("PDF", "SVG", "PNG"))),
+    all(expected %in% manifest$panel[manifest$format == "PDF"]),
+    setequal(paste0("Figure", manifest$panel[manifest$format != "PDF"]), intersect(paste0("Figure", expected), manuscript_svg_panels)),
     all(vapply(hashes$path, digest::digest, character(1L), algo = "sha256", file = TRUE, USE.NAMES = FALSE) == hashes$sha256))
 }
 cat("Saved manuscript panel source checks passed.\n")

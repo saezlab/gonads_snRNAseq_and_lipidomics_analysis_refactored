@@ -19,8 +19,8 @@ Figure 2F,also |logFC| > 0.5 (highlighted),66.0,
 Figure 2F,female-biased among highlighted,41.0,
 Figure 2F,male-biased among highlighted,25.0,
 Figure 4D,|logFC| > 0.5 for both sex and portal vs central,41.0,
-Figure S23B,"Aox3 portal vs central, female",-1.729,adjusted p = 0
-Figure S23B,"Aox3 portal vs central, male",0.651,adjusted p = 0
+Figure S18B,"Aox3 portal vs central, female",-1.729,adjusted p = 0
+Figure S18B,"Aox3 portal vs central, male",0.651,adjusted p = 0
 Figure 4E-F,"Cyp2c38 portal vs central, female",-4.135,adjusted p = 0
 Figure 4E-F,"Cyp2c38 portal vs central, male",-5.534,adjusted p = 0
 Figure 4E-F,"C9 portal vs central, female",1.336,adjusted p = 0

@@ -1,4 +1,4 @@
-# Manuscript Figure 6B and 6E from saved CF453 results.
+# Manuscript Figure 6F and 6K from saved CF453 results.
 # Figure numbers here refer to the manuscript, and upstream CSV names retain Workflow 16 numbering.
 
 cf453_manuscript_lipid_contrasts <- function(tests) {
@@ -143,6 +143,10 @@ cf453_manuscript_figure6b <- function(lipids) {
        width_mm = 64, height_mm = 69, dpi = 600)
 }
 
+# Figure 6 sex x zone colours (dark = pericentral, light = periportal), shared with 6I and 6J.
+cf6e_colours <- c(female_PC = ZONATION_GONAD_COLORS[["OPC"]], female_PP = ZONATION_GONAD_COLORS[["OPP"]],
+                  male_PC = ZONATION_GONAD_COLORS[["TPC"]], male_PP = ZONATION_GONAD_COLORS[["TPP"]])
+
 cf453_manuscript_figure6e <- function(lipids, network) {
   required <- c("row_type", "context", "sex", "zone", "gene", "lipid", "lipid_label",
     "lipid_class", "r_SD", "r_WD", "display_rank")
@@ -177,7 +181,7 @@ cf453_manuscript_figure6e <- function(lipids, network) {
     transform(positions, r = plot_data$r_SD, diet = rep("SD", nrow(plot_data)),
               point_fill = rep("white", nrow(plot_data))),
     transform(positions, r = plot_data$r_WD, diet = rep("WD", nrow(plot_data)),
-              point_fill = unname(cfdr_colors[as.character(plot_data$context)]))
+              point_fill = unname(cf6e_colours[as.character(plot_data$context)]))
   )
 
   # Approved leaders move only the text. The SD and WD points retain their exact coordinates.
@@ -206,7 +210,7 @@ cf453_manuscript_figure6e <- function(lipids, network) {
   male_PC    WDSD_0852 WD         0.10   0.510  0
   male_PC    WDSD_0382 WD         0.62  -1.104  0.5
   male_PC    WDSD_0997 SD         2.93   1.045  1
-  male_PC    WDSD_0590 SD         2.95  -0.690  1
+  male_PC    WDSD_0951 WD         2.95  -0.350  1
   ")
 
   label_key <- paste(label_placement$context, label_placement$lipid)
@@ -230,44 +234,38 @@ cf453_manuscript_figure6e <- function(lipids, network) {
   genes <- representatives$gene[match(contexts, representatives$context)]
   strip_titles <- stats::setNames(ifelse(
     is.na(genes), encodeString(cfdr_context_labels[contexts], quote = '"'),
-    sprintf("bolditalic(%s)~~%s", encodeString(genes, quote = '"'),
+    sprintf("italic(%s)~~%s", encodeString(genes, quote = '"'),
             encodeString(cfdr_context_labels[contexts], quote = '"'))
   ), contexts)
-  outline_colors <- cfdr_colors[contexts]
-  outline_colors[c("female_PP", "male_PP")] <- c("#B86269", "#5480BD")
+  outline_colors <- cf6e_colours[contexts]
   x_limit <- if (max_abundance <= 3.4) 3.65 else ceiling(max_abundance * 1.10)
   x_breaks <- if (x_limit == 3.65) -3:3 else pretty(c(-x_limit, x_limit), n = 7)
-  caption <- if (all(table(plot_data$context) == 6L)) {
-    "Six selected pairs per gene. The SD and WD groups each contain seven mice per sex."
-  } else {
-    "Selected pairs shown. The SD and WD groups each contain seven mice per sex."
-  }
 
   plot <- ggplot2::ggplot() +
-    ggplot2::geom_hline(yintercept = 0, color = "#AEAEAE", linetype = "dashed", linewidth = 0.23) +
+    ggplot2::geom_hline(yintercept = 0, color = "#AEAEAE", linetype = "dashed", linewidth = 0.2) +
     ggplot2::annotate(
       "segment", x = 0, xend = 0, y = -1, yend = 1,
-      color = "#AEAEAE", linetype = "dashed", linewidth = 0.23
+      color = "#AEAEAE", linetype = "dashed", linewidth = 0.2
     ) +
     ggplot2::geom_segment(
       data = labels, ggplot2::aes(x = lead_x, y = lead_y, xend = lead_end_x, yend = lead_end_y),
-      color = "#777777", linewidth = 0.25, lineend = "round"
+      color = "#777777", linewidth = 0.18, lineend = "round"
     ) +
     ggplot2::geom_segment(
       data = plot_data,
       ggplot2::aes(x = log2_WD_over_SD, xend = log2_WD_over_SD, y = r_SD,
                    yend = r_WD - 0.031 * sign(r_WD - r_SD), color = context),
-      linewidth = 0.48, lineend = "round",
-      arrow = grid::arrow(angle = 24, length = grid::unit(1.42, "mm"), type = "closed")
+      linewidth = 0.32, lineend = "round",
+      arrow = grid::arrow(angle = 24, length = grid::unit(.95, "mm"), type = "closed")
     ) +
     ggplot2::geom_point(
       data = points, ggplot2::aes(x = log2_WD_over_SD, y = r, shape = diet,
                                   color = context, fill = point_fill),
-      size = 1.62, stroke = 0.45
+      size = 1.1, stroke = 0.32
     ) +
     ggplot2::geom_text(
       data = labels, ggplot2::aes(x = text_x, y = text_y, label = lipid_label, hjust = hjust),
-      family = "Helvetica", color = "#242424", size = 8.8, size.unit = "pt"
+      family = "Helvetica", color = "#242424", size = 6, size.unit = "pt"
     ) +
     ggplot2::scale_color_manual(values = outline_colors, guide = "none") +
     ggplot2::scale_fill_identity() +
@@ -275,52 +273,51 @@ cf453_manuscript_figure6e <- function(lipids, network) {
       values = c(SD = 21, WD = 21), limits = c("SD", "WD"), breaks = c("SD", "WD"),
       labels = c("Standard diet (SD)", "Western diet (WD)"), name = NULL,
       guide = ggplot2::guide_legend(override.aes = list(
-        color = "#3D454B", fill = c("white", "#3D454B"), size = 1.85
+        color = "#3D454B", fill = c("white", "#3D454B"), size = 1.3
       ))
     ) +
     ggplot2::scale_x_continuous(breaks = x_breaks) +
     ggplot2::scale_y_continuous(breaks = seq(-1, 1, 0.5)) +
     ggplot2::coord_cartesian(xlim = c(-x_limit, x_limit), ylim = c(-1.19, 1.19), expand = FALSE) +
     ggplot2::facet_wrap(
-      ggplot2::vars(context), ncol = 2, axes = "all", axis.labels = "all", drop = FALSE,
+      ggplot2::vars(context), ncol = 2, axes = "margins", axis.labels = "margins", drop = FALSE,
       labeller = ggplot2::as_labeller(strip_titles, default = ggplot2::label_parsed)
     ) +
     ggplot2::labs(
-      title = expression(bold("E") ~~ bold("Gene-lipid correlations by diet")),
-      x = expression("Whole-liver lipid abundance, " * log[2] * "(WD/SD)"),
-      y = expression("Pearson correlation (" * italic(r) * ")"),
-      caption = caption
+      # Plain "log2": a plotmath subscript breaks apart in Illustrator, and Arial has no subscript two.
+      x = "Whole-liver lipid abundance, log2(WD/SD)",
+      y = expression("Pearson correlation (" * italic(r) * ")")
     ) +
-    cfdr_theme(10) +
+    # Figure 6 house style: 7 pt type, no in-panel title or footnote (both live in the legend).
+    ggplot2::theme_classic(base_size = 7, base_family = "Helvetica") +
     ggplot2::theme(
       aspect.ratio = 1,
-      plot.margin = ggplot2::margin(4, 5, 4, 4),
-      panel.spacing.x = grid::unit(9, "pt"), panel.spacing.y = grid::unit(5, "pt"),
-      plot.title = ggplot2::element_text(size = 11.6, margin = ggplot2::margin(b = 2)),
+      plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"),
+      panel.spacing.x = grid::unit(3, "mm"), panel.spacing.y = grid::unit(1.5, "mm"),
       strip.background = ggplot2::element_blank(),
-      strip.text.x = ggplot2::element_text(size = 10.5, hjust = 0, margin = ggplot2::margin(b = 3)),
-      axis.text = ggplot2::element_text(size = 8.6),
-      axis.title.x = ggplot2::element_text(size = 10.0, margin = ggplot2::margin(t = 5)),
-      axis.title.y = ggplot2::element_text(size = 10.0, margin = ggplot2::margin(r = 4)),
+      strip.text.x = ggplot2::element_text(size = 7, hjust = 0, margin = ggplot2::margin(b = 1.5)),
+      axis.text = ggplot2::element_text(size = 6.5, colour = "black"),
+      axis.line = ggplot2::element_line(linewidth = .25), axis.ticks = ggplot2::element_line(linewidth = .25),
+      axis.ticks.length = grid::unit(.75, "mm"),
       legend.position = "top", legend.justification = "right",
-      legend.text = ggplot2::element_text(size = 9.0),
-      legend.key.width = grid::unit(3.9, "mm"), legend.key.height = grid::unit(3.5, "mm"),
-      legend.spacing.x = grid::unit(1.4, "mm"), legend.margin = ggplot2::margin(b = 3),
-      plot.caption = ggplot2::element_text(size = 8.4, margin = ggplot2::margin(t = 5))
+      legend.text = ggplot2::element_text(size = 6.5),
+      legend.key.width = grid::unit(2.5, "mm"), legend.key.height = grid::unit(2.5, "mm"),
+      legend.spacing.x = grid::unit(.7, "mm"), legend.margin = ggplot2::margin(0, 0, 0, 0),
+      legend.box.spacing = grid::unit(1, "mm")
     )
   if (!manual_labels && nrow(plot_data) > 0L) {
     plot <- plot + ggrepel::geom_text_repel(
       data = plot_data, ggplot2::aes(x = log2_WD_over_SD, y = r_WD, label = lipid_label),
-      size = 2.9, family = "Helvetica", seed = 1605, max.overlaps = Inf
+      size = 6 / ggplot2::.pt, family = "Helvetica", seed = 1605, max.overlaps = Inf
     )
   }
   empty_contexts <- data.frame(context = factor(contexts[is.na(genes)], levels = contexts))
   if (nrow(empty_contexts) > 0L) {
     plot <- plot + ggplot2::geom_text(
       data = empty_contexts, x = 0, y = 0.35, label = "No qualifying pairs",
-      size = 9, size.unit = "pt", family = "Helvetica", color = "#454545"
+      size = 6.5, size.unit = "pt", family = "Helvetica", color = "#454545"
     )
   }
   list(plot = plot, source = plot_data, stem = "Fig6E_four_examples",
-       width_mm = 180, height_mm = 190, dpi = 450)
+       width_mm = 108, height_mm = 112, dpi = 600)
 }

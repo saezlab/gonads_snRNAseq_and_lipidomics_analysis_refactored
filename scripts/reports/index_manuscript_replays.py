@@ -8,8 +8,12 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import tempfile
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "maintenance"))
+from repository_paths import panel_formats  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,7 +22,7 @@ INDEX = ROOT / "results/current_panels.md"
 WORKFLOWS = ROOT / "docs/WORKFLOW_REFERENCE.md"
 FIGURE = re.compile(r"Figure(S?\d+[A-Z])(?:_.*)?")
 TABLE = re.compile(r"(TableS\d+)([a-z])?(?:_.*)?")
-FORMATS = {".pdf", ".svg", ".png"}
+FORMATS = {".pdf", ".svg", ".png"}  # recognised in older runs; panel_formats() says which are kept
 # Runs of Workflows 07, 24, 26 and later write their input hashes to
 # input_provenance.csv (path, sha256) and their tables to tables/. Runs that
 # use the input_sha256.csv ledger keep the supplementary_tables/ layout.
@@ -81,7 +85,7 @@ def read_replays(entries, runs):
         input_ledger(run)
         for path in sorted(run.rglob("*")):
             ref = replay_reference(path, entries, table_directories(run))
-            if ref is None:
+            if ref is None or path.suffix in FORMATS and path.suffix[1:] not in panel_formats(ref):
                 continue
             if ref not in entries or entries[ref]["producer"] != producer:
                 raise ValueError(f"{path} is not assigned to {producer} in the manuscript index")
@@ -93,9 +97,9 @@ def read_replays(entries, runs):
         raise ValueError("Missing replay output for " + ", ".join(ref for ref in entries if ref not in assets))
     for ref, (_, files) in assets.items():
         if ref.startswith("Fig"):
-            graphics = [p.suffix for p in files if p.suffix in FORMATS]
-            if sorted(graphics) != sorted(FORMATS):
-                raise ValueError(f"Expected one PDF, SVG and PNG for {ref}")
+            graphics = [p.suffix[1:] for p in files if p.suffix in FORMATS]
+            if sorted(graphics) != sorted(panel_formats(ref)):
+                raise ValueError(f"Expected one file per format for {ref}: {sorted(panel_formats(ref))}")
             if not any(p.suffix == ".csv" for p in files) and not entries[ref].get("replay_source_tables"):
                 raise ValueError(f"Missing source data for {ref}")
         for source in entries[ref].get("replay_source_tables", []):

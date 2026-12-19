@@ -337,3 +337,14 @@ upstream normalization provenance, fixed reference selection, correlated lipids,
 and conditional bootstrap/simulation assumptions. Local import resolves external
 paths and fresh validation resolves saved-output dependence; neither resolves
 those scientific limitations.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`wp1_workflow.R` uses it: the 12 FAHFA species become FA and CoQ8/CoQ9 become CoQ. Statistics do not use the class. The saved class columns and `lipid_class_descriptive_summary.csv` keep the old labels until the next run; the manuscript uses only `ulm_followup/`, which has no class.

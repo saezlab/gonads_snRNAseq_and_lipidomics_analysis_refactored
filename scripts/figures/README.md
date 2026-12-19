@@ -19,6 +19,10 @@ in this repository, and the scripts resolve them through `fcgl_paths.R`; see "In
 `figure_s1.R` ... `figure_s24.R` render the panels; `assemble/` lays the supplementary
 panels out into sheets; `run_on_cluster.sh` submits the heavy scripts to LSF.
 
+The file names and figure numbers here are those before 16 December 2026, when the
+supplementary figures were combined from 24 to 19. The
+[renumbering note](../../docs/handoffs/2026-12-16_supplement_renumbering.md) maps old to new.
+
 ## Why these matter beyond rendering
 
 `results/current_panels.md` marks 26 panels "External handoff" and 27 "Partial trace",

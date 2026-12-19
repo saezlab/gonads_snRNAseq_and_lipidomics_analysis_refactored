@@ -33,12 +33,13 @@ class_table <- read_csv(paths[["classes"]])
 class_order <- read_csv(paths[["class-order"]])
 d <- cf6_revised_classes(class_table, class_order, b, programmes)
 visible <- subset(d, !is.na(display_order))
-fahfa <- subset(visible, lipid_class == "FAHFA" & context == "male_PP")
-stopifnot(nrow(d) == 120L, all(d$bootstrap_includes_zero), nrow(visible) == 80L,
+# Harmonised classes (scripts/core/lipid_classes.R): FAHFA species are in FA; classes need five species to be shown.
+fa <- subset(visible, lipid_class == "FA" & context == "male_PP")
+stopifnot(nrow(d) == 108L, all(d$bootstrap_includes_zero), nrow(visible) == 72L,
   identical(d$delta_percentage_points, class_table$delta_percentage_points),
-  fahfa$display_order == match("LPG", class_order$lipid_class),
-  fahfa$display_shading_magnitude == 25, fahfa$display_label == "\u221225",
-  !"LPG" %in% visible$lipid_class)
+  !any(c("FAHFA", "CoQ8", "CoQ9", "CoQ10") %in% d$lipid_class),
+  nrow(fa) == 1L, fa$display_label == "\u22128",
+  !any(c("LPG", "LPI", "CoQ") %in% visible$lipid_class))
 
 network <- read_csv(paths[["network"]])
 expect_error(cf6_revised_network(network, subset(network, row_type == "selected_edge"), b, programmes),

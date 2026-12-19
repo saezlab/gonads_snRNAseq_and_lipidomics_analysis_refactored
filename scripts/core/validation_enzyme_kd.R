@@ -1,8 +1,9 @@
 # Workflow 07 --enzyme-kd-only: lipid-structure enzyme knockdowns in primary
-# hepatocytes (CSB334). Figure S11C-D and the knockdown component of Table S15.
+# hepatocytes (CSB334). Figure S12A-B and the knockdown component of Table S15.
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
+source("scripts/core/lipid_classes.R")
 EKD_ROOT <- "data/metabolomics/enzyme_knockdown"
 EKD_DELIVERY <- file.path(EKD_ROOT, "20261111_Lipidomics_Hepatocytes_Exp2")
 EKD_SAMPLES <- file.path(EKD_ROOT, "samples.csv")
@@ -71,7 +72,7 @@ ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
   ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
   values <- do.call(rbind, lapply(parts, `[[`, "values"))
   ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
+  ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
   fate <- rep("", nrow(ledger))
   fate[startsWith(ledger$metabolite_name, "IS") | ledger$ontology == "IS"] <- "internal_standard"
   fate[fate == "" & grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", ledger$metabolite_name)] <- "isotope_labelled"
@@ -298,8 +299,8 @@ validation_enzyme_kd_run <- function(output, validate_only = FALSE) {
     manuscript_panel_graphics(panel$plot, file.path(output, "panels", name), panel$width, panel$height)
     for (key in names(panel$data)) write(panel$data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
-  save(ekd_panel_c(effects, fcg, scores), "FigureS11C")
-  save(ekd_panel_d(effects, chains), "FigureS11D")
+  save(ekd_panel_c(effects, fcg, scores), "FigureS12A")
+  save(ekd_panel_d(effects, chains), "FigureS12B")
   write(data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1L))), "input_provenance.csv")
   writeLines(capture.output(utils::sessionInfo()), file.path(output, "session_info.txt"))

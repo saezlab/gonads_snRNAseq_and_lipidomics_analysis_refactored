@@ -1,4 +1,4 @@
-# Figure S7E and Table S7. Replay the published AR and ERα control liver ChIP peaks.
+# Figure S6E and Table S7. Replay the published AR and ERα control liver ChIP peaks.
 binding_peak_ranges <- function(file, chain) {
   bed <- utils::read.delim(gzfile(file), header = FALSE, skip = 1L, stringsAsFactors = FALSE)
   stopifnot(ncol(bed) >= 3L, nrow(bed) > 0L, !anyNA(bed[1:3]), all(bed[[2L]] >= 0), all(bed[[3L]] > bed[[2L]]))
@@ -98,7 +98,7 @@ binding_cohort_panels <- function(input, panels, overrides = character()) {
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   comparison <- binding_overlap(paths)
   print(comparison$statistics, row.names = FALSE)
-  list(panels = list(S7E = binding_overlap_panel(comparison)), tables = list(TableS7_AR_ERa_binding_overlap = comparison$table),
+  list(panels = list(S6E = binding_overlap_panel(comparison)), tables = list(TableS7_AR_ERa_binding_overlap = comparison$table),
     section = "02_gonadal_sex_and_hepatocyte_gene_expression", provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     title = "Liver AR and ERα binding-site overlap",

@@ -1,4 +1,4 @@
-# Data and signed-path audits for revised Figures S12B and S13A and Table S17.
+# Data and signed-path audits for revised Figures S13B and S14A and Table S17.
 # Keep calculation IDs in the frozen uncompressed space; translate at display.
 
 moon_ms_threshold <- .75
@@ -145,9 +145,9 @@ moon_ms_grid <- function(replays) {
     if (length(ids)) length(intersect(ids, reference)) / length(union(ids, reference)) else NA_real_
   }, numeric(1L))
   grid$is_jaccard_reference <- grid$layers == 4L & grid$selected
-  grid$displayed_in_S13A <- grid$primary <= 1.25 & grid$secondary <= 1
+  grid$displayed_in_S14A <- grid$primary <= 1.25 & grid$secondary <= 1
   stopifnot(grid$node_jaccard_vs_4_layer_reference[grid$is_jaccard_reference] == 1,
-    all(grid$nodes[!grid$displayed_in_S13A] == 0),
+    all(grid$nodes[!grid$displayed_in_S14A] == 0),
     all(grid$nodes[grid$primary > 1 | grid$secondary > .75] == 0))
   row <- rep(seq_len(nrow(grid)), lengths(membership))
   nodes <- data.frame(grid[row, c("layers", "primary", "secondary")],

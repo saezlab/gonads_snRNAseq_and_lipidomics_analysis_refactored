@@ -1,0 +1,2 @@
+"metric","label","n_female_sd","n_female_wd","n_male_sd","n_male_wd","median_female_sd","median_female_wd","median_male_sd","median_male_wd","p_wd_vs_sd_female","p_wd_vs_sd_male","p_diet_sex_interaction"
+"pathology_score","Pathology score",7,7,7,7,3,6,1,12,0.137322858274425,0.00199838294475787,0.000675227297235319
