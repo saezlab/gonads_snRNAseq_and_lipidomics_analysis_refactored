@@ -3,7 +3,7 @@
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 1,129
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
-# 6K (stable and diet-sensitive links) and S24E (agreement with the FCG cohort).
+# 6K (diet-sensitive links; stable links stay in the tables) and S24E (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -257,9 +257,11 @@ gls_panel_6j <- function(classes, class_order) {
 }
 
 # Units are millimetres. Each block's content is 48.3 mm wide; the rest of the width is split into three equal gaps.
-gls_panel_6k <- function(shown, width = 205, height = 66) {
+# The manuscript panel shows the diet-sensitive links only (James, 18 December 2026); kinds = c("stable", "sensitive") at height 66 draws both.
+gls_panel_6k <- function(shown, kinds = "sensitive", width = 205, height = 35) {
+  shown <- shown[shown$kind %in% kinds, , drop = FALSE]
   content <- 48.3; block_width <- content + (width - 4 * content) / 3; step <- 4.15; colours <- gls_colours()
-  sd <- 41; wd <- 45.9; tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
+  sd <- 41; wd <- 45.9; tops <- stats::setNames(height - 12 - (seq_along(kinds) - 1) * (6 * step + 6), kinds)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- (match(e$context[1L], gls_blocks$context) - 1) * block_width
     top <- tops[[e$kind[1L]]]
@@ -328,7 +330,7 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
   draw(gls_panel_6i(main), "Figure6I", 60, 46)
   draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
-  draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
+  draw(gls_panel_6k(links$shown), "Figure6K", 205, 35)
   draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS24E", 90, 60)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
