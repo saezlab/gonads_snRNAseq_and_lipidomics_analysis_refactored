@@ -256,12 +256,13 @@ gls_panel_6j <- function(classes, class_order) {
       legend.title = ggplot2::element_text(size = 6.5), legend.box.spacing = grid::unit(1, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
-# Units are millimetres.
+# Units are millimetres. Each block's content is 48.3 mm wide; the rest of the width is split into three equal gaps.
 gls_panel_6k <- function(shown, width = 205, height = 66) {
-  block_width <- width / 4; step <- 4.15; colours <- gls_colours()
+  content <- 48.3; block_width <- content + (width - 4 * content) / 3; step <- 4.15; colours <- gls_colours()
+  sd <- 41; wd <- 45.9; tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- (match(e$context[1L], gls_blocks$context) - 1) * block_width
-    top <- if (e$kind[1L] == "stable") height - 12 else height - 12 - 6 * step - 6
+    top <- tops[[e$kind[1L]]]
     e$y <- top - (seq_len(nrow(e)) - 1) * step
     e$hub <- top - 2.5 * step
     e
@@ -270,18 +271,18 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   strong <- ifelse(abs(d$r_SD) > abs(d$r_WD), d$r_SD, d$r_WD)
   d$direction <- ifelse(strong > 0, "positive", "negative")
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
-  cells <- rbind(data.frame(x = d$left + 42.6, y = d$y, r = d$r_SD), data.frame(x = d$left + 47.8, y = d$y, r = d$r_WD))
+  cells <- rbind(data.frame(x = d$left + sd, y = d$y, r = d$r_SD), data.frame(x = d$left + wd, y = d$y, r = d$r_WD))
   cells$text <- sub("0.", ".", sub("-", "−", sprintf("%.2f", cells$r), fixed = TRUE), fixed = TRUE)
   titles <- data.frame(x = (seq_len(4L) - 1) * block_width + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
-  heads <- unique(d[c("left", "kind")]); heads$y <- ifelse(heads$kind == "stable", height - 12, height - 12 - 6 * step - 6) + 3.9
+  heads <- unique(d[c("left", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
-  diet <- rbind(data.frame(x = heads$left + 42.6, y = heads$y, label = "SD"), data.frame(x = heads$left + 47.8, y = heads$y, label = "WD"))
+  diet <- rbind(data.frame(x = heads$left + sd, y = heads$y, label = "SD"), data.frame(x = heads$left + wd, y = heads$y, label = "WD"))
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
-    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 16.7, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
-    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5, height = step - .25) +
+    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 15.2, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
+    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 4.75, height = step - .25) +
     text(data = cells, ggplot2::aes(x, y, label = text), colour = ifelse(abs(cells$r) >= .5, "white", "#252525"), size = 6.2) +
-    text(data = d, ggplot2::aes(left + 17.2, y, label = lipid_label), hjust = 0, size = ifelse(nchar(d$lipid_label) > 20L, 5.8, 6.5)) +
+    text(data = d, ggplot2::aes(left + 15.7, y, label = lipid_label), hjust = 0, size = ifelse(nchar(d$lipid_label) > 20L, 5.8, 6.5)) +
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = hubs$colour, hjust = 0, fill = "white", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .25, label.padding = grid::unit(.7, "mm")) +
     text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
