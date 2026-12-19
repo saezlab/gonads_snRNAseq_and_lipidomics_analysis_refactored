@@ -40,7 +40,7 @@ maldi_inputs <- function(pixels = TRUE) {
     "expt4/samples.csv", "expt4/core_zone_means.csv", "expt4/notebook_results_fish.csv",
     "expt4/notebook_results_leiden.csv", "expt4/scils_annotations_readable.csv", "expt4/msms_identifications.csv",
     "expt2/sections.csv", "expt2/section_zone_means.csv", "expt2/notebook_results.csv",
-    if (pixels) c("expt2/pixels.csv.gz", "expt4/pixels.csv.gz"))
+    if (pixels) c("expt2/pixels.csv.gz", "expt4/pixels.csv.gz", "expt4/figure4ij_cores.npz"))
   paths <- file.path(MALDI_DATA, files)
   missing <- paths[!file.exists(paths)]
   if (length(missing)) stop("Missing MALDI inputs: ", paste(missing, collapse = ", "), call. = FALSE)

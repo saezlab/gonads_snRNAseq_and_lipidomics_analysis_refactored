@@ -3865,7 +3865,7 @@
         "scripts/workflows/24_maldi_msi.R"
       ],
       "plan": "docs/workflow_plans/24_maldi_msi.md",
-      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S21A and Table S26, Experiment 2 (one section per sex) for Figure S20A, S21B and S21D-E, their agreement for S21C, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S22A-C.",
+      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S21A and Table S26 and one core per sex for Figure 4I-J, Experiment 2 (one section per sex) for Figure S20A, S21B and S21D-E, their agreement for S21C, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S22A-C.",
       "status": "Executable; verified run 10 December 2026",
       "inputs": [
         {
@@ -3877,12 +3877,13 @@
             "data/maldi_msi/expt4/notebook_results_leiden.csv",
             "data/maldi_msi/expt4/scils_annotations_readable.csv",
             "data/maldi_msi/expt4/msms_identifications.csv",
-            "data/maldi_msi/expt4/pixels.csv.gz"
+            "data/maldi_msi/expt4/pixels.csv.gz",
+            "data/maldi_msi/expt4/figure4ij_cores.npz"
           ],
           "producer": "curated",
           "mode": "all",
           "role": "Three female and three male tissue-microarray cores; the notebook tables supply the QC flags and are the reference the statistics are checked against.",
-          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. pixels.csv.gz (per-pixel zones, Leiden cluster and taurocholate) by scripts/core/maldi_msi/derive_expt4_pixels.py."
+          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. pixels.csv.gz (per-pixel zones, Leiden cluster and taurocholate) by scripts/core/maldi_msi/derive_expt4_pixels.py. figure4ij_cores.npz (cores 05 and 02 on one square each: Figure 4 lipids, zones and Cyp2e1/Cyp2f2 FISH at 3.75 um) by scripts/core/maldi_msi/derive_expt4_fig4ij.py from the analysed AnnData and the FISH image of record inside James_Expt4_update.tar."
         },
         {
           "name": "Experiment 2 section x zone means, notebook ion table and per-pixel images",
@@ -3902,7 +3903,7 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/Figure4H.pdf",
+            "<output>/panels/Figure4{H,I,J}.pdf",
             "<output>/panels/FigureS20A.pdf",
             "<output>/panels/FigureS21{A,B,C,D,E}.pdf",
             "<output>/panels/FigureS22{A,B,C}.pdf"
@@ -3951,12 +3952,15 @@
         "Experiment 4 leads Figure 4H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.",
         "The sex x zone interaction test and the Experiment 4 text-rule categories are additions to the collaborator's notebooks.",
         "PI 36:2 is shown at m/z 861.55; the previous 4J image and the Experiment 4 notebook showcase list used the 862.55 isotope.",
-        "Image contrast is set per section; sex differences in abundance are read from 4H and S21A."
+        "S21D-E contrast is set per section (Experiment 2 sexes are on different slides). Figure 4I-J share every scale between the sexes because the six Experiment 4 cores are on one slide, one MALDI run and one FISH scan.",
+        "Figure 4I-J are drawn by scripts/core/maldi_msi/figure_4ij_expt4.py, which the workflow calls with the Python in MALDI_PY (default python3; numpy and matplotlib)."
       ],
       "evidence": [
         "scripts/workflows/24_maldi_msi.R",
         "scripts/core/maldi_msi/maldi_msi_analysis.R",
         "scripts/core/maldi_msi/derive_expt4_means.py",
+        "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
+        "scripts/core/maldi_msi/figure_4ij_expt4.py",
         "scripts/core/maldi_msi/derive_expt2_step1.py",
         "scripts/core/maldi_msi/derive_expt2_step2.py",
         "scripts/core/maldi_msi/zipseek_lib.py",

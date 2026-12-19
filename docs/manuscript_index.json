@@ -823,14 +823,18 @@
       "sections": [
         "04"
       ],
-      "title": "Registered examples of lipid zonation, sex bias and inversion",
-      "gap_category": "external_artwork",
-      "next_action": "Keep the manually assembled Experiment 2 crops in revised Figure 4. Confirm the source crops if rebuilding. S21D–E show whole sections.",
-      "state": "external",
-      "workflows": [
-        "24"
+      "title": "Experiment 4 cores, one per sex: Cyp2e1/Cyp2f2 RNA FISH and the Figure 4 lipids",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": [
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/figure_4ij_expt4.py",
+        "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
+        "data/maldi_msi/expt4/figure4ij_cores.npz",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4IJ_display.csv"
       ],
-      "note": "Zoomed greyscale crops of the Experiment 2 sections (Cyp2f2 RNA FISH at imaging resolution and ion images), assembled outside the maintained workflow (decision of 13 December 2026). The whole-section images that Workflow 24 renders from the per-pixel table are Figure S21D-E. The 4J PI 36:2 crops were exported from the 13C isotope (m/z 862.55); replacement tiles at the MS/MS-confirmed m/z 861.55, same fields and grey scale, are in results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/figure4_artwork/ (scripts/core/maldi_msi/export_fig4j_pi362_tiles.py; 18 December 2026)."
+      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S21D-E as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel."
     },
     {
       "refs": [
@@ -2625,7 +2629,7 @@
         "scripts/core/maldi_msi/maldi_msi_analysis.R",
         "data/maldi_msi/expt2/pixels.csv.gz"
       ],
-      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S21D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S21E: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; the main figure now shows zoomed crops."
+      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S21D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S21E: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; zoomed crops of them were 4I-J until 19 December 2026, when 4I-J became Experiment 4 cores (one per sex, shared scales)."
     },
     {
       "refs": [
