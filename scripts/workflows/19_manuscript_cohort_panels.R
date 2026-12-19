@@ -27,7 +27,9 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
       "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "knockdown",
-      "network", "fig3fg", "table-s19"))
+      "network", "fig3fg", "march19-lipids", "march25-lipids", "table-s13",
+      "network-ova_central", "network-Ovaries_portal", "network-testes_central",
+      "network-testes_portal", "task04", "table-s19"))
   usage <- paste(
     "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",

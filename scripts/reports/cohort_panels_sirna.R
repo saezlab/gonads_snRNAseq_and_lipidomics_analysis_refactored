@@ -72,25 +72,44 @@ sirna_round_results <- function(input, round, control) {
 # and Figure S14E (Cyp2d9) plot: the univariate fit is restricted to the lipids
 # the in vivo network assigns to the knocked-down gene, rather than run across
 # all 661 measured lipids with a weight of zero outside the set. Table S9 keeps
-# the whole-matrix scores and supplies the roster of genes that carry lipid
-# edges at all.
-sirna_matched_ulm <- function(knockdown_path, network_path, genes, figure_path) {
-  source("scripts/core/validation_fig3fg.R", local = TRUE)
-  t_table <- cohort_csv(knockdown_path)
-  sif <- cohort_csv(network_path)
+# the whole-matrix scores for the April round.
+#
+# Every arm of every lipidomics round is scored, each against the network its
+# round was drawn from (scripts/core/validation_all_round_concordance.R). Until
+# 20 December 2026 only the three April targets that sit in the global network
+# carried a score here, which left the eleven round-1 arms blank and labelled
+# the two zonal April targets "not in network" although they are in one.
+SIRNA_NETWORK_ROUNDS <- c("2025-03-19", "2025-03-25", "2025-04-23")
+
+sirna_matched_ulm <- function(inputs, genes) {
+  source("scripts/core/cyp2c38_reference.R", local = TRUE)        # wp1_canonical_lipid
+  source("scripts/core/validation_fig3fg.R", local = TRUE)        # fig3fg_matched_ulm
+  source("scripts/core/validation_all_round_concordance.R", local = TRUE)
+
+  sif <- cohort_csv(inputs[["network"]])
   msp_require(sif, c("node1", "node2", "mor"))
-  network <- stats::setNames(sif[c("node1", "node2", "mor")], c("source", "target", "mor"))
-  fig3fg_check_inputs(t_table, network, genes, "Table S19")
-  fits <- lapply(genes, function(gene) {
-    fit <- fig3fg_matched_ulm(t_table, network, gene, paste0("Table S19 (", gene, ")"))
-    data.frame(gene = gene, n_matched_lipids = fit$n_matched_lipids,
-      ulm_score = fit$score, ulm_p = fit$p_value)
-  })
-  matched <- do.call(rbind, fits)
-  # The two genes those panels plot must come out at the saved panel values.
-  figure <- cohort_csv(figure_path)
+  global <- stats::setNames(sif[c("node1", "node2", "mor")], c("source", "target", "mor"))
+  zonal <- stats::setNames(lapply(ALLROUND_CONTEXT, function(context) {
+    s <- cohort_csv(inputs[[paste0("network-", context)]])
+    stats::setNames(s[seq_len(3L)], c("source", "target", "mor"))
+  }), ALLROUND_CONTEXT)
+  t13 <- cohort_csv(inputs[["table-s13"]])
+  msp_require(t13, c("gene", "category"), "gene")
+  stopifnot(all(t13$category %in% names(ALLROUND_CONTEXT)))
+  gene_context <- stats::setNames(unname(ALLROUND_CONTEXT[t13$category]), t13$gene)
+
+  round1 <- allround_round1_t_table(c(
+    "2025-03-19" = inputs[["march19-lipids"]], "2025-03-25" = inputs[["march25-lipids"]]))
+  round2 <- cohort_csv(inputs[["knockdown"]])
+  t_tables <- list("2025-03-19" = round1, "2025-03-25" = round1, "2025-04-23" = round2)
+  april <- genes$gene[genes$round == "2025-04-23"]
+  fig3fg_check_inputs(round2, global, april, "Table S19")
+  matched <- allround_concordance(t_tables, global, zonal, gene_context, genes)
+
+  # The two genes Figures 3F and S14E plot must come out at the saved panel values.
+  figure <- cohort_csv(inputs[["fig3fg"]])
   msp_require(figure, c("gene", "n_matched_lipids", "ULM_score", "nominal_ULM_p"), "gene")
-  shared <- match(figure$gene, matched$gene)
+  shared <- match(paste("2025-04-23", figure$gene), paste(matched$round, matched$gene))
   stopifnot(!anyNA(shared))
   check <- all.equal(matched[shared, c("n_matched_lipids", "ulm_score", "ulm_p")],
     stats::setNames(figure[c("n_matched_lipids", "ULM_score", "nominal_ULM_p")],
@@ -98,24 +117,39 @@ sirna_matched_ulm <- function(knockdown_path, network_path, genes, figure_path) 
     check.attributes = FALSE, tolerance = 1e-8)
   if (!isTRUE(check)) stop("Table S19 matched-lipid ULM differs from the saved matched-lipid panel values: ",
     paste(check, collapse = "; "), call. = FALSE)
-  message("Matched-lipid ULM recomputed for ", nrow(matched), " April targets (",
-    paste(matched$n_matched_lipids, collapse = ", "), " matched lipids); saved panel values reproduced.")
+
+  # Workflow 38 computes the same scores from its own code; agreement with it is
+  # an independent check, not a shared-code tautology.
+  control <- cohort_csv(inputs[["task04"]])
+  msp_require(control, c("round", "gene", "matched_ulm", "matched_p"), c("round", "gene"))
+  both <- match(paste(matched$round, matched$gene), paste(control$round, control$gene))
+  stopifnot(!anyNA(both))
+  against <- all.equal(matched[c("ulm_score", "ulm_p")],
+    stats::setNames(control[both, c("matched_ulm", "matched_p")], c("ulm_score", "ulm_p")),
+    check.attributes = FALSE, tolerance = 1e-8)
+  if (!isTRUE(against)) stop("Table S19 matched-lipid ULM differs from Workflow 38: ",
+    paste(against, collapse = "; "), call. = FALSE)
+
+  scored <- !is.na(matched$ulm_score)
+  message("Matched-lipid ULM recomputed for ", sum(scored), " of ", nrow(matched),
+    " arms across ", length(unique(matched$round)), " lipidomics rounds (",
+    paste(matched$n_matched_lipids[scored], collapse = ", "),
+    " matched lipids); saved panel values and Workflow 38 reproduced.")
   matched
 }
 
-sirna_efficiency_table <- function(summary, ulm_path, reference_path, knockdown_path,
-                                   network_path, figure_path) {
-  ulm <- cohort_csv(ulm_path)
+sirna_efficiency_table <- function(summary, inputs) {
+  ulm <- cohort_csv(inputs[["ulm"]])
   msp_require(ulm, c("source", "condition", "score", "p_value"), c("source", "condition"))
-  matched <- sirna_matched_ulm(knockdown_path, network_path,
-    sort(ulm$source[tolower(ulm$source) == ulm$condition]), figure_path)
-  on_target <- ulm |>
-    dplyr::filter(tolower(source) == condition) |>
-    dplyr::select(gene = source) |>
-    dplyr::left_join(matched, by = "gene", relationship = "one-to-one") |>
-    dplyr::transmute(round = "2025-04-23", gene, ulm_score, ulm_p)
+  genes <- unique(summary[summary$round %in% SIRNA_NETWORK_ROUNDS, c("round", "gene")])
+  rownames(genes) <- NULL
+  # Table S9's whole-matrix scores cover exactly the April on-target set.
+  stopifnot(setequal(unique(ulm$condition),
+    tolower(genes$gene[genes$round == "2025-04-23"])))
+  matched <- sirna_matched_ulm(inputs, genes)
   table <- summary |>
-    dplyr::left_join(on_target, by = c("round", "gene"), relationship = "many-to-one") |>
+    dplyr::left_join(matched[c("round", "gene", "ulm_score", "ulm_p", "note")],
+      by = c("round", "gene"), relationship = "many-to-one") |>
     dplyr::mutate(status = dplyr::case_when(
       control_cpm < .1 ~ "Not expressed (Neg2 CPM < 0.1)",
       adj.P.Val < .05 & frac_remaining <= .5 ~ "Efficient",
@@ -124,10 +158,13 @@ sirna_efficiency_table <- function(summary, ulm_path, reference_path, knockdown_
       lipid_outcome = dplyr::case_when(
         !is.na(ulm_score) ~ sub("-", "\u2212", sprintf("%.2f (p = %s)", ulm_score,
           sub("e-0?", "e\u2212", trimws(formatC(ulm_p, format = "g", digits = 2L))))),
-        round == "2025-04-23" ~ "not in network",
-        round %in% c("2025-03-19", "2025-03-25") ~ "not validated",
-        TRUE ~ "no lipidomics"))
-  reference <- cohort_csv(reference_path)
+        note == "no lipid edges in the network its round was drawn from" ~ "not in network",
+        note == "fewer than three of the gene's lipids were measured in this round" ~
+          "too few matched lipids",
+        !is.na(note) ~ "not validated",
+        TRUE ~ "no lipidomics")) |>
+    dplyr::select(-note)
+  reference <- cohort_csv(inputs[["table-s19"]])
   key <- c("round", "sirna", "gene")
   msp_require(reference, names(table), key)
   stopifnot(nrow(reference) == nrow(table))
@@ -142,13 +179,16 @@ sirna_efficiency_table <- function(summary, ulm_path, reference_path, knockdown_
     "Table S15 (as Elovl1 KD)", "Table S15; Fig. S12A\u2013D")
   reference$lipid_outcome[csb334] <- table$lipid_outcome[csb334]
   # The handoff carried the whole-matrix ULM for the three April targets that
-  # sit in the global network. The table now reports the matched-lipid fit
-  # instead, so that the number here is the one Figures 3F and S14E show; the
-  # ULM columns of those rows are checked against the saved panel values in
-  # sirna_matched_ulm() and are skipped here.
-  rescored <- !is.na(table$ulm_score)
-  stopifnot(sum(rescored) == nrow(matched), all(table$round[rescored] == "2025-04-23"),
-    !anyNA(reference$ulm_score[rescored]))
+  # sit in the global network, left every round-1 arm blank and "not validated",
+  # and called the two zonal April targets "not in network". The table now
+  # reports the matched-lipid fit of each arm against the network its round was
+  # drawn from, so the three lipid columns of every lipidomics round differ from
+  # the handoff by design. They are checked in sirna_matched_ulm() against the
+  # saved Figures 3F/S14E panel values and against Workflow 38, so they are
+  # skipped here; every other column of every row is still compared.
+  rescored <- table$round %in% SIRNA_NETWORK_ROUNDS
+  stopifnot(sum(rescored) == nrow(matched), all(is.na(table$ulm_score[!rescored])),
+    sum(!is.na(table$ulm_score)) == sum(!is.na(matched$ulm_score)))
   for (column in c("ulm_score", "ulm_p", "lipid_outcome")) {
     reference[[column]][rescored] <- table[[column]][rescored]
   }
@@ -233,6 +273,16 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
     network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
     "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
+    # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
+    # arm of every round can be scored against the network it was drawn from.
+    "march19-lipids" = "data/metabolomics/lipidomics_20250319transfections.csv",
+    "march25-lipids" = "data/metabolomics/lipidomics_20250325transfections.csv",
+    "table-s13" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
+    "network-ova_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
+    "network-Ovaries_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
+    "network-testes_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
+    "network-testes_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
+    "task04" = "results/revision_controls/task04_target_expression_gate/concordance_scores.csv",
     "table-s19" = file.path(input, "exports/TableS19_knockdown_efficiency_all_rounds.csv"))
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)
@@ -250,9 +300,8 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "CSB336 (2026-11)" = assay_csb_counts(inputs[["csb336"]], "CSB336", c("Neg2", "Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       inputs[["csb336-metadata"]]))
   results <- Map(sirna_round_results, rounds, names(rounds), c("neg2", "neg2", "neg2", "Neg2", "Neg2"))
-  table <- sirna_efficiency_table(dplyr::bind_rows(lapply(results, function(round) round$summary)),
-    inputs[["ulm"]], inputs[["table-s19"]], inputs[["knockdown"]], inputs[["network"]],
-    inputs[["fig3fg"]])
+  table <- sirna_efficiency_table(
+    dplyr::bind_rows(lapply(results, function(round) round$summary)), inputs)
   points <- dplyr::bind_rows(lapply(results, function(round) round$points))
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
