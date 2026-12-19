@@ -37,6 +37,38 @@ S23C. S15D uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
+## Negative controls in the 2025 transfection rounds (recorded 19 December 2026)
+
+Round 1 uses **two different negative controls for two different sets of targets**, and
+this is deliberate rather than an inconsistency:
+
+| Round | Assay | Control used | Targets |
+| --- | --- | --- | --- |
+| 2025-03-19 | bulk RNA-seq | Neg2 (n = 2) | Cyp2b9, Cyp2b13, Cyp2c38, Cyp2d9 |
+| 2025-03-19 | lipidomics | **luciferase siRNA** | Cyp2b9, Cyp2b13, Cyp2c38, Cyp2d9 |
+| 2025-03-25 | both | Neg2 | Sult3a1, Abcb1a, Cyp2a4, Mtmr11, Mindy3, Esco2, Kitl |
+| 2025-04-23 | both | Neg2 (n = 4) | Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11 |
+
+**Why the 2025-03-19 lipidomics uses luciferase.** One of the two Neg2 replicates of that
+round was lost, so Neg2 was dropped from the lipidomics of that experiment and the
+luciferase siRNA, transfected alongside as a second non-targeting control, became the
+control for it. `data/metabolomics/lipidomics_20250319transfections.csv` accordingly has
+no Neg2 column at all: its conditions are `luc`, `cyp2b9`, `cyp2b13`, `cyp2c38`, `cyp2d9`.
+The RNA-seq of the same round keeps both Neg2 replicates, which is why the RNA side is
+fitted against Neg2 and only the lipid side falls back on luciferase.
+
+**Provenance of that explanation.** It is reported by J. Cleland (19 December 2026). No
+tracked file records the loss: Table S19 shows `n_control = 2` and `excluded_samples =
+none` for 2025-03-19 because those columns describe the RNA-seq, where both replicates
+survive, and `scripts/figures/figure_s15.R` states that no exclusion is recorded in the
+round metadata. It is noted here so the two-control structure is not read as an error and
+not silently "corrected" in a later pass. Excluding luciferase from the analysis would
+remove the 2025-03-19 lipid round outright, and with it the only lipid data for Cyp2b13.
+
+`scripts/workflows/38_target_expression_gate.R` encodes the split as
+`LIP_CONTROL <- c("2025-03-19" = "luc", "2025-03-25" = "neg2")`, and every row of
+`round1_lipid_fits.csv` carries the control it was fitted against in a `control` column.
+
 ## Actual inputs and ordering by mode
 
 | Input | Zonal mode | Global-only mode | Producer |
