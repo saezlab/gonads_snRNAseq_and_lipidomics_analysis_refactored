@@ -1188,7 +1188,7 @@
       "sections": [
         "06"
       ],
-      "title": "Diet-sensitive gene–lipid links",
+      "title": "Stable and diet-sensitive gene–lipid links",
       "state": "output",
       "workflows": [
         "14",
@@ -1205,7 +1205,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
       ],
-      "note": "Shows the diet-sensitive links only; the stable links (uncorrected p <= 0.05 on both diets in the same direction) stay in stable_links.csv and network_links.csv. Diet-sensitive links are the saved Workflow 16 examples. No single correlation passes BH q <= 0.05. Workflow 6BE_manuscript draws the diet-sensitive links as trajectories against the lipid response.",
+      "note": "Stable links have an uncorrected p <= 0.05 on both diets in the same direction; the gene with the most in each sex and zone is shown. Diet-sensitive links are the saved Workflow 16 examples. No single correlation passes BH q <= 0.05. Workflow 6BE_manuscript draws the diet-sensitive links as trajectories against the lipid response.",
       "producer": "16"
     },
     {
@@ -3889,7 +3889,7 @@
       "13": "4e9264217e6076497425859db67f7db4069b8b63c9b94e0380ab55972b7e1d2d",
       "14": "cfd04a49d43c00d0cd683355d987bc3f042343fa190d8264f93bda699cc19d83",
       "15": "5c0a00e3c4f0c9c1b481192604741c38b243917a223c0e68621f3b760eafd472",
-      "16": "461b13d8efd8aded0a33110304d8b08294b9538c38e0c549be03c54c17ec3459",
+      "16": "661cd5aefd64f4863add01509ddad46ed7ca71feb62c4040cd1a14230ed34d76",
       "17": "8eee3c38e771221bb588af3f86257af754e8b58ee4902200708adcece9c8ab5c",
       "18": "5dc6184e2511547c2358a8246d24b1cc487244a74a2ca0de014a32c13c58332e",
       "19": "6e354e36cc06faf2918c6a718dde664db82a723347e3b97e9717ca11c4a2cb75",
