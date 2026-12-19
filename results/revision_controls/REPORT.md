@@ -18,8 +18,9 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 8 | MALDI contrasts resampled at the animal level | `scripts/workflows/42_maldi_resampled_contrasts.R` | `task08_maldi_resampling/` | done (premise did not hold; one rule fails) |
 | 9 | Mediation: gonadal sex to enzyme to lipid | `scripts/workflows/43_mediation_sex_enzyme_lipid.R` | `task09_mediation/` | done (negative; claim gate closed) |
 | 10 | Out-of-sample prediction across cohorts | — | — | dropped 19 December 2026 by decision; never run, no result |
-| 11, 13 | Public data (Rampersaud, GTEx) | — | — | queued |
-| 12 | Public data (Pewzner-Jung magnitude source) | — | — | held, awaiting a ruling on the accession |
+| 11 | Public data: sex-biased liver chromatin (Rampersaud) | `scripts/workflows/46_waxman_dhs_sex_chromatin.R` | `task11_waxman_dhs/` | in progress |
+| 12 | Public data (Pewzner-Jung / CerS2 magnitude source) | — | — | dropped 19 December 2026 by decision; never run, no result |
+| 13 | Public data: human liver sex differences (GTEx v8) | — | — | dropped 19 December 2026 by decision; never run, no result |
 
 ---
 
@@ -1944,3 +1945,37 @@ prespecified decision rule, and the inventory files were moved out of the
 repository to `fcgl_paper/misc/records/dropped_rc10_20261219/`.
 
 No claim in the manuscript or the response letter rests on this task.
+
+
+---
+
+## Tasks 12 and 13 — dropped, not run
+
+Both were dropped on 19 December 2026 by decision, before either produced any
+result. Recorded here so the gaps are visible rather than silent.
+
+**Task 12, the CerS2 magnitude source.** The task was conceived as an external
+anchor for a claim about zonated sphingolipid synthesis, on the strength of
+CerS2 being reported as periportal. Our own data do not support that premise:
+in the FCG hepatocytes Cers2 is essentially unzonated (portal versus central
+t = 1.41) and only mildly male-biased (t = 3.06), while the ceramide synthase
+that is strongly zonated and strongly sex-biased in our hands is Cers6
+(t = 11.42 and t = -13.75). No ceramide synthase is among the 173 sex-polarised
+zonation genes. The external perturbation therefore targets a different enzyme
+from the one our claim concerns, and the question it would have asked has
+already been answered on our own per-mouse data by Task 9 and by the C22
+chain analysis. The candidate dataset was nonetheless inventoried in full
+before the task was dropped, and the findings are preserved so that no one
+repeats the work: GSE102938 (Bickert et al. 2018, doi 10.1016/j.bbalip.2018.04.006)
+mislabels its genotypes in the GEO `condition` field, where `delHox` is the null
+and `delneo` is the floxed control; its single Cers2 probe does not read as a
+knockout; its mice are male and carry hepatocellular carcinoma by eight weeks.
+
+**Task 13, human liver sex differences in GTEx v8.** Redundant. The manuscript
+already carries a human comparison at hepatocyte resolution from human
+single-nucleus data, and an earlier bulk human liver comparison was made and
+then retired in favour of it (Workflow 09). A GTEx analysis would have been a
+third human comparison, in bulk, with a worse cell-type match than the one of
+record.
+
+No claim in the manuscript or the response letter rests on either task.
