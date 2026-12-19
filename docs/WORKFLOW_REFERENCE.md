@@ -65,6 +65,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [33](#workflow-33) | Executable; verified run 17 December 2026 | [33_gdx_hormone_zonation.R](../scripts/workflows/33_gdx_hormone_zonation.R) | [33_gdx_hormone_zonation.md](workflow_plans/33_gdx_hormone_zonation.md) |
 | [34](#workflow-34) | Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218) | [34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R) | [34_chain_length_cohorts.md](workflow_plans/34_chain_length_cohorts.md) |
 | [35](#workflow-35) | Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219) | [35_knockdown_network_cross_scoring.R](../scripts/workflows/35_knockdown_network_cross_scoring.R) | [35_knockdown_network_cross_scoring.md](workflow_plans/35_knockdown_network_cross_scoring.md) |
+| [35b](#workflow-35b) | Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv, 10,000 draws, seed 20261219) | [35b_cross_scoring_class_preserving_null.R](../scripts/workflows/35b_cross_scoring_class_preserving_null.R) | [35b_cross_scoring_class_preserving_null.md](workflow_plans/35b_cross_scoring_class_preserving_null.md) |
 
 ## Workflow 00
 
@@ -2973,3 +2974,48 @@ Rscript scripts/workflows/35_knockdown_network_cross_scoring.R --output=<fresh_d
 - Cyp2d9 is nominally null on its own Figure 3 set (-0.46, p = 0.65) but significant after double-centring (q = 2.0e-3), because its knockdown shifts the whole network positively. That is a statement about its row, not a rescue of the Figure 3F claim.
 
 **Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv](../results/revision_controls/task01_knockdown_cross_scoring/own_gene_specificity.csv).
+
+
+## Workflow 35b
+
+**Class-preserving permutation null for Workflow 35 (revision control, Task 1 sensitivity) — Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv, 10,000 draws, seed 20261219)**
+
+Repeat the Workflow 35 own-gene specificity test with the lipid-label permutation restricted to within lipid class, and report the two nulls side by side. Lipids of the same class are correlated in both the in vivo r vector and the knockdown t vector, so a free permutation could in principle give an anti-conservative null; this run settles whether it does.
+
+**Entry:** `scripts/workflows/35b_cross_scoring_class_preserving_null.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 1 sensitivity: the Workflow 35 own-gene permutation test repeated with the lipid relabelling restricted to within lipid class. The class-preserving null is narrower than the free one, so the reported p values are the conservative ones and all five verdicts stand. No panel or supplementary table of its own; output in results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** Shares Workflow 35's closed-form ULM and its reproduction check against the tracked decoupleR scores. The point estimates (own_residual) are identical to Workflow 35's by construction; only the null changes.
+
+**Writes / overwrite behavior:** Writes only sensitivity_class_preserving_null.csv under --output; it is placed beside the Workflow 35 results it checks and replaces any earlier copy.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
+| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | <br>Tracked. |
+| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Two-null comparison, one row per design gene | `<output>/sensitivity_class_preserving_null.csv` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+The saved run: free and class-preserving p and BH q for all five design genes.
+
+```sh
+Rscript scripts/workflows/35b_cross_scoring_class_preserving_null.R --output=results/revision_controls/task01_knockdown_cross_scoring --permutations=10000
+```
+
+**Important distinctions:**
+
+- Lipid class is the token before "(" in the lipid ID: 661 lipids in 26 classes, nine of them singletons. A singleton is a fixed point under the class-preserving permutation, which is the conservative behaviour.
+- Result: the class-preserving null is NARROWER than the free one (sd ratio 0.65 to 0.85), so Workflow 35's free permutation is the conservative choice, not the anti-conservative one. All five verdicts are unchanged at 0.05. The largest move is Cyp2d9, BH q 0.0020 to 0.0147, still passing.
+- This is a sensitivity analysis, not a replacement: the reported p values in the Task 1 report remain Workflow 35's.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv](../results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv).

@@ -68,12 +68,52 @@ sirna_round_results <- function(input, round, control) {
     roster = transform(fit$metadata, round = round))
 }
 
-sirna_efficiency_table <- function(summary, ulm_path, reference_path) {
+# Table S19 reports the matched-lipid ULM, the statistic Figure 3F (Cyp2c38)
+# and Figure S14E (Cyp2d9) plot: the univariate fit is restricted to the lipids
+# the in vivo network assigns to the knocked-down gene, rather than run across
+# all 661 measured lipids with a weight of zero outside the set. Table S9 keeps
+# the whole-matrix scores and supplies the roster of genes that carry lipid
+# edges at all.
+sirna_matched_ulm <- function(knockdown_path, network_path, genes, figure_path) {
+  source("scripts/core/validation_fig3fg.R", local = TRUE)
+  t_table <- cohort_csv(knockdown_path)
+  sif <- cohort_csv(network_path)
+  msp_require(sif, c("node1", "node2", "mor"))
+  network <- stats::setNames(sif[c("node1", "node2", "mor")], c("source", "target", "mor"))
+  fig3fg_check_inputs(t_table, network, genes, "Table S19")
+  fits <- lapply(genes, function(gene) {
+    fit <- fig3fg_matched_ulm(t_table, network, gene, paste0("Table S19 (", gene, ")"))
+    data.frame(gene = gene, n_matched_lipids = fit$n_matched_lipids,
+      ulm_score = fit$score, ulm_p = fit$p_value)
+  })
+  matched <- do.call(rbind, fits)
+  # The two genes those panels plot must come out at the saved panel values.
+  figure <- cohort_csv(figure_path)
+  msp_require(figure, c("gene", "n_matched_lipids", "ULM_score", "nominal_ULM_p"), "gene")
+  shared <- match(figure$gene, matched$gene)
+  stopifnot(!anyNA(shared))
+  check <- all.equal(matched[shared, c("n_matched_lipids", "ulm_score", "ulm_p")],
+    stats::setNames(figure[c("n_matched_lipids", "ULM_score", "nominal_ULM_p")],
+      c("n_matched_lipids", "ulm_score", "ulm_p")),
+    check.attributes = FALSE, tolerance = 1e-8)
+  if (!isTRUE(check)) stop("Table S19 matched-lipid ULM differs from the saved matched-lipid panel values: ",
+    paste(check, collapse = "; "), call. = FALSE)
+  message("Matched-lipid ULM recomputed for ", nrow(matched), " April targets (",
+    paste(matched$n_matched_lipids, collapse = ", "), " matched lipids); saved panel values reproduced.")
+  matched
+}
+
+sirna_efficiency_table <- function(summary, ulm_path, reference_path, knockdown_path,
+                                   network_path, figure_path) {
   ulm <- cohort_csv(ulm_path)
   msp_require(ulm, c("source", "condition", "score", "p_value"), c("source", "condition"))
+  matched <- sirna_matched_ulm(knockdown_path, network_path,
+    sort(ulm$source[tolower(ulm$source) == ulm$condition]), figure_path)
   on_target <- ulm |>
     dplyr::filter(tolower(source) == condition) |>
-    dplyr::transmute(round = "2025-04-23", gene = source, ulm_score = score, ulm_p = p_value)
+    dplyr::select(gene = source) |>
+    dplyr::left_join(matched, by = "gene", relationship = "one-to-one") |>
+    dplyr::transmute(round = "2025-04-23", gene, ulm_score, ulm_p)
   table <- summary |>
     dplyr::left_join(on_target, by = c("round", "gene"), relationship = "many-to-one") |>
     dplyr::mutate(status = dplyr::case_when(
@@ -101,6 +141,17 @@ sirna_efficiency_table <- function(summary, ulm_path, reference_path) {
   table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
     "Table S15 (as Elovl1 KD)", "Table S15; Fig. S12A\u2013D")
   reference$lipid_outcome[csb334] <- table$lipid_outcome[csb334]
+  # The handoff carried the whole-matrix ULM for the three April targets that
+  # sit in the global network. The table now reports the matched-lipid fit
+  # instead, so that the number here is the one Figures 3F and S14E show; the
+  # ULM columns of those rows are checked against the saved panel values in
+  # sirna_matched_ulm() and are skipped here.
+  rescored <- !is.na(table$ulm_score)
+  stopifnot(sum(rescored) == nrow(matched), all(table$round[rescored] == "2025-04-23"),
+    !anyNA(reference$ulm_score[rescored]))
+  for (column in c("ulm_score", "ulm_p", "lipid_outcome")) {
+    reference[[column]][rescored] <- table[[column]][rescored]
+  }
   difference <- all.equal(table, reference, tolerance = 1e-8)
   if (!isTRUE(difference)) stop("Recomputed Table S19 differs from the handoff: ", paste(difference, collapse = "; "),
     call. = FALSE)
@@ -179,6 +230,9 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     csb334 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv",
     csb336 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv",
     ulm = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
+    knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
+    network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
+    "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
     "table-s19" = file.path(input, "exports/TableS19_knockdown_efficiency_all_rounds.csv"))
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)
@@ -197,7 +251,8 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
       inputs[["csb336-metadata"]]))
   results <- Map(sirna_round_results, rounds, names(rounds), c("neg2", "neg2", "neg2", "Neg2", "Neg2"))
   table <- sirna_efficiency_table(dplyr::bind_rows(lapply(results, function(round) round$summary)),
-    inputs[["ulm"]], inputs[["table-s19"]])
+    inputs[["ulm"]], inputs[["table-s19"]], inputs[["knockdown"]], inputs[["network"]],
+    inputs[["fig3fg"]])
   points <- dplyr::bind_rows(lapply(results, function(round) round$points))
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
@@ -206,5 +261,5 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
-      "Table S19 verifies all targets and reports the saved April Workflow 07 lipid outcomes."))
+      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 3F and S14E."))
 }

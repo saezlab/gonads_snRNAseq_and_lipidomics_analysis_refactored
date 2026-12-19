@@ -456,18 +456,33 @@ remaining at most 0.5. A mean Neg2 CPM below 0.1 makes the target unassessable.
 Targets with mean control CPM from 0.1 to below 1 receive a low-expression flag.
 
 The replay checks all 27 rows against the supplied Table S19, including both
-genes for the dual Pld1/Pld2 siRNA and the three on-target April ULM values
-from [Workflow 07](07_validation_experiments.md). There are 21 efficient,
+genes for the dual Pld1/Pld2 siRNA. There are 21 efficient,
 two inefficient and four unassessable target rows. The largest absolute
 difference across the fitted log fold change, nominal p and BH q columns
 was below `2.5e-14`. The verified summary is the
 [current Table S19](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv).
 
+Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
+is the **matched-lipid** ULM, the statistic
+[Figure 3F](../../results/current_panels.md#fig3f) and
+[Figure S14E](../../results/current_panels.md#figs14e) plot: the univariate fit
+is restricted to the 210 lipids the in vivo network assigns to the gene, rather
+than run across all 661 measured lipids with a weight of zero outside the set.
+Cyp2b9 −2.47 (p = 0.014), Cyp2c38 −4.27 (p = 3e−5), Cyp2d9 −0.37 (p = 0.71).
+The replay recomputes it with `decoupleR::run_ulm` through
+`fig3fg_matched_ulm()` in [scripts/core/validation_fig3fg.R](../../scripts/core/validation_fig3fg.R)
+and stops unless Cyp2c38 and Cyp2d9 come out at the saved
+`Fig3FG_matched_ULM.csv` values. `TableS9_global_knockdown_ULM.csv` keeps the
+whole-matrix scores (−2.43, −4.00, −0.46) and now only supplies the roster of
+genes that carry lipid edges at all; the handoff check skips the three ULM
+columns of those rows for the same reason it skips the CSB334 lipid outcomes.
+
 | Default source | Overrides |
 | --- | --- |
 | Handoff `large_transfer/primary_heps_rnaseq/` under each March or April round, with its symbol count matrix and `metadata.csv` | `--march19`, `--march19-metadata`, `--march25`, `--march25-metadata`, `--april`, `--april-metadata` |
 | Local `../original_datasets/bulk_rnaseq/` CSB334 and CSB336 length-scaled counts | `--csb334`, `--csb336` and optional `--csb334-metadata`, `--csb336-metadata` |
-| Released Workflow 07 `TableS9_global_knockdown_ULM.csv` | `--ulm` |
+| Released Workflow 07 `TableS9_global_knockdown_ULM.csv` (roster of on-target genes that carry lipid edges) | `--ulm` |
+| Released Workflow 07 `knockdown_t_table.csv`, `hepatocyte_gene_lipid_network_full_SIF.csv` and `fig3fg_matched/Fig3FG_matched_ULM.csv` (matched-lipid ULM and its check) | `--knockdown`, `--network`, `--fig3fg` |
 | Handoff `exports/TableS19_knockdown_efficiency_all_rounds.csv` | `--table-s19` |
 | Optional public `E-MTAB-17079.sdrf.txt` | `--april-sdrf` |
 
