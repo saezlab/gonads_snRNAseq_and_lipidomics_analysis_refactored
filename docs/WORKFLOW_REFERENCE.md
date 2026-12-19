@@ -69,6 +69,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [36](#workflow-36) | Executable; verified run 19 December 2026 (results/revision_controls/task02_shared_transfection_response, 10,000 permutations, seed 20261219) | [36_shared_transfection_response_lipids.R](../scripts/workflows/36_shared_transfection_response_lipids.R) | [36_shared_transfection_response_lipids.md](workflow_plans/36_shared_transfection_response_lipids.md) |
 | [37](#workflow-37) | Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative. | [37_within_arm_dose_response.R](../scripts/workflows/37_within_arm_dose_response.R) | [37_within_arm_dose_response.md](workflow_plans/37_within_arm_dose_response.md) |
 | [38](#workflow-38) | Executable; verified run 19 December 2026 (results/revision_controls/task04_target_expression_gate). Reproduces all seven tracked round-2 scores to 5.3e-15. | [38_target_expression_gate.R](../scripts/workflows/38_target_expression_gate.R) | [38_target_expression_gate.md](workflow_plans/38_target_expression_gate.md) |
+| [39](#workflow-39) | Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative. | [39_within_sex_gene_lipid_correlations.R](../scripts/workflows/39_within_sex_gene_lipid_correlations.R) | [39_within_sex_gene_lipid_correlations.md](workflow_plans/39_within_sex_gene_lipid_correlations.md) |
 
 ## Workflow 00
 
@@ -3182,3 +3183,57 @@ Rscript scripts/workflows/38_target_expression_gate.R --output=<dir> --gate=0.1
 - The March rounds have two replicates per arm; their FDR counts are compared within a round, never across rounds on absolute scale.
 
 **Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task04_target_expression_gate/gate_summary.csv](../results/revision_controls/task04_target_expression_gate/gate_summary.csv), [results/revision_controls/task04_target_expression_gate/reproduction_check.csv](../results/revision_controls/task04_target_expression_gate/reproduction_check.csv).
+
+
+## Workflow 39
+
+**Within-sex gene-lipid correlations (revision control, Task 5) — Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative.**
+
+Recompute all 636,732 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 3F and S14E validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.
+
+**Entry:** `scripts/workflows/39_within_sex_gene_lipid_correlations.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S14E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** The pooled recomputation must return all 636,732 published coefficients to within 1e-10, and the pooled rescoring must return both tracked matched-lipid ULM scores to within 1e-8; either failing stops the run. The verified run reached 1.0e-15 and 5.3e-15. The ULM itself is not reimplemented: the workflow calls fig3fg_matched_ulm, the function the panels use. Every stratum's summary carries the median |r| that stratum's sample size produces under independence, so a within-sex median is not read as a weakened signal when it is the noise floor.
+
+**Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Global gene-lipid network<br>The edge roster and the published coefficient the recomputation must return. 769 genes x 828 lipid targets. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples; the same matrix Workflow 04 correlated. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | <br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of every edge, one row per mouse; log2 transformed here exactly as Workflow 04 does. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
+| RNA sample metadata<br>Gonadal type per sample: 21 Ovaries and 22 Testes, the strata the edges are recomputed in. | `data/RNA/meta_data_df.csv` | curated<br>all | <br>Tracked. |
+| Knockdown lipid limma t<br>The readout for the ULM rescoring; the weights change between networks and nothing else does. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
+| Tracked Figure 3F / S14E matched-lipid ULM<br>The two published scores the pooled rescoring must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | <br>Tracked. |
+| Selected zonation genes<br>The sex-polarised zonation-biased genes and their contexts. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| One Figure 5 zonal network<br>Checked against a recomputation inside one gonad type, to verify that the zonal networks are within-sex by construction. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | <br>Tracked. |
+| FCG zone pseudobulk counts<br>Supplies the ovaries-pericentral expression for that check. The matrix the published zonal networks used, data/RNA/scaled_RNA_zonation.csv, is not tracked. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+| Per-edge coefficients and covariance split | `<output>/edge_coefficients.csv.gz`<br>`<output>/undefined_edges.csv` | --output |
+| Summaries | `<output>/stratum_summary.csv`<br>`<output>/class_summary.csv`<br>`<output>/ulm_validation_by_network.csv`<br>`<output>/zonal_network_check.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figure | `<output>/Task5_within_sex.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: four coefficients and a covariance split for every edge, the summaries, the rescoring and both figure pages (about three minutes).
+
+```sh
+Rscript scripts/workflows/39_within_sex_gene_lipid_correlations.R --output=results/revision_controls/task05_within_sex_correlations
+```
+
+**Important distinctions:**
+
+- The Figure 5 zonal networks are not recomputed because they are built inside one gonad type and one zone already, so they are within-sex by construction. That design is checked, not asserted: cormat_ova_central recomputed from the tracked zone pseudobulk over the 21 ovaries-pericentral animals agrees with the published weights at r = 0.981, median |difference| 0.014 over 14,059 edges.
+- REPOSITORY GAP: the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv (scripts/core/engines/05_zonation_analysis_legacy.R, line 83), which is not tracked and is not on disk. The Figure 5 edge weights are not exactly recomputable from the public repository.
+- Edges whose gene has no variance inside a stratum have no coefficient there: 2,484 edges over 3 genes in females, 3,312 over 4 genes in males. They are carried as missing and counted.
+- The partial correlation adjusts for gonadal sex only, not for sex chromosome complement, which the FCG design varies independently.
+- edge_coefficients.csv.gz is written at six significant digits, far more than the analysis uses, to keep the file inside the repository's size rule.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task05_within_sex_correlations/stratum_summary.csv](../results/revision_controls/task05_within_sex_correlations/stratum_summary.csv), [results/revision_controls/task05_within_sex_correlations/ulm_validation_by_network.csv](../results/revision_controls/task05_within_sex_correlations/ulm_validation_by_network.csv).

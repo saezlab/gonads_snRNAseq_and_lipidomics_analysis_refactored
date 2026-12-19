@@ -11,7 +11,7 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 2 | Does the shared transfection response explain the lipid side? | `scripts/workflows/36_shared_transfection_response_lipids.R` | `task02_shared_transfection_response/` | done |
 | 3 | Within-arm dose-response on knockdown depth | `scripts/workflows/37_within_arm_dose_response.R` | `task03_within_arm_dose_response/` | done (negative) |
 | 4 | Target-expression gate, applied symmetrically | `scripts/workflows/38_target_expression_gate.R` | `task04_target_expression_gate/` | done |
-| 5 | Within-sex gene-lipid correlations | — | — | not started |
+| 5 | Within-sex gene-lipid correlations | `scripts/workflows/39_within_sex_gene_lipid_correlations.R` | `task05_within_sex_correlations/` | done (negative) |
 | 6 | Composition-adjusted and continuous zonation | — | — | not started |
 | 7 | Internal-standard renormalisation | — | — | not started |
 | 8 | MALDI contrasts resampled at the animal level | — | — | not started |
@@ -657,3 +657,170 @@ the 5 CPM gate marked, hits filled.
 - The 5 CPM gate is one threshold. It was fixed before any hit rate was computed
   and the manuscript's own 0.1 CPM threshold is reported beside it; neither was
   revised after seeing the outcome.
+
+---
+
+## Task 5 — Within-sex gene-lipid correlations
+
+### The question
+
+Every edge of the Figure 3 network is a Pearson correlation across 43 FCG
+animals whose dominant axis of variation is gonadal sex. A gene that is high in
+males and a lipid that is high in males will correlate strongly whether or not
+they have anything to do with each other. This task recomputes every edge
+within each sex and as a partial correlation adjusting for gonadal sex, and
+splits each edge's covariance into its between-sex and within-sex parts.
+
+### Inputs
+
+The edges are the tracked ones; only the coefficient is recomputed, from the
+two matrices Workflow 04 used — the hepatocyte pseudobulk `scaled_RNA` split
+files and the cleaned FCG lipid table — over the same 43 paired animals
+(21 gonadal females, 22 gonadal males). All 828 targets of the tracked network
+are present in the lipid table, so all 636,732 edges are recomputed.
+
+### Verification of the implementation
+
+| Check | Values compared | Max absolute difference |
+|---|---|---|
+| Recomputed vs tracked Figure 3 edge coefficients | 636,732 | 1.0e-15 |
+| Recomputed vs tracked Figure 3F / S14E matched-lipid ULM | 2 | 5.3e-15 |
+
+The within-sex numbers below are therefore the same quantity as the published
+one, measured in a subset, and not a reimplementation of it.
+
+### Plan and decision rule, fixed before any result
+
+Four coefficients per edge: pooled (43), female (21), male (22), and partial
+(43, both variables residualised on the gonadal-sex indicator, which for a
+binary covariate is the sex-adjusted correlation). The rule, fixed in advance:
+the pooled network rests on shared sex bias rather than within-sex coupling if,
+over the edges the published network would display (pooled |r| >= 0.65), **both**
+the median |within-sex r| is below 0.30 **and** fewer than 25% of those edges
+keep |r| >= 0.65 in both sexes.
+
+### Result (b) — the verdict is shared sex bias, on both criteria
+
+| Stratum | Edges at \|r\| >= 0.65 | Median \|r\| | Median \|r\| under independence | r with pooled | Median \|r\| on the displayed edges |
+|---|---|---|---|---|---|
+| pooled (43) | 13,360 | 0.192 | 0.106 | 1 | 0.711 |
+| female (21) | 3,138 | 0.171 | 0.156 | 0.409 | 0.228 |
+| male (22) | 7,238 | 0.188 | 0.152 | 0.438 | 0.251 |
+| partial, sex adjusted (43) | 806 | 0.133 | 0.107 | 0.555 | 0.198 |
+
+On the 13,360 displayed edges the median |within-sex r| is **0.238** (rule:
+< 0.30) and only **1.1%** keep |r| >= 0.65 in both sexes (rule: < 25%). Both
+criteria are met, so the fixed verdict is **shared sex bias**.
+
+The "median |r| under independence" column is the median |r| a stratum of that
+size produces when nothing is going on at all. Across all 636,732 edges the
+within-sex medians (0.171 and 0.188) sit barely above that noise floor (0.156
+and 0.152): within a sex, the network as a whole is close to what independent
+data would give. On the displayed edges the within-sex coefficients are
+distinguishably above noise (0.228 and 0.251 against 0.15), so the signal does
+not vanish entirely — but it falls by two thirds from 0.711, and the
+sex-adjusted partial network keeps only 806 of 13,360 edges past the threshold.
+
+A small number of edges have no coefficient in one sex because the gene has no
+variance there (2,484 edges over 3 genes in females, 3,312 over 4 genes in
+males). They are carried as missing and counted, never dropped silently.
+
+### Result (a) — the Figure 5 zonal networks are already within-sex
+
+The zonal networks are not pooled across sex and never were. Each is built
+inside one gonad type and one zone — `05_zonation_analysis_legacy.R` correlates
+the `Pericentral_Ovaries` columns against the lipids of those same animals — so
+"recompute them within sex" has no content for them.
+
+That design was checked rather than taken on trust: the `cormat_ova_central`
+edges were recomputed from the tracked zone pseudobulk counts over the 21
+ovaries-pericentral animals alone, giving **r = 0.981 against the published
+weights** with a median absolute difference of 0.014 over 14,059 edges.
+
+**Repository gap.** Exact reproduction is not possible: the published zonal
+networks were built from `data/RNA/scaled_RNA_zonation.csv`
+(`scripts/core/engines/05_zonation_analysis_legacy.R`, line 83), which is **not
+a tracked file** and is not on disk. The Figure 5 edge weights are therefore not
+recomputable from the public repository as it stands.
+
+### Result (c) — the validation scores do not survive the within-sex networks
+
+The matched-lipid ULM of each round-2 arm, scored against each version of the
+network, with nothing else changed:
+
+| Arm | Tracked / pooled | Female network | Male network | Partial network |
+|---|---|---|---|---|
+| Cyp2c38 | **-4.27** (p = 3.0e-5) | +0.57 (p = 0.57) | -1.01 (p = 0.31) | -0.70 (p = 0.49) |
+| Cyp2b9 | -2.47 (p = 0.014) | **+3.11** (p = 2.1e-3) | +0.40 (p = 0.69) | **+3.24** (p = 1.4e-3) |
+| Cyp2d9 | -0.37 (p = 0.71) | **-4.26** (p = 3.1e-5) | **-3.50** (p = 5.8e-4) | **-4.13** (p = 5.2e-5) |
+
+This is the sharpest negative in the whole set and it has to be reported as
+one. The Cyp2c38 concordance, the paper's strongest in vitro validation, is
+carried by the across-sex component of the network: against a network built
+within either sex, or adjusted for sex, it is null. Cyp2b9 reverses sign and
+becomes significantly *positive*. Cyp2d9, which the paper reports as the
+failed arm, is the one that scores strongly in every within-sex network.
+
+Figure 5F is unaffected by this analysis for the reason given in (a): its
+network is already within-sex.
+
+Note what this does and does not say. It does not overturn Task 1 or Task 2,
+which test a different thing — whether a knockdown's lipid response is specific
+to its own gene *given* the published network. It says that the published
+network's weights, for these three genes, encode the sex difference rather than
+a within-sex gene-lipid relationship, so a knockdown that moves lipids along
+the sex axis will score well on it.
+
+### Result (d) — which classes are most sex-driven
+
+Median between-sex share of the edge covariance, by lipid class:
+
+| Highest | Share | | Lowest | Share |
+|---|---|---|---|---|
+| SHexCer | 0.992 | | DG | 0.391 |
+| GM3 | 0.953 | | FA | 0.310 |
+| Hex3Cer | 0.935 | | LPS | 0.310 |
+| SM | 0.933 | | MLCL | 0.294 |
+| LPA | 0.903 | | UDP-GlcNAc | 0.232 |
+| HexCer | 0.895 | | LPG | 0.146 |
+
+The sphingolipid and glycosphingolipid classes — exactly the classes the paper's
+sex-difference story rests on — are the ones whose gene-lipid covariance is
+almost entirely the sex difference. Glycerolipids and free fatty acids retain
+the most within-sex covariance.
+
+### Result (e) — the interpretation, as a result
+
+**Drafted paragraph.** "The gene-lipid associations we report are properties of
+the contrast between gonadal sexes rather than of variation within either sex.
+Recomputing every edge of the network separately in the 21 gonadal females and
+the 22 gonadal males leaves 1.1% of the displayed edges above the threshold used
+to draw it, and the median coefficient on those edges falls from 0.71 to 0.24,
+close to what independent data of this size would give. The same holds after
+adjusting for gonadal sex directly. We therefore read these edges as
+co-regulation: gonadal sex sets both the transcript and the lipid, and the
+network describes which genes and which lipids move together when it changes,
+not which gene controls which lipid within an animal. The sphingolipid and
+glycosphingolipid classes, where the sex difference is largest, are also the
+classes in which the within-sex covariance is smallest."
+
+### Figures
+
+`Task5_within_sex.pdf`, two pages: every edge's pooled coefficient against its
+coefficient in each stratum (hexbin, log colour scale), and the median
+between-sex covariance share per lipid class.
+
+### Caveats
+
+- 21 and 22 animals give a noise floor of |r| about 0.15. The within-sex
+  analysis cannot distinguish a weak real association from none, and that limit
+  is stated in the table rather than left implicit.
+- The partial correlation adjusts for gonadal sex only. It does not adjust for
+  sex chromosome complement, which the FCG design varies independently.
+- The covariance decomposition is exact and assumption-free, but a large
+  between-sex share is not by itself evidence against a causal within-sex
+  relationship; it says where the variance that produced the coefficient came
+  from.
+- The Figure 5 networks could not be reproduced exactly because their input
+  matrix is untracked (see (a)). The 0.981 agreement supports the design claim
+  but is not a byte-level reproduction.

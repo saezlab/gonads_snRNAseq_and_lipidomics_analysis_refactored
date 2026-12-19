@@ -3942,6 +3942,16 @@
         "05"
       ],
       "role": "Revision control, Task 4: the manuscript's culture-expression criterion applied to every knockdown arm rather than only to the one that failed. Recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and the off-target burden of every arm on one definition across all three transfection rounds. The gate removes five of the seven hits, including both Cyp2c38 arms, and control-well CPM does not predict concordance. No panel or supplementary table of its own; outputs in results/revision_controls/task04_target_expression_gate with the Task 4 section of results/revision_controls/REPORT.md."
+    },
+    {
+      "workflows": [
+        "39"
+      ],
+      "sections": [
+        "03",
+        "05"
+      ],
+      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S14E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     }
   ],
   "code_snapshot": {
@@ -3992,6 +4002,7 @@
       "36": "59273b7704c7c8e5031831d4edfa8f091bc44835959574a52fc4bfbb193b4adf",
       "37": "c02056780ca2b4785a1cfe4ebeb37ef50412bbad1a636fb6af6b7ea9a6eb041a",
       "38": "225aeed54ff70b6a835441b214ff9d19fbeabde9533651b1eef590d7f6061223",
+      "39": "34522ede64226005526a03020c746209cc885e1c882408d45248613a1ba6f62e",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
       "6BE_revised": "37c45c6684631673e39f3a3ba8e0707defd95e856bba62ec535cc93e911d4a6d",
