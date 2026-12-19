@@ -17,7 +17,7 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 7 | Internal-standard renormalisation | `scripts/workflows/41_internal_standard_renormalisation.R` | `task07_internal_standard/` | done (mixed; Figure 1D itself not testable — no standards in the FCG export) |
 | 8 | MALDI contrasts resampled at the animal level | `scripts/workflows/42_maldi_resampled_contrasts.R` | `task08_maldi_resampling/` | done (premise did not hold; one rule fails) |
 | 9 | Mediation: gonadal sex to enzyme to lipid | `scripts/workflows/43_mediation_sex_enzyme_lipid.R` | `task09_mediation/` | done (negative; claim gate closed) |
-| 10 | Out-of-sample prediction across cohorts | — | — | not started |
+| 10 | Out-of-sample prediction across cohorts | — | — | dropped 19 December 2026 by decision; never run, no result |
 | 11, 13 | Public data (Rampersaud, GTEx) | — | — | queued |
 | 12 | Public data (Pewzner-Jung magnitude source) | — | — | held, awaiting a ruling on the accession |
 
@@ -1924,3 +1924,23 @@ is reported as one.
 > is what normalising to the internal standards normally means, the threshold is met in
 > six of seven. All of this, including every negative, is in Supplementary Note X and the
 > accompanying table.
+
+---
+
+## Task 10 — Out-of-sample prediction across cohorts: dropped, not run
+
+Dropped on 19 December 2026 by decision, after the inventory and the prespecified
+plan were written but before any result existed. No scientific number was ever
+produced: the permutation run was stopped during its setup phase and nothing
+beyond the input inventory was written.
+
+Recorded here so the gap is visible rather than silent. The inventory was
+favourable — four cohorts with genuine per-sample pairing of expression and
+lipids from tracked files (FCG 43 mice, GDX 22, WDSD/CF453 28, and 20 sorted
+periportal/pericentral fractions from 10 wild-type mice on a different platform),
+731 shared network genes and 270 shared lipids — so the task was dropped for
+cost and relevance, not for want of data. The script, the plan with its
+prespecified decision rule, and the inventory files were moved out of the
+repository to `fcgl_paper/misc/records/dropped_rc10_20261219/`.
+
+No claim in the manuscript or the response letter rests on this task.
