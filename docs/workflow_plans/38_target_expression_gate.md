@@ -77,3 +77,26 @@ the reviewer letter, which do not match either statistic recomputed here.
 `expression_comparison.csv`, `expression_versus_concordance.csv`,
 `off_target_burden.csv`, `all_statistics.csv`, `Task4_gate.pdf`,
 `input_inventory.csv`, `sessionInfo.txt`.
+
+## Off-target burden across every RNAi arm in the paper (added 19 December 2026)
+
+Part (d) originally covered the three 2025 transfections. It now covers all 27
+RNA-seq arms, by reusing the tracked genome-wide limma-versus-Neg2 tables of the
+two later enzyme cohorts (Tables S20a and S20b) rather than refitting them. The
+burden definition is unchanged: a gene is target-specific if it is significant
+at FDR < 0.05 and its log2 fold change, after the across-arm shared component of
+its own experiment is removed, exceeds 1 in absolute value. The tables are keyed
+on `gene_id`; `gene_name` is not unique and keying on it silently drops arms.
+
+Two results follow. The burden is a stable property of each siRNA rather than of
+an experiment: the five genes transfected in both round 1 and round 2 keep the
+identical rank order of target-specific genes across two independent
+transfections (Spearman rho = 1.00), with Cyp2c38 the lowest in both (72 and 96)
+and Mtmr11 next (159 and 170). And the shared component is a response to
+transfection rather than to targeting: in the 19 March round the strongest
+interferon induction came not from any targeting siRNA but from the
+non-targeting luciferase control (median log2FC +2.22, against +0.59 to +1.43).
+
+Significance counts depend on replicate number, which differs between
+experiments, so counts are comparable within an experiment and the reproducible
+ranking is the stronger evidence.

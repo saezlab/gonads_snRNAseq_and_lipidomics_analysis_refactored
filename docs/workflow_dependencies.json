@@ -7275,6 +7275,26 @@
           "mode": "all",
           "role": "The five whole-matrix round-2 design scores the reproduction check must return.",
           "availability_note": "Tracked."
+        },
+        {
+          "name": "CSB334 genome-wide knockdown limma",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+          ],
+          "producer": "07",
+          "mode": "all",
+          "role": "The later enzyme cohort, already fitted against Neg2; supplies its off-target burden without refitting.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "CSB336 genome-wide knockdown limma",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
+          ],
+          "producer": "07",
+          "mode": "all",
+          "role": "The second later enzyme cohort, same treatment.",
+          "availability_note": "Tracked."
         }
       ],
       "outputs": [
@@ -7333,7 +7353,8 @@
         "The 19 March lipid contrasts use luciferase as the control because that round ran no Neg2 lipid wells. Its RNA contrasts and its Table S19 CPM use Neg2, as every other round does, and the luciferase arm is reported in the burden table but kept out of the shared-component mean.",
         "Abcb1a carries lipid edges in neither network, so no ULM of either kind exists for it and none is invented. The +4.42 the reviewer letter quotes for it is not reproducible from any tracked file.",
         "The round-1 values the letter quotes (-3.45, -2.93, -2.89) agree in sign and ordering with the scores recomputed here but not in magnitude, so the letter's numbers come from a pipeline that is not in the repository. That is recorded as an open item for the letter, not reconciled here.",
-        "The March rounds have two replicates per arm; their FDR counts are compared within a round, never across rounds on absolute scale."
+        "The March rounds have two replicates per arm; their FDR counts are compared within a round, never across rounds on absolute scale.",
+        "The off-target burden now covers all 27 RNA-seq arms in the paper: the three 2025 transfections, refitted here for round 1, and the two later enzyme cohorts CSB334 and CSB336, whose tracked limma-versus-Neg2 tables are reused rather than refitted. The burden ranking is reproducible: the five genes transfected in both round 1 and round 2 keep the identical rank order of target-specific genes across the two independent transfections (Spearman rho = 1.00), Cyp2c38 lowest in both (72 and 96) and Mtmr11 next (159 and 170). Counts depend on replicate number, which differs between experiments, so they are comparable within an experiment and the ranking is the stronger evidence."
       ],
       "evidence": [
         "results/revision_controls/REPORT.md",

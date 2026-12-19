@@ -118,6 +118,8 @@ P_ZDIR <- file.path(A5, "fcg05/networks")
 P_T13 <- file.path(A5, "supplementary_tables/TableS13_selected_zonation_genes.csv")
 P_PB <- "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv"
 P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS15D_april_knockdown_summary.csv")
+P_S20A <- file.path(A3, "supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv")
+P_S20B <- file.path(A3, "supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv")
 P_WF35 <- "results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv"
 P_RNA <- c("2025-03-19" = "data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv",
            "2025-03-25" = "data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv")
@@ -149,6 +151,8 @@ need(P_GLOB, "global (Figure 3) gene-lipid network")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_PB, "FCG hepatocyte zonal pseudobulk counts, for in vivo CPM")
 need(P_SHARED, "tracked round-2 and CSB336 off-target burden")
+need(P_S20A, "CSB334 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort")
+need(P_S20B, "CSB336 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort")
 need(P_WF35, "Workflow 35 design scores, for reproduction")
 for (ctx in CONTEXT) need(file.path(P_ZDIR, sprintf("cormat_%s_full_SIF.csv", ctx)), "zonal network")
 
@@ -436,6 +440,41 @@ burden_for_round <- function(round_label, control = "neg2", not_a_knockdown = "l
       else "computed here (the tracked analysis never covered round 1)",
     stringsAsFactors = FALSE)))
 }
+#' The same burden definition applied to a tracked limma-versus-Neg2 table.
+#' The two later enzyme cohorts (CSB334, CSB336) are already fitted and shipped
+#' as Tables S20a and S20b, so they are not refitted here; only the shared
+#' component is removed, exactly as for the three transfections above. Keyed on
+#' gene_id, which is unique; gene_name is not, and keying on it silently drops
+#' arms.
+burden_from_limma_table <- function(path, round_label) {
+  d <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+  d <- d[is.finite(d$logFC), ]
+  stopifnot(!anyDuplicated(paste(d$contrast, d$gene_id)))
+  arms <- sort(unique(d$contrast))
+  ids <- Reduce(intersect, split(d$gene_id, d$contrast))
+  L <- vapply(arms, function(a) {
+    s <- d[d$contrast == a, ]; s$logFC[match(ids, s$gene_id)] }, numeric(length(ids)))
+  rownames(L) <- ids
+  symbol <- d$gene_name[match(ids, d$gene_id)]
+  shared <- rowMeans(L)
+  ifn <- symbol %in% INTERFERON
+  do.call(rbind, lapply(arms, function(a) {
+    s <- d[d$contrast == a, ]
+    fdr <- s$adj.P.Val[match(ids, s$gene_id)]
+    sig <- !is.na(fdr) & fdr < .05
+    data.frame(round = round_label, gene = a, genes_tested = length(ids),
+      genes_fdr_05 = sum(sig),
+      r_with_shared_component = stats::cor(L[, a], shared),
+      interferon_median_log2FC = if (any(ifn)) stats::median(L[ifn, a]) else NA_real_,
+      interferon_genes_measured = sum(ifn),
+      target_specific_genes = sum(sig & abs(L[, a] - shared) > 1),
+      source = paste("computed here from the tracked limma table;",
+                     "every arm of the cohort is a knockdown, so the shared",
+                     "component is the mean over all of them"),
+      stringsAsFactors = FALSE)
+  }))
+}
+
 shared_tracked <- utils::read.csv(P_SHARED, stringsAsFactors = FALSE)
 burden <- rbind(
   do.call(rbind, lapply(names(P_RNA), burden_for_round)),
@@ -445,7 +484,9 @@ burden <- rbind(
     interferon_median_log2FC = shared_tracked$interferon_median_log2FC,
     interferon_genes_measured = lengths(strsplit(shared_tracked$interferon_genes, ";")),
     target_specific_genes = shared_tracked$target_specific_genes,
-    source = "tracked FigureS15D_april_knockdown_summary.csv", stringsAsFactors = FALSE))
+    source = "tracked FigureS15D_april_knockdown_summary.csv", stringsAsFactors = FALSE),
+  burden_from_limma_table(P_S20A, "CSB334 (2026-10)"),
+  burden_from_limma_table(P_S20B, "CSB336 (2026-11)"))
 cat("\n(d) off-target burden, every arm with RNA-seq:\n")
 print(burden[, c("round", "gene", "genes_tested", "genes_fdr_05", "r_with_shared_component",
                  "interferon_median_log2FC", "target_specific_genes")],

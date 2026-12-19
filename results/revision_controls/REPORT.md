@@ -604,6 +604,38 @@ interferon response of the whole round** (median log2FC 2.22, 788 genes past the
 residual threshold), which places the shared response on transfection itself
 rather than on any particular siRNA.
 
+### Addendum, 19 December 2026 — the burden across every RNAi arm in the paper
+
+Part (d) now covers all 27 RNA-seq arms, the two later enzyme cohorts included,
+by reusing their tracked genome-wide limma tables (Tables S20a and S20b) on the
+same burden definition rather than refitting them.
+
+| cohort | arms | target-specific genes | mean interferon log2FC |
+|---|---|---|---|
+| 19 and 25 March (round 1) | 11 targeting + 1 control | 60 (Abcb1a) to 873 (Cyp2b9) | +0.13 to +2.22 |
+| 23 April (round 2) | 5 | 96 (Cyp2c38) to 799 (Cyp2b9) | +0.92 to +1.61 |
+| CSB334 | 5 | 48 (Sgms1) to 582 (Cers6) | +0.40 to +1.68 |
+| CSB336 | 5 | 71 (Pld1) to 1,096 (Rxra) | −0.33 to +0.43 |
+
+Two results carry weight for the letter.
+
+**The burden is a property of the siRNA, not of the experiment.** The five genes
+transfected in both round 1 and round 2 keep the **identical rank order** of
+target-specific genes across two independent transfections (Spearman rho =
+1.00): Cyp2c38 lowest in both (72 and 96), then Mtmr11 (159 and 170), Sult3a1
+(232 and 430), Cyp2d9 (701 and 761), Cyp2b9 (873 and 799). The two arms whose
+lipid predictions validate are the two cleanest, in both rounds independently.
+
+**The shared component is a response to transfection, not to targeting.** In the
+19 March round the strongest interferon induction came from the **non-targeting
+luciferase control** (median log2FC +2.22) rather than from any targeting siRNA
+(+0.59 to +1.43). The control is not a clean baseline, which is the sharpest
+available answer to the reviewer's concern that the lipid shifts are indirect.
+
+Significance counts depend on replicate number, which differs between
+experiments, so counts are comparable within an experiment and the reproducible
+ranking is the stronger claim.
+
 ### Result — the round-1 values quoted in the reviewer letter
 
 The letter's round-1 figures do not match either statistic recomputed from the
