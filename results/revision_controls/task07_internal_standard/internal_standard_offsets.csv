@@ -1,0 +1,335 @@
+"cohort","ion_mode","sample","group","offset_log2"
+"CF453 (Figure 6)","neg","CF453-1_F-SD","female_sd",0.464423839542533
+"CF453 (Figure 6)","neg","CF453-2_F-SD","female_sd",0.0639108916612816
+"CF453 (Figure 6)","neg","CF453-3_F-SD","female_sd",-0.323975145902731
+"CF453 (Figure 6)","neg","CF453-4_F-SD","female_sd",0.206263433499295
+"CF453 (Figure 6)","neg","CF453-5_F-SD","female_sd",0.138307622928009
+"CF453 (Figure 6)","neg","CF453-6_F-SD","female_sd",0.0779845589144745
+"CF453 (Figure 6)","neg","CF453-7_F-SD","female_sd",-0.240083187394559
+"CF453 (Figure 6)","neg","CF453-10_F-WD","female_wd",0.00915010105530811
+"CF453 (Figure 6)","neg","CF453-11_F-WD","female_wd",-0.0809619870073259
+"CF453 (Figure 6)","neg","CF453-12_F-WD","female_wd",0.264269290690526
+"CF453 (Figure 6)","neg","CF453-13_F-WD","female_wd",-0.331882387741349
+"CF453 (Figure 6)","neg","CF453-14_F-WD","female_wd",0.272896669190983
+"CF453 (Figure 6)","neg","CF453-8_F-WD","female_wd",0.351465048063551
+"CF453 (Figure 6)","neg","CF453-9_F-WD","female_wd",-0.0647723914416218
+"CF453 (Figure 6)","neg","CF453-15_M-SD","male_sd",-0.034654522112529
+"CF453 (Figure 6)","neg","CF453-16_M-SD","male_sd",-0.107231663270325
+"CF453 (Figure 6)","neg","CF453-17_M-SD","male_sd",-0.215318082383268
+"CF453 (Figure 6)","neg","CF453-18_M-SD","male_sd",0.583312155512921
+"CF453 (Figure 6)","neg","CF453-19_M-SD","male_sd",-0.0717666293306785
+"CF453 (Figure 6)","neg","CF453-20_M-SD","male_sd",0.376447404620887
+"CF453 (Figure 6)","neg","CF453-21_M-SD","male_sd",-0.229105223401309
+"CF453 (Figure 6)","neg","CF453-22_M-WD","male_wd",-0.242875943194422
+"CF453 (Figure 6)","neg","CF453-23_M-WD","male_wd",-0.225913197622466
+"CF453 (Figure 6)","neg","CF453-24_M-WD","male_wd",0.107492884178937
+"CF453 (Figure 6)","neg","CF453-25_M-WD","male_wd",-0.266182887170753
+"CF453 (Figure 6)","neg","CF453-26_M-WD","male_wd",0.131630330870143
+"CF453 (Figure 6)","neg","CF453-27_M-WD","male_wd",-0.373958065918865
+"CF453 (Figure 6)","neg","CF453-28_M-WD","male_wd",-0.238872916836641
+"CF453 (Figure 6)","pos","CF453-1_F-SD","female_sd",0.918450699197013
+"CF453 (Figure 6)","pos","CF453-2_F-SD","female_sd",0.308955407766975
+"CF453 (Figure 6)","pos","CF453-3_F-SD","female_sd",-0.0584156578815556
+"CF453 (Figure 6)","pos","CF453-4_F-SD","female_sd",0.568110254855057
+"CF453 (Figure 6)","pos","CF453-5_F-SD","female_sd",0.625402686576543
+"CF453 (Figure 6)","pos","CF453-6_F-SD","female_sd",0.410726085701198
+"CF453 (Figure 6)","pos","CF453-7_F-SD","female_sd",0.18907789705646
+"CF453 (Figure 6)","pos","CF453-10_F-WD","female_wd",-0.49281848202733
+"CF453 (Figure 6)","pos","CF453-11_F-WD","female_wd",-0.121609484368749
+"CF453 (Figure 6)","pos","CF453-12_F-WD","female_wd",0.0468792849580453
+"CF453 (Figure 6)","pos","CF453-13_F-WD","female_wd",-0.380343752768917
+"CF453 (Figure 6)","pos","CF453-14_F-WD","female_wd",0.286412839115886
+"CF453 (Figure 6)","pos","CF453-8_F-WD","female_wd",0.185601521781868
+"CF453 (Figure 6)","pos","CF453-9_F-WD","female_wd",-0.283214576925097
+"CF453 (Figure 6)","pos","CF453-15_M-SD","male_sd",0.302550535800563
+"CF453 (Figure 6)","pos","CF453-16_M-SD","male_sd",0.099551968428095
+"CF453 (Figure 6)","pos","CF453-17_M-SD","male_sd",0.035337663075353
+"CF453 (Figure 6)","pos","CF453-18_M-SD","male_sd",1.02326483077478
+"CF453 (Figure 6)","pos","CF453-19_M-SD","male_sd",0.380637507307226
+"CF453 (Figure 6)","pos","CF453-20_M-SD","male_sd",0.766183466144668
+"CF453 (Figure 6)","pos","CF453-21_M-SD","male_sd",0.0640204177794388
+"CF453 (Figure 6)","pos","CF453-22_M-WD","male_wd",-0.891241267455277
+"CF453 (Figure 6)","pos","CF453-23_M-WD","male_wd",-0.702271847656279
+"CF453 (Figure 6)","pos","CF453-24_M-WD","male_wd",-0.339701768271571
+"CF453 (Figure 6)","pos","CF453-25_M-WD","male_wd",-0.858575078534955
+"CF453 (Figure 6)","pos","CF453-26_M-WD","male_wd",-0.357341927407301
+"CF453 (Figure 6)","pos","CF453-27_M-WD","male_wd",-0.906000424727692
+"CF453 (Figure 6)","pos","CF453-28_M-WD","male_wd",-0.819628798294438
+"Cyp2c38 KO (Figure 3)","neg","Cyp-10_F-Ctrl","F_WT",-0.134296353238719
+"Cyp2c38 KO (Figure 3)","neg","Cyp-13_F-Ctrl","F_WT",-0.166041051638826
+"Cyp2c38 KO (Figure 3)","neg","Cyp-18_F-Ctrl","F_WT",0.182459552118944
+"Cyp2c38 KO (Figure 3)","neg","Cyp-2_F-Ctrl","F_WT",0.527516758468703
+"Cyp2c38 KO (Figure 3)","neg","Cyp-22_F-Ctrl","F_WT",-0.195421770369812
+"Cyp2c38 KO (Figure 3)","neg","Cyp-26_F-Ctrl","F_WT",-0.0210427235687654
+"Cyp2c38 KO (Figure 3)","neg","Cyp-30_F-Ctrl","F_WT",-0.0833868834487355
+"Cyp2c38 KO (Figure 3)","neg","Cyp-6_F-Ctrl","F_WT",-0.0708688204131604
+"Cyp2c38 KO (Figure 3)","neg","Cyp-1_F-KO","F_KO",-0.364346310889868
+"Cyp2c38 KO (Figure 3)","neg","Cyp-14_F-KO","F_KO",0.09786476422817
+"Cyp2c38 KO (Figure 3)","neg","Cyp-17_F-KO","F_KO",-0.18821079762216
+"Cyp2c38 KO (Figure 3)","neg","Cyp-21_F-KO","F_KO",-0.00509055826566396
+"Cyp2c38 KO (Figure 3)","neg","Cyp-25_F-KO","F_KO",0.434054396687927
+"Cyp2c38 KO (Figure 3)","neg","Cyp-29_F-KO","F_KO",0.0874778586427549
+"Cyp2c38 KO (Figure 3)","neg","Cyp-5_F-KO","F_KO",-0.3181831141804
+"Cyp2c38 KO (Figure 3)","neg","Cyp-9_F-KO","F_KO",0.281677887933482
+"Cyp2c38 KO (Figure 3)","neg","Cyp-15_M-Ctrl","M_WT",0.241089968906577
+"Cyp2c38 KO (Figure 3)","neg","Cyp-19_M-Ctrl","M_WT",0.151874804170456
+"Cyp2c38 KO (Figure 3)","neg","Cyp-23_M-Ctrl","M_WT",0.298312455903403
+"Cyp2c38 KO (Figure 3)","neg","Cyp-27_M-Ctrl","M_WT",-0.0892394351157293
+"Cyp2c38 KO (Figure 3)","neg","Cyp-3_M-Ctrl","M_WT",-0.573028598961782
+"Cyp2c38 KO (Figure 3)","neg","Cyp-31_M-Ctrl","M_WT",0.0279748390174035
+"Cyp2c38 KO (Figure 3)","neg","Cyp-7_M-Ctrl","M_WT",-0.18601877754617
+"Cyp2c38 KO (Figure 3)","neg","Cyp-11_M-KO","M_KO",-0.494735720546995
+"Cyp2c38 KO (Figure 3)","neg","Cyp-12_M-KO","M_KO",-0.172913293229705
+"Cyp2c38 KO (Figure 3)","neg","Cyp-16_M-KO","M_KO",-0.00362690439068203
+"Cyp2c38 KO (Figure 3)","neg","Cyp-20_M-KO","M_KO",-0.234159374633968
+"Cyp2c38 KO (Figure 3)","neg","Cyp-24_M-KO","M_KO",-0.00844018322852236
+"Cyp2c38 KO (Figure 3)","neg","Cyp-28_M-KO","M_KO",0.0355285448535962
+"Cyp2c38 KO (Figure 3)","neg","Cyp-32_M-KO","M_KO",0.120991062307308
+"Cyp2c38 KO (Figure 3)","neg","Cyp-4_M-KO","M_KO",0.700370363691192
+"Cyp2c38 KO (Figure 3)","neg","Cyp-8_M-KO","M_KO",0.121857414359756
+"Cyp2c38 KO (Figure 3)","pos","Cyp-10_F-Ctrl","F_WT",-0.575863928335135
+"Cyp2c38 KO (Figure 3)","pos","Cyp-13_F-Ctrl","F_WT",-0.659663155389161
+"Cyp2c38 KO (Figure 3)","pos","Cyp-18_F-Ctrl","F_WT",0.311968331457699
+"Cyp2c38 KO (Figure 3)","pos","Cyp-2_F-Ctrl","F_WT",-0.113337503274973
+"Cyp2c38 KO (Figure 3)","pos","Cyp-22_F-Ctrl","F_WT",-0.850303097441181
+"Cyp2c38 KO (Figure 3)","pos","Cyp-26_F-Ctrl","F_WT",-0.918289935117272
+"Cyp2c38 KO (Figure 3)","pos","Cyp-30_F-Ctrl","F_WT",-0.531125613569852
+"Cyp2c38 KO (Figure 3)","pos","Cyp-6_F-Ctrl","F_WT",-0.712799573691242
+"Cyp2c38 KO (Figure 3)","pos","Cyp-1_F-KO","F_KO",-1.02797759848843
+"Cyp2c38 KO (Figure 3)","pos","Cyp-14_F-KO","F_KO",-0.44733843046291
+"Cyp2c38 KO (Figure 3)","pos","Cyp-17_F-KO","F_KO",-0.776646055715869
+"Cyp2c38 KO (Figure 3)","pos","Cyp-21_F-KO","F_KO",-0.774471684481533
+"Cyp2c38 KO (Figure 3)","pos","Cyp-25_F-KO","F_KO",-0.0331671545909913
+"Cyp2c38 KO (Figure 3)","pos","Cyp-29_F-KO","F_KO",-0.694183895523896
+"Cyp2c38 KO (Figure 3)","pos","Cyp-5_F-KO","F_KO",-0.562671327866632
+"Cyp2c38 KO (Figure 3)","pos","Cyp-9_F-KO","F_KO",-0.459513144409012
+"Cyp2c38 KO (Figure 3)","pos","Cyp-15_M-Ctrl","M_WT",0.259879820309244
+"Cyp2c38 KO (Figure 3)","pos","Cyp-19_M-Ctrl","M_WT",0.564734401837665
+"Cyp2c38 KO (Figure 3)","pos","Cyp-23_M-Ctrl","M_WT",0.521145133289982
+"Cyp2c38 KO (Figure 3)","pos","Cyp-27_M-Ctrl","M_WT",0.512266981943529
+"Cyp2c38 KO (Figure 3)","pos","Cyp-3_M-Ctrl","M_WT",-0.791959111210375
+"Cyp2c38 KO (Figure 3)","pos","Cyp-31_M-Ctrl","M_WT",0.0672347423668462
+"Cyp2c38 KO (Figure 3)","pos","Cyp-7_M-Ctrl","M_WT",1.32723508811101
+"Cyp2c38 KO (Figure 3)","pos","Cyp-11_M-KO","M_KO",1.51226698194353
+"Cyp2c38 KO (Figure 3)","pos","Cyp-12_M-KO","M_KO",1.07930757466742
+"Cyp2c38 KO (Figure 3)","pos","Cyp-16_M-KO","M_KO",0.734659403279977
+"Cyp2c38 KO (Figure 3)","pos","Cyp-20_M-KO","M_KO",0.547456410405829
+"Cyp2c38 KO (Figure 3)","pos","Cyp-24_M-KO","M_KO",0.429804821751556
+"Cyp2c38 KO (Figure 3)","pos","Cyp-28_M-KO","M_KO",0.091280216333498
+"Cyp2c38 KO (Figure 3)","pos","Cyp-32_M-KO","M_KO",1.01790703000328
+"Cyp2c38 KO (Figure 3)","pos","Cyp-4_M-KO","M_KO",0.172416979058905
+"Cyp2c38 KO (Figure 3)","pos","Cyp-8_M-KO","M_KO",0.779747292808516
+"GDX vehicle (3 standards)","pos","csb177-07_f_s_v","f_s_v",-0.0920400484836996
+"GDX vehicle (3 standards)","pos","csb177-11_f_s_v","f_s_v",-0.0699172375855603
+"GDX vehicle (3 standards)","pos","csb177-20_f_s_v","f_s_v",0.235190465431486
+"GDX vehicle (3 standards)","pos","csb177-24_f_s_v","f_s_v",-1.3762484774219
+"GDX vehicle (3 standards)","pos","csb177-34_f_s_v","f_s_v",0.197553423113099
+"GDX vehicle (3 standards)","pos","csb177-42_f_s_v","f_s_v",0.356102427778866
+"GDX vehicle (3 standards)","pos","csb177-02_f_g_v","f_g_v",-0.248295746454907
+"GDX vehicle (3 standards)","pos","csb177-14_f_g_v","f_g_v",0.19268586341822
+"GDX vehicle (3 standards)","pos","csb177-28_f_g_v","f_g_v",0.393261657797039
+"GDX vehicle (3 standards)","pos","csb177-36_f_g_v","f_g_v",-0.22192033103061
+"GDX vehicle (3 standards)","pos","csb177-43_f_g_v","f_g_v",-0.0699172375855603
+"GDX vehicle (3 standards)","pos","csb177-01_m_s_v","m_s_v",0.0123706735524074
+"GDX vehicle (3 standards)","pos","csb177-19_m_s_v","m_s_v",0.0601254584395381
+"GDX vehicle (3 standards)","pos","csb177-23_m_s_v","m_s_v",-0.120991422179829
+"GDX vehicle (3 standards)","pos","csb177-26_m_s_v","m_s_v",-0.124244399974916
+"GDX vehicle (3 standards)","pos","csb177-33_m_s_v","m_s_v",-0.0465847337549352
+"GDX vehicle (3 standards)","pos","csb177-41_m_s_v","m_s_v",0.216269645423019
+"GDX vehicle (3 standards)","pos","csb177-06_m_g_v","m_g_v",-0.347451213114468
+"GDX vehicle (3 standards)","pos","csb177-08_m_g_v","m_g_v",0.0970496477588849
+"GDX vehicle (3 standards)","pos","csb177-13_m_g_v","m_g_v",0.506604900334944
+"GDX vehicle (3 standards)","pos","csb177-27_m_g_v","m_g_v",0.343158745359998
+"GDX vehicle (3 standards)","pos","csb177-35_m_g_v","m_g_v",0.107237939178903
+"XX vs XO (Figure S2)","neg","YS-L1","XX",0.072676672106585
+"XX vs XO (Figure S2)","neg","YS-L15","XX",0.00400026394460617
+"XX vs XO (Figure S2)","neg","YS-L19","XX",0.357612673129619
+"XX vs XO (Figure S2)","neg","YS-L24","XX",-0.152946564117705
+"XX vs XO (Figure S2)","neg","YS-L26","XX",-0.273893829753048
+"XX vs XO (Figure S2)","neg","YS-L28","XX",0.0486346586449944
+"XX vs XO (Figure S2)","neg","YS-L29","XX",-0.244457708301017
+"XX vs XO (Figure S2)","neg","YS-L3","XX",0.0424094361972855
+"XX vs XO (Figure S2)","neg","YS-L5","XX",-0.170039353898499
+"XX vs XO (Figure S2)","neg","YS-L7","XX",0.102420105539267
+"XX vs XO (Figure S2)","neg","YS-L10","XO",-0.145651032686692
+"XX vs XO (Figure S2)","neg","YS-L11","XO",0.472713698927434
+"XX vs XO (Figure S2)","neg","YS-L12","XO",0.317726940690036
+"XX vs XO (Figure S2)","neg","YS-L13","XO",0.252995425277483
+"XX vs XO (Figure S2)","neg","YS-L14","XO",0.22016245658557
+"XX vs XO (Figure S2)","neg","YS-L2","XO",0.0621344355151443
+"XX vs XO (Figure S2)","neg","YS-L20","XO",0.0581800836922675
+"XX vs XO (Figure S2)","neg","YS-L21","XO",-0.439809352998109
+"XX vs XO (Figure S2)","neg","YS-L25","XO",-0.0930065276470451
+"XX vs XO (Figure S2)","neg","YS-L27","XO",0.0523059699663904
+"XX vs XO (Figure S2)","neg","YS-L4","XO",0.163400887608118
+"XX vs XO (Figure S2)","neg","YS-L6","XO",-0.614660625498136
+"XX vs XO (Figure S2)","neg","YS-L8","XO",-0.0134462529284107
+"XX vs XO (Figure S2)","neg","YS-L9","XO",-0.0794624599961509
+"XX vs XO (Figure S2)","pos","YS-L1","XX",0.11503392629519
+"XX vs XO (Figure S2)","pos","YS-L15","XX",0.109524019344853
+"XX vs XO (Figure S2)","pos","YS-L19","XX",0.294435701615503
+"XX vs XO (Figure S2)","pos","YS-L24","XX",-0.224895834975932
+"XX vs XO (Figure S2)","pos","YS-L26","XX",-0.353322881119464
+"XX vs XO (Figure S2)","pos","YS-L28","XX",0.0737073952562461
+"XX vs XO (Figure S2)","pos","YS-L29","XX",-0.297279191175303
+"XX vs XO (Figure S2)","pos","YS-L3","XX",0.623017968383124
+"XX vs XO (Figure S2)","pos","YS-L5","XX",-0.044883229080785
+"XX vs XO (Figure S2)","pos","YS-L7","XX",-0.0675624708018674
+"XX vs XO (Figure S2)","pos","YS-L10","XO",-0.51621885582205
+"XX vs XO (Figure S2)","pos","YS-L11","XO",0.472595836731148
+"XX vs XO (Figure S2)","pos","YS-L12","XO",0.529600789815049
+"XX vs XO (Figure S2)","pos","YS-L13","XO",0.0412367473997897
+"XX vs XO (Figure S2)","pos","YS-L14","XO",0.156336086663021
+"XX vs XO (Figure S2)","pos","YS-L2","XO",0.281881523089668
+"XX vs XO (Figure S2)","pos","YS-L20","XO",-0.005458103553309
+"XX vs XO (Figure S2)","pos","YS-L21","XO",-0.589750863833704
+"XX vs XO (Figure S2)","pos","YS-L25","XO",0.146073832534672
+"XX vs XO (Figure S2)","pos","YS-L27","XO",-0.24985976815757
+"XX vs XO (Figure S2)","pos","YS-L4","XO",0.117895821497386
+"XX vs XO (Figure S2)","pos","YS-L6","XO",-0.657058880277726
+"XX vs XO (Figure S2)","pos","YS-L8","XO",-0.125867797114786
+"XX vs XO (Figure S2)","pos","YS-L9","XO",0.170818227286828
+"Sorted hepatocytes Exp1","neg","11_M6_PP","female_periportal",-0.36616003437033
+"Sorted hepatocytes Exp1","neg","13_M7_PP","female_periportal",0.457953896208478
+"Sorted hepatocytes Exp1","neg","15_M8_PP","female_periportal",0.17156204126268
+"Sorted hepatocytes Exp1","neg","17_M9_PP","female_periportal",-0.35267042903169
+"Sorted hepatocytes Exp1","neg","19_M10_PP","female_periportal",0.712969446298766
+"Sorted hepatocytes Exp1","neg","12_M6_PC","female_pericentral",0.408854350687086
+"Sorted hepatocytes Exp1","neg","14_M7_PC","female_pericentral",0.0144600764920266
+"Sorted hepatocytes Exp1","neg","16_M8_PC","female_pericentral",0.268326168479007
+"Sorted hepatocytes Exp1","neg","18_M9_PC","female_pericentral",0.233697838268785
+"Sorted hepatocytes Exp1","neg","20_M10_PC","female_pericentral",0.0432893777183789
+"Sorted hepatocytes Exp1","neg","01_M1_PP","male_periportal",-0.859342374934474
+"Sorted hepatocytes Exp1","neg","03_M2_PP","male_periportal",0.0928580007698478
+"Sorted hepatocytes Exp1","neg","05_M3_PP","male_periportal",-0.220814655801878
+"Sorted hepatocytes Exp1","neg","07_M4_PP","male_periportal",0.226937174240284
+"Sorted hepatocytes Exp1","neg","09_M5_PP","male_periportal",0.264159552556414
+"Sorted hepatocytes Exp1","neg","02_M1_PC","male_pericentral",-0.614323741256818
+"Sorted hepatocytes Exp1","neg","04_M2_PC","male_pericentral",0.0505286502571174
+"Sorted hepatocytes Exp1","neg","06_M3_PC","male_pericentral",-0.395536980259363
+"Sorted hepatocytes Exp1","neg","08_M4_PC","male_pericentral",-0.123932923627059
+"Sorted hepatocytes Exp1","neg","10_M5_PC","male_pericentral",-0.0128154339572415
+"Sorted hepatocytes Exp1","pos","11_M6_PP","female_periportal",-0.621876903147971
+"Sorted hepatocytes Exp1","pos","13_M7_PP","female_periportal",0.397022028596982
+"Sorted hepatocytes Exp1","pos","15_M8_PP","female_periportal",0.0482055480872479
+"Sorted hepatocytes Exp1","pos","17_M9_PP","female_periportal",-0.517889748391706
+"Sorted hepatocytes Exp1","pos","19_M10_PP","female_periportal",0.754177475854895
+"Sorted hepatocytes Exp1","pos","12_M6_PC","female_pericentral",0.196381413125108
+"Sorted hepatocytes Exp1","pos","14_M7_PC","female_pericentral",-0.139986421068869
+"Sorted hepatocytes Exp1","pos","16_M8_PC","female_pericentral",0.161042289770858
+"Sorted hepatocytes Exp1","pos","18_M9_PC","female_pericentral",-0.0743981066547512
+"Sorted hepatocytes Exp1","pos","20_M10_PC","female_pericentral",0.0562307857669069
+"Sorted hepatocytes Exp1","pos","01_M1_PP","male_periportal",-0.635197666273061
+"Sorted hepatocytes Exp1","pos","03_M2_PP","male_periportal",0.312638201849397
+"Sorted hepatocytes Exp1","pos","05_M3_PP","male_periportal",-0.0122764792850916
+"Sorted hepatocytes Exp1","pos","07_M4_PP","male_periportal",0.227538837681053
+"Sorted hepatocytes Exp1","pos","09_M5_PP","male_periportal",0.444579235446351
+"Sorted hepatocytes Exp1","pos","02_M1_PC","male_pericentral",-0.459272171104981
+"Sorted hepatocytes Exp1","pos","04_M2_PC","male_pericentral",0.235188751349249
+"Sorted hepatocytes Exp1","pos","06_M3_PC","male_pericentral",-0.263138235843275
+"Sorted hepatocytes Exp1","pos","08_M4_PC","male_pericentral",-0.169702825756689
+"Sorted hepatocytes Exp1","pos","10_M5_PC","male_pericentral",0.0607339899983401
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 1","Control_KD",-0.162405871823388
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 7","Control_KD",0.00521835367528922
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 13","Control_KD",-0.0628751337530602
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 19","Control_KD",-0.396773368795648
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 2","Cers6_KD",0.222897261847367
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 8","Cers6_KD",-0.0651356354862997
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 14","Cers6_KD",0.00405919365792151
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 20","Cers6_KD",-0.0890508523189695
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 3","Elovl3_KD",0.156331898998301
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 9","Elovl3_KD",0.0870459186140682
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 15","Elovl3_KD",-0.00930956089122503
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 21","Elovl3_KD",-0.0839034527533293
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 4","Elovl6_KD",0.157043930479826
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 10","Elovl6_KD",0.0471635293828143
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 16","Elovl6_KD",0.0511585218071353
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 22","Elovl6_KD",-0.337129498707441
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 5","Scd1_KD",0.104383005732998
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 11","Scd1_KD",0.296098843727441
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 17","Scd1_KD",-0.122116785314962
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 23","Scd1_KD",0.258550911025692
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 6","Sgms1_KD",0.0606263105277574
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 12","Sgms1_KD",-0.0600303606845536
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 18","Sgms1_KD",-0.00908429362986318
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 24","Sgms1_KD",-0.0527628653178844
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 1","Control_KD",-0.293387220119603
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 7","Control_KD",0.00482478578657997
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 13","Control_KD",-0.040063195255124
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 19","Control_KD",-0.375490122905976
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 2","Cers6_KD",-0.0437473227781719
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 8","Cers6_KD",-0.284501797590076
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 14","Cers6_KD",-0.0113565006770191
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 20","Cers6_KD",-0.307145417189608
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 3","Elovl3_KD",0.294296474283714
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 9","Elovl3_KD",0.173202090074804
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 15","Elovl3_KD",0.241458569278802
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 21","Elovl3_KD",-0.0781304060394099
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 4","Elovl6_KD",0.139875199799421
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 10","Elovl6_KD",0.0662440592680458
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 16","Elovl6_KD",-0.07612376695843
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 22","Elovl6_KD",-0.528060729568592
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 5","Scd1_KD",0.300521909799249
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 11","Scd1_KD",0.545997591385875
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 17","Scd1_KD",0.0228598536282636
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 23","Scd1_KD",0.474110400657539
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 6","Sgms1_KD",0.0520276761429361
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 12","Sgms1_KD",-0.175405234778873
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 18","Sgms1_KD",0.0990595586474736
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 24","Sgms1_KD",-0.201066454891835
+"Lipid treatment Exp3 (in vitro)","neg","45_CSB335_1","VO",0.198542353861137
+"Lipid treatment Exp3 (in vitro)","neg","52_CSB335_8","VO",0.225044822265147
+"Lipid treatment Exp3 (in vitro)","neg","59_CSB335_15","VO",-0.284891844349297
+"Lipid treatment Exp3 (in vitro)","neg","66_CSB335_22","VO",-0.0775715465075972
+"Lipid treatment Exp3 (in vitro)","neg","46_CSB335_2","C16.Cer",0.0863175401950995
+"Lipid treatment Exp3 (in vitro)","neg","53_CSB335_9","C16.Cer",0.155018084614496
+"Lipid treatment Exp3 (in vitro)","neg","60_CSB335_16","C16.Cer",-0.0808594014105113
+"Lipid treatment Exp3 (in vitro)","neg","67_CSB335_23","C16.Cer",0.117231762730014
+"Lipid treatment Exp3 (in vitro)","neg","47_CSB335_3","C18.Cer",0.163919882392654
+"Lipid treatment Exp3 (in vitro)","neg","54_CSB335_10","C18.Cer",0.0739737610249769
+"Lipid treatment Exp3 (in vitro)","neg","61_CSB335_17","C18.Cer",-0.123206463024036
+"Lipid treatment Exp3 (in vitro)","neg","68_CSB335_24","C18.Cer",0.00766710926398417
+"Lipid treatment Exp3 (in vitro)","neg","48_CSB335_4","C22.Cer",0.280942474450024
+"Lipid treatment Exp3 (in vitro)","neg","55_CSB335_11","C22.Cer",0.329643972577431
+"Lipid treatment Exp3 (in vitro)","neg","62_CSB335_18","C22.Cer",0.095624997283335
+"Lipid treatment Exp3 (in vitro)","neg","69_CSB335_25","C22.Cer",0.071836135160118
+"Lipid treatment Exp3 (in vitro)","neg","49_CSB335_5","C24.Cer",-0.198700912767379
+"Lipid treatment Exp3 (in vitro)","neg","56_CSB335_12","C24.Cer",-0.174554055366198
+"Lipid treatment Exp3 (in vitro)","neg","63_CSB335_19","C24.Cer",-0.245746540846831
+"Lipid treatment Exp3 (in vitro)","neg","70_CSB335_26","C24.Cer",-0.106481112261489
+"Lipid treatment Exp3 (in vitro)","neg","51_CSB335_7","LPS",-0.122348402728839
+"Lipid treatment Exp3 (in vitro)","neg","58_CSB335_14","LPS",-0.192099022796873
+"Lipid treatment Exp3 (in vitro)","neg","65_CSB335_21","LPS",-0.00628049865856362
+"Lipid treatment Exp3 (in vitro)","neg","72_CSB335_28","LPS",-0.186659387931125
+"Lipid treatment Exp3 (in vitro)","neg","50_CSB335_6","SM",0.000687960865879411
+"Lipid treatment Exp3 (in vitro)","neg","57_CSB335_13","SM",0.228949984123137
+"Lipid treatment Exp3 (in vitro)","neg","64_CSB335_20","SM",-0.0381204756874816
+"Lipid treatment Exp3 (in vitro)","neg","71_CSB335_27","SM",-0.197881176471217
+"Lipid treatment Exp3 (in vitro)","pos","45_CSB335_1","VO",0.301552219930045
+"Lipid treatment Exp3 (in vitro)","pos","52_CSB335_8","VO",0.172966243549224
+"Lipid treatment Exp3 (in vitro)","pos","59_CSB335_15","VO",-0.277182405032832
+"Lipid treatment Exp3 (in vitro)","pos","66_CSB335_22","VO",-0.113609623421478
+"Lipid treatment Exp3 (in vitro)","pos","46_CSB335_2","C16.Cer",0.0607703790720588
+"Lipid treatment Exp3 (in vitro)","pos","53_CSB335_9","C16.Cer",0.170130765424435
+"Lipid treatment Exp3 (in vitro)","pos","60_CSB335_16","C16.Cer",-0.0797194756730182
+"Lipid treatment Exp3 (in vitro)","pos","67_CSB335_23","C16.Cer",0.144876391589658
+"Lipid treatment Exp3 (in vitro)","pos","47_CSB335_3","C18.Cer",0.262975314460761
+"Lipid treatment Exp3 (in vitro)","pos","54_CSB335_10","C18.Cer",0.145117546379865
+"Lipid treatment Exp3 (in vitro)","pos","61_CSB335_17","C18.Cer",-0.0466846647438786
+"Lipid treatment Exp3 (in vitro)","pos","68_CSB335_24","C18.Cer",-0.0900002463662819
+"Lipid treatment Exp3 (in vitro)","pos","48_CSB335_4","C22.Cer",0.46459939463611
+"Lipid treatment Exp3 (in vitro)","pos","55_CSB335_11","C22.Cer",0.600877149677546
+"Lipid treatment Exp3 (in vitro)","pos","62_CSB335_18","C22.Cer",0.236110421091162
+"Lipid treatment Exp3 (in vitro)","pos","69_CSB335_25","C22.Cer",-0.215533428726156
+"Lipid treatment Exp3 (in vitro)","pos","49_CSB335_5","C24.Cer",-0.21809875364626
+"Lipid treatment Exp3 (in vitro)","pos","56_CSB335_12","C24.Cer",-0.0148916622462245
+"Lipid treatment Exp3 (in vitro)","pos","63_CSB335_19","C24.Cer",-0.31676967456203
+"Lipid treatment Exp3 (in vitro)","pos","70_CSB335_26","C24.Cer",-0.483076194706662
+"Lipid treatment Exp3 (in vitro)","pos","51_CSB335_7","LPS",-0.0412812290116538
+"Lipid treatment Exp3 (in vitro)","pos","58_CSB335_14","LPS",-0.184259776271857
+"Lipid treatment Exp3 (in vitro)","pos","65_CSB335_21","LPS",-0.0236877339554749
+"Lipid treatment Exp3 (in vitro)","pos","72_CSB335_28","LPS",-0.17897628229106
+"Lipid treatment Exp3 (in vitro)","pos","50_CSB335_6","SM",0.0366639922058951
+"Lipid treatment Exp3 (in vitro)","pos","57_CSB335_13","SM",0.241324480367687
+"Lipid treatment Exp3 (in vitro)","pos","64_CSB335_20","SM",-0.0552626251450921
+"Lipid treatment Exp3 (in vitro)","pos","71_CSB335_27","SM",-0.498930522584484

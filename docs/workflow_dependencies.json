@@ -8283,6 +8283,193 @@
         "results/revision_controls/task09_mediation/sample_linkage.csv",
         "results/revision_controls/REPORT.md"
       ]
+    },
+    {
+      "id": "41",
+      "name": "Internal-standard renormalisation of the lipidomics (revision control, Task 7)",
+      "entrypoints": [
+        "scripts/workflows/41_internal_standard_renormalisation.R"
+      ],
+      "plan": "docs/workflow_plans/41_internal_standard_renormalisation.md",
+      "purpose": "Asks whether the lipid conclusions depend on the facility pipeline's own normalisation. Re-runs the identical species-level limma fits and lipid-class ULM after renormalising each sample to its spiked EquiSPLASH / SPLASH internal standards, in every cohort whose tracked export still carries standard rows, and reports the published arm and the renormalised arm side by side.",
+      "status": "Executable; verified run 19 December 2026. Mixed: the prespecified primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full.",
+      "inputs": [
+        {
+          "name": "FCG lipidomics export",
+          "paths": [
+            "data/metabolomics/fcg/lipidomics_fcg.csv",
+            "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Scanned for internal-standard rows and found to carry none (1,386 rows, 0 with Metabolite name beginning 'IS:' or Ontology 'IS'). This is why the Figure 1D class-level ULM cannot be renormalised; nothing was substituted for the missing standards.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "CF453 / WDSD lipidomics",
+          "paths": [
+            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Figure 6 cohort: 14 internal standards (9 negative mode, 5 positive), 1,129 lipids, 28 mice. The cohort where renormalisation changes something substantive, because a total-ion-current denominator compresses the diet effect in a steatosis model.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Cyp2c38 knockout in vivo lipidomics",
+          "paths": [
+            "data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Figure 3 cohort: 16 standards, 1,237 lipids, 32 mice. The cohort that fails the prespecified rule most clearly in the mode-split arm.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Gonadectomy lipidomics",
+          "paths": [
+            "data/metabolomics/lipidomics_gdxhr.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Vehicle arms only: 3 standards, 1,138 lipids, 22 mice. The smallest standard roster, kept because it is an in vivo sex contrast.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "XX versus XO lipidomics",
+          "paths": [
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Figure S2 cohort: 18 standards, 881 lipids, 24 mice. Carries one of the two published nulls, which holds in every arm.",
+          "availability_note": "Tracked. MS-DIAL exports with a four-line preamble before the header."
+        },
+        {
+          "name": "Sorted hepatocyte lipidomics, Experiment 1",
+          "paths": [
+            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "Figure S20 cohort: 20 standards, 914 lipids, 20 fractions. Both sex contrasts are untouched by renormalisation.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Enzyme knockdown lipidomics, Experiment 2",
+          "paths": [
+            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "In vitro knockdown cohort: 14 standards, 890 lipids, 24 wells. Passes the prespecified rule.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Lipid treatment lipidomics, Experiment 3",
+          "paths": [
+            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/RawData/RawData_curated_raw.txt"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "In vitro treatment cohort: 18 standards, 835 lipids, 28 wells. The only run that ships both a raw and a TIC-normalised export of the same injections, which is what lets the script prove the pipeline normalisation is a single per-sample scalar.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Published CF453 lipid results",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+          ],
+          "producer": "06",
+          "mode": "all",
+          "role": "Comparator. The script's pipeline arm must reproduce this table before any renormalised arm is believed; it does, over 5,645 lipid x contrast values.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Published Cyp2c38 knockout differential results",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "Second comparator, and the source of the five published signed network ULM scores the script re-derives under each normalisation.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inventory and standard roster",
+          "paths": [
+            "<output>/input_inventory.csv",
+            "<output>/internal_standards.csv",
+            "<output>/internal_standard_offsets.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Per-lipid results under both normalisations",
+          "paths": [
+            "<output>/species_level_results.csv",
+            "<output>/ulm_class_scores.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Decision rule as it fell",
+          "paths": [
+            "<output>/decision_rule.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Tidy statistics, panel and provenance",
+          "paths": [
+            "<output>/all_statistics.csv",
+            "<output>/Task7_internal_standard.pdf",
+            "<output>/sessionInfo.txt",
+            "<output>/SECTION.md"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "validation": "Three arithmetic predictions were written into the plan and then checked numerically. The pipeline normalisation is a single scalar per sample: on the one run shipping both raw and TIC exports of the same 38 injections, the largest within-sample standard deviation of log2(TIC) minus log2(raw) is 3.6e-06. A per-sample renormalisation therefore shifts every lipid's log2 fold change by one constant: the largest departure in the single-scalar arm is 1.9e-14, and it is deliberately non-zero (0.88 and 1.02) in the mode-split and class-matched arms, which apply different offsets to different blocks of lipids by construction. The class ULM carries an intercept, so a shift common to every lipid leaves the class scores unchanged to 4.4e-16. The pipeline arm reproduces the published CF453 table over 5,645 values and the published Cyp2c38 knockout log2 fold changes over 4,948 values, both to machine precision.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/41_internal_standard_renormalisation.R --quick",
+          "effect": "Skips the bootstrap intervals on the Spearman correlations; minutes."
+        },
+        {
+          "command": "Rscript scripts/workflows/41_internal_standard_renormalisation.R --output=results/revision_controls/task07_internal_standard",
+          "effect": "Full run over all seven cohorts and six normalisation arms, 2,000 bootstrap draws."
+        }
+      ],
+      "notes": [
+        "The gap, stated plainly: the FCG export carries no internal-standard rows in any tracked file, so the Figure 1D class-level ULM cannot be renormalised. The standards were spiked and are present in every later export from the same facility, but they are absent from the matrix the laboratory supplied. No proxy standard, simulated intensity or reconstructed standard was substituted.",
+        "Seven cohorts do carry standards, 103 in total, and all 103 are informative: each varies more across biological samples (CV 8.4 to 80.6 per cent) than across pooled QC injections (CV 1.1 to 28.7 per cent).",
+        "Prespecified rule, never revised: P1 class-ULM Pearson r at least 0.90, P2 every class significant under the pipeline keeps its sign, P3 no class becomes significant with the opposite sign. Primary arm IS_global, one median-of-standards offset per sample per ion mode.",
+        "The primary arm fails in three of seven cohorts and that is reported as a failure: CF453 P1 0.887, Lipid treatment Exp3 0.891, Cyp2c38 knockout 0.666 with P2 0.778 and two new opposite-sign classes.",
+        "The failures come from the ion-mode split, not from the standards. The prespecified IS_pooled arm, one offset per sample, passes the same unchanged rule in six of seven cohorts (P1 0.900 to 0.999; the knockout cohort moves from 0.666 to 0.990 and CF453 from 0.887 to 0.979). Its single failure is GDX on P3 alone, one class on a contrast the manuscript does not report.",
+        "What matters for the paper is positive. Every sex contrast keeps its pattern in every cohort: class-ULM r 0.942 to 0.999 and 95.2 to 100 per cent sign retention, with internal-standard offsets at or below 0.22 log2 and intervals spanning zero in all sex contrasts except the Western-diet one. Both published nulls hold under both normalisations: zero lipids at q below 0.05 in all four Cyp2c38 knockout contrasts and zero in the XX versus XO karyotype contrast.",
+        "New substantive finding in CF453: against the standards the Western-diet effect is about 1 log2 larger in males (+1.08, 95 per cent CI +0.73 to +1.42, p = 1.2e-06) than the TIC-normalised table reports, the expected behaviour of a total-ion-current denominator in a steatosis model. At class level, TG in the sex-by-diet interaction moves from +1.35 (q = 0.25) to +4.82 (q below 0.001): the male-specific Western-diet triacylglycerol gain becomes clearer under the standards, not weaker.",
+        "The honest cost is power, not direction: the count of lipids at BH q below 0.05 falls by roughly a quarter to a half in every cohort, because the denominator is estimated from a dozen spiked features instead of about a thousand measured ones. Effect sizes, ordering and sign are preserved.",
+        "The five published Cyp2c38 network ULM scores keep their sign under every arm, but the male-network score attenuates from -3.73 to -0.17 in the mode-split arm; that attenuation is reported rather than smoothed over."
+      ],
+      "evidence": [
+        "scripts/workflows/41_internal_standard_renormalisation.R",
+        "docs/workflow_plans/41_internal_standard_renormalisation.md",
+        "results/revision_controls/task07_internal_standard/SECTION.md",
+        "results/revision_controls/task07_internal_standard/all_statistics.csv",
+        "results/revision_controls/task07_internal_standard/decision_rule.csv",
+        "results/revision_controls/task07_internal_standard/input_inventory.csv",
+        "results/revision_controls/task07_internal_standard/internal_standards.csv",
+        "results/revision_controls/task07_internal_standard/species_level_results.csv",
+        "results/revision_controls/task07_internal_standard/ulm_class_scores.csv"
+      ]
     }
   ]
 }

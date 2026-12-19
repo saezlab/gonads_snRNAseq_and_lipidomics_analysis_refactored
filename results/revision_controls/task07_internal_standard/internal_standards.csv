@@ -1,0 +1,104 @@
+"cohort","standard","ion_mode","matched_class","cv_across_samples","cv_across_qc","uninformative"
+"CF453 (Figure 6)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",17.2870515533232,1.83520217588722,FALSE
+"CF453 (Figure 6)","IS: LPC 18:1(d7) [[M-H]-]","neg","LPC",20.9206239646838,3.15757198898732,FALSE
+"CF453 (Figure 6)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",19.974624893691,1.71107307920215,FALSE
+"CF453 (Figure 6)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",19.6266318553595,5.73981284237398,FALSE
+"CF453 (Figure 6)","IS: PE 15:0_18:1(d7) [[M-H]-]","neg","PE",20.3985939105673,2.30612491471108,FALSE
+"CF453 (Figure 6)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",19.8861515918605,5.53883727287936,FALSE
+"CF453 (Figure 6)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",16.1779166655516,3.30159452887221,FALSE
+"CF453 (Figure 6)","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M-H]-]","neg","PS",18.1819640922466,5.47818907885598,FALSE
+"CF453 (Figure 6)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",26.8214972021459,4.06571923077572,FALSE
+"CF453 (Figure 6)","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",37.6178089491711,4.95027272891423,FALSE
+"CF453 (Figure 6)","IS: DG 33:1(d7)|DG 15:0_18:1(d7) [[M+NH4]+]","pos","DG",31.8805388684711,4.86443219285259,FALSE
+"CF453 (Figure 6)","IS: PC 15:0_18:1(d7) [[M+2H]+]","pos","PC",38.514755513304,4.00937712441528,FALSE
+"CF453 (Figure 6)","IS: SM 18:1;2O/18:1(d9) [[M+H]+]","pos","SM",35.400164639361,15.3694815424993,FALSE
+"CF453 (Figure 6)","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",52.1566229133945,6.33157322181758,FALSE
+"Cyp2c38 KO (Figure 3)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",19.0743858116217,1.60205755848826,FALSE
+"Cyp2c38 KO (Figure 3)","IS: LPC 18:1(d7) [[M+CH3COO]-]","neg","LPC",18.6929387912194,3.55995607059918,FALSE
+"Cyp2c38 KO (Figure 3)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",17.7165288096272,3.28919510140889,FALSE
+"Cyp2c38 KO (Figure 3)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",18.4629827027719,6.80167093866487,FALSE
+"Cyp2c38 KO (Figure 3)","IS: PE 15:0_18:1(d7) [[M-H]-]","neg","PE",21.5131290186141,2.89662406815033,FALSE
+"Cyp2c38 KO (Figure 3)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",16.4676090598866,6.08292736210105,FALSE
+"Cyp2c38 KO (Figure 3)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",19.6728797399183,2.90278096569664,FALSE
+"Cyp2c38 KO (Figure 3)","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",21.3173822367691,2.42064379637847,FALSE
+"Cyp2c38 KO (Figure 3)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",26.1016561771037,4.00018165615933,FALSE
+"Cyp2c38 KO (Figure 3)","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",24.3943164494478,4.08284505074377,FALSE
+"Cyp2c38 KO (Figure 3)","IS: DG 15:0_18:1(d7) [[M+NH4]+]","pos","DG",22.3395726977285,3.5354641307716,FALSE
+"Cyp2c38 KO (Figure 3)","IS: SM 18:1;2O/18:1(d9) [[M+H]+]","pos","SM",25.5828873331931,9.01886746158321,FALSE
+"Cyp2c38 KO (Figure 3)","IS: PC 15:0_18:1(d7) [[M+H]+]","pos","PC",26.9966383814769,3.81335672882213,FALSE
+"Cyp2c38 KO (Figure 3)","IS: 14:0-15:1-14:0 TG(d5) [[M+H]+]","pos","TG",80.5579920084709,28.7055076169273,FALSE
+"Cyp2c38 KO (Figure 3)","IS: 14:0-17:1-14:0 TG(d5) [[M+Na]+]","pos","TG",68.1427220484698,9.17848284613769,FALSE
+"Cyp2c38 KO (Figure 3)","IS: 16:0-15:1-16:0 TG(d5) [[M+Na]+]","pos","TG",51.5740724761895,8.11273991622468,FALSE
+"GDX vehicle (3 standards)","IS: CE 18:1(d7) [[M+NH4]+]","pos","CE",37.2297997286206,6.71213436123251,FALSE
+"GDX vehicle (3 standards)","IS: LPE 18:1(d7) [[M+2H]+]","pos","LPE",21.3380927248915,3.81795476487345,FALSE
+"GDX vehicle (3 standards)","IS: SM 18:1;2O/18:1(d9) [[M+CH3OH+H]+]","pos","SM",33.0386937599655,8.98750064218773,FALSE
+"XX vs XO (Figure S2)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",15.9863419991692,12.4229632446374,FALSE
+"XX vs XO (Figure S2)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",15.5709147877569,1.33804011278398,FALSE
+"XX vs XO (Figure S2)","IS: LPC 18:1(d7) [[M-H]-]","neg","LPC",17.3527443802612,2.45958979239293,FALSE
+"XX vs XO (Figure S2)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",25.3759732555978,7.56604522320975,FALSE
+"XX vs XO (Figure S2)","IS: PE 15:0_18:1(d7) [[M-H]-]","neg","PE",23.0075214288866,2.5192583454153,FALSE
+"XX vs XO (Figure S2)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",21.5272826293138,4.92587911552952,FALSE
+"XX vs XO (Figure S2)","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M-H]-]","neg","PS",25.0640419349817,3.11222302048016,FALSE
+"XX vs XO (Figure S2)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",18.2311872778481,4.11737694577154,FALSE
+"XX vs XO (Figure S2)","IS: PC 15:0_18:1(d7) [[M-H]-]","neg","PC",21.1423891118543,4.66897488711001,FALSE
+"XX vs XO (Figure S2)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",25.3331637664986,2.10356642581006,FALSE
+"XX vs XO (Figure S2)","IS: LPE 18:1(d7) [[M+H]+]","pos","LPE",15.7296181771971,1.56370911071244,FALSE
+"XX vs XO (Figure S2)","IS: LPC 18:1(d7) [[M+H]+]","pos","LPC",15.6253104228269,1.55454347500045,FALSE
+"XX vs XO (Figure S2)","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",29.1624099686847,2.06928341318654,FALSE
+"XX vs XO (Figure S2)","IS: DG 33:1(d7)|DG 15:0_18:1(d7) [[M+NH4]+]","pos","DG",19.3838361537033,4.63032106522814,FALSE
+"XX vs XO (Figure S2)","IS: SM 18:1;2O/18:1(d9) [[M+CH3OH+H]+]","pos","SM",19.3821737560287,4.17915522428872,FALSE
+"XX vs XO (Figure S2)","IS: PC 15:0_18:1(d7) [[M+H]+]","pos","PC",20.4377319868983,2.06764114883363,FALSE
+"XX vs XO (Figure S2)","IS: 14:0-17:1-14:0 TG(d5) [[M+H]+]","pos","TG",71.2606153729806,7.65395489884088,FALSE
+"XX vs XO (Figure S2)","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",56.5448795028368,4.91243944508561,FALSE
+"Sorted hepatocytes Exp1","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",12.9489111633584,5.15243180962796,FALSE
+"Sorted hepatocytes Exp1","IS: LPC 18:1(d7) [[M+Hac-H]-]","neg","LPC",23.9570370080903,2.87030997830532,FALSE
+"Sorted hepatocytes Exp1","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",23.3607346892117,3.415324663675,FALSE
+"Sorted hepatocytes Exp1","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",23.6657426340487,7.91762254702255,FALSE
+"Sorted hepatocytes Exp1","IS: PC 15:0_18:1(d7) [[M+Hac-H]-]","neg","PC",37.5294523635308,2.82766213706083,FALSE
+"Sorted hepatocytes Exp1","IS: PE 15:0_18:1(d7) [[M-H]-]","neg","PE",25.8381512703998,6.99474759760734,FALSE
+"Sorted hepatocytes Exp1","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",21.78707029282,3.49651713814563,FALSE
+"Sorted hepatocytes Exp1","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",23.7380712914826,4.87356214545772,FALSE
+"Sorted hepatocytes Exp1","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",27.1238014319342,1.71237087583404,FALSE
+"Sorted hepatocytes Exp1","IS: SM 36:2(d9) [[M+Hac-H]-]","neg","SM",28.9888611785059,2.02059160223424,FALSE
+"Sorted hepatocytes Exp1","IS: LPC 18:1(d7) [[M+2H]+]","pos","LPC",28.9383790309934,1.72925621146297,FALSE
+"Sorted hepatocytes Exp1","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",22.0523225614224,1.12145868115887,FALSE
+"Sorted hepatocytes Exp1","IS: DG 15:0_18:1(d7) [[M+2H]+]","pos","DG",27.4139073321394,3.62804809814973,FALSE
+"Sorted hepatocytes Exp1","IS: PE 15:0_18:1(d7) [[M+H-H2O]+]","pos","PE",24.8532486723337,2.43159076504485,FALSE
+"Sorted hepatocytes Exp1","IS: SM 18:1;2O/18:1(d9) [[M+NH4]+]","pos","SM",24.746569632263,3.50046351894207,FALSE
+"Sorted hepatocytes Exp1","IS: PC 15:0_18:1(d7) [[M+H]+]","pos","PC",22.8730770768452,2.10963225964421,FALSE
+"Sorted hepatocytes Exp1","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M+H]+]","pos","PS",30.3995606904642,2.90395823763919,FALSE
+"Sorted hepatocytes Exp1","IS: PG 15:0_18:1(d7) [[M+H]+]","pos","PG",27.4506449616572,2.41461381709406,FALSE
+"Sorted hepatocytes Exp1","IS: 14:0-17:1-14:0 TG(d5) [[M+H]+]","pos","TG",52.9547878293354,8.01481342340567,FALSE
+"Sorted hepatocytes Exp1","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",25.7342504062396,1.990511235199,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",11.7035849040826,6.77904555016847,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",10.6059382998878,1.13639825699843,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: LPC 18:1(d7) [[M+CH3COO]-]","neg","LPC",10.3646351750626,2.53994832116806,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",10.934295541805,1.73347876556467,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PC 15:0_18:1(d7) [[M+Hac-H]-]","neg","PC",13.3839192633353,3.32644438697369,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",10.8600793559781,3.66584366683877,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: MG 18:1(d7) [[M+NH4]+]","pos","MG",44.2761783431847,23.3159166182018,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: LPC 18:1(d7) [[M+H]+]","pos","LPC",16.8678067823121,3.51907797865694,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: DG 33:1(d7)|DG 15:0_18:1(d7) [[M+NH4]+]","pos","DG",16.7141242934376,2.46701868002685,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: CE 18:1(d7) [[M+NH4]+]","pos","CE",16.4938989712285,12.9628094202541,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PC 15:0_18:1(d7) [[M+Na]+]","pos","PC",15.558215003865,3.85037244273075,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M+H]+]","pos","PS",18.9571099308987,7.78398036813346,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: PG 15:0_18:1(d7) [[M+Na]+]","pos","PG",18.3264467835942,9.88160648984755,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",15.3757488180749,3.20828473990731,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",12.2172384800435,4.15049635697367,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",11.9380187857299,1.90431843270097,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: LPC 18:1(d7) [[M+CH3COO]-]","neg","LPC",11.8769049974635,2.17347700023827,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",8.40795666632263,1.85922812486507,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",11.959248325604,1.8786214253469,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",12.0820185190838,1.33219595697174,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",11.8874755328924,1.73672999976738,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PC 15:0_18:1(d7) [[M+CH3COO]-]","neg","PC",15.3098211936105,1.91243908077776,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",12.0543729645021,1.91526111872858,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: MG 18:1(d7) [[M+NH4]+]","pos","MG",20.309828879169,15.9566688240735,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: LPC 18:1(d7) [[M+NH4]+]","pos","LPC",15.8920963359921,3.15279742639344,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",14.1789391792462,3.71963072317716,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: CE 18:1(d7) [[M+NH4]+]","pos","CE",24.5411941718649,9.45119308030323,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: SM 18:1;2O/18:1(d9) [[M+H]+]","pos","SM",10.8523354448626,6.27923077177722,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PC 15:0_18:1(d7) [[M+H]+]","pos","PC",10.9613335069987,1.54557553288272,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M+H]+]","pos","PS",15.3131739844249,1.80172282644146,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PG 15:0_18:1(d7) [[M+NH4]+]","pos","PG",15.7015816325302,1.1311434616762,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",18.3532477815719,3.06391545021118,FALSE
