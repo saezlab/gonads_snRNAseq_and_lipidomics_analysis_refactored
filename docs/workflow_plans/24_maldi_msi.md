@@ -2,15 +2,15 @@
 
 **Script:** `scripts/workflows/24_maldi_msi.R`<br>
 **Code:** `scripts/core/maldi_msi/` (R analysis; Python scripts that derive the committed inputs once)<br>
-**Purpose:** Test whether lipid zonation differs between female and male livers with MALDI mass spectrometry imaging and same-section Cyp2f2 RNA FISH, and render Figure 4H, Figures S20A, S21A–E and S22A–C and Table S26.
+**Purpose:** Test whether lipid zonation differs between female and male livers with MALDI mass spectrometry imaging and same-section Cyp2f2 RNA FISH, and render Figure 4H–J, Figures S20A, S21A–E and S22A–C and Table S26.
 
-**Runtime status:** Executable. It reads only the derived tables in `data/maldi_msi/` (about 9 MB) and runs in under a minute. The tables were derived once from the analysed AnnData files (see [Deriving the inputs](#deriving-the-inputs)).
+**Runtime status:** Executable. It reads only the derived inputs in `data/maldi_msi/` (about 26 MB) and runs in under a minute. Figure 4I–J are drawn by a Python script the workflow calls (`MALDI_PY`, default `python3`, with numpy and matplotlib). The tables were derived once from the analysed AnnData files (see [Deriving the inputs](#deriving-the-inputs)).
 
 ## Experiments
 
 | | Experiment 4 (primary) | Experiment 2 (independent experiment) |
 | --- | --- | --- |
-| Tissue | Tissue microarray, one 3 mm core per mouse | One whole left lateral lobe section per sex |
+| Tissue | Tissue microarray, one 6 mm core per mouse (about 5 mm of tissue at the 15 µm MALDI pitch) | One whole left lateral lobe section per sex |
 | Animals | 3 female, 3 male (cores 01/03/05 female, 02/04/06 male) | 1 female, 1 male |
 | Ions | 564 detected, 497 after the blank and vessel flags | 373 |
 | Mass accuracy | Not recalibrated, ±10 mDa | Recalibrated, ±10 ppm |
@@ -20,15 +20,16 @@
 
 The on-tissue MS/MS identifications (Figure S20B) were acquired on Experiment 4 core 04 (male). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
 
-Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I–J (zoomed crops) and S21D–E (whole sections) use Experiment 2, whose sections show the lobular pattern better than 3 mm cores.
+Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I–J show one Experiment 4 core per sex on shared scales (since 19 December 2026; before that, zoomed crops of the Experiment 2 sections); S21D–E show the whole Experiment 2 sections.
 
 ## Manuscript
 
 | Reference | Role |
 | --- | --- |
 | [Figure 4H](../../results/current_panels.md#fig4h) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions. |
-| [Figure S21D–E](../../results/current_panels.md#figs21e) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S21D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S21E: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J; the main figure now shows zoomed crops assembled outside this workflow. |
-| [Figure S22A–C](../../results/current_panels.md#figs22a) | Producer (18 December 2026). Experiment 4 zoned without Cyp2f2: zone maps (J), bile-duct orientation and per-mouse FISH–Leiden agreement (K), ion effects under both zonings (L). See [Cyp2f2-free zoning check](#cyp2f2-free-zoning-check). |
+| [Figure 4I–J](../../results/current_panels.md#fig4i) | Producer (19 December 2026). Female core 05 and male core 02 of Experiment 4: same-section Cyp2e1/Cyp2f2 RNA FISH, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 and PI 40:6 (4J), every scale shared between the sexes. See [Figure 4I–J](#figure-4ij). |
+| [Figure S21D–E](../../results/current_panels.md#figs21e) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S21D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S21E: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J, then hand-assembled zoomed crops of them until 19 December 2026. |
+| [Figure S22A–C](../../results/current_panels.md#figs22a) | Producer (18 December 2026). Experiment 4 zoned without Cyp2f2: zone maps (A), bile-duct orientation and per-mouse FISH–Leiden agreement (B), ion effects under both zonings (C). See [Cyp2f2-free zoning check](#cyp2f2-free-zoning-check). |
 | [Figure S20A](../../results/current_panels.md#figs20a) | Producer. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
 | Figure S21A | Producer (new panel). Experiment 4 per-mouse log2 PC / PP of the four Figure 4 lipids and the sex × zone interaction test. |
 | Figure S21B | Producer (new panel). Experiment 2 zonation × sex scatter, 373 ions; reproduces 54 / 50 / 55 / 42. |
@@ -82,9 +83,22 @@ So the sex differences do not depend on Cyp2f2, and the Leiden zones, if anythin
 
 ## Images
 
-Figure 4J, PI 36:2 row (18 December 2026): the hand-made crops were exported from the ¹³C isotope (m/z 862.55; located on the 862.55 image at r = 0.87 female and 0.97 male, against 0.49 and 0.78 at 861.55). `scripts/core/maldi_msi/export_fig4j_pi362_tiles.py` writes replacement tiles at the MS/MS-confirmed m/z 861.55 for the same fields, with the crops' inverted grey scale reproduced as a look-up from section quantile, to `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/figure4_artwork/`. Not part of the workflow run.
+Figure 4J, PI 36:2 row (18 December 2026): the hand-made crops were exported from the ¹³C isotope (m/z 862.55; located on the 862.55 image at r = 0.87 female and 0.97 male, against 0.49 and 0.78 at 861.55). `scripts/core/maldi_msi/export_fig4j_pi362_tiles.py` writes replacement tiles at the MS/MS-confirmed m/z 861.55 for the same fields, with the crops' inverted grey scale reproduced as a look-up from section quantile, to `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/figure4_artwork/`. Not part of the workflow run, and superseded on 19 December 2026 when 4I–J moved to Experiment 4; kept as the record of the earlier panel.
 
 Figure S21D–E show RMS-normalised intensities from the analysed AnnData (`layers/RMS_intensities`) of the Experiment 2 sections at the 15 µm MALDI pixel, with each section scaled from 0 to its 99.5th percentile so that the zonal pattern is visible in both sexes; abundance differences between the sexes are read from Figure 4H and S21A, not from colour. The FISH row is the Cyp2f2 channel resampled to the MALDI grid with the notebook's Affinder matrix and nearest-neighbour interpolation; scale bars are 500 µm. PI 36:2 is shown at m/z 861.55; the earlier panel and the Experiment 4 notebook's showcase list used the 862.55 ¹³C isotope. Their source data (`FigureS21D_display.csv`, `FigureS21E_display.csv`) give, per section and channel, the pixel column read from `data/maldi_msi/expt2/pixels.csv.gz` and the display limits; `FigureS20A_zone_pixels.csv` gives the plotted pixel count per section, method and zone. The per-pixel values stay in the tracked pixel table rather than being copied per panel.
+
+### Figure 4I–J
+
+One core per sex from Experiment 4: female core 05 and male core 02, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (Euclidean distance; female 0.07 for core 05, male 0.11 for core 02 and 0.10 for core 04, whose FISH has a fibre across it). Each tile is the same 400 × 400 MALDI-pixel square (6.0 mm) centred on the core's tissue; scale bars are 500 µm.
+
+- **FISH row.** Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light Figure 4 colour of each sex, added on black, resampled at 3.75 µm onto the MALDI square with the notebook's Affinder matrix. Display only: each channel runs from the 90th percentile of its stored per-pixel value in the opposite zone to the 90th percentile in its own zone, over the tissue of both cores, with gamma 0.7, and Cyp2e1 is drawn at 65% brightness so that pericentral reads darker than periportal. The zones of record are the pixel calls used for every statistic.
+- **Lipid rows.** RMS-normalised intensities (`layers/RMS_intensities`) in an inverted grey scale, black high, from 0 to the 99.5th percentile over both cores. PI 36:2 is m/z 861.55.
+- **Shared scales.** All six cores are on one slide, one MALDI run and one FISH scan, so the sexes share every scale (unlike S21D–E, whose two sections are on different slides). The male bias of CerP 40:1;O2 and SM 40:1;O2 (about 2.5-fold in every core) and of PI 36:2 is therefore visible in the grey level.
+- **FISH image of record.** The copy of `Image_20260612_FISH_postMALDI_15.tif` inside `James_Expt4_update.tar` reproduces the stored `fish_Cyp2e1` and `fish_Cyp2f2` of every pixel exactly. The copy in `Expt4_new/FISH_images/` differs (its Cyp2f2 channel is about a third as bright) and does not; `derive_expt4_fig4ij.py` stops unless the FISH it reads reproduces the stored values.
+- **Pixel grid.** Rows and columns are (spatial − minimum) / 15 rounded. The notebook floors the same quotient, which leaves empty rows wherever floating point puts a pixel a hair under an integer; rounding removes them without moving any pixel by more than its own width.
+- **Core size.** At the 15 µm pitch each core holds about 5 mm of tissue across (6 mm punch).
+
+Source data: `Figure4IJ_display.csv` gives, per panel, core and row, the display limits and the square cut from the core; the pixels are in `data/maldi_msi/expt4/figure4ij_cores.npz`.
 
 ## Commands
 
@@ -105,6 +119,11 @@ python3 -I scripts/core/maldi_msi/derive_expt4_means.py <maldi_msi>/Expt4_new/an
   anndatas/expt4_analysed_fish_20260803.h5ad expt4_core_zone_means_fish.csv scripts/core/maldi_msi
 # Experiment 4: per-pixel table for the Cyp2f2-free check (S22A-C)
 python3 -I scripts/core/maldi_msi/derive_expt4_pixels.py <maldi_msi>/Expt4_new/anndatas.zip data/maldi_msi/expt4/pixels.csv.gz scripts/core/maldi_msi
+# Experiment 4: the two Figure 4I-J cores (lipids, zones, Cyp2e1/Cyp2f2 FISH) on one square each; needs the extracted
+# AnnData and the FISH image of record from James_Expt4_update.tar (tifffile, scipy); stops unless the FISH reproduces obs
+python3 -I scripts/core/maldi_msi/derive_expt4_fig4ij.py expt4_analysed_fish_20260803.h5ad \
+  James_Expt4_update/FISH_images/Image_20260612_FISH_postMALDI_15.tif James_Expt4_update/FISH_images/affine_FISH_global.txt \
+  data/maldi_msi/expt4/figure4ij_cores.npz
 # Experiment 2 step 1 (h5py): section x zone means and the per-pixel values of the Figure 4 ions
 python3 -I scripts/core/maldi_msi/derive_expt2_step1.py <maldi_msi>/Expt2_new/anndatas/expt2_analysed_20260415.h5ad OUTDIR
 # Experiment 2 step 2 (tifffile): register the Cyp2f2 FISH; stops unless every pixel's zone matches the stored zone
