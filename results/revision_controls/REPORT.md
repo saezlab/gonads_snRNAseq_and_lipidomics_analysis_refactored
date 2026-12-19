@@ -12,6 +12,7 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 3 | Within-arm dose-response on knockdown depth | `scripts/workflows/37_within_arm_dose_response.R` | `task03_within_arm_dose_response/` | done (negative) |
 | 4 | Target-expression gate, applied symmetrically | `scripts/workflows/38_target_expression_gate.R` | `task04_target_expression_gate/` | done |
 | 5 | Within-sex gene-lipid correlations | `scripts/workflows/39_within_sex_gene_lipid_correlations.R` | `task05_within_sex_correlations/` | done (negative) |
+| 5b | Sex-axis rank and identifiability | `scripts/workflows/39b_sex_axis_rank_and_identifiability.R` | `task05b_sex_axis_rank/` | done (post-hoc; withdraws a Task 5 gap) |
 | 6 | Composition-adjusted and continuous zonation | — | — | not started |
 | 7 | Internal-standard renormalisation | — | — | not started |
 | 8 | MALDI contrasts resampled at the animal level | — | — | not started |
@@ -737,11 +738,21 @@ edges were recomputed from the tracked zone pseudobulk counts over the 21
 ovaries-pericentral animals alone, giving **r = 0.981 against the published
 weights** with a median absolute difference of 0.014 over 14,059 edges.
 
-**Repository gap.** Exact reproduction is not possible: the published zonal
-networks were built from `data/RNA/scaled_RNA_zonation.csv`
-(`scripts/core/engines/05_zonation_analysis_legacy.R`, line 83), which is **not
-a tracked file** and is not on disk. The Figure 5 edge weights are therefore not
-recomputable from the public repository as it stands.
+**Withdrawn, 19 December 2026 — there is no repository gap here.** This section
+first reported that exact reproduction was impossible because the published
+zonal networks were built from `data/RNA/scaled_RNA_zonation.csv`, which is
+absent from the repository. That finding was wrong and is withdrawn; Task 5b
+establishes the correction. The absent path is a template string inside
+`05_zonation_analysis_legacy.R` (line 83) that `zmu_runtime05` rewrites to the
+run's input directory before the engine is sourced, so it is never read as
+written. The matrix is tracked at
+`data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv`, and Workflow 05's
+default input regenerates it from the tracked pseudobulk transport in any case.
+Recomputing from the tracked matrix returns **all 21,318 published
+`cormat_ova_central_full` weights exactly** (max absolute difference
+1.17e-15, median 1.4e-16, r = 1.000000). The r = 0.981 above is the agreement of
+the zone pseudobulk *counts*, a different normalisation chosen here as a
+substitute; it measures that substitute, not the repository.
 
 ### Result (c) — the validation scores do not survive the within-sex networks
 
@@ -821,6 +832,195 @@ between-sex covariance share per lipid class.
   between-sex share is not by itself evidence against a causal within-sex
   relationship; it says where the variance that produced the coefficient came
   from.
-- The Figure 5 networks could not be reproduced exactly because their input
-  matrix is untracked (see (a)). The 0.981 agreement supports the design claim
-  but is not a byte-level reproduction.
+- The 0.981 agreement for the Figure 5 networks is not a limit of the
+  repository. It is the agreement of the substitute matrix used here (zone
+  pseudobulk counts). From the tracked scaled matrix the reproduction is exact;
+  see the withdrawal note in (a) and Task 5b.
+
+---
+
+## Task 5b — The sex axis: its rank, and what the network identifies on top of it
+
+Added 19 December 2026, after Task 5 was committed, in response to the
+observation that co-regulation may be the biology rather than the confound.
+This is a labelled post-hoc extension. It carries no decision rule, and Task 5's
+verdict — fixed before its numbers were seen — is not revisited.
+
+Script: `scripts/workflows/39b_sex_axis_rank_and_identifiability.R`
+Outputs: `results/revision_controls/task05b_sex_axis_rank/`
+
+### Why Task 5's verdict answers a narrower question than it sounds like
+
+Two readings survive Task 5's four coefficients, and no correlation can separate
+them, because both predict exactly what Task 5 observed:
+
+- **Shared bias.** Gonadal sex raises gene G and, separately, raises lipid L.
+  They have nothing to do with one another.
+- **Co-regulation.** Gonadal sex raises G, and G raises L. The edge is real and
+  causal, mediated by sex, and vanishes within a gonad because sex is where G's
+  variance lives.
+
+Task 5's rule was built to detect the first and cannot exclude the second. This
+task therefore asks the two questions that do have answers: how much the pooled
+network carries beyond two per-feature sex-bias vectors, and how much
+within-gonad variation there was to detect coupling with at all.
+
+### Correction of record — the Figure 5 repository gap is withdrawn
+
+Task 5 reported that the zonal networks were built from
+`data/RNA/scaled_RNA_zonation.csv`, which is absent, and so were not exactly
+recomputable from the public repository. That was wrong on three counts.
+
+1. The absent path is a **template string** inside
+   `05_zonation_analysis_legacy.R` (line 83). `zmu_runtime05` in
+   `scripts/core/zonation_update_fcg.R` rewrites it to the run's input directory
+   before sourcing the engine, so it is never read as written.
+2. The matrix **is tracked**, at
+   `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` (registry key
+   `current_fcg_zonation_csv`), and Workflow 05's default input regenerates it
+   from the tracked pseudobulk transport in any case.
+3. Recomputing from the tracked matrix returns **all 21,318 published
+   `cormat_ova_central_full` weights exactly**: maximum absolute difference
+   **1.17e-15**, median 1.4e-16, r = 1.000000.
+
+The r = 0.981 in Task 5 (a) is the agreement of a substitute matrix — zone
+pseudobulk counts, a different normalisation — and measures that substitute, not
+the repository. There is no gap here, and nothing to port.
+
+### Plan, fixed before any result was printed
+
+With two gonad groups the between-group cross-product matrix is exactly rank
+one. Writing `D` for a feature's between-group mean difference, `S` for its total
+sum of squares, `n1`, `n2`, `N` for the group sizes, and
+`lambda = (n1 n2 / N) D^2 / S` for the share of its variance lying between
+gonads, the correlation an edge would have if its two features shared nothing
+but their response to gonadal sex is
+
+    r_axis = sign(Dx Dy) sqrt(lambda_x lambda_y),
+
+and `r_pooled = r_axis + r_within` is exact. The point of writing it this way is
+that `r_axis` is a function of **two per-feature numbers**. It cannot tell one
+female-biased lipid from another, so whatever the network identifies about which
+gene goes with which lipid must live entirely in `r_within`.
+
+Reported: (i) the R-squared of `r_pooled` on `r_axis` and the share of edges
+whose sign the axis already gives; (ii) whether ranking on `r_axis` alone
+recovers the displayed edge set; (iii) `lambda` and within-gonad SD per feature,
+and for the knocked-down arms the ratio of the between-sex difference to the
+within-sex SD; (iv) whether the FCG design's independent chromosomal axis buys
+any identifiability.
+
+### Result (i) — the displayed network is almost entirely the axis
+
+| edge set | n | R² of pooled r on the axis | median \|r_within\| | median axis share | sign given by the axis |
+|---|---:|---:|---:|---:|---:|
+| all tracked edges | 636,732 | 0.717 | 0.088 | 0.822 | 80.0% |
+| displayed (\|r\| ≥ 0.65) | 13,360 | **0.954** | 0.050 | **0.938** | **99.6%** |
+
+On the edges Figure 3 draws, 94% of the coefficient is the axis and the axis
+alone gives the right sign 996 times in 1,000.
+
+### Result (ii) — the axis alone redraws 70% of the figure
+
+Ranking all 636,732 edges by `|r_axis|` and taking the top 13,360 — as many as
+the published network displays — recovers **9,351 of them (70.0%)**, a Jaccard
+index of 0.538, against the **280** expected if the two rankings were
+independent (33.4-fold). Two per-feature vectors, carrying no pairwise
+information whatever, reproduce seven tenths of the displayed topology.
+
+The remaining 30% is the part of the figure that is not the axis.
+
+### Result (iii) — the knocked-down genes had almost no within-sex range
+
+| gene | λ (between-gonad share) | within-sex SD (log2) | between-sex difference (log2) | ratio |
+|---|---:|---:|---:|---:|
+| Cyp2b9 | 0.984 | 0.188 | −2.918 | 15.5 |
+| Cyp2d9 | 0.945 | 0.365 | +2.946 | 8.1 |
+| Cyp2c38 | 0.874 | 0.334 | −1.722 | 5.2 |
+| Cers6 | 0.689 | 0.334 | −0.971 | 2.9 |
+| Sgms1 | 0.492 | 0.391 | −0.752 | 1.9 |
+| Elovl1 | 0.419 | 0.435 | +0.722 | 1.7 |
+| **Scd1** | **0.160** | **1.220** | +1.041 | **0.85** |
+
+98.4% of Cyp2b9's variance and 87.4% of Cyp2c38's variance *is* gonadal sex.
+Inside one gonad there is 5 to 15 times less of these genes to correlate with
+anything than the contrast that produced their published edges. **Their
+within-sex nulls in Task 5 are uninformative, not negative**: the stratified
+analysis asked those genes a question their variance cannot answer.
+
+The internal control points the same way. Scd1 is the only arm with substantial
+within-sex range (λ = 0.16, within-sex SD 1.22 log2), and Scd1 is the arm whose
+chain test survives every correction applied in Tasks 2 to 5
+(16:1/18:1, p = 1.6e-23).
+
+Across the whole roster the asymmetry is milder — median λ is 0.073 for genes
+and 0.299 for lipids, with 57 of 769 genes and 227 of 828 lipids above 0.5 — so
+this is a property of the validated arms in particular, which were chosen for
+sex bias, rather than of the network as a whole.
+
+### Result (iv) — no second axis, but a nameable identifiable subset
+
+The chromosomal (XX vs XY) contrast is genuinely independent of gonad in this
+design, but it is small: median λ 0.038 (ovaries) and 0.017 (testes) for genes.
+Adding both chromosomal axes to the gonadal one moves the fit from R² 0.717 to
+**0.726**, and the two chromosomal axes are uncorrelated with each other
+(r = −0.022) as well as with the gonadal axis. At 10 or 11 mice per cell this is
+weak evidence and is reported as a measurement, not as an absence.
+
+The useful result is elsewhere. **13,224 edges (2.08%) hold |r| ≥ 0.4 with the
+same sign in both gonad types, and 1,419 of those are displayed edges, over 642
+distinct genes.** These are supported by within-gonad covariation twice over, in
+two independent groups of animals, and the gonadal contrast cannot manufacture
+them. Some have essentially no axis component at all: the strongest,
+Chka–PG(16:0_16:0), has r = 0.827 pooled, 0.816 in ovaries and 0.891 in testes,
+with an axis contribution of −0.005. They are listed in
+`both_gonads_consistent.csv`.
+
+### Reading
+
+Task 5 and Task 5b together support a narrower and more defensible claim than
+either the published framing or Task 5's verdict label.
+
+- The claim that **gonadal sex coordinately sets hepatic gene expression and
+  lipid composition** is what the between-sex covariance measures, and it stands.
+- The claim that **a particular gene is coupled to a particular lipid** is not
+  established by the correlation network, because 94% of a displayed edge is a
+  quantity that carries no pairwise information and 70% of the topology follows
+  from two vectors.
+- Coupling is **not refuted** either, and for the validated arms it could not
+  have been: those genes have no within-sex range to test.
+- What settles coupling is perturbation, and for the arms where it was done it
+  points one way: Cyp2c38 at −4.27 (p 3.0e-5), Scd1's chain test at p 1.6e-23.
+- A subset of 1,419 displayed edges is identifiable from the correlations alone.
+
+### Draft sentences for the manuscript
+
+For the Figure 3 Results, replacing a framing in which the network's edges are
+themselves the evidence:
+
+> Because gonadal sex is the dominant axis of variation across the 43 animals,
+> the correlation network is best read as a map of that axis: on the 13,360
+> displayed edges the gonadal contrast accounts for 94% of each coefficient and
+> determines its sign in 99.6% of cases, and ranking edges on gonadal bias alone
+> recovers 9,351 of them. We therefore treat the network as a means of
+> generating candidate gene-lipid relationships rather than as evidence for any
+> individual edge, and test the candidates by perturbation.
+
+And, where the within-sex control is reported:
+
+> Recomputing every edge within each gonad type leaves 1.1% of the displayed
+> edges above the display threshold. For the enzymes taken forward this reflects
+> dynamic range rather than an absence of coupling: 98.4% of Cyp2b9 and 87.4% of
+> Cyp2c38 expression variance lies between gonads, leaving 5- to 15-fold less
+> within-gonad variation than the contrast that generated the edges. Scd1, the
+> one enzyme with substantial within-sex variation, retains its lipid
+> association throughout.
+
+### Limits
+
+- `r_axis` is exact arithmetic, not a model: the edge's coefficient with the
+  within-gonad cross-product set to zero.
+- Nothing here establishes causality for any edge. It says which edges the
+  correlation structure could have identified on its own.
+- The 1,419 two-gonad-consistent edges are selected on the same data that
+  display them; they are a nameable subset, not a validated one.

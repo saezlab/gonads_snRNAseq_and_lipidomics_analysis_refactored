@@ -45,10 +45,20 @@ within-sex by construction. The workflow checks that claim rather than asserting
 it, by recomputing `cormat_ova_central` from the tracked zone pseudobulk counts
 over the 21 ovaries-pericentral animals alone.
 
-**Known gap.** Exact reproduction is impossible: those networks were built from
-`data/RNA/scaled_RNA_zonation.csv`, which is not a tracked file and is not on
-disk. The check reports an agreement coefficient, not a byte-level
-reproduction.
+**Correction, 19 December 2026.** An earlier version of this plan recorded a
+repository gap here, on the grounds that the zonal networks were built from
+`data/RNA/scaled_RNA_zonation.csv`, which is absent. That was wrong, and
+Workflow 39b withdraws it. The literal string at
+`scripts/core/engines/05_zonation_analysis_legacy.R` line 83 is a template that
+`zmu_runtime05` in `scripts/core/zonation_update_fcg.R` rewrites to the input
+directory before sourcing the engine; the matrix itself is tracked at
+`data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` and is also regenerated
+from the tracked pseudobulk transport. Workflow 39b recomputes all 21,318
+published `cormat_ova_central_full` weights from that tracked matrix and
+reproduces them exactly (max absolute difference 1.17e-15, r = 1.000000). The
+r = 0.981 that this workflow reports is the agreement of a *different*
+normalisation — zone pseudobulk counts rather than the scaled matrix — and is a
+property of the substitute used here, not of the repository.
 
 ## Decision rule, fixed before any result
 

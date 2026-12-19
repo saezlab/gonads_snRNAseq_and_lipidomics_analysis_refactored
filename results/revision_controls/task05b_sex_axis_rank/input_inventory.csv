@@ -1,0 +1,11 @@
+"file","used_for","bytes"
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","Figure 3 global gene-lipid network: edge roster and published coefficient",26457055
+"data/RNA/scaled_RNA_1.csv","hepatocyte pseudobulk scaled RNA (split file)",28841571
+"data/RNA/scaled_RNA_2.csv","hepatocyte pseudobulk scaled RNA (split file)",29229723
+"data/RNA/scaled_RNA_3.csv","hepatocyte pseudobulk scaled RNA (split file)",20519603
+"data/metabolomics/Lipid_data_file_JPC_cleaned.csv","cleaned FCG lipid table, one row per mouse",624065
+"data/RNA/meta_data_df.csv","RNA sample metadata: gonadal type per sample",28382
+"results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv","FCG group per mouse: gonad and sex chromosome complement",3062
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","published Figure 5 zonal network weights",873529
+"data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv","tracked current FCG zone matrix, for the correction of record",30770784
+"results/revision_controls/task03_within_arm_dose_response/all_statistics.csv","Task 3 within-arm knockdown effect sizes",3261

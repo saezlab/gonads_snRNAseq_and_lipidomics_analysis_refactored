@@ -70,6 +70,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [37](#workflow-37) | Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative. | [37_within_arm_dose_response.R](../scripts/workflows/37_within_arm_dose_response.R) | [37_within_arm_dose_response.md](workflow_plans/37_within_arm_dose_response.md) |
 | [38](#workflow-38) | Executable; verified run 19 December 2026 (results/revision_controls/task04_target_expression_gate). Reproduces all seven tracked round-2 scores to 5.3e-15. | [38_target_expression_gate.R](../scripts/workflows/38_target_expression_gate.R) | [38_target_expression_gate.md](workflow_plans/38_target_expression_gate.md) |
 | [39](#workflow-39) | Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative. | [39_within_sex_gene_lipid_correlations.R](../scripts/workflows/39_within_sex_gene_lipid_correlations.R) | [39_within_sex_gene_lipid_correlations.md](workflow_plans/39_within_sex_gene_lipid_correlations.md) |
+| [39b](#workflow-39b) | Executable; verified run 19 December 2026 (results/revision_controls/task05b_sex_axis_rank). Reproduces all 636,732 published Figure 3 coefficients to 1.0e-15 and all 21,318 published zonal weights to 1.2e-15. Sets no threshold and overturns no earlier verdict. | [39b_sex_axis_rank_and_identifiability.R](../scripts/workflows/39b_sex_axis_rank_and_identifiability.R) | [39b_sex_axis_rank_and_identifiability.md](workflow_plans/39b_sex_axis_rank_and_identifiability.md) |
 
 ## Workflow 00
 
@@ -3231,9 +3232,62 @@ Rscript scripts/workflows/39_within_sex_gene_lipid_correlations.R --output=resul
 **Important distinctions:**
 
 - The Figure 5 zonal networks are not recomputed because they are built inside one gonad type and one zone already, so they are within-sex by construction. That design is checked, not asserted: cormat_ova_central recomputed from the tracked zone pseudobulk over the 21 ovaries-pericentral animals agrees with the published weights at r = 0.981, median |difference| 0.014 over 14,059 edges.
-- REPOSITORY GAP: the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv (scripts/core/engines/05_zonation_analysis_legacy.R, line 83), which is not tracked and is not on disk. The Figure 5 edge weights are not exactly recomputable from the public repository.
+- WITHDRAWN 19 December 2026 by Workflow 39b: this entry previously recorded a repository gap, that the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv and were not exactly recomputable. That was wrong. The absent path is a template string in scripts/core/engines/05_zonation_analysis_legacy.R line 83 that zmu_runtime05 rewrites to the run's input directory before sourcing; the matrix is tracked at data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv (registry key current_fcg_zonation_csv) and is regenerated from the tracked pseudobulk transport by Workflow 05's default input. Workflow 39b reproduces all 21,318 published cormat_ova_central_full weights exactly (max 1.17e-15, r = 1.000000). The 0.981 above measures the substitute matrix used here, not the repository.
 - Edges whose gene has no variance inside a stratum have no coefficient there: 2,484 edges over 3 genes in females, 3,312 over 4 genes in males. They are carried as missing and counted.
 - The partial correlation adjusts for gonadal sex only, not for sex chromosome complement, which the FCG design varies independently.
 - edge_coefficients.csv.gz is written at six significant digits, far more than the analysis uses, to keep the file inside the repository's size rule.
 
 **Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task05_within_sex_correlations/stratum_summary.csv](../results/revision_controls/task05_within_sex_correlations/stratum_summary.csv), [results/revision_controls/task05_within_sex_correlations/ulm_validation_by_network.csv](../results/revision_controls/task05_within_sex_correlations/ulm_validation_by_network.csv).
+
+
+## Workflow 39b
+
+**The sex axis: rank and identifiability (revision control, Task 5b) — Executable; verified run 19 December 2026 (results/revision_controls/task05b_sex_axis_rank). Reproduces all 636,732 published Figure 3 coefficients to 1.0e-15 and all 21,318 published zonal weights to 1.2e-15. Sets no threshold and overturns no earlier verdict.**
+
+A labelled post-hoc extension of Task 5. Splits every Figure 3 edge exactly into the part a two-group gonadal contrast can produce on its own (rank one in the two per-feature sex-bias vectors) and the within-gonad remainder, measures how much of the published network's topology the axis alone recovers, quantifies how much within-gonad variation each knocked-down gene actually had, and tests whether the FCG design's independent chromosomal axis buys any identifiability. Also withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks.
+
+**Entry:** `scripts/workflows/39b_sex_axis_rank_and_identifiability.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 5b: a labelled post-hoc extension of Task 5, asking not whether the Figure 3 edges survive stratification but what the network identifies beyond gonadal sex itself. With two gonad groups the between-group structure is exactly rank one in the gene and lipid sex-bias vectors, and on the displayed edges that rank-one axis accounts for an R-squared of 0.954, gives the correct sign on 99.6%, and recovers 9,351 of the 13,360 displayed edges from the two vectors alone. The knocked-down genes had little within-gonad variation to test: 98.4% of Cyp2b9's variance and 87.4% of Cyp2c38's lies between gonads, so their within-sex nulls are uninformative rather than negative, while Scd1, the one arm with within-sex range, is the one whose chain test survives throughout. The independent chromosomal axis adds almost nothing (R-squared 0.717 to 0.726), but 1,419 displayed edges hold |r| >= 0.4 with the same sign in both gonads and are identifiable edge by edge. Also withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks, whose 21,318 weights reproduce exactly from a tracked matrix. No panel or supplementary table of its own. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** All 636,732 pooled coefficients must return the tracked Figure 3 network to within 1e-10 or the run stops; the verified run reached 1.0e-15. The closed-form axis correlation sign(Dx Dy) sqrt(lambda_x lambda_y) must equal the exact between-group cross-product to within 1e-9, so that r_pooled = r_axis + r_within is an identity rather than an approximation, and the two features' between-group constants must agree. The correction of record is itself a reproduction check: all 21,318 published cormat_ova_central_full weights are recomputed from the tracked zone matrix and returned to 1.17e-15.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Global gene-lipid network<br>The edge roster and the published coefficient the decomposition must sum to. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | <br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of every edge, and the ovaries lipids for the zonal reproduction. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
+| RNA sample metadata<br>Gonadal type per sample: the axis whose rank is at issue. | `data/RNA/meta_data_df.csv` | curated<br>all | <br>Tracked. |
+| FCG group per mouse<br>Gonad and sex chromosome complement per mouse (XXO 10, XYO 11, XXT 11, XYT 11); supplies the second axis. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv` | 02<br>all | <br>Tracked. |
+| Published Figure 5 zonal network<br>The weights the correction of record reproduces. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | <br>Tracked. |
+| Current FCG zone matrix<br>The tracked matrix the zonal networks are built from; registry key current_fcg_zonation_csv. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | <br>Tracked. Task 5 wrongly recorded this input as absent. |
+| Task 3 within-arm statistics<br>Knockdown effect sizes, read when present for the dynamic-range comparison and skipped when not. | `results/revision_controls/task03_within_arm_dose_response/all_statistics.csv` | 37<br>all | <br>Tracked; optional. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/input_inventory.csv`<br>`<output>/zonal_reproduction.csv`<br>`<output>/sessionInfo.txt` | --output |
+| Per-edge decomposition | `<output>/edge_axis_decomposition.csv.gz`<br>`<output>/both_gonads_consistent.csv` | --output |
+| Summaries | `<output>/axis_explained.csv`<br>`<output>/topology_recovery.csv`<br>`<output>/feature_variance.csv`<br>`<output>/knockdown_range_comparison.csv`<br>`<output>/chromosomal_axis.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figure | `<output>/Task5b_axis.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: the zonal reproduction, the exact rank-one split of every edge, the topology-recovery and per-feature variance summaries, the chromosomal axis and both figure pages (about four minutes).
+
+```sh
+Rscript scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=results/revision_controls/task05b_sex_axis_rank
+```
+
+**Important distinctions:**
+
+- A labelled post-hoc extension, prompted on 19 December 2026 by the observation that co-regulation may be the biology rather than the confound. It carries no decision rule and does not revisit Task 5's verdict, which was fixed before its numbers were seen.
+- CORRECTION OF RECORD: withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks. All 21,318 published weights are reproduced exactly from the tracked matrix (max 1.17e-15, r = 1.000000).
+- r_axis is exact arithmetic, not a model: it is the edge's coefficient with the within-gonad cross-product set to zero. Because it is a function of two per-feature numbers it carries no pairwise information, so anything the network identifies about which gene pairs with which lipid must lie in r_within.
+- The chromosomal axis is estimated from 10 or 11 mice per cell; a null there is weak evidence and is reported as a measurement, not an absence.
+- edge_axis_decomposition.csv.gz is written at six significant digits to stay inside the repository's file-size rule.
+
+**Code checked:** [results/revision_controls/task05b_sex_axis_rank/all_statistics.csv](../results/revision_controls/task05b_sex_axis_rank/all_statistics.csv), [results/revision_controls/task05b_sex_axis_rank/axis_explained.csv](../results/revision_controls/task05b_sex_axis_rank/axis_explained.csv), [results/revision_controls/task05b_sex_axis_rank/topology_recovery.csv](../results/revision_controls/task05b_sex_axis_rank/topology_recovery.csv), [results/revision_controls/task05b_sex_axis_rank/knockdown_range_comparison.csv](../results/revision_controls/task05b_sex_axis_rank/knockdown_range_comparison.csv), [results/revision_controls/task05b_sex_axis_rank/chromosomal_axis.csv](../results/revision_controls/task05b_sex_axis_rank/chromosomal_axis.csv), [results/revision_controls/task05b_sex_axis_rank/zonal_reproduction.csv](../results/revision_controls/task05b_sex_axis_rank/zonal_reproduction.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
