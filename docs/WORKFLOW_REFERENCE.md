@@ -71,6 +71,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [38](#workflow-38) | Executable; verified run 19 December 2026 (results/revision_controls/task04_target_expression_gate). Reproduces all seven tracked round-2 scores to 5.3e-15. | [38_target_expression_gate.R](../scripts/workflows/38_target_expression_gate.R) | [38_target_expression_gate.md](workflow_plans/38_target_expression_gate.md) |
 | [39](#workflow-39) | Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative. | [39_within_sex_gene_lipid_correlations.R](../scripts/workflows/39_within_sex_gene_lipid_correlations.R) | [39_within_sex_gene_lipid_correlations.md](workflow_plans/39_within_sex_gene_lipid_correlations.md) |
 | [39b](#workflow-39b) | Executable; verified run 19 December 2026 (results/revision_controls/task05b_sex_axis_rank). Reproduces all 636,732 published Figure 3 coefficients to 1.0e-15 and all 21,318 published zonal weights to 1.2e-15. Sets no threshold and overturns no earlier verdict. | [39b_sex_axis_rank_and_identifiability.R](../scripts/workflows/39b_sex_axis_rank_and_identifiability.R) | [39b_sex_axis_rank_and_identifiability.md](workflow_plans/39b_sex_axis_rank_and_identifiability.md) |
+| [40](#workflow-40) | Executable; verified run 19 December 2026 (results/revision_controls/task06_composition_adjusted_zonation). Reproduces all 20,123 genes x 7 contrasts to 1.07e-13 and reselects exactly the 173 Table S13 genes. Verdict: mixed. One part is skipped for want of a tracked input. | [40_composition_adjusted_zonation.R](../scripts/workflows/40_composition_adjusted_zonation.R) | [40_composition_adjusted_zonation.md](workflow_plans/40_composition_adjusted_zonation.md) |
 
 ## Workflow 00
 
@@ -3291,3 +3292,59 @@ Rscript scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=resul
 - edge_axis_decomposition.csv.gz is written at six significant digits to stay inside the repository's file-size rule.
 
 **Code checked:** [results/revision_controls/task05b_sex_axis_rank/all_statistics.csv](../results/revision_controls/task05b_sex_axis_rank/all_statistics.csv), [results/revision_controls/task05b_sex_axis_rank/axis_explained.csv](../results/revision_controls/task05b_sex_axis_rank/axis_explained.csv), [results/revision_controls/task05b_sex_axis_rank/topology_recovery.csv](../results/revision_controls/task05b_sex_axis_rank/topology_recovery.csv), [results/revision_controls/task05b_sex_axis_rank/knockdown_range_comparison.csv](../results/revision_controls/task05b_sex_axis_rank/knockdown_range_comparison.csv), [results/revision_controls/task05b_sex_axis_rank/chromosomal_axis.csv](../results/revision_controls/task05b_sex_axis_rank/chromosomal_axis.csv), [results/revision_controls/task05b_sex_axis_rank/zonal_reproduction.csv](../results/revision_controls/task05b_sex_axis_rank/zonal_reproduction.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
+
+
+## Workflow 40
+
+**Composition-adjusted and continuous zonation (revision control, Task 6) — Executable; verified run 19 December 2026 (results/revision_controls/task06_composition_adjusted_zonation). Reproduces all 20,123 genes x 7 contrasts to 1.07e-13 and reselects exactly the 173 Table S13 genes. Verdict: mixed. One part is skipped for want of a tracked input.**
+
+Tests whether the sex-by-zone results are an effect of differing hepatocyte zonal composition between gonad types. Refits the published zonation model, adds the per-animal pericentral fraction as a covariate, reapplies the published gene selection, reruns the gene-lipid step as a partial correlation and rebuilds Figure 5C, and uses the tracked continuous per-nucleus score to ask where the binary cut falls in each gonad.
+
+**Entry:** `scripts/workflows/40_composition_adjusted_zonation.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 1.07e-13 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 206 of 1,254 lipids changing class and Figure 5C proportions correlating at rho = 0.669, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own. See [section 04](../results/current_panels.md#section-04), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** The refit must return the published t table for all 20,123 genes across 7 contrasts to within 1e-8 or the run stops; the verified run reached 1.07e-13. The published selection rule applied to that refit must return exactly the 173 Table S13 genes, which it does, so the chain from the tracked matrix to Table S13 is reproduced before the covariate is added.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Current FCG zone matrix<br>20,123 genes x 86 zone pseudobulks; the expression side of the model. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | <br>Tracked. |
+| Zone pseudobulk metadata<br>Mouse, zone and gonad per profile; supplies the four conditions and the blocking factor. | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` | curated<br>all | <br>Tracked. |
+| Published zonation t table<br>The reproduction target: 7 contrasts the refit must return. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv` | 05<br>all | <br>Tracked. |
+| Selected zonation genes<br>The 173 published genes the adjusted selection is compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| Optimal threshold metrics<br>Supplies the published interaction threshold, \|t\| > 4.40. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv` | 05<br>all | <br>Tracked. |
+| Published lipid category matrix<br>The gonad bias of each lipid, which is not recomputed. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv` | 05<br>all | <br>Tracked. |
+| Published Figure 5C proportions<br>The published class proportions the adjusted ones are compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv` | 05<br>all | <br>Tracked. |
+| Per-mouse zonal composition<br>The covariate: pericentral fraction per animal, under five scoring variants. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv` | 29<br>all | <br>Tracked. |
+| Per-nucleus zonation score<br>The continuous gradient, 280,620 nuclei, for the cut-point check. | `data/cohorts/fcg/zonation_score_per_nucleus.csv.gz` | curated<br>all | <br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of the gene-lipid step. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+| Adjusted model and selection | `<output>/t_table_adjusted.csv`<br>`<output>/gene_selection.csv`<br>`<output>/gene_membership_changes.csv`<br>`<output>/composition_sensitivity.csv` | --output |
+| Lipid step and Figure 5C | `<output>/lipid_zonation_adjusted.csv`<br>`<output>/figure5c_proportions.csv` | --output |
+| Continuous gradient | `<output>/continuous_cutpoint.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figure | `<output>/Task6_composition.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: the reproduction refit, the adjusted model, five sensitivity refits, the lipid step and the continuous check (about twenty minutes, dominated by six limma fits with duplicateCorrelation).
+
+```sh
+Rscript scripts/workflows/40_composition_adjusted_zonation.R --output=results/revision_controls/task06_composition_adjusted_zonation
+```
+
+**Important distinctions:**
+
+- The covariate is constant within a mouse and so is nearly orthogonal to a within-mouse zonation contrast: the interaction t correlates at r = 0.9999 before and after adjustment. Part (a) passing means this adjustment does not disturb the gene calls, not that the calls have been shown robust to composition in general. Part (c) addresses the concern directly.
+- The verdict is mixed: 99.4% of the 173 genes are reselected (rule: >= 70%) but the Figure 5C proportions rank-correlate at rho = 0.669 (rule: >= 0.80). That rho is driven by classes holding one or two lipids; over classes with at least 10 lipids it is 0.819. The prespecified threshold is not revised.
+- Adjusting for composition moves lipids towards association, not away: 580 associated lipids become 634.
+- SKIPPED: the per-gene sex-by-position spline. It needs per-nucleus expression, and the tracked pseudobulk transport declares individual_nuclei: false. REPOSITORY GAP: the repository lets a reader verify the zonation assignment and the pseudobulk that follows, but not re-bin the nuclei on a continuous grid. It limits re-analysis, not the reproduction of a published number.
+- The lipid gonad bias is not recomputed, since a bulk lipid measurement carries no nuclear composition.
+
+**Code checked:** [results/revision_controls/task06_composition_adjusted_zonation/all_statistics.csv](../results/revision_controls/task06_composition_adjusted_zonation/all_statistics.csv), [results/revision_controls/task06_composition_adjusted_zonation/gene_selection.csv](../results/revision_controls/task06_composition_adjusted_zonation/gene_selection.csv), [results/revision_controls/task06_composition_adjusted_zonation/composition_sensitivity.csv](../results/revision_controls/task06_composition_adjusted_zonation/composition_sensitivity.csv), [results/revision_controls/task06_composition_adjusted_zonation/figure5c_proportions.csv](../results/revision_controls/task06_composition_adjusted_zonation/figure5c_proportions.csv), [results/revision_controls/task06_composition_adjusted_zonation/continuous_cutpoint.csv](../results/revision_controls/task06_composition_adjusted_zonation/continuous_cutpoint.csv), [results/revision_controls/task06_composition_adjusted_zonation/reproduction_check.csv](../results/revision_controls/task06_composition_adjusted_zonation/reproduction_check.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).

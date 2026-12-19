@@ -13,7 +13,7 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 4 | Target-expression gate, applied symmetrically | `scripts/workflows/38_target_expression_gate.R` | `task04_target_expression_gate/` | done |
 | 5 | Within-sex gene-lipid correlations | `scripts/workflows/39_within_sex_gene_lipid_correlations.R` | `task05_within_sex_correlations/` | done (negative) |
 | 5b | Sex-axis rank and identifiability | `scripts/workflows/39b_sex_axis_rank_and_identifiability.R` | `task05b_sex_axis_rank/` | done (post-hoc; withdraws a Task 5 gap) |
-| 6 | Composition-adjusted and continuous zonation | — | — | not started |
+| 6 | Composition-adjusted and continuous zonation | `scripts/workflows/40_composition_adjusted_zonation.R` | `task06_composition_adjusted_zonation/` | done (mixed; one part skipped) |
 | 7 | Internal-standard renormalisation | — | — | not started |
 | 8 | MALDI contrasts resampled at the animal level | — | — | not started |
 | 9 | Mediation: gonadal sex to enzyme to lipid | — | — | not started |
@@ -1024,3 +1024,152 @@ And, where the within-sex control is reported:
   correlation structure could have identified on its own.
 - The 1,419 two-gonad-consistent edges are selected on the same data that
   display them; they are a nameable subset, not a validated one.
+
+---
+
+## Task 6 — Composition-adjusted and continuous zonation
+
+Script: `scripts/workflows/40_composition_adjusted_zonation.R`
+Outputs: `results/revision_controls/task06_composition_adjusted_zonation/`
+
+### Plan, fixed before any result was printed
+
+The zonation-resolved analysis assigns every hepatocyte nucleus to a pericentral
+or periportal pool and pseudobulks within each pool. If the two gonad types
+differ in how many nuclei fall on each side of that cut, `Pericentral_Ovaries`
+and `Pericentral_Testes` average over different stretches of one continuous
+gradient, and a sex-by-zone interaction can arise with no sex difference in any
+gene's zonal behaviour.
+
+The published t table is refitted first and must return all 20,123 genes across
+7 contrasts to within 1e-8 or the run stops. The per-animal pericentral fraction
+then enters the same design as a mouse-level covariate, the published gene
+selection is applied unchanged to the adjusted table, the gene-lipid step is
+rerun with the correlation replaced by a partial correlation on the same
+covariate, and Figure 5C is rebuilt from the adjusted assignments.
+
+**Decision rule, fixed before the numbers.** The published sex-by-zone calls are
+robust to composition if **both** at least 70% of the 173 published genes are
+reselected at the published threshold **and** the Figure 5C class proportions
+rank-correlate with the published ones at Spearman rho >= 0.80. One of the two
+gives "mixed".
+
+### The premise is correct: composition does differ by gonad
+
+Pericentral fraction **0.539 +/- 0.034 in ovaries against 0.497 +/- 0.054 in
+testes**, a difference of 0.042 (Welch t = 3.007, **p = 0.0048**, n = 21 and 22).
+The reviewer's concern has a factual basis and is worth testing rather than
+asserting away.
+
+### Reproduction
+
+The refit returns all 20,123 genes x 7 contrasts to **1.07e-13**, and the
+published selection rule applied to that refit returns **exactly the 173
+Table S13 genes**. The whole chain from the tracked zone matrix to Table S13
+reproduces, so anything that moves below is the covariate and nothing else.
+
+### Result (a) — the gene calls are unchanged, but the test is weak by design
+
+| selection | threshold | genes | of the 173 kept | T-PC | T-PP | O-PC | O-PP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| published | 4.40 | 173 | 173 (100%) | 93 | 39 | 17 | 24 |
+| composition-adjusted | 4.40 | 174 | **172 (99.4%)** | 94 | 39 | 17 | 24 |
+
+One gene leaves and two enter, all three sitting on the threshold: Gaa
+(interaction t −4.411 to −4.377), Cst3 (−4.386 to −4.549), Prdx5 (−4.379 to
+−4.421). Across all five composition scores in the tracked table the retention
+is 97.7% to 99.4%.
+
+**This passes, and the reason it passes should be stated plainly rather than
+claimed as a strong result.** The covariate is constant within a mouse, so it is
+very nearly orthogonal to a within-mouse zonation contrast: the interaction t
+correlates at **r = 0.9999** before and after adjustment. A mouse-level
+covariate cannot absorb a within-mouse contrast, so (a) was close to forced.
+The honest reading is that this particular adjustment does not disturb the gene
+calls, not that the gene calls have been shown robust to composition in general.
+
+### Result (b) — the lipid layer does move, and this is the real finding
+
+The gene-lipid step correlates across the 21 or 22 animals of one gonad, where
+the covariate varies and can act. **206 of 1,254 lipids change zonation class**
+(83.6% unchanged).
+
+| published \ adjusted | both | no assoc. | pericentral | periportal |
+|---|---:|---:|---:|---:|
+| both | 168 | 3 | 11 | 10 |
+| no association | 3 | 583 | 43 | 45 |
+| pericentral | 30 | 17 | 190 | 3 |
+| periportal | 23 | 17 | 1 | 107 |
+
+The movement is **towards more association, not less**: 580 associated lipids
+become 634, and 88 lipids move out of "no association" while only 37 move into
+it. Adjusting for composition does not dissolve the zonal lipid signal; it finds
+more of it. The published Figure 5C is conservative in that direction.
+
+On Figure 5C's class proportions the prespecified statistic is **Spearman
+rho = 0.669** over 118 class-by-bias-by-zonation cells (Pearson r = 0.681),
+**below the 0.80 the rule required**. The rule therefore returns:
+
+**VERDICT: mixed** — 99.4% of the genes kept (rule: >= 70%), Figure 5C
+rho = 0.669 (rule: >= 0.80).
+
+Descriptively, and *not* as a revision of the rule: that rho is driven by classes
+holding one or two lipids, where a single reassignment moves a proportion from 0
+to 1 (DG-Ovaries and LPG-Ovaries each flip 1.000 to 0.000 on one lipid).
+Restricted to the 79 cells in classes with at least 10 lipids, **rho = 0.819**.
+The largest shift in a well-populated class is FA, where pericentral-only falls
+from 0.409 to 0.045 in testes and from 0.417 to 0.083 in ovaries while "both"
+roughly doubles. The threshold was fixed in advance and is not moved; both
+numbers are reported.
+
+### Result (c) — the cut point is the same, the gradient is not
+
+The tracked per-nucleus table carries a continuous zonation score for
+**238,303 scorable nuclei** over the 43 mice.
+
+| gonad | nuclei | median score | pericentral fraction | implied cut |
+|---|---:|---:|---:|---:|
+| Ovaries | 116,528 | 0.211 | 0.542 | −1.5e-06 |
+| Testes | 121,775 | −0.019 | 0.497 | −4.4e-05 |
+
+The binary cut falls in **the same place on the gradient in both sexes**; what
+differs is the distribution of nuclei around it (KS D = 0.048,
+p = 1.6e-117). So the composition difference is a real shift in where
+hepatocytes sit along the axis, not an artefact of a sex-dependent threshold.
+That is the version of the reviewer's concern the data can address, and it
+answers it in the pipeline's favour.
+
+### Skipped, and recorded as a repository gap
+
+The per-gene sex-by-position spline the task also asks for is **not run**. It
+needs per-nucleus expression, and the tracked pseudobulk transport
+(`data/RNA/pseudobulk_csv/current_fcg_zonation/manifest.json`) declares
+`individual_nuclei: false`; the only per-nucleus file in the repository carries
+scores, not counts. Per the ground rules it is skipped rather than approximated
+from the binary pseudobulks.
+
+**This is a genuine gap**, unlike the Figure 5 one withdrawn in Task 5b. The
+repository lets a reader verify the zonation assignment and the pseudobulk that
+follows from it, but not re-bin the nuclei on a finer or continuous grid. It
+limits re-analysis, not the reproduction of any published number.
+
+### Draft sentence for the manuscript
+
+> Gonadal types differ modestly in hepatocyte zonal composition (pericentral
+> fraction 0.54 in ovaries against 0.50 in testes, p = 0.005). Including the
+> per-animal pericentral fraction as a covariate leaves 172 of the 173
+> sex-polarised zonation genes selected, and the continuous zonation score
+> places the pericentral-periportal boundary at the same position in both
+> gonadal types, so the sex-by-zone contrasts are not a consequence of
+> differential binning.
+
+### Limits
+
+- The covariate is mouse-level and so is nearly orthogonal to within-mouse
+  zonation contrasts; (a) is a weak test and is reported as one.
+- The partial correlation in (b) spends one degree of freedom out of 21 or 22
+  and both strengthens and weakens individual edges; the net movement towards
+  more association should not be read as added evidence.
+- The lipid gonad bias is not recomputed, since a bulk lipid measurement carries
+  no nuclear composition.
+- The per-gene continuous model is absent, not negative.
