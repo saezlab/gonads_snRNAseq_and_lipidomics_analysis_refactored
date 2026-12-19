@@ -63,6 +63,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [MOON_TF_TO_LIPID](#workflow-moon_tf_to_lipid) | Active optional branch; saved result/reference checks available; current full-fit software gate fails. | [run_factor1_tf_to_lipid.R](../scripts/moon/run_factor1_tf_to_lipid.R)<br>[validate_frozen_archives.R](../scripts/moon/ancillary/validate_frozen_archives.R) | [moon_factor1_tf_to_lipid.md](workflow_plans/moon_factor1_tf_to_lipid.md) |
 | [PKN](#workflow-pkn) | Optional resource generation; retained priors/evidence ship; full source rebuild has additional packages/raw prerequisites. | [run_build.py](../scripts/pkn/run_build.py)<br>[build_stitch_directional.py](../scripts/pkn/build_stitch_directional.py)<br>[validate_export.R](../scripts/pkn/validate_export.R) | [CAUSAL_ANALYSIS_MAP.md](CAUSAL_ANALYSIS_MAP.md) |
 | [33](#workflow-33) | Executable; verified run 17 December 2026 | [33_gdx_hormone_zonation.R](../scripts/workflows/33_gdx_hormone_zonation.R) | [33_gdx_hormone_zonation.md](workflow_plans/33_gdx_hormone_zonation.md) |
+| [34](#workflow-34) | Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218) | [34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R) | [34_chain_length_cohorts.md](workflow_plans/34_chain_length_cohorts.md) |
 
 ## Workflow 00
 
@@ -2846,3 +2847,64 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 - zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it.
 
 **Code checked:** [scripts/workflows/33_gdx_hormone_zonation.R](../scripts/workflows/33_gdx_hormone_zonation.R), [scripts/core/hormone_zonation_panels.R](../scripts/core/hormone_zonation_panels.R), [scripts/core/cell_type_counts.R](../scripts/core/cell_type_counts.R), [scripts/maintenance/export_cell_type_counts.R](../scripts/maintenance/export_cell_type_counts.R).
+
+
+## Workflow 34
+
+**Acyl chain-length signature across cohorts — Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218)**
+
+Test whether the acyl chain-length signature of gonadal sex (Figures 1 and 3, panels S11A/B) reproduces under gonadectomy and hormone replacement (csb177) and whether it is gonadal rather than X-chromosomal (XO vs XX), including the C22 N-acyl claim (reviewer letter, chain-length and C22 paragraphs). Transcriptomic counterpart is Workflow 27.
+
+**Entry:** `scripts/workflows/34_chain_length_cohorts.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Reviewer-letter support: the acyl chain-length signature of gonadal sex, and the C22 N-acyl result, retested in the gonadectomy and hormone-replacement cohort (csb177) and against X-chromosome dosage (XO vs XX). Reuses the published chain parsing of scripts/figures/figure_s11.R and reproduces the S11A/B table before comparing cohorts. No panel or supplementary table of its own; saved run in results/runs/chain_length_cohorts_20261218 with its REPORT.md. Transcriptomic counterpart is Workflow 27. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03).
+
+**Validation:** Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 154 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the four saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.497, +0.526, +0.400, +0.071); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.
+
+**Writes / overwrite behavior:** Writes only under --output, and nothing at all under --validate-only; a full rerun requires a fresh directory.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG lipidomics fit (reference effect)<br>Testes vs Ovaries moderated t, 1,254 species from 43 mice. The reference effect and the stage 1 validation input. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>all | <br>Tracked. |
+| Hormone-replacement lipidomics fit<br>csb177 moderated t for seven contrasts over 1,207 species, 38 mice in eight groups. Fitted by scripts/figures/figure_s8.R; not refitted here. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv` | 19<br>all | <br>Tracked. |
+| XO vs XX lipidomics fit<br>XO vs XX female moderated t, 942 species, 14 vs 10 females. No lipid reaches BH FDR < 0.05. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv` | 19<br>all | <br>Tracked. |
+| Hormone-cohort lipidomics roster<br>Sample to mouse to group map; supplies the eight group sizes used for the power statement. | `data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv` | 19<br>all | <br>Tracked. |
+| Published FCG class enrichment<br>The eight classes with p < 0.05 are the eight the manuscript calls; read from here rather than hard-coded. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>all | <br>Tracked. |
+| Published FCG chain table (validation target)<br>The 154-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv` | frozen<br>all | <br>Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. Renamed from FigS10AB_acyl_chain_sex_bias.csv by the supplementary renumbering on 18 December 2026; the workflow accepts either name. |
+| Published FCG structural coefficients (validation target)<br>Saved within-class carbon-number coefficients; stage 4 must reproduce all four to 1e-8. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv` | 06<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Per-chain statistics and coverage | `<output>/tables/chain_statistics_all_contrasts.csv`<br>`<output>/tables/chain_statistics_median_centred.csv`<br>`<output>/tables/chain_coverage.csv`<br>`<output>/tables/chain_coverage_by_class.csv` | --output |
+| Comparison with the FCG gonadal effect | `<output>/tables/comparison_species_level.csv`<br>`<output>/tables/comparison_with_fcg_gonadal.csv`<br>`<output>/tables/comparison_median_centred.csv`<br>`<output>/tables/global_shift_diagnostic.csv` | --output |
+| Class level and within-class structure | `<output>/tables/class_level_tests.csv`<br>`<output>/tables/class_level_correlation.csv`<br>`<output>/tables/class_eight_called.csv`<br>`<output>/tables/within_class_structure.csv`<br>`<output>/tables/within_class_regions.csv` | --output |
+| C22 N-acyl result and required sample size | `<output>/tables/c22_nacyl_by_length.csv`<br>`<output>/tables/c22_summary.csv`<br>`<output>/tables/c22_power.csv`<br>`<output>/tables/sphingolipid_nacyl_by_length.csv` | --output |
+| Figures | `<output>/figures/figure1_per_chain_by_contrast.pdf`<br>`<output>/figures/figure1_per_chain_by_contrast.png`<br>`<output>/figures/figure2_nacyl_length_by_contrast.pdf`<br>`<output>/figures/figure2_nacyl_length_by_contrast.png` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Recomputes everything, runs both reproduction checks and every CL_EXPECTED guard; writes nothing.
+
+```sh
+Rscript scripts/workflows/34_chain_length_cohorts.R --validate-only
+```
+
+Writes the 17 tables and the two figures (under a minute).
+
+```sh
+Rscript scripts/workflows/34_chain_length_cohorts.R --output=results/runs/chain_length_cohorts_DATE
+```
+
+**Important distinctions:**
+
+- There is no standalone gonadectomy lipidomics cohort in the repository. GDX vs sham exists only as the vehicle arms inside csb177 (m_g_v 4 vs m_s_v 4; f_g_v 5 vs f_s_v 6), so the gonadectomy and hormone contrasts share mice and vehicle controls and are not independent replications.
+- No limma fit is computed here. Mode aggregation, internal-standard removal, QC-based deduplication and log2 were applied when the saved fits were made, so per-step feature counts cannot be recovered from this workflow.
+- TIC normalisation makes abundances compositional. Female gonadectomy displaces 79.7% of the lipidome one way (signed-rank p = 3.5e-101), so sign-agreement percentages for that contrast largely restate the displacement; Spearman is rank-based and unaffected, and the median-centred tables show the difference.
+- Group sizes are 3-6 mice per hormone arm and the per-chain correlations rest on 10 N-acyl chains. Quote the species-level correlation alongside. c22_power.csv gives the n per group needed at the observed effect size: 5 and 6 for the sham sex effect and male castration, 475 for the testosterone arm.
+- The female arms are underpowered (49-271 per group), not negative. Do not report them as nulls.
+- Three results do not reproduce and are recorded as failures in the run REPORT.md: the class-level correlation (Cer and HexCer run male in the csb177 shams), the within-class carbon and double-bond regressions (only BMP survives correction in FCG itself), and the TG 50:3 region. The SM 40:2 region does reproduce and moves with androgen.
+- SE and SL classes and glycerolipid tokens above 26 carbons (TG estolide branches) are excluded so the cohorts stay comparable with the FCG reference; stage 1 only exercises the FCG lipidome, so changing those constants will not be caught there.
+
+**Code checked:** [scripts/workflows/34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R), [scripts/core/chain_decomposition.R](../scripts/core/chain_decomposition.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).

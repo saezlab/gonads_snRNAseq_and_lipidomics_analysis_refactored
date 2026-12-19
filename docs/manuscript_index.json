@@ -3850,6 +3850,16 @@
         "02"
       ],
       "role": "Reviewer-letter reanalysis of public GH/STAT5 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) against the FCG hepatocyte gonadal contrast. Produces Figure S7B–E and Table S32; outputs are in the section 02 gh_stat5_public_reanalysis folder."
+    },
+    {
+      "workflows": [
+        "34"
+      ],
+      "sections": [
+        "01",
+        "03"
+      ],
+      "role": "Reviewer-letter support: the acyl chain-length signature of gonadal sex, and the C22 N-acyl result, retested in the gonadectomy and hormone-replacement cohort (csb177) and against X-chromosome dosage (XO vs XX). Reuses the published chain parsing of scripts/figures/figure_s11.R and reproduces the S11A/B table before comparing cohorts. No panel or supplementary table of its own; saved run in results/runs/chain_length_cohorts_20261218 with its REPORT.md. Transcriptomic counterpart is Workflow 27."
     }
   ],
   "code_snapshot": {
@@ -3904,7 +3914,8 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "8170d52168acd23ac876d5ce549c521042525325498d063a7f95c377121efa0e"
+      "saved_manuscript_panels": "8170d52168acd23ac876d5ce549c521042525325498d063a7f95c377121efa0e",
+      "34": "2320672a37a8667253d5312a90c56e4b566348fb115ef17a09a69873babba81a"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

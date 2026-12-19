@@ -6,6 +6,7 @@ the reviewer of the pull request should check. Newest first.
 
 | Date | Commits | Note |
 | --- | --- | --- |
+| 19 December 2026 (new branch, stacked on the MALDI branch) | after `70b8744` (branch `james/maldi-cyp2f2-free-zones`) | [2026-12-19_workflow34_chain_length.md](2026-12-19_workflow34_chain_length.md) (Workflow 34: the acyl chain-length signature retested under gonadectomy, hormone replacement and X dosage; reproduces the published S11A/B table before comparing cohorts) |
 | 18 December 2026 (same branch) | after `e37d40e` (branch `james/maldi-cyp2f2-free-zones`) | [2026-12-18_supplement_renumbering_19_to_24.md](2026-12-18_supplement_renumbering_19_to_24.md) (one supplementary figure per page: S6, S10, S15 and S17 split, 19 to 24; old-to-new table) |
 | 18 December 2026 (new branch, stacked on the lipid-class branch) | after `e43ccfc` (branch `james/maldi-cyp2f2-free-zones`) | [2026-12-18_maldi_cyp2f2_free_zones.md](2026-12-18_maldi_cyp2f2_free_zones.md) (Experiment 4 zoned without Cyp2f2: Figure S17J–L) |
 | 18 December 2026 (same branch) | after `c989c56` (branch `james/first-submission-style`) | [2026-12-18_revision_panels_first_submission_style.md](2026-12-18_revision_panels_first_submission_style.md) (revision panels 1J, 1K, 1L, 4A, 5G, 5H, 6B, 6C, 6E, 6F and 6G redrawn in the first-submission style; no plotted value changes) |

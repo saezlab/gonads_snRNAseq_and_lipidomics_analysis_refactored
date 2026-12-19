@@ -6530,6 +6530,168 @@
         "scripts/core/cell_type_counts.R",
         "scripts/maintenance/export_cell_type_counts.R"
       ]
+    },
+    {
+      "id": "34",
+      "name": "Acyl chain-length signature across cohorts",
+      "entrypoints": [
+        "scripts/workflows/34_chain_length_cohorts.R"
+      ],
+      "plan": "docs/workflow_plans/34_chain_length_cohorts.md",
+      "purpose": "Test whether the acyl chain-length signature of gonadal sex (Figures 1 and 3, panels S11A/B) reproduces under gonadectomy and hormone replacement (csb177) and whether it is gonadal rather than X-chromosomal (XO vs XX), including the C22 N-acyl claim (reviewer letter, chain-length and C22 paragraphs). Transcriptomic counterpart is Workflow 27.",
+      "status": "Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218)",
+      "inputs": [
+        {
+          "name": "FCG lipidomics fit (reference effect)",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "Testes vs Ovaries moderated t, 1,254 species from 43 mice. The reference effect and the stage 1 validation input.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Hormone-replacement lipidomics fit",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv"
+          ],
+          "producer": "19",
+          "mode": "all",
+          "role": "csb177 moderated t for seven contrasts over 1,207 species, 38 mice in eight groups. Fitted by scripts/figures/figure_s8.R; not refitted here.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "XO vs XX lipidomics fit",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv"
+          ],
+          "producer": "19",
+          "mode": "all",
+          "role": "XO vs XX female moderated t, 942 species, 14 vs 10 females. No lipid reaches BH FDR < 0.05.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Hormone-cohort lipidomics roster",
+          "paths": [
+            "data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv"
+          ],
+          "producer": "19",
+          "mode": "all",
+          "role": "Sample to mouse to group map; supplies the eight group sizes used for the power statement.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Published FCG class enrichment",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "The eight classes with p < 0.05 are the eight the manuscript calls; read from here rather than hard-coded.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Published FCG chain table (validation target)",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv"
+          ],
+          "producer": "frozen",
+          "mode": "all",
+          "role": "The 154-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column.",
+          "availability_note": "Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. Renamed from FigS10AB_acyl_chain_sex_bias.csv by the supplementary renumbering on 18 December 2026; the workflow accepts either name."
+        },
+        {
+          "name": "Published FCG structural coefficients (validation target)",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv"
+          ],
+          "producer": "06",
+          "mode": "all",
+          "role": "Saved within-class carbon-number coefficients; stage 4 must reproduce all four to 1e-8.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Per-chain statistics and coverage",
+          "paths": [
+            "<output>/tables/chain_statistics_all_contrasts.csv",
+            "<output>/tables/chain_statistics_median_centred.csv",
+            "<output>/tables/chain_coverage.csv",
+            "<output>/tables/chain_coverage_by_class.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Comparison with the FCG gonadal effect",
+          "paths": [
+            "<output>/tables/comparison_species_level.csv",
+            "<output>/tables/comparison_with_fcg_gonadal.csv",
+            "<output>/tables/comparison_median_centred.csv",
+            "<output>/tables/global_shift_diagnostic.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Class level and within-class structure",
+          "paths": [
+            "<output>/tables/class_level_tests.csv",
+            "<output>/tables/class_level_correlation.csv",
+            "<output>/tables/class_eight_called.csv",
+            "<output>/tables/within_class_structure.csv",
+            "<output>/tables/within_class_regions.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "C22 N-acyl result and required sample size",
+          "paths": [
+            "<output>/tables/c22_nacyl_by_length.csv",
+            "<output>/tables/c22_summary.csv",
+            "<output>/tables/c22_power.csv",
+            "<output>/tables/sphingolipid_nacyl_by_length.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Figures",
+          "paths": [
+            "<output>/figures/figure1_per_chain_by_contrast.pdf",
+            "<output>/figures/figure1_per_chain_by_contrast.png",
+            "<output>/figures/figure2_nacyl_length_by_contrast.pdf",
+            "<output>/figures/figure2_nacyl_length_by_contrast.png"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "calls": [],
+      "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 154 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the four saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.497, +0.526, +0.400, +0.071); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
+      "overwrite": "Writes only under --output, and nothing at all under --validate-only; a full rerun requires a fresh directory.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/34_chain_length_cohorts.R --validate-only",
+          "effect": "Recomputes everything, runs both reproduction checks and every CL_EXPECTED guard; writes nothing."
+        },
+        {
+          "command": "Rscript scripts/workflows/34_chain_length_cohorts.R --output=results/runs/chain_length_cohorts_DATE",
+          "effect": "Writes the 17 tables and the two figures (under a minute)."
+        }
+      ],
+      "notes": [
+        "There is no standalone gonadectomy lipidomics cohort in the repository. GDX vs sham exists only as the vehicle arms inside csb177 (m_g_v 4 vs m_s_v 4; f_g_v 5 vs f_s_v 6), so the gonadectomy and hormone contrasts share mice and vehicle controls and are not independent replications.",
+        "No limma fit is computed here. Mode aggregation, internal-standard removal, QC-based deduplication and log2 were applied when the saved fits were made, so per-step feature counts cannot be recovered from this workflow.",
+        "TIC normalisation makes abundances compositional. Female gonadectomy displaces 79.7% of the lipidome one way (signed-rank p = 3.5e-101), so sign-agreement percentages for that contrast largely restate the displacement; Spearman is rank-based and unaffected, and the median-centred tables show the difference.",
+        "Group sizes are 3-6 mice per hormone arm and the per-chain correlations rest on 10 N-acyl chains. Quote the species-level correlation alongside. c22_power.csv gives the n per group needed at the observed effect size: 5 and 6 for the sham sex effect and male castration, 475 for the testosterone arm.",
+        "The female arms are underpowered (49-271 per group), not negative. Do not report them as nulls.",
+        "Three results do not reproduce and are recorded as failures in the run REPORT.md: the class-level correlation (Cer and HexCer run male in the csb177 shams), the within-class carbon and double-bond regressions (only BMP survives correction in FCG itself), and the TG 50:3 region. The SM 40:2 region does reproduce and moves with androgen.",
+        "SE and SL classes and glycerolipid tokens above 26 carbons (TG estolide branches) are excluded so the cohorts stay comparable with the FCG reference; stage 1 only exercises the FCG lipidome, so changing those constants will not be caught there."
+      ],
+      "evidence": [
+        "scripts/workflows/34_chain_length_cohorts.R",
+        "scripts/core/chain_decomposition.R",
+        "scripts/core/lipid_classes.R"
+      ]
     }
   ]
 }
