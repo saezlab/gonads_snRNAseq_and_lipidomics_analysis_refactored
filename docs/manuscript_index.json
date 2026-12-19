@@ -3913,6 +3913,35 @@
         "05"
       ],
       "role": "Revision control, Task 1 sensitivity: the Workflow 35 own-gene permutation test repeated with the lipid relabelling restricted to within lipid class. The class-preserving null is narrower than the free one, so the reported p values are the conservative ones and all five verdicts stand. No panel or supplementary table of its own; output in results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv."
+    },
+    {
+      "workflows": [
+        "36"
+      ],
+      "sections": [
+        "03",
+        "05"
+      ],
+      "role": "Revision control, Task 2: the shared transfection response removed from the LIPID readouts, which Table S20 only ever removed from the transcript side. Measures the shared structure in the round-2 and five-enzyme lipid matrices, residualises each two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and all four prespecified chain tests on each readout under the identical decision rule. No panel or supplementary table of its own; outputs in results/revision_controls/task02_shared_transfection_response with the Task 2 section of results/revision_controls/REPORT.md."
+    },
+    {
+      "workflows": [
+        "37"
+      ],
+      "sections": [
+        "03"
+      ],
+      "role": "Revision control, Task 3: whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, four prespecified enzyme-to-lipid pairings are taken from the repository's own chain tests, and Elovl6 is skipped for want of one. The result is a negative: within-arm knockdown depth varies 5 to 30 times less than the knockdown effect, every within-arm slope reverses sign, and none is distinguishable from zero. No panel or supplementary table of its own; outputs in results/revision_controls/task03_within_arm_dose_response with the Task 3 section of results/revision_controls/REPORT.md."
+    },
+    {
+      "workflows": [
+        "38"
+      ],
+      "sections": [
+        "03",
+        "05"
+      ],
+      "role": "Revision control, Task 4: the manuscript's culture-expression criterion applied to every knockdown arm rather than only to the one that failed. Recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and the off-target burden of every arm on one definition across all three transfection rounds. The gate removes five of the seven hits, including both Cyp2c38 arms, and control-well CPM does not predict concordance. No panel or supplementary table of its own; outputs in results/revision_controls/task04_target_expression_gate with the Task 4 section of results/revision_controls/REPORT.md."
     }
   ],
   "code_snapshot": {
@@ -3960,6 +3989,9 @@
       "34": "2320672a37a8667253d5312a90c56e4b566348fb115ef17a09a69873babba81a",
       "35": "a719349f1bb357e5679fc8515ea2635dca7204ea4cef40e0f5eb78b520b990ba",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
+      "36": "59273b7704c7c8e5031831d4edfa8f091bc44835959574a52fc4bfbb193b4adf",
+      "37": "c02056780ca2b4785a1cfe4ebeb37ef50412bbad1a636fb6af6b7ea9a6eb041a",
+      "38": "225aeed54ff70b6a835441b214ff9d19fbeabde9533651b1eef590d7f6061223",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
       "6BE_revised": "37c45c6684631673e39f3a3ba8e0707defd95e856bba62ec535cc93e911d4a6d",

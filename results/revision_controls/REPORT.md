@@ -8,16 +8,17 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | Task | What it asks | Script | Outputs | Status |
 |---|---|---|---|---|
 | 1 | Is a knockdown's lipid response specific to its own in vivo network? | `scripts/workflows/35_knockdown_network_cross_scoring.R` | `task01_knockdown_cross_scoring/` | done |
-| 2 | Does the shared transfection response explain the lipid side? | — | — | not started |
-| 3 | Within-arm dose-response on knockdown depth | — | — | not started |
-| 4 | Target-expression gate, applied symmetrically | — | — | not started |
+| 2 | Does the shared transfection response explain the lipid side? | `scripts/workflows/36_shared_transfection_response_lipids.R` | `task02_shared_transfection_response/` | done |
+| 3 | Within-arm dose-response on knockdown depth | `scripts/workflows/37_within_arm_dose_response.R` | `task03_within_arm_dose_response/` | done (negative) |
+| 4 | Target-expression gate, applied symmetrically | `scripts/workflows/38_target_expression_gate.R` | `task04_target_expression_gate/` | done |
 | 5 | Within-sex gene-lipid correlations | — | — | not started |
 | 6 | Composition-adjusted and continuous zonation | — | — | not started |
 | 7 | Internal-standard renormalisation | — | — | not started |
 | 8 | MALDI contrasts resampled at the animal level | — | — | not started |
 | 9 | Mediation: gonadal sex to enzyme to lipid | — | — | not started |
 | 10 | Out-of-sample prediction across cohorts | — | — | not started |
-| 11-13 | Public data (Rampersaud, Pewzner-Jung, GTEx) | — | — | awaiting go-ahead |
+| 11, 13 | Public data (Rampersaud, GTEx) | — | — | queued |
+| 12 | Public data (Pewzner-Jung magnitude source) | — | — | held, awaiting a ruling on the accession |
 
 ---
 
@@ -235,3 +236,424 @@ Arial, PDF, house theme.
 - The 5 x 5 double-centring has four off-diagonal entries per row. It is
   reported because the task asks for it, but every z, rank and p in the decision
   table comes from the 769- or 173-column background, not from the 5 x 5.
+
+---
+
+## Task 2 — The shared transfection response, removed from the lipid side
+
+### The question
+
+Table S20 removed the shared transfection response from the **transcript** side
+of the knockdown experiments. The lipid side has never had an equivalent, so
+every lipid conclusion drawn from a knockdown arm has rested on a readout that
+could be dominated by "this well was transfected" rather than by "this gene was
+knocked down". This task measures that shared structure, removes it two ways,
+and re-runs the whole of Task 1 on each corrected readout under the identical
+decision rule.
+
+### Inputs
+
+Both readouts are tracked and neither is recomputed here: the 661 x 5 round-2
+limma t matrix that Task 1 and Figures 3F/S14E use, and the 890 x 5
+five-enzyme matrix (column `t` of Table S15) that Figure S12A-B uses. The
+networks, the tracked decoupleR scores and the tracked chain-test p values are
+the same files Workflow 35 reads.
+
+### Verification of the implementation
+
+Three checks run before any result is printed, all passed:
+
+| Check | Values compared | Max absolute difference |
+|---|---|---|
+| Closed-form zonal ULM against tracked decoupleR | 865 | 5.9e-14 |
+| Closed-form global ULM against tracked decoupleR | 3,845 | 9.8e-15 |
+| Raw prespecified chain tests against tracked | 20 | 1.3e-15 |
+
+### Result (a) — the shared component is large
+
+| Matrix | Mean off-diagonal r | PC1 share of variance |
+|---|---|---|
+| Round 2, 661 lipids x 5 knockdowns | 0.462 | 68.1% |
+| Five-enzyme panel, 890 lipids x 5 siRNAs | 0.435 | 54.4% |
+
+In the round-2 matrix the strongest pair is Cyp2d9 with Mtmr11 (r = 0.877) —
+two arms designed against *different* networks — and the weakest is Cyp2d9 with
+Sult3a1 (r = -0.093). More than two thirds of the variance in the round-2 lipid
+readout lies on a single direction shared across arms. The reviewer's concern
+is well founded on the descriptive numbers.
+
+### Result (b) — which arms survive the correction
+
+Same decision rule as Task 1: own-gene double-centred residual, one-sided
+negative permutation p, BH across the five design arms, q < 0.05.
+
+| Arm | Raw q | PC1-residual q | Mean-residual q | Verdict |
+|---|---|---|---|---|
+| Cyp2c38 | 2.5e-4 | 5.0e-4 | 2.5e-4 | **specific on all three readouts** |
+| Mtmr11 | 2.5e-4 | 7.3e-3 | 2.5e-4 | specific on all three |
+| Cyp2d9 | 1.3e-3 | 1.0e-3 | 8.3e-4 | specific on all three, with the Task 1 caveat below |
+| Cyp2b9 | 0.121 | 0.018 | 0.069 | **the readouts disagree** |
+| Sult3a1 | 0.676 | 0.919 | 0.869 | fails on all three |
+
+**Cyp2c38 is unaffected by the correction in either form**, and its own-gene ULM
+actually strengthens when the shared component is taken out (-4.00 raw, -4.68
+after PC1, -4.35 after the mean). That is the opposite of what a
+transfection artefact would do, and it is the strongest single argument against
+the reviewer's reading of that arm.
+
+Mtmr11 survives but weakens sharply under PC1 removal (own-gene ULM -6.79 raw to
+-1.69), so most of its raw magnitude *is* shared response; what remains is still
+beyond the permutation null.
+
+Cyp2b9 is the one arm where the answer depends on which correction is used. It
+is null raw (q = 0.121), passes after PC1 removal (q = 0.018) and fails again
+after mean removal (q = 0.069). No claim should be made for it in either
+direction.
+
+Cyp2d9 carries forward Task 1's caveat unchanged: its raw own-gene ULM is
+-0.46 (p = 0.65) and it reaches significance only through the double-centring,
+because the Cyp2d9 knockdown moves the whole network positively on average. The
+correction does not change that reading.
+
+### Result (c) — the prespecified chain tests
+
+All four prespecified (siRNA, test) pairs, on all three readouts. A test
+survives if p < 0.05 and the set median stays on the same side of the reference
+median as published.
+
+| siRNA | Test | Raw p | PC1-residual p | Mean-residual p | Survives |
+|---|---|---|---|---|---|
+| Cers6 | C16:0 N-acyl sphingolipids | 9.3e-7 | 3.9e-6 | 3.1e-6 | yes, both |
+| Scd1 | 16:1/18:1 glycerolipids | 1.6e-23 | 1.7e-15 | 4.4e-20 | yes, both |
+| Sgms1 | SM | 2.8e-14 | 2.4e-23 | 3.5e-23 | yes, both |
+| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.581 | 0.441 | 0.317 | no, as published |
+
+Every enzyme-to-lipid test the paper makes survives both corrections with the
+direction intact, and the prespecified negative control stays null throughout.
+The five-enzyme panel is the part of the knockdown work least troubled by the
+shared response.
+
+**On the count.** The task brief asks for "the three prespecified set tests".
+The repository records **four** prespecified pairs, the fourth being the Sgms1
+negative control. All four are reported above; the discrepancy is flagged, not
+resolved by dropping one.
+
+### Drafted sentences
+
+**For the letter.** "The lipid responses of the five round-2 arms do share a
+large common component (mean pairwise r = 0.46; 68% of the variance on one
+direction), and we have now removed it in two independent ways — subtracting the
+leading principal component, and regressing out the across-arm mean — and
+repeated every network test on the corrected readouts. The Cyp2c38 result does
+not depend on that component: its own-network score strengthens rather than
+weakens after correction (ULM -4.00 raw, -4.68 and -4.35 after the two
+corrections; permutation q < 0.001 throughout). The Mtmr11 result survives both
+corrections but loses most of its raw magnitude to the shared component, and the
+Cyp2b9 arm gives different answers under the two corrections, so we now make no
+claim for it."
+
+**For the Methods.** "The shared transfection response was removed from the
+lipid readouts in two ways — subtraction of the leading principal component and
+regression on the across-arm mean — and all network scores and prespecified
+chain tests were recomputed on each corrected readout under the decision rule
+fixed for the uncorrected one."
+
+### Figures
+
+`Task2_shared_structure.pdf` (pairwise correlation heatmaps and scree for both
+matrices), `Task2_ulm_raw_vs_residual.pdf` (own-gene score per arm on the three
+readouts) and `Task2_prespecified_tests.pdf` (set against reference t per
+readout). Arial, PDF, house theme.
+
+### Caveats
+
+- Neither residualisation is the right one in any absolute sense. PC1 removes
+  the strongest shared direction whatever it is, and will take real biology with
+  it where arms genuinely share a target; the mean removes exactly the component
+  common to all five arms in equal measure. They are reported side by side so
+  that the one case where they disagree, Cyp2b9, is visible rather than hidden
+  by a choice.
+- The permutation is applied to the residualised matrix, so each p is a null for
+  the statistic it accompanies, not for the raw one.
+- Five arms give the double-centring four off-diagonal entries per row. As in
+  Task 1, every z, rank and p comes from the 769- or 173-column background, not
+  from the 5 x 5.
+---
+
+## Task 3 — Within-arm dose-response on knockdown depth
+
+### Inputs
+
+One cohort only. The question needs RNA and lipids from *the same wells*, and
+CSB334 is the only round where they are the same wells: 24 wells, six arms
+(Neg2, Cers6, Elovl3, Elovl6, Scd1, Sgms1), four wells each, with both salmon
+gene counts and the 890-lipid panel. The April and March rounds measured RNA and
+lipids in different plates, so no well-level pairing exists there and they were
+left out rather than approximated.
+
+| File | Shape | Supplies |
+|---|---|---|
+| `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | 24 wells | TMM log2 CPM per well; all targeted transcripts forced through the expression filter |
+| `data/metabolomics/enzyme_knockdown/*` | 890 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
+
+### Plan, fixed before results
+
+Four prespecified target-set pairings, taken from the repository's own enzyme
+chain tests, not invented here: Cers6 to C16:0 N-acyl sphingolipids (10 lipids
+in set), Sgms1 to SM (48), Scd1 to 16:1/18:1 chain-resolved glycerolipids (304),
+and the Elovl1 arm (siElovl3) to C22-C26 species (263). **Elovl6 was skipped**:
+it has no prespecified lipid set anywhere in the repository or the task brief,
+and inventing one after seeing the data is exactly what the ground rules forbid.
+
+The readout per well is the set score (mean of the set minus mean of its
+background), the predictor is the well's own log2 CPM of the target gene. Three
+models per arm, all stated in advance:
+
+- `primary_block_adjusted` — the arm's 8 wells (4 knockdown, 4 Neg2), plate
+  block adjusted;
+- `no_block` — the same 8 wells without the block term;
+- `within_arm_only` — the 4 knockdown wells alone.
+
+And four pooled estimates: a random-intercept model over all wells, the same
+with arm as a fixed effect, a fixed-effect model over **treated wells only**, and
+a DerSimonian-Laird meta-analysis of the four within-arm slopes.
+
+Decision rule: a dose-response is present if the slope is in the direction the
+knockdown predicts and its 95% interval excludes zero **in the within-arm
+models**, where the knockdown-versus-control contrast cannot contribute.
+
+### Result — the design carries almost no dose information
+
+Within each arm, the spread of knockdown depth is 5 to 30 times smaller than the
+knockdown effect itself (log2 CPM):
+
+| Arm | Treated-well range | Treated-well sd | Arm minus Neg2 |
+|---|---|---|---|
+| Cers6 | 0.153 | 0.067 | -1.96 |
+| Elovl1 (siElovl3) | 0.205 | 0.098 | -1.99 |
+| Scd1 | 0.299 | 0.151 | -4.66 |
+| Sgms1 | 0.826 | 0.352 | -2.70 |
+
+The per-arm models split cleanly on that fact. The block-adjusted model over all
+8 wells gives a positive, significant slope in every arm (Cers6 1.343,
+p = 3.5e-4; Elovl1 0.128, p = 1.0e-2; Scd1 0.297, p = 1.7e-3; Sgms1 0.387,
+p = 3.9e-3) — but those 8 wells include the arm's 4 Neg2 controls, so the slope
+is the knockdown-versus-control contrast re-expressed on a CPM axis, **not** a
+dose-response. Restricted to the 4 treated wells, every slope reverses sign and
+none is distinguishable from zero:
+
+| Arm | Within-arm slope | 95% CI | p |
+|---|---|---|---|
+| Cers6 | -0.475 | -8.99 to 8.04 | 0.83 |
+| Elovl1 (siElovl3) | -0.340 | -1.76 to 1.08 | 0.41 |
+| Scd1 | -0.254 | -0.654 to 0.145 | 0.11 |
+| Sgms1 | -0.008 | -0.898 to 0.882 | 0.97 |
+
+The pooled estimates disagree with each other on the same 16 wells, which is
+itself the finding. The two all-well models both give +0.405 (lme4
+p = 1.3e-7, **singular** random-effect fit; lm p = 1.1e-6), and both are the
+contrast again. Treated wells only gives **-0.076 (95% CI -0.449 to 0.297,
+p = 0.66)**. The meta-analysis of the four within-arm slopes gives -0.221
+(95% CI -0.382 to -0.061, p = 0.007, Q = 1.34, tau-squared = 0), but each of those
+slopes rests on 2 residual degrees of freedom, so that interval is far narrower
+than the data support. Neither pooled within-arm number should be quoted.
+
+**Under the fixed decision rule this task is a negative: there is no within-arm
+dose-response in any of the four prespecified pairings.** The honest reading is
+not that depth and lipid change are unrelated, but that four wells spanning
+0.15 to 0.83 log2 CPM cannot detect a relationship of any plausible size.
+
+### Drafted sentence
+
+"Knockdown depth varies little between replicate wells of the same arm (log2 CPM
+range 0.15 to 0.83, against arm-versus-control differences of 2.0 to 4.7), and
+within treated wells the set score shows no dependence on residual target
+expression in any of the four prespecified enzyme-to-lipid pairings (pooled
+slope -0.08, 95% CI -0.45 to 0.30); the design therefore supports a
+knockdown-versus-control comparison but not a dose-response one."
+
+### Figures
+
+`Task3_dose_response.pdf`: set score against the well's own target log2 CPM, one
+facet per arm, treated and control wells distinguished, both the all-well and the
+within-arm fits drawn so the difference between them is visible.
+
+### Caveats
+
+- CSB334 only. Any statement about dose-response in the March or April rounds is
+  outside what the data allow.
+- Elovl6 is absent by design, not by oversight (no prespecified set).
+- The lme4 pooled fit is singular: four arms give no usable random-intercept
+  variance. It is reported with that flag rather than dropped.
+
+---
+
+## Task 4 — The target-expression gate, applied symmetrically
+
+### The question
+
+The manuscript sets aside one failed knockdown arm because the target was not
+expressed in culture. If low culture expression makes an arm uninterpretable, it
+must do so for the arms that succeeded too. This task applies that gate to every
+arm at once.
+
+### Inputs
+
+All tracked. Table S19 supplies control-well CPM on one definition for all 27
+arms; the two March lipidomics files and the tracked April lipid t-table supply
+the knockdown responses; the global (Figure 3) and the four zonal (Figure 5)
+networks supply each gene's in vivo lipid set; the FCG hepatocyte zonal
+pseudobulks (20,123 genes x 86 pseudobulks) supply in vivo CPM; the March RNA-seq
+counts and the tracked shared-response summary supply the off-target burden.
+
+### Plan, fixed before results
+
+**Concordance** is the matched-lipid ULM of an arm against its own gene's in vivo
+set, computed by the repository function that produces Figures 3F and S14E
+(`fig3fg_matched_ulm`). The round-1 lipidomics are fitted the same way the other
+rounds were — log2 intensities, limma with one coefficient per siRNA and an
+additive replicate block, each siRNA against its round's own lipidomics control
+(luciferase on 19 March, where no Neg2 lipid wells were run; Neg2 on 25 March).
+The whole-matrix variant that Table S9 reports is computed alongside and written
+out separately, so the two are never mixed. Which network supplies a gene's set
+is fixed by the round it was picked for: the 19 March P450s and the April
+Figure 3 candidates against the global network, the 25 March zonation candidates
+and the April Figure 5 candidates against the zonal network of their own context.
+
+**Gate**: an arm is interpretable if its control-well CPM is at least 5. The
+manuscript's own 0.1 CPM threshold is reported beside it as a sensitivity.
+**Hit**: matched-lipid ULM negative with nominal p < 0.05.
+
+### Verification of the implementation
+
+The same code reproduces every tracked round-2 score it can be checked against —
+the two matched-lipid panel values of Figures 3F and S14E and the five
+whole-matrix design scores of Workflow 35 — to a maximum absolute difference of
+**5.3e-15** over 7 values (`reproduction_check.csv`).
+
+### Result (b) — the gate removes the paper's own positives
+
+Fifteen of the sixteen network-validation arms can be scored (Abcb1a carries no
+lipid edges in either network). Seven are hits.
+
+| Set | Arms | Hits | Hit rate |
+|---|---|---|---|
+| All scored network-validation arms | 15 | 7 | 0.467 |
+| Interpretable only (control CPM >= 5) | 6 | 2 | 0.333 |
+| Excluded by the 5 CPM gate | 9 | 5 | 0.556 |
+| Sensitivity: the manuscript's own 0.1 CPM threshold | 12 | 5 | 0.417 |
+
+**The gate removes five of the seven hits.** Among them are both Cyp2c38 arms —
+the single validation the paper leans on hardest (19 March ULM -3.10,
+p = 2.4e-3 at 0.043 CPM; 23 April -4.27, p = 3.0e-5 at 0.248 CPM) — and both
+Cyp2b9 arms. The one arm the manuscript excludes for non-expression, Sult3a1 on
+25 March at 0.000 CPM, is itself a **hit** (-4.07, p = 6.3e-5). Applied
+symmetrically, the criterion discards the result it was introduced to protect
+and keeps a failure it was introduced to excuse.
+
+### Result (a) — culture expression does not track liver expression
+
+The Figure 3 P450s are among the most abundant genes in hepatocytes in vivo and
+effectively absent in culture: Cyp2c38 1,151 CPM in vivo against 0.04-0.25 in
+control wells, Cyp2b9 1,145 against 1.3-1.8, Cyp2d9 197 against 1.9-3.3. Mtmr11
+runs the other way (5.5 in vivo, 98-109 in culture). A gate on culture
+expression is therefore a gate on which biology survives plating, not on which
+knockdown is informative.
+
+### Result (c) — expression does not predict concordance
+
+Spearman between control-well CPM and concordance score: **rho = 0.273
+(n = 10 round-1 arms, p = 0.45)** and **rho = 0.011 (n = 15 scored arms,
+p = 0.97)**. There is no relationship in these data, in either direction. The
+premise of the expression gate is not supported by the experiment it is applied
+to.
+
+### Result (d) — off-target burden, every arm
+
+Computed on one definition across all three rounds (round 1 fitted here for the
+first time; round 2 from the tracked shared-response summary). Target-specific
+genes = significant at FDR < 0.05 with |residual log2FC| > 1 after removing the
+across-arm mean.
+
+| Round | Arm | FDR<0.05 | r with shared | Interferon median log2FC | Target-specific |
+|---|---|---|---|---|---|
+| 2025-03-19 | Luc (control siRNA) | 6,349 | 0.536 | 2.22 | 788 |
+| 2025-03-19 | Cyp2b9 | 7,021 | 0.752 | 1.43 | 873 |
+| 2025-03-19 | Cyp2b13 | 5,374 | 0.683 | 0.65 | 553 |
+| 2025-03-19 | Cyp2c38 | 2,309 | 0.679 | 0.59 | **72** |
+| 2025-03-19 | Cyp2d9 | 6,569 | 0.653 | 1.15 | 701 |
+| 2025-03-25 | Sult3a1 | 4,126 | 0.778 | 0.84 | 232 |
+| 2025-03-25 | Abcb1a | 2,975 | 0.810 | 0.60 | 60 |
+| 2025-03-25 | Cyp2a4 | 5,965 | 0.684 | 0.41 | 568 |
+| 2025-03-25 | Mtmr11 | 4,716 | 0.824 | 1.35 | 159 |
+| 2025-03-25 | Mindy3 | 4,508 | 0.824 | 0.76 | 193 |
+| 2025-03-25 | Esco2 | 2,207 | 0.725 | 0.50 | 91 |
+| 2025-03-25 | Kitl | 4,101 | 0.767 | 0.13 | 241 |
+| 2025-04-23 | Cyp2b9 | 10,696 | 0.815 | 1.61 | 799 |
+| 2025-04-23 | Cyp2c38 | 7,305 | 0.785 | 0.92 | **96** |
+| 2025-04-23 | Cyp2d9 | 10,774 | 0.773 | 1.27 | 761 |
+| 2025-04-23 | Sult3a1 | 9,498 | 0.743 | 0.98 | 430 |
+| 2025-04-23 | Mtmr11 | 10,253 | 0.883 | 0.97 | 170 |
+
+Two things follow. **Cyp2c38 carries the lowest off-target burden of any
+targeting arm in both rounds it was run in** (72 and 96 target-specific genes,
+against 873 and 799 for Cyp2b9) — the arm the paper leans on is the cleanest one,
+not a lucky one. And the 19 March **luciferase control siRNA shows the strongest
+interferon response of the whole round** (median log2FC 2.22, 788 genes past the
+residual threshold), which places the shared response on transfection itself
+rather than on any particular siRNA.
+
+### Result — the round-1 values quoted in the reviewer letter
+
+The letter's round-1 figures do not match either statistic recomputed from the
+tracked lipidomics:
+
+| Gene | Letter | Matched-lipid (here) | Whole-matrix (here) |
+|---|---|---|---|
+| Sult3a1 | -3.45 | -4.068 | -4.017 |
+| Mtmr11 | -2.93 | -4.204 | -3.873 |
+| Cyp2c38 | -2.89 | -3.097 | -3.073 |
+| Abcb1a | +4.42 | not scorable | not scorable |
+
+All three signs and the ordering agree, but the magnitudes do not, and Abcb1a is
+in neither network so no ULM of either kind exists for it. The letter's numbers
+are therefore from a pipeline that is not in the repository. **This is an open
+item for the letter, not something to reconcile here**: the values above are the
+ones that trace to tracked files. Separately, the letter's Mtmr11 figure of
+-6.79 is the whole-matrix score; the matched-lipid score over the same 345
+lipids, the statistic Table S19 and Figure 3F now report, is -7.685
+(p = 1.6e-13).
+
+### Drafted sentences
+
+**Replacing the expression excuse.** "Target abundance in culture bears no
+relation to whether a knockdown reverses its in vivo lipid associations
+(Spearman rho = 0.01 across fifteen arms), and the genes whose zonal biology the
+network describes are largely lost on plating: Cyp2c38 and Cyp2b9 are among the
+most abundant hepatocyte transcripts in vivo yet sit below 2 CPM in control
+wells. We therefore do not use culture expression to admit or exclude arms."
+
+**Resting the Cyp2c38 case elsewhere.** "The Cyp2c38 arm reverses its in vivo
+lipid associations in both rounds it was run in (ULM -3.10 and -4.27), with the
+lowest off-target burden of any targeting arm in either round (72 and 96
+target-specific genes); the same direction is seen in the hepatocyte-specific
+knockout and in the matched proteomics, which do not depend on transfection at
+all."
+
+### Figures
+
+`Task4_gate.pdf`: concordance against control-well CPM for every scored arm,
+the 5 CPM gate marked, hits filled.
+
+### Caveats
+
+- The 19 March lipid contrasts use luciferase as the control because that round
+  ran no Neg2 lipid wells; its RNA contrasts and its Table S19 CPM use Neg2, as
+  every other round does. The luciferase arm is reported in the burden table but
+  kept out of the shared-component mean.
+- The March rounds have two replicates per arm. Their FDR counts are
+  correspondingly less stable than the April ones and are not compared across
+  rounds on absolute scale, only within a round.
+- The 5 CPM gate is one threshold. It was fixed before any hit rate was computed
+  and the manuscript's own 0.1 CPM threshold is reported beside it; neither was
+  revised after seeing the outcome.

@@ -66,6 +66,9 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [34](#workflow-34) | Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218) | [34_chain_length_cohorts.R](../scripts/workflows/34_chain_length_cohorts.R) | [34_chain_length_cohorts.md](workflow_plans/34_chain_length_cohorts.md) |
 | [35](#workflow-35) | Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring, 10,000 permutations, seed 20261219) | [35_knockdown_network_cross_scoring.R](../scripts/workflows/35_knockdown_network_cross_scoring.R) | [35_knockdown_network_cross_scoring.md](workflow_plans/35_knockdown_network_cross_scoring.md) |
 | [35b](#workflow-35b) | Executable; verified run 19 December 2026 (results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv, 10,000 draws, seed 20261219) | [35b_cross_scoring_class_preserving_null.R](../scripts/workflows/35b_cross_scoring_class_preserving_null.R) | [35b_cross_scoring_class_preserving_null.md](workflow_plans/35b_cross_scoring_class_preserving_null.md) |
+| [36](#workflow-36) | Executable; verified run 19 December 2026 (results/revision_controls/task02_shared_transfection_response, 10,000 permutations, seed 20261219) | [36_shared_transfection_response_lipids.R](../scripts/workflows/36_shared_transfection_response_lipids.R) | [36_shared_transfection_response_lipids.md](workflow_plans/36_shared_transfection_response_lipids.md) |
+| [37](#workflow-37) | Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative. | [37_within_arm_dose_response.R](../scripts/workflows/37_within_arm_dose_response.R) | [37_within_arm_dose_response.md](workflow_plans/37_within_arm_dose_response.md) |
+| [38](#workflow-38) | Executable; verified run 19 December 2026 (results/revision_controls/task04_target_expression_gate). Reproduces all seven tracked round-2 scores to 5.3e-15. | [38_target_expression_gate.R](../scripts/workflows/38_target_expression_gate.R) | [38_target_expression_gate.md](workflow_plans/38_target_expression_gate.md) |
 
 ## Workflow 00
 
@@ -3019,3 +3022,163 @@ Rscript scripts/workflows/35b_cross_scoring_class_preserving_null.R --output=res
 - This is a sensitivity analysis, not a replacement: the reported p values in the Task 1 report remain Workflow 35's.
 
 **Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv](../results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv).
+
+
+## Workflow 36
+
+**Shared transfection response on the lipid side (revision control, Task 2) — Executable; verified run 19 December 2026 (results/revision_controls/task02_shared_transfection_response, 10,000 permutations, seed 20261219)**
+
+Table S20 removed the shared transfection response from the transcript side of the knockdown experiments; the lipid side had no equivalent. This workflow measures the shared structure in both lipid readouts, removes it two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and every prespecified chain test on each residualised readout under the same decision rule, so that raw and corrected are judged by the same standard.
+
+**Entry:** `scripts/workflows/36_shared_transfection_response_lipids.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 2: the shared transfection response removed from the LIPID readouts, which Table S20 only ever removed from the transcript side. Measures the shared structure in the round-2 and five-enzyme lipid matrices, residualises each two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and all four prespecified chain tests on each readout under the identical decision rule. No panel or supplementary table of its own; outputs in results/revision_controls/task02_shared_transfection_response with the Task 2 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** Two reproduction checks run before any result is printed: the closed-form ULM against every tracked decoupleR score (865 zonal, 3,845 global) and the raw prespecified chain tests against their tracked p values. Either failing stops the workflow. The ULM, the double-centring and the permutation null are Workflow 35's, unchanged; only the readout differs, so raw and residualised verdicts are comparable by construction.
+
+**Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3F/S14E use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
+| Five-enzyme panel lipid effects<br>890 lipids x 5 siRNAs, column t; the readout Figure S12A-B and Table S15 use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv` | 07<br>all | <br>Tracked. |
+| Tracked prespecified chain tests<br>The published Wilcoxon p values the raw recomputation must reproduce before anything else is reported. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv` | 07<br>all | <br>Tracked. |
+| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each of the 173 genes belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| Tracked decoupleR ULM scores<br>865 zonal and 3,845 global values; the closed-form ULM is checked against them before anything else runs. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+| (a) Shared structure | `<output>/round2_arm_correlations.csv`<br>`<output>/round2_pca.csv`<br>`<output>/enzyme_arm_correlations.csv`<br>`<output>/enzyme_pca.csv` | --output |
+| (b) Scores on all three readouts | `<output>/scores_global_long.csv`<br>`<output>/scores_zonal_long.csv`<br>`<output>/scores_5x5_design.csv`<br>`<output>/own_gene_specificity_readouts.csv` | --output |
+| (c) Prespecified tests and the tidy statistics | `<output>/prespecified_tests_readouts.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figures | `<output>/Task2_shared_structure.pdf`<br>`<output>/Task2_ulm_raw_vs_residual.pdf`<br>`<output>/Task2_prespecified_tests.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: both matrices, three readouts, all scores, the four chain tests and three figures (about an hour, dominated by the permutations).
+
+```sh
+Rscript scripts/workflows/36_shared_transfection_response_lipids.R --output=results/revision_controls/task02_shared_transfection_response --permutations=10000 --seed=20261219
+```
+
+Smoke run: every point estimate and both reproduction checks, with a coarse permutation p.
+
+```sh
+Rscript scripts/workflows/36_shared_transfection_response_lipids.R --output=<dir> --permutations=200
+```
+
+**Important distinctions:**
+
+- Two residualisations are reported side by side because neither is obviously correct: PC1 removes the strongest shared direction whatever it is, the mean removes exactly what is common to all five arms. Where they disagree, that disagreement is the result.
+- The task brief asks for three prespecified set tests; the repository records four (Cers6 to C16:0 N-acyl sphingolipids, Sgms1 to SM, Sgms1 to C16:0 as a prespecified negative control, and Scd1 to 16:1/18:1 glycerolipids). All four are reported and the discrepancy is flagged rather than resolved by dropping one.
+- The permutation is applied to the residualised matrix, so the null is a null for the residualised statistic rather than the raw one.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task02_shared_transfection_response/own_gene_specificity_readouts.csv](../results/revision_controls/task02_shared_transfection_response/own_gene_specificity_readouts.csv), [results/revision_controls/task02_shared_transfection_response/prespecified_tests_readouts.csv](../results/revision_controls/task02_shared_transfection_response/prespecified_tests_readouts.csv).
+
+
+## Workflow 37
+
+**Within-arm dose-response on knockdown depth (revision control, Task 3) — Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative.**
+
+Test whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, so it is the only cohort that can carry the test; four prespecified enzyme-to-lipid pairings are taken from the repository's own chain tests and Elovl6 is skipped because it has none. Answers the dose-response question in the reviewer letter.
+
+**Entry:** `scripts/workflows/37_within_arm_dose_response.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Revision control, Task 3: whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, four prespecified enzyme-to-lipid pairings are taken from the repository's own chain tests, and Elovl6 is skipped for want of one. The result is a negative: within-arm knockdown depth varies 5 to 30 times less than the knockdown effect, every within-arm slope reverses sign, and none is distinguishable from zero. No panel or supplementary table of its own; outputs in results/revision_controls/task03_within_arm_dose_response with the Task 3 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03).
+
+**Validation:** The lipid matrix and the chain-test set definitions come from scripts/core/validation_enzyme_kd.R, so the sets are the tracked ones rather than new ones. Each arm's three models and each of the four pooled estimates are reported whatever the outcome, with the interval; the two all-well models are labelled in the output as the knockdown-versus-control contrast, not as within-arm quantities, and the lme4 fit carries its singularity flag.
+
+**Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| CSB334 salmon gene counts<br>24 wells x six arms. TMM log2 CPM per well, with every targeted transcript forced through the expression filter so no arm is lost to filtering. | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | curated<br>all | <br>Tracked. |
+| Enzyme-knockdown sample sheet<br>Maps each lipidomics run to its well, arm and plate block. | `data/metabolomics/enzyme_knockdown/samples.csv` | curated<br>all | <br>Tracked. |
+| Enzyme-knockdown lipidomics<br>890 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use. | `data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Prespecified sets and well-level data | `<output>/set_definitions.csv`<br>`<output>/target_expression.csv`<br>`<output>/well_level_data.csv` | --output |
+| Models | `<output>/dose_response_per_arm.csv`<br>`<output>/dose_response_pooled.csv`<br>`<output>/all_statistics.csv` | --output |
+| Figure and provenance | `<output>/Task3_dose_response.pdf`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: the four arms, three models each, four pooled estimates and the figure (about two minutes).
+
+```sh
+Rscript scripts/workflows/37_within_arm_dose_response.R --output=results/revision_controls/task03_within_arm_dose_response
+```
+
+**Important distinctions:**
+
+- March and April rounds are excluded by design: their RNA-seq and lipidomics were run on different plates, so no well-level pairing exists and an arm-level average would answer a different question.
+- Elovl6 is absent because it has no prespecified lipid set in the repository or the task brief. Choosing one after seeing the data would break the fixed-plan rule.
+- The lme4 pooled fit is singular with four arms. It is reported with that flag rather than dropped, and neither pooled within-arm estimate should be quoted on its own: they disagree on the same 16 wells.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task03_within_arm_dose_response/dose_response_pooled.csv](../results/revision_controls/task03_within_arm_dose_response/dose_response_pooled.csv).
+
+
+## Workflow 38
+
+**Target-expression gate applied symmetrically (revision control, Task 4) — Executable; verified run 19 December 2026 (results/revision_controls/task04_target_expression_gate). Reproduces all seven tracked round-2 scores to 5.3e-15.**
+
+Apply the manuscript's own culture-expression criterion to every knockdown arm rather than only to the one that failed, and recompute the hit rate among the arms it leaves standing. Also recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and reports the off-target burden of every arm on one definition across all three transfection rounds.
+
+**Entry:** `scripts/workflows/38_target_expression_gate.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 4: the manuscript's culture-expression criterion applied to every knockdown arm rather than only to the one that failed. Recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and the off-target burden of every arm on one definition across all three transfection rounds. The gate removes five of the seven hits, including both Cyp2c38 arms, and control-well CPM does not predict concordance. No panel or supplementary table of its own; outputs in results/revision_controls/task04_target_expression_gate with the Task 4 section of results/revision_controls/REPORT.md. See [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 3F and S14E and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.
+
+**Writes / overwrite behavior:** Writes only under --output; existing files in that directory are replaced.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Round-1 lipidomics<br>456 features per round. Fitted here for the first time: log2 intensities, limma with one coefficient per siRNA and an additive replicate block, each siRNA against its round's own lipidomics control (luciferase on 19 March, Neg2 on 25 March). | `data/metabolomics/lipidomics_20250319transfections.csv`<br>`data/metabolomics/lipidomics_20250325transfections.csv` | curated<br>all | <br>Tracked. |
+| Round-1 RNA-seq counts and sample sheets<br>12 and 16 samples. Supply the round-1 off-target burden, which the tracked shared-response analysis never covered. | `data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250319transfections/metadata.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/metadata.csv` | curated<br>all | <br>Tracked. |
+| Table S19<br>Control-well CPM, knockdown efficiency and status for all 27 arms, computed the same way for every round. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv` | 19<br>all | <br>Tracked. |
+| Round-2 lipid t-table and the matched-lipid panel values<br>661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3F and S14E that the reproduction check must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | <br>Tracked. |
+| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
+| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each gene belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
+| FCG hepatocyte zonal pseudobulk counts<br>20,123 genes x 86 pseudobulks. Mean CPM across pseudobulks is the in vivo expression each arm's culture CPM is set beside. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | <br>Tracked. |
+| Tracked round-2 and CSB336 off-target burden<br>Genes tested, genes at FDR < 0.05, correlation with the shared component, interferon median log2FC and target-specific gene counts for the April arms, on the definition the reviewer letter uses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv` | 07<br>all | <br>Tracked. |
+| Workflow 35 design scores<br>The five whole-matrix round-2 design scores the reproduction check must return. | `results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv` | 35<br>all | <br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Verification and inventory | `<output>/reproduction_check.csv`<br>`<output>/input_inventory.csv`<br>`<output>/sessionInfo.txt` | --output |
+| Round-1 fits and concordance | `<output>/round1_lipid_fits.csv`<br>`<output>/concordance_scores.csv`<br>`<output>/round1_versus_letter.csv` | --output |
+| The gate | `<output>/arm_table.csv`<br>`<output>/gate_summary.csv`<br>`<output>/expression_comparison.csv`<br>`<output>/expression_versus_concordance.csv`<br>`<output>/all_statistics.csv` | --output |
+| Off-target burden and figure | `<output>/off_target_burden.csv`<br>`<output>/Task4_gate.pdf` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run: round-1 limma fits, concordance for every scorable arm, the gate, the Spearman and the genome-wide round-1 off-target fits (about three minutes).
+
+```sh
+Rscript scripts/workflows/38_target_expression_gate.R --output=results/revision_controls/task04_target_expression_gate
+```
+
+The same run with the manuscript's own non-expression threshold as the gate.
+
+```sh
+Rscript scripts/workflows/38_target_expression_gate.R --output=<dir> --gate=0.1
+```
+
+**Important distinctions:**
+
+- The 19 March lipid contrasts use luciferase as the control because that round ran no Neg2 lipid wells. Its RNA contrasts and its Table S19 CPM use Neg2, as every other round does, and the luciferase arm is reported in the burden table but kept out of the shared-component mean.
+- Abcb1a carries lipid edges in neither network, so no ULM of either kind exists for it and none is invented. The +4.42 the reviewer letter quotes for it is not reproducible from any tracked file.
+- The round-1 values the letter quotes (-3.45, -2.93, -2.89) agree in sign and ordering with the scores recomputed here but not in magnitude, so the letter's numbers come from a pipeline that is not in the repository. That is recorded as an open item for the letter, not reconciled here.
+- The March rounds have two replicates per arm; their FDR counts are compared within a round, never across rounds on absolute scale.
+
+**Code checked:** [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md), [results/revision_controls/task04_target_expression_gate/gate_summary.csv](../results/revision_controls/task04_target_expression_gate/gate_summary.csv), [results/revision_controls/task04_target_expression_gate/reproduction_check.csv](../results/revision_controls/task04_target_expression_gate/reproduction_check.csv).

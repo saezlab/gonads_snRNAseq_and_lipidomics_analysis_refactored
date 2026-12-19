@@ -1,0 +1,4 @@
+"check","n_compared","max_abs_difference"
+"zonal ULM vs tracked decoupleR",865,5.86197757002083e-14
+"global ULM vs tracked decoupleR",3845,9.76996261670138e-15
+"prespecified chain tests, raw t vs tracked",20,1.33226762955019e-15

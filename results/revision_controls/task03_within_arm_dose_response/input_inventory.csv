@@ -1,0 +1,5 @@
+"file","used_for","bytes"
+"data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv","CSB334 salmon length-scaled counts, 24 wells",9107237
+"data/metabolomics/enzyme_knockdown/samples.csv","enzyme-knockdown sample sheet: well, siRNA, replicate block",858
+"data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt","enzyme-knockdown TIC-normalised lipidomics, neg mode",720655
+"data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt","enzyme-knockdown TIC-normalised lipidomics, pos mode",863370
