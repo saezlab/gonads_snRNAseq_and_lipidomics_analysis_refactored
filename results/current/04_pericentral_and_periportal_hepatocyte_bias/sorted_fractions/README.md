@@ -28,3 +28,21 @@ Rerun:
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S20D \
   --sorted-lipids=PATH/20261106_Lipidomics_Hepatocytes_Exp1.tar --output=results/runs/NEW_DIR
 ```
+
+## Figure S20E: sorted fractions vs MALDI-MSI (added 19 December 2026)
+
+Workflow 19 `--cohort=sorted --panels=S20E`, run 19 December 2026 on the tracked
+curated exports and the Workflow 24 tables `TableS26_expt4_ion_statistics.csv`
+and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS20/FigureS20E.pdf`.
+
+- `FigureS20E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
+  ion (121; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
+  log2 PC / PP, both interaction tests, Experiment 2 sign, `concordant` (both
+  p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 3).
+- `FigureS20E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
+  overlap of the two significant sets at p < 0.05 and < 0.1 (primary and all).
+- `FigureS20E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
+- `FigureS20E_sorted_maldi_species.csv`: every sorted species with its interaction
+  statistics (1,049; the S20D values for PI 36:2 and PI 40:6 are reproduced).
+- `FigureS20E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
+
