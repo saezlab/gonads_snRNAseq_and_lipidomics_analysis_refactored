@@ -1,9 +1,9 @@
 {
   "revision": "3 December 2026",
   "figures": {
-    "1": "ABCDEFGHIJK",
+    "1": "ABCDEFGHIJ",
     "2": "ABCDEFGHIJK",
-    "3": "A",
+    "3": "ABCDE",
     "4": "ABCDEFGHIJK",
     "5": "ABCDEFGHIJ",
     "6": "ABCDEFGH",
@@ -22,7 +22,7 @@
     "S13": "AB",
     "S14": "ABC",
     "S15": "ABCD",
-    "S16": "ABCDE",
+    "S16": "AB",
     "S17": "ABCD",
     "S18": "AB",
     "S19": "ABC",
@@ -292,7 +292,7 @@
     },
     {
       "refs": [
-        "Fig1K"
+        "Fig3B"
       ],
       "sections": [
         "01"
@@ -309,7 +309,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2."
+      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports; the panel itself is unchanged and rebuilds byte for byte."
     },
     {
       "refs": [
@@ -3657,9 +3657,9 @@
     },
     {
       "refs": [
-        "FigS16C",
-        "FigS16D",
-        "FigS16E"
+        "Fig3C",
+        "Fig3D",
+        "Fig3E"
       ],
       "sections": [
         "03"
@@ -3682,7 +3682,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3G (formerly S14F): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). S16C: the same C22 peak in CF453 on both diets. S16D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. S16E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged."
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3A (formerly 3G, and S14F before that): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3C: the same C22 peak in CF453 on both diets. 3D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. 3E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B."
     },
     {
       "refs": [

@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figures 3G and S16C-E) ###
+### C22:0 ceramide chain specificity (Figure 3A, 3C-3E) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
@@ -7,15 +7,20 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3G   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
+#   3A   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and it is the only applied chain that changed transcription.
-#   S16C The same male bias at C22 replicates in CF453, an independent cohort, on
+#   3C   The same male bias at C22 replicates in CF453, an independent cohort, on
 #        both diets.
-#   S16D Delivery does not explain the specificity: C18:0 ceramide was delivered
+#   3D   Delivery does not explain the specificity: C18:0 ceramide was delivered
 #        harder than C22:0 and changed nothing.
-#   S16E What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   3E   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
+#
+# 20 December 2026: C, D and E were Figures S16C, S16D and S16E until the figure split
+# gave the chain-length result its own main figure. They are drawn in the main-figure
+# style (msp_theme, manuscript_panel_graphics) rather than the supplementary one; nothing
+# they plot changed. Figure S16 keeps A and B.
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
@@ -33,7 +38,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure3/ (3G) and FigureS16/ (C-E) and tables to
+# Writes panels to results/figure_panels/Figure3/ (A, C-E) and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/
 # chain_specificity/tables/.
 
@@ -58,7 +63,6 @@ repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
-panel_supp <- repo("results/figure_panels/FigureS16")
 panel_main <- repo("results/figure_panels/Figure3")
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
@@ -174,7 +178,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
 p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3A"), 59, 67)
 
-## ---- S16C: the male bias at C22 replicates in CF453 ------------------------
+## ---- 3C: the male bias at C22 replicates in CF453 --------------------------
 
 cf <- cf453[!is.na(n_acyl_carbons(cf453$lipid_label)) & cf453$contrast %in% c("sex_SD", "sex_WD"), ]
 cf$C <- n_acyl_carbons(cf$lipid_label)
@@ -195,12 +199,15 @@ p_s14c <- ggplot(cf_chain, aes(C, median_t, shape = diet, fill = diet)) +
   scale_x_continuous(breaks = x_brk) +
   scale_y_continuous(labels = function(y) sub("-", "−", y)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect (median t)") +
-  fcgl_theme() +
-  theme(legend.position = "inside", legend.position.inside = c(0.76, 0.18))
+  msp_theme() +
+  ## top-left is the only empty corner: the two diet curves run from -8 at C18 up to +6 at C22
+  theme(legend.position = "inside", legend.position.inside = c(0.30, 0.90),
+        legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5),
+        legend.background = element_blank())
 
-fcgl_save(p_s14c, "FigureS16C.pdf", 66, 52, dir = panel_supp)
+manuscript_panel_graphics(p_s14c, file.path(panel_main, "Figure3C"), 64, 54)
 
-## ---- S16D: delivery does not explain the response --------------------------
+## ---- 3D: delivery does not explain the response ----------------------------
 
 lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_lip, sum)
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
@@ -215,20 +222,20 @@ write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = 
 
 p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
   geom_point(aes(fill = contrast == "C22-Cer"), shape = 21, size = 2, stroke = 0.3, colour = "black") +
-  ggrepel::geom_text_repel(aes(label = label), size = pt(FCG$annot_small), family = FCG$family,
+  ggrepel::geom_text_repel(aes(label = label), size = msp_fs, family = manuscript_panel_font,
                            segment.size = 0.2, min.segment.length = 0, seed = 1) +
   scale_fill_manual(values = c("TRUE" = MALE, "FALSE" = GREY), guide = "none") +
   scale_x_continuous(limits = c(0, 45)) +
   scale_y_log10(breaks = c(1, 11, 101, 1001), labels = c("0", "10", "100", "1,000")) +
   labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
-  fcgl_theme()
+  msp_theme()
 
-fcgl_save(p_s14d, "FigureS16D.pdf", 62, 52, dir = panel_supp)
+manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3D"), 60, 54)
 
-## ---- S16E: what the C22:0 response is --------------------------------------
+## ---- 3E: what the C22:0 response is ----------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure S16E")
+  message("msigdbr/fgsea unavailable: skipping Figure 3E")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -254,11 +261,12 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     scale_fill_manual(values = c(Up = UP, Down = DOWN), name = NULL) +
     scale_x_continuous(labels = function(x) sub("-", "−", x)) +
     labs(x = "Normalised enrichment score", y = NULL) +
-    fcgl_theme() +
-    theme(axis.text.y = element_text(size = FCG$annot_small),
-          legend.position = "bottom", legend.margin = margin(t = -4))
+    msp_theme() +
+    theme(axis.text.y = element_text(size = 6.5),
+          legend.position = "bottom", legend.margin = margin(t = -4),
+          legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5))
 
-  fcgl_save(p_s14e, "FigureS16E.pdf", 80, 64, dir = panel_supp)
+  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3E"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------
