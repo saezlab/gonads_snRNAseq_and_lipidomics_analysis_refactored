@@ -2876,13 +2876,16 @@
       ],
       "title": "CF453 single-nucleus atlas after filtering",
       "state": "output",
-      "producer": "figure_s25",
-      "workflows": [],
+      "producer": "saved_manuscript_panels",
+      "workflows": [
+        "00d"
+      ],
       "assets": [
         "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
-        "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/umap_embedding_structure.csv"
       ],
-      "note": "Unintegrated UMAP of all 345,861 nuclei from 28 mice, coloured by the five annotated cell types. Coordinates are exported from the deterministic reprocessing (scripts/reports/cf453_reprocessing.R, set.seed(123)), which reproduces cluster_filter.csv, cluster_annotation.csv and every label in nuclei.csv.gz byte for byte."
+      "note": "Unintegrated UMAP of all 345,861 nuclei from 28 mice, coloured by the five annotated cell types. Coordinates are exported from the deterministic reprocessing (scripts/reports/cf453_reprocessing.R, set.seed(123)), which reproduces cluster_filter.csv, cluster_annotation.csv, zonation_score_per_nucleus.csv.gz and every label in nuclei.csv.gz byte for byte. The panel's subtitle is computed, not asserted, and saved to umap_embedding_structure.csv: k-means on the two UMAP axes splits the hepatocytes into two lobes matching sex for 99.8% of nuclei (sequencing run 50.6%, diet 50.2%), and each animal's leading axis tracks genes detected per nucleus (median |r| = 0.73). The embedding is left unintegrated on purpose: the labels it supports agree with the published integrated scANVI labels for 99.8% of matched nuclei (FigS25D)."
     },
     {
       "refs": [
@@ -2893,13 +2896,15 @@
       ],
       "title": "Marker expression of the nine retained clusters",
       "state": "output",
-      "producer": "figure_s25",
-      "workflows": [],
+      "producer": "saved_manuscript_panels",
+      "workflows": [
+        "00d"
+      ],
       "assets": [
         "data/cohorts/cf453/reprocessed/cluster_annotation.csv",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
       ],
-      "note": "Mean expression of the 15 annotation markers in each of the nine resolution-0.03 clusters that survive filtering."
+      "note": "Share of nuclei with at least one count of each of 15 lineage markers, in the nine resolution-0.03 clusters that survive filtering, with the fixed assignment rule and its outcome side by side."
     },
     {
       "refs": [
@@ -2910,12 +2915,14 @@
       ],
       "title": "Cell-type composition of each mouse",
       "state": "output",
-      "producer": "figure_s25",
-      "workflows": [],
+      "producer": "saved_manuscript_panels",
+      "workflows": [
+        "00d"
+      ],
       "assets": [
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
       ],
-      "note": "Per-sample percentage of nuclei in each cell type for all 28 mice, grouped by sex and diet."
+      "note": "Percentage of each animal's nuclei assigned to each cell type, one point per mouse, seven per sex and diet; bars are group medians. Descriptive only: no test of diet or sex is applied or implied."
     },
     {
       "refs": [
@@ -2926,13 +2933,15 @@
       ],
       "title": "Agreement with the scANVI reference labels",
       "state": "output",
-      "producer": "figure_s25",
-      "workflows": [],
+      "producer": "saved_manuscript_panels",
+      "workflows": [
+        "00d"
+      ],
       "assets": [
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "data/cohorts/cf453/cell_metadata.csv"
       ],
-      "note": "Cluster labels against the ten scANVI labels for the 286,075 nuclei whose barcodes match between the two tables."
+      "note": "This reprocessing against the collaborator's published scANVI labels for the same nuclei. 99.8% of 286,075 matched nuclei agree; 59,786 further nuclei pass this quality control and carry no published label. Only the five agreeing cells are abbreviated to thousands, so every disagreement is printed exactly."
     },
     {
       "refs": [
@@ -2943,12 +2952,14 @@
       ],
       "title": "Clusters removed before annotation",
       "state": "output",
-      "producer": "figure_s25",
-      "workflows": [],
+      "producer": "saved_manuscript_panels",
+      "workflows": [
+        "00d"
+      ],
       "assets": [
         "data/cohorts/cf453/reprocessed/cluster_filter.csv"
       ],
-      "note": "All 59 resolution-1 clusters with the reason for removal: seven doublet clusters (19,186 nuclei) and one low-gene cluster (12,728 nuclei)."
+      "note": "Both removal rules on one pair of axes, over all 59 resolution-1 clusters: median genes per nucleus (low-gene rule, < 300) against the number of lineage markers detected above threshold (doublet rule, >= 2). 51 clusters (345,861 nuclei) kept, 7 (19,186) removed as doublets, 1 (12,728) for low gene counts. scDblFinder was computed and written to cluster_filter.csv but deliberately not used to remove nuclei."
     },
     {
       "refs": [
@@ -4057,6 +4068,63 @@
         "05"
       ],
       "role": "Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 1.07e-13 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 206 of 1,254 lipids changing class and Figure 5C proportions correlating at rho = 0.669, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own."
+    },
+    {
+      "workflows": [
+        "41"
+      ],
+      "sections": [
+        "01",
+        "06"
+      ],
+      "role": "Revision control, Task 7: internal-standard (EquiSPLASH/SPLASH) renormalisation of the lipidomics, plus a Figure 1D class ULM. Figure 1D itself cannot be tested, because the FCG export carries no internal-standard rows in any tracked file and nothing was substituted. Seven other cohorts do carry standards (103 in all). The prespecified primary arm, one offset per sample per ion mode, fails the class-ULM correlation in 3 of 7 cohorts and is reported as a failure with the threshold unmoved; the cause is the mode split, and the prespecified pooled arm passes in 6 of 7. Every sex contrast survives in both arms (r 0.942-0.999, 95.2-100% sign retention) and both published nulls hold; the cost is power, not direction. In CF453 the diet effect is about 1 log2 larger against the standards, the TIC-denominator confound of a steatosis model. No panel or supplementary table of its own."
+    },
+    {
+      "workflows": [
+        "42"
+      ],
+      "sections": [
+        "04"
+      ],
+      "role": "Revision control, Task 8: the MALDI Figure 4H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 4G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own."
+    },
+    {
+      "workflows": [
+        "43"
+      ],
+      "sections": [
+        "01",
+        "02"
+      ],
+      "role": "Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 247 of 886 pairs are BH-significant but the median proportion mediated is 0.155, and 762 of 886 direct effects still exclude zero; the gonadectomy replication gives 0 of 886 in all three contrasts; median |rho*| is 0.448, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own."
+    },
+    {
+      "workflows": [
+        "45"
+      ],
+      "sections": [
+        "03"
+      ],
+      "role": "Revision control: seed-match test of the arm-specific knockdown response, separating siRNA off-targets from downstream consequences of losing the target without a new experiment. Of 16,351 tested genes, 13,426 have a GENCODE vM34 3'UTR. By the prespecified primary rule Cyp2b9, Cyp2d9 and Mtmr11 are seed-driven and Cyp2c38 and Sult3a1 are not; the length-adjusted secondary test moves Sult3a1 across and leaves Cyp2c38 the only arm with no detectable seed-driven off-targeting, which is what the Reviewer 2 point 5 answer is written around. No panel or supplementary table of its own."
+    },
+    {
+      "workflows": [
+        "46"
+      ],
+      "sections": [
+        "02",
+        "05"
+      ],
+      "role": "Revision control, Task 11: the gonadal-sex and sex-polarised zonation programmes against sex-biased, GH-responsive liver chromatin, using the Rampersaud et al. reference set of 70,211 mouse liver DNase-hypersensitive sites under the same gene-assignment rule, gene universe and liftOver chain as the Figure S7E steroid-receptor comparison. All seven prespecified primaries survive BH. R1 supported: male-biased genes at male-biased sites OR 2.68, female 5.97, monotone across all ten deciles (rho = 0.226). R2 NOT supported and inverted: 0 of 3 contrasts, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive subsets all below 1, a direction also present in the published resource's own gene assignments. R3 supported: zonation genes at matching-sex chromatin, adjusted OR 2.40. R4 supported: sex-biased DHS fold 2.21 against AR 1.37 and ERalpha 1.30. The AR/ERalpha recomputation reproduces Figure S7E exactly, and the zonation specificity control is not clean (rho = 0.039 for a sex-free zonation axis), both reported rather than reconciled. Contributes two sheets to Table S32."
+    },
+    {
+      "workflows": [
+        "47"
+      ],
+      "sections": [
+        "06"
+      ],
+      "role": "Revision control, Task 14: whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. NEGATIVE: 0 of 3 primaries. 202 anchors give Spearman rho 0.127 on log2 fold change and sign concordance 113/202 against 0.4905 in 12,423 background genes; 16 lipid classes give rho 0.174 with 8 signs agreeing; the zonation set is only modestly enriched (p = 0.0253). It is not a power failure, the same data giving 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis. No human claim is made in the manuscript and the result is reported in the reviewer letter. The gene-level Western-diet main effect had to be refitted here, the Figure 6 outputs saving no such table, so that quantity is new rather than a manuscript result. No panel or supplementary table of its own."
     }
   ],
   "code_snapshot": {
@@ -4085,11 +4153,11 @@
       "12": "7b4d9147a443008f9064d2a86b2b0b02d574788dce536136b6f1a67bceb18324",
       "13": "4e9264217e6076497425859db67f7db4069b8b63c9b94e0380ab55972b7e1d2d",
       "14": "cfd04a49d43c00d0cd683355d987bc3f042343fa190d8264f93bda699cc19d83",
-      "15": "5c0a00e3c4f0c9c1b481192604741c38b243917a223c0e68621f3b760eafd472",
+      "15": "83e69f42e2e056707a0174c0d4f2b8c560bda21d33cbdf60d7a4e327fc8622df",
       "16": "661cd5aefd64f4863add01509ddad46ed7ca71feb62c4040cd1a14230ed34d76",
       "17": "8eee3c38e771221bb588af3f86257af754e8b58ee4902200708adcece9c8ab5c",
       "18": "5dc6184e2511547c2358a8246d24b1cc487244a74a2ca0de014a32c13c58332e",
-      "19": "e552a26d6486a3b38b35ec4d0f8cb539e9097402f4c6d8b41a40c53511f47d74",
+      "19": "c19dcead7ab2eb0776971bd1e4c5e18905dc1d023b2998941532feb489f223a5",
       "23": "ff42815d0fbdc5adf7324f3b000462aea04880d26f6c165befeabca2622937a0",
       "24": "012011fbd697d1fe35a880f81fafb7eea4dd79639c20931a740d2ec5d0db5300",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
@@ -4110,6 +4178,12 @@
       "39": "34522ede64226005526a03020c746209cc885e1c882408d45248613a1ba6f62e",
       "39b": "4cbe8ea9f58b2e46d0dbe813d1fac791217d5fe63ebad82ee93f82cc961d6803",
       "40": "1de71e50a89af3a13a73de8af08156019dbe14e41b41513810474e5652f2e6b7",
+      "41": "4a2ec3e97fd4c6c0cde2fd68b9c1d90f77412b402029a7d04857f75f954fa433",
+      "42": "40fd05232f2420f475cbebdd311d5f950cfa43f51e748de21f3f220e9604f7ac",
+      "43": "d62cace773f4e3f7d737ee016d503e108f2a15a76374860ac3a3be26e6b1524a",
+      "45": "d00c3bccbdbaca52d4174cd961385f94955461bd7e6f47695ceee168a88fda03",
+      "46": "bac61f472ba6db0b43eae5c56f49b1a557c3f5d80dcf95af9de4bff187d40c3b",
+      "47": "d0dd0098db271e1eed7039f398b923dc2786244c9e3a260977035f4866d13958",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
       "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
       "6BE_revised": "37c45c6684631673e39f3a3ba8e0707defd95e856bba62ec535cc93e911d4a6d",
@@ -4131,11 +4205,11 @@
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "42d98509f0ec1694dfe9b5ed5ee45ef8965976eede6ac966906029cd757db278",
-      "scripts/core": "64d9ae1370400c0c5dee6e25c853b8cc77e2a9d36a8cff9da280f2062b5480b4",
+      "scripts/core": "61a1f7b5e8f580e7ae8262df262e80f3dbcf2bb64755dc659a9f632b609b5e61",
       "scripts/core/maldi_msi": "27b1b189a1a18728a54c0391ff338789961b036a514c1f7e298e384ff809f36c",
       "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "4abb6ecd948d42b2728d53030be570718c880de4f25fa71459e4c03e5b343080",
-      "scripts/figures/assemble": "0d6c9747e3170677489668c60f269becc1a6014ed825d8cc319a750c3ceb1cb5",
+      "scripts/figures": "2950d26a80960f20266380f5d38e935a5d0ae6c2bd4ce9ec3751ecdb57dbdb61",
+      "scripts/figures/assemble": "1c8132d0028954921588bfb86a1b6e88a1c49f1de2b1f05e359023105b92b551",
       "scripts/maintenance": "f8199dfb603805315239e9db930b4a6c33cda47defb8acc7fec86ce5ee5a7730",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",

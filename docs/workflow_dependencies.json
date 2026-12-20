@@ -8293,6 +8293,7 @@
       "plan": "docs/workflow_plans/41_internal_standard_renormalisation.md",
       "purpose": "Asks whether the lipid conclusions depend on the facility pipeline's own normalisation. Re-runs the identical species-level limma fits and lipid-class ULM after renormalising each sample to its spiked EquiSPLASH / SPLASH internal standards, in every cohort whose tracked export still carries standard rows, and reports the published arm and the renormalised arm side by side.",
       "status": "Executable; verified run 19 December 2026. Mixed: the prespecified primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full.",
+      "overwrite": "Writes only into --output; creates it if absent. Reads every cohort input read-only.",
       "inputs": [
         {
           "name": "FCG lipidomics export",
@@ -8479,14 +8480,15 @@
       ],
       "plan": "docs/workflow_plans/46_waxman_dhs_sex_chromatin.md",
       "purpose": "Tests the manuscript's gonadal-sex-biased hepatocyte programme and its sex-polarised zonation programme against the best-characterised published driver of mouse liver sex bias, the sex difference in growth hormone secretion acting through STAT5, using the Rampersaud et al. (eLife 2023;12:RP91367) reference set of 70,211 mouse liver DNase-hypersensitive sites. Uses the same gene-assignment rule as Figure S7E so the GH/STAT5 chromatin result is directly comparable with the AR and ERalpha cistrome result the reviewer is pressing on.",
-      "status": "Executable; verified run 19 December 2026 (27 s, single-threaded). Mixed: R1, R3 and R4 supported, R2 returned 'no GH specificity detected' and runs inverted; all reported in full.",
+      "status": "Executable; verified run 19 December 2026 and re-run 20 December 2026 (every CSV byte-identical). Mixed: R1, R3 and R4 supported, R2 returned 'no GH specificity detected' and runs inverted; all reported in full. Contributes two sheets to Table S32, so every chromatin number quoted in the manuscript rests on a published file.",
+      "overwrite": "Writes into --output and --public, creating both if absent, and overwrites the two Table S32 sheets named under --supptable. Reads the download directory and every repository input read-only.",
       "inputs": [
         {
           "name": "eLife 91367 Supplementary File 1A DHS reference set",
           "paths": [
             "data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz"
           ],
-          "producer": "public",
+          "producer": "external",
           "mode": "all",
           "role": "70,211 mouse liver DHS in mm9 with sex specificity, GH-pulse dynamic/static class, STAT5 occupancy, hypophysectomy and GH-injection responses, DHS class, the authors' own TAD-based target gene and sex-bias call, and RiPPM-normalised read counts per condition. 2,729 male-biased (834 dynamic / 1,895 static), 1,366 female-biased, 66,116 sex-independent.",
           "availability_note": "Tracked as a 34-column gzipped slice (3.1 MB). The workflow itself reads the source workbook from an untrusted download directory (--downloads), so a re-run needs the public download; every number quoted anywhere rests on the tracked slice and the tracked result tables."
@@ -8494,10 +8496,13 @@
         {
           "name": "GSE130912 B6/CAST liver DNase-seq merged peak sets",
           "paths": [],
-          "producer": "public",
+          "producer": "external",
           "mode": "all",
           "role": "Strain check only: whether the sex-biased DHS are detectable in Mus musculus castaneus as well as C57BL/6J, since the Western-diet cohort is a CAST x B6 F1. Merged peak lists with no differential statistics, so presence/absence is the only answerable question.",
-          "availability_note": "Not copied into the repository; read from the download directory. Every derived number is in results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv."
+          "availability_note": "Not copied into the repository; read from the download directory. Every derived number is in results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv.",
+          "resources": [
+            "GSE130912 merged DNase-seq peak BEDs (Female/Male x B6/CAST), read from the download directory given by --downloads"
+          ]
         },
         {
           "name": "AR / ERalpha binding overlap table",
@@ -8586,6 +8591,14 @@
             "data/public/task11_waxman_dhs/README.md"
           ],
           "mode": "--public"
+        },
+        {
+          "name": "Table S32 sheets: sex-biased liver chromatin",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_sex_biased_liver_chromatin_tests.csv",
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_sex_biased_liver_chromatin_genes.csv"
+          ],
+          "mode": "--supptable"
         }
       ],
       "validation": "The genome build was established from the files rather than assumed: for the 14,387 DHS target-gene transcription start sites matching exactly one protein-coding GENCODE vM23 locus on the same chromosome, the median absolute offset is 187,362 bp as published and 27 bp after lifting mm9 to mm10, and the GSE130912 peaks overlap the DHS set at 76.9-84.9 per cent in mm9 against 9.4-10.0 per cent after lifting. The AR and ERalpha recomputation reproduces the Figure S7E note exactly: 1,137 of 4,042 sex-biased genes with an AR site (28.1 per cent, p = 6.7e-24) and 2,314 with an ERalpha site (57.2 per cent, p = 3.5e-51), and dividing by the rate in all matched genes rather than in the complement recovers the published 1.27-fold and 1.23-fold, which is the whole of the difference between the two fold columns. Every gene-level and DHS-level statistic in SECTION.md was independently recomputed from the tracked result tables in Python on 19 December 2026 and matched.",
@@ -8597,6 +8610,10 @@
         {
           "command": "Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --output=results/revision_controls/task11_waxman_dhs",
           "effect": "Full run: liftOver, gene assignment, 25 enrichment tests, the continuous and adjusted analyses, the strain check and the four-panel figure. 27 s single-threaded."
+        },
+        {
+          "command": "Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --supptable=results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables",
+          "effect": "Writes the two Table S32 sheets alongside the control outputs, from the same objects in the same run. Pass --supptable= (empty) to skip them."
         }
       ],
       "notes": [
@@ -8628,6 +8645,85 @@
         "results/revision_controls/task11_waxman_dhs/multiplicity_primary.csv",
         "results/revision_controls/task11_waxman_dhs/sex_biased_dhs_annotated.csv",
         "results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv"
+      ]
+    },
+    {
+      "id": "47",
+      "name": "Human MASLD single-nucleus RNA-seq against the Figure 6 diet-by-sex result (revision control, Task 14)",
+      "entrypoints": [
+        "scripts/workflows/47_human_fig6_support.R"
+      ],
+      "plan": "docs/workflow_plans/47_human_fig6_support.md",
+      "purpose": "Asks whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. Three primaries, each with its decision rule fixed before any estimate: the mouse diet-by-sex anchor genes, the sex-polarised zonation gene set, and the lipid-class direction. The analysis exists to let the manuscript state plainly what human data do and do not support.",
+      "status": "Executable; verified run 19 December 2026 and independently recomputed from its own tables. NEGATIVE: 0 of 3 primaries supported. 202 anchors, Spearman rho 0.127 on log2 fold change, sign concordance 113/202 (0.56) against 0.4905 in 12,423 background genes; 16 lipid classes, rho 0.174, 8/16 signs agreeing; the zonation set only modestly enriched (p = 0.0253). Not a power failure: the same data give 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis (minimum q 0.0568 over 20,323 genes). No human claim is made in the manuscript; the result is reported in the reviewer letter.",
+      "overwrite": "Writes only into --output and --public; creates both if absent. Reads the download directory and every repository input read-only.",
+      "inputs": [
+        {
+          "name": "Human liver single-nucleus RNA-seq across the steatotic liver disease spectrum",
+          "paths": [
+            "data/public/task14_human_fig6/"
+          ],
+          "producer": "external",
+          "mode": "all",
+          "role": "Per-sample pseudobulk counts and metadata: sex, disease status, steatosis-activity-fibrosis score, age and patient identifier.",
+          "availability_note": "Tracked as a CSV slice. The workflow reads the source matrices from an untrusted download directory when re-derived."
+        },
+        {
+          "name": "Mouse Figure 6 anchors and zonation gene set",
+          "paths": [
+            "data/RNA/pseudobulk_csv/wdsd_hepatocytes/",
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+          ],
+          "producer": "curated",
+          "mode": "all",
+          "role": "The mouse side of every comparison. The gene-level Western-diet main effect is refitted here because the Figure 6 outputs save no such table; it is a new quantity, not a manuscript result."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Gene-level mouse-human comparison",
+          "paths": [
+            "<output>/gene_level_mouse_human_comparison.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Primaries, tests and the decision rule as it fell",
+          "paths": [
+            "<output>/anchor_concordance.csv",
+            "<output>/zonation_set_test.csv",
+            "<output>/lipid_class_comparison.csv",
+            "<output>/decision_rule.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Provenance and tidy statistics",
+          "paths": [
+            "<output>/input_inventory.csv",
+            "<output>/metadata_agreement.csv",
+            "<output>/all_statistics.csv",
+            "<output>/sessionInfo.txt",
+            "<output>/SECTION.md"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "validation": "Every one of the 58 statistics was recomputed independently from the workflow's own committed tables before the result was accepted. One defect was found and fixed: the gene-level table was written before the zonation flag was populated, so the exported column read FALSE for all 12,625 rows; after the fix all 58 statistics were byte-identical and the column reads 103 TRUE. The 59 compared metadata fields show 0 disagreements with the published annotation.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/47_human_fig6_support.R --stage=inventory",
+          "effect": "Inventories every input with bytes and sha256 and checks the published metadata against the per-sample annotation, without computing any estimand."
+        },
+        {
+          "command": "Rscript scripts/workflows/47_human_fig6_support.R --stage=analysis",
+          "effect": "Full run: the mouse Western-diet refit, the 202-anchor concordance against the human steatosis contrast and its 12,423-gene background, the zonation set test, the lipid-class comparison, and the decision rule as it falls."
+        }
+      ],
+      "notes": "Reported in the reviewer letter only (James, 20 December 2026), as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 6J is association-enrichment, not abundance; the lipid-class comparison is read accordingly.",
+      "evidence": [
+        "results/revision_controls/task14_human_fig6/SECTION.md",
+        "results/revision_controls/REPORT.md"
       ]
     }
   ]

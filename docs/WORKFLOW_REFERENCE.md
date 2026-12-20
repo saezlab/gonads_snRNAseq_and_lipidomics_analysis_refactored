@@ -72,6 +72,12 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [39](#workflow-39) | Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative. | [39_within_sex_gene_lipid_correlations.R](../scripts/workflows/39_within_sex_gene_lipid_correlations.R) | [39_within_sex_gene_lipid_correlations.md](workflow_plans/39_within_sex_gene_lipid_correlations.md) |
 | [39b](#workflow-39b) | Executable; verified run 19 December 2026 (results/revision_controls/task05b_sex_axis_rank). Reproduces all 636,732 published Figure 3 coefficients to 1.0e-15 and all 21,318 published zonal weights to 1.2e-15. Sets no threshold and overturns no earlier verdict. | [39b_sex_axis_rank_and_identifiability.R](../scripts/workflows/39b_sex_axis_rank_and_identifiability.R) | [39b_sex_axis_rank_and_identifiability.md](workflow_plans/39b_sex_axis_rank_and_identifiability.md) |
 | [40](#workflow-40) | Executable; verified run 19 December 2026 (results/revision_controls/task06_composition_adjusted_zonation). Reproduces all 20,123 genes x 7 contrasts to 1.07e-13 and reselects exactly the 173 Table S13 genes. Verdict: mixed. One part is skipped for want of a tracked input. | [40_composition_adjusted_zonation.R](../scripts/workflows/40_composition_adjusted_zonation.R) | [40_composition_adjusted_zonation.md](workflow_plans/40_composition_adjusted_zonation.md) |
+| [45](#workflow-45) | Executable; verified run 19 December 2026 (results/revision_controls/sirna_seed_offtarget). Written twice, in Python and in R, agreeing to the printed digits. Cyp2c38 is the only April arm with no detectable seed-driven off-targeting. | [45_sirna_seed_offtarget.R](../scripts/workflows/45_sirna_seed_offtarget.R) | [45_sirna_seed_offtarget.md](workflow_plans/45_sirna_seed_offtarget.md) |
+| [42](#workflow-42) | Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 4H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five prespecified rules pass; R3 fails and is reported in full. | [42_maldi_resampled_contrasts.R](../scripts/workflows/42_maldi_resampled_contrasts.R) | [42_maldi_resampled_contrasts.md](workflow_plans/42_maldi_resampled_contrasts.md) |
+| [43](#workflow-43) | Executable; verified run 19 December 2026. Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows. | [43_mediation_sex_enzyme_lipid.R](../scripts/workflows/43_mediation_sex_enzyme_lipid.R) | [43_mediation_sex_enzyme_lipid.md](workflow_plans/43_mediation_sex_enzyme_lipid.md) |
+| [41](#workflow-41) | Executable; verified run 19 December 2026. Mixed: the prespecified primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full. | [41_internal_standard_renormalisation.R](../scripts/workflows/41_internal_standard_renormalisation.R) | [41_internal_standard_renormalisation.md](workflow_plans/41_internal_standard_renormalisation.md) |
+| [46](#workflow-46) | Executable; verified run 19 December 2026 and re-run 20 December 2026 (every CSV byte-identical). Mixed: R1, R3 and R4 supported, R2 returned 'no GH specificity detected' and runs inverted; all reported in full. Contributes two sheets to Table S32, so every chromatin number quoted in the manuscript rests on a published file. | [46_waxman_dhs_sex_chromatin.R](../scripts/workflows/46_waxman_dhs_sex_chromatin.R) | [46_waxman_dhs_sex_chromatin.md](workflow_plans/46_waxman_dhs_sex_chromatin.md) |
+| [47](#workflow-47) | Executable; verified run 19 December 2026 and independently recomputed from its own tables. NEGATIVE: 0 of 3 primaries supported. 202 anchors, Spearman rho 0.127 on log2 fold change, sign concordance 113/202 (0.56) against 0.4905 in 12,423 background genes; 16 lipid classes, rho 0.174, 8/16 signs agreeing; the zonation set only modestly enriched (p = 0.0253). Not a power failure: the same data give 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis (minimum q 0.0568 over 20,323 genes). No human claim is made in the manuscript; the result is reported in the reviewer letter. | [47_human_fig6_support.R](../scripts/workflows/47_human_fig6_support.R) | [47_human_fig6_support.md](workflow_plans/47_human_fig6_support.md) |
 
 ## Workflow 00
 
@@ -202,6 +208,8 @@ Attach the collaborator's scANVI labels to the imported CF453 object, extract he
 **Entry:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Manuscript references** — [Figure S25A](../results/current_panels.md#figs25a), [Figure S25B](../results/current_panels.md#figs25b), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d), [Figure S25E](../results/current_panels.md#figs25e).
 
 **Supporting role** — HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays, including the FCG all-nucleus exports for S4–S5. Recorded for method transparency; public reruns start from the handoff files. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02), [section 04](../results/current_panels.md#section-04), [section 06](../results/current_panels.md#section-06).
 
@@ -626,7 +634,7 @@ Validate original gene-lipid predictions with unchanged KD data, with separate g
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Selected current FCG reference<br>Paired current FCG reference and candidate networks. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`registry:current_root → results/current` | 05<br>default zonal | Mixed: some files are local-only; incomplete: declared paths absent<br>Run Workflow 05 for FCG into the same output root or pass --parent= to the checkpoint from another run. Generated checkpoints are ignored in Git. |
+| Selected current FCG reference<br>Paired current FCG reference and candidate networks. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`registry:current_root → results/current` | 05<br>default zonal | Shipped in Git; incomplete: declared paths absent<br>Run Workflow 05 for FCG into the same output root or pass --parent= to the checkpoint from another run. Generated checkpoints are ignored in Git. |
 | Unchanged canonical KD fit/table<br>Table is scored; fit RData is additionally checked by the public wrapper. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | frozen<br>default zonal | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Saved siRNA t-statistics for Figure 3F–G<br>Original moderated t-statistics for the matched-lipid plots and ULM. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | frozen<br>--fig3fg-only | Shipped in Git<br>Public tracked/nonignored file with the required software environment. |
 | Structural reference<br>Axis reference for structural consistency; required by both modes. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | 06<br>default | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
@@ -1110,7 +1118,7 @@ Fit current diet models directly from the expanded-marker zone profiles and live
 | CF453 whole-hepatocyte pseudobulk transport<br>required | `data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json`<br>`data/RNA/pseudobulk_csv/wdsd_hepatocytes/*.csv`<br>`registry:wdsd_hepatocytes_transport → data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
 | CF453 lipid measurements<br>required | `data/metabolomics/wdsd/lipidomics_cf453.csv` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
 | Current CF453 zone transport<br>required | `data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json`<br>`data/RNA/pseudobulk_csv/current_wdsd_zonation/*.csv`<br>`registry:current_wdsd_zonation_transport → data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| Saved model/full analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/analysis.rds`<br>`registry:current_root → results/current` | 14<br>--finish/--plot-only | Mixed: some files are local-only; incomplete: declared paths absent<br>Ignored caches; finish needs models and no analysis, plot-only needs analysis; approved current model-only stage has no analysis.rds |
+| Saved model/full analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/analysis.rds`<br>`registry:current_root → results/current` | 14<br>--finish/--plot-only | Shipped in Git; incomplete: declared paths absent<br>Ignored caches; finish needs models and no analysis, plot-only needs analysis; approved current model-only stage has no analysis.rds |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -1161,8 +1169,8 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Selected Workflow14 model cache and adjacent provenance<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv`<br>`registry:current_root → results/current` | 14<br>fresh fit | Mixed: some files are local-only; incomplete: declared paths absent<br>Generated model RDS ignored in Git; regenerate14 models-only into fresh directory or restore exact cache; explicit --parent does not infer any other parent |
-| Saved direct analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`registry:current_root → results/current` | 15<br>--plot-only | Mixed: some files are local-only; incomplete: declared paths absent<br>Ignored generated cache; must restore/regenerate |
+| Selected Workflow14 model cache and adjacent provenance<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv`<br>`registry:current_root → results/current` | 14<br>fresh fit | Shipped in Git; incomplete: declared paths absent<br>Generated model RDS ignored in Git; regenerate14 models-only into fresh directory or restore exact cache; explicit --parent does not infer any other parent |
+| Saved direct analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`registry:current_root → results/current` | 15<br>--plot-only | Shipped in Git; incomplete: declared paths absent<br>Ignored generated cache; must restore/regenerate |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -1206,9 +1214,9 @@ Select zonation anchors and compute fixed-programme class/network displays
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Selected Workflow14 model cache and adjacent provenance<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv`<br>`registry:current_root → results/current` | 14<br>fresh fit | Mixed: some files are local-only; incomplete: declared paths absent<br>Generated model RDS ignored in Git; regenerate14 models-only into fresh directory or restore exact cache; explicit --parent does not infer any other parent |
-| Selected Workflow15 direct-diet evidence cache<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`registry:current_root → results/current` | 15<br>fresh analysis | Mixed: some files are local-only; incomplete: declared paths absent<br>Generated RDS ignored in Git; regenerate15 models-only using the same14 parent or restore |
-| Saved selected-programme analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds`<br>`registry:current_root → results/current` | 16<br>--plot-only | Mixed: some files are local-only; incomplete: declared paths absent<br>Ignored cache; restore/regenerate16 |
+| Selected Workflow14 model cache and adjacent provenance<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv`<br>`registry:current_root → results/current` | 14<br>fresh fit | Shipped in Git; incomplete: declared paths absent<br>Generated model RDS ignored in Git; regenerate14 models-only into fresh directory or restore exact cache; explicit --parent does not infer any other parent |
+| Selected Workflow15 direct-diet evidence cache<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`registry:current_root → results/current` | 15<br>fresh analysis | Shipped in Git; incomplete: declared paths absent<br>Generated RDS ignored in Git; regenerate15 models-only using the same14 parent or restore |
+| Saved selected-programme analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds`<br>`registry:current_root → results/current` | 16<br>--plot-only | Shipped in Git; incomplete: declared paths absent<br>Ignored cache; restore/regenerate16 |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -2254,7 +2262,7 @@ Replot saved anchor effects as four-state heatmap and paired dots without resele
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Saved16 analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds`<br>`registry:current_root → results/current` | 16<br>all | Mixed: some files are local-only; incomplete: declared paths absent<br>Ignored generated cache; restore or run16 first |
+| Saved16 analysis<br>required | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds`<br>`registry:current_root → results/current` | 16<br>all | Shipped in Git; incomplete: declared paths absent<br>Ignored generated cache; restore or run16 first |
 | Retained-original artifacts recorded when present<br>optional retained-artifact checks | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6C_network_gain_loss.pdf`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/*.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/CF453_Figure6_zonation_diet_panels.zip` | 16<br>all | Shipped in Git; incomplete: declared paths absent<br>Only existing files enter a new ledger; reusing oldoutput ledger can require its recorded original files |
 
 | Output | Location | Mode |
@@ -2374,7 +2382,7 @@ Render 46 revised figure labels from released estimates, retained assay results 
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2F](../results/current_panels.md#fig2f), [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure 4C](../results/current_panels.md#fig4c), [Figure 4D](../results/current_panels.md#fig4d), [Figure 5A](../results/current_panels.md#fig5a), [Figure 5B](../results/current_panels.md#fig5b), [Figure 5C](../results/current_panels.md#fig5c), [Figure 5D](../results/current_panels.md#fig5d), [Figure 5F](../results/current_panels.md#fig5f), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S4G](../results/current_panels.md#figs4g), [Figure S5B](../results/current_panels.md#figs5b), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S13A](../results/current_panels.md#figs13a), [Figure S14E](../results/current_panels.md#figs14e), [Figure S18A](../results/current_panels.md#figs18a), [Figure S19C](../results/current_panels.md#figs19c), [Figure S23A](../results/current_panels.md#figs23a), [Figure S24B](../results/current_panels.md#figs24b).
+**Manuscript references** — [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2F](../results/current_panels.md#fig2f), [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3J](../results/current_panels.md#fig3j), [Figure 3K](../results/current_panels.md#fig3k), [Figure 4C](../results/current_panels.md#fig4c), [Figure 4D](../results/current_panels.md#fig4d), [Figure 5A](../results/current_panels.md#fig5a), [Figure 5B](../results/current_panels.md#fig5b), [Figure 5C](../results/current_panels.md#fig5c), [Figure 5D](../results/current_panels.md#fig5d), [Figure 5F](../results/current_panels.md#fig5f), [Figure S1A](../results/current_panels.md#figs1a), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S4G](../results/current_panels.md#figs4g), [Figure S5B](../results/current_panels.md#figs5b), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S11A](../results/current_panels.md#figs11a), [Figure S11B](../results/current_panels.md#figs11b), [Figure S13A](../results/current_panels.md#figs13a), [Figure S14E](../results/current_panels.md#figs14e), [Figure S18A](../results/current_panels.md#figs18a), [Figure S19C](../results/current_panels.md#figs19c), [Figure S23A](../results/current_panels.md#figs23a), [Figure S24B](../results/current_panels.md#figs24b), [Figure S25A](../results/current_panels.md#figs25a), [Figure S25B](../results/current_panels.md#figs25b), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d), [Figure S25E](../results/current_panels.md#figs25e).
 
 **Validation:** Checks sample and feature joins, source sign and display conventions, saved panel totals, genotype/zone membership and the matched-lipid ULM scores. Rechecks source hashes after export.
 
@@ -2882,13 +2890,13 @@ Test whether the acyl chain-length signature of gonadal sex (Figures 1 and 3, pa
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| FCG lipidomics fit (reference effect)<br>Testes vs Ovaries moderated t, 1,254 species from 43 mice. The reference effect and the stage 1 validation input. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>all | <br>Tracked. |
-| Hormone-replacement lipidomics fit<br>csb177 moderated t for seven contrasts over 1,207 species, 38 mice in eight groups. Fitted by scripts/figures/figure_s8.R; not refitted here. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv` | 19<br>all | <br>Tracked. |
-| XO vs XX lipidomics fit<br>XO vs XX female moderated t, 942 species, 14 vs 10 females. No lipid reaches BH FDR < 0.05. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv` | 19<br>all | <br>Tracked. |
-| Hormone-cohort lipidomics roster<br>Sample to mouse to group map; supplies the eight group sizes used for the power statement. | `data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv` | 19<br>all | <br>Tracked. |
-| Published FCG class enrichment<br>The eight classes with p < 0.05 are the eight the manuscript calls; read from here rather than hard-coded. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>all | <br>Tracked. |
-| Published FCG chain table (validation target)<br>The 154-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv` | frozen<br>all | <br>Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. Renamed from FigS10AB_acyl_chain_sex_bias.csv by the supplementary renumbering on 18 December 2026; the workflow accepts either name. |
-| Published FCG structural coefficients (validation target)<br>Saved within-class carbon-number coefficients; stage 4 must reproduce all four to 1e-8. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv` | 06<br>all | <br>Tracked. |
+| FCG lipidomics fit (reference effect)<br>Testes vs Ovaries moderated t, 1,254 species from 43 mice. The reference effect and the stage 1 validation input. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | 03<br>all | Shipped in Git<br>Tracked. |
+| Hormone-replacement lipidomics fit<br>csb177 moderated t for seven contrasts over 1,207 species, 38 mice in eight groups. Fitted by scripts/figures/figure_s8.R; not refitted here. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv` | 19<br>all | Shipped in Git<br>Tracked. |
+| XO vs XX lipidomics fit<br>XO vs XX female moderated t, 942 species, 14 vs 10 females. No lipid reaches BH FDR < 0.05. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv` | 19<br>all | Shipped in Git<br>Tracked. |
+| Hormone-cohort lipidomics roster<br>Sample to mouse to group map; supplies the eight group sizes used for the power statement. | `data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv` | 19<br>all | Shipped in Git<br>Tracked. |
+| Published FCG class enrichment<br>The eight classes with p < 0.05 are the eight the manuscript calls; read from here rather than hard-coded. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv` | 03<br>all | Shipped in Git<br>Tracked. |
+| Published FCG chain table (validation target)<br>The 154-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv` | frozen<br>all | Shipped in Git<br>Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. Renamed from FigS10AB_acyl_chain_sex_bias.csv by the supplementary renumbering on 18 December 2026; the workflow accepts either name. |
+| Published FCG structural coefficients (validation target)<br>Saved within-class carbon-number coefficients; stage 4 must reproduce all four to 1e-8. | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv` | 06<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -2943,11 +2951,11 @@ Quantify how gene-specific the siRNA lipid responses are. The round-2 round was 
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
-| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | <br>Tracked. |
-| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3000,11 +3008,11 @@ Repeat the Workflow 35 own-gene specificity test with the lipid-label permutatio
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
-| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | <br>Tracked. |
-| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout the ULM regresses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Global gene-lipid network<br>636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Zonal gene-lipid networks<br>Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| The 173 sex-polarised zonation genes<br>Gene list and the context each gene is scored in (Testes pericentral 93, Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17). | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Tracked decoupleR scores (verification only)<br>865 and 3,845 published ULM scores. The workflow aborts unless its closed-form ULM reproduces both to 1e-6. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3045,12 +3053,12 @@ Table S20 removed the shared transfection response from the transcript side of t
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3F/S14E use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
-| Five-enzyme panel lipid effects<br>890 lipids x 5 siRNAs, column t; the readout Figure S12A-B and Table S15 use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv` | 07<br>all | <br>Tracked. |
-| Tracked prespecified chain tests<br>The published Wilcoxon p values the raw recomputation must reproduce before anything else is reported. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv` | 07<br>all | <br>Tracked. |
-| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each of the 173 genes belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| Tracked decoupleR ULM scores<br>865 zonal and 3,845 global values; the closed-form ULM is checked against them before anything else runs. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | <br>Tracked. |
+| Knockdown lipid limma t<br>661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3F/S14E use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Five-enzyme panel lipid effects<br>890 lipids x 5 siRNAs, column t; the readout Figure S12A-B and Table S15 use. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Tracked prespecified chain tests<br>The published Wilcoxon p values the raw recomputation must reproduce before anything else is reported. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each of the 173 genes belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Tracked decoupleR ULM scores<br>865 zonal and 3,845 global values; the closed-form ULM is checked against them before anything else runs. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv` | 07<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3101,9 +3109,9 @@ Test whether a well's own residual target expression predicts the size of its li
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| CSB334 salmon gene counts<br>24 wells x six arms. TMM log2 CPM per well, with every targeted transcript forced through the expression filter so no arm is lost to filtering. | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | curated<br>all | <br>Tracked. |
-| Enzyme-knockdown sample sheet<br>Maps each lipidomics run to its well, arm and plate block. | `data/metabolomics/enzyme_knockdown/samples.csv` | curated<br>all | <br>Tracked. |
-| Enzyme-knockdown lipidomics<br>890 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use. | `data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>all | <br>Tracked. |
+| CSB334 salmon gene counts<br>24 wells x six arms. TMM log2 CPM per well, with every targeted transcript forced through the expression filter so no arm is lost to filtering. | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Enzyme-knockdown sample sheet<br>Maps each lipidomics run to its well, arm and plate block. | `data/metabolomics/enzyme_knockdown/samples.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Enzyme-knockdown lipidomics<br>890 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use. | `data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3146,17 +3154,17 @@ Apply the manuscript's own culture-expression criterion to every knockdown arm r
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Round-1 lipidomics<br>456 features per round. Fitted here for the first time: log2 intensities, limma with one coefficient per siRNA and an additive replicate block, each siRNA against its round's own lipidomics control (luciferase on 19 March, Neg2 on 25 March). | `data/metabolomics/lipidomics_20250319transfections.csv`<br>`data/metabolomics/lipidomics_20250325transfections.csv` | curated<br>all | <br>Tracked. |
-| Round-1 RNA-seq counts and sample sheets<br>12 and 16 samples. Supply the round-1 off-target burden, which the tracked shared-response analysis never covered. | `data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250319transfections/metadata.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/metadata.csv` | curated<br>all | <br>Tracked. |
-| Table S19<br>Control-well CPM, knockdown efficiency and status for all 27 arms, computed the same way for every round. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv` | 19<br>all | <br>Tracked. |
-| Round-2 lipid t-table and the matched-lipid panel values<br>661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3F and S14E that the reproduction check must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | <br>Tracked. |
-| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each gene belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| FCG hepatocyte zonal pseudobulk counts<br>20,123 genes x 86 pseudobulks. Mean CPM across pseudobulks is the in vivo expression each arm's culture CPM is set beside. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | <br>Tracked. |
-| Tracked round-2 and CSB336 off-target burden<br>Genes tested, genes at FDR < 0.05, correlation with the shared component, interferon median log2FC and target-specific gene counts for the April arms, on the definition the reviewer letter uses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv` | 07<br>all | <br>Tracked. |
-| Workflow 35 design scores<br>The five whole-matrix round-2 design scores the reproduction check must return. | `results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv` | 35<br>all | <br>Tracked. |
-| CSB334 genome-wide knockdown limma<br>The later enzyme cohort, already fitted against Neg2; supplies its off-target burden without refitting. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv` | 07<br>all | <br>Tracked. |
-| CSB336 genome-wide knockdown limma<br>The second later enzyme cohort, same treatment. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv` | 07<br>all | <br>Tracked. |
+| Round-1 lipidomics<br>456 features per round. Fitted here for the first time: log2 intensities, limma with one coefficient per siRNA and an additive replicate block, each siRNA against its round's own lipidomics control (luciferase on 19 March, Neg2 on 25 March). | `data/metabolomics/lipidomics_20250319transfections.csv`<br>`data/metabolomics/lipidomics_20250325transfections.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Round-1 RNA-seq counts and sample sheets<br>12 and 16 samples. Supply the round-1 off-target burden, which the tracked shared-response analysis never covered. | `data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250319transfections/metadata.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv`<br>`data/RNA/primary_hepatocytes/20250325transfections/metadata.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Table S19<br>Control-well CPM, knockdown efficiency and status for all 27 arms, computed the same way for every round. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv` | 19<br>all | Shipped in Git<br>Tracked. |
+| Round-2 lipid t-table and the matched-lipid panel values<br>661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3F and S14E that the reproduction check must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Global gene-lipid network<br>Supplies the in vivo Pearson r used as the ULM weight for the Figure 3 candidates. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Zonal gene-lipid networks and the selected zonation genes<br>Supply the weights for the Figure 5 candidates and the context each gene belongs to. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| FCG hepatocyte zonal pseudobulk counts<br>20,123 genes x 86 pseudobulks. Mean CPM across pseudobulks is the in vivo expression each arm's culture CPM is set beside. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Tracked round-2 and CSB336 off-target burden<br>Genes tested, genes at FDR < 0.05, correlation with the shared component, interferon median log2FC and target-specific gene counts for the April arms, on the definition the reviewer letter uses. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Workflow 35 design scores<br>The five whole-matrix round-2 design scores the reproduction check must return. | `results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv` | 35<br>all | Shipped in Git<br>Tracked. |
+| CSB334 genome-wide knockdown limma<br>The later enzyme cohort, already fitted against Neg2; supplies its off-target burden without refitting. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| CSB336 genome-wide knockdown limma<br>The second later enzyme cohort, same treatment. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv` | 07<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3208,15 +3216,15 @@ Recompute all 636,732 Figure 3 gene-lipid edges within each gonadal sex and as a
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Global gene-lipid network<br>The edge roster and the published coefficient the recomputation must return. 769 genes x 828 lipid targets. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples; the same matrix Workflow 04 correlated. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | <br>Tracked. |
-| Cleaned FCG lipid table<br>The lipid side of every edge, one row per mouse; log2 transformed here exactly as Workflow 04 does. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
-| RNA sample metadata<br>Gonadal type per sample: 21 Ovaries and 22 Testes, the strata the edges are recomputed in. | `data/RNA/meta_data_df.csv` | curated<br>all | <br>Tracked. |
-| Knockdown lipid limma t<br>The readout for the ULM rescoring; the weights change between networks and nothing else does. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | <br>Tracked. |
-| Tracked Figure 3F / S14E matched-lipid ULM<br>The two published scores the pooled rescoring must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | <br>Tracked. |
-| Selected zonation genes<br>The sex-polarised zonation-biased genes and their contexts. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| One Figure 5 zonal network<br>Checked against a recomputation inside one gonad type, to verify that the zonal networks are within-sex by construction. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | <br>Tracked. |
-| FCG zone pseudobulk counts<br>Supplies the ovaries-pericentral expression for that check. The matrix the published zonal networks used, data/RNA/scaled_RNA_zonation.csv, is not tracked. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | <br>Tracked. |
+| Global gene-lipid network<br>The edge roster and the published coefficient the recomputation must return. 769 genes x 828 lipid targets. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples; the same matrix Workflow 04 correlated. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of every edge, one row per mouse; log2 transformed here exactly as Workflow 04 does. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| RNA sample metadata<br>Gonadal type per sample: 21 Ovaries and 22 Testes, the strata the edges are recomputed in. | `data/RNA/meta_data_df.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Knockdown lipid limma t<br>The readout for the ULM rescoring; the weights change between networks and nothing else does. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Tracked Figure 3F / S14E matched-lipid ULM<br>The two published scores the pooled rescoring must return. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv` | 07<br>all | Shipped in Git<br>Tracked. |
+| Selected zonation genes<br>The sex-polarised zonation-biased genes and their contexts. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| One Figure 5 zonal network<br>Checked against a recomputation inside one gonad type, to verify that the zonal networks are within-sex by construction. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| FCG zone pseudobulk counts<br>Supplies the ovaries-pericentral expression for that check. The matrix the published zonal networks used, data/RNA/scaled_RNA_zonation.csv, is not tracked. | `data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv` | curated<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3262,14 +3270,14 @@ A labelled post-hoc extension of Task 5. Splits every Figure 3 edge exactly into
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Global gene-lipid network<br>The edge roster and the published coefficient the decomposition must sum to. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | <br>Tracked. |
-| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | <br>Tracked. |
-| Cleaned FCG lipid table<br>The lipid side of every edge, and the ovaries lipids for the zonal reproduction. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
-| RNA sample metadata<br>Gonadal type per sample: the axis whose rank is at issue. | `data/RNA/meta_data_df.csv` | curated<br>all | <br>Tracked. |
-| FCG group per mouse<br>Gonad and sex chromosome complement per mouse (XXO 10, XYO 11, XXT 11, XYT 11); supplies the second axis. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv` | 02<br>all | <br>Tracked. |
-| Published Figure 5 zonal network<br>The weights the correction of record reproduces. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | <br>Tracked. |
-| Current FCG zone matrix<br>The tracked matrix the zonal networks are built from; registry key current_fcg_zonation_csv. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | <br>Tracked. Task 5 wrongly recorded this input as absent. |
-| Task 3 within-arm statistics<br>Knockdown effect sizes, read when present for the dynamic-range comparison and skipped when not. | `results/revision_controls/task03_within_arm_dose_response/all_statistics.csv` | 37<br>all | <br>Tracked; optional. |
+| Global gene-lipid network<br>The edge roster and the published coefficient the decomposition must sum to. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 04<br>all | Shipped in Git<br>Tracked. |
+| Hepatocyte pseudobulk scaled RNA<br>The expression side of every edge, 43 hepatocyte samples. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of every edge, and the ovaries lipids for the zonal reproduction. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| RNA sample metadata<br>Gonadal type per sample: the axis whose rank is at issue. | `data/RNA/meta_data_df.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| FCG group per mouse<br>Gonad and sex chromosome complement per mouse (XXO 10, XYO 11, XXT 11, XYT 11); supplies the second axis. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+| Published Figure 5 zonal network<br>The weights the correction of record reproduces. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Current FCG zone matrix<br>The tracked matrix the zonal networks are built from; registry key current_fcg_zonation_csv. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | Shipped in Git<br>Tracked. Task 5 wrongly recorded this input as absent. |
+| Task 3 within-arm statistics<br>Knockdown effect sizes, read when present for the dynamic-range comparison and skipped when not. | `results/revision_controls/task03_within_arm_dose_response/all_statistics.csv` | 37<br>all | Shipped in Git<br>Tracked; optional. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3315,16 +3323,16 @@ Tests whether the sex-by-zone results are an effect of differing hepatocyte zona
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Current FCG zone matrix<br>20,123 genes x 86 zone pseudobulks; the expression side of the model. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | <br>Tracked. |
-| Zone pseudobulk metadata<br>Mouse, zone and gonad per profile; supplies the four conditions and the blocking factor. | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` | curated<br>all | <br>Tracked. |
-| Published zonation t table<br>The reproduction target: 7 contrasts the refit must return. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv` | 05<br>all | <br>Tracked. |
-| Selected zonation genes<br>The 173 published genes the adjusted selection is compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | <br>Tracked. |
-| Optimal threshold metrics<br>Supplies the published interaction threshold, \|t\| > 4.40. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv` | 05<br>all | <br>Tracked. |
-| Published lipid category matrix<br>The gonad bias of each lipid, which is not recomputed. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv` | 05<br>all | <br>Tracked. |
-| Published Figure 5C proportions<br>The published class proportions the adjusted ones are compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv` | 05<br>all | <br>Tracked. |
-| Per-mouse zonal composition<br>The covariate: pericentral fraction per animal, under five scoring variants. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv` | 29<br>all | <br>Tracked. |
-| Per-nucleus zonation score<br>The continuous gradient, 280,620 nuclei, for the cut-point check. | `data/cohorts/fcg/zonation_score_per_nucleus.csv.gz` | curated<br>all | <br>Tracked. |
-| Cleaned FCG lipid table<br>The lipid side of the gene-lipid step. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | <br>Tracked. |
+| Current FCG zone matrix<br>20,123 genes x 86 zone pseudobulks; the expression side of the model. | `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Zone pseudobulk metadata<br>Mouse, zone and gonad per profile; supplies the four conditions and the blocking factor. | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Published zonation t table<br>The reproduction target: 7 contrasts the refit must return. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Selected zonation genes<br>The 173 published genes the adjusted selection is compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Optimal threshold metrics<br>Supplies the published interaction threshold, \|t\| > 4.40. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Published lipid category matrix<br>The gonad bias of each lipid, which is not recomputed. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Published Figure 5C proportions<br>The published class proportions the adjusted ones are compared with. | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv` | 05<br>all | Shipped in Git<br>Tracked. |
+| Per-mouse zonal composition<br>The covariate: pericentral fraction per animal, under five scoring variants. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv` | 29<br>all | Shipped in Git<br>Tracked. |
+| Per-nucleus zonation score<br>The continuous gradient, 280,620 nuclei, for the cut-point check. | `data/cohorts/fcg/zonation_score_per_nucleus.csv.gz` | curated<br>all | Shipped in Git<br>Tracked. |
+| Cleaned FCG lipid table<br>The lipid side of the gene-lipid step. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Tracked. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -3351,3 +3359,621 @@ Rscript scripts/workflows/40_composition_adjusted_zonation.R --output=results/re
 - The lipid gonad bias is not recomputed, since a bulk lipid measurement carries no nuclear composition.
 
 **Code checked:** [results/revision_controls/task06_composition_adjusted_zonation/all_statistics.csv](../results/revision_controls/task06_composition_adjusted_zonation/all_statistics.csv), [results/revision_controls/task06_composition_adjusted_zonation/gene_selection.csv](../results/revision_controls/task06_composition_adjusted_zonation/gene_selection.csv), [results/revision_controls/task06_composition_adjusted_zonation/composition_sensitivity.csv](../results/revision_controls/task06_composition_adjusted_zonation/composition_sensitivity.csv), [results/revision_controls/task06_composition_adjusted_zonation/figure5c_proportions.csv](../results/revision_controls/task06_composition_adjusted_zonation/figure5c_proportions.csv), [results/revision_controls/task06_composition_adjusted_zonation/continuous_cutpoint.csv](../results/revision_controls/task06_composition_adjusted_zonation/continuous_cutpoint.csv), [results/revision_controls/task06_composition_adjusted_zonation/reproduction_check.csv](../results/revision_controls/task06_composition_adjusted_zonation/reproduction_check.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
+
+
+## Workflow 45
+
+**siRNA seed-match test of the arm-specific knockdown response — Executable; verified run 19 December 2026 (results/revision_controls/sirna_seed_offtarget). Written twice, in Python and in R, agreeing to the printed digits. Cyp2c38 is the only April arm with no detectable seed-driven off-targeting.**
+
+Separates duplex off-targeting from downstream consequence in the knockdown RNA-seq. Silencer Select duplexes silence unintended transcripts through guide positions 2-8 pairing with a 3'UTR, so an arm's down-regulated arm-specific genes either carry that duplex's seed match (off-targets of the chemistry) or do not (downstream of losing the intended target). Answers Reviewer 2 point 5's direct-versus-indirect question without a new experiment.
+
+**Entry:** `scripts/workflows/45_sirna_seed_offtarget.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Supporting role** — Revision control: seed-match test of the arm-specific knockdown response, separating siRNA off-targets from downstream consequences of losing the target without a new experiment. Of 16,351 tested genes, 13,426 have a GENCODE vM34 3'UTR. By the prespecified primary rule Cyp2b9, Cyp2d9 and Mtmr11 are seed-driven and Cyp2c38 and Sult3a1 are not; the length-adjusted secondary test moves Sult3a1 across and leaves Cyp2c38 the only arm with no detectable seed-driven off-targeting, which is what the Reviewer 2 point 5 answer is written around. No panel or supplementary table of its own. See [section 03](../results/current_panels.md#section-03).
+
+**Validation:** Each duplex's derived 7mer-m8 site must occur in that duplex's own sense strand; the script stops otherwise, and all eleven pass. The analysis was implemented twice, once in Python and once in R, and the two agree to the printed digits.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent. Reuses a tracked seed_match_matrix.csv when present.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| siRNA duplexes<br>The 11 Thermo Fisher Scientific Silencer Select duplexes used in the paper, sense and antisense; supplies each guide seed. The manuscript's Key Resources Table already carried the matching Silencer Select IDs but not the sequences. | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | curated<br>all | Shipped in Git<br>Tracked. Confirmed by James on 19 December 2026 that the April 2025 round reused the March duplexes for the five shared targets. |
+| April knockdown classifications<br>Per-gene log2FC and BH FDR for the five April arms, 16,351 genes; defines the shared response and the arm-specific sets. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz` | 19<br>all | Shipped in Git<br>Tracked. |
+| Seed-match matrix<br>Per-gene 3'UTR length and 7mer-m8 match for all 11 duplexes, derived from GENCODE vM34. Tracked so every statistic is reproducible from the repository alone. | `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv` | 45<br>all | Shipped in Git<br>Tracked, so every statistic is reproducible from the repository alone. Rebuilt only when --gencode gives the GENCODE vM34 pc_transcripts FASTA, a public download that is not tracked and is the release the bulk RNA-seq was quantified against. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Seeds and enrichment | `<output>/duplex_seeds.csv`<br>`<output>/seed_enrichment.csv` | --output |
+| Controls | `<output>/cross_seed_odds_ratios.csv`<br>`<output>/genes_quoted_in_the_letter.csv` | --output |
+| Derived annotation and provenance | `<output>/seed_match_matrix.csv`<br>`<output>/sessionInfo.txt` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Full run from the tracked seed-match matrix; seconds.
+
+```sh
+Rscript scripts/workflows/45_sirna_seed_offtarget.R --output=results/revision_controls/sirna_seed_offtarget
+```
+
+Rebuilds the seed-match matrix from the public FASTA first, then runs; a few minutes.
+
+```sh
+Rscript scripts/workflows/45_sirna_seed_offtarget.R --gencode=<gencode.vM34.pc_transcripts.fa.gz>
+```
+
+**Important distinctions:**
+
+- Plan and decision rule were fixed before any result was printed. An arm is called seed-driven if its own-seed Fisher q < 0.05 and its own seed beats at least 9 of the other 10 duplex seeds on the same gene list.
+- By that primary rule Cyp2b9 (q = 0.0028), Cyp2d9 (q = 0.028) and Mtmr11 (q = 0.028) are seed-driven and Cyp2c38 (q = 0.69) and Sult3a1 (q = 0.69) are not. The length-adjusted secondary test moves Sult3a1 in (adjusted OR 1.65, p = 0.026) and leaves Cyp2c38 the only arm negative under both. The threshold was not revised after seeing this.
+- Arm-specific down genes have shorter 3'UTRs than background (median log10 length 2.90-3.01 against 3.13), which depresses the raw odds ratio, so the primary test is the conservative one.
+- None of the genes quoted for Cyp2c38 in the reviewer response carries the seed match, nor do the paralogues Cyp2c29 and Cyp2c37. For Cyp2d9, Acsl6 and Cyb5a do; the other eight quoted genes do not.
+- NOT CLAIMED: the arm-specific sets are not enriched in the Figure 3 gene-lipid network for either CYP (Cyp2c38 1.30x, p = 0.34; Cyp2d9 1.02x, p = 0.49). Claims rest on the identity of the genes, never on over-representation.
+- Round 1 cannot be tested yet: Workflow 38 refits the two March cohorts in memory and saves no per-gene tables. The eleven duplexes cover those arms, so the test runs as soon as those tables are emitted.
+
+**Code checked:** [data/RNA/primary_hepatocytes/sirna_duplexes.csv](../data/RNA/primary_hepatocytes/sirna_duplexes.csv), [results/revision_controls/sirna_seed_offtarget/seed_enrichment.csv](../results/revision_controls/sirna_seed_offtarget/seed_enrichment.csv), [results/revision_controls/sirna_seed_offtarget/cross_seed_odds_ratios.csv](../results/revision_controls/sirna_seed_offtarget/cross_seed_odds_ratios.csv), [results/revision_controls/sirna_seed_offtarget/genes_quoted_in_the_letter.csv](../results/revision_controls/sirna_seed_offtarget/genes_quoted_in_the_letter.csv), [results/revision_controls/sirna_seed_offtarget/duplex_seeds.csv](../results/revision_controls/sirna_seed_offtarget/duplex_seeds.csv), [results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv](../results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv).
+
+
+## Workflow 42
+
+**MALDI-MSI contrasts resampled at the core and mouse level (revision control, Task 8) — Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 4H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five prespecified rules pass; R3 fails and is reported in full.**
+
+Asks whether the Figure 4H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 4H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 4G from tracked tables.
+
+**Entry:** `scripts/workflows/42_maldi_resampled_contrasts.R`
+
+**Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
+
+**Supporting role** — Revision control, Task 8: the MALDI Figure 4H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 4G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own. See [section 04](../results/current_panels.md#section-04).
+
+**Validation:** Rule R1: the reproduction of Figure 4H from the tracked core-zone means must match the published log2FC to better than 1e-4. Observed 4.66e-15 with 0 of 497 ions changing category, so the published panel is confirmed to be a mouse-level statistic before any resampling is done.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent. Never writes to data/maldi_msi.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Experiment 4 sample sheet<br>6 rows, core to sex. One tissue-microarray core per mouse, so core and mouse are the same resampling unit in this experiment. | `data/maldi_msi/expt4/samples.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Experiment 4 core-zone means<br>13,536 rows = 2 zone methods x 6 cores x 2 zones x 564 ions, with pixel counts; the unit every Figure 4H statistic is built on. | `data/maldi_msi/expt4/core_zone_means.csv` | 24<br>all | Shipped in Git<br>Tracked. |
+| Experiment 4 notebook results<br>QC flags and the published tests; 497 of 564 ions are unflagged under both zone methods. | `data/maldi_msi/expt4/notebook_results_fish.csv`<br>`data/maldi_msi/expt4/notebook_results_leiden.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Experiment 4 pixels<br>550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 4G pixel counts. | `data/maldi_msi/expt4/pixels.csv.gz` | curated<br>all | Shipped in Git<br>Tracked. Carries only one ion, which is why a pixel-level recomputation across all 564 ions is impossible from the repository. |
+| Experiment 2 sections and pixels<br>One whole section per sex; supplies the Experiment 2 half of the Figure 4G n. | `data/maldi_msi/expt2/sections.csv`<br>`data/maldi_msi/expt2/section_zone_means.csv`<br>`data/maldi_msi/expt2/pixels.csv.gz` | curated<br>all | Shipped in Git<br>Tracked. n = 1 mouse per sex, so no between-mouse resample exists there. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Unit audit and reproduction | `<output>/A_unit_audit_pixels_per_mean.csv` | --output |
+| Mouse-level bootstrap | `<output>/B_bootstrap_category_counts_fish_zone.csv`<br>`<output>/B_bootstrap_category_counts_maldi_zone.csv`<br>`<output>/B_bootstrap_ions_fish_zone.csv`<br>`<output>/B_bootstrap_ions_maldi_zone.csv` | --output |
+| Leave-one-mouse-out | `<output>/C_leave_one_mouse_out_fish_zone.csv`<br>`<output>/C_leave_one_mouse_out_maldi_zone.csv` | --output |
+| Weighting and pseudo-replication | `<output>/D_pixel_weighted_fish_zone.csv`<br>`<output>/D_pixel_weighted_maldi_zone.csv`<br>`<output>/E_pixel_vs_mouse_level.csv` | --output |
+| Power, Figure 4G n, rules | `<output>/F_mouse_level_power_fish_zone.csv`<br>`<output>/F_mouse_level_power_maldi_zone.csv`<br>`<output>/G_figure4g_n.csv`<br>`<output>/prespecified_rules_outcome.csv` | --output |
+| Tidy statistics, panel and provenance | `<output>/task08_statistics.csv`<br>`<output>/panels/Task08_resampling.pdf`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Input inventory and the R1 reproduction only; seconds.
+
+```sh
+Rscript scripts/workflows/42_maldi_resampled_contrasts.R --validate-only
+```
+
+Full run including 2,000 mouse-level bootstrap replicates, seed 42.
+
+```sh
+Rscript scripts/workflows/42_maldi_resampled_contrasts.R --output=results/revision_controls/task08_maldi_resampling
+```
+
+**Important distinctions:**
+
+- The concern the task was written to address does not apply: Workflow 24 already aggregates to one mean per ion x mouse x zone before testing. The task was therefore run as the stronger control, asking whether the six-mouse design survives mouse-level resampling.
+- Bootstrap intervals, Figure 4H FISH zones, published count [95% percentile interval]: female pericentral 115 [104-126], female periportal 57 [41-78], male pericentral 22 [15-34], male periportal 41 [30-62]. R2a 0.978 and R2b 0.996 both pass.
+- R3 FAILS and is reported in full: the largest relative change in a category count over the six leave-one-mouse-out refits is 0.409 against a rule of 0.25 (0.320 with Leiden zones), driven by the two smallest categories. The continuous effects are unmoved (Pearson r >= 0.998 zonation, >= 0.985 sex, in every refit), so what is fragile is the threshold rule on small counts, not the measurement. The threshold was not revised.
+- Pseudo-replication quantified on real data: for taurocholate, female versus male pericentral is null between mice (p = 0.85) but reaches p = 1.5e-113 if pixels are treated as replicates; effect sizes agree and only the p values differ. R5 reports 303.6 orders of magnitude after flooring an underflowed p at .Machine$double.xmin.
+- Figure 4G n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.
+- SKIPPED, declared before any result: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex.
+
+**Code checked:** [results/revision_controls/task08_maldi_resampling/task08_statistics.csv](../results/revision_controls/task08_maldi_resampling/task08_statistics.csv), [results/revision_controls/task08_maldi_resampling/prespecified_rules_outcome.csv](../results/revision_controls/task08_maldi_resampling/prespecified_rules_outcome.csv), [results/revision_controls/task08_maldi_resampling/B_bootstrap_category_counts_fish_zone.csv](../results/revision_controls/task08_maldi_resampling/B_bootstrap_category_counts_fish_zone.csv), [results/revision_controls/task08_maldi_resampling/C_leave_one_mouse_out_fish_zone.csv](../results/revision_controls/task08_maldi_resampling/C_leave_one_mouse_out_fish_zone.csv), [results/revision_controls/task08_maldi_resampling/E_pixel_vs_mouse_level.csv](../results/revision_controls/task08_maldi_resampling/E_pixel_vs_mouse_level.csv), [results/revision_controls/task08_maldi_resampling/G_figure4g_n.csv](../results/revision_controls/task08_maldi_resampling/G_figure4g_n.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
+
+
+## Workflow 43
+
+**Mediation of gonadal sex on the lipidome through sex-biased enzymes (revision control, Task 9) — Executable; verified run 19 December 2026. Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows.**
+
+Asks formally whether the a priori lipid-metabolic enzymes carry the gonadal-sex effect on the lipidome, or merely accompany it. Fits a linear structural equation model per enzyme-lipid pair in the FCG cohort, where exposure, mediator and outcome are measured in the same animal, bootstraps the indirect effect, derives the Imai sensitivity parameter rho*, and repeats the whole thing out of sample in the gonadectomy cohort.
+
+**Entry:** `scripts/workflows/43_mediation_sex_enzyme_lipid.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02)
+
+**Supporting role** — Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 247 of 886 pairs are BH-significant but the median proportion mediated is 0.155, and 762 of 886 direct effects still exclude zero; the gonadectomy replication gives 0 of 886 in all three contrasts; median |rho*| is 0.448, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own. See [section 01](../results/current_panels.md#section-01), [section 02](../results/current_panels.md#section-02).
+
+**Validation:** Two algebraic identities are checked in every contrast and must hold to machine precision: ACME + ADE = total effect (largest observed gap 2.7e-15 across 3,544 pair-contrast rows) and a * sigma1 * rho-tilde / sigma2 = a * b, the Imai Theorem 2 form of the indirect effect (1.4e-15). The per-mouse linkage of both cohorts is asserted before any model is fitted, and the run stops rather than pairing animals by assumption.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent. Reads every input read-only.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG per-mouse linkage<br>43 mice (21 ovaries, 22 testes; XX 21, XY 22) with rna_sample_id and lipid_sample_id side by side. This table is what makes mediation possible at all: without a per-mouse link between the transcriptome and the lipidome there is no exposure-mediator-outcome triple. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+| FCG hepatocyte pseudobulk expression<br>Mediator. Split across three parts by column; merged on the gene column and subset to the enzyme roster. | `data/RNA/scaled_RNA_1.csv`<br>`data/RNA/scaled_RNA_2.csv`<br>`data/RNA/scaled_RNA_3.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| FCG lipid intensities<br>Outcome, one row per mouse; log2 transformed in the script. | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| FCG RNA metadata<br>Independent cross-check that the gonadal type attached to each RNA sample matches the linkage table; the run stops if it does not. | `data/RNA/meta_data_df.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| GDX hepatocyte pseudobulk expression<br>Mediator in the out-of-sample cohort; 22 vehicle mice with hepatocyte columns. | `data/RNA/scaled_RNA_gdxhr_1.csv`<br>`data/RNA/scaled_RNA_gdxhr_2.csv`<br>`data/RNA/scaled_RNA_gdxhr_3.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| GDX lipid intensities<br>Outcome in the out-of-sample cohort, one column per mouse; the mouse identity and group are recovered from the column names and checked against the RNA metadata. | `data/metabolomics/lipidomics_gdxhr.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| GDX RNA metadata<br>Group per mouse; the second, independent route to the GDX linkage. | `data/RNA/meta_data_df_gdxhr.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| A priori enzyme panel<br>The 97 lipid-metabolic enzymes of Figure S10 and Table S15, with the hepatocyte expression flag. Fixes the mediator roster before any estimate, so the pairs are not chosen on the mediation result. | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Published gene-lipid network<br>The full 769 x 828 coefficient matrix, not a thresholded edge list; used only to choose which enzyme-lipid pairs to test, at \|r\| >= 0.65. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 03<br>all | Shipped in Git<br>Tracked. This filter is computed in the FCG animals, so the FCG estimates are post-selection and the GDX cohort is the out-of-sample test. The plan says so before any result. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Roster and linkage | `<output>/pair_roster.csv`<br>`<output>/sample_linkage.csv`<br>`<output>/input_inventory.csv` | --output |
+| Per-pair estimates | `<output>/mediation_estimates.csv` | --output |
+| Summaries and decision | `<output>/contrast_summary.csv`<br>`<output>/decision_rule.csv`<br>`<output>/sensitivity_curve_example.csv` | --output |
+| Tidy statistics, panel and provenance | `<output>/all_statistics.csv`<br>`<output>/Task9_mediation.pdf`<br>`<output>/sessionInfo.txt` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Fast pass over all 886 pairs and four contrasts; minutes.
+
+```sh
+Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --boot=200
+```
+
+Full run: 10,000 bootstrap resamples of mice stratified by exposure group, seed 20261219.
+
+```sh
+Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --output=results/revision_controls/task09_mediation
+```
+
+**Important distinctions:**
+
+- Roster, fixed before any estimate: 97 a priori enzymes -> 89 expressed -> 62 also in the network; 828 network lipids -> 481 measured in both cohorts; of 29,822 candidate pairs, the 886 at |network r| >= 0.65 (22 enzymes x 210 lipids). The same 886 pairs are tested in every contrast.
+- Prespecified decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.
+- FCG (n = 43): 247 of 886 pairs reach BH q < 0.05, but the median proportion mediated is only 0.155 and 762 of 886 direct effects still exclude zero. D1 = 0.278, not supported.
+- GDX replication is null in all three contrasts: 0 of 886 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.177), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 491 of 886 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.
+- Sensitivity: rho*, the error correlation at which the indirect effect crosses zero, is cor(e1, e2) in the linear model (Imai, Keele & Yamamoto 2010, Theorem 2). Its median is 0.448 over the FCG-significant pairs and only 105 of 886 pairs reach 0.5, so a moderate unmeasured confounder abolishes the indirect effect. Even the strongest pair in the data, Acot12 -> DG(28:4) with proportion mediated 0.890, has rho* = -0.536.
+- The claim gate is therefore CLOSED. These enzymes should be described as candidate effectors, not as the channel through which gonadal sex acts on the lipidome.
+- The mediation package is not installed in this library; the bootstrap and the rho sensitivity are implemented in the script rather than installing anything. The closed-form Frisch-Waugh-Lovell solution was checked against naive per-pair lm() fits on 25 random pairs: a, b, c', the total effect, the ACME and rho* all agree to within 6e-15.
+- The same conclusion is reached by a different route in revision-control Task 5 (Workflow 39): the gonadal-sex axis dominates and within-pair coupling is weak. The two sections should be written to agree rather than counted as independent evidence.
+
+**Code checked:** [results/revision_controls/task09_mediation/all_statistics.csv](../results/revision_controls/task09_mediation/all_statistics.csv), [results/revision_controls/task09_mediation/decision_rule.csv](../results/revision_controls/task09_mediation/decision_rule.csv), [results/revision_controls/task09_mediation/contrast_summary.csv](../results/revision_controls/task09_mediation/contrast_summary.csv), [results/revision_controls/task09_mediation/mediation_estimates.csv](../results/revision_controls/task09_mediation/mediation_estimates.csv), [results/revision_controls/task09_mediation/pair_roster.csv](../results/revision_controls/task09_mediation/pair_roster.csv), [results/revision_controls/task09_mediation/sample_linkage.csv](../results/revision_controls/task09_mediation/sample_linkage.csv), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
+
+
+## Workflow 41
+
+**Internal-standard renormalisation of the lipidomics (revision control, Task 7) — Executable; verified run 19 December 2026. Mixed: the prespecified primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full.**
+
+Asks whether the lipid conclusions depend on the facility pipeline's own normalisation. Re-runs the identical species-level limma fits and lipid-class ULM after renormalising each sample to its spiked EquiSPLASH / SPLASH internal standards, in every cohort whose tracked export still carries standard rows, and reports the published arm and the renormalised arm side by side.
+
+**Entry:** `scripts/workflows/41_internal_standard_renormalisation.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Revision control, Task 7: internal-standard (EquiSPLASH/SPLASH) renormalisation of the lipidomics, plus a Figure 1D class ULM. Figure 1D itself cannot be tested, because the FCG export carries no internal-standard rows in any tracked file and nothing was substituted. Seven other cohorts do carry standards (103 in all). The prespecified primary arm, one offset per sample per ion mode, fails the class-ULM correlation in 3 of 7 cohorts and is reported as a failure with the threshold unmoved; the cause is the mode split, and the prespecified pooled arm passes in 6 of 7. Every sex contrast survives in both arms (r 0.942-0.999, 95.2-100% sign retention) and both published nulls hold; the cost is power, not direction. In CF453 the diet effect is about 1 log2 larger against the standards, the TIC-denominator confound of a steatosis model. No panel or supplementary table of its own. See [section 01](../results/current_panels.md#section-01), [section 06](../results/current_panels.md#section-06).
+
+**Validation:** Three arithmetic predictions were written into the plan and then checked numerically. The pipeline normalisation is a single scalar per sample: on the one run shipping both raw and TIC exports of the same 38 injections, the largest within-sample standard deviation of log2(TIC) minus log2(raw) is 3.6e-06. A per-sample renormalisation therefore shifts every lipid's log2 fold change by one constant: the largest departure in the single-scalar arm is 1.9e-14, and it is deliberately non-zero (0.88 and 1.02) in the mode-split and class-matched arms, which apply different offsets to different blocks of lipids by construction. The class ULM carries an intercept, so a shift common to every lipid leaves the class scores unchanged to 4.4e-16. The pipeline arm reproduces the published CF453 table over 5,645 values and the published Cyp2c38 knockout log2 fold changes over 4,948 values, both to machine precision.
+
+**Writes / overwrite behavior:** Writes only into --output; creates it if absent. Reads every cohort input read-only.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| FCG lipidomics export<br>Scanned for internal-standard rows and found to carry none (1,386 rows, 0 with Metabolite name beginning 'IS:' or Ontology 'IS'). This is why the Figure 1D class-level ULM cannot be renormalised; nothing was substituted for the missing standards. | `data/metabolomics/fcg/lipidomics_fcg.csv`<br>`data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| CF453 / WDSD lipidomics<br>Figure 6 cohort: 14 internal standards (9 negative mode, 5 positive), 1,129 lipids, 28 mice. The cohort where renormalisation changes something substantive, because a total-ion-current denominator compresses the diet effect in a steatosis model. | `data/metabolomics/wdsd/lipidomics_cf453.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Cyp2c38 knockout in vivo lipidomics<br>Figure 3 cohort: 16 standards, 1,237 lipids, 32 mice. The cohort that fails the prespecified rule most clearly in the mode-split arm. | `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| Gonadectomy lipidomics<br>Vehicle arms only: 3 standards, 1,138 lipids, 22 mice. The smallest standard roster, kept because it is an in vivo sex contrast. | `data/metabolomics/lipidomics_gdxhr.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| XX versus XO lipidomics<br>Figure S2 cohort: 18 standards, 881 lipids, 24 mice. Carries one of the two published nulls, which holds in every arm. | `data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt`<br>`data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt` | curated<br>all | Shipped in Git<br>Tracked. MS-DIAL exports with a four-line preamble before the header. |
+| Sorted hepatocyte lipidomics, Experiment 1<br>Figure S20 cohort: 20 standards, 914 lipids, 20 fractions. Both sex contrasts are untouched by renormalisation. | `data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>all | Shipped in Git<br>Tracked. |
+| Enzyme knockdown lipidomics, Experiment 2<br>In vitro knockdown cohort: 14 standards, 890 lipids, 24 wells. Passes the prespecified rule. | `data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt` | curated<br>all | Shipped in Git<br>Tracked. |
+| Lipid treatment lipidomics, Experiment 3<br>In vitro treatment cohort: 18 standards, 835 lipids, 28 wells. The only run that ships both a raw and a TIC-normalised export of the same injections, which is what lets the script prove the pipeline normalisation is a single per-sample scalar. | `data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt`<br>`data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/RawData/RawData_curated_raw.txt` | curated<br>all | Shipped in Git<br>Tracked. |
+| Published CF453 lipid results<br>Comparator. The script's pipeline arm must reproduce this table before any renormalised arm is believed; it does, over 5,645 lipid x contrast values. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv` | 06<br>all | Shipped in Git<br>Tracked. |
+| Published Cyp2c38 knockout differential results<br>Second comparator, and the source of the five published signed network ULM scores the script re-derives under each normalisation. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv` | 03<br>all | Shipped in Git<br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Inventory and standard roster | `<output>/input_inventory.csv`<br>`<output>/internal_standards.csv`<br>`<output>/internal_standard_offsets.csv` | --output |
+| Per-lipid results under both normalisations | `<output>/species_level_results.csv`<br>`<output>/ulm_class_scores.csv` | --output |
+| Decision rule as it fell | `<output>/decision_rule.csv` | --output |
+| Tidy statistics, panel and provenance | `<output>/all_statistics.csv`<br>`<output>/Task7_internal_standard.pdf`<br>`<output>/sessionInfo.txt`<br>`<output>/SECTION.md` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Skips the bootstrap intervals on the Spearman correlations; minutes.
+
+```sh
+Rscript scripts/workflows/41_internal_standard_renormalisation.R --quick
+```
+
+Full run over all seven cohorts and six normalisation arms, 2,000 bootstrap draws.
+
+```sh
+Rscript scripts/workflows/41_internal_standard_renormalisation.R --output=results/revision_controls/task07_internal_standard
+```
+
+**Important distinctions:**
+
+- The gap, stated plainly: the FCG export carries no internal-standard rows in any tracked file, so the Figure 1D class-level ULM cannot be renormalised. The standards were spiked and are present in every later export from the same facility, but they are absent from the matrix the laboratory supplied. No proxy standard, simulated intensity or reconstructed standard was substituted.
+- Seven cohorts do carry standards, 103 in total, and all 103 are informative: each varies more across biological samples (CV 8.4 to 80.6 per cent) than across pooled QC injections (CV 1.1 to 28.7 per cent).
+- Prespecified rule, never revised: P1 class-ULM Pearson r at least 0.90, P2 every class significant under the pipeline keeps its sign, P3 no class becomes significant with the opposite sign. Primary arm IS_global, one median-of-standards offset per sample per ion mode.
+- The primary arm fails in three of seven cohorts and that is reported as a failure: CF453 P1 0.887, Lipid treatment Exp3 0.891, Cyp2c38 knockout 0.666 with P2 0.778 and two new opposite-sign classes.
+- The failures come from the ion-mode split, not from the standards. The prespecified IS_pooled arm, one offset per sample, passes the same unchanged rule in six of seven cohorts (P1 0.900 to 0.999; the knockout cohort moves from 0.666 to 0.990 and CF453 from 0.887 to 0.979). Its single failure is GDX on P3 alone, one class on a contrast the manuscript does not report.
+- What matters for the paper is positive. Every sex contrast keeps its pattern in every cohort: class-ULM r 0.942 to 0.999 and 95.2 to 100 per cent sign retention, with internal-standard offsets at or below 0.22 log2 and intervals spanning zero in all sex contrasts except the Western-diet one. Both published nulls hold under both normalisations: zero lipids at q below 0.05 in all four Cyp2c38 knockout contrasts and zero in the XX versus XO karyotype contrast.
+- New substantive finding in CF453: against the standards the Western-diet effect is about 1 log2 larger in males (+1.08, 95 per cent CI +0.73 to +1.42, p = 1.2e-06) than the TIC-normalised table reports, the expected behaviour of a total-ion-current denominator in a steatosis model. At class level, TG in the sex-by-diet interaction moves from +1.35 (q = 0.25) to +4.82 (q below 0.001): the male-specific Western-diet triacylglycerol gain becomes clearer under the standards, not weaker.
+- The honest cost is power, not direction: the count of lipids at BH q below 0.05 falls by roughly a quarter to a half in every cohort, because the denominator is estimated from a dozen spiked features instead of about a thousand measured ones. Effect sizes, ordering and sign are preserved.
+- The five published Cyp2c38 network ULM scores keep their sign under every arm, but the male-network score attenuates from -3.73 to -0.17 in the mode-split arm; that attenuation is reported rather than smoothed over.
+
+**Code checked:** [scripts/workflows/41_internal_standard_renormalisation.R](../scripts/workflows/41_internal_standard_renormalisation.R), [docs/workflow_plans/41_internal_standard_renormalisation.md](../docs/workflow_plans/41_internal_standard_renormalisation.md), [results/revision_controls/task07_internal_standard/SECTION.md](../results/revision_controls/task07_internal_standard/SECTION.md), [results/revision_controls/task07_internal_standard/all_statistics.csv](../results/revision_controls/task07_internal_standard/all_statistics.csv), [results/revision_controls/task07_internal_standard/decision_rule.csv](../results/revision_controls/task07_internal_standard/decision_rule.csv), [results/revision_controls/task07_internal_standard/input_inventory.csv](../results/revision_controls/task07_internal_standard/input_inventory.csv), [results/revision_controls/task07_internal_standard/internal_standards.csv](../results/revision_controls/task07_internal_standard/internal_standards.csv), [results/revision_controls/task07_internal_standard/species_level_results.csv](../results/revision_controls/task07_internal_standard/species_level_results.csv), [results/revision_controls/task07_internal_standard/ulm_class_scores.csv](../results/revision_controls/task07_internal_standard/ulm_class_scores.csv).
+
+
+## Workflow 46
+
+**Sex-biased, GH-responsive liver chromatin behind the gonadal-sex and sex-polarised zonation programmes (revision control, Task 11) — Executable; verified run 19 December 2026 and re-run 20 December 2026 (every CSV byte-identical). Mixed: R1, R3 and R4 supported, R2 returned 'no GH specificity detected' and runs inverted; all reported in full. Contributes two sheets to Table S32, so every chromatin number quoted in the manuscript rests on a published file.**
+
+Tests the manuscript's gonadal-sex-biased hepatocyte programme and its sex-polarised zonation programme against the best-characterised published driver of mouse liver sex bias, the sex difference in growth hormone secretion acting through STAT5, using the Rampersaud et al. (eLife 2023;12:RP91367) reference set of 70,211 mouse liver DNase-hypersensitive sites. Uses the same gene-assignment rule as Figure S7E so the GH/STAT5 chromatin result is directly comparable with the AR and ERalpha cistrome result the reviewer is pressing on.
+
+**Entry:** `scripts/workflows/46_waxman_dhs_sex_chromatin.R`
+
+**Manuscript sections** — [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
+
+**Supporting role** — Revision control, Task 11: the gonadal-sex and sex-polarised zonation programmes against sex-biased, GH-responsive liver chromatin, using the Rampersaud et al. reference set of 70,211 mouse liver DNase-hypersensitive sites under the same gene-assignment rule, gene universe and liftOver chain as the Figure S7E steroid-receptor comparison. All seven prespecified primaries survive BH. R1 supported: male-biased genes at male-biased sites OR 2.68, female 5.97, monotone across all ten deciles (rho = 0.226). R2 NOT supported and inverted: 0 of 3 contrasts, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive subsets all below 1, a direction also present in the published resource's own gene assignments. R3 supported: zonation genes at matching-sex chromatin, adjusted OR 2.40. R4 supported: sex-biased DHS fold 2.21 against AR 1.37 and ERalpha 1.30. The AR/ERalpha recomputation reproduces Figure S7E exactly, and the zonation specificity control is not clean (rho = 0.039 for a sex-free zonation axis), both reported rather than reconciled. Contributes two sheets to Table S32. See [section 02](../results/current_panels.md#section-02), [section 05](../results/current_panels.md#section-05).
+
+**Validation:** The genome build was established from the files rather than assumed: for the 14,387 DHS target-gene transcription start sites matching exactly one protein-coding GENCODE vM23 locus on the same chromosome, the median absolute offset is 187,362 bp as published and 27 bp after lifting mm9 to mm10, and the GSE130912 peaks overlap the DHS set at 76.9-84.9 per cent in mm9 against 9.4-10.0 per cent after lifting. The AR and ERalpha recomputation reproduces the Figure S7E note exactly: 1,137 of 4,042 sex-biased genes with an AR site (28.1 per cent, p = 6.7e-24) and 2,314 with an ERalpha site (57.2 per cent, p = 3.5e-51), and dividing by the rate in all matched genes rather than in the complement recovers the published 1.27-fold and 1.23-fold, which is the whole of the difference between the two fold columns. Every gene-level and DHS-level statistic in SECTION.md was independently recomputed from the tracked result tables in Python on 19 December 2026 and matched.
+
+**Writes / overwrite behavior:** Writes into --output and --public, creating both if absent, and overwrites the two Table S32 sheets named under --supptable. Reads the download directory and every repository input read-only.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| eLife 91367 Supplementary File 1A DHS reference set<br>70,211 mouse liver DHS in mm9 with sex specificity, GH-pulse dynamic/static class, STAT5 occupancy, hypophysectomy and GH-injection responses, DHS class, the authors' own TAD-based target gene and sex-bias call, and RiPPM-normalised read counts per condition. 2,729 male-biased (834 dynamic / 1,895 static), 1,366 female-biased, 66,116 sex-independent. | `data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz` | external<br>all | Shipped in Git<br>Tracked as a 34-column gzipped slice (3.1 MB). The workflow itself reads the source workbook from an untrusted download directory (--downloads), so a re-run needs the public download; every number quoted anywhere rests on the tracked slice and the tracked result tables. |
+| GSE130912 B6/CAST liver DNase-seq merged peak sets<br>Strain check only: whether the sex-biased DHS are detectable in Mus musculus castaneus as well as C57BL/6J, since the Western-diet cohort is a CAST x B6 F1. Merged peak lists with no differential statistics, so presence/absence is the only answerable question. | `resource:GSE130912 merged DNase-seq peak BEDs (Female/Male x B6/CAST), read from the download directory given by --downloads` | external<br>all | External package/resource<br>Not copied into the repository; read from the download directory. Every derived number is in results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv. |
+| AR / ERalpha binding overlap table<br>Supplies the 20,123-gene universe, the gonadal-sex limma t / logFC / adjusted p, the GENCODE-match flag and the AR and ERalpha site flags, so the head-to-head in R4 runs on an identical universe and rule. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+| Zonation gene statistics<br>The zone-by-sex interaction t, the sex-free portal-versus-central t used as a specificity control, and the 173 sex-polarised zonation genes (170 in the matched universe). | `results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_all_gene_t_statistics.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_selected_zonation_genes.csv` | 05<br>all | Absent locally; restore or generate<br>Tracked. |
+| A priori enzyme panel<br>The 97-enzyme lipid-metabolic panel, 94 of which fall in the matched universe; a secondary test with no decision rule. | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | curated<br>all | Shipped in Git<br>Tracked. |
+| GENCODE vM23 gene models and mm9 to mm10 chain<br>Gene loci for the +/-10 kb rule and the liftOver chain. Both already tracked for Figure S7E, so nothing was improvised: 70,210 of 70,211 DHS lifted, the one failure dropped rather than guessed. | `data/published/annotation/gencode_vM23_genes_mm10.tsv.gz`<br>`data/published/annotation/mm9ToMm10.over.chain.gz` | curated<br>all | Shipped in Git<br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Inventory and genome-build determination | `<output>/input_inventory.csv`<br>`<output>/genome_build_check.csv` | --output |
+| Gene-level and DHS-level annotated tables | `<output>/gene_level_table.csv`<br>`<output>/sex_biased_dhs_annotated.csv` | --output |
+| Tests, multiplicity and the decision rule as it fell | `<output>/enrichment_tests.csv`<br>`<output>/multiplicity_primary.csv`<br>`<output>/decision_rule.csv`<br>`<output>/strain_b6_cast.csv` | --output |
+| Tidy statistics, panel and provenance | `<output>/all_statistics.csv`<br>`<output>/Task11_waxman_dhs.pdf`<br>`<output>/sessionInfo.txt`<br>`<output>/SECTION.md` | --output |
+| Public input slice | `data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz`<br>`data/public/task11_waxman_dhs/README.md` | --public |
+| Table S32 sheets: sex-biased liver chromatin | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_sex_biased_liver_chromatin_tests.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_sex_biased_liver_chromatin_genes.csv` | --supptable |
+
+**Command examples** (not executed by this documentation audit):
+
+Inventories the 28 candidate files with bytes and sha256 and determines the genome build, without computing any estimand. This stage was run first, as the plan requires.
+
+```sh
+Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --stage=inventory
+```
+
+Full run: liftOver, gene assignment, 25 enrichment tests, the continuous and adjusted analyses, the strain check and the four-panel figure. 27 s single-threaded.
+
+```sh
+Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --output=results/revision_controls/task11_waxman_dhs
+```
+
+Writes the two Table S32 sheets alongside the control outputs, from the same objects in the same run. Pass --supptable= (empty) to skip them.
+
+```sh
+Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --supptable=results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables
+```
+
+**Important distinctions:**
+
+- One fixed annotation rule, taken unchanged from Figure S7E: a gene carries a site if any peak overlaps its GENCODE vM23 locus extended by 10 kb on both sides. Not a new rule, which is what makes the head-to-head against AR and ERalpha fair: same universe, same windows, same chain, same test, only the peak set changes.
+- Prespecified rule, fixed in writing after the inventory and the build determination and before any estimand was computed, never revised: R1 sex-bias alignment (both tests odds ratio above 1 with the interval lower bound above 1), R2 GH-responsiveness (at least 2 of 3 DHS-level contrasts likewise), R3 zonation (adjusted odds ratio with the interval excluding 1), R4 head-to-head (sex-biased-DHS fold lower bound above both steroid point estimates). BH over exactly seven primaries; the largest adjusted p is 5.3e-05.
+- R1 supported. Male-biased genes carry a male-biased DHS at odds ratio 2.68 (2.35-3.07) and female-biased genes a female-biased DHS at 5.97 (5.04-7.05). Directional: the discordant pairings go the other way (0.50) or are far weaker (1.46), the robust tier strengthens both, and locus-width adjustment changes nothing material. Continuous and monotone across all ten deciles: Spearman rho 0.226 (0.210-0.242) between the gonadal-sex t and the gene's chromatin sex score over 15,190 genes.
+- R2 returned 'no GH specificity detected' and the association runs inverted. Within the 2,729 male-biased DHS, the pulse-dynamic (0.62, 0.51-0.76), STAT5-bound (0.57, 0.48-0.69) and hypophysectomy-responsive (0.69, 0.57-0.83) subsets are less likely to land at one of our male-biased genes than their counterparts. Zero of three contrasts qualified.
+- The inverted R2 is not an artefact of the annotation rule. Labelled post-hoc diagnostics, recorded in section 12 of the plan and carrying no decision: window reachability is identical (77.7 per cent for dynamic and for static), conditioning on reaching a window leaves the result where it was (0.59, 0.57, 0.68), median distance to the transcription start site is comparable (26,122 vs 24,026 bp), and the same direction is present inside the published resource using the authors' own TAD-based target gene and their own sex-bias call, with none of our data (0.80, 0.63-1.00, p = 0.052).
+- What must not be overstated in either direction: both classes of sex-biased chromatin are enriched at our male-biased genes (dynamic 2.28, static 2.89). The GH-pulse-driven fraction is associated with the programme; it is simply not preferentially so. The GH-pulse score correlates with our t at rho 0.010 (p = 0.23, null) and adds nothing in a joint model (0.004, -0.155 to 0.162, p = 0.96), while pituitary dependence (-0.073) and acute GH response (+0.052) are non-null in the GH-consistent direction but a twentieth the size of the sex axis.
+- R3 supported, and it was the test expected to be under-powered. The 170 sex-polarised zonation genes carry a sex-biased DHS at odds ratio 4.56 (3.24-6.34), and 2.40 (1.65-3.48, p = 4.0e-06) after adjustment for the gene's own absolute gonadal-sex t and log10 locus width. Directional: testes-zonated genes with male-biased DHS 3.98 (2.49-6.16), ovaries-zonated with female-biased 21.0 (10.6-41.2).
+- The zonation specificity control is not clean and is reported as such: the sex-free portal-versus-central t correlates with the chromatin sex score at rho 0.039 (0.022-0.056, p = 1.5e-06). Tiny, and six times smaller than the sex axis, but not zero, so part of the zonation association may be a general property of zonated loci.
+- R4 supported. On the identical universe and rule, sex-biased DHS enrich at our 4,042 sex-biased genes 2.21-fold (2.04-2.41) against AR 1.37 and ERalpha 1.30, with non-overlapping intervals on the odds-ratio scale too (2.48 against 1.51 and 1.71).
+- The sex-independent DHS control row must not be read as 'AR is no better than nothing': its 1.31-fold sits against an arithmetic ceiling of 1.385 at a 72.2 per cent baseline, so the odds-ratio column is the scale-free comparison.
+- Claim gate. The letter may say the gonadal-sex programme, and the sex-polarised zonation programme beyond its own sex bias, sits at sex-biased liver chromatin, far more strongly than at the AR or ERalpha cistromes. It may not say the GH-pulse-responsive fraction carries it. A draft sentence saying exactly that is in SECTION.md.
+- Could not be checked, each stated rather than worked around: whether these DHS are sex-biased in CAST (GSE130912 carries presence/absence only; of male-biased DHS detected in B6, 74.5 per cent are detectable in CAST, female 57.8 per cent, and nothing in R1-R4 depends on it because Table S13 is the FCG cohort, not the F1 Western-diet cohort); chromatin in our own animals (no ATAC or DNase in either cohort); and which gene each DHS actually regulates (no contact data in the repository).
+- Of 28 inventoried files, 17 were inventoried and not used, each with its reason recorded: eLife supplementary files 2-10 and the eight GSE131848 / GSE131852 per-sample workbooks are the raw or per-sample forms of annotations sheet 1A already carries, summary tables, a gene-list comparison rather than the chromatin question, or a different mechanism. Nothing needed was missing, and no proxy, simulation or reconstruction was used anywhere.
+
+**Code checked:** [scripts/workflows/46_waxman_dhs_sex_chromatin.R](../scripts/workflows/46_waxman_dhs_sex_chromatin.R), [docs/workflow_plans/46_waxman_dhs_sex_chromatin.md](../docs/workflow_plans/46_waxman_dhs_sex_chromatin.md), [data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz](../data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz), [results/revision_controls/task11_waxman_dhs/SECTION.md](../results/revision_controls/task11_waxman_dhs/SECTION.md), [results/revision_controls/task11_waxman_dhs/all_statistics.csv](../results/revision_controls/task11_waxman_dhs/all_statistics.csv), [results/revision_controls/task11_waxman_dhs/decision_rule.csv](../results/revision_controls/task11_waxman_dhs/decision_rule.csv), [results/revision_controls/task11_waxman_dhs/enrichment_tests.csv](../results/revision_controls/task11_waxman_dhs/enrichment_tests.csv), [results/revision_controls/task11_waxman_dhs/gene_level_table.csv](../results/revision_controls/task11_waxman_dhs/gene_level_table.csv), [results/revision_controls/task11_waxman_dhs/genome_build_check.csv](../results/revision_controls/task11_waxman_dhs/genome_build_check.csv), [results/revision_controls/task11_waxman_dhs/input_inventory.csv](../results/revision_controls/task11_waxman_dhs/input_inventory.csv), [results/revision_controls/task11_waxman_dhs/multiplicity_primary.csv](../results/revision_controls/task11_waxman_dhs/multiplicity_primary.csv), [results/revision_controls/task11_waxman_dhs/sex_biased_dhs_annotated.csv](../results/revision_controls/task11_waxman_dhs/sex_biased_dhs_annotated.csv), [results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv](../results/revision_controls/task11_waxman_dhs/strain_b6_cast.csv).
+
+
+## Workflow 47
+
+**Human MASLD single-nucleus RNA-seq against the Figure 6 diet-by-sex result (revision control, Task 14) — Executable; verified run 19 December 2026 and independently recomputed from its own tables. NEGATIVE: 0 of 3 primaries supported. 202 anchors, Spearman rho 0.127 on log2 fold change, sign concordance 113/202 (0.56) against 0.4905 in 12,423 background genes; 16 lipid classes, rho 0.174, 8/16 signs agreeing; the zonation set only modestly enriched (p = 0.0253). Not a power failure: the same data give 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis (minimum q 0.0568 over 20,323 genes). No human claim is made in the manuscript; the result is reported in the reviewer letter.**
+
+Asks whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. Three primaries, each with its decision rule fixed before any estimate: the mouse diet-by-sex anchor genes, the sex-polarised zonation gene set, and the lipid-class direction. The analysis exists to let the manuscript state plainly what human data do and do not support.
+
+**Entry:** `scripts/workflows/47_human_fig6_support.R`
+
+**Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
+
+**Supporting role** — Revision control, Task 14: whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. NEGATIVE: 0 of 3 primaries. 202 anchors give Spearman rho 0.127 on log2 fold change and sign concordance 113/202 against 0.4905 in 12,423 background genes; 16 lipid classes give rho 0.174 with 8 signs agreeing; the zonation set is only modestly enriched (p = 0.0253). It is not a power failure, the same data giving 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis. No human claim is made in the manuscript and the result is reported in the reviewer letter. The gene-level Western-diet main effect had to be refitted here, the Figure 6 outputs saving no such table, so that quantity is new rather than a manuscript result. No panel or supplementary table of its own. See [section 06](../results/current_panels.md#section-06).
+
+**Validation:** Every one of the 58 statistics was recomputed independently from the workflow's own committed tables before the result was accepted. One defect was found and fixed: the gene-level table was written before the zonation flag was populated, so the exported column read FALSE for all 12,625 rows; after the fix all 58 statistics were byte-identical and the column reads 103 TRUE. The 59 compared metadata fields show 0 disagreements with the published annotation.
+
+**Writes / overwrite behavior:** Writes only into --output and --public; creates both if absent. Reads the download directory and every repository input read-only.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Human liver single-nucleus RNA-seq across the steatotic liver disease spectrum<br>Per-sample pseudobulk counts and metadata: sex, disease status, steatosis-activity-fibrosis score, age and patient identifier. | `data/public/task14_human_fig6/` | external<br>all | Shipped in Git<br>Tracked as a CSV slice. The workflow reads the source matrices from an untrusted download directory when re-derived. |
+| Mouse Figure 6 anchors and zonation gene set<br>The mouse side of every comparison. The gene-level Western-diet main effect is refitted here because the Figure 6 outputs save no such table; it is a new quantity, not a manuscript result. | `data/RNA/pseudobulk_csv/wdsd_hepatocytes/`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv` | curated<br>all | Shipped in Git<br> |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Gene-level mouse-human comparison | `<output>/gene_level_mouse_human_comparison.csv` | --output |
+| Primaries, tests and the decision rule as it fell | `<output>/anchor_concordance.csv`<br>`<output>/zonation_set_test.csv`<br>`<output>/lipid_class_comparison.csv`<br>`<output>/decision_rule.csv` | --output |
+| Provenance and tidy statistics | `<output>/input_inventory.csv`<br>`<output>/metadata_agreement.csv`<br>`<output>/all_statistics.csv`<br>`<output>/sessionInfo.txt`<br>`<output>/SECTION.md` | --output |
+
+**Command examples** (not executed by this documentation audit):
+
+Inventories every input with bytes and sha256 and checks the published metadata against the per-sample annotation, without computing any estimand.
+
+```sh
+Rscript scripts/workflows/47_human_fig6_support.R --stage=inventory
+```
+
+Full run: the mouse Western-diet refit, the 202-anchor concordance against the human steatosis contrast and its 12,423-gene background, the zonation set test, the lipid-class comparison, and the decision rule as it falls.
+
+```sh
+Rscript scripts/workflows/47_human_fig6_support.R --stage=analysis
+```
+
+**Important distinctions:**
+
+- R
+- e
+- p
+- o
+- r
+- t
+- e
+- d
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+- e
+- r
+-  
+- l
+- e
+- t
+- t
+- e
+- r
+-  
+- o
+- n
+- l
+- y
+-  
+- (
+- J
+- a
+- m
+- e
+- s
+- ,
+-  
+- 2
+- 0
+-  
+- D
+- e
+- c
+- e
+- m
+- b
+- e
+- r
+-  
+- 2
+- 0
+- 2
+- 6
+- )
+- ,
+-  
+- a
+- s
+-  
+- a
+-  
+- v
+- o
+- l
+- u
+- n
+- t
+- e
+- e
+- r
+- e
+- d
+-  
+- n
+- e
+- g
+- a
+- t
+- i
+- v
+- e
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- R
+- e
+- v
+- i
+- e
+- w
+- e
+- r
+-  
+- 1
+-  
+- p
+- o
+- i
+- n
+- t
+-  
+- 9
+-  
+- r
+- e
+- s
+- p
+- o
+- n
+- s
+- e
+- .
+-  
+- N
+- o
+-  
+- m
+- a
+- n
+- u
+- s
+- c
+- r
+- i
+- p
+- t
+-  
+- t
+- e
+- x
+- t
+-  
+- r
+- e
+- s
+- t
+- s
+-  
+- o
+- n
+-  
+- i
+- t
+- .
+-  
+- F
+- i
+- g
+- u
+- r
+- e
+-  
+- 6
+- J
+-  
+- i
+- s
+-  
+- a
+- s
+- s
+- o
+- c
+- i
+- a
+- t
+- i
+- o
+- n
+- -
+- e
+- n
+- r
+- i
+- c
+- h
+- m
+- e
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- a
+- b
+- u
+- n
+- d
+- a
+- n
+- c
+- e
+- ;
+-  
+- t
+- h
+- e
+-  
+- l
+- i
+- p
+- i
+- d
+- -
+- c
+- l
+- a
+- s
+- s
+-  
+- c
+- o
+- m
+- p
+- a
+- r
+- i
+- s
+- o
+- n
+-  
+- i
+- s
+-  
+- r
+- e
+- a
+- d
+-  
+- a
+- c
+- c
+- o
+- r
+- d
+- i
+- n
+- g
+- l
+- y
+- .
+
+**Code checked:** [results/revision_controls/task14_human_fig6/SECTION.md](../results/revision_controls/task14_human_fig6/SECTION.md), [results/revision_controls/REPORT.md](../results/revision_controls/REPORT.md).
