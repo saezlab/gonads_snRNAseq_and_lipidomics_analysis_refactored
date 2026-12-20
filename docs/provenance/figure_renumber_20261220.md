@@ -132,3 +132,78 @@ leaving the `fcgl_save("Fig3E_...")` names around them untouched; those four are
   drawn by `scripts/figures/figure_s25.R` and were never in `saved_panel_groups`; the mismatch failed
   `test_saved_manuscript_panels.R`. Set to their own workflow, `00d`. They also had no Table S30 rows,
   which stopped Workflow 30 from building at all.
+
+---
+
+# Second addendum, same day: Figure 3 twice more, and Figure 4 once
+
+Three further requests, all James's, all on 20 December. They are recorded together because they
+were applied as **one** reletter rather than three.
+
+## What moved
+
+| from | to | what |
+|---|---|---|
+| — | **Figure 3B** | Pnpla3 knockout liver lipidome (new; data imported the same day) |
+| Figure 3B | Figure 3C | mouse and human sphingolipid sex bias by N-acyl chain length |
+| Figure 3C | **Figure S11C** | FCG and wild-type chain axis |
+| **Figure 4D** | **Figure 3D** | primary-hepatocyte siRNA design (Illustrator, no PDF) |
+| — | **Figure 3E** | Cers6 and Elovl1 knockdown RNA (new) |
+| Figure 3D | Figure 3F | enzyme knockdown by N-acyl chain length |
+| Figure 3E | Figure 3G | lipid-treatment schematic (Illustrator, no PDF) |
+| Figure 3F | Figure 3H | applied-species loading |
+| Figure 3G | Figure 3I | genes per applied chain |
+| Figure 3H | — | delivery versus response, dropped from the figure |
+| Figure 3I | Figure 3J | hallmark enrichment |
+| Figure 4E-4K | Figure 4D-4J | each up one letter |
+
+Figures 3 and 4 both run A to J. Figure S11 runs A to C.
+
+## Why
+
+- The chain axis left the main figure because it repeats Figure 3C: *"move current panel C (the one
+  with independent wild type validation) to supp, because very similar conceptually to current B"*.
+  It went to Figure S11, the acyl-chain decomposition supplement, rather than back to S16.
+- The siRNA schematic moved forward because Figure 3's enzyme knockdowns are the paper's first siRNA
+  experiment, and the design was being introduced two figures later: *"add RNAi cartoon in front of
+  current D"*. **James first said the cartoon was 5D.** It is not: Figure 5D is the Xenium
+  zonation-versus-sex scatter and Figure 5's only schematic is 5G, the MALDI/FISH workflow. The only
+  siRNA design cartoon in the paper is Figure 4D, and he confirmed that one.
+- The dosage panel was added so the chain panel beside it is read against a measured knockdown:
+  *"add a little panel showing dosage of Cers6 and Elovl1 as in 4E"*.
+- The delivery panel left with the two Cyp2c38-associated lipids it argued from (first addendum's
+  decision, *"i want C18:0 Cer, SM out of the figure and saved for later"*); its table keeps all five
+  arms and marks the three the figure uses.
+
+## Defects this pass had to repair, over and above the panel files
+
+1. **Figure letter against data letter.** `saved_panels_networks.R` derived the Workflow 07 row label
+   from the panel name (`letter <- substring(panel, 2L)`), which worked only while the figure letter
+   and the saved table's letter agreed. They no longer do: the Cyp2d9 scatter is panel 4E and its
+   saved rows are still `F`. The mapping is now explicit, with the reason beside it. The comment that
+   said "do not reintroduce a lookup table" is replaced rather than ignored.
+2. **Table S30 publishes the letters.** Its `Figure` and `Panel` columns are the submitted table, not
+   an internal id, so every moved row had to change there too, along with `SCHEM` (Figure 3 now has
+   two schematics, D and G; Figure 4 has one, G) and a new `PNPLA3KO` cohort with an explicit `XYZ`
+   strain, because the April 2025 delivery records neither allele nor background.
+3. **`results/figure_panels/README.md` had four dead rows** — `Figure1K` and `FigureS16C-E` — left by
+   the earlier moves of the same day. They pointed at files that no longer exist and are deleted here.
+   Figure 3A's producer was also wrong (`c22_ceramide_chain_specificity`; it is
+   `pnpla3_candidate_panels`).
+4. **`panel_manifest.csv` was still in the pre-addendum lettering**, because the first pass of the day
+   deliberately deferred it. Patched in place, preserving row order; every row now hashes to the file
+   it names.
+
+## Red and blue
+
+James, the same day: *"please in general use blue and red only for male and female ... for other
+things, e.g. log FC, find different colour scheme, preferably greyscale."* Figure 3 holds no panel
+that encodes sex, so Figure 3 now holds no red and no blue: the 3H colourbar runs white to near-black,
+3I's C22 point and the C22 label of S11C are black against grey, 3J's enrichment bars are one grey with
+no key, 3F separates its two arms by line type, and the new 3B and 3E are greyscale from the start.
+Figure 3A was converted with them: it coloured the direction of an effect, which the axis already
+carries, and is now black with the null contrast in light grey. **Not converted, and flagged for
+James:** Figure 4D colours two gene names red and blue, and Figures 4E/4F colour their points by the
+gonadal bias of the gene they are about. The second of those is arguably sex and defensible; the
+first is not. Both are main-figure panels in a figure nothing else asked us to touch, so they are
+left for him to decide.

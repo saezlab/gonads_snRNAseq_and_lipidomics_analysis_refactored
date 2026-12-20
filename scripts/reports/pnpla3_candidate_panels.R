@@ -105,9 +105,10 @@ reg <- data.frame(
         hrt_t("f_testo_vs_veh"), hrt_t("m_e2_vs_veh")),
   stringsAsFactors = FALSE)
 reg$contrast <- factor(reg$contrast, levels = rev(reg$contrast))
-## Colour is the direction of the effect, not the sex of the animal: negative is
-## lower with testes present. The chromosomal contrast is null and is drawn grey
-## so that it does not read as a weak effect in one direction.
+## Colour here is the direction of the effect, not the sex of the animal, so it is
+## greyscale: red and blue are reserved for male and female (James, 20 December 2026).
+## Direction is already on the axis. The chromosomal contrast is null and is drawn in
+## light grey so that it does not read as a weak effect in one direction.
 reg$direction <- ifelse(abs(reg$t) < 2, "null", ifelse(reg$t > 0, "up", "down"))
 write.csv(reg, file.path(out_tab, "pnpla3_regulation_contrasts.csv"), row.names = FALSE)
 
@@ -115,7 +116,7 @@ p_a <- ggplot(reg, aes(t, contrast)) +
   geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey50") +
   geom_segment(aes(xend = 0, yend = contrast, colour = direction), linewidth = 0.35) +
   geom_point(aes(colour = direction), shape = 16, size = 1.5) +
-  scale_colour_manual(values = c(up = MALE, down = FEMALE, null = "grey65"), guide = "none") +
+  scale_colour_manual(values = c(up = "black", down = "black", null = "grey70"), guide = "none") +
   scale_x_continuous(limits = c(-5.2, 5.2), breaks = seq(-4, 4, 2),
                      labels = msp_sparse_labels(c(-4, 0, 4))) +
   labs(x = "Hepatocyte sex effect (t)", y = NULL) +
