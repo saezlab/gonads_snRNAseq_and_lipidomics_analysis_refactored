@@ -111,6 +111,9 @@ ekd_chains <- function(ids) {
     chains = vapply(chains, paste, "", collapse = ";"), n_acyl_chain = n_acyl,
     n_acyl_resolved = resolved_sl, glycerolipid_chains_resolved = resolved_gl,
     carries_16_1_or_18_1 = vapply(chains, function(x) any(x %in% c("16:1", "18:1")), TRUE),
+    # Carbon number of the N-acyl chain, for the Elovl1 product-range test below.
+    # NA wherever the N-acyl chain is not resolved, so it can never widen a set.
+    n_acyl_carbons = suppressWarnings(as.integer(sub(":.*$", "", n_acyl))),
     stringsAsFactors = FALSE)
 }
 
@@ -144,16 +147,32 @@ ekd_fit <- function(y, samples) {
 #' a gene-specific effect can be told apart from a shared transfection response:
 #' the "Elovl3" siRNA, whose named target is not expressed, depletes Elovl1 and is
 #' reported as an Elovl1 knockdown.
+#' Since 20 December 2026 that arm is also tested against its own product range
+#' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
+#' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
+#' own end of the Figure 1K N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
+  # Each spec is: named arm, test name, set, reference, and whether the test of the
+  # NAMED arm was prespecified. The last field is not cosmetic. Every test here was
+  # written down before the lipidomics was looked at EXCEPT the Elovl1 one, which was
+  # added on 20 December 2026, after the fact: the "Elovl3" siRNA turned out to deplete
+  # Elovl1, and nobody had ever tested that arm against the chains Elovl1 actually makes
+  # (it had only been run against Cers6's C16:0 set, where it is null). The direction was
+  # still predicted in advance by the enzyme's known product range, and the C16:0 test of
+  # the same arm is the matching negative control, but it is post hoc and is labelled so.
   specs <- list(
     list("Cers6", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
-      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0"),
-    list("Sgms1", "SM vs all other lipids", function(a) a$lipid_class == "SM", function(a) a$lipid_class != "SM"),
+      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0", TRUE),
+    list("Sgms1", "SM vs all other lipids", function(a) a$lipid_class == "SM", function(a) a$lipid_class != "SM", TRUE),
     list("Sgms1", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
-      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0"),
+      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0", TRUE),
     list("Scd1", "Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",
       function(a) a$glycerolipid_chains_resolved & a$carries_16_1_or_18_1,
-      function(a) a$glycerolipid_chains_resolved & !a$carries_16_1_or_18_1))
+      function(a) a$glycerolipid_chains_resolved & !a$carries_16_1_or_18_1, TRUE),
+    # Elovl1 elongates to C22-C26; C24 is where the mouse liver sphingolipids sit.
+    list("Elovl3", "C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
+      function(a) a$n_acyl_resolved & a$n_acyl_carbons >= 24L,
+      function(a) a$n_acyl_resolved & a$n_acyl_carbons < 24L, FALSE))
   do.call(rbind, lapply(specs, function(s) do.call(rbind, lapply(EKD_SIRNA[-1L], function(g) {
     e <- effects[effects$sirna == g, ]
     a <- chains[match(e$lipid, chains$lipid), ]
@@ -161,7 +180,7 @@ ekd_tests <- function(effects, chains) {
     in_ref <- s[[4L]](a) %in% TRUE
     stopifnot(!any(in_set & in_ref), sum(in_set) >= 3L, sum(in_ref) >= 3L)
     do.call(rbind, lapply(c(primary_blocked = "t", sensitivity_unblocked = "t_unblocked"), function(column) {
-      data.frame(sirna = g, test_target = s[[1L]], prespecified = g == s[[1L]], test = s[[2L]],
+      data.frame(sirna = g, test_target = s[[1L]], prespecified = g == s[[1L]] && s[[5L]], test = s[[2L]],
         model = if (column == "t") "primary_blocked" else "sensitivity_unblocked",
         n_set = sum(in_set), n_reference = sum(in_ref),
         median_t_set = stats::median(e[[column]][in_set]), median_t_reference = stats::median(e[[column]][in_ref]),
