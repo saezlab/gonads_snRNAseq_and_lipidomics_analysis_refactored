@@ -2626,3 +2626,80 @@ effects, gene-level comparison, zonation set test, human lipid species effects,
 lipid class comparison for all three contrasts, Figure 6J comparison, metadata
 agreement) and `panels/` (two PDFs, `fcgl_theme_supp()`, Arial, plain "log2"). Everything
 listed here is committed on the revision branch.
+
+---
+
+# Task 48 — Origin of the si-Mtmr11 / si-Cyp2d9 shared lipid axis
+
+Workflow 48, run 20 December 2026. Full write-up, with every number footnoted to
+its file, in `task48_shared_lipid_axis/SECTION.md`; all 89 statistics in that
+directory's `all_statistics.csv`.
+
+The question: the manuscript says the si-Mtmr11 lipid response is "not specific to
+the Mtmr11 network". Is the response shared with si-Cyp2d9 (r = 0.877 over 661
+lipids) a seed artefact, a batch effect or a real phenotype, and is "133 of 173"
+surprising?
+
+**Not a seed artefact.** si-Mtmr11 (seed CACUUGC) and si-Cyp2d9 (UCUGUCA) share
+**1 of 7 bases** and have no 6-of-7 contiguous overlap; across all 55 duplex pairs
+the maximum identity is 4 of 7. Each arm is enriched for its own seed and depleted
+for the other's: si-Cyp2d9 scored against the Mtmr11 seed gives OR 0.82 (0.53–1.22),
+si-Mtmr11 against the Cyp2d9 seed OR 0.57 (0.23–1.19), on Workflow 45's 13,426-gene
+universe.
+
+**Not a batch effect, with a gap declared.** The round-2 lipidomics carries no
+extraction batch, plate position or injection order anywhere in the repository, so
+those three tests are recorded as NOT RUN rather than approximated. On the one
+grouping variable that exists, the design is fully balanced and removing it does
+not weaken the correlation: r = 0.887 unblocked, **0.894** with the replicate block,
+**0.893** with replicate means removed; within-replicate median 0.816 (replicate 4
+alone 0.440, named rather than hidden).
+
+**Question 3 is non-discriminating, by the rule fixed in advance.** Both Mtmr11
+rounds used duplex s101451, so the round-to-round agreement (r = 0.563, 96.0%
+direction agreement where |t| > 2) is reproducibility, not evidence about seeds.
+
+**What the axis actually is.** The 25 March round is the only one carrying duplexes
+against unrelated genes on the same lipid panel, and they produce the same axis:
+mean pairwise r between its seven arms **0.429**, si-Mtmr11 against si-Mindy3
+**0.87**, si-Abcb1a 0.80, si-Kitl 0.70. The saturation signature is theirs too
+(rho against total double bonds: Mindy3 +0.36, Kitl +0.33, Abcb1a +0.29, against
+Mtmr11's +0.44), and the generic axis matches the round-2 shared axis at
+**rho = +0.467**. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
+response cannot run through Cyp2d9. The axis belongs to **transfection**; si-Mtmr11
+carries the strongest version of it, which is why an Mtmr11-specific component still
+survives Task 2's correction.
+
+**On "133 of 173".** The count is confirmed and is far beyond either permutation
+null (10,000 draws: free permutation median 4, 95% interval 0–46; within lipid class
+median 31, interval 4–80; P < 1e-4 both ways), so the lipid shift is real and
+coordinated. But the 173 networks are **173 weightings of one and the same
+345-lipid set** — exactly one distinct membership set, every pairwise Jaccard 1.000,
+median |correlation| between weight vectors 0.296, an effective **5.8** independent
+networks. And the Mtmr11 network ranks **10 of 173** (5.5th percentile) for its own
+knockdown, with si-Cyp2d9 moving it harder (−7.66 against −6.79). So 133 is one
+shared axis restated, not 133 independent findings.
+
+**Repository defect found and fixed.** `data/RNA/primary_hepatocytes/sirna_duplexes.csv`
+had an unquoted comma in `source` since `1ae9cbc`, shifting every column under
+`read.csv` and leaving Workflow 45 un-runnable (it aborted at its own self-check)
+and its `duplex_seeds.csv` stale. The field is now quoted; Workflow 45 reproduces
+its three statistical outputs byte for byte, so no published number moves. See
+`docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md`.
+
+**Consequence for the manuscript.** The present sentence understates the problem:
+the comparator is not the Mtmr11 network against 172 others, it is the si-Mtmr11
+arm against transfection itself. The defensible claim is Task 2's — si-Mtmr11 carries
+the strongest saturation-axis response of any duplex tested and keeps a specific
+component after the shared component is removed — not that the knockdown "shifts 133
+of 173 networks". **Needs James.**
+
+## Files
+
+`task48_shared_lipid_axis/`: `SECTION.md`, `all_statistics.csv` (89 rows),
+`input_inventory.csv`, `duplex_seeds_recomputed.csv`, `seed_identity_matrix.csv`,
+`cross_seed_enrichment_with_ci.csv`, `batch_within_replicate.csv`,
+`batch_models.csv`, `round1_arm_correlations.csv`, `network_ranks_mtmr11.csv`,
+`permutation_null_counts.csv` (20,000 draws), `figure_panel_a_source.csv`,
+`figure_panel_b_source.csv`, `Task48_shared_axis.pdf` (Arial, PDF, msp_theme,
+plain "log2"), `sessionInfo.txt`.

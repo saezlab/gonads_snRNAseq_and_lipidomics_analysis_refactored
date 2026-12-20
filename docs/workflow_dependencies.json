@@ -8725,6 +8725,135 @@
         "results/revision_controls/task14_human_fig6/SECTION.md",
         "results/revision_controls/REPORT.md"
       ]
+    },
+    {
+      "id": "48",
+      "name": "Origin of the si-Mtmr11 / si-Cyp2d9 shared lipid axis (revision control, Task 48)",
+      "entrypoints": [
+        "scripts/workflows/48_shared_lipid_axis_origin.R"
+      ],
+      "plan": "docs/workflow_plans/48_shared_lipid_axis_origin.md",
+      "purpose": "Tests whether the lipid response shared by the si-Mtmr11 and si-Cyp2d9 arms (Pearson r = 0.877 over 661 lipids) is a siRNA seed artefact, a lipidomics batch effect or a real phenotype, and puts a permutation null under the manuscript's \"shifts 133 of the 173 sex-polarised zonation networks\". Four questions, each with its decision rule fixed before any estimate: shared seeds and cross-seed enrichment on Workflow 45's universe; the replicate/plate block; whether the two Mtmr11 rounds used the same duplex; and the rank, overlap and null behind 133 of 173.",
+      "status": "Executable; verified run 20 December 2026, 10,000 permutations, seed 20261220. Every premise of the brief reproduced from tracked files first. NOT a seed artefact: the two seeds share 1 of 7 bases, no 6-of-7 contiguous overlap, and the cross-seed odds ratios are 0.82 (si-Cyp2d9 arm, Mtmr11 seed, CI 0.53-1.22) and 0.57 (si-Mtmr11 arm, Cyp2d9 seed, CI 0.23-1.19), both below 1. NOT a batch effect: r = 0.887 unblocked, 0.894 with the replicate block in the model, 0.893 with replicate means removed; the design is fully balanced over replicate. The axis is instead a generic transfection response - in the 25 March round, duplexes against Abcb1a, Kitl and Mindy3 carry the same saturation axis, si-Mindy3 correlates with si-Mtmr11 at r = 0.87, and the generic axis matches the round-2 shared axis at rho = 0.467. On the specificity claim: the 173 networks share ONE 345-lipid membership set exactly (every pairwise Jaccard 1.000; 5.8 effective independent networks), the Mtmr11 network ranks 10 of 173 for its own knockdown (5.5th percentile) against -7.66 for si-Cyp2d9, and 133 of 173 lies far beyond both permutation nulls (medians 4 and 31, P < 1e-4) - real and coordinated, but not 133 independent findings.",
+      "overwrite": "Writes only into --output, creating it if absent. Every repository input is read read-only.",
+      "inputs": [
+        {
+          "name": "Round-2 knockdown lipid readout",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+            "data/metabolomics/lipidomics_20250423transfections.csv"
+          ],
+          "producer": "07",
+          "mode": "all",
+          "role": "The 661-lipid limma t matrix the manuscript uses, and the 684-lipid per-replicate abundance matrix behind it, which supplies the only grouping variable the batch test can use.",
+          "availability_note": "The round carries no extraction batch, plate/well position or MS injection order in any tracked file; the three tests that need them are recorded as NOT RUN rather than approximated."
+        },
+        {
+          "name": "siRNA duplexes and their 3'UTR seed matches",
+          "paths": [
+            "data/RNA/primary_hepatocytes/sirna_duplexes.csv",
+            "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz"
+          ],
+          "producer": "45",
+          "mode": "all",
+          "role": "The eleven duplexes, the per-gene seed-match matrix and the per-arm gene classification. The seeds are recomputed in base R and must agree with Workflow 45's tracked table."
+        },
+        {
+          "name": "The 173 sex-polarised zonation networks",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks",
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
+          ],
+          "producer": "05",
+          "mode": "all",
+          "role": "Network weights for the ULM, and the tracked decoupleR scores the closed-form reimplementation is checked against before use."
+        },
+        {
+          "name": "In vivo gonadal lipid axis",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "The Testes vs Ovaries lipid t, to test whether either arm tracks the in vivo sex axis."
+        },
+        {
+          "name": "Round-1 fits and per-arm target expression",
+          "paths": [
+            "results/revision_controls/task04_target_expression_gate/round1_lipid_fits.csv",
+            "results/revision_controls/task04_target_expression_gate/arm_table.csv"
+          ],
+          "producer": "38",
+          "mode": "all",
+          "role": "The 19 and 25 March lipid limma fits, which carry the unrelated duplexes that decide the question, and the control-well CPM and knockdown depth per arm."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "The written answer and its tidy statistics",
+          "paths": [
+            "<output>/SECTION.md",
+            "<output>/all_statistics.csv",
+            "<output>/input_inventory.csv",
+            "<output>/sessionInfo.txt"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Seed test",
+          "paths": [
+            "<output>/duplex_seeds_recomputed.csv",
+            "<output>/seed_identity_matrix.csv",
+            "<output>/cross_seed_enrichment_with_ci.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Batch test and the two rounds",
+          "paths": [
+            "<output>/batch_within_replicate.csv",
+            "<output>/batch_models.csv",
+            "<output>/round1_arm_correlations.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "The specificity claim",
+          "paths": [
+            "<output>/network_ranks_mtmr11.csv",
+            "<output>/permutation_null_counts.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Figure and its source data",
+          "paths": [
+            "<output>/Task48_shared_axis.pdf",
+            "<output>/figure_panel_a_source.csv",
+            "<output>/figure_panel_b_source.csv"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "validation": "The closed-form ULM reproduces the tracked decoupleR zonal scores over 865 values to a maximum absolute difference of 5.9e-14, and the run aborts above 1e-6. The eleven seeds recomputed in base R agree with Workflow 45's Biostrings implementation on all eleven, and all eleven pass the sense-strand self-check. Every premise quoted in the brief was reproduced from tracked files before any new statistic was computed. One repository defect was found and fixed in the same branch: an unquoted comma had broken the column alignment of sirna_duplexes.csv on 19 December, leaving Workflow 45 un-runnable (it aborted at its own self-check) and its duplex_seeds.csv stale; after quoting the field, Workflow 45 reproduces seed_enrichment.csv, cross_seed_odds_ratios.csv and genes_quoted_in_the_letter.csv byte for byte. See docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/48_shared_lipid_axis_origin.R",
+          "effect": "Full run with the defaults (10,000 permutations, seed 20261220): reproduces the premises, the seed test, the batch test, the two-round comparison, the network ranks and both permutation nulls, and draws the two-panel figure. About three minutes."
+        },
+        {
+          "command": "Rscript scripts/workflows/48_shared_lipid_axis_origin.R --permutations=1000 --output=<scratch>",
+          "effect": "Quick check into a scratch directory; every statistic but the two permutation nulls is deterministic and unchanged."
+        }
+      ],
+      "notes": "Answers an analysis brief of 20 December 2026 about the framing of a main conclusion. The decisive evidence is the 25 March round, not the round-2 data the brief started from: it is the only round in which duplexes against unrelated genes were measured on the same lipid panel. Question 3 is reported as non-discriminating by the rule fixed in advance, because both Mtmr11 rounds used duplex s101451. The manuscript's \"133 of 173\" is confirmed as a count but should not be read as 133 independent findings.",
+      "evidence": [
+        "results/revision_controls/task48_shared_lipid_axis/SECTION.md",
+        "results/revision_controls/task48_shared_lipid_axis/all_statistics.csv",
+        "docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md"
+      ]
     }
   ]
 }
