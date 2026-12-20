@@ -285,12 +285,12 @@ p_3f <- ggplot(kd_chain, aes(C, median_t)) +
   ## types are kept from the black version: they cost nothing and they keep the two arms
   ## apart in greyscale print. The other three arms stay light grey.
   scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
-  scale_linetype_manual(values = c(Cers6 = "solid", Elovl1 = "22"), guide = "none") +
+  scale_linetype_manual(values = c(Cers6 = "solid", Elovl1 = "solid"), guide = "none") +
   ## The key shows the line itself, so that the reader can match either the colour or the
   ## dash to a curve.
   annotate("segment", x = kd_x[1] + 0.2, xend = kd_x[1] + 1.7, y = c(-11.4, -13.6),
            yend = c(-11.4, -13.6), colour = c(FEMALE, MALE), linewidth = 0.45,
-           linetype = c("solid", "22")) +
+           linetype = c("solid", "solid")) +
   annotate("text", x = kd_x[1] + 2.1, y = c(-11.4, -13.6), hjust = 0, size = msp_fs,
            family = manuscript_panel_font, colour = c(FEMALE, MALE),
            fontface = "italic",

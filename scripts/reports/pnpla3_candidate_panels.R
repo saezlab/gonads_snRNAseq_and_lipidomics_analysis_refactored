@@ -100,23 +100,34 @@ reg <- data.frame(
   t = c(fcg$`Testes.vs.Ovaries_tval_Hepatocytes`,
         fcg$`XY.vs.XX_tval_Hepatocytes`,
         one(file.path(s2, "TableS9_p14_gonad_dependent_sex_bias.csv"), "gene", "p14_t"),
-        one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "testes_gonadosectomy"),
+        -one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "testes_gonadosectomy"),
         one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "ova_gonadosectomy"),
-        hrt_t("f_testo_vs_veh"), hrt_t("m_e2_vs_veh")),
+        hrt_t("f_testo_vs_veh"), -hrt_t("m_e2_vs_veh")),
   stringsAsFactors = FALSE)
 reg$contrast <- factor(reg$contrast, levels = rev(reg$contrast))
-## Colour here is the direction of the effect, not the sex of the animal, so it is
-## greyscale: red and blue are reserved for male and female (James, 20 December 2026).
-## Direction is already on the axis. The chromosomal contrast is null and is drawn in
-## light grey so that it does not read as a weak effect in one direction.
-reg$direction <- ifelse(abs(reg$t) < 2, "null", ifelse(reg$t > 0, "up", "down"))
+## One direction for all seven rows (James, 20 December 2026). Each contrast is drawn
+## as the more-male condition minus the more-female one, so that a negative t always
+## means less Pnpla3 in the more-male condition and the colour can carry the sex:
+##   gonadal and chromosomal sex and P14 are already male minus female;
+##   the male gonadectomy arm is negated, to intact minus castrated;
+##   the female gonadectomy arm is kept as gonadectomised minus intact (losing ovaries
+##     is the more-male condition), which is why it points the other way - both gonads
+##     lower Pnpla3, and that cannot be made to agree on a male-female axis;
+##   testosterone in females is already treated minus vehicle;
+##   oestradiol in males is negated, to vehicle minus oestradiol.
+## Two rows (P14 and the female gonadectomy) therefore run against the adult gonadal
+## contrast, and the panel shows that rather than hiding it.
+## Red is the female side and blue the male side, as everywhere else in the paper; the
+## chromosomal contrast is null (|t| < 2) and stays grey so that it does not read as a
+## weak effect in one direction.
+reg$direction <- ifelse(abs(reg$t) < 2, "null", ifelse(reg$t > 0, "male", "female"))
 write.csv(reg, file.path(out_tab, "pnpla3_regulation_contrasts.csv"), row.names = FALSE)
 
 p_a <- ggplot(reg, aes(t, contrast)) +
   geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey50") +
   geom_segment(aes(xend = 0, yend = contrast, colour = direction), linewidth = 0.35) +
   geom_point(aes(colour = direction), shape = 16, size = 1.5) +
-  scale_colour_manual(values = c(up = "black", down = "black", null = "grey70"), guide = "none") +
+  scale_colour_manual(values = c(male = MALE, female = FEMALE, null = "grey70"), guide = "none") +
   scale_x_continuous(limits = c(-5.2, 5.2), breaks = seq(-4, 4, 2),
                      labels = msp_sparse_labels(c(-4, 0, 4))) +
   labs(x = "Hepatocyte sex effect (t)", y = NULL) +
