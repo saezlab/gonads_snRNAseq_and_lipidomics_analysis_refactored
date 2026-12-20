@@ -296,7 +296,7 @@
       "sections": [
         "01"
       ],
-      "title": "Mouse and human sphingomyelin sex effects by N-acyl chain length",
+      "title": "Mouse and human sphingolipid sex effects by N-acyl chain length",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -308,7 +308,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "Averages all matched sphingomyelin compositions in each inferred chain-length bin. The bands identify C22 in mouse and C24 in human."
+      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2."
     },
     {
       "refs": [

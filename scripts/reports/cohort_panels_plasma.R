@@ -44,19 +44,31 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
     ggplot2::theme(plot.title = ggplot2::element_text(size = 8, hjust = .5))
 }
 
-plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
-  species <- matched[matched$class == "SM", c("lipid", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
-  species$n_acyl <- as.integer(sub("^SM ([0-9]+):.*$", "\\1", species$lipid)) - 18L
-  stopifnot(nrow(species) == 21L, all(species$n_acyl %in% 14:25))
+# Every sphingolipid class in the matched table. They share the sphingoid backbone, so the same
+# N-acyl inference applies to all of them, and pooling them is what makes the panel readable:
+# 58 matched compositions rather than SM's 21, over the same bins. It does not manufacture the
+# chain-length trend, which has the same sign in each class on its own (mouse log2FC against
+# N-acyl, Spearman rho: Cer +0.22 of 24, SM +0.26 of 21, HexCer +0.53 of 7), and it does not move
+# the highlighted bins: the mouse maximum is still C22 and the human maximum still C24. What it
+# changes is how much they rest on - mouse C22 goes from 3 species to 8, human C24 from 2 to 11.
+plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
+
+plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
+  species <- matched[matched$class %in% plasma_sphingolipid_classes,
+    c("lipid", "class", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
+  stopifnot(nrow(species) == 58L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
+  species$n_acyl <- as.integer(sub("^[A-Za-z0-9-]+ ([0-9]+):.*$", "\\1", species$lipid)) - 18L
+  stopifnot(all(species$n_acyl %in% 14:28))
   contrasts <- c(mouse = "Mouse liver\nTestes / ovaries", sex = "Human plasma\nmen / women",
     meno = "Human plasma\npost / pre")
   if (supplementary) {
-    species <- species[grepl("^SM [0-9]+:1;O2$", species$lipid), ]
+    species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
+    stopifnot(nrow(species) == 36L)
   } else {
     contrasts <- contrasts[c("mouse", "sex")]
   }
   # 20 December 2026: bars replaced by one point per matched sum composition, with the bin mean as a
-  # short rule. A bar averaged 1-3 compositions and 4 of the 11 bins hold a single species, which the
+  # short rule. A bar averaged 1-3 compositions and 4 of the 11 bins held a single species, which the
   # bar form hid. Figure S3A's copy of the panel changes with it, so the two still match.
   long <- dplyr::transmute(species, lipid, n_acyl, mouse = fcg_log2FC, sex = human_sex_log2,
       meno = human_meno_log2) |>
@@ -76,19 +88,21 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
       ggplot2::aes(x = n_acyl - .33, xend = n_acyl + .33, y = log2FC, yend = log2FC),
       inherit.aes = FALSE, colour = "grey15", linewidth = .3) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
-      alpha = .9, position = ggplot2::position_jitter(width = .13, height = 0, seed = 1)) +
+      alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(14, 24, 2)) +  # every second bin, now that each point is a species
+    ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    ggplot2::labs(x = "N-acyl carbons", y = if (supplementary) "log2 ratio" else msp_axis_title("SM", "log2 ratio"),
-      title = if (supplementary) "SM chain length") +
+    ggplot2::labs(x = "N-acyl carbons",
+      y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
+      title = if (supplementary) "Sphingolipid chain length") +
     msp_theme(if (supplementary) 7 else 8) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 68, 66)  # 1K widened when 1J was dropped
+  msp_panel(plot, list(sphingolipid_species = species, sphingolipid_chain_summary = chain),
+    if (supplementary) 39 else 68, 66)  # 1K widened when 1J was dropped
 }
 
 # The FCG lipidome writes ether species as PC(O-34:1), so harmonised_lipid_class() already counts them
@@ -223,11 +237,11 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # draws both scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the
   # bar form of the class panel with its agreement text.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
+  if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sphingolipid_panel(matched, palette)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
-    sm <- plasma_sm_panel(matched, palette, supplementary = TRUE)
+    sm <- plasma_sphingolipid_panel(matched, palette, supplementary = TRUE)
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
       plasma_scatter_plot(meno, palette, TRUE), ncol = 1)
     plot <- patchwork::wrap_plots(scatters, sm$plot, classes$plot, nrow = 1, widths = c(46, 42, 92))

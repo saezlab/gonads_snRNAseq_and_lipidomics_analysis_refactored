@@ -682,14 +682,26 @@ lipids in mice and plasma lipids in humans.
 | Panel | Plotted values |
 | --- | --- |
 | 1J | One row per lipid class, every matched species a point and the class mean a crossbar, for the mouse sex effect and both human contrasts. |
-| 1K | Mouse and human sex effects for 21 matched sphingomyelin compositions averaged into 11 N-acyl carbon bins, assuming d18:1. Shaded bands identify mouse C22 and human C24. |
-| S3A | Mouse versus human species-level sex and menopause scatterplots, the 11 sphingomyelins with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
+| 1K | Mouse and human sex effects for the 58 matched sphingolipid compositions, one point each, placed by N-acyl carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds more than one. Shaded bands identify mouse C22 and human C24. |
+| S3A | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 
 20 December 2026: the mouse-against-human-menopause scatter was dropped from
 Figure 1, the class panel took its letter, and the class panel was redrawn in
 the style of Figure 1D. Figure S3A keeps both scatters and the bar form of the
 class summary, so nothing left the paper. The scatters' source CSVs retain
 James's Spearman p-value methods, AS 89 for S3A's untied ranks.
+
+Figure 1K covers every sphingolipid class in the matched table - Cer, SM,
+HexCer, Hex2Cer, Hex3Cer and GM3 - rather than sphingomyelin alone. They share
+the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
+its own left 21 compositions spread over 11 bins, one to three a bin. Pooling
+does not create the chain-length trend: its sign is the same within each class
+taken alone (Spearman rho of the mouse log2 effect against N-acyl carbons,
+Cer +0.22 over 24, SM +0.26 over 21, HexCer +0.53 over 7). Nor does it move
+the bands - the mouse maximum is still C22 and the human maximum still C24 -
+but mouse C22 now rests on 8 compositions rather than 3 and human C24 on 11
+rather than 2. The chain range runs to C28 because only ceramides are measured
+beyond C25.
 
 Figure 1J shows Figure 1D's classes in Figure 1D's order, read from the
 Workflow 03 enrichment CSV that Figure 1D itself reads, so the two panels can
