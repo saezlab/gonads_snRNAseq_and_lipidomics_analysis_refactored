@@ -1,4 +1,4 @@
-"""Per-pixel table of the six Experiment 4 cores for the Cyp2f2-free zoning check (Figure S22A-B).
+"""Per-pixel table of the six Experiment 4 cores for the Cyp2f2-free zoning check (Figure S23A-B).
 
 Reads the two analysed AnnData files inside anndatas.zip without extracting them and writes, for every pixel of
 cores 01-06: core, coordinates, tissue flag, FISH zone (Cyp2e1/Cyp2f2 balance, from the FISH file), Leiden pass-2

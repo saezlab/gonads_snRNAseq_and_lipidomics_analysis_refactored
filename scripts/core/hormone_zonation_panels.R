@@ -74,7 +74,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
       strip.text.y.left = ggtext::element_markdown(size = 8, angle = 90),
       strip.placement = "outside", strip.background = element_blank(),
       panel.spacing.y = unit(2.5, "mm"), plot.margin = margin(6, 10, 2, 2, "mm"))
-  save(g, "Figure6G.pdf", HZ_W5G, HZ_H5G)
+  save(g, "Figure5G.pdf", HZ_W5G, HZ_H5G)
 
   ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort
   d <- fig5$genes
@@ -107,7 +107,7 @@ hz_panels <- function(rest, fig5, prog, outdir) {
     msp_theme() +
     theme(plot.caption = ggtext::element_markdown(size = 6.5, hjust = 0.5, margin = margin(2, 0, 0, 0)),
       plot.caption.position = "plot")
-  save(h, "Figure6H.pdf", HZ_W5H, HZ_H5H)
+  save(h, "Figure5H.pdf", HZ_W5H, HZ_H5H)
 
   ## S8E - is the Figure 2-3 regulatory programme induced, and is it zonal?
   # One row per contrast, grouped by the sex of the animals. Filled circle, all
@@ -145,5 +145,5 @@ hz_panels <- function(rest, fig5, prog, outdir) {
       plot.margin = margin(3, 3, 1, 1, "mm"))
   save(s7e, "FigureS8E.pdf", SUPP$half, 56)
 
-  invisible(c("Figure6G.pdf", "Figure6H.pdf", "FigureS8E.pdf"))
+  invisible(c("Figure5G.pdf", "Figure5H.pdf", "FigureS8E.pdf"))
 }

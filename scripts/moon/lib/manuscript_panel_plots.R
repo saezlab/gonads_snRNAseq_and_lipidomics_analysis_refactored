@@ -1,4 +1,4 @@
-# Layout and visual encoding for revised Figures S13B and S14A.
+# Layout and visual encoding for revised Figures S14B and S15A.
 
 moon_ms_display_nodes <- function(replays, network, lipids) {
   msp_require(lipids, c("ID", "Testes vs Ovaries_tval"), "ID")

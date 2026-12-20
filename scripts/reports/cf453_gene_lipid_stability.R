@@ -3,7 +3,7 @@
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 1,129
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
-# 6K (stable and diet-sensitive links) and S24E (agreement with the FCG cohort).
+# 6K (stable and diet-sensitive links) and S25E (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -35,10 +35,10 @@ gls_paths <- function() c(
   class_order = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv",
   lipids = analysis_current("cf453_direct_diet/tables/lipid_results.csv"),
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
-  figure3_network = "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+  figure3_network = "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
   fcg_zonation = analysis_path("current_fcg_zonation_transport"),
   fcg_lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
-  stats::setNames(sprintf("results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
+  stats::setNames(sprintf("results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
     gls_blocks$fcg), paste0("figure5_", gls_blocks$context)))
 
 gls_unit <- function(x) { x <- x - rowMeans(x); x / sqrt(rowSums(x^2)) }
@@ -326,13 +326,13 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  draw(gls_panel_6i(main), "Figure7I", 60, 46)
-  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure7J", 145, 46)
-  draw(gls_panel_6k(links$shown), "Figure7K", 205, 66)
-  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS24E", 90, 60)
+  draw(gls_panel_6i(main), "Figure6I", 60, 46)
+  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
+  draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
+  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS25E", 90, 60)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 6I, 6J, 6K and S24E with their tables to ", output)
+  message("Wrote Figures 6I, 6J, 6K and S25E with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

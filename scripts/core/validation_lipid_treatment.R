@@ -1,5 +1,5 @@
 # Workflow 07 --lipid-treatment-only: lipidomics of the CSB335 lipid-treatment
-# experiment in primary hepatocytes (Table S31). The paired RNA-seq is Figure S16A
+# experiment in primary hepatocytes (Table S31). The paired RNA-seq is Figure S17A
 # and Table S21 (Workflow 19).
 # Source scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) and
 # scripts/core/validation_enzyme_kd.R first: the reader, the merge rules and the

@@ -1,16 +1,18 @@
 #!/usr/bin/env Rscript
-### Pnpla3 knockout liver lipidome: the negative result behind Figure 3C ###
+### Pnpla3 knockout liver lipidome: the negative result behind Figure S10C ###
 #
-# Added 20 December 2026. Why this script exists: Figure 3 opens with Pnpla3,
+# Added 20 December 2026. Why this script exists: Figure S10 opens with Pnpla3,
 # the candidate the field would reach for first, and the honest second panel is
-# the one that takes it off the table. (It was 3B until a knockout-mouse schematic
-# became 3A on 20 December 2026 and every letter moved up one.) The knockout's liver lipidome is
+# the one that takes it off the table. (The panel was 3B of a main lipid figure that
+# existed for part of 20 December 2026; a knockout-mouse schematic became its A that
+# afternoon, and the whole figure became Supplementary Figure S10 that evening.) The
+# knockout's liver lipidome is
 # indistinguishable from its controls, while gonadal sex, measured in the same
 # run on the same control animals, moves hundreds of lipids. The panel is a
 # negative result with its own positive control.
 #
-#   3C  two contrasts from one fit of the same 21 livers: Pnpla3 knockout
-#       against control (females), and male against female (controls).
+#   S10C  two contrasts from one fit of the same 21 livers: Pnpla3 knockout
+#         against control (females), and male against female (controls).
 #
 # Design, and its limits. 9 female knockouts, 7 female controls, 5 male controls,
 # one batch, 8 pooled QC injections. There is no male knockout, so the genotype
@@ -29,8 +31,8 @@
 # Run from the repository root:
 #   Rscript scripts/reports/pnpla3_ko_lipidomics.R
 #
-# Writes results/figure_panels/Figure3/Figure3C.pdf and, to
-# results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/,
+# Writes results/figure_panels/FigureS10/FigureS10C.pdf and, to
+# results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/,
 # pnpla3ko_lipid_effects.csv (every lipid, both contrasts), pnpla3ko_feature_ledger.csv
 # and pnpla3ko_input_provenance.csv.
 
@@ -47,8 +49,8 @@ msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 
 ROOT <- "data/metabolomics/pnpla3ko"
 DELIVERY <- file.path(ROOT, "20250424_TissueLipidomics")
-OUT_TAB <- "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables"
-PANEL <- "results/figure_panels/Figure3"
+OUT_TAB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables"
+PANEL <- "results/figure_panels/FigureS10"
 GROUPS <- c("Female-Ctrl", "Female-KO", "Male-Ctrl")
 # Fixed by the 24 April 2025 delivery; a different input fails loudly.
 EXPECTED <- list(rows = c(neg = 394L, pos = 812L), kept = 934L, qc = 8L)
@@ -102,7 +104,7 @@ utils::write.csv(data.frame(path = c(unname(paths), file.path(ROOT, "samples.csv
                   character(1L), file = TRUE, algo = "sha256")),
   file.path(OUT_TAB, "pnpla3ko_input_provenance.csv"), row.names = FALSE)
 
-## ---- 3C: nothing on the genotype axis, everything on the sex axis -----------
+## ---- S10C: nothing on the genotype axis, everything on the sex axis ---------
 ##
 ## Two volcanoes on shared axes. No colour encodes sex here - the sexes are a
 ## contrast, not a grouping - so the significant lipids are black and the rest grey.
@@ -139,7 +141,7 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   msp_theme() +
   theme(panel.spacing.y = unit(2.4, "mm"), strip.text = element_text(size = 6.5, lineheight = 1.05))
 
-manuscript_panel_graphics(p_3c, file.path(PANEL, "Figure3C"), 52, 78)
+manuscript_panel_graphics(p_3c, file.path(PANEL, "FigureS10C"), 52, 78)
 
 cat(sprintf("Pnpla3 KO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
             paste(sprintf("%s %d", GROUPS, as.integer(table(samples$group))), collapse = ", ")))

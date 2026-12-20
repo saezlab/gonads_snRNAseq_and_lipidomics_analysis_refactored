@@ -253,7 +253,7 @@ results$wf04 <- run_workflow(
 
 if (results$wf04) {
   cat("\nChecking outputs:\n")
-  check_file("results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
+  check_file("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
             "MOFA model weights")
   check_file("results/multi-omic/hepatocyte_TF_spec_gene_lipid_network_mofa_full50percent.Rdata",
             "Gene-lipid correlation network")

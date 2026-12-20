@@ -201,31 +201,31 @@ inventory_rows <- function() {
     R("data/RNA/pseudobulk_csv/current_wdsd_zonation/metadata_part001.csv",
       "CF453 zone-resolved pseudobulk metadata", "no",
       "the human data have no zone annotation, so the comparison is made on whole hepatocytes"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv",
       "Figure 6 anchor selections (357 selections, 312 genes, 299 retained)", "yes",
       "the anchor gene set tested in the human steatosis axis"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/figure6_summary.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/figure6_summary.csv",
       "Figure 6 reproduction counts", "yes", "cross-check of the anchor counts quoted here"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
       "the 40 selections / 35 genes drawn in Figure 6H", "yes", "the narrower anchor set, reported alongside the full set"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv",
       "Figure 6J lipid-class association-enrichment shifts (120 estimates)", "yes",
       "secondary only: this is a shift in gene-lipid association enrichment, not in lipid abundance, so it is not commensurable with a human abundance shift"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
       "the same 6J estimates with their bootstrap intervals and contexts", "yes", "secondary"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
       "CF453 per-lipid diet effects within sex (1,129 lipids)", "yes",
       "mouse side of the lipidome comparison (contrasts diet_female and diet_male)"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
       "CF453 per-gene direct diet contrasts", "no",
       "holds only diet x sex, diet x zone and the three-way interaction. Workflow 15 deliberately saves no gene-level diet main effect, so the direction the Western diet moves a gene is refitted here from the tracked hepatocyte pseudobulk instead"),
-    R("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/network_pairs_rebuilt.csv",
+    R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/network_pairs_rebuilt.csv",
       "the 24 Figure 6K gene-lipid pairs", "no",
       "gene-lipid pairing cannot be reproduced in human: the transcriptome and the lipidome come from different cohorts, so no sample carries both"),
-    R("results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
+    R("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
       "the 173 sex-polarised zonation genes (Table S27 in the revised numbering)", "yes",
       "the zonation programme tested along the human steatosis axis"),
-    R("results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv",
+    R("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv",
       "the 20,123-gene background for that selection", "yes", "background for the competitive set test"),
     R("data/human_gse210077/human_rahman_orthologs_resolved.csv",
       "mouse-human orthologue resolution (babelgene, one-to-one)", "yes",
@@ -545,10 +545,10 @@ stage_analysis <- function() {
            note = "babelgene/homologene resolution shipped in data/human_gse210077")
 
   anchors <- utils::read.csv(file.path(repo_root,
-    "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv"))
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv"))
   anchor_genes <- sort(unique(anchors$gene))
   panel_anchors <- sort(unique(utils::read.csv(file.path(repo_root,
-    "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv"))$gene))
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv"))$gene))
   add_stat("A1", "anchors", "Figure 6 anchor selections", nrow(anchors), n = nrow(anchors),
            note = paste0(sum(anchors$retained), " of ", nrow(anchors), " retained"))
   add_stat("A2", "anchors", "unique Figure 6 anchor genes", length(anchor_genes), n = length(anchor_genes), note = "")
@@ -612,9 +612,9 @@ stage_analysis <- function() {
 
   ## ---- 3.5 P2 zonation ----------------------------------------------------
   zon <- utils::read.csv(file.path(repo_root,
-    "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"))
+    "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"))
   zbg <- utils::read.csv(file.path(repo_root,
-    "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"))
+    "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"))
   zgenes <- sort(unique(zon$gene))
   add_stat("Z1", "P2 zonation", "sex-polarised zonation genes in Table S13", length(zgenes),
            n = nrow(zbg), note = paste0("background ", nrow(zbg), " genes"))
@@ -706,7 +706,7 @@ stage_analysis <- function() {
 
   ## ---- 3.7 mouse lipid class means and P3 ---------------------------------
   ml <- utils::read.csv(file.path(repo_root,
-    "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"))
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"))
   mlf <- ml[ml$contrast == "diet_female", c("lipid", "lipid_class", "effect")]
   mlm <- ml[ml$contrast == "diet_male", c("lipid", "effect")]
   mlw <- merge(mlf, mlm, by = "lipid", suffixes = c("_female", "_male"))
@@ -803,7 +803,7 @@ stage_analysis <- function() {
 
   ## ---- 3.10 S3 Figure 6J --------------------------------------------------
   cs6j <- utils::read.csv(file.path(repo_root,
-    "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv"))
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv"))
   cs6j$class <- sub("^[a-z]+_[A-Z]+ ", "", cs6j$id)
   cs6j$class <- harmonised_lipid_class(cs6j$class)
   j_cls <- stats::aggregate(new ~ class, cs6j, mean)

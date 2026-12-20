@@ -1,4 +1,4 @@
-"""Render the two Figure7A candidates and optionally package checked exports."""
+"""Render the two Figure6A candidates and optionally package checked exports."""
 import argparse
 import csv
 import hashlib

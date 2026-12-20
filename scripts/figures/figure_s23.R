@@ -52,7 +52,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-s5a_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+s5a_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 s5a_tot <- read.csv(file.path(s5a_dir, "threshold_sensitivity_total.csv"))
 s5a_met <- read.csv(file.path(s5a_dir, "optimal_threshold_metrics.csv"))
 

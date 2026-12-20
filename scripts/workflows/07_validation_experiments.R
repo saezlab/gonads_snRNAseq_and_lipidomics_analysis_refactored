@@ -1,5 +1,5 @@
 # Current expanded-marker zonal validation, independent global KD panels and the
-# CSB334 lipid-structure enzyme knockdowns (Figure S12A-B) and the CSB335
+# CSB334 lipid-structure enzyme knockdowns (Figure S13A-B) and the CSB335
 # lipid-treatment lipidomics (Table S31).
 if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"),.libPaths()))
 source("scripts/config/analysis_release.R")
@@ -40,7 +40,7 @@ zonation_validation_run <- function(args=commandArgs(TRUE)) {
     stop("Missing Workflow 05 FCG reference: ", paste(reference[!file.exists(reference)], collapse = ", "),
       ". Run Workflow 05 into this output root or pass --parent=PATH to a completed FCG05 checkpoint.")
   required<-c(
-    "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData")
+    "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData")
   zmu_require();stopifnot(all(file.exists(required)))
   if(validate_only){cat("Current zonation reference and unchanged KD fits validated; no files changed.\n");return(invisible(TRUE))}
   if(file.exists(file.path(output,"fcg07/fcg07_checkpoint.rds")))

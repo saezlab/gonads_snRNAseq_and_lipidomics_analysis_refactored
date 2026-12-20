@@ -1,9 +1,9 @@
-# Figure S20E: lipid by lipid, does the sex x zone interaction measured in
+# Figure S21E: lipid by lipid, does the sex x zone interaction measured in
 # magnetically sorted hepatocytes agree with the one measured by MALDI-MSI?
 #
 # Sorted fractions: every species of both ion modes, TIC-normalised areas, one
 # feature per name (higher pooled-QC mean), per-mouse log2 PC / PP and the
-# female minus male difference, tested as in S20D (pooled t-test, 5 v 5, and the
+# female minus male difference, tested as in S21D (pooled t-test, 5 v 5, and the
 # exact test over the 252 relabellings of sex).
 # MALDI-MSI: the Workflow 24 ion tables (Table S26), FISH zones. Experiment 4
 # (three female and three male cores) carries the interaction test; Experiment 2
@@ -21,8 +21,8 @@ SORTED_MALDI_ADDUCTS <- c("[M-H]-" = -1.007276, "[M+CH3COO]-" = 59.013851, "[M+H
 SORTED_MALDI_PPM <- 5
 SORTED_MALDI_ALPHA <- 0.1
 SORTED_MALDI_TABLES <- c(
-  expt4 = "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv",
-  expt2 = "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt2_ion_statistics.csv")
+  expt4 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv",
+  expt2 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt2_ion_statistics.csv")
 
 sorted_maldi_species <- function(path) {
   dplyr::bind_rows(lapply(c("neg", "pos"), function(mode) {
@@ -191,7 +191,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "female \u2212 male, log2 PC / PP", second_line = TRUE),
       y = msp_axis_title("MALDI-MSI", "female \u2212 male, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()
-  message(sprintf("S20E: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
+  message(sprintf("S21E: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
     all$n_ions, sum(ions$tier == "primary"), all$spearman_rho, all$spearman_p, all$n_both_same_sign,
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,

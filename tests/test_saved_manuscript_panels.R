@@ -34,31 +34,30 @@ s7b <- msp_expression("S6B", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
 two_f <- msp_expression("2F", io, paths)$data$points
-four_d <- msp_expression("5D", io, paths)$data$points
+four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S13A", io, paths)$data
+s12a <- msp_networks("S14A", io, paths)$data
 stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
-for (label in c("4E", "4F", "4I", "4J", "6F")) {
+for (label in c("3F", "3G", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `4E` = 210L, `4F` = 210L, `4I` = 856L, `4J` = 856L, `6F` = 345L)
-  # 4E is the Cyp2d9 knockdown and 4F the Cyp2c38 knockdown, one letter down from 18-20 December 2026,
-  # when the siRNA schematic left Figure 4 for Figure 3.
-  if (label %in% c("4E", "4F")) stopifnot(all(validation$points$gene == c(`4E` = "Cyp2d9", `4F` = "Cyp2c38")[[label]]))
+  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  # 3F is the Cyp2d9 knockdown and 3G the Cyp2c38 knockdown.
+  if (label %in% c("3F", "3G")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2d9", `3G` = "Cyp2c38")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
-  if (label == "6F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
+  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
 }
-zone <- msp_zonation("5C", io, paths)$data$counts
+zone <- msp_zonation("4C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
-  sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
-  nrow(msp_zonation("6C", io, paths)$data$species) == 1232L,
-  nrow(msp_zonation("6D", io, paths)$data$pairs) == 23L,
-  msp_zonation("S23A", io, paths)$data$selected$threshold == 4.4)
+  sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
+  nrow(msp_zonation("5C", io, paths)$data$species) == 1232L,
+  nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
+  msp_zonation("S24A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
 local({
@@ -67,9 +66,9 @@ local({
   on.exit(unlink(folder, recursive = TRUE), add = TRUE)
   plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
     ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
-  for (name in c("Figure6D", "Figure6F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
-  stopifnot(setequal(list.files(folder), c("Figure6D.pdf", "Figure6D.svg", "Figure6F.pdf")))
-  svg <- readLines(file.path(folder, "Figure6D.svg"))
+  for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
+  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5D.svg", "Figure5F.pdf")))
+  svg <- readLines(file.path(folder, "Figure5D.svg"))
   stopifnot(sum(grepl("<text", svg)) == 2L, sum(grepl("one</tspan><tspan[^>]*>label</tspan></text>", svg)) == 1L)
 })
 

@@ -14,7 +14,7 @@
 # selection plus a summary, under results/current/06_*/anchor_persistence/.
 # Usage: Rscript scripts/reports/cf453_anchor_persistence.R --output=FRESH_DIR | --validate-only
 source("scripts/config/analysis_release.R")
-AP_INPUT <- "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv"
+AP_INPUT <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv"
 
 ap_run <- function(args = commandArgs(TRUE)) {
   validate <- identical(args, "--validate-only")

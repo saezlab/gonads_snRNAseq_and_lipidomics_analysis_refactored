@@ -112,7 +112,7 @@ P_GRNA <- sprintf("data/RNA/scaled_RNA_gdxhr_%d.csv", 1:3)
 P_GLIP <- "data/metabolomics/lipidomics_gdxhr.csv"
 P_GMETA <- "data/RNA/meta_data_df_gdxhr.csv"
 P_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
-P_SIF <- file.path("results/current/04_gonadal_sex_biased_regulatory_circuitry",
+P_SIF <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                    "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
 
 inventory <- list()

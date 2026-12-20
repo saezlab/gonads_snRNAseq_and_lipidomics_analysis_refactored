@@ -298,72 +298,72 @@
     },
     {
       "from": "results/mofa",
-      "to": "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa",
+      "to": "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa",
       "fallback": "results/legacy/pre_reorganization_baseline/mofa"
     },
     {
       "from": "results/validation/cyp2c38_in_vivo",
-      "to": "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo",
+      "to": "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo",
       "fallback": "results/legacy/pre_reorganization_baseline/validation/cyp2c38_in_vivo"
     },
     {
       "from": "results/validation",
-      "to": "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",
+      "to": "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",
       "fallback": "results/legacy/pre_reorganization_baseline/validation"
     },
     {
       "from": "results/in_vitro_validation",
-      "to": "results/current/04_gonadal_sex_biased_regulatory_circuitry/assay_source_data",
+      "to": "results/current/03_gonadal_sex_biased_regulatory_circuitry/assay_source_data",
       "fallback": "results/legacy/pre_reorganization_baseline/in_vitro_validation"
     },
     {
       "from": "results/zonation_marker_update_20261116/gdx_zonation",
-      "to": "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation",
+      "to": "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/gdx_zonation"
     },
     {
       "from": "results/zonation_marker_update_20261116/fcg05",
-      "to": "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05",
+      "to": "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/fcg05"
     },
     {
       "from": "results/zonation_marker_update_20261116/fcg07",
-      "to": "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07",
+      "to": "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/fcg07"
     },
     {
       "from": "results/zonation_marker_update_20261116/tables",
-      "to": "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables",
+      "to": "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/tables"
     },
     {
       "from": "results/zonation_marker_update_20261116/cf453_models",
-      "to": "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models",
+      "to": "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/cf453_models"
     },
     {
       "from": "results/zonation_marker_update_20261116/cf453_direct_diet",
-      "to": "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet",
+      "to": "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/cf453_direct_diet"
     },
     {
       "from": "results/zonation_marker_update_20261116/cf453_rewiring",
-      "to": "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring",
+      "to": "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/cf453_rewiring"
     },
     {
       "from": "results/zonation_marker_update_20261116/cf453_layouts",
-      "to": "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_layouts",
+      "to": "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_layouts",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/cf453_layouts"
     },
     {
       "from": "results/zonation_marker_update_20261116/fcg05/zonation_vs_sex_bias_scatter.pdf",
-      "to": "results/current/05_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/zonation_vs_sex_bias_scatter.pdf",
+      "to": "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/zonation_vs_sex_bias_scatter.pdf",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/fcg05/zonation_vs_sex_bias_scatter.pdf"
     },
     {
       "from": "results/zonation_marker_update_20261116/tables/TableS10_zonation_differential_results.csv",
-      "to": "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
+      "to": "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
       "fallback": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/tables/TableS10_zonation_differential_results.csv"
     },
     {
@@ -415,14 +415,14 @@
     "updated": "2026-11-18"
   },
   "current_components": {
-    "gdx_zonation": "05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation",
-    "fcg05": "06_sex_polarised_zonation_gene_lipid_interactions/fcg05",
-    "fcg07": "06_sex_polarised_zonation_gene_lipid_interactions/fcg07",
-    "tables": "06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables",
-    "cf453_models": "07_western_diet_and_gene_lipid_circuitry/cf453_models",
-    "cf453_direct_diet": "07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet",
-    "cf453_rewiring": "07_western_diet_and_gene_lipid_circuitry/cf453_rewiring",
-    "cf453_layouts": "07_western_diet_and_gene_lipid_circuitry/cf453_layouts",
-    "cf453_manuscript_panels": "07_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels"
+    "gdx_zonation": "04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation",
+    "fcg05": "05_sex_polarised_zonation_gene_lipid_interactions/fcg05",
+    "fcg07": "05_sex_polarised_zonation_gene_lipid_interactions/fcg07",
+    "tables": "05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables",
+    "cf453_models": "06_western_diet_and_gene_lipid_circuitry/cf453_models",
+    "cf453_direct_diet": "06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet",
+    "cf453_rewiring": "06_western_diet_and_gene_lipid_circuitry/cf453_rewiring",
+    "cf453_layouts": "06_western_diet_and_gene_lipid_circuitry/cf453_layouts",
+    "cf453_manuscript_panels": "06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels"
   }
 }

@@ -126,8 +126,8 @@ EDGE_THRESHOLD <- as.numeric(opt("threshold", "0.65"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 A2 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression"
-A3 <- "results/current/04_gonadal_sex_biased_regulatory_circuitry"
-A5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions"
+A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
+A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 P_GLOB <- file.path(A3, "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
 P_RNA <- paste0("data/RNA/scaled_RNA_", 1:3, ".csv")
 P_LIP <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"

@@ -85,8 +85,8 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3G: how deep the two enzyme knockdowns of Figure 3H actually went, in the format
-# of Figure 4D (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
+# Figure S10F: how deep the two enzyme knockdowns of Figure S10G actually went, in the format
+# of Figure 3E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
 # expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
@@ -118,10 +118,10 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
   colours <- c(Cers6 = unname(GONADAL_COLORS[["Ovaries"]]), Elovl1 = unname(GONADAL_COLORS[["Testes"]]))
   ## Rotated on 20 December 2026 (James: "please rotate B and F so they are longer than they
   ## are wide ... with the groups down the left and the gene expression along the bottom"),
-  ## so this panel reads like Figure 3B was then: Ctrl and KD are rows, expression runs along
+  ## so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (4D, S14C, S15B, S15D, S16A, 6E) and none of those was asked to turn.
+  ## paper (3E, S15C, S16B, S16D, S17A, 5E) and none of those was asked to turn.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))

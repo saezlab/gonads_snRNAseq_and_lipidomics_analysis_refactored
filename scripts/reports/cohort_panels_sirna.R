@@ -1,4 +1,4 @@
-# All-round primary-hepatocyte knockdown checks for Figure S15C and Table S19.
+# All-round primary-hepatocyte knockdown checks for Figure S16C and Table S19.
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
 
@@ -68,8 +68,8 @@ sirna_round_results <- function(input, round, control) {
     roster = transform(fit$metadata, round = round))
 }
 
-# Table S19 reports the matched-lipid ULM, the statistic Figure 4G (Cyp2c38)
-# and Figure 4F (Cyp2d9) plot: the univariate fit is restricted to the lipids
+# Table S19 reports the matched-lipid ULM, the statistic Figure 3G (Cyp2c38)
+# and Figure 3F (Cyp2d9) plot: the univariate fit is restricted to the lipids
 # the in vivo network assigns to the knocked-down gene, rather than run across
 # all 661 measured lipids with a weight of zero outside the set. Table S9 keeps
 # the whole-matrix scores for the April round.
@@ -106,7 +106,7 @@ sirna_matched_ulm <- function(inputs, genes) {
   fig3fg_check_inputs(round2, global, april, "Table S19")
   matched <- allround_concordance(t_tables, global, zonal, gene_context, genes)
 
-  # The two genes Figures 4F and 4G plot must come out at the saved panel values.
+  # The two genes Figures 3G and 4G plot must come out at the saved panel values.
   figure <- cohort_csv(inputs[["fig3fg"]])
   msp_require(figure, c("gene", "n_matched_lipids", "ULM_score", "nominal_ULM_p"), "gene")
   shared <- match(paste("2025-04-23", figure$gene), paste(matched$round, matched$gene))
@@ -170,13 +170,13 @@ sirna_efficiency_table <- function(summary, inputs) {
   stopifnot(nrow(reference) == nrow(table))
   reference <- dplyr::left_join(table[key], reference, by = key, relationship = "one-to-one")[names(table)]
   # CSB334 lipidomics arrived after the handoff (Workflow 07 --enzyme-kd-only;
-  # Figure S12A-B, Table S15). The siRNA ordered against Elovl3 (not expressed)
+  # Figure S13A-B, Table S15). The siRNA ordered against Elovl3 (not expressed)
   # depletes Elovl1 and is reported as an Elovl1 knockdown
   # (scripts/reports/csb334_elovl_arm_depletion.R). The handoff check skips this
   # one column for these rows.
   csb334 <- table$round == "CSB334 (2026-10)"
   table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
-    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S12A\u2013D")
+    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S13A\u2013D")
   reference$lipid_outcome[csb334] <- table$lipid_outcome[csb334]
   # The handoff carried the whole-matrix ULM for the three April targets that
   # sit in the global network, left every round-1 arm blank and "not validated",
@@ -184,7 +184,7 @@ sirna_efficiency_table <- function(summary, inputs) {
   # reports the matched-lipid fit of each arm against the network its round was
   # drawn from, so the three lipid columns of every lipidomics round differ from
   # the handoff by design. They are checked in sirna_matched_ulm() against the
-  # saved Figures 4F/4G panel values and against Workflow 38, so they are
+  # saved Figures 3G/4G panel values and against Workflow 38, so they are
   # skipped here; every other column of every row is still compared.
   rescored <- table$round %in% SIRNA_NETWORK_ROUNDS
   stopifnot(sum(rescored) == nrow(matched), all(is.na(table$ulm_score[!rescored])),
@@ -269,19 +269,19 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "april-metadata" = file.path(april, "metadata.csv"),
     csb334 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv",
     csb336 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv",
-    ulm = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
-    knockdown = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
-    network = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
-    "fig3fg" = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
+    ulm = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
+    knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
+    network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
+    "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
     # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
     # arm of every round can be scored against the network it was drawn from.
     "march19-lipids" = "data/metabolomics/lipidomics_20250319transfections.csv",
     "march25-lipids" = "data/metabolomics/lipidomics_20250325transfections.csv",
-    "table-s13" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
-    "network-ova_central" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
-    "network-Ovaries_portal" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
-    "network-testes_central" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
-    "network-testes_portal" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
+    "table-s13" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
+    "network-ova_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
+    "network-Ovaries_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
+    "network-testes_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
+    "network-testes_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
     "task04" = "results/revision_controls/task04_target_expression_gate/concordance_scores.csv",
     "table-s19" = file.path(input, "exports/TableS19_knockdown_efficiency_all_rounds.csv"))
   paths[names(overrides)] <- overrides
@@ -305,10 +305,10 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
   points <- dplyr::bind_rows(lapply(results, function(round) round$points))
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
-  list(panels = list(S15C = sirna_efficiency_panel(table, points, roster)),
+  list(panels = list(S16C = sirna_efficiency_panel(table, points, roster)),
     tables = list(TableS19_knockdown_efficiency_all_rounds = table), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
-    section = "04_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
+    section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
-      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 4F and 4G."))
+      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 3G and 4G."))
 }

@@ -1,4 +1,4 @@
-# Data and signed-path audits for revised Figures S13B and S14A and Table S17.
+# Data and signed-path audits for revised Figures S14B and S15A and Table S17.
 # Keep calculation IDs in the frozen uncompressed space; translate at display.
 
 moon_ms_threshold <- .75
@@ -211,7 +211,7 @@ moon_ms_display_edges <- function(replays) {
   shown$evidence <- ifelse(shown$in_4_layers, "fitted_four_and_six_layers",
     ifelse(shown$in_6_layers, "fitted_six_layers", "unscored_literature_extension"))
   shown$knockdown_readout <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
-    "Pld1 transcript check unsupported (draft Figure S15B)",
+    "Pld1 transcript check unsupported (draft Figure S16B)",
     ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "lipid outcome pending", ""))
   shown$style <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
     ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "tested",
@@ -222,6 +222,6 @@ moon_ms_display_edges <- function(replays) {
   designs <- data.frame(design = c("Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
     annotation = c("lipid outcome pending", "lipid outcome pending",
-      rep("Pld1 transcript check unsupported (draft Figure S15B)", 2), "lipid outcome pending"))
+      rep("Pld1 transcript check unsupported (draft Figure S16B)", 2), "lipid outcome pending"))
   list(edges = shown, raw_paths = raw, source_audit = notes, knockdown_designs = designs)
 }

@@ -33,7 +33,7 @@
 #    lipidomics control (luciferase on 19 March, where no Neg2 wells were
 #    measured; Neg2 on 25 March). The concordance score is then the MATCHED-LIPID
 #    ULM of the arm against its own gene's in vivo lipid set, computed by the same
-#    repository function that produces Figures 4F and 4G
+#    repository function that produces Figures 3G and 4G
 #    (fig3fg_matched_ulm in scripts/core/validation_fig3fg.R). The whole-matrix
 #    variant that Table S9 reports is computed alongside and written out, so the
 #    two are never mixed. Round-2 scores are recomputed here from the tracked
@@ -105,8 +105,8 @@ GATE_CPM <- as.numeric(opt("gate", "5"))
 stopifnot(is.finite(GATE_CPM), GATE_CPM > 0)
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
-A3 <- "results/current/04_gonadal_sex_biased_regulatory_circuitry"
-A5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions"
+A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
+A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 P_LIP <- c("2025-03-19" = "data/metabolomics/lipidomics_20250319transfections.csv",
            "2025-03-25" = "data/metabolomics/lipidomics_20250325transfections.csv")
 LIP_CONTROL <- c("2025-03-19" = "luc", "2025-03-25" = "neg2")
@@ -117,7 +117,7 @@ P_GLOB <- file.path(A3, "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.cs
 P_ZDIR <- file.path(A5, "fcg05/networks")
 P_T13 <- file.path(A5, "supplementary_tables/TableS13_selected_zonation_genes.csv")
 P_PB <- "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv"
-P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS15D_april_knockdown_summary.csv")
+P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS16D_april_knockdown_summary.csv")
 P_S20A <- file.path(A3, "supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv")
 P_S20B <- file.path(A3, "supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv")
 P_WF35 <- "results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv"
@@ -146,7 +146,7 @@ for (r in names(P_RNA)) need(P_RNA[[r]], paste("round-1 RNA-seq counts,", r))
 for (r in names(P_MET)) need(P_MET[[r]], paste("round-1 sample sheet,", r))
 need(P_S19, "Table S19: control-well CPM and knockdown efficiency, every arm")
 need(P_KDT, "tracked round-2 lipid t-table")
-need(P_FIG, "tracked Figure 4F / 4G matched-lipid ULM, for reproduction")
+need(P_FIG, "tracked Figure 3F / 3G matched-lipid ULM, for reproduction")
 need(P_GLOB, "global (Figure 3) gene-lipid network")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_PB, "FCG hepatocyte zonal pseudobulk counts, for in vivo CPM")
@@ -484,7 +484,7 @@ burden <- rbind(
     interferon_median_log2FC = shared_tracked$interferon_median_log2FC,
     interferon_genes_measured = lengths(strsplit(shared_tracked$interferon_genes, ";")),
     target_specific_genes = shared_tracked$target_specific_genes,
-    source = "tracked FigureS15D_april_knockdown_summary.csv", stringsAsFactors = FALSE),
+    source = "tracked FigureS16D_april_knockdown_summary.csv", stringsAsFactors = FALSE),
   burden_from_limma_table(P_S20A, "CSB334 (2026-10)"),
   burden_from_limma_table(P_S20B, "CSB336 (2026-11)"))
 cat("\n(d) off-target burden, every arm with RNA-seq:\n")

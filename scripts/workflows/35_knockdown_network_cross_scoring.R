@@ -112,12 +112,12 @@ DESIGN <- c(Cyp2b9 = "global", Cyp2c38 = "global", Cyp2d9 = "global",
             Mtmr11 = "zonal", Sult3a1 = "zonal")
 DESIGN_FIGURE <- c(global = "Figure 3", zonal = "Figure 5")
 
-P_KD   <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-P_GLOB <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
-P_ZDIR <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
-P_T13  <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
-P_ZREF <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
-P_GREF <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+P_KD   <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+P_GLOB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+P_ZDIR <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+P_T13  <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+P_ZREF <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
+P_GREF <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
 
 CONTEXT <- c("Ovaries pericentral" = "ova_central", "Ovaries periportal" = "Ovaries_portal",
              "Testes pericentral" = "testes_central", "Testes periportal" = "testes_portal")

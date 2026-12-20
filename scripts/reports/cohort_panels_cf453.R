@@ -1,4 +1,4 @@
-# CF453 per-animal QC (Figure S24A) and the phenotype plots in Figure 6B, 6C and 6E. Figure 6D (liver images and
+# CF453 per-animal QC (Figure S25A) and the phenotype plots in Figure 6B, 6C and 6E. Figure 6D (liver images and
 # histology) is artwork; its H&E tiles are written by cf453_histology_tiles.py.
 cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
   msp_require(cells, c("sample", "cell_type", "sex", "diet"))
@@ -145,12 +145,12 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   per_mouse <- cf453_quality_data(cohort_csv(path[["cells"]]), cohort_csv(path[["scores"]]),
     cf453_read_phenotype(path[["phenotype"]]),
     cohort_csv(model))
-  rendered <- list(S24A = function() cf453_quality_panel(per_mouse),
-    `7B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
-    `7C` = function() cf453_phenotype_panel(per_mouse, "liver_weight"),
-    `7E` = function() cf453_phenotype_panel(per_mouse, "pathology_score"))
+  rendered <- list(S25A = function() cf453_quality_panel(per_mouse),
+    `6B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
+    `6C` = function() cf453_phenotype_panel(per_mouse, "liver_weight"),
+    `6E` = function() cf453_phenotype_panel(per_mouse, "pathology_score"))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
-    title = "CF453 per-animal quality control", section = "07_western_diet_and_gene_lipid_circuitry",
-    description = c("S24A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
+    title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
+    description = c("S25A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
       "6B, 6C and 6E plot the composite pathology score, body weight and liver weight per mouse with the diet x sex interaction p."))
 }

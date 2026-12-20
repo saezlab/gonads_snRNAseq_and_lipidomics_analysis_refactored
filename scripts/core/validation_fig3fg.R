@@ -13,8 +13,8 @@ fig3fg_check_inputs <- function(t_table, network, genes, label = "Figure 3F\u201
 }
 
 # One gene's matched-lipid ULM: the fit is restricted to the lipids the in vivo
-# network assigns to that gene, which is what Figure 4G (Cyp2c38) and Figure
-# 4F (Cyp2d9) plot. Table S19 reports the same statistic
+# network assigns to that gene, which is what Figure 3G (Cyp2c38) and Figure
+# 3F (Cyp2d9) plot. Table S19 reports the same statistic
 # (scripts/reports/cohort_panels_sirna.R).
 fig3fg_matched_ulm <- function(t_table, network, gene, label = gene) {
   condition <- tolower(gene)
@@ -125,7 +125,7 @@ fig3fg_write <- function(panels, output) {
       caption = note,
       theme = ggplot2::theme(plot.caption = ggplot2::element_text(size = 8.5, hjust = 0))
     )
-  ggplot2::ggsave(file.path(output, "Fig4F-G_matched.pdf"), combined,
+  ggplot2::ggsave(file.path(output, "Fig3F-G_matched.pdf"), combined,
                  width = 11.3, height = 5.35, device = "pdf", useDingbats = FALSE, bg = "white")
   utils::write.csv(do.call(rbind, lapply(panels, "[[", "points")),
                    file.path(output, "Fig3FG_matched_lipids.csv"), row.names = FALSE)

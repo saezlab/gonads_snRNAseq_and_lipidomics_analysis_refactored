@@ -1,8 +1,8 @@
-# Figures 1J, 3D and S3A from the rebuilt human plasma lipid comparison.
-# 20 December 2026: the sphingolipid chain panel moved from Figure 1K to Figure 3D (3C until a
-# knockout-mouse schematic became 3A later the same day), the
-# chain-length figure, where its claim belongs. Figure 1 keeps the class panel as 1J and now
-# runs A-J. Figure S3A still carries both scatters and the bar form of the class panel.
+# Figures 1J, 1K and S3A from the rebuilt human plasma lipid comparison.
+# 20 December 2026: the sphingolipid chain panel spent the afternoon on a lipid Figure 3 and
+# came back to 1K the same evening, when that figure was dropped (James: "Move panel D back
+# to the end of Figure 1 as before"). Figure 1 runs A-K, with the class panel as 1J and the
+# chain panel as 1K. Figure S3A still carries both scatters and the bar form of the class panel.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
 
 plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
@@ -97,7 +97,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3D and 3E (20 December 2026).
+    # The same axis is titled the same way in Figures S10G and S12C (20 December 2026).
     ggplot2::labs(x = "N-acyl chain length (carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
@@ -254,13 +254,14 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]])
   if ("S3A" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel took its
-  # letter, so 1J is the class panel. The sphingolipid chain panel then moved out of Figure 1
-  # altogether and became Figure 3D, beside the C22 result it supports (3C from 20 December 2026
-  # is the Pnpla3 knockout lipidome). Figure S3A still draws both
+  # letter, so 1J is the class panel. The sphingolipid chain panel went out to a lipid Figure 3
+  # that afternoon and came back to 1K the same evening, when that figure was dropped (James:
+  # "Move panel D back to the end of Figure 1 as before"). The C22 result it supports now sits
+  # in supplementary Figure S10. Figure S3A still draws both
   # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
   # class panel with its agreement text, so no number leaves the paper.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("3D" %in% panels) result$panels[["3D"]] <- plasma_sphingolipid_panel(matched, palette)
+  if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sphingolipid_panel(matched, palette)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)

@@ -28,7 +28,7 @@ ROWS = {
     "S1": ("AB", "C", "DE", "FG", "H"),
     "S9": ("A", "B", "CD"),
     "S24": ("A", "B"),
-    # S20E (sorted vs MALDI-MSI, added 19 Dec 2026) sits beside the B placeholder: the page has no fifth row (James).
+    # S21E (sorted vs MALDI-MSI, added 19 Dec 2026) sits beside the B placeholder: the page has no fifth row (James).
     "S20": ("A", "BE", "C", "D"),
 }
 MARGIN = 14 * mm

@@ -32,7 +32,7 @@ source("scripts/core/maldi_msi/maldi_msi_analysis.R")
 TASK08_SEED <- 42L
 TASK08_B <- 2000L
 TASK08_CATEGORIES <- names(MALDI_ZONE_SEX_COLOURS)[1:4]
-TASK08_PUBLISHED <- "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi"
+TASK08_PUBLISHED <- "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi"
 TASK08_TAUROCHOLATE <- "rms_514.28"
 
 # Prespecified decision rules (docs/workflow_plans/42_maldi_resampled_contrasts.md, section 3).

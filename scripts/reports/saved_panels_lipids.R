@@ -326,7 +326,7 @@ msp_diet_reference <- function(io, paths) {
     ggplot2::labs(title = sprintf("Top %d diet-responsive: %d male-biased", nrow(selected), sum(selected$fcg_t > 0)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
       subtitle = paste(sprintf("%s (n = %d) · r = %.2f · p = %.2f", summary$group, summary$n, summary$r, summary$p), collapse = "\n")) +
     msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))
-  # 78 x 70 mm, so that the whole of Figure S24 fits one page. The source table names every lipid.
+  # 78 x 70 mm, so that the whole of Figure S25 fits one page. The source table names every lipid.
   msp_panel(pts, list(matched = d, correlation = summary), 78, 70)
 }
 
@@ -338,8 +338,8 @@ msp_lipids <- function(panel, io, paths) {
   if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))
   if (panel == "S1I") return(msp_sparse_lipid_classes(io, paths))
-  if (panel %in% c("S11A", "S11B")) return(msp_lipid_chains(io, paths, panel == "S11B"))
-  if (panel == "S24B") return(msp_diet_reference(io, paths))
+  if (panel %in% c("S12A", "S12B")) return(msp_lipid_chains(io, paths, panel == "S12B"))
+  if (panel == "S25B") return(msp_diet_reference(io, paths))
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),

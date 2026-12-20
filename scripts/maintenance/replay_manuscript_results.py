@@ -21,17 +21,17 @@ from repository_paths import release, resolve_recorded_path
 REPO = Path(__file__).resolve().parents[2]
 RESULTS = REPO / "results"
 RUNS = RESULTS / "runs"
-# The replayed sections, in manuscript order. 03_sphingolipid_chain_length_and_sex_bias is
+# The replayed sections, in manuscript order. 03_gonadal_sex_biased_regulatory_circuitry is
 # deliberately absent: it was added on 20 December 2026 for the new Figure 3, nothing in this
 # replay writes into it, and the entries below are addressed positionally as SECTIONS[n], so
 # inserting it here would silently repoint every one of them.
 SECTIONS = (
     "01_gonadal_sex_and_hepatic_lipid_homeostasis",
     "02_gonadal_sex_and_hepatocyte_gene_expression",
-    "04_gonadal_sex_biased_regulatory_circuitry",
-    "05_pericentral_and_periportal_hepatocyte_bias",
-    "06_sex_polarised_zonation_gene_lipid_interactions",
-    "07_western_diet_and_gene_lipid_circuitry",
+    "03_gonadal_sex_biased_regulatory_circuitry",
+    "04_pericentral_and_periportal_hepatocyte_bias",
+    "05_sex_polarised_zonation_gene_lipid_interactions",
+    "06_western_diet_and_gene_lipid_circuitry",
 )
 WORKFLOWS = {
     "01": "01_data_preparation_qc.R",

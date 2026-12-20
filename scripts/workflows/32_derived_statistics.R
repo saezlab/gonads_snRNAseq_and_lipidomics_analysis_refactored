@@ -35,7 +35,7 @@ add <- function(id, claim, statistic, value, source, note = "") {
 fmt <- function(x, d = 3) formatC(x, digits = d, format = "g")
 
 ## 1. Figure 5A: male vs female zonation bias across genes -------------------
-p5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
+p5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
 z <- rd(p5)
 ok <- is.finite(z$portaltestes_vs_centraltestes) & is.finite(z$portalova_vs_centralova)
 ct <- cor.test(z$portaltestes_vs_centraltestes[ok], z$portalova_vs_centralova[ok])
@@ -66,7 +66,7 @@ add("human_fisher_z", claimz, "p_two_sided", fmt(2 * pnorm(-abs(zdiff)), 3), pas
     "Fisher z with donor numbers as n, as the text describes")
 
 ## 3. Figure 6I: 33 of 40 selections retained ---------------------------------
-pap <- "results/current/07_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
+pap <- "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
 ap <- rd(pap); k <- ap$value[ap$id == "retained"]; n <- ap$value[ap$id == "selections"]
 w <- prop.test(k, n, correct = FALSE)$conf.int; cp <- binom.test(k, n)$conf.int
 claimc <- "Discussion: 33 of 40 selections, 95% CI 68-91%"
@@ -75,7 +75,7 @@ add("fig6c_retention_ci", claimc, "wilson_95ci_pct", sprintf("%.1f-%.1f", 100 * 
 add("fig6c_retention_ci", claimc, "clopper_pearson_95ci_pct", sprintf("%.1f-%.1f", 100 * cp[1], 100 * cp[2]), pap, "exact interval, for comparison")
 
 ## 4. Figure 6: is the lipidome remodelled more strongly in males? -------------
-pdl <- "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+pdl <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
 dl <- rd(pdl)
 wide <- reshape(dl[, c("lipid", "contrast", "effect", "q")], idvar = "lipid", timevar = "contrast", direction = "wide")
 claimd <- "Discussion: under Western diet the lipidome was remodelled more strongly in males"
@@ -91,7 +91,7 @@ add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_males", sum(abs(ia$ef
 add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_females", sum(abs(ia$effect.diet_male) < abs(ia$effect.diet_female)), pdl)
 
 ## 5. Figure 6J: bootstrap draws behind the class intervals -----------------
-pcs <- "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
+pcs <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
 cs <- rd(pcs)
 claimb <- "Figure 6J legend: bootstrap intervals (999 resamples); every interval includes zero"
 add("fig6d_bootstrap", claimb, "requested", paste(unique(cs$bootstrap_requested), collapse = ";"), pcs)

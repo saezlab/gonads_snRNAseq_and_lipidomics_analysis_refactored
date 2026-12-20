@@ -1,5 +1,5 @@
 source("scripts/config/analysis_release.R")
-# Plot-only comparison of Figure7A candidates. Read Workflow16 plan first.
+# Plot-only comparison of Figure6A candidates. Read Workflow16 plan first.
 source("scripts/support_functions.R")
 if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"),.libPaths()))
 source("scripts/core/cf453_figure6a_layouts.R")
@@ -23,7 +23,7 @@ cf6a_run <- function(args=commandArgs(TRUE)) {
     cf6a_export(cf6a_heatmap(d),output,"Fig6A_option1_heatmap",6.8,9.5,"1: paired heatmap"),
     cf6a_export(cf6a_dots(d),output,"Fig6A_option2_paired_dots",9.0,8.0,"2: paired dots"))
   utils::write.csv(manifest,file.path(output,"panel_manifest.csv"),row.names=FALSE)
-  writeLines(c("# Figure7A: two layout candidates", "",
+  writeLines(c("# Figure6A: two layout candidates", "",
     paste("Both views use the same",nrow(d),"unique genes from",sum(d$n_anchors),"saved SD/WD anchor selections, the same model estimates, and the same direct-test annotations."), "",
     "- [Option1: four-state heatmap](panels/Fig6A_option1_heatmap.pdf)",
     "- [Option2: paired dots](panels/Fig6A_option2_paired_dots.pdf)", "",
@@ -33,7 +33,7 @@ cf6a_run <- function(args=commandArgs(TRUE)) {
     paste("The direct diet x sex x zone q<=0.05 mark identifies",sum(d$direct_supported),"genes with evidence that diet changes zonation differently between sexes. The other selected genes remain visible. This annotation uses the saved Workflow15 primary FDR family, with no new tests or reselection."), "",
     paste("Within each programme, genes are ordered by decreasing absolute direct three-way effect and then symbol. This display ordering is identical in both candidates and does not change gene eligibility. All",4*nrow(d),"model estimates are retained in each source CSV."), "",
     "Paired dots connect SD and WD group estimates for the same gene and sex, not repeated dietary measurements on the same animal. Female and male estimates have separate tracks. No confidence intervals are drawn in these overview candidates; statistical support is conveyed by the separately defined direct-test mark.", "",
-    "PDF/SVG/300dpiPNG alternatives and source CSVs are indexed by panel_manifest.csv. The original Figure7A/B/C, statistical results and main figure bundle are preserved. These alternatives are for layout selection before replacing a manuscript panel."),file.path(output,"README.md"))
+    "PDF/SVG/300dpiPNG alternatives and source CSVs are indexed by panel_manifest.csv. The original Figure6A/B/C, statistical results and main figure bundle are preserved. These alternatives are for layout selection before replacing a manuscript panel."),file.path(output,"README.md"))
   cf6a_provenance(parent,output,original)
   invisible(list(data=d,manifest=manifest))
 }

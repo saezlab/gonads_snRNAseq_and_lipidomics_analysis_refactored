@@ -1,6 +1,6 @@
 """Expt2 step 2 (tifffile env): register the Cyp2f2 FISH channel to MALDI pixel space exactly as the analysis notebook did
 (flip rows, nearest-neighbour affine with the saved Affinder matrix), check it reproduces the stored FISH zones, and write
-the per-pixel table used for Figure S20A and S21D-E."""
+the per-pixel table used for Figure S21A and S22D-E."""
 import sys, gzip, csv, numpy as np, tifffile, scipy.ndimage
 STEP1, FISHDIR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 d = dict(np.load(STEP1))  # load every array once; NpzFile item access re-reads the archive

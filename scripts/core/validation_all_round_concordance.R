@@ -1,4 +1,4 @@
-# Matched-lipid concordance for every siRNA round, for Table S19 and Figure S15C.
+# Matched-lipid concordance for every siRNA round, for Table S19 and Figure S16C.
 #
 # Added 20 December 2026. Before this, Table S19 carried a matched-lipid ULM only
 # for the three 23 April targets that sit in the global (Figure 3) network: every
@@ -7,7 +7,7 @@
 # network" even though they are in one. The reviewer letter quotes round-1 and
 # zonal round-2 scores, so the table has to carry them.
 #
-# The rule is the one Workflow 38 fixed and the one Figures 4F and 4G plot: a
+# The rule is the one Workflow 38 fixed and the one Figures 3G and 4G plot: a
 # gene is scored against the network its round was drawn from, over the lipids
 # that network assigns to it, using fig3fg_matched_ulm(). The 19 March and
 # 25 March candidates were picked from the global and zonal networks

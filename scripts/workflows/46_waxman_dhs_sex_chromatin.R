@@ -81,8 +81,8 @@ need <- function(path, role, source) {
 
 ## -- our side, tracked repository files only
 P_S7 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv"
-P_S13ALL <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"
-P_S13SEL <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+P_S13ALL <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"
+P_S13SEL <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
 P_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
 P_GENES <- "data/published/annotation/gencode_vM23_genes_mm10.tsv.gz"
 P_CHAIN <- "data/published/annotation/mm9ToMm10.over.chain.gz"

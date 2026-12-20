@@ -1,7 +1,7 @@
 #' Acyl-chain decomposition and per-chain statistics, for any lipidomics cohort
 #'
 #' The parsing rules and the two per-chain tests are those of the published FCG
-#' analysis in `scripts/figures/figure_s11.R` (supplementary panels S11A/B).
+#' analysis in `scripts/figures/figure_s11.R` (supplementary panels S12A/B).
 #' This module only generalises the input: figure_s11.R reads one fixed t-table
 #' (`ttop_full_list`, "Testes vs Ovaries"), whereas these functions take any
 #' table of lipid id, moderated t and adjusted p. Workflow 34 checks the

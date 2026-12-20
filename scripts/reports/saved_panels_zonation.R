@@ -9,7 +9,7 @@ msp_optimized_threshold <- function(metrics) {
 }
 
 msp_zone_scatter <- function(panel, io, paths) {
-  if (panel == "5C") {
+  if (panel == "4C") {
     contrasts <- msp_zonation_contrasts(io, paths)
     x <- subset(contrasts, contrast == "portal_vs_Central")
     y <- subset(contrasts, contrast == "testes_vs_ova")
@@ -66,7 +66,7 @@ msp_zone_scatter <- function(panel, io, paths) {
   foreground <- subset(d, category != "Other")
   # Fixed label positions in the order of genes, as laid out in the first submission: 5A clear of both bands,
   # 4C clear of the points, with two labels above the capped genes at the top.
-  placement <- if (panel == "6A") data.frame(gene = genes,
+  placement <- if (panel == "5A") data.frame(gene = genes,
     label_x = c(-15.4, -15.4, -15.4, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
     label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
     hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
@@ -78,15 +78,15 @@ msp_zone_scatter <- function(panel, io, paths) {
       lead_x = c(NA, NA, NA, 19.3, NA, NA, NA, -20, -16.7, 18.7, NA, 20), lead_y = c(NA, NA, NA, 21.5, NA, NA, NA, -19.3, -17.5, -17, NA, -19))
   bounds <- c(-1, 1) * (low + .8)
   plot <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
-    ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "6A") .7 else .51, stroke = 0) + annotations +
-    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "6A") 1.05 else .65, stroke = 0) +
+    ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
+    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
     msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
-    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "5C") c(-21.8, 22.9) else bounds, expand = FALSE) +
+    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "4C") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme()
-  msp_panel(plot, c(list(points = d), output_tables), if (panel == "5C") 70 else 62, 68)
+  msp_panel(plot, c(list(points = d), output_tables), if (panel == "4C") 70 else 62, 68)
 }
 
 msp_zone_counts <- function(io, paths) {
@@ -220,7 +220,7 @@ msp_zonal_boxes <- function(io, paths) {
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {
-  markers <- panel == "S19C"
+  markers <- panel == "S20C"
   if (markers) {
     def <- io$csv("data/RNA/zonation/current/Zonation_Genes.csv")
     names(def)[1:2] <- c("gene", "set")
@@ -285,7 +285,7 @@ msp_zone_threshold <- function(io, paths) {
 
 msp_zonation <- function(panel, io, paths) {
   switch(panel,
-    `5C` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
-    `6B` = msp_zone_counts(io, paths), `6C` = msp_zone_classes(io, paths), `6D` = msp_zonal_boxes(io, paths),
-    S19C = msp_zonal_heatmap(panel, io, paths), S18A = msp_zonal_heatmap(panel, io, paths), S23A = msp_zone_threshold(io, paths))
+    `4C` = msp_zone_scatter(panel, io, paths), `5A` = msp_zone_scatter(panel, io, paths),
+    `5B` = msp_zone_counts(io, paths), `5C` = msp_zone_classes(io, paths), `5D` = msp_zonal_boxes(io, paths),
+    S20C = msp_zonal_heatmap(panel, io, paths), S19A = msp_zonal_heatmap(panel, io, paths), S24A = msp_zone_threshold(io, paths))
 }

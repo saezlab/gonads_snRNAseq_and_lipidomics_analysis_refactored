@@ -1,4 +1,4 @@
-# Figure S19B and Table S23 from the executed B1 assignment comparison.
+# Figure S20B and Table S23 from the executed B1 assignment comparison.
 assignment_comparison_summary <- function(data) {
   data |>
     dplyr::mutate(same_sign = sign(t_original) == sign(t_alternate),
@@ -73,10 +73,10 @@ assignment_cohort_panels <- function(input, panels, overrides = character()) {
     stop("Recomputed assignment comparison differs from the supplied Table S23 summary.", call. = FALSE)
   }
   message("Verified ", nrow(data), " gene–contrast rows across ", nrow(summary), " contrasts against Table S23.")
-  list(panels = list(S19B = assignment_comparison_panel(data, summary)),
+  list(panels = list(S20B = assignment_comparison_panel(data, summary)),
     tables = list(TableS23_per_gene_t = data, TableS23_summary = summary), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
-    section = "05_pericentral_and_periportal_hepatocyte_bias", title = "Score-based and two-marker assignments",
+    section = "04_pericentral_and_periportal_hepatocyte_bias", title = "Score-based and two-marker assignments",
     description = c("Recomputes Pearson correlations, sign agreement and BH hit counts from the executed B1 fit exports.",
-      "Figure S19B displays four contrasts. Table S23 includes all seven and the per-gene fitted statistics."))
+      "Figure S20B displays four contrasts. Table S23 includes all seven and the per-gene fitted statistics."))
 }

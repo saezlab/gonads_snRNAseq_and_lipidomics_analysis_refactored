@@ -88,17 +88,17 @@ record <- function(part, quantity, value, detail = NA_character_, source = NA_ch
   invisible(NULL)
 }
 
-P_KD    <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
 P_LIP2  <- "data/metabolomics/lipidomics_20250423transfections.csv"
 P_FCG   <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
 P_DUP   <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_MAT   <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
-P_CLS   <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/",
-                  "knockdown_shared_response/FigureS15D_classifications.csv.gz")
-P_T13   <- paste0("results/current/06_sex_polarised_zonation_gene_lipid_interactions/",
+P_CLS   <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
+                  "knockdown_shared_response/FigureS16D_classifications.csv.gz")
+P_T13   <- paste0("results/current/05_sex_polarised_zonation_gene_lipid_interactions/",
                   "supplementary_tables/TableS13_selected_zonation_genes.csv")
-P_ZDIR  <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
-P_ZREF  <- paste0("results/current/06_sex_polarised_zonation_gene_lipid_interactions/",
+P_ZDIR  <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+P_ZREF  <- paste0("results/current/05_sex_polarised_zonation_gene_lipid_interactions/",
                   "fcg07/zonation_network_validation_scores.csv")
 P_ARM   <- "results/revision_controls/task04_target_expression_gate/arm_table.csv"
 P_R1    <- "results/revision_controls/task04_target_expression_gate/round1_lipid_fits.csv"

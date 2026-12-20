@@ -16,10 +16,10 @@
 #
 # 1. Two readout matrices, both already tracked, neither recomputed here.
 #    Round 2:  661 lipids x 5 knockdowns, limma moderated t versus Neg2
-#              (knockdown_t_table.csv; the readout Task 1 and Figures 4F/4G use).
+#              (knockdown_t_table.csv; the readout Task 1 and Figures 3G/4G use).
 #    Enzymes:  890 lipids x 5 siRNAs, limma moderated t versus Neg2, blocked on
 #              replicate set (TableS15_enzyme_knockdown_lipid_effects.csv, column
-#              t; the readout Figure S12A-B and Table S15 use).
+#              t; the readout Figure S13A-B and Table S15 use).
 #
 # 2. (a) Shared structure. Pearson r between every pair of arms across lipids,
 #    the mean of the off-diagonal entries, and the share of total variance on
@@ -111,15 +111,15 @@ CONTEXT <- c("Ovaries pericentral" = "ova_central", "Ovaries periportal" = "Ovar
              "Testes pericentral" = "testes_central", "Testes periportal" = "testes_portal")
 READOUTS <- c(raw = "raw", pc1_residual = "PC1 removed", mean_residual = "across-arm mean removed")
 
-P_KD   <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-P_GLOB <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
-P_ZDIR <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
-P_T13  <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
-P_ZREF <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
-P_GREF <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
-P_EKD  <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
+P_KD   <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+P_GLOB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+P_ZDIR <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+P_T13  <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+P_ZREF <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
+P_GREF <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+P_EKD  <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
                  "enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv")
-P_EREF <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
+P_EREF <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
                  "enzyme_knockdown/tables/prespecified_chain_tests.csv")
 
 # ---------------------------------------------------------------- 0. inventory

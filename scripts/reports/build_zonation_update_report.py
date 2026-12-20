@@ -43,19 +43,19 @@ def panel_trace(root):
         existing = [str((root / f).resolve()) for f in files if (root / f).exists()]
         rows.append(dict(panel=panel, status=status, workflow=workflow, generated_files="; ".join(existing),source_tables="",
                          expected_files="; ".join(files), change_to_review=changes, manuscript_locations=manuscript))
-    add("Figure5A", "Deferred - James", "Nucleus-level assignment/composition", [], "Nucleus counts, PP/PC proportions and composition p-values deferred by user; no pseudobulk substitution.", "P91; Figure5A legend/image")
-    add("Figure5B", "Recomputed", "WF05 paired FCG model", ["fcg05/zonation_vs_sex_bias_scatter.pdf"], "Both zonation and sex axes; FDR counts and PP/PC splits; correct positive-sex-axis direction.", "P93; Figure5B legend; TableS10")
-    add("Figure5C-E", "Preserved independent measurement", "Xenium", [], "No computational refit from these sci-RNA pseudobulks; retain independent counts/images.", "P93; TableS11")
-    add("Figure5F-I", "Preserved independent measurement", "MALDI / RNA FISH", [], "No change to spatial-lipid assays or their numerical results.", "P95; TableS12")
-    add("Figure6A", "Recomputed", "WF05 selection", ["fcg05/sex_specific_zonation_quadrant.pdf"], "Reoptimized threshold, selected genes, female/male coordinates and examples.", "P99/P101; Figure6A legend; TableS13")
-    add("Figure6B", "Counts regenerated; schematic assembly", "WF05 selection", ["fcg05/sex_specific_zonation_summary_bar.pdf"], "Replace four programme counts; preserve schematic. Clarify assignment/overlap definition.", "P101/P103; Figure6B legend/image")
-    add("Figure6C", "Recomputed; legend clarification", "WF05 network/class summaries", ["fcg05/lipid_class_zonation_jitter_vertical.pdf", "fcg05/lipid_class_zonation_proportions.pdf", "fcg05/Fig5C_four_context_associations.pdf"], "Separate legacy lipid-abundance-sex butterfly fractions from gene-programme sex/zone memberships; source denominators explicitly.", "P103; Figure6C legend; TableS14")
-    add("Figure6D", "Recomputed network sources", "WF05 networks", ["fcg05/Fig5D_representative_networks.pdf"], "Refresh representative partner coefficients and eligibility. SIF/ATT files are the authoritative network source.", "P105; Figure6D legend; TableS14")
-    add("Figure6E", "Preserved independent measurement", "Mtmr11 knockdown RNA efficacy", [], "KD efficacy values, four replicate design and original experimental p-value retained.", "Figure6E legend/image")
-    add("Figure6F", "Recomputed", "WF07 zonation validation", ["fcg07/mtmr11_zonation_validation_scatter.pdf", "fcg07/Fig5F_Mtmr11_male_periportal.pdf"], "Update in-vivo r, ULM/p and regression against unchanged KD lipid effects; correct male-only animal count.", "P107; Figure6F legend/image; TableS15")
-    add("Figure7A", "Recomputed", "WF14 models -> WF15 -> WF16 -> layouts", ["cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf", "cf453_layouts/panels/Fig6A_option1_heatmap.pdf", "cf453_layouts/panels/Fig6A_option2_paired_dots.pdf"], "Recompute anchors, raw effects and direct-test marks; both layouts use the new set and observed counts.", "Working Figure6 draft; absent from inspected five-figure manuscript")
-    add("Figure7B", "Recomputed", "WF16 class associations", ["cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf"], "New selected programmes, same paired SD/WD lipid universe, fresh 999-draw uncertainty.", "Working Figure6 draft")
-    add("Figure7C", "Recomputed", "WF16 gained/lost examples", ["cf453_rewiring/panels/Fig6C_network_gain_loss.pdf"], "New correlations, selected partners and omission/bootstrap checks. Exploratory threshold-defined examples.", "Working Figure6 draft; final assembly letters provisional")
+    add("Figure4A", "Deferred - James", "Nucleus-level assignment/composition", [], "Nucleus counts, PP/PC proportions and composition p-values deferred by user; no pseudobulk substitution.", "P91; Figure4A legend/image")
+    add("Figure4B", "Recomputed", "WF05 paired FCG model", ["fcg05/zonation_vs_sex_bias_scatter.pdf"], "Both zonation and sex axes; FDR counts and PP/PC splits; correct positive-sex-axis direction.", "P93; Figure4B legend; TableS10")
+    add("Figure4C-E", "Preserved independent measurement", "Xenium", [], "No computational refit from these sci-RNA pseudobulks; retain independent counts/images.", "P93; TableS11")
+    add("Figure4F-I", "Preserved independent measurement", "MALDI / RNA FISH", [], "No change to spatial-lipid assays or their numerical results.", "P95; TableS12")
+    add("Figure5A", "Recomputed", "WF05 selection", ["fcg05/sex_specific_zonation_quadrant.pdf"], "Reoptimized threshold, selected genes, female/male coordinates and examples.", "P99/P101; Figure5A legend; TableS13")
+    add("Figure5B", "Counts regenerated; schematic assembly", "WF05 selection", ["fcg05/sex_specific_zonation_summary_bar.pdf"], "Replace four programme counts; preserve schematic. Clarify assignment/overlap definition.", "P101/P103; Figure5B legend/image")
+    add("Figure5C", "Recomputed; legend clarification", "WF05 network/class summaries", ["fcg05/lipid_class_zonation_jitter_vertical.pdf", "fcg05/lipid_class_zonation_proportions.pdf", "fcg05/Fig5C_four_context_associations.pdf"], "Separate legacy lipid-abundance-sex butterfly fractions from gene-programme sex/zone memberships; source denominators explicitly.", "P103; Figure5C legend; TableS14")
+    add("Figure5D", "Recomputed network sources", "WF05 networks", ["fcg05/Fig5D_representative_networks.pdf"], "Refresh representative partner coefficients and eligibility. SIF/ATT files are the authoritative network source.", "P105; Figure5D legend; TableS14")
+    add("Figure5E", "Preserved independent measurement", "Mtmr11 knockdown RNA efficacy", [], "KD efficacy values, four replicate design and original experimental p-value retained.", "Figure5E legend/image")
+    add("Figure5F", "Recomputed", "WF07 zonation validation", ["fcg07/mtmr11_zonation_validation_scatter.pdf", "fcg07/Fig5F_Mtmr11_male_periportal.pdf"], "Update in-vivo r, ULM/p and regression against unchanged KD lipid effects; correct male-only animal count.", "P107; Figure5F legend/image; TableS15")
+    add("Figure6A", "Recomputed", "WF14 models -> WF15 -> WF16 -> layouts", ["cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf", "cf453_layouts/panels/Fig6A_option1_heatmap.pdf", "cf453_layouts/panels/Fig6A_option2_paired_dots.pdf"], "Recompute anchors, raw effects and direct-test marks; both layouts use the new set and observed counts.", "Working Figure6 draft; absent from inspected five-figure manuscript")
+    add("Figure6B", "Recomputed", "WF16 class associations", ["cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf"], "New selected programmes, same paired SD/WD lipid universe, fresh 999-draw uncertainty.", "Working Figure6 draft")
+    add("Figure6C", "Recomputed", "WF16 gained/lost examples", ["cf453_rewiring/panels/Fig6C_network_gain_loss.pdf"], "New correlations, selected partners and omission/bootstrap checks. Exploratory threshold-defined examples.", "Working Figure6 draft; final assembly letters provisional")
     add("FigureS4B-C", "Deferred - James", "Nucleus-level score/marker QC", [], "Update old two-marker gating illustration and marker-expression/count displays later.", "FigureS4B-C legends/images")
     add("FigureS4A/D/E", "Preserved independent measurement", "Xenium / MALDI / FISH", [], "Independent spatial images and measurements retained.", "FigureS4 legends; TablesS11/S12")
     add("FigureS5A", "Recomputed", "WF05 threshold optimization", ["fcg05/optimal_threshold_detection.pdf"], "Replace operating-point label and curve; retain fixed-historical-threshold sensitivity separately.", "P101; FigureS5A legend/image")
@@ -117,17 +117,17 @@ def build(root, draft=False):
         return r.get("new_value") or r.get("proposed_replacement") or default
     headline = [
       "The supplied inputs contain paired periportal/pericentral RNA profiles from 43 Four Core Genotypes mice, 22 gonadectomy/sham mice and 28 wild-type standard/Western-diet mice. Both zones remain paired by animal. Whole-liver lipid measurements are unchanged.",
-      "Figure5A and S4B-C are deferred to James by explicit user instruction. Their nucleus counts, proportions and composition p-values are not estimated from pseudobulks.",
+      "Figure4A and S4B-C are deferred to James by explicit user instruction. Their nucleus counts, proportions and composition p-values are not estimated from pseudobulks.",
       "FCG gene-level models, selected programmes, gene-lipid networks, class associations and zonation-network validation were recomputed from the supplied expanded-marker pseudobulks.",
-      "The diet-study chain was rebuilt through the direct-interaction models, selected-programme associations and both alternative Figure7A layouts. The lipid measurements and independent experimental results remain fixed.",
+      "The diet-study chain was rebuilt through the direct-interaction models, selected-programme associations and both alternative Figure6A layouts. The lipid measurements and independent experimental results remain fixed.",
       "The report distinguishes marker-input changes, the consequence of reoptimizing the operating threshold, and pre-existing legend/denominator/sample-unit issues. The manuscript itself has not been edited."
     ]
     if f4:
         old=next(r for r in f4 if r["version"]=="historical");new=next(r for r in f4 if r["version"]=="revised")
-        headline.append(f"Figure5B: {old['dual_bias']} of {old['sex_biased']} -> {new['dual_bias']} of {new['sex_biased']} genes have both gonadal and zonation FDR<=0.05; PC {old['pericentral']} -> {new['pericentral']}, PP {old['periportal']} -> {new['periportal']}.")
+        headline.append(f"Figure4B: {old['dual_bias']} of {old['sex_biased']} -> {new['dual_bias']} of {new['sex_biased']} genes have both gonadal and zonation FDR<=0.05; PC {old['pericentral']} -> {new['pericentral']}, PP {old['periportal']} -> {new['periportal']}.")
     if cg:
         counts={v:sum(int(r["n_genes"]) for r in cg if r["version"]==v) for v in {r["version"] for r in cg}}
-        headline.append(f"Figure6A: {counts.get('historical')} selected genes at old threshold 5.4; {counts.get('revised_fixed_historical_threshold')} with updated inputs at that same cut; {counts.get('revised_reoptimized')} after reoptimization to threshold {current('interaction_threshold')}. Update the threshold and gene counts together.")
+        headline.append(f"Figure5A: {counts.get('historical')} selected genes at old threshold 5.4; {counts.get('revised_fixed_historical_threshold')} with updated inputs at that same cut; {counts.get('revised_reoptimized')} after reoptimization to threshold {current('interaction_threshold')}. Update the threshold and gene counts together.")
     if cm:
         old=next(r for r in cm if r["version"]=="old");new=next(r for r in cm if r["version"]!="old")
         headline.append(f"Diet-study eligible genes {old['eligible_genes']} -> {new['eligible_genes']}; paired-mouse correlation {float(old['rho']):.4f} -> {float(new['rho']):.4f}. Whole-liver lipid interaction discoveries remain {new['lipid_interaction_q05']}.")
@@ -136,11 +136,11 @@ def build(root, draft=False):
     headline.append("Figure5 associated lipid species: "+bykey.get("unique_associated_lipids",{}).get("old_value","442")+" -> "+current("unique_associated_lipids")+". The class and network sections distinguish primary reoptimization from the fixed-historical-threshold sensitivity.")
     decisions = [
       "Use the reoptimized gene set with its new threshold and retain the fixed 5.4 sensitivity. Do not attribute the whole difference in selected-gene counts to large gene-level changes.",
-      "Figure6C has two distinct encodings: the faithful butterfly uses whole-liver lipid sex bias, whereas the explicit four-context view uses the sex/zone of the correlated gene programme. Match each legend to its actual source definition.",
+      "Figure5C has two distinct encodings: the faithful butterfly uses whole-liver lipid sex bias, whereas the explicit four-context view uses the sex/zone of the correlated gene programme. Match each legend to its actual source definition.",
       "Gene-lipid edge fractions, unique lipid-species counts, shared-category counts and mean partners per gene have different denominators. The numerical ledger states which quantity each replacement represents.",
-      "Correct Figure5B's sex-axis direction to match the plotted Testes-minus-Ovaries contrast. Correct Figure6F's male-only n using the matched animal roster; the pooled n=43 is not its sampling unit.",
+      "Correct Figure4B's sex-axis direction to match the plotted Testes-minus-Ovaries contrast. Correct Figure5F's male-only n using the matched animal roster; the pooled n=43 is not its sampling unit.",
       "Replace the old two-marker Methods description with the supplied multi-gene UCell scoring procedure. Exact per-cohort retained markers and nucleus composition outputs remain James's provenance/figure tasks.",
-      "Figure6E, independent Xenium/MALDI/FISH measurements, whole-hepatocyte models and the Figure3 KO analysis are preserved. Historical WF12 zonal/WF13 results must not be mixed with the new compartment definitions."
+      "Figure5E, independent Xenium/MALDI/FISH measurements, whole-hepatocyte models and the Figure3 KO analysis are preserved. Historical WF12 zonal/WF13 results must not be mixed with the new compartment definitions."
     ]
     source_paths = ["inputs/import_manifest.csv","inputs/cohort_qc.csv","comparisons/fcg_historical_model_exact_replay.csv",
                     "comparisons/Fig4B_claim_denominator_definition_audit.csv","comparisons/fcg_contrast_summary_old_vs_new.csv",

@@ -40,7 +40,7 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- file.path(FCGL_REPO, "results/current/07_western_diet_and_gene_lipid_circuitry")
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Final page size of this panel in the assembled figure (mm). The panel is drawn
@@ -252,7 +252,7 @@ library(ggtext)
 library(patchwork)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- file.path(FCGL_REPO, "results/current/07_western_diet_and_gene_lipid_circuitry")
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 ## ---- place_labels(): collision-free label placement ----
@@ -527,7 +527,7 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- file.path(FCGL_REPO, "results/current/07_western_diet_and_gene_lipid_circuitry")
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # Final page size of this panel in the assembled figure (mm).
@@ -606,7 +606,7 @@ library(ggplot2)
 library(ggforce)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f6_dir <- file.path(FCGL_REPO, "results/current/07_western_diet_and_gene_lipid_circuitry")
+f6_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 net6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6C_network_gain_loss.csv")) %>%
@@ -789,7 +789,7 @@ close(con)
 #   anchor_reproduction.csv    the control check against the published edges
 
 repo <- FCGL_REPO
-out_dir <- file.path(FCGL_REPO, "results/current/07_western_diet_and_gene_lipid_circuitry/fig6_validated_genes")
+out_dir <- file.path(FCGL_REPO, "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 old_wd <- setwd(repo)

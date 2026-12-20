@@ -30,7 +30,7 @@
 #     zonation score, zonation_type_score; unassigned nuclei not counted).
 #     UMI/gene counts for non-hepatocyte nuclei are not in any table and
 #     imported.rds is deliberately not loaded.
-#   - Lipidomics: 07_western_diet_and_gene_lipid_circuitry/cf453_models/
+#   - Lipidomics: 06_western_diet_and_gene_lipid_circuitry/cf453_models/
 #     tables/metadata.csv (total primary lipid intensity and median log2
 #     intensity per sample, from the supplied normalised export).
 # sci-RNA-seq samples (csb153_N) are mapped to animals (cf453-N) via the
@@ -82,7 +82,7 @@ s12a_hep <- s12a_z %>%
                    .groups = "drop")
 
 ## ---- lipidomics ----
-s12a_lip <- read.csv(file.path(s12a_repo, "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"))
+s12a_lip <- read.csv(file.path(s12a_repo, "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"))
 stopifnot(nrow(s12a_lip) == 28)
 
 ## ---- body and liver weight ----
@@ -201,7 +201,7 @@ library(patchwork)
 s12b_repo <- FCGL_REPO
 
 ## ---- WD effects ----
-s12b_res <- read.csv(file.path(s12b_repo, "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"))
+s12b_res <- read.csv(file.path(s12b_repo, "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"))
 s12b_wd <- s12b_res %>%
   dplyr::filter(contrast %in% c("diet_female", "diet_male")) %>%
   dplyr::select(lipid, lipid_label, lipid_class, contrast, effect, q) %>%

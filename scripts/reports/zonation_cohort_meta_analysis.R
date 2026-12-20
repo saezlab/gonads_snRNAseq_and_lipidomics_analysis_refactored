@@ -20,7 +20,7 @@
 #   Rscript scripts/reports/zonation_cohort_meta_analysis.R [OUTPUT_CSV]
 
 args <- commandArgs(TRUE)
-root <- "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison"
+root <- "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison"
 out <- if (length(args)) args[1] else file.path(root, "cohort_meta_analysis.csv")
 
 cohorts <- data.frame(

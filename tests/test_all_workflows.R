@@ -352,7 +352,7 @@ if (RUN_FULL_WORKFLOWS) {
 
   if (workflow_04_success) {
     # Check MOFA outputs
-    test_file_exists("results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
+    test_file_exists("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
                     "MOFA model weights")
     test_file_exists("results/multi-omic/hepatocyte_TF_spec_gene_lipid_network_mofa_full50percent.Rdata",
                     "Gene-lipid correlation network")

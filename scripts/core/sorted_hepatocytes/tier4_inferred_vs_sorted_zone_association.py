@@ -18,7 +18,7 @@ Inputs (argv)
   REPO   clone of saezlab/gonads_snRNAseq_and_lipidomics_analysis_refactored
   OUT    output directory
 
-  From REPO, results/current/06_sex_polarised_zonation_gene_lipid_interactions/:
+  From REPO, results/current/05_sex_polarised_zonation_gene_lipid_interactions/:
     supplementary_tables/TableS14_current_thresholded_zonal_network.csv
         gene_lipid edges (1,290; 124 genes, 580 lipids, |r| >= 0.65), with
         category TPC/TPP/OPC/OPP (T = testes = male, O = ovaries = female)
@@ -65,7 +65,7 @@ from stats_util import _t_sf
 
 TAR, REPO, OUT = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
-F5 = os.path.join(REPO, 'results/current/06_sex_polarised_zonation_gene_lipid_interactions')
+F5 = os.path.join(REPO, 'results/current/05_sex_polarised_zonation_gene_lipid_interactions')
 RNG = np.random.default_rng(20261205)
 NPERM = 10000
 ZONE_MIN = 0.05

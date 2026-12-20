@@ -37,9 +37,9 @@ DESIGN <- c(Cyp2b9 = "global", Cyp2c38 = "global", Cyp2d9 = "global",
             Mtmr11 = "zonal", Sult3a1 = "zonal")
 CONTEXT <- c("Ovaries pericentral" = "ova_central", "Ovaries periportal" = "Ovaries_portal",
              "Testes pericentral" = "testes_central", "Testes periportal" = "testes_portal")
-P_ZDIR <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+P_ZDIR <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
 
-t_table <- utils::read.csv("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+t_table <- utils::read.csv("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
                            check.names = FALSE)
 LIPID <- t_table$ID
 Y <- as.matrix(t_table[, KD, drop = FALSE]); rownames(Y) <- LIPID
@@ -55,7 +55,7 @@ weights_from_sif <- function(sif, genes, value_column) {
   W[cbind(ig[keep], il[keep])] <- sif[[value_column]][keep]
   W
 }
-t13 <- utils::read.csv("results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv")
+t13 <- utils::read.csv("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv")
 gene_context <- stats::setNames(CONTEXT[t13$category], t13$gene)
 W_zonal <- matrix(0, nrow = nrow(t13), ncol = NL, dimnames = list(t13$gene, LIPID))
 for (ctx in unique(gene_context)) {
@@ -63,7 +63,7 @@ for (ctx in unique(gene_context)) {
   W_zonal[genes, ] <- weights_from_sif(
     utils::read.csv(file.path(P_ZDIR, sprintf("cormat_%s_full_SIF.csv", ctx))), genes, "weight")
 }
-sif_g <- utils::read.csv("results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
+sif_g <- utils::read.csv("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
 glob_genes <- sort(unique(sif_g$node1[grepl("[(]", sif_g$node2)]))
 W_global <- weights_from_sif(sif_g, glob_genes, "mor")
 

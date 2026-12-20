@@ -1,58 +1,45 @@
-### C22:0 ceramide chain specificity (Figure 3H, 3J-3L and Figure S11C) ###
+### C22:0 ceramide chain specificity (Figure S10G, S10I-S10K and Figure S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
-# experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
+# experiment (Figure S17A, Tables S21 and S31) shows that of six applied lipids
 # only Cer(d18:1/22:0) remodels the hepatocyte transcriptome and lipidome. On its
 # own that is an isolated in vitro observation. The analyses here supply the
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   S11C C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#   S12C C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   3H   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   S10G Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range.
-#   3J   Delivery is specific: each applied species rises in its own arm and
+#   S10I Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
-#   3K   C22 is also the only applied chain that changed transcription.
-#   3L   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   S10J C22 is also the only applied chain that changed transcription.
+#   S10K What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
-# 20 December 2026, first pass: the chain axis, the delivery panel and the enrichment
-# were Figures S16C, S16D and S16E until the
-# figure split gave the chain-length result its own main figure. They are drawn in the
-# main-figure style (msp_theme, manuscript_panel_graphics) rather than the supplementary
-# one; nothing they plot changed. Figure S16 keeps A and B.
+# 20 December 2026, and the day is the whole story. These four panels were Figures
+# S17C-E on the morning of the 20th. During the day the chain-length result was given a
+# main figure of its own, the figure was rebuilt four times, and in the evening James
+# reversed the whole thing: "i have decided to not have this new Figure 3 on lipids after
+# all. All the new content can go to the Supp." The main figures went back to six and this
+# material went to a new supplementary figure, S10, which collects the Pnpla3 arm and the
+# chain-length arm in one place. It is numbered S10 because, with the text folded back into
+# the start of the gene-lipid section, that is where it is first cited.
 #
-# 20 December 2026, second pass (James: "we need to clean this figure up. i want related
-# data grouped"): Figure 3 is four blocks - the obvious candidate (Pnpla3, 3A, see
-# pnpla3_candidate_panels.R), the chain axis (3B-3C), the enzymes that set it (3D), and
-# the perturbation (3E-3I). Two consequences here. The old 3A was a stacked pair whose
-# top half was the FCG chain curve and whose bottom half was a perturbation result; the
-# top half is now the grey reference curve of 3C, so plotting it twice would be
-# duplication, and only the bottom half survives, as 3G. And 3C gained that grey FCG
-# curve beside the independent cohort, which is shown on its standard-diet arm alone
-# because the Western diet is not introduced until Figure 7 (James: "3C comes way too
-# early because we dont introduce Western Diet until Fig 7").
-#
-# Later the same day the Pnpla3 block lost its zonation panel to Figure 5, because it
-# would have introduced zonation two figures early, and every letter from C onwards moved
-# up by one.
-#
-# 20 December 2026, third pass. Three changes, all the author's. The Pnpla3 knockout
-# lipidome became 3B. The chain-axis replication left the main figure for Figure S11C
-# ("move current panel C (the one with independent wild type validation) to supp, because
-# very similar conceptually to current B"), joining the acyl-chain decomposition panels;
-# it is still drawn here, in the main-figure style, because nothing about the panel
-# changed but its destination. And an siRNA schematic and a knockdown-efficiency panel
-# went in ahead of the enzyme panel, which is why the letters here end at 3J.
-#
-# 20 December 2026, fourth pass. A knockout-mouse schematic, drawn by hand like the one
-# in Figure 4, became 3A, so every panel of Figure 3 moved up one letter and the figure
-# then ended at 3K. A fifth pass the same evening added an in vivo panel of the two enzymes'
-# own sex bias as 3E, which moved everything here up one letter again: the figure ends at 3L.
+# What survives from the day, because it is about the panels and not their number:
+#   - They are drawn in the main-figure style (msp_theme, manuscript_panel_graphics)
+#     rather than the supplementary one. Nothing they plot changed, so they were left
+#     that way rather than redrawn twice in a day.
+#   - The chain-axis panel shows only the bottom half of the old stacked S17C: its top
+#     half was the FCG chain curve, which is now the grey reference curve of S10's
+#     replication panel, and plotting it twice would be duplication.
+#   - The replication panel is drawn on the independent cohort's standard-diet arm alone,
+#     because the Western diet is not introduced until Figure 6 (James: "3C comes way too
+#     early because we dont introduce Western Diet until Fig 6"). It sits in Figure S12C,
+#     beside the acyl-chain decomposition panels.
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
@@ -70,9 +57,9 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure3/ (H, J, K, L) and
-# results/figure_panels/FigureS11/ (C), and tables to
-# results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/.
+# Writes panels to results/figure_panels/FigureS10/ (G, I, J, K) and
+# results/figure_panels/FigureS12/ (C), and tables to
+# results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
 .a <- commandArgs(trailingOnly = FALSE)
@@ -92,18 +79,16 @@ suppressPackageStartupMessages({
 })
 
 repo <- function(...) file.path(FCGL_REPO, ...)
-## These tables are Figure 3's own, so they moved to the new section 03 on 20 December 2026
-## along with the panels; the experiment they summarise still lives in section 04.
-out_tab <- repo("results/current/03_sphingolipid_chain_length_and_sex_bias",
-                "chain_specificity/tables")
+out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+                "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
-panel_main <- repo("results/figure_panels/Figure3")
-panel_supp <- repo("results/figure_panels/FigureS11")
+panel_main <- repo("results/figure_panels/FigureS10")
+panel_supp <- repo("results/figure_panels/FigureS12")
 for (d in c(panel_main, panel_supp)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
-## One panel here earns them. In 3F the two named arms are the two enzymes that set the
+## One panel here earns them. In S10G the two named arms are the two enzymes that set the
 ## ends of the chain axis, and each carries the sex bias of the end it makes: in FCG
 ## hepatocytes Cers6 is female-biased (gonadal t -9.61) and Elovl1 male-biased (+5.48),
 ## both null on chromosomal sex (+0.71, -0.15; Table S3). So the colour is the enzyme's
@@ -116,7 +101,7 @@ HIGHLIGHT <- "black"
 GREY      <- "grey75"
 
 ## N-acyl chain length, by the same rule as the published chain panels
-## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S13): a
+## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S14): a
 ## sphingolipid is chain-resolved when its inner name splits into exactly two
 ## chains across "_" or "/" and contains "/"; the N-acyl chain is the second,
 ## stripped of ";O"/"(2OH)" suffixes and of an O-/P- prefix. Species given only
@@ -144,18 +129,18 @@ load(repo("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomi
      envir = fcg_env)
 fcg_lip <- fcg_env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 
-rna <- read.csv(repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
+rna <- read.csv(repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                      "supplementary_tables",
                      "TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"))
-ltx_dir <- repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
+ltx_dir <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/lipid_treatment/tables")
 ltx_lip <- read.csv(file.path(ltx_dir, "TableS31_lipid_treatment_lipid_effects.csv"))
 uptake  <- read.csv(file.path(ltx_dir, "applied_species_uptake.csv"))
 
-cf453 <- read.csv(repo("results/current/07_western_diet_and_gene_lipid_circuitry",
+cf453 <- read.csv(repo("results/current/06_western_diet_and_gene_lipid_circuitry",
                        "cf453_direct_diet/tables/lipid_results.csv"))
 
-## ---- 5G: the sex-biased chain is the bioactive chain -----------------------
+## ---- S12C: the sex-biased chain is the bioactive chain --------------------
 
 sp <- fcg_lip[!is.na(n_acyl_carbons(fcg_lip$ID)), ]
 sp$C <- n_acyl_carbons(sp$ID)
@@ -175,9 +160,9 @@ de$total <- de$up + de$down
 de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$contrast]
 ## James, 20 December 2026: "i want C18:0 Cer, SM out of the figure and saved for later."
 ## Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
-## belong to Figure 4's material, so no panel of Figure 3 shows them. They are kept in every
+## belong to the Cyp material of Figure 3, so no panel here shows them. They are kept in every
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
-## This was done knowing what it costs 3I and 3J: those two arms were the delivery controls
+## This was done knowing what it costs S10I and S10J: those two arms were the delivery controls
 ## that carried the "delivery does not explain the response" claim. See the reply of
 ## 20 December 2026 and the Task 47 block of TASKS.md.
 FIG3_ARMS <- c("C16-Cer", "C22-Cer", "C24-Cer")
@@ -195,7 +180,7 @@ x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
-## ---- S11C: the chain axis in vivo, and the same axis in an independent cohort
+## ---- S12C: the chain axis in vivo, and the same axis in an independent cohort
 ##
 ## Grey is the FCG lipidome (gonadal males versus gonadal females); black is CF453,
 ## an independent wild-type cohort of ordinary males and females, standard diet only.
@@ -245,9 +230,9 @@ p_s11c <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS11C"), 62, 54)
+manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS12C"), 62, 54)
 
-## ---- 3H: each enzyme removes its own end of the chain axis ------------------
+## ---- S10G: each enzyme removes its own end of the chain axis ---------------
 ##
 ## The double dissociation of Task 24. Cers6 makes C16 ceramide and is female-biased
 ## in vivo; Elovl1 supplies very-long-chain acyl-CoA and is male-biased. Each knockdown
@@ -259,7 +244,7 @@ manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS11C"), 62, 54)
 ## The arm ordered against Elovl3 depletes Elovl1 to 25% of control and is reported
 ## as an Elovl1 knockdown; see csb334_elovl_arm_depletion.R.
 
-kd <- read.csv(repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
+kd <- read.csv(repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                     "in_vitro_validation/enzyme_knockdown/tables",
                     "TableS15_enzyme_knockdown_lipid_effects.csv"))
 kd <- kd[!is.na(kd$n_acyl_chain), ]
@@ -309,9 +294,9 @@ p_3h <- ggplot(kd_chain, aes(C, median_t)) +
   msp_theme()
 
 ## James, 20 December 2026: "make D 20% narrower" -- 62 mm -> 49.6 mm, height unchanged.
-manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 49.6, 54)
+manuscript_panel_graphics(p_3h, file.path(panel_main, "FigureS10G"), 49.6, 54)
 
-## ---- 3J: the loading is specific -------------------------------------------
+## ---- S10I: the loading is specific -----------------------------------------
 ##
 ## Each applied species against every arm of the ceramide chain series. The diagonal
 ## is the lipid that was applied; everything off it is what that treatment did to the
@@ -319,9 +304,9 @@ manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 49.6, 54)
 
 ## James, 20 December 2026: "drop the Cyp2c38-associated lipids and LPS from 3F".
 ## The two Cyp2c38-associated species, SM(18:0;O2/16:0) and Cer(18:1;O2/18:0), are
-## Figure 4's material (the lipid-perturbation split of 20 December), and LPS was
+## the Cyp material of Figure 3, and LPS was
 ## never detected. What is left is the ceramide chain series itself, which is what
-## this figure is about. C18:0 ceramide still appears in 3H, where it is the
+## this figure is about. C18:0 ceramide still appears in S10G, where it is the
 ## delivery control.
 ARMS   <- c("C16-Cer", "C22-Cer", "C24-Cer")
 LABELS <- c("C16:0 Cer", "C22:0 Cer", "C24:1 Cer")
@@ -331,7 +316,7 @@ load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species[applied_sp$treat
                     ltx_lip$treatment %in% ARMS,
                   c("lipid", "treatment", "logFC", "adj.P.Val")]
 ## James, 20 December 2026: "flip I axes for consistency with J". The treatments are
-## now the rows, in the same order and on the same side as the arms of 3K, and the
+## now the rows, in the same order and on the same side as the arms of S10J, and the
 ## measured species run along the x axis; nothing else about the panel changed.
 load_m$arm <- factor(load_m$treatment, levels = rev(ARMS), labels = rev(LABELS))
 sp_order <- applied_sp$applied_species[match(ARMS, applied_sp$treatment)]
@@ -369,7 +354,7 @@ p_3j <- ggplot(load_m, aes(species, arm)) +
                                                theme = theme(legend.key.width = unit(16, "mm"),
                                                              legend.key.height = unit(2.2, "mm")))) +
   scale_size_area(max_size = 6.2, guide = "none") +
-  ## As in 3K, the treatments are the unlabelled rows and the x axis carries the title.
+  ## As in S10J, the treatments are the unlabelled rows and the x axis carries the title.
   labs(x = "Measured species", y = NULL) +
   msp_theme() +
   ## The species labels are set at 45 degrees because the panel is now narrower than it is
@@ -383,19 +368,19 @@ p_3j <- ggplot(load_m, aes(species, arm)) +
         legend.margin = margin(0, 0, 0, 0),
         legend.box.spacing = unit(1.2, "mm"))
 
-manuscript_panel_graphics(p_3j, file.path(panel_main, "Figure3J"), 46, 62)
+manuscript_panel_graphics(p_3j, file.path(panel_main, "FigureS10I"), 46, 62)
 
-## ---- 3K: C22 is the only applied chain that changed transcription ----------
+## ---- S10J: C22 is the only applied chain that changed transcription --------
 ##
-## The lower half of the old stacked 3A. Its upper half was the FCG chain curve,
-## which is now FigureS11C.
+## The lower half of the old stacked Figure S17C. Its upper half was the FCG chain curve,
+## which is now FigureS12C.
 ##
 ## Drawn along a continuous chain-length axis until 20 December 2026, when James asked
 ## for a layout with less empty space: three arms on an axis running 15 to 27 carbons
 ## left most of the panel blank, and one of the three values is 1,726 against 2 and 0,
 ## so the y axis was blank too. Three horizontal bars on the arms themselves use the
 ## space, keep the chain order top to bottom, and put each count where it is read. The
-## chain-length axis survives where it is doing work, in 3F and S11C.
+## chain-length axis survives where it is doing work, in S10G and S12C.
 
 applied <- applied[order(applied$C), ]
 applied$arm <- factor(c("C16-Cer" = "C16:0 Cer", "C22-Cer" = "C22:0 Cer",
@@ -416,7 +401,7 @@ p_3k <- ggplot(applied, aes(total, arm)) +
   theme(axis.text.y = element_text(size = 6.5))
 
 ## Tall and narrow, with the applied chains still down the left (James, 20 December 2026).
-manuscript_panel_graphics(p_3k, file.path(panel_main, "Figure3K"), 46, 52)
+manuscript_panel_graphics(p_3k, file.path(panel_main, "FigureS10J"), 46, 52)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
@@ -424,7 +409,7 @@ lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_l
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
 resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", by.y = "treatment")
 ## The C24 arm received Cer(d18:1/24:1), not C24:0: see applied_species_uptake.csv
-## and data/metabolomics/lipid_treatment/README.md. Figure S16A and its Table S21
+## and data/metabolomics/lipid_treatment/README.md. Figure S17A and its Table S21
 ## labels call it "C24:0 Cer"; that is wrong and is recorded in docs/corrections/.
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]
@@ -439,17 +424,17 @@ resp$in_figure <- resp$contrast %in% FIG3_ARMS
 write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = FALSE)
 
 ## The delivery-against-response panel is no longer drawn (James, 20 December 2026:
-## "drop current 3H"). Its argument was carried by the two arms that left Figure 3 the
+## "drop current 3H"). Its argument was carried by the two arms that left the figure the
 ## same day -- C18:0 Cer delivered 39.8-fold for 0 genes, SM 23.6-fold for 0 -- and
 ## without them the three remaining arms show response tracking delivery, which is the
 ## opposite of what the panel was for. The delivery numbers are unchanged, stay in
 ## delivery_versus_response.csv and Table S31, and the Results still make the point from
 ## the table. Nothing is lost but the panel.
 
-## ---- 3L: what the C22:0 response is ----------------------------------------
+## ---- S10K: what the C22:0 response is --------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure 3L")
+  message("msigdbr/fgsea unavailable: skipping Figure S10K")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -481,7 +466,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     msp_theme() +
     theme(axis.text.y = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_3l, file.path(panel_main, "Figure3L"), 78, 62)
+  manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10K"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------

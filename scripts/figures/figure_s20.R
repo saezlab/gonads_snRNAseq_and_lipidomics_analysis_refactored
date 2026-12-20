@@ -71,7 +71,7 @@ pb <- dplyr::left_join(pb_t, pb_fdr, by = "gene")
 
 zone_ctx <- c("centraltestes_vs_centralova" = "Within\npericentral",
               "portaltestes_vs_portalova" = "Within\nperiportal")
-zn <- data.table::fread(file.path(res_dir, "05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv")) %>%
+zn <- data.table::fread(file.path(res_dir, "04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv")) %>%
   as.data.frame() %>%
   dplyr::filter(contrast %in% names(zone_ctx)) %>%
   dplyr::transmute(gene, context = zone_ctx[contrast], t, fdr = adj.P.Val)

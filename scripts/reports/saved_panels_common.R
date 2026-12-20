@@ -42,15 +42,15 @@ msp_file_paths <- function(root, sections) {
     lipid = section("01", "lipidomic"), lipid_tables = section("01", "supplementary_tables"),
     rna = section("02", "pseudobulk"),
     xenium = section("02", "xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"),
-    # Section ids shifted by one on 20 December 2026, when 03_sphingolipid_chain_length_and_sex_bias
-    # was inserted for the new Figure 3 and the old 03-06 became 04-07. The folders these entries
-    # read are unchanged; only their ids moved.
-    mofa = section("04", "mofa"), mofa_tables = section("04", "supplementary_tables"),
-    global = section("04", "in_vitro_validation/fig3fg_matched"),
-    vivo = section("04", "cyp2c38_in_vivo/ulm_followup"),
-    zone_counts = section("05", "fcg_zonation/Figure4C_gene_counts.csv"),
-    zone = section("06", "fcg05"), zonal_validation = section("06", "fcg07"),
-    diet = section("07", "cf453_direct_diet/tables/lipid_results.csv"),
+    # These ids spent part of 20 December 2026 one higher, while a lipid Figure 3 had a section
+    # of its own. That figure became Supplementary Figure S10 the same evening and the section
+    # went with it, so the ids are 03-06 again. The folders these entries read never changed.
+    mofa = section("03", "mofa"), mofa_tables = section("03", "supplementary_tables"),
+    global = section("03", "in_vitro_validation/fig3fg_matched"),
+    vivo = section("03", "cyp2c38_in_vivo/ulm_followup"),
+    zone_counts = section("04", "fcg_zonation/Figure4C_gene_counts.csv"),
+    zone = section("05", "fcg05"), zonal_validation = section("05", "fcg07"),
+    diet = section("06", "cf453_direct_diet/tables/lipid_results.csv"),
     overview = "data/Suppl_Table_1_OverviewData.xlsx", rna_meta = "data/RNA/meta_data_df.csv",
     xenium_panel = "support/FCGL_Xenium_Panel.csv"
   )

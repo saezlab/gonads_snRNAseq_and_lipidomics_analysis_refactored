@@ -11,7 +11,7 @@
 # the instrument, the UMAP and their labels moved down by the same 4.5 mm and the panel grew from 70.5 to 75 mm tall,
 # so every other gap and every drawn size is unchanged.
 # The UMAP is the real embedding of the 345,861 reprocessed nuclei, drawn here from
-# data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz} - the same two files Figure S25A uses.
+# data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz} - the same two files Figure S26A uses.
 # Hepatocytes are black and every other cell type one grey, so the thumbnail says which nuclei the rest of Figure 6
 # goes on to use. It replaced the hand-drawn icon (data/cohorts/cf453/artwork/umap_icon.png) on 2026-12-20; the icon
 # is kept only so the panel can still be drawn if the coordinate export is ever absent.
@@ -176,7 +176,7 @@ sdp_plot <- function(g, umap) {
 #
 # The one hepatocyte-labelled cluster held out of the sex colouring is res-0.03 cluster 7 (2,847 nuclei, median
 # UMAP 1 = 12.80), the small island at the far right. It is the cluster that carries low-level immune and endothelial
-# marker detection alongside its hepatocyte markers (Figure S25B: Ptprc .08, Adgre1 .07, Clec4g .16, Reln .17), it sits
+# marker detection alongside its hepatocyte markers (Figure S26B: Ptprc .08, Adgre1 .07, Clec4g .16, Reln .17), it sits
 # apart from both lobes, and it is left grey with the other cell types so the thumbnail shows two blocks of colour and
 # nothing else. Named by cluster rather than by a coordinate box so the rule cannot drift with the embedding.
 sdp_umap_grey <- "#B3B3B3"
@@ -222,7 +222,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure7A"), 36, 75)
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 75)
   print(groups)
 }
 sdp_run()
