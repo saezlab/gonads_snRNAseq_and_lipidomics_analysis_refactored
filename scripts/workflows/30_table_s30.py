@@ -498,13 +498,14 @@ PANELS = [
  ("3", "B", "Pnpla3 hepatocyte expression: gonadal sex, gonadectomy in each sex, testosterone and estradiol add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "Fig3B"),
  ("3", "C", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "Fig3C"),
  ("3", "D", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3D"),
- ("3", "E", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3E"),
- ("3", "F", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3F"),
- ("3", "G", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3G"),
- ("3", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3H"),
- ("3", "I", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3I"),
- ("3", "J", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3J"),
- ("3", "K", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3K"),
+ ("3", "E", "Cers6 and Elovl1 hepatocyte expression by gonadal sex", ["FCG_RNA"], "21 gonadal female, 22 gonadal male", "Fig3E"),
+ ("3", "F", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3F"),
+ ("3", "G", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3G"),
+ ("3", "H", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3H"),
+ ("3", "I", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3I"),
+ ("3", "J", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3J"),
+ ("3", "K", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3K"),
+ ("3", "L", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3L"),
  ("4", "G", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4G"),
  ("4", "H", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4H"),
  ("4", "I", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4I"),
@@ -644,7 +645,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
  ("7", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "A"), ("3", "E"), ("3", "H"), ("4", "G"), ("5", "G"), ("7", "A")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "A"), ("3", "F"), ("3", "I"), ("4", "G"), ("5", "G"), ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

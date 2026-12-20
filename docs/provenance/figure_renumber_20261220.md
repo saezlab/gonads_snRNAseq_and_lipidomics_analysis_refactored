@@ -301,3 +301,40 @@ comparisons and has to be rewritten; that suggestion is queued.
 
 The bracket is drawn in `pnpla3_candidate_panels.R` rather than by `msp_box_bracket()`, which cannot
 turn its label and still draws every other boxed panel in the paper.
+
+# Fourth addendum: a fourth panel for the middle row, and Figure 3 A–L
+
+James: *"i need a 4th panel for the middle row of fig 3"*, and, asked what it should show, chose the
+in vivo sex bias of the two enzymes.
+
+**New Figure 3E.** *Cers6* and *Elovl1* hepatocyte expression in the 43 FCG mice, gonadal female
+against gonadal male, one point per mouse, in Figure 4D's geometry and Figure 3B's style (p values on
+their side, each gene scaled to its own largest mouse). It is the premise of the row it opens — the
+enzyme at each end of the N-acyl chain axis carries the sex bias of the end it makes — and until now
+that premise was only in the text and Table S3: *Cers6* logFC −0.97, p = 3.9 × 10⁻¹²; *Elovl1* +0.72,
+p = 2.2 × 10⁻⁶, both on the gonadal contrast and both null on chromosomal sex. Nothing is refitted;
+the p values come from `ttop_full_long.csv`, the fit behind Table S3, as 3B's gonadal p value does.
+Boxes are red and blue because the x axis is the sex of the animal; the gene name under each pair is
+coloured by that gene's own direction, as in 3H. Source data:
+`chain_specificity/tables/enzyme_sex_bias_per_mouse.csv` and `..._contrasts.csv`.
+
+It is drawn by `pnpla3_candidate_panels.R`, which already reads the FCG pseudobulk object; that
+object is now read once for all three genes rather than once per gene.
+
+**Everything from E on moved up one letter**, so Figure 3 runs A–L with three schematics, A, F and I:
+
+| was | is | what |
+|---|---|---|
+| — | **3E** | *Cers6* and *Elovl1* sex bias in vivo (new) |
+| 3E | 3F | siRNA design (Illustrator) |
+| 3F | 3G | knockdown efficiency |
+| 3G | 3H | knockdown effect by chain length |
+| 3H | 3I | lipid-treatment schematic (Illustrator) |
+| 3I | 3J | applied-species loading |
+| 3J | 3K | genes per applied chain |
+| 3K | 3L | hallmark enrichment |
+
+Checks: `panel_manifest.csv` 154 rows, every row hashing to its file; Workflow 30 builds with 172
+panel rows (one more than before), discrepancies 12 and 19 XYZ rows unchanged; repository
+verification passed with 1,051 files and no byte mismatch; the saved-panel and workflow-documentation
+tests pass.

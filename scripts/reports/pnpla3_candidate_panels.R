@@ -1,4 +1,5 @@
-### Pnpla3, the field's obvious candidate (Figure 3B, Figure 5K) ###
+### Pnpla3 the obvious candidate, the two chain-length enzymes, and Pnpla3 by zone ###
+### (Figure 3B, Figure 3E, Figure 5K)                                              ###
 #
 # Added 20 December 2026. Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
@@ -40,7 +41,7 @@
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
 #
-# Writes results/figure_panels/Figure3/Figure3B.pdf and results/figure_panels/Figure5/
+# Writes results/figure_panels/Figure3/Figure3B.pdf, Figure3E.pdf and results/figure_panels/Figure5/
 # Figure5K.pdf, and source tables to
 # results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/.
 
@@ -116,22 +117,30 @@ local_rds <- function(...) {
   path
 }
 
-hepatocyte_cpm <- function(path, gene) {
+## One or more genes, so that an object this large is read once per cohort.
+hepatocyte_cpm <- function(path, genes) {
   object <- readRDS(path)
   meta <- object@meta.data[object@meta.data$cell_type == "Hepatocytes", , drop = FALSE]
   counts <- as.matrix(SeuratObject::LayerData(object, assay = "RNA", layer = "counts"))[, rownames(meta), drop = FALSE]
   rm(object)
-  if (!gene %in% rownames(counts)) stop(sprintf("%s is not in %s", gene, basename(path)))
+  missing <- setdiff(genes, rownames(counts))
+  if (length(missing)) stop(sprintf("%s is not in %s", paste(missing, collapse = ", "), basename(path)))
   stopifnot(all(colSums(counts) > 0))
-  data.frame(sample = meta$sample_name, group = gsub("-", "_", meta$group %||% NA_character_),
-             gonad = meta$gonadal_type %||% NA_character_,
-             cpm = 1e6 * counts[gene, ] / colSums(counts), row.names = NULL, stringsAsFactors = FALSE)
+  do.call(rbind, lapply(genes, function(gene)
+    data.frame(gene = gene, sample = meta$sample_name,
+               group = gsub("-", "_", meta$group %||% NA_character_),
+               gonad = meta$gonadal_type %||% NA_character_,
+               cpm = 1e6 * counts[gene, ] / colSums(counts), row.names = NULL,
+               stringsAsFactors = FALSE)))
 }
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
-fcg_cpm <- hepatocyte_cpm(local_rds("fcg_sci", "fcg_pseudobulks.rds"), GENE)
+## ENZYMES are for Figure 3E below; they ride on the same read of the FCG object.
+ENZYMES <- c("Cers6", "Elovl1")
+fcg_all <- hepatocyte_cpm(local_rds("fcg_sci", "fcg_pseudobulks.rds"), c(GENE, ENZYMES))
 hrt_cpm <- hepatocyte_cpm(local_rds("gdx_sci", "hormone_arms", "gdx_pseudobulks_8group.rds"), GENE)
-stopifnot(nrow(fcg_cpm) == 43L, nrow(hrt_cpm) == 38L,
+fcg_cpm <- fcg_all[fcg_all$gene == GENE, , drop = FALSE]
+stopifnot(nrow(fcg_all) == 43L * 3L, nrow(fcg_cpm) == 43L, nrow(hrt_cpm) == 38L,
           setequal(fcg_cpm$gonad, c("Ovaries", "Testes")))
 stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
             levels = c("f_g_e", "f_g_t", "f_g_v", "f_s_v", "m_g_e", "m_g_t", "m_g_v", "m_s_v")))),
@@ -295,6 +304,95 @@ manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 50, 58)
 
 cat(sprintf("Figure 3B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
+
+## ---- 3E: the two chain-length enzymes are themselves sex-biased in vivo -----
+##
+## Added 20 December 2026 (James: "i need a 4th panel for the middle row of fig 3").
+## The middle row is the enzyme block - the siRNA design, how deep the knockdowns went
+## and what each one does to the chain axis - and its premise was only ever in the text:
+## the enzyme at each end of the N-acyl axis carries the sex bias of the end it makes.
+## This panel puts that premise in the figure, in the same mice as 3B and in the geometry
+## of Figure 4D, immediately before the experiment it motivates.
+##
+## Red and blue are the sex of the animal, which is what they mean everywhere in this
+## paper; the gene name above each pair is coloured by that gene's own direction, as it
+## is in 3H and in the legend of 3G.
+##
+## Nothing is refitted: the p values are the saved FCG hepatocyte fit (ttop_full_long.csv,
+## the fit behind Table S3), the same source as 3B's gonadal p value.
+enz_tab <- repo("results/current/03_sphingolipid_chain_length_and_sex_bias",
+                "chain_specificity/tables")
+dir.create(enz_tab, recursive = TRUE, showWarnings = FALSE)
+
+enz <- fcg_all[fcg_all$gene %in% ENZYMES, , drop = FALSE]
+enz$facet <- factor(enz$gene, levels = ENZYMES)
+enz$sex <- ifelse(enz$gonad == "Ovaries", "Female", "Male")
+enz$group_label <- factor(ifelse(enz$sex == "Female", "\u2640", "\u2642"),
+                          levels = c("\u2640", "\u2642"))
+## Each gene is scaled to its own largest mouse, as 3B and 4D scale each facet.
+enz$scaled <- stats::ave(enz$cpm, enz$facet, FUN = function(x) x / max(x))
+stopifnot(nrow(enz) == 86L, all(table(enz$facet, enz$group_label) == c(21L, 21L, 22L, 22L)))
+
+enz_fit <- read.csv(repo("results/current/02_gonadal_sex_and_hepatocyte_gene_expression",
+                         "pseudobulk/ttop_full_long.csv"))
+enz_fit <- enz_fit[enz_fit$gene %in% ENZYMES & enz_fit$cell_type == "Hepatocytes" &
+                     enz_fit$contrast == "Testes vs Ovaries", ]
+if (nrow(enz_fit) != 2L) stop("expected one hepatocyte gonadal row per enzyme")
+enz_tests <- data.frame(facet = factor(ENZYMES, levels = ENZYMES),
+                        contrast = "Testes vs Ovaries",
+                        source = "Table S3 fit (ttop_full_long.csv)",
+                        logFC = enz_fit$logFC[match(ENZYMES, enz_fit$gene)],
+                        p_value = enz_fit$P.Value[match(ENZYMES, enz_fit$gene)],
+                        stringsAsFactors = FALSE)
+enz_tests$label <- ifelse(enz_tests$p_value < 0.001, msp_p_plotmath(enz_tests$p_value),
+                          sprintf('italic(p) == "%s"', formatC(enz_tests$p_value, format = "f", digits = 2)))
+## The direction the colour of the gene name stands for; negative logFC is female-biased
+## because the contrast is testes against ovaries.
+enz_tests$colour <- ifelse(enz_tests$logFC < 0, FEMALE, MALE)
+
+write.csv(enz[, c("gene", "sample", "gonad", "sex", "cpm", "scaled")],
+          file.path(enz_tab, "enzyme_sex_bias_per_mouse.csv"), row.names = FALSE)
+write.csv(enz_tests[, c("facet", "contrast", "source", "logFC", "p_value")],
+          file.path(enz_tab, "enzyme_sex_bias_contrasts.csv"), row.names = FALSE)
+
+enz_strips <- stats::setNames(sprintf("<span style='color:%s'>***%s***</span>",
+                                      enz_tests$colour, ENZYMES), ENZYMES)
+enz$facet_label <- factor(enz_strips[as.character(enz$facet)], levels = unname(enz_strips))
+enz_tests$facet_label <- factor(enz_strips[as.character(enz_tests$facet)], levels = unname(enz_strips))
+
+BR_E <- 1.16
+enz_bracket <- data.frame(facet_label = rep(enz_tests$facet_label, each = 4L),
+                          x = rep(c(1, 1, 2, 2), nrow(enz_tests)),
+                          y = rep(BR_E + c(-0.05, 0, 0, -0.05), nrow(enz_tests)))
+enz_labels <- data.frame(facet_label = enz_tests$facet_label, x = 1.5, y = BR_E + 0.06,
+                         label = enz_tests$label)
+
+p_e <- ggplot(enz, aes(group_label, scaled, fill = sex)) +
+  geom_boxplot(width = 0.62, outlier.shape = NA, linewidth = 0.2, median.linewidth = 0.2) +
+  geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1L),
+             shape = 16, size = 1) +
+  geom_path(data = enz_bracket, aes(x, y, group = facet_label), inherit.aes = FALSE,
+            linewidth = 0.2) +
+  ## Vertical, as in 3B: upright these p values are wider than the facets they belong to.
+  geom_text(data = enz_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
+            angle = 90, hjust = 0, family = manuscript_panel_font, size = 6.2,
+            size.unit = "pt") +
+  scale_fill_manual(values = c(Female = FEMALE, Male = MALE), guide = "none") +
+  scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
+  coord_cartesian(ylim = c(0, 1.95), clip = "off") +
+  facet_wrap(vars(facet_label), nrow = 1, strip.position = "bottom") +
+  labs(x = NULL, y = "Hepatocyte expression<br>(max-normalised)") +
+  msp_theme() + msp_markdown_titles("y") +
+  theme(axis.text.x = element_text(size = 6.5),
+        strip.background = element_blank(), strip.placement = "outside",
+        strip.text = ggtext::element_markdown(size = 6.5, margin = margin(0.5, 0, 0, 0, "mm")),
+        panel.spacing.x = unit(1.5, "mm"))
+
+manuscript_panel_graphics(p_e, file.path(panel_main, "Figure3E"), 50, 58)
+
+cat(sprintf("Figure 3E: Cers6 logFC %.2f (p = %.2g), Elovl1 logFC %.2f (p = %.2g), %d FCG mice each\n",
+            enz_tests$logFC[1], enz_tests$p_value[1], enz_tests$logFC[2], enz_tests$p_value[2],
+            sum(enz$facet == ENZYMES[1])))
 
 ## ---- 5K: periportal, and the sex difference lives there --------------------
 ##
