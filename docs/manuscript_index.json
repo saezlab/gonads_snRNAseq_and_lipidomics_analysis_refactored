@@ -3,8 +3,8 @@
   "figures": {
     "1": "ABCDEFGHIJ",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHI",
-    "4": "ABCDEFGHIJK",
+    "3": "ABCDEFGHIJ",
+    "4": "ABCDEFGHIJ",
     "5": "ABCDEFGHIJK",
     "6": "ABCDEFGH",
     "S1": "ABCDEFGHI",
@@ -17,7 +17,7 @@
     "S8": "ABCDE",
     "S9": "ABCD",
     "S10": "ABC",
-    "S11": "AB",
+    "S11": "ABC",
     "S12": "AB",
     "S13": "AB",
     "S14": "ABC",
@@ -553,20 +553,22 @@
     },
     {
       "refs": [
-        "Fig4D"
+        "Fig3D"
       ],
       "sections": [
+        "03",
         "04"
       ],
       "title": "Primary hepatocyte siRNA experiment design",
       "state": "schematic",
       "workflows": [
         "07"
-      ]
+      ],
+      "note": "Drawn by James in Illustrator, so there is no panel PDF and no panel_manifest row. Moved from Figure 4D to Figure 3D on 20 December 2026 (James: \"add RNAi cartoon in front of current D\"): Figure 3's enzyme knockdowns are the paper's first siRNA experiment, so the design belongs there and not two figures later. Figure 4 keeps the same experimental format without repeating the schematic, and its letters from E onwards move up one."
     },
     {
       "refs": [
-        "Fig4E"
+        "Fig4D"
       ],
       "sections": [
         "04"
@@ -580,11 +582,11 @@
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R"
       ],
-      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Both genes again since 20 December 2026; the panel was Cyp2c38 only between 18 and 20 December, when Cyp2d9 sat in the supplement."
+      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one. Both genes again since 20 December 2026; the panel was Cyp2c38 only between 18 and 20 December, when Cyp2d9 sat in the supplement."
     },
     {
       "refs": [
-        "Fig4G"
+        "Fig4F"
       ],
       "sections": [
         "04"
@@ -599,12 +601,12 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score.",
+      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
       "producer": "saved_manuscript_panels"
     },
     {
       "refs": [
-        "Fig3H"
+        "Fig3I"
       ],
       "sections": [
         "04"
@@ -622,11 +624,11 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B and every letter from B onwards moved up. From saved tables; nothing refitted. Widened from 56 to 64 mm on 20 December 2026 because the x axis title was clipped, and the C22 point, formerly blue, is now black: red and blue are reserved for female and male. 64 x 44 mm."
+      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B, and 3I when the siRNA block was added ahead of it. From saved tables; nothing refitted. Widened from 56 to 64 mm on 20 December 2026 because the x axis title was clipped, and the C22 point, formerly blue, is now black: red and blue are reserved for female and male. 64 x 44 mm."
     },
     {
       "refs": [
-        "Fig4H"
+        "Fig4G"
       ],
       "sections": [
         "04"
@@ -635,11 +637,12 @@
       "state": "schematic",
       "workflows": [
         "11"
-      ]
+      ],
+      "note": "Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one."
     },
     {
       "refs": [
-        "Fig4I"
+        "Fig4H"
       ],
       "sections": [
         "04"
@@ -655,12 +658,12 @@
         "data/proteomics/cyp2c38ko/data_analysis_results_V1/Full_dataset_V1.csv",
         "data/proteomics/cyp2c38ko/data_analysis_results_V1/Limma_results_V1.csv"
       ],
-      "note": "Local P4562 intensities and the saved weighted limma contrasts supply the protein panel. Only measured values are plotted. Workflow 11 supplies the independent KO lipid analysis."
+      "note": "Local P4562 intensities and the saved weighted limma contrasts supply the protein panel. Only measured values are plotted. Workflow 11 supplies the independent KO lipid analysis. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one."
     },
     {
       "refs": [
-        "Fig4J",
-        "Fig4K"
+        "Fig4I",
+        "Fig4J"
       ],
       "sections": [
         "04"
@@ -675,7 +678,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
       ],
-      "note": "The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields.",
+      "note": "The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -2147,7 +2150,7 @@
     },
     {
       "refs": [
-        "Fig4F"
+        "Fig4E"
       ],
       "sections": [
         "04"
@@ -2162,7 +2165,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. In the supplement (S12E, then S14E) between 18 and 20 December 2026; back in the Figure 4 middle row since.",
+      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. In the supplement (S12E, then S14E) between 18 and 20 December 2026; back in the Figure 4 middle row since, as panel 4E: relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -3658,13 +3661,12 @@
     },
     {
       "refs": [
-        "Fig3D",
-        "Fig3I"
+        "FigS11C"
       ],
       "sections": [
         "03"
       ],
-      "title": "C22:0 ceramide chain specificity: the sex-biased N-acyl chain is the bioactive one",
+      "title": "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort",
       "state": "output",
       "producer": "07",
       "workflows": [
@@ -3682,7 +3684,55 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3D (the chain axis): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3D also carries the same C22 peak in the independent CF453 cohort. 3I: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B. Relettered on 20 December 2026 when Figure 3 was regrouped into four blocks: the replication panel carries the FCG curve in grey beside the independent cohort in black, on its standard-diet arm alone because the Western diet is not introduced until Figure 7. Later the same day the Pnpla3 knockout lipidome became 3B, moving the replication panel to 3D, and the delivery panel was dropped from the figure at the author's request (\"i want C18:0 Cer, SM out of the figure and saved for later\"): delivery_versus_response.csv still carries all five arms and marks the three the figure keeps. The hallmark enrichment is 3I and is now drawn in grey, not red and blue, which are reserved for female and male."
+      "note": "The C22 peak of the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) beside the same curve in the independent CF453 wild-type cohort on its standard-diet arm, the Western diet being held back until Figure 7. From saved tables; nothing refitted. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, which is also how Figure S11B's 148 chain-resolved sphingolipids are counted. The panel's route: Figure 3L, then Figure S14F on 17 December 2026, then Figure S16C and Figure 3C-E on 20 December, then Figure 3D the same day, and finally out of the main figure altogether at the author's request - \"move current panel C (the one with independent wild type validation) to supp, because very similar conceptually to current B\" - to sit with the acyl-chain decomposition panels it belongs with. The plotted values have not changed since 17 December."
+    },
+    {
+      "refs": [
+        "Fig3E"
+      ],
+      "sections": [
+        "03",
+        "04"
+      ],
+      "title": "Cers6 and Elovl1 knockdown efficiency in primary hepatocytes",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_assay_transcripts.R",
+        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+      ],
+      "note": "Added 20 December 2026 (James: \"add a little panel showing dosage of Cers6 and Elovl1 as in 4E\"), so that the chain panel beside it is read against a measured knockdown and not an assumed one. CSB334 supplies four control and four target wells per arm; the panel scales counts by each gene's maximum, as Figure 4D does, and reports a two-sided Wilcoxon test. Elovl1 is the gene measured, not the gene ordered: the siRNA was designed against Elovl3, which is not expressed in cultured hepatocytes, and it depletes Elovl1 to 25% of control instead (paired p = 1.4e-05; Table S20a logFC -2.00, BH 9.0e-16). Cers6 falls to 27% in its own arm. Neither arm touches the other's gene (0.99x and 1.04x)."
+    },
+    {
+      "refs": [
+        "Fig3J"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Hallmark enrichment of the C22:0 ceramide response",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/delivery_versus_response.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/c22_hallmark_gsea.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+      ],
+      "note": "Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S16E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis."
     },
     {
       "refs": [
@@ -3778,7 +3828,30 @@
     },
     {
       "refs": [
-        "Fig3E"
+        "Fig3B"
+      ],
+      "sections": [
+        "03",
+        "01"
+      ],
+      "title": "Pnpla3 knockout liver lipidome, against the sex difference in the same run",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "03"
+      ],
+      "assets": [
+        "scripts/reports/pnpla3_ko_lipidomics.R",
+        "data/metabolomics/pnpla3ko/README.md",
+        "data/metabolomics/pnpla3ko/samples.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3ko_lipid_effects.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3ko_feature_ledger.csv"
+      ],
+      "note": "Added 20 December 2026 (James: \"I want a panel B showing the null lipidomics phenotype\"), from the April 2025 tissue lipidomics of a Pnpla3 knockout colony, imported the same day. Two coefficients of one limma fit on log2 TIC of 934 cleaned lipids from 21 livers: the knockout against its controls, in females, changes nothing (0 lipids at BH 5%, smallest q 0.72, largest |log2FC| 0.77), while sex, in the controls of the same run, moves 402 of the same 934 (largest |log2FC| 5.33). The negative result therefore carries its own positive control. There is no male knockout group, so the genotype contrast exists only in females; the two contrasts share the control females and are shown as two volcanoes rather than plotted against each other. Greyscale, because neither axis is sex. Age, diet, the knockout allele and the background strain are not in the delivery, so no statement about the allele rests on this panel; the matching published null is Basantani et al., J Lipid Res 2011;52:318-29. 62 x 50 mm."
+    },
+    {
+      "refs": [
+        "Fig3F"
       ],
       "sections": [
         "03",
@@ -3795,11 +3868,11 @@
         "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are distinguished by line type, solid for Cers6 and dashed for Elovl1, rather than by colour; red and blue are reserved for female and male. Relettered 3E on 20 December 2026 when the Pnpla3 knockout lipidome became 3B. 62 x 54 mm."
+      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are distinguished by line type, solid for Cers6 and dashed for Elovl1, rather than by colour; red and blue are reserved for female and male. Relettered twice on 20 December 2026: 3E when the Pnpla3 knockout lipidome became 3B, then 3F when the siRNA schematic and the knockdown-efficiency panel were put in front of it. 62 x 54 mm."
     },
     {
       "refs": [
-        "Fig3F"
+        "Fig3G"
       ],
       "sections": [
         "03"
@@ -3809,11 +3882,11 @@
       "workflows": [
         "07"
       ],
-      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the fourth block of Figure 3 and introduces the CSB335 experiment that Figures 3G-3I report. Relettered 3F on 20 December 2026 when the Pnpla3 knockout lipidome became 3B."
+      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the last block of Figure 3 and introduces the CSB335 experiment that Figures 3H-3J report. Relettered twice on 20 December 2026, 3F and then 3G, as panels were added ahead of it."
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig3H"
       ],
       "sections": [
         "03",
@@ -3831,7 +3904,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"
       ],
-      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide left the figure altogether later the same day, with the delivery panel that was its only remaining role. Relettered 3G when the Pnpla3 knockout lipidome became 3B; its colour key, formerly a red-to-blue ramp, is now white to near-black, because red and blue are reserved for female and male. 62 x 50 mm."
+      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide left the figure altogether later the same day, with the delivery panel that was its only remaining role. Relettered 3G when the Pnpla3 knockout lipidome became 3B and 3H when the siRNA block was added; its colour key, formerly a red-to-blue ramp, is now white to near-black, because red and blue are reserved for female and male. 62 x 50 mm."
     },
     {
       "refs": [

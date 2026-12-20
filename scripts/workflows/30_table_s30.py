@@ -387,6 +387,15 @@ C["KD_CSB334"] = dict(ds="Primary hepatocyte siRNA, enzyme knockdown (Cers6, Sgm
                       pl="LC-MS/MS lipidomics + bulk RNA-seq (primary hepatocytes)", unit="wells (technical replicates of 1 pooled preparation)",
                       n=", ".join(f"{k} {v}" for k, v in ekc.items()) + f" wells ({len(set(r['replicate_block'] for r in ek))} replicate sets)",
                       total=f"{len(ek)} wells", ex=EX_KD, conf=V, ev="data/metabolomics/enzyme_knockdown/samples.csv; Table S19")
+pk = rd("data/metabolomics/pnpla3ko/samples.csv", "Pnpla3 knockout tissue lipidomics mice")
+pkc = Counter(r["group"] for r in pk)
+C["PNPLA3KO"] = dict(ds="Pnpla3 knockout and control liver, April 2025; no male knockout group, so the genotype "
+                        "contrast is within females and the sex contrast within controls",
+                     pl="LC-MS/MS lipidomics (liver tissue)", unit="mice",
+                     n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())) + " mice, one batch, 8 pooled QC injections",
+                     total=f"{len(pk)} mice",
+                     ex="Age, diet, body weight, knockout allele and background strain are not recorded in the delivery.",
+                     conf=V, ev="data/metabolomics/pnpla3ko/samples.csv; data/metabolomics/pnpla3ko/README.md")
 lt = rd("data/metabolomics/lipid_treatment/samples.csv", "CSB335 lipid-treatment lipidomics wells")
 ltc = Counter(r["treatment"] for r in lt)
 C["LIPTREAT"] = dict(ds="Primary hepatocytes treated with lipids, CSB335 (vehicle and six lipids); one preparation pooled from two female mice",
@@ -440,7 +449,9 @@ STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG o
           "XO": "XYZ", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
           "KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "FISH_KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
-          "BENMOSHE": "As published", "GHPUB": "As published"}
+          "BENMOSHE": "As published", "GHPUB": "As published",
+          # The April 2025 delivery records neither allele nor background; XYZ until the colony records are read.
+          "PNPLA3KO": "Pnpla3 knockout, allele XYZ, on XYZ background, with controls of the same colony"}
 for k, c in C.items():
     c["st"] = STRAIN.get(k) or next(v for p_, v in sorted(STRAIN.items(), key=lambda kv: -len(kv[0])) if k.startswith(p_))
 def join(*keys):
@@ -480,22 +491,23 @@ PANELS = [
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
- ("4", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "-", "Fig4D"),
- ("4", "E", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4E"),
- ("4", "F", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
- ("4", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4G"),
+ ("4", "D", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4D"),
+ ("4", "E", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4E"),
+ ("4", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
  ("3", "A", "Pnpla3 hepatocyte regulation: gonadal and chromosomal sex, puberty, gonadectomy, hormone replacement", ["FCG_RNA", "GDX_RNA", "P14", "GDX_HR"], "-", "Fig3A"),
+ ("3", "B", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "Fig3B"),
  ("3", "C", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3C"),
- ("3", "D", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent cohort on standard diet", ["FCG_LIP", "WD"], "-", "Fig3D"),
- ("3", "E", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3E"),
- ("3", "F", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3F"),
- ("3", "G", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3G"),
- ("3", "H", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3H"),
- ("3", "I", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3I"),
- ("4", "H", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4H"),
- ("4", "I", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4I"),
- ("4", "J", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4J"),
- ("4", "K", "Male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "22 gonadal male FCG; male 7 v 9", "Fig4K"),
+ ("3", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3D"),
+ ("3", "E", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3E"),
+ ("3", "F", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3F"),
+ ("3", "G", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3G"),
+ ("3", "H", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3H"),
+ ("3", "I", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3I"),
+ ("3", "J", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3J"),
+ ("4", "G", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4G"),
+ ("4", "H", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4H"),
+ ("4", "I", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4I"),
+ ("4", "J", "Male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "22 gonadal male FCG; male 7 v 9", "Fig4J"),
  ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
  ("5", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig5B"),
  ("5", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5C"),
@@ -576,6 +588,7 @@ PANELS = [
  ("S10", "C", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS10C"),
  ("S11", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS11A"),
  ("S11", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS11B"),
+ ("S11", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS11C"),
  ("S12", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (495 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS12A"),
  ("S12", "B", "Per-species lipid response to enzyme KD", ["KD_CSB334"], "as S12A", "FigS12B"),
  ("S13", "A", "Full species-level hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"], "-", "FigS13A"),
@@ -630,7 +643,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
  ("7", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "F"), ("4", "D"), ("4", "H"), ("5", "G"), ("7", "A")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "G"), ("4", "G"), ("5", "G"), ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

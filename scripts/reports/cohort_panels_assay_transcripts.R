@@ -85,6 +85,36 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
+# Figure 3E: how deep the two enzyme knockdowns of Figure 3F actually went, in the format
+# of Figure 4D. CSB334 has one well per siRNA in each of four replicate sets; the points are
+# library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
+# Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
+# expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
+# csb334_elovl_arm_depletion.R). Sample labels elsewhere keep the name as ordered.
+# Greyscale: red and blue are reserved for female and male.
+assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl3")) {
+  counts <- input$counts
+  condition <- input$metadata$condition
+  cpm <- t(t(counts) / colSums(counts)) * 1e6
+  points <- dplyr::bind_rows(lapply(names(genes), function(gene) {
+    row <- which(input$gene == gene)
+    stopifnot(length(row) == 1L)
+    selected <- condition %in% c("Neg2", genes[[gene]])
+    stopifnot(sum(selected) == 8L)
+    values <- as.numeric(cpm[row, selected])
+    data.frame(sample = colnames(counts)[selected], facet = factor(gene, levels = names(genes)),
+      arm = condition[selected],
+      group = factor(ifelse(condition[selected] == "Neg2", "Ctrl", "KD"), levels = c("Ctrl", "KD")),
+      cpm = values, scaled = values / max(values))
+  }))
+  tests <- points |>
+    dplyr::group_by(facet) |>
+    dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
+    dplyr::mutate(label = sprintf("p = %.2f", p_value))
+  assay_scaled_box(points, tests, stats::setNames(rep("grey35", length(genes)), names(genes)),
+    "Gene expression\n(max-normalised)", 49.6, 42, italic = TRUE)
+}
+
 assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
   header <- strsplit(readLines(path, n = 1L, warn = FALSE), "\t", fixed = TRUE)[[1L]]
   input <- utils::read.delim(path, skip = 1L, check.names = FALSE, stringsAsFactors = FALSE)

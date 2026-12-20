@@ -44,11 +44,12 @@ stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
-for (label in c("4F", "4G", "4J", "4K", "6F")) {
+for (label in c("4E", "4F", "4I", "4J", "6F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `4F` = 210L, `4G` = 210L, `4J` = 856L, `4K` = 856L, `6F` = 345L)
-  # 4F is the Cyp2d9 knockdown and 4G the Cyp2c38 knockdown, as before 18 December 2026
-  if (label %in% c("4F", "4G")) stopifnot(all(validation$points$gene == c(`4F` = "Cyp2d9", `4G` = "Cyp2c38")[[label]]))
+  n <- switch(label, `4E` = 210L, `4F` = 210L, `4I` = 856L, `4J` = 856L, `6F` = 345L)
+  # 4E is the Cyp2d9 knockdown and 4F the Cyp2c38 knockdown, one letter down from 18-20 December 2026,
+  # when the siRNA schematic left Figure 4 for Figure 3.
+  if (label %in% c("4E", "4F")) stopifnot(all(validation$points$gene == c(`4E` = "Cyp2d9", `4F` = "Cyp2c38")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "6F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
 }

@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3D, 3E, 3G-3I) ###
+### C22:0 ceramide chain specificity (Figure 3F, 3H-3J and Figure S11C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
@@ -7,20 +7,21 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3D   C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#   S11C C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   3E   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   3F   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range.
-#   3G   Delivery is specific: each applied species rises in its own arm and
+#   3H   Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
-#   3H   C22 is also the only applied chain that changed transcription.
-#   3I   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   3I   C22 is also the only applied chain that changed transcription.
+#   3J   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
-# 20 December 2026, first pass: D, I and J were Figures S16C, S16D and S16E until the
+# 20 December 2026, first pass: the chain axis, the delivery panel and the enrichment
+# were Figures S16C, S16D and S16E until the
 # figure split gave the chain-length result its own main figure. They are drawn in the
 # main-figure style (msp_theme, manuscript_panel_graphics) rather than the supplementary
 # one; nothing they plot changed. Figure S16 keeps A and B.
@@ -40,6 +41,14 @@
 # would have introduced zonation two figures early, and every letter from C onwards moved
 # up by one.
 #
+# 20 December 2026, third pass. Three changes, all the author's. The Pnpla3 knockout
+# lipidome became 3B. The chain-axis replication left the main figure for Figure S11C
+# ("move current panel C (the one with independent wild type validation) to supp, because
+# very similar conceptually to current B"), joining the acyl-chain decomposition panels;
+# it is still drawn here, in the main-figure style, because nothing about the panel
+# changed but its destination. And an siRNA schematic and a knockdown-efficiency panel
+# went in ahead of the enzyme panel, which is why the letters here end at 3J.
+#
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
 # chromatin factors (HSD17B8, DIDO1, KAT5, SETD1A), which is the promoter-
@@ -56,7 +65,8 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure3/ (A, C, F, G) and tables to
+# Writes panels to results/figure_panels/Figure3/ (F, H, I, J) and
+# results/figure_panels/FigureS11/ (C), and tables to
 # results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -83,6 +93,8 @@ out_tab <- repo("results/current/03_sphingolipid_chain_length_and_sex_bias",
                 "chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/Figure3")
+panel_supp <- repo("results/figure_panels/FigureS11")
+for (d in c(panel_main, panel_supp)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
@@ -171,7 +183,7 @@ x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
-## ---- 3C: the chain axis in vivo, and the same axis in an independent cohort -
+## ---- S11C: the chain axis in vivo, and the same axis in an independent cohort
 ##
 ## Grey is the FCG lipidome (gonadal males versus gonadal females); black is CF453,
 ## an independent wild-type cohort of ordinary males and females, standard diet only.
@@ -199,7 +211,7 @@ write.csv(curves, file.path(out_tab, "cf453_sex_effect_by_nacyl_chain.csv"), row
 
 rho_label <- sprintf("\u03c1 = %.2f", unname(rep_rho$estimate))
 
-p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
+p_s11c <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
   geom_line(linewidth = 0.4) +
   geom_point(shape = 16, size = 1.5) +
@@ -221,9 +233,9 @@ p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3D"), 62, 54)
+manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS11C"), 62, 54)
 
-## ---- 3D: each enzyme removes its own end of the chain axis ------------------
+## ---- 3F: each enzyme removes its own end of the chain axis ------------------
 ##
 ## The double dissociation of Task 24. Cers6 makes C16 ceramide and is female-biased
 ## in vivo; Elovl1 supplies very-long-chain acyl-CoA and is male-biased. Each knockdown
@@ -256,7 +268,7 @@ kd_x <- range(kd_chain$C)
 ## Table S15 are "X vs Neg2"), so the control is the zero line rather than a sixth
 ## curve. It was named in the key on 20 December 2026 and James asked the same day
 ## for that line to go; the legend in the manuscript still says what zero is.
-p_3e <- ggplot(kd_chain, aes(C, median_t)) +
+p_3f <- ggplot(kd_chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
   geom_line(data = kd_named, aes(colour = arm, linetype = arm), linewidth = 0.45) +
@@ -286,9 +298,9 @@ p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   msp_theme()
 
 ## James, 20 December 2026: "make D 20% narrower" -- 62 mm -> 49.6 mm, height unchanged.
-manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3E"), 49.6, 54)
+manuscript_panel_graphics(p_3f, file.path(panel_main, "Figure3F"), 49.6, 54)
 
-## ---- 3F: the loading is specific -------------------------------------------
+## ---- 3H: the loading is specific -------------------------------------------
 ##
 ## Each applied species against every arm of the ceramide chain series. The diagonal
 ## is the lipid that was applied; everything off it is what that treatment did to the
@@ -317,7 +329,7 @@ load_m <- load_m[!is.na(load_m$arm) & !is.na(load_m$species), ]
 write.csv(load_m[order(load_m$arm, load_m$species), c("arm", "species", "logFC", "adj.P.Val", "own")],
           file.path(out_tab, "applied_species_loading_matrix.csv"), row.names = FALSE)
 
-p_3g <- ggplot(load_m, aes(arm, species)) +
+p_3h <- ggplot(load_m, aes(arm, species)) +
   geom_point(aes(size = abs(logFC), fill = logFC), shape = 21, stroke = 0.25, colour = "grey30") +
   geom_text(data = load_m[load_m$own, ], aes(label = sprintf("%.1f", logFC)),
             size = msp_fs, family = manuscript_panel_font, colour = "white", fontface = "bold") +
@@ -350,14 +362,14 @@ p_3g <- ggplot(load_m, aes(arm, species)) +
         legend.margin = margin(0, 0, 0, 0),
         legend.box.spacing = unit(1.2, "mm"))
 
-manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 62, 50)
+manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 62, 50)
 
-## ---- 3G: C22 is the only applied chain that changed transcription ----------
+## ---- 3I: C22 is the only applied chain that changed transcription ----------
 ##
 ## The lower half of the old stacked 3A. Its upper half was the FCG chain curve,
 ## which is now the grey reference curve of 3D.
 
-p_3h <- ggplot(applied, aes(C, total)) +
+p_3i <- ggplot(applied, aes(C, total)) +
   geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
   geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
   geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
@@ -370,9 +382,9 @@ p_3h <- ggplot(applied, aes(C, total)) +
   msp_theme()
 
 ## Widened from 56 mm: at that width the x axis title was clipped (James, 20 December 2026).
-manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 64, 44)
+manuscript_panel_graphics(p_3i, file.path(panel_main, "Figure3I"), 64, 44)
 
-## ---- 3H: delivery does not explain the response ----------------------------
+## ---- the delivery control, kept as a table only -----------------------------
 
 lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_lip, sum)
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
@@ -400,10 +412,10 @@ write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = 
 ## delivery_versus_response.csv and Table S31, and the Results still make the point from
 ## the table. Nothing is lost but the panel.
 
-## ---- 3I: what the C22:0 response is ----------------------------------------
+## ---- 3J: what the C22:0 response is ----------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure 3I")
+  message("msigdbr/fgsea unavailable: skipping Figure 3J")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -427,7 +439,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
   ## female, then change the way the data are shown." They were up and down, which the
   ## sign of the enrichment score already says: the bars run left and right of zero. One
   ## neutral fill, and the key goes with the colours it explained.
-  p_s14e <- ggplot(sig, aes(NES, pathway)) +
+  p_3j <- ggplot(sig, aes(NES, pathway)) +
     geom_col(width = 0.72, fill = "grey75", colour = "black", linewidth = 0.2) +
     geom_vline(xintercept = 0, linewidth = 0.3) +
     scale_x_continuous(labels = function(x) sub("-", "−", x)) +
@@ -435,7 +447,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     msp_theme() +
     theme(axis.text.y = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3I"), 78, 62)
+  manuscript_panel_graphics(p_3j, file.path(panel_main, "Figure3J"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------
