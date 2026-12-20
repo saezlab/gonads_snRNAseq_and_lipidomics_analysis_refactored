@@ -7,7 +7,7 @@
     "4": "ABCDEFGHIJ",
     "5": "ABCDEFGH",
     "6": "ABCDEFGHIJK",
-    "S1": "ABCDEFGH",
+    "S1": "ABCDEFGHI",
     "S2": "ABCD",
     "S3": "AB",
     "S4": "ABCDEFGH",
@@ -1349,6 +1349,25 @@
       ],
       "producer": "saved_manuscript_panels",
       "note": "The displayed p values and R² come from the saved class regression. The plotted trend in each scatter is the marginal fit."
+    },
+    {
+      "refs": [
+        "FigS1I"
+      ],
+      "sections": [
+        "01"
+      ],
+      "title": "Lipid classes below the Figure 1D display threshold",
+      "state": "output",
+      "workflows": [
+        "03"
+      ],
+      "assets": [
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
+      ],
+      "producer": "saved_manuscript_panels",
+      "note": "Every species of the ten classes the Figure 1D class enrichment does not test, because each holds fewer than lipid_class_min_species (5) species. Classes are taken by Figure 1D's own rule, the name before the first bracket, and ordered by their strongest species. The threshold is the decoupleR minsize of the Workflow 03 enrichment, so it reflects how many species the export annotates rather than how large their effects are: SHexCer(34:2;O2) has the 7th largest |t| of all 1,254 features and three Hex3Cer species are inside the top 15 per cent, while CoQ, Hex2Cer and the second SHexCer are flat. Open points are above BH q = 0.05. Uridine-5-diphosphoacetylglucosamine is a nucleotide sugar rather than a lipid; it is in the export and so in the panel, shown as UDP-GlcNAc."
     },
     {
       "refs": [

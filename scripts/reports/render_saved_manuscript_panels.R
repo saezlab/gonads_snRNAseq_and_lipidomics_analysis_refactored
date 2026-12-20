@@ -3,6 +3,7 @@ if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 suppressPackageStartupMessages(source("scripts/core/data_loading.R"))
+source("scripts/core/lipid_classes.R")
 source("scripts/core/cf453_manuscript_panels.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/saved_panels_common.R")
@@ -11,7 +12,7 @@ source("scripts/reports/saved_panels_expression.R")
 source("scripts/reports/saved_panels_networks.R")
 source("scripts/reports/saved_panels_zonation.R")
 
-saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", paste0("S1", LETTERS[1:8]),
+saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", paste0("S1", LETTERS[1:9]),
   "S2A", "S11A", "S11B", "S24B"), expression = c("2B", "2C", "2D", "2F", "4D", "S4G", "S5B", "S6A", "S6B", "S6C"),
   networks = c("3A", "3B", "3C", "3F", "3J", "3K", "5F", "S13A", "S14E"),
   zonation = c("4C", "5A", "5B", "5C", "5D", "S19C", "S18A", "S23A"))

@@ -526,6 +526,7 @@ PANELS = [
  ("S1", "F", "SM structural regression", ["FCG_LIP"], "n = 59 species", "FigS1F"),
  ("S1", "G", "BMP structural regression", ["FCG_LIP"], "n = 22 species", "FigS1G"),
  ("S1", "H", "PG structural regression", ["FCG_LIP"], "n = 48 species", "FigS1H"),
+ ("S1", "I", "Lipid classes below the Figure 1D display threshold", ["FCG_LIP"], "22 species in 10 classes", "FigS1I"),
  ("S2", "A", "TG structural regression", ["FCG_LIP"], "n = 180 species", "FigS2A"),
  ("S2", "B", "XO vs XX female lipid t vs FCG chromosomal t", ["XO", "FCG_LIP_CHR"], "n = 14 and 10", "FigS2B"),
  ("S2", "C", "Comparison with published mouse liver lipidomes", ["FCG_LIP", "PUBMOUSE"], "-", "FigS2C"),

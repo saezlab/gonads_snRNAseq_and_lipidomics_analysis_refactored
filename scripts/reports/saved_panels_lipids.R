@@ -230,6 +230,63 @@ msp_lipid_chains <- function(io, paths, length_only) {
   msp_panel(p, list(points = points, all_chain_statistics = s, displayed_chain_statistics = show), 96, 139)
 }
 
+# Figure S1I: the classes Figure 1D cannot show. Figure 1D's rows are the Workflow 03 class
+# enrichment, which tests a class only when it holds at least lipid_class_min_species species
+# (5, scripts/core/lipid_classes.R; it is the decoupleR minsize, not a drawing rule, so lowering
+# it would change every class score and the BH correction with them). Ten classes fall below it.
+# The threshold is about how many species the export annotates, not how large their effects are:
+# of these 22 species SHexCer(34:2;O2) has the 7th largest |t| in the whole 1,254-feature
+# lipidome and three Hex3Cer species are inside the top 15%, while others are flat. The panel
+# shows all of them with their rank, so both halves of that are visible.
+# Uridine-5-diphosphoacetylglucosamine is a nucleotide sugar, not a lipid; it is in the export
+# and so in this panel, under its usual abbreviation.
+msp_sparse_lipid_classes <- function(io, paths) {
+  tt <- msp_lipid_effects(io, paths, "Testes vs Ovaries")
+  tested <- io$csv(file.path(paths$lipid, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
+  # Figure 1D takes the class from the name before the first bracket; the repository's shared rule
+  # (harmonised_lipid_class) does the same but also folds the CoQ homologues into one class, which is
+  # what keeps CoQ8 and CoQ9 together here. The two rules select exactly the same species, asserted
+  # below, so this panel is still the complement of Figure 1D.
+  tt$lipid_class <- harmonised_lipid_class(tt$ID)
+  tt$abs_t_rank <- rank(-abs(tt$t), ties.method = "min")
+  figure_1d <- sub("[(].*", "", tt$ID) %in% tested
+  d <- tt[!tt$lipid_class %in% tested, c("ID", "lipid_class", "logFC", "t", "P.Value", "adj.P.Val", "abs_t_rank")]
+  counts <- table(d$lipid_class)
+  stopifnot(nrow(d) > 0L, max(counts) < lipid_class_min_species, setequal(d$ID, tt$ID[!figure_1d]))
+  d$label <- ifelse(d$ID == "Uridine-5-diphosphoacetylglucosamine", "UDP-GlcNAc", d$ID)
+  d$group <- ifelse(d$t > 0, "Testes", "Ovaries")
+  d$significant <- d$adj.P.Val <= .05
+  d$species_in_class <- as.integer(counts[d$lipid_class])
+  # Classes by their strongest species, species by effect within the class, so the rows read
+  # downwards from the largest male bias to the largest female bias.
+  strongest <- tapply(abs(d$t), d$lipid_class, max)
+  d <- d[order(-strongest[d$lipid_class], -d$t), ]
+  d$label <- factor(d$label, levels = rev(d$label))
+  limits <- range(c(0, d$t)) * 1.08   # zero always in view; no empty half when one side is longer
+  points <- ggplot2::ggplot(d, ggplot2::aes(t, label)) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .25) +
+    ggplot2::geom_point(ggplot2::aes(colour = group, fill = group, shape = significant), size = 1.5, stroke = .45) +
+    ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+    ggplot2::scale_fill_manual(values = GONADAL_COLORS, guide = "none") +
+    ggplot2::scale_shape_manual(values = c(`TRUE` = 21L, `FALSE` = 1L), guide = "none") +
+    ggplot2::coord_cartesian(xlim = limits) +
+    ggplot2::labs(x = "Gonadal sex bias (t)", y = NULL) + msp_theme(7) +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
+      plot.margin = ggplot2::margin(2, .6, 2, 2, "mm"))
+  ranks <- ggplot2::ggplot(d, ggplot2::aes(y = label)) +
+    ggplot2::geom_text(ggplot2::aes(x = 0, label = format(abs_t_rank, big.mark = ",", trim = TRUE)),
+      family = manuscript_panel_font, size = 6 / ggplot2::.pt) +
+    ggplot2::facet_grid(~"|t| rank\nof 1,254\n ") +
+    ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = 0, labels = "") +
+    ggplot2::labs(x = " ", y = NULL) + msp_theme(7) +
+    ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+      axis.text.y = ggplot2::element_blank(), strip.background = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
+      plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
+  plot <- patchwork::wrap_plots(points, ranks, nrow = 1, widths = c(4.4, 1))
+  msp_panel(plot, list(species = d), 92, 86)
+}
+
 msp_diet_reference <- function(io, paths) {
   effects <- cf453_manuscript_lipid_contrasts(io$csv(paths$diet))
   tt <- msp_lipid_effects(io, paths, "Testes vs Ovaries")
@@ -268,6 +325,7 @@ msp_lipids <- function(panel, io, paths) {
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
   if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))
+  if (panel == "S1I") return(msp_sparse_lipid_classes(io, paths))
   if (panel %in% c("S11A", "S11B")) return(msp_lipid_chains(io, paths, panel == "S11B"))
   if (panel == "S24B") return(msp_diet_reference(io, paths))
   result <- switch(panel,
