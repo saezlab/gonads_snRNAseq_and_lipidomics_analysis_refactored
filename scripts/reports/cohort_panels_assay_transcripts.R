@@ -91,7 +91,11 @@ assay_april_markers <- function(input, zone_markers = NULL) {
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
 # expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
 # csb334_elovl_arm_depletion.R). Sample labels elsewhere keep the name as ordered.
-# Greyscale: red and blue are reserved for female and male.
+# Colour: red is the female-biased enzyme and blue the male-biased one, which is what red
+# and blue mean throughout this paper. In FCG hepatocytes Cers6 has gonadal t -9.61 and
+# Elovl1 +5.48, both null on chromosomal sex (Table S3), so the colour is each enzyme's own
+# sex bias rather than a label for two genes (James, 20 December 2026: "are cers6 and elovl1
+# sex biased in their expression? if so, you can make them red and blue").
 assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl3")) {
   counts <- input$counts
   condition <- input$metadata$condition
@@ -111,8 +115,9 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
     dplyr::group_by(facet) |>
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
-  assay_scaled_box(points, tests, stats::setNames(rep("grey35", length(genes)), names(genes)),
-    "Gene expression\n(max-normalised)", 49.6, 42, italic = TRUE)
+  colours <- c(Cers6 = unname(GONADAL_COLORS[["Ovaries"]]), Elovl1 = unname(GONADAL_COLORS[["Testes"]]))
+  assay_scaled_box(points, tests, colours[names(genes)], "Gene expression\n(max-normalised)",
+    49.6, 42, italic = TRUE)
 }
 
 assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {

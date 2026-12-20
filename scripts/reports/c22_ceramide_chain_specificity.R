@@ -98,8 +98,15 @@ for (d in c(panel_main, panel_supp)) dir.create(d, recursive = TRUE, showWarning
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
-## No panel in this figure encodes sex by colour, so everything here is greyscale;
-## HIGHLIGHT marks the C22 point or label that the panel is about.
+## One panel here earns them. In 3F the two named arms are the two enzymes that set the
+## ends of the chain axis, and each carries the sex bias of the end it makes: in FCG
+## hepatocytes Cers6 is female-biased (gonadal t -9.61) and Elovl1 male-biased (+5.48),
+## both null on chromosomal sex (+0.71, -0.15; Table S3). So the colour is the enzyme's
+## own sex bias, not a label for two genes, and James asked for it on that condition:
+## "are cers6 and elovl1 sex biased in their expression? if so, you can make them red
+## and blue". Everything else in the script stays greyscale.
+FEMALE    <- "#e54141"
+MALE      <- "#4173d8"
 HIGHLIGHT <- "black"
 GREY      <- "grey75"
 
@@ -273,20 +280,19 @@ p_3f <- ggplot(kd_chain, aes(C, median_t)) +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
   geom_line(data = kd_named, aes(colour = arm, linetype = arm), linewidth = 0.45) +
   geom_point(data = kd_named, aes(colour = arm), shape = 16, size = 1.5) +
-  ## James, 20 December 2026: not red and blue. Those mean female and male in every other
-  ## panel of Figures 3 and 7, and here they would have meant two enzymes -- arbitrarily,
-  ## since both enzymes make female-biased chains. Both named arms are black and are told
-  ## apart by line type, which survives at 7 pt where two greys would not; the other three
-  ## arms stay light grey, so the only coding left in the panel is "named arm vs the rest".
-  scale_colour_manual(values = c(Cers6 = "black", Elovl1 = "black"), guide = "none") +
+  ## Red is the female-biased enzyme and blue the male-biased one, which is what red and
+  ## blue mean everywhere else in this paper; see the palette note at the top. The line
+  ## types are kept from the black version: they cost nothing and they keep the two arms
+  ## apart in greyscale print. The other three arms stay light grey.
+  scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
   scale_linetype_manual(values = c(Cers6 = "solid", Elovl1 = "22"), guide = "none") +
-  ## Both arms are black now, so the key has to show the line itself: a short sample of
-  ## each type, then the name. Colour alone no longer tells the two labels apart.
+  ## The key shows the line itself, so that the reader can match either the colour or the
+  ## dash to a curve.
   annotate("segment", x = kd_x[1] + 0.2, xend = kd_x[1] + 1.7, y = c(-11.4, -13.6),
-           yend = c(-11.4, -13.6), colour = "black", linewidth = 0.45,
+           yend = c(-11.4, -13.6), colour = c(FEMALE, MALE), linewidth = 0.45,
            linetype = c("solid", "22")) +
   annotate("text", x = kd_x[1] + 2.1, y = c(-11.4, -13.6), hjust = 0, size = msp_fs,
-           family = manuscript_panel_font, colour = "black",
+           family = manuscript_panel_font, colour = c(FEMALE, MALE),
            fontface = "italic",
            label = c("Cers6 knockdown", "Elovl1 knockdown")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
@@ -367,22 +373,34 @@ manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 62, 50)
 ## ---- 3I: C22 is the only applied chain that changed transcription ----------
 ##
 ## The lower half of the old stacked 3A. Its upper half was the FCG chain curve,
-## which is now the grey reference curve of 3D.
+## which is now FigureS11C.
+##
+## Drawn along a continuous chain-length axis until 20 December 2026, when James asked
+## for a layout with less empty space: three arms on an axis running 15 to 27 carbons
+## left most of the panel blank, and one of the three values is 1,726 against 2 and 0,
+## so the y axis was blank too. Three horizontal bars on the arms themselves use the
+## space, keep the chain order top to bottom, and put each count where it is read. The
+## chain-length axis survives where it is doing work, in 3F and S11C.
 
-p_3i <- ggplot(applied, aes(C, total)) +
-  geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
-  geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
-  geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
+applied <- applied[order(applied$C), ]
+applied$arm <- factor(c("C16-Cer" = "C16:0 Cer", "C22-Cer" = "C22:0 Cer",
+                        "C24-Cer" = "C24:1 Cer")[applied$contrast],
+                      levels = rev(c("C16:0 Cer", "C22:0 Cer", "C24:1 Cer")))
+
+p_3i <- ggplot(applied, aes(total, arm)) +
+  geom_col(aes(fill = C == 22), width = 0.62, colour = "black", linewidth = 0.2) +
+  geom_text(aes(label = format(total, big.mark = ",")), hjust = -0.2, size = msp_fs,
             family = manuscript_panel_font) +
-  scale_colour_manual(values = c("TRUE" = HIGHLIGHT, "FALSE" = "grey55"), guide = "none") +
-  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
-  scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
-                     expand = expansion(mult = c(0, 0))) +
-  labs(x = "Applied N-acyl chain length (carbons)", y = "Genes changed in vitro") +
-  msp_theme()
+  scale_fill_manual(values = c("TRUE" = "grey25", "FALSE" = "grey80"), guide = "none") +
+  ## The axis runs past the largest bar so that its label, the widest of the three, stays
+  ## inside the panel; only 0 and 2,000 are ticked.
+  scale_x_continuous(limits = c(0, 2500), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
+                     expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Genes changed in vitro", y = NULL) +
+  msp_theme() +
+  theme(axis.text.y = element_text(size = 6.5))
 
-## Widened from 56 mm: at that width the x axis title was clipped (James, 20 December 2026).
-manuscript_panel_graphics(p_3i, file.path(panel_main, "Figure3I"), 64, 44)
+manuscript_panel_graphics(p_3i, file.path(panel_main, "Figure3I"), 49.6, 30)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
