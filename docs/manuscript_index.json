@@ -275,7 +275,7 @@
       "sections": [
         "01"
       ],
-      "title": "Mouse liver gonadal effect versus human plasma menopause effect",
+      "title": "Mouse and human lipid-class means and direction agreement",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -287,7 +287,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "The scatter compares mouse Testes minus Ovaries with human post- versus pre-menopause at ages 40–60 using the matched Table S3b."
+      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. The panel shows class means only; the per-class n and direction agreement stay in its source data and in Figure S3A."
     },
     {
       "refs": [
@@ -309,27 +309,6 @@
         "scripts/reports/cohort_panels_plasma.R"
       ],
       "note": "Averages all matched sphingomyelin compositions in each inferred chain-length bin. The bands identify C22 in mouse and C24 in human."
-    },
-    {
-      "refs": [
-        "Fig1L"
-      ],
-      "sections": [
-        "01"
-      ],
-      "title": "Mouse and human lipid-class means and direction agreement",
-      "state": "output",
-      "producer": "19",
-      "workflows": [
-        "03"
-      ],
-      "replay_source_tables": [
-        "TableS3b"
-      ],
-      "assets": [
-        "scripts/reports/cohort_panels_plasma.R"
-      ],
-      "note": "Displays class means across the matched Table S3b species for three contrasts and class-wise direction agreement for each human contrast against the mouse effect."
     },
     {
       "refs": [

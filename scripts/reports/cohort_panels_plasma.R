@@ -1,4 +1,4 @@
-# Figure 1J–L and S3A from the rebuilt human plasma lipid comparison.
+# Figure 1J–K and S3A from the rebuilt human plasma lipid comparison.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
 
 plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
@@ -82,7 +82,8 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
   msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 68, 66)  # 1K widened when 1J was dropped
 }
 
-# Figure 1L shows the class means only; the per-class n and direction agreement stay in its source data.
+# Figure 1J (the class panel, 1L before 20 December 2026) shows the class means only; the per-class n
+# and direction agreement stay in its source data.
 # Figure S3A keeps them as a text block beside the bars (agreement = TRUE).
 plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
   classes <- matched |>
@@ -121,7 +122,7 @@ plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
-  # 1L: widened when 1J was dropped from the bottom row (20 December 2026).
+  # The class panel: widened when the species scatter was dropped from the row (20 December 2026).
   if (!agreement_text) return(msp_panel(means, list(classes = classes), 99, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
@@ -152,13 +153,12 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
       dois[["sex-effects"]], dois[["figure-data"]]))
   colors <- get_color_palette("gonadal")
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]])
-  if (any(c("1L", "S3A") %in% panels)) classes <- plasma_class_panel(matched, palette)
-  if ("1J" %in% panels) {
-    meno <- plasma_scatter_data(matched, "meno")
-    result$panels[["1J"]] <- msp_panel(plasma_scatter_plot(meno, palette), meno, 42 * 1.2, 66)  # 20% wider
-  }
+  if (any(c("1J", "S3A") %in% panels)) classes <- plasma_class_panel(matched, palette)
+  # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel
+  # took its letter, so 1J is the class panel and 1K keeps its own. Figure S3A still
+  # draws both scatters through plasma_scatter_data()/plasma_scatter_plot().
+  if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
   if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
-  if ("1L" %in% panels) result$panels[["1L"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
