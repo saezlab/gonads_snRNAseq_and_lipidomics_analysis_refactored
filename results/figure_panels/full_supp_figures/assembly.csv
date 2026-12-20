@@ -59,7 +59,7 @@ S14,D,FigS14D,4,1,panel,output,Cyp2d9 knockdown RNA expression,../FigureS14/Figu
 S14,E,FigS14E,4,2,panel,output,Cyp2d9 in vitro lipid concordance,../FigureS14/FigureS14E.pdf,7f0098b6229b7da3d1b5e215a4e97d788be525c805e5b47f0d8fe5e6d5294bf9,55.5018,14.0000,48.1388,54.4804,0.8171
 S15,A,FigS15A,1,1,placeholder,partial,Lipid response scored against predicted knockdown effects,,,19.5000,231.8505,61.3083,42.1495,0.7664
 S15,B,FigS15B,2,1,panel,output,Transcript checks for prespecified knockdown designs,../FigureS15/FigureS15B.pdf,da8cb299da154cbddc104db279c818a7a0ffa10bbc45f02f5b1e839b40a246ca,19.5000,179.8365,114.9532,47.5140,0.7664
-S15,C,FigS15C,3,1,panel,output,Knockdown efficiency and lipid outcomes across siRNA rounds,../FigureS15/FigureS15C.pdf,4f01c3cfdcd640cb159ee86c8c4aaef25d5c087074d4e5cefe003d4fd767bad5,19.5000,87.4719,133.2839,87.8647,0.7664
+S15,C,FigS15C,3,1,panel,output,Knockdown efficiency and lipid outcomes across siRNA rounds,../FigureS15/FigureS15C.pdf,16a8435bbe2b947ffbdbcd00ed2f9671b062597669db13a5dbd93bd36ba2fef3,19.5000,87.4719,133.2839,87.8647,0.7664
 S15,D,FigS15D,4,1,panel,output,Shared and target-specific transcript response after knockdown,../FigureS15/FigureS15D.pdf,f0d7d181a48b06a106a84dfa1ea4a16b9e2a43ce59f69c4c2c34135cbdbc9045,19.5000,14.0000,134.1120,68.9719,0.7664
 S16,A,FigS16A,1,1,panel,output,Bulk RNA response to lipid treatment of primary hepatocytes,../FigureS16/FigureS16A.pdf,2c8c4abbe218855de4af9736f2cd393fa6a04e6594de1e05713bf713e07269bd,19.5000,175.2222,164.7472,98.7778,1.0000
 S16,B,FigS16B,2,1,panel,output,Body and liver weight of the Cyp2c38 hetKO omics mice,../FigureS16/FigureS16B.pdf,c89dbd016fc730cc35452d88fa58f2999c0120ac8f7d4f660cf4e902930b0547,19.5000,89.9361,71.9667,80.7861,1.0000
@@ -96,3 +96,8 @@ S24,B,FigS24B,2,1,panel,output,Baseline gonadal effects of strongly diet-respons
 S24,C,FigS24C,2,2,panel,output,Diet-by-sex lipid effects adjusted for body weight,../FigureS24/FigureS24C.pdf,da16e4c0ca746ff1f8107476d742bf53d165b9547bce66c55560b1330c094d40,101.0212,118.0514,55.4467,62.7339,0.8981
 S24,D,FigS24D,3,1,panel,output,Sex difference of each lipid class on each diet,../FigureS24/FigureS24D.pdf,ebc69fe18e76aae93f89f99c9c064bfc48229acf3f42edd51dfe09235cffada8,19.5000,72.3625,90.6157,41.1889,0.8981
 S24,E,FigS24E,4,1,panel,output,Agreement of gene–lipid associations with the FCG cohort,../FigureS24/FigureS24E.pdf,d22f3844cfbba32fcc32c1c5f0ea28f7709e6a9b4810228b47c69385056907c0,19.5000,14.0000,80.7937,53.8625,0.8981
+S25,A,FigS25A,1,1,panel,output,CF453 single-nucleus atlas after filtering,../FigureS25/FigureS25A.pdf,9d7649f99b00a849e1a43d9d64e602e3627d52297dd756b50904636fe6ee3742,19.5000,206.2667,69.4972,67.7333,1.0000
+S25,B,FigS25B,2,1,panel,output,Marker expression of the nine retained clusters,../FigureS25/FigureS25B.pdf,3ea3e5b73f7f0e08a11c4f34ac1b2a5f741b2d57738c4e9632c56ba1b854ce3e,19.5000,153.7889,148.1667,47.9778,1.0000
+S25,C,FigS25C,3,1,panel,output,Cell-type composition of each mouse,../FigureS25/FigureS25C.pdf,ec6ce02764a3737a5bc11ff74aa7c70758bcdb2e5155c884db51ae910353f3fe,19.5000,109.4250,148.1667,39.8639,1.0000
+S25,D,FigS25D,4,1,panel,output,Agreement with the scANVI reference labels,../FigureS25/FigureS25D.pdf,92b8e54460e68f239b73c1a71a1e13427bc447a674aa8050d1ca05387c9f330a,19.5000,38.9556,69.4972,65.9694,1.0000
+S25,E,FigS25E,4,2,panel,output,Clusters removed before annotation,../FigureS25/FigureS25E.pdf,a1b2c6672f4c9b983c3eff99b720f2f894077f324430ff01f480a58d68c42d08,100.4972,49.1861,69.4972,55.7389,1.0000

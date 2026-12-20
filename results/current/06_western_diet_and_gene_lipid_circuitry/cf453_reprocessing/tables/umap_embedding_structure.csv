@@ -1,0 +1,9 @@
+"quantity","value"
+"hepatocyte nuclei",272037
+"animals",28
+"two-lobe agreement with sex",0.9982
+"two-lobe agreement with sequencing run",0.5055
+"two-lobe agreement with diet",0.5019
+"median |r|, per-animal leading UMAP axis vs genes detected",0.7305
+"minimum of that |r| across animals",0.0013
+"maximum of that |r| across animals",0.8017

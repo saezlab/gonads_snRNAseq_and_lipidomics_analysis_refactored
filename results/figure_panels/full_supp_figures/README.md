@@ -38,6 +38,7 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | [Figure S22](FigureS22.pdf) | ABC | S22 | 100% |
 | [Figure S23](FigureS23.pdf) | ABC | S23 | 100% |
 | [Figure S24](FigureS24.pdf) | ABCDE | S24 | 90% |
+| [Figure S25](FigureS25.pdf) | ABCDE | S25 | 100% |
 
 ## Placeholders
 

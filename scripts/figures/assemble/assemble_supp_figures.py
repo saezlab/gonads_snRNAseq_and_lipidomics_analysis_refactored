@@ -12,8 +12,13 @@
 # one script could feed several figures and this file renumbered them in dict
 # order, so resizing a panel silently moved panels between figures.
 import subprocess, glob, os, re, shutil, sys
-P='/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels'
-OUT='/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures'
+# fcgl_paper/supp_figures moved under fcgl_paper/misc/data/ on 2026-12-12 (the same move
+# fcgl_paths.R's FCGL_ROOT follows). These two paths kept the pre-move location until
+# 2026-12-20, so every figure_sN.R's trailing call to this script found no panels and
+# silently printed an empty list. FCGL_ROOT overrides the default, as in the R scripts.
+ROOT=os.environ.get('FCGL_ROOT','/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data')
+P=os.path.join(ROOT,'supp_figures/.build/panels')
+OUT=os.path.join(ROOT,'supp_figures')
 PW_MM=6.27*25.4; M=3.0; W=W0=PW_MM-2*M; HMAX=246.2; GAP=4.0; LAB=5.0; LABPT=9    # content width, margin, gap, label space (mm)
 FONT=os.path.expanduser('~/.local/share/fonts/arial/')
 # Panels per figure, in layout order. A string is a panel letter ('A-D' is one
@@ -46,7 +51,8 @@ FIGS={
  21:['A','B'],
  22:[('A','Full-section MALDI + Cyp2f2 FISH images'),('B','Targeted MALDI-MS/MS (data pending)'),('C','Positive-mode MALDI (data pending)'),'D',('E','Sorted hepatocytes: lipidomes (data pending)')],
  23:['A',('B','Xenium Aox3 images'),'C'],
- 24:['A','B']}
+ 24:['A','B'],
+ 25:['A','B','C','D','E']}
 def size(f):
     o=subprocess.run(['pdfinfo',f],capture_output=True,text=True).stdout
     m=re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',o); return float(m[1])*25.4/72,float(m[2])*25.4/72

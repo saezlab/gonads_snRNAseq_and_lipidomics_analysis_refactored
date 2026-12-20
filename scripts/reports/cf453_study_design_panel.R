@@ -7,8 +7,11 @@
 #   size      length scales with the cube root of the mean liver weight, so drawn volume scales with weight
 #   droplets  number scales with the mean macrovesicular steatosis score (0 on SD in both sexes)
 # Droplet positions are random and carry no information. The liver and the instrument are redrawn from the icons in Figure 1A.
-# The UMAP is an icon (data/cohorts/cf453/artwork/umap_icon.png, from the first version of the panel): it stands for
-# sci-RNA-seq and is not computed from the reprocessed nuclei.
+# The UMAP is the real embedding of the 345,861 reprocessed nuclei, drawn here from
+# data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz} - the same two files Figure S25A uses.
+# Hepatocytes are black and every other cell type one grey, so the thumbnail says which nuclei the rest of Figure 6
+# goes on to use. It replaced the hand-drawn icon (data/cohorts/cf453/artwork/umap_icon.png) on 2026-12-20; the icon
+# is kept only so the panel can still be drawn if the coordinate export is ever absent.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
 source("scripts/config/analysis_release.R")
@@ -161,6 +164,34 @@ sdp_plot <- function(g, umap) {
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }
 
+# The UMAP thumbnail: the real embedding, rendered to a raster here rather than read from a stored image, so the panel
+# stays reproducible from the two tracked nucleus files. Hepatocytes black, every other cell type one grey. Drawn in a
+# random order so no cell type is systematically painted over another, and off-screen at 300 dpi because the thumbnail
+# occupies about 13 mm in the finished panel and a vector layer of 345,861 points cannot be opened in Illustrator.
+sdp_umap_raster <- function(coords = "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
+                            nuclei = "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
+                            fallback = "data/cohorts/cf453/artwork/umap_icon.png") {
+  if (!file.exists(coords) || !file.exists(nuclei)) {
+    message("UMAP coordinates absent; falling back to the hand-drawn icon ", fallback)
+    return(grDevices::as.raster(png::readPNG(fallback)))
+  }
+  xy <- utils::read.csv(coords, stringsAsFactors = FALSE)
+  ct <- utils::read.csv(nuclei, stringsAsFactors = FALSE)[, c("X", "sample", "cell_type")]
+  d <- merge(xy, ct, by = c("X", "sample"))
+  stopifnot(nrow(d) == nrow(xy))
+  set.seed(1L)
+  d <- d[sample.int(nrow(d)), ]
+  colour <- grDevices::adjustcolor(ifelse(d$cell_type == "Hepatocytes", "#000000", "#B3B3B3"), alpha.f = .35)
+  file <- tempfile(fileext = ".png")
+  on.exit(unlink(file), add = TRUE)
+  grDevices::png(file, width = 1000L, height = 1000L, res = 300L, bg = "white", type = "cairo")
+  old <- graphics::par(mar = c(0, 0, 0, 0))
+  graphics::plot(d$umap_1, d$umap_2, pch = 16L, cex = .12, col = colour, asp = 1, axes = FALSE, ann = FALSE)
+  graphics::par(old)
+  grDevices::dev.off()
+  grDevices::as.raster(png::readPNG(file))
+}
+
 sdp_run <- function(args = commandArgs(TRUE)) {
   if (length(args) != 1L || !startsWith(args, "--output=")) stop("Supply --output=FRESH_DIRECTORY.", call. = FALSE)
   output <- analysis_assert_not_approved_output(sub("^--output=", "", args))
@@ -168,7 +199,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE)
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
-  umap <- grDevices::as.raster(png::readPNG("data/cohorts/cf453/artwork/umap_icon.png"))
+  umap <- sdp_umap_raster()
   manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 70.5)
   print(groups)
 }

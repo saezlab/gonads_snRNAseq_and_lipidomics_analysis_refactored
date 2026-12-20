@@ -30,7 +30,8 @@
     "S21": "ABCDE",
     "S22": "ABC",
     "S23": "ABC",
-    "S24": "ABCDE"
+    "S24": "ABCDE",
+    "S25": "ABCDE"
   },
   "table_count": 32,
   "sections": [
@@ -973,10 +974,11 @@
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
         "scripts/reports/cf453_study_design_panel.R",
-        "data/cohorts/cf453/artwork/umap_icon.png",
+        "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is an icon from the first version of the panel, not a result. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
+      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, hepatocytes black and every other cell type one grey, rendered by sdp_umap_raster() from the same two files as Figure S25A; it replaced the hand-drawn icon on 2026-12-20. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
     },
     {
       "refs": [
@@ -2864,6 +2866,89 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
       ],
       "note": "The Figure 3 network and the Figure 5 genes with the sexes pooled, and the Figure 5 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
+    },
+    {
+      "refs": [
+        "FigS25A"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "CF453 single-nucleus atlas after filtering",
+      "state": "output",
+      "producer": "figure_s25",
+      "workflows": [],
+      "assets": [
+        "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
+      ],
+      "note": "Unintegrated UMAP of all 345,861 nuclei from 28 mice, coloured by the five annotated cell types. Coordinates are exported from the deterministic reprocessing (scripts/reports/cf453_reprocessing.R, set.seed(123)), which reproduces cluster_filter.csv, cluster_annotation.csv and every label in nuclei.csv.gz byte for byte."
+    },
+    {
+      "refs": [
+        "FigS25B"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Marker expression of the nine retained clusters",
+      "state": "output",
+      "producer": "figure_s25",
+      "workflows": [],
+      "assets": [
+        "data/cohorts/cf453/reprocessed/cluster_annotation.csv",
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
+      ],
+      "note": "Mean expression of the 15 annotation markers in each of the nine resolution-0.03 clusters that survive filtering."
+    },
+    {
+      "refs": [
+        "FigS25C"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Cell-type composition of each mouse",
+      "state": "output",
+      "producer": "figure_s25",
+      "workflows": [],
+      "assets": [
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
+      ],
+      "note": "Per-sample percentage of nuclei in each cell type for all 28 mice, grouped by sex and diet."
+    },
+    {
+      "refs": [
+        "FigS25D"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Agreement with the scANVI reference labels",
+      "state": "output",
+      "producer": "figure_s25",
+      "workflows": [],
+      "assets": [
+        "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
+        "data/cohorts/cf453/cell_metadata.csv"
+      ],
+      "note": "Cluster labels against the ten scANVI labels for the 286,075 nuclei whose barcodes match between the two tables."
+    },
+    {
+      "refs": [
+        "FigS25E"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Clusters removed before annotation",
+      "state": "output",
+      "producer": "figure_s25",
+      "workflows": [],
+      "assets": [
+        "data/cohorts/cf453/reprocessed/cluster_filter.csv"
+      ],
+      "note": "All 59 resolution-1 clusters with the reason for removal: seven doublet clusters (19,186 nuclei) and one low-gene cluster (12,728 nuclei)."
     },
     {
       "refs": [
