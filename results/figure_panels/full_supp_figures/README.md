@@ -23,29 +23,32 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | [Figure S7](FigureS7.pdf) | ABCDE | S7 | 86% |
 | [Figure S8](FigureS8.pdf) | ABCDE | S8 | 89% |
 | [Figure S9](FigureS9.pdf) | ABCD | S9 | 98% |
-| [Figure S10](FigureS10.pdf) | ABC | S10 | 100% |
-| [Figure S11](FigureS11.pdf) | AB | S11 | 100% |
-| [Figure S12](FigureS12.pdf) | AB | S12 | 100% |
-| [Figure S13](FigureS13.pdf) | AB | S13 | 80% |
-| [Figure S14](FigureS14.pdf) | ABC | S14 | 100% |
-| [Figure S15](FigureS15.pdf) | ABCD | S15 | 77% |
-| [Figure S16](FigureS16.pdf) | ABCDE | S16 | 100% |
-| [Figure S17](FigureS17.pdf) | ABCD | S17 | 84% |
-| [Figure S18](FigureS18.pdf) | AB | S18 | 100% |
-| [Figure S19](FigureS19.pdf) | ABC | S19 | 99% |
-| [Figure S20](FigureS20.pdf) | ABECD | S20 | 100% |
-| [Figure S21](FigureS21.pdf) | ABCDE | S21 | 100% |
-| [Figure S22](FigureS22.pdf) | ABC | S22 | 100% |
+| [Figure S10](FigureS10.pdf) | ABCDEFGHIJK | S10 | 75% |
+| [Figure S11](FigureS11.pdf) | ABC | S11 | 100% |
+| [Figure S12](FigureS12.pdf) | ABC | S12 | 98% |
+| [Figure S13](FigureS13.pdf) | AB | S13 | 100% |
+| [Figure S14](FigureS14.pdf) | AB | S14 | 80% |
+| [Figure S15](FigureS15.pdf) | ABC | S15 | 100% |
+| [Figure S16](FigureS16.pdf) | ABCD | S16 | 77% |
+| [Figure S17](FigureS17.pdf) | AB | S17 | 100% |
+| [Figure S18](FigureS18.pdf) | ABCD | S18 | 84% |
+| [Figure S19](FigureS19.pdf) | AB | S19 | 100% |
+| [Figure S20](FigureS20.pdf) | ABC | S20 | 99% |
+| [Figure S21](FigureS21.pdf) | ABCDE | S21 | 80% |
+| [Figure S22](FigureS22.pdf) | ABCDE | S22 | 100% |
 | [Figure S23](FigureS23.pdf) | ABC | S23 | 100% |
-| [Figure S24](FigureS24.pdf) | ABCDE | S24 | 90% |
-| [Figure S25](FigureS25.pdf) | ABCDE | S25 | 100% |
+| [Figure S24](FigureS24.pdf) | ABC | S24 | 100% |
+| [Figure S25](FigureS25.pdf) | ABCDE | S25 | 90% |
+| [Figure S26](FigureS26.pdf) | ABCDE | S26 | 100% |
 
 ## Placeholders
 
 | Panel | Manuscript panel | Index state | Analysis |
 | --- | --- | --- | --- |
-| S15A | S15A | partial | Lipid response scored against predicted knockdown effects |
-| S17A | S17A | external | Representative Xenium images of pericentral and periportal markers |
-| S17D | S17D | external | Xenium cell segmentation examples |
-| S20B | S20B | external | On-tissue MS/MS identifications |
-| S23B | S23B | external | Xenium images for Aox3 zonation inversion |
+| S10A | S10A | schematic | Pnpla3 knockout mouse design |
+| S10H | S10H | schematic | Schematic of the primary-hepatocyte lipid treatment experiment |
+| S16A | S16A | partial | Lipid response scored against predicted knockdown effects |
+| S18A | S18A | external | Representative Xenium images of pericentral and periportal markers |
+| S18D | S18D | external | Xenium cell segmentation examples |
+| S21B | S21B | external | On-tissue MS/MS identifications |
+| S24B | S24B | external | Xenium images for Aox3 zonation inversion |

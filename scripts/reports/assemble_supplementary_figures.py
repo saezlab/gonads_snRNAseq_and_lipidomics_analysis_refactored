@@ -4,8 +4,8 @@
 Each figure is one A4 page that places the vector panel PDFs in manuscript order with
 their printed letters. A figure listed in SPLITS is divided into separate,
 consecutively numbered figures (every later figure is renumbered and the parts are
-relettered from A); SPLITS is empty since the manuscript adopted that split. A panel without a repository PDF (external artwork or
-pending data) becomes a labelled grey placeholder, so the layout shows what still
+relettered from A); SPLITS is empty since the manuscript adopted that split. A panel without a repository PDF (a schematic drawn in
+Illustrator, other external artwork, or pending data) becomes a labelled grey placeholder, so the layout shows what still
 has to be added by hand. The pages are layout proofs: publication assembly uses
 the individual panels.
 """
@@ -67,7 +67,7 @@ def read_manifest():
 def read_slot(ref, letter, entry, row):
     source = PANEL_ROOT / row["file"] if row else None
     if source is None:
-        if entry.get("state") not in ("external", "partial", "pending"):
+        if entry.get("state") not in ("external", "partial", "pending", "schematic"):
             raise ValueError(f"{ref} has no panel PDF but the manuscript index marks it {entry.get('state')}")
         return Slot(ref, letter, entry)
     raw = source.read_bytes()
@@ -134,6 +134,7 @@ def draw_placeholder(drawing, figure, slot, x, y, scale):
     drawing.rect(x, y, width, height, stroke=1, fill=1)
     drawing.setDash()
     reason = {"external": "External artwork (not in the repository)",
+              "schematic": "Drawn in Illustrator (not in the repository)",
               "partial": "Pending experimental data"}.get(slot.entry.get("state"), "Not in the repository")
     label = f"{figure}{slot.letter}"
     if label != slot.ref.removeprefix("Fig"):
