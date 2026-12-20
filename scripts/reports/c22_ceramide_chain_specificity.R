@@ -253,11 +253,22 @@ kd_x <- range(kd_chain$C)
 p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
-  geom_line(data = kd_named, aes(colour = arm), linewidth = 0.45) +
+  geom_line(data = kd_named, aes(colour = arm, linetype = arm), linewidth = 0.45) +
   geom_point(data = kd_named, aes(colour = arm), shape = 16, size = 1.5) +
-  scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
-  annotate("text", x = kd_x[1] + 0.2, y = c(-11.4, -13.6), hjust = 0, size = msp_fs,
-           family = manuscript_panel_font, colour = c(FEMALE, MALE),
+  ## James, 20 December 2026: not red and blue. Those mean female and male in every other
+  ## panel of Figures 3 and 7, and here they would have meant two enzymes -- arbitrarily,
+  ## since both enzymes make female-biased chains. Both named arms are black and are told
+  ## apart by line type, which survives at 7 pt where two greys would not; the other three
+  ## arms stay light grey, so the only coding left in the panel is "named arm vs the rest".
+  scale_colour_manual(values = c(Cers6 = "black", Elovl1 = "black"), guide = "none") +
+  scale_linetype_manual(values = c(Cers6 = "solid", Elovl1 = "22"), guide = "none") +
+  ## Both arms are black now, so the key has to show the line itself: a short sample of
+  ## each type, then the name. Colour alone no longer tells the two labels apart.
+  annotate("segment", x = kd_x[1] + 0.2, xend = kd_x[1] + 1.7, y = c(-11.4, -13.6),
+           yend = c(-11.4, -13.6), colour = "black", linewidth = 0.45,
+           linetype = c("solid", "22")) +
+  annotate("text", x = kd_x[1] + 2.1, y = c(-11.4, -13.6), hjust = 0, size = msp_fs,
+           family = manuscript_panel_font, colour = "black",
            fontface = "italic",
            label = c("Cers6 knockdown", "Elovl1 knockdown")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
