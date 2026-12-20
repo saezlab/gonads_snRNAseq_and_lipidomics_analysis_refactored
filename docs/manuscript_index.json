@@ -4,7 +4,7 @@
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
     "3": "A",
-    "4": "ABCDEFGHIJ",
+    "4": "ABCDEFGHIJK",
     "5": "ABCDEFGHIJ",
     "6": "ABCDEFGH",
     "S1": "ABCDEFGHI",
@@ -20,7 +20,7 @@
     "S11": "AB",
     "S12": "AB",
     "S13": "AB",
-    "S14": "ABCDE",
+    "S14": "ABC",
     "S15": "ABCD",
     "S16": "ABCDE",
     "S17": "ABCD",
@@ -560,7 +560,7 @@
       "sections": [
         "03"
       ],
-      "title": "Cyp2c38 knockdown RNA expression",
+      "title": "Cyp2d9 and Cyp2c38 knockdown RNA expression",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -569,11 +569,11 @@
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R"
       ],
-      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Cyp2c38 only since 18 December 2026; Cyp2d9 is Figure S14D."
+      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Both genes again since 20 December 2026; the panel was Cyp2c38 only between 18 and 20 December, when Cyp2d9 sat in the supplement."
     },
     {
       "refs": [
-        "Fig4F"
+        "Fig4G"
       ],
       "sections": [
         "03"
@@ -615,7 +615,7 @@
     },
     {
       "refs": [
-        "Fig4G"
+        "Fig4H"
       ],
       "sections": [
         "03"
@@ -628,7 +628,7 @@
     },
     {
       "refs": [
-        "Fig4H"
+        "Fig4I"
       ],
       "sections": [
         "03"
@@ -648,8 +648,8 @@
     },
     {
       "refs": [
-        "Fig4I",
-        "Fig4J"
+        "Fig4J",
+        "Fig4K"
       ],
       "sections": [
         "03"
@@ -2136,25 +2136,7 @@
     },
     {
       "refs": [
-        "FigS14D"
-      ],
-      "sections": [
-        "03"
-      ],
-      "title": "Cyp2d9 knockdown RNA expression",
-      "state": "output",
-      "producer": "19",
-      "workflows": [
-        "07"
-      ],
-      "assets": [
-        "scripts/reports/cohort_panels_assay_transcripts.R"
-      ],
-      "note": "The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Split from Figure 3E on 18 December 2026 with the Cyp2d9 scatter (now S14E)."
-    },
-    {
-      "refs": [
-        "FigS14E"
+        "Fig4F"
       ],
       "sections": [
         "03"
@@ -2169,7 +2151,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. Moved from Figure 3F to S14E on 18 December 2026, when the C22:0 ceramide panel took the Figure 3 slot.",
+      "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. In the supplement (S12E, then S14E) between 18 and 20 December 2026; back in the Figure 4 middle row since.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -2875,7 +2857,7 @@
       ],
       "title": "CF453 single-nucleus atlas after filtering",
       "state": "output",
-      "producer": "saved_manuscript_panels",
+      "producer": "00d",
       "workflows": [
         "00d"
       ],
@@ -2895,7 +2877,7 @@
       ],
       "title": "Marker expression of the nine retained clusters",
       "state": "output",
-      "producer": "saved_manuscript_panels",
+      "producer": "00d",
       "workflows": [
         "00d"
       ],
@@ -2914,7 +2896,7 @@
       ],
       "title": "Cell-type composition of each mouse",
       "state": "output",
-      "producer": "saved_manuscript_panels",
+      "producer": "00d",
       "workflows": [
         "00d"
       ],
@@ -2932,7 +2914,7 @@
       ],
       "title": "Agreement with the scANVI reference labels",
       "state": "output",
-      "producer": "saved_manuscript_panels",
+      "producer": "00d",
       "workflows": [
         "00d"
       ],
@@ -2951,7 +2933,7 @@
       ],
       "title": "Clusters removed before annotation",
       "state": "output",
-      "producer": "saved_manuscript_panels",
+      "producer": "00d",
       "workflows": [
         "00d"
       ],

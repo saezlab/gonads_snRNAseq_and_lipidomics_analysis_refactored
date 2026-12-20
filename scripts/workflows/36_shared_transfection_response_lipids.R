@@ -16,7 +16,7 @@
 #
 # 1. Two readout matrices, both already tracked, neither recomputed here.
 #    Round 2:  661 lipids x 5 knockdowns, limma moderated t versus Neg2
-#              (knockdown_t_table.csv; the readout Task 1 and Figures 3F/S14E use).
+#              (knockdown_t_table.csv; the readout Task 1 and Figures 4F/4G use).
 #    Enzymes:  890 lipids x 5 siRNAs, limma moderated t versus Neg2, blocked on
 #              replicate set (TableS15_enzyme_knockdown_lipid_effects.csv, column
 #              t; the readout Figure S12A-B and Table S15 use).

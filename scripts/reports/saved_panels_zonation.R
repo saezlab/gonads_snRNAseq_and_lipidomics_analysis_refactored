@@ -285,7 +285,7 @@ msp_zone_threshold <- function(io, paths) {
 
 msp_zonation <- function(panel, io, paths) {
   switch(panel,
-    `4C` = msp_zone_scatter(panel, io, paths), `5A` = msp_zone_scatter(panel, io, paths),
-    `5B` = msp_zone_counts(io, paths), `5C` = msp_zone_classes(io, paths), `5D` = msp_zonal_boxes(io, paths),
+    `5C` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
+    `6B` = msp_zone_counts(io, paths), `6C` = msp_zone_classes(io, paths), `6D` = msp_zonal_boxes(io, paths),
     S19C = msp_zonal_heatmap(panel, io, paths), S18A = msp_zonal_heatmap(panel, io, paths), S23A = msp_zone_threshold(io, paths))
 }

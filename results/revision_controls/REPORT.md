@@ -257,7 +257,7 @@ decision rule.
 ### Inputs
 
 Both readouts are tracked and neither is recomputed here: the 661 x 5 round-2
-limma t matrix that Task 1 and Figures 3F/S14E use, and the 890 x 5
+limma t matrix that Task 1 and Figures 4F/4G use, and the 890 x 5
 five-enzyme matrix (column `t` of Table S15) that Figure S12A-B uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
@@ -512,7 +512,7 @@ counts and the tracked shared-response summary supply the off-target burden.
 ### Plan, fixed before results
 
 **Concordance** is the matched-lipid ULM of an arm against its own gene's in vivo
-set, computed by the repository function that produces Figures 3F and S14E
+set, computed by the repository function that produces Figures 4F and 4G
 (`fig3fg_matched_ulm`). The round-1 lipidomics are fitted the same way the other
 rounds were — log2 intensities, limma with one coefficient per siRNA and an
 additive replicate block, each siRNA against its round's own lipidomics control
@@ -530,7 +530,7 @@ manuscript's own 0.1 CPM threshold is reported beside it as a sensitivity.
 ### Verification of the implementation
 
 The same code reproduces every tracked round-2 score it can be checked against —
-the two matched-lipid panel values of Figures 3F and S14E and the five
+the two matched-lipid panel values of Figures 4F and 4G and the five
 whole-matrix design scores of Workflow 35 — to a maximum absolute difference of
 **5.3e-15** over 7 values (`reproduction_check.csv`).
 
@@ -719,7 +719,7 @@ are present in the lipid table, so all 636,732 edges are recomputed.
 | Check | Values compared | Max absolute difference |
 |---|---|---|
 | Recomputed vs tracked Figure 3 edge coefficients | 636,732 | 1.0e-15 |
-| Recomputed vs tracked Figure 3F / S14E matched-lipid ULM | 2 | 5.3e-15 |
+| Recomputed vs tracked Figure 4F / 4G matched-lipid ULM | 2 | 5.3e-15 |
 
 The within-sex numbers below are therefore the same quantity as the published
 one, measured in a subset, and not a reimplementation of it.

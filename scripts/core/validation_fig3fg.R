@@ -13,8 +13,8 @@ fig3fg_check_inputs <- function(t_table, network, genes, label = "Figure 3F\u201
 }
 
 # One gene's matched-lipid ULM: the fit is restricted to the lipids the in vivo
-# network assigns to that gene, which is what Figure 3F (Cyp2c38) and Figure
-# S14E (Cyp2d9) plot. Table S19 reports the same statistic
+# network assigns to that gene, which is what Figure 4G (Cyp2c38) and Figure
+# 4F (Cyp2d9) plot. Table S19 reports the same statistic
 # (scripts/reports/cohort_panels_sirna.R).
 fig3fg_matched_ulm <- function(t_table, network, gene, label = gene) {
   condition <- tolower(gene)

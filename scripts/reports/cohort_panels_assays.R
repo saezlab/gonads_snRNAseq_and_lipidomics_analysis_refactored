@@ -18,7 +18,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("4E" = "april", S14D = "april", "4H" = c("ko-intensities", "ko-limma"), "6E" = "april",
+  required <- list("4E" = "april", "4I" = c("ko-intensities", "ko-limma"), "6E" = "april",
     S3B = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S7A = c("fcg", "gdx"),
     S14B = "april", S14C = "csb336", S15B = "csb336", S15D = c("april", "csb336"),
     S16A = "csb335", S23C = c("april", "markers"))
@@ -59,16 +59,16 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Since 18 December 2026 Figure 3E shows Cyp2c38 only; the Cyp2d9 knockdown is Figure S14D.
-    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38")
-    if ("S14D" %in% panels) result$panels[["S14D"]] <- assay_april_efficiency(counts, "Cyp2d9")
+    # Both genes again since 20 December 2026. Between 18 and 20 December this panel was Cyp2c38 only
+    # and the Cyp2d9 knockdown was a supplementary panel (S12D, then S14D after the supplement renumber).
+    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, c("Cyp2d9", "Cyp2c38"))
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S14B" %in% panels) result$panels[["S14B"]] <- assay_april_markers(counts)
     if ("S23C" %in% panels) result$panels[["S23C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S15D" %in% panels) april_response <- counts
     rm(counts)
   }
-  if ("4H" %in% panels) result$panels[["4H"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
+  if ("4I" %in% panels) result$panels[["4I"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
   if ("S3B" %in% panels) result$panels[["S3B"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
   if ("S5C" %in% panels) {
     receptors <- assay_receptor_panel(paths[["fcg"]])

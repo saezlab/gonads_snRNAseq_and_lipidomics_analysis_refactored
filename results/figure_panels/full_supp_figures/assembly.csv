@@ -1,17 +1,18 @@
 figure,printed_label,manuscript_reference,row,column,kind,index_state,analysis,source_from_assembly,source_sha256,x_mm,y_mm,width_mm,height_mm,scale
-S1,A,FigS1A,1,1,panel,output,FCG lipid PCA by chromosome complement,../FigureS1/FigureS1A.pdf,9e09ccef654fc21db2fb958aaab7a8a9bc2c62039557f1caa9bc5db94b538489,19.5000,226.2425,50.5127,47.7575,0.9184
-S1,B,FigS1B,1,2,panel,output,FCG lipid differential abundance by chromosome complement,../FigureS1/FigureS1B.pdf,ad9c75c2cd51f0a19c1af5baf70fb06bca7da3318aada36d1f3ac3ca555d41a9,81.5127,229.9162,48.6759,44.0838,0.9184
-S1,C,FigS1C,2,1,panel,output,Lipid effects after male and female gonadectomy,../FigureS1/FigureS1C.pdf,2b0cc6d5c8584ebd343564de3aa7c694afaf49ce48be3c542a289ea199a34822,19.5000,161.1553,89.7468,60.5872,0.9184
-S1,D,FigS1D,3,1,panel,output,Lipid contrast between XX-testes and XX-ovaries,../FigureS1/FigureS1D.pdf,b260933ac03c75f3076ca9306e90ca4dfeac1f4be5b3d2adab1704a480ce6a24,19.5000,97.8769,69.7994,58.7784,0.9184
-S1,E,FigS1E,3,2,panel,output,Lipid comparison of FCG and wild-type XY-testes,../FigureS1/FigureS1E.pdf,ed34378fb5ebe90eac7c8cbd6f6082e9593bd30a2b316df74ee6abdbff770b47,100.7994,97.8769,69.7994,58.7784,0.9184
-S1,F,FigS1F,4,1,panel,output,SM structural regression,../FigureS1/FigureS1F.pdf,0e6964795cc144c0a6ca73c513b7163bb9dfb2a45ddc81d36720006721be852d,19.5000,57.7035,75.7691,35.6734,0.8357
-S1,G,FigS1G,4,2,panel,output,BMP structural regression,../FigureS1/FigureS1G.pdf,f8f4ccd155a4c00f9fa6d257e86514321339a28fe954e84a75354e038e49b894,106.7691,57.7035,75.7691,35.6734,0.8357
-S1,H,FigS1H,5,1,panel,output,PG structural regression,../FigureS1/FigureS1H.pdf,1e01859389e86c3d95d533b345b6ba2d4f4bd347cc45e28619720ed3e49255ab,19.5000,14.0000,83.2669,39.2035,0.9184
+S1,A,FigS1A,1,1,panel,output,FCG lipid PCA by chromosome complement,../FigureS1/FigureS1A.pdf,9e09ccef654fc21db2fb958aaab7a8a9bc2c62039557f1caa9bc5db94b538489,19.5000,239.5804,36.4054,34.4196,0.6619
+S1,B,FigS1B,1,2,panel,output,FCG lipid differential abundance by chromosome complement,../FigureS1/FigureS1B.pdf,ad9c75c2cd51f0a19c1af5baf70fb06bca7da3318aada36d1f3ac3ca555d41a9,67.4054,242.2280,35.0816,31.7720,0.6619
+S1,C,FigS1C,2,1,panel,output,Lipid effects after male and female gonadectomy,../FigureS1/FigureS1C.pdf,2b0cc6d5c8584ebd343564de3aa7c694afaf49ce48be3c542a289ea199a34822,19.5000,191.4141,64.6821,43.6662,0.6619
+S1,D,FigS1D,3,1,panel,output,Lipid contrast between XX-testes and XX-ovaries,../FigureS1/FigureS1D.pdf,b260933ac03c75f3076ca9306e90ca4dfeac1f4be5b3d2adab1704a480ce6a24,19.5000,144.5515,50.3056,42.3626,0.6619
+S1,E,FigS1E,3,2,panel,output,Lipid comparison of FCG and wild-type XY-testes,../FigureS1/FigureS1E.pdf,ed34378fb5ebe90eac7c8cbd6f6082e9593bd30a2b316df74ee6abdbff770b47,81.3056,144.5515,50.3056,42.3626,0.6619
+S1,F,FigS1F,4,1,panel,output,SM structural regression,../FigureS1/FigureS1F.pdf,0e6964795cc144c0a6ca73c513b7163bb9dfb2a45ddc81d36720006721be852d,19.5000,111.7969,60.0119,28.2546,0.6619
+S1,G,FigS1G,5,1,panel,output,BMP structural regression,../FigureS1/FigureS1G.pdf,f8f4ccd155a4c00f9fa6d257e86514321339a28fe954e84a75354e038e49b894,19.5000,79.0422,60.0119,28.2546,0.6619
+S1,H,FigS1H,6,1,panel,output,PG structural regression,../FigureS1/FigureS1H.pdf,1e01859389e86c3d95d533b345b6ba2d4f4bd347cc45e28619720ed3e49255ab,19.5000,46.2876,60.0119,28.2546,0.6619
+S1,I,FigS1I,7,1,panel,output,Lipid classes below the Figure 1D display threshold,../FigureS1/FigureS1I.pdf,458daca92583de29530283d6ad5d089ffd11054bb4dc8ab19b9ea5e00f214019,19.5000,14.0000,92.4697,27.7876,0.6619
 S2,A,FigS2A,1,1,panel,output,TG structural regression,../FigureS2/FigureS2A.pdf,f176d9de99587e096c2a064cbafee46f9cdad3f4457c2e9e2c8587fef9482bb1,19.5000,236.1078,80.4817,37.8922,0.8877
 S2,B,FigS2B,2,1,panel,output,XO versus XX female liver lipid comparison,../FigureS2/FigureS2B.pdf,d4e14e87cdc41092c7771a3480eaaa91572fde6748f9d55c240f8bebb7dadeaf,19.5000,176.5709,74.5662,55.0370,0.8877
 S2,C,FigS2C,3,1,panel,output,Comparison with published mouse liver lipidomes,../FigureS2/FigureS2C.pdf,3bb727c3d735726fe42046050b8897815a6860ad0533cdceb7ef6f263b6b0952,19.5000,84.1893,156.2340,87.8816,0.8877
 S2,D,FigS2D,4,1,panel,output,Gonad × chromosome interaction for lipids,../FigureS2/FigureS2D.pdf,0f9651ef1778726f7ef10e3d8fc7ecbfec4aed4d0b17b65dae8b5927123d5b5e,19.5000,14.0000,131.3786,65.6893,0.8877
-S3,A,FigS3A,1,1,panel,output,Mouse liver and human plasma lipidome comparison,../FigureS3/FigureS3A.pdf,fa956032850f146f97b3dc60020f815299618575c2e6b5e0bf43b4c9d7dc37bc,19.5000,173.9833,176.5000,100.0167,0.9810
+S3,A,FigS3A,1,1,panel,output,Mouse liver and human plasma lipidome comparison,../FigureS3/FigureS3A.pdf,0f881e9d8c3d2e1686db62d3a9bc64709881c0c7bb8081a8871eeb706abd33a7,19.5000,173.9833,176.5000,100.0167,0.9810
 S3,B,FigS3B,2,1,panel,output,Gonadal bias in sorted-hepatocyte lipidomes,../FigureS3/FigureS3B.pdf,15b0fe528199248b63e8164e4bbd3ae92c8cfb8dba4f2e046870c1df66cc5351,19.5000,100.4833,79.0000,69.0000,1.0000
 S4,A,FigS4A,1,1,panel,output,Per-sample sci-RNA-seq library and nucleus QC,../FigureS4/FigureS4A.pdf,640ff89073bc0ba00ec76986bb9f61991e9cf1afd7a910cdb6d9ac7d497f554b,19.5000,212.2639,36.6889,61.7361,1.0000
 S4,B,FigS4B,1,2,panel,output,Per-sample sci-RNA-seq library and nucleus QC,../FigureS4/FigureS4B.pdf,b249a54783f68366b86085e199379e9deb9b06a43f49a324fab4e3eb01682a41,67.6889,212.2639,36.6889,61.7361,1.0000
@@ -52,11 +53,9 @@ S12,A,FigS12A,1,1,panel,output,Lipid changes after knockdown of lipid-structure 
 S12,B,FigS12B,2,1,panel,output,Lipid changes after knockdown of lipid-structure enzymes,../FigureS12/FigureS12B.pdf,0036d8f85fe7030875981c4acae567399e2070e7c43045436930fdff49117a93,19.5000,57.8333,169.6861,149.9306,1.0000
 S13,A,FigS13A,1,1,panel,output,Full hepatocyte gene–lipid–TF network,../FigureS13/FigureS13A.pdf,0e2c652879d8b1b93ebb79f8941d3e9f31cb16f92d5887266cfd285e401aef4d,19.5000,136.5344,112.2252,137.4656,0.7975
 S13,B,FigS13B,2,1,panel,output,Directed COSMOS+ network from Factor 1,../FigureS13/FigureS13B.pdf,1ba673d3ef728137f7efa9367a26ef98e70c7cb08adf2d8dd78dbce16584afed,19.5000,14.0000,118.0344,118.0344,0.7975
-S14,A,FigS14A,1,1,panel,output,COSMOS+ cutoff and depth stability,../FigureS14/FigureS14A.pdf,7b7b52ccba27f1b4a9863dcb2a0c9fb761e7d86284d281f8893e59c6a53b57cd,19.5000,206.1803,135.6394,67.8197,0.8171
-S14,B,FigS14B,2,1,panel,output,Hepatocyte identity marker expression after siRNA,../FigureS14/FigureS14B.pdf,38f581dab23ef9af274ea2d8dce3cab42fbadc40bb701f9e5e8e4553ca2e7f0f,19.5000,128.1409,62.1000,73.5394,0.8171
-S14,C,FigS14C,3,1,panel,output,RNA knockdown efficiency for prespecified causal designs,../FigureS14/FigureS14C.pdf,ce2446d0be497d5acb04eb13e82fb8d6916174d9eefdd02331058f0890da4e33,19.5000,72.9804,122.5657,50.6605,0.8171
-S14,D,FigS14D,4,1,panel,output,Cyp2d9 knockdown RNA expression,../FigureS14/FigureS14D.pdf,924b10b45cec93383e399eb03cd1911141119467bd71754e2cb76edbc4b7bb0f,19.5000,34.1779,24.5018,34.3025,0.8171
-S14,E,FigS14E,4,2,panel,output,Cyp2d9 in vitro lipid concordance,../FigureS14/FigureS14E.pdf,7f0098b6229b7da3d1b5e215a4e97d788be525c805e5b47f0d8fe5e6d5294bf9,55.5018,14.0000,48.1388,54.4804,0.8171
+S14,A,FigS14A,1,1,panel,output,COSMOS+ cutoff and depth stability,../FigureS14/FigureS14A.pdf,7b7b52ccba27f1b4a9863dcb2a0c9fb761e7d86284d281f8893e59c6a53b57cd,19.5000,191.0000,166.0000,83.0000,1.0000
+S14,B,FigS14B,2,1,panel,output,Hepatocyte identity marker expression after siRNA,../FigureS14/FigureS14B.pdf,38f581dab23ef9af274ea2d8dce3cab42fbadc40bb701f9e5e8e4553ca2e7f0f,19.5000,96.5000,76.0000,90.0000,1.0000
+S14,C,FigS14C,3,1,panel,output,RNA knockdown efficiency for prespecified causal designs,../FigureS14/FigureS14C.pdf,ce2446d0be497d5acb04eb13e82fb8d6916174d9eefdd02331058f0890da4e33,19.5000,30.0000,150.0000,62.0000,1.0000
 S15,A,FigS15A,1,1,placeholder,partial,Lipid response scored against predicted knockdown effects,,,19.5000,231.8505,61.3083,42.1495,0.7664
 S15,B,FigS15B,2,1,panel,output,Transcript checks for prespecified knockdown designs,../FigureS15/FigureS15B.pdf,da8cb299da154cbddc104db279c818a7a0ffa10bbc45f02f5b1e839b40a246ca,19.5000,179.8365,114.9532,47.5140,0.7664
 S15,C,FigS15C,3,1,panel,output,Knockdown efficiency and lipid outcomes across siRNA rounds,../FigureS15/FigureS15C.pdf,16a8435bbe2b947ffbdbcd00ed2f9671b062597669db13a5dbd93bd36ba2fef3,19.5000,87.4719,133.2839,87.8647,0.7664

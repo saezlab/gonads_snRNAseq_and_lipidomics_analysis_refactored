@@ -6946,7 +6946,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3F/S14E use.",
+          "role": "661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 4F/4G use.",
           "availability_note": "Tracked."
         },
         {
@@ -7219,7 +7219,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3F and S14E that the reproduction check must return.",
+          "role": "661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 4F and 4G that the reproduction check must return.",
           "availability_note": "Tracked."
         },
         {
@@ -7337,7 +7337,7 @@
         }
       ],
       "calls": [],
-      "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 3F and S14E and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
+      "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 4F and 4G and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
       "overwrite": "Writes only under --output; existing files in that directory are replaced.",
       "commands": [
         {
@@ -7369,7 +7369,7 @@
         "scripts/workflows/39_within_sex_gene_lipid_correlations.R"
       ],
       "plan": "docs/workflow_plans/39_within_sex_gene_lipid_correlations.md",
-      "purpose": "Recompute all 636,732 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 3F and S14E validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
+      "purpose": "Recompute all 636,732 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 4F and 4G validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
       "status": "Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative.",
       "inputs": [
         {
@@ -7425,7 +7425,7 @@
           "availability_note": "Tracked."
         },
         {
-          "name": "Tracked Figure 3F / S14E matched-lipid ULM",
+          "name": "Tracked Figure 4F / 4G matched-lipid ULM",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
           ],

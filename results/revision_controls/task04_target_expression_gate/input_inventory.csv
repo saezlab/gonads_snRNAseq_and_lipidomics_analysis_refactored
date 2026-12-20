@@ -7,7 +7,7 @@
 "data/RNA/primary_hepatocytes/20250325transfections/metadata.csv","round-1 sample sheet, 2025-03-25",456
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv","Table S19: control-well CPM and knockdown efficiency, every arm",5930
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","tracked round-2 lipid t-table",69836
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 3F / S14E matched-lipid ULM, for reproduction",201
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 4F / 4G matched-lipid ULM, for reproduction",201
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","global (Figure 3) gene-lipid network",26457055
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17428
 "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv","FCG hepatocyte zonal pseudobulk counts, for in vivo CPM",5564594

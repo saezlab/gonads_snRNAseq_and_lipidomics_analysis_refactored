@@ -66,3 +66,69 @@ In the manuscript Google Doc: Figure 3\* 28 mentions, Figure 4\* 28, Figure 5\* 
 in the flat folder the Illustrator files link to. After this renumber James must relink; the old
 `Figure3G.pdf`, `Figure4*.pdf`, `Figure5*.pdf` and `Figure6*.pdf` files stay there until he removes them
 by hand.
+
+---
+
+# Addendum, same day: the Figure 4 middle row, and what the renumber missed
+
+James, a few hours later: *"figure 3 is now Figure 4, can we please go back to the previous middle row
+with Cyp2d9 still included"*. This undoes the **Cyp2d9 half** of commit `d4553ec` (James, 18 December,
+"Reorganise Figure 3 around the C22 ceramide result"), which had moved the Cyp2d9 knockdown out of the
+main figure. The C22 panel is **not** moved back: it stays where this renumber put it, Figure 3A.
+
+## The corrected map for Figure 4
+
+| 18-20 Dec | from 20 Dec | what |
+|---|---|---|
+| Figure 4E | Figure 4E | knockdown RNA, **both genes again** (was Cyp2c38 only) |
+| Figure S14E | **Figure 4F** | Cyp2d9 in vitro lipid concordance |
+| Figure 4F | Figure 4G | Cyp2c38 in vitro lipid concordance |
+| Figure 4G | Figure 4H | Cyp2c38 heterozygous knockout study design (Illustrator, no PDF) |
+| Figure 4H | Figure 4I | CYP2C38 abundance by KO proteomics |
+| Figure 4I | Figure 4J | Female Cyp2c38 in vivo lipid concordance |
+| Figure 4J | Figure 4K | Male Cyp2c38 in vivo lipid concordance |
+| Figure S14D | — | Cyp2d9 knockdown RNA, folded back into 4E |
+
+Figure 4 is ABCDEFGHIJK again, as old Figure 3 was before 18 December; Figure S14 is ABC.
+
+**Reproduction.** `render_saved_manuscript_panels.R` rebuilds 4F, 4G, 4J and 4K byte-identically to the
+renamed files (ignoring `/CreationDate`), and Workflow 19 rebuilds the two-gene 4E byte-identically to
+the Figure 3E that stood before `d4553ec`. So the restored row is the original row, not a lookalike.
+
+## Defects this exposed in the renumber itself
+
+The 20 December pass rewrote `Figure<N><Letter>` and `Fig<N><Letter>` tokens and quoted bare `"NX"`
+ids. Four things fell outside those forms and were left wrong in `b2bc34b`; all are fixed here.
+
+1. **Backtick-quoted ids in R.** `switch()` arms and named vectors written as `` `4C` = ... `` were
+   never seen. Three live routers were stale, so the panels they serve could not render at all:
+   - `saved_panels_zonation.R::msp_zonation` — `4C/5A/5B/5C/5D` → `5C/6A/6B/6C/6D`. Four panels fell
+     through the switch and returned NULL; `5C` reached the wrong branch and drew the wrong panel.
+   - `saved_panels_networks.R` — `edge_width <- c(`3B` = .08, `3C` = .26, ...)[[panel]]`, which raised
+     a subscript error for Figures 4B and 4C.
+   - `cohort_panels_cf453.R` — `6B/6C/6E` → `7B/7C/7E`, against a Workflow 19 set already asking for 7.
+   `cohort_panels_human.R` keeps `2I/2J/2K`: Figure 2 is unchanged by the split.
+2. **`tests/`** was not in the file set at all. Every main-figure id in
+   `test_saved_manuscript_panels.R` was stale, and its panel count still said 46 after Figure S1I.
+3. **`results/figure_panels/README.md`** was not in the file set either, so all 33 of its main-figure
+   rows pointed at files the rename had moved. Renumbered here from the map above; its nine missing
+   rows (6G, 6H, S8E, S18B, S25A-E) are a separate, older gap that the next replay fills.
+4. **`scripts/workflows/30_table_s30.py`** carries the figure and panel letter in two fields. Only the
+   trailing `FigNX` ref was rewritten, so the table still **published** the old numbers in its "Figure"
+   and "Panel" columns. All 41 stale pairs are now derived from the ref, with `SCHEM`, `SPECIAL` and
+   the free-text discrepancy rows following.
+
+`scripts/figures/` is deliberately **excluded**: that tree is archival and keeps pre-16-December
+numbering, as its README says. The renumber had rewritten four panel codes inside `figure_3.R` while
+leaving the `fcgl_save("Fig3E_...")` names around them untouched; those four are reverted.
+
+## Three unrelated defects found while verifying, and fixed
+
+- `panel_manifest.csv` had no row for **FigS1I** (added earlier the same day), which stopped the
+  supplementary proof assembler outright; and it carried stale hashes for 1J, 1K and S3A, whose PDFs
+  changed in `b96d87d`.
+- `results/figure_panels/README.md` still listed **Figure1L**, dropped in the Figure 1 relettering.
+- **Figure S25A-E** claimed `producer: saved_manuscript_panels` in the manuscript index, but they are
+  drawn by `scripts/figures/figure_s25.R` and were never in `saved_panel_groups`; the mismatch failed
+  `test_saved_manuscript_panels.R`. Set to their own workflow, `00d`. They also had no Table S30 rows,
+  which stopped Workflow 30 from building at all.

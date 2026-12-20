@@ -747,9 +747,9 @@ kd_ref <- data.frame(
 
 ## ---- scatter plots ----
 fg_panels <- list(
-  Cyp2d9 = list(code = "4F", col = "#526FB1", labels = character(0)),
+  Cyp2d9 = list(code = "3F", col = "#526FB1", labels = character(0)),
   Cyp2c38 = list(
-    code = "3A", col = "#D54D48",
+    code = "3G", col = "#D54D48",
     labels = c(
       "PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)"
@@ -1192,11 +1192,11 @@ jk_summary <- read.csv(file.path(ulm_dir, "ULM_summary.csv"))
 
 jk_panels <- list(
   female = list(
-    code = "4I", title = "Female", col = "#D54D48",
+    code = "3J", title = "Female", col = "#D54D48",
     labels = c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)")
   ),
   male = list(
-    code = "4J", title = "Male", col = "#526FB1",
+    code = "3K", title = "Male", col = "#526FB1",
     labels = c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
   )
 )

@@ -14,7 +14,7 @@ python3 scripts/reports/assemble_supplementary_figures.py
 
 | Figure | Panels | Manuscript panels | Scale |
 | --- | --- | --- | --- |
-| [Figure S1](FigureS1.pdf) | ABCDEFGH | S1 | 84% |
+| [Figure S1](FigureS1.pdf) | ABCDEFGHI | S1 | 66% |
 | [Figure S2](FigureS2.pdf) | ABCD | S2 | 89% |
 | [Figure S3](FigureS3.pdf) | AB | S3 | 98% |
 | [Figure S4](FigureS4.pdf) | ABCDEFGH | S4 | 100% |
@@ -27,7 +27,7 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | [Figure S11](FigureS11.pdf) | AB | S11 | 100% |
 | [Figure S12](FigureS12.pdf) | AB | S12 | 100% |
 | [Figure S13](FigureS13.pdf) | AB | S13 | 80% |
-| [Figure S14](FigureS14.pdf) | ABCDE | S14 | 82% |
+| [Figure S14](FigureS14.pdf) | ABC | S14 | 100% |
 | [Figure S15](FigureS15.pdf) | ABCD | S15 | 77% |
 | [Figure S16](FigureS16.pdf) | ABCDE | S16 | 100% |
 | [Figure S17](FigureS17.pdf) | ABCD | S17 | 84% |

@@ -168,7 +168,7 @@ msp_sparse_network <- function(panel, io, paths) {
   edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
   lipid_nodes <- subset(nodes, type == "lipid")
   genes <- subset(nodes, type != "lipid")
-  edge_width <- c(`3B` = .08, `3C` = .26, S13A = .077)[[panel]]
+  edge_width <- c(`4B` = .08, `4C` = .26, S13A = .077)[[panel]]
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = edge_width) + ggplot2::scale_alpha_identity() +
@@ -198,10 +198,12 @@ msp_sparse_network <- function(panel, io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("4F", "S14E")) {
-    # Workflow 07 still labels the knockdown rows by their original panels: F = Cyp2d9, G = Cyp2c38. Since
-    # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S14E.
-    letter <- c(`3F` = "G", S14E = "F")[[panel]]
+  if (panel %in% c("4F", "4G")) {
+    # Workflow 07 labels the knockdown rows by panel letter: F = Cyp2d9, G = Cyp2c38. The figure agreed
+    # with it until 18 December 2026, disagreed while the Cyp2d9 scatter sat in the supplement, and agrees
+    # again since 20 December 2026, when James asked for the original middle row back (4F Cyp2d9,
+    # 4G Cyp2c38). Keep the plain mapping; do not reintroduce a lookup table.
+    letter <- substring(panel, 2L)
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -220,8 +222,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
       label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
-  } else if (panel %in% c("4I", "4J")) {
-    sex <- if (panel == "4I") "female" else "male"
+  } else if (panel %in% c("4J", "4K")) {
+    sex <- if (panel == "4J") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
     data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
       reference_universe == "full" & contrast == comparison & reference_set == sex)
@@ -277,8 +279,9 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
-  # Figure 3 scatters (and S14E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
-  fig3 <- panel %in% c("4F", "4I", "4J", "S14E")
+  # Main-figure scatters: scores to two significant figures, 67 mm tall to fill the Figure 4 rows.
+  # The name is historical - these were the Figure 3 scatters before the 20 December 2026 split.
+  fig3 <- panel %in% c("4F", "4G", "4J", "4K")
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +

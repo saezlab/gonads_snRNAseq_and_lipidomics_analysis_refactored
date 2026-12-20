@@ -33,7 +33,7 @@
 #    lipidomics control (luciferase on 19 March, where no Neg2 wells were
 #    measured; Neg2 on 25 March). The concordance score is then the MATCHED-LIPID
 #    ULM of the arm against its own gene's in vivo lipid set, computed by the same
-#    repository function that produces Figures 3F and S14E
+#    repository function that produces Figures 4F and 4G
 #    (fig3fg_matched_ulm in scripts/core/validation_fig3fg.R). The whole-matrix
 #    variant that Table S9 reports is computed alongside and written out, so the
 #    two are never mixed. Round-2 scores are recomputed here from the tracked
@@ -146,7 +146,7 @@ for (r in names(P_RNA)) need(P_RNA[[r]], paste("round-1 RNA-seq counts,", r))
 for (r in names(P_MET)) need(P_MET[[r]], paste("round-1 sample sheet,", r))
 need(P_S19, "Table S19: control-well CPM and knockdown efficiency, every arm")
 need(P_KDT, "tracked round-2 lipid t-table")
-need(P_FIG, "tracked Figure 3F / S14E matched-lipid ULM, for reproduction")
+need(P_FIG, "tracked Figure 4F / 4G matched-lipid ULM, for reproduction")
 need(P_GLOB, "global (Figure 3) gene-lipid network")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_PB, "FCG hepatocyte zonal pseudobulk counts, for in vivo CPM")

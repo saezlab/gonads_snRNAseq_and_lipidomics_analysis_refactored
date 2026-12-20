@@ -56,7 +56,7 @@ Neither threshold was revised after the hit rate was seen.
 
 Before anything else is reported, the workflow reproduces every tracked round-2
 score it can be checked against — the two matched-lipid panel values of Figures
-3F and S14E and the five whole-matrix design scores of Workflow 35. A difference
+4F and 4G and the five whole-matrix design scores of Workflow 35. A difference
 above 1e-8 stops the run. The verified run of 19 December 2026 reproduced all
 seven to within 5.3e-15.
 

@@ -45,7 +45,7 @@
 #    coefficient and each within-sex coefficient across all edges; and the share
 #    of edges whose within-sex coefficient lies within +/- 0.2 of zero.
 #
-# 5. (c) The ULM validation scores of Figures 3F and S14E recomputed against the
+# 5. (c) The ULM validation scores of Figures 4F and 4G recomputed against the
 #    female, male and partial networks, using the repository's own matched-lipid
 #    function so that the only thing that changes is the weight vector. All five
 #    round-2 arms are reported, not only the two the figures show.
@@ -120,7 +120,7 @@ for (p in P_RNA) need(p, "hepatocyte pseudobulk scaled RNA (split file)")
 need(P_LIP, "cleaned FCG lipid table, one row per mouse")
 need(P_META, "RNA sample metadata: gonadal type per sample")
 need(P_KDT, "round-2 knockdown lipid t-table, for the ULM rescoring")
-need(P_FIG, "tracked Figure 3F / S14E matched-lipid ULM, for reproduction")
+need(P_FIG, "tracked Figure 4F / 4G matched-lipid ULM, for reproduction")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_ZONAL, "one Figure 5 zonal network, for the within-sex-by-construction check")
 need(P_PB, "FCG zone pseudobulk counts, to recompute that network inside one gonad type")
@@ -369,9 +369,9 @@ check <- merge(fig[c("gene", "ULM_score")],
                ulm[ulm$network == "r_tracked", c("gene", "ulm_score")], by = "gene")
 stopifnot(nrow(check) == nrow(fig))
 if (max(abs(check$ULM_score - check$ulm_score)) > 1e-8) {
-  stop("Task 5 does not reproduce the tracked Figure 3F / S14E ULM scores.")
+  stop("Task 5 does not reproduce the tracked Figure 4F / 4G ULM scores.")
 }
-record("c_ulm_reproduction", "max |difference| against the tracked Figure 3F / S14E ULM",
+record("c_ulm_reproduction", "max |difference| against the tracked Figure 4F / 4G ULM",
        max(abs(check$ULM_score - check$ulm_score)), sprintf("%d values", nrow(check)))
 for (i in seq_len(nrow(ulm))) {
   record("c_ulm", paste0(ulm$gene[i], " against the ", ulm$network[i], " network"),
@@ -495,7 +495,7 @@ grDevices::dev.off()
 
 # ------------------------------------------------------------------ 10. outputs
 w(do.call(rbind, inventory), "input_inventory.csv")
-w(data.frame(check = c("Figure 3 edge coefficients", "Figure 3F / S14E matched-lipid ULM"),
+w(data.frame(check = c("Figure 3 edge coefficients", "Figure 4F / 4G matched-lipid ULM"),
              n_compared = c(nrow(edges), nrow(check)),
              max_abs_difference = c(repro_max, max(abs(check$ULM_score - check$ulm_score)))),
   "reproduction_check.csv")
