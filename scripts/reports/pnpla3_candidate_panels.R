@@ -1,4 +1,4 @@
-### Pnpla3, the field's obvious candidate (Figure 3A, Figure 5K) ###
+### Pnpla3, the field's obvious candidate (Figure 3B, Figure 5K) ###
 #
 # Added 20 December 2026. Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
@@ -6,14 +6,14 @@
 # unanswered. Figure 3 therefore opens with it (James, 20 December 2026: "consider
 # adding a 4th block, first: Pnpla3 as the most obvious candidate in the field").
 #
-#   3A  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
+#   3B  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
 #       by gonadectomy in both sexes, unmoved by testosterone add-back and raised
 #       further by estradiol. Mice are drawn as points (James, 20 December 2026).
 #   5K  Pnpla3 is periportal, and its sex bias is concentrated in that zone:
 #       the portal-central gradient is steep in gonadal females and shallow in
 #       gonadal males, so the sexes separate periportally and barely pericentrally.
 #
-#       5K was drawn as Figure 3B on 20 December 2026 and moved the same day, because
+#       5K was drawn as Figure 3C on 20 December 2026 and moved the same day, because
 #       Figure 3 would then have introduced zonation two figures before Figure 5
 #       establishes how zones are assigned (James: "is it a problem that i bring in
 #       zonation long before the first zonation figure"). The panel is unchanged; only
@@ -32,7 +32,7 @@
 #   TableS3_FCG_sciRNAseq_as_run.csv              gonadal and chromosomal sex, per cell type
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv  gonadectomy and hormone add-back
 #   TableS10_zonation_differential_results.csv    zone, sex, and zone-within-sex contrasts
-# 3A also reads two cohort pseudobulk objects for the per-mouse points; they are too
+# 3B also reads two cohort pseudobulk objects for the per-mouse points; they are too
 # large to track and stay in misc/data, as for the figure scripts:
 #   fcg_sci/fcg_pseudobulks.rds                   43 FCG mice
 #   gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds  38 csb177 mice
@@ -40,7 +40,7 @@
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
 #
-# Writes results/figure_panels/Figure3/Figure3A.pdf and results/figure_panels/Figure5/
+# Writes results/figure_panels/Figure3/Figure3B.pdf and results/figure_panels/Figure5/
 # Figure5K.pdf, and source tables to
 # results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/.
 
@@ -79,7 +79,7 @@ one <- function(path, key, value) {
   r[[value]]
 }
 
-## ---- 3A: Pnpla3 expression in the mice themselves --------------------------
+## ---- 3B: Pnpla3 expression in the mice themselves --------------------------
 ##
 ## Rewritten 20 December 2026 (James: "i want to show biological replicates as
 ## points, and i dont want to show so many datasets. drop the chromosomal sex and
@@ -258,22 +258,26 @@ p_a <- ggplot(points, aes(scaled, y, group = y)) +
             size.unit = "pt") +
   ## Right-aligned at a fixed x, so the pair labels line up with each other and stop
   ## clear of the tick labels; the left margin below is what makes room for them.
-  geom_text(data = pair_mid, aes(-0.34, y, label = label), inherit.aes = FALSE, hjust = 1,
+  geom_text(data = pair_mid, aes(-0.25, y, label = label), inherit.aes = FALSE, hjust = 1,
             family = manuscript_panel_font, size = 7, size.unit = "pt") +
   ## The pair labels are drawn at negative x, outside the panel, so the range is set by
   ## coord_cartesian (which clips) and not by the scale (which would drop them).
   scale_x_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
   scale_y_continuous(breaks = tick$y, labels = as.character(tick$group_label)) +
-  coord_cartesian(xlim = c(-0.02, 1.52), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
+  coord_cartesian(xlim = c(-0.02, 1.70), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
                   expand = FALSE, clip = "off") +
   labs(y = NULL, x = sprintf("<span style='color:%s'>***Pnpla3***</span> expression (max-normalised)", FEMALE)) +
   msp_theme() + msp_markdown_titles("x") +
   theme(axis.text.y = element_text(size = 6.5),
-        plot.margin = margin(2, 2, 2, 30, "mm"))
+        plot.margin = margin(2, 2, 2, 21, "mm"))
 
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 104, 56)
+## 91 mm wide and 150 pt (52.9 mm) tall, the space the panel has in the assembled
+## figure (James, 20 December 2026). The panel lost 13 mm of width in that move, so the
+## left margin came down from 30 mm to 21 mm and the x range went out to 1.70, which is
+## what keeps the widest p value inside the page and the pair labels clear of the ticks.
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 91, 150 / 72 * 25.4)
 
-cat(sprintf("Figure 3A: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
+cat(sprintf("Figure 3B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
 
 ## ---- 5K: periportal, and the sex difference lives there --------------------

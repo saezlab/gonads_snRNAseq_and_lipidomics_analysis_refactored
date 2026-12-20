@@ -18,11 +18,11 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("3E" = "csb334", "4D" = "april", "4H" = c("ko-intensities", "ko-limma"), "6E" = "april",
+  required <- list("3F" = "csb334", "4D" = "april", "4H" = c("ko-intensities", "ko-limma"), "6E" = "april",
     S3B = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S7A = c("fcg", "gdx"),
     S14B = "april", S14C = "csb336", S15B = "csb336", S15D = c("april", "csb336"),
     S16A = "csb335", S23C = c("april", "markers"))
-  for (panel in c("3E", "S14C", "S15B", "S15D", "S16A")) {
+  for (panel in c("3F", "S14C", "S15B", "S15D", "S16A")) {
     optional <- paste0(intersect(required[[panel]], c("csb334", "csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
   }
@@ -105,11 +105,11 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     }
     rm(rna, fit)
   }
-  if (csb334_table || "3E" %in% panels) {
+  if (csb334_table || "3F" %in% panels) {
     targets <- c("Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
     rna <- assay_csb_counts(paths[["csb334"]], "CSB334", c("Neg2", targets),
       if ("csb334-metadata" %in% names(paths)) paths[["csb334-metadata"]])
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_csb334_dosage(rna)
+    if ("3F" %in% panels) result$panels[["3F"]] <- assay_csb334_dosage(rna)
     if (csb334_table) {
       fit <- assay_csb_fit(rna, "Neg2", targets)
       result$tables$TableS20a_csb334_knockdowns_limma_vs_Neg2 <- fit$table

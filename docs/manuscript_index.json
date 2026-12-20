@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJ",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJ",
+    "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEFGHIJK",
     "6": "ABCDEFGH",
@@ -302,7 +302,7 @@
     },
     {
       "refs": [
-        "Fig3C"
+        "Fig3D"
       ],
       "sections": [
         "03",
@@ -320,7 +320,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries."
+      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries. Relettered one letter up on 20 December 2026, to Fig3D, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
@@ -553,7 +553,7 @@
     },
     {
       "refs": [
-        "Fig3D"
+        "Fig3E"
       ],
       "sections": [
         "03",
@@ -564,7 +564,7 @@
       "workflows": [
         "07"
       ],
-      "note": "Drawn by James in Illustrator, so there is no panel PDF and no panel_manifest row. Moved from Figure 4D to Figure 3D on 20 December 2026 (James: \"add RNAi cartoon in front of current D\"): Figure 3's enzyme knockdowns are the paper's first siRNA experiment, so the design belongs there and not two figures later. Figure 4 keeps the same experimental format without repeating the schematic, and its letters from E onwards move up one."
+      "note": "Drawn by James in Illustrator, so there is no panel PDF and no panel_manifest row. Moved from Figure 4D to Figure 3D on 20 December 2026 (James: \"add RNAi cartoon in front of current D\"): Figure 3's enzyme knockdowns are the paper's first siRNA experiment, so the design belongs there and not two figures later. Figure 4 keeps the same experimental format without repeating the schematic, and its letters from E onwards move up one. Relettered one letter up on 20 December 2026, to Fig3E, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
@@ -606,7 +606,7 @@
     },
     {
       "refs": [
-        "Fig3I"
+        "Fig3J"
       ],
       "sections": [
         "04"
@@ -624,7 +624,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B, and 3I when the siRNA block was added ahead of it. From saved tables; nothing refitted. Redrawn on 20 December 2026 as three horizontal bars on the applied species, at James's request: a continuous 15-27 carbon axis carrying three points, one of them 1,726 against 2 and 0, left most of the panel empty. Nothing plotted changed. Greyscale, with the C22 bar darker; red and blue are reserved for female and male. 49.6 x 30 mm."
+      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B, and 3I when the siRNA block was added ahead of it. From saved tables; nothing refitted. Redrawn on 20 December 2026 as three horizontal bars on the applied species, at James's request: a continuous 15-27 carbon axis carrying three points, one of them 1,726 against 2 and 0, left most of the panel empty. Nothing plotted changed. Greyscale, with the C22 bar darker; red and blue are reserved for female and male. 49.6 x 30 mm. Relettered one letter up on 20 December 2026, to Fig3J, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
@@ -3688,7 +3688,7 @@
     },
     {
       "refs": [
-        "Fig3E"
+        "Fig3F"
       ],
       "sections": [
         "03",
@@ -3705,11 +3705,11 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "Added 20 December 2026 (James: \"add a little panel showing dosage of Cers6 and Elovl1 as in 4E\"), so that the chain panel beside it is read against a measured knockdown and not an assumed one. CSB334 supplies four control and four target wells per arm; the panel scales counts by each gene's maximum, as Figure 4D does, and reports a two-sided Wilcoxon test. Elovl1 is the gene measured, not the gene ordered: the siRNA was designed against Elovl3, which is not expressed in cultured hepatocytes, and it depletes Elovl1 to 25% of control instead (paired p = 1.4e-05; Table S20a logFC -2.00, BH 9.0e-16). Cers6 falls to 27% in its own arm. Neither arm touches the other's gene (0.99x and 1.04x). Red and blue, because each enzyme carries the sex bias of the chain length it makes: Cers6 gonadal t -9.61 in FCG hepatocytes, Elovl1 +5.48, both null on chromosomal sex (+0.71, -0.15; Table S3). The colour is the enzyme's own bias, not a label for two genes."
+      "note": "Added 20 December 2026 (James: \"add a little panel showing dosage of Cers6 and Elovl1 as in 4E\"), so that the chain panel beside it is read against a measured knockdown and not an assumed one. CSB334 supplies four control and four target wells per arm; the panel scales counts by each gene's maximum, as Figure 4D does, and reports a two-sided Wilcoxon test. Elovl1 is the gene measured, not the gene ordered: the siRNA was designed against Elovl3, which is not expressed in cultured hepatocytes, and it depletes Elovl1 to 25% of control instead (paired p = 1.4e-05; Table S20a logFC -2.00, BH 9.0e-16). Cers6 falls to 27% in its own arm. Neither arm touches the other's gene (0.99x and 1.04x). Red and blue, because each enzyme carries the sex bias of the chain length it makes: Cers6 gonadal t -9.61 in FCG hepatocytes, Elovl1 +5.48, both null on chromosomal sex (+0.71, -0.15; Table S3). The colour is the enzyme's own bias, not a label for two genes. Relettered one letter up on 20 December 2026, to Fig3F, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
-        "Fig3J"
+        "Fig3K"
       ],
       "sections": [
         "03"
@@ -3732,7 +3732,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S16E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis."
+      "note": "Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S16E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis. Relettered one letter up on 20 December 2026, to Fig3K, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
@@ -3807,6 +3807,20 @@
         "Fig3A"
       ],
       "sections": [
+        "03"
+      ],
+      "title": "Pnpla3 knockout mouse design",
+      "state": "schematic",
+      "workflows": [
+        "03"
+      ],
+      "note": "Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K."
+    },
+    {
+      "refs": [
+        "Fig3B"
+      ],
+      "sections": [
         "03",
         "02"
       ],
@@ -3824,11 +3838,11 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv"
       ],
-      "note": "Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Redrawn the same evening (James: \"i want to show biological replicates as points, and i dont want to show so many datasets. drop the chromosomal sex and P14\"): five two-group comparisons with one point per mouse, from two cohorts only - gonadal sex in the 43 FCG mice, and gonadectomy in each sex plus testosterone and estradiol add-back in gonadectomised males in the 38-mouse csb177 hormone replacement cohort. Points are hepatocyte pseudobulk CPM scaled to the largest mouse this panel draws from each cohort; nothing is refitted, so the printed p values are the saved fits' (FCG 7.5e-04 from ttop_full_long.csv, the fit behind Table S3; gonadectomy 0.051 female and 0.040 male, testosterone 0.62, estradiol 0.022, all Table S10a). The hormone and gonadectomy p values are nominal. Chromosomal sex (-0.89, null) and the P14 cohort (+3.18, the adult bias absent before puberty) were dropped from the panel on 20 December and remain in Tables S3 and S9. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. One plot, not five: the comparisons run down the left axis as pairs of horizontal boxes, each box its own axis tick, with the comparison named outside the axis against the middle of its pair and the p value bracketed on the right (James: \"i dont want 5 separate plots. i want one plot, with 5 groups along the left axis\"). Every box is red and the gene name in the axis title is red, because the colour says Pnpla3 is a female-biased gene rather than which sex each box came from; the pair labels carry the sex instead. 104 x 56 mm."
+      "note": "Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Redrawn the same evening (James: \"i want to show biological replicates as points, and i dont want to show so many datasets. drop the chromosomal sex and P14\"): five two-group comparisons with one point per mouse, from two cohorts only - gonadal sex in the 43 FCG mice, and gonadectomy in each sex plus testosterone and estradiol add-back in gonadectomised males in the 38-mouse csb177 hormone replacement cohort. Points are hepatocyte pseudobulk CPM scaled to the largest mouse this panel draws from each cohort; nothing is refitted, so the printed p values are the saved fits' (FCG 7.5e-04 from ttop_full_long.csv, the fit behind Table S3; gonadectomy 0.051 female and 0.040 male, testosterone 0.62, estradiol 0.022, all Table S10a). The hormone and gonadectomy p values are nominal. Chromosomal sex (-0.89, null) and the P14 cohort (+3.18, the adult bias absent before puberty) were dropped from the panel on 20 December and remain in Tables S3 and S9. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. One plot, not five: the comparisons run down the left axis as pairs of horizontal boxes, each box its own axis tick, with the comparison named outside the axis against the middle of its pair and the p value bracketed on the right (James: \"i dont want 5 separate plots. i want one plot, with 5 groups along the left axis\"). Every box is red and the gene name in the axis title is red, because the colour says Pnpla3 is a female-biased gene rather than which sex each box came from; the pair labels carry the sex instead. 91 x 52.9 mm (150 pt). Relettered one letter up on 20 December 2026, to Fig3B, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Redrawn at 91 x 52.9 mm in the same move, the width the panel has beside the new schematic; the left margin and x range were retuned to that width and nothing plotted changed."
     },
     {
       "refs": [
-        "Fig3B"
+        "Fig3C"
       ],
       "sections": [
         "03",
@@ -3847,11 +3861,11 @@
         "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3ko_lipid_effects.csv",
         "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3ko_feature_ledger.csv"
       ],
-      "note": "Added 20 December 2026 (James: \"I want a panel B showing the null lipidomics phenotype\"), from the April 2025 tissue lipidomics of a Pnpla3 knockout colony, imported the same day. Two coefficients of one limma fit on log2 TIC of 934 cleaned lipids from 21 livers: the knockout against its controls, in females, changes nothing (0 lipids at BH 5%, smallest q 0.72, largest |log2FC| 0.77), while sex, in the controls of the same run, moves 402 of the same 934 (largest |log2FC| 5.33). The negative result therefore carries its own positive control. There is no male knockout group, so the genotype contrast exists only in females; the two contrasts share the control females and are shown as two volcanoes rather than plotted against each other. Greyscale, because neither axis is sex. Age, diet, the knockout allele and the background strain are not in the delivery, so no statement about the allele rests on this panel; the matching published null is Basantani et al., J Lipid Res 2011;52:318-29. 62 x 50 mm."
+      "note": "Added 20 December 2026 (James: \"I want a panel B showing the null lipidomics phenotype\"), from the April 2025 tissue lipidomics of a Pnpla3 knockout colony, imported the same day. Two coefficients of one limma fit on log2 TIC of 934 cleaned lipids from 21 livers: the knockout against its controls, in females, changes nothing (0 lipids at BH 5%, smallest q 0.72, largest |log2FC| 0.77), while sex, in the controls of the same run, moves 402 of the same 934 (largest |log2FC| 5.33). The negative result therefore carries its own positive control. There is no male knockout group, so the genotype contrast exists only in females; the two contrasts share the control females and are shown as two volcanoes rather than plotted against each other. Greyscale, because neither axis is sex. Age, diet, the knockout allele and the background strain are not in the delivery, so no statement about the allele rests on this panel; the matching published null is Basantani et al., J Lipid Res 2011;52:318-29. 62 x 50 mm. Relettered one letter up on 20 December 2026, to Fig3C, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
-        "Fig3F"
+        "Fig3G"
       ],
       "sections": [
         "03",
@@ -3868,11 +3882,11 @@
         "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are red and blue, and keep the line types they were given when they were black (solid Cers6, dashed Elovl1), so they survive greyscale print. The colour is each enzyme's own sex bias and not a label for two genes: Cers6 is female-biased in FCG hepatocytes (gonadal t -9.61) and Elovl1 male-biased (+5.48), both null on chromosomal sex (Table S3). Relettered twice on 20 December 2026: 3E when the Pnpla3 knockout lipidome became 3B, then 3F when the siRNA schematic and the knockdown-efficiency panel were put in front of it. 62 x 54 mm."
+      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are red and blue, and keep the line types they were given when they were black (solid Cers6, dashed Elovl1), so they survive greyscale print. The colour is each enzyme's own sex bias and not a label for two genes: Cers6 is female-biased in FCG hepatocytes (gonadal t -9.61) and Elovl1 male-biased (+5.48), both null on chromosomal sex (Table S3). Relettered twice on 20 December 2026: 3E when the Pnpla3 knockout lipidome became 3B, then 3F when the siRNA schematic and the knockdown-efficiency panel were put in front of it. 62 x 54 mm. Relettered one letter up on 20 December 2026, to Fig3G, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig3H"
       ],
       "sections": [
         "03"
@@ -3882,11 +3896,11 @@
       "workflows": [
         "07"
       ],
-      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the last block of Figure 3 and introduces the CSB335 experiment that Figures 3H-3J report. Relettered twice on 20 December 2026, 3F and then 3G, as panels were added ahead of it."
+      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the last block of Figure 3 and introduces the CSB335 experiment that Figures 3I-3K report. Relettered twice on 20 December 2026, 3F and then 3G, as panels were added ahead of it. Relettered one letter up on 20 December 2026, to Fig3H, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\")."
     },
     {
       "refs": [
-        "Fig3H"
+        "Fig3I"
       ],
       "sections": [
         "03",
@@ -3904,7 +3918,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"
       ],
-      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide left the figure altogether later the same day, with the delivery panel that was its only remaining role. Relettered 3G when the Pnpla3 knockout lipidome became 3B and 3H when the siRNA block was added; its colour key, formerly a red-to-blue ramp, is now white to near-black, because red and blue are reserved for female and male. 62 x 50 mm."
+      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide left the figure altogether later the same day, with the delivery panel that was its only remaining role. Relettered 3G when the Pnpla3 knockout lipidome became 3B and 3H when the siRNA block was added; its colour key, formerly a red-to-blue ramp, is now white to near-black, because red and blue are reserved for female and male. 62 x 50 mm. Relettered one letter up on 20 December 2026, to Fig3I, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Its axes were flipped the same day (James: \"flip I axes for consistency with J\"): the treatments are now the rows, in the order and on the side they have in Figure 3J, and the measured species run along the x axis. The matrix and its source table are unchanged."
     },
     {
       "refs": [

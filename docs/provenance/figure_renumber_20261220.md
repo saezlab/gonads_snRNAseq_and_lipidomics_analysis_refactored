@@ -207,3 +207,54 @@ James:** Figure 4D colours two gene names red and blue, and Figures 4E/4F colour
 gonadal bias of the gene they are about. The second of those is arguably sex and defensible; the
 first is not. Both are main-figure panels in a figure nothing else asked us to touch, so they are
 left for him to decide.
+
+---
+
+# Third addendum, same day: Figure 3 gains a knockout-mouse schematic
+
+James, 20 December 2026, evening: *"pls can you add a new panel 3A, a cartoon for the knockout mouse,
+analogous to 4G. then shuffle all the other panels along by one letter. and make the new 3B (current
+3A) 91 wide and 150 pt tall."*
+
+## What moved
+
+| from | to | what |
+|---|---|---|
+| — | **Figure 3A** | Pnpla3 knockout mouse design (Illustrator, no PDF) |
+| Figure 3A | Figure 3B | Pnpla3 hepatocyte expression across five comparisons |
+| Figure 3B | Figure 3C | Pnpla3 knockout liver lipidome |
+| Figure 3C | Figure 3D | mouse and human sphingolipid sex bias by N-acyl chain length |
+| Figure 3D | Figure 3E | primary-hepatocyte siRNA design (Illustrator, no PDF) |
+| Figure 3E | Figure 3F | Cers6 and Elovl1 knockdown RNA |
+| Figure 3F | Figure 3G | enzyme knockdown by N-acyl chain length |
+| Figure 3G | Figure 3H | lipid-treatment schematic (Illustrator, no PDF) |
+| Figure 3H | Figure 3I | applied-species loading |
+| Figure 3I | Figure 3J | genes per applied chain |
+| Figure 3J | Figure 3K | hallmark enrichment |
+
+Figure 3 now runs A to K and holds three schematics, A, E and H. No other figure changed.
+
+## Why, and what else changed in the panels
+
+- The knockout block of Figure 4 opens with its design (4G), and Figure 3 opens with a knockout whose
+  lipidome is its second result; the schematic gives the reader the same entry point in both. It is
+  drawn by James in Illustrator, so it has no PDF and no `panel_manifest` row, as 3E, 3H and 4G do not.
+- **3B was redrawn at 91 x 52.9 mm** (150 pt), down from 104 x 56 mm. Its left margin came down from
+  30 mm to 21 mm and its x range went out to 1.70 so that the widest p value, 7.5 x 10^-4, stays
+  inside the page and the comparison labels stay clear of the tick labels. Nothing it plots changed.
+- **3I's axes were flipped**, in the same pass and at James's request (*"flip I axes for consistency
+  with J"*): the treatments are now the rows, in the order and on the side they have in 3J, and the
+  measured species run along the x axis, which also puts the axis title on x as 3J has it. Its source
+  table keeps the row order it had before the flip, so the change shows up in the panel and nowhere
+  else.
+
+## What was touched
+
+`pnpla3_candidate_panels.R`, `pnpla3_ko_lipidomics.R`, `c22_ceramide_chain_specificity.R`,
+`cohort_panels_plasma.R`, `cohort_panels_assays.R`, `19_manuscript_cohort_panels.R` (panel keys),
+`30_table_s30.py` (rows A-K, a new schematic row and `SCHEM`), `docs/manuscript_index.json` (spec
+`ABCDEFGHIJK`, ten refs remapped, one entry added) and `panel_manifest.csv` (rows renamed in place,
+every row rehashed). The panel PDFs were renamed with `git mv` in descending order; the six whose
+content did not change were restored from the index, so only `Figure3B.pdf` and `Figure3I.pdf` carry
+new bytes. The Google Doc legend and the Results cross-references are shifted separately, as tracked
+suggestions.

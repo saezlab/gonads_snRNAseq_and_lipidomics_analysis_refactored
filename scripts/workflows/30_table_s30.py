@@ -494,16 +494,17 @@ PANELS = [
  ("4", "D", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4D"),
  ("4", "E", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4E"),
  ("4", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
- ("3", "A", "Pnpla3 hepatocyte expression: gonadal sex, gonadectomy in each sex, testosterone and estradiol add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "Fig3A"),
- ("3", "B", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "Fig3B"),
- ("3", "C", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3C"),
- ("3", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3D"),
- ("3", "E", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3E"),
- ("3", "F", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3F"),
- ("3", "G", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3G"),
- ("3", "H", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3H"),
- ("3", "I", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3I"),
- ("3", "J", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3J"),
+ ("3", "A", "Schematic: Pnpla3 knockout mouse design", ["PNPLA3KO"], "schematic", "Fig3A"),
+ ("3", "B", "Pnpla3 hepatocyte expression: gonadal sex, gonadectomy in each sex, testosterone and estradiol add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "Fig3B"),
+ ("3", "C", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "Fig3C"),
+ ("3", "D", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3D"),
+ ("3", "E", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3E"),
+ ("3", "F", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3F"),
+ ("3", "G", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3G"),
+ ("3", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3H"),
+ ("3", "I", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3I"),
+ ("3", "J", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3J"),
+ ("3", "K", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3K"),
  ("4", "G", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4G"),
  ("4", "H", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4H"),
  ("4", "I", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4I"),
@@ -643,7 +644,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
  ("7", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "G"), ("4", "G"), ("5", "G"), ("7", "A")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "A"), ("3", "E"), ("3", "H"), ("4", "G"), ("5", "G"), ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

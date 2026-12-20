@@ -1,14 +1,15 @@
 #!/usr/bin/env Rscript
-### Pnpla3 knockout liver lipidome: the negative result behind Figure 3B ###
+### Pnpla3 knockout liver lipidome: the negative result behind Figure 3C ###
 #
 # Added 20 December 2026. Why this script exists: Figure 3 opens with Pnpla3,
 # the candidate the field would reach for first, and the honest second panel is
-# the one that takes it off the table. The knockout's liver lipidome is
+# the one that takes it off the table. (It was 3B until a knockout-mouse schematic
+# became 3A on 20 December 2026 and every letter moved up one.) The knockout's liver lipidome is
 # indistinguishable from its controls, while gonadal sex, measured in the same
 # run on the same control animals, moves hundreds of lipids. The panel is a
 # negative result with its own positive control.
 #
-#   3B  two contrasts from one fit of the same 21 livers: Pnpla3 knockout
+#   3C  two contrasts from one fit of the same 21 livers: Pnpla3 knockout
 #       against control (females), and male against female (controls).
 #
 # Design, and its limits. 9 female knockouts, 7 female controls, 5 male controls,
@@ -28,7 +29,7 @@
 # Run from the repository root:
 #   Rscript scripts/reports/pnpla3_ko_lipidomics.R
 #
-# Writes results/figure_panels/Figure3/Figure3B.pdf and, to
+# Writes results/figure_panels/Figure3/Figure3C.pdf and, to
 # results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/,
 # pnpla3ko_lipid_effects.csv (every lipid, both contrasts), pnpla3ko_feature_ledger.csv
 # and pnpla3ko_input_provenance.csv.
@@ -101,7 +102,7 @@ utils::write.csv(data.frame(path = c(unname(paths), file.path(ROOT, "samples.csv
                   character(1L), file = TRUE, algo = "sha256")),
   file.path(OUT_TAB, "pnpla3ko_input_provenance.csv"), row.names = FALSE)
 
-## ---- 3B: nothing on the genotype axis, everything on the sex axis -----------
+## ---- 3C: nothing on the genotype axis, everything on the sex axis -----------
 ##
 ## Two volcanoes on shared axes. No colour encodes sex here - the sexes are a
 ## contrast, not a grouping - so the significant lipids are black and the rest grey.
@@ -119,7 +120,7 @@ counts <- data.frame(facet = levels(plot_data$facet),
                                      format(n_lipid, big.mark = ",")))
 counts$facet <- factor(counts$facet, levels = levels(plot_data$facet))
 
-p_3b <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
+p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   geom_hline(yintercept = -log10(0.05), linewidth = 0.25, colour = "grey55", linetype = "22") +
   geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey55") +
   geom_point(aes(colour = called), shape = 16, size = 0.75, stroke = 0) +
@@ -135,7 +136,7 @@ p_3b <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   msp_theme() +
   theme(panel.spacing.x = unit(2.4, "mm"), strip.text = element_text(size = 6.5, lineheight = 1.05))
 
-manuscript_panel_graphics(p_3b, file.path(PANEL, "Figure3B"), 62, 50)
+manuscript_panel_graphics(p_3c, file.path(PANEL, "Figure3C"), 62, 50)
 
 cat(sprintf("Pnpla3 KO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
             paste(sprintf("%s %d", GROUPS, as.integer(table(samples$group))), collapse = ", ")))
