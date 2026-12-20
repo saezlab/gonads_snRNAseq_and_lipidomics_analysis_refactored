@@ -1,7 +1,7 @@
 {
   "revision": "3 December 2026",
   "figures": {
-    "1": "ABCDEFGHIJKL",
+    "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
     "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJ",
@@ -275,7 +275,7 @@
       "sections": [
         "01"
       ],
-      "title": "Mouse and human lipid-class means and direction agreement",
+      "title": "Mouse and human lipid effects by lipid class",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -287,7 +287,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. The panel shows class means only; the per-class n and direction agreement stay in its source data and in Figure S3A."
+      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. Redrawn 20 December in the style of Figure 1D: one row per lipid class, every matched species a point and the class mean a crossbar. Rows are Figure 1D's classes in Figure 1D's order, from the Workflow 03 class enrichment. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer fall below lipid_class_min_species and are not drawn, leaving 264 in 14 classes. The per-class n and direction agreement stay in the source data and in Figure S3A, which keeps the earlier bar form."
     },
     {
       "refs": [
