@@ -79,7 +79,7 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 39 * 1.2, 66)  # 1K 20% wider
+  msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 68, 66)  # 1K widened when 1J was dropped
 }
 
 # Figure 1L shows the class means only; the per-class n and direction agreement stay in its source data.
@@ -121,8 +121,8 @@ plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
-  # 1L: 22% wider than the 58 mm of the bars alone.
-  if (!agreement_text) return(msp_panel(means, list(classes = classes), 58 * 1.22, 66))
+  # 1L: widened when 1J was dropped from the bottom row (20 December 2026).
+  if (!agreement_text) return(msp_panel(means, list(classes = classes), 99, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
 }

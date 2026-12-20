@@ -12,7 +12,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     cf453 = c("6B", "6C", "6E", "S24A"),
     gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S9C", "S9D"),
     assays = c("3E", "3I", "5E", "S3B", "S5C", "S7A", "S14B", "S14C", "S14D", "S15B", "S15D", "S16A", "S23C"),
-    plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S6E",
+    plasma = c("1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S6E",
     sorted = c("S20C", "S20D", "S20E"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
