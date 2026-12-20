@@ -245,17 +245,24 @@ kd_other <- kd_chain[kd_chain$arm == "other", ]
 kd_named <- kd_chain[kd_chain$arm != "other", ]
 kd_x <- range(kd_chain$C)
 
+## Every arm is fitted against the negative-control siRNA (all five contrasts in
+## Table S15 are "X vs Neg2"), so the control is the zero line rather than a sixth
+## curve; James asked on 20 December 2026 for it to be visible, so it is labelled.
 p_3e <- ggplot(kd_chain, aes(C, median_t)) +
-  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
   geom_line(data = kd_named, aes(colour = arm), linewidth = 0.45) +
   geom_point(data = kd_named, aes(colour = arm), shape = 16, size = 1.5) +
   scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
-  annotate("text", x = kd_x[1] + 0.2, y = c(-12.0, -14.6), hjust = 0, size = msp_fs,
-           family = manuscript_panel_font, colour = c(FEMALE, MALE), fontface = "italic",
-           label = c("Cers6 knockdown", "Elovl1 knockdown")) +
+  ## The zero line is the negative-control siRNA: every arm in Table S15 is fitted
+  ## against Neg2, so the control is the reference and not a sixth curve. Naming it
+  ## on the line itself runs into the Cers6 curve, so it closes the key instead.
+  annotate("text", x = kd_x[1] + 0.2, y = c(-11.4, -13.6, -15.8), hjust = 0, size = msp_fs,
+           family = manuscript_panel_font, colour = c(FEMALE, MALE, "grey35"),
+           fontface = c("italic", "italic", "plain"),
+           label = c("Cers6 knockdown", "Elovl1 knockdown", "both vs negative-control siRNA")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
-  scale_y_continuous(limits = c(-15.5, 15.5), breaks = seq(-10, 10, 5),
+  scale_y_continuous(limits = c(-17, 15.5), breaks = seq(-10, 10, 5),
                      labels = sparse(c(-10, 0, 10))) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
@@ -264,23 +271,29 @@ manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3D"), 62, 54)
 
 ## ---- 3F: the loading is specific -------------------------------------------
 ##
-## Each applied species against every arm of the experiment. The diagonal is the
-## lipid that was applied; everything off it is what that treatment did to the
-## other four applied species. LPS is in the arm list but was never detected, so
-## it is a column and not a row (applied_species_uptake.csv, detected = FALSE).
+## Each applied species against every arm of the ceramide chain series. The diagonal
+## is the lipid that was applied; everything off it is what that treatment did to the
+## other applied species.
+
+## James, 20 December 2026: "drop the Cyp2c38-associated lipids and LPS from 3F".
+## The two Cyp2c38-associated species, SM(18:0;O2/16:0) and Cer(18:1;O2/18:0), are
+## Figure 4's material (the lipid-perturbation split of 20 December), and LPS was
+## never detected. What is left is the ceramide chain series itself, which is what
+## this figure is about. C18:0 ceramide still appears in 3H, where it is the
+## delivery control.
+ARMS   <- c("C16-Cer", "C22-Cer", "C24-Cer")
+LABELS <- c("C16:0 Cer", "C22:0 Cer", "C24:1 Cer")
 
 applied_sp <- uptake[uptake$detected %in% TRUE, c("treatment", "applied_species")]
-load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species,
+load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species[applied_sp$treatment %in% ARMS] &
+                    ltx_lip$treatment %in% ARMS,
                   c("lipid", "treatment", "logFC", "adj.P.Val")]
-load_m$arm <- factor(load_m$treatment, levels = c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
-                     labels = c("C16:0 Cer", "C18:0 Cer", "C22:0 Cer", "C24:1 Cer", "SM", "LPS"))
-sp_order <- applied_sp$applied_species[match(c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM"),
-                                             applied_sp$treatment)]
-sp_label <- c("Cer 16:0", "Cer 18:0", "Cer 22:0", "Cer 24:1", "SM 16:0")
+load_m$arm <- factor(load_m$treatment, levels = ARMS, labels = LABELS)
+sp_order <- applied_sp$applied_species[match(ARMS, applied_sp$treatment)]
+sp_label <- sub("^C", "Cer ", sub(" Cer$", "", LABELS))
 load_m$species <- factor(load_m$lipid, levels = rev(sp_order), labels = rev(sp_label))
-load_m$own <- as.character(load_m$arm) == as.character(factor(load_m$lipid, levels = sp_order,
-                                                              labels = c("C16:0 Cer", "C18:0 Cer", "C22:0 Cer",
-                                                                         "C24:1 Cer", "SM")))
+load_m$own <- as.character(load_m$arm) ==
+  as.character(factor(load_m$lipid, levels = sp_order, labels = LABELS))
 load_m <- load_m[!is.na(load_m$arm) & !is.na(load_m$species), ]
 write.csv(load_m[order(load_m$arm, load_m$species), c("arm", "species", "logFC", "adj.P.Val", "own")],
           file.path(out_tab, "applied_species_loading_matrix.csv"), row.names = FALSE)

@@ -3796,7 +3796,7 @@
         "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. 62 x 54 mm."
+      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve; it is named in the key at James's request on 20 December 2026. 62 x 54 mm."
     },
     {
       "refs": [
@@ -3820,7 +3820,7 @@
         "03",
         "04"
       ],
-      "title": "Applied lipids rise in their own arm and essentially nowhere else",
+      "title": "Applied ceramides rise in their own arm and nowhere else",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -3832,7 +3832,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"
       ],
-      "note": "Added 20 December 2026. The five detected applied species against all six arms, from the saved Table S31 fits. The diagonal is what was applied (+2.4 to +5.3 log2, q <= 1e-13); off the diagonal every effect is within 0.1 log2 and not significant, with two exceptions that the panel shows rather than hides: SM falls slightly in the C22 arm (-0.37, q = 0.001) and Cer(24:1) rises in the LPS arm (+0.70, q = 0.5, not significant). LPS was never detected (applied_species_uptake.csv, detected FALSE), so it is a column and not a row. 62 x 50 mm."
+      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide keeps its role in 3H, where it is the delivery control. 62 x 50 mm."
     },
     {
       "refs": [

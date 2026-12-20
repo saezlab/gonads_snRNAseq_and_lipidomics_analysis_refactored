@@ -489,7 +489,7 @@ PANELS = [
  ("3", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent cohort on standard diet", ["FCG_LIP", "WD"], "-", "Fig3C"),
  ("3", "D", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3D"),
  ("3", "E", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3E"),
- ("3", "F", "Applied lipid species against every treatment arm", ["LIPTREAT"], "-", "Fig3F"),
+ ("3", "F", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "Fig3F"),
  ("3", "G", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3G"),
  ("3", "H", "Lipid delivery against transcriptional response", ["LIPTREAT"], "-", "Fig3H"),
  ("3", "I", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3I"),
