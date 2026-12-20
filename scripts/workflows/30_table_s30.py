@@ -484,11 +484,15 @@ PANELS = [
  ("4", "E", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4E"),
  ("4", "F", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
  ("4", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4G"),
- ("3", "A", "Sex bias by sphingolipid N-acyl chain length, and genes changed by each applied lipid", ["FCG_LIP", "LIPTREAT"], "-", "Fig3A"),
+ ("3", "A", "Pnpla3 hepatocyte regulation: gonadal and chromosomal sex, puberty, gonadectomy, hormone replacement", ["FCG_RNA", "GDX_RNA", "P14", "GDX_HR"], "-", "Fig3A"),
  ("3", "B", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3B"),
- ("3", "C", "Sex bias by sphingolipid N-acyl chain length on each diet", ["WD"], "-", "Fig3C"),
- ("3", "D", "Lipid delivery against transcriptional response", ["LIPTREAT"], "-", "Fig3D"),
- ("3", "E", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3E"),
+ ("3", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent cohort on standard diet", ["FCG_LIP", "WD"], "-", "Fig3C"),
+ ("3", "D", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "Fig3D"),
+ ("3", "E", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "Fig3E"),
+ ("3", "F", "Applied lipid species against every treatment arm", ["LIPTREAT"], "-", "Fig3F"),
+ ("3", "G", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "Fig3G"),
+ ("3", "H", "Lipid delivery against transcriptional response", ["LIPTREAT"], "-", "Fig3H"),
+ ("3", "I", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "Fig3I"),
  ("4", "H", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4H"),
  ("4", "I", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4I"),
  ("4", "J", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4J"),
@@ -503,6 +507,7 @@ PANELS = [
  ("5", "H", "MALDI lipid sex bias vs zonation bias, experiment 4", ["MALDI4"], "497 lipid ions; three mice per sex", "Fig5H"),
  ("5", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex and zonation bias (CerP 40:1;O2, SM 40:1;O2), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5I"),
  ("5", "J", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex-dependent zonation (PI 36:2, PI 40:6), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5J"),
+ ("5", "K", "Pnpla3 by zone and gonadal sex", ["FCG_ZON"], "-", "Fig5K"),
  ("6", "A", "PP vs PC t in females vs males; 173 sex-polarised genes", ["FCG_ZON"], "-", "Fig6A"),
  ("6", "B", "Sex-polarised gene counts + gene-lipid correlation design", ["FCG_ZON", "FCG_LIP"], "21 female, 22 male", "Fig6B"),
  ("6", "C", "Zonal RNA associations by lipid class", ["FCG_ZON", "FCG_LIP"], "-", "Fig6C"),
@@ -626,7 +631,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
  ("7", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "H"), ("5", "G"), ("7", "A")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "E"), ("4", "D"), ("4", "H"), ("5", "G"), ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

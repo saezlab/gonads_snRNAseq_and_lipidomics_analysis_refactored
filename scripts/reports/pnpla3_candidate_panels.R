@@ -1,4 +1,4 @@
-### Pnpla3, the field's obvious candidate (Figure 3A-3B) ###
+### Pnpla3, the field's obvious candidate (Figure 3A, Figure 5K) ###
 #
 # Added 20 December 2026. Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
@@ -7,10 +7,18 @@
 # adding a 4th block, first: Pnpla3 as the most obvious candidate in the field").
 #
 #   3A  Pnpla3's hepatocyte sex bias is GONADAL, not chromosomal; it is absent
-#       before puberty and it is reversed by gonadectomy in both sexes.
-#   3B  Pnpla3 is periportal, and its sex bias is concentrated in that zone:
+#       before puberty, it is reversed by gonadectomy in both sexes, and the two
+#       hormone-replacement arms move it in the matching directions.
+#   5K  Pnpla3 is periportal, and its sex bias is concentrated in that zone:
 #       the portal-central gradient is steep in gonadal females and shallow in
 #       gonadal males, so the sexes separate periportally and barely pericentrally.
+#
+#       5K was drawn as Figure 3B on 20 December 2026 and moved the same day, because
+#       Figure 3 would then have introduced zonation two figures before Figure 5
+#       establishes how zones are assigned (James: "is it a problem that i bring in
+#       zonation long before the first zonation figure"). The panel is unchanged; only
+#       its destination is. Pnpla3 is therefore a thread: the candidate in Figure 3,
+#       and periportal in Figure 5 where the zones have been defined.
 #
 # What this block does NOT claim, deliberately: that Pnpla3 explains the lipid
 # phenotype. It does not. Total TG is not sex-biased at all, TG species track
@@ -28,8 +36,9 @@
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
 #
-# Writes results/figure_panels/Figure3/Figure3A.pdf and Figure3B.pdf, and source
-# tables to results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/.
+# Writes results/figure_panels/Figure3/Figure3A.pdf and results/figure_panels/Figure5/
+# Figure5K.pdf, and source tables to
+# results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
 .a <- commandArgs(trailingOnly = FALSE)
@@ -47,7 +56,8 @@ repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_sphingolipid_chain_length_and_sex_bias", "pnpla3/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/Figure3")
-dir.create(panel_main, recursive = TRUE, showWarnings = FALSE)
+panel_zone <- repo("results/figure_panels/Figure5")
+for (d in c(panel_main, panel_zone)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 MALE   <- "#4173d8"
@@ -75,14 +85,24 @@ fcg <- read.csv(file.path(s2, "TableS3_FCG_sciRNAseq_as_run.csv"))
 fcg <- fcg[fcg$ID == GENE, , drop = FALSE]
 if (nrow(fcg) != 1L) stop("expected one Pnpla3 row in Table S3")
 
+hrt <- read.csv(file.path(s2, "TableS10a_hormone_replacement_hepatocyte_genes.csv"))
+hrt <- hrt[hrt$gene == GENE, ]
+hrt_t <- function(con) {
+  r <- hrt[hrt$contrast == con, ]
+  if (nrow(r) != 1L) stop(sprintf("expected one %s / %s row in Table S10a", GENE, con))
+  r$t
+}
+
 reg <- data.frame(
   contrast = c("Gonadal sex, adult", "Chromosomal sex", "Gonadal sex, P14",
-               "Gonadectomy, male", "Gonadectomy, female"),
+               "Gonadectomy, male", "Gonadectomy, female",
+               "Testosterone in females", "Oestradiol in males"),
   t = c(fcg$`Testes.vs.Ovaries_tval_Hepatocytes`,
         fcg$`XY.vs.XX_tval_Hepatocytes`,
         one(file.path(s2, "TableS9_p14_gonad_dependent_sex_bias.csv"), "gene", "p14_t"),
         one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "testes_gonadosectomy"),
-        one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "ova_gonadosectomy")),
+        one(file.path(s2, "TableS4_GDX_sciRNAseq.csv"), "ID", "ova_gonadosectomy"),
+        hrt_t("f_testo_vs_veh"), hrt_t("m_e2_vs_veh")),
   stringsAsFactors = FALSE)
 reg$contrast <- factor(reg$contrast, levels = rev(reg$contrast))
 ## Colour is the direction of the effect, not the sex of the animal: negative is
@@ -102,9 +122,9 @@ p_a <- ggplot(reg, aes(t, contrast)) +
   msp_theme() +
   theme(axis.text.y = element_text(size = 6.5), plot.margin = margin(2, 3, 2, 2, "mm"))
 
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 58, 42)
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 58, 50)
 
-## ---- 3B: periportal, and the sex difference lives there --------------------
+## ---- 5K: periportal, and the sex difference lives there --------------------
 ##
 ## Table S10 gives contrasts, not group means, so the four zone x sex cells are
 ## reconstructed from three of them with central-ovaries as the reference. The
@@ -157,11 +177,11 @@ p_b <- ggplot(cells, aes(zone, logFC, colour = sex, group = sex)) +
   msp_theme() +
   theme(plot.margin = margin(2, 2, 2, 2, "mm"))
 
-manuscript_panel_graphics(p_b, file.path(panel_main, "Figure3B"), 58, 48)
+manuscript_panel_graphics(p_b, file.path(panel_zone, "Figure5K"), 58, 48)
 
 cat(sprintf("Figure 3A: gonadal t %.2f, chromosomal t %.2f, P14 t %.2f, gdx male %.2f, female %.2f\n",
             reg$t[1], reg$t[2], reg$t[3], reg$t[4], reg$t[5]))
-cat(sprintf("Figure 3B: portal-central ovaries %.2f (FDR %.2g), testes %.2f (FDR %.2g); ",
+cat(sprintf("Figure 5K: portal-central ovaries %.2f (FDR %.2g), testes %.2f (FDR %.2g); ",
             pp_ova$logFC, pp_ova$adj.P.Val, pp_test$logFC, pp_test$adj.P.Val))
 cat(sprintf("sex gap PC %.2f (FDR %.2g), PP %.2f (FDR %.2g)\n",
             pc_sex$logFC, pc_sex$adj.P.Val, pp_sex$logFC, pp_sex$adj.P.Val))

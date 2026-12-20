@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3D, 3E, 3G-3J) ###
+### C22:0 ceramide chain specificity (Figure 3C, 3D, 3F-3I) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
@@ -7,18 +7,18 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3D   C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#   3C   C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   3E   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   3D   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range.
-#   3G   Delivery is specific: each applied species rises in its own arm and
+#   3F   Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
-#   3H   C22 is also the only applied chain that changed transcription.
-#   3I   Delivery does not explain the specificity: C18:0 ceramide was delivered
+#   3G   C22 is also the only applied chain that changed transcription.
+#   3H   Delivery does not explain the specificity: C18:0 ceramide was delivered
 #        harder than C22:0 and changed nothing.
-#   3J   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   3I   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
@@ -28,15 +28,19 @@
 # one; nothing they plot changed. Figure S16 keeps A and B.
 #
 # 20 December 2026, second pass (James: "we need to clean this figure up. i want related
-# data grouped"): Figure 3 is now four blocks - the obvious candidate (Pnpla3, 3A-3B, see
-# pnpla3_candidate_panels.R), the chain axis (3C-3D), the enzymes that set it (3E), and
-# the perturbation (3F-3J). Two consequences here. The old 3A was a stacked pair whose
+# data grouped"): Figure 3 is four blocks - the obvious candidate (Pnpla3, 3A, see
+# pnpla3_candidate_panels.R), the chain axis (3B-3C), the enzymes that set it (3D), and
+# the perturbation (3E-3I). Two consequences here. The old 3A was a stacked pair whose
 # top half was the FCG chain curve and whose bottom half was a perturbation result; the
-# top half is now the grey reference curve of 3D, so plotting it twice would be
-# duplication, and only the bottom half survives, as 3H. And 3D gained that grey FCG
+# top half is now the grey reference curve of 3C, so plotting it twice would be
+# duplication, and only the bottom half survives, as 3G. And 3C gained that grey FCG
 # curve beside the independent cohort, which is shown on its standard-diet arm alone
-# because the Western diet is not introduced until Figure 7 (James, 20 December 2026:
-# "3C comes way too early because we dont introduce Western Diet until Fig 7").
+# because the Western diet is not introduced until Figure 7 (James: "3C comes way too
+# early because we dont introduce Western Diet until Fig 7").
+#
+# Later the same day the Pnpla3 block lost its zonation panel to Figure 5, because it
+# would have introduced zonation two figures early, and every letter from C onwards moved
+# up by one.
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
@@ -161,7 +165,7 @@ x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
-## ---- 3D: the chain axis in vivo, and the same axis in an independent cohort -
+## ---- 3C: the chain axis in vivo, and the same axis in an independent cohort -
 ##
 ## Grey is the FCG lipidome (gonadal males versus gonadal females); black is CF453,
 ## an independent wild-type cohort of ordinary males and females, standard diet only.
@@ -210,9 +214,9 @@ p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3D"), 62, 54)
+manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3C"), 62, 54)
 
-## ---- 3E: each enzyme removes its own end of the chain axis ------------------
+## ---- 3D: each enzyme removes its own end of the chain axis ------------------
 ##
 ## The double dissociation of Task 24. Cers6 makes C16 ceramide and is female-biased
 ## in vivo; Elovl1 supplies very-long-chain acyl-CoA and is male-biased. Each knockdown
@@ -256,9 +260,9 @@ p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3E"), 62, 54)
+manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3D"), 62, 54)
 
-## ---- 3G: the loading is specific -------------------------------------------
+## ---- 3F: the loading is specific -------------------------------------------
 ##
 ## Each applied species against every arm of the experiment. The diagonal is the
 ## lipid that was applied; everything off it is what that treatment did to the
@@ -296,9 +300,9 @@ p_3g <- ggplot(load_m, aes(arm, species)) +
         legend.text = element_text(size = 6.5), legend.key.width = unit(2.4, "mm"),
         legend.key.height = unit(4.2, "mm"))
 
-manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 62, 50)
+manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3F"), 62, 50)
 
-## ---- 3H: C22 is the only applied chain that changed transcription ----------
+## ---- 3G: C22 is the only applied chain that changed transcription ----------
 ##
 ## The lower half of the old stacked 3A. Its upper half was the FCG chain curve,
 ## which is now the grey reference curve of 3D.
@@ -315,9 +319,9 @@ p_3h <- ggplot(applied, aes(C, total)) +
   labs(x = "Applied N-acyl chain length (carbons)", y = "Genes changed in vitro") +
   msp_theme()
 
-manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 56, 44)
+manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3G"), 56, 44)
 
-## ---- 3I: delivery does not explain the response ----------------------------
+## ---- 3H: delivery does not explain the response ----------------------------
 
 lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_lip, sum)
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
@@ -340,12 +344,12 @@ p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
   labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
   msp_theme()
 
-manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3I"), 60, 54)
+manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3H"), 60, 54)
 
-## ---- 3J: what the C22:0 response is ----------------------------------------
+## ---- 3I: what the C22:0 response is ----------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure 3J")
+  message("msigdbr/fgsea unavailable: skipping Figure 3I")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -376,7 +380,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
           legend.position = "bottom", legend.margin = margin(t = -4),
           legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3J"), 78, 62)
+  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3I"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------

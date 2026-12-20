@@ -3,9 +3,9 @@
   "figures": {
     "1": "ABCDEFGHIJ",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDE",
+    "3": "ABCDEFGHI",
     "4": "ABCDEFGHIJK",
-    "5": "ABCDEFGHIJ",
+    "5": "ABCDEFGHIJK",
     "6": "ABCDEFGH",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
@@ -604,12 +604,12 @@
     },
     {
       "refs": [
-        "Fig3A"
+        "Fig3G"
       ],
       "sections": [
         "04"
       ],
-      "title": "The sex-biased N-acyl chain is the bioactive chain",
+      "title": "The applied N-acyl chain that changed transcription",
       "state": "output",
       "producer": "07",
       "workflows": [
@@ -622,7 +622,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "Formerly Figure S14F; moved into Figure 3 on 18 December 2026 in place of the Cyp2d9 knockdown scatter, now drawn in the first-submission style at 59 x 67 mm. From saved tables; nothing refitted."
+      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3C, and only the lower half survives here - the number of genes changed by each applied chain. From saved tables; nothing refitted. 56 x 44 mm."
     },
     {
       "refs": [
@@ -2869,9 +2869,7 @@
       "title": "CF453 single-nucleus atlas after filtering",
       "state": "output",
       "producer": "00d",
-      "workflows": [
-        "00d"
-      ],
+      "workflows": [],
       "assets": [
         "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
@@ -2889,9 +2887,7 @@
       "title": "Marker expression of the nine retained clusters",
       "state": "output",
       "producer": "00d",
-      "workflows": [
-        "00d"
-      ],
+      "workflows": [],
       "assets": [
         "data/cohorts/cf453/reprocessed/cluster_annotation.csv",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
@@ -2908,9 +2904,7 @@
       "title": "Cell-type composition of each mouse",
       "state": "output",
       "producer": "00d",
-      "workflows": [
-        "00d"
-      ],
+      "workflows": [],
       "assets": [
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz"
       ],
@@ -2926,9 +2920,7 @@
       "title": "Agreement with the scANVI reference labels",
       "state": "output",
       "producer": "00d",
-      "workflows": [
-        "00d"
-      ],
+      "workflows": [],
       "assets": [
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "data/cohorts/cf453/cell_metadata.csv"
@@ -2945,9 +2937,7 @@
       "title": "Clusters removed before annotation",
       "state": "output",
       "producer": "00d",
-      "workflows": [
-        "00d"
-      ],
+      "workflows": [],
       "assets": [
         "data/cohorts/cf453/reprocessed/cluster_filter.csv"
       ],
@@ -3267,7 +3257,7 @@
         "TableS15a": {
           "title": "Enzyme panel: hepatocyte sex bias, gonadectomy effect and cell-type expression",
           "sections": [
-            "03",
+            "04",
             "02",
             "01"
           ],
@@ -3285,7 +3275,7 @@
         "TableS15b": {
           "title": "Enzyme knockdown lipid effects (five CSB334 knockdowns versus Neg2)",
           "sections": [
-            "03"
+            "04"
           ],
           "producer": "07",
           "workflows": [
@@ -3402,19 +3392,19 @@
         "TableS20a": {
           "title": "CSB334 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "04"
           ]
         },
         "TableS20b": {
           "title": "CSB336 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "04"
           ]
         },
         "TableS20c": {
           "title": "April 2025 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "04"
           ]
         }
       },
@@ -3669,8 +3659,8 @@
     {
       "refs": [
         "Fig3C",
-        "Fig3D",
-        "Fig3E"
+        "Fig3H",
+        "Fig3I"
       ],
       "sections": [
         "03"
@@ -3693,7 +3683,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3A (formerly 3G, and S14F before that): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3C: the same C22 peak in CF453 on both diets. 3D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. 3E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B."
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3C (the chain axis): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3C: the same C22 peak in CF453 on both diets. 3D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. 3E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B. Relettered on 20 December 2026 when Figure 3 was regrouped into four blocks: the replication panel is 3C and now carries the FCG curve in grey beside the independent cohort in black, on its standard-diet arm alone because the Western diet is not introduced until Figure 7; delivery is 3H and the hallmark enrichment 3I."
     },
     {
       "refs": [
@@ -3762,6 +3752,109 @@
         "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv"
       ],
       "note": "MOFA Factor 1 agreement per contrast, on all hepatocytes and within each zone. Testosterone induces the programme and estradiol opposes it, equally in both zones, so the effect is not zonal."
+    },
+    {
+      "refs": [
+        "Fig3A"
+      ],
+      "sections": [
+        "03",
+        "02"
+      ],
+      "title": "Pnpla3, the obvious candidate: gonadal, post-pubertal, hormone-responsive",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "03"
+      ],
+      "assets": [
+        "scripts/reports/pnpla3_candidate_panels.R",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3_regulation_contrasts.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS4_GDX_sciRNAseq.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_p14_gonad_dependent_sex_bias.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv"
+      ],
+      "note": "Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Seven contrasts, four saved fits, one statistic: the hepatocyte limma t. Gonadal sex -3.64 against chromosomal sex -0.89, which is drawn grey because it is null; the sex effect at P14 is +3.18, i.e. the adult female bias is absent before puberty and the point estimate reverses (Table S9 ci_excludes_adult TRUE); gonadectomy raises it in both sexes (+2.03 male, +2.14 female); testosterone in females -2.77 and oestradiol in males +2.41. The two hormone contrasts are nominal only (adj.P 0.60 and 0.55) and the legend says so. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. 58 x 50 mm."
+    },
+    {
+      "refs": [
+        "Fig3D"
+      ],
+      "sections": [
+        "03",
+        "04"
+      ],
+      "title": "Each enzyme removes its own end of the N-acyl chain axis",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
+      ],
+      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. 62 x 54 mm."
+    },
+    {
+      "refs": [
+        "Fig3E"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Schematic of the primary-hepatocyte lipid treatment experiment",
+      "state": "schematic",
+      "workflows": [
+        "07"
+      ],
+      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the fourth block of Figure 3 and introduces the CSB335 experiment that Figures 3F-3I report."
+    },
+    {
+      "refs": [
+        "Fig3F"
+      ],
+      "sections": [
+        "03",
+        "04"
+      ],
+      "title": "Applied lipids rise in their own arm and essentially nowhere else",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/applied_species_loading_matrix.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"
+      ],
+      "note": "Added 20 December 2026. The five detected applied species against all six arms, from the saved Table S31 fits. The diagonal is what was applied (+2.4 to +5.3 log2, q <= 1e-13); off the diagonal every effect is within 0.1 log2 and not significant, with two exceptions that the panel shows rather than hides: SM falls slightly in the C22 arm (-0.37, q = 0.001) and Cer(24:1) rises in the LPS arm (+0.70, q = 0.5, not significant). LPS was never detected (applied_species_uptake.csv, detected FALSE), so it is a column and not a row. 62 x 50 mm."
+    },
+    {
+      "refs": [
+        "Fig5K"
+      ],
+      "sections": [
+        "03",
+        "05"
+      ],
+      "title": "Pnpla3 is periportal and its sex difference is concentrated there",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "03"
+      ],
+      "assets": [
+        "scripts/reports/pnpla3_candidate_panels.R",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3_zone_by_sex_cells.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3_zonation_contrasts.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
+      ],
+      "note": "Drawn as Figure 3B on 20 December 2026 and moved to Figure 5 the same day, because Figure 3 would otherwise have introduced zonation two figures before Figure 5 establishes how zones are assigned (James: \"is it a problem that i bring in zonation long before the first zonation figure\"). The panel itself is unchanged. Table S10 gives contrasts and not group means, so the four zone x sex cells are reconstructed from three of them with pericentral gonadal female as the reference; the fourth contrast is not used to build the cells but is recomputed from them as a check and the script stops if it does not match. Portal over central is +1.23 in ovaries (FDR 1.4e-12) and only +0.38 in testes (FDR 0.017); the sexes differ by -1.29 periportally (FDR 4.4e-6) and by -0.44 pericentrally (FDR 0.18, not significant). 58 x 48 mm."
     }
   ],
   "support": [

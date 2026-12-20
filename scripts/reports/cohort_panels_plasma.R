@@ -250,7 +250,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
   # class panel with its agreement text, so no number leaves the paper.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("3C" %in% panels) result$panels[["3C"]] <- plasma_sphingolipid_panel(matched, palette)
+  if ("3B" %in% panels) result$panels[["3B"]] <- plasma_sphingolipid_panel(matched, palette)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
