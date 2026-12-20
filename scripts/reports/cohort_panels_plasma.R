@@ -1,5 +1,5 @@
-# Figures 1J, 3B and S3A from the rebuilt human plasma lipid comparison.
-# 20 December 2026: the sphingolipid chain panel moved from Figure 1K to Figure 3B, the
+# Figures 1J, 3C and S3A from the rebuilt human plasma lipid comparison.
+# 20 December 2026: the sphingolipid chain panel moved from Figure 1K to Figure 3C, the
 # chain-length figure, where its claim belongs. Figure 1 keeps the class panel as 1J and now
 # runs A-J. Figure S3A still carries both scatters and the bar form of the class panel.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
@@ -96,7 +96,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3C and 3D (20 December 2026).
+    # The same axis is titled the same way in Figures 3D and 3E (20 December 2026).
     ggplot2::labs(x = "N-acyl chain length (carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
@@ -254,11 +254,12 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   if ("S3A" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel took its
   # letter, so 1J is the class panel. The sphingolipid chain panel then moved out of Figure 1
-  # altogether and became Figure 3B, beside the C22 result it supports. Figure S3A still draws both
+  # altogether and became Figure 3C, beside the C22 result it supports (3B from 20 December 2026
+  # is the Pnpla3 knockout lipidome). Figure S3A still draws both
   # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
   # class panel with its agreement text, so no number leaves the paper.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("3B" %in% panels) result$panels[["3B"]] <- plasma_sphingolipid_panel(matched, palette)
+  if ("3C" %in% panels) result$panels[["3C"]] <- plasma_sphingolipid_panel(matched, palette)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)

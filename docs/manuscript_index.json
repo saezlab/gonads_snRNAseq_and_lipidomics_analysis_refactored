@@ -302,7 +302,7 @@
     },
     {
       "refs": [
-        "Fig3B"
+        "Fig3C"
       ],
       "sections": [
         "03",
@@ -320,7 +320,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports; the panel itself is unchanged and rebuilds byte for byte."
+      "note": "One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.26, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries."
     },
     {
       "refs": [
@@ -604,7 +604,7 @@
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig3H"
       ],
       "sections": [
         "04"
@@ -622,7 +622,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3C, and only the lower half survives here - the number of genes changed by each applied chain. From saved tables; nothing refitted. 56 x 44 mm."
+      "note": "Formerly Figure S14F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B and every letter from B onwards moved up. From saved tables; nothing refitted. Widened from 56 to 64 mm on 20 December 2026 because the x axis title was clipped, and the C22 point, formerly blue, is now black: red and blue are reserved for female and male. 64 x 44 mm."
     },
     {
       "refs": [
@@ -990,7 +990,7 @@
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (9.6e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 4E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (9.6e-4)."
     },
     {
       "refs": [
@@ -1011,7 +1011,7 @@
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (0.019). One female WD liver weight is missing (n = 6)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 4E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (0.019). One female WD liver weight is missing (n = 6)."
     },
     {
       "refs": [
@@ -1065,7 +1065,7 @@
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (6.8e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 4E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (6.8e-4)."
     },
     {
       "refs": [
@@ -3658,8 +3658,7 @@
     },
     {
       "refs": [
-        "Fig3C",
-        "Fig3H",
+        "Fig3D",
         "Fig3I"
       ],
       "sections": [
@@ -3683,7 +3682,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3C (the chain axis): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3C: the same C22 peak in CF453 on both diets. 3D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. 3E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B. Relettered on 20 December 2026 when Figure 3 was regrouped into four blocks: the replication panel is 3C and now carries the FCG curve in grey beside the independent cohort in black, on its standard-diet arm alone because the Western diet is not introduced until Figure 7; delivery is 3H and the hallmark enrichment 3I."
+      "note": "Added 17 December 2026 from saved tables; nothing refitted. 3D (the chain axis): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3D also carries the same C22 peak in the independent CF453 cohort. 3I: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B. Relettered on 20 December 2026 when Figure 3 was regrouped into four blocks: the replication panel carries the FCG curve in grey beside the independent cohort in black, on its standard-diet arm alone because the Western diet is not introduced until Figure 7. Later the same day the Pnpla3 knockout lipidome became 3B, moving the replication panel to 3D, and the delivery panel was dropped from the figure at the author's request (\"i want C18:0 Cer, SM out of the figure and saved for later\"): delivery_versus_response.csv still carries all five arms and marks the three the figure keeps. The hallmark enrichment is 3I and is now drawn in grey, not red and blue, which are reserved for female and male."
     },
     {
       "refs": [
@@ -3779,7 +3778,7 @@
     },
     {
       "refs": [
-        "Fig3D"
+        "Fig3E"
       ],
       "sections": [
         "03",
@@ -3796,11 +3795,11 @@
         "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve; it is named in the key at James's request on 20 December 2026. 62 x 54 mm."
+      "note": "Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are distinguished by line type, solid for Cers6 and dashed for Elovl1, rather than by colour; red and blue are reserved for female and male. Relettered 3E on 20 December 2026 when the Pnpla3 knockout lipidome became 3B. 62 x 54 mm."
     },
     {
       "refs": [
-        "Fig3E"
+        "Fig3F"
       ],
       "sections": [
         "03"
@@ -3810,11 +3809,11 @@
       "workflows": [
         "07"
       ],
-      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the fourth block of Figure 3 and introduces the CSB335 experiment that Figures 3F-3I report."
+      "note": "Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the fourth block of Figure 3 and introduces the CSB335 experiment that Figures 3G-3I report. Relettered 3F on 20 December 2026 when the Pnpla3 knockout lipidome became 3B."
     },
     {
       "refs": [
-        "Fig3F"
+        "Fig3G"
       ],
       "sections": [
         "03",
@@ -3832,7 +3831,7 @@
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"
       ],
-      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide keeps its role in 3H, where it is the delivery control. 62 x 50 mm."
+      "note": "Added 20 December 2026. The three applied ceramides of the chain series against their own three arms, from the saved Table S31 fits. On 20 December James asked to \"drop the Cyp2c38-associated lipids and LPS from 3F\": SM(18:0;O2/16:0) and Cer(18:1;O2/18:0) are Figure 4's material under the lipid-perturbation split of the same day, and LPS was never detected (applied_species_uptake.csv, detected FALSE). What is left is a clean diagonal: +2.37, +4.57 and +2.64 log2 for the species that was applied (q <= 1.1e-4) against |log2| <= 0.25 and q >= 0.19 everywhere else. C18:0 ceramide left the figure altogether later the same day, with the delivery panel that was its only remaining role. Relettered 3G when the Pnpla3 knockout lipidome became 3B; its colour key, formerly a red-to-blue ramp, is now white to near-black, because red and blue are reserved for female and male. 62 x 50 mm."
     },
     {
       "refs": [

@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3C, 3D, 3F-3I) ###
+### C22:0 ceramide chain specificity (Figure 3D, 3E, 3G-3I) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
@@ -7,23 +7,15 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3C   C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#   3D   C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   3D   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   3E   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range.
-#   3F   Delivery is specific: each applied species rises in its own arm and
+#   3G   Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
-#   3G   C22 is also the only applied chain that changed transcription.
-#   3H   Delivery against response for the three ceramide arms the figure keeps.
-#        NOTE, 20 December 2026: this panel used to carry the claim that delivery
-#        does not explain the response, and it rested on the two arms James moved
-#        out of Figure 3 that day -- C18:0 Cer (delivered 39.8-fold, 0 genes) and
-#        SM (23.6-fold, 0 genes). What is left is C16 (5.2-fold, 2 genes), C22
-#        (23.8-fold, 1,726) and C24 (6.2-fold, 0), where response tracks delivery.
-#        The panel is therefore descriptive now, and the legend and the Results
-#        sentence that claimed otherwise must be rewritten or the panel dropped.
+#   3H   C22 is also the only applied chain that changed transcription.
 #   3I   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
@@ -93,14 +85,11 @@ dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/Figure3")
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
-## Palette: the repository convention is ovaries red, testes blue
-## (scripts/figures/figure_s3.R, figure_s11.R). Up/down of a treatment effect
-## keeps the Figure S16A red/blue.
-MALE   <- "#4173d8"
-FEMALE <- "#e54141"
-UP     <- "#B2182B"
-DOWN   <- "#2166AC"
-GREY   <- "grey75"
+## Palette: red and blue are reserved for female and male (James, 20 December 2026).
+## No panel in this figure encodes sex by colour, so everything here is greyscale;
+## HIGHLIGHT marks the C22 point or label that the panel is about.
+HIGHLIGHT <- "black"
+GREY      <- "grey75"
 
 ## N-acyl chain length, by the same rule as the published chain panels
 ## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S13): a
@@ -224,7 +213,7 @@ p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
            label = c("FCG, gonadal male vs female", "wild type, male vs female")) +
   annotate("text", x = 15.2, y = 8.2, hjust = 0, size = msp_fs,
            family = manuscript_panel_font, colour = "grey25", label = rho_label) +
-  annotate("text", x = 22, y = max(curves$median_t[curves$C == 22]), label = "C22", colour = MALE,
+  annotate("text", x = 22, y = max(curves$median_t[curves$C == 22]), label = "C22", colour = HIGHLIGHT,
            vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
   scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
   scale_y_continuous(limits = c(-18, 9), breaks = c(-15, -10, -5, 0, 5),
@@ -232,7 +221,7 @@ p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3C"), 62, 54)
+manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3D"), 62, 54)
 
 ## ---- 3D: each enzyme removes its own end of the chain axis ------------------
 ##
@@ -297,7 +286,7 @@ p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   msp_theme()
 
 ## James, 20 December 2026: "make D 20% narrower" -- 62 mm -> 49.6 mm, height unchanged.
-manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3D"), 49.6, 54)
+manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3E"), 49.6, 54)
 
 ## ---- 3F: the loading is specific -------------------------------------------
 ##
@@ -335,8 +324,13 @@ p_3g <- ggplot(load_m, aes(arm, species)) +
   ## James, 20 December 2026: "move F key to above plot, horizontal". The colour bar
   ## sits on top of the panel with its title to the left of the bar, which keeps the
   ## key one line deep and gives the dot matrix the full panel width.
-  scale_fill_gradient2(low = DOWN, mid = "white", high = UP, midpoint = 0, limits = c(-5.4, 5.4),
-                       breaks = c(-4, 0, 4), labels = sparse(c(-4, 0, 4)), name = "log2 change",
+  ## James, 20 December 2026: "use blue and red only for male and female... for other
+  ## things, e.g. log FC, find different colour scheme, preferably greyscale." This bar is
+  ## a log2 change, so it is a white-to-black ramp. Sequential rather than diverging is
+  ## honest here: the loading matrix runs -0.25 to +4.57, every negative value is within
+  ## noise of zero (|log2| <= 0.25, q >= 0.19) and all the signal is the positive diagonal.
+  scale_fill_gradient(low = "white", high = "grey10", limits = c(-0.4, 4.8),
+                      breaks = c(0, 2, 4), labels = sparse(c(0, 2, 4)), name = "log2 change",
                        ## The bar's long dimension is set inside the guide's own theme. Setting
                        ## it through the plot theme instead gives a bar five times this wide
                        ## (ggplot2 scales legend.key.width by 5 for a horizontal colour bar),
@@ -356,7 +350,7 @@ p_3g <- ggplot(load_m, aes(arm, species)) +
         legend.margin = margin(0, 0, 0, 0),
         legend.box.spacing = unit(1.2, "mm"))
 
-manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3F"), 62, 50)
+manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 62, 50)
 
 ## ---- 3G: C22 is the only applied chain that changed transcription ----------
 ##
@@ -368,14 +362,15 @@ p_3h <- ggplot(applied, aes(C, total)) +
   geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
   geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
             family = manuscript_panel_font) +
-  scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
+  scale_colour_manual(values = c("TRUE" = HIGHLIGHT, "FALSE" = "grey55"), guide = "none") +
   scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
   scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
                      expand = expansion(mult = c(0, 0))) +
   labs(x = "Applied N-acyl chain length (carbons)", y = "Genes changed in vitro") +
   msp_theme()
 
-manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3G"), 56, 44)
+## Widened from 56 mm: at that width the x axis title was clipped (James, 20 December 2026).
+manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 64, 44)
 
 ## ---- 3H: delivery does not explain the response ----------------------------
 
@@ -396,19 +391,14 @@ resp <- resp[!is.na(resp$fold_change), ]
 ## 1,726) and C24 (6.2-fold, 0), in which response simply tracks delivery.
 resp$in_figure <- resp$contrast %in% FIG3_ARMS
 write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = FALSE)
-resp <- resp[resp$in_figure, ]
 
-p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
-  geom_point(aes(fill = contrast == "C22-Cer"), shape = 21, size = 2, stroke = 0.3, colour = "black") +
-  ggrepel::geom_text_repel(aes(label = label), size = msp_fs, family = manuscript_panel_font,
-                           segment.size = 0.2, min.segment.length = 0, seed = 1) +
-  scale_fill_manual(values = c("TRUE" = MALE, "FALSE" = GREY), guide = "none") +
-  scale_x_continuous(limits = c(0, 28)) +   # was 45, sized for the C18:0 arm that has left
-  scale_y_log10(breaks = c(1, 11, 101, 1001), labels = c("0", "10", "100", "1,000")) +
-  labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
-  msp_theme()
-
-manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3H"), 60, 54)
+## The delivery-against-response panel is no longer drawn (James, 20 December 2026:
+## "drop current 3H"). Its argument was carried by the two arms that left Figure 3 the
+## same day -- C18:0 Cer delivered 39.8-fold for 0 genes, SM 23.6-fold for 0 -- and
+## without them the three remaining arms show response tracking delivery, which is the
+## opposite of what the panel was for. The delivery numbers are unchanged, stay in
+## delivery_versus_response.csv and Table S31, and the Results still make the point from
+## the table. Nothing is lost but the panel.
 
 ## ---- 3I: what the C22:0 response is ----------------------------------------
 
@@ -433,16 +423,17 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
   sig$pathway <- factor(sig$pathway, levels = sig$pathway[order(sig$NES)])
   sig$dir <- ifelse(sig$NES > 0, "Up", "Down")
 
-  p_s14e <- ggplot(sig, aes(NES, pathway, fill = dir)) +
-    geom_col(width = 0.72, colour = "black", linewidth = 0.2) +
+  ## James, 20 December 2026: "current 3I uses blue and red, if they are not male and
+  ## female, then change the way the data are shown." They were up and down, which the
+  ## sign of the enrichment score already says: the bars run left and right of zero. One
+  ## neutral fill, and the key goes with the colours it explained.
+  p_s14e <- ggplot(sig, aes(NES, pathway)) +
+    geom_col(width = 0.72, fill = "grey75", colour = "black", linewidth = 0.2) +
     geom_vline(xintercept = 0, linewidth = 0.3) +
-    scale_fill_manual(values = c(Up = UP, Down = DOWN), name = NULL) +
     scale_x_continuous(labels = function(x) sub("-", "−", x)) +
     labs(x = "Normalised enrichment score", y = NULL) +
     msp_theme() +
-    theme(axis.text.y = element_text(size = 6.5),
-          legend.position = "bottom", legend.margin = margin(t = -4),
-          legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5))
+    theme(axis.text.y = element_text(size = 6.5))
 
   manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3I"), 78, 62)
 }
