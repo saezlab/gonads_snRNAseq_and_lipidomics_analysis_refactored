@@ -21,8 +21,8 @@ SORTED_MALDI_ADDUCTS <- c("[M-H]-" = -1.007276, "[M+CH3COO]-" = 59.013851, "[M+H
 SORTED_MALDI_PPM <- 5
 SORTED_MALDI_ALPHA <- 0.1
 SORTED_MALDI_TABLES <- c(
-  expt4 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv",
-  expt2 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt2_ion_statistics.csv")
+  expt4 = "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv",
+  expt2 = "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt2_ion_statistics.csv")
 
 sorted_maldi_species <- function(path) {
   dplyr::bind_rows(lapply(c("neg", "pos"), function(mode) {

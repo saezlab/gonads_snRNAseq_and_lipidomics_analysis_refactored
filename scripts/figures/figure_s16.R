@@ -198,7 +198,7 @@ ggsave(
 # canonical S16B shows the 32 omics mice of Figure 3H-K (8/8 females, 7/9
 # males): Workflow 19 --cohort=phenotype with the CSB327 key
 # (scripts/reports/cohort_panels_phenotype.R; selection rationale in
-# results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md).
+# results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md).
 # Table S30 uses the same selection. The note below that the labels "cannot be
 # linked" predates that join and is kept as written.
 #

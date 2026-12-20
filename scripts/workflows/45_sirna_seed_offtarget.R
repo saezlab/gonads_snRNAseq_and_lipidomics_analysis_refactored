@@ -50,7 +50,7 @@ GENCODE <- opt("gencode")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 P_DUP <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
-P_CLS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+P_CLS <- file.path("results/current/04_gonadal_sex_biased_regulatory_circuitry",
                    "knockdown_shared_response/FigureS15D_classifications.csv.gz")
 P_MAT <- file.path(OUT, "seed_match_matrix.csv")
 APRIL <- c("Cyp2b9", "Cyp2c38", "Cyp2d9", "Sult3a1", "Mtmr11")

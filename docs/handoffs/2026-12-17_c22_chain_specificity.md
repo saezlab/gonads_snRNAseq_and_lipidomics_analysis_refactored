@@ -25,7 +25,7 @@ response". Outputs:
 | Figure S14E | Hallmark GSEA of the C22:0 arm: MYC, E2F, G2M, mTORC1 and the unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and fatty-acid metabolism down. |
 
 Tables are in
-`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/`
+`results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/`
 (`manuscript_numbers.txt` holds every number quoted above).
 
 Chain parsing follows `saved_panels_lipids.R::msp_lipid_chains`, the rule behind

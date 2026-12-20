@@ -35,7 +35,7 @@ pseudobulks, 43 mice × 2 zones, the same inputs as Workflows 05 and 17.
 ## Results
 
 The published run (200 permutations, seed 20261212, correlation re-estimated in
-each permutation; `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`):
+each permutation; `results/current/06_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`):
 
 | Quantity | Value |
 | --- | --- |

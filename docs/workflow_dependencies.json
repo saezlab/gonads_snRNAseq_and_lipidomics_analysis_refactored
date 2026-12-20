@@ -918,7 +918,7 @@
         {
           "name": "Pretrained model set",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_*factor.hdf5"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_*factor.hdf5"
           ],
           "registry_keys": [],
           "producer": "frozen",
@@ -929,7 +929,7 @@
         {
           "name": "Fallback weights",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData"
           ],
           "registry_keys": [],
           "producer": "frozen",
@@ -953,7 +953,7 @@
         {
           "name": "Prepared integration input",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/MOFA_data.RData"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/MOFA_data.RData"
           ],
           "registry_keys": [],
           "mode": "default"
@@ -962,7 +962,7 @@
           "name": "Training input/models",
           "paths": [
             "data/mofa/MOFA_RNA_data.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_*factor.hdf5"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_*factor.hdf5"
           ],
           "registry_keys": [],
           "mode": "automatic missing-cache training"
@@ -970,9 +970,9 @@
         {
           "name": "Weight/factor products",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/*.pdf"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/*.pdf"
           ],
           "registry_keys": [],
           "mode": "default"
@@ -980,13 +980,13 @@
         {
           "name": "Global network products",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.RData",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_ATT.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.RData",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_ATT.csv"
           ],
           "registry_keys": [],
           "mode": "default"
@@ -1001,7 +1001,7 @@
           "effect": "Full integration analysis; normally reuse retained11models, otherwise automatically train missing factors."
         },
         {
-          "command": "Rscript scripts/workflows/04_mofa_integration.R --reuse-models-only --model-dir=results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA",
+          "command": "Rscript scripts/workflows/04_mofa_integration.R --reuse-models-only --model-dir=results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA",
           "effect": "Requires exactly the named models for factor counts 5–15 before writing and skips training. Use the parallel replay for a separate output tree."
         }
       ],
@@ -1114,12 +1114,12 @@
         {
           "name": "Current model/network results",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/zonation_ttop_list.RData",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/*.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/zonation_ttop_list.RData",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/*.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -1129,10 +1129,10 @@
         {
           "name": "FCG pathway, panel and runtime records",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/pathway_enrichment.RData",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/pathway_enrichment_fresh.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panels/",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/pathway_enrichment.RData",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/pathway_enrichment_fresh.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panels/",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/",
             "results/runs/NAME/fcg_panel_manifest.csv",
             "results/runs/NAME/runtime/05_zonation_analysis_versioned.R",
             "results/runs/NAME/inputs/fcg/input_provenance.csv"
@@ -1145,10 +1145,10 @@
         {
           "name": "Paired GDX contrasts, eligibility and result cache",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_results.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_summary.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_eligibility.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/gdx_paired_analysis.rds"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_results.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_summary.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_eligibility.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/gdx_paired_analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -1272,11 +1272,11 @@
         {
           "name": "Selected current FCG reference",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/fcg05_checkpoint.rds",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -1289,8 +1289,8 @@
         {
           "name": "Unchanged canonical KD fit/table",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"
           ],
           "registry_keys": [],
           "producer": "frozen",
@@ -1301,7 +1301,7 @@
         {
           "name": "Saved siRNA t-statistics for Figure 3F–G",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
           ],
           "registry_keys": [],
           "producer": "frozen",
@@ -1334,7 +1334,7 @@
         {
           "name": "Global full correlation network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -1397,13 +1397,13 @@
         {
           "name": "Current zonal validation",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/fcg07_checkpoint.rds",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_ULM_background_source.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Fig5F_Mtmr11_male_PP_prespecified.pdf",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/structural_consistency/*",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/fcg07_checkpoint.rds",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_ULM_background_source.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Fig5F_Mtmr11_male_PP_prespecified.pdf",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/structural_consistency/*",
             "results/runs/NAME/fcg07/reference_provenance.csv",
             "results/runs/NAME/fcg07/panel_manifest.csv"
           ],
@@ -1427,7 +1427,7 @@
         {
           "name": "Matched-lipid Figure 3F–G",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/",
             "results/runs/fig3fg_matched/cyp2d9_validation_scatter.pdf",
             "results/runs/fig3fg_matched/cyp2c38_validation_scatter.pdf",
             "results/runs/fig3fg_matched/Fig4F-G_matched.pdf",
@@ -1440,7 +1440,7 @@
         {
           "name": "Enzyme-knockdown lipid effects and Figure S12A–B",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/",
             "results/runs/workflow07_enzyme_kd/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
             "results/runs/workflow07_enzyme_kd/tables/prespecified_chain_tests.csv",
             "results/runs/workflow07_enzyme_kd/tables/fcg_gonadal_effect_spearman.csv",
@@ -1454,7 +1454,7 @@
         {
           "name": "Lipid-treatment lipid effects (Table S31) and applied-species uptake",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/",
             "results/runs/workflow07_lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
             "results/runs/workflow07_lipid_treatment/tables/applied_species_uptake.csv",
             "results/runs/workflow07_lipid_treatment/tables/lipids_changed_per_treatment.csv",
@@ -1888,7 +1888,7 @@
         {
           "name": "Frozen original full-network Cyp2c38 selection",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -1926,8 +1926,8 @@
         {
           "name": "Complete WP1 package",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/"
           ],
           "registry_keys": [],
           "mode": "full"
@@ -1935,7 +1935,7 @@
         {
           "name": "P4562 protein-lipid pairing, CYP2C38 dose-response, group protein levels and arachidonate panel",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/"
           ],
           "registry_keys": [],
           "mode": "full or --pairing-only"
@@ -2030,11 +2030,11 @@
         {
           "name": "Frozen whole-hepatocyte Figure3 networks and precursor",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -2484,8 +2484,8 @@
         {
           "name": "Saved model/full analysis",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/analysis.rds"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -2500,9 +2500,9 @@
         {
           "name": "Model stage",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2560,8 +2560,8 @@
         {
           "name": "Selected Workflow14 model cache and adjacent provenance",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2574,7 +2574,7 @@
         {
           "name": "Saved direct analysis",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -2589,9 +2589,9 @@
         {
           "name": "Direct model evidence",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/provenance_sha256.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/provenance_sha256.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2611,7 +2611,7 @@
         {
           "name": "Figures 6G, S24C and S24D with their tables",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
           ],
           "registry_keys": [
             "current_root"
@@ -2655,8 +2655,8 @@
         {
           "name": "Selected Workflow14 model cache and adjacent provenance",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/models.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/provenance_sha256.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2669,7 +2669,7 @@
         {
           "name": "Selected Workflow15 direct-diet evidence cache",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -2682,7 +2682,7 @@
         {
           "name": "Saved selected-programme analysis",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -2697,9 +2697,9 @@
         {
           "name": "Selected-programme statistics",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/provenance_sha256.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/provenance_sha256.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2709,9 +2709,9 @@
         {
           "name": "Three main panel groups",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panel_manifest.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panel_manifest.csv"
           ],
           "registry_keys": [
             "current_root"
@@ -2721,7 +2721,7 @@
         {
           "name": "Figures 6I, 6J, 6K and S24E with their tables",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
           ],
           "registry_keys": [
             "current_root"
@@ -2843,8 +2843,8 @@
         {
           "name": "Independent KD fitted effects",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"
           ],
           "registry_keys": [],
           "producer": "07",
@@ -2934,14 +2934,14 @@
           "name": "Current staged inputs and scientific result stages",
           "paths": [
             "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116/inputs/",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_layouts/",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_layouts/",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/",
             "results/runs/NAME/fcg_panel_manifest.csv"
           ],
           "registry_keys": [
@@ -2952,7 +2952,7 @@
         {
           "name": "Formal scientific table copies",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/"
           ],
           "registry_keys": [
             "current_root"
@@ -3182,7 +3182,7 @@
         {
           "name": "CF453 28-mouse lipid model intake",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
           ],
           "producer": "14",
           "mode": "cf453",
@@ -3245,7 +3245,7 @@
         {
           "name": "Paired mouse zonation effects",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
           ],
           "producer": "05",
           "mode": "human",
@@ -3323,7 +3323,7 @@
         {
           "name": "Released April knockdown lipid ULM outcomes",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
           ],
           "producer": "07",
           "mode": "sirna",
@@ -3484,7 +3484,7 @@
         {
           "name": "FCG 4A, S17B, S17C, S19A and Table S22",
           "paths": [
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/"
           ],
           "mode": "fcg"
         },
@@ -3498,7 +3498,7 @@
         {
           "name": "CF453 S24A animal-level QC and the Figure 6B, 6C and 6E phenotype plots (body weight, liver weight, pathology score)",
           "paths": [
-            "<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"
+            "<cohort-output>/07_western_diet_and_gene_lipid_circuitry/"
           ],
           "mode": "cf453"
         },
@@ -3513,7 +3513,7 @@
           "name": "Human 2I–K, S9A–B, S9C–D and Table S14",
           "paths": [
             "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/"
           ],
           "mode": "human"
         },
@@ -3564,10 +3564,10 @@
         {
           "name": "Figure S19B and Table S23 per-gene and contrast summaries",
           "paths": [
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS19B.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/panels/FigureS19B.pdf",
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/source_data/",
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
           ],
           "mode": "assignment"
         },
@@ -3581,8 +3581,8 @@
         {
           "name": "Figure S16B, points and analysis summaries",
           "paths": [
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS16B.pdf",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"
+            "<cohort-output>/04_gonadal_sex_biased_regulatory_circuitry/panels/FigureS16B.pdf",
+            "<cohort-output>/04_gonadal_sex_biased_regulatory_circuitry/source_data/"
           ],
           "mode": "phenotype"
         },
@@ -3596,18 +3596,18 @@
         {
           "name": "Figure S15C, Table S19 and RNA sample ledger",
           "paths": [
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS15C.pdf",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/",
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
+            "<cohort-output>/04_gonadal_sex_biased_regulatory_circuitry/panels/FigureS15C.pdf",
+            "<cohort-output>/04_gonadal_sex_biased_regulatory_circuitry/source_data/",
+            "<cohort-output>/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
           ],
           "mode": "sirna"
         },
         {
           "name": "Figure S20C, sorting benchmark data, S20D lipid source data and S20E sorted vs MALDI-MSI comparison",
           "paths": [
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20C.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20E.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20C.pdf",
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/panels/FigureS20E.pdf",
+            "<cohort-output>/05_pericentral_and_periportal_hepatocyte_bias/source_data/"
           ],
           "mode": "sorted"
         }
@@ -3755,9 +3755,9 @@
         {
           "name": "Saved segmentation",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/segment_maps/",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tiles.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/segment_maps/",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tiles.csv"
           ],
           "producer": "23",
           "mode": "--from-segmentation",
@@ -3805,7 +3805,7 @@
         {
           "name": "Published 9 December 2026 run",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/"
           ],
           "mode": "promoted copy"
         },
@@ -3814,7 +3814,7 @@
           "paths": [
             "<output>/panels/FigureS18B.pdf",
             "<output>/source_data/FigureS18B_{points,summary,fields}.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/"
           ],
           "mode": "--cohort=cyp2c38ko"
         }
@@ -3832,7 +3832,7 @@
           "effect": "Full run: level-13 export, one LSF segmentation job per slide (about 15 GB, 7 minutes each), statistics and figures."
         },
         {
-          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish --output=results/runs/workflow23_figures_DATE",
+          "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish --output=results/runs/workflow23_figures_DATE",
           "effect": "Re-runs the statistics, overview and Figure 4B from the published segmentation."
         },
         {
@@ -3935,7 +3935,7 @@
         {
           "name": "Published 10 December 2026 run",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/"
           ],
           "mode": "promoted copy"
         }
@@ -4066,7 +4066,7 @@
           "name": "Enzyme list and figure-script Table S15 reference",
           "paths": [
             "data/RNA/enzyme_panel/enzyme_panel_97_list.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv"
           ],
           "producer": "curated",
           "mode": "all",
@@ -4129,7 +4129,7 @@
         {
           "name": "Published 12 December 2026 run",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/"
           ],
           "mode": "promoted copy"
         }
@@ -4293,7 +4293,7 @@
         {
           "name": "Published 12 December 2026 run",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/"
           ],
           "mode": "promoted copy"
         }
@@ -4379,7 +4379,7 @@
         {
           "name": "Published 12 December 2026 run",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/"
           ],
           "mode": "promoted copy"
         }
@@ -4462,7 +4462,7 @@
         {
           "name": "Cyp2c38 hetKO protein-lipid pairing manifest",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv"
           ],
           "registry_keys": [],
           "producer": "07b",
@@ -4473,8 +4473,8 @@
         {
           "name": "Workflow 19 Table S19 and sorted-hepatocyte statistics",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv"
           ],
           "registry_keys": [],
           "producer": "19",
@@ -4485,7 +4485,7 @@
         {
           "name": "Workflow 23 FISH per-section table",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv"
           ],
           "registry_keys": [],
           "producer": "23",
@@ -4496,8 +4496,8 @@
         {
           "name": "Workflow 24 MALDI ion and matching summaries",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS21C_summary.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS21C_summary.csv"
           ],
           "registry_keys": [],
           "producer": "24",
@@ -4508,7 +4508,7 @@
         {
           "name": "Workflow 14 CF453 roster",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv"
           ],
           "registry_keys": [],
           "producer": "14",
@@ -4627,7 +4627,7 @@
         {
           "name": "t_table_zonation.csv",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
           ],
           "registry_keys": [],
           "producer": "05",
@@ -4660,7 +4660,7 @@
         {
           "name": "anchor_persistence_summary.csv",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
           ],
           "registry_keys": [],
           "producer": "6BE_revised",
@@ -4671,7 +4671,7 @@
         {
           "name": "lipid_results.csv",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
           ],
           "registry_keys": [],
           "producer": "15",
@@ -4682,7 +4682,7 @@
         {
           "name": "class_summary.csv",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
           ],
           "registry_keys": [],
           "producer": "16",
@@ -4950,11 +4950,11 @@
         {
           "name": "Frozen whole-hepatocyte Figure3 networks and precursor",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -5095,7 +5095,7 @@
         {
           "name": "Frozen original full-network Cyp2c38 selection",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -5119,7 +5119,7 @@
         {
           "name": "Base KO results",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/"
           ],
           "registry_keys": [],
           "mode": "full"
@@ -5200,7 +5200,7 @@
         {
           "name": "Frozen original full-network Cyp2c38 selection",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -5222,10 +5222,10 @@
         {
           "name": "Fixed base parent outputs",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/log2_analysis_matrix.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/sample_manifest.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/feature_annotation_and_QC_ledger.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/limma_fits.rds"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/log2_analysis_matrix.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/sample_manifest.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/feature_annotation_and_QC_ledger.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/limma_fits.rds"
           ],
           "registry_keys": [],
           "producer": "07b",
@@ -5236,8 +5236,8 @@
         {
           "name": "Previous resampling banks",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/combined_bootstrap_draws.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/permutation_draws.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/combined_bootstrap_draws.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/permutation_draws.csv"
           ],
           "registry_keys": [],
           "producer": "07b",
@@ -5250,7 +5250,7 @@
         {
           "name": "ULM followup",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/"
           ],
           "registry_keys": [],
           "mode": "full"
@@ -5287,7 +5287,7 @@
         {
           "name": "Saved16 analysis",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/rewiring_analysis.rds"
           ],
           "registry_keys": [
             "current_root"
@@ -5300,11 +5300,11 @@
         {
           "name": "Retained-original artifacts recorded when present",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6C_network_gain_loss.pdf",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/*.csv",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/CF453_Figure6_zonation_diet_panels.zip"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/panels/Fig6C_network_gain_loss.pdf",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/*.csv",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/CF453_Figure6_zonation_diet_panels.zip"
           ],
           "registry_keys": [],
           "producer": "16",
@@ -5317,7 +5317,7 @@
         {
           "name": "Two layout groups, ledger and provenance",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_layouts/"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_layouts/"
           ],
           "registry_keys": [
             "current_root"
@@ -5357,7 +5357,7 @@
         {
           "name": "Saved whole-liver lipid contrasts",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
           ],
           "producer": "15",
           "mode": "all",
@@ -5367,7 +5367,7 @@
         {
           "name": "Saved representative gene-lipid pairs",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"
           ],
           "producer": "16",
           "mode": "all",
@@ -5379,7 +5379,7 @@
         {
           "name": "Trajectory view (PDF), two A4 PDF panels, source tables and input hashes",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/"
           ],
           "mode": "plot-only by design"
         }
@@ -5417,7 +5417,7 @@
         {
           "name": "Whole-liver lipid contrasts",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
           ],
           "producer": "15",
           "mode": "plot-only",
@@ -5427,9 +5427,9 @@
         {
           "name": "Anchor trajectories, class shifts and selected network pairs",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"
           ],
           "producer": "16",
           "mode": "plot-only",
@@ -5569,11 +5569,11 @@
         {
           "name": "Selected MOFA model and sparse graph",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/cor_networks_MOFA.cys"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/cor_networks_MOFA.cys"
           ],
           "producer": "04",
           "mode": "plot-only",
@@ -5582,10 +5582,10 @@
         {
           "name": "Matched in-vitro lipid validation and zonal concordance",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv"
           ],
           "producer": "07",
           "mode": "plot-only",
@@ -5594,8 +5594,8 @@
         {
           "name": "Independent in-vivo CYP2C38 validation",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
           ],
           "producer": "11",
           "mode": "plot-only",
@@ -5624,18 +5624,18 @@
         {
           "name": "Expanded-marker FCG zonation results and panel tables",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5B_selected_gene_counts.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_lipid_species_membership.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Fmo3_OPP.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Mtmr11_TPP.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Sult3a1_OPC.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Kitl_TPC.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5B_selected_gene_counts.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_lipid_species_membership.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Fmo3_OPP.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Mtmr11_TPP.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Sult3a1_OPC.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Kitl_TPC.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv"
           ],
           "producer": "05",
           "mode": "plot-only",
@@ -5644,7 +5644,7 @@
         {
           "name": "FCG zonation panel count summary",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
           ],
           "producer": "17",
           "mode": "plot-only",
@@ -5653,7 +5653,7 @@
         {
           "name": "Within-sex WD versus SD lipid contrasts",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
           ],
           "producer": "15",
           "mode": "plot-only",
@@ -5896,14 +5896,14 @@
         {
           "name": "Figures S13B and S14A in three formats, with signed fitted-path source and annotation tables",
           "paths": [
-            "<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/{panels,source_data}/"
+            "<moon-panel-output>/04_gonadal_sex_biased_regulatory_circuitry/{panels,source_data}/"
           ],
           "mode": "re-extract and render"
         },
         {
           "name": "Table S17, node memberships and run provenance",
           "paths": [
-            "<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17*.csv",
+            "<moon-panel-output>/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17*.csv",
             "<moon-panel-output>/run_manifest.json",
             "<moon-panel-output>/input_sha256.csv"
           ],
@@ -6347,7 +6347,7 @@
         {
           "name": "MOFA selected-feature context",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
           ],
           "registry_keys": [],
           "producer": "04",
@@ -6460,7 +6460,7 @@
         {
           "name": "Figure 5 sex-polarised zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6471,7 +6471,7 @@
           "name": "FCG sex fit, MOFA weights and TF regulons",
           "paths": [
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData",
             "support/TF_regulons.RData"
           ],
           "producer": "02",
@@ -6509,7 +6509,7 @@
         {
           "name": "Published 17 December 2026 run",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/"
           ],
           "mode": "promoted copy"
         }
@@ -6715,7 +6715,7 @@
         {
           "name": "Knockdown lipid limma t",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6725,7 +6725,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -6735,10 +6735,10 @@
         {
           "name": "Zonal gene-lipid networks",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6748,7 +6748,7 @@
         {
           "name": "The 173 sex-polarised zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6758,8 +6758,8 @@
         {
           "name": "Tracked decoupleR scores (verification only)",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6849,7 +6849,7 @@
         {
           "name": "Knockdown lipid limma t",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6859,7 +6859,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -6869,10 +6869,10 @@
         {
           "name": "Zonal gene-lipid networks",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6882,7 +6882,7 @@
         {
           "name": "The 173 sex-polarised zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6892,8 +6892,8 @@
         {
           "name": "Tracked decoupleR scores (verification only)",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6942,7 +6942,7 @@
         {
           "name": "Knockdown lipid limma t",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6952,7 +6952,7 @@
         {
           "name": "Five-enzyme panel lipid effects",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6962,7 +6962,7 @@
         {
           "name": "Tracked prespecified chain tests",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -6972,7 +6972,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -6982,11 +6982,11 @@
         {
           "name": "Zonal gene-lipid networks and the selected zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -6996,8 +6996,8 @@
         {
           "name": "Tracked decoupleR ULM scores",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7204,7 +7204,7 @@
         {
           "name": "Table S19",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
           ],
           "producer": "19",
           "mode": "all",
@@ -7214,8 +7214,8 @@
         {
           "name": "Round-2 lipid t-table and the matched-lipid panel values",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7225,7 +7225,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -7235,11 +7235,11 @@
         {
           "name": "Zonal gene-lipid networks and the selected zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7259,7 +7259,7 @@
         {
           "name": "Tracked round-2 and CSB336 off-target burden",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7279,7 +7279,7 @@
         {
           "name": "CSB334 genome-wide knockdown limma",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7289,7 +7289,7 @@
         {
           "name": "CSB336 genome-wide knockdown limma",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7375,7 +7375,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -7417,7 +7417,7 @@
         {
           "name": "Knockdown lipid limma t",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7427,7 +7427,7 @@
         {
           "name": "Tracked Figure 4F / 4G matched-lipid ULM",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
           ],
           "producer": "07",
           "mode": "all",
@@ -7437,7 +7437,7 @@
         {
           "name": "Selected zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7447,7 +7447,7 @@
         {
           "name": "One Figure 5 zonal network",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7537,7 +7537,7 @@
         {
           "name": "Global gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "04",
           "mode": "all",
@@ -7589,7 +7589,7 @@
         {
           "name": "Published Figure 5 zonal network",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7714,7 +7714,7 @@
         {
           "name": "Published zonation t table",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7724,7 +7724,7 @@
         {
           "name": "Selected zonation genes",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7734,7 +7734,7 @@
         {
           "name": "Optimal threshold metrics",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7744,7 +7744,7 @@
         {
           "name": "Published lipid category matrix",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7754,7 +7754,7 @@
         {
           "name": "Published Figure 5C proportions",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -7764,7 +7764,7 @@
         {
           "name": "Per-mouse zonal composition",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
           ],
           "producer": "29",
           "mode": "all",
@@ -7885,7 +7885,7 @@
         {
           "name": "April knockdown classifications",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz"
           ],
           "producer": "19",
           "mode": "all",
@@ -8207,7 +8207,7 @@
         {
           "name": "Published gene-lipid network",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
           ],
           "producer": "03",
           "mode": "all",
@@ -8384,7 +8384,7 @@
         {
           "name": "Published CF453 lipid results",
           "paths": [
-            "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+            "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
           ],
           "producer": "06",
           "mode": "all",
@@ -8394,7 +8394,7 @@
         {
           "name": "Published Cyp2c38 knockout differential results",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv"
           ],
           "producer": "03",
           "mode": "all",
@@ -8517,8 +8517,8 @@
         {
           "name": "Zonation gene statistics",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_all_gene_t_statistics.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_all_gene_t_statistics.csv",
+            "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",
@@ -8672,7 +8672,7 @@
           "name": "Mouse Figure 6 anchors and zonation gene set",
           "paths": [
             "data/RNA/pseudobulk_csv/wdsd_hepatocytes/",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8740,7 +8740,7 @@
         {
           "name": "Round-2 knockdown lipid readout",
           "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
             "data/metabolomics/lipidomics_20250423transfections.csv"
           ],
           "producer": "07",
@@ -8753,7 +8753,7 @@
           "paths": [
             "data/RNA/primary_hepatocytes/sirna_duplexes.csv",
             "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz"
+            "results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_classifications.csv.gz"
           ],
           "producer": "45",
           "mode": "all",
@@ -8762,9 +8762,9 @@
         {
           "name": "The 173 sex-polarised zonation networks",
           "paths": [
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks",
-            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks",
+            "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
           ],
           "producer": "05",
           "mode": "all",

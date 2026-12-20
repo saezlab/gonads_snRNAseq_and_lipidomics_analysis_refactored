@@ -54,7 +54,7 @@ test (21 ovary-bearing, 22 testis-bearing mice).
 ## Results
 
 12 December 2026 run;
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 
 | Marker set | PC fraction, all nuclei (F vs M) | p | PC fraction, assigned (F vs M) | p |
 | --- | --- | --- | --- | --- |

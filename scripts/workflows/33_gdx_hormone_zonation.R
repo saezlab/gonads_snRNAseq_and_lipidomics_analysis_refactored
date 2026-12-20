@@ -44,9 +44,9 @@ suppressPackageStartupMessages(source("scripts/core/enrichment_analysis.R"))  # 
 
 HZ_ROLE <- "gdx_hormone_zonation"
 HZ_HEPS_ROLE <- "gdx_hormone_cell_types"
-HZ_FIG5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+HZ_FIG5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
 HZ_FCG_SEX <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
-HZ_MOFA <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData"
+HZ_MOFA <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData"
 HZ_REGULONS <- "support/TF_regulons.RData"
 HZ_FDR <- 0.05
 HZ_AMPLITUDE_GENES <- 2000L

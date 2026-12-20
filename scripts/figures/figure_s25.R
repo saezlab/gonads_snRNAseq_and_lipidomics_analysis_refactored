@@ -18,7 +18,7 @@
 #
 # Everything here is read from tracked repository files written by
 # scripts/reports/cf453_reprocessing.R (the "rebuilt" set adopted on
-# 2026-12-16; see results/current/06_western_diet_and_gene_lipid_circuitry/
+# 2026-12-16; see results/current/07_western_diet_and_gene_lipid_circuitry/
 # cf453_reprocessing/README.md and docs/workflow_plans/
 # 00d_wdsd_zonation_preprocessing.md, "Independent reprocessing"):
 #   data/cohorts/cf453/reprocessed/cluster_filter.csv      59 res-1 clusters, the
@@ -36,7 +36,7 @@
 #
 # S25A is skipped with a message, and the assembler draws a placeholder, if the
 # UMAP coordinate export is absent; no other panel depends on it. S25A also
-# writes results/current/06_western_diet_and_gene_lipid_circuitry/
+# writes results/current/07_western_diet_and_gene_lipid_circuitry/
 # cf453_reprocessing/tables/umap_embedding_structure.csv, the numbers behind its
 # subtitle: what the two hepatocyte lobes correspond to, and how strongly each
 # animal's own streak follows the number of genes detected per nucleus.
@@ -119,7 +119,7 @@ if (!file.exists(s25a_path)) {
   ## UMAP axes recovers the lobes without a hard-coded cut-off, and the streaks
   ## are scored by the correlation of each animal's own long axis with the
   ## number of genes detected. Written to
-  ## results/current/06_western_diet_and_gene_lipid_circuitry/
+  ## results/current/07_western_diet_and_gene_lipid_circuitry/
   ## cf453_reprocessing/tables/umap_embedding_structure.csv.
   s25a_hep <- s25a %>%
     dplyr::inner_join(s25_nuclei[, c("X", "sample", "sex", "diet",
@@ -156,7 +156,7 @@ if (!file.exists(s25a_path)) {
               round(s25a_diet_share, 4), round(stats::median(s25a_depth_r), 4),
               round(min(s25a_depth_r), 4), round(max(s25a_depth_r), 4)))
   s25a_out <- file.path(s25_repo, "results/current",
-                        "06_western_diet_and_gene_lipid_circuitry",
+                        "07_western_diet_and_gene_lipid_circuitry",
                         "cf453_reprocessing/tables/umap_embedding_structure.csv")
   utils::write.csv(s25a_structure, s25a_out, row.names = FALSE)
   message(sprintf(paste("S25A embedding structure: two hepatocyte lobes match sex",

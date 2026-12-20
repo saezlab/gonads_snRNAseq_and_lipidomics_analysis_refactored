@@ -6,5 +6,5 @@ hepatocyte fraction from each of 10 wild-type mice (M1–M5 male, M6–M10 femal
 Oskar (TFN29); byte copy of `oskar/TFN29_RNASEQ/results/results_nextflow/star_salmon/`,
 released with his agreement (12 December 2026). `scripts/figures/figure_s22.R` fits PC vs
 PP with voom (mouse blocked) for Figure S20C; the derived table is
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_rnaseq_zone.csv`.
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_rnaseq_zone.csv`.
 Provenance: `docs/provenance/offrepo_data_import_20261212.csv`.

@@ -170,7 +170,7 @@ zmu_run07 <- function(output_root, checkpoint = NULL,
   branch <- gsub("results/lipidomic/", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/", branch, fixed=TRUE)
   # Only the zonation-dependent validation and structural branch is executed.
   setup <- c(
-    't_table <- read.csv(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)',
+    't_table <- read.csv(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)',
     'rownames(t_table) <- t_table$ID',
     'comparisons <- setNames(as.list(rep(NA,ncol(t_table)-1L)),names(t_table)[-1L])',
     'available_global <- character(0)',
@@ -189,7 +189,7 @@ zmu_run07 <- function(output_root, checkpoint = NULL,
     invokeRestart("muffleWarning")
   })
   # Primary manuscript context is fixed before considering validation scores.
-  kd_path <- analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv")
+  kd_path <- analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv")
   kd <- utils::read.csv(kd_path, check.names = FALSE)
   fixed <- zmu_full_gene_cor(checkpoint$rna,checkpoint$metadata,checkpoint$lipids,"Mtmr11","TPP")
   fixed <- merge(fixed,kd[,c("ID","mtmr11")],by.x="lipid",by.y="ID")
@@ -475,7 +475,7 @@ zmu_class_sources <- function(output_root,checkpoint,versions=c("historical","re
 
 zmu_validation_compare <- function(output_root) {
   output<-file.path(output_root,"comparisons")
-  a<-read.csv(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/zonation_network_validation_scores.csv"),check.names=FALSE)
+  a<-read.csv(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/zonation_network_validation_scores.csv"),check.names=FALSE)
   b<-read.csv(file.path(output_root,"fcg07","zonation_network_validation_scores.csv"),check.names=FALSE)
   a$version<-"historical";b$version<-"revised"
   both<-rbind(a,b);both$on_target<-tolower(both$source)==tolower(both$condition)
@@ -486,7 +486,7 @@ zmu_validation_compare <- function(output_root) {
   }
   write.csv(both,file.path(output,"fcg07_all_ULM_scores_old_vs_new.csv"),row.names=FALSE)
   write.csv(both[both$on_target,],file.path(output,"fcg07_on_target_ULM_scores_old_vs_new.csv"),row.names=FALSE)
-  kd<-read.csv(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)
+  kd<-read.csv(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)
   old<-read.csv(file.path(analysis_path("historical_fcg05"),"networks/cormat_testes_portal_full_SIF.csv"),check.names=FALSE)
   old<-old[tolower(old$node1)=="mtmr11" & grepl("(",old$node2,fixed=TRUE),]
   names(old)<-c("gene","lipid","r_old")
@@ -507,7 +507,7 @@ zmu_validation_compare <- function(output_root) {
   stopifnot(length(oldscore)==1L,abs(scores$ULM_score[1]-oldscore)<1e-8)
   write.csv(scores,file.path(output,"Fig5F_prespecified_male_PP_old_vs_new.csv"),row.names=FALSE)
   write.csv(z,file.path(output,"Fig5F_matched_lipid_coefficients_old_vs_new.csv"),row.names=FALSE)
-  oldstruct<-read.csv(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/structural_consistency/consistency_structural_regression_summary.csv"),check.names=FALSE)
+  oldstruct<-read.csv(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/structural_consistency/consistency_structural_regression_summary.csv"),check.names=FALSE)
   oldstruct<-oldstruct[tolower(oldstruct$gene) %in% c("mtmr11","sult3a1"),];oldstruct$version<-"historical"
   newstruct<-read.csv(file.path(output_root,"fcg07","structural_consistency","consistency_structural_regression_summary.csv"),check.names=FALSE)
   newstruct$version<-"revised"
@@ -643,8 +643,8 @@ zmu_patch_manifest <- function(output_root, include_validation = TRUE) {
     file.path(output_root, "runtime/05_zonation_analysis_versioned.R"))
   if (include_validation) {
     files <- c(files, "scripts/workflows/07_validation_experiments.R",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData",
+      "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
+      "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData",
       file.path(output_root, "runtime/07_zonation_validation_versioned.R"))
   } else {
     m <- m[!startsWith(m$scope, "WF07"), ]
@@ -813,8 +813,8 @@ zmu_metric_ledger <- function(output_root) {
   write.csv(ledger,file.path(output_root,"fcg_metric_ledger.csv"),row.names=FALSE)
   ex<-read.csv(file.path(dir,"fcg_historical_four_examples_all_lipid_correlations.csv"),check.names=FALSE)
   write.csv(ex[ex$top6_old|ex$top6_new,],file.path(dir,"Fig5D_top_partner_edge_changes.csv"),row.names=FALSE)
-  e<-new.env();load(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"),envir=e)
-  kd<-read.csv(analysis_resolve_recorded_path("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)
+  e<-new.env();load(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"),envir=e)
+  kd<-read.csv(analysis_resolve_recorded_path("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),check.names=FALSE)
   audit<-do.call(rbind,lapply(names(e$ttop_list),function(g){
     z<-e$ttop_list[[g]];z<-z[match(kd$ID,z$ID),]
     data.frame(knockdown=g,n_lipids=nrow(kd),max_abs_delta_saved_t=max(abs(kd[[g]]-z$t)))

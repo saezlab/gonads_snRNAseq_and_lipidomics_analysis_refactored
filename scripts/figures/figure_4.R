@@ -267,8 +267,8 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-ttop_file <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv")
-counts_file <- file.path(FCGL_REPO, "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv")
+ttop_file <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv")
+counts_file <- file.path(FCGL_REPO, "results/current/05_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line

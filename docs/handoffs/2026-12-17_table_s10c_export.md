@@ -16,7 +16,7 @@ identity was missing. James asked for it to be fixed.
 **Table S10c now exists.** Workflow 33's per-gene zonation contrast table is written
 under its published name:
 
-`results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv`
+`results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv`
 
 It is the same file as before, renamed, not a new fit: 99,043 rows, one per gene per
 contrast — 14,149 genes across the seven zonation contrasts (`zon_sham_sex`,

@@ -157,7 +157,7 @@ Two nucleus sets were used: `rebuilt` repeats the QC from the counts, with the g
   genes remain. Its limit of 10,000 counts would also remove 10% to 25% of the published hepatocytes, depending on the group.
 - In `rerun`, cholangiocytes fall in the stellate cluster. Hepatocytes are not affected.
 
-Results: `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
+Results: `results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
 
 ## Named outputs
 

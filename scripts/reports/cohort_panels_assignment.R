@@ -76,7 +76,7 @@ assignment_cohort_panels <- function(input, panels, overrides = character()) {
   list(panels = list(S19B = assignment_comparison_panel(data, summary)),
     tables = list(TableS23_per_gene_t = data, TableS23_summary = summary), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
-    section = "04_pericentral_and_periportal_hepatocyte_bias", title = "Score-based and two-marker assignments",
+    section = "05_pericentral_and_periportal_hepatocyte_bias", title = "Score-based and two-marker assignments",
     description = c("Recomputes Pearson correlations, sign agreement and BH hit counts from the executed B1 fit exports.",
       "Figure S19B displays four contrasts. Table S23 includes all seven and the per-gene fitted statistics."))
 }

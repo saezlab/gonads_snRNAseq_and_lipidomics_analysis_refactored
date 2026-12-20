@@ -97,7 +97,7 @@ effect, mean expression per cell type, highest cell type),
 `tables/enzyme_panel_statistics.csv`, `tables/enzyme_panel_cited_values.csv`,
 `panels/FigureS10{A,B,C}.pdf`, `source_data/FigureS10{A,B,C}.csv`,
 `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
-published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
+published at `results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 The original renders there document the December run. Use the reviewed
 [Figure S10 exports](../../results/figure_panels/FigureS10/) for assembly.
 The grouped plot labels nine genes, S10B labels all 26 FCG-selected genes

@@ -100,7 +100,7 @@ Plotted values are identical to the previous shelf panel (points, fields and sum
 saved segmentation with the fish env:
 
 ```sh
-D=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish
+D=results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish
 python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py $D/segment_maps data/RNA_FISH/gdx_csb177/csb177_fish_samples.csv \
   $D/tables/segment_per_slide.csv $D/tables/segment_tests.csv <out>/Figure4B
 ```

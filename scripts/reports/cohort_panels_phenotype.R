@@ -106,7 +106,7 @@ phenotype_cohort_panels <- function(input, panels, overrides = character()) {
   render <- list(S16B = function(path) phenotype_organ_weight_panel(path, key_path))
   output <- stats::setNames(lapply(panels, function(panel) render[[panel]](paths[[keys[[panel]]]])), panels)
   list(panels = output,
-    panel_sections = c(S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
+    panel_sections = c(S16B = "04_gonadal_sex_biased_regulatory_circuitry"),
     provenance = provenance, panel_inputs = data.frame(panel = rep(panels, length(selected)), input = selected, path = unname(paths[selected])),
     title = "Cyp2c38 organ weights",
     description = c(

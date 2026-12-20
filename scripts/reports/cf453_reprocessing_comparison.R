@@ -25,7 +25,7 @@ output <- analysis_assert_not_approved_output(sub("^--output=", "", args[startsW
 if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
 runs <- args[!startsWith(args, "--output=")]
 runs <- stats::setNames(sub("^[^=]*=", "", runs), sub("=.*$", "", runs))
-published_root <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/published_labels"
+published_root <- "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/published_labels"
 read <- function(...) utils::read.csv(file.path(...), stringsAsFactors = FALSE)
 
 effects <- function(run) {

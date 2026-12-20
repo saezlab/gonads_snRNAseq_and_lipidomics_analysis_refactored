@@ -279,7 +279,7 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
   coverage$percent_assigned <- 100 * coverage$assigned / coverage$nuclei
   out <- list(panels = list(), tables = list(fcg_executed_marker_detection = marker_table,
     fcg_zonation_assignment_coverage = coverage),
-    title = "FCG nucleus zonation and composition", section = "04_pericentral_and_periportal_hepatocyte_bias",
+    title = "FCG nucleus zonation and composition", section = "05_pericentral_and_periportal_hepatocyte_bias",
     description = c("4A uses all hepatocyte nuclei per mouse. S19A uses the nuclei assigned under each rule.",
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
   if ("5A" %in% panels) out$panels[["5A"]] <- fcg_composition_panel(nuclei)

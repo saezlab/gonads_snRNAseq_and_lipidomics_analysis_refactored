@@ -587,7 +587,7 @@ extract_lipid_structural_associations <- function(class_results,
 #'
 #' @examples
 #' # Load MOFA weights
-#' load("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData")
+#' load("results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData")
 #'
 #' # Load data
 #' rna_data <- load_rna_data()

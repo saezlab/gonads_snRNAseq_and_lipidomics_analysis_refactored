@@ -341,7 +341,7 @@ The manuscript index determines the output section for each panel and table.
 | S7A | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
 | S14B, S23C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S14B shades log10 of the mean raw count plus one. S23C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
 | S14C, S15B | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. S14C displays target knockdown and S15B displays the four cross-target checks. Points are TMM CPM divided by the mean Neg2 CPM for that gene. S14C source data include the full CSB336 component of Table S20. |
-| S15D and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S15D gives hit counts, prespecified response genes and Cyp2c paralogs. It also exports the April shared-component summary (per-knockdown hit counts, correlation with the mean response, interferon medians, target-specific genes more than 1 log2 unit from the mean response, pairwise correlations and the sphingolipid enzymes) and the full per-gene results, published in `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/`. S20a is the CSB334 fit and S20b is the CSB336 fit used for S14C. S20c, added 19 December 2026, is the April round itself (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; 16,351 genes each), the fit the manuscript and the reviewer letter cite as Table S20; before that it reached the repository only inside the S15D classifications. |
+| S15D and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S15D gives hit counts, prespecified response genes and Cyp2c paralogs. It also exports the April shared-component summary (per-knockdown hit counts, correlation with the mean response, interferon medians, target-specific genes more than 1 log2 unit from the mean response, pairwise correlations and the sphingolipid enzymes) and the full per-gene results, published in `results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/`. S20a is the CSB334 fit and S20b is the CSB336 fit used for S14C. S20c, added 19 December 2026, is the April round itself (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; 16,351 genes each), the fit the manuscript and the reviewer letter cite as Table S20; before that it reached the repository only inside the S15D classifications. |
 | S16A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
 
 The CSB and April fits use rounded length-scaled counts, edgeR filtering and TMM,
@@ -406,7 +406,7 @@ both carry label 19 (label 20 is absent); both are male heterozygotes, and row 8
 is taken as label 20. Labels 23, 24 and 27 have opposite genotypes in the organ
 table and the key; the key's genotypes are used because the proteomics agrees
 with them (see the
-[organ-weight README](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md)).
+[organ-weight README](../../results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md)).
 The six two-sided Wilcoxon rank-sum tests compare genotypes within sex for
 body weight, liver weight and liver weight as a percentage of body weight
 (nominal p, 0.23-0.84). `--omics-key=all` renders the earlier whole-cohort
@@ -460,7 +460,7 @@ genes for the dual Pld1/Pld2 siRNA. There are 21 efficient,
 two inefficient and four unassessable target rows. The largest absolute
 difference across the fitted log fold change, nominal p and BH q columns
 was below `2.5e-14`. The verified summary is the
-[current Table S19](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv).
+[current Table S19](../../results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv).
 
 Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
 is the **matched-lipid** ULM, the statistic
@@ -604,7 +604,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 The S20D source tables and statistics are published at
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
 from a 12 December 2026 rerun, byte-identical to the 9 December run.
 
 S20E (added 19 December 2026, `scripts/reports/cohort_panels_sorted_maldi.R`)

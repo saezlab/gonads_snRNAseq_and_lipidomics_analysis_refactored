@@ -4,12 +4,12 @@ source("scripts/core/zonation_update_fcg.R")
 source("scripts/core/validation_fig3fg.R")
 
 validation_global_network_path <- paste0(
-  "results/current/03_gonadal_sex_biased_regulatory_circuitry/",
+  "results/current/04_gonadal_sex_biased_regulatory_circuitry/",
   "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
 )
 
 validation_fig3fg_run <- function(output, validate_only = FALSE) {
-  knockdown_path <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
+  knockdown_path <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/",
                            "in_vitro_validation/knockdown_t_table.csv")
   inputs <- c(knockdown_path, validation_global_network_path)
   if (!all(file.exists(inputs))) stop("Missing Figure 3F–G input: ", paste(inputs[!file.exists(inputs)], collapse = ", "))
@@ -47,7 +47,7 @@ validation_global_runtime <- function(output) {
   branch <- append(branch,c('mean_cl_normal <- zmu_mean_cl_normal',
     'available_zonation <- character(0) # Prevent inherited interactive zonation state.'),after=at)
   branch <- gsub("results/validation",output,branch,fixed=TRUE)
-  branch <- gsub("results/mofa/", "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/", branch, fixed=TRUE)
+  branch <- gsub("results/mofa/", "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/", branch, fixed=TRUE)
   branch <- gsub("results/lipidomic/", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/", branch, fixed=TRUE)
   stopifnot(!any(grepl('^# [89]\\.',branch)),!any(grepl('"results/zonation/',branch,fixed=TRUE)))
   attr(branch,"engine_lines") <- selected

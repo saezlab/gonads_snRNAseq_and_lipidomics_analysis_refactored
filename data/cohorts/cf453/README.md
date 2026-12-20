@@ -19,5 +19,5 @@ in `Mouse_phenotypes.csv`.
 
 Figure 6D (artwork, assembled by hand) uses all three rows. `scripts/reports/cf453_histology_tiles.py` cuts
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
-`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
+`results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
 in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.

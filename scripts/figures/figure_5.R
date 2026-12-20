@@ -38,7 +38,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggtext)
 
-f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+f5_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line
@@ -250,7 +250,7 @@ library(dplyr)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+f5_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 
 cnt5b <- read.csv(file.path(f5_dir, "panel_source_data/Fig5B_selected_gene_counts.csv")) %>%
   filter(version == "revised_reoptimized")
@@ -291,7 +291,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 
-f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+f5_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 
 cls_order <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
@@ -415,7 +415,7 @@ library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(ggforce)
 
-f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05")
+f5_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # wrap long lipid names onto two lines after a ";", "_" or ":" (as Fig. 6E)
@@ -669,7 +669,7 @@ library(ggtext)
 # 165 x 198 mm with 16-20 pt type, placed at about 0.29 scale.
 W5F <- 50; H5F <- 58
 
-f7_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07")
+f7_dir <- file.path(FCGL_REPO, "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07")
 
 ## ---- place_labels(): collision-free label placement ----
 # Places each label near its point so that neither the text nor its leader line

@@ -102,8 +102,8 @@ SURVIVE_MIN <- as.numeric(opt("survive-min", "0.70"))
 RHO_MIN <- as.numeric(opt("rho-min", "0.80"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
-A4 <- "results/current/04_pericentral_and_periportal_hepatocyte_bias"
-A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
+A4 <- "results/current/05_pericentral_and_periportal_hepatocyte_bias"
+A5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions"
 P_ZRNA <- "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
 P_ZMETA <- "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv"
 P_TTAB <- file.path(A5, "fcg05/t_table_zonation.csv")

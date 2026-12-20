@@ -23,7 +23,7 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
     stop("Install the saved extraction's cosmosR version. See docs/workflow_plans/moon_factor1_manuscript_panels.md.",
       call. = FALSE)
   }
-  section <- "03_gonadal_sex_biased_regulatory_circuitry"
+  section <- "04_gonadal_sex_biased_regulatory_circuitry"
   lipid_path <- "01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
   depths <- c(4L, 6L)
   depth_paths <- stats::setNames(lapply(depths, moon_ms_paths), depths)

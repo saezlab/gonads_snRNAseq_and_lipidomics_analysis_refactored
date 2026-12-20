@@ -35,10 +35,10 @@ gls_paths <- function() c(
   class_order = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv",
   lipids = analysis_current("cf453_direct_diet/tables/lipid_results.csv"),
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
-  figure3_network = "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+  figure3_network = "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
   fcg_zonation = analysis_path("current_fcg_zonation_transport"),
   fcg_lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
-  stats::setNames(sprintf("results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
+  stats::setNames(sprintf("results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
     gls_blocks$fcg), paste0("figure5_", gls_blocks$context)))
 
 gls_unit <- function(x) { x <- x - rowMeans(x); x / sqrt(rowSums(x^2)) }

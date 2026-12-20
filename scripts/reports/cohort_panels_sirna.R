@@ -269,19 +269,19 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "april-metadata" = file.path(april, "metadata.csv"),
     csb334 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv",
     csb336 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv",
-    ulm = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
-    knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
-    network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
-    "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
+    ulm = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
+    knockdown = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
+    network = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
+    "fig3fg" = analysis_current("04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
     # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
     # arm of every round can be scored against the network it was drawn from.
     "march19-lipids" = "data/metabolomics/lipidomics_20250319transfections.csv",
     "march25-lipids" = "data/metabolomics/lipidomics_20250325transfections.csv",
-    "table-s13" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
-    "network-ova_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
-    "network-Ovaries_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
-    "network-testes_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
-    "network-testes_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
+    "table-s13" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
+    "network-ova_central" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
+    "network-Ovaries_portal" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
+    "network-testes_central" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
+    "network-testes_portal" = analysis_current("06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
     "task04" = "results/revision_controls/task04_target_expression_gate/concordance_scores.csv",
     "table-s19" = file.path(input, "exports/TableS19_knockdown_efficiency_all_rounds.csv"))
   paths[names(overrides)] <- overrides
@@ -308,7 +308,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
   list(panels = list(S15C = sirna_efficiency_panel(table, points, roster)),
     tables = list(TableS19_knockdown_efficiency_all_rounds = table), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
-    section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
+    section = "04_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
       "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 4F and 4G."))
 }

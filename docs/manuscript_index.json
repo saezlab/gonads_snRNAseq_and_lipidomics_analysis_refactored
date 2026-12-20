@@ -59,8 +59,18 @@
     },
     {
       "id": "03",
+      "title": "Sphingolipid N-acyl chain length carries the gonadal sex bias",
+      "folder": "03_sphingolipid_chain_length_and_sex_bias",
+      "methods": [
+        "Bulk lipidomics",
+        "Primary hepatocyte isolation and perturbations",
+        "Bulk RNA-sequencing"
+      ]
+    },
+    {
+      "id": "04",
       "title": "Gonadal sex-biased gene-lipid associations in hepatocytes",
-      "folder": "03_gonadal_sex_biased_regulatory_circuitry",
+      "folder": "04_gonadal_sex_biased_regulatory_circuitry",
       "methods": [
         "Integrative analysis of sci-RNA-seq and lipidomics data",
         "Primary hepatocyte isolation and perturbations",
@@ -69,9 +79,9 @@
       ]
     },
     {
-      "id": "04",
+      "id": "05",
       "title": "Distinct gonadal sex biases in pericentral and periportal hepatocytes",
-      "folder": "04_pericentral_and_periportal_hepatocyte_bias",
+      "folder": "05_pericentral_and_periportal_hepatocyte_bias",
       "methods": [
         "Single-cell combinatorial indexing RNA sequencing",
         "Xenium spatial transcriptomics",
@@ -81,9 +91,9 @@
       ]
     },
     {
-      "id": "05",
+      "id": "06",
       "title": "Gene-lipid associations with gonadal sex-polarised zonation bias",
-      "folder": "05_sex_polarised_zonation_gene_lipid_interactions",
+      "folder": "06_sex_polarised_zonation_gene_lipid_interactions",
       "methods": [
         "Single-cell combinatorial indexing RNA sequencing",
         "Integrative analysis of sci-RNA-seq and lipidomics data",
@@ -91,9 +101,9 @@
       ]
     },
     {
-      "id": "06",
+      "id": "07",
       "title": "Sex-specific impact of chronic Western diet on gene-lipid associations",
-      "folder": "06_western_diet_and_gene_lipid_circuitry",
+      "folder": "07_western_diet_and_gene_lipid_circuitry",
       "methods": [
         "Mouse models",
         "Bulk lipidomics",
@@ -295,6 +305,7 @@
         "Fig3B"
       ],
       "sections": [
+        "03",
         "01"
       ],
       "title": "Mouse and human sphingolipid sex effects by N-acyl chain length",
@@ -484,7 +495,7 @@
         "Fig4A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "MOFA variance explained and gonadal enrichment",
       "state": "output",
@@ -492,8 +503,8 @@
         "04"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData"
       ],
       "producer": "saved_manuscript_panels",
       "note": "The two quantitative components use the selected HDF5 model and the saved gonadal enrichment fit. The correlation schematic is an assembly asset."
@@ -503,7 +514,7 @@
         "Fig4B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Species-level hepatocyte gene–lipid–TF network",
       "state": "output",
@@ -512,8 +523,8 @@
         "04"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
       ],
       "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction.",
@@ -524,7 +535,7 @@
         "Fig4C"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Cytochrome P450 network excerpt",
       "state": "output",
@@ -533,8 +544,8 @@
         "04"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
       ],
       "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction.",
@@ -545,7 +556,7 @@
         "Fig4D"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Primary hepatocyte siRNA experiment design",
       "state": "schematic",
@@ -558,7 +569,7 @@
         "Fig4E"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Cyp2d9 and Cyp2c38 knockdown RNA expression",
       "state": "output",
@@ -576,7 +587,7 @@
         "Fig4G"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Cyp2c38 in vitro lipid concordance",
       "state": "output",
@@ -585,8 +596,8 @@
         "07"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
       "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score.",
       "producer": "saved_manuscript_panels"
@@ -596,7 +607,7 @@
         "Fig3A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "The sex-biased N-acyl chain is the bioactive chain",
       "state": "output",
@@ -607,9 +618,9 @@
       "assets": [
         "scripts/reports/c22_ceramide_chain_specificity.R",
         "docs/workflow_plans/07_validation_experiments.md",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
       "note": "Formerly Figure S14F; moved into Figure 3 on 18 December 2026 in place of the Cyp2d9 knockdown scatter, now drawn in the first-submission style at 59 x 67 mm. From saved tables; nothing refitted."
     },
@@ -618,7 +629,7 @@
         "Fig4H"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Cyp2c38 heterozygous knockout study design",
       "state": "schematic",
@@ -631,7 +642,7 @@
         "Fig4I"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "CYP2C38 abundance by KO proteomics",
       "state": "output",
@@ -652,7 +663,7 @@
         "Fig4K"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Female and male Cyp2c38 in vivo lipid concordance",
       "state": "output",
@@ -661,8 +672,8 @@
         "11"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
       ],
       "note": "The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields.",
       "producer": "saved_manuscript_panels"
@@ -672,7 +683,7 @@
         "Fig5A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Per-mouse hepatocyte nucleus composition from score-based zones",
       "state": "output",
@@ -686,8 +697,8 @@
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
         "data/cohorts/fcg/zonation_proportions_score_per_animal.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
       ],
       "note": "The scored-nucleus handoff covers 280,620 hepatocyte nuclei across 43 FCG mice. The per-zone Wilcoxon tests use each mouse's total hepatocyte nuclei as the denominator. Workflow 29 rescores all nuclei without sex-biased markers (reviewer response): with 19 sex-neutral markers the pericentral fraction is 0.43 versus 0.39 (p = 0.32), and 0.53 versus 0.52 of assigned nuclei (p = 0.91)."
     },
@@ -696,16 +707,16 @@
         "Fig5B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Pericentral and periportal tissue by whole-section RNA FISH in sham and gonadectomised livers",
       "state": "output",
       "producer": "23",
       "workflows": [],
       "assets": [
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/Figure4B_points.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/Figure4B_points.csv"
       ],
       "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. Male GDX versus male sham periportal share 49.7% versus 52.8%, Welch p = 0.051. Replaces the six-core female and male panel formerly rendered by Workflow 19."
     },
@@ -714,7 +725,7 @@
         "Fig5C"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Hepatocyte zonation bias versus gonadal sex bias in FCG",
       "state": "output",
@@ -723,8 +734,8 @@
         "17"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
       ],
       "note": "The two contrast tables supply independent BH classifications for zonation and gonadal sex. The renderer verifies the four counts against the saved summary.",
       "producer": "saved_manuscript_panels"
@@ -734,7 +745,7 @@
         "Fig5D"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Hepatocyte zonation bias versus sex bias in Xenium",
       "state": "output",
@@ -755,7 +766,7 @@
         "Fig5F"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Xenium tissue images for Cyp2c38 and C9",
       "gap_category": "external_artwork",
@@ -771,7 +782,7 @@
         "Fig5G"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Same-section MALDI-MSI and RNA FISH workflow",
       "state": "schematic",
@@ -783,7 +794,7 @@
         "Fig5H"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "MALDI lipid zonation and sex-bias scatter",
       "state": "output",
@@ -802,7 +813,7 @@
         "Fig5J"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Experiment 4 cores, one per sex: Cyp2e1/Cyp2f2 RNA FISH and the Figure 4 lipids",
       "state": "output",
@@ -813,7 +824,7 @@
         "scripts/core/maldi_msi/figure_4ij_expt4.py",
         "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
         "data/maldi_msi/expt4/figure4ij_cores.npz",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4IJ_display.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4IJ_display.csv"
       ],
       "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S21D-E as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel."
     },
@@ -822,7 +833,7 @@
         "Fig6A"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Sex-polarised zonation selection and interaction statistics",
       "state": "output",
@@ -831,9 +842,9 @@
         "32"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv"
       ],
       "producer": "saved_manuscript_panels",
       "note": "Saved sex-specific zonation effects and selected programmes use the optimized interaction threshold and weak opposite-gonad gate."
@@ -843,7 +854,7 @@
         "Fig6B"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Selected gene counts and association design by sex and zone",
       "state": "output",
@@ -851,8 +862,8 @@
         "05"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5B_selected_gene_counts.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5B_selected_gene_counts.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
       ],
       "note": "The bars reproduce the saved counts by gonad and zone. The correlation design schematic is an assembly asset.",
       "producer": "saved_manuscript_panels"
@@ -862,7 +873,7 @@
         "Fig6C"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Zonal RNA associations grouped by lipid class and lipid sex bias",
       "state": "output",
@@ -872,8 +883,8 @@
       ],
       "assets": [
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_lipid_species_membership.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_lipid_species_membership.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
       ],
       "note": "The revised butterfly groups by the direction of the lipid sex effect. The bars use pooled PC and PP association membership and the centre strip uses each species’ saved t statistic.",
@@ -884,7 +895,7 @@
         "Fig6D"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Four representative zonal subnetworks",
       "state": "output",
@@ -892,10 +903,10 @@
         "05"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Fmo3_OPP.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Mtmr11_TPP.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Sult3a1_OPC.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Kitl_TPC.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Fmo3_OPP.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Mtmr11_TPP.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Sult3a1_OPC.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_Kitl_TPC.csv"
       ],
       "note": "Saved representative partners are ordered by absolute r within each sex and zone. Solid and dashed lines indicate positive and negative correlations.",
       "producer": "saved_manuscript_panels"
@@ -905,7 +916,7 @@
         "Fig6E"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Mtmr11 knockdown RNA expression",
       "state": "output",
@@ -923,7 +934,7 @@
         "Fig6F"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Mtmr11 in vitro lipid concordance in male periportal context",
       "state": "output",
@@ -932,8 +943,8 @@
         "07"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_source.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv"
       ],
       "note": "The plot uses the prespecified male periportal matched lipids. The displayed score comes from the saved full knockdown background.",
       "producer": "saved_manuscript_panels"
@@ -943,7 +954,7 @@
         "Fig7A"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Standalone standard and Western diet study design",
       "state": "output",
@@ -952,11 +963,11 @@
         "14"
       ],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
         "scripts/reports/cf453_study_design_panel.R",
         "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
       "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the same two files as Figure S25A; it replaced the hand-drawn icon on 2026-12-20. Hepatocytes carry the panel's own sex colours (female red, male blue) and every other nucleus is grey, including the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7, the far-right island. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
     },
@@ -965,7 +976,7 @@
         "Fig7B"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Body weight",
       "state": "output",
@@ -976,8 +987,8 @@
       "assets": [
         "scripts/reports/cohort_panels_cf453.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
       ],
       "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (9.6e-4)."
     },
@@ -986,7 +997,7 @@
         "Fig7C"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Liver weight",
       "state": "output",
@@ -997,8 +1008,8 @@
       "assets": [
         "scripts/reports/cohort_panels_cf453.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
       ],
       "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (0.019). One female WD liver weight is missing (n = 6)."
     },
@@ -1007,7 +1018,7 @@
         "Fig7D"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Representative livers, H&E and Sirius Red per sex and diet",
       "gap_category": "external_artwork",
@@ -1019,19 +1030,19 @@
       "assets": [
         "scripts/reports/cf453_histology_tiles.py",
         "data/cohorts/cf453/histology/cf453_histology_panel.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-WD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-WD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-WD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-WD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-WD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
       ],
       "note": "Assembled by hand from the twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel; 100 um scale bars burned in. Histopathology scored blind by Tanja Poth (CMCP)."
     },
@@ -1040,7 +1051,7 @@
         "Fig7E"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Composite liver pathology score",
       "state": "output",
@@ -1051,8 +1062,8 @@
       "assets": [
         "scripts/reports/cohort_panels_cf453.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
       ],
       "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/3I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (6.8e-4)."
     },
@@ -1061,7 +1072,7 @@
         "Fig7F"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Diet × sex interaction in whole-liver lipids",
       "state": "output",
@@ -1070,7 +1081,7 @@
         "15"
       ],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
       "note": "The revised renderer plots the Workflow 15 sex_diet log2 effect and BH q, with direction and labels derived from the saved interaction family.",
       "producer": "6BE_revised"
@@ -1080,7 +1091,7 @@
         "Fig7G"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Gonadal sex differences in genes and lipids on each diet",
       "state": "output",
@@ -1092,10 +1103,10 @@
       ],
       "assets": [
         "scripts/reports/cf453_sex_bias_by_diet.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/main.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sensitivity.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/main.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sensitivity.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
       ],
       "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (454) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The bars count Workflow 15 lipids with a sex difference at q <= 0.05 on each diet."
     },
@@ -1104,7 +1115,7 @@
         "Fig7H"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Bidirectional tracking of sex-polarised genes across diets",
       "state": "output",
@@ -1115,9 +1126,9 @@
         "32"
       ],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
         "scripts/reports/cf453_anchor_persistence.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
       ],
       "note": "The source filename retains Workflow 16's original panel letter. Arrow direction follows the anchor diet and line style uses direct diet × sex × zone tests from Workflow 15.",
       "producer": "6BE_revised"
@@ -1127,7 +1138,7 @@
         "Fig7I"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Agreement of gene–lipid associations between diets",
       "state": "output",
@@ -1137,9 +1148,9 @@
       ],
       "assets": [
         "scripts/reports/cf453_gene_lipid_stability.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_between_diets.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_sensitivity.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/change_between_diets.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_between_diets.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_sensitivity.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/change_between_diets.csv"
       ],
       "note": "Correlation between the SD and WD gene–lipid correlations in each sex and zone, with the 95% range after reassigning whole lipid profiles among the WD mice. BH over the four blocks."
     },
@@ -1148,7 +1159,7 @@
         "Fig7J"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Diet shift in lipid class association enrichment",
       "state": "output",
@@ -1160,8 +1171,8 @@
       ],
       "assets": [
         "scripts/reports/cf453_gene_lipid_stability.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
       "note": "The heatmap shows Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only. Every bootstrap interval includes zero.",
@@ -1172,7 +1183,7 @@
         "Fig7K"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Stable and diet-sensitive gene–lipid links",
       "state": "output",
@@ -1182,14 +1193,14 @@
       ],
       "assets": [
         "scripts/reports/cf453_gene_lipid_stability.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/network_links.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_links.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_link_counts.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/network_links.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_links.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/stable_link_counts.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6C_network_gain_loss.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
       ],
       "note": "Stable links have an uncorrected p <= 0.05 on both diets in the same direction; the gene with the most in each sex and zone is shown. Diet-sensitive links are the saved Workflow 16 examples. No single correlation passes BH q <= 0.05. Workflow 6BE_manuscript draws the diet-sensitive links as trajectories against the lipid response.",
       "producer": "16"
@@ -1491,7 +1502,7 @@
       ],
       "sections": [
         "01",
-        "04"
+        "05"
       ],
       "title": "Gonadal bias in sorted-hepatocyte lipidomes",
       "state": "output",
@@ -1899,7 +1910,7 @@
       ],
       "sections": [
         "02",
-        "04"
+        "05"
       ],
       "title": "Human single-nucleus cohort direction agreement and correlations",
       "state": "output",
@@ -1928,7 +1939,7 @@
         "FigS9D"
       ],
       "sections": [
-        "04",
+        "05",
         "02"
       ],
       "title": "Human zonation assignment and zonal direction agreement",
@@ -1956,7 +1967,7 @@
         "FigS10C"
       ],
       "sections": [
-        "03",
+        "04",
         "02"
       ],
       "title": "Chain-length and saturation enzymes in liver expression and gonadectomy",
@@ -1970,10 +1981,10 @@
       "assets": [
         "scripts/workflows/26_enzyme_panel.R",
         "data/RNA/enzyme_panel/enzyme_panel_97_list.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A_background.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10B.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10C.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A_background.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10A.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10B.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/FigureS10C.csv"
       ],
       "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. The canonical panels use the verified Table S15 expression fit. The two-sided Fisher test compares 26/89 eligible enzymes with 3,979/13,738 other tested genes.",
       "producer": "26"
@@ -1984,7 +1995,7 @@
         "FigS11B"
       ],
       "sections": [
-        "03",
+        "04",
         "01"
       ],
       "title": "Acyl-chain decomposition of lipid sex effects",
@@ -2005,7 +2016,7 @@
         "FigS12B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Lipid changes after knockdown of lipid-structure enzymes",
       "state": "output",
@@ -2019,10 +2030,10 @@
       "assets": [
         "scripts/core/validation_enzyme_kd.R",
         "data/metabolomics/enzyme_knockdown/README.md",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv",
         "scripts/reports/csb334_elovl_arm_depletion.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
       ],
       "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 890 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 495 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
     },
@@ -2031,7 +2042,7 @@
         "FigS13A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Full hepatocyte gene–lipid–TF network",
       "state": "output",
@@ -2040,9 +2051,9 @@
         "04"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/cor_networks_MOFA.cys"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/cor_networks_MOFA.cys"
       ],
       "note": "The replay verifies all 112 nodes and 267 edges against the Workflow 04 species-level graph. It retains the full Cytoscape view's TF and enzyme positions and spaces the lipid labels into rows."
     },
@@ -2051,7 +2062,7 @@
         "FigS13B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Directed COSMOS+ network from Factor 1",
       "state": "output",
@@ -2075,7 +2086,7 @@
         "FigS14A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "COSMOS+ cutoff and depth stability",
       "state": "output",
@@ -2099,7 +2110,7 @@
         "FigS14B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Hepatocyte identity marker expression after siRNA",
       "state": "output",
@@ -2117,7 +2128,7 @@
         "FigS14C"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "RNA knockdown efficiency for prespecified causal designs",
       "state": "output",
@@ -2128,7 +2139,7 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
         "data/RNA/primary_hepatocytes/salmon/coldata_JC_20261113.csv"
       ],
@@ -2139,7 +2150,7 @@
         "Fig4F"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Cyp2d9 in vitro lipid concordance",
       "state": "output",
@@ -2148,8 +2159,8 @@
         "07"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
       "note": "The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. In the supplement (S12E, then S14E) between 18 and 20 December 2026; back in the Figure 4 middle row since.",
       "producer": "saved_manuscript_panels"
@@ -2159,7 +2170,7 @@
         "FigS15A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Lipid response scored against predicted knockdown effects",
       "gap_category": "pending_experimental_data",
@@ -2170,7 +2181,7 @@
         "MOON_TF_TO_LIPID"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
       ],
       "note": "Workflow 07 supplies the original global-network scores. The CSB336 handoff supplies transcript contrasts. The prespecified perturbation lipid effects and scoring inputs still need to be generated."
     },
@@ -2179,7 +2190,7 @@
         "FigS15B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Transcript checks for prespecified knockdown designs",
       "state": "output",
@@ -2197,7 +2208,7 @@
         "FigS15C"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
       "state": "output",
@@ -2210,7 +2221,7 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_sirna.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
         "data/RNA/primary_hepatocytes/20250319transfections/metadata.csv",
         "data/RNA/primary_hepatocytes/20250325transfections/metadata.csv",
         "data/RNA/primary_hepatocytes/20250423transfections/metadata.csv",
@@ -2224,7 +2235,7 @@
         "FigS15D"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Shared and target-specific transcript response after knockdown",
       "state": "output",
@@ -2240,16 +2251,16 @@
         "scripts/reports/cohort_panels_assay_responses.R",
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv"
       ],
-      "note": "Source tables, including the full per-gene April results and the shared-component summary the response letter quotes (Reviewer 2 point 5), are in results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/ (13 December 2026 run). Replays blocked limma-voom for April 2025 and CSB336. The 8 December sheet confirms all 24 April treatment labels. The public SDRF confirms replicate blocks for 16 libraries. The other eight blocks are inferred from the sequencing ID order."
+      "note": "Source tables, including the full per-gene April results and the shared-component summary the response letter quotes (Reviewer 2 point 5), are in results/current/04_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/ (13 December 2026 run). Replays blocked limma-voom for April 2025 and CSB336. The 8 December sheet confirms all 24 April treatment labels. The public SDRF confirms replicate blocks for 16 libraries. The other eight blocks are inferred from the sequencing ID order."
     },
     {
       "refs": [
         "FigS16A"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Bulk RNA response to lipid treatment of primary hepatocytes",
       "state": "output",
@@ -2260,7 +2271,7 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv",
         "data/RNA/primary_hepatocytes/salmon/coldata_JC_20261024.csv"
       ],
@@ -2271,7 +2282,7 @@
         "FigS16B"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Body and liver weight of the Cyp2c38 hetKO omics mice",
       "state": "output",
@@ -2283,7 +2294,7 @@
         "scripts/reports/cohort_panels_phenotype.R",
         "data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv",
         "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md"
       ],
       "note": "Workflow 19 plots the 32 mice used for lipidomics and proteomics (8 and 8 females, 7 and 9 males; batch-1 organ records joined to the CSB327 sample key, genotypes from the key) and compares genotypes within each sex. --omics-key=all restores the 53-record whole cohort."
     },
@@ -2292,7 +2303,7 @@
         "FigS17A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Representative Xenium images of pericentral and periportal markers",
       "gap_category": "external_artwork",
@@ -2308,7 +2319,7 @@
         "FigS17B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Score distribution across hepatocyte nuclei",
       "state": "output",
@@ -2329,7 +2340,7 @@
         "FigS17C"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Published marker expression in assigned hepatocyte zones",
       "state": "output",
@@ -2348,7 +2359,7 @@
         "FigS17D"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Xenium cell segmentation examples",
       "gap_category": "external_artwork",
@@ -2364,7 +2375,7 @@
         "FigS18A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Wnt and HIF programme sex bias in whole and zonal hepatocytes",
       "state": "output",
@@ -2374,8 +2385,8 @@
       ],
       "assets": [
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS18A_wnt_hif2a_sex_t.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS18A_wnt_hif2a_sex_t.csv"
       ],
       "note": "The eight Wnt and HIF pathway genes are displayed in the three saved RNA contexts with their existing BH values.",
       "producer": "saved_manuscript_panels"
@@ -2385,15 +2396,15 @@
         "FigS18B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Pericentral and periportal tissue by whole-section RNA FISH in male Cyp2c38 hetKO and wild-type livers",
       "state": "output",
       "workflows": [],
       "assets": [
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS18B_points.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_tests.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS18B_points.csv"
       ],
       "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure 4B (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure 4B.",
       "producer": "23"
@@ -2403,7 +2414,7 @@
         "FigS19A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Zone composition under alternative classification rules",
       "state": "output",
@@ -2413,8 +2424,8 @@
       ],
       "assets": [
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv",
         "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz"
       ],
       "note": "The nine rules use their own assigned nuclei as denominators. UCell re-scores the count layer after removing Gsta3 and Cps1. Source data and the count-layer audit accompany Table S22."
@@ -2424,7 +2435,7 @@
         "FigS19B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Gene-wise agreement between score-based and two-marker assignments",
       "state": "output",
@@ -2438,8 +2449,8 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_assignment.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/fcg/B1_contrast_comparison.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/fcg/B1_per_gene_tstats.csv.gz"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/fcg/B1_contrast_comparison.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/fcg/B1_per_gene_tstats.csv.gz"
       ],
       "note": "Workflow 19 replays the executed B1 gene comparisons for zonation, whole-hepatocyte gonadal sex bias and PC and PP sex bias. Table S23 includes 12,838 genes in each of seven contrasts."
     },
@@ -2448,7 +2459,7 @@
         "FigS19C"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Sex bias of published markers in whole hepatocytes and by zone",
       "state": "output",
@@ -2459,8 +2470,8 @@
       "assets": [
         "data/RNA/zonation/current/Zonation_Genes.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS19C_zonation_marker_sex_t.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS19C_zonation_marker_sex_t.csv"
       ],
       "note": "The published PC and PP marker list is joined to saved whole-hepatocyte, within-PC and within-PP sex effects and BH values.",
       "producer": "saved_manuscript_panels"
@@ -2470,7 +2481,7 @@
         "FigS20A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "MALDI-MSI zone assignment by registered Cyp2f2 FISH",
       "state": "output",
@@ -2488,7 +2499,7 @@
         "FigS20B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "On-tissue MS/MS identifications",
       "gap_category": "external_artwork",
@@ -2507,7 +2518,7 @@
         "FigS20C"
       ],
       "sections": [
-        "04",
+        "05",
         "01"
       ],
       "title": "Magnetic sorting checks against reference hepatocytes",
@@ -2517,8 +2528,8 @@
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
         "scripts/reports/cohort_panels_sorting_qc.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_rnaseq_zone.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_metabolomics_sex.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_rnaseq_zone.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS20C_sorted_hepatocyte_metabolomics_sex.csv",
         "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/RawData/RawData_curated_raw.txt",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
         "data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
@@ -2530,8 +2541,8 @@
         "FigS20D"
       ],
       "sections": [
-        "04",
-        "05"
+        "05",
+        "06"
       ],
       "title": "PI 36:2 and PI 40:6 zonation in sorted hepatocytes; inferred vs measured lipid zones",
       "state": "output",
@@ -2539,9 +2550,9 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv",
         "scripts/reports/cohort_panels_sorted_inferred.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_inferred_zone_summary.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_inferred_zone_summary.csv"
       ],
       "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 46 of 112 genes agree (41.1%), null 40.2% (95% range 30.4–50.9%), permutation p = 0.93; no gene class departs from its null."
     },
@@ -2550,7 +2561,7 @@
         "FigS20E"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Sex × zone interaction in sorted hepatocytes versus MALDI-MSI, lipid by lipid",
       "state": "output",
@@ -2558,9 +2569,9 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted_maldi.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_ions.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_summary.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_ions.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20E_sorted_maldi_summary.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
       "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 121 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.008); of 16 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 3 in the opposite one (one-sided Fisher p = 0.041). No sorted interaction survives BH over the lipidome (lowest q = 0.47). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8."
     },
@@ -2569,7 +2580,7 @@
         "FigS21A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Per-mouse MALDI zonation of the Figure 4 lipids",
       "state": "output",
@@ -2586,7 +2597,7 @@
         "FigS21B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Experiment 2 MALDI lipid zonation and sex-bias scatter",
       "state": "output",
@@ -2603,7 +2614,7 @@
         "FigS21C"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Agreement between the two MALDI-MSI experiments",
       "state": "output",
@@ -2621,7 +2632,7 @@
         "FigS21E"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Whole Experiment 2 sections: Cyp2f2 FISH and the Figure 4 lipids",
       "state": "output",
@@ -2639,7 +2650,7 @@
         "FigS22A"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Experiment 4 zoned without Cyp2f2: zone maps",
       "state": "output",
@@ -2658,7 +2669,7 @@
         "FigS22B"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Bile-duct orientation and FISH-Leiden agreement per mouse",
       "state": "output",
@@ -2676,7 +2687,7 @@
         "FigS22C"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Ion effects with FISH versus lipid-only Leiden zones",
       "state": "output",
@@ -2693,7 +2704,7 @@
         "FigS23A"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Interaction threshold optimization for sex-polarised zonation",
       "state": "output",
@@ -2702,9 +2713,9 @@
         "28"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/tables/permutation_summary.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/threshold_sensitivity_total.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/tables/permutation_summary.csv"
       ],
       "note": "The display uses the saved threshold sweep and marks the maximum combined score from the expanded-marker run. Workflow 28 reproduces the 173 selected genes and the sex-label permutation behind the cited empirical FDR < 1%: 200 permutations give a null mean of 0.42 genes, an FDR of 0.24%.",
       "producer": "saved_manuscript_panels"
@@ -2714,8 +2725,8 @@
         "FigS23B"
       ],
       "sections": [
-        "05",
-        "04"
+        "06",
+        "05"
       ],
       "title": "Xenium images for Aox3 zonation inversion",
       "gap_category": "external_artwork",
@@ -2731,7 +2742,7 @@
         "FigS23C"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Zonation marker expression after Mtmr11 knockdown",
       "state": "output",
@@ -2750,7 +2761,7 @@
         "FigS24A"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Chronic diet cohort quality control and phenotyping",
       "state": "output",
@@ -2759,7 +2770,7 @@
         "14"
       ],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "data/cohorts/cf453/Supplementary_file_1.csv",
         "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
@@ -2771,7 +2782,7 @@
         "FigS24B"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Baseline gonadal effects of strongly diet-responsive lipids",
       "state": "output",
@@ -2780,7 +2791,7 @@
         "15"
       ],
       "assets": [
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
       ],
       "note": "The renderer matches species by exact name and averages the two saved within-sex WD effects. Concordant effects in both sexes define the remodelling subset.",
@@ -2791,7 +2802,7 @@
         "FigS24C"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Diet-by-sex lipid effects adjusted for body weight",
       "state": "output",
@@ -2802,8 +2813,8 @@
       "assets": [
         "scripts/reports/cf453_sex_bias_by_diet.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight_summary.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight_summary.csv"
       ],
       "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 267 lipids with a diet-by-sex interaction."
     },
@@ -2812,7 +2823,7 @@
         "FigS24D"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Sex difference of each lipid class on each diet",
       "state": "output",
@@ -2823,7 +2834,7 @@
       ],
       "assets": [
         "scripts/reports/cf453_sex_bias_by_diet.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/classes.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/classes.csv"
       ],
       "note": "Mean male-minus-female log2 difference of all lipids in each of 20 classes, with bootstrap intervals. Stars: diet x sex interaction at BH q <= 0.05 over the classes. Workflow 03 contributes the class order."
     },
@@ -2832,7 +2843,7 @@
         "FigS24E"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Agreement of gene–lipid associations with the FCG cohort",
       "state": "output",
@@ -2844,7 +2855,7 @@
       ],
       "assets": [
         "scripts/reports/cf453_gene_lipid_stability.R",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
       ],
       "note": "The Figure 3 network and the Figure 5 genes with the sexes pooled, and the Figure 5 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
     },
@@ -2853,7 +2864,7 @@
         "FigS25A"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "CF453 single-nucleus atlas after filtering",
       "state": "output",
@@ -2864,7 +2875,7 @@
       "assets": [
         "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/umap_embedding_structure.csv"
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/umap_embedding_structure.csv"
       ],
       "note": "Unintegrated UMAP of all 345,861 nuclei from 28 mice, coloured by the five annotated cell types. Coordinates are exported from the deterministic reprocessing (scripts/reports/cf453_reprocessing.R, set.seed(123)), which reproduces cluster_filter.csv, cluster_annotation.csv, zonation_score_per_nucleus.csv.gz and every label in nuclei.csv.gz byte for byte. The panel's subtitle is computed, not asserted, and saved to umap_embedding_structure.csv: k-means on the two UMAP axes splits the hepatocytes into two lobes matching sex for 99.8% of nuclei (sequencing run 50.6%, diet 50.2%), and each animal's leading axis tracks genes detected per nucleus (median |r| = 0.73). The embedding is left unintegrated on purpose: the labels it supports agree with the published integrated scANVI labels for 99.8% of matched nuclei (FigS25D)."
     },
@@ -2873,7 +2884,7 @@
         "FigS25B"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Marker expression of the nine retained clusters",
       "state": "output",
@@ -2892,7 +2903,7 @@
         "FigS25C"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Cell-type composition of each mouse",
       "state": "output",
@@ -2910,7 +2921,7 @@
         "FigS25D"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Agreement with the scANVI reference labels",
       "state": "output",
@@ -2929,7 +2940,7 @@
         "FigS25E"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "title": "Clusters removed before annotation",
       "state": "output",
@@ -2983,7 +2994,7 @@
       ],
       "sections": [
         "01",
-        "04"
+        "05"
       ],
       "title": "FCG lipid effects compared with mouse, human and sorted-cell lipidomes",
       "state": "output",
@@ -3211,7 +3222,7 @@
       ],
       "sections": [
         "02",
-        "04"
+        "05"
       ],
       "title": "Human snRNA-seq cross-species comparison",
       "state": "output",
@@ -3242,7 +3253,7 @@
         "TableS15"
       ],
       "sections": [
-        "03",
+        "04",
         "02",
         "01"
       ],
@@ -3288,8 +3299,8 @@
         }
       },
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
       "note": "Panel component from Workflow 26 (97 enzymes; voom and Workflow 02 scaled fits side by side, gonadectomy effect, expression by cell type); knockdown component from Workflow 07 --enzyme-kd-only (five CSB334 knockdowns versus Neg2). The old zonal validation files named TableS15 now belong with Table S29. The replay index keeps the two components apart (S15a and S15b are replay labels only, matched by file name), each with its own producer and panels.",
       "producer": "26"
@@ -3299,15 +3310,15 @@
         "TableS16"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Hepatocyte gene–lipid–TF network",
       "state": "output",
       "workflows": [],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"
       ],
       "producer": "04"
     },
@@ -3316,7 +3327,7 @@
         "TableS17"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "COSMOS+ threshold and depth stability",
       "state": "output",
@@ -3329,8 +3340,8 @@
         "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/threshold_grid_results.csv",
         "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers6_lower_thresholds/threshold_grid_results.csv",
         "docs/workflow_plans/moon_factor1_manuscript_panels.md",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
       ],
       "note": "Methods source table for S14A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status. TableS17.csv is the 13 December 2026 render (cosmosR b2ed195): the signed route is retained in 32 pairs; the selected 6-layer network has node Jaccard 0.80 with the selected 4-layer network."
     },
@@ -3339,7 +3350,7 @@
         "TableS18"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Global hepatocyte network validation scores",
       "state": "output",
@@ -3348,9 +3359,9 @@
         "04"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
       "note": "The matched-lipid Figure 3 export and the original global-network scores have distinct analysis backgrounds.",
       "producer": "07"
@@ -3360,7 +3371,7 @@
         "TableS19"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
       "state": "output",
@@ -3369,8 +3380,8 @@
         "07"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"
       ],
       "note": "The verified 27-row table reports the targeted contrasts, normalised expression, efficiency calls, sample exclusions and lipid outcomes. The Workflow 07 ULM input retains its earlier filename."
     },
@@ -3379,7 +3390,7 @@
         "TableS20"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Shared and specific siRNA transcriptional responses",
       "state": "output",
@@ -3410,9 +3421,9 @@
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R",
         "scripts/reports/cohort_panels_assays.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"
@@ -3424,7 +3435,7 @@
         "TableS21"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Transcriptional response to treatment with lipids",
       "state": "output",
@@ -3432,7 +3443,7 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv"
       ],
       "note": "The six CSB335 limma-voom treatment-versus-vehicle tables behind S16A retain log fold changes, moderated t, nominal p and per-contrast BH values."
@@ -3442,7 +3453,7 @@
         "TableS22"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Robustness of nucleus zonation assignments",
       "state": "output",
@@ -3452,8 +3463,8 @@
       ],
       "assets": [
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv"
       ],
       "note": "Workflow 19 exports all nine per-mouse variants, the exact removed markers and the Wilcoxon summaries behind S19A."
     },
@@ -3462,7 +3473,7 @@
         "TableS23"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Score-based versus two-marker zonal results by gene",
       "state": "output",
@@ -3473,8 +3484,8 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_assignment.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv"
       ],
       "note": "The 8 December B1 exports supply the paired t and FDR values for all 89,866 gene–contrast rows. Workflow 19 recomputes and checks the seven contrast summaries. The November Workflow 17 comparison uses a different gene universe. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
     },
@@ -3483,7 +3494,7 @@
         "TableS24"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "FCG sci-RNA-seq zonation differential results",
       "state": "output",
@@ -3491,8 +3502,8 @@
         "17"
       ],
       "assets": [
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
+        "results/current/05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
       ],
       "note": "The saved files use the previous numbers. Workflow 17 exports the table copies.",
       "producer": "05"
@@ -3502,7 +3513,7 @@
         "TableS25"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Zonation measured by Xenium",
       "state": "saved",
@@ -3519,7 +3530,7 @@
         "TableS26"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "title": "Zonation measured by MALDI-MSI",
       "state": "output",
@@ -3537,7 +3548,7 @@
         "TableS27"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "FCG sci-RNA-seq sex-polarised zonation genes",
       "state": "output",
@@ -3545,8 +3556,8 @@
         "17"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"
       ],
       "note": "Saved under the previous table number.",
       "producer": "05"
@@ -3556,7 +3567,7 @@
         "TableS28"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Zonal gene–lipid–TF network",
       "state": "output",
@@ -3564,8 +3575,8 @@
         "17"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS14_current_thresholded_zonal_network.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS14_current_thresholded_zonal_network.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
       ],
       "note": "Use the thresholded table and the four context-specific SIF/ATT outputs. The exported table uses the previous number.",
       "producer": "05"
@@ -3575,7 +3586,7 @@
         "TableS29"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Zonal network validation scores",
       "state": "output",
@@ -3585,8 +3596,8 @@
         "17"
       ],
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS15_zonation_network_validation_scores.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS15_Mtmr11_male_PP_matched_lipid_source.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS15_zonation_network_validation_scores.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS15_Mtmr11_male_PP_matched_lipid_source.csv"
       ],
       "note": "Saved under the previous table number.",
       "producer": "07"
@@ -3596,12 +3607,12 @@
         "TableS30"
       ],
       "sections": [
-        "06",
+        "07",
         "01",
         "02",
-        "03",
         "04",
-        "05"
+        "05",
+        "06"
       ],
       "title": "Panel source datasets, strains, assay platforms and sample counts",
       "state": "output",
@@ -3621,7 +3632,7 @@
         "TableS31"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "title": "Lipidomic response of primary hepatocytes to lipid treatment",
       "state": "output",
@@ -3630,9 +3641,9 @@
       "assets": [
         "scripts/core/validation_lipid_treatment.R",
         "data/metabolomics/lipid_treatment/README.md",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
       "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 835 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
     },
@@ -3673,14 +3684,14 @@
       "assets": [
         "scripts/reports/c22_ceramide_chain_specificity.R",
         "docs/workflow_plans/07_validation_experiments.md",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/delivery_versus_response.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/c22_hallmark_gsea.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/delivery_versus_response.csv",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/c22_hallmark_gsea.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
+        "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
       "note": "Added 17 December 2026 from saved tables; nothing refitted. 3A (formerly 3G, and S14F before that): C22 is the only N-acyl chain length that is male-biased in the FCG liver lipidome (median t +4.56, n = 24 of the 148 chain-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes). 3C: the same C22 peak in CF453 on both diets. 3D: delivery does not explain the specificity, C18:0 ceramide was delivered at 39.8-fold against 23.8-fold for C22:0 and changed nothing. 3E: hallmark GSEA of the C22:0 response. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, reproducing the 148 chain-resolved sphingolipids of Figure S13. Moved from Figure 3L to Figure S14F on 17 December 2026 at the request of the author; the panel itself is unchanged. Promoted from Figure S16C-E to Figure 3C-E on 20 December 2026 and redrawn in the main-figure style (msp_theme); no plotted value changed. Figure S16 keeps A and B."
     },
@@ -3689,7 +3700,7 @@
         "Fig6G"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Hormone replacement and sex-biased zonation",
       "state": "output",
@@ -3699,9 +3710,9 @@
       ],
       "assets": [
         "docs/workflow_plans/33_gdx_hormone_zonation.md",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_restoration.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_amplitude.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_restoration.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_amplitude.csv",
         "data/RNA/cell_type_counts/gdx_hormone_zonation/counts.csv"
       ],
       "note": "Paired pericentral/periportal pseudobulks of the 38-mouse hormone cohort, blocked on mouse. 57 genes carry sex-biased zonation in the shams; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups."
@@ -3711,7 +3722,7 @@
         "Fig6H"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "title": "Figure 5 sex-polarised zonation genes in the gonadectomy cohort",
       "state": "output",
@@ -3722,9 +3733,9 @@
       ],
       "assets": [
         "docs/workflow_plans/33_gdx_hormone_zonation.md",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_replication.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_replication.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
       "note": "160 of the 173 Figure 5 genes are expressed in the independent wild-type cohort. Their sex-polarised zonation reproduces in the shams and is restored by testosterone. t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped."
     },
@@ -3733,7 +3744,7 @@
         "FigS8E"
       ],
       "sections": [
-        "03",
+        "04",
         "02"
       ],
       "title": "Hormone replacement and the gonadal sex-biased regulatory programme",
@@ -3745,9 +3756,9 @@
       ],
       "assets": [
         "docs/workflow_plans/33_gdx_hormone_zonation.md",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_factor1.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_tf_activity.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_tf_scores.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_factor1.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_tf_activity.csv",
+        "results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/programme_tf_scores.csv",
         "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv"
       ],
       "note": "MOFA Factor 1 agreement per contrast, on all hepatocytes and within each zone. Testosterone induces the programme and estradiol opposes it, equally in both zones, so the effect is not zonal."
@@ -3761,8 +3772,8 @@
       ],
       "sections": [
         "02",
-        "04",
-        "06"
+        "05",
+        "07"
       ],
       "role": "Raw sci-RNA-seq reference and local pseudobulk preparation. The current score-based zone CSV transports are supplied separately."
     },
@@ -3771,7 +3782,7 @@
         "05"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "role": "Paired gonadectomy mode supplies a separate within-mouse RNA comparison. Saved outputs are in the section 04 gdx_zonation folder."
     },
@@ -3782,8 +3793,8 @@
       ],
       "sections": [
         "01",
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Additional lipid structural and knockdown structural-consistency results support interpretation and review."
     },
@@ -3811,8 +3822,8 @@
       ],
       "sections": [
         "02",
-        "04",
-        "05"
+        "05",
+        "06"
       ],
       "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue-image panels are not reproduced from code."
     },
@@ -3824,7 +3835,7 @@
         "13"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "role": "Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models."
     },
@@ -3834,7 +3845,7 @@
         "07c"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Phase-only compatibility entry points for the Workflow 11 KO fit and resampling follow-up."
     },
@@ -3844,7 +3855,7 @@
         "15"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "role": "Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts."
     },
@@ -3853,9 +3864,9 @@
         "17"
       ],
       "sections": [
-        "04",
         "05",
-        "06"
+        "06",
+        "07"
       ],
       "role": "Optional batch coordinator and source-table export. The retrospective audit is tied to the November manuscript and old/new comparison."
     },
@@ -3866,8 +3877,8 @@
       "sections": [
         "01",
         "02",
-        "04",
-        "06"
+        "05",
+        "07"
       ],
       "role": "Replays FCG nucleus composition, hormone replacement, P14, human snRNA-seq and CF453 QC from their explicit cohort handoffs."
     },
@@ -3882,8 +3893,8 @@
       "sections": [
         "01",
         "02",
-        "04",
-        "06"
+        "05",
+        "07"
       ],
       "role": "HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays, including the FCG all-nucleus exports for S4–S5. Recorded for method transparency; public reruns start from the handoff files."
     },
@@ -3892,7 +3903,7 @@
         "6A_layouts"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "role": "Heatmap and paired-dot alternatives to current Figure 6C. The saved files retain the original Figure 6A label."
     },
@@ -3901,7 +3912,7 @@
         "6BE_manuscript"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "role": "Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use."
     },
@@ -3910,7 +3921,7 @@
         "PKN"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Builds the mouse prior and directional overlay used by the optional Factor 1 replay and sensitivities."
     },
@@ -3921,7 +3932,7 @@
         "MOON_RELAXED"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Expanded-prior and reciprocal-direction analyses support the causal investigation. The December MOON panels replay the expanded TF-to-lipid four- and six-layer fits."
     },
@@ -3930,7 +3941,7 @@
         "MOON_KO"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Candidate perturbation prioritization and expression audits support follow-up design for the causal branch."
     },
@@ -3939,7 +3950,7 @@
         "11"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Per-mouse P4562 protein-lipid pairing for Figures 3I-K. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 3H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
     },
@@ -3967,7 +3978,7 @@
       ],
       "sections": [
         "01",
-        "03"
+        "04"
       ],
       "role": "Reviewer-letter support: the acyl chain-length signature of gonadal sex, and the C22 N-acyl result, retested in the gonadectomy and hormone-replacement cohort (csb177) and against X-chromosome dosage (XO vs XX). Reuses the published chain parsing of scripts/figures/figure_s11.R and reproduces the S11A/B table before comparing cohorts. No panel or supplementary table of its own; saved run in results/runs/chain_length_cohorts_20261218 with its REPORT.md. Transcriptomic counterpart is Workflow 27."
     },
@@ -3976,8 +3987,8 @@
         "35"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control: how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1); each knockdown is cross-scored against all 769 global and all 173 sex-polarised zonation gene-lipid sets, the 5 x 5 design matrix takes each column from the nominating network, and the own-gene cell is tested against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its \"133 of 173 networks\" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md."
     },
@@ -3986,8 +3997,8 @@
         "35b"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control, Task 1 sensitivity: the Workflow 35 own-gene permutation test repeated with the lipid relabelling restricted to within lipid class. The class-preserving null is narrower than the free one, so the reported p values are the conservative ones and all five verdicts stand. No panel or supplementary table of its own; output in results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv."
     },
@@ -3996,8 +4007,8 @@
         "36"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control, Task 2: the shared transfection response removed from the LIPID readouts, which Table S20 only ever removed from the transcript side. Measures the shared structure in the round-2 and five-enzyme lipid matrices, residualises each two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and all four prespecified chain tests on each readout under the identical decision rule. No panel or supplementary table of its own; outputs in results/revision_controls/task02_shared_transfection_response with the Task 2 section of results/revision_controls/REPORT.md."
     },
@@ -4006,7 +4017,7 @@
         "37"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Revision control, Task 3: whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, four prespecified enzyme-to-lipid pairings are taken from the repository's own chain tests, and Elovl6 is skipped for want of one. The result is a negative: within-arm knockdown depth varies 5 to 30 times less than the knockdown effect, every within-arm slope reverses sign, and none is distinguishable from zero. No panel or supplementary table of its own; outputs in results/revision_controls/task03_within_arm_dose_response with the Task 3 section of results/revision_controls/REPORT.md."
     },
@@ -4015,8 +4026,8 @@
         "38"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control, Task 4: the manuscript's culture-expression criterion applied to every knockdown arm rather than only to the one that failed. Recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and the off-target burden of every arm on one definition across all three transfection rounds. The gate removes five of the seven hits, including both Cyp2c38 arms, and control-well CPM does not predict concordance. No panel or supplementary table of its own; outputs in results/revision_controls/task04_target_expression_gate with the Task 4 section of results/revision_controls/REPORT.md."
     },
@@ -4025,8 +4036,8 @@
         "39"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S14E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
@@ -4035,8 +4046,8 @@
         "39b"
       ],
       "sections": [
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Revision control, Task 5b: a labelled post-hoc extension of Task 5, asking not whether the Figure 3 edges survive stratification but what the network identifies beyond gonadal sex itself. With two gonad groups the between-group structure is exactly rank one in the gene and lipid sex-bias vectors, and on the displayed edges that rank-one axis accounts for an R-squared of 0.954, gives the correct sign on 99.6%, and recovers 9,351 of the 13,360 displayed edges from the two vectors alone. The knocked-down genes had little within-gonad variation to test: 98.4% of Cyp2b9's variance and 87.4% of Cyp2c38's lies between gonads, so their within-sex nulls are uninformative rather than negative, while Scd1, the one arm with within-sex range, is the one whose chain test survives throughout. The independent chromosomal axis adds almost nothing (R-squared 0.717 to 0.726), but 1,419 displayed edges hold |r| >= 0.4 with the same sign in both gonads and are identifiable edge by edge. Also withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks, whose 21,318 weights reproduce exactly from a tracked matrix. No panel or supplementary table of its own."
     },
@@ -4045,8 +4056,8 @@
         "40"
       ],
       "sections": [
-        "04",
-        "05"
+        "05",
+        "06"
       ],
       "role": "Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 1.07e-13 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 206 of 1,254 lipids changing class and Figure 5C proportions correlating at rho = 0.669, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own."
     },
@@ -4056,7 +4067,7 @@
       ],
       "sections": [
         "01",
-        "06"
+        "07"
       ],
       "role": "Revision control, Task 7: internal-standard (EquiSPLASH/SPLASH) renormalisation of the lipidomics, plus a Figure 1D class ULM. Figure 1D itself cannot be tested, because the FCG export carries no internal-standard rows in any tracked file and nothing was substituted. Seven other cohorts do carry standards (103 in all). The prespecified primary arm, one offset per sample per ion mode, fails the class-ULM correlation in 3 of 7 cohorts and is reported as a failure with the threshold unmoved; the cause is the mode split, and the prespecified pooled arm passes in 6 of 7. Every sex contrast survives in both arms (r 0.942-0.999, 95.2-100% sign retention) and both published nulls hold; the cost is power, not direction. In CF453 the diet effect is about 1 log2 larger against the standards, the TIC-denominator confound of a steatosis model. No panel or supplementary table of its own."
     },
@@ -4065,7 +4076,7 @@
         "42"
       ],
       "sections": [
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 8: the MALDI Figure 4H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 4G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own."
     },
@@ -4084,7 +4095,7 @@
         "45"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Revision control: seed-match test of the arm-specific knockdown response, separating siRNA off-targets from downstream consequences of losing the target without a new experiment. Of 16,351 tested genes, 13,426 have a GENCODE vM34 3'UTR. By the prespecified primary rule Cyp2b9, Cyp2d9 and Mtmr11 are seed-driven and Cyp2c38 and Sult3a1 are not; the length-adjusted secondary test moves Sult3a1 across and leaves Cyp2c38 the only arm with no detectable seed-driven off-targeting, which is what the Reviewer 2 point 5 answer is written around. No panel or supplementary table of its own."
     },
@@ -4094,7 +4105,7 @@
       ],
       "sections": [
         "02",
-        "05"
+        "06"
       ],
       "role": "Revision control, Task 11: the gonadal-sex and sex-polarised zonation programmes against sex-biased, GH-responsive liver chromatin, using the Rampersaud et al. reference set of 70,211 mouse liver DNase-hypersensitive sites under the same gene-assignment rule, gene universe and liftOver chain as the Figure S7E steroid-receptor comparison. All seven prespecified primaries survive BH. R1 supported: male-biased genes at male-biased sites OR 2.68, female 5.97, monotone across all ten deciles (rho = 0.226). R2 NOT supported and inverted: 0 of 3 contrasts, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive subsets all below 1, a direction also present in the published resource's own gene assignments. R3 supported: zonation genes at matching-sex chromatin, adjusted OR 2.40. R4 supported: sex-biased DHS fold 2.21 against AR 1.37 and ERalpha 1.30. The AR/ERalpha recomputation reproduces Figure S7E exactly, and the zonation specificity control is not clean (rho = 0.039 for a sex-free zonation axis), both reported rather than reconciled. Contributes two sheets to Table S32."
     },
@@ -4103,7 +4114,7 @@
         "47"
       ],
       "sections": [
-        "06"
+        "07"
       ],
       "role": "Revision control, Task 14: whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. NEGATIVE: 0 of 3 primaries. 202 anchors give Spearman rho 0.127 on log2 fold change and sign concordance 113/202 against 0.4905 in 12,423 background genes; 16 lipid classes give rho 0.174 with 8 signs agreeing; the zonation set is only modestly enriched (p = 0.0253). It is not a power failure, the same data giving 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis. No human claim is made in the manuscript and the result is reported in the reviewer letter. The gene-level Western-diet main effect had to be refitted here, the Figure 6 outputs saving no such table, so that quantity is new rather than a manuscript result. No panel or supplementary table of its own."
     }

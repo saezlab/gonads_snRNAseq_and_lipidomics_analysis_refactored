@@ -186,7 +186,7 @@ OUTPUT_DIRS <- list(
   qc = "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc",
   pseudobulk = "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk",
   lipidomic = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic",
-  mofa = "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa",
+  mofa = "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa",
   zonation = "results/zonation",
   structural = "results/multi-omic/structural_model",
   multiomics = "results/multi-omic",

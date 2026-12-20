@@ -56,12 +56,12 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Input preparation and QC | `01_data_preparation_qc.R` | `data/`, `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/` |
 | Cell-type RNA differential analysis and validations | `02_fcg_pseudobulk_analysis.R` | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/` |
 | Lipid differential analysis | `03_fcg_lipidomic_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/` |
-| MOFA integration and global networks | `04_mofa_integration.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/` |
+| MOFA integration and global networks | `04_mofa_integration.R` | `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/` |
 | FCG and paired gonadectomy zonation | `05_zonation_analysis.R` (FCG default, `--cohort=gdx` for gonadectomy) | Sections 04–05 under `results/current/` |
 | Lipid structural analysis | `06_structural_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/` |
-| Experimental validation | `07_validation_experiments.R` (zonal default, `--global-only` for the independent fit) | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/`, current release `fcg07/` |
+| Experimental validation | `07_validation_experiments.R` (zonal default, `--global-only` for the independent fit) | `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/`, current release `fcg07/` |
 | Lipid variance | `08_variance_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/variance_analysis/` |
-| In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
+| In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
 | FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2D and S6D and Table S4 in a fresh run |
 | Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S13B and S14A and Table S17 in a fresh run |

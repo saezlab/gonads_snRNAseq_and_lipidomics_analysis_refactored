@@ -105,8 +105,8 @@ GATE_CPM <- as.numeric(opt("gate", "5"))
 stopifnot(is.finite(GATE_CPM), GATE_CPM > 0)
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
-A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
-A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
+A3 <- "results/current/04_gonadal_sex_biased_regulatory_circuitry"
+A5 <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions"
 P_LIP <- c("2025-03-19" = "data/metabolomics/lipidomics_20250319transfections.csv",
            "2025-03-25" = "data/metabolomics/lipidomics_20250325transfections.csv")
 LIP_CONTROL <- c("2025-03-19" = "luc", "2025-03-25" = "neg2")

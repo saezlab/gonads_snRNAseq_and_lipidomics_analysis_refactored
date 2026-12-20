@@ -22,7 +22,7 @@ zu17_run <- function(args=commandArgs(TRUE)) {
       rm(x)
     }
     stopifnot(file.exists(analysis_path("engine_fcg05")),file.exists(analysis_path("engine_validation07")),
-      file.exists("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),file.exists("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"))
+      file.exists("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),file.exists("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData"))
     if(audit)stopifnot(nzchar(py),file.exists(py),file.exists(file.path(analysis_path("historical_fcg05"),"zonation_ttop_list.RData")),
       file.exists(file.path(analysis_path("historical_cf453_models"),"models.rds")))
     cat("Current scientific inputs, frozen engines and unchanged KD fits validated; no outputs written.\n")
@@ -42,7 +42,7 @@ zu17_run <- function(args=commandArgs(TRUE)) {
       files<-c(analysis_path("historical_fcg_zonation_csv"),analysis_path("historical_fcg_zonation_metadata"),
         analysis_path("historical_fcg_zonation_rds"),analysis_path("historical_gdx_zonation_rds"),analysis_path("historical_wdsd_zonation_rds"),
         list.files(analysis_path("historical_fcg05"),recursive=TRUE,full.names=TRUE),
-        list.files("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",recursive=TRUE,full.names=TRUE))
+        list.files("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",recursive=TRUE,full.names=TRUE))
       files<-sort(unique(files[file.exists(files)&grepl("[.](csv|rds|RData|pdf|docx)$",files)&!grepl("cyp2c38_in_vivo",files)]))
       original<-data.frame(path=normalizePath(files),sha256=unname(vapply(files,digest::digest,character(1L),file=TRUE,algo="sha256")),bytes=file.info(files)$size)
       utils::write.csv(original,file.path(output,"QA/historical_sha256.csv"),row.names=FALSE)

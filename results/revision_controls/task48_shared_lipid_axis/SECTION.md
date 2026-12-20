@@ -229,7 +229,7 @@ networks", which conflates one axis with 133 findings.
 [^2]: `cross_seed_enrichment_with_ci.csv` (all 55 arm × duplex combinations). Universe and classification from `results/.../knockdown_shared_response/FigureS15D_classifications.csv.gz` and `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv`.
 [^3]: `batch_within_replicate.csv`; `all_statistics.csv` part `Q2`.
 [^4]: `round1_arm_correlations.csv`; `all_statistics.csv` part `Q3`.
-[^5]: `all_statistics.csv` part `premise`; source `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`. Panel A source data: `figure_panel_a_source.csv`.
+[^5]: `all_statistics.csv` part `premise`; source `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`. Panel A source data: `figure_panel_a_source.csv`.
 [^6]: `figure_panel_b_source.csv`, from `results/revision_controls/task04_target_expression_gate/arm_table.csv`.
 [^7]: `all_statistics.csv` rows `premise / lipids matched to the in vivo gonadal sex axis` onwards; source `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv`.
 [^8]: `seed_identity_matrix.csv` (11 × 11, identical bases out of 7).

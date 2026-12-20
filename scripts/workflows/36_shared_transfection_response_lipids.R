@@ -111,15 +111,15 @@ CONTEXT <- c("Ovaries pericentral" = "ova_central", "Ovaries periportal" = "Ovar
              "Testes pericentral" = "testes_central", "Testes periportal" = "testes_portal")
 READOUTS <- c(raw = "raw", pc1_residual = "PC1 removed", mean_residual = "across-arm mean removed")
 
-P_KD   <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-P_GLOB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
-P_ZDIR <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
-P_T13  <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
-P_ZREF <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
-P_GREF <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
-P_EKD  <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
+P_KD   <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
+P_GLOB <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"
+P_ZDIR <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
+P_T13  <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
+P_ZREF <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv"
+P_GREF <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+P_EKD  <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
                  "enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv")
-P_EREF <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
+P_EREF <- paste0("results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/",
                  "enzyme_knockdown/tables/prespecified_chain_tests.csv")
 
 # ---------------------------------------------------------------- 0. inventory

@@ -195,7 +195,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     data.frame(panel = panel, input = inputs, path = unname(paths[inputs]))
   }))
   list(panels = rendered, partial_sources = calculated[setdiff(names(calculated), names(rendered))],
-    section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
+    section = "05_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
     title = "Figure S20 sorted-fraction analyses",
     description = c("S20C reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
       "S20D plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",

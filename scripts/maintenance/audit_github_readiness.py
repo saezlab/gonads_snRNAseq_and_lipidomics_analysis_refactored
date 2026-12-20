@@ -98,7 +98,7 @@ def rna_input_policy(entries: list[dict], declared_models: set[str] | None = Non
         if reason:
             obvious_anywhere.append(dict(**row, reason=reason))
         if suffixes & {".h5", ".hdf5"} and not name.startswith("data/RNA/"):
-            classification = "MOFA fitted model" if name.startswith("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/") else "Other HDF5 container; review provenance"
+            classification = "MOFA fitted model" if name.startswith("results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/") else "Other HDF5 container; review provenance"
             hdf5_review.append(dict(**row, classification=classification))
         if not name.startswith("data/"):
             continue

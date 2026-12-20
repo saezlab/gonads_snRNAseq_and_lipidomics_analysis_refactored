@@ -39,8 +39,7 @@
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
 # Writes panels to results/figure_panels/Figure3/ (A, C-E) and tables to
-# results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/
-# chain_specificity/tables/.
+# results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
 .a <- commandArgs(trailingOnly = FALSE)
@@ -60,8 +59,10 @@ suppressPackageStartupMessages({
 })
 
 repo <- function(...) file.path(FCGL_REPO, ...)
-out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
-                "in_vitro_validation/chain_specificity/tables")
+## These tables are Figure 3's own, so they moved to the new section 03 on 20 December 2026
+## along with the panels; the experiment they summarise still lives in section 04.
+out_tab <- repo("results/current/03_sphingolipid_chain_length_and_sex_bias",
+                "chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/Figure3")
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
@@ -104,15 +105,15 @@ load(repo("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomi
      envir = fcg_env)
 fcg_lip <- fcg_env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 
-rna <- read.csv(repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+rna <- read.csv(repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
                      "supplementary_tables",
                      "TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"))
-ltx_dir <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+ltx_dir <- repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/lipid_treatment/tables")
 ltx_lip <- read.csv(file.path(ltx_dir, "TableS31_lipid_treatment_lipid_effects.csv"))
 uptake  <- read.csv(file.path(ltx_dir, "applied_species_uptake.csv"))
 
-cf453 <- read.csv(repo("results/current/06_western_diet_and_gene_lipid_circuitry",
+cf453 <- read.csv(repo("results/current/07_western_diet_and_gene_lipid_circuitry",
                        "cf453_direct_diet/tables/lipid_results.csv"))
 
 ## ---- 5G: the sex-biased chain is the bioactive chain -----------------------

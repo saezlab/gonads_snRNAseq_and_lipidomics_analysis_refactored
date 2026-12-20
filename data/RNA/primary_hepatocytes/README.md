@@ -18,6 +18,6 @@ provenance. `ensembl_symbol_conversion.csv` and `fold_change_calculations.csv`
 are CSV conversions of the original workbooks.
 
 The limma results computed from these counts are tracked as
-`results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_*.csv`,
+`results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_*.csv`,
 `TableS20b_*.csv` and `TableS21_*.csv`. The FASTQ files are to be deposited at
 ArrayExpress (see the Data availability statement).

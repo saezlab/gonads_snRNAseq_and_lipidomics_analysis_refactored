@@ -513,7 +513,7 @@ cf_contrasts <- c(sex_SD = "male_sd - female_sd", sex_WD = "male_wd - female_wd"
                   sex_diet = "(male_wd - female_wd) - (male_sd - female_sd)")
 cf_check <- function(tables) {
   published <- utils::read.csv(
-    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
+    "results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
     stringsAsFactors = FALSE)
   worst <- 0; matched <- 0
   for (ct in intersect(names(tables), unique(published$contrast))) {
@@ -543,7 +543,7 @@ ko_contrasts <- c(pooled_KO_vs_WT = "((M_KO - M_WT) + (F_KO - F_WT))/2",
                   interaction_M_minus_F = "(M_KO - M_WT) - (F_KO - F_WT)")
 ko_check <- function(tables) {
   published <- utils::read.csv(
-    "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv",
+    "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/differential_primary_all.csv",
     stringsAsFactors = FALSE)
   worst <- 0; matched <- 0
   for (ct in intersect(names(tables), unique(published$contrast))) {
@@ -563,7 +563,7 @@ ko_tables <- tis_run_cohort("Cyp2c38 KO (Figure 3)", ko, ko_group, ko_contrasts,
 
 # The published statistic for this cohort is not a lipid-class ULM but the signed Cyp2c38 network ULM
 # (signed_ULM_descriptive_scores.csv). Re-run exactly that under both normalisations.
-ko_root <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo"
+ko_root <- "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo"
 ko_ledger <- utils::read.csv(file.path(ko_root, "fixed_reference_and_matching_ledger.csv"),
                              stringsAsFactors = FALSE)
 ko_ledger <- ko_ledger[ko_ledger$match_status == "unique_exact", , drop = FALSE]

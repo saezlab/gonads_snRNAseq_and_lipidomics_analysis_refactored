@@ -20,7 +20,7 @@ source("scripts/core/cell_type_counts.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 
-EP_REFERENCE <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel",
+EP_REFERENCE <- file.path("results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel",
   "figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv")
 EP_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
 EP_TRACKED <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"

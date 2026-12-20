@@ -132,4 +132,4 @@ Runs in about 3 minutes. Packages: edgeR, limma, decoupleR, ggplot2, digest.
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
 plus `panels/Figure6G.pdf`, `panels/Figure6H.pdf`, `panels/FigureS8E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
-at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.
+at `results/current/06_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

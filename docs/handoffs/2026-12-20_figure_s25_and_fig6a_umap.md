@@ -28,7 +28,7 @@ The hepatocytes in S25A form two clean lobes, each split into petal-like lobules
 a reviewer to ask whether it is batch structure and whether the data need integrating. The panel now
 **answers the question with a computed statistic instead of leaving it to the eye**, and the numbers
 are written to
-`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/umap_embedding_structure.csv`:
+`results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/umap_embedding_structure.csv`:
 
 - A 2-means partition of the 272,037 hepatocyte nuclei's coordinates recovers **sex at 99.8%**. The
   same partition recovers **sequencing run at 50.6%** and **diet at 50.2%** — that is, chance.

@@ -202,7 +202,7 @@ for k, role, pl in (("GDX_HR_ZON", "gdx_hormone_zonation", "sci-RNA-seq, paired 
                 n=fmt(mc, ["f_s_v", "f_g_v", "f_g_e", "f_g_t", "m_s_v", "m_g_v", "m_g_e", "m_g_t"]) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)")
 
 # ---------------------------------------------------------------- FISH
-seg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig 4B FISH per-section table")
+seg = rd("results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig 4B FISH per-section table")
 if seg:
     fc = Counter(GL[r["group"]] for r in seg)
     np_ = [r["sample"] + f" ({r['group']})" for r in seg if r["pump_status"] != "yes"]
@@ -215,7 +215,7 @@ if seg:
 else:
     C["FISH"] = dict(ds="GDX FISH", pl="RNA FISH", unit="sections", n="F sham 6, M sham 6, M GDX 5", total="17", ex="XYZ", conf=L, ev="legend")
 
-kseg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv", "Fig S18B FISH per-section table")
+kseg = rd("results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv", "Fig S18B FISH per-section table")
 if kseg:
     kf = Counter({"m_wt": "M WT", "m_hetko": "M hetKO"}[r["group"]] for r in kseg)
     C["FISH_KO"] = dict(ds="Cyp2c38 hetKO cohort csb327, whole-section RNA FISH (Cyp2e1 PC / Cyp2f2 PP)",
@@ -252,7 +252,7 @@ C["XO"] = dict(ds="XO and XX female mice (ovaries in both), whole-liver lipidomi
                ev="data/lipidomics_xo/*/Normalized_TIC/Normalized-TIC_curated.txt class row (both modes agree)")
 
 # ---------------------------------------------------------------- sorted hepatocytes
-s22 = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv", "S20D sorted-lipid stats (n_female/n_male)")
+s22 = rd("results/current/05_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS20D_sorted_lipid_zonation_stats.csv", "S20D sorted-lipid stats (n_female/n_male)")
 nf, nm = s22[0]["n_female"], s22[0]["n_male"]
 C["SORT"] = dict(ds="Wild-type mice, magnetically sorted hepatocytes (PC-enriched and PP-enriched fractions per mouse; cohort TFN29)",
                  pl="Bulk LC-MS lipidomics, small-molecule metabolomics and bulk RNA-seq on the same sort",
@@ -286,14 +286,14 @@ C["MALDI2"] = dict(ds="Wild-type liver whole sections, MALDI experiment 2 (negat
                    conf=V, ev="data/maldi_msi/expt2/sections.csv; data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv")
 cores = rd("data/maldi_msi/expt4/samples.csv", "MALDI experiment 4 core -> sex map (one core per mouse)")
 cs = Counter(r["sex"].lower() for r in cores)
-with open(track("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv", "Fig 4H ions (Workflow 24)"), encoding="utf-8") as fh:
+with open(track("results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv", "Fig 4H ions (Workflow 24)"), encoding="utf-8") as fh:
     nion4 = sum(1 for _ in fh) - 1
 C["MALDI4"] = dict(ds="Wild-type liver tissue microarray, MALDI experiment 4 (negative mode), FISH-registered zones",
                    pl="MALDI-TIMS-MSI (timsTOF flex), negative ion mode + Cyp2e1/Cyp2f2 RNA FISH",
                    unit="mice (one TMA core each)", n=f"female {cs['female']}, male {cs['male']} mice; {nion4} unflagged ions",
                    total=f"{len(cores)} mice", ex="No core excluded; flagged ions removed (Workflow 24).",
                    conf=V, ev="data/maldi_msi/expt4/samples.csv; results/current/04_*/maldi_msi/source_data/Figure4H_points.csv")
-mh = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS21C_summary.csv", "S21C matched ions")
+mh = rd("results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS21C_summary.csv", "S21C matched ions")
 C["MALDI24"] = dict(C["MALDI4"], ds="MALDI experiments 2 and 4 (ions matched by m/z)", unit="mice per experiment; matched ions",
                     n=f"experiment 4: {C['MALDI4']['n'].split(';')[0]}; experiment 2: female {ss['female']}, male {ss['male']}; {mh[0]['n_ions']} matched ions",
                     total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS21C_summary.csv")
@@ -308,7 +308,7 @@ pcn = Counter(r["condition"] for r in pr)
 C["PROT"] = dict(ds="Wild-type 12-wk C57BL/6J livers, bulk proteomics (P3225, fractionated)", pl="TMT LC-MS/MS (Orbitrap Fusion Lumos)",
                  unit="mice", n=f"female {pcn['female']}, male {pcn['male']}", total=str(len(pr)),
                  ex="None (feature-level: contaminants and duplicate-gene proteins removed).", conf=V, ev="data/proteomics/metadata.csv")
-pm = rd("results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv", "hetKO protein-lipid pairing manifest")
+pm = rd("results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv", "hetKO protein-lipid pairing manifest")
 kc = Counter(r["group"] for r in pm)
 miss = [r["sample_id"] for r in pm if r["CYP2C38_measured"] != "TRUE"]
 KO = ["F_WT", "F_KO", "M_WT", "M_KO"]
@@ -352,7 +352,7 @@ def kd_cols(path, why):
         h = next(csv.reader(fh))[1:]
     return Counter(c.rsplit("_rep", 1)[0] for c in h)
 apr = kd_cols("data/metabolomics/lipidomics_20250423transfections.csv", "April 2025 siRNA lipidomics wells")
-s19 = rd("results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv", "Table S19 per-round n_control/n_sirna")
+s19 = rd("results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv", "Table S19 per-round n_control/n_sirna")
 def kd(keys):
     return ", ".join(f"{k} {apr[k]} wells" for k in keys)
 EX_KD = "No samples excluded (Table S19 excluded_samples = 'none' for every round)." if all(r["excluded_samples"] == "none" for r in s19) else "See Table S19 excluded_samples."
@@ -395,7 +395,7 @@ C["LIPTREAT"] = dict(ds="Primary hepatocytes treated with lipids, CSB335 (vehicl
                      total=f"{len(lt)} wells", ex="None recorded.", conf=V, ev="data/metabolomics/lipid_treatment/samples.csv")
 
 # ---------------------------------------------------------------- WD cohort
-wd = rd("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv", "CF453 Western-diet roster")
+wd = rd("results/current/07_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv", "CF453 Western-diet roster")
 wc = Counter(r["group"] for r in wd)
 complete = all(r["hepatocyte_profile"] not in ("", "NA") and r["lipid_sample"] not in ("", "NA") for r in wd)
 C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liver LC-MS lipidomics + liver sci-RNA-seq (PC/PP hepatocyte pseudobulks)",

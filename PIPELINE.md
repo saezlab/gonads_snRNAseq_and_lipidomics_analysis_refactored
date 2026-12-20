@@ -90,7 +90,7 @@ Dotted arrows are calls; they do not imply that the diet cohort uses original FC
 | FCG and diet lipid measurements; TF/pathway resources | Curated input files under `data/` and `support/` | Shipped; exact files in the reference |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` and `enrichment/lipid_class_enrichment_scores.RData` | Workflow03 | Shipped derived prerequisites |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Workflow06; consumed by zonal07 structural plots | Shipped derived prerequisite |
-| `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` and `knockdown_ttop_list.RData` | Independent KD fit in Workflow07 global branch | Shipped derived prerequisites; KD measurements are unchanged |
+| `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` and `knockdown_ttop_list.RData` | Independent KD fit in Workflow07 global branch | Shipped derived prerequisites; KD measurements are unchanged |
 
 The zonal workflows reuse the shipped lipid DE, structural annotations and
 independent KD fit. The current cohort inputs are the [CSV transports](docs/PSEUDOBULK_CSV_INPUTS.md).
@@ -268,7 +268,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/dec13_s22e
 ```
 
-The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
+The approved [Table S19](results/current/04_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
 is in the current Results tree. S20D plots the per-mouse PC / PP ratios of
 PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
 lipidome-wide relative fits as source tables.
@@ -330,7 +330,7 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
   --vsi=/omics/odcf/analysis/OE0538_projects/DO-0012/imaging/dkfz/20261204_gdx_fish \
   --scheduler=lsf --output=results/runs/workflow23_gdx_rna_fish_20261209
 bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
-  --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
+  --from-segmentation=results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
   --output=results/runs/workflow23_figures_20261209
 ```
 

@@ -286,7 +286,7 @@ Gene and lipid counts and both 6A layout counts are data-driven; historical
 Current defaults now select the approved expanded-marker parents/output;
 explicit historical parents remain supported.
 
-The new full result is `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/`.
+The new full result is `results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/`.
 All eight bins still support five anchors: 40 selections, 35 distinct genes,
 fixed female PP9/PC7 and male PP9/PC10 programmes. Four SD-selected and six
 WD-selected arrows have direct three-way q<=0.05. There are 79,030 selected-family
@@ -368,7 +368,7 @@ diet and 13 of 20 made on Western diet are retained). The eight-gene
 definition and did not reproduce, was removed. The counts are computed by
 [`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
 from the tracked Figure 6H source data (`Fig6A_anchor_gene_shifts.csv`) and published in
-`results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
+`results/current/07_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
 **Reprocessed hepatocytes (16 December 2026).** The tracked 6H, 6J and 6K results now come from the hepatocytes of

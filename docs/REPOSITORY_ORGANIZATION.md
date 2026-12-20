@@ -43,16 +43,16 @@ and to the legacy copy when a file was kept locally. Archived records and
 their embedded paths retain their original bytes.
 
 On 25 November 2026 the reviewed A4 layouts for Figure 6B and 6E were added under
-`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/`.
+`results/current/07_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/`.
 The maintained renderer reproduced the review PNGs and rendered PDFs pixel for
-pixel and the source CSVs byte for byte. The [panel manifest and input hashes](../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/README.md)
+pixel and the source CSVs byte for byte. The [panel manifest and input hashes](../results/current/07_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/README.md)
 record the handoff. Previously published CF453 paths retain their native
 workflow numbers and supply the data for the revised panels. See the [current Figure 6 index](../results/current_panels.md#section-06) for the December layout.
 
 On 26 November 2026 the matched-lipid Figure 3F and 3G exports were added to the
 [panel index](../results/current_panels.md). Each panel uses 210 matched lipids.
 The regenerated PDFs rendered identically to the review panels, and their source
-tables matched byte for byte. The [input hashes](../results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/input_sha256.csv)
+tables matched byte for byte. The [input hashes](../results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/input_sha256.csv)
 identify the knockdown table and hepatocyte gene–lipid network used for the export.
 
 On 3 December 2026 the [manuscript index](../results/current_panels.md) was updated
@@ -65,7 +65,7 @@ On 9 December 2026 the whole-section RNA FISH zonation of 17 sham-operated and
 gonadectomised csb177 livers was added as [Workflow 23](workflow_plans/23_gdx_rna_fish_zonation.md).
 Its code and section metadata are byte-identical copies of the original analysis
 folder. Its published results under
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
 from a verified rerun in this repository. That run's panel replaced the six-core
 Figure 4B formerly rendered by Workflow 19. The superseded intensity-dependent
 readouts are archived in
@@ -77,7 +77,7 @@ On 10 December 2026 the MALDI-MSI analysis was added as
 [Workflow 24](workflow_plans/24_maldi_msi.md). Its inputs in `data/maldi_msi/` are
 derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
 [data README](../data/maldi_msi/README.md)); its published results under
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` are recorded in
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/maldi_msi/` are recorded in
 `docs/provenance/maldi_msi_import_20261210.csv`.
 
 On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
@@ -85,7 +85,7 @@ On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
 as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are the curated
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
-`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
+`results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
 and `results/figure_panels/FigureS12/FigureS12{A,B}.*`, are in
 `docs/provenance/enzyme_knockdown_import_20261211.csv`.
 
@@ -95,7 +95,7 @@ as `--lipid-treatment-only`. Its inputs in `data/metabolomics/lipid_treatment/` 
 curated MS-DIAL exports of the second delivery of `20261113_Lipidomics_Hepatocytes_Exp3.tar`
 (CRLF converted to LF); the delivered and stored hashes of each file, and of the published
 results under
-`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/`,
+`results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/`,
 are in `docs/provenance/lipid_treatment_import_20261212.csv`.
 
 Also on 12 December 2026, the GH/STAT5 public reanalysis cited in the reviewer letter
@@ -111,7 +111,7 @@ counts-only exports, `data/RNA/cell_type_counts/{fcg,gdx}_cell_types/` (17.6 MB)
 the local `fcg_sci/fcg_pseudobulks.rds` and `gdx_sci/gdx_pseudobulks.rds`, with an exact
 round trip; see [the pseudobulk input guide](PSEUDOBULK_CSV_INPUTS.md#counts-only-cell-type-exports).
 The panel list is `data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, and the published run is
-`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
+`results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 
 [Workflow 27](workflow_plans/27_gonadectomy_reversal.md) scripts the gonadectomy reversal
 numbers in Results section 2 (85.0%, GO modules, TF activity) from tracked Workflow 02
@@ -127,10 +127,10 @@ now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
 permutation for the 173 sex-polarised zonation genes; its run is in
-`results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
+`results/current/06_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
 [Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 4A
 hepatocyte zones without sex-biased markers; its run is in
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
 `supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
 (reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14

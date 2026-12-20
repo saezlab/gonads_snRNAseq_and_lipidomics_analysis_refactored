@@ -47,7 +47,7 @@ library(decoupleR)
 library(ggplot2)
 
 repo <- FCGL_REPO
-model_file <- file.path(repo, "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5")
+model_file <- file.path(repo, "results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_12factor.hdf5")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
 # R² per factor (rows) x view (columns), in %
@@ -170,7 +170,7 @@ library(ggplot2)
 library(ggforce)
 library(igraph)
 
-f3_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry")
+f3_dir <- file.path(FCGL_REPO, "results/current/04_gonadal_sex_biased_regulatory_circuitry")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
@@ -243,7 +243,7 @@ library(dplyr)
 library(ggplot2)
 library(ggforce)
 
-f3_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry")
+f3_dir <- file.path(FCGL_REPO, "results/current/04_gonadal_sex_biased_regulatory_circuitry")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis")
 panel_dir <- fcgl_path("fcgl_paper/figure_panels")
 
@@ -1185,7 +1185,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
   }))
 }
 
-ulm_dir <- file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup")
+ulm_dir <- file.path(FCGL_REPO, "results/current/04_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup")
 
 jk_edges <- read.csv(file.path(ulm_dir, "ULM_matched_lipid_edges.csv"))
 jk_summary <- read.csv(file.path(ulm_dir, "ULM_summary.csv"))

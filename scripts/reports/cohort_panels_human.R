@@ -312,7 +312,7 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   paths <- cohort_paths(input, needed, overrides)
   geo <- "support/human_gse210077_donors.csv"
   whole <- analysis_current("02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv")
-  zones <- analysis_current("04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv")
+  zones <- analysis_current("05_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv")
   provenance <- analysis_provenance(c(paths, geo, if (need_model) c(whole, zones)))
   roster <- cohort_csv(geo)
   check_handoff <- "donors" %in% names(paths)
@@ -320,8 +320,8 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(), provenance = provenance,
     title = "Human GSE210077 and FCG cross-species comparison",
     section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    panel_sections = list(S9C = "04_pericentral_and_periportal_hepatocyte_bias",
-      S9D = "04_pericentral_and_periportal_hepatocyte_bias"),
+    panel_sections = list(S9C = "05_pericentral_and_periportal_hepatocyte_bias",
+      S9D = "05_pericentral_and_periportal_hepatocyte_bias"),
     description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
       "The human models use donor-by-zone counts and donor blocking. S9C uses assigned hepatocyte nuclei."))
   if ("S9C" %in% panels) {

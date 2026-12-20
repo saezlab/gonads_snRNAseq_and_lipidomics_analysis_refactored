@@ -77,7 +77,7 @@ sorted_clean_lipidome <- function(path) {
 }
 
 sorted_inferred_zone_agreement <- function(path) {
-  root <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
+  root <- "results/current/06_sex_polarised_zonation_gene_lipid_interactions"
   edges <- utils::read.csv(file.path(root, "supplementary_tables/TableS14_current_thresholded_zonal_network.csv"), check.names = FALSE)
   edges <- edges[edges$edge_type == "gene_lipid", ]
   genes <- utils::read.csv(file.path(root, "supplementary_tables/TableS13_selected_zonation_genes.csv"))

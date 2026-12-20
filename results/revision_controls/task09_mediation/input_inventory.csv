@@ -11,4 +11,4 @@
 "data/metabolomics/lipidomics_gdxhr.csv","GDX lipid intensities, one column per mouse (outcome)",1387715,"4f2969389520becfd3a7e05f72bb5bbdbe7f3e9e855a9716021030e7bcd2820b"
 "data/RNA/meta_data_df_gdxhr.csv","GDX RNA sample metadata: group per mouse",6717,"03af7e65387f02e9692b8b22246c3f1a9de364eb3703db14d4e69d7cedc3738e"
 "data/RNA/enzyme_panel/enzyme_panel_97_list.csv","a priori 97-enzyme lipid-metabolic panel, with the hepatocyte expression flag",4420,"58c91d56d07a324a8645031c233de5d709a1bad2f165fd0ca36a114d43b40be2"
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","published gene-lipid network coefficient; used only to choose the pairs",26457055,"196b724405123ffaddbd8264d26f9856bb875e38485034307dd4d4763d759421"
+"results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","published gene-lipid network coefficient; used only to choose the pairs",26457055,"196b724405123ffaddbd8264d26f9856bb875e38485034307dd4d4763d759421"

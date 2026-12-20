@@ -103,7 +103,7 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh --vsi=/path/to/20261204_gdx_f
 
 # statistics and figures only, from the published segmentation
 bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
-  --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
+  --from-segmentation=results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
   --output=results/runs/workflow23_figures_<date>
 ```
 
@@ -132,7 +132,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 ## Published results
 
-`results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` holds
+`results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` holds
 the outputs of the 9 December 2026 run (`results/runs/workflow23_gdx_rna_fish_20261209`,
 repository commit `05bc313`), apart from `panels/`, which is promoted to the canonical
 panel folder. Its `README.md` records the run and the comparison with the original
@@ -163,7 +163,7 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
   `hetko_exposure_check.py` re-segments every section, tissue mask included, after normalising both channels to counts per
   second or to their tissue median, and after adding the shot noise of the shorter exposure to the hetKO sections. No
   section moved by more than 0.55 points and the comparison stayed null (p = 0.49 to 0.61). The camera offset (100 counts)
-  and gain used are nominal values, not measured. Tables: `results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/`.
+  and gain used are nominal values, not measured. Tables: `results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/`.
 - **csb327 section quality.** csb327-7 (wild type) has large tears, csb327-31 and -32 smaller ones, and csb327-15 (wild
   type) is small and runs into the slide edge. All are kept. Leaving out 7, 15 or all four keeps the result null
   (p = 0.18 to 1.00).
