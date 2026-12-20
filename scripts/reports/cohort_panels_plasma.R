@@ -135,19 +135,30 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
 
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmen / women",
     human_meno_log2 = "Human plasma\npost / pre")
+  # 20 December 2026, second pass: the panel drew 792 points over 42 cells with nothing to read them by.
+  # Two changes, both about emphasis rather than content. (1) Rows are ordered by the mouse class mean
+  # instead of by Figure 1D's order, so the mouse column reads as one male-to-female gradient and the two
+  # human columns are read against that ordering rather than against an order unrelated to any of them.
+  # The cross-reading against Figure 1D now rests on the class names, which are the same 14. (2) The class
+  # mean comes back as the foreground layer - a crossbar per cell - with the species dropped to a light
+  # background, so the eye reads 42 means first and 264 species second. The means were dropped on
+  # 20 December when the panel was points-only; they are restored here in the opposite role.
+  class_mouse <- tapply(species$fcg_log2FC, species$class, mean)
+  species$class <- factor(as.character(species$class), levels = names(sort(class_mouse)))
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
   long$direction <- ifelse(long$value > 0, "positive", "negative")
-  # 20 December 2026: the class means are no longer drawn. They stay in the source data, and
-  # Figure S3A still shows them as bars with the per-class counts and agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
+  means$direction <- ifelse(means$value > 0, "positive", "negative")
   n_species <- table(species$class)
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
-      position = ggplot2::position_jitter(height = .22, width = 0, seed = 1)) +
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = .9, stroke = 0, alpha = .32,
+      position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
+    ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, y = class, xmin = value, xmax = value,
+        colour = direction), width = .66, linewidth = .5, middle.linewidth = 0) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
