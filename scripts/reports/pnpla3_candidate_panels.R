@@ -140,22 +140,26 @@ stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
 ## Facets: one per comparison, two boxes each. The gonadectomised male vehicle group
 ## is the reference of three of them and so appears three times; it is labelled the
 ## same way each time.
-## Stacked vertically, one comparison per row (James, 20 December 2026: "i like the
-## new 3A... can you pls make it vertical instead of horizontal").
-## Facet keys are unique; the strips they print are not quite, because the two
-## gonadectomy facets are the same experiment in the two sexes.
+## One plot, not five: the five comparisons run down the left axis and each is a pair
+## of horizontal boxes (James, 20 December 2026: "i dont want 5 separate plots. i want
+## one plot, with 5 groups along the left axis. basically the previous version
+## rotation"). The group of each box is its own axis tick; the comparison it belongs to
+## is written outside the axis, against the middle of the pair.
 FACETS <- c("Gonadal sex", "Gonadectomy, female", "Gonadectomy, male",
             "Testosterone", "Estradiol")
-## The strips carry the sex, because the boxes no longer do: every box is red.
+## Printed beside each pair. The sex rides here, because every box is red.
 STRIPS <- stats::setNames(c("Gonadal sex", "Gonadectomy \u2640", "Gonadectomy \u2642",
                             "Testosterone \u2642", "Estradiol \u2642"), FACETS)
 pick <- function(cohort, keys, labels, facet, sex) {
-  rows <- do.call(rbind, Map(function(key, label) {
+  rows <- do.call(rbind, Map(function(key, label, member) {
     d <- cohort[cohort$key == key, , drop = FALSE]
     if (!nrow(d)) stop(sprintf("no mice in group %s", key))
     d$group_label <- label
+    ## First or second box of this pair. It has to be recorded here: rbind pools the
+    ## factor levels of all five pairs, so the level number is not the position.
+    d$member <- member
     d
-  }, keys, labels))
+  }, keys, labels, seq_along(labels)))
   rows$facet <- facet
   rows$sex <- sex
   rows$group_label <- factor(rows$group_label, levels = labels)
@@ -220,24 +224,54 @@ write.csv(tests[, c("facet", "contrast", "source", "t", "p_value")],
 ## Every box is red, and so is the gene name in the axis title: the colour says that
 ## Pnpla3 is a female-biased gene, not which sex each box came from (James, 20 December
 ## 2026: "make all bars red, because female biased gene... you can also bold and red the
-## gene name in the axis title"). The sex of each group is in the strip and the labels.
-p_a <- ggplot(points, aes(group_label, scaled)) +
-  geom_boxplot(fill = FEMALE, width = 0.62, outlier.shape = NA, linewidth = 0.2, median.linewidth = 0.2) +
-  geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1L), shape = 16, size = 0.9) +
-  msp_box_bracket(tests$facet, tests$label, y = 1.14, drop = 0.04,
-                  size = if (any(tests$p_value < 0.001)) 6.2 else 7) +
-  scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
-  coord_cartesian(ylim = c(0, 1.3), clip = "off") +
-  facet_wrap(vars(facet), ncol = 1, scales = "free_x", strip.position = "right",
-             labeller = as_labeller(STRIPS)) +
-  labs(x = NULL, y = sprintf("<span style='color:%s'>***Pnpla3***</span> expression<br>(max-normalised)", FEMALE)) +
-  msp_theme() + msp_markdown_titles("y") +
-  theme(strip.background = element_blank(), strip.placement = "outside",
-        strip.text.y.right = element_text(size = 6.5, angle = 0, hjust = 0,
-                                          margin = margin(0, 0, 0, 1, "mm")),
-        panel.spacing.y = grid::unit(1.2, "mm"))
+## gene name in the axis title"). The sex of each comparison is in the label beside it.
 
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 54, 104)
+## Lay the ten boxes out by hand: pairs three units apart, the two members of a pair one
+## unit apart, first comparison at the top. Doing it on a numeric axis (rather than with
+## a factor) is what lets the pair label sit between its two boxes.
+points$pair <- as.integer(points$facet)
+stopifnot(all(points$member %in% 1:2))
+points$y <- -(3 * (points$pair - 1) + points$member)
+tick <- unique(points[, c("y", "group_label", "facet")])
+tick <- tick[order(-tick$y), ]
+pair_mid <- data.frame(facet = factor(FACETS, levels = FACETS),
+                       y = -(3 * (seq_along(FACETS) - 1) + 1.5),
+                       label = unname(STRIPS[FACETS]), stringsAsFactors = FALSE)
+
+## The bracket and the p value go to the right of the data, on the same rows.
+BR_X <- 1.06      # where the bracket starts
+BR_W <- 0.07      # how far it reaches
+bracket <- do.call(rbind, lapply(seq_len(nrow(pair_mid)), function(i) {
+  top <- pair_mid$y[i] + 0.5; bot <- pair_mid$y[i] - 0.5
+  data.frame(i = i, x = c(BR_X, BR_X + BR_W, BR_X + BR_W, BR_X), y = c(top, top, bot, bot))
+}))
+tests$y <- pair_mid$y
+
+p_a <- ggplot(points, aes(scaled, y, group = y)) +
+  geom_boxplot(fill = FEMALE, width = 0.62, outlier.shape = NA, linewidth = 0.2,
+               median.linewidth = 0.2, orientation = "y") +
+  geom_point(position = position_jitter(width = 0, height = 0.08, seed = 1L),
+             shape = 16, size = 0.9) +
+  geom_path(data = bracket, aes(x, y, group = i), inherit.aes = FALSE, linewidth = 0.2) +
+  geom_text(data = tests, aes(BR_X + BR_W + 0.04, y, label = label), inherit.aes = FALSE,
+            parse = TRUE, hjust = 0, family = manuscript_panel_font, size = 7,
+            size.unit = "pt") +
+  ## Right-aligned at a fixed x, so the pair labels line up with each other and stop
+  ## clear of the tick labels; the left margin below is what makes room for them.
+  geom_text(data = pair_mid, aes(-0.34, y, label = label), inherit.aes = FALSE, hjust = 1,
+            family = manuscript_panel_font, size = 7, size.unit = "pt") +
+  ## The pair labels are drawn at negative x, outside the panel, so the range is set by
+  ## coord_cartesian (which clips) and not by the scale (which would drop them).
+  scale_x_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
+  scale_y_continuous(breaks = tick$y, labels = as.character(tick$group_label)) +
+  coord_cartesian(xlim = c(-0.02, 1.52), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
+                  expand = FALSE, clip = "off") +
+  labs(y = NULL, x = sprintf("<span style='color:%s'>***Pnpla3***</span> expression (max-normalised)", FEMALE)) +
+  msp_theme() + msp_markdown_titles("x") +
+  theme(axis.text.y = element_text(size = 6.5),
+        plot.margin = margin(2, 2, 2, 30, "mm"))
+
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 104, 56)
 
 cat(sprintf("Figure 3A: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
