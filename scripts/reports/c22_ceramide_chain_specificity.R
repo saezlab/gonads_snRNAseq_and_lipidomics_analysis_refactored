@@ -267,7 +267,8 @@ p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3D"), 62, 54)
+## James, 20 December 2026: "make D 20% narrower" -- 62 mm -> 49.6 mm, height unchanged.
+manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3D"), 49.6, 54)
 
 ## ---- 3F: the loading is specific -------------------------------------------
 ##
@@ -302,16 +303,29 @@ p_3g <- ggplot(load_m, aes(arm, species)) +
   geom_point(aes(size = abs(logFC), fill = logFC), shape = 21, stroke = 0.25, colour = "grey30") +
   geom_text(data = load_m[load_m$own, ], aes(label = sprintf("%.1f", logFC)),
             size = msp_fs, family = manuscript_panel_font, colour = "white", fontface = "bold") +
+  ## James, 20 December 2026: "move F key to above plot, horizontal". The colour bar
+  ## sits on top of the panel with its title to the left of the bar, which keeps the
+  ## key one line deep and gives the dot matrix the full panel width.
   scale_fill_gradient2(low = DOWN, mid = "white", high = UP, midpoint = 0, limits = c(-5.4, 5.4),
-                       breaks = c(-4, 0, 4), labels = sparse(c(-4, 0, 4)), name = "log2 change") +
+                       breaks = c(-4, 0, 4), labels = sparse(c(-4, 0, 4)), name = "log2 change",
+                       ## The bar's long dimension is set inside the guide's own theme. Setting
+                       ## it through the plot theme instead gives a bar five times this wide
+                       ## (ggplot2 scales legend.key.width by 5 for a horizontal colour bar),
+                       ## which runs off the right edge of the panel.
+                       guide = guide_colourbar(direction = "horizontal", title.position = "left",
+                                               title.vjust = 1, ticks.colour = "grey30",
+                                               theme = theme(legend.key.width = unit(16, "mm"),
+                                                             legend.key.height = unit(2.2, "mm")))) +
   scale_size_area(max_size = 6.2, guide = "none") +
   labs(x = "Treatment", y = NULL) +
   msp_theme() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 6.5),
         axis.text.y = element_text(size = 6.5),
-        legend.position = "right", legend.title = element_text(size = 6.5),
-        legend.text = element_text(size = 6.5), legend.key.width = unit(2.4, "mm"),
-        legend.key.height = unit(4.2, "mm"))
+        legend.position = "top", legend.direction = "horizontal",
+        legend.justification = "left", legend.title = element_text(size = 6.5),
+        legend.text = element_text(size = 6.5),
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.spacing = unit(1.2, "mm"))
 
 manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3F"), 62, 50)
 
