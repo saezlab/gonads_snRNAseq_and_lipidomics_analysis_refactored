@@ -203,7 +203,8 @@ p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   ## of the top edge, which leaves the top-left corner for the correlation.
   annotate("text", x = 26.8, y = c(-14.0, -16.2), hjust = 1, size = msp_fs,
            family = manuscript_panel_font, colour = c("grey55", "black"),
-           label = c("FCG, testes vs ovaries", "wild type, male vs female")) +
+           ## No figure says testes/ovaries (James, 20 December 2026).
+           label = c("FCG, gonadal male vs female", "wild type, male vs female")) +
   annotate("text", x = 15.2, y = 8.2, hjust = 0, size = msp_fs,
            family = manuscript_panel_font, colour = "grey25", label = rho_label) +
   annotate("text", x = 22, y = max(curves$median_t[curves$C == 22]), label = "C22", colour = MALE,
@@ -260,7 +261,9 @@ p_3e <- ggplot(kd_chain, aes(C, median_t)) +
            fontface = "italic",
            label = c("Cers6 knockdown", "Elovl1 knockdown")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
-  scale_y_continuous(limits = c(-17, 15.5), breaks = seq(-10, 10, 5),
+  ## The lower limit holds the two-line key and nothing else; it came down from -17 when
+  ## the third key line was dropped on 20 December 2026, so the panel keeps no dead space.
+  scale_y_continuous(limits = c(-15, 15.5), breaks = seq(-10, 10, 5),
                      labels = sparse(c(-10, 0, 10))) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()

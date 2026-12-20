@@ -62,7 +62,9 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   stopifnot(nrow(species) == 58L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
   species$n_acyl <- as.integer(sub("^[A-Za-z0-9-]+ ([0-9]+):.*$", "\\1", species$lipid)) - 18L
   stopifnot(all(species$n_acyl %in% 14:28))
-  contrasts <- c(mouse = "Mouse liver\nTestes / ovaries", sex = "Human plasma\nmen / women",
+  # No figure says testes/ovaries (James, 20 December 2026); the lower case matches the
+  # human strips beside it. Factor levels and column names are untouched, so no result moves.
+  contrasts <- c(mouse = "Mouse liver\ngonadal male / female", sex = "Human plasma\nmen / women",
     meno = "Human plasma\npost / pre")
   if (supplementary) {
     species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
@@ -94,7 +96,8 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    ggplot2::labs(x = "N-acyl carbons",
+    # The same axis is titled the same way in Figures 3C and 3D (20 December 2026).
+    ggplot2::labs(x = "N-acyl chain length (carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
     msp_theme(if (supplementary) 7 else 8) +
@@ -188,7 +191,8 @@ plasma_class_panel <- function(matched, palette) {
       n_agree_sex = sum(agree_sex), n_agree_meno = sum(agree_meno),
       agree_sex_pct = 100 * mean(agree_sex), agree_meno_pct = 100 * mean(agree_meno), .groups = "drop") |>
     dplyr::arrange(mouse_pct)
-  contrast_labels <- c(mouse_pct = "Mouse liver\nTestes /\novaries", sex_pct = "Human\nplasma\nmen / women",
+  # Matches the sphingolipid block beside it in Figure S3A (James, 20 December 2026).
+  contrast_labels <- c(mouse_pct = "Mouse liver\ngonadal\nmale / female", sex_pct = "Human\nplasma\nmen / women",
     meno_pct = "Human\nplasma\npost / pre")
   effects <- classes |>
     tidyr::pivot_longer(cols = dplyr::all_of(names(contrast_labels)), names_to = "contrast", values_to = "percent") |>
