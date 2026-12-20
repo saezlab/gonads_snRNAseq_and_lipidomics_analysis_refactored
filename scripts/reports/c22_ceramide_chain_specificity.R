@@ -16,8 +16,14 @@
 #   3F   Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
 #   3G   C22 is also the only applied chain that changed transcription.
-#   3H   Delivery does not explain the specificity: C18:0 ceramide was delivered
-#        harder than C22:0 and changed nothing.
+#   3H   Delivery against response for the three ceramide arms the figure keeps.
+#        NOTE, 20 December 2026: this panel used to carry the claim that delivery
+#        does not explain the response, and it rested on the two arms James moved
+#        out of Figure 3 that day -- C18:0 Cer (delivered 39.8-fold, 0 genes) and
+#        SM (23.6-fold, 0 genes). What is left is C16 (5.2-fold, 2 genes), C22
+#        (23.8-fold, 1,726) and C24 (6.2-fold, 0), where response tracks delivery.
+#        The panel is therefore descriptive now, and the legend and the Results
+#        sentence that claimed otherwise must be rewritten or the panel dropped.
 #   3I   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
@@ -154,9 +160,20 @@ de <- aggregate(cbind(up = rna$adj.P.Val < 0.05 & rna$logFC > 0,
                       down = rna$adj.P.Val < 0.05 & rna$logFC < 0) ~ contrast, rna, sum)
 de$total <- de$up + de$down
 de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$contrast]
-applied <- de[!is.na(de$C), ]           # the four ceramide arms; SM and LPS are not N-acyl arms
-write.csv(applied[, c("contrast", "C", "up", "down", "total")],
+## James, 20 December 2026: "i want C18:0 Cer, SM out of the figure and saved for later."
+## Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
+## belong to Figure 4's material, so no panel of Figure 3 shows them. They are kept in every
+## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
+## This was done knowing what it costs 3G and 3H: those two arms were the delivery controls
+## that carried the "delivery does not explain the response" claim. See the reply of
+## 20 December 2026 and the Task 47 block of TASKS.md.
+FIG3_ARMS <- c("C16-Cer", "C22-Cer", "C24-Cer")
+
+applied <- de[!is.na(de$C), ]           # the ceramide arms; SM and LPS are not N-acyl arms
+applied$in_figure <- applied$contrast %in% FIG3_ARMS
+write.csv(applied[, c("contrast", "C", "up", "down", "total", "in_figure")],
           file.path(out_tab, "applied_chain_transcriptional_response.csv"), row.names = FALSE)
+applied <- applied[applied$in_figure, ]
 
 ## Panel style: first submission (msp_theme, Arial, plain axis titles at James's
 ## request, sparse tick labels, colour key as coloured words).
@@ -371,14 +388,22 @@ resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", 
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]
 resp <- resp[!is.na(resp$fold_change), ]
+## C18:0 Cer and SM leave the figure with the rest of the Cyp2c38-associated material
+## (see FIG3_ARMS above). Both rows stay in the table, flagged, because they are the two
+## points that made this panel an argument: C18:0 Cer was delivered 39.8-fold against
+## C22:0's 23.8-fold and changed no genes, and SM was delivered 23.6-fold and changed
+## none either. Without them the panel holds C16 (5.2-fold, 2 genes), C22 (23.8-fold,
+## 1,726) and C24 (6.2-fold, 0), in which response simply tracks delivery.
+resp$in_figure <- resp$contrast %in% FIG3_ARMS
 write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = FALSE)
+resp <- resp[resp$in_figure, ]
 
 p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
   geom_point(aes(fill = contrast == "C22-Cer"), shape = 21, size = 2, stroke = 0.3, colour = "black") +
   ggrepel::geom_text_repel(aes(label = label), size = msp_fs, family = manuscript_panel_font,
                            segment.size = 0.2, min.segment.length = 0, seed = 1) +
   scale_fill_manual(values = c("TRUE" = MALE, "FALSE" = GREY), guide = "none") +
-  scale_x_continuous(limits = c(0, 45)) +
+  scale_x_continuous(limits = c(0, 28)) +   # was 45, sized for the C18:0 arm that has left
   scale_y_log10(breaks = c(1, 11, 101, 1001), labels = c("0", "10", "100", "1,000")) +
   labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
   msp_theme()
