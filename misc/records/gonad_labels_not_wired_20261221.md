@@ -45,6 +45,14 @@ figures where a reader meets the organ names.
 The supplementary proof pages print the panels as they are, so all of the supplementary
 panels above show the words.
 
+## Decision: leave it (James, 21 December 2026)
+
+James was shown the Figure 2C finding and answered **"leave as is."** The organ names
+stay in all 22 panels, and `gonad_labels()` stays in `plotting_themes.R` unused. That is
+deliberate, not an oversight: the cost of the fix is a re-render of panels that are
+entangled with a restyle nobody approved, and of a workflow that cannot run here. The
+rest of this record is kept as the description of what the state actually is.
+
 ## Why it was not fixed on the spot
 
 Two reasons, both about scope rather than difficulty.
@@ -60,7 +68,7 @@ Two reasons, both about scope rather than difficulty.
 Figure 2C is a main-figure panel, and main-figure panels are flagged for James rather
 than silently redone.
 
-## What the fix looks like
+## What the fix would look like, if it is ever wanted
 
 Pass `labels = gonad_labels` to the fill and colour scales that use `GONADAL_COLORS`,
 and replace the two literal side labels in `msp_volcano`'s caller for panel 2C. The
