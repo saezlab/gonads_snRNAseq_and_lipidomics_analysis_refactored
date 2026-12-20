@@ -152,19 +152,20 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
   long$direction <- ifelse(long$value > 0, "positive", "negative")
+  # The class means are no longer drawn (James, 20 December 2026, for the second time:
+  # dropped on the morning of 20 December, restored by the emphasis pass, dropped again
+  # here). They stay in the panel's source data, and Figure S3A still draws them as bars
+  # with the per-class counts and direction-agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
-  means$direction <- ifelse(means$value > 0, "positive", "negative")
   n_species <- table(species$class)
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     # 20 December 2026, James: the species points keep the size and opacity they had before the
-    # emphasis pass (1.1 and .85, not .9 and .32). The class-mean crossbars stay in the foreground,
-    # so the two layers now carry comparable weight rather than the means leading.
+    # emphasis pass (1.1 and .85, not .9 and .32). With the class means gone as well, the species
+    # scatter is the panel's only layer again, as it was before that pass.
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
-    ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, y = class, xmin = value, xmax = value,
-        colour = direction), width = .66, linewidth = .5, middle.linewidth = 0) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +

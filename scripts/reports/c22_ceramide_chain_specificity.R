@@ -247,20 +247,18 @@ kd_x <- range(kd_chain$C)
 
 ## Every arm is fitted against the negative-control siRNA (all five contrasts in
 ## Table S15 are "X vs Neg2"), so the control is the zero line rather than a sixth
-## curve; James asked on 20 December 2026 for it to be visible, so it is labelled.
+## curve. It was named in the key on 20 December 2026 and James asked the same day
+## for that line to go; the legend in the manuscript still says what zero is.
 p_3e <- ggplot(kd_chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
   geom_line(data = kd_named, aes(colour = arm), linewidth = 0.45) +
   geom_point(data = kd_named, aes(colour = arm), shape = 16, size = 1.5) +
   scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
-  ## The zero line is the negative-control siRNA: every arm in Table S15 is fitted
-  ## against Neg2, so the control is the reference and not a sixth curve. Naming it
-  ## on the line itself runs into the Cers6 curve, so it closes the key instead.
-  annotate("text", x = kd_x[1] + 0.2, y = c(-11.4, -13.6, -15.8), hjust = 0, size = msp_fs,
-           family = manuscript_panel_font, colour = c(FEMALE, MALE, "grey35"),
-           fontface = c("italic", "italic", "plain"),
-           label = c("Cers6 knockdown", "Elovl1 knockdown", "both vs negative-control siRNA")) +
+  annotate("text", x = kd_x[1] + 0.2, y = c(-11.4, -13.6), hjust = 0, size = msp_fs,
+           family = manuscript_panel_font, colour = c(FEMALE, MALE),
+           fontface = "italic",
+           label = c("Cers6 knockdown", "Elovl1 knockdown")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
   scale_y_continuous(limits = c(-17, 15.5), breaks = seq(-10, 10, 5),
                      labels = sparse(c(-10, 0, 10))) +
