@@ -46,7 +46,7 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 - Zones are paired RNA profiles per mouse; lipid measurements are whole-liver.
 - The standard/Western-diet cohort is a standalone analysis; age differences prevent simple causal bridging to the original cohort.
 - Current diet association/network panels are exploratory. Do not convert threshold-defined gains/losses or intervals including zero into confirmed differential correlations.
-- Figure 4A, Figures S17B and S19A, and Table S22 require the per-nucleus scoring, counts and tests from James. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
+- Figure 4A, Figures S18B and S20A, and Table S22 require the per-nucleus scoring, counts and tests from James. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
 - Supplied marker candidates/scoring scripts do not establish the exact cohort-specific executed retained marker lists. Keep that Methods qualification until James confirms.
 - Never fabricate counts, citations, coefficients or mechanistic interpretations. Use exact saved tables and primary evidence.
 - Preserve gonad/zone palette conventions from the plotting config: ovaries red, testes blue; darker PC, lighter PP.

@@ -8,7 +8,7 @@
 
 The December presentation reads the saved hepatocyte contrasts, GDX and
 proteomics comparisons and pathway scores. It also supplies the whole-hepatocyte
-effects in S19C and S18A. See the [saved-panel replay](saved_manuscript_panels.md).
+effects in S20C and S19A. See the [saved-panel replay](saved_manuscript_panels.md).
 
 [Workflow 18](18_fcg_gonad_chromosome.md) uses the same split scaled-expression
 files and matched hepatocyte metadata for the formal gonad × chromosome test

@@ -101,7 +101,7 @@ WF05-08 outputs currently on disk are stale (generated before lipidomic fix and 
 **Script:** `scripts/workflows/06_structural_analysis.R`
 
 **Key inputs (from WF04):**
-- `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData`
+- `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData`
 - Lipidomic data and structural files from `data/metabolomics/`
 - RNA data from `data/RNA/scaled_RNA_{1,2,3}.csv`
 
@@ -118,8 +118,8 @@ WF05-08 outputs currently on disk are stale (generated before lipidomic fix and 
 **Script:** `scripts/workflows/07_validation_experiments.R`
 
 **Key inputs:**
-- `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv` (WF04)
-- `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_ATT.csv` (WF04)
+- `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_SIF.csv` (WF04)
+- `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_compressed_ATT.csv` (WF04)
 - Zonation network files from `results/zonation/` (from WF05 re-run)
 - siRNA knockdown data from `data/metabolomics/sirna_*.csv`
 

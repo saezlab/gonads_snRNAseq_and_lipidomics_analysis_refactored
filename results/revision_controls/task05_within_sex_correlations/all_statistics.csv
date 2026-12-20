@@ -11,7 +11,7 @@
 "b_stratum","partial, sex adjusted (43): edges at |r| >= 0.65",806,"0.1% of 636732 edges; r with pooled 0.555; 68.7% within +/-0.2 of zero; median |r| 0.133 against 0.107 expected under independence at df = 40"
 "b_decision","median |within-sex r| on the displayed edges",0.238419350099761,"13360 displayed edges; rule < 0.30"
 "b_decision","share of displayed edges kept at the threshold in BOTH sexes",0.0108549184009582,"13360 displayed edges; rule < 0.25; verdict: shared sex bias"
-"c_ulm_reproduction","max |difference| against the tracked Figure 4F / 4G ULM",5.32907051820075e-15,"2 values"
+"c_ulm_reproduction","max |difference| against the tracked Figure 3G / 4G ULM",5.32907051820075e-15,"2 values"
 "c_ulm","Cyp2b9 against the r_tracked network",-2.47069564915801,"n = 210 matched lipids, p = 0.0143"
 "c_ulm","Cyp2c38 against the r_tracked network",-4.27131566381739,"n = 210 matched lipids, p = 2.96e-05"
 "c_ulm","Cyp2d9 against the r_tracked network",-0.3660148628975,"n = 210 matched lipids, p = 0.715"

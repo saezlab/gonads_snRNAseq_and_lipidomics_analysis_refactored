@@ -145,7 +145,7 @@ links and PDF text/tables/vector figures/layout are checked before delivery.
 ## Upstream artifacts and public-clone availability
 
 The pooled phase requires Workflow04's
-`results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv`,
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv`,
 `hepatocyte_TF_gene_lipid_network_full_SIF.csv`, corresponding full ATT,
 `hepatocyte_TF_gene_lipid_network_compressed_SIF.csv` and
 `gene_lipid_correlations_factor1.csv`, plus original split whole-cell RNA,

@@ -13,7 +13,7 @@ matched mouse roster. See the [saved-panel replay](saved_manuscript_panels.md).
 [Workflow 18](18_fcg_gonad_chromosome.md) fits the formal gonad × chromosome
 test for Figure S2D and Table S4 on the same log2 lipid matrix and mouse
 roster. The [Factor 1 replay](moon_factor1_manuscript_panels.md) reads the
-shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S13B.
+shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S14B.
 
 [Workflow 19's GDX mode](19_manuscript_cohort_panels.md#gdx-hormone-replacement)
 uses the released vehicle-only table as a cross-check on the merged eight-arm

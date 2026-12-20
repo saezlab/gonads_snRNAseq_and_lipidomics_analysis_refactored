@@ -1,7 +1,0 @@
-"role","path","sha256"
-"genes","results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/tables/sex_biased_genes_gonadectomy.csv","7431b2a1085f27a3659300821939c86b19c2ecc5b72196cd88e1fe0f264a878d"
-"fcg_lipids","results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gonade_type_ttop.csv","d68000023c8b2792302d71df4180f15d5d99e862a215027cc3464c1085510210"
-"class_order","results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv","9898e33d30b8c7087b2ee491657c37670c56a0dfc9279721130edce2a32e61f6"
-"lipids","/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/current/07_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv","5d5956f39687beeba5491212fbcc5c2239dd93f480f5926e00294073d72c87ef"
-"phenotype","data/cohorts/cf453/Mouse_phenotypes.csv","1b9d9d5947b2529acc6923a6cbb45751afe6980789335f0ac8ee19f7def81abe"
-"hepatocytes","/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json","119b9b83600fd6bd4773d008764d2b8bdb96a35a1181e1983a95d5f5c4ab4c3f"

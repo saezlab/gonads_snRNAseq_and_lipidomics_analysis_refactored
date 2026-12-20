@@ -13,7 +13,7 @@ not a maintained direct execution entry.
 | Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
-| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S12A–B and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
+| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders Figure S13A–B and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s11cd). | Requires explicit `--output=FRESH_DIR`. |
 | `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
@@ -32,8 +32,8 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S14B–C, S15B, S15D and
-S23C. S15D uses the April and CSB336 blocked fits to classify shared and
+renders the companion RNA-seq measurements in 3E, 5E, S15B–C, S16B, S16D and
+S24C. S16D uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -74,10 +74,10 @@ remove the 2025-03-19 lipid round outright, and with it the only lipid data for 
 | Input | Zonal mode | Global-only mode | Producer |
 | --- | --- | --- | --- |
 | `<ROOT>/fcg05/fcg05_checkpoint.rds` or explicit `--parent=`, and four adjacent `networks/cormat_*_full_SIF.csv` | Required current reference. | Not read. | Workflow 05 FCG. |
-| `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | Reused directly for scoring and plots. | Not an input; a new table is fitted/written in the fresh output. | Retained original siRNA result. |
-| `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | Entry-level prerequisite; the score calculations read the CSV. | Not an input; newly fitted. | Retained original siRNA fit. |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | Reused directly for scoring and plots. | Not an input; a new table is fitted/written in the fresh output. | Retained original siRNA result. |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | Entry-level prerequisite; the score calculations read the CSV. | Not an input; newly fitted. | Retained original siRNA fit. |
 | `data/metabolomics/lipidomics_20250423transfections.csv` | Not read. | Required original KD measurements. | Curated experimental input. |
-| `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Not read. | Required permissive global gene-lipid reference. | Workflow04. |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Not read. | Required permissive global gene-lipid reference. | Workflow04. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Required for structural reference axes. | Required for structural reference axes. | Workflow06 after03. |
 
 The curated KD/global/structural resources are public-tree artifacts with the
@@ -87,7 +87,7 @@ In a public clone, run Workflow 05 for FCG or restore the checkpoint before zona
 validation. Recompute04/06 first only when
 rebuilding their global network/structural inputs. A new global-only run writes
 its KD fit to its fresh output; it does not silently replace the curated canonical
-`results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/` inputs reused by current zonal validation.
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/` inputs reused by current zonal validation.
 
 Exact current full-network basenames are
 `cormat_testes_portal_full_SIF.csv`, `cormat_testes_central_full_SIF.csv`,
@@ -95,7 +95,7 @@ Exact current full-network basenames are
 All are in `networks/` next to the selected checkpoint. Old `results/zonation/`
 paths occur only inside the frozen engine and are redirected by the zonal adapter.
 
-## Enzyme-knockdown lipidomics (Figure S12A–B)
+## Enzyme-knockdown lipidomics (Figure S13A–B)
 
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
@@ -127,7 +127,7 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 **Statistics.**
 
 - `prespecified_chain_tests.csv`: two-sided Wilcoxon rank-sum tests of the knockdown t of
-  a species set against a reference set, with chains parsed by the Figure S11A–B rule
+  a species set against a reference set, with chains parsed by the Figure S12A–B rule
   (`saved_panels_lipids.R::msp_lipid_chains`). Cers6: C16:0 N-acyl sphingolipids against
   the other N-acyl-resolved sphingolipids. Sgms1: SM against all other lipids, and the
   C16:0 N-acyl test. Scd1: chain-resolved glycerolipids carrying 16:1 or 18:1 against the
@@ -139,9 +139,9 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
   canonical names. A negative ρ means the knockdown moves the lipidome towards the
   gonadal-female state.
 
-**Panels.** S12A: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
+**Panels.** S13A: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
 ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
-±20 for display. S12B: every species' knockdown t by lipid class (classes with ≥ 5
+±20 for display. S13B: every species' knockdown t by lipid class (classes with ≥ 5
 species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
 ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
 CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
@@ -178,7 +178,7 @@ and undeduplicated, and are not used.
 `--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
 experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
-wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S16A
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S17A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
 [`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
 
@@ -218,24 +218,24 @@ fails instead of being confirmed. The run stops if LPS(18:0) appears.
 Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
-response (Figure S16A).
+response (Figure S17A).
 
-### Chain specificity of the C22:0 response (Figures S16C–E)
+### Chain specificity of the C22:0 response (Figures S17C–E)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
-- **3G** (Figure S14F until 18 December 2026). Over the 148 chain-resolved sphingolipids of the FCG lipidome (chain rule as
-  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S13), C22 is the only
+- **3G** (Figure S15F until 18 December 2026). Over the 148 chain-resolved sphingolipids of the FCG lipidome (chain rule as
+  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S14), C22 is the only
   N-acyl length whose median gonadal t is positive (+4.56, n = 24); every other length with
   n >= 3 is female-biased. C22 is also the only applied chain that changed transcription.
-- **S16C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+- **S17C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **S16D.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
+- **S17D.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
   vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0.
-- **S16E.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+- **S17E.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
 
@@ -257,7 +257,7 @@ treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated
 arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
 changed lipids.
 
-## Figure 3F–G from saved inputs
+## Figure 3G–G from saved inputs
 
 The December layout reads the exported matched-lipid points and scores. The 5F
 renderer also reads the saved prespecified male-periportal Mtmr11 result. See
@@ -275,7 +275,7 @@ all use this per-lipid match set. The fit and ULM use original moderated
 t-statistics. The point coordinates are capped at ±10 for display.
 
 Both independent modes export `cyp2d9_validation_scatter.pdf`,
-`cyp2c38_validation_scatter.pdf`, `Fig4F-G_matched.pdf`,
+`cyp2c38_validation_scatter.pdf`, `Fig3G-G_matched.pdf`,
 `Fig3FG_matched_lipids.csv` and `Fig3FG_matched_ULM.csv`. The CSVs record both
 original and displayed t-statistics, the number of capped points, and the
 native ULM scores and nominal p-values. The ULM score describes the across-lipid fit.
@@ -318,7 +318,7 @@ Global-only outputs directly under its explicit fresh directory include:
 
 - `knockdown_PCA.pdf`, `knockdown_ttop_list.RData`, `knockdown_t_table.csv`,
   `knockdown_heatmap.pdf`, `global_network_validation_scores.csv`.
-- The matched Figure 3F–G exports above and the Cyp2b9 scatter.
+- The matched Figure 3G–G exports above and the Cyp2b9 scatter.
 - `validation_summary.csv`, global `structural_consistency/` plots/regressions,
   `warnings.csv`, `runtime/07_global_validation_versioned.R` and its section ledger.
 
@@ -327,7 +327,7 @@ retrospective FCG report driver/Workflow17 audit mode, not to the plain07 wrappe
 
 ## Method and interpretation contracts
 
-[Figure S15C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+[Figure S16C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 use the saved April global-network on-target ULM scores from this workflow.
 Workflow 19 refits the five RNA-seq rounds and pairs the outcomes with the
 transcript efficiency measurements.
@@ -336,7 +336,7 @@ Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
 prespecified Mtmr11 male-PP validation. Structural consistency is correlation times
 KD t-statistic times minus1, with SM/BMP/PG/TG focus classes. The original global
-score background and the Figure 3F–G matched-only score have distinct feature
+score background and the Figure 3G–G matched-only score have distinct feature
 counts. Zones are paired RNA
 profiles and lipids are measured at whole-liver level. Preserve lowercase gene
 matching and the exact network filenames. The original parenthesis-based target
@@ -352,7 +352,7 @@ and global structural regressions at1e-12 after matching tied lipid rows by ID.
 The frozen engine's original1113-line map was:1 configuration,2 KD import,3 PCA,
 4 limma KD fitting,5 heatmap,6 global ULM,7 global scatters,8 zonal ULM,9 zonal
 scatters,10 combined summary,11 structural consistency. Its original fixed
-`results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/` outputs and automatic combined execution are historical;
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/` outputs and automatic combined execution are historical;
 the maintained mode table above defines current behavior.
 
 ## Versioned zonation-reference update, 16 November 2026
@@ -360,7 +360,7 @@ the maintained mode table above defines current behavior.
 `scripts/reports/run_zonation_update_fcg.R` and its isolated
 `scripts/core/zonation_update_fcg.R` adapter rerun only the zonation-dependent
 validation and structural-consistency sections against the revised FCG WF05
-networks. Outputs are under `results/current/06_sex_polarised_zonation_gene_lipid_interactions/fcg07/`;
+networks. Outputs are under `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/`;
 historical validation outputs are preserved. This records the production
 comparison; current defaults are the zonal wrapper mode described above. The global
 MOFA validation and knockdown fit are unchanged. The saved knockdown t-table

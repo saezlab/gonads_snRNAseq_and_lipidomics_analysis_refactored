@@ -14,7 +14,7 @@ environment, without the images.
 | Reference | Role |
 | --- | --- |
 | [Figure 4B](../../results/current_panels.md#fig4b) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
-| [Figure S18B](../../results/current_panels.md#figs18b) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 4B. |
+| [Figure S19B](../../results/current_panels.md#figs18b) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 4B. |
 | Results, section 04 | Female versus male sham: no difference. Male GDX versus male sham: % PP 52.8 versus 49.7, p = 0.051. |
 | Methods, whole-section zonation | Describes this segmentation. |
 
@@ -68,7 +68,7 @@ and `fish_overview_figure.py` also check every map against `segment_per_slide.cs
 Male wild type (csb327-3, 7, 15, 23, 27, 31) versus male hetKO (4, 8, 11, 16, 28, 32), one section each, scanned on
 17 December 2026 ([data README](../../data/RNA_FISH/cyp2c38ko_csb327/README.md)). Segmentation and parameters are those of
 the csb177 arm. These scans carry DAPI as channel 0, so the probes are selected by name through the `plane0` and `plane1`
-columns of `acquisition.tsv`. `hetko_zone_summary.py` runs the Welch tests and draws `panels/FigureS18B.pdf`.
+columns of `acquisition.tsv`. `hetko_zone_summary.py` runs the Welch tests and draws `panels/FigureS19B.pdf`.
 
 | % periportal, mean ± SD | Wild type | hetKO | hetKO − wild type (95% CI) | Welch p |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ bash scripts/workflows/23_gdx_rna_fish_zonation.sh --vsi=/path/to/20261204_gdx_f
 
 # statistics and figures only, from the published segmentation
 bash scripts/workflows/23_gdx_rna_fish_zonation.sh \
-  --from-segmentation=results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
+  --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish \
   --output=results/runs/workflow23_figures_<date>
 ```
 
@@ -115,7 +115,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure5B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
+| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |
@@ -132,7 +132,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 ## Published results
 
-`results/current/05_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` holds
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` holds
 the outputs of the 9 December 2026 run (`results/runs/workflow23_gdx_rna_fish_20261209`,
 repository commit `05bc313`), apart from `panels/`, which is promoted to the canonical
 panel folder. Its `README.md` records the run and the comparison with the original
@@ -163,7 +163,7 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
   `hetko_exposure_check.py` re-segments every section, tissue mask included, after normalising both channels to counts per
   second or to their tissue median, and after adding the shot noise of the shorter exposure to the hetKO sections. No
   section moved by more than 0.55 points and the comparison stayed null (p = 0.49 to 0.61). The camera offset (100 counts)
-  and gain used are nominal values, not measured. Tables: `results/current/05_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/`.
+  and gain used are nominal values, not measured. Tables: `results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/`.
 - **csb327 section quality.** csb327-7 (wild type) has large tears, csb327-31 and -32 smaller ones, and csb327-15 (wild
   type) is small and runs into the slide edge. All are kept. Leaving out 7, 15 or all four keeps the result null
   (p = 0.18 to 1.00).

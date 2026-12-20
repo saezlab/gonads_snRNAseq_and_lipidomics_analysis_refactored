@@ -3,7 +3,7 @@
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
-produces [Figure S10A–C](../../results/current_panels.md#figs10a) and the panel
+produces [Figure S11A–C](../../results/current_panels.md#figs10a) and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
 `--enzyme-kd-only`.
@@ -65,7 +65,7 @@ membership and every call are identical.
 
 ## Vulnerabilities and notes for the text
 
-- **Two fits are quoted.** The manuscript's calls and Figure S10A use the voom
+- **Two fits are quoted.** The manuscript's calls and Figure S11A use the voom
   fit. The letter's t-values for named enzymes (Acot3 −10.19, Acot4 −10.94,
   Cers6 −9.61, Elovl1 5.48, Elovl3 8.45, Scd1 2.82, Sgms1 −6.35, Ugcg −5.48) are
   the Workflow 02 scaled-expression fit. On voom these are Acot3 −12.93, Acot4
@@ -95,18 +95,18 @@ Packages include edgeR, limma, digest, jsonlite, ggplot2, ggrepel, svglite, dply
 Outputs: `tables/TableS15_enzyme_panel.csv` (97 rows: both fits, gonadectomy
 effect, mean expression per cell type, highest cell type),
 `tables/enzyme_panel_statistics.csv`, `tables/enzyme_panel_cited_values.csv`,
-`panels/FigureS10{A,B,C}.pdf`, `source_data/FigureS10{A,B,C}.csv`,
+`panels/FigureS11{A,B,C}.pdf`, `source_data/FigureS11{A,B,C}.csv`,
 `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
-published at `results/current/04_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
+published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 The original renders there document the December run. Use the reviewed
-[Figure S10 exports](../../results/figure_panels/FigureS10/) for assembly.
-The grouped plot labels nine genes, S10B labels all 26 FCG-selected genes
-and S10C uses one scale for the five cell types. Deterministic jitter only
+[Figure S11 exports](../../results/figure_panels/FigureS11/) for assembly.
+The grouped plot labels nine genes, S11B labels all 26 FCG-selected genes
+and S11C uses one scale for the five cell types. Deterministic jitter only
 affects horizontal display positions.
 
-The source exports also include `FigureS10A_background.csv` (all 13,827 tested
-genes with panel membership and BH calls), `FigureS10A_group_counts.csv`
-and `FigureS10C_highest_cell_type.csv`. The Fisher comparison is 26 hits and
+The source exports also include `FigureS11A_background.csv` (all 13,827 tested
+genes with panel membership and BH calls), `FigureS11A_group_counts.csv`
+and `FigureS11C_highest_cell_type.csv`. The Fisher comparison is 26 hits and
 63 non-hits versus 3,979 hits and 9,759 non-hits. Eight untested enzymes
-retain missing calls. The catalog links S10A–C to TableS15a and S12A–B to
+retain missing calls. The catalog links S11A–C to TableS15a and S13A–B to
 TableS15b. These identifiers distinguish the two producers within Table S15.

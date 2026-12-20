@@ -3,7 +3,7 @@
 The manuscript (Results section 5) selects 173 genes whose zonation is
 confined to one gonadal sex, "using the entropy-optimised interaction threshold
 (|sex × zone interaction t| > 4.4, with |t| < 1 in the opposite gonadal group;
-empirical false discovery rate < 1% by sex-label permutation; Figure S23A)".
+empirical false discovery rate < 1% by sex-label permutation; Figure S24A)".
 The threshold and the 173 genes come from Workflows 05 and 17; the permutation
 had no tracked code. Workflow 28 adds it.
 
@@ -35,7 +35,7 @@ pseudobulks, 43 mice × 2 zones, the same inputs as Workflows 05 and 17.
 ## Results
 
 The published run (200 permutations, seed 20261212, correlation re-estimated in
-each permutation; `results/current/06_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`):
+each permutation; `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`):
 
 | Quantity | Value |
 | --- | --- |

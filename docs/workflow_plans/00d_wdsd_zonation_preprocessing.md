@@ -104,7 +104,7 @@ file cannot be regenerated exactly, whereas this route runs from the counts with
 | Input of Workflows 14 to 16 | Folder |
 | --- | --- |
 | Zone and whole-hepatocyte pseudobulks | `data/RNA/pseudobulk_csv/current_wdsd_zonation/`, `data/RNA/pseudobulk_csv/wdsd_hepatocytes/` |
-| Per-nucleus cell types and zones (Figure S24A) | `data/cohorts/cf453/reprocessed/` |
+| Per-nucleus cell types and zones (Figure S25A) | `data/cohorts/cf453/reprocessed/` |
 | The same pseudobulks with the original labels | `data/RNA/pseudobulk_csv/published_labels_*` |
 
 The final set holds 345,861 nuclei, of which 272,037 are hepatocytes (128,479 pericentral, 112,015 periportal and 31,543
@@ -157,7 +157,7 @@ Two nucleus sets were used: `rebuilt` repeats the QC from the counts, with the g
   genes remain. Its limit of 10,000 counts would also remove 10% to 25% of the published hepatocytes, depending on the group.
 - In `rerun`, cholangiocytes fall in the stellate cluster. Hepatocytes are not affected.
 
-Results: `results/current/07_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
+Results: `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
 
 ## Named outputs
 

@@ -82,7 +82,7 @@ ledger path to check the saved estimates and reject inconsistent inputs.
 
 The correlation-by-diet view was the manuscript Figure 6K until 16 December and is now exported as `Trajectories6K`.
 Index 6F and 6H under `6BE_revised`, and 6I, 6J and 6K under workflow 16. Use fresh runs of both renderers. Older network runs
-claim Figure7E and predate the 15 December relettering. The 6K ledger
+claim Figure6E and predate the 15 December relettering. The 6K ledger
 retains the input basename and adds the path required for replay validation.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
@@ -139,7 +139,7 @@ panel. Track the same genes in the other diet regardless of its significance.
 ## Three panel groups
 
 A: two scatter facets, SD-selected SD->WD and WD-selected WD->SD, each with
-up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure6A.
+up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure5A.
 Open endpoints are SD; filled endpoints WD. Arrow starts in selection diet.
 Colour encodes anchor sex/zone. Solid arrows have direct three-way diet x
 sex x zone q<=.05 from Workflow 15's genes x three direct contrasts family;
@@ -241,7 +241,7 @@ a fresh --output,
 saved rewiring_analysis.rds. Package with
 `python3 scripts/reports/package_cf453_diet_rewiring.py`.
 
-## Historical two-marker Figure7A layout production, 4 November 2026
+## Historical two-marker Figure6A layout production, 4 November 2026
 
 The user requested two review candidates without replacing the existing
 figure: a four-state heatmap and row-wise SD/WD paired dots. Read the saved
@@ -286,7 +286,7 @@ Gene and lipid counts and both 6A layout counts are data-driven; historical
 Current defaults now select the approved expanded-marker parents/output;
 explicit historical parents remain supported.
 
-The new full result is `results/current/07_western_diet_and_gene_lipid_circuitry/cf453_rewiring/`.
+The new full result is `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/`.
 All eight bins still support five anchors: 40 selections, 35 distinct genes,
 fixed female PP9/PC7 and male PP9/PC10 programmes. Four SD-selected and six
 WD-selected arrows have direct three-way q<=0.05. There are 79,030 selected-family
@@ -368,7 +368,7 @@ diet and 13 of 20 made on Western diet are retained). The eight-gene
 definition and did not reproduce, was removed. The counts are computed by
 [`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
 from the tracked Figure 6H source data (`Fig6A_anchor_gene_shifts.csv`) and published in
-`results/current/07_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
+`results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
 **Reprocessed hepatocytes (16 December 2026).** The tracked 6H, 6J and 6K results now come from the hepatocytes of
@@ -383,7 +383,7 @@ and bundle check of the November run were removed with the results they describe
 Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`. The same script
 compares Figure 6I–K between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).
 
-## Figures 6I, 6J, 6K and S24E (16 December 2026)
+## Figures 6I, 6J, 6K and S25E (16 December 2026)
 
 `scripts/reports/cf453_gene_lipid_stability.R` asks which sex- and zone-resolved gene-lipid associations are the same on both
 diets and which differ. It keeps the gene sets, lipids and expression values of this workflow and checks its correlations
@@ -411,7 +411,7 @@ The excess is in males (pericentral 39 against 19, periportal 30 against 10); in
 (11 against 12, 8 against 15). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
 single correlation passes BH q <= 0.05.
 
-**S24E, FCG cohort.** With the sexes pooled, the Figure 3 network (108 matched links) and the Figure 5 genes (8,428 pairs with
+**S25E, FCG cohort.** With the sexes pooled, the Figure 3 network (108 matched links) and the Figure 5 genes (8,428 pairs with
 FCG |r| >= 0.65) agree with the FCG cohort on both diets (p at most 0.008). These associations largely reflect sex differences
 that genes and lipids share. Within one sex, the 776 matched Figure 5 links are not reproduced on either diet (p = 0.49 and
 0.076; 50% and 55% in the same direction).

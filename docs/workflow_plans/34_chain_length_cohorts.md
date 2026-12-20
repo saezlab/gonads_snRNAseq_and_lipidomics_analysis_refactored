@@ -1,6 +1,6 @@
 # Workflow 34 · Acyl chain-length signature across cohorts
 
-Figures 1 and 3 and supplementary panels S11A/B report that the hepatic lipid
+Figures 1 and 3 and supplementary panels S12A/B report that the hepatic lipid
 sex bias is organised by acyl chain, that the signal sits in the sphingolipid
 N-acyl position, and that C22 is the one N-acyl length running male inside an
 otherwise female-biased sphingolipid class. All of that comes from the Four
@@ -56,9 +56,9 @@ Nothing is refitted. All moderated t come from saved limma fits:
 - `results/current/01_.../lipidomic/enrichment/lipid_class_enrichment_gonadal.csv`:
   the published class enrichment. The eight classes with p < 0.05 are the eight
   the manuscript calls, and are read from here rather than hard-coded.
-- `results/current/01_.../figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv`:
+- `results/current/01_.../figure_script_source_data/FigS12AB_acyl_chain_sex_bias.csv`:
   the published FCG chain table, the stage 1 validation target. Renamed from
-  `FigS10AB_...` by the supplementary renumbering on 18 December 2026; the
+  `FigS11AB_...` by the supplementary renumbering on 18 December 2026; the
   workflow accepts either name.
 - `results/current/01_.../lipidomic/structural_model/lipid_only_chain_length_effects.csv`:
   the saved FCG within-class carbon coefficients, a second validation target.
@@ -105,7 +105,7 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 ### Stages
 
 1. **Reproduce the published FCG chain analysis.** Decompose the FCG fit and
-   compare the result with `FigS11AB_acyl_chain_sex_bias.csv` column by column.
+   compare the result with `FigS12AB_acyl_chain_sex_bias.csv` column by column.
    All 154 chains and every column must match, at the precision the published
    CSV was written to. The workflow stops otherwise, so a change to the shared
    module cannot silently alter the published analysis.
@@ -125,7 +125,7 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 5. **The C22 claim** across N-acyl lengths, and the n per group that 80% power
    would need at the effect size observed, from `d = t * sqrt(1/n1 + 1/n2)`.
 6. **Figures.** Figure 1, per-chain median t by contrast (the analogue of
-   S11A); Figure 2, N-acyl chain length by contrast (the analogue of S11B).
+   S12A); Figure 2, N-acyl chain length by contrast (the analogue of S12B).
    Gonad palette of the plotting config: ovaries red, testes blue.
 
 ## Guards

@@ -36,7 +36,7 @@ local R-library preference, not part of the distributed environment.
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | Workflow03 gonadal lipid effects used by class/sex displays | Required full-run upstream output; shipped current artifact |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_scores.RData` | Workflow03 lipid-class enrichment display source | Required full-run upstream output; shipped current artifact |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Workflow06 structural reference used by the zonal07 structural-consistency plot ranges | Required when that structural branch has matched data; supplied current artifact; regenerate06 if absent |
-| `results/current/04_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`, `knockdown_ttop_list.RData` | Workflow07 independent KD fit artifacts, reused without refitting raw experiments | Required: CSV supplies KD t statistics; RData is also required by validation/provenance checks |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`, `knockdown_ttop_list.RData` | Workflow07 independent KD fit artifacts, reused without refitting raw experiments | Required: CSV supplies KD t statistics; RData is also required by validation/provenance checks |
 | `support/TF_regulons.RData`, `support/Gonadal_Hormone_Genes.csv`, `support/m5.all.v2023.2.Mm.symbols.gmt` | Supplied TF/pathway resources used by FCG05 | Shipped; pathway ULM is recalculated, not read from the old05 cache |
 | `engine_fcg05`, `engine_validation07` | Frozen internal implementation engines, with versioned adapters | Shipped code; do not execute as unreviewed public legacy entries |
 
@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus QC and
+Figure 4A, Figures S18B and S20A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
@@ -176,17 +176,17 @@ replacement notebooks that do not match the supplied cohort.
 
 ### Panel and manuscript tracing
 
-- Figure5A and S4B/C are explicitly deferred to James by the user during this
+- Figure4A and S4B/C are explicitly deferred to James by the user during this
   run. Do not generate these panels or infer nuclei/denominators from expression.
   The report must assign James the nucleus counts/proportions/composition tests
   and their linked manuscript replacements; this does not block the pseudobulk work.
-- Figure5B: both axes are zonation-model contrasts; verify signs against legend.
-- Figure6A/B: refit/selection/threshold/counts and schematic labels.
-- Figure6C/D: class association rates and representative network coefficients.
-- Figure6F: refreshed male-PP correlation versus unchanged KD lipid effects;
-  verify actual sex-specific n and ULM/Pearson statistics. Figure6E unchanged.
+- Figure4B: both axes are zonation-model contrasts; verify signs against legend.
+- Figure5A/B: refit/selection/threshold/counts and schematic labels.
+- Figure5C/D: class association rates and representative network coefficients.
+- Figure5F: refreshed male-PP correlation versus unchanged KD lipid effects;
+  verify actual sex-specific n and ULM/Pearson statistics. Figure5E unchanged.
 - S5A and TablesS10/S13/S14/S15 are recomputed where their source is available.
-- Figure7A/B/C and both6A alternatives are regenerated from the revised
+- Figure6A/B/C and both6A alternatives are regenerated from the revised
   CF453 cache. Panel letters remain current export labels before manual assembly.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
   results and WF11 KO remain unchanged. WF12 zonal rebase is conditional on
@@ -225,7 +225,7 @@ also reproduces the archived5.4 optimum. Updated reoptimization selects4.4,
 giving173 genes (93TPC/39TPP/17OPC/24OPP), versus78 originally and82 when
 the updated data retain the historical5.4 cutoff. Associated species are580
 of1254 (46.3%), versus442 originally and452 at the fixed historical cutoff.
-Figure5B's actual FDR definition reproduces the archived4276/2783 baseline;
+Figure4B's actual FDR definition reproduces the archived4276/2783 baseline;
 the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 1362PP). Do not substitute the unrelated whole-hepatocyte WF02 denominator.
 

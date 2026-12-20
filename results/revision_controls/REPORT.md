@@ -21,7 +21,7 @@ Every number traces to a script in `scripts/workflows/` and an output file in
 | 11 | Public data: sex-biased liver chromatin (Rampersaud) | `scripts/workflows/46_waxman_dhs_sex_chromatin.R` | `task11_waxman_dhs/` | done (mixed; R1, R3 and R4 supported, R2 returned no GH specificity and runs inverted) |
 | 12 | Public data (Pewzner-Jung / CerS2 magnitude source) | — | — | dropped 19 December 2026 by decision; never run, no result |
 | 13 | Public data: human liver sex differences (GTEx v8) | — | — | dropped 19 December 2026 by decision; never run, no result |
-| 14 | Human support for Figure 6 (GSE202379 snRNA-seq, ST000915 liver lipidomics) | `scripts/workflows/47_human_fig6_support.R` | `task14_human_fig6/` | done (negative; 0 of 3 primaries supported, P2 zonation partial) |
+| 14 | Human support for Figure 5 (GSE202379 snRNA-seq, ST000915 liver lipidomics) | `scripts/workflows/47_human_fig6_support.R` | `task14_human_fig6/` | done (negative; 0 of 3 primaries supported, P2 zonation partial) |
 
 ---
 
@@ -48,7 +48,7 @@ global network).
 ### The round-2 design
 
 The round-2 experiment was designed to follow up **both** the Figure 3 network
-and the Figure 5 network, and the repository records which gene came from which
+and the Figure 4 network, and the repository records which gene came from which
 (`docs/workflow_plans/07_validation_experiments.md`, "Method and interpretation
 contracts"): *"Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive
 candidates are Sult3a1/Mtmr11 when available."*
@@ -58,8 +58,8 @@ candidates are Sult3a1/Mtmr11 when available."*
 | Cyp2b9 | **Figure 3** | global network | 769 | 210 |
 | Cyp2c38 | **Figure 3** | global network | 769 | 210 |
 | Cyp2d9 | **Figure 3** | global network | 769 | 210 |
-| Mtmr11 | **Figure 5** | zonal, testes periportal | 173 | 345 |
-| Sult3a1 | **Figure 5** | zonal, ovaries pericentral | 173 | 345 |
+| Mtmr11 | **Figure 4** | zonal, testes periportal | 173 | 345 |
+| Sult3a1 | **Figure 4** | zonal, ovaries pericentral | 173 | 345 |
 
 Every knockdown is scored against every gene set in both networks. The **design
 matrix** takes each column from the network that nominated that gene, so its
@@ -92,7 +92,7 @@ arm the experiment was not designed around would change the other genes' q value
    so the null is a null for the residual, not for the raw score.
 5. **Decision rule, fixed now.** One-sided **negative**: the paper's validation
    claim is that a knockdown reverses its gene's in vivo lipid associations
-   (Figure 3F Cyp2d9 -0.37, Figure 3G Cyp2c38 -4.27, Figure 5F Mtmr11 -6.79 are
+   (Figure 3F Cyp2d9 -0.37, Figure 3G Cyp2c38 -4.27, Figure 4F Mtmr11 -6.79 are
    all stated as negative). A gene-lipid link counts as gene-specific if its
    own-gene residual has one-sided permutation p < 0.05 after Benjamini-Hochberg
    across the **five design arms**. Two-sided p is reported but is not the
@@ -145,11 +145,11 @@ most negative in both its row and its column:
 
 **One of five genes shows full diagonal dominance.** The Cyp2d9 / Mtmr11
 crossing is a cross-*network* result as well as a cross-gene one: a Figure 3
-nomination hits a Figure 5 set harder than its own set, and harder than that
+nomination hits a Figure 4 set harder than its own set, and harder than that
 set's own gene does.
 
 How many networks each knockdown moves at nominal p < 0.05, out of the 173
-Figure 5 sets: Cyp2b9 61 (36 negative), Cyp2c38 45 (11 negative), Cyp2d9 132
+Figure 4 sets: Cyp2b9 61 (36 negative), Cyp2c38 45 (11 negative), Cyp2d9 132
 (87 negative), **Mtmr11 133 (84 negative)**, Sult3a1 85 (28 negative). The
 manuscript's "133 of 173" is confirmed. Out of the 769 Figure 3 sets: Cyp2b9
 326, Cyp2c38 580, Cyp2d9 406, Mtmr11 387, Sult3a1 422.
@@ -163,14 +163,14 @@ manuscript's "133 of 173" is confirmed. Out of the 769 Figure 3 sets: Cyp2b9
 | Figure 3 | **Cyp2b9** | 210 | -2.431 | -0.715 | -0.78 | 214 | 769 | 0.095 | 0.119 | **no** |
 | Figure 3 | **Cyp2c38** | 210 | -4.000 | -2.418 | -1.09 | 140 | 769 | <1e-4 | 2.5e-4 | **yes** |
 | Figure 3 | **Cyp2d9** | 210 | -0.461 | -2.073 | -0.77 | 222 | 769 | 1.2e-3 | 2.0e-3 | **yes** |
-| Figure 5 | **Mtmr11** | 345 | -6.791 | -3.115 | -1.31 | **8** | 173 | <1e-4 | 2.5e-4 | **yes** |
-| Figure 5 | **Sult3a1** | 345 | **+1.766** | +0.406 | +0.12 | 82 | 173 | 0.676 | 0.676 | **no** |
+| Figure 4 | **Mtmr11** | 345 | -6.791 | -3.115 | -1.31 | **8** | 173 | <1e-4 | 2.5e-4 | **yes** |
+| Figure 4 | **Sult3a1** | 345 | **+1.766** | +0.406 | +0.12 | 82 | 173 | 0.676 | 0.676 | **no** |
 | *off-design* | *Cyp2b9, zonal* | 345 | *+2.334* | *+0.143* | *+0.17* | *100* | *173* | *0.600* | *excluded* | *—* |
 
 Two readings matter and they point opposite ways.
 
 *Against specificity.* The z against the own row is small everywhere: the most
-extreme is Mtmr11 at **-1.31 SD**, and seven of the other 172 Figure 5 sets take
+extreme is Mtmr11 at **-1.31 SD**, and seven of the other 172 Figure 4 sets take
 a *more* negative residual than Mtmr11's own — Psmc5 -3.50, Fmn1 -3.47, Jmjd1c
 -3.42, Elovl3 -3.38, Enpp6 -3.32, Cyb5r3 -3.31, Mgat5 -3.20, against Mtmr11
 -3.11. Only Cyp2c38 is diagonally dominant in the design matrix. The raw ULM
@@ -186,7 +186,7 @@ for the validation claim, as does Cyp2b9 on its off-design zonal set.
 
 So the two nominating networks do not come out alike. Of the three Figure 3
 nominations, one is specific on both readings (Cyp2c38), one passes only after
-centring (Cyp2d9) and one fails (Cyp2b9). Of the two Figure 5 nominations, one
+centring (Cyp2d9) and one fails (Cyp2b9). Of the two Figure 4 nominations, one
 passes the null but is not diagonally dominant (Mtmr11) and one fails outright
 (Sult3a1).
 
@@ -257,8 +257,8 @@ decision rule.
 ### Inputs
 
 Both readouts are tracked and neither is recomputed here: the 661 x 5 round-2
-limma t matrix that Task 1 and Figures 4F/4G use, and the 890 x 5
-five-enzyme matrix (column `t` of Table S15) that Figure S12A-B uses. The
+limma t matrix that Task 1 and Figures 3G/4G use, and the 890 x 5
+five-enzyme matrix (column `t` of Table S15) that Figure S13A-B uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
 
@@ -504,7 +504,7 @@ arm at once.
 
 All tracked. Table S19 supplies control-well CPM on one definition for all 27
 arms; the two March lipidomics files and the tracked April lipid t-table supply
-the knockdown responses; the global (Figure 3) and the four zonal (Figure 5)
+the knockdown responses; the global (Figure 3) and the four zonal (Figure 4)
 networks supply each gene's in vivo lipid set; the FCG hepatocyte zonal
 pseudobulks (20,123 genes x 86 pseudobulks) supply in vivo CPM; the March RNA-seq
 counts and the tracked shared-response summary supply the off-target burden.
@@ -512,7 +512,7 @@ counts and the tracked shared-response summary supply the off-target burden.
 ### Plan, fixed before results
 
 **Concordance** is the matched-lipid ULM of an arm against its own gene's in vivo
-set, computed by the repository function that produces Figures 4F and 4G
+set, computed by the repository function that produces Figures 3G and 4G
 (`fig3fg_matched_ulm`). The round-1 lipidomics are fitted the same way the other
 rounds were — log2 intensities, limma with one coefficient per siRNA and an
 additive replicate block, each siRNA against its round's own lipidomics control
@@ -521,7 +521,7 @@ The whole-matrix variant that Table S9 reports is computed alongside and written
 out separately, so the two are never mixed. Which network supplies a gene's set
 is fixed by the round it was picked for: the 19 March P450s and the April
 Figure 3 candidates against the global network, the 25 March zonation candidates
-and the April Figure 5 candidates against the zonal network of their own context.
+and the April Figure 4 candidates against the zonal network of their own context.
 
 **Gate**: an arm is interpretable if its control-well CPM is at least 5. The
 manuscript's own 0.1 CPM threshold is reported beside it as a sensitivity.
@@ -530,7 +530,7 @@ manuscript's own 0.1 CPM threshold is reported beside it as a sensitivity.
 ### Verification of the implementation
 
 The same code reproduces every tracked round-2 score it can be checked against —
-the two matched-lipid panel values of Figures 4F and 4G and the five
+the two matched-lipid panel values of Figures 3G and 4G and the five
 whole-matrix design scores of Workflow 35 — to a maximum absolute difference of
 **5.3e-15** over 7 values (`reproduction_check.csv`).
 
@@ -719,7 +719,7 @@ are present in the lipid table, so all 636,732 edges are recomputed.
 | Check | Values compared | Max absolute difference |
 |---|---|---|
 | Recomputed vs tracked Figure 3 edge coefficients | 636,732 | 1.0e-15 |
-| Recomputed vs tracked Figure 4F / 4G matched-lipid ULM | 2 | 5.3e-15 |
+| Recomputed vs tracked Figure 3G / 4G matched-lipid ULM | 2 | 5.3e-15 |
 
 The within-sex numbers below are therefore the same quantity as the published
 one, measured in a subset, and not a reimplementation of it.
@@ -760,7 +760,7 @@ A small number of edges have no coefficient in one sex because the gene has no
 variance there (2,484 edges over 3 genes in females, 3,312 over 4 genes in
 males). They are carried as missing and counted, never dropped silently.
 
-### Result (a) — the Figure 5 zonal networks are already within-sex
+### Result (a) — the Figure 4 zonal networks are already within-sex
 
 The zonal networks are not pooled across sex and never were. Each is built
 inside one gonad type and one zone — `05_zonation_analysis_legacy.R` correlates
@@ -806,7 +806,7 @@ within either sex, or adjusted for sex, it is null. Cyp2b9 reverses sign and
 becomes significantly *positive*. Cyp2d9, which the paper reports as the
 failed arm, is the one that scores strongly in every within-sex network.
 
-Figure 5F is unaffected by this analysis for the reason given in (a): its
+Figure 4F is unaffected by this analysis for the reason given in (a): its
 network is already within-sex.
 
 Note what this does and does not say. It does not overturn Task 1 or Task 2,
@@ -866,7 +866,7 @@ between-sex covariance share per lipid class.
   between-sex share is not by itself evidence against a causal within-sex
   relationship; it says where the variance that produced the coefficient came
   from.
-- The 0.981 agreement for the Figure 5 networks is not a limit of the
+- The 0.981 agreement for the Figure 4 networks is not a limit of the
   repository. It is the agreement of the substitute matrix used here (zone
   pseudobulk counts). From the tracked scaled matrix the reproduction is exact;
   see the withdrawal note in (a) and Task 5b.
@@ -899,7 +899,7 @@ task therefore asks the two questions that do have answers: how much the pooled
 network carries beyond two per-feature sex-bias vectors, and how much
 within-gonad variation there was to detect coupling with at all.
 
-### Correction of record — the Figure 5 repository gap is withdrawn
+### Correction of record — the Figure 4 repository gap is withdrawn
 
 Task 5 reported that the zonal networks were built from
 `data/RNA/scaled_RNA_zonation.csv`, which is absent, and so were not exactly
@@ -1080,11 +1080,11 @@ The published t table is refitted first and must return all 20,123 genes across
 then enters the same design as a mouse-level covariate, the published gene
 selection is applied unchanged to the adjusted table, the gene-lipid step is
 rerun with the correlation replaced by a partial correlation on the same
-covariate, and Figure 5C is rebuilt from the adjusted assignments.
+covariate, and Figure 4C is rebuilt from the adjusted assignments.
 
 **Decision rule, fixed before the numbers.** The published sex-by-zone calls are
 robust to composition if **both** at least 70% of the 173 published genes are
-reselected at the published threshold **and** the Figure 5C class proportions
+reselected at the published threshold **and** the Figure 4C class proportions
 rank-correlate with the published ones at Spearman rho >= 0.80. One of the two
 gives "mixed".
 
@@ -1138,13 +1138,13 @@ the covariate varies and can act. **206 of 1,254 lipids change zonation class**
 The movement is **towards more association, not less**: 580 associated lipids
 become 634, and 88 lipids move out of "no association" while only 37 move into
 it. Adjusting for composition does not dissolve the zonal lipid signal; it finds
-more of it. The published Figure 5C is conservative in that direction.
+more of it. The published Figure 4C is conservative in that direction.
 
-On Figure 5C's class proportions the prespecified statistic is **Spearman
+On Figure 4C's class proportions the prespecified statistic is **Spearman
 rho = 0.669** over 118 class-by-bias-by-zonation cells (Pearson r = 0.681),
 **below the 0.80 the rule required**. The rule therefore returns:
 
-**VERDICT: mixed** — 99.4% of the genes kept (rule: >= 70%), Figure 5C
+**VERDICT: mixed** — 99.4% of the genes kept (rule: >= 70%), Figure 4C
 rho = 0.669 (rule: >= 0.80).
 
 Descriptively, and *not* as a revision of the rule: that rho is driven by classes
@@ -1182,7 +1182,7 @@ needs per-nucleus expression, and the tracked pseudobulk transport
 scores, not counts. Per the ground rules it is skipped rather than approximated
 from the binary pseudobulks.
 
-**This is a genuine gap**, unlike the Figure 5 one withdrawn in Task 5b. The
+**This is a genuine gap**, unlike the Figure 4 one withdrawn in Task 5b. The
 repository lets a reader verify the zonation assignment and the pseudobulk that
 follows from it, but not re-bin the nuclei on a finer or continuous grid. It
 limits re-analysis, not the reproduction of any published number.
@@ -1229,7 +1229,7 @@ neither read nor written.
 | `data/maldi_msi/expt4/pixels.csv.gz` | 550,497 pixels | coordinates, tissue flag, FISH zone, Leiden zone and **one** ion intensity, taurocholate m/z 514.28. |
 | `data/maldi_msi/expt2/sections.csv` | 2 rows | one whole section per sex. |
 | `data/maldi_msi/expt2/section_zone_means.csv` | 2 × 2 × 2 × 373 | per-section, per-zone mean intensity. |
-| `data/maldi_msi/expt2/pixels.csv.gz` | 380,950 pixels | tissue flag, both zone calls, Cyp2f2 FISH, and **five** m/z only (the four Figure 4 lipids plus one ¹³C isotope). |
+| `data/maldi_msi/expt2/pixels.csv.gz` | 380,950 pixels | tissue flag, both zone calls, Cyp2f2 FISH, and **five** m/z only (the four Figure 3 lipids plus one ¹³C isotope). |
 
 Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_mean.csv`):
 30,414–48,843 per core and zone; 477,404 zoned tissue pixels in all.
@@ -1237,7 +1237,7 @@ Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_
 ### Two gaps, declared in the plan before any result and not worked around
 
 1. **Per-pixel intensities of the 564 Experiment 4 ions are not in the repository.** A pixel-level
-   recomputation of the Figure 4H contrasts across all ions is therefore impossible from tracked
+   recomputation of the Figure 3I contrasts across all ions is therefore impossible from tracked
    files and was **skipped**, not approximated. What is possible — and was done — is the exact
    pixel-versus-mouse comparison for the one ion whose per-pixel values are tracked (section 5).
 2. **In Experiment 4, core and mouse are the same unit** (one core per mouse, 6 cores, 6 mice).
@@ -1245,21 +1245,21 @@ Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_
    numbers is reported rather than the same numbers twice under two names.
    Experiment 2 has one mouse per sex, so no between-mouse resample exists there at all.
 
-## 2. The premise checked first: Figure 4H is already a mouse-level analysis
+## 2. The premise checked first: Figure 3I is already a mouse-level analysis
 
-The task was set on the assumption that the Figure 4H contrasts are computed over pixels or spots.
+The task was set on the assumption that the Figure 3I contrasts are computed over pixels or spots.
 **They are not.** Workflow 24 takes one mean intensity per ion × mouse × zone as its unit and never
 sees a pixel: per-sex zonation is a paired t-test across the 3 mice of that sex, the sex difference
 per zone a Welch t-test on 3 versus 3 mice, the sex × zone interaction a pooled t-test on the
-per-mouse log2 PC / PP. Every Figure 4H effect is a log2 ratio of means of per-mouse means.
+per-mouse log2 PC / PP. Every Figure 3I effect is a log2 ratio of means of per-mouse means.
 
-Reproducing Figure 4H from `core_zone_means.csv` matches the published panel source data to
+Reproducing Figure 3I from `core_zone_means.csv` matches the published panel source data to
 4.66 × 10⁻¹⁵ on both combined effects, and 0 of 497 ions change category (**rule R1, pass**).
 So the pseudo-replication the reviewer is guarding against is not present in the published analysis.
 The resampling below therefore tests something else and more useful: whether six mice are enough to
-hold the Figure 4H picture up.
+hold the Figure 3I picture up.
 
-## 3. Mouse-level (= core-level) bootstrap — Figure 4H, FISH zones, 497 unflagged ions
+## 3. Mouse-level (= core-level) bootstrap — Figure 3I, FISH zones, 497 unflagged ions
 
 2,000 replicates, mice resampled with replacement within sex, pericentral and periportal of the same
 mouse always kept together, `set.seed(42)`.
@@ -1279,7 +1279,7 @@ The sex-effect sign is as stable in 221 of those 235.
 Leiden zones give the same picture (`B_bootstrap_category_counts_maldi_zone.csv`:
 108 [95 – 114], 66 [47 – 94], 25 [15 – 39], 41 [38 – 62]).
 
-**The ordering of the four categories, and the female-pericentral excess that Figure 4H is drawn to
+**The ordering of the four categories, and the female-pericentral excess that Figure 3I is drawn to
 show, survive mouse-level resampling. The exact counts do not: read them as the intervals above.**
 
 ## 4. Negatives, reported in full
@@ -1310,7 +1310,7 @@ intervals, rather than the point counts, are the honest summary.
 **Mouse-level power is limited, as expected with three mice per sex** (`F_mouse_level_power_*.csv`,
 FISH zones, BH across the 497 unflagged ions): q < 0.05 for 37 ions (female zonation), 212 (male
 zonation), 43 (female vs male pericentral), 58 (female vs male periportal) and 177 (sex × zone
-interaction). Smallest q values 0.043, 0.0083, 0.042, 0.021 and 0.0027. Figure 4H is a
+interaction). Smallest q values 0.043, 0.0083, 0.042, 0.021 and 0.0027. Figure 3I is a
 descriptive effect-size map, not a per-ion significance claim, and the counts above are its ceiling.
 
 ## 5. Pixel-level testing is anticonservative — demonstrated on tracked data
@@ -1322,7 +1322,7 @@ values are in the repository, so the two levels can be run on exactly the same d
 | Contrast | Level | n units | Effect (log2 ratio) | p |
 | --- | --- | --- | --- | --- |
 | Pericentral vs periportal, both sexes | pixel | 477,404 pixels | −0.812 | underflows double precision (< 2.2 × 10⁻³⁰⁸) |
-| Pericentral vs periportal, both sexes | mouse (Figure 4H design) | 6 mice | −0.798 | 9.5 × 10⁻⁵ |
+| Pericentral vs periportal, both sexes | mouse (Figure 3I design) | 6 mice | −0.798 | 9.5 × 10⁻⁵ |
 | Female vs male, pericentral | pixel | 259,838 pixels | −0.085 | 1.5 × 10⁻¹¹³ |
 | Female vs male, pericentral | mouse | 6 mice | −0.110 | **0.85** |
 | Female vs male, periportal | pixel | 217,566 pixels | −0.036 | 8.1 × 10⁻¹⁷ |
@@ -1334,7 +1334,7 @@ pixel level a sex difference of log2 −0.085 reaches p = 10⁻¹¹³, while the
 mice are flatly null (p = 0.85). That is precisely the artefact the reviewer is worried about, and
 precisely the artefact the published design avoids.
 
-For completeness, the four Figure 4 lipids in Experiment 2 are reported pixel-level only
+For completeness, the four Figure 3 lipids in Experiment 2 are reported pixel-level only
 (bottom of `E_pixel_vs_mouse_level.csv`): with one mouse per sex there is no mouse-level test to
 run, and the sub-10⁻³⁰⁸ p values there are uninterpretable as between-animal evidence. Experiment 2
 is already described in the manuscript as descriptive, and it stays that way.
@@ -1346,29 +1346,29 @@ essentially unchanged: Pearson r = 0.9991 (zonation) and 0.99992 (sex) across th
 change category, and the four counts move 115/57/22/41 → 115/58/21/40. Leiden zones: r = 0.9983 and
 0.9998, 24 ions change category.
 
-## 7. The n behind Figure 4G, stated explicitly
+## 7. The n behind Figure 3H, stated explicitly
 
-Figure 4G is a hand-drawn schematic of the same-section MALDI-MSI + RNA FISH workflow; it has no
+Figure 3H is a hand-drawn schematic of the same-section MALDI-MSI + RNA FISH workflow; it has no
 producing code. Its n is the n of the cohort it depicts, counted here from the tracked tables
 (`G_figure4g_n.csv`):
 
-- **Experiment 4 (the experiment behind Figure 4H and, since 19 December, Figure 4I–J):
+- **Experiment 4 (the experiment behind Figure 3I and, since 19 December, Figure 3J–J):
   6 mice — 3 female (cores 01, 03, 05) and 3 male (cores 02, 04, 06) — one tissue-microarray core
   per mouse.** 550,497 MALDI pixels in all, of which 477,404 are tissue pixels assigned to a zone by
   Cyp2f2/Cyp2e1 RNA FISH. Source: `data/maldi_msi/expt4/samples.csv`, `expt4/pixels.csv.gz`.
-- **Experiment 2 (the whole sections behind Figures S20A and S21B, S21D–E): 2 mice — 1 female
+- **Experiment 2 (the whole sections behind Figures S21A and S22B, S22D–E): 2 mice — 1 female
   (`slide2_sec3_female`) and 1 male (`slide5_sec2_male`)**, one whole section each. 380,950 MALDI
   pixels, 341,698 tissue pixels zoned by FISH. Source: `data/maldi_msi/expt2/sections.csv`,
   `expt2/pixels.csv.gz`.
 
-This **agrees with the Table S30 row for Figure 4 panel G** ("female 3, male 3 mice … || female 1,
+This **agrees with the Table S30 row for Figure 3 panel G** ("female 3, male 3 mice … || female 1,
 male 1 … | 6 mice || 2 mice"), which is confirmed, not assumed. No discrepancy was found.
 Note that the 4G row of Table S30 lists both experiments because the schematic covers both; with
-Figure 4I–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
+Figure 3J–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
 
 ## 8. Draft sentence for the reviewer letter
 
-> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 4H
+> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 3I
 > contrasts were never computed over pixels: each ion contributes one mean intensity per mouse and
 > zone (one tissue-microarray core per mouse; 3 female and 3 male mice, 30,414–48,843 tissue pixels
 > averaged into each mean), and zonation, sex and sex × zone effects are tested across mice. To
@@ -1376,13 +1376,13 @@ Figure 4I–J now drawn from Experiment 4, the primary cohort depicted is the si
 > (taurocholate) at both levels on the same data: the effect size is the same, but the p value falls
 > by more than 300 orders of magnitude, and a sex difference that is null between mice (p = 0.85)
 > reaches p = 10⁻¹¹³ when pixels are treated as replicates. We have added a mouse-level bootstrap
-> (2,000 replicates, mice resampled within sex) of the Figure 4H categories: 115 [95 % CI 104–126]
+> (2,000 replicates, mice resampled within sex) of the Figure 3I categories: 115 [95 % CI 104–126]
 > female-pericentral, 57 [41–78] female-periportal, 22 [15–34] male-pericentral and 41 [30–62]
 > male-periportal ions, with 98 % of ions keeping their category in the majority of replicates and
 > 234 of 235 quadrant ions keeping the sign of their zonation effect. Leave-one-mouse-out refits
 > leave the continuous effects almost unchanged (Pearson r ≥ 0.998 for zonation) but move the two
 > smallest categories by up to 41 %, so we now quote the bootstrap intervals rather than the point
-> counts. Figure 4G is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
+> counts. Figure 3H is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
 > for Experiment 4 and 2 mice (1 per sex, one whole section each) for the Experiment 2 whole
 > sections, and we have added these n to the legend.
 
@@ -1440,7 +1440,7 @@ installed system-wide.
 Three filters, in this order (`pair_roster.csv`):
 
 1. **Mediators** — the a priori 97-enzyme lipid-metabolic panel
-   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S10 / Table S15
+   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S11 / Table S15
    panel): 97 → **89** expressed in hepatocytes → **62** also among the published
    network's 769 genes.
 2. **Outcomes** — the network's 828 lipid targets: all 828 are in the FCG lipid
@@ -1660,7 +1660,7 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 | Cohort | Tracked file | IS rows | Lipids analysed | Mice / wells |
 |---|---|---|---|---|
 | **FCG — Figures 1–5, incl. Figure 1D** | `data/metabolomics/fcg/lipidomics_fcg.csv`, and the cleaned matrix Workflow 03 reads | **0** | — | — |
-| CF453 / WDSD — Figure 6 | `data/metabolomics/wdsd/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
+| CF453 / WDSD — Figure 5 | `data/metabolomics/wdsd/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
 | Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
 | XX vs XO — Figure S2 | `data/lipidomics_xo/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
 | Sorted hepatocytes Exp1 — S20 | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
@@ -1762,7 +1762,7 @@ Primary arm: `IS_global` (one median-of-standards offset per sample **per ion mo
 
 | Cohort | P1 (min r) | P2 | P3 | Survives |
 |---|---|---|---|---|
-| CF453 (Figure 6) | 0.887 | 1.00 | 0 | **no** |
+| CF453 (Figure 5) | 0.887 | 1.00 | 0 | **no** |
 | Cyp2c38 KO (Figure 3) | 0.666 | 0.778 | 2 | **no** |
 | Lipid treatment Exp3 | 0.891 | 1.00 | 0 | **no** |
 | Enzyme knockdown Exp2 | 0.941 | 1.00 | 0 | yes |
@@ -1916,7 +1916,7 @@ is reported as one.
 > Western-diet effect is about one log2 larger than the TIC-normalised table reports
 > (male diet contrast +1.08 log2, 95% CI +0.73 to +1.42), which is what one expects when
 > steatosis inflates the total ion current that the pipeline divides by, and it makes the
-> male-specific triacylglycerol gain in Figure 6 clearer rather than weaker. We also
+> male-specific triacylglycerol gain in Figure 5 clearer rather than weaker. We also
 > report the costs honestly: internal-standard normalisation loses a quarter to a half of
 > the significant lipids, because the denominator is then estimated from a dozen spiked
 > features instead of a thousand measured ones, and our prespecified agreement threshold
@@ -2348,7 +2348,7 @@ number quotable in the manuscript rests on a file outside the repository.
 
 ---
 
-# Task 14 (Workflow 47): human support for Figure 6
+# Task 14 (Workflow 47): human support for Figure 5
 
 Revision control run on 20 December 2026. Plan and decision rule:
 [`docs/workflow_plans/47_human_fig6_support.md`](../../../docs/workflow_plans/47_human_fig6_support.md),
@@ -2358,20 +2358,20 @@ file in this directory.
 
 ## Headline
 
-**The human data do not support Figure 6.** Under the prespecified rule, none of
+**The human data do not support Figure 5.** Under the prespecified rule, none of
 the three primaries is supported: P1 (transcriptome) not supported, P2
 (zonation) partial, P3 (lipidome) not supported. Overall verdict: *no human
-support for Figure 6*, 0 of 3 primaries supported
+support for Figure 5*, 0 of 3 primaries supported
 ([`decision_rule.csv`](decision_rule.csv)).
 
-Two qualifications matter, and neither rescues the headline. First, the Figure 6
+Two qualifications matter, and neither rescues the headline. First, the Figure 5
 anchor genes are modestly **more** sign-concordant with the human steatosis axis
 than the rest of the transcriptome is (difference 0.069, 95% CI 0.002 to 0.139),
 so what signal there is does sit preferentially on the anchors. Second, the
 human SAF steatosis grade turns out to carry almost no hepatocyte
 transcriptional signal in this cohort at all: **no gene** reaches BH q ≤ 0.05
 along it. So P1 and P2 are tests against a nearly empty axis, and their nulls
-are as much a statement about GSE202379's steatosis grading as about Figure 6.
+are as much a statement about GSE202379's steatosis grading as about Figure 5.
 The one human axis that is strongly populated — the disease-status ladder, 4,114
 genes at BH q ≤ 0.05 — is **uncorrelated** with the mouse Western-diet response,
 both genome-wide (ρ = −0.027, 95% CI −0.045 to −0.008, n = 12,497) and on the
@@ -2391,7 +2391,7 @@ used, none missing. The substantive skips:
 - **ST000915 study download archive** (29 MB). Not used: it contains bulk liver
   RNA-seq counts for the same NAFLD cohort, not the lipidomics. The transcriptome
   arm of this task is prespecified on GSE202379 and was not substituted.
-- **Figure 6K's 24 gene–lipid pairs**. Not testable in human and skipped, not
+- **Figure 5K's 24 gene–lipid pairs**. Not testable in human and skipped, not
   proxied: GSE202379 and ST000915 are different cohorts, so no human sample
   carries both a transcriptome and a lipidome.
 - **`cf453_direct_diet/tables/overview.csv`**. Not used as the mouse direction —
@@ -2406,7 +2406,7 @@ limit.
 
 ## Two places where the task framing had to be corrected
 
-1. **There is no gene-level Western-diet main effect in the saved Figure 6
+1. **There is no gene-level Western-diet main effect in the saved Figure 5
    outputs.** `cf453_direct_diet/tables/overview.csv` holds only `diet_sex`,
    `diet_zone` and `diet_sex_zone`, and the Workflow 15 plan says explicitly that
    a uniform diet main effect must not be read as a changed sex difference. "The
@@ -2417,7 +2417,7 @@ limit.
    refit behaves: 16,024 genes retained, **1,131** at BH q ≤ 0.05 for the diet
    main effect, with Scd1 (+3.24 log2) among the strongest — a textbook Western
    diet response. This is a new fit on tracked repository data, not a proxy.
-2. **Figure 6J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` gives
+2. **Figure 5J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` gives
    the diet shift in gene–lipid **association enrichment** per class, and every
    bootstrap interval there already includes zero. A human liver lipidome gives
    abundance. The primary lipid comparison therefore uses the mouse per-lipid
@@ -2451,8 +2451,8 @@ samples lack a liver-lobe field and the characteristics columns shift.
 Orthologues: the repository's existing babelgene/homologene resolution
 (`data/human_gse210077/human_rahman_orthologs_resolved.csv`) gives 16,515
 one-to-one pairs; 12,625 of those are measured in both cohorts. **202 of the 312**
-Figure 6 anchor genes map and are measured in both, and **18 of the 35** genes
-drawn in Figure 6H.
+Figure 5 anchor genes map and are measured in both, and **18 of the 35** genes
+drawn in Figure 5H.
 
 ## Power warning
 
@@ -2489,7 +2489,7 @@ that passes — anchors beat background by 0.069 (CI excludes 0) — so the anch
 set is not arbitrary, but the absolute level of agreement is indistinguishable
 from chance.
 
-Figure 6H's narrower 18-gene panel subset is likewise null: ρ = 0.162
+Figure 5H's narrower 18-gene panel subset is likewise null: ρ = 0.162
 (−0.377 to 0.690), concordance 0.556 (10 of 18, CI 0.308 to 0.785).
 
 Panel: [`panels/Task14A_anchor_genes.pdf`](panels/Task14A_anchor_genes.pdf).
@@ -2556,7 +2556,7 @@ per-species fits:
 | S1 | class ρ, men (14 classes) | 0.125 | −0.456 to 0.576 | 0.670 |
 | S2 | anchor ρ, mouse diet vs human disease ladder, 59 samples | −0.024 | −0.171 to 0.129 | 0.740 |
 | S2 | sign concordance, the same | 0.493 | 0.421 to 0.564 | 0.888 |
-| S3 | ρ, Figure 6J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
+| S3 | ρ, Figure 5J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
 | S5 | class ρ, NASH − Normal | 0.156 | −0.478 to 0.639 | 0.564 |
 | S5 | sign concordance, NASH − Normal | 0.688 (11 of 16) | 0.413 to 0.890 | 0.210 |
 | S5 | class ρ, Cirrhosis − Normal | **−0.691** | −0.868 to −0.358 | 0.003 |
@@ -2589,12 +2589,12 @@ one-to-one orthologue level, essentially orthogonal.
 
 ## What could not be checked, and why
 
-- **Zonation in human.** Figure 6H is about sex-polarised **zonation** shifting
+- **Zonation in human.** Figure 5H is about sex-polarised **zonation** shifting
   with diet. GSE202379 carries no zone annotation, and reconstructing one would
   have been a new analysis with its own assumptions, so the human test is on
   whole hepatocytes and asks only whether the anchor genes move at all. The
   zonation *programme* is tested as a gene set (P2), not as a zonation contrast.
-- **Gene–lipid circuitry.** Figure 6I, 6J and 6K are about gene–lipid
+- **Gene–lipid circuitry.** Figure 5I, 6J and 6K are about gene–lipid
   associations. No human sample in either dataset carries both layers, so none of
   the three can be reproduced. Skipped, not proxied.
 - **Sex × steatosis interaction.** Underpowered by design (see the power
@@ -2605,16 +2605,16 @@ one-to-one orthologue level, essentially orthogonal.
 
 ## Disagreements with the manuscript and the repository
 
-- The Figure 6 counts reproduce exactly: 357 anchor selections, 312 unique genes,
-  **299 of 357** retained, 35 genes drawn in Figure 6H. These match
+- The Figure 5 counts reproduce exactly: 357 anchor selections, 312 unique genes,
+  **299 of 357** retained, 35 genes drawn in Figure 5H. These match
   `figure6_summary.csv` and the memory of the published figure.
 - No disagreement with any saved mouse number was found. The one thing this
   control contradicts is not a number but a framing: **the task brief assumed a
-  saved gene-level Western-diet effect and an abundance-based Figure 6J, and
+  saved gene-level Western-diet effect and an abundance-based Figure 5J, and
   neither exists.** Both were handled as described above rather than
   substituted.
 - The mouse diet refit here is new and is not part of the manuscript. It should
-  not be quoted as a Figure 6 result; it exists only to give the human comparison
+  not be quoted as a Figure 5 result; it exists only to give the human comparison
   a direction.
 
 ## Files
@@ -2623,7 +2623,7 @@ one-to-one orthologue level, essentially orthogonal.
 `input_inventory.csv`, `sessionInfo.txt`,
 `tables/` (mouse diet effects, human steatosis effects, human disease-ladder
 effects, gene-level comparison, zonation set test, human lipid species effects,
-lipid class comparison for all three contrasts, Figure 6J comparison, metadata
+lipid class comparison for all three contrasts, Figure 5J comparison, metadata
 agreement) and `panels/` (two PDFs, `fcgl_theme_supp()`, Arial, plain "log2"). Everything
 listed here is committed on the revision branch.
 

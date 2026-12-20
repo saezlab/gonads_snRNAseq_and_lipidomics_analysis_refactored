@@ -144,7 +144,7 @@ comparisons_gdx <- list(
   - **B8b.** Load existing pre-trained model but regenerate weights/networks from new data
     - Risk: Factor structure may not match if expression differences are large enough
 - Verify Factor 1 still shows strong gonadal association (R² ~ 0.8)
-- Regenerate all network files in `results/current/04_gonadal_sex_biased_regulatory_circuitry/mofa/networks/`
+- Regenerate all network files in `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/`
 
 #### B9. Re-run workflows 05-08
 

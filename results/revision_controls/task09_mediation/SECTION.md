@@ -37,7 +37,7 @@ installed system-wide.
 Three filters, in this order (`pair_roster.csv`):
 
 1. **Mediators** — the a priori 97-enzyme lipid-metabolic panel
-   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S10 / Table S15
+   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S11 / Table S15
    panel): 97 → **89** expressed in hepatocytes → **62** also among the published
    network's 769 genes.
 2. **Outcomes** — the network's 828 lipid targets: all 828 are in the FCG lipid

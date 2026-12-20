@@ -16,7 +16,7 @@ each arm the down-regulated **arm-specific** genes can be split two ways —
 | File | Supplies | Tracked |
 |---|---|---|
 | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | the 11 Silencer Select duplexes used in the paper, sense and antisense | yes |
-| `results/current/03_.../knockdown_shared_response/FigureS15D_classifications.csv.gz` | per-gene log2FC and BH FDR for the five April arms, 16,351 genes | yes |
+| `results/current/03_.../knockdown_shared_response/FigureS16D_classifications.csv.gz` | per-gene log2FC and BH FDR for the five April arms, 16,351 genes | yes |
 | `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv` | per-gene 3'UTR length and seed match for all 11 duplexes | yes (derived) |
 | GENCODE vM34 `pc_transcripts` FASTA | 3'UTR sequences, to rebuild the matrix | no — public download |
 

@@ -139,7 +139,7 @@ tests. Preserve this as an exploratory sensitivity alongside the manuscript fit.
 
 ## December manuscript replay
 
-[The Figure S13B and S14A and Table S17 entry](moon_factor1_manuscript_panels.md)
+[The Figure S14B and S15A and Table S17 entry](moon_factor1_manuscript_panels.md)
 reuses the two frozen V2 fits and their selected, labelled networks. It checks
 the selected signed edges and all 330 valid cutoff counts and writes the
 Jaccard and signed-route source data for the manuscript.
