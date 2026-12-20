@@ -299,7 +299,7 @@ ggsave(
   # 48 mm, not 37.4: two scatters, two-line axis titles and a two-line stats
   # block do not fit in 37 mm without the text landing on the data
   width = SUPP$half / 25.4,
-  height = 48 / 25.4,
+  height = 45 / 25.4,   # 48 -> 45 mm on 20 Dec 2026 to free page room for S1I
   units = "in",
   device = cairo_pdf
 )
@@ -527,7 +527,7 @@ cols_s1d <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # then squeezed by that factor. No clearance setting can fix that, which is why
 # this panel kept coming back overlapping after the label count was cut.
 w_s1d <- SUPP$half / 25.4
-h_s1d <- 65 / 25.4
+h_s1d <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
 
 ps1d <- ggplot(tts1d, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +
@@ -786,7 +786,7 @@ cols_s1e <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # one definition for place_labels() and ggsave(), as for S1D above
 # (was 3.4 x 3.2 in declared against a 2.74 x 2.58 in save)
 w_s1e <- SUPP$half / 25.4
-h_s1e <- 65 / 25.4
+h_s1e <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
 
 ps1e <- ggplot(tts1e, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +
@@ -970,6 +970,21 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
     device = cairo_pdf
   )
 }
+
+
+### Fig. S1I - the lipid classes Figure 1D cannot show ###
+
+# This panel has one producer, and it is not this script: it is
+# scripts/reports/saved_panels_lipids.R::msp_sparse_lipid_classes, rendered by
+# render_saved_manuscript_panels.R into results/figure_panels/FigureS1. Drawing it
+# a second time here would give the supplement a version the repository does not
+# make, so the committed panel is copied into the build tree instead. Re-render it
+# there first if it has changed.
+s1i_src <- file.path(repo_s1d, "results/figure_panels/FigureS1/FigureS1I.pdf")
+stopifnot(file.exists(s1i_src))
+stopifnot(file.copy(s1i_src,
+  fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1I_sparse_lipid_classes.pdf"),
+  overwrite = TRUE))
 
 
 ### Fig. S1 - Assemble full figure (supp_figures/FigureS1.pdf) ###

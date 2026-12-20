@@ -262,29 +262,41 @@ msp_sparse_lipid_classes <- function(io, paths) {
   strongest <- tapply(abs(d$t), d$lipid_class, max)
   d <- d[order(-strongest[d$lipid_class], -d$t), ]
   d$label <- factor(d$label, levels = rev(d$label))
+  # Two columns of eleven. One column of 22 rows needs about 86 mm of height, and Figure S1 has no
+  # page left for that even after its own panels were cut down (20 December 2026); eleven rows fit a
+  # 42 mm row beside them. The split is purely layout: the order is unchanged and reads down the
+  # first column, then the second.
   limits <- range(c(0, d$t)) * 1.08   # zero always in view; no empty half when one side is longer
-  points <- ggplot2::ggplot(d, ggplot2::aes(t, label)) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .25) +
-    ggplot2::geom_point(ggplot2::aes(colour = group, fill = group, shape = significant), size = 1.5, stroke = .45) +
-    ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_fill_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_shape_manual(values = c(`TRUE` = 21L, `FALSE` = 1L), guide = "none") +
-    ggplot2::coord_cartesian(xlim = limits) +
-    ggplot2::labs(x = "Gonadal sex bias (t)", y = NULL) + msp_theme(7) +
-    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
-      plot.margin = ggplot2::margin(2, .6, 2, 2, "mm"))
-  ranks <- ggplot2::ggplot(d, ggplot2::aes(y = label)) +
-    ggplot2::geom_text(ggplot2::aes(x = 0, label = format(abs_t_rank, big.mark = ",", trim = TRUE)),
-      family = manuscript_panel_font, size = 6 / ggplot2::.pt) +
-    ggplot2::facet_grid(~"|t| rank\nof 1,254\n ") +
-    ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = 0, labels = "") +
-    ggplot2::labs(x = " ", y = NULL) + msp_theme(7) +
-    ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
-      axis.text.y = ggplot2::element_blank(), strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
-      plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
-  plot <- patchwork::wrap_plots(points, ranks, nrow = 1, widths = c(4.4, 1))
-  msp_panel(plot, list(species = d), 92, 86)
+  d$column <- rep(1:2, each = ceiling(nrow(d) / 2))[seq_len(nrow(d))]
+  column_plot <- function(part) {
+    axis_title <- "Gonadal sex bias (t)"   # on both columns, so the two line up exactly
+    pts <- ggplot2::ggplot(part, ggplot2::aes(t, droplevels(label))) +
+      ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .25) +
+      ggplot2::geom_point(ggplot2::aes(colour = group, fill = group, shape = significant),
+        size = 1.2, stroke = .4) +
+      ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+      ggplot2::scale_fill_manual(values = GONADAL_COLORS, guide = "none") +
+      ggplot2::scale_shape_manual(values = c(`TRUE` = 21L, `FALSE` = 1L), guide = "none") +
+      ggplot2::scale_x_continuous(breaks = c(-10, 0, 10, 20)) +
+      ggplot2::coord_cartesian(xlim = limits) +
+      ggplot2::labs(x = axis_title, y = NULL) + msp_theme(6.5) +
+      ggplot2::theme(axis.text.y = ggplot2::element_text(size = 5.6),
+        plot.margin = ggplot2::margin(1, .4, 1, 1, "mm"))
+    rnk <- ggplot2::ggplot(part, ggplot2::aes(y = droplevels(label))) +
+      ggplot2::geom_text(ggplot2::aes(x = 0, label = format(abs_t_rank, big.mark = ",", trim = TRUE)),
+        family = manuscript_panel_font, size = 5.6 / ggplot2::.pt) +
+      ggplot2::facet_grid(~"|t| rank") +
+      ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = 0, labels = "") +
+      ggplot2::labs(x = " ", y = NULL) + msp_theme(6.5) +
+      ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+        axis.text.y = ggplot2::element_blank(), strip.background = ggplot2::element_blank(),
+        strip.text = ggplot2::element_text(size = 6),
+        plot.margin = ggplot2::margin(1, 1, 1, 0, "mm"))
+    patchwork::wrap_plots(pts, rnk, nrow = 1, widths = c(3.6, 1))
+  }
+  plot <- patchwork::wrap_plots(column_plot(d[d$column == 1L, ]),
+    column_plot(d[d$column == 2L, ]), nrow = 1)
+  msp_panel(plot, list(species = d), 140, 42)
 }
 
 msp_diet_reference <- function(io, paths) {

@@ -28,7 +28,7 @@ FONT=os.path.expanduser('~/.local/share/fonts/arial/')
 # S8, old S8-S19 shifted to S9-S20, and the MALDI and human-zonation figures
 # swapped (old S20 -> S22, old S21 stays at S21).
 FIGS={
- 1:['A','B','C','D','E','F','G','H'],   # S1I exists as a panel but has no page room here; see TASKS 20
+ 1:['A','B','C','D','E','F','G','H','I'],
  2:['A','B','C','D'],
  3:['A','B'],
  4:['A-D','E'],
