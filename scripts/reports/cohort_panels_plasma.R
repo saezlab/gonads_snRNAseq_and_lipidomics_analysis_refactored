@@ -158,7 +158,10 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    ggplot2::geom_point(ggplot2::aes(colour = direction), size = .9, stroke = 0, alpha = .32,
+    # 20 December 2026, James: the species points keep the size and opacity they had before the
+    # emphasis pass (1.1 and .85, not .9 and .32). The class-mean crossbars stay in the foreground,
+    # so the two layers now carry comparable weight rather than the means leading.
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
     ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, y = class, xmin = value, xmax = value,
         colour = direction), width = .66, linewidth = .5, middle.linewidth = 0) +
