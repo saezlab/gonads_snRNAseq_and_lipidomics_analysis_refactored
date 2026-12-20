@@ -55,22 +55,31 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
   } else {
     contrasts <- contrasts[c("mouse", "sex")]
   }
-  chain <- dplyr::transmute(species, n_acyl, mouse = fcg_log2FC, sex = human_sex_log2, meno = human_meno_log2) |>
+  # 20 December 2026: bars replaced by one point per matched sum composition, with the bin mean as a
+  # short rule. A bar averaged 1-3 compositions and 4 of the 11 bins hold a single species, which the
+  # bar form hid. Figure S3A's copy of the panel changes with it, so the two still match.
+  long <- dplyr::transmute(species, lipid, n_acyl, mouse = fcg_log2FC, sex = human_sex_log2,
+      meno = human_meno_log2) |>
     tidyr::pivot_longer(cols = dplyr::all_of(names(contrasts)), names_to = "contrast", values_to = "log2FC") |>
+    dplyr::mutate(contrast = factor(contrast, levels = names(contrasts)))
+  chain <- long |>
     dplyr::group_by(contrast, n_acyl) |>
     dplyr::summarise(log2FC = mean(log2FC), matched_compositions = dplyr::n(), .groups = "drop") |>
-    dplyr::mutate(contrast = factor(contrast, levels = names(contrasts)),
-      highlighted = n_acyl == ifelse(contrast == "mouse", 22L, 24L))
+    dplyr::mutate(highlighted = n_acyl == ifelse(contrast == "mouse", 22L, 24L))
   band <- chain[chain$highlighted, ]
   stopifnot(nrow(band) == length(contrasts), all(band$log2FC > 0))
-  plot <- ggplot2::ggplot(chain, ggplot2::aes(n_acyl, log2FC)) +
+  plot <- ggplot2::ggplot(long, ggplot2::aes(n_acyl, log2FC)) +
     ggplot2::geom_rect(data = band, ggplot2::aes(xmin = n_acyl - .5, xmax = n_acyl + .5, ymin = -Inf, ymax = Inf),
       inherit.aes = FALSE, fill = "grey90") +
-    ggplot2::geom_col(ggplot2::aes(fill = ifelse(log2FC > 0, "positive", "negative")), width = .75) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
+    ggplot2::geom_segment(data = chain[chain$matched_compositions > 1L, ],  # a mean of one species is the point
+      ggplot2::aes(x = n_acyl - .33, xend = n_acyl + .33, y = log2FC, yend = log2FC),
+      inherit.aes = FALSE, colour = "grey15", linewidth = .3) +
+    ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
+      alpha = .9, position = ggplot2::position_jitter(width = .13, height = 0, seed = 1)) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
-    ggplot2::scale_fill_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = if (supplementary) seq(14, 24, 2) else c(14, 18, 22)) +
+    ggplot2::scale_colour_manual(values = palette, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = seq(14, 24, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
     ggplot2::labs(x = "N-acyl carbons", y = if (supplementary) "log2 ratio" else msp_axis_title("SM", "log2 ratio"),
       title = if (supplementary) "SM chain length") +
@@ -123,7 +132,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    ggplot2::geom_point(ggplot2::aes(colour = direction), size = .55, stroke = 0, alpha = .85,
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .22, width = 0, seed = 1)) +
     ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, xmin = value, xmax = value),
       width = .62, linewidth = .3, colour = "grey15", middle.linewidth = 0) +
