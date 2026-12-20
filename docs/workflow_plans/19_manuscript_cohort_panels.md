@@ -641,7 +641,6 @@ S20C belongs in the consolidated verified replay index.
 
 [1J](../../results/current_panels.md#fig1j),
 [1K](../../results/current_panels.md#fig1k),
-[1L](../../results/current_panels.md#fig1l),
 [S3A](../../results/current_panels.md#figs3a) and
 [Table S3b](../../results/current_panels.md#tables3) belong to
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
@@ -682,21 +681,34 @@ lipids in mice and plasma lipids in humans.
 
 | Panel | Plotted values |
 | --- | --- |
-| 1J | Mouse gonadal effect against the human menopause effect. Points, Spearman correlation and sign agreement use all 270 matches. |
+| 1J | One row per lipid class, every matched species a point and the class mean a crossbar, for the mouse sex effect and both human contrasts. |
 | 1K | Mouse and human sex effects for 21 matched sphingomyelin compositions averaged into 11 N-acyl carbon bins, assuming d18:1. Shaded bands identify mouse C22 and human C24. |
-| 1L | Back-transformed mean log2 effects over matches within each of 21 classes. The panel also gives each class's matched count and the direction-agreement percentage for each human contrast against mouse. |
-| S3A | Mouse versus human species-level sex and menopause scatterplots, the 11 sphingomyelins with one total double bond, and the same class summaries as 1L. |
+| S3A | Mouse versus human species-level sex and menopause scatterplots, the 11 sphingomyelins with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 
-The source CSVs retain James's Spearman p-value methods, asymptotic for 1J and
-AS 89 for S3A's untied ranks. The menopause comparison uses the same
-coefficient and direction agreement in both panels.
+20 December 2026: the mouse-against-human-menopause scatter was dropped from
+Figure 1, the class panel took its letter, and the class panel was redrawn in
+the style of Figure 1D. Figure S3A keeps both scatters and the bar form of the
+class summary, so nothing left the paper. The scatters' source CSVs retain
+James's Spearman p-value methods, AS 89 for S3A's untied ranks.
+
+Figure 1J shows Figure 1D's classes in Figure 1D's order, read from the
+Workflow 03 enrichment CSV that Figure 1D itself reads, so the two panels can
+be compared row by row. Ether species are lumped back into PC, PE, LPC and
+LPE, where `harmonised_lipid_class()` and Figure 1D already count them; the
+Beyene matching splits them out by headgroup. Of the 270 matches, 264 fall in
+14 of Figure 1D's 20 classes. The remaining 6 are in GM3, Hex2Cer and Hex3Cer,
+which are below `lipid_class_min_species` and so absent from Figure 1D; they
+are dropped rather than folded into HexCer, which would make the HexCer row
+mean something Figure 1D's does not. Six of Figure 1D's classes have no human
+match and are not drawn.
 
 The verified replay reproduces all 270 Table S3b rows from James's source and
-matches all 1,254 released mouse log2 effects within `1.3e-14`. Figure 1J
-reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement.
+matches all 1,254 released mouse log2 effects within `1.3e-14`. Figure S3A
+reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement for the
+menopause comparison.
 The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`
-under section 01, the four sets of graphics and plotted CSVs, and the FCG
-roster and matching audit with S3A. `panel_inputs.csv` links the six input files
+under section 01, a set of graphics and plotted CSVs per panel, and the FCG
+roster and matching audit with S3A. `panel_inputs.csv` links the input files
 to each panel. `input_sha256.csv` records the workbook sources and all input
 hashes. The [mouse liver replay](#published-mouse-liver-lipid-comparison)
 exports Table S3a from its own source files.

@@ -82,10 +82,66 @@ plasma_sm_panel <- function(matched, palette, supplementary = FALSE) {
   msp_panel(plot, list(sm_species = species, sm_chain_summary = chain), if (supplementary) 39 else 68, 66)  # 1K widened when 1J was dropped
 }
 
-# Figure 1J (the class panel, 1L before 20 December 2026) shows the class means only; the per-class n
-# and direction agreement stay in its source data.
-# Figure S3A keeps them as a text block beside the bars (agreement = TRUE).
-plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
+# The FCG lipidome writes ether species as PC(O-34:1), so harmonised_lipid_class() already counts them
+# inside PC/PE/LPC/LPE and Figure 1D shows them there. The Beyene matching splits them out by headgroup;
+# this puts them back, so Figure 1J and Figure 1D share one class vocabulary.
+plasma_ether_lump <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-" = "LPE")
+
+# Figure 1J (the class panel, 1L before 20 December 2026) in the style of Figure 1D: one row per lipid
+# class, every matched species a point, the class mean a crossbar. Rows are Figure 1D's classes in
+# Figure 1D's order (class_order is the Workflow 03 enrichment file Figure 1D itself reads), so the two
+# panels can be read against each other. A discrete y axis fills from the bottom, so the enrichment
+# file's own order - TG first - puts Cer at the top as in Figure 1D. Rows Figure 1D has but the human
+# match does not are dropped, leaving 14 of its 20.
+#
+# Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer and GM3, 1-3 matched species each - are
+# dropped, not folded into HexCer. They are distinct classes in the FCG export (lactosyl- and
+# trihexosylceramide, and a ganglioside); Figure 1D keeps them apart from its 24 hexosylceramide
+# species, and folding them would make this panel's HexCer row mean something Figure 1D's does not.
+# They are absent from Figure 1D because they fall below lipid_class_min_species, not because they are
+# unmeasured or weak: in the FCG liver the three Hex3Cer species reach t = -11.2, -10.0 and -7.4.
+plasma_class_species_panel <- function(matched, palette, class_order) {
+  species <- matched[, c("class", "lipid", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
+  species$class <- ifelse(species$class %in% names(plasma_ether_lump),
+    plasma_ether_lump[species$class], species$class)
+  rows <- unique(utils::read.csv(class_order, stringsAsFactors = FALSE)$lipid_class)
+  dropped <- sort(setdiff(unique(species$class), rows))
+  species <- species[species$class %in% rows, ]
+  species$class <- droplevels(factor(species$class, levels = rows))
+  stopifnot(nrow(species) > 0L, nlevels(species$class) == 14L, length(dropped) == 3L)
+  message("Figure 1J: ", nrow(species), " species in ", nlevels(species$class), " of Figure 1D's ",
+    length(rows), " classes; dropped (not in Figure 1D): ", paste(dropped, collapse = ", "), ".")
+
+  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmen / women",
+    human_meno_log2 = "Human plasma\npost / pre")
+  long <- do.call(rbind, lapply(names(contrasts), function(k)
+    data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
+      contrast = factor(k, levels = names(contrasts)))))
+  long$direction <- ifelse(long$value > 0, "positive", "negative")
+  means <- stats::aggregate(value ~ class + contrast, long, mean)
+  n_species <- table(species$class)
+
+  plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_point(ggplot2::aes(colour = direction), size = .55, stroke = 0, alpha = .85,
+      position = ggplot2::position_jitter(height = .22, width = 0, seed = 1)) +
+    ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, xmin = value, xmax = value),
+      width = .62, linewidth = .3, colour = "grey15", middle.linewidth = 0) +
+    ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
+    ggplot2::scale_colour_manual(values = palette, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
+    ggplot2::scale_y_discrete(labels = function(x) sprintf("%s (%d)", x, n_species[x])) +
+    ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(7) +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
+      strip.background = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
+      panel.spacing.x = grid::unit(1.4, "mm"))
+  # Widened when the species scatter was dropped from the row (20 December 2026).
+  msp_panel(plot, list(species = species, class_means = means), 99, 66)
+}
+
+# Figure S3A keeps the class means as bars with the per-class n and direction agreement beside them.
+plasma_class_panel <- function(matched, palette) {
   classes <- matched |>
     dplyr::group_by(class) |>
     dplyr::summarise(n = dplyr::n(), mouse_pct = 100 * (2^mean(fcg_log2FC) - 1),
@@ -122,15 +178,14 @@ plasma_class_panel <- function(matched, palette, agreement_text = TRUE) {
     ggplot2::labs(x = " ", y = NULL) + theme +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 2, 2, 0, "mm"))
-  # The class panel: widened when the species scatter was dropped from the row (20 December 2026).
-  if (!agreement_text) return(msp_panel(means, list(classes = classes), 99, 66))
   plot <- patchwork::wrap_plots(means, concordance, nrow = 1, widths = c(3, 1.1))
   msp_panel(plot, list(classes = classes), 78, 66)
 }
 
 plasma_cohort_panels <- function(input, panels, overrides = character()) {
   books <- c("sex-effects" = "journal.pbio.3000870.s024.xlsx", "figure-data" = "journal.pbio.3000870.s037.xlsx")
-  paths <- c(cohort_paths(input, books, overrides), fcg_lipidome_inputs())
+  paths <- c(cohort_paths(input, books, overrides), fcg_lipidome_inputs(), "class-order" = analysis_current(
+    "01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"))
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   stopifnot(!any(dir.exists(paths)))
   dois <- c("sex-effects" = "https://doi.org/10.1371/journal.pbio.3000870.s024",
@@ -153,11 +208,12 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
       dois[["sex-effects"]], dois[["figure-data"]]))
   colors <- get_color_palette("gonadal")
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]])
-  if (any(c("1J", "S3A") %in% panels)) classes <- plasma_class_panel(matched, palette)
+  if ("S3A" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel
   # took its letter, so 1J is the class panel and 1K keeps its own. Figure S3A still
-  # draws both scatters through plasma_scatter_data()/plasma_scatter_plot().
-  if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_panel(matched, palette, agreement_text = FALSE)
+  # draws both scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the
+  # bar form of the class panel with its agreement text.
+  if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
   if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sm_panel(matched, palette)
   if ("S3A" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
