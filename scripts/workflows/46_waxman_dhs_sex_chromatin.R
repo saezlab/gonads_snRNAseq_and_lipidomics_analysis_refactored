@@ -49,6 +49,11 @@ OUT <- opt("output", "results/revision_controls/task11_waxman_dhs")
 PUB <- opt("public", "data/public/task11_waxman_dhs")
 DL <- path.expand(opt("downloads", "~/public_data_downloads/task11_waxman_dhs"))
 STAGE <- opt("stage", "all")
+# The two supplementary-table sheets this workflow contributes to Table S32, which
+# already holds the GH/STAT5 public reanalysis (Workflow 25). Written from the same
+# objects as enrichment_tests.csv and gene_level_table.csv in the same run, so the
+# published table and the control directory cannot drift apart.
+SUPP <- opt("supptable", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables")
 FLANK <- as.integer(opt("flank", "10000"))   # identical to Figure S7E
 SEED <- as.integer(opt("seed", "20261219"))
 MAX_PUBLIC_BYTES <- 50000000L
@@ -683,6 +688,21 @@ gene_tab <- uni[, c("gene", "logFC_testes_vs_ovaries", "t", "adj_P", "bias", "AR
                     "dhs_male_stat", "dhs_male_rob", "dhs_female_rob", "dhs_stat5", "dhs_sexindep",
                     "score_sex", "score_ghpulse", "score_hypox", "score_gh240")]
 w(gene_tab, "gene_level_table.csv")
+
+# Table S32, sheet "sex-biased liver chromatin": the same two tables under their
+# supplementary-table names, so every chromatin number in the manuscript is
+# readable from a published file.
+if (nzchar(SUPP)) {
+  dir.create(SUPP, recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(enr_tab[, c("test_id", setdiff(names(enr_tab), "test_id"))],
+                   file.path(SUPP, "TableS32_sex_biased_liver_chromatin_tests.csv"),
+                   row.names = FALSE, na = "")
+  utils::write.csv(gene_tab,
+                   file.path(SUPP, "TableS32_sex_biased_liver_chromatin_genes.csv"),
+                   row.names = FALSE, na = "")
+  cat(sprintf("\nTable S32 sheets written to %s (%d tests, %d genes)\n",
+              SUPP, nrow(enr_tab), nrow(gene_tab)))
+}
 
 dhs_out <- dhs[, c("dhs_id", "chr", "start", "end", "sex_spec", "sex", "robust", "gh_class", "dynamic",
                    "stat5_flag", "stat5_sex", "stat5_bound", "dhs_class", "target_gene", "tss_dist",
