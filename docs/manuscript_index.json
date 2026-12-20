@@ -3818,13 +3818,13 @@
       ],
       "assets": [
         "scripts/reports/pnpla3_candidate_panels.R",
+        "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3_per_mouse_expression.csv",
         "results/current/03_sphingolipid_chain_length_and_sex_bias/pnpla3/tables/pnpla3_regulation_contrasts.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS4_GDX_sciRNAseq.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_p14_gonad_dependent_sex_bias.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv"
       ],
-      "note": "Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Seven contrasts, four saved fits, one statistic: the hepatocyte limma t. Gonadal sex -3.64 against chromosomal sex -0.89, which is drawn grey because it is null; the sex effect at P14 is +3.18, i.e. the adult female bias is absent before puberty and the point estimate reverses (Table S9 ci_excludes_adult TRUE); gonadectomy raises it in both sexes (+2.03 male, +2.14 female); testosterone in females -2.77 and oestradiol in males +2.41. The two hormone contrasts are nominal only (adj.P 0.60 and 0.55) and the legend says so. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. 58 x 50 mm."
+      "note": "Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Redrawn the same evening (James: \"i want to show biological replicates as points, and i dont want to show so many datasets. drop the chromosomal sex and P14\"): five two-group comparisons with one point per mouse, from two cohorts only - gonadal sex in the 43 FCG mice, and gonadectomy in each sex plus testosterone and estradiol add-back in gonadectomised males in the 38-mouse csb177 hormone replacement cohort. Points are hepatocyte pseudobulk CPM scaled to the largest mouse this panel draws from each cohort; nothing is refitted, so the printed p values are the saved fits' (FCG 7.5e-04 from ttop_full_long.csv, the fit behind Table S3; gonadectomy 0.051 female and 0.040 male, testosterone 0.62, estradiol 0.022, all Table S10a). The hormone and gonadectomy p values are nominal. Chromosomal sex (-0.89, null) and the P14 cohort (+3.18, the adult bias absent before puberty) were dropped from the panel on 20 December and remain in Tables S3 and S9. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. 100 x 50 mm."
     },
     {
       "refs": [

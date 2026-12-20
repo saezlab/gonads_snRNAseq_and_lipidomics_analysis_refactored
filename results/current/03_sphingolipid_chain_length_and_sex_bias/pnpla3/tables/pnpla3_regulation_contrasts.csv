@@ -1,8 +1,6 @@
-"contrast","t","direction"
-"Gonadal sex, adult",-3.64005162003429,"female"
-"Chromosomal sex",-0.890171337093828,"null"
-"Gonadal sex, P14",3.17612360022722,"male"
-"Gonadectomy, male",-2.03096263907777,"female"
-"Gonadectomy, female",2.14092791369561,"male"
-"Testosterone in females",-2.76997273056499,"female"
-"Oestradiol in males",-2.4050113799647,"female"
+"facet","contrast","source","t","p_value"
+"Gonadal sex","Testes vs Ovaries","Table S3 fit (ttop_full_long.csv)",-3.64005162003429,0.00074597774388568
+"Gonadectomy, female","f_gdx_vs_sham","Table S10a",2.02080682002004,0.0513730437382496
+"Gonadectomy, male","m_gdx_vs_sham","Table S10a",2.13840140296172,0.0398846934008619
+"Testosterone","m_testo_vs_veh","Table S10a",0.504752308670933,0.617045934549265
+"Estradiol","m_e2_vs_veh","Table S10a",2.4050113799647,0.0218657315424808

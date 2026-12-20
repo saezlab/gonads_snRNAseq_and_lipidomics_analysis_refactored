@@ -494,7 +494,7 @@ PANELS = [
  ("4", "D", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4D"),
  ("4", "E", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4E"),
  ("4", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
- ("3", "A", "Pnpla3 hepatocyte regulation: gonadal and chromosomal sex, puberty, gonadectomy, hormone replacement", ["FCG_RNA", "GDX_RNA", "P14", "GDX_HR"], "-", "Fig3A"),
+ ("3", "A", "Pnpla3 hepatocyte expression: gonadal sex, gonadectomy in each sex, testosterone and estradiol add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "Fig3A"),
  ("3", "B", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "Fig3B"),
  ("3", "C", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3C"),
  ("3", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "schematic", "Fig3D"),
