@@ -1,4 +1,4 @@
-# FCG hepatocyte nucleus assignments and composition (4A, S17B, S17C, S19A; Table S22).
+# FCG hepatocyte nucleus assignments and composition (5A, S17B, S17C, S19A; Table S22).
 fcg_zone_labels <- c("Pericentral", "Periportal")
 fcg_gonad_labels <- c(Ovaries = "Gonadal female", Testes = "Gonadal male")
 
@@ -74,7 +74,9 @@ fcg_composition_panel <- function(d) {
   tests <- dplyr::group_modify(dplyr::group_by(points, zone),
     function(g, key) fcg_fraction_test(g$proportion, g$gonadal_type))
   rows <- c("Testes_Periportal", "Testes_Pericentral", "Ovaries_Pericentral", "Ovaries_Periportal")
-  row_labels <- c("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP")
+  # The row labels ("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP") were dropped on 20 December 2026 at
+  # James's request. The rows keep their order and their gonad-by-zone fill, which is what identifies
+  # them; the labelling is added in Illustrator.
   colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
   points$row <- factor(points$gonad_zone, levels = rows)
   stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
@@ -95,14 +97,14 @@ fcg_composition_panel <- function(d) {
     ggplot2::geom_text(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
       inherit.aes = FALSE, angle = -90, vjust = 0, family = manuscript_panel_font, size = 6.5 / ggplot2::.pt) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_y_discrete(labels = row_labels) +
+    ggplot2::scale_y_discrete(labels = NULL) +
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
     ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
     # The axis title is set as a plot title centred on the whole 40 mm panel: centred on the plot area,
     # as an axis title is, its first line would run past the right edge.
     ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme() +
-    ggplot2::theme(axis.text.y = ggplot2::element_text(colour = unname(colours), size = 7),
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(),
       axis.ticks.y = ggplot2::element_blank(),
       plot.title = ggplot2::element_text(size = 7, hjust = .5, lineheight = .95, margin = ggplot2::margin(b = 1.5, unit = "mm")),
       plot.title.position = "plot",
