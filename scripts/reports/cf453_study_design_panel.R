@@ -7,6 +7,9 @@
 #   size      length scales with the cube root of the mean liver weight, so drawn volume scales with weight
 #   droplets  number scales with the mean macrovesicular steatosis score (0 on SD in both sexes)
 # Droplet positions are random and carry no information. The liver and the instrument are redrawn from the icons in Figure 1A.
+# The two arrows into the assays were doubled in length on 2026-12-20 (arms -7.4 to -16.4 rather than -7.4 to -11.9);
+# the instrument, the UMAP and their labels moved down by the same 4.5 mm and the panel grew from 70.5 to 75 mm tall,
+# so every other gap and every drawn size is unchanged.
 # The UMAP is the real embedding of the 345,861 reprocessed nuclei, drawn here from
 # data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz} - the same two files Figure S25A uses.
 # Hepatocytes are black and every other cell type one grey, so the thumbnail says which nuclei the rest of Figure 6
@@ -142,16 +145,16 @@ sdp_plot <- function(g, umap) {
   middle <- mean(centre)
   scale <- 13.6 / 820
   for (part in sdp_instrument()) {
-    at <- data.frame(x = centre[1L] - .3 + (part$xy[, 1L] - 411) * scale, y = -19.2 - (part$xy[, 2L] - 330) * scale)
+    at <- data.frame(x = centre[1L] - .3 + (part$xy[, 1L] - 411) * scale, y = -23.7 - (part$xy[, 2L] - 330) * scale)
     p <- p + ggplot2::geom_polygon(data = at, ggplot2::aes(x, y), fill = part$fill)
   }
   wide <- 13.4; tall <- wide * nrow(umap) / ncol(umap)
   if (tall > 12.6) { wide <- wide * 12.6 / tall; tall <- 12.6 }
-  p <- p + ggplot2::annotation_raster(umap, centre[2L] - wide / 2, centre[2L] + wide / 2, -19.4 - tall / 2, -19.4 + tall / 2, interpolate = FALSE) +
+  p <- p + ggplot2::annotation_raster(umap, centre[2L] - wide / 2, centre[2L] + wide / 2, -23.9 - tall / 2, -23.9 + tall / 2, interpolate = FALSE) +
     ggplot2::annotate("segment", x = middle, xend = middle, y = -4, yend = -7.4, linewidth = .3) +
-    ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-11.9, -7.4, -7.4, -11.9), linewidth = .3,
+    ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-16.4, -7.4, -7.4, -16.4), linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.5, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
-    text(data = data.frame(x = centre, y = -29, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
+    text(data = data.frame(x = centre, y = -33.5, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
   p + text(data = heads, ggplot2::aes(cx, top + 5.7, label = name), size = 7, fontface = "bold", vjust = .5) +
     ggplot2::geom_point(data = heads, ggplot2::aes(cx - 1.9, top + 1.8, fill = fill), shape = 21, size = 1.3, stroke = .35) +
     text(data = heads, ggplot2::aes(cx - .6, top + 1.8, label = diet), size = 6.5, hjust = 0) +
@@ -160,14 +163,25 @@ sdp_plot <- function(g, umap) {
     text(data = data.frame(x = left + box + gap / 2, y = top + 10.9), ggplot2::aes(x, y, label = "32 weeks on diet"), size = 7) +
     text(data = data.frame(x = left + box + gap / 2, y = -1.9), ggplot2::aes(x, y, label = "n = 7 mice per group"), size = 6.5) +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-32.4, top + 12.5), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9, top + 12.5), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }
 
 # The UMAP thumbnail: the real embedding, rendered to a raster here rather than read from a stored image, so the panel
-# stays reproducible from the two tracked nucleus files. Hepatocytes black, every other cell type one grey. Drawn in a
-# random order so no cell type is systematically painted over another, and off-screen at 300 dpi because the thumbnail
-# occupies about 13 mm in the finished panel and a vector layer of 345,861 points cannot be opened in Illustrator.
+# stays reproducible from the two tracked nucleus files. Hepatocytes carry the panel's own sex colours - female red,
+# male blue, the same two values as the livers above - and everything else is one grey, so the thumbnail says both
+# which nuclei the rest of Figure 6 uses and that the two hepatocyte lobes are the sexes. Drawn in a random order so
+# neither sex is systematically painted over the other, and off-screen at 300 dpi because the thumbnail occupies about
+# 13 mm in the finished panel and a vector layer of 345,861 points cannot be opened in Illustrator.
+#
+# The one hepatocyte-labelled cluster held out of the sex colouring is res-0.03 cluster 7 (2,847 nuclei, median
+# UMAP 1 = 12.80), the small island at the far right. It is the cluster that carries low-level immune and endothelial
+# marker detection alongside its hepatocyte markers (Figure S25B: Ptprc .08, Adgre1 .07, Clec4g .16, Reln .17), it sits
+# apart from both lobes, and it is left grey with the other cell types so the thumbnail shows two blocks of colour and
+# nothing else. Named by cluster rather than by a coordinate box so the rule cannot drift with the embedding.
+sdp_umap_grey <- "#B3B3B3"
+sdp_umap_offlobe_cluster <- 7L
+
 sdp_umap_raster <- function(coords = "data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz",
                             nuclei = "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
                             fallback = "data/cohorts/cf453/artwork/umap_icon.png") {
@@ -176,17 +190,25 @@ sdp_umap_raster <- function(coords = "data/cohorts/cf453/reprocessed/umap_coordi
     return(grDevices::as.raster(png::readPNG(fallback)))
   }
   xy <- utils::read.csv(coords, stringsAsFactors = FALSE)
-  ct <- utils::read.csv(nuclei, stringsAsFactors = FALSE)[, c("X", "sample", "cell_type")]
+  ct <- utils::read.csv(nuclei, stringsAsFactors = FALSE)[, c("X", "sample", "cell_type", "sex")]
   d <- merge(xy, ct, by = c("X", "sample"))
-  stopifnot(nrow(d) == nrow(xy))
+  stopifnot(nrow(d) == nrow(xy), "cluster" %in% names(d))
+  sexes <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("female", "male"))
+  hep <- d$cell_type == "Hepatocytes" & d$cluster != sdp_umap_offlobe_cluster
+  stopifnot(all(d$sex[hep] %in% names(sexes)))
+  colour <- ifelse(hep, sexes[d$sex], sdp_umap_grey)
+  message(sprintf("UMAP thumbnail: %d female and %d male hepatocyte nuclei coloured, %d nuclei grey (%d of them cluster %d)",
+                  sum(hep & d$sex == "female"), sum(hep & d$sex == "male"), sum(!hep),
+                  sum(d$cell_type == "Hepatocytes" & d$cluster == sdp_umap_offlobe_cluster), sdp_umap_offlobe_cluster))
   set.seed(1L)
-  d <- d[sample.int(nrow(d)), ]
-  colour <- grDevices::adjustcolor(ifelse(d$cell_type == "Hepatocytes", "#000000", "#B3B3B3"), alpha.f = .35)
+  shuffle <- sample.int(nrow(d))
+  d <- d[shuffle, ]; colour <- colour[shuffle]
   file <- tempfile(fileext = ".png")
   on.exit(unlink(file), add = TRUE)
   grDevices::png(file, width = 1000L, height = 1000L, res = 300L, bg = "white", type = "cairo")
   old <- graphics::par(mar = c(0, 0, 0, 0))
-  graphics::plot(d$umap_1, d$umap_2, pch = 16L, cex = .12, col = colour, asp = 1, axes = FALSE, ann = FALSE)
+  graphics::plot(d$umap_1, d$umap_2, pch = 16L, cex = .12, asp = 1, axes = FALSE, ann = FALSE,
+                 col = grDevices::adjustcolor(colour, alpha.f = .35))
   graphics::par(old)
   grDevices::dev.off()
   grDevices::as.raster(png::readPNG(file))
@@ -200,7 +222,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 70.5)
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 75)
   print(groups)
 }
 sdp_run()

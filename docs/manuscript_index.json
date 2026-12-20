@@ -978,7 +978,7 @@
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, hepatocytes black and every other cell type one grey, rendered by sdp_umap_raster() from the same two files as Figure S25A; it replaced the hand-drawn icon on 2026-12-20. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
+      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the same two files as Figure S25A; it replaced the hand-drawn icon on 2026-12-20. Hepatocytes carry the panel's own sex colours (female red, male blue) and every other nucleus is grey, including the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7, the far-right island. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
     },
     {
       "refs": [
