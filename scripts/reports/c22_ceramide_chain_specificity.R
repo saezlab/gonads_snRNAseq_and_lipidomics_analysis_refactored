@@ -371,7 +371,10 @@ p_3i <- ggplot(load_m, aes(species, arm)) +
   ## As in 3J, the treatments are the unlabelled rows and the x axis carries the title.
   labs(x = "Measured species", y = NULL) +
   msp_theme() +
-  theme(axis.text.x = element_text(size = 6.5),
+  ## The species labels are set at 45 degrees because the panel is now narrower than it is
+  ## tall (James, 20 December 2026: "also for I and J pls, tall and narrow"); horizontal,
+  ## three of them do not fit across the matrix.
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 6.5),
         axis.text.y = element_text(size = 6.5),
         legend.position = "top", legend.direction = "horizontal",
         legend.justification = "left", legend.title = element_text(size = 6.5),
@@ -379,7 +382,7 @@ p_3i <- ggplot(load_m, aes(species, arm)) +
         legend.margin = margin(0, 0, 0, 0),
         legend.box.spacing = unit(1.2, "mm"))
 
-manuscript_panel_graphics(p_3i, file.path(panel_main, "Figure3I"), 62, 50)
+manuscript_panel_graphics(p_3i, file.path(panel_main, "Figure3I"), 46, 62)
 
 ## ---- 3J: C22 is the only applied chain that changed transcription ----------
 ##
@@ -411,7 +414,8 @@ p_3j <- ggplot(applied, aes(total, arm)) +
   msp_theme() +
   theme(axis.text.y = element_text(size = 6.5))
 
-manuscript_panel_graphics(p_3j, file.path(panel_main, "Figure3J"), 49.6, 30)
+## Tall and narrow, with the applied chains still down the left (James, 20 December 2026).
+manuscript_panel_graphics(p_3j, file.path(panel_main, "Figure3J"), 46, 52)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 

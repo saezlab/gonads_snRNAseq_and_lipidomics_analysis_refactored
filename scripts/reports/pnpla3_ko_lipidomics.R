@@ -131,12 +131,15 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   scale_x_continuous(limits = c(-x_max, x_max), breaks = seq(-6, 6, 3),
                      labels = msp_sparse_labels(c(-6, 0, 6))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.16))) +
-  facet_wrap(~ facet) +
+  ## Portrait, the two contrasts stacked (James, 20 December 2026: "pls do the same for C",
+  ## after asking for B and F to be "longer than they are wide"). The contrasts keep their
+  ## shared axes; only the direction they are laid out in changed.
+  facet_wrap(~ facet, ncol = 1) +
   labs(x = "Lipid log2 fold change", y = "\u2212log10 BH q") +
   msp_theme() +
-  theme(panel.spacing.x = unit(2.4, "mm"), strip.text = element_text(size = 6.5, lineheight = 1.05))
+  theme(panel.spacing.y = unit(2.4, "mm"), strip.text = element_text(size = 6.5, lineheight = 1.05))
 
-manuscript_panel_graphics(p_3c, file.path(PANEL, "Figure3C"), 62, 50)
+manuscript_panel_graphics(p_3c, file.path(PANEL, "Figure3C"), 52, 78)
 
 cat(sprintf("Pnpla3 KO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
             paste(sprintf("%s %d", GROUPS, as.integer(table(samples$group))), collapse = ", ")))

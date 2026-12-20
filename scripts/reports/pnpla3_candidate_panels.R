@@ -264,18 +264,20 @@ p_a <- ggplot(points, aes(scaled, y, group = y)) +
   ## coord_cartesian (which clips) and not by the scale (which would drop them).
   scale_x_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
   scale_y_continuous(breaks = tick$y, labels = as.character(tick$group_label)) +
-  coord_cartesian(xlim = c(-0.02, 1.70), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
+  coord_cartesian(xlim = c(-0.02, 1.90), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
                   expand = FALSE, clip = "off") +
   labs(y = NULL, x = sprintf("<span style='color:%s'>***Pnpla3***</span> expression (max-normalised)", FEMALE)) +
   msp_theme() + msp_markdown_titles("x") +
   theme(axis.text.y = element_text(size = 6.5),
         plot.margin = margin(2, 2, 2, 21, "mm"))
 
-## 91 mm wide and 150 pt (52.9 mm) tall, the space the panel has in the assembled
-## figure (James, 20 December 2026). The panel lost 13 mm of width in that move, so the
-## left margin came down from 30 mm to 21 mm and the x range went out to 1.70, which is
-## what keeps the widest p value inside the page and the pair labels clear of the ticks.
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 91, 150 / 72 * 25.4)
+## Portrait, taller than it is wide (James, 20 December 2026: "please rotate B and F so
+## they are longer than they are wide ... with the groups down the left and the gene
+## expression along the bottom"), so the layout is the one he asked for earlier and only
+## the panel's shape changed: 80 x 105 mm, after 91 x 52.9 mm and 104 x 56 mm the same day.
+## The left margin (21 mm) carries the comparison labels and the x range runs to 1.90, which
+## is what keeps the widest p value, 7.5 x 10^-4, inside the page at this width.
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 80, 105)
 
 cat(sprintf("Figure 3B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))

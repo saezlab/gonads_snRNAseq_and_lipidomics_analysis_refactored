@@ -85,8 +85,8 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3E: how deep the two enzyme knockdowns of Figure 3F actually went, in the format
-# of Figure 4D. CSB334 has one well per siRNA in each of four replicate sets; the points are
+# Figure 3F: how deep the two enzyme knockdowns of Figure 3G actually went, in the format
+# of Figure 4D (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
 # expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
@@ -116,8 +116,42 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cers6 = unname(GONADAL_COLORS[["Ovaries"]]), Elovl1 = unname(GONADAL_COLORS[["Testes"]]))
-  assay_scaled_box(points, tests, colours[names(genes)], "Gene expression\n(max-normalised)",
-    49.6, 42, italic = TRUE)
+  ## Rotated on 20 December 2026 (James: "please rotate B and F so they are longer than they
+  ## are wide ... with the groups down the left and the gene expression along the bottom"),
+  ## so this panel reads like Figure 3B beside it: Ctrl and KD are rows, expression runs along
+  ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
+  ## than through assay_scaled_box() because that helper draws every other dosage panel in the
+  ## paper (4D, S14C, S15B, S15D, S16A, 6E) and none of those was asked to turn.
+  colours <- colours[names(genes)]
+  p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
+    sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
+  strips <- stats::setNames(sprintf("<span style='color:%s'>***%s***</span>", colours, names(colours)),
+    names(colours))
+  points$row <- factor(points$group, levels = rev(levels(points$group)))  # Ctrl on top
+  bracket_x <- 1.12
+  bracket <- data.frame(facet = rep(tests$facet, each = 4L),
+    x = rep(bracket_x + c(-0.05, 0, 0, -0.05), nrow(tests)), y = rep(c(1, 1, 2, 2), nrow(tests)))
+  labels <- data.frame(facet = tests$facet, x = bracket_x + 0.06, y = 1.5, label = p_label)
+  plot <- ggplot2::ggplot(points, ggplot2::aes(scaled, row, fill = facet)) +
+    ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2,
+      orientation = "y") +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0, height = .08, seed = 1L),
+      shape = 16, size = 1) +
+    ggplot2::geom_path(data = bracket, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE,
+      linewidth = .2) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+      parse = TRUE, hjust = 0, family = manuscript_panel_font, size = 7, size.unit = "pt") +
+    ggplot2::scale_x_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
+    ggplot2::coord_cartesian(xlim = c(0, 1.78), clip = "off") +
+    ggplot2::facet_wrap(ggplot2::vars(facet), ncol = 1,
+      labeller = ggplot2::as_labeller(strips)) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::labs(x = "Gene expression\n(max-normalised)", y = NULL) +
+    msp_theme() +
+    ggplot2::theme(strip.background = ggplot2::element_blank(),
+      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(0, 0, 1, 0, "mm")),
+      panel.spacing.y = grid::unit(2, "mm"))
+  msp_panel(plot, list(points = points, tests = tests), 47, 62)
 }
 
 assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {

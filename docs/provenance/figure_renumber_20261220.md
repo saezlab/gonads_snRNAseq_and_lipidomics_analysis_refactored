@@ -258,3 +258,22 @@ every row rehashed). The panel PDFs were renamed with `git mv` in descending ord
 content did not change were restored from the index, so only `Figure3B.pdf` and `Figure3I.pdf` carry
 new bytes. The Google Doc legend and the Results cross-references are shifted separately, as tracked
 suggestions.
+
+## Later the same evening: five panels turned portrait
+
+James, in three messages: *"please rotate B and F so they are longer than they are wide"*, then, asked
+which way the content should run, *"with the groups down the left and the gene expression along the
+bottom"*, then *"pls do the same for C"* and *"also for I and J pls, tall and narrow"*.
+
+| panel | was | is | how |
+|---|---|---|---|
+| 3B | 91 × 52.9 mm | **80 × 105 mm** | layout unchanged (comparisons down the left, expression along the bottom); x range out to 1.90 for the widest p value |
+| 3C | 62 × 50 mm | **52 × 78 mm** | the two volcanoes stacked instead of side by side; shared axes unchanged |
+| 3F | 49.6 × 42 mm | **47 × 62 mm** | rotated: Ctrl and KD are rows, expression along the bottom, the two genes stacked |
+| 3I | 62 × 50 mm | **46 × 62 mm** | same matrix; species labels at 45°, which is what lets three of them fit |
+| 3J | 49.6 × 30 mm | **46 × 52 mm** | same bars |
+
+3F is the only one that needed new code: `assay_scaled_box()` draws every dosage panel in the paper
+(4D, 6E, S14C, S15B, S15D, S16A) and none of those was asked to turn, so the rotated version is drawn
+in `assay_csb334_dosage()` itself rather than by adding an orientation switch to the shared helper.
+Nothing any of the five panels plots changed, and no source table changed.
