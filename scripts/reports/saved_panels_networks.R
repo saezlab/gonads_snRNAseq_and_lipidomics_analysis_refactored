@@ -48,7 +48,7 @@ msp_mofa_factors <- function(io, paths) {
       axis.ticks = ggplot2::element_blank(), legend.position = "bottom")
   gain <- ggplot2::ggplot(bars, ggplot2::aes(absolute_ULM, factor, fill = gonad)) +
     ggplot2::geom_col(position = ggplot2::position_dodge(width = .65), width = .57, colour = "grey22", linewidth = .17) +
-    ggplot2::scale_fill_manual(values = GONADAL_COLORS, name = NULL) + ggplot2::scale_x_continuous(position = "top") +
+    ggplot2::scale_fill_manual(values = GONADAL_COLORS, labels = gonad_labels, name = NULL) + ggplot2::scale_x_continuous(position = "top") +
     ggplot2::labs(x = "Gonadal enrichment (|ULM|)", y = NULL) + msp_theme(7) +
     ggplot2::theme(axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(), legend.position = "bottom")
   msp_panel(patchwork::wrap_plots(heat, gain, widths = c(1.45, 1)), list(variance = d, gonadal_enrichment = enrichment), 92, 63)
@@ -101,7 +101,7 @@ msp_sparse_network <- function(panel, io, paths) {
   nodes$bias <- ifelse(ifelse(lipids, nodes$gonadal_t, nodes$weight) > 0, "Testes", "Ovaries")
   nodes$fill <- unname(GONADAL_COLORS[nodes$bias])
   edges$opacity <- stats::approx(c(-.9403, .0032, .9467), c(133, 194, 255) / 255, edges$mor, rule = 2)$y
-  if (panel == "3B") {
+  if (panel == "4B") {
     g <- igraph::graph_from_data_frame(edges[c("node1", "node2")], directed = FALSE, vertices = nodes$node)
     layout <- withr::with_seed(3L, igraph::layout_with_graphopt(g, niter = 3000, charge = .02))
     nodes$x <- scales::rescale(layout[, 1L], to = c(.06, 1.09))
@@ -173,13 +173,13 @@ msp_sparse_network <- function(panel, io, paths) {
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = edge_width) + ggplot2::scale_alpha_identity() +
     ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = box[1L], height = box[2L],
-      colour = if (panel == "3C") "grey30" else NA_character_, linewidth = .17) +
+      colour = if (panel == "4C") "grey30" else NA_character_, linewidth = .17) +
     ggplot2::geom_polygon(data = msp_ellipse(genes, ellipse[1L], ellipse[2L]),
       ggplot2::aes(x, y, group = node, fill = fill, colour = border), linewidth = .13) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE) +
     ggplot2::theme_void(base_family = manuscript_panel_font)
-  if (panel == "3C") {
+  if (panel == "4C") {
     p <- p + ggplot2::geom_text(data = lipid_nodes, ggplot2::aes(x, y, label = label), lineheight = .91,
       colour = "white", family = manuscript_panel_font, size = 6.5, size.unit = "pt") +
       ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = label), fontface = "italic", colour = "white",
@@ -198,7 +198,7 @@ msp_sparse_network <- function(panel, io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "S14E")) {
+  if (panel %in% c("4F", "S14E")) {
     # Workflow 07 still labels the knockdown rows by their original panels: F = Cyp2d9, G = Cyp2c38. Since
     # 18 December 2026 the Cyp2c38 scatter is Figure 3F and the Cyp2d9 scatter is Figure S14E.
     letter <- c(`3F` = "G", S14E = "F")[[panel]]
@@ -220,8 +220,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
       label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
-  } else if (panel %in% c("3J", "3K")) {
-    sex <- if (panel == "3J") "female" else "male"
+  } else if (panel %in% c("4I", "4J")) {
+    sex <- if (panel == "4I") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
     data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
       reference_universe == "full" & contrast == comparison & reference_set == sex)
@@ -264,7 +264,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   msp_require(points, c("x", "t", "plot_t"), "lipid")
   stopifnot(nrow(stats) == 1L, all(is.finite(points$x) & abs(points$x) <= 1 & is.finite(points$t)),
     all(labels %in% points$lipid))
-  if (panel != "5F") {
+  if (panel != "6F") {
     correlation <- stats::cor(points$t, points$x)
     check <- correlation * sqrt((nrow(points) - 2) / (1 - correlation^2))
     stopifnot(abs(check - score) < 1e-8, abs(2 * stats::pt(-abs(check), nrow(points) - 2L) - nominal) < 1e-9)
@@ -272,13 +272,13 @@ msp_lipid_validation <- function(panel, io, paths) {
   points$labelled <- points$lipid %in% labels
   # James's Mtmr11 display trend follows the capped points. Other display trends
   # follow the original t statistics. The displayed score always comes from upstream.
-  points$trend_t <- if (panel == "5F") points$plot_t else points$t
+  points$trend_t <- if (panel == "6F") points$plot_t else points$t
   # First-submission layout: no in-panel title, the coloured gene name opens both two-line axis titles,
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
   # Figure 3 scatters (and S14E, formerly 3F): scores to two significant figures, 67 mm tall to fill the Figure 3 row
-  fig3 <- panel %in% c("3F", "3J", "3K", "S14E")
+  fig3 <- panel %in% c("4F", "4I", "4J", "S14E")
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
@@ -300,7 +300,7 @@ msp_lipid_validation <- function(panel, io, paths) {
 }
 
 msp_networks <- function(panel, io, paths) {
-  if (panel == "3A") return(msp_mofa_factors(io, paths))
-  if (panel %in% c("3B", "3C", "S13A")) return(msp_sparse_network(panel, io, paths))
+  if (panel == "4A") return(msp_mofa_factors(io, paths))
+  if (panel %in% c("4B", "4C", "S13A")) return(msp_sparse_network(panel, io, paths))
   msp_lipid_validation(panel, io, paths)
 }

@@ -28,7 +28,7 @@ COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   #
 SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
+PANELS = {"Figure5I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5J": ["PI 36:2", "PI 40:6"]}
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 7, "pdf.fonttype": 42})
 

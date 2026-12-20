@@ -12,7 +12,7 @@ manuscript_panel_pdf <- function(filename, width, height, bg) {
 
 # Panels are exported as PDF. Figure 5D also needs SVG: in Illustrator its PDF labels split into pieces. Keep
 # the list in step with SVG_PANELS in scripts/maintenance/repository_paths.py.
-manuscript_svg_panels <- "Figure5D"
+manuscript_svg_panels <- "Figure6D"
 
 # R devices write each line of a label as its own text object. Join consecutive lines that share a position and
 # style into one <text> with a <tspan> per line, so that Illustrator opens each label as one object.

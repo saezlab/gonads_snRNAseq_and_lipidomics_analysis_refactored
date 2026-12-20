@@ -280,7 +280,7 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
     title = "FCG nucleus zonation and composition", section = "04_pericentral_and_periportal_hepatocyte_bias",
     description = c("4A uses all hepatocyte nuclei per mouse. S19A uses the nuclei assigned under each rule.",
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
-  if ("4A" %in% panels) out$panels[["4A"]] <- fcg_composition_panel(nuclei)
+  if ("5A" %in% panels) out$panels[["5A"]] <- fcg_composition_panel(nuclei)
   if ("S17B" %in% panels) out$panels[["S17B"]] <- fcg_score_panel(nuclei)
   if ("object" %in% names(path)) {
     message("Loading the scored FCG hepatocyte object.")

@@ -547,7 +547,7 @@ zmu_network_plot <- function(z,gene,context,selected) {
 
 zmu_fig5f_panel <- function(output_root) {
   base <- file.path(output_root, "fcg07")
-  data.frame(panel_id = "Fig5F",
+  data.frame(panel_id = "Fig6F",
     generated_file = normalizePath(file.path(base, "Fig5F_Mtmr11_male_PP_prespecified.pdf"), mustWork = TRUE),
     source_table = normalizePath(file.path(base, "Mtmr11_male_PP_prespecified_source.csv"), mustWork = TRUE),
     note = "Prespecified male-periportal reference; unchanged knockdown fit.")
@@ -586,12 +586,12 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
     rows[[length(rows)+1L]]<<-data.frame(panel_id=id,generated_file=normalizePath(file),
       source_table=normalizePath(src),note=note,stringsAsFactors=FALSE)
   }
-  add("Fig4B",file.path(base,"zonation_vs_sex_bias_scatter.pdf"),file.path(source,"Fig4B_Fig5A_all_gene_t_statistics.csv"),
+  add("Fig5B",file.path(base,"zonation_vs_sex_bias_scatter.pdf"),file.path(source,"Fig4B_Fig5A_all_gene_t_statistics.csv"),
     "Faithful WF05 display uses |t|>3 colour bins; manuscript FDR claim is exported separately.")
-  add("Fig5A",file.path(base,"sex_specific_zonation_quadrant.pdf"),file.path(source,"Fig4B_Fig5A_all_gene_t_statistics.csv"))
+  add("Fig6A",file.path(base,"sex_specific_zonation_quadrant.pdf"),file.path(source,"Fig4B_Fig5A_all_gene_t_statistics.csv"))
   add("Fig5B_counts",file.path(base,"sex_specific_zonation_summary_bar.pdf"),file.path(source,"Fig5B_selected_gene_counts.csv"),
     "Count component for manual Figure 5B schematic assembly.")
-  add("Fig5C",file.path(base,"lipid_class_zonation_proportions_horizontal.pdf"),
+  add("Fig6C",file.path(base,"lipid_class_zonation_proportions_horizontal.pdf"),
     file.path(source,"Fig5C_faithful_butterfly_proportions_old_vs_new.csv"),
     "Faithful historical display: lipid DA gonad direction, with PP/PC associations pooled across gene-sex contexts.")
   add("FigS4F",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
@@ -637,7 +637,7 @@ zmu_patch_manifest <- function(output_root, include_validation = TRUE) {
     adaptation=c("Measured target identities","Expanded selected-gene heatmap layout","Optional Hmisc plotting fallback"),
     detail=c("Comparison and membership ledgers identify features from the measured1254-target universe, retaining three names without parentheses. None crosses0.65 or overlapsKD, so faithful displayed/validation statistics are unchanged.",
       "Auxiliary selected-gene heatmaps show the exact173-gene t-statistic matrices as labelled rows on taller pages; no model or selection changes. The four-context class alternative displays the same20classes as the original class panel; all raw classes remain in its source table.",
-      "Use base R mean plus/minus t-quantile times standard error for the legacy stat_summary layer, matching Hmisc smean.cl.normal documented formula and stats::t.test confidence limits. No model, ULM, network or primary Figure5F changes.")))
+      "Use base R mean plus/minus t-quantile times standard error for the legacy stat_summary layer, matching Hmisc smean.cl.normal documented formula and stats::t.test confidence limits. No model, ULM, network or primary Figure6F changes.")))
   files <- c("scripts/workflows/05_zonation_analysis.R", "scripts/core/zonation_update_fcg.R",
     "scripts/core/zonation_inputs.R", "scripts/reports/run_zonation_update_fcg.R",
     file.path(output_root, "runtime/05_zonation_analysis_versioned.R"))
@@ -778,36 +778,36 @@ zmu_metric_ledger <- function(output_root) {
   cs<-read.csv(file.path(dir,"fcg_selected_gene_counts.csv"))
   for(context in unique(cs$context)){
     z<-cs[cs$context==context,];v<-setNames(z$n_genes,z$version)
-    add("Fig5A",paste0("selected_genes_",context),v["historical"],v["revised_reoptimized"],v["revised_fixed_historical_threshold"])
+    add("Fig6A",paste0("selected_genes_",context),v["historical"],v["revised_reoptimized"],v["revised_fixed_historical_threshold"])
   }
-  add("Fig5A","selected_genes_total",sum(cs$n_genes[cs$version=="historical"]),
+  add("Fig6A","selected_genes_total",sum(cs$n_genes[cs$version=="historical"]),
     sum(cs$n_genes[cs$version=="revised_reoptimized"]),sum(cs$n_genes[cs$version=="revised_fixed_historical_threshold"]))
   add("FigS4F","interaction_threshold",5.4,4.4,5.4,"absolute t")
   claim<-read.csv(file.path(dir,"Fig4B_claim_denominator_definition_audit.csv"))
   for(definition in unique(claim$sex_gene_set))for(metric in c("n_sex_biased","n_also_zone_FDR05","PC","PP","proportion_zone")){
     z<-claim[claim$sex_gene_set==definition,];v<-setNames(z[[metric]],z$version)
-    add("Fig4B",paste(definition,metric,sep="__"),v["historical"],v["revised"],unit=if(metric=="proportion_zone")"fraction" else "count")
+    add("Fig5B",paste(definition,metric,sep="__"),v["historical"],v["revised"],unit=if(metric=="proportion_zone")"fraction" else "count")
   }
   cl<-read.csv(file.path(dir,"Fig5C_membership_counts_all_thresholds.csv"))
   for(metric in setdiff(names(cl),"version")){
     v<-setNames(cl[[metric]],cl$version)
-    add("Fig5C",metric,v["historical"],v["revised"],v["revised_fixed_historical_threshold"])
+    add("Fig6C",metric,v["historical"],v["revised"],v["revised_fixed_historical_threshold"])
   }
   nc<-read.csv(file.path(dir,"fcg_network_counts_old_vs_new.csv"))
   for(context in unique(nc$context))for(metric in c("gene_lipid_edges","genes","lipids")){
     z<-nc[nc$context==context & nc$type=="displayed",];v<-setNames(z[[metric]],z$version)
-    add("Fig5C",paste0("displayed_",metric,"_",context),v["historical"],v["revised"])
+    add("Fig6C",paste0("displayed_",metric,"_",context),v["historical"],v["revised"])
   }
   v<-read.csv(file.path(dir,"Fig5F_prespecified_male_PP_old_vs_new.csv"))
   for(metric in c("ULM_score","ULM_p","n_reference_mice","n_lipids","n_KD_background","lipid_vector_Pearson")){
     x<-setNames(v[[metric]],v$version)
-    add("Fig5F",metric,x["historical"],x["revised"],unit=if(grepl("^n_",metric))"count" else "statistic",
+    add("Fig6F",metric,x["historical"],x["revised"],unit=if(grepl("^n_",metric))"count" else "statistic",
       note="Native ULM background661; scatter and matched-vector r use345 lipids.")
   }
   old<-zmu_old()$t_table;new<-readRDS(file.path(output_root,"fcg05","fcg05_checkpoint.rds"))$t_table
-  add("Fig5A","female_male_zonation_t_Pearson",cor(old$portalova_vs_centralova,old$portaltestes_vs_centraltestes),
+  add("Fig6A","female_male_zonation_t_Pearson",cor(old$portalova_vs_centralova,old$portaltestes_vs_centraltestes),
     cor(new$portalova_vs_centralova,new$portaltestes_vs_centraltestes),unit="Pearson r")
-  add("Fig4B","sex_zonation_t_Pearson",cor(old$portal_vs_Central,old$testes_vs_ova),
+  add("Fig5B","sex_zonation_t_Pearson",cor(old$portal_vs_Central,old$testes_vs_ova),
     cor(new$portal_vs_Central,new$testes_vs_ova),unit="Pearson r")
   ledger<-do.call(rbind,rows);rownames(ledger)<-NULL
   write.csv(ledger,file.path(output_root,"fcg_metric_ledger.csv"),row.names=FALSE)

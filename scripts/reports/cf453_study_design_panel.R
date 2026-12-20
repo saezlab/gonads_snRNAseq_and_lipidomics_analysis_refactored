@@ -222,7 +222,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 75)
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure7A"), 36, 75)
   print(groups)
 }
 sdp_run()

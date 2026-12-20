@@ -33,6 +33,24 @@ GONADAL_COLORS <- c(
   "Testes" = "#4173d8"
 )
 
+# Gonadal Type Display Labels
+# ---------------------------
+# No figure may print "Testes" or "Ovaries" (James, 20 December 2026): a reader sees
+# "Gonadal male" / "Gonadal female", or plain "male" / "female" where the panel has
+# already said "gonadal". This is a DISPLAY layer only - the internal factor levels,
+# column names, contrast names ("Testes vs Ovaries") and file names all stay as they
+# are, so no result, test or saved object changes. Pass gonad_labels to a scale's
+# `labels` argument; it leaves any other level ("Other", "Remodelled", ...) untouched.
+GONADAL_LABELS <- c(
+  "Ovaries" = "Gonadal female",
+  "Testes" = "Gonadal male"
+)
+
+gonad_labels <- function(x) {
+  x <- as.character(x)
+  ifelse(x %in% names(GONADAL_LABELS), unname(GONADAL_LABELS[x]), x)
+}
+
 # Allosome Type Colors
 ALLOSOME_COLORS <- c(
   "XX" = "#e54141",

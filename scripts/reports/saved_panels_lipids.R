@@ -183,7 +183,7 @@ msp_lipid_chains <- function(io, paths, length_only) {
       ggplot2::geom_text(data = s, ggplot2::aes(x = length, y = y, label = n), size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
       ggplot2::geom_text(data = s, ggplot2::aes(x = length, y = y - 3.3, label = sprintf("%.0f%%", pct_female)),
         colour = GONADAL_COLORS[["Ovaries"]], size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
-      ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey64"), name = NULL) +
+      ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey64"), labels = gonad_labels, name = NULL) +
       ggplot2::labs(x = "Sphingolipid N-acyl chain length (carbons)", y = "Gonadal sex bias (t)") +
       msp_theme() + ggplot2::theme(legend.position = "top")
     return(msp_panel(p, list(points = points, chain_length = s), 148, 63))
@@ -222,7 +222,7 @@ msp_lipid_chains <- function(io, paths, length_only) {
     ggplot2::geom_point(data = show, ggplot2::aes(median_t, key, fill = group), shape = 23, size = 1.6, stroke = .23) +
     ggplot2::geom_text(data = show, ggplot2::aes(x = margin_x, y = key, label = paste(n_species, n_classes, sep = " / ")),
       hjust = 1, family = manuscript_panel_font, size = 6.5, size.unit = "pt") +
-    ggplot2::scale_fill_manual(values = c(GONADAL_COLORS, Other = "grey75"), name = NULL) +
+    ggplot2::scale_fill_manual(values = c(GONADAL_COLORS, Other = "grey75"), labels = gonad_labels, name = NULL) +
     ggplot2::scale_y_discrete(labels = function(x) sub("^.* ", "", x)) +
     ggplot2::facet_grid(set ~ ., scales = "free_y", space = "free_y") +
     ggplot2::labs(x = "Gonadal sex bias (t)", y = "Acyl chain", subtitle = "Counts at right give species / classes") +
@@ -322,7 +322,7 @@ msp_diet_reference <- function(io, paths) {
     ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey55") +
     ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey55") +
     ggplot2::geom_point(size = .9, stroke = 0) +
-    ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Remodelled = "grey52", Other = "grey82"), name = NULL) +
+    ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Remodelled = "grey52", Other = "grey82"), labels = gonad_labels, name = NULL) +
     ggplot2::labs(title = sprintf("Top %d diet-responsive: %d male-biased", nrow(selected), sum(selected$fcg_t > 0)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
       subtitle = paste(sprintf("%s (n = %d) · r = %.2f · p = %.2f", summary$group, summary$n, summary$r, summary$p), collapse = "\n")) +
     msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))

@@ -82,7 +82,7 @@ ledger path to check the saved estimates and reject inconsistent inputs.
 
 The correlation-by-diet view was the manuscript Figure 6K until 16 December and is now exported as `Trajectories6K`.
 Index 6F and 6H under `6BE_revised`, and 6I, 6J and 6K under workflow 16. Use fresh runs of both renderers. Older network runs
-claim Figure6E and predate the 15 December relettering. The 6K ledger
+claim Figure7E and predate the 15 December relettering. The 6K ledger
 retains the input basename and adds the path required for replay validation.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
@@ -139,7 +139,7 @@ panel. Track the same genes in the other diet regardless of its significance.
 ## Three panel groups
 
 A: two scatter facets, SD-selected SD->WD and WD-selected WD->SD, each with
-up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure5A.
+up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure6A.
 Open endpoints are SD; filled endpoints WD. Arrow starts in selection diet.
 Colour encodes anchor sex/zone. Solid arrows have direct three-way diet x
 sex x zone q<=.05 from Workflow 15's genes x three direct contrasts family;
@@ -241,7 +241,7 @@ a fresh --output,
 saved rewiring_analysis.rds. Package with
 `python3 scripts/reports/package_cf453_diet_rewiring.py`.
 
-## Historical two-marker Figure6A layout production, 4 November 2026
+## Historical two-marker Figure7A layout production, 4 November 2026
 
 The user requested two review candidates without replacing the existing
 figure: a four-state heatmap and row-wise SD/WD paired dots. Read the saved

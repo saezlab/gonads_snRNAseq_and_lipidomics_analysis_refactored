@@ -1430,7 +1430,7 @@
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/",
             "results/runs/fig3fg_matched/cyp2d9_validation_scatter.pdf",
             "results/runs/fig3fg_matched/cyp2c38_validation_scatter.pdf",
-            "results/runs/fig3fg_matched/Fig3F-G_matched.pdf",
+            "results/runs/fig3fg_matched/Fig4F-G_matched.pdf",
             "results/runs/fig3fg_matched/Fig3FG_matched_lipids.csv",
             "results/runs/fig3fg_matched/Fig3FG_matched_ULM.csv"
           ],
@@ -3781,7 +3781,7 @@
         {
           "name": "Figure 4B and its source data",
           "paths": [
-            "<output>/panels/Figure4B.pdf",
+            "<output>/panels/Figure5B.pdf",
             "<output>/source_data/Figure4B_{points,summary,fields}.csv"
           ],
           "mode": "all"
@@ -6500,8 +6500,8 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/Figure5G.pdf",
-            "<output>/panels/Figure5H.pdf",
+            "<output>/panels/Figure6G.pdf",
+            "<output>/panels/Figure6H.pdf",
             "<output>/panels/FigureS8E.pdf"
           ],
           "mode": "--output (skipped by --no-panels)"

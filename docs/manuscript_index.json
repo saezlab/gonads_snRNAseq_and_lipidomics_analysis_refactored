@@ -3,10 +3,10 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJK",
+    "3": "A",
     "4": "ABCDEFGHIJ",
-    "5": "ABCDEFGH",
-    "6": "ABCDEFGHIJK",
+    "5": "ABCDEFGHIJ",
+    "6": "ABCDEFGH",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
     "S3": "AB",
@@ -31,7 +31,8 @@
     "S22": "ABC",
     "S23": "ABC",
     "S24": "ABCDE",
-    "S25": "ABCDE"
+    "S25": "ABCDE",
+    "7": "ABCDEFGHIJK"
   },
   "table_count": 32,
   "sections": [
@@ -480,7 +481,7 @@
     },
     {
       "refs": [
-        "Fig3A"
+        "Fig4A"
       ],
       "sections": [
         "03"
@@ -499,7 +500,7 @@
     },
     {
       "refs": [
-        "Fig3B"
+        "Fig4B"
       ],
       "sections": [
         "03"
@@ -520,7 +521,7 @@
     },
     {
       "refs": [
-        "Fig3C"
+        "Fig4C"
       ],
       "sections": [
         "03"
@@ -541,7 +542,7 @@
     },
     {
       "refs": [
-        "Fig3D"
+        "Fig4D"
       ],
       "sections": [
         "03"
@@ -554,7 +555,7 @@
     },
     {
       "refs": [
-        "Fig3E"
+        "Fig4E"
       ],
       "sections": [
         "03"
@@ -572,7 +573,7 @@
     },
     {
       "refs": [
-        "Fig3F"
+        "Fig4F"
       ],
       "sections": [
         "03"
@@ -592,7 +593,7 @@
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig3A"
       ],
       "sections": [
         "03"
@@ -614,7 +615,7 @@
     },
     {
       "refs": [
-        "Fig3H"
+        "Fig4G"
       ],
       "sections": [
         "03"
@@ -627,7 +628,7 @@
     },
     {
       "refs": [
-        "Fig3I"
+        "Fig4H"
       ],
       "sections": [
         "03"
@@ -647,8 +648,8 @@
     },
     {
       "refs": [
-        "Fig3J",
-        "Fig3K"
+        "Fig4I",
+        "Fig4J"
       ],
       "sections": [
         "03"
@@ -668,7 +669,7 @@
     },
     {
       "refs": [
-        "Fig4A"
+        "Fig5A"
       ],
       "sections": [
         "04"
@@ -692,7 +693,7 @@
     },
     {
       "refs": [
-        "Fig4B"
+        "Fig5B"
       ],
       "sections": [
         "04"
@@ -710,7 +711,7 @@
     },
     {
       "refs": [
-        "Fig4C"
+        "Fig5C"
       ],
       "sections": [
         "04"
@@ -730,7 +731,7 @@
     },
     {
       "refs": [
-        "Fig4D"
+        "Fig5D"
       ],
       "sections": [
         "04"
@@ -750,8 +751,8 @@
     },
     {
       "refs": [
-        "Fig4E",
-        "Fig4F"
+        "Fig5E",
+        "Fig5F"
       ],
       "sections": [
         "04"
@@ -767,7 +768,7 @@
     },
     {
       "refs": [
-        "Fig4G"
+        "Fig5G"
       ],
       "sections": [
         "04"
@@ -779,7 +780,7 @@
     },
     {
       "refs": [
-        "Fig4H"
+        "Fig5H"
       ],
       "sections": [
         "04"
@@ -797,8 +798,8 @@
     },
     {
       "refs": [
-        "Fig4I",
-        "Fig4J"
+        "Fig5I",
+        "Fig5J"
       ],
       "sections": [
         "04"
@@ -818,7 +819,7 @@
     },
     {
       "refs": [
-        "Fig5A"
+        "Fig6A"
       ],
       "sections": [
         "05"
@@ -839,7 +840,7 @@
     },
     {
       "refs": [
-        "Fig5B"
+        "Fig6B"
       ],
       "sections": [
         "05"
@@ -858,7 +859,7 @@
     },
     {
       "refs": [
-        "Fig5C"
+        "Fig6C"
       ],
       "sections": [
         "05"
@@ -880,7 +881,7 @@
     },
     {
       "refs": [
-        "Fig5D"
+        "Fig6D"
       ],
       "sections": [
         "05"
@@ -901,7 +902,7 @@
     },
     {
       "refs": [
-        "Fig5E"
+        "Fig6E"
       ],
       "sections": [
         "05"
@@ -919,7 +920,7 @@
     },
     {
       "refs": [
-        "Fig5F"
+        "Fig6F"
       ],
       "sections": [
         "05"
@@ -939,7 +940,7 @@
     },
     {
       "refs": [
-        "Fig6A"
+        "Fig7A"
       ],
       "sections": [
         "06"
@@ -961,7 +962,7 @@
     },
     {
       "refs": [
-        "Fig6B"
+        "Fig7B"
       ],
       "sections": [
         "06"
@@ -982,7 +983,7 @@
     },
     {
       "refs": [
-        "Fig6C"
+        "Fig7C"
       ],
       "sections": [
         "06"
@@ -1003,7 +1004,7 @@
     },
     {
       "refs": [
-        "Fig6D"
+        "Fig7D"
       ],
       "sections": [
         "06"
@@ -1036,7 +1037,7 @@
     },
     {
       "refs": [
-        "Fig6E"
+        "Fig7E"
       ],
       "sections": [
         "06"
@@ -1057,7 +1058,7 @@
     },
     {
       "refs": [
-        "Fig6F"
+        "Fig7F"
       ],
       "sections": [
         "06"
@@ -1076,7 +1077,7 @@
     },
     {
       "refs": [
-        "Fig6G"
+        "Fig7G"
       ],
       "sections": [
         "06"
@@ -1100,7 +1101,7 @@
     },
     {
       "refs": [
-        "Fig6H"
+        "Fig7H"
       ],
       "sections": [
         "06"
@@ -1123,7 +1124,7 @@
     },
     {
       "refs": [
-        "Fig6I"
+        "Fig7I"
       ],
       "sections": [
         "06"
@@ -1144,7 +1145,7 @@
     },
     {
       "refs": [
-        "Fig6J"
+        "Fig7J"
       ],
       "sections": [
         "06"
@@ -1168,7 +1169,7 @@
     },
     {
       "refs": [
-        "Fig6K"
+        "Fig7K"
       ],
       "sections": [
         "06"
@@ -3703,7 +3704,7 @@
     },
     {
       "refs": [
-        "Fig5G"
+        "Fig6G"
       ],
       "sections": [
         "05"
@@ -3725,7 +3726,7 @@
     },
     {
       "refs": [
-        "Fig5H"
+        "Fig6H"
       ],
       "sections": [
         "05"

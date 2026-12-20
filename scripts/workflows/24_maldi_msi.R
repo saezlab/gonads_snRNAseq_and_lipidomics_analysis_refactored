@@ -124,7 +124,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
-  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure4H", 62, 62,
+  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
   # S20A, S21D and S21E are pixel images of the tracked Experiment 2 pixel table
@@ -156,8 +156,8 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
           scaling = "0 to the section's 99.5th percentile", pixels = nrow(part), pixel_input = pixel_input))
     }))
   }
-  save(maldi_image_panel(pixels, sections, "4I"), "FigureS21D", 80, 95, list(display = image_limits("4I")))
-  save(maldi_image_panel(pixels, sections, "4J"), "FigureS21E", 80, 95, list(display = image_limits("4J")))
+  save(maldi_image_panel(pixels, sections, "5I"), "FigureS21D", 80, 95, list(display = image_limits("5I")))
+  save(maldi_image_panel(pixels, sections, "5J"), "FigureS21E", 80, 95, list(display = image_limits("5J")))
   save(maldi_zone_panel(pixels, sections), "FigureS20A", 100, 62, list(zone_pixels = zone_counts))
   save(interaction$plot, "FigureS21A", 100, 58, list(points = interaction$points, stats = interaction$stats))
   save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "FigureS21B", 62, 62,
@@ -202,8 +202,8 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     list(points = zoning$points, summary = zoning$summary, categories = zoning$categories))
 
   # Figure 4I-J: one Experiment 4 core per sex from data/maldi_msi/expt4/figure4ij_cores.npz (derive_expt4_fig4ij.py),
-  # drawn in Python because each FISH tile is a 1600 x 1600 two-colour composite; writes panels/Figure4I.pdf,
-  # panels/Figure4J.pdf and source_data/Figure4IJ_display.csv (display limits and the square cut from each core).
+  # drawn in Python because each FISH tile is a 1600 x 1600 two-colour composite; writes panels/Figure5I.pdf,
+  # panels/Figure5J.pdf and source_data/Figure4IJ_display.csv (display limits and the square cut from each core).
   status <- system2(python, c("-I", "scripts/core/maldi_msi/figure_4ij_expt4.py",
     shQuote(paths[["expt4/figure4ij_cores.npz"]]), shQuote(output)))
   if (!identical(status, 0L)) stop("scripts/core/maldi_msi/figure_4ij_expt4.py failed", call. = FALSE)

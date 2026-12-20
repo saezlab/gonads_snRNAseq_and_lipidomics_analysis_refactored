@@ -125,7 +125,7 @@ fig3fg_write <- function(panels, output) {
       caption = note,
       theme = ggplot2::theme(plot.caption = ggplot2::element_text(size = 8.5, hjust = 0))
     )
-  ggplot2::ggsave(file.path(output, "Fig3F-G_matched.pdf"), combined,
+  ggplot2::ggsave(file.path(output, "Fig4F-G_matched.pdf"), combined,
                  width = 11.3, height = 5.35, device = "pdf", useDingbats = FALSE, bg = "white")
   utils::write.csv(do.call(rbind, lapply(panels, "[[", "points")),
                    file.path(output, "Fig3FG_matched_lipids.csv"), row.names = FALSE)

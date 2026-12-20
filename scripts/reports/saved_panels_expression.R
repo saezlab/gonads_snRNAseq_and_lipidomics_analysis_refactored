@@ -220,7 +220,7 @@ msp_xenium <- function(panel, io, paths) {
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "S4G")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("2D", "S6A")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "4D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
   if (panel == "S5B") return(msp_pathway_heatmap(io, paths))
   if (panel == "S6B") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Hepatocyte log2FC (XXT vs XXO)",

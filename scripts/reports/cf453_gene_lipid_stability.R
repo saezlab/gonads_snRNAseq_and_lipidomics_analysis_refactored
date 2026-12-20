@@ -326,9 +326,9 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  draw(gls_panel_6i(main), "Figure6I", 60, 46)
-  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
-  draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
+  draw(gls_panel_6i(main), "Figure7I", 60, 46)
+  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure7J", 145, 46)
+  draw(gls_panel_6k(links$shown), "Figure7K", 205, 66)
   draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS24E", 90, 60)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)

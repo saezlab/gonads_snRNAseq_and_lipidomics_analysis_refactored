@@ -270,7 +270,7 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"), 84, 46)
+  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"), 84, 46)
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS24D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS24C"), 62, 70)
   utils::write.csv(data.frame(role = names(paths), path = unname(paths),

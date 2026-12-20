@@ -172,7 +172,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
   theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
 p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
-manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 59, 67)
+manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3A"), 59, 67)
 
 ## ---- S16C: the male bias at C22 replicates in CF453 ------------------------
 

@@ -275,7 +275,7 @@ all use this per-lipid match set. The fit and ULM use original moderated
 t-statistics. The point coordinates are capped at ±10 for display.
 
 Both independent modes export `cyp2d9_validation_scatter.pdf`,
-`cyp2c38_validation_scatter.pdf`, `Fig3F-G_matched.pdf`,
+`cyp2c38_validation_scatter.pdf`, `Fig4F-G_matched.pdf`,
 `Fig3FG_matched_lipids.csv` and `Fig3FG_matched_ULM.csv`. The CSVs record both
 original and displayed t-statistics, the number of capped points, and the
 native ULM scores and nominal p-values. The ULM score describes the across-lipid fit.

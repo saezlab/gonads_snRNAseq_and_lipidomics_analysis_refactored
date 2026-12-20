@@ -21,7 +21,7 @@ MALDI_FIG4 <- data.frame(
   expt4_id = c("3653", "3735", "3827", "3936"),
   expt2_id = c("9680", "9937", "10046", "10287"),
   expt2_pixel_column = c("rms_700.56", "rms_771.63", "rms_861.54", "rms_909.54"),
-  panel = c("4I", "4I", "4J", "4J"), stringsAsFactors = FALSE)
+  panel = c("5I", "5I", "5J", "5J"), stringsAsFactors = FALSE)
 MALDI_ZONE_SEX_COLOURS <- c(
   "Female pericentral" = "#bf2e2e", "Female periportal" = "#ff6969",
   "Male pericentral" = "#205cbc", "Male periportal" = "#7ba7ff",
@@ -342,7 +342,7 @@ maldi_agreement_panel <- function(agreement) {
 maldi_image_panel <- function(pixels, sections, panel) {
   ions <- MALDI_FIG4[MALDI_FIG4$panel == panel, , drop = FALSE]
   pixel_um <- 15
-  bar_um <- if (panel == "4I") 500 else 500
+  bar_um <- if (panel == "5I") 500 else 500
   sexes <- c("Female", "Male")
   tiles <- list()
   fish_limits <- lapply(stats::setNames(sexes, sexes), function(sex) {

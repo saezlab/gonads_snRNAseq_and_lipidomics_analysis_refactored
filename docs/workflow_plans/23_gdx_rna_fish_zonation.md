@@ -115,7 +115,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
+| `panels/Figure5B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |

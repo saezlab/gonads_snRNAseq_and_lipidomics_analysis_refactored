@@ -152,21 +152,21 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     for claim, old in [("fcg_nuclei_pericentral", "102,337"), ("fcg_nuclei_periportal", "86,439"),
                        ("composition_p_pericentral_text", "3.7e-12"), ("composition_p_periportal_text", "7.9e-7")]:
         add(91, claim, old, composition, missing,
-            "Revised aggregate counts/UMIs are not nucleus numbers or composition denominators. No new value may be inferred from them.", "Figure4A / S4B-C")
+            "Revised aggregate counts/UMIs are not nucleus numbers or composition denominators. No new value may be inferred from them.", "Figure5A / S4B-C")
     add(91, "assignment_description_results", "Cyp2e1 and Cyp2f2 mutually exclusive domains", "ROOT: confirmed expanded-marker rule and source provenance", "PENDING_MARKER_RULE_CONFIRMATION")
     for claim, old in [("fcg_dual_bias_total", "2,783"), ("fcg_gonad_bias_denominator", "4,276"),
                        ("fcg_dual_bias_percentage", "65%"), ("fcg_gonad_and_PC", "1,441"), ("fcg_gonad_and_PP", "1,342")]:
-        add(93, claim, old, fcg, panel="Figure4B / TableS10",
+        add(93, claim, old, fcg, panel="Figure5B / TableS10",
             note="Historical replay establishes the WF05 zonation-model gonad-FDR set:4276 genes,2783 also zone-FDR,1441PC/1342PP. The unchanged WF02 alternative4103/2614 does not match the manuscript. Recompute this WF05 definition; keep the plot's |t|>3 categories separate.")
-    add(93, "xenium_zonation_counts", "37/81 (46%) PC;10/81 (12%) PP;logFC>0.1", "Existing Xenium analysis; unchanged by revised sci-RNA zonation", preserve, panel="Figure4C-E / S4D / TableS11")
-    add(95, "maldi_detected_and_category_counts", "373 detected;54 femalePC;50 femalePP;55 malePC;42 malePP;two inversions", "Existing MALDI/FISH analysis; independently defined spatial measurements", preserve, panel="Figure4F-I / S4E / TableS12")
+    add(93, "xenium_zonation_counts", "37/81 (46%) PC;10/81 (12%) PP;logFC>0.1", "Existing Xenium analysis; unchanged by revised sci-RNA zonation", preserve, panel="Figure5C-E / S4D / TableS11")
+    add(95, "maldi_detected_and_category_counts", "373 detected;54 femalePC;50 femalePP;55 malePC;42 malePP;two inversions", "Existing MALDI/FISH analysis; independently defined spatial measurements", preserve, panel="Figure5F-I / S4E / TableS12")
     for claim, old in [("female_male_zonation_r", "0.80"), ("female_male_zonation_n_genes", "20,123"),
                        ("female_male_zonation_p", "<1e-300")]:
-        add(99, claim, old, fcg, panel="Figure5A / TableS13")
+        add(99, claim, old, fcg, panel="Figure6A / TableS13")
     for claim, old in [("interaction_threshold", "5.4"), ("sex_specific_genes_total", "78"),
                        ("genes_male_PC", "30"), ("genes_male_PP", "25"),
                        ("genes_female_PC", "11"), ("genes_female_PP", "12")]:
-        add(101, claim, old, fcg, panel="Figure5A-B / S5A / TableS13")
+        add(101, claim, old, fcg, panel="Figure6A-B / S5A / TableS13")
     add(101, "opposite_sex_gate", "|t|<1", "Retain prespecified descriptive selection gate", "PRESERVE_ANALYSIS_PARAMETER",
         "A weak opposite-sex statistic is not proof of absence/equivalence. Do not describe selected genes as proven biologically exclusive.")
     add(101, "male_gene_count_interpretation", "many more male-polarized genes;testosterone amplification", fcg, "REASSESS_AFTER_NEW_COUNTS",
@@ -181,7 +181,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
                        ("single_category_total", "332"), ("single_male_PC", "194"),
                        ("single_male_PP", "60"), ("single_female_PC", "49"),
                        ("single_female_PP", "29"), ("shared_category_total", "110")]:
-        add(103, claim, old, network, panel="Figure5B-C / TableS14")
+        add(103, claim, old, network, panel="Figure6B-C / TableS14")
     add(103, "association_fraction_denominator_definition", "54.7% of gene-lipid associations", network,
         "RESOLVED_DISTINCT_EDGE_AND_SPECIES_DENOMINATORS",
         "Historical54.7%=387TPC gene-lipid edges/708all-context gene-lipid edges. The287/137/69/77 values count unique category-linked species, not edges. Keep these distinct denominators explicit.")
@@ -189,20 +189,20 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
         "RESOLVE_DENOMINATOR_BEFORE_REPLACEMENT",
         "Unique category-associated lipid species divided by gene count is not generally mean gene degree; use actual above-threshold gene-lipid edge counts if reporting mean lipids per gene.")
     add(103, "class_specific_exclusivity", "DG/PA/LPI male-only;sterols/HexCer female-only", network,
-        "REASSESS_FROM_NEW_CLASS_FRACTIONS", "Correlations with zonated genes are not direct spatial lipid measurements.", "Figure5C")
+        "REASSESS_FROM_NEW_CLASS_FRACTIONS", "Correlations with zonated genes are not direct spatial lipid measurements.", "Figure6C")
     add(105, "network_representatives", "Fmo3 femalePP;Sult3a1 femalePC;Mtmr11 malePP;Kitl malePC", network,
-        "REASSESS_GENE_EXAMPLES", "Check whether the historical examples still qualify; distinguish biological retention from the claim that they are now the highest-degree genes.", "Figure5D")
+        "REASSESS_GENE_EXAMPLES", "Check whether the historical examples still qualify; distinguish biological retention from the claim that they are now the highest-degree genes.", "Figure6D")
     add(105, "Mtmr11_six_display_partners", "PE(O-24:2_22:6);PE(O-22:1_22:6);PS(20:4_22:6);PE(O-20:1_22:6);PC(14:0_18:3);PC(32:2)", network,
-        "PENDING_EDGE_REFRESH", "The embedded figure encodes r by edge width, without printed edge-r values. Its24 historical edge coefficients are separately inventoried from saved SIFs.", "Figure5D")
-    add(107, "knockdown_time_hours", "48", "Original experimental protocol", "PRESERVE_EXPERIMENTAL_PARAMETER", panel="Figure5E-F / S5C")
-    add(107, "Mtmr11_ULM", "-7.21", validation, panel="Figure5F / TableS15")
-    add(107, "Mtmr11_ULM_p", "1.53e-12", validation, panel="Figure5F / TableS15")
+        "PENDING_EDGE_REFRESH", "The embedded figure encodes r by edge width, without printed edge-r values. Its24 historical edge coefficients are separately inventoried from saved SIFs.", "Figure6D")
+    add(107, "knockdown_time_hours", "48", "Original experimental protocol", "PRESERVE_EXPERIMENTAL_PARAMETER", panel="Figure6E-F / S5C")
+    add(107, "Mtmr11_ULM", "-7.21", validation, panel="Figure6F / TableS15")
+    add(107, "Mtmr11_ULM_p", "1.53e-12", validation, panel="Figure6F / TableS15")
     for lipid, corr, kd in [("PI(18:0_18:1)", "0.37", "-19.99"), ("PI(36:1)", "0.42", "-15.07"),
                             ("PS(18:0_18:1)", "0.26", "-18.20"), ("PC(18:0_18:1)", "0.54", "-7.22"),
                             ("PE(O-18:1_22:6)", "0.63", "-4.91"), ("BMP(22:6_22:6)", "-0.45", "8.70"),
                             ("DG(40:7)", "-0.47", "7.44")]:
         add(107, "validation_pair_" + lipid, f"{lipid}:r={corr};KD t={kd}", validation,
-            "UPDATE_R_PRESERVE_EXPERIMENTAL_KD_T", "Only the in vivo r changes; retain the experimental KD t after verifying its unchanged source.", "Figure5F")
+            "UPDATE_R_PRESERVE_EXPERIMENTAL_KD_T", "Only the in vivo r changes; retain the experimental KD t after verifying its unchanged source.", "Figure6F")
     add(122, "discussion_composition_interpretation", "fraction dedicated to PC functions vastly greater in gonadal females", composition,
         missing, "This qualitative conclusion also depends on unavailable revised nucleus-composition metadata.")
     add(145, "methods_old_two_marker_rule", ">1 Cyp2e1 and no Cyp2f2=>PC;>1 Cyp2f2 and no Cyp2e1=>PP", "ROOT: confirmed expanded-marker score/classification protocol", "PENDING_MARKER_RULE_CONFIRMATION",
@@ -215,20 +215,20 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     add(171, "methods_validation_consistency", "predicted correlation × KD t × -1", validation,
         "PRESERVE_FORMULA_UPDATE_PREDICTIONS", "The experimental lipid t-values stay fixed; all derived validation/consistency statistics use revised in vivo predictions.")
     add(280, "caption_4A_composition_and_strategy", "old isolation strategy;sample proportions;median/IQR;two-sided Wilcoxon", composition,
-        missing, "Update the classification schematic only after marker provenance is confirmed. Xenium example images and100µm scale bar are independent.", "Figure4A")
+        missing, "Update the classification schematic only after marker provenance is confirmed. Xenium example images and100µm scale bar are independent.", "Figure5A")
     add(281, "caption_4B_axes_and_signs", "male vs female contrast but positive values labelled female", fcg,
-        "VERIFY_AXIS_SIGN_CONVENTION", "Ensure the actual contrast orientation and prose agree; do not infer signs from label wording.", "Figure4B")
-    add(291, "caption_5A_gene_total", "78", fcg, panel="Figure5A")
-    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain prespecified display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure5B")
+        "VERIFY_AXIS_SIGN_CONVENTION", "Ensure the actual contrast orientation and prose agree; do not infer signs from label wording.", "Figure5B")
+    add(291, "caption_5A_gene_total", "78", fcg, panel="Figure6A")
+    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain prespecified display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure6B")
     add(292, "caption_5B_strongest_category_definition", "assign lipids to strongest category", network,
-        "RESOLVE_CATEGORY_DEFINITION", "Caption strongest-category wording conflicts with explicit shared/multiple category assignments in body paragraph103. Also, the faithful5C butterfly groups lipids by abundance gonad_bias (lipid logFC sign), not by sex of correlated genes.", "Figure5B-C")
+        "RESOLVE_CATEGORY_DEFINITION", "Caption strongest-category wording conflicts with explicit shared/multiple category assignments in body paragraph103. Also, the faithful5C butterfly groups lipids by abundance gonad_bias (lipid logFC sign), not by sex of correlated genes.", "Figure6B-C")
     add(294, "caption_5D_partner_count", "four subnetworks;six lipids each;24 edges", network,
-        "VERIFY_NEW_DISPLAY_SELECTION", "Maintain selection rule or explicitly label historically retained examples; coefficients are not printed in the embedded network.", "Figure5D")
-    add(295, "caption_5E_normalization", "per-gene maximum=1;two-sided Wilcoxon", "Unchanged KD RNA experiment", preserve, panel="Figure5E")
+        "VERIFY_NEW_DISPLAY_SELECTION", "Maintain selection rule or explicitly label historically retained examples; coefficients are not printed in the embedded network.", "Figure6D")
+    add(295, "caption_5E_normalization", "per-gene maximum=1;two-sided Wilcoxon", "Unchanged KD RNA experiment", preserve, panel="Figure6E")
     add(296, "caption_5F_FCG_mouse_n", "43", validation, "CORRECT_SEX_SPECIFIC_SAMPLE_UNIT",
-        "A within-male-periportal correlation uses the male cohort, not all43 FCG mice; expected22 if the unchanged mouse roster confirms it.", "Figure5F")
-    add(296, "caption_5F_KD_replicates", "4", "Unchanged experimental KD design", "PRESERVE_KD_VERIFY_SOURCE", panel="Figure5F")
-    add(296, "caption_5F_regression_interval", "95%", validation, "PRESERVE_ANALYSIS_PARAMETER_UPDATE_FIT", panel="Figure5F")
+        "A within-male-periportal correlation uses the male cohort, not all43 FCG mice; expected22 if the unchanged mouse roster confirms it.", "Figure6F")
+    add(296, "caption_5F_KD_replicates", "4", "Unchanged experimental KD design", "PRESERVE_KD_VERIFY_SOURCE", panel="Figure6F")
+    add(296, "caption_5F_regression_interval", "95%", validation, "PRESERVE_ANALYSIS_PARAMETER_UPDATE_FIT", panel="Figure6F")
     add(337, "caption_S4B_old_assignment_scatter", "Cyp2e1 versus Cyp2f2;assignment thresholds", composition, missing,
         "A pseudobulk scatter cannot replace nucleus-level assignment/score QC.", "FigureS4B")
     add(338, "caption_S4C_marker_dotplot", "dot size=proportion expressing nuclei;colour=average scaled expression", composition, missing,
@@ -244,16 +244,16 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
         add(p, claim, old, owner, preserve if p in {360, 361} else "REGENERATE_RESULT_TABLE")
     # Image-only annotations were visually inspected on a white background.
     add(277, "figure4A_image_female_p", "p=3.7e-12", composition, missing,
-        "Printed beside the female PP/PC rows; confirm the intended contrast before reconciling it with prose.", "Figure4A embedded image")
+        "Printed beside the female PP/PC rows; confirm the intended contrast before reconciling it with prose.", "Figure5A embedded image")
     add(277, "figure4A_image_male_p", "p=9.9e-05", composition, missing,
-        "Image differs from paragraph91's7.9e-7. Resolve source/contrast; no new proportion estimate is recoverable from pseudobulk alone.", "Figure4A embedded image")
+        "Image differs from paragraph91's7.9e-7. Resolve source/contrast; no new proportion estimate is recoverable from pseudobulk alone.", "Figure5A embedded image")
     add(277, "figure4B_additional_correlation_audit", "No r or p annotation printed in the embedded panel", fcg,
-        "NEW_AUDIT_STATISTIC_NOT_LITERAL_REPLACEMENT", "The new4B correlation can be reported as a supplementary audit statistic; do not fabricate an old printed r/p.", "Figure4B embedded image")
-    add(288, "figure5B_image_counts", "femalePP12;femalePC11;malePC30;malePP25", fcg, panel="Figure5B embedded image")
+        "NEW_AUDIT_STATISTIC_NOT_LITERAL_REPLACEMENT", "The new4B correlation can be reported as a supplementary audit statistic; do not fabricate an old printed r/p.", "Figure5B embedded image")
+    add(288, "figure5B_image_counts", "femalePP12;femalePC11;malePC30;malePP25", fcg, panel="Figure6B embedded image")
     add(288, "figure5C_image_class_fractions", "class-specific coloured/grey/white bar fractions;no per-class numeric labels", network,
-        "REBUILD_FROM_EXPLICIT_CLASS_NUMERATORS_AND_DENOMINATORS", "Export every class fraction numerically in the replacement ledger; do not estimate values from pixel heights.", "Figure5C embedded image")
-    add(288, "figure5E_image_KD_p", "p=0.03", "Unchanged independent KD RNA experiment", preserve, panel="Figure5E embedded image")
-    add(288, "figure5F_image_ULM", "ULM score=-7.21", validation, panel="Figure5F embedded image")
+        "REBUILD_FROM_EXPLICIT_CLASS_NUMERATORS_AND_DENOMINATORS", "Export every class fraction numerically in the replacement ledger; do not estimate values from pixel heights.", "Figure6C embedded image")
+    add(288, "figure5E_image_KD_p", "p=0.03", "Unchanged independent KD RNA experiment", preserve, panel="Figure6E embedded image")
+    add(288, "figure5F_image_ULM", "ULM score=-7.21", validation, panel="Figure6F embedded image")
     add(341, "figureS5A_image_threshold", "Optimal:5.4", fcg, panel="FigureS5A embedded image")
     return rows
 
@@ -274,7 +274,7 @@ def old_edge_inventory(root: Path) -> list[dict]:
             source = list(csv.DictReader(handle))
         for lipid in lipids:
             match = [(i + 2, r) for i, r in enumerate(source) if r["node1"] == gene and r["node2"] == lipid]
-            rows.append({"panel": "Figure5D", "gene": gene, "context": context, "lipid": lipid,
+            rows.append({"panel": "Figure6D", "gene": gene, "context": context, "lipid": lipid,
                 "old_r": match[0][1]["weight"] if len(match) == 1 else "",
                 "old_source": str(path), "old_source_csv_line": match[0][0] if len(match) == 1 else "",
                 "status": "PENDING_NEW_R" if len(match) == 1 else "OLD_ANNOTATION_REQUIRES_EXACT_MATCH_REVIEW",
@@ -323,7 +323,7 @@ def populate_saved_results(report: Path, rows: list[dict], edge_rows: list[dict]
         prose="The x-axis shows periportal minus pericentral bias and the y-axis shows testes minus ovaries bias; positive values indicate periportal and testes-biased expression, respectively.")
     put("caption_5B_strongest_category_definition", "Allow multiple sex/zone RNA-programme associations at the retained |r|>=0.65 cutoff", base / "fcg05/panel_source_data/Fig5C_lipid_species_membership_old_vs_new.csv",
         status="Correct category definition",
-        note="Do not claim a unique strongest category: the body and exported memberships explicitly include shared lipids. Figure5C butterfly gonad grouping is lipid abundance bias, not sex of correlated RNA genes.")
+        note="Do not claim a unique strongest category: the body and exported memberships explicitly include shared lipids. Figure6C butterfly gonad grouping is lipid abundance bias, not sex of correlated RNA genes.")
 
     source = base / "comparisons/Fig4B_FDR_counts_old_vs_new.csv"
     counts = read(source)
@@ -537,7 +537,7 @@ def main() -> None:
         "notes": row["note"], "source_file": row["new_result_source"] or row["source"],
     } for row in rows]
     replacements.extend({
-        "manuscript_location": "body.p0288 / embedded Figure5D", "panel": "Figure5D",
+        "manuscript_location": "body.p0288 / embedded Figure6D", "panel": "Figure6D",
         "metric": f"edge_r:{row['context']}:{row['gene']}:{row['lipid']}",
         "old_manuscript_value": "Not printed; encoded by edge width",
         "old_pipeline_value": row["old_r"], "new_value": row["new_r"],
