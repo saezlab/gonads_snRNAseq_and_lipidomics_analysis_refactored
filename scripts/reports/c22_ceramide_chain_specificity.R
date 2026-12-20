@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3A, 3C-3E) ###
+### C22:0 ceramide chain specificity (Figure 3D, 3E, 3G-3J) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S16A, Tables S21 and S31) shows that of six applied lipids
@@ -7,20 +7,36 @@
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   3A   C22 is the ONLY N-acyl chain length that is male-biased in the FCG liver
-#        lipidome, and it is the only applied chain that changed transcription.
-#   3C   The same male bias at C22 replicates in CF453, an independent cohort, on
-#        both diets.
-#   3D   Delivery does not explain the specificity: C18:0 ceramide was delivered
+#   3D   C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#        lipidome, and the same male bias appears in an independent wild-type
+#        cohort on standard diet.
+#   3E   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
+#        touches the other's range.
+#   3G   Delivery is specific: each applied species rises in its own arm and
+#        essentially nowhere else.
+#   3H   C22 is also the only applied chain that changed transcription.
+#   3I   Delivery does not explain the specificity: C18:0 ceramide was delivered
 #        harder than C22:0 and changed nothing.
-#   3E   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   3J   What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
-# 20 December 2026: C, D and E were Figures S16C, S16D and S16E until the figure split
-# gave the chain-length result its own main figure. They are drawn in the main-figure
-# style (msp_theme, manuscript_panel_graphics) rather than the supplementary one; nothing
-# they plot changed. Figure S16 keeps A and B.
+# 20 December 2026, first pass: D, I and J were Figures S16C, S16D and S16E until the
+# figure split gave the chain-length result its own main figure. They are drawn in the
+# main-figure style (msp_theme, manuscript_panel_graphics) rather than the supplementary
+# one; nothing they plot changed. Figure S16 keeps A and B.
+#
+# 20 December 2026, second pass (James: "we need to clean this figure up. i want related
+# data grouped"): Figure 3 is now four blocks - the obvious candidate (Pnpla3, 3A-3B, see
+# pnpla3_candidate_panels.R), the chain axis (3C-3D), the enzymes that set it (3E), and
+# the perturbation (3F-3J). Two consequences here. The old 3A was a stacked pair whose
+# top half was the FCG chain curve and whose bottom half was a perturbation result; the
+# top half is now the grey reference curve of 3D, so plotting it twice would be
+# duplication, and only the bottom half survives, as 3H. And 3D gained that grey FCG
+# curve beside the independent cohort, which is shown on its standard-diet arm alone
+# because the Western diet is not introduced until Figure 7 (James, 20 December 2026:
+# "3C comes way too early because we dont introduce Western Diet until Fig 7").
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
@@ -38,7 +54,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure3/ (A, C-E) and tables to
+# Writes panels to results/figure_panels/Figure3/ (A, C, F, G) and tables to
 # results/current/03_sphingolipid_chain_length_and_sex_bias/chain_specificity/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -138,32 +154,156 @@ applied <- de[!is.na(de$C), ]           # the four ceramide arms; SM and LPS are
 write.csv(applied[, c("contrast", "C", "up", "down", "total")],
           file.path(out_tab, "applied_chain_transcriptional_response.csv"), row.names = FALSE)
 
-## Figure 3G (was S14F until 18 Dec 2026, when it replaced the Cyp2d9 knockdown
-## scatter in Figure 3): first-submission panel style (msp_theme, Arial, plain
-## axis titles at James's request, sparse tick labels, colour key as coloured words),
-## 59 x 67 mm like Figure 3F.
+## Panel style: first submission (msp_theme, Arial, plain axis titles at James's
+## request, sparse tick labels, colour key as coloured words).
 x_lim <- c(15, 27)
 x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
-p_top <- ggplot(chain, aes(C, median_t)) +
-  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
-  geom_line(linewidth = 0.35, colour = "grey45") +
-  geom_point(aes(colour = bias), shape = 16, size = 1.4) +
-  scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
-  annotate("text", x = 22, y = chain$median_t[chain$C == 22], label = "C22", colour = MALE,
-           vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
-  annotate("text", x = 27, y = c(-14.2, -17.4), hjust = 1, size = msp_fs, family = manuscript_panel_font,
-           label = c("male-biased", "female-biased"), colour = c(MALE, FEMALE)) +
-  scale_x_continuous(limits = x_lim, breaks = x_brk) +
-  scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5), labels = sparse(c(-15, 0, 5))) +
-  labs(x = NULL, y = "Sex effect in vivo\n(median t)") +
-  msp_theme() +
-  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
-        plot.margin = margin(2, 2, 0.5, 2, "mm"))
+## ---- 3D: the chain axis in vivo, and the same axis in an independent cohort -
+##
+## Grey is the FCG lipidome (gonadal males versus gonadal females); black is CF453,
+## an independent wild-type cohort of ordinary males and females, standard diet only.
+## The t statistics come from different cohorts and different designs, so their
+## magnitudes are not comparable; the shape of the curve is the claim, and the
+## Spearman correlation over the chain lengths both cohorts resolve quantifies it.
 
-p_bot <- ggplot(applied, aes(C, total)) +
+cf <- cf453[!is.na(n_acyl_carbons(cf453$lipid_label)) & cf453$contrast == "sex_SD", ]
+cf$C <- n_acyl_carbons(cf$lipid_label)
+cf_chain <- aggregate(t ~ C, cf, function(z) c(median = median(z), n = length(z)))
+cf_chain <- do.call(data.frame, cf_chain)
+names(cf_chain) <- c("C", "median_t", "n")
+cf_chain <- cf_chain[cf_chain$n >= 3 & cf_chain$C >= x_lim[1] & cf_chain$C <= x_lim[2], ]
+
+fcg_chain <- chain[chain$C >= x_lim[1] & chain$C <= x_lim[2], c("C", "median_t", "n")]
+both <- merge(fcg_chain, cf_chain, by = "C", suffixes = c("_fcg", "_cf453"))
+rep_rho <- suppressWarnings(cor.test(both$median_t_fcg, both$median_t_cf453, method = "spearman"))
+write.csv(both, file.path(out_tab, "chain_axis_replication_fcg_vs_cf453.csv"), row.names = FALSE)
+
+curves <- rbind(
+  data.frame(cohort = "FCG", fcg_chain),
+  data.frame(cohort = "CF453", cf_chain))
+curves$cohort <- factor(curves$cohort, levels = c("FCG", "CF453"))
+write.csv(curves, file.path(out_tab, "cf453_sex_effect_by_nacyl_chain.csv"), row.names = FALSE)
+
+rho_label <- sprintf("\u03c1 = %.2f", unname(rep_rho$estimate))
+
+p_3d <- ggplot(curves, aes(C, median_t, colour = cohort)) +
+  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_line(linewidth = 0.4) +
+  geom_point(shape = 16, size = 1.5) +
+  scale_colour_manual(values = c(FCG = "grey65", CF453 = "black"), guide = "none") +
+  ## Past C22 both curves stay above -9, so the bottom-right corner is the only
+  ## space wide enough for the two cohort labels; the C22 peak occupies the middle
+  ## of the top edge, which leaves the top-left corner for the correlation.
+  annotate("text", x = 26.8, y = c(-14.0, -16.2), hjust = 1, size = msp_fs,
+           family = manuscript_panel_font, colour = c("grey55", "black"),
+           label = c("FCG, testes vs ovaries", "wild type, male vs female")) +
+  annotate("text", x = 15.2, y = 8.2, hjust = 0, size = msp_fs,
+           family = manuscript_panel_font, colour = "grey25", label = rho_label) +
+  annotate("text", x = 22, y = max(curves$median_t[curves$C == 22]), label = "C22", colour = MALE,
+           vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
+  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
+  scale_y_continuous(limits = c(-18, 9), breaks = c(-15, -10, -5, 0, 5),
+                     labels = sparse(c(-15, 0, 5))) +
+  labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
+  msp_theme()
+
+manuscript_panel_graphics(p_3d, file.path(panel_main, "Figure3D"), 62, 54)
+
+## ---- 3E: each enzyme removes its own end of the chain axis ------------------
+##
+## The double dissociation of Task 24. Cers6 makes C16 ceramide and is female-biased
+## in vivo; Elovl1 supplies very-long-chain acyl-CoA and is male-biased. Each knockdown
+## depletes its own product range and leaves the other's alone. The three remaining
+## arms of the same experiment are drawn in light grey without labels so that the two
+## highlighted curves are not read as the only ones measured; Elovl6, a C16 elongase
+## with no sex bias, also lowers the short end, which is the expected control result
+## (the axis responds to an enzyme's chain preference, not to its sex bias).
+## The arm ordered against Elovl3 depletes Elovl1 to 25% of control and is reported
+## as an Elovl1 knockdown; see csb334_elovl_arm_depletion.R.
+
+kd <- read.csv(repo("results/current/04_gonadal_sex_biased_regulatory_circuitry",
+                    "in_vitro_validation/enzyme_knockdown/tables",
+                    "TableS15_enzyme_knockdown_lipid_effects.csv"))
+kd <- kd[!is.na(kd$n_acyl_chain), ]
+kd$C <- suppressWarnings(as.integer(sub(":.*", "", kd$n_acyl_chain)))
+kd_chain <- aggregate(t ~ C + sirna, kd, function(z) c(median = median(z), n = length(z)))
+kd_chain <- do.call(data.frame, kd_chain)
+names(kd_chain) <- c("C", "sirna", "median_t", "n")
+kd_chain <- kd_chain[kd_chain$n >= 3, ]
+kd_chain$arm <- c(Cers6 = "Cers6", Elovl3 = "Elovl1")[kd_chain$sirna]
+kd_chain$arm[is.na(kd_chain$arm)] <- "other"
+write.csv(kd_chain, file.path(out_tab, "knockdown_sex_effect_by_nacyl_chain.csv"), row.names = FALSE)
+
+kd_other <- kd_chain[kd_chain$arm == "other", ]
+kd_named <- kd_chain[kd_chain$arm != "other", ]
+kd_x <- range(kd_chain$C)
+
+p_3e <- ggplot(kd_chain, aes(C, median_t)) +
+  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
+  geom_line(data = kd_named, aes(colour = arm), linewidth = 0.45) +
+  geom_point(data = kd_named, aes(colour = arm), shape = 16, size = 1.5) +
+  scale_colour_manual(values = c(Cers6 = FEMALE, Elovl1 = MALE), guide = "none") +
+  annotate("text", x = kd_x[1] + 0.2, y = c(-12.0, -14.6), hjust = 0, size = msp_fs,
+           family = manuscript_panel_font, colour = c(FEMALE, MALE), fontface = "italic",
+           label = c("Cers6 knockdown", "Elovl1 knockdown")) +
+  scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
+  scale_y_continuous(limits = c(-15.5, 15.5), breaks = seq(-10, 10, 5),
+                     labels = sparse(c(-10, 0, 10))) +
+  labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
+  msp_theme()
+
+manuscript_panel_graphics(p_3e, file.path(panel_main, "Figure3E"), 62, 54)
+
+## ---- 3G: the loading is specific -------------------------------------------
+##
+## Each applied species against every arm of the experiment. The diagonal is the
+## lipid that was applied; everything off it is what that treatment did to the
+## other four applied species. LPS is in the arm list but was never detected, so
+## it is a column and not a row (applied_species_uptake.csv, detected = FALSE).
+
+applied_sp <- uptake[uptake$detected %in% TRUE, c("treatment", "applied_species")]
+load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species,
+                  c("lipid", "treatment", "logFC", "adj.P.Val")]
+load_m$arm <- factor(load_m$treatment, levels = c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
+                     labels = c("C16:0 Cer", "C18:0 Cer", "C22:0 Cer", "C24:1 Cer", "SM", "LPS"))
+sp_order <- applied_sp$applied_species[match(c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM"),
+                                             applied_sp$treatment)]
+sp_label <- c("Cer 16:0", "Cer 18:0", "Cer 22:0", "Cer 24:1", "SM 16:0")
+load_m$species <- factor(load_m$lipid, levels = rev(sp_order), labels = rev(sp_label))
+load_m$own <- as.character(load_m$arm) == as.character(factor(load_m$lipid, levels = sp_order,
+                                                              labels = c("C16:0 Cer", "C18:0 Cer", "C22:0 Cer",
+                                                                         "C24:1 Cer", "SM")))
+load_m <- load_m[!is.na(load_m$arm) & !is.na(load_m$species), ]
+write.csv(load_m[order(load_m$arm, load_m$species), c("arm", "species", "logFC", "adj.P.Val", "own")],
+          file.path(out_tab, "applied_species_loading_matrix.csv"), row.names = FALSE)
+
+p_3g <- ggplot(load_m, aes(arm, species)) +
+  geom_point(aes(size = abs(logFC), fill = logFC), shape = 21, stroke = 0.25, colour = "grey30") +
+  geom_text(data = load_m[load_m$own, ], aes(label = sprintf("%.1f", logFC)),
+            size = msp_fs, family = manuscript_panel_font, colour = "white", fontface = "bold") +
+  scale_fill_gradient2(low = DOWN, mid = "white", high = UP, midpoint = 0, limits = c(-5.4, 5.4),
+                       breaks = c(-4, 0, 4), labels = sparse(c(-4, 0, 4)), name = "log2 change") +
+  scale_size_area(max_size = 6.2, guide = "none") +
+  labs(x = "Treatment", y = NULL) +
+  msp_theme() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 6.5),
+        axis.text.y = element_text(size = 6.5),
+        legend.position = "right", legend.title = element_text(size = 6.5),
+        legend.text = element_text(size = 6.5), legend.key.width = unit(2.4, "mm"),
+        legend.key.height = unit(4.2, "mm"))
+
+manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3G"), 62, 50)
+
+## ---- 3H: C22 is the only applied chain that changed transcription ----------
+##
+## The lower half of the old stacked 3A. Its upper half was the FCG chain curve,
+## which is now the grey reference curve of 3D.
+
+p_3h <- ggplot(applied, aes(C, total)) +
   geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
   geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
   geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
@@ -172,43 +312,12 @@ p_bot <- ggplot(applied, aes(C, total)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
   scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
                      expand = expansion(mult = c(0, 0))) +
-  labs(x = "N-acyl chain length (carbons)", y = "Genes changed\nin vitro") +
-  msp_theme() +
-  theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
+  labs(x = "Applied N-acyl chain length (carbons)", y = "Genes changed in vitro") +
+  msp_theme()
 
-p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
-manuscript_panel_graphics(p_3g, file.path(panel_main, "Figure3A"), 59, 67)
+manuscript_panel_graphics(p_3h, file.path(panel_main, "Figure3H"), 56, 44)
 
-## ---- 3C: the male bias at C22 replicates in CF453 --------------------------
-
-cf <- cf453[!is.na(n_acyl_carbons(cf453$lipid_label)) & cf453$contrast %in% c("sex_SD", "sex_WD"), ]
-cf$C <- n_acyl_carbons(cf$lipid_label)
-cf_chain <- aggregate(t ~ C + contrast, cf, function(z) c(median = median(z), n = length(z)))
-cf_chain <- do.call(data.frame, cf_chain)
-names(cf_chain) <- c("C", "contrast", "median_t", "n")
-cf_chain <- cf_chain[cf_chain$n >= 3, ]
-cf_chain$diet <- c(sex_SD = "Standard diet", sex_WD = "Western diet")[cf_chain$contrast]
-write.csv(cf_chain, file.path(out_tab, "cf453_sex_effect_by_nacyl_chain.csv"), row.names = FALSE)
-
-p_s14c <- ggplot(cf_chain, aes(C, median_t, shape = diet, fill = diet)) +
-  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey50") +
-  geom_line(aes(linetype = diet), linewidth = 0.4, colour = "grey35") +
-  geom_point(size = 1.5, stroke = 0.35, colour = "black") +
-  scale_fill_manual(values = c("Standard diet" = "white", "Western diet" = "black"), name = NULL) +
-  scale_shape_manual(values = c("Standard diet" = 21, "Western diet" = 21), name = NULL) +
-  scale_linetype_manual(values = c("Standard diet" = "solid", "Western diet" = "22"), name = NULL) +
-  scale_x_continuous(breaks = x_brk) +
-  scale_y_continuous(labels = function(y) sub("-", "−", y)) +
-  labs(x = "N-acyl chain length (carbons)", y = "Sex effect (median t)") +
-  msp_theme() +
-  ## top-left is the only empty corner: the two diet curves run from -8 at C18 up to +6 at C22
-  theme(legend.position = "inside", legend.position.inside = c(0.30, 0.90),
-        legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5),
-        legend.background = element_blank())
-
-manuscript_panel_graphics(p_s14c, file.path(panel_main, "Figure3C"), 64, 54)
-
-## ---- 3D: delivery does not explain the response ----------------------------
+## ---- 3I: delivery does not explain the response ----------------------------
 
 lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_lip, sum)
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
@@ -231,12 +340,12 @@ p_s14d <- ggplot(resp, aes(fold_change, total + 1)) +
   labs(x = "Delivery (fold change vs vehicle)", y = "Genes changed (FDR < 0.05)") +
   msp_theme()
 
-manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3D"), 60, 54)
+manuscript_panel_graphics(p_s14d, file.path(panel_main, "Figure3I"), 60, 54)
 
-## ---- 3E: what the C22:0 response is ----------------------------------------
+## ---- 3J: what the C22:0 response is ----------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure 3E")
+  message("msigdbr/fgsea unavailable: skipping Figure 3J")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -267,7 +376,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
           legend.position = "bottom", legend.margin = margin(t = -4),
           legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3E"), 78, 62)
+  manuscript_panel_graphics(p_s14e, file.path(panel_main, "Figure3J"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------
