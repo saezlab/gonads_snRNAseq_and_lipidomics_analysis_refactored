@@ -67,9 +67,12 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   } else {
     contrasts <- contrasts[c("mouse", "sex")]
   }
-  # 20 December 2026: bars replaced by one point per matched sum composition, with the bin mean as a
-  # short rule. A bar averaged 1-3 compositions and 4 of the 11 bins held a single species, which the
-  # bar form hid. Figure S3A's copy of the panel changes with it, so the two still match.
+  # 20 December 2026: one point per matched sum composition. A bar averaged 1-3 compositions and 4 of
+  # the 11 bins held a single species, which the bar form hid. The bin means and the grey bands over
+  # the C22 and C24 bins were dropped the same day: with every species shown the panel reads without
+  # them. The bin means and counts stay in the source data, and the assertion below still checks that
+  # both highlighted bins are positive, so the claim the legend makes cannot go stale unnoticed.
+  # Figure S3A's copy of the panel changes with it, so the two still match.
   long <- dplyr::transmute(species, lipid, n_acyl, mouse = fcg_log2FC, sex = human_sex_log2,
       meno = human_meno_log2) |>
     tidyr::pivot_longer(cols = dplyr::all_of(names(contrasts)), names_to = "contrast", values_to = "log2FC") |>
@@ -81,12 +84,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   band <- chain[chain$highlighted, ]
   stopifnot(nrow(band) == length(contrasts), all(band$log2FC > 0))
   plot <- ggplot2::ggplot(long, ggplot2::aes(n_acyl, log2FC)) +
-    ggplot2::geom_rect(data = band, ggplot2::aes(xmin = n_acyl - .5, xmax = n_acyl + .5, ymin = -Inf, ymax = Inf),
-      inherit.aes = FALSE, fill = "grey90") +
     ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
-    ggplot2::geom_segment(data = chain[chain$matched_compositions > 1L, ],  # a mean of one species is the point
-      ggplot2::aes(x = n_acyl - .33, xend = n_acyl + .33, y = log2FC, yend = log2FC),
-      inherit.aes = FALSE, colour = "grey15", linewidth = .3) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
@@ -141,6 +139,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
   long$direction <- ifelse(long$value > 0, "positive", "negative")
+  # 20 December 2026: the class means are no longer drawn. They stay in the source data, and
+  # Figure S3A still shows them as bars with the per-class counts and agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
 
@@ -148,8 +148,6 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .22, width = 0, seed = 1)) +
-    ggplot2::geom_crossbar(data = means, ggplot2::aes(x = value, xmin = value, xmax = value),
-      width = .62, linewidth = .3, colour = "grey15", middle.linewidth = 0) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
