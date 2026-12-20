@@ -140,13 +140,15 @@ stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
 ## Facets: one per comparison, two boxes each. The gonadectomised male vehicle group
 ## is the reference of three of them and so appears three times; it is labelled the
 ## same way each time.
-## Facet keys are unique; the strips they print are not, because the two
-## gonadectomy facets are the same experiment in the two sexes and the colour of the
-## boxes is what tells them apart.
+## Stacked vertically, one comparison per row (James, 20 December 2026: "i like the
+## new 3A... can you pls make it vertical instead of horizontal").
+## Facet keys are unique; the strips they print are not quite, because the two
+## gonadectomy facets are the same experiment in the two sexes.
 FACETS <- c("Gonadal sex", "Gonadectomy, female", "Gonadectomy, male",
             "Testosterone", "Estradiol")
-STRIPS <- stats::setNames(c("Gonadal sex", "Gonadectomy", "Gonadectomy",
-                            "Testosterone", "Estradiol"), FACETS)
+## The strips carry the sex, because the boxes no longer do: every box is red.
+STRIPS <- stats::setNames(c("Gonadal sex", "Gonadectomy \u2640", "Gonadectomy \u2642",
+                            "Testosterone \u2642", "Estradiol \u2642"), FACETS)
 pick <- function(cohort, keys, labels, facet, sex) {
   rows <- do.call(rbind, Map(function(key, label) {
     d <- cohort[cohort$key == key, , drop = FALSE]
@@ -215,23 +217,27 @@ write.csv(points[, c("facet", "group_label", "sample", "key", "cpm", "scaled", "
 write.csv(tests[, c("facet", "contrast", "source", "t", "p_value")],
           file.path(out_tab, "pnpla3_regulation_contrasts.csv"), row.names = FALSE)
 
-p_a <- ggplot(points, aes(group_label, scaled, fill = sex)) +
-  geom_boxplot(width = 0.62, outlier.shape = NA, linewidth = 0.2, median.linewidth = 0.2) +
+## Every box is red, and so is the gene name in the axis title: the colour says that
+## Pnpla3 is a female-biased gene, not which sex each box came from (James, 20 December
+## 2026: "make all bars red, because female biased gene... you can also bold and red the
+## gene name in the axis title"). The sex of each group is in the strip and the labels.
+p_a <- ggplot(points, aes(group_label, scaled)) +
+  geom_boxplot(fill = FEMALE, width = 0.62, outlier.shape = NA, linewidth = 0.2, median.linewidth = 0.2) +
   geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1L), shape = 16, size = 0.9) +
   msp_box_bracket(tests$facet, tests$label, y = 1.14, drop = 0.04,
                   size = if (any(tests$p_value < 0.001)) 6.2 else 7) +
-  scale_fill_manual(values = c(Female = FEMALE, Male = MALE), guide = "none") +
   scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
   coord_cartesian(ylim = c(0, 1.3), clip = "off") +
-  facet_wrap(vars(facet), nrow = 1, scales = "free_x", strip.position = "bottom",
+  facet_wrap(vars(facet), ncol = 1, scales = "free_x", strip.position = "right",
              labeller = as_labeller(STRIPS)) +
-  labs(x = NULL, y = "*Pnpla3* expression<br>(max-normalised)") +
+  labs(x = NULL, y = sprintf("<span style='color:%s'>***Pnpla3***</span> expression<br>(max-normalised)", FEMALE)) +
   msp_theme() + msp_markdown_titles("y") +
   theme(strip.background = element_blank(), strip.placement = "outside",
-        strip.text = element_text(size = 6.5, margin = margin(0.5, 0, 0, 0, "mm")),
-        panel.spacing.x = grid::unit(1.5, "mm"))
+        strip.text.y.right = element_text(size = 6.5, angle = 0, hjust = 0,
+                                          margin = margin(0, 0, 0, 1, "mm")),
+        panel.spacing.y = grid::unit(1.2, "mm"))
 
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 100, 50)
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3A"), 54, 104)
 
 cat(sprintf("Figure 3A: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
