@@ -150,6 +150,9 @@ FACETS <- c("Gonadal sex", "Gonadectomy, female", "Gonadectomy, male",
 ## Printed beside each pair. The sex rides here, because every box is red.
 STRIPS <- stats::setNames(c("Gonadal sex", "Gonadectomy \u2640", "Gonadectomy \u2642",
                             "Testosterone \u2642", "Estradiol \u2642"), FACETS)
+## Short forms for the two facets the panel draws: a strip has one facet's width to fit in,
+## so "Gonadectomy, male" is carried by the strip's sex symbol and the ticks stay Sham/GDX.
+PANEL_STRIPS <- c("Gonadal sex", "Gonadectomy \u2642")
 pick <- function(cohort, keys, labels, facet, sex) {
   rows <- do.call(rbind, Map(function(key, label, member) {
     d <- cohort[cohort$key == key, , drop = FALSE]
@@ -216,68 +219,79 @@ tests <- data.frame(
 tests$label <- ifelse(tests$p_value < 0.001, msp_p_plotmath(tests$p_value),
                       sprintf('italic(p) == "%s"', formatC(tests$p_value, format = "f", digits = 2)))
 
-write.csv(points[, c("facet", "group_label", "sample", "key", "cpm", "scaled", "sex")],
+## Both tables keep all five comparisons; `in_figure` marks the two the panel draws.
+points$in_figure <- points$facet %in% c(FACETS[1], FACETS[3])
+tests$in_figure <- tests$facet %in% c(FACETS[1], FACETS[3])
+write.csv(points[, c("facet", "group_label", "sample", "key", "cpm", "scaled", "sex", "in_figure")],
           file.path(out_tab, "pnpla3_per_mouse_expression.csv"), row.names = FALSE)
-write.csv(tests[, c("facet", "contrast", "source", "t", "p_value")],
+write.csv(tests[, c("facet", "contrast", "source", "t", "p_value", "in_figure")],
           file.path(out_tab, "pnpla3_regulation_contrasts.csv"), row.names = FALSE)
 
-## Every box is red, and so is the gene name in the axis title: the colour says that
+## ---- what the panel draws ---------------------------------------------------
+##
+## James, 20 December 2026: "i want B to show just gonadal male vs gonadal female, male
+## sham vs gdx and be formatted as in 4D". Two of the five comparisons are drawn, in the
+## geometry of Figure 4D: two boxes per facet with the groups on the x axis, the p value
+## bracketed above them, and the facet named under the axis. This supersedes the portrait
+## layout of an hour earlier ("rotate B ... groups down the left"), which held all five.
+## The other three comparisons are not lost: they stay in both source tables, flagged
+## `in_figure`, so the gonadectomy-in-females, testosterone and estradiol numbers the text
+## and Table S10a use are still written from this script.
+SHOWN <- c(FACETS[1], FACETS[3])
+points$in_figure <- points$facet %in% SHOWN
+tests$in_figure <- tests$facet %in% SHOWN
+
+panel <- points[points$in_figure, , drop = FALSE]
+panel$facet <- factor(PANEL_STRIPS[match(as.character(panel$facet), SHOWN)], levels = PANEL_STRIPS)
+panel$group_label <- droplevels(panel$group_label)
+## As in 4D, each facet is scaled to its own largest mouse rather than to its cohort:
+## with one comparison per cohort the two are the same thing for gonadal sex, and for the
+## gonadectomy pair it is the eight males of that comparison.
+panel$scaled <- stats::ave(panel$cpm, panel$facet, FUN = function(x) x / max(x))
+panel_tests <- tests[tests$in_figure, , drop = FALSE]
+panel_tests$facet <- factor(PANEL_STRIPS[match(as.character(panel_tests$facet), SHOWN)],
+                            levels = PANEL_STRIPS)
+stopifnot(nrow(panel_tests) == 2L, !anyNA(panel$facet), !anyNA(panel_tests$facet))
+
+## The bracket and its p value are drawn here rather than with msp_box_bracket(), because
+## the p value is turned on its side (James, 20 December 2026: "rotate the pvalues so they
+## are vertical, then shrink the x axis"). Upright, "p = 7.5 x 10^-4" is wider than the
+## facet it belongs to and sets the width of the whole panel; vertical it costs headroom
+## instead, which is cheaper here. msp_box_bracket() still draws every other boxed panel.
+BR_Y <- 1.16
+bracket <- data.frame(facet = rep(panel_tests$facet, each = 4L),
+                      x = rep(c(1, 1, 2, 2), nrow(panel_tests)),
+                      y = rep(BR_Y + c(-0.05, 0, 0, -0.05), nrow(panel_tests)))
+p_labels <- data.frame(facet = panel_tests$facet, x = 1.5, y = BR_Y + 0.06,
+                       label = panel_tests$label)
+
+## The boxes are red, and so is the gene name in the axis title: the colour says that
 ## Pnpla3 is a female-biased gene, not which sex each box came from (James, 20 December
 ## 2026: "make all bars red, because female biased gene... you can also bold and red the
-## gene name in the axis title"). The sex of each comparison is in the label beside it.
-
-## Lay the ten boxes out by hand: pairs three units apart, the two members of a pair one
-## unit apart, first comparison at the top. Doing it on a numeric axis (rather than with
-## a factor) is what lets the pair label sit between its two boxes.
-points$pair <- as.integer(points$facet)
-stopifnot(all(points$member %in% 1:2))
-points$y <- -(3 * (points$pair - 1) + points$member)
-tick <- unique(points[, c("y", "group_label", "facet")])
-tick <- tick[order(-tick$y), ]
-pair_mid <- data.frame(facet = factor(FACETS, levels = FACETS),
-                       y = -(3 * (seq_along(FACETS) - 1) + 1.5),
-                       label = unname(STRIPS[FACETS]), stringsAsFactors = FALSE)
-
-## The bracket and the p value go to the right of the data, on the same rows.
-BR_X <- 1.06      # where the bracket starts
-BR_W <- 0.07      # how far it reaches
-bracket <- do.call(rbind, lapply(seq_len(nrow(pair_mid)), function(i) {
-  top <- pair_mid$y[i] + 0.5; bot <- pair_mid$y[i] - 0.5
-  data.frame(i = i, x = c(BR_X, BR_X + BR_W, BR_X + BR_W, BR_X), y = c(top, top, bot, bot))
-}))
-tests$y <- pair_mid$y
-
-p_a <- ggplot(points, aes(scaled, y, group = y)) +
+## gene name in the axis title").
+p_a <- ggplot(panel, aes(group_label, scaled)) +
   geom_boxplot(fill = FEMALE, width = 0.62, outlier.shape = NA, linewidth = 0.2,
-               median.linewidth = 0.2, orientation = "y") +
-  geom_point(position = position_jitter(width = 0, height = 0.08, seed = 1L),
-             shape = 16, size = 0.9) +
-  geom_path(data = bracket, aes(x, y, group = i), inherit.aes = FALSE, linewidth = 0.2) +
-  geom_text(data = tests, aes(BR_X + BR_W + 0.04, y, label = label), inherit.aes = FALSE,
-            parse = TRUE, hjust = 0, family = manuscript_panel_font, size = 7,
+               median.linewidth = 0.2) +
+  geom_point(position = position_jitter(width = 0.08, height = 0, seed = 1L),
+             shape = 16, size = 1) +
+  geom_path(data = bracket, aes(x, y, group = facet), inherit.aes = FALSE, linewidth = 0.2) +
+  geom_text(data = p_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
+            angle = 90, hjust = 0, family = manuscript_panel_font, size = 6.2,
             size.unit = "pt") +
-  ## Right-aligned at a fixed x, so the pair labels line up with each other and stop
-  ## clear of the tick labels; the left margin below is what makes room for them.
-  geom_text(data = pair_mid, aes(-0.25, y, label = label), inherit.aes = FALSE, hjust = 1,
-            family = manuscript_panel_font, size = 7, size.unit = "pt") +
-  ## The pair labels are drawn at negative x, outside the panel, so the range is set by
-  ## coord_cartesian (which clips) and not by the scale (which would drop them).
-  scale_x_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
-  scale_y_continuous(breaks = tick$y, labels = as.character(tick$group_label)) +
-  coord_cartesian(xlim = c(-0.02, 1.90), ylim = c(min(points$y) - 0.9, max(points$y) + 0.9),
-                  expand = FALSE, clip = "off") +
-  labs(y = NULL, x = sprintf("<span style='color:%s'>***Pnpla3***</span> expression (max-normalised)", FEMALE)) +
-  msp_theme() + msp_markdown_titles("x") +
-  theme(axis.text.y = element_text(size = 6.5),
-        plot.margin = margin(2, 2, 2, 21, "mm"))
+  scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
+  coord_cartesian(ylim = c(0, 1.95), clip = "off") +
+  facet_wrap(vars(facet), nrow = 1, scales = "free_x", strip.position = "bottom") +
+  labs(x = NULL, y = sprintf("<span style='color:%s'>***Pnpla3***</span> expression<br>(max-normalised)", FEMALE)) +
+  msp_theme() + msp_markdown_titles("y") +
+  theme(axis.text.x = element_text(size = 6.5),
+        strip.background = element_blank(), strip.placement = "outside",
+        strip.text = element_text(size = 6.5, margin = margin(0.5, 0, 0, 0, "mm")),
+        panel.spacing.x = unit(1.5, "mm"))
 
-## Portrait, taller than it is wide (James, 20 December 2026: "please rotate B and F so
-## they are longer than they are wide ... with the groups down the left and the gene
-## expression along the bottom"), so the layout is the one he asked for earlier and only
-## the panel's shape changed: 80 x 105 mm, after 91 x 52.9 mm and 104 x 56 mm the same day.
-## The left margin (21 mm) carries the comparison labels and the x range runs to 1.90, which
-## is what keeps the widest p value, 7.5 x 10^-4, inside the page at this width.
-manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 80, 105)
+## Figure 4D's geometry, but narrower and taller than 4D's 44 x 42 mm: the x axis holds
+## two pairs of boxes in as little width as they need, and the height carries the upright
+## p values.
+manuscript_panel_graphics(p_a, file.path(panel_main, "Figure3B"), 50, 58)
 
 cat(sprintf("Figure 3B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))

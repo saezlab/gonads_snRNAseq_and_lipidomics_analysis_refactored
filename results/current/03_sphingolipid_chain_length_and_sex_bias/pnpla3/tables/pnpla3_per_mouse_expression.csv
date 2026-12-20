@@ -1,78 +1,78 @@
-"facet","group_label","sample","key","cpm","scaled","sex"
-"Gonadal sex","♀","sx42-1","Ovaries",45.2962357919406,0.172799858331635,"Female"
-"Gonadal sex","♀","sx42-11","Ovaries",58.2548191535614,0.222235342978798,"Female"
-"Gonadal sex","♀","sx42-12","Ovaries",139.048335404235,0.530453187533446,"Female"
-"Gonadal sex","♀","sx42-16","Ovaries",262.131209071993,1,"Female"
-"Gonadal sex","♀","sx42-18","Ovaries",7.4219818465565,0.0283139953950241,"Female"
-"Gonadal sex","♀","sx42-2","Ovaries",28.0257451459088,0.106914950131755,"Female"
-"Gonadal sex","♀","sx42-21","Ovaries",85.1384101189173,0.324793108078689,"Female"
-"Gonadal sex","♀","sx42-22","Ovaries",165.496266407036,0.631348960671003,"Female"
-"Gonadal sex","♀","sx42-25","Ovaries",42.6637687159554,0.162757303363439,"Female"
-"Gonadal sex","♀","sx42-27","Ovaries",209.243986444239,0.79824141194409,"Female"
-"Gonadal sex","♀","sx42-30","Ovaries",16.5374977002542,0.0630886255734329,"Female"
-"Gonadal sex","♀","sx42-31","Ovaries",25.9176546482274,0.0988728306712586,"Female"
-"Gonadal sex","♀","sx42-34","Ovaries",42.9843927497604,0.163980446669954,"Female"
-"Gonadal sex","♀","sx42-35","Ovaries",25.3306614176401,0.0966335199357478,"Female"
-"Gonadal sex","♀","sx42-37","Ovaries",100.09871096988,0.381864911561862,"Female"
-"Gonadal sex","♀","sx42-39","Ovaries",15.4620771473311,0.0589860215503165,"Female"
-"Gonadal sex","♀","sx42-42","Ovaries",71.8529860539128,0.274110764255388,"Female"
-"Gonadal sex","♀","sx42-43","Ovaries",9.45238821223813,0.0360597589493515,"Female"
-"Gonadal sex","♀","sx42-46","Ovaries",26.1802515844852,0.0998746073661717,"Female"
-"Gonadal sex","♀","sx42-6","Ovaries",14.5626359232116,0.0555547581486646,"Female"
-"Gonadal sex","♀","sx42-7","Ovaries",49.6750876823341,0.189504667750917,"Female"
-"Gonadal sex","♂","sx42-10","Testes",7.40137951416573,0.0282353998990367,"Male"
-"Gonadal sex","♂","sx42-13","Testes",80.8753035904578,0.308529853720111,"Male"
-"Gonadal sex","♂","sx42-14","Testes",11.7579806248337,0.0448553251879461,"Male"
-"Gonadal sex","♂","sx42-17","Testes",56.8453353209766,0.216858326493143,"Male"
-"Gonadal sex","♂","sx42-19","Testes",15.7364341618552,0.0600326615726754,"Male"
-"Gonadal sex","♂","sx42-23","Testes",10.1792815292426,0.038832772203202,"Male"
-"Gonadal sex","♂","sx42-24","Testes",23.434139751791,0.0893985109012903,"Male"
-"Gonadal sex","♂","sx42-28","Testes",28.2040509004081,0.107595165796004,"Male"
-"Gonadal sex","♂","sx42-29","Testes",4.35333951659153,0.016607482687786,"Male"
-"Gonadal sex","♂","sx42-3","Testes",25.227436225637,0.0962397278635693,"Male"
-"Gonadal sex","♂","sx42-32","Testes",3.02440346011618,0.0115377465766983,"Male"
-"Gonadal sex","♂","sx42-33","Testes",1.44735693106998,0.0055214979406457,"Male"
-"Gonadal sex","♂","sx42-36","Testes",2.13512512068433,0.00814525339521067,"Male"
-"Gonadal sex","♂","sx42-38","Testes",6.44345488887117,0.024581029140645,"Male"
-"Gonadal sex","♂","sx42-4","Testes",6.75176820369545,0.0257572084895893,"Male"
-"Gonadal sex","♂","sx42-40","Testes",4.58730157856387,0.0175000206759203,"Male"
-"Gonadal sex","♂","sx42-41","Testes",18.9714012832716,0.0723736839670288,"Male"
-"Gonadal sex","♂","sx42-44","Testes",36.2628967068528,0.138338722944254,"Male"
-"Gonadal sex","♂","sx42-45","Testes",14.9216519772353,0.0569243625360807,"Male"
-"Gonadal sex","♂","sx42-47","Testes",12.7399041288688,0.0486012488706367,"Male"
-"Gonadal sex","♂","sx42-48","Testes",36.389154636464,0.138820382224956,"Male"
-"Gonadal sex","♂","sx42-8","Testes",8.91377969389436,0.0340050302497412,"Male"
-"Gonadectomy, female","Sham","csb177-11","f_s_v",43.3567939836032,0.0598536262144093,"Female"
-"Gonadectomy, female","Sham","csb177-20","f_s_v",37.899595725591,0.0523200178752754,"Female"
-"Gonadectomy, female","Sham","csb177-24","f_s_v",45.1846022978387,0.0623768975539189,"Female"
-"Gonadectomy, female","Sham","csb177-34","f_s_v",66.361254076881,0.0916110563465375,"Female"
-"Gonadectomy, female","Sham","csb177-42","f_s_v",75.8348886507256,0.104689315382232,"Female"
-"Gonadectomy, female","Sham","csb177-7","f_s_v",288.822423339234,0.398716505086241,"Female"
-"Gonadectomy, female","GDX","csb177-14","f_g_v",209.170593205018,0.288757939654721,"Female"
-"Gonadectomy, female","GDX","csb177-2","f_g_v",724.380404760928,1,"Female"
-"Gonadectomy, female","GDX","csb177-28","f_g_v",216.585422311788,0.298994038061077,"Female"
-"Gonadectomy, female","GDX","csb177-36","f_g_v",60.8729746468743,0.0840345407561992,"Female"
-"Gonadectomy, female","GDX","csb177-43","f_g_v",106.996229761718,0.147707239260608,"Female"
-"Gonadectomy, male","Sham","csb177-1","m_s_v",14.8233416772741,0.0204634768967367,"Male"
-"Gonadectomy, male","Sham","csb177-23","m_s_v",12.1693151183768,0.0167996194242624,"Male"
-"Gonadectomy, male","Sham","csb177-33","m_s_v",83.1097814488367,0.114732233095491,"Male"
-"Gonadectomy, male","Sham","csb177-41","m_s_v",12.9002368595663,0.017808649674647,"Male"
-"Gonadectomy, male","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male"
-"Gonadectomy, male","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male"
-"Gonadectomy, male","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male"
-"Gonadectomy, male","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male"
-"Testosterone","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male"
-"Testosterone","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male"
-"Testosterone","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male"
-"Testosterone","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male"
-"Testosterone","+T","csb177-15","m_g_t",160.553492589618,0.221642512048081,"Male"
-"Testosterone","+T","csb177-21","m_g_t",52.6540357502746,0.0726883767205883,"Male"
-"Testosterone","+T","csb177-3","m_g_t",79.3750460899806,0.109576467789983,"Male"
-"Testosterone","+T","csb177-9","m_g_t",103.38227306568,0.142718207707178,"Male"
-"Estradiol","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male"
-"Estradiol","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male"
-"Estradiol","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male"
-"Estradiol","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male"
-"Estradiol","+E2","csb177-17","m_g_e",248.138119965439,0.342552225784371,"Male"
-"Estradiol","+E2","csb177-39","m_g_e",303.756125296509,0.419332333260394,"Male"
-"Estradiol","+E2","csb177-5","m_g_e",375.804612940836,0.518794559420564,"Male"
+"facet","group_label","sample","key","cpm","scaled","sex","in_figure"
+"Gonadal sex","♀","sx42-1","Ovaries",45.2962357919406,0.172799858331635,"Female",TRUE
+"Gonadal sex","♀","sx42-11","Ovaries",58.2548191535614,0.222235342978798,"Female",TRUE
+"Gonadal sex","♀","sx42-12","Ovaries",139.048335404235,0.530453187533446,"Female",TRUE
+"Gonadal sex","♀","sx42-16","Ovaries",262.131209071993,1,"Female",TRUE
+"Gonadal sex","♀","sx42-18","Ovaries",7.4219818465565,0.0283139953950241,"Female",TRUE
+"Gonadal sex","♀","sx42-2","Ovaries",28.0257451459088,0.106914950131755,"Female",TRUE
+"Gonadal sex","♀","sx42-21","Ovaries",85.1384101189173,0.324793108078689,"Female",TRUE
+"Gonadal sex","♀","sx42-22","Ovaries",165.496266407036,0.631348960671003,"Female",TRUE
+"Gonadal sex","♀","sx42-25","Ovaries",42.6637687159554,0.162757303363439,"Female",TRUE
+"Gonadal sex","♀","sx42-27","Ovaries",209.243986444239,0.79824141194409,"Female",TRUE
+"Gonadal sex","♀","sx42-30","Ovaries",16.5374977002542,0.0630886255734329,"Female",TRUE
+"Gonadal sex","♀","sx42-31","Ovaries",25.9176546482274,0.0988728306712586,"Female",TRUE
+"Gonadal sex","♀","sx42-34","Ovaries",42.9843927497604,0.163980446669954,"Female",TRUE
+"Gonadal sex","♀","sx42-35","Ovaries",25.3306614176401,0.0966335199357478,"Female",TRUE
+"Gonadal sex","♀","sx42-37","Ovaries",100.09871096988,0.381864911561862,"Female",TRUE
+"Gonadal sex","♀","sx42-39","Ovaries",15.4620771473311,0.0589860215503165,"Female",TRUE
+"Gonadal sex","♀","sx42-42","Ovaries",71.8529860539128,0.274110764255388,"Female",TRUE
+"Gonadal sex","♀","sx42-43","Ovaries",9.45238821223813,0.0360597589493515,"Female",TRUE
+"Gonadal sex","♀","sx42-46","Ovaries",26.1802515844852,0.0998746073661717,"Female",TRUE
+"Gonadal sex","♀","sx42-6","Ovaries",14.5626359232116,0.0555547581486646,"Female",TRUE
+"Gonadal sex","♀","sx42-7","Ovaries",49.6750876823341,0.189504667750917,"Female",TRUE
+"Gonadal sex","♂","sx42-10","Testes",7.40137951416573,0.0282353998990367,"Male",TRUE
+"Gonadal sex","♂","sx42-13","Testes",80.8753035904578,0.308529853720111,"Male",TRUE
+"Gonadal sex","♂","sx42-14","Testes",11.7579806248337,0.0448553251879461,"Male",TRUE
+"Gonadal sex","♂","sx42-17","Testes",56.8453353209766,0.216858326493143,"Male",TRUE
+"Gonadal sex","♂","sx42-19","Testes",15.7364341618552,0.0600326615726754,"Male",TRUE
+"Gonadal sex","♂","sx42-23","Testes",10.1792815292426,0.038832772203202,"Male",TRUE
+"Gonadal sex","♂","sx42-24","Testes",23.434139751791,0.0893985109012903,"Male",TRUE
+"Gonadal sex","♂","sx42-28","Testes",28.2040509004081,0.107595165796004,"Male",TRUE
+"Gonadal sex","♂","sx42-29","Testes",4.35333951659153,0.016607482687786,"Male",TRUE
+"Gonadal sex","♂","sx42-3","Testes",25.227436225637,0.0962397278635693,"Male",TRUE
+"Gonadal sex","♂","sx42-32","Testes",3.02440346011618,0.0115377465766983,"Male",TRUE
+"Gonadal sex","♂","sx42-33","Testes",1.44735693106998,0.0055214979406457,"Male",TRUE
+"Gonadal sex","♂","sx42-36","Testes",2.13512512068433,0.00814525339521067,"Male",TRUE
+"Gonadal sex","♂","sx42-38","Testes",6.44345488887117,0.024581029140645,"Male",TRUE
+"Gonadal sex","♂","sx42-4","Testes",6.75176820369545,0.0257572084895893,"Male",TRUE
+"Gonadal sex","♂","sx42-40","Testes",4.58730157856387,0.0175000206759203,"Male",TRUE
+"Gonadal sex","♂","sx42-41","Testes",18.9714012832716,0.0723736839670288,"Male",TRUE
+"Gonadal sex","♂","sx42-44","Testes",36.2628967068528,0.138338722944254,"Male",TRUE
+"Gonadal sex","♂","sx42-45","Testes",14.9216519772353,0.0569243625360807,"Male",TRUE
+"Gonadal sex","♂","sx42-47","Testes",12.7399041288688,0.0486012488706367,"Male",TRUE
+"Gonadal sex","♂","sx42-48","Testes",36.389154636464,0.138820382224956,"Male",TRUE
+"Gonadal sex","♂","sx42-8","Testes",8.91377969389436,0.0340050302497412,"Male",TRUE
+"Gonadectomy, female","Sham","csb177-11","f_s_v",43.3567939836032,0.0598536262144093,"Female",FALSE
+"Gonadectomy, female","Sham","csb177-20","f_s_v",37.899595725591,0.0523200178752754,"Female",FALSE
+"Gonadectomy, female","Sham","csb177-24","f_s_v",45.1846022978387,0.0623768975539189,"Female",FALSE
+"Gonadectomy, female","Sham","csb177-34","f_s_v",66.361254076881,0.0916110563465375,"Female",FALSE
+"Gonadectomy, female","Sham","csb177-42","f_s_v",75.8348886507256,0.104689315382232,"Female",FALSE
+"Gonadectomy, female","Sham","csb177-7","f_s_v",288.822423339234,0.398716505086241,"Female",FALSE
+"Gonadectomy, female","GDX","csb177-14","f_g_v",209.170593205018,0.288757939654721,"Female",FALSE
+"Gonadectomy, female","GDX","csb177-2","f_g_v",724.380404760928,1,"Female",FALSE
+"Gonadectomy, female","GDX","csb177-28","f_g_v",216.585422311788,0.298994038061077,"Female",FALSE
+"Gonadectomy, female","GDX","csb177-36","f_g_v",60.8729746468743,0.0840345407561992,"Female",FALSE
+"Gonadectomy, female","GDX","csb177-43","f_g_v",106.996229761718,0.147707239260608,"Female",FALSE
+"Gonadectomy, male","Sham","csb177-1","m_s_v",14.8233416772741,0.0204634768967367,"Male",TRUE
+"Gonadectomy, male","Sham","csb177-23","m_s_v",12.1693151183768,0.0167996194242624,"Male",TRUE
+"Gonadectomy, male","Sham","csb177-33","m_s_v",83.1097814488367,0.114732233095491,"Male",TRUE
+"Gonadectomy, male","Sham","csb177-41","m_s_v",12.9002368595663,0.017808649674647,"Male",TRUE
+"Gonadectomy, male","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male",TRUE
+"Gonadectomy, male","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male",TRUE
+"Gonadectomy, male","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male",TRUE
+"Gonadectomy, male","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male",TRUE
+"Testosterone","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male",FALSE
+"Testosterone","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male",FALSE
+"Testosterone","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male",FALSE
+"Testosterone","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male",FALSE
+"Testosterone","+T","csb177-15","m_g_t",160.553492589618,0.221642512048081,"Male",FALSE
+"Testosterone","+T","csb177-21","m_g_t",52.6540357502746,0.0726883767205883,"Male",FALSE
+"Testosterone","+T","csb177-3","m_g_t",79.3750460899806,0.109576467789983,"Male",FALSE
+"Testosterone","+T","csb177-9","m_g_t",103.38227306568,0.142718207707178,"Male",FALSE
+"Estradiol","GDX","csb177-13","m_g_v",62.0062235260868,0.0855989796501344,"Male",FALSE
+"Estradiol","GDX","csb177-27","m_g_v",122.359633022855,0.168916265844102,"Male",FALSE
+"Estradiol","GDX","csb177-6","m_g_v",46.8022764839617,0.0646100808033428,"Male",FALSE
+"Estradiol","GDX","csb177-8","m_g_v",80.7457071339517,0.111468651834392,"Male",FALSE
+"Estradiol","+E2","csb177-17","m_g_e",248.138119965439,0.342552225784371,"Male",FALSE
+"Estradiol","+E2","csb177-39","m_g_e",303.756125296509,0.419332333260394,"Male",FALSE
+"Estradiol","+E2","csb177-5","m_g_e",375.804612940836,0.518794559420564,"Male",FALSE

@@ -277,3 +277,27 @@ bottom"*, then *"pls do the same for C"* and *"also for I and J pls, tall and na
 (4D, 6E, S14C, S15B, S15D, S16A) and none of those was asked to turn, so the rotated version is drawn
 in `assay_csb334_dosage()` itself rather than by adding an orientation switch to the shared helper.
 Nothing any of the five panels plots changed, and no source table changed.
+
+## 3B again, an hour later: two comparisons in Figure 4D's format
+
+James: *"i want B to show just gonadal male vs gonadal female, male sham vs gdx and be formatted as in
+4D"*, then *"by 4A pvalues i meant the new 3B pvalues"* — *"rotate the pvalues so they are vertical,
+then shrink the x axis"*.
+
+3B now draws two of its five comparisons, gonadal sex in the 43 FCG mice and sham against
+gonadectomised males in the hormone cohort, as two boxes per facet with the groups on the x axis, the
+facet named beneath it and the p value bracketed above, which is Figure 4D's geometry. Each facet is
+scaled to its own largest mouse, as 4D scales each gene to its own largest well. The p values are
+turned on their side: upright, "p = 7.5 × 10⁻⁴" is wider than the facet it belongs to and would set
+the width of the whole panel. 50 × 58 mm, after 80 × 105 mm, 91 × 52.9 mm and 104 × 56 mm the same
+day; this supersedes the portrait layout above.
+
+The three comparisons the panel no longer draws — gonadectomy in females, testosterone and estradiol
+add-back in gonadectomised males — are **not** dropped from the repository: both
+`pnpla3_per_mouse_expression.csv` and `pnpla3_regulation_contrasts.csv` keep all five, with a new
+`in_figure` column marking the two drawn. The manuscript's sentence about testosterone and estradiol
+rests on Table S10a, which is unchanged. The Figure 3 legend in the Doc still describes five
+comparisons and has to be rewritten; that suggestion is queued.
+
+The bracket is drawn in `pnpla3_candidate_panels.R` rather than by `msp_box_bracket()`, which cannot
+turn its label and still draws every other boxed panel in the paper.
