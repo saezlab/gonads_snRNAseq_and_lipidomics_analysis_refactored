@@ -50,6 +50,17 @@ EXPERIMENTS = [
      {m: f"{ROOT}/data/{M}/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_Exp4/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("sorted_hepatocytes_exp1_20261106", "Spatially sorted hepatocytes, Exp1", "TIC",
      {m: f"{ROOT}/data/{M}/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+    # The two March 2025 rounds were delivered as ONE raw MS-DIAL alignment per mode
+    # (19 March wells injected 21 March, 25 March wells injected 27 March). TIC is
+    # computed here exactly as the facility's tables were: each sample column divided
+    # by its sum over every feature of that mode's export (checked 21 Dec 2026: the
+    # tracked lipidomics_20250319transfections.csv equals raw/TIC, ratio CV 0.1%).
+    ("transfections_hepatocytes_20250319", "Primary hepatocyte siRNA transfections, 19 March 2025", "TIC (computed from raw)",
+     {m: (f"{MISC}/lipidomics_per_mode_extract_20261221/link4/{d} Mode/01Data_curated.txt", "20250321_")
+      for m, d in (("neg", "Negative"), ("pos", "Positive"))}),
+    ("transfections_hepatocytes_20250325", "Primary hepatocyte siRNA transfections, 25 March 2025", "TIC (computed from raw)",
+     {m: (f"{MISC}/lipidomics_per_mode_extract_20261221/link4/{d} Mode/01Data_curated.txt", "20250327_")
+      for m, d in (("neg", "Negative"), ("pos", "Positive"))}),
     ("xx_vs_xo_20260619", "XX vs XO liver", "TIC",
      {m: f"{ROOT}/data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
 ]
@@ -63,12 +74,26 @@ def sha256(path):
     return h.hexdigest()
 
 
-def convert(src, table_out, injections_out):
+def convert(src, table_out, injections_out, raw_prefix=None):
     with open(src, encoding="utf-8-sig", newline="") as fh:
         rows = list(csv.reader(fh, delimiter="\t"))
+    if raw_prefix is not None:              # the raw exports pad cells with spaces
+        rows = [[c.strip() for c in r] for r in rows]
     hi = next(i for i, r in enumerate(rows) if r and r[0] == "Alignment ID")
     header = rows[hi]
     first = header.index("MS/MS spectrum") + 1
+    if raw_prefix is not None:
+        # Raw export: keep this round's samples plus every QC; drop the summary
+        # (Average/Stdev) columns; divide by the per-column total of the whole mode.
+        ft = rows[[i for i, r in enumerate(rows[:hi]) if len(r) > first and r[first - 1] == "File type"][0]]
+        keep = [j for j in range(first, len(header)) if header[j] and
+                ((ft[j] == "Sample" and header[j].startswith(raw_prefix)) or ft[j] == "QC")]
+        body = [r for r in rows[hi + 1:] if len(r) >= len(header) and any(c for c in r)]
+        tot = {j: sum(float(r[j] or 0) for r in body) for j in keep}
+        cols = list(range(first)) + keep
+        rows = [[r[j] if j < len(r) else "" for j in cols] for r in rows[:hi]] + [[header[j] for j in cols]] + \
+               [[r[j] for j in range(first)] + [repr(float(r[j] or 0) / tot[j]) for j in keep] for r in body]
+        header = rows[hi]
     banner = {r[first - 1].strip(): r for r in rows[:hi] if len(r) >= first}
     def get(key, j):
         r = banner.get(key)
@@ -96,12 +121,12 @@ def main():
         d = os.path.join(OUT, exp)
         os.makedirs(d, exist_ok=True)
         for mode in ("neg", "pos"):
-            src = sources[mode]
+            src, prefix = sources[mode] if isinstance(sources[mode], tuple) else (sources[mode], None)
             if not os.path.isfile(src):
                 sys.exit(f"missing source for {exp} {mode}: {src}")
             t = os.path.join(d, f"{exp}_{mode}.csv")
             inj = os.path.join(d, f"{exp}_{mode}_injections.csv")
-            n_feat, n_col = convert(src, t, inj)
+            n_feat, n_col = convert(src, t, inj, prefix)
             manifest.append([exp, desc, mode, norm, n_feat, n_col,
                              os.path.relpath(src, ROOT), sha256(src), os.path.relpath(t, ROOT), sha256(t)])
             print(f"{exp:40s} {mode}  {norm:4s} {n_feat:5d} features  {n_col:3d} columns")

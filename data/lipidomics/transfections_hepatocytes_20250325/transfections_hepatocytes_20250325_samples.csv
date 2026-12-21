@@ -1,0 +1,17 @@
+column,sample_id,class
+20250327_10L,sult3a1_rep2,sult3a1
+20250327_11L,abcb1a_rep2,abcb1a
+20250327_12L,cyp2a4_rep2,cyp2a4
+20250327_13L,mtmr11_rep2,mtmr11
+20250327_14L,mindy3_rep2,mindy3
+20250327_15L,esco2_rep2,esco2
+20250327_16L,kitl_rep2,kitl
+20250327_1L,neg2_rep1,27neg2 (control)
+20250327_2L,sult3a1_rep1,sult3a1
+20250327_3L,abcb1a_rep1,abcb1a
+20250327_4L,cyp2a4_rep1,cyp2a4
+20250327_5L,mtmr11_rep1,mtmr11
+20250327_6L,mindy3_rep1,mindy3
+20250327_7L,esco2_rep1,esco2
+20250327_8L,kitl_rep1,kitl
+20250327_9L,neg2_rep2,27neg2 (control)
