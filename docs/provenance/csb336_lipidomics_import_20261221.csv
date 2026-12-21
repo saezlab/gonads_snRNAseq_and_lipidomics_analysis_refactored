@@ -1,0 +1,2 @@
+delivery,mode,bytes,sha256,received,tracked_path,notes
+20261119_Lipidomics_Hepatocytes_Exp4.tar,pos,136402432,6d3d807cd22300e5a7d61ea9109eae61a41b97af09a13ebd894b457cec2c8a23,2026-12-21,data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_Exp4/pos,"CSB336 knockdown lipidomics; positive mode only, negative half not delivered; 747 features; 24 wells, 6 arms x 4 blocks; only the three curated tables are tracked, CRLF converted to LF"
