@@ -264,11 +264,11 @@ cat(sprintf("\n== 3. gene selection (published threshold |t| > %.2f) ==\n", PUB_
 t13 <- utils::read.csv(P_T13, stringsAsFactors = FALSE)
 pub_sel <- select_genes(rep_fit$t, PUB_THR)
 stopifnot(setequal(pub_sel$gene, t13$gene))
-cat(sprintf("Published rule on the refitted t table returns the 173 Table S13 genes: yes\n"))
+cat(sprintf("Published rule on the refitted t table returns the %d Table S13 genes: yes\n", nrow(t13)))
 
 adj_sel <- select_genes(adj_t, PUB_THR)
 kept <- intersect(t13$gene, adj_sel$gene)
-cat(sprintf("Adjusted at the published threshold: %d genes, %d of the 173 kept (%.1f%%)\n",
+cat(sprintf("Adjusted at the published threshold: %d genes, %d of the %d Table S13 genes kept (%.1f%%)\n",
             nrow(adj_sel), length(kept), 100 * length(kept) / nrow(t13)))
 
 # the threshold the published rule would re-derive on the adjusted t table is
@@ -290,8 +290,8 @@ add_sel("published", pub_sel, PUB_THR)
 add_sel("composition-adjusted", adj_sel, PUB_THR)
 
 changes <- rbind(
-  data.frame(gene = setdiff(t13$gene, adj_sel$gene), change = "lost", stringsAsFactors = FALSE),
-  data.frame(gene = setdiff(adj_sel$gene, t13$gene), change = "gained", stringsAsFactors = FALSE))
+  data.frame(gene = setdiff(t13$gene, adj_sel$gene), change = rep("lost", length(setdiff(t13$gene, adj_sel$gene))), stringsAsFactors = FALSE),
+  data.frame(gene = setdiff(adj_sel$gene, t13$gene), change = rep("gained", length(setdiff(adj_sel$gene, t13$gene))), stringsAsFactors = FALSE))
 ip <- match(changes$gene, mm$gene); ia <- match(changes$gene, adj_t$gene)
 changes$interaction_t_published <- mm$testes_effect_zonation.pub[ip]
 changes$interaction_t_adjusted <- adj_t$testes_effect_zonation[ia]

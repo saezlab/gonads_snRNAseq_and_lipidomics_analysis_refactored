@@ -21,3 +21,21 @@ lipid_crosswalk_names <- function(experiment, lipids, matrix = TRUE, cw = lipid_
   stopifnot(!anyDuplicated(out))
   out
 }
+
+# One experiment's Workflow 49 lipid table in the wide layout of the historical
+# data/metabolomics/*.csv inputs: first column "Metabolite name" holding crosswalked FCG-matrix
+# names (CLASS(chains), no spaces or "|", so clean_lipid_data() leaves them unchanged), then one
+# column per sample_id of the experiment's samples.csv, in that file's order.
+lipid_crosswalk_wide <- function(experiment, root = "data/lipidomics", cw = lipid_crosswalk_table()) {
+  d <- file.path(root, experiment)
+  lip <- utils::read.csv(file.path(d, paste0(experiment, "_lipids.csv")), check.names = FALSE,
+    stringsAsFactors = FALSE)
+  smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,
+    stringsAsFactors = FALSE)
+  ids <- smp$sample_id
+  if (!all(ids %in% names(lip))) stop(experiment, ": samples missing from the lipid table", call. = FALSE)
+  out <- data.frame(`Metabolite name` = lipid_crosswalk_names(experiment, lip$lipid, cw = cw),
+    lip[, ids, drop = FALSE], check.names = FALSE, stringsAsFactors = FALSE)
+  stopifnot(!any(grepl("[ |]", out[[1L]])))
+  out
+}
