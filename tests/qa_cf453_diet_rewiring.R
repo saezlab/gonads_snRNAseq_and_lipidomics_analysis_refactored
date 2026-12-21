@@ -101,7 +101,7 @@ qa_cf453_diet_rewiring <- function(analysis_file,
   lipid <- parent$lipid_matrix
   ledger <- parent$lipid_ledger[match(rownames(lipid), parent$lipid_ledger$feature_id), , drop = FALSE]
   classes <- ledger$lipid_class; class_names <- sort(unique(classes))
-  stopifnot(nrow(lipid) == 1129L, identical(colnames(lipid), md$mouse_id), all(ledger$keep_primary))
+  stopifnot(nrow(lipid) == 966L, identical(colnames(lipid), md$mouse_id), all(ledger$keep_primary))  # 1129 before the 22 Dec 2026 deduplication
   inputs <- function(genes, sex, diet, zone) {
     mice <- md$mouse_id[md$sex == sex & md$diet == diet]
     profiles <- pm$profile_id[match(paste(mice, zone), paste(pm$mouse_id, pm$zone))]
