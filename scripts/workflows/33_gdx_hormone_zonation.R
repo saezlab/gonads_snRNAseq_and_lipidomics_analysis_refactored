@@ -73,7 +73,8 @@ HZ_CONTRASTS <- c(
 HZ_REGRESSION <- list(
   genes_tested = 14149L, sham_sex_zonation_genes = 57L,
   rho_m_gdx = -0.841, rho_m_testo = 0.779, rho_f_testo = 0.606,
-  fig5_testable = 160L, fig5_sham_sex_rho = 0.686, fig5_m_testo_rho = 0.594)
+  # Figure 5 set = Table S13, 134 genes since the 22 Dec 2026 re-run (before: 160, 0.686, 0.594 of 173)
+  fig5_testable = 126L, fig5_sham_sex_rho = 0.704, fig5_m_testo_rho = 0.630)
 
 hz_fit <- function() {
   src <- ctc_read(HZ_ROLE)
@@ -180,7 +181,7 @@ hz_amplitude <- function(f) {
     row.names = NULL)
 }
 
-# The 173 FCG sex-polarised zonation genes of Figure 5, tested here.
+# The FCG sex-polarised zonation genes of Figure 5 (Table S13: 134 at threshold 4.7), tested here.
 # Table S27 scores zonation as periportal-minus-pericentral, the opposite
 # polarity to this fit, so its interaction t is negated before comparison; the
 # check below fails if that convention ever changes.
@@ -297,7 +298,7 @@ hz_statistics <- function(f, x, rest, amp, fig5) {
     v("rho_f_e2", g("zon_f_e2", "rho_with_sex"), "female gonadectomy + estradiol"),
     v("amplitude_sd_min", min(amp$zonation_sd), "smallest per-group zonation amplitude"),
     v("amplitude_sd_max", max(amp$zonation_sd), "largest per-group zonation amplitude"),
-    v("fig5_testable", f5("zon_sham_sex", "n_genes"), sprintf("of the %d Figure 5 genes, those expressed here", nrow(s27))),
+    v("fig5_testable", f5("zon_sham_sex", "n_genes"), sprintf("of the %d Figure 5 genes, those expressed here", nrow(utils::read.csv(HZ_FIG5)))),
     v("fig5_sham_sex_rho", f5("zon_sham_sex", "rho_with_fcg_interaction"), "FCG sex-polarised zonation reproduced in the shams"),
     v("fig5_sham_sex_pct", f5("zon_sham_sex", "pct_same_direction"), "per cent agreeing in direction"),
     v("fig5_m_testo_rho", f5("zon_m_testo", "rho_with_fcg_interaction"), "restored by testosterone in gonadectomised males"),
