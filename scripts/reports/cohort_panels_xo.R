@@ -30,16 +30,37 @@ xo_curated_lipids <- function(path, mode, normalization) {
   list(roster = roster, features = features)
 }
 
+# The Workflow 49 compounds of the XO run (22 Dec 2026, task 30 option 1): one ion per compound,
+# both modes merged, duplicates and co-eluting same-formula ions folded, named by the Workflow 50
+# crosswalk. Both normalisations take exactly these ions from their curated export.
+XO_EXPERIMENT <- "xx_vs_xo_20260619"
+xo_workflow49 <- function(path = file.path("data/lipidomics", XO_EXPERIMENT, paste0(XO_EXPERIMENT, "_lipids.csv"))) {
+  x <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  msp_require(x, c("lipid", "class", "ion_mode", "alignment_id"), "lipid")
+  x$key <- paste(x$ion_mode, x$alignment_id)
+  stopifnot(!anyDuplicated(x$key))
+  x
+}
+
 xo_lipid_fit <- function(paths, normalization) {
   neg <- xo_curated_lipids(paths[["xo-neg"]], "neg", normalization)
   pos <- xo_curated_lipids(paths[["xo-pos"]], "pos", normalization)
   stopifnot(identical(neg$roster, pos$roster))
-  # Ties retain the first feature, in negative-then-positive archive order.
-  features <- dplyr::bind_rows(neg$features, pos$features) |>
-    dplyr::group_by(lipid) |>
-    dplyr::slice_max(mean_qc, n = 1, with_ties = FALSE) |>
-    dplyr::ungroup() |>
-    as.data.frame()
+  w49 <- xo_workflow49(paths[["workflow49"]])
+  features <- dplyr::bind_rows(neg$features, pos$features)
+  i <- match(w49$key, paste(features$mode, features$alignment_id))
+  if (anyNA(i)) stop("Workflow 49 XO ions missing from the ", normalization, " exports", call. = FALSE)
+  features <- features[i, ]
+  features$msdial_name <- features$lipid
+  features$lipid <- w49$lipid
+  features$class <- w49$class
+  rownames(features) <- NULL
+  if (normalization == "TIC") {
+    # the Workflow 49 table carries the TIC values of the chosen ion
+    s <- intersect(names(w49), neg$roster$sample[neg$roster$karyotype != "QC"])
+    stopifnot(length(s) == 24L, max(abs(as.matrix(w49[s]) - as.matrix(features[s])) /
+      pmax(1, abs(as.matrix(w49[s])))) < 1e-6)
+  }
   roster <- transform(neg$roster, used_in_fit = karyotype != "QC")
   samples <- roster[roster$used_in_fit, ]
   values <- as.matrix(features[samples$sample])
@@ -50,7 +71,7 @@ xo_lipid_fit <- function(paths, normalization) {
   fit <- limma::eBayes(limma::lmFit(log2(values), design))
   table <- followup_fit_table(fit, "karyotypeXO", "lipid")
   stopifnot(identical(table$lipid, features$lipid))
-  list(table = table, features = features[c("lipid", "class", "mode", "alignment_id", "mean_qc")], roster = roster)
+  list(table = table, features = features[c("lipid", "msdial_name", "class", "mode", "alignment_id", "mean_qc")], roster = roster)
 }
 
 xo_fcg_lipid_matches <- function(tic, bmis, path) {
@@ -66,8 +87,9 @@ xo_fcg_lipid_matches <- function(tic, bmis, path) {
   b <- match(table$lipid, bmis$table$lipid)
   table$t_BMIS <- bmis$table$t[b]
   table$P.Value_BMIS <- bmis$table$P.Value[b]
-  # MS-DIAL species aliases follow the pipe, with the class set off by parentheses in FCG.
-  table$lipid_fcg <- sub("^(\\S+) (.*)$", "\\1(\\2)", sub("^.*\\|", "", table$lipid))
+  # The Workflow 50 crosswalk name in the FCG matrix's CLASS(chains) form: the FCG lipid when RT
+  # confirms it is the same peak, otherwise the run's own name, which matches nothing in FCG.
+  table$lipid_fcg <- lipid_crosswalk_names(XO_EXPERIMENT, table$lipid, matrix = TRUE)
   i <- match(table$lipid_fcg, f$ID)
   table$fcg_t_XY_vs_XX <- f$t[i]
   table$fcg_P_XY_vs_XX <- f$P.Value[i]
@@ -113,7 +135,9 @@ xo_cohort_panels <- function(input, panels, overrides = character()) {
   if (identical(input, ".")) input <- "data/lipidomics_xo"
   files <- c("xo-neg" = "20260619_Lipidomics_YS_XXvsXO_neg", "xo-pos" = "20260619_Lipidomics_YS_XXvsXO_pos")
   paths <- c(cohort_paths(input, files, overrides),
-    "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"))
+    "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
+    workflow49 = file.path("data/lipidomics", XO_EXPERIMENT, paste0(XO_EXPERIMENT, "_lipids.csv")),
+    crosswalk = "data/lipidomics/lipid_crosswalk.csv")
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   hashed <- unlist(lapply(paths, function(path) if (dir.exists(path)) sort(list.files(path, recursive = TRUE, full.names = TRUE)) else path),
     use.names = FALSE)
@@ -122,6 +146,7 @@ xo_cohort_panels <- function(input, panels, overrides = character()) {
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   tic <- xo_lipid_fit(paths, "TIC")
   bmis <- xo_lipid_fit(paths, "BMIS")
+  if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
   table <- xo_fcg_lipid_matches(tic, bmis, paths[["fcg-reference"]])
   panel <- xo_lipid_panel(table, tic)
   message("TIC XO comparison: ", panel$data$summary$n_tested, " tested lipids; ",
