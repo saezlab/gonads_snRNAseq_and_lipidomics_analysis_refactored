@@ -126,6 +126,10 @@ cat("  Lipids:", nrow(lipidomic), "features x", ncol(lipidomic), "samples\n")
 cat("  Metadata:", nrow(metadata_lipid), "samples\n")
 cat("  Groups:", paste(unique(metadata_lipid$group), collapse = ", "), "\n\n")
 
+# All 48 lipidomic mice, kept for the wild-type comparison (Figure S1E) below
+lipidomic_all <- lipidomic
+metadata_all <- metadata_lipid
+
 # Filter lipidomic samples to match RNA samples (48 lipid -> 43 shared)
 cat("Filtering lipidomic samples to match RNA cohort...\n")
 rna_meta <- read.csv("data/RNA/meta_data_df.csv")
@@ -277,6 +281,26 @@ table_s1_file <- paste0(R03, "/supplementary_tables/TableS1_FCG_lipids_as_run.cs
 dir.create(dirname(table_s1_file), recursive = TRUE, showWarnings = FALSE)
 readr::write_csv(table_s1, table_s1_file, na = "")
 cat("  Saved:", table_s1_file, "\n\n")
+
+# Figure S1E: FCG XYT (11) versus wild-type XY males (XYT-WT, 5). The released table
+# (wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv) came from a script that is not
+# in the repository; this is the recipe that reproduces it (scripts/figures/figure_s1.R):
+# limma on log2 lipids of all 48 lipidomic mice, ~0 + group over the five groups,
+# contrast XYT - XYT-WT, every lipid, ordered by p value. Added 21 December 2026.
+wt_groups <- make.names(metadata_all$group)
+stopifnot(sum(wt_groups == "XYT") == 11, sum(wt_groups == "XYT.WT") == 5)
+wt_design <- model.matrix(~ 0 + factor(wt_groups))
+colnames(wt_design) <- sub("^factor\\(wt_groups\\)", "", colnames(wt_design))
+wt_fit <- limma::eBayes(limma::contrasts.fit(
+  limma::lmFit(as.matrix(lipidomic_all[, metadata_all$sample]), wt_design),
+  limma::makeContrasts(XYT - XYT.WT, levels = wt_design)))
+wt_table <- limma::topTable(wt_fit, coef = 1, number = Inf, sort.by = "P")
+wt_table <- data.frame(ID = row.names(wt_table), wt_table, row.names = NULL, check.names = FALSE)
+dir.create(paste0(R03, "/lipidomic/wild_type_validation"), recursive = TRUE, showWarnings = FALSE)
+utils::write.csv(wt_table, paste0(R03, "/lipidomic/wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv"),
+  row.names = FALSE)
+cat("  Saved: wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv (",
+    sum(wt_table$adj.P.Val < 0.05), " lipids FDR < 0.05)\n\n", sep = "")
 
 # ==============================================================================
 # STEP 3.5: Gonadectomy Validation Experiment Differential Analysis

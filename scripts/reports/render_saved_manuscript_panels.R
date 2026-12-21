@@ -19,7 +19,7 @@ saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", 
 
 saved_panel_usage <- function() {
   paste0("Rscript scripts/reports/render_saved_manuscript_panels.R --output=FRESH_DIR",
-    " [--panels=1B,2F,...] [--input-root=RESULT_TREE]\n",
+    " [--panels=1B,2F,...] [--input-root=RESULT_TREE] [--lipid-matrix=FCG_MATRIX_CSV]\n",
     "Available panels: ", paste(unlist(saved_panel_groups, use.names = FALSE), collapse = ", "))
 }
 
@@ -38,7 +38,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
     return(invisible(NULL))
   }
   keys <- sub("=.*$", "", sub("^--", "", args))
-  if (any(!grepl("^--(output|panels|input-root)=.+$", args)) || anyDuplicated(keys) || !"output" %in% keys) {
+  if (any(!grepl("^--(output|panels|input-root|lipid-matrix)=.+$", args)) || anyDuplicated(keys) || !"output" %in% keys) {
     stop(saved_panel_usage(), call. = FALSE)
   }
   options <- as.list(stats::setNames(sub("^[^=]*=", "", args), keys))
@@ -57,6 +57,9 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
     unlist(lapply(index$entries, `[[`, "refs"), use.names = FALSE))
   io <- msp_readers()
   paths <- msp_file_paths(root, sections)
+  # FCG samples x lipids matrix behind the 1B/S1A PCA (21 Dec 2026: the deduplicated matrix is
+  # data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv)
+  if (!is.null(options[["lipid-matrix"]])) paths$fcg_matrix <- options[["lipid-matrix"]]
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
   staging <- tempfile("saved_manuscript_panels_", tmpdir = dirname(output))

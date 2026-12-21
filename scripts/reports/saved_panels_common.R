@@ -51,6 +51,7 @@ msp_file_paths <- function(root, sections) {
     zone_counts = section("04", "fcg_zonation/Figure4C_gene_counts.csv"),
     zone = section("05", "fcg05"), zonal_validation = section("05", "fcg07"),
     diet = section("06", "cf453_direct_diet/tables/lipid_results.csv"),
+    fcg_matrix = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
     overview = "data/Suppl_Table_1_OverviewData.xlsx", rna_meta = "data/RNA/meta_data_df.csv",
     xenium_panel = "support/FCGL_Xenium_Panel.csv"
   )

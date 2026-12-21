@@ -1,8 +1,7 @@
 # Saved lipidome panels adapted from figure_1.R, figure_s1.R, figure_s2.R,
 # figure_s11.R and figure_s24.R.
 msp_lipid_pca <- function(io, paths, chromosome) {
-  input <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
-  pca <- io$read(c(input, paths$overview, paths$rna_meta), function(p) {
+  pca <- io$read(c(paths$fcg_matrix, paths$overview, paths$rna_meta), function(p) {
     matrix <- load_lipidomic_data(p[1L], verbose = FALSE)
     roster <- load_metadata(p[2L], verbose = FALSE)
     ids <- gsub("-", "_", utils::read.csv(p[3L])$sample_name)
