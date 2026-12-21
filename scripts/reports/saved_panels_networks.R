@@ -237,8 +237,10 @@ msp_lipid_validation <- function(panel, io, paths) {
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
     limits <- c(-1, 1, min(-5.4, points$t), max(4.8, points$t))
     ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
+    # 3K: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
+    # gives it its FCG name, SM 17:1;O2/22:0 (22 December 2026)
     labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
-      c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
+      c("Cer(18:1;O2/26:4)", "SM(17:1;O2/22:0)", "TG(16:0_18:1_24:5)")
     y_axis <- c("in vivo hetKO", sprintf("effect in %ss (t-value)", sex))
     placement <- if (sex == "female") data.frame(lipid = labels, label_x = c(.70, .98, -.95),
       label_y = c(-4.45, -5.15, 3.1), hjust = c(1, 1, 0), lead_x = c(.44, .95, -.42), lead_y = c(-4.2, -4.9, 2.85)) else
