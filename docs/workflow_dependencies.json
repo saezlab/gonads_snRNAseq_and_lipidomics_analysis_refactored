@@ -5662,7 +5662,7 @@
       ],
       "outputs": [
         {
-          "name": "Section-organized PDF (and SVG for Figure 5D), plot data, upstream-file ledger and SHA256 manifest",
+          "name": "Section-organized PDF, plot data, upstream-file ledger and SHA256 manifest",
           "paths": [
             "<saved-panel-output>/"
           ],

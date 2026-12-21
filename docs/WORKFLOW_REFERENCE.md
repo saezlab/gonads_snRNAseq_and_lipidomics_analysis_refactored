@@ -2408,7 +2408,7 @@ Render 46 revised figure labels from released estimates, retained assay results 
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Section-organized PDF (and SVG for Figure 5D), plot data, upstream-file ledger and SHA256 manifest | `<saved-panel-output>/` | all or selected labels |
+| Section-organized PDF, plot data, upstream-file ledger and SHA256 manifest | `<saved-panel-output>/` | all or selected labels |
 
 **Command examples** (not executed by this documentation audit):
 

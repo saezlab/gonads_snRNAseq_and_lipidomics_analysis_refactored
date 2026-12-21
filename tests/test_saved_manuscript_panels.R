@@ -59,7 +59,7 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
   msp_zonation("S24A", io, paths)$data$selected$threshold == 4.4)
 
-# Panels are PDF only, apart from the listed SVGs, whose multi-line labels must stay one text object.
+# Panels are PDF only; Figure 5D lost its SVG on 21 December 2026.
 local({
   folder <- tempfile("panel_formats_")
   dir.create(folder)
@@ -67,9 +67,7 @@ local({
   plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
     ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
   for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
-  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5D.svg", "Figure5F.pdf")))
-  svg <- readLines(file.path(folder, "Figure5D.svg"))
-  stopifnot(sum(grepl("<text", svg)) == 2L, sum(grepl("one</tspan><tspan[^>]*>label</tspan></text>", svg)) == 1L)
+  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5F.pdf")))
 })
 
 args <- commandArgs(TRUE)

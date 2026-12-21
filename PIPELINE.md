@@ -447,8 +447,7 @@ four-layer Factor 1 network remains the Results reference.
 
 The [current panels](results/figure_panels/README.md) are the individual files
 for manual figure assembly and final polishing. Use the numbered figure
-directories to find each PDF. Figure 5D also has an SVG, because
-Illustrator splits the labels of its PDF. After regenerating a producer's
+directories to find each PDF. After regenerating a producer's
 outputs, build a fresh [consolidated replay index](#consolidated-manuscript-replay-index)
 using the updated run and the selected runs for the other producers. Then
 refresh the panel folder and the local JSON catalog from that index.
