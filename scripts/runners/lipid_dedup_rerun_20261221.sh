@@ -20,6 +20,7 @@ case "$step" in
   wf08) run $R scripts/workflows/08_variance_analysis.R ;;
   wf18) run $R scripts/workflows/18_fcg_gonad_chromosome.R --output=results/runs/rerun_wf18 ;;
   wf05) run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05 ;;
+  wf05_t44) FCG05_ZONATION_THRESHOLD=4.4 run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05_t44 ;;
   wf04) run $R scripts/workflows/04_mofa_integration.R ;;
   wf39) run $R scripts/workflows/39_within_sex_gene_lipid_correlations.R --output=results/runs/rerun_wf39 ;;
   wf39b) run $R scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=results/runs/rerun_wf39b ;;

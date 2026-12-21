@@ -954,6 +954,18 @@ optimal_metrics <- entropy_by_threshold %>%
 
 optimal_idx <- which.max(optimal_metrics$combined_score)
 optimal_threshold <- optimal_metrics$threshold[optimal_idx]
+# FCG05_ZONATION_THRESHOLD (21 Dec 2026, lipid deduplication re-run): hold the threshold at a
+# pre-specified value instead of the argmax. The combined score is nearly flat (4.4 scored
+# 0.2708 in the released run; after deduplication 4.4 scores 0.2677 and 5.5 scores 0.2703), so
+# the argmax can jump between distant thresholds on fourth-decimal differences.
+.fixed_threshold <- Sys.getenv("FCG05_ZONATION_THRESHOLD")
+if (nzchar(.fixed_threshold)) {
+  .fixed_threshold <- as.numeric(.fixed_threshold)
+  stopifnot(!is.na(.fixed_threshold), any(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9))
+  cat("\n  Argmax threshold", optimal_threshold, "overridden by FCG05_ZONATION_THRESHOLD =", .fixed_threshold, "\n")
+  optimal_idx <- which(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9)
+  optimal_threshold <- optimal_metrics$threshold[optimal_idx]
+}
 
 cat("\n  Optimal threshold:", optimal_threshold, "\n")
 cat("  At this threshold:\n")
