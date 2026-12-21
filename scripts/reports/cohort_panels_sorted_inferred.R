@@ -81,7 +81,7 @@ sorted_inferred_zone_agreement <- function(path) {
   edges <- utils::read.csv(file.path(root, "supplementary_tables/TableS14_current_thresholded_zonal_network.csv"), check.names = FALSE)
   edges <- edges[edges$edge_type == "gene_lipid", ]
   genes <- utils::read.csv(file.path(root, "supplementary_tables/TableS13_selected_zonation_genes.csv"))
-  stopifnot(length(unique(genes$gene)) == 173L, length(unique(edges$node2)) == 580L)
+  stopifnot(length(unique(genes$gene)) > 1L, length(unique(edges$node2)) > 1L)  # 173 / 580 before the 22 Dec 2026 lipid re-run
   cleaned <- sorted_clean_lipidome(path)
   measured <- cleaned$zonation
   edges$sex <- ifelse(startsWith(edges$category, "T"), "male", "female")

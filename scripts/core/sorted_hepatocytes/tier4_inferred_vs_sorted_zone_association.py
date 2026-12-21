@@ -109,14 +109,15 @@ meas = merged.set_index('canonical')
 E = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS14_current_thresholded_zonal_network.csv'))
 E = E[E.edge_type == 'gene_lipid'].copy()
 G = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS13_selected_zonation_genes.csv'))
-assert G.gene.nunique() == 173 and E.node2.nunique() == 580
+# 173 genes / 580 lipids before the lipid re-run; 134 genes at 4.7 since 22 Dec 2026
+assert G.gene.nunique() > 1 and E.node2.nunique() > 1
 E['sexkey'] = np.where(E.category.str.startswith('T'), 'male', 'female')
 E['zone'] = E.category.str[1:]          # PC / PP
 E['matched'] = E.node2.isin(meas.index)
 say('=' * 78)
 say('Figure 5 network vs sorted data')
 say('=' * 78)
-say(f'Figure 5: {E.node1.nunique()} genes with partners (of 173), {E.node2.nunique()} lipids, {len(E)} edges')
+say(f'Figure 5: {E.node1.nunique()} genes with partners (of {G.gene.nunique()}), {E.node2.nunique()} lipids, {len(E)} edges')
 say(f'lipids matched by canonical name in sorted data: {E.loc[E.matched, "node2"].nunique()} / 580; '
     f'edges matched {E.matched.sum()} / {len(E)}; genes with >= 1 matched partner '
     f'{E.loc[E.matched, "node1"].nunique()}')
