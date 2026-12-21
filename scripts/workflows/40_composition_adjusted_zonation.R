@@ -269,7 +269,7 @@ cat(sprintf("Published rule on the refitted t table returns the %d Table S13 gen
 adj_sel <- select_genes(adj_t, PUB_THR)
 kept <- intersect(t13$gene, adj_sel$gene)
 cat(sprintf("Adjusted at the published threshold: %d genes, %d of the %d Table S13 genes kept (%.1f%%)\n",
-            nrow(adj_sel), length(kept), 100 * length(kept) / nrow(t13)))
+            nrow(adj_sel), length(kept), nrow(t13), 100 * length(kept) / nrow(t13)))
 
 # the threshold the published rule would re-derive on the adjusted t table is
 # the same optimisation, which depends on the lipid step; it is recomputed in (b)
