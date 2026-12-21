@@ -43,6 +43,9 @@ case "$step" in
   wf07z) run $R scripts/workflows/07_validation_experiments.R --output=results/runs/rerun_wf07z$T --parent=${RR_WF05:-results/runs/rerun_wf05$T}/fcg05/fcg05_checkpoint.rds ;;
   wf07f) run $R scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/rerun_wf07f$T ;;
   wf11) run $R scripts/workflows/11_cyp2c38_in_vivo_validation.R --output=results/runs/rerun_wf11$T --permutations=1999 --bootstraps=4999 --base-bootstraps=999 --workers=8 ;;
+  wf14) run $R scripts/workflows/14_cf453_standalone_figure6.R --output=results/runs/rerun_wf14$T ;;
+  wf15) run $R scripts/workflows/15_cf453_diet_impact_figure6.R --output=results/runs/rerun_wf15$T --parent=results/runs/rerun_wf14$T/models.rds ;;
+  wf16) run $R scripts/workflows/16_cf453_diet_rewiring_figure6.R --output=results/runs/rerun_wf16$T --parent=results/runs/rerun_wf14$T/models.rds --direct=results/runs/rerun_wf15$T/diet_analysis.rds ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
