@@ -1,0 +1,29 @@
+"panel","feature","arm_tested","sirna","logFC","adj.P.Val","ion_mode","measured","direction","as_predicted","significant"
+"DG2","DG 38:4|DG 18:0_20:4","PLPP1 - not a knockdown arm here","Cebpb",-0.00388944214329712,0.980409383933774,"pos",TRUE,"down",TRUE,FALSE
+"DG2","DG 38:4|DG 18:0_20:4","PLPP1 - not a knockdown arm here","Pla2g4a",-0.354093453280743,0.00511165459585902,"pos",TRUE,"down",TRUE,TRUE
+"DG2","DG 38:4|DG 18:0_20:4","PLPP1 - not a knockdown arm here","Pld1",-0.115951429299386,0.350177024783841,"pos",TRUE,"down",TRUE,FALSE
+"DG2","DG 38:4|DG 18:0_20:4","PLPP1 - not a knockdown arm here","Pld1_Pld2",-0.292337438102868,0.0298375375705166,"pos",TRUE,"down",TRUE,TRUE
+"DG2","DG 38:4|DG 18:0_20:4","PLPP1 - not a knockdown arm here","Rxra",0.0473756458467669,0.678404264799701,"pos",TRUE,"up",FALSE,FALSE
+"DG2","DG 38:6|DG 16:0_22:6","PLPP1 - not a knockdown arm here","Cebpb",-0.269108789601241,0.0351275534959246,"pos",TRUE,"down",TRUE,TRUE
+"DG2","DG 38:6|DG 16:0_22:6","PLPP1 - not a knockdown arm here","Pla2g4a",-0.338766536776493,0.0073957117503228,"pos",TRUE,"down",TRUE,TRUE
+"DG2","DG 38:6|DG 16:0_22:6","PLPP1 - not a knockdown arm here","Pld1",-0.265565693592794,0.0353930947870846,"pos",TRUE,"down",TRUE,TRUE
+"DG2","DG 38:6|DG 16:0_22:6","PLPP1 - not a knockdown arm here","Pld1_Pld2",-0.00736481952080403,0.967059975937978,"pos",TRUE,"down",TRUE,FALSE
+"DG2","DG 38:6|DG 16:0_22:6","PLPP1 - not a knockdown arm here","Rxra",-0.582242543338568,5.85827768122555e-05,"pos",TRUE,"down",TRUE,TRUE
+"DG3","DG 40:6|DG 18:0_22:6","PLC - not a knockdown arm here","Cebpb",-0.38961953800241,0.00191708548752304,"pos",TRUE,"down",TRUE,TRUE
+"DG3","DG 40:6|DG 18:0_22:6","PLC - not a knockdown arm here","Pla2g4a",-0.604068251890267,1.56826807128975e-05,"pos",TRUE,"down",TRUE,TRUE
+"DG3","DG 40:6|DG 18:0_22:6","PLC - not a knockdown arm here","Pld1",-0.520582577995988,0.000144357187921787,"pos",TRUE,"down",TRUE,TRUE
+"DG3","DG 40:6|DG 18:0_22:6","PLC - not a knockdown arm here","Pld1_Pld2",-0.509125327508352,0.000334136673403158,"pos",TRUE,"down",TRUE,TRUE
+"DG3","DG 40:6|DG 18:0_22:6","PLC - not a knockdown arm here","Rxra",-0.5140489906704,7.05581722524784e-05,"pos",TRUE,"down",TRUE,TRUE
+"LPC18","LPC 18:0","Pla2g4a","Cebpb",-0.0571922663701905,0.605086484001187,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0","Pla2g4a","Pla2g4a",0.296089055295507,0.0059375302602196,"pos",TRUE,"up",FALSE,TRUE
+"LPC18","LPC 18:0","Pla2g4a","Pld1",-0.121408630901197,0.252246814350409,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0","Pla2g4a","Pld1_Pld2",-0.0857878328567008,0.451063536818736,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0","Pla2g4a","Rxra",0.531644887031341,2.47464151112283e-05,"pos",TRUE,"up",FALSE,TRUE
+"LPC18","LPC 18:0/0:0","Pla2g4a","Cebpb",-0.0549041482240078,0.6108052451588,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0/0:0","Pla2g4a","Pla2g4a",0.250702964504683,0.0151888458126548,"pos",TRUE,"up",FALSE,TRUE
+"LPC18","LPC 18:0/0:0","Pla2g4a","Pld1",-0.10366278581828,0.318107996309771,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0/0:0","Pla2g4a","Pld1_Pld2",-0.0392609026318311,0.742013239449542,"pos",TRUE,"down",TRUE,FALSE
+"LPC18","LPC 18:0/0:0","Pla2g4a","Rxra",0.543592327773418,1.63800504696561e-05,"pos",TRUE,"up",FALSE,TRUE
+"PA3","PA 16:0_18:2","Pld1, Pld1_Pld2, and the TF->Pld1 edges",NA,NA,NA,NA,FALSE,NA,NA,NA
+"PA3","PA 16:1_18:2","Pld1, Pld1_Pld2, and the TF->Pld1 edges",NA,NA,NA,NA,FALSE,NA,NA,NA
+"PA3","PA 18:1_18:2","Pld1, Pld1_Pld2, and the TF->Pld1 edges",NA,NA,NA,NA,FALSE,NA,NA,NA
