@@ -85,7 +85,12 @@ msp_zone_scatter <- function(panel, io, paths) {
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "4C") c(-21.8, 22.9) else bounds, expand = FALSE) +
-    ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme()
+    ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme() +
+    # 5A only (James, 21 Dec: "the y axis is too far from the axis, copy x axis"): the y-axis
+    # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
+    # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
+    (if (panel == "5A") ggplot2::theme(axis.title.y = ggplot2::element_text(
+      margin = ggplot2::margin(r = 1.3))) else NULL)
   msp_panel(plot, c(list(points = d), output_tables), if (panel == "4C") 70 else 62, 68)
 }
 
