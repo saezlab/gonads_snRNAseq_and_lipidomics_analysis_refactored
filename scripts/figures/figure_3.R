@@ -714,7 +714,12 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 
 
 ## ---- knockdown t-values ----
-kd_lip <- clean_lipid_data(read.csv(fcgl_path(kd_dir, "lipidomics_20250423transfections.csv"), check.names = FALSE))
+# 22 Dec 2026 (task 28/30): Workflow 49 table via the Workflow 50 crosswalk, historical column
+# order, instead of the facility merge lipidomics_20250423transfections.csv
+source(file.path(FCGL_REPO, "scripts/core/lipid_crosswalk.R"))
+kd_lip <- clean_lipid_data(lipid_crosswalk_wide("transfections_hepatocytes_20250423",
+  root = file.path(FCGL_REPO, "data/lipidomics"),
+  cw = lipid_crosswalk_table(file.path(FCGL_REPO, "data/lipidomics/lipid_crosswalk.csv"))))
 kd_mat <- as.matrix(kd_lip[, -1])
 rownames(kd_mat) <- kd_lip$Lipid
 stopifnot(!any(duplicated(rownames(kd_mat))))

@@ -28,17 +28,10 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
 }
 
 # The 23 April 2025 transfection lipids in the historical wide layout ("Metabolite name", then one
-# column per sample), from Workflow 49 + the Workflow 50 crosswalk, in the column order of the
-# retired data/metabolomics/lipidomics_20250423transfections.csv (replicate, then condition).
+# column per sample in the retired file's order), from Workflow 49 + the Workflow 50 crosswalk.
 validation_global_lipids <- function() {
   source("scripts/core/lipid_crosswalk.R", local = TRUE)
-  w <- lipid_crosswalk_wide("transfections_hepatocytes_20250423")
-  ids <- names(w)[-1L]
-  conds <- c("neg2", "cyp2b9", "cyp2c38", "cyp2d9", "sult3a1", "mtmr11")
-  cond <- sub("_rep[0-9]+$", "", ids)
-  stopifnot(all(cond %in% conds), all(grepl("_rep[0-9]+$", ids)))
-  o <- order(as.integer(sub(".*_rep", "", ids)), match(cond, conds))
-  w[, c(1L, 1L + o), drop = FALSE]
+  lipid_crosswalk_wide("transfections_hepatocytes_20250423")
 }
 
 validation_global_runtime <- function(output) {

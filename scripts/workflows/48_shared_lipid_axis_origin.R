@@ -89,7 +89,10 @@ record <- function(part, quantity, value, detail = NA_character_, source = NA_ch
 }
 
 P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-P_LIP2  <- "data/metabolomics/lipidomics_20250423transfections.csv"
+# Workflow 49 table via the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing the
+# facility merge data/metabolomics/lipidomics_20250423transfections.csv
+P_LIP2  <- "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv"
+source("scripts/core/lipid_crosswalk.R")
 P_FCG   <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
 P_DUP   <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_MAT   <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
@@ -340,8 +343,7 @@ record("Q1", "decision: cross-seed enrichment either way (1 = yes)", as.integer(
 # =========================================================================
 cat("\n", strrep("=", 70), "\n[Q2] BATCH EFFECT\n", strrep("=", 70), "\n", sep = "")
 
-raw <- utils::read.csv(P_LIP2, check.names = FALSE, fileEncoding = "UTF-8-BOM",
-                       stringsAsFactors = FALSE)
+raw <- lipid_crosswalk_wide("transfections_hepatocytes_20250423")  # historical column order
 names(raw)[1L] <- "metabolite_name"
 vals <- as.matrix(raw[, -1L, drop = FALSE]); storage.mode(vals) <- "double"
 stopifnot(all(is.finite(vals)), all(vals > 0))

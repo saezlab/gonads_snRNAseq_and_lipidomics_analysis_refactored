@@ -25,14 +25,37 @@ lipid_crosswalk_names <- function(experiment, lipids, matrix = TRUE, cw = lipid_
 # One experiment's Workflow 49 lipid table in the wide layout of the historical
 # data/metabolomics/*.csv inputs: first column "Metabolite name" holding crosswalked FCG-matrix
 # names (CLASS(chains), no spaces or "|", so clean_lipid_data() leaves them unchanged), then one
-# column per sample_id of the experiment's samples.csv, in that file's order.
-lipid_crosswalk_wide <- function(experiment, root = "data/lipidomics", cw = lipid_crosswalk_table()) {
+# column per sample (see `columns` below).
+#
+# `columns` selects and orders the samples. It defaults to the column order of the retired
+# data/metabolomics/lipidomics_<date>transfections.csv file where one existed, so code written
+# against those files keeps its layout (condition levels follow first appearance there). The
+# 19 March round also has a neg2 well its analysis never used; the legacy order leaves it out.
+LIPID_LEGACY_COLUMNS <- list(
+  transfections_hepatocytes_20250319 = c("luc_rep1", "cyp2b9_rep1", "cyp2b13_rep1", "cyp2c38_rep1",
+    "cyp2d9_rep1", "luc_rep2", "cyp2b9_rep2", "cyp2b13_rep2", "cyp2c38_rep2", "cyp2d9_rep2"),
+  transfections_hepatocytes_20250325 = c("neg2_rep1", "sult3a1_rep1", "abcb1a_rep1", "cyp2a4_rep1",
+    "mtmr11_rep1", "mindy3_rep1", "esco2_rep1", "kitl_rep1", "neg2_rep2", "sult3a1_rep2", "abcb1a_rep2",
+    "cyp2a4_rep2", "mtmr11_rep2", "mindy3_rep2", "esco2_rep2", "kitl_rep2"),
+  transfections_hepatocytes_20250423 = c("neg2_rep1", "cyp2b9_rep1", "cyp2c38_rep1", "cyp2d9_rep1",
+    "sult3a1_rep1", "mtmr11_rep1", "neg2_rep2", "cyp2b9_rep2", "cyp2c38_rep2", "cyp2d9_rep2",
+    "sult3a1_rep2", "mtmr11_rep2", "neg2_rep3", "cyp2b9_rep3", "cyp2c38_rep3", "cyp2d9_rep3",
+    "sult3a1_rep3", "mtmr11_rep3", "neg2_rep4", "cyp2b9_rep4", "cyp2c38_rep4", "cyp2d9_rep4",
+    "sult3a1_rep4", "mtmr11_rep4"))
+
+lipid_crosswalk_wide <- function(experiment, root = "data/lipidomics", cw = lipid_crosswalk_table(),
+                                 columns = LIPID_LEGACY_COLUMNS[[experiment]]) {
   d <- file.path(root, experiment)
   lip <- utils::read.csv(file.path(d, paste0(experiment, "_lipids.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   ids <- smp$sample_id
+  if (!is.null(columns)) {
+    if (!all(columns %in% ids)) stop(experiment, ": unknown sample ids: ",
+      paste(setdiff(columns, ids), collapse = ", "), call. = FALSE)
+    ids <- columns
+  }
   if (!all(ids %in% names(lip))) stop(experiment, ": samples missing from the lipid table", call. = FALSE)
   out <- data.frame(`Metabolite name` = lipid_crosswalk_names(experiment, lip$lipid, cw = cw),
     lip[, ids, drop = FALSE], check.names = FALSE, stringsAsFactors = FALSE)
