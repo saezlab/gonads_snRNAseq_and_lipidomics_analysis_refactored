@@ -168,7 +168,7 @@ if (!file.exists(s25a_path)) {
   p_s25a <- ggplot(s25a, aes(umap_1, umap_2, colour = cell_type)) +
     ggrastr::rasterise(geom_point(size = 0.05, stroke = 0, alpha = 0.35), dpi = 600) +
     geom_text(data = s25a_lab, aes(label = cell_type), colour = "black",
-              size = pt(FCG$annot_small), fontface = "bold", show.legend = FALSE) +
+              size = pt(FCG$axis_text), fontface = "bold", show.legend = FALSE) +
     scale_colour_manual(values = s25_type_cols, guide = "none") +
     labs(x = "UMAP 1", y = "UMAP 2",
          title = sprintf("CF453 nuclei after filtering (n = %s)",
@@ -180,7 +180,7 @@ if (!file.exists(s25a_path)) {
     fcgl_theme_supp() +
     theme(axis.text = element_blank(), axis.ticks = element_blank(),
           plot.title = element_text(hjust = 0),
-          plot.subtitle = element_text(size = FCG$annot_dense, hjust = 0))
+          plot.subtitle = element_text(size = FCG$axis_text, hjust = 0))
 
   fcgl_supp_save(p_s25a, "FigS25A_cf453_umap_cell_type.pdf", SUPP$half, 68)
 
@@ -221,7 +221,7 @@ p_s25b <- ggplot(s25b, aes(marker, row, fill = share)) +
   geom_tile(colour = "white", linewidth = 0.25) +
   geom_text(aes(label = ifelse(share >= 0.05, sub("^0", "", sprintf("%.2f", share)), ""),
                 colour = share > 0.55),
-            size = pt(FCG$annot_dense)) +
+            size = pt(FCG$axis_text)) +
   scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white"), guide = "none") +
   scale_fill_gradient(low = "#f2f2f2", high = "#08306b", limits = c(0, 1),
                       breaks = c(0, 0.5, 1),
@@ -352,7 +352,7 @@ s25d_label <- function(n) {
 p_s25d <- ggplot(s25d_tab, aes(cell_type, published, fill = pct)) +
   geom_tile(colour = "white", linewidth = 0.3) +
   geom_text(aes(label = s25d_label(n), colour = pct > 55),
-            size = pt(FCG$annot_dense)) +
+            size = pt(FCG$axis_text)) +
   scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white"), guide = "none") +
   scale_fill_gradient(low = "#f2f2f2", high = "#08306b", limits = c(0, 100),
                       breaks = c(0, 50, 100), name = "% of the\npublished class") +
@@ -368,7 +368,7 @@ p_s25d <- ggplot(s25d_tab, aes(cell_type, published, fill = pct)) +
   theme(axis.line = element_blank(), axis.ticks = element_blank(),
         axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1),
         plot.title = element_text(hjust = 0),
-        plot.subtitle = element_text(size = FCG$annot_dense, hjust = 0),
+        plot.subtitle = element_text(size = FCG$axis_text, hjust = 0),
         legend.position = "right", legend.key.width = unit(2.6, "mm"))
 
 fcgl_supp_save(p_s25d, "FigS25D_cf453_label_agreement.pdf", SUPP$half, 66)
