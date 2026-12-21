@@ -91,12 +91,14 @@ celltype_markers <- lapply(celltype_markers, intersect, rownames(so))
 stopifnot(all(lengths(celltype_markers) >= 3))
 
 so <- AddModuleScore_UCell(so, features = celltype_markers, assay = "RNA",
-                           name = "_ct", ncores = 4)
+                           name = "_ct", ncores = 1)
 ct_cols <- paste0(names(celltype_markers), "_ct")
 cluster_means <- t(sapply(split(so[[]][, ct_cols], so$seurat_clusters), colMeans))
 cluster_label <- sub("_ct$", "", colnames(cluster_means)[max.col(cluster_means)])
 names(cluster_label) <- rownames(cluster_means)
-so$cell_type <- cluster_label[as.character(so$seurat_clusters)]
+# unname(): the lookup carries cluster ids as names, and Seurat matches metadata names
+# against cell barcodes, so a named vector here is rejected outright.
+so$cell_type <- unname(cluster_label[as.character(so$seurat_clusters)])
 write.csv(data.frame(cluster = rownames(cluster_means), label = cluster_label, cluster_means),
           file.path(out_dir, "cluster_celltype_scores.csv"), row.names = FALSE)
 message("cell types: ", paste(names(table(so$cell_type)), table(so$cell_type),
@@ -128,7 +130,7 @@ message("markers used - pericentral: ", length(pc), ", periportal: ", length(pp)
 genes_detected <- Matrix::colSums(cm > 0)
 ucell_max_rank <- max(1000, round(stats::median(genes_detected)))
 heps <- AddModuleScore_UCell(heps, features = list(PC = pc, PP = pp), assay = "RNA",
-                             maxRank = ucell_max_rank, name = "_UCell", ncores = 4)
+                             maxRank = ucell_max_rank, name = "_UCell", ncores = 1)
 
 n_pc <- Matrix::colSums(cm[pc, , drop = FALSE] > 0)
 n_pp <- Matrix::colSums(cm[pp, , drop = FALSE] > 0)
