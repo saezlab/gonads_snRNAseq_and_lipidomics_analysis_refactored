@@ -308,7 +308,7 @@ maldi_per_mouse_panel <- function(stats4, samples) {
       width = .5, linewidth = .27) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
     ggplot2::geom_text(data = labels, ggplot2::aes(x = 1.5, y = y, label = label), inherit.aes = FALSE,
-      size = 6.4 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~lipid, nrow = 1) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
@@ -331,11 +331,11 @@ maldi_agreement_panel <- function(agreement) {
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey45", linewidth = .25) +
     ggplot2::geom_point(size = .6, stroke = 0, alpha = .7) +
     ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
-      size = 6 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
     ggplot2::labs(x = expression("Experiment 2 (one section per sex)," ~ log[2] ~ "FC"),
       y = expression("Experiment 4 (3 mice per sex)," ~ log[2] ~ "FC")) +
-    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 6.5))
+    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7))
 }
 
 # Expt2 images: rows = registered Cyp2f2 FISH and the ions of one Figure 4 panel, columns = female and male section.
@@ -369,7 +369,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x, y, fill = value)) + ggplot2::geom_raster() +
       ggplot2::coord_fixed(expand = FALSE, clip = "off") + ggplot2::theme_void(base_family = manuscript_panel_font) +
       ggplot2::theme(legend.position = "none", plot.background = ggplot2::element_rect(fill = "black", colour = NA),
-        plot.title = ggplot2::element_text(colour = "white", size = 6.5, hjust = .03, margin = ggplot2::margin(.8, 0, .8, 0, "mm")),
+        plot.title = ggplot2::element_text(colour = "white", size = 7, hjust = .03, margin = ggplot2::margin(.8, 0, .8, 0, "mm")),
         plot.margin = ggplot2::margin(.6, .6, .6, .6, "mm")) +
       ggplot2::labs(title = if (channel == "Cyp2f2") paste(sex, "–", "Cyp2f2 RNA FISH") else
         sprintf("%s (m/z %s)", channel, c("CerP 40:1;O2" = "700.56", "SM 40:1;O2" = "771.64", "PI 36:2" = "861.55",
@@ -521,15 +521,15 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   base <- list(ggplot2::geom_raster(), ggplot2::coord_fixed(expand = FALSE), ggplot2::scale_y_reverse(),
     ggplot2::theme_void(base_family = manuscript_panel_font, base_size = 7),
     ggplot2::theme(strip.text.x = ggplot2::element_text(size = 7, margin = ggplot2::margin(.5, 0, 1, 0, "mm")),
-      strip.text.y = ggplot2::element_text(size = 6.5, angle = 90, margin = ggplot2::margin(0, .5, 0, 1, "mm")),
-      legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"), legend.text = ggplot2::element_text(size = 6.5),
+      strip.text.y = ggplot2::element_text(size = 7, angle = 90, margin = ggplot2::margin(0, .5, 0, 1, "mm")),
+      legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"), legend.text = ggplot2::element_text(size = 7),
       panel.spacing = grid::unit(1.2, "mm")))
   tc <- ggplot2::ggplot(transform(pixels, row = "Taurocholate\n(m/z 514.28)"), ggplot2::aes(x, y, fill = taurocholate)) + base +
     ggplot2::facet_grid(row ~ panel) +
     ggplot2::scale_fill_viridis_c(option = "inferno", limits = c(0, 1), breaks = c(0, 1), labels = c("0", "max"),
       name = "Taurocholate\n(0 to 99.5th percentile)") +
     ggplot2::guides(fill = ggplot2::guide_colourbar(barwidth = grid::unit(16, "mm"), barheight = grid::unit(1.8, "mm"),
-      title.position = "top", title.theme = ggplot2::element_text(size = 6.5, family = manuscript_panel_font)))
+      title.position = "top", title.theme = ggplot2::element_text(size = 7, family = manuscript_panel_font)))
   zones <- dplyr::bind_rows(
     transform(pixels, row = "Cyp2e1 / Cyp2f2\nFISH zones", zone = pixels$fish_zone),
     transform(pixels, row = "Lipid-only\nLeiden zones", zone = pixels$maldi_zone))
@@ -561,7 +561,7 @@ maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
     ggplot2::scale_y_continuous(limits = c(.45, .8), breaks = seq(.5, .8, .1)) +
     ggplot2::labs(x = "Mouse", y = "P(cluster 1 farther from\nbile ducts than cluster 2)") +
     msp_theme(7) + ggplot2::theme(legend.position = "right", legend.key.size = grid::unit(2.4, "mm"),
-      legend.title = ggplot2::element_text(size = 6.5), legend.text = ggplot2::element_text(size = 6.5))
+      legend.title = ggplot2::element_text(size = 7), legend.text = ggplot2::element_text(size = 7))
   long <- dplyr::bind_rows(
     data.frame(agreement[c("core", "sex")], measure = "Pixel agreement", value = agreement$agreement),
     data.frame(agreement[c("core", "sex")], measure = "Cohen's kappa", value = agreement$cohens_kappa))
@@ -574,7 +574,7 @@ maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
     ggplot2::scale_colour_manual(values = sex_colours, guide = "none") +
     ggplot2::scale_y_continuous(limits = c(.4, 1)) +
     ggplot2::labs(x = NULL, y = "FISH vs Leiden zones") +
-    msp_theme(7) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 6.5))
+    msp_theme(7) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7))
   share <- dplyr::bind_rows(
     data.frame(agreement[c("core", "sex")], method = "FISH", value = agreement$periportal_fraction_fish),
     data.frame(agreement[c("core", "sex")], method = "Leiden", value = agreement$periportal_fraction_leiden))
@@ -585,7 +585,7 @@ maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
     ggplot2::scale_y_continuous(limits = c(.3, .8), breaks = seq(.3, .8, .1)) +
     ggplot2::labs(x = "Zones", y = "Periportal fraction\nof zoned tissue") +
     msp_theme(7) + ggplot2::theme(legend.position = "right", legend.key.size = grid::unit(2.4, "mm"),
-      legend.text = ggplot2::element_text(size = 6.5))
+      legend.text = ggplot2::element_text(size = 7))
   patchwork::wrap_plots(a, b, c, nrow = 1, widths = c(1.1, 1.25, .6))
 }
 
@@ -602,12 +602,12 @@ maldi_expt4_zoning_comparison_panel <- function(comparison) {
     ggplot2::geom_point(size = .6, stroke = 0, alpha = .6, colour = "grey35") +
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey20", linewidth = .25) +
     ggplot2::geom_point(data = marked, colour = "#e08a00", size = 1.2) +
-    ggrepel::geom_text_repel(data = marked, ggplot2::aes(label = lipid), size = 5.6 / ggplot2::.pt,
+    ggrepel::geom_text_repel(data = marked, ggplot2::aes(label = lipid), size = 7 / ggplot2::.pt,
       family = manuscript_panel_font, colour = "black", min.segment.length = 0, segment.size = .2, seed = 1,
       box.padding = .25, max.overlaps = Inf) +
     ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
-      size = 6 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
     ggplot2::labs(x = "Cyp2e1 / Cyp2f2 FISH zones, log2FC", y = "Lipid-only Leiden zones, log2FC") +
-    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 6.5))
+    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7))
 }
