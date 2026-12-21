@@ -42,6 +42,7 @@ case "$step" in
   wf48) run $R scripts/workflows/48_shared_lipid_axis_origin.R --output=results/runs/rerun_wf48$T ;;
   wf07z) run $R scripts/workflows/07_validation_experiments.R --output=results/runs/rerun_wf07z$T --parent=${RR_WF05:-results/runs/rerun_wf05$T}/fcg05/fcg05_checkpoint.rds ;;
   wf07f) run $R scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/rerun_wf07f$T ;;
+  wf11) run $R scripts/workflows/11_cyp2c38_in_vivo_validation.R --output=results/runs/rerun_wf11$T --permutations=1999 --bootstraps=4999 --base-bootstraps=999 --workers=8 ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
