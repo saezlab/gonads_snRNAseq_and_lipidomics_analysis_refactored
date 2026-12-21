@@ -75,7 +75,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
     ggplot2::geom_point(ggplot2::aes(shape = significant), position = jiggle, size = 1.25, stroke = .38) +
     ggrepel::geom_text_repel(ggplot2::aes(label = label), position = jiggle, seed = 1,
-      size = 6.1 / ggplot2::.pt, family = manuscript_panel_font, fontface = "italic", colour = "black",
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, fontface = "italic", colour = "black",
       min.segment.length = 0, segment.size = .2, box.padding = .15, max.overlaps = Inf) +
     ggplot2::scale_shape_manual(values = c(`TRUE` = 16, `FALSE` = 1), guide = "none") +
     ggplot2::scale_colour_manual(values = zone_colours, guide = "none") +
@@ -102,7 +102,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::geom_point(size = .38, stroke = 0) +
     ggplot2::geom_abline(slope = benchmark$slope, intercept = 0, linewidth = .36) +
     ggplot2::annotate("text", x = -Inf, y = Inf, label = annotation, hjust = -.08, vjust = 1.18, lineheight = 1,
-      family = manuscript_panel_font, size = 6.6 / ggplot2::.pt) +
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::scale_colour_manual(values = c(other = "grey81", zone_colours), guide = "none") +
     ggplot2::labs(x = expression("FACS" ~ log[2] ~ "PC / PP"), y = expression("Sorted" ~ log[2] ~ "PC / PP"),
       title = "FACS benchmark (Ben-Moshe et al.)") + theme
@@ -124,7 +124,7 @@ sorted_qc_panel <- function(metabolites, paths) {
       width = .53, linewidth = .27) +
     ggplot2::geom_point(ggplot2::aes(colour = sex),
       position = ggplot2::position_jitter(width = .13, height = 0, seed = 1), size = 1.2) +
-    ggplot2::geom_text(data = effects, ggplot2::aes(y = label_y, label = label), size = 6.7 / ggplot2::.pt,
+    ggplot2::geom_text(data = effects, ggplot2::aes(y = label_y, label = label), size = 7 / ggplot2::.pt,
       family = manuscript_panel_font) +
     ggplot2::scale_x_discrete(labels = c("Glutamine", "Cholic\nacid", "Taurocholic\nacid")) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]]), name = NULL) +

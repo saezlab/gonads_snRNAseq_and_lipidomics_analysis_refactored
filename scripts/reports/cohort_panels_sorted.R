@@ -142,7 +142,7 @@ sorted_lipid_zonation_panel <- function(path) {
       width = .5, linewidth = .27) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
     ggplot2::geom_text(data = labels, ggplot2::aes(x = 1.5, y = y, label = label), inherit.aes = FALSE,
-      size = 6.4 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~lipid, nrow = 1) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +

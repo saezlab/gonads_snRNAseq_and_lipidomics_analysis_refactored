@@ -172,7 +172,7 @@ sorted_inferred_zone_plot <- function(result) {
     ggplot2::geom_errorbar(ggplot2::aes(ymin = null_lo_pct, ymax = null_hi_pct), colour = "grey70", width = 0, linewidth = 2.2) +
     ggplot2::geom_point(ggplot2::aes(y = null_mean_pct), shape = 95, size = 4, colour = "grey45") +
     ggplot2::geom_point(size = 1.8) +
-    ggplot2::geom_text(ggplot2::aes(y = 100, label = label), size = 6 / ggplot2::.pt, family = manuscript_panel_font,
+    ggplot2::geom_text(ggplot2::aes(y = 100, label = label), size = 7 / ggplot2::.pt, family = manuscript_panel_font,
       colour = "black", vjust = 1) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_y_continuous(limits = c(0, 100), expand = ggplot2::expansion(mult = c(0, .02))) +
