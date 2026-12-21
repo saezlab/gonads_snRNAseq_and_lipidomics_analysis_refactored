@@ -24,7 +24,7 @@ lipid_crosswalk_names <- function(experiment, lipids, matrix = TRUE, cw = lipid_
 
 # One experiment's Workflow 49 lipid table in the wide layout of the historical
 # data/metabolomics/*.csv inputs: first column "Metabolite name" holding crosswalked FCG-matrix
-# names (CLASS(chains), no spaces or "|", so clean_lipid_data() leaves them unchanged), then one
+# names (CLASS(chains), so clean_lipid_data() leaves them unchanged), then one
 # column per sample (see `columns` below).
 #
 # `columns` selects and orders the samples. It defaults to the column order of the retired
@@ -59,6 +59,9 @@ lipid_crosswalk_wide <- function(experiment, root = "data/lipidomics", cw = lipi
   if (!all(ids %in% names(lip))) stop(experiment, ": samples missing from the lipid table", call. = FALSE)
   out <- data.frame(`Metabolite name` = lipid_crosswalk_names(experiment, lip$lipid, cw = cw),
     lip[, ids, drop = FALSE], check.names = FALSE, stringsAsFactors = FALSE)
-  stopifnot(!any(grepl("[ |]", out[[1L]])))
+  # Canonical CLASS(chains) names: no "|", class token directly followed by "(" (or no chains),
+  # so clean_lipid_data() leaves them unchanged. An inner space can remain from MS-DIAL's
+  # "(FA 18:0)" notation, as in the FCG matrix itself.
+  stopifnot(!any(grepl("|", out[[1L]], fixed = TRUE)), !any(grepl("^[^ (]+ ", out[[1L]])))
   out
 }
