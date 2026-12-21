@@ -22,10 +22,21 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   for (p in required) if (!requireNamespace(p, quietly = TRUE)) stop("Missing package: ", p)
   write_csv <- function(x, name) utils::write.csv(x, file.path(out, name), row.names = FALSE, na = "")
 
-  input <- "data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv"
-  raw <- utils::read.csv(input, check.names = FALSE, stringsAsFactors = FALSE)
+  # 22 Dec 2026 (task 28/30, option 1): the deduplicated Workflow 49 table (modes merged, one row
+  # per compound, highest-QC ion; standards, labelled features and non-lipids removed), named
+  # through the Workflow 50 crosswalk, replaces the facility merge
+  # data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv. QC CV comes from Workflow 49; Fill % is
+  # carried over from the curated export of the ion the row was taken from.
+  ko_exp <- "cyp2c38ko_liver_20260609"
+  input <- file.path("data/lipidomics", ko_exp, paste0(ko_exp, "_lipids.csv"))
+  source("scripts/core/lipid_crosswalk.R", local = TRUE)
+  raw <- utils::read.csv(input, check.names = FALSE, stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  fill <- do.call(rbind, lapply(c("neg", "pos"), function(m) {
+    e <- utils::read.csv(file.path("data/lipidomics", ko_exp, paste0(ko_exp, "_", m, ".csv")), check.names = FALSE,
+      stringsAsFactors = FALSE, colClasses = c(`Alignment ID` = "character"))
+    data.frame(key = paste(m, e[["Alignment ID"]]), fill = e[["Fill %"]], stringsAsFactors = FALSE)
+  }))
   samples <- grep("^Cyp-[0-9]+_[FM]-(Ctrl|KO)$", names(raw), value = TRUE)
-  qc <- grep("^QC[0-9]+$", names(raw), value = TRUE)
   meta <- data.frame(sample_id = samples,
                      mouse_id = sub("_.*$", "", samples),
                      sex = sub("^.*_([FM])-.*$", "\\1", samples),
@@ -33,18 +44,23 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
                      stringsAsFactors = FALSE)
   meta$group <- paste(meta$sex, meta$genotype, sep = "_")
   stopifnot(!anyDuplicated(meta$sample_id), !anyDuplicated(meta$mouse_id),
-            identical(as.integer(table(factor(meta$group, levels = c("F_WT", "F_KO", "M_WT", "M_KO")))), c(8L, 8L, 7L, 9L)),
-            length(qc) == 9L)
-  ledger <- raw[, setdiff(names(raw), c(samples, qc)), drop = FALSE]
+            identical(as.integer(table(factor(meta$group, levels = c("F_WT", "F_KO", "M_WT", "M_KO")))), c(8L, 8L, 7L, 9L)))
+  ledger <- data.frame(`Alignment ID` = raw$alignment_id, ion_mode = raw$ion_mode, adduct = raw$adduct,
+    `Metabolite name` = raw$metabolite_name, workflow49_lipid = raw$lipid, Ontology = raw$ontology,
+    `Average Rt(min)` = raw$rt_min, `Average Mz` = raw$mz, Formula = raw$formula,
+    n_features_merged = raw$n_features_merged, check.names = FALSE, stringsAsFactors = FALSE)
+  ledger[["Fill %"]] <- fill$fill[match(paste(raw$ion_mode, raw$alignment_id), fill$key)]
+  stopifnot(!anyNA(ledger[["Fill %"]]))
   ledger$feature_id <- sprintf("KO_%04d", seq_len(nrow(raw)))
-  ledger$canonical_lipid <- wp1_canonical_lipid(raw[["Metabolite name"]])
-  ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
-  ledger$internal_standard <- grepl("^IS:", raw[["Metabolite name"]]) | raw$Ontology == "IS"
-  ledger$isotope_labelled <- grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", raw[["Metabolite name"]])
+  ledger$canonical_lipid <- lipid_crosswalk_names(ko_exp, raw$lipid)
+  ledger$lipid_class <- harmonised_lipid_class(raw$class)
+  # Workflow 49 has already removed internal standards and isotope-labelled features; the
+  # columns stay so the ledger keeps its layout.
+  ledger$internal_standard <- FALSE
+  ledger$isotope_labelled <- FALSE
   excluded_classes <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")
   ledger$excluded_class <- ledger$lipid_class %in% excluded_classes
-  qcmat <- as.matrix(raw[, qc, drop = FALSE])
-  ledger$qc_cv_percent <- 100 * apply(qcmat, 1, stats::sd) / rowMeans(qcmat)
+  ledger$qc_cv_percent <- raw$qc_cv_percent
   ledger$exclusion_reason <- ifelse(ledger$internal_standard, "internal_standard",
                                   ifelse(ledger$isotope_labelled, "isotope_labelled_feature",
                                          ifelse(ledger$excluded_class, "repository_excluded_class", "")))
@@ -54,7 +70,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   storage.mode(x) <- "double"
   rownames(x) <- ledger$feature_id[ledger$keep_primary]
   stopifnot(all(is.finite(x)), all(x > 0), !anyDuplicated(ledger$canonical_lipid[ledger$keep_primary]),
-            sum(ledger$keep_primary) == 1237L, sum(ledger$keep_qc30) == 1215L)
+            sum(ledger$keep_primary) == 1055L, sum(ledger$keep_qc30) == 1034L)
   y <- log2(x)
   reference <- wp1_load_reference()
   refs <- reference$coefficients
@@ -77,7 +93,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
     refs$unordered_CL_candidate_alignment_ids[j] <- paste(ledger[["Alignment ID"]][ii], collapse = ";")
     refs$unordered_CL_reference_multiplicity[j] <- sum(rk == rk[j])
   }
-  stopifnot(sum(!is.na(refs$feature_id)) == 552L,
+  stopifnot(sum(!is.na(refs$feature_id)) == 483L,
             !anyDuplicated(stats::na.omit(refs$feature_id)), identical(colnames(y), meta$sample_id))
   map <- refs[!is.na(refs$feature_id), , drop = FALSE]
   cat("WP1 intake:", nrow(y), "endogenous features;", ncol(y), "mice;", nrow(map), "fixed reference matches\n")
@@ -325,14 +341,14 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
     # Validation can start from raw intake without any completed WP1 outputs.
     y <- intake$y; meta <- intake$metadata; ledger <- intake$ledger
   }
-  stopifnot(identical(colnames(y), meta$sample_id), all(is.finite(y)), nrow(y) == 1237L)
+  stopifnot(identical(colnames(y), meta$sample_id), all(is.finite(y)), nrow(y) == 1055L)
   reference <- wp1_full_reference()
   coefficients <- reference$coefficients
   coefficients$feature_id <- ledger$feature_id[match(coefficients$reference_lipid, ledger$canonical_lipid)]
   coefficients$feature_id[!coefficients$feature_id %in% rownames(y)] <- NA_character_
   coefficients$match_status <- ifelse(is.na(coefficients$feature_id), "unmatched_exact_molecular_annotation", "unique_exact")
   map <- coefficients[!is.na(coefficients$feature_id), , drop = FALSE]
-  stopifnot(nrow(map) == 856L, sum(map$fixed_reference) == 552L, !anyDuplicated(map$feature_id))
+  stopifnot(nrow(map) == 743L, sum(map$fixed_reference) == 483L, !anyDuplicated(map$feature_id))
   primary <- wp1_fit(y, meta)
   replay_difference <- NA_real_
   if (is.null(intake)) {
@@ -481,7 +497,7 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
   provenance <- list(completed_at = format(Sys.time(), tz = "UTC", usetz = TRUE), seed = seed, bootstraps = B, permutations = P, workers = workers,
                      calibration_datasets = ncal, calibration_inner = ninner, injection_datasets = ninjection,
                      KO_model_replay_max_difference = replay_difference, network_archive_max_difference = reference$max_archive_difference,
-                     full_network_features = 1254L, fixed_network_features = 828L, full_matches = 856L, fixed_matches = 552L,
+                     full_network_features = 1069L, fixed_network_features = 706L, full_matches = 743L, fixed_matches = 483L,
                      model = "Unchanged 07b four-group sex-precision-weighted robust/trend limma on log2 supplied abundances",
                      null = "Tested KO contrast equals zero for every lipid, retaining other group-effect nuisance parameters",
                      wild_bootstrap = "Null-restricted means plus HC2-adjusted full-model residuals, shared Rademacher multiplier per mouse; refit weights and moderation",
@@ -529,12 +545,12 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
   ledger <- intake$ledger
   protein <- wp1_pairing_protein()
   d <- wp1_pairing_join(intake$metadata, protein)
-  stopifnot(identical(colnames(y), d$sample_id), all(is.finite(y)), nrow(y) == 1237L)
+  stopifnot(identical(colnames(y), d$sample_id), all(is.finite(y)), nrow(y) == 1055L)
   reference <- wp1_full_reference()
   map <- reference$coefficients
   map$feature_id <- ledger$feature_id[match(map$reference_lipid, ledger$canonical_lipid)]
   map <- map[!is.na(map$feature_id) & map$feature_id %in% rownames(y), , drop = FALSE]
-  stopifnot(nrow(map) == 856L, sum(map$fixed_reference) == 552L, !anyDuplicated(map$feature_id))
+  stopifnot(nrow(map) == 743L, sum(map$fixed_reference) == 483L, !anyDuplicated(map$feature_id))
   primary <- wp1_pairing_fit(y, d, d$log2_CYP2C38)
   stopifnot(primary$n_mice == 29L, all(is.finite(primary$fit$t)),
             max(abs(primary$fit$coefficients[, "pooled_slope"] -

@@ -4,7 +4,7 @@
 
 #' Regenerate pooled and gonad-specific Cyp2c38 lipid associations.
 #'
-#' All 1,254 measured original lipid species enter the regenerated networks.
+#' All measured FCG lipid species (1,069 since the 22 Dec 2026 lipid re-run) enter the regenerated networks.
 #' Scaled hepatocyte RNA and log2 lipid intensities retain the original 43-mouse
 #' pairing. No MOFA selection, KO outcome, correlation cutoff or p-value threshold
 #' changes this complete feature universe. Ovaries and Testes denote FCG gonadal
@@ -27,8 +27,8 @@ wp1_full_reference <- function(root = ".") {
                              stringsAsFactors = FALSE)
   if (!identical(names(original)[1L], "Unnamed: 0") ||
       anyNA(names(original)) || any(!nzchar(names(original))) ||
-      anyDuplicated(names(original)) || ncol(original) - 1L != 1254L) {
-    stop("Expected 1,254 unique original lipid columns and a first Unnamed: 0 mouse-ID column.")
+      anyDuplicated(names(original)) || ncol(original) - 1L != 1069L) {
+    stop("Expected 1,069 unique original lipid columns (1,254 before the 22 Dec 2026 lipid re-run) and a first Unnamed: 0 mouse-ID column.")
   }
   mouse_ids <- gsub("-", "_", gsub("-0", "-", original[["Unnamed: 0"]],
                                   fixed = TRUE))
@@ -75,7 +75,7 @@ wp1_full_reference <- function(root = ".") {
     coefficients[[paste0("n_", stratum)]] <- sum(keep)
   }
   fixed_mask <- coefficients$reference_lipid %in% fixed$coefficients$reference_lipid
-  if (sum(fixed_mask) != 828L) stop("The full network must contain all 828 archived reference species.")
+  if (sum(fixed_mask) != 706L) stop("The full network must contain all 706 archived reference species.")
   names(fixed_mask) <- coefficients$reference_lipid
   coefficients$fixed_reference <- unname(fixed_mask)
   fixed_index <- match(fixed$coefficients$reference_lipid, coefficients$reference_lipid)
@@ -122,12 +122,12 @@ wp1_export_sex_networks <- function(out, reference) {
     stop("reference must come from wp1_full_reference().")
   }
   coefficients <- reference$coefficients
-  if (nrow(coefficients) != 1254L ||
+  if (nrow(coefficients) != 1069L ||
       anyDuplicated(coefficients$reference_lipid) ||
       anyNA(coefficients$fixed_reference) ||
       !is.logical(coefficients$fixed_reference) ||
-      sum(coefficients$fixed_reference) != 828L) {
-    stop("Expected unique full-network species and an intact 828-feature historical mask.")
+      sum(coefficients$fixed_reference) != 706L) {
+    stop("Expected unique full-network species and an intact 706-feature historical mask.")
   }
   network_dir <- file.path(out, "networks")
   if (!dir.exists(network_dir) && !dir.create(network_dir, recursive = TRUE)) {

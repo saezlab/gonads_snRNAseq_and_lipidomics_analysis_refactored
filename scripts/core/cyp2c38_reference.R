@@ -50,9 +50,10 @@ wp1_load_reference <- function(root = ".") {
     stop("Archived reference requires named columns node1, node2 and mor.")
   }
   archive <- archive[!is.na(archive$node1) & archive$node1 == "Cyp2c38", , drop = FALSE]
-  if (nrow(archive) != 828L || anyNA(archive$node2) ||
+  # 828 Cyp2c38 edges in the 1,254-lipid network; 706 since the lipid re-run (1,069 lipids, 22 Dec 2026)
+  if (nrow(archive) != 706L || anyNA(archive$node2) ||
       any(!nzchar(archive$node2)) || anyDuplicated(archive$node2)) {
-    stop("Expected 828 unique, nonempty archived Cyp2c38 lipid predictions.")
+    stop("Expected 706 unique, nonempty archived Cyp2c38 lipid predictions.")
   }
   if (!is.numeric(archive$mor) || any(!is.finite(archive$mor))) {
     stop("Archived Cyp2c38 correlation coefficients must be finite numeric values.")

@@ -153,8 +153,8 @@ wp1_ulm_followup_plots <- function(out, edges, summary) {
     full <- universe == "full"
     title <- if (full) "Cyp2c38 in vivo validation: regenerated full FCG networks" else
       "Cyp2c38 in vivo validation: historical feature-universe sensitivity"
-    subtitle <- paste0(if (full) "All 1,254 original lipidomics features" else
-                         "Historical 828-species MOFA network", "; ",
+    subtitle <- paste0(if (full) "All 1,069 FCG lipid species" else
+                         "706-species MOFA network", "; ",
                        unique(summary$n_matched_lipids[rows]),
                        " strict molecular matches; ovarian reference n = 21, testicular reference n = 22")
     draw_page(rows, title, subtitle, ncol = 3L)
@@ -417,12 +417,12 @@ wp1_ulm_followup_report <- function(out) {
     "The native ULM score is the slope t-statistic from a linear model with an intercept: KO-minus-WT moderated lipid t-statistics are regressed on original Cyp2c38–lipid Pearson coefficients. A **negative ULM score** supports the expected perturbation direction. ULM p-values are nominal target-level p-values; bootstrap p-values resample whole mice and retain dependence among lipid species. All reported tests are two-sided.",
     "", "| KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |",
     "| --- | ---: | ---: | ---: | ---: | ---: |", result_table("full"),
-    "", paste0("All **1,254 original lipidomics features** were regenerated without MOFA selection or a correlation/significance threshold. There are **", unique(full$n_matched_lipids),
+    "", paste0("All **1,069 FCG lipid species** were regenerated without MOFA selection or a correlation/significance threshold. There are **", unique(full$n_matched_lipids),
                 " unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,237 curated endogenous KO features."),
     "", "## Historical feature-universe sensitivity", "",
     "| KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |",
     "| --- | ---: | ---: | ---: | ---: | ---: |", result_table("fixed828"),
-    "", paste0("The historical 828-edge MOFA-derived universe retains **", unique(historical$n_matched_lipids),
+    "", paste0("The 706-edge MOFA-derived universe retains **", unique(historical$n_matched_lipids),
                 " shared species**. Its pooled and within-gonad coefficients numerically reproduce the original WP1 reference. Reporting this subset alongside the complete regenerated network makes the expanded feature universe explicit rather than attributing changed ULM scores to a different KO model."),
     "", "## What the bootstrap p-values test", "",
     "The earlier ordinary bootstrap resampled the observed cohorts to estimate uncertainty. Its draws were not a null distribution; the earlier reported animal-level p-values came from genotype permutations. This follow-up creates an explicit null distribution for the **ULM statistic**, with each tested KO-minus-WT mean contrast constrained to zero for every lipid while the other group-mean dimensions remain unrestricted and are estimated under that constraint. This is stronger than a null of zero ULM alignment with arbitrary nonaligned KO effects still present; the bootstrap p-values must be interpreted under this stated contrast-mean null.",
