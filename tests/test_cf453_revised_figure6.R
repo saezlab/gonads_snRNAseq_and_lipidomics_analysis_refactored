@@ -9,9 +9,12 @@ expect_error <- function(expr, message) {
 paths <- cf6_revised_input_paths()
 lipid_tests <- read_csv(paths[["lipids"]])
 b <- cf6_revised_lipids(lipid_tests)
-stopifnot(nrow(b) == 1129L, sum(b$larger_diet_effect == "female") == 39L,
-  sum(b$larger_diet_effect == "male") == 228L,
-  setequal(b$lipid[b$labelled], c("WDSD_0896", "WDSD_0300", "WDSD_0669", "WDSD_0371", "WDSD_0835", "WDSD_0354")))
+# 966 Workflow 49 lipids since 22 Dec 2026 (before: 1129, 39 female, 228 male; SM(40:1;O2) and PE(40:1) were labelled
+# where PI(17:0_20:3) and SM(38:1;O2(FA 18:0)) now are). Ids are Workflow 49 rows.
+stopifnot(nrow(b) == 966L, sum(b$larger_diet_effect == "female") == 28L,
+  sum(b$larger_diet_effect == "male") == 221L,
+  setequal(b$lipid_label[b$labelled], c("CoQ8", "PC(20:0_20:4)", "PE(17:0_20:3)", "PE(18:0_22:1)", "PI(17:0_20:3)",
+    "SM(38:1;O2(FA 18:0))")))
 bad <- lipid_tests
 bad$q[which(bad$contrast == "sex_diet")[1L]] <- .001
 expect_error(cf6_revised_lipids(bad), "complete Workflow 15 lipid interaction BH family")
