@@ -172,7 +172,7 @@ msp_zone_classes <- function(io, paths) {
 
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
-    x = c(22.6, 69.4, 22.6, 69.4), y = c(58.2, 58.2, 25.2, 25.2))  # mm; the gap between rows takes the lobule wedges
+    x = c(22.6, 69.4, 22.6, 69.4), y = c(52.6, 52.6, 25.2, 25.2))  # mm; rows 4 mm apart (James, 21 Dec; was 9.6 mm for lobule wedges)
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
   genes$text <- "white"
   wrap <- function(s) {
@@ -215,8 +215,8 @@ msp_zonal_boxes <- function(io, paths) {
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_linetype_manual(values = c(`Positive r` = "solid", `Negative r` = "22"), guide = "none") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
-    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 61.5), expand = FALSE) + ggplot2::theme_void(base_family = manuscript_panel_font)
-  msp_panel(plot, list(pairs = nodes, representative_genes = genes), 92, 61.5)
+    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 55.9), expand = FALSE) + ggplot2::theme_void(base_family = manuscript_panel_font)
+  msp_panel(plot, list(pairs = nodes, representative_genes = genes), 92, 55.9)
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {

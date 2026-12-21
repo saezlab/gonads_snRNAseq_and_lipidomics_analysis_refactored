@@ -210,9 +210,10 @@ msp_xenium <- function(panel, io, paths) {
     # red above the sex-bias threshold (ovaries) and blue below it (testes).
     msp_zone_corner_labels() +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    # Label the positive end at 2: the data stop short of 4, so the 4 break is never drawn.
-    ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 2))) +
-    ggplot2::scale_y_continuous(breaks = seq(-4, 8, 2), labels = msp_sparse_labels(c(-4, 0, 4, 8)), limits = c(-4, NA)) +
+    # Each axis is symmetric about 0, as in 4H (James, 21 Dec).
+    ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
+    ggplot2::scale_y_continuous(breaks = seq(-8, 8, 2), labels = msp_sparse_labels(c(-8, -4, 0, 4, 8))) +
+    ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   msp_panel(p, d, 64, 61)
 }

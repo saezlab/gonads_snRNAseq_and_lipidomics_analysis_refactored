@@ -9,11 +9,13 @@
 # estradiol after gonadectomy, 5H tests the 173 sex-polarised zonation genes of
 # 5A-B in the independent wild-type gonadectomy cohort.
 #
-# 5G repeats the lollipop encoding of S8C-D (scripts/figures/figure_s8.R) so the
-# restoration panels read as one series: one row per contrast, grouped by the
-# sex of the animals, Spearman correlation with the sham zonation sex axis on
-# the x axis, blue towards the male pattern and red towards the female, and the
-# percentage of genes moving towards male printed at the right.
+# 5G: one row per contrast, grouped by the sex of the animals, Spearman
+# correlation with the sham zonation sex axis on the x axis, blue towards the
+# male pattern and red towards the female, and the percentage of genes moving
+# towards male printed at the right. Until 21 December 2026 it repeated the
+# lollipop encoding of S8C-D; James then asked for the estradiol rows to go and
+# for replicates instead of lollipops, so each dot is one mouse (hz_replicates
+# in Workflow 33) and the vertical tick is the group rho the text cites.
 # 5H keeps the four-class palette of 5A-B and D (ovaries red, testes blue;
 # darker pericentral, lighter periportal).
 
@@ -21,16 +23,16 @@ HZ_SEX_COLS <- c(male = "#4173d8", female = "#e54141")  # GONADAL_COLORS
 HZ_CLASS_COLS <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
-HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX", zon_m_e2 = "GDX + E2 vs GDX",
-  zon_f_gdx = "GDX vs sham", zon_f_testo = "GDX + T vs GDX", zon_f_e2 = "GDX + E2 vs GDX")
-HZ_W5G <- 62; HZ_H5G <- 50
+HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX",
+  zon_f_gdx = "GDX vs sham", zon_f_testo = "GDX + T vs GDX")
+HZ_W5G <- 62; HZ_H5G <- 40  # four rows since the E2 rows went (21 Dec)
 HZ_W5H <- 55; HZ_H5H <- 55
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # S8E names the group contrasts, which drop the zon_ prefix of the 5H rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
 
-hz_panels <- function(rest, fig5, prog, outdir) {
+hz_panels <- function(rest, reps, fig5, prog, outdir) {
   suppressPackageStartupMessages(library(ggplot2))
   # fcgl_theme.R sets FCGL_FIGDIR and then sources fcgl_paths.R in the global
   # environment, so it has to be sourced globally too, as the figure scripts do.
@@ -54,10 +56,16 @@ hz_panels <- function(rest, fig5, prog, outdir) {
   r$sex <- factor(ifelse(substr(r$contrast, 5L, 5L) == "m", "Males", "Females"), levels = c("Males", "Females"))
   r$lab <- factor(HZ_LABELS[r$contrast], levels = rev(unique(HZ_LABELS)))
   r$dir <- ifelse(r$rho_with_sex > 0, "male", "female")
+  m <- reps[reps$contrast %in% names(HZ_LABELS), ]
+  stopifnot(setequal(m$contrast, r$contrast))
+  m$sex <- r$sex[match(m$contrast, r$contrast)]
+  m$lab <- factor(HZ_LABELS[m$contrast], levels = levels(r$lab))
+  m$dir <- ifelse(m$rho_with_sex > 0, "male", "female")
   g <- ggplot(r, aes(rho_with_sex, lab)) +
     geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
-    geom_segment(aes(x = 0, xend = rho_with_sex, yend = lab, colour = dir), linewidth = 0.5) +
-    geom_point(aes(colour = dir), size = 1.4) +
+    geom_point(data = m, aes(colour = dir), size = 1.1, alpha = 0.8, stroke = 0,
+      position = position_jitter(width = 0, height = 0.12, seed = 1)) +
+    geom_errorbar(aes(xmin = rho_with_sex, xmax = rho_with_sex), width = 0.5, linewidth = 0.5, colour = "black") +
     geom_text(aes(x = 1.08, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
       family = font, size = 7, size.unit = "pt") +
     geom_text(data = data.frame(sex = factor("Males", levels = c("Males", "Females"))),

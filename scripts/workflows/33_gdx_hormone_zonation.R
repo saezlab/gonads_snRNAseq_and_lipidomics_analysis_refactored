@@ -101,7 +101,8 @@ hz_fit <- function() {
   dc <- limma::duplicateCorrelation(v, des, block = mouse)
   fit <- limma::lmFit(v, des, block = mouse, correlation = dc$consensus)
   list(fit = fit, design = des, genes = rownames(y), consensus = dc$consensus,
-    n_profiles = ncol(src$counts), n_mice = nlevels(mouse), source = src$manifest)
+    n_profiles = ncol(src$counts), n_mice = nlevels(mouse), source = src$manifest,
+    E = v$E, mouse = as.character(mouse), group = grp, zone = zone)
 }
 
 # logFC/t/FDR of every named contrast, as gene x contrast matrices.
@@ -129,6 +130,36 @@ hz_restoration <- function(x, reference = "zon_sham_sex") {
       rho_with_sex = stats::cor(x$t[sb, k], x$t[sb, reference], method = "spearman"),
       pct_towards_male = 100 * mean(sign(x$t[sb, k]) == s),
       slope_logFC = unname(stats::coef(m)[2L]), slope_lo = ci[[1L]], slope_hi = ci[[2L]])
+  }))
+}
+
+# Figure 5G replicates: the restoration statistic for each mouse of the treated
+# group. A mouse's zonation is its own pericentral minus periportal voom
+# log-CPM (both profiles come from the same mouse, so this is paired); its shift
+# is that zonation minus the mean zonation of the comparison group's mice, and
+# its rho is the Spearman correlation of the shift with the sham sex axis t over
+# the same sham sex-biased genes as hz_restoration. The group rho of
+# hz_restoration stays the statistic the text cites.
+HZ_REPLICATE_CONTRASTS <- c(zon_m_gdx = "m_g_v:m_s_v", zon_m_testo = "m_g_t:m_g_v",
+  zon_f_gdx = "f_g_v:f_s_v", zon_f_testo = "f_g_t:f_g_v")
+
+hz_replicates <- function(f, x, reference = "zon_sham_sex") {
+  sb <- x$FDR[, reference] < HZ_FDR
+  axis <- x$t[sb, reference]
+  mice <- unique(data.frame(mouse = f$mouse, group = f$group))
+  zon <- vapply(mice$mouse, function(m) {
+    pc <- which(f$mouse == m & f$zone == "PC"); pp <- which(f$mouse == m & f$zone == "PP")
+    stopifnot(length(pc) == 1L, length(pp) == 1L)
+    f$E[sb, pc] - f$E[sb, pp]
+  }, numeric(sum(sb)))
+  do.call(rbind, lapply(names(HZ_REPLICATE_CONTRASTS), function(k) {
+    g <- strsplit(HZ_REPLICATE_CONTRASTS[[k]], ":", fixed = TRUE)[[1L]]
+    treated <- mice$mouse[mice$group == g[1L]]
+    base <- rowMeans(zon[, mice$mouse[mice$group == g[2L]], drop = FALSE])
+    stopifnot(length(treated) == HZ_GROUP_N[[g[1L]]])
+    do.call(rbind, lapply(treated, function(m) data.frame(contrast = k, mouse = m, group = g[1L],
+      comparison_group = g[2L], n_sex_biased = sum(sb),
+      rho_with_sex = stats::cor(zon[, m] - base, axis, method = "spearman"))))
   }))
 }
 
@@ -305,6 +336,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   f <- hz_fit()
   x <- hz_contrasts(f, HZ_CONTRASTS)
   rest <- hz_restoration(x)
+  reps <- hz_replicates(f, x)
   amp <- hz_amplitude(f)
   fig5 <- hz_fig5(x)
   st <- hz_statistics(f, x, rest, amp, fig5)
@@ -326,6 +358,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   w <- function(d, file) utils::write.csv(d, file.path(staging, "tables", file), row.names = FALSE, na = "")
   w(long, "TableS10c_hormone_replacement_zonation.csv")
   w(rest, "zonation_restoration.csv")
+  w(reps, "zonation_restoration_per_mouse.csv")
   w(amp, "zonation_amplitude.csv")
   w(fig5$summary, "fig5_zonation_replication.csv")
   w(fig5$genes, "fig5_zonation_genes.csv")
@@ -337,7 +370,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   if (panels) {
     dir.create(file.path(staging, "panels"), showWarnings = FALSE)
     source("scripts/core/hormone_zonation_panels.R", local = TRUE)
-    hz_panels(rest, fig5, prog, file.path(staging, "panels"))
+    hz_panels(rest, reps, fig5, prog, file.path(staging, "panels"))
   }
   paths <- c(file.path(CTC_ROOT, HZ_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),
     file.path(CTC_ROOT, HZ_HEPS_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),

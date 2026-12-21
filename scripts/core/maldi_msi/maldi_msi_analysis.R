@@ -258,7 +258,7 @@ maldi_scatter_labels <- function(labels, main_figure) {
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
     ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
       colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = "bold", family = manuscript_panel_font, inherit.aes = FALSE),
-    ggplot2::coord_cartesian(xlim = c(-1.14, NA), ylim = c(-1.55, 1.55), clip = "off"))
+    ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off"))  # symmetric, as in 4D (21 Dec)
 }
 
 # Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit

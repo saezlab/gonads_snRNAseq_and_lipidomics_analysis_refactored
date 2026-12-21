@@ -127,6 +127,9 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 Runs in about 3 minutes. Packages: edgeR, limma, decoupleR, ggplot2, digest.
 `--no-panels` skips the figure output. Outputs under `tables/`:
 `TableS10c_hormone_replacement_zonation.csv`, `zonation_restoration.csv`,
+`zonation_restoration_per_mouse.csv` (Figure 5G's dots, added 21 December 2026: each treated mouse's
+PC − PP voom log-CPM minus the comparison group's mean, Spearman with the sham sex axis t over the same
+sham sex-biased genes; the other ten tables are byte-identical to the 17 December run),
 `zonation_amplitude.csv`, `fig5_zonation_replication.csv`, `fig5_zonation_genes.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;

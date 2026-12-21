@@ -146,7 +146,8 @@ def draw_plot(ax, fs):
         col = PAL[grp][0 if z == "PC" else 1]
         d = pts.loc[pts.row == i]
         y = YPOS[i] + rng.uniform(-0.15, 0.15, len(d))
-        ax.scatter(d.pct_area, y, s=22, linewidths=1.0, zorder=3,
+        ax.scatter(d.pct_area, y, s=14, linewidths=1.0,  # 20% smaller diameter than s=22 (21 Dec)
+                   zorder=3,
                    facecolors="white" if grp == "m_g_v" else col, edgecolors=col)
         m = summ.loc[summ.row == i, "mean_pct"].iloc[0]
         ax.plot([m, m], [YPOS[i] - 0.38, YPOS[i] + 0.38], color=col, lw=1.6, zorder=2)
