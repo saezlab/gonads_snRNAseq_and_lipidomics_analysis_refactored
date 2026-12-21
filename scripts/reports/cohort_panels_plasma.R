@@ -228,8 +228,13 @@ plasma_class_panel <- function(matched, palette) {
 
 plasma_cohort_panels <- function(input, panels, overrides = character()) {
   books <- c("sex-effects" = "journal.pbio.3000870.s024.xlsx", "figure-data" = "journal.pbio.3000870.s037.xlsx")
-  paths <- c(cohort_paths(input, books, overrides), fcg_lipidome_inputs(), "class-order" = analysis_current(
+  paths <- c(cohort_paths(input, books, overrides[intersect(names(overrides), names(books))]),
+    fcg_lipidome_inputs(), "class-order" = analysis_current(
     "01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"))
+  # --lipids, --fcg-reference and --class-order (21 Dec 2026): the FCG matrix, its Workflow 03
+  # ttop_full_list.RData and class enrichment from another run, e.g. the deduplicated lipidome.
+  fcg_keys <- intersect(names(overrides), c("lipids", "fcg-reference", "class-order"))
+  paths[fcg_keys] <- unname(overrides[fcg_keys])
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   stopifnot(!any(dir.exists(paths)))
   dois <- c("sex-effects" = "https://doi.org/10.1371/journal.pbio.3000870.s024",

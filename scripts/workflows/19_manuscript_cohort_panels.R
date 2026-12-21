@@ -20,7 +20,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     human = c("pseudobulk", "orthologs", "cells", "donors"),
     assays = c("april", "april-sdrf", "csb334", "csb335", "csb336", "ko-intensities", "ko-limma", "sorted-lipids", "fcg-lipids",
       "fcg", "gdx", "markers", "csb334-metadata", "csb335-metadata", "csb336-metadata"),
-    plasma = c("sex-effects", "figure-data"), mouse = c("soares-pdf", "surma-data"),
+    plasma = c("sex-effects", "figure-data", "lipids", "fcg-reference", "class-order"), mouse = c("soares-pdf", "surma-data"),
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
     sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2"),

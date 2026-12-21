@@ -42,7 +42,7 @@ fcg_lipidome_reference <- function(paths) {
   roster <- roster[roster$sample %in% names(raw) & roster$sample %in% rna_mice, c("sample", "gonadal_type", "group")]
   raw <- as.matrix(raw[, roster$sample])
   gonad <- factor(roster$gonadal_type, levels = c("Ovaries", "Testes"))
-  stopifnot(identical(dim(raw), c(1254L, 43L)), !anyNA(gonad), identical(as.integer(table(gonad)), c(21L, 22L)))
+  stopifnot(ncol(raw) == 43L, !anyNA(gonad), identical(as.integer(table(gonad)), c(21L, 22L)))
 
   saved <- new.env(parent = emptyenv())
   load(paths[["fcg-reference"]], envir = saved)
