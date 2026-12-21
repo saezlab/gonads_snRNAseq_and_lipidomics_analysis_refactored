@@ -41,21 +41,36 @@ replicate block and its injection order (identical in both modes). The workflow 
 it against the table headers. Sources for the design are the Benchling entries
 CSB334 "Primary hep RNAi" (condition and well numbering) and CSB334_01 (RNA libraries).
 
-## CSB336 (Exp4): transcription-factor and phospholipase knockdowns, positive mode only
+## CSB336 (Exp4): transcription-factor and phospholipase knockdowns, both ion modes
 
 **Design.** Twenty-four wells, six arms in four consecutive blocks of six (wells 1-6, 7-12,
 13-18, 19-24): Control, Cebpb, Pla2g4a, Pld1, Pld1+Pld2 (double) and Rxra. Arm membership is
 read from the delivered column names and recorded in `samples_csb336.csv`; the well number
 gives the replicate block, as in CSB334.
 
-**Delivery.** `20261119_Lipidomics_Hepatocytes_Exp4.tar`, received 21 December 2026
+**Delivery, in two parts.** The first tar, received the morning of 21 December 2026
 (136,402,432 bytes, SHA-256
-`6d3d807cd22300e5a7d61ea9109eae61a41b97af09a13ebd894b457cec2c8a23`; kept under
-`fcgl_paper/misc/data/primary_heps_lipidomics/`). **Positive mode only: the negative-mode
-half has not been delivered.** 747 features. As for CSB334, only the three curated tables
-per mode are tracked here (TIC- and BMIS-normalised and raw); the per-contrast figures in
-the delivery are not, being derivable. CRLF line endings were converted to LF on import.
+`6d3d807cd22300e5a7d61ea9109eae61a41b97af09a13ebd894b457cec2c8a23`), held positive mode
+alone. A **revised tar replaced it the same evening** (233,620,992 bytes, SHA-256
+`038aee4939844302c8841b339460d0b040831430f611cfbd3359f282fa732540`), adding the negative
+half as a second zip beside the first.
 
-**Status.** Ingested on James's instruction to proceed with positive mode alone
-(21 December 2026). Figure S16A and the Table S20b contrasts still need the negative half:
-nothing downstream is fitted from this delivery yet.
+**The revised tar's positive zip is byte-identical to the one already tracked** - all three
+curated tables match to the byte - so nothing positive-mode was reprocessed and no
+positive-mode result changed when the negative half was ingested. That was checked, not
+assumed.
+
+747 positive-mode and 528 negative-mode features, the same 24 wells and 7 QC injections in
+each. As for CSB334, only the three curated tables per mode are tracked here (TIC- and
+BMIS-normalised and raw); the per-contrast figures in the delivery are not, being derivable.
+CRLF line endings were converted to LF on import.
+
+**The two modes are fitted separately and never pooled.** Each acquisition has its own
+internal standards, QC injections and dynamic range, so a lipid named in both carries one
+row per mode. Negative mode is where the acidic phospholipids live - PA, PI, PS, PG - and
+cardiolipin; positive mode carries the neutral lipids, TG and DG above all.
+
+**Status.** Both modes ingested and fitted (21 December 2026):
+`scripts/reports/csb336_lipidomics_fit.R` (renamed from `csb336_positive_mode_fit.R`),
+Figure S16A, and the prespecified directional test in
+`scripts/reports/csb336_prespecified_readouts.R`.
