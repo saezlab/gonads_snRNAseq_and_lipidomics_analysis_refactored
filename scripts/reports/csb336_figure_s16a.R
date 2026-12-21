@@ -1,0 +1,75 @@
+#!/usr/bin/env Rscript
+# Figure S16A: the lipid outcome of the five TF/enzyme knockdowns (CSB336, Exp4).
+#
+# POSITIVE MODE ONLY. The negative half of the CSB336 delivery had not arrived on
+# 21 Dec 2026, so this panel covers the 747 positive-mode features. The legend and
+# the Results sentence must both say so. Re-run this script unchanged once the
+# negative half is ingested; it reads whatever modes the fit table carries.
+#
+# Per lipid class and knockdown arm: the median log2 fold change against Control
+# (blocked limma, Workflow scripts/reports/csb336_positive_mode_fit.R), the
+# interquartile range, and the number of lipids reaching FDR < 0.05. Greyscale
+# throughout: in this paper red/blue carry sex and nothing else.
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+source("scripts/config/analysis_release.R")
+source("scripts/config/plotting_themes.R")
+source("scripts/reports/manuscript_panel_io.R")
+suppressPackageStartupMessages({library(ggplot2); library(dplyr)})
+
+FIT <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+  "in_vitro_validation/tf_knockdown_csb336/csb336_pos_lipid_effects.csv")
+MIN_FEATURES <- 8L   # classes with fewer features are not summarised by a median
+OUT_DIR <- "results/figure_panels/FigureS16"
+
+effects <- utils::read.csv(FIT, check.names = FALSE)
+msp_require(effects, c("lipid", "sirna", "ion_mode", "lipid_class", "logFC", "adj.P.Val"))
+stopifnot(identical(sort(unique(effects$ion_mode)), "pos"))
+
+arm_order <- c("Cebpb", "Rxra", "Pla2g4a", "Pld1", "Pld1_Pld2")
+stopifnot(setequal(unique(effects$sirna), arm_order))
+arm_label <- c(Cebpb = "Cebpb", Rxra = "Rxra", Pla2g4a = "Pla2g4a",
+  Pld1 = "Pld1", Pld1_Pld2 = "Pld1 + Pld2")
+
+kept <- effects |>
+  group_by(lipid_class) |>
+  filter(n_distinct(lipid) >= MIN_FEATURES) |>
+  ungroup()
+
+summary_tbl <- kept |>
+  group_by(lipid_class, sirna) |>
+  summarise(n_lipids = n_distinct(lipid), median_logFC = median(logFC),
+    lower = quantile(logFC, .25), upper = quantile(logFC, .75),
+    n_sig = sum(adj.P.Val < .05), .groups = "drop") |>
+  mutate(sirna = factor(sirna, arm_order, arm_label[arm_order]))
+
+class_order <- summary_tbl |>
+  group_by(lipid_class) |>
+  summarise(m = median(median_logFC), .groups = "drop") |>
+  arrange(m) |>
+  pull(lipid_class)
+summary_tbl$lipid_class <- factor(summary_tbl$lipid_class, class_order)
+
+plot <- ggplot(summary_tbl, aes(x = median_logFC, y = lipid_class)) +
+  geom_vline(xintercept = 0, linewidth = msp_pt_to_linewidth(.2), colour = "grey55") +
+  geom_linerange(aes(xmin = lower, xmax = upper),
+    linewidth = msp_pt_to_linewidth(.6), colour = "grey45") +
+  geom_point(aes(size = n_sig), shape = 21, fill = "grey20", colour = "black",
+    stroke = msp_pt_to_linewidth(.2)) +
+  scale_size_area(name = "Lipids at FDR < 0.05", max_size = 2.4,
+    breaks = c(0, 10, 50, 150)) +
+  facet_grid(cols = vars(sirna)) +
+  labs(x = msp_axis_title("Lipid", "change vs Control (log2)"), y = NULL) +
+  msp_theme() +
+  msp_plain_strips(face = "italic") +   # strip labels are gene symbols
+  theme(panel.spacing.x = grid::unit(1.6, "mm"),
+    legend.position = "bottom", legend.box.spacing = grid::unit(1, "mm"),
+    axis.text.y = element_text(face = "plain"))
+
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+files <- manuscript_panel_graphics(plot, file.path(OUT_DIR, "FigureS16A"),
+  width = 180, height = 72)
+utils::write.csv(summary_tbl, file.path(OUT_DIR, "FigureS16A_source_data.csv"), row.names = FALSE)
+message("wrote ", paste(files, collapse = ", "))
+message(sprintf("%d classes x %d arms; %d of %d features summarised",
+  nlevels(summary_tbl$lipid_class), length(arm_order),
+  n_distinct(kept$lipid), n_distinct(effects$lipid)))
