@@ -40,6 +40,7 @@ case "$step" in
   wf37) run $R scripts/workflows/37_within_arm_dose_response.R --output=results/runs/rerun_wf37$T ;;
   wf38) run $R scripts/workflows/38_target_expression_gate.R --output=results/runs/rerun_wf38$T ;;
   wf48) run $R scripts/workflows/48_shared_lipid_axis_origin.R --output=results/runs/rerun_wf48$T ;;
+  wf07z) run $R scripts/workflows/07_validation_experiments.R --output=results/runs/rerun_wf07z$T --parent=results/runs/rerun_wf05$T/fcg05/fcg05_checkpoint.rds ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
