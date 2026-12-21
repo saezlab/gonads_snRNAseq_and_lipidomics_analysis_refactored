@@ -139,7 +139,7 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   facet_wrap(~ facet, ncol = 1) +
   labs(x = "Lipid log2 fold change", y = "\u2212log10 BH q") +
   msp_theme() +
-  theme(panel.spacing.y = unit(2.4, "mm"), strip.text = element_text(size = 6.5, lineheight = 1.05))
+  theme(panel.spacing.y = unit(2.4, "mm"), strip.text = element_text(size = 7, lineheight = 1.05))
 
 manuscript_panel_graphics(p_3c, file.path(PANEL, "FigureS10C"), 52, 78)
 
