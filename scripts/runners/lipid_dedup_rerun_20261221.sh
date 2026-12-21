@@ -23,6 +23,7 @@ case "$step" in
   wf05_sym) run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05_sym ;;
   wf05_t44) FCG05_ZONATION_THRESHOLD=4.4 run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05_t44 ;;
   wf04) run $R scripts/workflows/04_mofa_integration.R ;;
+  wf28) run $R scripts/workflows/28_zonation_sex_permutation.R --output=results/runs/rerun_wf28 --threshold=4.7 ;;
   wf39) run $R scripts/workflows/39_within_sex_gene_lipid_correlations.R --output=results/runs/rerun_wf39 ;;
   wf39b) run $R scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=results/runs/rerun_wf39b ;;
   wf40) run $R scripts/workflows/40_composition_adjusted_zonation.R --output=results/runs/rerun_wf40 ;;
