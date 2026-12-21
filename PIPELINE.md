@@ -191,7 +191,7 @@ checks in memory and write panel and table files to fresh destinations.
 ### Nucleus and follow-up cohort handoffs
 
 ```sh
-handoff=../James_code_base/for_aurelien_20261204
+handoff=../misc/data/for_aurelien_20261204
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
   --input="$handoff/1_fcg_zonation" --output=results/runs/fcg_nuclei
 ```
@@ -253,7 +253,7 @@ The [S21C replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepa
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
+handoff=../James_code_base/3_requested_by_aurelien_20261208  # NOT on this share as of 21 Dec 2026; locate before running
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
   --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
@@ -309,7 +309,7 @@ contrast summaries from the executed B1 comparison.
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
   --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/lipidomics_xo
-handoff=../James_code_base/3_requested_by_aurelien_20261208
+handoff=../James_code_base/3_requested_by_aurelien_20261208  # NOT on this share as of 21 Dec 2026; locate before running
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
@@ -395,7 +395,7 @@ Rscript scripts/reports/cf453_revised_figure6.R \
   --output=results/runs/figure6bcd_20261213
 Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6e_20261213
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=human \
-  --input=../James_code_base/for_aurelien_20261204/5_human_snrnaseq --output=results/runs/dec13_human
+  --input=../misc/data/for_aurelien_20261204/5_human_snrnaseq --output=results/runs/dec13_human
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd_20261211
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
