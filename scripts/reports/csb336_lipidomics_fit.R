@@ -47,7 +47,7 @@ DELIVERY <- "data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_
 # Fixed by the revised 21 December 2026 delivery; a different input fails loudly, as for
 # CSB334. qc is named by mode because this delivery is not balanced: 9 QC injections in
 # positive mode, 7 in negative.
-CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 965L, qc = c(neg = 7L, pos = 9L))
+CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 955L, qc = c(neg = 7L, pos = 9L))
 
 samples <- utils::read.csv(file.path("data/metabolomics/enzyme_knockdown", "samples_csb336.csv"),
   stringsAsFactors = FALSE)

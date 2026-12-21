@@ -17,7 +17,7 @@ EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeO
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
 EKD_SPHINGOLIPIDS <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 # Fixed by the 11 December 2026 delivery; a different input fails loudly.
-EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 890L, qc = 9L)
+EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 882L, qc = 9L)
 
 ekd_inputs <- function() {
   modes <- c("neg", "pos")
@@ -76,6 +76,16 @@ ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
   ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
   values <- do.call(rbind, lapply(parts, `[[`, "values"))
   ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
+  # A lyso lipid is written two ways by MS-DIAL: "LPC 18:0" in negative mode and
+  # "LPC 18:0/0:0" in positive, where "/0:0" only states that the sn-2 position is
+  # vacant. They are one compound - in both deliveries the two ions co-elute - so the
+  # trailing "/0:0" is dropped here and the pair then falls to the canonical-collision
+  # rule below, which keeps the higher mean QC. Without this they survive as two rows
+  # under two spellings and the species is counted twice (James, 21 December 2026:
+  # "taking only the duplicate the higher QC score in case of duplicates - so we dont
+  # double count"). This is stripped for the merge only; wp1_canonical_lipid(), which
+  # other datasets share, is unchanged.
+  ledger$canonical_lipid <- sub("/0:0\\)$", ")", ledger$canonical_lipid)
   ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
   fate <- rep("", nrow(ledger))
   fate[startsWith(ledger$metabolite_name, "IS") | ledger$ontology == "IS"] <- "internal_standard"
