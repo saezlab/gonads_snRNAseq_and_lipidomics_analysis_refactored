@@ -106,7 +106,7 @@ cat(sprintf("Task 9 mediation | seed %d | %d bootstrap resamples | edge threshol
 # ------------------------------------------------------------------ inventory
 P_SAMPLES <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv"
 P_RNA <- sprintf("data/RNA/scaled_RNA_%d.csv", 1:3)
-P_LIP <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+P_LIP <- "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 P_META <- "data/RNA/meta_data_df.csv"
 P_GRNA <- sprintf("data/RNA/scaled_RNA_gdxhr_%d.csv", 1:3)
 P_GLIP <- "data/metabolomics/lipidomics_gdxhr.csv"

@@ -64,7 +64,7 @@ wp2_pooled_reference <- function(root = ".") {
     RNA_1 = file.path(root, "data/RNA/scaled_RNA_1.csv"),
     RNA_2 = file.path(root, "data/RNA/scaled_RNA_2.csv"),
     RNA_3 = file.path(root, "data/RNA/scaled_RNA_3.csv"),
-    original_lipids = file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"),
+    original_lipids = file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
     RNA_metadata = file.path(root, "data/RNA/meta_data_df.csv"),
     genotype_metadata = file.path(root, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv")
   )

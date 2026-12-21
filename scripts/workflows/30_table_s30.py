@@ -100,7 +100,7 @@ for r in xlsx_rows(track("data/Suppl_Table_1_OverviewData.xlsx", "FCG roster (sh
     if len(r) > 2 and r[1]:
         grp[r[1]] = r[2]
 meta = rd("data/RNA/meta_data_df.csv", "FCG sci-RNA-seq pseudobulk roster")
-lipclean = track("data/metabolomics/Lipid_data_file_JPC_cleaned.csv", "FCG lipid sample rows")
+lipclean = track("data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", "FCG lipid sample rows")
 norm = lambda s: "sx42_" + str(int(re.split(r"[-_]", s)[1]))
 rna_s = {norm(r["sample_name"]) for r in meta} if meta else set()
 lip_s = set()
@@ -125,7 +125,7 @@ EX_FCG = (f"None of the 43 FCG mice excluded. The 5 wild-type XY-testes males ({
 C["FCG_LIP"] = dict(ds="FCG cohort (12-wk FCG, C57BL/6J background), whole-liver bulk lipidomics",
                     pl="Untargeted LC-MS/MS lipidomics (Vanquish UHPLC-Orbitrap Exploris 240), pos+neg mode, TIC-normalised",
                     unit="mice", n=fcg["n"], total=fcg["total"], ex=EX_FCG, conf=fcg["conf"],
-                    ev="Suppl_Table_1_OverviewData.xlsx x Lipid_data_file_JPC_cleaned.csv x meta_data_df.csv (shared roster)")
+                    ev="Suppl_Table_1_OverviewData.xlsx x fcg_liver_csb126_matrix.csv x meta_data_df.csv (shared roster)")
 C["FCG_RNA"] = dict(ds="FCG cohort, liver sci-RNA-seq, pseudobulk per mouse x cell type (5 cell types)",
                     pl="sci-RNA-seq (single-nucleus combinatorial indexing), NovaSeq 6000",
                     unit="mice (pseudobulk profiles)", n=fcg["n"], total=fcg["total"],

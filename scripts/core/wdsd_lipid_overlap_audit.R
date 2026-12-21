@@ -257,7 +257,7 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
   paths <- c(
     original_annotation = file.path(root, "data/metabolomics/fcg/lipidomics_fcg.csv"),
     new_annotation = file.path(root, "data/metabolomics/wdsd/lipidomics_cf453.csv"),
-    original_network_features = file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+    original_network_features = file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   )
   if (any(!file.exists(paths))) stop("Missing lipid overlap input(s): ",
     paste(paths[!file.exists(paths)], collapse = ", "))

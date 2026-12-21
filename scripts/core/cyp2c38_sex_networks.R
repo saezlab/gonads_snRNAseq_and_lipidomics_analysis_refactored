@@ -22,7 +22,7 @@ wp1_full_reference <- function(root = ".") {
   }
   root <- normalizePath(root, mustWork = TRUE)
   fixed <- wp1_load_reference(root)
-  lipid_file <- file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+  lipid_file <- file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   original <- utils::read.csv(lipid_file, check.names = FALSE,
                              stringsAsFactors = FALSE)
   if (!identical(names(original)[1L], "Unnamed: 0") ||

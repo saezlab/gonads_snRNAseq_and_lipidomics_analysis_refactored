@@ -37,7 +37,7 @@ gls_paths <- function() c(
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
   figure3_network = "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
   fcg_zonation = analysis_path("current_fcg_zonation_transport"),
-  fcg_lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+  fcg_lipids = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
   stats::setNames(sprintf("results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
     gls_blocks$fcg), paste0("figure5_", gls_blocks$context)))
 

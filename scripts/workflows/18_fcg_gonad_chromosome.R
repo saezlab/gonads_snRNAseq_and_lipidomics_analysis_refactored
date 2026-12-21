@@ -9,7 +9,7 @@ source("scripts/reports/manuscript_panel_io.R")
 factorial_input_paths <- c(
   overview = "data/Suppl_Table_1_OverviewData.xlsx",
   metadata = "data/RNA/meta_data_df.csv",
-  lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+  lipids = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
   stats::setNames(file.path("data/RNA", sprintf("scaled_RNA_%d.csv", 1:3)), paste0("rna", 1:3)))
 
 factorial_fcg_inputs <- function() {

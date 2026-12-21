@@ -191,9 +191,10 @@ cw["rename_level"] = [rename_level(l, f) if s == "rt_matched_renamed" else ""
 cw = cw[["experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "status", "rename_level", "fcg_lipid",
          "fcg_in_matrix", "n_ion_pairs", "rt_residual_min", "n_fcg_candidates"]]
 # a name_conflict lipid keeps its own name, but that name is an FCG name: make it distinct so no
-# downstream join can pair it with the FCG lipid of the same name
+# downstream join can pair it with the FCG lipid of the same name ("@experiment", no space, so
+# the legacy space-to-bracket renaming leaves it intact)
 clash = cw.status.isin(["name_conflict", "conflict_target_taken"]) & cw.canonical_lipid.isin(fcg_names)
-cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + " [" + cw.loc[clash, "experiment"] + "]"
+cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + "@" + cw.loc[clash, "experiment"]
 cw.loc[clash, "canonical_matrix_name"] = cw.loc[clash, "canonical_lipid"].map(matrix_name)
 for exp, g in cw.groupby("experiment"):
     assert not g.lipid.duplicated().any()

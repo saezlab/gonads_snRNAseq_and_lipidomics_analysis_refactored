@@ -36,7 +36,7 @@ wp1_load_reference <- function(root = ".") {
   root <- normalizePath(root, mustWork = TRUE)
   reference_file <- file.path(root, "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
   rna_files <- file.path(root, "data/RNA", paste0("scaled_RNA_", seq_len(3L), ".csv"))
-  lipid_file <- file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+  lipid_file <- file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   metadata_file <- file.path(root, "data/RNA/meta_data_df.csv")
   genotype_file <- file.path(root, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv")
   required_files <- c(reference_file, rna_files, lipid_file, metadata_file, genotype_file)

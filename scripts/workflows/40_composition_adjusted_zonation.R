@@ -113,7 +113,7 @@ P_BIN <- file.path(A5, "fcg05/lipid_category_binary_matrix.csv")
 P_5C <- file.path(A5, "fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv")
 P_COMP <- file.path(A4, "zonation_sex_neutral_markers/tables/per_mouse_composition.csv")
 P_NUC <- "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz"
-P_LIP <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+P_LIP <- "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 
 inventory <- list()
 need <- function(path, what) {

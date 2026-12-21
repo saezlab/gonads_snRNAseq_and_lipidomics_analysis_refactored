@@ -18,7 +18,7 @@ lipid_sum_composition <- function(lipid_class, body) {
 }
 
 fcg_lipidome_inputs <- function() {
-  c(lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv", overview = "data/Suppl_Table_1_OverviewData.xlsx",
+  c(lipids = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", overview = "data/Suppl_Table_1_OverviewData.xlsx",
     "rna-metadata" = "data/RNA/meta_data_df.csv",
     "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"))
 }
