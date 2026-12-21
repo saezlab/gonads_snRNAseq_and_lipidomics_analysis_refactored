@@ -946,8 +946,17 @@ stability_data <- sensitivity_df %>%
 # Compute combined score and find optimal threshold
 optimal_metrics <- entropy_by_threshold %>%
   dplyr::left_join(stability_data, by = "threshold") %>%
+  dplyr::arrange(threshold) %>%
+  # Stability is symmetric from 21 Dec 2026: the share of lipids whose zonation category changes
+  # on stepping INTO this threshold (prop_changed, from the previous grid value) and OUT of it
+  # (to the next grid value), averaged. The earlier one-sided form counted only the step in, so a
+  # threshold right after a large reclassification scored as maximally stable: after lipid
+  # deduplication 5.5 (one change, after 90 at 5.4) became the argmax on a 0.0005 margin. The
+  # symmetric form reproduces the published 4.4 on the pre-deduplication data and has the same
+  # argmax for windows of +-1, +-2 and +-3 grid steps. stability_one_sided keeps the old term.
   dplyr::mutate(
-    stability = 1 - prop_changed,
+    stability_one_sided = 1 - prop_changed,
+    stability = 1 - (prop_changed + dplyr::coalesce(dplyr::lead(prop_changed), 0)) / 2,
     specificity = 1 - prop_both,
     combined_score = entropy_associated * stability * prop_associated * specificity^3
   )
