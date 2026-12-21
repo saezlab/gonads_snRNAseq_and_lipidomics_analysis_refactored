@@ -52,7 +52,12 @@ FIGS={
  22:[('A','Full-section MALDI + Cyp2f2 FISH images'),('B','Targeted MALDI-MS/MS (data pending)'),('C','Positive-mode MALDI (data pending)'),'D',('E','Sorted hepatocytes: lipidomes (data pending)')],
  23:['A',('B','Xenium Aox3 images'),'C'],
  24:['A','B'],
- 25:['A','B','C','D','E']}
+ # 1-24 are the pre-16-December numbers this archival chain keeps (see README.md).
+ # 26 is the one figure added later, in the current numbering: figure_s26.R draws the
+ # CF453 annotation panels that the manuscript calls Figure S26. It was written as S25
+ # on 20 December and renamed on 21 December after the index moved it to S26. There is
+ # no 25 here; the current Figure S25 is old S24 above.
+ 26:['A','B','C','D','E']}
 def size(f):
     o=subprocess.run(['pdfinfo',f],capture_output=True,text=True).stdout
     m=re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',o); return float(m[1])*25.4/72,float(m[2])*25.4/72
@@ -157,7 +162,7 @@ if not want:
         if int(re.search(r'FigureS(\d+)',stale)[1]) not in FIGS: os.remove(stale)
 for n,it in FIGS.items():
     if not want or n in want: build(n,it)
-print(f'\n{len(FIGS)} supplementary figures: FigureS1 .. FigureS{max(FIGS)}')
+print(f'\n{len(FIGS)} supplementary figures: ' + ', '.join(f'FigureS{n}' for n in FIGS))
 # Inventory of which panel file sits at which published id. It used to be an
 # old -> new mapping, back when this script renumbered figures; the numbering is
 # now the same everywhere, so it is just a record of what went in.

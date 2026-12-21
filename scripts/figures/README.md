@@ -16,12 +16,15 @@ the cohort folders) were moved locally on 2026-12-12. The analysis files the scr
 in this repository, and the scripts resolve them through `fcgl_paths.R`; see "Inputs and runtime status" below.
 
 `fcgl_theme.R` holds the shared ggplot theme; `figure_1.R` ... `figure_6.R` and
-`figure_s1.R` ... `figure_s24.R` render the panels; `assemble/` lays the supplementary
+`figure_s1.R` ... `figure_s24.R` and `figure_s26.R` render the panels; `assemble/` lays the supplementary
 panels out into sheets; `run_on_cluster.sh` submits the heavy scripts to LSF.
 
 The file names and figure numbers here are those before 16 December 2026, when the
 supplementary figures were combined from 24 to 19. The
 [renumbering note](../../docs/handoffs/2026-12-16_supplement_renumbering.md) maps old to new.
+The one exception is `figure_s26.R` (added 20 December as `figure_s25.R`), which draws the
+CF453 annotation panels under their current number, Figure S26, and writes `FigS26*.pdf`;
+`results/figure_panels/FigureS26/` holds the copies the manuscript uses.
 
 ## Why these matter beyond rendering
 
