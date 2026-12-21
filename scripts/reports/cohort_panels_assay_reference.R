@@ -86,6 +86,8 @@ assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/Ra
   readLines(extracted, warn = FALSE)
 }
 
+SORTED_EXPERIMENT <- "sorted_hepatocytes_exp1_20261106"
+
 assay_sorted_lipid_panel <- function(path, reference) {
   raw <- sub("\r$", "", assay_sorted_fraction_lines(path))
   input <- utils::read.delim(text = raw[-seq_len(4L)], check.names = FALSE, quote = "")
@@ -110,7 +112,22 @@ assay_sorted_lipid_panel <- function(path, reference) {
   fit <- limma::eBayes(limma::lmFit(pooled, stats::model.matrix(~ sex)))
   effects <- followup_fit_table(fit, "sexmale", "lipid")
   effects$class <- features$Ontology[match(effects$lipid, features[["Metabolite name"]])]
-  effects$lipid_fcg <- sub("^(\\S+) (.*)$", "\\1(\\2)", sub("^.*\\|", "", effects$lipid))
+  # FCG counterpart through Workflow 49 and the Workflow 50 crosswalk (22 Dec 2026, task 30 option 1):
+  # the negative ion's compound in the Workflow 49 ledger, then its RT-checked FCG name. An ion
+  # Workflow 49 removed, or a compound with no FCG peak, stays unmatched. Before: name rewrite.
+  ledger <- utils::read.csv(file.path("data/lipidomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
+    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  ledger <- ledger[ledger$ion_mode == "neg" & grepl("^(kept|duplicate)", ledger$fate), ]
+  msp_require(features, "Alignment ID")
+  compound <- ledger$reported_as[match(as.character(features[["Alignment ID"]][match(effects$lipid, features[["Metabolite name"]])]),
+    ledger$alignment_id)]
+  if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
+  effects$lipid_fcg <- NA_character_
+  u <- unique(compound[!is.na(compound)])
+  effects$lipid_fcg[!is.na(compound)] <- lipid_crosswalk_names(SORTED_EXPERIMENT, u, matrix = TRUE)[match(compound[!is.na(compound)], u)]
+  # several ions of one compound: keep the one with the highest pooled-QC mean (Workflow 49's choice)
+  qc_mean <- rowMeans(features[qc])[match(effects$lipid, features[["Metabolite name"]])]
+  effects <- effects[order(is.na(effects$lipid_fcg), -qc_mean), ]
   env <- new.env(parent = emptyenv())
   load(reference, envir = env)
   fcg <- env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
@@ -119,7 +136,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   effects$fcg_logFC <- fcg$logFC[matched]
   effects$fcg_t <- fcg$t[matched]
   effects$fcg_adj.P.Val <- fcg$adj.P.Val[matched]
-  points <- effects[!is.na(effects$fcg_t) & !duplicated(effects$lipid_fcg), ]
+  points <- effects[!is.na(effects$fcg_t) & !is.na(effects$lipid_fcg) & !duplicated(effects$lipid_fcg), ]
   significant <- points$fcg_adj.P.Val < .05
   stopifnot(nrow(points) > 1L, any(significant), !anyNA(significant))
   summary <- data.frame(matched_lipids = nrow(points), fcg_bh_lipids = sum(significant),
