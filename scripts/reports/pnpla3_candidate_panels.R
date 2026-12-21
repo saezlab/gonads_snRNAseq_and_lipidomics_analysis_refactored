@@ -288,16 +288,16 @@ p_a <- ggplot(panel, aes(group_label, scaled)) +
              shape = 16, size = 1) +
   geom_path(data = bracket, aes(x, y, group = facet), inherit.aes = FALSE, linewidth = 0.2) +
   geom_text(data = p_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
-            angle = 90, hjust = 0, family = manuscript_panel_font, size = 6.2,
+            angle = 90, hjust = 0, family = manuscript_panel_font, size = 7,
             size.unit = "pt") +
   scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
   coord_cartesian(ylim = c(0, 1.95), clip = "off") +
   facet_wrap(vars(facet), nrow = 1, scales = "free_x", strip.position = "bottom") +
   labs(x = NULL, y = sprintf("<span style='color:%s'>***Pnpla3***</span> expression<br>(max-normalised)", FEMALE)) +
   msp_theme() + msp_markdown_titles("y") +
-  theme(axis.text.x = element_text(size = 6.5),
+  theme(axis.text.x = element_text(size = 7),
         strip.background = element_blank(), strip.placement = "outside",
-        strip.text = element_text(size = 6.5, margin = margin(0.5, 0, 0, 0, "mm")),
+        strip.text = element_text(size = 7, margin = margin(0.5, 0, 0, 0, "mm")),
         panel.spacing.x = unit(1.5, "mm"))
 
 ## Figure 3E's geometry, but narrower and taller than 3E's 44 x 42 mm: the x axis holds
@@ -378,7 +378,7 @@ p_e <- ggplot(enz, aes(group_label, scaled, fill = sex)) +
             linewidth = 0.2) +
   ## Vertical, as in S10B: upright these p values are wider than the facets they belong to.
   geom_text(data = enz_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
-            angle = 90, hjust = 0, family = manuscript_panel_font, size = 6.2,
+            angle = 90, hjust = 0, family = manuscript_panel_font, size = 7,
             size.unit = "pt") +
   scale_fill_manual(values = c(Female = FEMALE, Male = MALE), guide = "none") +
   scale_y_continuous(breaks = c(0, 0.5, 1), labels = msp_sparse_labels(c(0, 1))) +
@@ -386,9 +386,9 @@ p_e <- ggplot(enz, aes(group_label, scaled, fill = sex)) +
   facet_wrap(vars(facet_label), nrow = 1, strip.position = "bottom") +
   labs(x = NULL, y = "Hepatocyte expression<br>(max-normalised)") +
   msp_theme() + msp_markdown_titles("y") +
-  theme(axis.text.x = element_text(size = 6.5),
+  theme(axis.text.x = element_text(size = 7),
         strip.background = element_blank(), strip.placement = "outside",
-        strip.text = ggtext::element_markdown(size = 6.5, margin = margin(0.5, 0, 0, 0, "mm")),
+        strip.text = ggtext::element_markdown(size = 7, margin = margin(0.5, 0, 0, 0, "mm")),
         panel.spacing.x = unit(1.5, "mm"))
 
 manuscript_panel_graphics(p_e, file.path(panel_main, "FigureS10E"), 50, 58)
