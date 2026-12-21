@@ -50,6 +50,8 @@ case "$step" in
   fig6pan) run $R scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/rerun_wf15$T/tables/lipid_results.csv --edges=results/runs/rerun_wf16$T/source_data/Fig6C_network_gain_loss.csv --output=results/runs/rerun_fig6pan$T ;;
   fig6stab) run $R scripts/reports/cf453_gene_lipid_stability.R --output=results/runs/rerun_fig6stab$T ;;
   fig6rev) run $R scripts/reports/cf453_revised_figure6.R --full-edges=results/runs/rerun_wf16$T/tables/edges.csv --output=results/runs/rerun_fig6rev$T ;;
+  wf33) run $R scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/rerun_wf33$T ;;
+  wf34) run $R scripts/workflows/34_chain_length_cohorts.R --output=results/runs/rerun_wf34$T ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
