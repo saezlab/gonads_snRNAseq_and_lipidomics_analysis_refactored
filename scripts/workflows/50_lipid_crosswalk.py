@@ -41,6 +41,7 @@ Output (--output; --promote copies lipid_crosswalk.csv to data/lipidomics/):
 Run from the repository root:
   python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_crosswalk_YYYYMMDD [--promote]
 """
+import hashlib
 import argparse
 import os
 import re
@@ -193,8 +194,22 @@ cw = cw[["experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "sta
 # a name_conflict lipid keeps its own name, but that name is an FCG name: make it distinct so no
 # downstream join can pair it with the FCG lipid of the same name ("@experiment", no space, so
 # the legacy space-to-bracket renaming leaves it intact)
+# Experiments processed as one MS-DIAL alignment (identical feature annotation, e.g. the 19 and
+# 25 March 2025 transfection rounds) carry one peak under one name, so they share the tag: the
+# first experiment of the group (22 Dec 2026; per-experiment tags split the March rounds' joins).
+def alignment_fingerprint(exp):
+    t = pd.read_csv(os.path.join(SRC, exp, f"{exp}_lipids.csv"), dtype=str)
+    cols = ["lipid", "ion_mode", "adduct", "metabolite_name", "alignment_id", "rt_min", "mz", "formula"]
+    return hashlib.sha256(t[cols].to_csv(index=False).encode()).hexdigest()
+
+
+fingerprint = {e: alignment_fingerprint(e) for e in cw.experiment.unique()}
+tag = {e: min(x for x in fingerprint if fingerprint[x] == fingerprint[e]) for e in fingerprint}
+for e in sorted(fingerprint):
+    if tag[e] != e:
+        print(f"{e}: same MS-DIAL alignment as {tag[e]}, shares its conflict tag")
 clash = cw.status.isin(["name_conflict", "conflict_target_taken"]) & cw.canonical_lipid.isin(fcg_names)
-cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + "@" + cw.loc[clash, "experiment"]
+cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + "@" + cw.loc[clash, "experiment"].map(tag)
 cw.loc[clash, "canonical_matrix_name"] = cw.loc[clash, "canonical_lipid"].map(matrix_name)
 for exp, g in cw.groupby("experiment"):
     assert not g.lipid.duplicated().any()
