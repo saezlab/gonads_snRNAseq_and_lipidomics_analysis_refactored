@@ -168,7 +168,11 @@ moon_ms_grid_plot <- function(grid) {
     ggplot2::geom_tile(ggplot2::aes(fill = fill), colour = "white", linewidth = .3) +
     ggplot2::geom_tile(data = all[all$selected, ], fill = NA, colour = "black", linewidth = .42) +
     ggplot2::geom_text(ggplot2::aes(label = label, colour = text),
-      size = 5.9 / ggplot2::.pt, family = manuscript_panel_font) +
+      ## 21 December type rule: no panel text below 7 pt. NOT yet rendered and
+      ## checked - this grid packs a value into every cell of a faceted matrix,
+      ## so 5.9 -> 7 is the one change in the pass that could overflow its tiles.
+      ## cosmosR 1.21.2 is not installed, so S15A could not be re-rendered here.
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::geom_point(data = all[all$signed_route_retained, ], ggplot2::aes(colour = text),
       position = ggplot2::position_nudge(x = .33, y = .32), size = .34) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
@@ -180,8 +184,8 @@ moon_ms_grid_plot <- function(grid) {
     ggplot2::theme(panel.grid = ggplot2::element_blank(), strip.placement = "outside",
       panel.spacing.x = grid::unit(1.8, "mm"), panel.spacing.y = grid::unit(1.5, "mm"),
       strip.text.x = ggplot2::element_text(size = 7.1, face = "bold"),
-      axis.text.x = ggplot2::element_text(size = 6.1, angle = 55, hjust = 1, colour = "black"),
-      axis.text.y = ggplot2::element_text(size = 6.1, colour = "black"),
+      axis.text.x = ggplot2::element_text(size = 7, angle = 55, hjust = 1, colour = "black"),
+      axis.text.y = ggplot2::element_text(size = 7, colour = "black"),
       plot.caption = ggplot2::element_text(size = 7, hjust = 0),
       plot.margin = ggplot2::margin(1.5, 2.0, 2.0, 2.0, "mm"))
 }
