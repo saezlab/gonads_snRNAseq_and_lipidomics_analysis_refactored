@@ -1,0 +1,34 @@
+column,class,file_type,injection_order,batch
+CSB334 2,Cers6_KD,Sample,34,1
+CSB334 8,Cers6_KD,Sample,33,1
+CSB334 14,Cers6_KD,Sample,9,1
+CSB334 20,Cers6_KD,Sample,21,1
+CSB334 1,Control_KD,Sample,27,1
+CSB334 7,Control_KD,Sample,29,1
+CSB334 13,Control_KD,Sample,26,1
+CSB334 19,Control_KD,Sample,8,1
+CSB334 3,Elovl3_KD,Sample,10,1
+CSB334 9,Elovl3_KD,Sample,20,1
+CSB334 15,Elovl3_KD,Sample,7,1
+CSB334 21,Elovl3_KD,Sample,25,1
+CSB334 4,Elovl6_KD,Sample,16,1
+CSB334 10,Elovl6_KD,Sample,11,1
+CSB334 16,Elovl6_KD,Sample,28,1
+CSB334 22,Elovl6_KD,Sample,17,1
+QC01,QC,QC,3,1
+QC02,QC,QC,4,1
+QC03,QC,QC,5,1
+QC04,QC,QC,6,1
+QC05,QC,QC,12,1
+QC06,QC,QC,18,1
+QC07,QC,QC,24,1
+QC08,QC,QC,30,1
+QC09,QC,QC,35,1
+CSB334 5,Scd1_KD,Sample,15,1
+CSB334 11,Scd1_KD,Sample,14,1
+CSB334 17,Scd1_KD,Sample,23,1
+CSB334 23,Scd1_KD,Sample,22,1
+CSB334 6,Sgms1_KD,Sample,19,1
+CSB334 12,Sgms1_KD,Sample,31,1
+CSB334 18,Sgms1_KD,Sample,13,1
+CSB334 24,Sgms1_KD,Sample,32,1
