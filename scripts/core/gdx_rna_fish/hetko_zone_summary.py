@@ -160,7 +160,7 @@ for i, g in enumerate(GROUPS):
 x1, yb = comp.shape[1] - gap, comp.shape[0] + 2.4 * gap   # 1 mm bar below the fields
 a.set_autoscale_on(False)
 a.plot([x1 - 1000 / um, x1], [yb, yb], color="k", lw=1.2, solid_capstyle="butt", clip_on=False)
-a.text(x1 - 1000 / um - gap, yb, "1 mm", ha="right", va="center", fontsize=6)
+a.text(x1 - 1000 / um - gap, yb, "1 mm", ha="right", va="center", fontsize=7.5)
 a = fig.add_axes([L, .36 / fh, Rt - L, (ph - .45) / fh]); rng = np.random.default_rng(1)
 for i, (g, z) in enumerate(order):
     v = pts[(pts.group == g) & (pts.zone == z)].pct_area; col = PC if z == "PC" else PP
@@ -172,7 +172,7 @@ for i, g in enumerate(GROUPS):
 a.set_ylim(3.6, -.6); a.axvline(50, color=".75", lw=.5, ls=(0, (2, 2)), zorder=0)
 x = pts.pct_area.max() + .6
 a.plot([x, x + .4, x + .4, x], [1, 1, 3, 3], color="k", lw=.5)
-a.text(x + .7, 2, f"p = {pval['pct_pp']:.2g}", va="center", fontsize=6.5)
+a.text(x + .7, 2, f"p = {pval['pct_pp']:.2g}", va="center", fontsize=7.5)
 a.set_xlim(min(41, pts.pct_area.min() - 1), max(66, x + 5)); a.set_xlabel("% analysed tissue area")
 a.spines[["top", "right"]].set_visible(False)
 fig.savefig(P("panels", "FigureS19B.pdf"), dpi=600)

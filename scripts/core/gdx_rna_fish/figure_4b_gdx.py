@@ -167,7 +167,7 @@ def draw_plot(ax, fs):
     x = pts.pct_area.max() + 0.6
     ya, yb = YPOS[rows.index(("m_s_v", "PP"))], YPOS[rows.index(("m_g_v", "PP"))]
     ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5, clip_on=False)
-    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs - 1, clip_on=False)
+    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs, clip_on=False)
     ax.set_xlim(41, 59)
     ax.set_xticks([45, 50, 55])
 
@@ -197,7 +197,7 @@ bar = SCALE_MM * 1000 / um
 x1 = CW - gap - w / 2 + bar / 2
 yb_ = CH - gap - h / 2
 axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2, solid_capstyle="butt")
-axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS - 1.5)
+axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS)
 axp = fig.add_axes([left, 0.36 / fig_h, plot_right - left, (plot_h - 0.45) / fig_h])
 draw_plot(axp, FS)
 fig.savefig(f"{out}.pdf", dpi=600)
