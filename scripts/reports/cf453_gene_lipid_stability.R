@@ -1,6 +1,6 @@
 # Which sex- and zone-resolved gene-lipid associations are the same on both diets, and which differ?
 #
-# Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 1,129
+# Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
 # 6K (stable and diet-sensitive links) and S25E (agreement with the FCG cohort).
@@ -58,7 +58,8 @@ gls_load <- function(paths) {
   described <- unique(utils::read.csv(paths[["lipids"]])[c("lipid", "lipid_label", "lipid_class")])
   described <- described[match(rownames(lipid), described$lipid), ]
   edges <- utils::read.csv(paths[["edges"]])
-  stopifnot(nrow(lipid) == 1129L, nrow(edges) == 35L * 1129L, setequal(edges$lipid, rownames(lipid)))
+  # 966 = the Workflow 49 CF453 lipids at QC CV <= 30% (1,129 before the 22 Dec 2026 deduplication)
+  stopifnot(nrow(lipid) == 966L, nrow(edges) == 35L * nrow(lipid), setequal(edges$lipid, rownames(lipid)))
   list(input = input, mice = mice, male = male, western = western, lipid = lipid, described = described, edges = edges)
 }
 
@@ -167,7 +168,7 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
   measured <- colnames(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))
   net <- utils::read.csv(paths[["figure3_network"]], check.names = FALSE)
   net <- net[net$node1 %in% measured, ]
-  stopifnot(nrow(net) == 192L)
+  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 3 network (192 before the 22 Dec 2026 deduplication)
   whole <- expressed(whole)
   figure3 <- match_lipid(data.frame(gene = net$node2, fcg_lipid = net$node1, r = net$mor))
   figure3 <- figure3[figure3$gene %in% rownames(whole), ]
