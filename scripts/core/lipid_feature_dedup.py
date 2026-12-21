@@ -68,6 +68,24 @@ def is_internal_standard(name, ontology=""):
     return str(name).startswith("IS") or str(ontology) == "IS"
 
 
+# MS-DIAL files a few annotations under ontology "Others". Each was reviewed by hand
+# (21 Dec 2026, every experiment): a nucleotide sugar and a plasticiser are not lipids
+# and are removed; the tentative sphinganine is a sphingoid base and is kept as SPB.
+# Workflow 49 stops on any "Others" annotation not listed here, so a new one is
+# reviewed before it can reach an analysis.
+NON_LIPID_PREFIXES = (
+    "Uridine-5-diphosphoacetylglucosamine",  # UDP-GlcNAc, nucleotide sugar (FCG liver, neg)
+    "Dioctyl phthalate",                     # plasticiser contaminant (transfections 23 Apr, pos)
+)
+OTHERS_LIPID_CLASS = {
+    "C18-Sphinganine*": "SPB",  # tentative (Bernie's asterisk), CSB335 pos; RT 2.41, not the SPB 18:0;O2 peak
+}
+
+
+def is_non_lipid(name):
+    return str(name).strip().startswith(NON_LIPID_PREFIXES)
+
+
 def is_isotope_labelled(name):
     return re.search(r"\([dD][0-9]+\)|\b[0-9]+[Cc]\b", str(name)) is not None
 
@@ -125,7 +143,7 @@ def deduplicate(features):
     """features: list of dicts with keys id, name, formula, adduct, rt, avg_qc
     (and optionally ontology). Adds 'mode', 'fate' and 'duplicate_of' to each and
     returns (features, n_offset_pairs). fate is one of kept, unannotated,
-    internal_standard, isotope_labelled, duplicate_same_name_lower_QC,
+    internal_standard, isotope_labelled, non_lipid, duplicate_same_name_lower_QC,
     duplicate_coeluting_lower_QC. Kept features also get 'lipid', the annotation the
     row is reported under, and 'name_from', the id of the feature that name came from."""
     for f in features:
@@ -139,6 +157,8 @@ def deduplicate(features):
             f["fate"] = "internal_standard"
         elif is_isotope_labelled(f["name"]):
             f["fate"] = "isotope_labelled"
+        elif is_non_lipid(f["name"]):
+            f["fate"] = "non_lipid"
         else:
             f["fate"] = ""
     live = [f for f in features if f["fate"] == ""]

@@ -324,8 +324,8 @@ pos,6885,ST 27:2;O,[M+H-H2O]+,15.133,C27H44O,6.71224e-06,kept,,,,ST 27:2;O
 pos,6978,ST 27:1;O,[M+H-H2O]+,17.575,C27H46O,0.00148198,kept,,,,ST 27:1;O
 pos,7580,DG 17:0,[M+Na]+,4.577,C20H38O5,0.000203791,kept,,,,DG 17:0
 pos,7588,ST 28:2;O,[M+H-H2O]+,21.018,C28H46O,1.76971e-05,kept,,,,ST 28:2;O
-pos,7965,Dioctyl phthalate (also known as the production of plastic),[M+H]+,5.981,C24H38O4,5.4922e-05,duplicate_same_name_lower_QC,pos,8873,Dioctyl phthalate (also known as the production of plastic),Dioctyl phthalate (also known as the production of plastic)
-pos,8873,Dioctyl phthalate (also known as the production of plastic),[M+Na]+,5.981,C24H38O4,6.35607e-05,kept,,,,Dioctyl phthalate (also known as the production of plastic)
+pos,7965,Dioctyl phthalate (also known as the production of plastic),[M+H]+,5.981,C24H38O4,5.4922e-05,non_lipid,,,,
+pos,8873,Dioctyl phthalate (also known as the production of plastic),[M+Na]+,5.981,C24H38O4,6.35607e-05,non_lipid,,,,
 pos,10992,Cer 30:1;O2|Cer 15:1;O2/15:0,[M+H-H2O]+,7.903,C30H59NO3,1.75308e-05,duplicate_same_name_lower_QC,neg,829,Cer 30:1;O2|Cer 15:1;O2/15:0,Cer 15:1;O2/15:0
 pos,11772,LPC 15:0/0:0,[M+H]+,2.521,C23H48NO7P,1.65375e-06,kept,,,,LPC 15:0/0:0
 pos,11800,Cer 30:1;O2|Cer 15:1;O2/15:0,[M+H]+,7.903,C30H59NO3,1.17373e-05,duplicate_same_name_lower_QC,neg,829,Cer 30:1;O2|Cer 15:1;O2/15:0,Cer 15:1;O2/15:0

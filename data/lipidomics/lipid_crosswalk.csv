@@ -5018,7 +5018,6 @@ fcg_liver_csb126,TG O-18:1_16:0_18:1,TG O-18:1_16:0_18:1,TG(O-18:1_16:0_18:1),re
 fcg_liver_csb126,TG O-18:1_16:0_18:2,TG O-18:1_16:0_18:2,TG(O-18:1_16:0_18:2),reference,,TG O-18:1_16:0_18:2,True,,0.0,1
 fcg_liver_csb126,TG O-18:1_18:1_18:2,TG O-18:1_18:1_18:2,TG(O-18:1_18:1_18:2),reference,,TG O-18:1_18:1_18:2,True,,0.0,1
 fcg_liver_csb126,TG O-8:0_9:0_17:1,TG O-8:0_9:0_17:1,TG(O-8:0_9:0_17:1),reference,,TG O-8:0_9:0_17:1,True,,0.0,1
-fcg_liver_csb126,Uridine-5-diphosphoacetylglucosamine,Uridine-5-diphosphoacetylglucosamine,Uridine-5-diphosphoacetylglucosamine,reference,,Uridine-5-diphosphoacetylglucosamine,True,,0.0,1
 fcg_liver_csb126,VAE 16:0,VAE 16:0,VAE(16:0),reference,,VAE 16:0,False,,0.0,1
 gdx_hormone_csb177,BA 24:1;O2;T,BA 24:1;O2;T,BA(24:1;O2;T),rt_matched_same_name,,BA 24:1;O2;T,False,1.0,0.030947445239017143,1
 gdx_hormone_csb177,BA 24:1;O3;T,BA 24:1;O3;T@gdx_hormone_csb177,BA(24:1;O3;T@gdx_hormone_csb177),name_conflict,,,False,0.0,,0
@@ -9433,7 +9432,6 @@ transfections_hepatocytes_20250423,DGGA 16:1_18:1,DGGA 16:0_18:2,DGGA(16:0_18:2)
 transfections_hepatocytes_20250423,DGGA 16:1_22:6,DGGA 16:1_22:6,DGGA(16:1_22:6),rt_matched_same_name,,DGGA 16:1_22:6,False,1.0,0.028885505757090923,1
 transfections_hepatocytes_20250423,DGGA 18:1_18:1,DGGA 18:1_18:1,DGGA(18:1_18:1),rt_matched_same_name,,DGGA 18:1_18:1,False,1.0,0.03467270224640884,1
 transfections_hepatocytes_20250423,DGGA 18:1_22:6,DGGA 18:1_22:6,DGGA(18:1_22:6),not_in_fcg,,,False,0.0,,0
-transfections_hepatocytes_20250423,Dioctyl phthalate (also known as the production of plastic),Dioctyl phthalate (also known as the production of plastic),Dioctyl(phthalate (also known as the production of plastic)),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250423,FA 14:0,FA 14:0,FA(14:0),rt_matched_same_name,,FA 14:0,True,1.0,0.03385111799904805,1
 transfections_hepatocytes_20250423,FA 14:1,FA 14:1,FA(14:1),rt_matched_same_name,,FA 14:1,True,1.0,0.03192912745558113,1
 transfections_hepatocytes_20250423,FA 15:0,FA 15:0,FA(15:0),not_in_fcg,,,False,0.0,,0

@@ -159,7 +159,7 @@ neg,1722,SL 33:1;O2|SL 17:0;O/16:1;O,[M-H]-,5.814,C33H65NO6S,0.000327892,kept,,,
 neg,1726,SL 34:0;O|SL 18:0;O/16:0,[M-H]-,7.093,C34H69NO5S,0.000379524,kept,,,,SL 18:0;O/16:0
 neg,1738,LPC 20:3,[M+CH3COO]-,2.471,C28H52NO7P,0.000264531,kept,,,,LPC 20:3
 neg,1742,SL 33:0;O2|SL 17:0;O/16:0;O,[M-H]-,5.892,C33H67NO6S,0.00104209,kept,,,,SL 17:0;O/16:0;O
-neg,1756,Uridine-5-diphosphoacetylglucosamine,[M-H]-,0.668,C17H27N3O17P2,2.31416e-06,kept,,,,Uridine-5-diphosphoacetylglucosamine
+neg,1756,Uridine-5-diphosphoacetylglucosamine,[M-H]-,0.668,C17H27N3O17P2,2.31416e-06,non_lipid,,,,
 neg,1762,LPC 20:2,[M+CH3COO]-,3.108,C28H54NO7P,3.18134e-05,kept,,,,LPC 20:2
 neg,1765,Cer 39:1;O2|Cer 17:1;O2/22:0,[M-H]-,11.877,C39H77NO3,5.10191e-05,duplicate_same_name_lower_QC,neg,2411,Cer 39:1;O2|Cer 17:1;O2/22:0,Cer 17:1;O2/22:0
 neg,1779,LPC 20:1,[M+CH3COO]-,4.246,C28H56NO7P,8.50679e-05,kept,,,,LPC 20:1

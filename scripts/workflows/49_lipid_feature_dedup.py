@@ -12,7 +12,8 @@ scripts/maintenance/build_lipidomics_inputs.py):
 
 Rule: scripts/core/lipid_feature_dedup.py (one compound, one row; values from the
 most intense QC ion, name from the most resolved annotation of that compound).
-Internal standards, isotope-labelled and unannotated features are removed.
+Internal standards, isotope-labelled, unannotated and non-lipid features (a nucleotide
+sugar and a plasticiser, reviewed by hand) are removed.
 
 Output, per experiment (written to --output; --promote copies them into
 data/lipidomics/<experiment>/):
@@ -46,6 +47,8 @@ os.makedirs(out, exist_ok=True)
 
 
 def lipid_class(annotation):
+    if annotation in D.OTHERS_LIPID_CLASS:
+        return D.OTHERS_LIPID_CLASS[annotation]
     a = annotation.split(" ", 1)[0]
     return a
 
@@ -78,6 +81,12 @@ for exp in sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, 
                 sys.exit(f"{exp}: sample column {s['column']} missing in {f['id']}")
             break
     feats, n_pairs = D.deduplicate(feats)
+    unreviewed = sorted({f["name"] for f in feats
+                         if (f["fate"] == "kept" or f["fate"].startswith("duplicate"))
+                         and f["ontology"] == "Others" and f["name"] not in D.OTHERS_LIPID_CLASS})
+    if unreviewed:
+        sys.exit(f"{exp}: ontology 'Others' not yet reviewed (add to NON_LIPID_PREFIXES or OTHERS_LIPID_CLASS "
+                 f"in scripts/core/lipid_feature_dedup.py): {unreviewed}")
     byid = {f["id"]: f for f in feats}
     merged = {}
     for f in feats:
@@ -107,7 +116,8 @@ for exp in sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, 
                         f["fate"], d["mode"] if d else "", d["alignment_id"] if d else "", d["name"] if d else "",
                         f["lipid"] if f["fate"] == "kept" else (d["lipid"] if d else "")])
     c = {k: sum(f["fate"] == k for f in feats) for k in
-         ("kept", "duplicate_same_name_lower_QC", "duplicate_coeluting_lower_QC", "internal_standard", "isotope_labelled", "unannotated")}
+         ("kept", "duplicate_same_name_lower_QC", "duplicate_coeluting_lower_QC", "internal_standard", "isotope_labelled",
+          "non_lipid", "unannotated")}
     renamed = sum(f["name_from"] != f["id"] for f in kept)
     summary.append(dict(experiment=exp, features=len(feats), **c, named_from_partner=renamed,
                         cross_mode_offset_pairs=n_pairs, samples=len(samples)))
