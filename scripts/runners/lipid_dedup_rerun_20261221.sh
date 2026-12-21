@@ -31,6 +31,9 @@ case "$step" in
   wf39b) run $R scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=results/runs/rerun_wf39b$T ;;
   wf40) run $R scripts/workflows/40_composition_adjusted_zonation.R --output=results/runs/rerun_wf40$T ;;
   wf43) run $R scripts/workflows/43_mediation_sex_enzyme_lipid.R --output=results/runs/rerun_wf43$T ;;
+  wf07g) run $R scripts/workflows/07_validation_experiments.R --global-only --output=results/runs/rerun_wf07g$T ;;
+  wf07e) run $R scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/rerun_wf07e$T ;;
+  wf07l) run $R scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/rerun_wf07l$T ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac

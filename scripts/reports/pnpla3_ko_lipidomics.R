@@ -23,9 +23,10 @@
 # (data/metabolomics/pnpla3ko/README.md), so nothing here names the allele.
 #
 # Cleaning follows the other hepatocyte lipidomics exactly: scripts/core/
-# validation_enzyme_kd.R::ekd_merge removes internal standards and isotope-labelled
-# features, keeps the highest-QC ion where one annotation was measured more than
-# once, and drops the repository's excluded classes and acyl-sphingolipid ontologies.
+# validation_enzyme_kd.R::ekd_merge reads the deduplicated Workflow 49 table (modes merged,
+# one row per compound, highest-QC ion; standards, labelled features and non-lipids removed),
+# names lipids through the Workflow 50 crosswalk and drops the repository's excluded classes
+# and acyl-sphingolipid ontologies (22 Dec 2026, task 28/30).
 # The fit is limma on log2 TIC, one coefficient per group, BH within each contrast.
 #
 # Run from the repository root:
@@ -53,7 +54,8 @@ OUT_TAB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/ta
 PANEL <- "results/figure_panels/FigureS10"
 GROUPS <- c("Female-Ctrl", "Female-KO", "Male-Ctrl")
 # Fixed by the 24 April 2025 delivery; a different input fails loudly.
-EXPECTED <- list(rows = c(neg = 394L, pos = 812L), kept = 934L, qc = 8L)
+EXPECTED <- list(rows = c(neg = 394L, pos = 812L), kept = 811L, qc = 8L,
+  experiment = "pnpla3ko_liver_20250424")
 
 for (d in c(OUT_TAB, PANEL)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 

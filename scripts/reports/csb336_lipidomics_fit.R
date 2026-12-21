@@ -13,10 +13,11 @@
 # ion modes as for the in vivo data". This script now calls that same function, so CSB336
 # and CSB334 are merged by identical code rather than by two descriptions of one rule.
 #
-# What the merge does, in order: drop internal standards and isotope-labelled features;
-# where one annotation is measured in both modes keep the ion with the HIGHER mean QC
-# intensity; drop the repository-excluded classes and acyl-sphingolipid ontologies; then
-# require canonical names to be unique, a collision again keeping the higher mean QC.
+# Since 22 Dec 2026 (task 28/30, option 1) ekd_merge() reads the Workflow 49 table, where the
+# modes are already merged and deduplicated paper-wide (same annotation, or same formula
+# co-eluting; values from the most intense QC ion; internal standards, isotope-labelled
+# features and non-lipids removed), names lipids through the Workflow 50 crosswalk and drops
+# the repository-excluded classes and acyl-sphingolipid ontologies.
 #
 # For CSB336 that takes 1,295 delivered features (757 positive, 538 negative) to 965
 # lipids. 262 of them are dropped as replicate_ion_lower_QC: those are precisely the
@@ -47,7 +48,8 @@ DELIVERY <- "data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_
 # Fixed by the revised 21 December 2026 delivery; a different input fails loudly, as for
 # CSB334. qc is named by mode because this delivery is not balanced: 9 QC injections in
 # positive mode, 7 in negative.
-CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 955L, qc = c(neg = 7L, pos = 9L))
+CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 799L, qc = c(neg = 7L, pos = 9L),
+  experiment = "enzyme_kd_csb336_exp4_20261119")
 
 samples <- utils::read.csv(file.path("data/metabolomics/enzyme_knockdown", "samples_csb336.csv"),
   stringsAsFactors = FALSE)
