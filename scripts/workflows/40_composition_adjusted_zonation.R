@@ -318,7 +318,7 @@ sens_df <- do.call(rbind, sens)
 print(sens_df)
 w(sens_df, "composition_sensitivity.csv")
 for (i in seq_len(nrow(sens_df))) {
-  record("3_selection", sprintf("fraction of the 173 kept, %s", sens_df$score[i]),
+  record("3_selection", sprintf("fraction of the %d published kept, %s", nrow(t13), sens_df$score[i]),
          sens_df$fraction_kept[i], sprintf("%d genes selected", sens_df$n_genes[i]))
 }
 
@@ -467,10 +467,10 @@ sel_df <- do.call(rbind, sel_rows)
 sel_df$verdict <- c(NA_character_, verdict)
 print(sel_df)
 w(sel_df, "gene_selection.csv")
-cat(sprintf("\nDECISION RULE: %.1f%% of the 173 kept (needs >= %.0f%%) and Figure 5C rho = %.3f (needs >= %.2f)\n",
-            100 * frac_kept, 100 * SURVIVE_MIN, rho, RHO_MIN))
+cat(sprintf("\nDECISION RULE: %.1f%% of the %d published kept (needs >= %.0f%%) and Figure 5C rho = %.3f (needs >= %.2f)\n",
+            100 * frac_kept, nrow(t13), 100 * SURVIVE_MIN, rho, RHO_MIN))
 cat(sprintf("VERDICT: %s\n", verdict))
-record("verdict", "fraction of the 173 genes kept", frac_kept,
+record("verdict", sprintf("fraction of the %d published genes kept", nrow(t13)), frac_kept,
        sprintf("rule: >= %.2f", SURVIVE_MIN))
 record("verdict", "verdict", NA_real_, verdict)
 
