@@ -109,7 +109,10 @@ P_RNA <- sprintf("data/RNA/scaled_RNA_%d.csv", 1:3)
 P_LIP <- "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 P_META <- "data/RNA/meta_data_df.csv"
 P_GRNA <- sprintf("data/RNA/scaled_RNA_gdxhr_%d.csv", 1:3)
-P_GLIP <- "data/metabolomics/lipidomics_gdxhr.csv"
+# Workflow 49 table named through the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing
+# the facility merge data/metabolomics/lipidomics_gdxhr.csv; vehicle mice only, as before
+P_GLIP <- "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv"
+source("scripts/core/lipid_crosswalk.R")
 P_GMETA <- "data/RNA/meta_data_df_gdxhr.csv"
 P_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
 P_SIF <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
@@ -201,9 +204,10 @@ gmouse <- sub("_Hepatocytes_[fm]_[gs]_v$", "", ghep)
 ggroup_rna <- sub("^.*_Hepatocytes_", "", ghep)
 stopifnot(!anyDuplicated(gmouse))
 
-glip_raw <- rd(P_GLIP)
-stopifnot(identical(names(glip_raw)[4L], "Metabolite name"))
-glip <- as.data.frame(clean_lipid_data(glip_raw[, c(4L, 47:68), drop = FALSE]))
+gsmp <- utils::read.csv("data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_samples.csv",
+  stringsAsFactors = FALSE, check.names = FALSE)
+glip_raw <- lipid_crosswalk_wide("gdx_hormone_csb177", columns = grep("_v$", gsmp$sample_id, value = TRUE))
+glip <- as.data.frame(clean_lipid_data(glip_raw))
 gcols <- setdiff(names(glip), "Lipid")
 stopifnot(length(gcols) == 22L, !anyDuplicated(glip$Lipid))
 glip_mouse <- gsub("-", "_", gsub("-0", "-", sub("_[fm]_[gs]_v$", "", gcols), fixed = TRUE))
