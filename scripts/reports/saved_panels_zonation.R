@@ -67,10 +67,13 @@ msp_zone_scatter <- function(panel, io, paths) {
   # Fixed label positions in the order of genes, as laid out in the first submission: 5A clear of both bands,
   # 4C clear of the points, with two labels above the capped genes at the top.
   placement <- if (panel == "5A") data.frame(gene = genes,
-    label_x = c(-15.4, -15.4, -15.4, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
+    # The three gonadal female pericentral labels (Cyp2b13, Sult3a1, Rnf170) share one left edge to the right
+    # of their points, connectors drawn from that edge (James, 21 Dec: "move the three dark red labels to the
+    # right so the connectors are nicely aligned").
+    label_x = c(-12.6, -12.6, -12.6, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
     label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
     hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
-    lead_x = c(-14.6, NA, -15.5, 15, NA, 15, NA, NA, NA, NA, NA, NA, NA), lead_y = c(1.8, NA, -3.7, 3.1, NA, -2, NA, NA, NA, NA, NA, NA, NA)) else
+    lead_x = c(NA, NA, NA, 15, NA, 15, NA, NA, NA, NA, NA, NA, NA), lead_y = c(NA, NA, NA, 3.1, NA, -2, NA, NA, NA, NA, NA, NA, NA)) else
     data.frame(gene = genes,
       label_x = c(-18.7, -16.4, -18.7, 19, 14.6, 16.9, -10, -20.3, -17.4, 19.7, 15, 20.4),
       label_y = c(20.7, 18.5, 15.2, 21.9, 20, 17.3, -18.2, -20.3, -18.2, -18.2, -14, -20.2),
