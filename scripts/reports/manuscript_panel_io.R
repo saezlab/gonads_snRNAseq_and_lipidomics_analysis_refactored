@@ -43,9 +43,11 @@ manuscript_panel_merge_svg_labels <- function(file) {
 # go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
 # lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
 # patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
-msp_reference_lines_on_top <- function(plot) {
+msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
+  # The paper-wide type and axis rules ride along, so every producer that calls this gets them.
+  if (type_rules && exists("msp_type_rules", mode = "function")) plot <- msp_type_rules(plot)
   if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
-    plot$patches$plots <- lapply(plot$patches$plots, msp_reference_lines_on_top)
+    plot$patches$plots <- lapply(plot$patches$plots, msp_reference_lines_on_top, type_rules = FALSE)
   }
   if (!ggplot2::is_ggplot(plot) || !length(plot$layers)) return(plot)
   dashed <- function(layer) {
@@ -71,6 +73,59 @@ msp_reference_lines_on_top <- function(plot) {
   reference <- vapply(plot$layers, function(layer)
     inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
   if (any(reference)) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
+  plot
+}
+
+# Paper-wide type and axis rules (James, 21 December 2026, "all plots"): every text element 7-9 pt at the
+# printed size, and axis lines and ticks 0.2 pt. Panels are placed at 100% in Illustrator, so the panel's own
+# point sizes are the printed ones. Applied at save time to every ggplot (and every subplot of a patchwork), so
+# each producer's own theme choices stay as they are inside these bounds:
+#   - theme text: every element that resolves to text is clamped into [7, 9] pt;
+#   - text layers (geom_text, geom_label, annotate("text"), ggrepel, ggtext): their fixed size is clamped
+#     into [7, 9] pt, in the layer's own size unit;
+#   - axis lines and ticks that are drawn become 0.2 pt; blank ones stay blank.
+# Text drawn by grobs outside ggplot (annotation_custom) is not reached; the font audit catches it.
+MSP_TEXT_PT <- c(7, 9)
+MSP_AXIS_PT <- 0.2
+msp_pt_to_linewidth <- function(pt) pt / (ggplot2::.pt * 72.27 / 96)
+
+msp_type_rules <- function(plot) {
+  if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
+    plot$patches$plots <- lapply(plot$patches$plots, msp_type_rules)
+  }
+  if (!ggplot2::is_ggplot(plot)) return(plot)
+  clamp <- function(v) pmin(pmax(v, MSP_TEXT_PT[1L]), MSP_TEXT_PT[2L])
+  th <- ggplot2:::plot_theme(plot)
+  elements <- list()
+  for (name in names(th)) {
+    el <- tryCatch(ggplot2::calc_element(name, th), error = function(e) NULL)
+    if (inherits(el, "element_text") && is.numeric(el$size) && length(el$size) == 1L) {
+      if (el$size < MSP_TEXT_PT[1L] - 1e-9 || el$size > MSP_TEXT_PT[2L] + 1e-9) {
+        el$size <- clamp(el$size)
+        elements[[name]] <- el
+      }
+    } else if (inherits(el, "element_line") && grepl("^axis\\.(line|ticks)\\.[xy]\\.", name)) {
+      el$linewidth <- msp_pt_to_linewidth(MSP_AXIS_PT)
+      elements[[name]] <- el
+    }
+  }
+  if (length(elements)) plot <- plot + do.call(ggplot2::theme, elements)
+  text_geoms <- c("GeomText", "GeomLabel", "GeomTextRepel", "GeomLabelRepel", "GeomRichText", "GeomTextBox")
+  plot$layers <- lapply(plot$layers, function(layer) {
+    if (!inherits(layer$geom, text_geoms)) return(layer)
+    unit_pt <- identical(layer$geom_params$size.unit, "pt")
+    to_pt <- if (unit_pt) 1 else ggplot2::.pt
+    size <- layer$aes_params$size
+    if (is.null(size)) {
+      if ("size" %in% names(layer$mapping)) return(layer)  # mapped sizes are left to the producer
+      size <- layer$geom$default_aes$size
+      if (!is.numeric(size)) return(layer)
+      to_pt <- ggplot2::.pt
+      unit_pt <- FALSE
+    }
+    layer$aes_params$size <- clamp(size * to_pt) / to_pt
+    layer
+  })
   plot
 }
 
