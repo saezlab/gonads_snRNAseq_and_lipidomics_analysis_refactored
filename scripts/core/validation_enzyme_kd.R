@@ -46,7 +46,11 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   qc <- columns[class == "QC"]
   measured <- columns[class != "QC"]
   index <- match(samples$sample_id, measured)
-  stopifnot(length(qc) == expected$qc, setequal(measured, samples$sample_id), !anyNA(index),
+  # expected$qc is one number when both modes carry the same QC count, as CSB334 does,
+  # or named by mode when they do not: CSB336 was delivered with 9 QC injections in
+  # positive mode and 7 in negative.
+  qc_expected <- if (length(expected$qc) > 1L) expected$qc[[mode]] else expected$qc
+  stopifnot(length(qc) == qc_expected, setequal(measured, samples$sample_id), !anyNA(index),
     identical(class[class != "QC"][index], samples$delivery_class),
     identical(injection[class != "QC"][index], samples$injection_order),
     nrow(table) == expected$rows[[mode]])

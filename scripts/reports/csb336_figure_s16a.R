@@ -1,20 +1,19 @@
 #!/usr/bin/env Rscript
 # Figure S16A: the lipid outcome of the five TF/enzyme knockdowns (CSB336, Exp4).
 #
-# BOTH ION MODES (21 Dec 2026, evening): 747 positive-mode and 528 negative-mode
-# features. The revised delivery's positive zip is byte-identical to the one already
-# tracked, so nothing positive-mode changed; negative mode is new, and it is what
+# BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half
 # brings the acidic phospholipids - PA, PI, PS, PG - and cardiolipin into the figure.
 #
-# Each row is a lipid class WITHIN one ion mode, and the mode is printed, because the
-# two acquisitions are fitted separately and never pooled: they have their own internal
-# standards, QC injections and dynamic range. A class measured in both modes therefore
-# gets two rows, which is the honest display - they are two measurements, not one.
+# The modes are merged, not shown side by side: where a lipid was measured in both, the
+# ion with the higher mean QC intensity is kept and the other is dropped, so no species
+# is counted twice (James, 21 December 2026). ekd_merge() does this, the same function
+# the CSB334 fit uses. One row per lipid class, over 965 lipids; 262 duplicate ions were
+# dropped on the way in.
 #
-# Per class, mode and knockdown arm: the median log2 fold change against Control
-# (blocked limma, scripts/reports/csb336_lipidomics_fit.R), the interquartile range,
-# and the number of lipids reaching FDR < 0.05. Greyscale throughout: in this paper
-# red/blue carry sex and nothing else.
+# Per class and knockdown arm: the median log2 fold change against Control (blocked
+# limma, scripts/reports/csb336_lipidomics_fit.R), the interquartile range, and the
+# number of lipids reaching FDR < 0.05. Greyscale throughout: in this paper red/blue
+# carry sex and nothing else.
 #
 # What this panel does NOT show, deliberately: whether any move is the arm's own. Every
 # arm carries a large shared transfection response, so these medians are dominated by it.
@@ -32,37 +31,33 @@ OUT_DIR <- "results/figure_panels/FigureS16"
 
 effects <- utils::read.csv(FIT, check.names = FALSE)
 msp_require(effects, c("lipid", "sirna", "ion_mode", "lipid_class", "logFC", "adj.P.Val"))
-stopifnot(setequal(unique(effects$ion_mode), c("pos", "neg")))
+stopifnot(setequal(unique(effects$ion_mode), c("pos", "neg")), !anyDuplicated(effects[, c("lipid", "sirna")]))
 
 arm_order <- c("Cebpb", "Rxra", "Pla2g4a", "Pld1", "Pld1_Pld2")
 stopifnot(setequal(unique(effects$sirna), arm_order))
 arm_label <- c(Cebpb = "Cebpb", Rxra = "Rxra", Pla2g4a = "Pla2g4a",
   Pld1 = "Pld1", Pld1_Pld2 = "Pld1 + Pld2")
 
-# The class is a class-within-mode throughout, so the feature-count floor is applied
-# per mode too: a class with eight features in positive mode and two in negative is
-# summarised for positive only.
 kept <- effects |>
-  group_by(ion_mode, lipid_class) |>
+  group_by(lipid_class) |>
   filter(n_distinct(lipid) >= MIN_FEATURES) |>
-  ungroup() |>
-  mutate(class_mode = paste0(lipid_class, ", ", ion_mode))
+  ungroup()
 
 summary_tbl <- kept |>
-  group_by(class_mode, lipid_class, ion_mode, sirna) |>
+  group_by(lipid_class, sirna) |>
   summarise(n_lipids = n_distinct(lipid), median_logFC = median(logFC),
     lower = quantile(logFC, .25), upper = quantile(logFC, .75),
     n_sig = sum(adj.P.Val < .05), .groups = "drop") |>
   mutate(sirna = factor(sirna, arm_order, arm_label[arm_order]))
 
 class_order <- summary_tbl |>
-  group_by(class_mode) |>
+  group_by(lipid_class) |>
   summarise(m = median(median_logFC), .groups = "drop") |>
   arrange(m) |>
-  pull(class_mode)
-summary_tbl$class_mode <- factor(summary_tbl$class_mode, class_order)
+  pull(lipid_class)
+summary_tbl$lipid_class <- factor(summary_tbl$lipid_class, class_order)
 
-plot <- ggplot(summary_tbl, aes(x = median_logFC, y = class_mode)) +
+plot <- ggplot(summary_tbl, aes(x = median_logFC, y = lipid_class)) +
   geom_vline(xintercept = 0, linewidth = msp_pt_to_linewidth(.2), colour = "grey55") +
   geom_linerange(aes(xmin = lower, xmax = upper),
     linewidth = msp_pt_to_linewidth(.6), colour = "grey45") +
@@ -80,10 +75,9 @@ plot <- ggplot(summary_tbl, aes(x = median_logFC, y = class_mode)) +
 
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 files <- manuscript_panel_graphics(plot, file.path(OUT_DIR, "FigureS16A"),
-  width = 180, height = 104)
+  width = 180, height = 76)
 utils::write.csv(summary_tbl, file.path(OUT_DIR, "FigureS16A_source_data.csv"), row.names = FALSE)
 message("wrote ", paste(files, collapse = ", "))
-message(sprintf("%d class-by-mode rows x %d arms; %d of %d class-by-mode features summarised",
-  nlevels(summary_tbl$class_mode), length(arm_order),
-  nrow(dplyr::distinct(kept, ion_mode, lipid)),
-  nrow(dplyr::distinct(effects, ion_mode, lipid))))
+message(sprintf("%d classes x %d arms; %d of %d merged lipids summarised",
+  nlevels(summary_tbl$lipid_class), length(arm_order),
+  n_distinct(kept$lipid), n_distinct(effects$lipid)))

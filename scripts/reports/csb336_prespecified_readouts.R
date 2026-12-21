@@ -13,19 +13,23 @@
 # local production effects, not guaranteed changes in bulk steady-state abundance, and
 # that the two LPC18 annotations overlap chemically and are NOT independent replicates.
 #
-# BOTH ION MODES (21 Dec 2026, evening). The negative half arrived and PA is measured in
-# it: 11 PA features. PA3 can therefore be tested at last - but only in part. Of its three
-# prespecified species, ONE is annotated in the delivery:
-#   PA(18:1_18:2)  present, as "PA 36:3|PA 18:1_18:2"
+# BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half arrived
+# and PA is measured in it. The fit this reads now merges the modes through ekd_merge(),
+# keeping the higher-QC ion where a lipid was measured twice, so nothing here is counted
+# twice (James, 21 December 2026).
+#
+# PA3 can therefore be tested at last - but only in part. Of its three prespecified species,
+# ONE survives into the merged table:
+#   PA(18:1_18:2)  present
 #   PA(16:0_18:2)  absent - the delivery's PA 34:2 is assigned PA 16:1_18:1, a different isomer
 #   PA(16:1_18:2)  absent - no PA 34:3 feature at all
 # So PA3 is a one-of-three test, not the three-species panel that was prespecified, and it
 # should be reported that way. A single annotated species carries the usual isomer caveat:
 # MS1 sum composition plus MS/MS does not always resolve which acyl pair is present.
 #
-# Panel features are written in the delivery's own naming (sum composition | species) so that
-# the join is exact; a name that does not match is reported as not measured rather than
-# silently dropped.
+# Panel features are written in the canonical naming wp1_canonical_lipid() produces, which
+# is also the naming the prespecification itself uses; a name that does not match is
+# reported as not measured rather than silently dropped.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 suppressPackageStartupMessages(library(dplyr))
 
@@ -37,24 +41,23 @@ OUT <- file.path(dirname(FIT), "csb336_prespecified_readouts.csv")
 # inter-arm rho 0.67 in negative mode, PC1 51% of the variance across arms), so a decrease
 # against Control can be entirely that shared axis. Reported beside the Control contrast,
 # never instead of it.
-SPECIFIC <- file.path(dirname(FIT), c(pos = "csb336_pos_arm_specific_effects.csv",
-                                      neg = "csb336_neg_arm_specific_effects.csv"))
+SPECIFIC <- file.path(dirname(FIT), "csb336_arm_specific_effects.csv")
 
 panels <- tibble::tribble(
   ~panel,  ~feature,                                     ~arm_tested,
-  "PA3",   "PA 34:2|PA 16:0_18:2",                       "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
-  "PA3",   "PA 34:3|PA 16:1_18:2",                       "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
-  "PA3",   "PA 36:3|PA 18:1_18:2",                       "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
-  "DG2",   "DG 38:4|DG 18:0_20:4",                       "PLPP1 - not a knockdown arm here",
-  "DG2",   "DG 38:6|DG 16:0_22:6",                       "PLPP1 - not a knockdown arm here",
-  "DG3",   "DG 40:6|DG 18:0_22:6",                       "PLC - not a knockdown arm here",
-  "LPC18", "LPC 18:0",                                   "Pla2g4a",
-  "LPC18", "LPC 18:0/0:0",                               "Pla2g4a")
+  "PA3",   "PA(16:0_18:2)",                              "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
+  "PA3",   "PA(16:1_18:2)",                              "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
+  "PA3",   "PA(18:1_18:2)",                              "Pld1, Pld1_Pld2, and the TF->Pld1 edges",
+  "DG2",   "DG(18:0_20:4)",                              "PLPP1 - not a knockdown arm here",
+  "DG2",   "DG(16:0_22:6)",                              "PLPP1 - not a knockdown arm here",
+  "DG3",   "DG(18:0_22:6)",                              "PLC - not a knockdown arm here",
+  "LPC18", "LPC(18:0)",                                  "Pla2g4a",
+  "LPC18", "LPC(18:0/0:0)",                              "Pla2g4a")
 
 effects <- utils::read.csv(FIT, check.names = FALSE)
 stopifnot(all(c("lipid", "sirna", "logFC", "adj.P.Val") %in% names(effects)))
-specific <- do.call(rbind, lapply(SPECIFIC, utils::read.csv, check.names = FALSE))
-stopifnot(all(c("lipid", "sirna", "ion_mode", "logFC_vs_other_kd") %in% names(specific)))
+specific <- utils::read.csv(SPECIFIC, check.names = FALSE)
+stopifnot(all(c("lipid", "sirna", "logFC_vs_other_kd") %in% names(specific)))
 
 out <- panels |>
   left_join(effects |> select(feature = lipid, sirna, logFC, adj.P.Val, ion_mode),
@@ -64,9 +67,9 @@ out <- panels |>
     # every panel predicts a decrease after loss of the catalysing activity
     as_predicted = if_else(measured, logFC < 0, NA),
     significant = if_else(measured, adj.P.Val < .05, NA)) |>
-  left_join(specific |> select(feature = lipid, sirna, ion_mode,
+  left_join(specific |> select(feature = lipid, sirna,
                                logFC_vs_other_kd, adj.P.Val_vs_other_kd),
-            by = c("feature", "sirna", "ion_mode")) |>
+            by = c("feature", "sirna")) |>
   # TRUE only when the move is in the predicted direction AND is the arm's own, i.e. it
   # survives the contrast against the other knockdown arms at BH 5%.
   mutate(as_predicted_and_specific = if_else(measured,
@@ -76,10 +79,10 @@ out <- panels |>
 
 utils::write.csv(out, OUT, row.names = FALSE)
 
-cat("\nPrespecified readouts, both ion modes\n")
+cat("\nPrespecified readouts, both ion modes merged and deduplicated\n")
 missing <- out |> filter(!measured) |> distinct(panel, feature)
 if (nrow(missing)) {
-  cat("\nNOT MEASURED in either mode (absent from the delivered annotation):\n")
+  cat("\nNOT MEASURED (absent from the merged table):\n")
   print(as.data.frame(missing), row.names = FALSE)
 }
 # Each panel is judged against the arm it was written for, not against every arm.
