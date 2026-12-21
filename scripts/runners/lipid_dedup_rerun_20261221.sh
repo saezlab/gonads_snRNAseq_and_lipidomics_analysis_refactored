@@ -46,6 +46,10 @@ case "$step" in
   wf14) run $R scripts/workflows/14_cf453_standalone_figure6.R --output=results/runs/rerun_wf14$T ;;
   wf15) run $R scripts/workflows/15_cf453_diet_impact_figure6.R --output=results/runs/rerun_wf15$T --parent=results/runs/rerun_wf14$T/models.rds ;;
   wf16) run $R scripts/workflows/16_cf453_diet_rewiring_figure6.R --output=results/runs/rerun_wf16$T --parent=results/runs/rerun_wf14$T/models.rds --direct=results/runs/rerun_wf15$T/diet_analysis.rds ;;
+  fig6lay) run $R scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/rerun_wf16$T/rewiring_analysis.rds --output=results/runs/rerun_fig6lay$T ;;
+  fig6pan) run $R scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/rerun_wf15$T/tables/lipid_results.csv --edges=results/runs/rerun_wf16$T/source_data/Fig6C_network_gain_loss.csv --output=results/runs/rerun_fig6pan$T ;;
+  fig6stab) run $R scripts/reports/cf453_gene_lipid_stability.R --output=results/runs/rerun_fig6stab$T ;;
+  fig6rev) run $R scripts/reports/cf453_revised_figure6.R --full-edges=results/runs/rerun_wf16$T/tables/edges.csv --output=results/runs/rerun_fig6rev$T ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
