@@ -38,15 +38,15 @@ wp2_pooled_replay <- function(rna, lipids, edges, tolerance = 1e-10) {
 #'
 #' The current revised Figure 3 B labels the sparse species-level network as
 #' "FULL SPECIES-LEVEL NETWORK" and Figure 3 A specifies the top three correlated
-#' genes per lipid. This is the 192 gene-lipid branch of the integrated 267-edge
-#' export, rather than the separate permissive 769-by-828, 33%-tail reference.
+#' genes per lipid. This is the 162 gene-lipid branch (192 before 22 Dec 2026) of the integrated 231-edge
+#' export, rather than the separate permissive 766-by-706 (769-by-828 before 22 Dec 2026), 33%-tail reference.
 #' TF-to-gene and class-compressed edges do not enter species-level conservation.
 #' The larger reference is returned separately with explicit provenance. Original
 #' feature selection remains fixed and does not depend on WDSD observations.
 #'
 #' @return A list with rna (139 genes), lipids (64 Figure 3 species), ordered
-#'   metadata, edges (8,896 sparse-precursor pairs with primary_edge marking the
-#'   192 displayed pairs), figure3_edges, sparse_edges, compressed_gene_lipid_edges,
+#'   metadata, edges (7,560 sparse-precursor pairs (8,896 before 22 Dec 2026) with primary_edge marking the
+#'   162 displayed pairs), figure3_edges, sparse_edges, compressed_gene_lipid_edges,
 #'   permissive_inventory (the separate full33% network is inventoried, not part
 #'   of this conservation comparison), replay_metrics, provenance and source_paths.
 #'   All numerical lipid measurements are log2.
@@ -88,8 +88,8 @@ wp2_pooled_reference <- function(root = ".") {
     stop("Frozen pooled network archives require their recorded named columns.")
   }
   raw <- read_csv(paths[["original_lipids"]])
-  if (!identical(names(raw)[1L], "Unnamed: 0") || ncol(raw) != 1255L) {
-    stop("Expected the original mouse-by-1,254-species lipid table.")
+  if (!identical(names(raw)[1L], "Unnamed: 0") || ncol(raw) != 1070L) {
+    stop("Expected the mouse-by-1,069-species FCG lipid table (1,254 before the 22 Dec 2026 lipid re-run).")
   }
   original_lipid_ids <- names(raw)[-1L]
   assert_ids(original_lipid_ids, "Original lipid identities")
@@ -97,11 +97,12 @@ wp2_pooled_reference <- function(root = ".") {
   # TF -> gene. Identify the branch by measured species, independently of ATT.
   displayed <- integrated[integrated$node1 %in% original_lipid_ids, , drop = FALSE]
   excluded <- integrated[!integrated$node1 %in% original_lipid_ids, , drop = FALSE]
-  if (nrow(integrated) != 267L || nrow(displayed) != 192L || nrow(excluded) != 75L ||
-      length(unique(displayed$node2)) != 25L ||
-      length(unique(displayed$node1)) != 64L ||
+  # 267 / 192 / 75 edges, 25 genes, 64 species before the 22 Dec 2026 lipid re-run
+  if (nrow(integrated) != 231L || nrow(displayed) != 162L || nrow(excluded) != 69L ||
+      length(unique(displayed$node2)) != 23L ||
+      length(unique(displayed$node1)) != 54L ||
       any(as.integer(table(displayed$node1)) != 3L)) {
-    stop("The fixed Figure 3 network must retain 192 species edges and 75 TF edges.")
+    stop("The fixed Figure 3 network must retain 162 species edges and 69 TF edges.")
   }
   assert_ids(att$node, "Integrated ATT nodes")
   if (!all(att$type[match(displayed$node1, att$node)] == "lipid") ||
@@ -111,9 +112,10 @@ wp2_pooled_reference <- function(root = ".") {
   }
   full_genes <- unique(full$node1)
   full_lipids <- unique(full$node2)
-  if (nrow(full) != 636732L || length(full_genes) != 769L ||
-      length(full_lipids) != 828L || !all(full_lipids %in% original_lipid_ids)) {
-    stop("Expected the frozen 769-gene by 828-lipid permissive reference.")
+  # 636,732 edges, 769 genes, 828 lipids before the 22 Dec 2026 lipid re-run
+  if (nrow(full) != 540796L || length(full_genes) != 766L ||
+      length(full_lipids) != 706L || !all(full_lipids %in% original_lipid_ids)) {
+    stop("Expected the 766-gene by 706-lipid permissive reference.")
   }
   edges <- data.frame(gene = full$node1, reference_lipid = full$node2,
                       r_reference = full$mor, stringsAsFactors = FALSE)
@@ -138,10 +140,10 @@ wp2_pooled_reference <- function(root = ".") {
   sparse_mat <- as.matrix(utils::read.csv(paths[["sparse_matrix"]], row.names = 1L,
                                           check.names = FALSE))
   if (!is.numeric(sparse_mat) || any(!is.finite(sparse_mat)) ||
-      !identical(dim(sparse_mat), c(139L, 64L)) ||
+      !identical(dim(sparse_mat), c(140L, 54L)) ||  # 139 x 64 before the lipid re-run
       !all(rownames(sparse_mat) %in% full_genes) ||
       !setequal(colnames(sparse_mat), unique(displayed$node1))) {
-    stop("Expected the frozen 139-gene by 64-species sparse precursor matrix.")
+    stop("Expected the 140-gene by 54-species sparse precursor matrix.")
   }
   sparse_edges <- data.frame(gene = rep(rownames(sparse_mat), times = ncol(sparse_mat)),
                              reference_lipid = rep(colnames(sparse_mat), each = nrow(sparse_mat)),
@@ -258,7 +260,7 @@ wp2_pooled_reference <- function(root = ".") {
   ck <- paste(class_edges$gene, class_edges$lipid_class, sep = "\r")
   lookup_class <- match(paste(compressed_gene_lipid$node2,
                               compressed_gene_lipid$node1, sep = "\r"), ck)
-  if (nrow(class_edges) != 75L || nrow(compressed_gene_lipid) != 75L ||
+  if (nrow(class_edges) != 70L || nrow(compressed_gene_lipid) != 70L ||  # 75 before the lipid re-run
       anyNA(lookup_class) ||
       max(abs(compressed_gene_lipid$mor - class_edges$r_reference[lookup_class])) > 1e-10) {
     stop("Compressed display does not reproduce means of frozen Figure 3 species coefficients.")
@@ -266,25 +268,25 @@ wp2_pooled_reference <- function(root = ".") {
   class_edges$network_universe <- "display_class_means_of_sparse_species"
   replay_metrics <- data.frame(
     network_universe = c("figure3_displayed_species", "sparse_selection_unthresholded_precursor"),
-    n_mice = 43L, n_genes = c(25L, 139L), n_lipids = c(64L, 64L),
-    n_edges = c(192L, 8896L),
+    n_mice = 43L, n_genes = c(23L, 140L), n_lipids = c(54L, 54L),
+    n_edges = c(162L, 7560L),
     log2_max_abs_archive_difference = c(displayed_delta, sparse_delta),
     lipid_scale = "log2", stringsAsFactors = FALSE)
   provenance <- list(
     primary_network = paste("Current Figure 3 A states top 3 correlated genes per lipid;",
                             "Figure 3 B labels the sparse species-level display FULL SPECIES-LEVEL NETWORK.",
-                            "Integrated export contains 192 species pairs and 75 TF-gene pairs."),
+                            "Integrated export contains 162 species pairs and 69 TF-gene pairs."),
     primary_selection = paste("MOFA Factor1 top 2.5% in each tail, lipid-metabolism gene filter,",
                               "then top 3 absolute gene correlations per lipid; no additional 0.65 cutoff."),
     full_selection = paste("Separate permissive archive: Factor1 top 33% in each tail,",
-                           "lipid-metabolism gene filter, all 769-by-828 pairs without correlation filtering."),
-    compressed_selection = paste("75 class-gene coefficients are arithmetic means of the original sparse",
+                           "lipid-metabolism gene filter, all 766-by-706 pairs without correlation filtering."),
+    compressed_selection = paste("70 class-gene coefficients are arithmetic means of the original sparse",
                                  "species coefficients, not correlations with class-summed lipid abundance."),
     pairing = "43 original FCG mice: 21 ovaries and 22 testes; chromosomes and gonads retained in metadata.",
     sources = paths,
     raw_max_abs_archive_difference = raw_delta,
-    n_excluded_TF_gene_edges = 75L,
-    n_class_gene_edges = 75L,
+    n_excluded_TF_gene_edges = 69L,
+    n_class_gene_edges = 70L,
     figure_pdf = file.path(root, "docs/reference_figures/FCGL_Fig3.ai")
   )
   if (file.exists(provenance$figure_pdf)) {
@@ -292,11 +294,11 @@ wp2_pooled_reference <- function(root = ".") {
   }
   permissive_inventory <- data.frame(
     network_universe = "permissive_33percent_all_pairs",
-    n_mice = 43L, n_genes = 769L, n_lipids = 828L, n_edges = 636732L,
+    n_mice = 43L, n_genes = 766L, n_lipids = 706L, n_edges = 540796L,
     included_in_conservation = FALSE,
     source = paths[["full33_SIF"]], stringsAsFactors = FALSE)
-  cat("Figure 3 pooled reference: 43 paired FCG mice, 192 displayed species pairs; ",
-      "139 x 64 precursor and 769 x 828 permissive universes; maximum log2 replay error ",
+  cat("Figure 3 pooled reference: 43 paired FCG mice, 162 displayed species pairs; ",
+      "140 x 54 precursor and 766 x 706 permissive universes; maximum log2 replay error ",
       format(max(replay_metrics$log2_max_abs_archive_difference), digits = 4L), "\n", sep = "")
   list(rna = rna, lipids = lipids, metadata = metadata,
        edges = sparse_edges, figure3_edges = figure3_edges, sparse_edges = sparse_edges,

@@ -96,8 +96,8 @@ wp2_load_reference <- function(root = ".") {
     stop("Original scaled zonation RNA must be finite numeric measurements.")
   }
   lipid_table <- read_table(lipid_file)
-  if (!identical(names(lipid_table)[1L], "Unnamed: 0") || ncol(lipid_table) != 1255L) {
-    stop("Expected an original mouse-ID column and 1,254 measured lipidomics features.")
+  if (!identical(names(lipid_table)[1L], "Unnamed: 0") || ncol(lipid_table) != 1070L) {
+    stop("Expected a mouse-ID column and 1,069 FCG lipid species (1,254 before the 22 Dec 2026 lipid re-run).")
   }
   assert_unique(names(lipid_table)[-1L], "Original lipid annotations")
   lipid_mouse <- gsub("-", "_", gsub("-0", "-", lipid_table[[1L]], fixed = TRUE))
