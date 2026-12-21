@@ -190,9 +190,9 @@ Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --o
 **Intake.** Identical to `--enzyme-kd-only`, reusing its reader, merge and chain annotation
 (`ekd_read_mode()`, `ekd_merge()` and `ekd_chains()`, which take the delivery's expected
 counts as an argument). Only `Normalized_TIC` is read. Negative and positive mode are
-stacked (408 + 704 features, 10 pooled QCs each): internal standards (18) dropped; the
+stacked (409 + 704 features, 10 pooled QCs each; the 21 December 2026 third export, whose negative mode adds the tentative LPS 18:0*): internal standards (18) dropped; the
 higher-QC ion kept where one annotation is measured more than once (237 dropped);
-repository-excluded classes dropped (21); one canonical-name collision resolved. 835 lipids
+repository-excluded classes dropped (21); one canonical-name collision resolved. 836 lipids
 remain. `feature_ledger.csv` records every feature's fate.
 
 **Model.** limma on log2 TIC, one coefficient per arm plus an additive block for the four
@@ -202,9 +202,10 @@ arm.
 
 **Uptake.** `applied_species_uptake.csv` looks up each arm's applied species by its
 canonical name (`LTX_APPLIED`) rather than reporting the top mover, so a mislabelled arm
-fails instead of being confirmed. The run stops if LPS(18:0) appears.
+fails instead of being confirmed. LPS is looked up as `LPS(18:0*)`, the facility's tentative
+annotation (retention time and m/z only, no MS/MS of its own), and its row is marked `tentative`.
 
-**Results (run of 12 December 2026, primary model).**
+**Results (run of 21 December 2026 on the third export, primary model; every value except the LPS row is identical to the 12 December run).**
 
 | Arm | Applied species | Fold change | q | Rank by \|logFC\| in class | Lipids changed (q ≤ 0.05) | of which other classes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -213,9 +214,9 @@ fails instead of being confirmed. The run stops if LPS(18:0) appears.
 | C22-Cer | Cer(18:1;O2/22:0) | 23.8 | 1.2 × 10⁻¹⁸ | 1 of 39 | 285 (30 up, 255 down) | 272 |
 | C24-Cer | Cer(18:1;O2/24:1) | 6.2 | 1.1 × 10⁻⁴ | 1 of 39 | 25 | 17 |
 | SM | SM(18:0;O2/16:0) | 23.6 | 1.8 × 10⁻²¹ | 2 of 46 | 10 | 8 |
-| LPS | LPS(18:0) | not detected | — | — | 0 (lowest q = 0.46) | 0 |
+| LPS | LPS(18:0*), tentative | 1.26 | 0.66 | 1 of 1 | 0 (lowest q = 0.46) | 0 |
 
-Every detected applied species rose 5.2- to 39.8-fold (all q < 0.001), the values the
+Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
 response (Figure S17A).
@@ -252,7 +253,7 @@ BH < 0.05 for this arm, led by chromatin factors (HSD17B8, DIDO1, KAT5, SETD1A).
 promoter-proximity bias of GTRD, not a regulatory result, and it is not reported.
 
 **Vulnerabilities.** The replicates are wells from one experiment, not animals. Delivery of
-LPS(18:0) is unproven, so the LPS null cannot be attributed to the lipid rather than to the
+LPS(18:0) is unproven: the only candidate feature is a tentative annotation that barely rises in the LPS arm, so the LPS null cannot be attributed to the lipid rather than to the
 treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated by the SM
 arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
 changed lipids.

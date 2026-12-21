@@ -12,14 +12,18 @@ LTX_SAMPLES <- file.path(LTX_ROOT, "samples.csv")
 LTX_ARMS <- c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS")
 # The species each arm applies, as the canonical name the merge gives it. The
 # manuscript Methods name Cer(d18:1/24:1(15Z)) for the C24 arm and the
-# dihydrosphingomyelin SM(d18:0/16:0) for the SM arm. LPS(18:0) is not in the
-# curated export of either ion mode; the run checks that it is still absent.
+# dihydrosphingomyelin SM(d18:0/16:0) for the SM arm. LPS(18:0) was absent from the
+# first two exports; the third (21 December 2026) annotates it in negative mode as
+# "LPS 18:0*", matched by retention time and m/z to MS/MS-confirmed LPS 18:0 in other
+# runs of the facility but without MS/MS of its own, so its uptake is flagged tentative.
 LTX_APPLIED <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0)",
   "C22-Cer" = "Cer(18:1;O2/22:0)", "C24-Cer" = "Cer(18:1;O2/24:1)",
-  "SM" = "SM(18:0;O2/16:0)", "LPS" = "LPS(18:0)")
-LTX_NOT_DETECTED <- "LPS"
-# Fixed by the 11 December 2026 delivery (second export, both ion modes).
-LTX_EXPECTED <- list(rows = c(neg = 408L, pos = 704L), kept = 835L, qc = 10L)
+  "SM" = "SM(18:0;O2/16:0)", "LPS" = "LPS(18:0*)")
+LTX_NOT_DETECTED <- character(0)
+LTX_TENTATIVE <- "LPS"
+# Fixed by the 21 December 2026 delivery (third export: negative mode re-exported with
+# LPS 18:0*; positive mode byte-identical to the 11 December second export).
+LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 836L, qc = 10L)
 
 ltx_inputs <- function() {
   modes <- c("neg", "pos")
@@ -66,13 +70,13 @@ ltx_uptake <- function(effects, chains) {
     hit <- e[e$lipid == species, ]
     if (arm %in% LTX_NOT_DETECTED) {
       stopifnot(!nrow(hit))
-      return(data.frame(treatment = arm, applied_species = species, detected = FALSE, logFC = NA, fold_change = NA,
+      return(data.frame(treatment = arm, applied_species = species, detected = FALSE, tentative = FALSE, logFC = NA, fold_change = NA,
         t = NA, adj.P.Val = NA, rank_in_class = NA, n_in_class = NA, min_adj.P.Val_all_lipids = min(e$adj.P.Val)))
     }
     stopifnot(nrow(hit) == 1L)
     class <- chains$lipid_class[match(species, chains$lipid)]
     same <- e[chains$lipid_class[match(e$lipid, chains$lipid)] == class, ]
-    data.frame(treatment = arm, applied_species = species, detected = TRUE, logFC = hit$logFC,
+    data.frame(treatment = arm, applied_species = species, detected = TRUE, tentative = arm %in% LTX_TENTATIVE, logFC = hit$logFC,
       fold_change = 2^hit$logFC, t = hit$t, adj.P.Val = hit$adj.P.Val,
       rank_in_class = match(species, same$lipid[order(-abs(same$logFC))]), n_in_class = nrow(same),
       min_adj.P.Val_all_lipids = min(e$adj.P.Val))
@@ -106,7 +110,7 @@ validation_lipid_treatment_run <- function(output, validate_only = FALSE) {
   chains <- ekd_chains(rownames(merged$y))
   uptake <- ltx_uptake(effects, chains)
   changed <- ltx_summary(effects, chains)
-  print(uptake[c("treatment", "applied_species", "detected", "fold_change", "adj.P.Val", "rank_in_class", "n_in_class")], row.names = FALSE)
+  print(uptake[c("treatment", "applied_species", "detected", "tentative", "fold_change", "adj.P.Val", "rank_in_class", "n_in_class")], row.names = FALSE)
   print(changed, row.names = FALSE)
   if (validate_only) {
     cat("Lipid-treatment inputs, roster, merge counts and fits validated; no files written.\n")
