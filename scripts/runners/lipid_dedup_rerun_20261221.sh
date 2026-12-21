@@ -34,6 +34,12 @@ case "$step" in
   wf07g) run $R scripts/workflows/07_validation_experiments.R --global-only --output=results/runs/rerun_wf07g$T ;;
   wf07e) run $R scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/rerun_wf07e$T ;;
   wf07l) run $R scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/rerun_wf07l$T ;;
+  wf35) run $R scripts/workflows/35_knockdown_network_cross_scoring.R --output=results/runs/rerun_wf35$T ;;
+  wf35b) run $R scripts/workflows/35b_cross_scoring_class_preserving_null.R --output=results/runs/rerun_wf35b$T ;;
+  wf36) run $R scripts/workflows/36_shared_transfection_response_lipids.R --output=results/runs/rerun_wf36$T ;;
+  wf37) run $R scripts/workflows/37_within_arm_dose_response.R --output=results/runs/rerun_wf37$T ;;
+  wf38) run $R scripts/workflows/38_target_expression_gate.R --output=results/runs/rerun_wf38$T ;;
+  wf48) run $R scripts/workflows/48_shared_lipid_axis_origin.R --output=results/runs/rerun_wf48$T ;;
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
