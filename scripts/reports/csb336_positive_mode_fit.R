@@ -82,12 +82,50 @@ effects <- do.call(rbind, lapply(seq_along(contrasts), function(i) {
     stringsAsFactors = FALSE)
 }))
 
+# --- how much of each arm's response is its own? -------------------------------------------
+# Every arm shifts hundreds of lipids in the same direction, which is the signature of the
+# generic transfection response already documented for the April and round-2 duplexes
+# (TASKS 20 Dec #15), not of five specific effects. Two measures are reported.
+# 1. The shared axis: Spearman between arms' logFC, and the variance on PC1 across arms.
+# 2. The specific component: each arm against the mean of the OTHER knockdown arms, which
+#    cancels anything common to transfection. Counts from this contrast, not the counts
+#    against Control, are what may be called arm-specific.
+wide <- reshape(effects[, c("lipid", "sirna", "logFC")], idvar = "lipid",
+                timevar = "sirna", direction = "wide")
+rownames(wide) <- wide$lipid
+wide <- as.matrix(wide[, -1L, drop = FALSE])
+colnames(wide) <- sub("^logFC\\.", "", colnames(wide))
+shared_rho <- cor(wide, method = "spearman")
+pc <- prcomp(t(scale(wide, scale = FALSE)))
+pc_var <- 100 * pc$sdev^2 / sum(pc$sdev^2)
+cat(sprintf("shared axis: median inter-arm rho %.2f, PC1 %.1f%% of variance across arms\n",
+            median(shared_rho[upper.tri(shared_rho)]), pc_var[1]))
+write.csv(data.frame(shared_rho, check.names = FALSE),
+          file.path(out_dir, "csb336_pos_interarm_spearman.csv"))
+
+design_sp <- stats::model.matrix(~ 0 + condition + block)
+colnames(design_sp)[seq_along(ARMS)] <- ARMS
+kd <- ARMS[-1L]
+spec_contrasts <- vapply(kd, function(g)
+  sprintf("%s - (%s)/%d", g, paste(setdiff(kd, g), collapse = " + "), length(kd) - 1L), "")
+spec <- limma::eBayes(limma::contrasts.fit(limma::lmFit(y, design_sp),
+  limma::makeContrasts(contrasts = spec_contrasts, levels = design_sp)))
+specific <- do.call(rbind, lapply(seq_along(kd), function(i) {
+  a <- limma::topTable(spec, coef = i, number = Inf, sort.by = "none", adjust.method = "BH")
+  data.frame(lipid = rownames(a), sirna = kd[i], logFC_vs_other_kd = a$logFC,
+             adj.P.Val_vs_other_kd = a$adj.P.Val, stringsAsFactors = FALSE)
+}))
+write.csv(specific[order(specific$sirna, specific$adj.P.Val_vs_other_kd), ],
+          file.path(out_dir, "csb336_pos_arm_specific_effects.csv"), row.names = FALSE)
+
 summary_df <- do.call(rbind, lapply(ARMS[-1L], function(g) {
   e <- effects[effects$sirna == g, ]
+  sp <- specific[specific$sirna == g, ]
   sig <- e[e$adj.P.Val < 0.05, ]
   data.frame(sirna = g, n_tested = nrow(e), n_sig = nrow(sig),
     n_sig_up = sum(sig$logFC > 0), n_sig_down = sum(sig$logFC < 0),
     n_sig_unblocked = sum(e$adj.P.Val_unblocked < 0.05),
+    n_specific_vs_other_kd = sum(sp$adj.P.Val_vs_other_kd < 0.05),
     min_adj_P = min(e$adj.P.Val), max_abs_logFC = max(abs(e$logFC)),
     top_lipid = e$lipid[which.min(e$adj.P.Val)],
     top_classes = paste(names(sort(table(sig$lipid_class), decreasing = TRUE))[1:2], collapse = ", "),
