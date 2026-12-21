@@ -58,6 +58,31 @@ gdx_hormone_lipids <- function(lipids, roster, vehicle_reference) {
     features = length(check_features), shared_vehicle_columns = length(shared_cols), max_absolute_difference = max_delta))
 }
 
+# S8D from the Workflow 49 compounds of csb177 (22 Dec 2026, task 30 option 1): both ion modes
+# merged, duplicate and co-eluting same-formula ions folded, internal standards and non-lipids
+# removed; rows keep their Workflow 49 names (the style of Table S5) and harmonised classes.
+GDX_EXPERIMENT <- "gdx_hormone_csb177"
+gdx_hormone_lipids_wf49 <- function(roster, path = file.path("data/lipidomics", GDX_EXPERIMENT,
+                                                             paste0(GDX_EXPERIMENT, "_lipids.csv"))) {
+  lipids <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+  msp_require(lipids, c("lipid", "class"), "lipid")
+  samples <- grep("^csb177-", names(lipids), value = TRUE)
+  stopifnot(all(grepl("^csb177-0*[1-9][0-9]*_[fm]_[gs]_[etv]$", samples)))
+  ids <- sub("^csb177-0*([1-9][0-9]*)_.*$", "csb177_\\1", samples)
+  group <- sub("^csb177-[0-9]+_", "", samples)
+  selected <- roster[roster$included, ]
+  i <- match(selected$mouse_id, ids)
+  all_ids <- match(ids, roster$mouse_id)
+  stopifnot(!anyDuplicated(ids), !anyNA(i), all(group[i] == selected$group),
+    all(group[!is.na(all_ids)] == roster$group[all_ids[!is.na(all_ids)]]))
+  matrix <- log2(as.matrix(lipids[, samples[i], drop = FALSE]))
+  rownames(matrix) <- lipids$lipid
+  colnames(matrix) <- selected$mouse_id
+  stopifnot(all(is.finite(matrix)), nrow(matrix) > 0L)
+  list(matrix = matrix, class = stats::setNames(lipids$class, lipids$lipid), audit = data.frame(
+    source = path, lipids = nrow(matrix), mice = ncol(matrix), samples_in_table = length(samples)))
+}
+
 gdx_hormone_fit <- function(matrix, group, assay) {
   group <- factor(group, levels = names(gdx_hormone_group_sizes))
   design <- followup_cell_design(group)
@@ -107,10 +132,9 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   if (!file.exists(file.path(input, roster_file))) roster_file <- "sci_metadata.xlsx"
   needed <- c(metadata = roster_file)
   if ("S8C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
-  if ("S8D" %in% panels) needed <- c(needed, lipids = "lipidomics_gdxhr_merged_38mice.csv")
   path <- cohort_paths(input, needed, overrides)
-  vehicle <- "data/metabolomics/lipidomics_gdxhr.csv"
-  provenance <- analysis_provenance(c(path, if ("S8D" %in% panels) vehicle))
+  wf49 <- file.path("data/lipidomics", GDX_EXPERIMENT, paste0(GDX_EXPERIMENT, "_lipids.csv"))
+  provenance <- analysis_provenance(c(path, if ("S8D" %in% panels) c(workflow49 = wf49)))
   metadata <- if (endsWith(tolower(path[["metadata"]]), ".xlsx")) {
     as.data.frame(readxl::read_excel(path[["metadata"]], sheet = "metadata"))
   } else cohort_csv(path[["metadata"]])
@@ -130,12 +154,12 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
     out$tables[["TableS10a_hormone_replacement_hepatocyte_genes"]] <- fit$table
   }
   if ("S8D" %in% panels) {
-    x <- gdx_hormone_lipids(cohort_csv(path[["lipids"]]), roster, cohort_csv(vehicle))
+    x <- gdx_hormone_lipids_wf49(roster, wf49)
     fit <- gdx_hormone_fit(x$matrix, included$group, "lipid")
     fit$table$class <- unname(x$class[fit$table$lipid])
     out$panels[["S8D"]] <- gdx_restoration_panel(fit$summary, "Lipids")
     out$tables[["TableS10b_hormone_replacement_lipids"]] <- fit$table
-    out$tables[["TableS10b_vehicle_input_comparison"]] <- x$audit
+    out$tables[["TableS10b_input"]] <- x$audit
   }
   out
 }
