@@ -75,10 +75,11 @@ CL_PUBLISHED <- file.path(CL_SEC1, "figure_script_source_data",
 CL_EXPECTED <- list(
   # 22 Dec 2026, deduplicated lipids + crosswalk (before: 1254, 863, 170, 221, 154; 1207, 874, 942;
   # rho -0.497, 0.526, 0.400, 0.071)
-  fcg_species = 1069L, fcg_chain_resolved = 800L, fcg_single_chain = 152L,
-  fcg_no_chain_info = 117L, fcg_published_chains = 150L,
-  csb177_species = 1129L, csb177_chain_resolved = 843L, xo_species = 798L,
-  rho_m_gdx = -0.511, rho_m_testo = 0.526, rho_sham_sex = 0.419, rho_xo = 0.040)
+  # 6ccb797: names no longer borrowed, so 2 FCG and 11 csb177 lipids lose chain detail (800, 843, 150 chains; rho XO 0.040)
+  fcg_species = 1069L, fcg_chain_resolved = 798L, fcg_single_chain = 152L,
+  fcg_no_chain_info = 119L, fcg_published_chains = 146L,
+  csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 798L,
+  rho_m_gdx = -0.511, rho_m_testo = 0.526, rho_sham_sex = 0.419, rho_xo = 0.035)
 
 cl_check <- function(label, got, want, tol = 0) {
   ok <- if (tol > 0) abs(got - want) <= tol else identical(as.integer(got), as.integer(want))

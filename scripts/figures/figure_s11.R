@@ -44,8 +44,8 @@
 # (signed-rank vs 0, BH FDR < 0.05), grey = not significant; right: n species /
 # n classes.
 # Writes figure_source_data/FigS11AB_acyl_chain_sex_bias.csv (all chains/sets).
-# NOTE (numbers, "any position", computed; 22 Dec 2026 deduplicated: 800 of 1,069 chain-resolved,
-# 152 single-chain, 117 without; 22:1 n = 26, 9 classes, median t = +8.55). Before: 863 of 1,254 species chain-resolved
+# NOTE (numbers, "any position", computed; 22 Dec 2026 deduplicated: 798 of 1,069 chain-resolved,
+# 152 single-chain, 119 without; 22:1 n = 26, 9 classes, median t = +8.55). Before: 863 of 1,254 species chain-resolved
 # (170 single-chain and 221 without chain information excluded).
 # 22:1: n = 27, 9 classes, median t = +8.42 (as in the Results); rank-sum vs
 # other chain-resolved species p = 3.7e-7 (Results 2.7e-7; signed-rank vs 0
