@@ -93,16 +93,21 @@ moon_prepare <- function(pkn, upstream, downstream, pruning_steps) {
        ledger = do.call(rbind, ledger))
 }
 
-moon_score <- function(net, upstream, downstream, n_layers) {
+# tie_tolerance: a node whose children cancel has a score of exactly zero in theory; in floating point
+# it is 0 on one machine and +-1e-16 on another, and the coherence filter acts on that sign alone
+# (22 Dec 2026: Crx, Phox2b, Pou5f1, Neurog2 between the frozen macOS fits and Linux). A positive
+# tolerance sets such scores to 0. The default 0 keeps the frozen fits' behaviour.
+moon_score <- function(net, upstream, downstream, n_layers, tie_tolerance = 0) {
   ans <- as.data.frame(cosmosR::moon(upstream_input = upstream,
     downstream_input = downstream, meta_network = net, n_layers = n_layers,
     statistic = "ulm"))[, c("source", "score", "level")]
+  if (tie_tolerance > 0) ans$score[ans$level > 0 & abs(ans$score) < tie_tolerance] <- 0
   stopifnot(!anyDuplicated(ans$source), all(is.finite(ans$score)),
             setequal(names(downstream), ans$source[ans$level == 0]))
   ans
 }
 
-moon_fit <- function(data, pruning_steps, n_layers, max_iterations = 10L) {
+moon_fit <- function(data, pruning_steps, n_layers, max_iterations = 10L, tie_tolerance = 0) {
   prepared <- moon_prepare(data$pkn, data$upstream, data$downstream, pruning_steps)
   protected <- unique(c(names(prepared$upstream), names(prepared$downstream),
                          data$regulon$source, data$regulon$target))
@@ -112,7 +117,7 @@ moon_fit <- function(data, pruning_steps, n_layers, max_iterations = 10L) {
   converged <- FALSE
   for (iteration in seq_len(max_iterations)) {
     message("MOON iteration ", iteration, ": ", nrow(scoring), " compressed edges")
-    scores <- moon_score(scoring, prepared$upstream, prepared$downstream, n_layers)
+    scores <- moon_score(scoring, prepared$upstream, prepared$downstream, n_layers, tie_tolerance)
     filtered <- cosmosR::filter_incohrent_TF_target(scores, data$regulon, scoring, data$rna)
     stopifnot(all(moon_edge_keys(filtered) %in% moon_edge_keys(scoring)))
     delta <- scoring[!moon_edge_keys(scoring) %in% moon_edge_keys(filtered), , drop = FALSE]

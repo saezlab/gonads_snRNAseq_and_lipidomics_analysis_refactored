@@ -32,7 +32,7 @@ GO, TF and Workflow 03 resources below.
 | --- | --- |
 | `current_fcg_zonation_transport` | Default verified FCG manifest and payloads. The engine reads scaled expression and paired mouse/zone/gonad metadata materialized under the run’s `inputs/fcg/`. |
 | `current_fcg_zonation_csv`, `current_fcg_zonation_metadata` | Shipped compatibility pair for explicit `--input=DIR` use and historical report compatibility. |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Curated whole-liver lipid data, read through `core/data_loading.R::load_lipidomic_data()`. |
+| `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | Curated whole-liver lipid data, read through `core/data_loading.R::load_lipidomic_data()`. |
 | `support/m5.all.v2023.2.Mm.symbols.gmt` | Curated GO-BP sets for fresh pathway ULM. |
 | `support/TF_regulons.RData`, `support/Gonadal_Hormone_Genes.csv` | Curated regulons/custom ESR1/AR target replacement. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | Workflow03 lipid DE, used by the association presentation. |

@@ -1,5 +1,11 @@
 # Workflow 31 · FCG lipid matrix rebuilt from the facility export
 
+> **Since 22 December 2026** the FCG analyses read the deduplicated matrix of
+> 1,069 lipids, `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`.
+> It is built by this workflow from the [Workflow 49](49_lipid_feature_dedup.md)
+> table with `--from-dedup [--promote]`, using the ontology filter below. The
+> rest of this page documents the earlier matrix of 1,254 lipids.
+
 Every FCG liver lipid analysis reads the 48 × 1,254 matrix
 `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` (43 FCG and 5 wild-type
 male livers). [Workflow 31](../../scripts/workflows/31_fcg_lipid_matrix.py)

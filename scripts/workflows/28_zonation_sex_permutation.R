@@ -24,10 +24,8 @@ suppressPackageStartupMessages(library(limma))
 ZP_RNA <- "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
 ZP_META <- "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv"
 ZP_LEVELS <- c("Pericentral_Ovaries", "Periportal_Ovaries", "Pericentral_Testes", "Periportal_Testes")
-# Threshold from Workflow 05's symmetric-stability score on the deduplicated lipidome (4.7, 21 Dec
-# 2026); 4.4 is the published value (one-sided score, pre-deduplication). --threshold= selects
-# either; each has its expected selection so a run checks it reproduces Workflow 05.
-ZP_THRESHOLD <- 4.7
+# Threshold of Workflow 05 (4.4). --threshold= tests another value, e.g. 4.7, the maximum of its score.
+ZP_THRESHOLD <- 4.4
 ZP_EXPECTED_BY_THRESHOLD <- list("4.4" = c(TPC = 93L, TPP = 39L, OPC = 17L, OPP = 24L),
   "4.7" = c(TPC = 66L, TPP = 32L, OPC = 16L, OPP = 20L))
 
@@ -84,7 +82,7 @@ zp_permutations <- function(inp, n, seed, correlation) {
 
 run_zonation_permutation <- function(args = commandArgs(TRUE)) {
   usage <- paste("Rscript scripts/workflows/28_zonation_sex_permutation.R",
-    "--validate-only | --output=FRESH_DIR [--threshold=4.7] [--permutations=200] [--seed=20261212] [--fixed-correlation]")
+    "--validate-only | --output=FRESH_DIR [--threshold=4.4] [--permutations=200] [--seed=20261212] [--fixed-correlation]")
   if (identical(args, "--help")) return(cat(usage, "\n"))
   validate <- identical(args, "--validate-only")
   opt <- function(key, default) {

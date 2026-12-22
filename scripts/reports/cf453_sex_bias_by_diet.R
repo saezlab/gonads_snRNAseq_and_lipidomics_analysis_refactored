@@ -30,7 +30,7 @@ source("scripts/core/pseudobulk_csv.R")
 
 sbd_paths <- function() c(
   genes = "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gonadectomy_reversal/tables/sex_biased_genes_gonadectomy.csv",
-  fcg_lipids = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gonade_type_ttop.csv",
+  fcg_lipids = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
   class_order = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv",
   lipids = analysis_current("cf453_direct_diet/tables/lipid_results.csv"),
   phenotype = "data/cohorts/cf453/Mouse_phenotypes.csv",
@@ -113,8 +113,13 @@ sbd_analysis <- function(paths) {
     d[match(rownames(lipid), d$lipid), ]
   }
   sd <- contrast("sex_SD"); wd <- contrast("sex_WD"); interaction <- contrast("sex_diet")
-  stopifnot(nrow(lipid) == 1129L, identical(sd$lipid, rownames(lipid)), identical(wd$lipid, rownames(lipid)))
-  fcg_lipids <- utils::read.csv(paths[["fcg_lipids"]])
+  stopifnot(nrow(lipid) > 900L,  # 966; 1,129 before the 22 Dec 2026 deduplication
+     identical(sd$lipid, rownames(lipid)), identical(wd$lipid, rownames(lipid)))
+  # the published FCG fit (43 mice). Until 22 Dec 2026 this read gonade_type_ttop.csv, an older fit that no
+  # workflow writes (773 lipids at FDR 5% instead of 744).
+  saved <- new.env()
+  load(paths[["fcg_lipids"]], envir = saved)
+  fcg_lipids <- saved$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
   at <- match(sd$lipid_label, fcg_lipids$ID)
   use <- which(!is.na(at) & fcg_lipids$adj.P.Val[at] <= .05)
   stopifnot(!anyDuplicated(at[use]))

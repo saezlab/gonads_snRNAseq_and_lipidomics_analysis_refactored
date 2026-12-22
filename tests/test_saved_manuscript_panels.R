@@ -13,7 +13,7 @@ stopifnot(length(expected) == 47L, !anyDuplicated(expected),
 
 pca <- msp_lipids("1B", io, paths)$data
 stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
-  sum(pca$points$group == "Testes") == 22L, identical(round(pca$variance$percent, 2L), c(38.37, 15.84)))
+  sum(pca$points$group == "Testes") == 22L, identical(round(pca$variance$percent, 2L), c(39.16, 15.69)))
 
 lipids <- load_lipidomic_data(verbose = FALSE)
 roster <- load_metadata(paths$overview, verbose = FALSE)
@@ -39,24 +39,24 @@ stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$g
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
 s12a <- msp_networks("S14A", io, paths)$data
-stopifnot(nrow(s12a$nodes) == 112L, sum(s12a$nodes$type == "lipid") == 64L,
-  sum(s12a$nodes$type == "TF") == 23L, nrow(s12a$edges) == 267L,
+stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
+  sum(s12a$nodes$type == "TF") == 21L, nrow(s12a$edges) == 231L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
 for (label in c("3F", "3G", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
-  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 856L, `3K` = 856L, `5F` = 345L)
+  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 755L, `3K` = 755L, `5F` = 325L)
   # 3F is the Cyp2d9 knockdown and 3G the Cyp2c38 knockdown.
   if (label %in% c("3F", "3G")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2d9", `3G` = "Cyp2c38")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
-  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 661L, all(validation$points$n_animals == 22L))
+  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
 }
 zone <- msp_zonation("4C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
   sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
-  nrow(msp_zonation("5C", io, paths)$data$species) == 1232L,
-  nrow(msp_zonation("5D", io, paths)$data$pairs) == 23L,
+  nrow(msp_zonation("5C", io, paths)$data$species) == 1048L,
+  nrow(msp_zonation("5D", io, paths)$data$pairs) == 24L,
   msp_zonation("S24A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only; Figure 5D lost its SVG on 21 December 2026.

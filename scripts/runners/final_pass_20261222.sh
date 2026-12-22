@@ -12,7 +12,7 @@ C=results/current; R1=$C/01_gonadal_sex_and_hepatic_lipid_homeostasis; R2=$C/02_
 R3=$C/03_gonadal_sex_biased_regulatory_circuitry; V=$R3/in_vitro_validation; R5=$C/05_sex_polarised_zonation_gene_lipid_interactions
 R6=$C/06_western_diet_and_gene_lipid_circuitry; RC=results/revision_controls; FP=results/figure_panels
 M=$(cd ../gonads_snRNAseq_and_lipidomics_analysis_refactored && pwd)
-ok(){ grep -q "^$1_$T exit=0" $L/SUMMARY.txt || { echo "FAILED $1"; exit 1; }; }
+ok(){ grep "^$1_$T exit=" $L/SUMMARY.txt | tail -1 | grep -q 'exit=0' || { echo "FAILED $1"; exit 1; }; }
 go(){ for s in "$@"; do $RUN $s & done; wait; for s in "$@"; do ok $s; done; }
 pr(){ echo "$1 -> $2"; $P $X/rerun_$1_$T "$2" "${@:3}" | head -1 || exit 1; }
 direct(){ local n=$1; shift; "$@" > $L/${n}_$T.log 2>&1; echo "${n}_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok $n; }
@@ -45,9 +45,13 @@ case "$1" in
     Q=$X/rerun_wf19_plasma_$T/01_gonadal_sex_and_hepatic_lipid_homeostasis; $P $Q $R1 | head -1; cp $Q/panels/Figure1[JK].pdf $FP/Figure1/; cp $Q/panels/FigureS3A.pdf $FP/FigureS3/
     Q=$X/rerun_wf19_xo_$T; cp $Q/01_*/supplementary_tables/TableS5.csv $R1/supplementary_tables/; cp $Q/input_sha256.csv $R1/supplementary_tables/TableS5_input_sha256.csv; cp $Q/01_*/panels/FigureS2B.pdf $FP/FigureS2/
     cp $X/rerun_wf19_assays_S3B_$T/01_*/panels/FigureS3B.pdf $FP/FigureS3/ ;;
-  cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan fig6rev
+  cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
-    cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv ;;
+    cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv
+    go fig6rev ;;   # reads the promoted Workflow 14-16 tables
+  cf453_promote) # after a failed fig6rev: promotion and the steps behind it, no refit
+    pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
+    cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv; rm -rf $X/rerun_fig6rev_$T $X/rerun_fig6stab_$T; go fig6rev ;;
   nets) go wf40 wf33 wf39b wf07g
     pr wf40 $RC/task06_composition_adjusted_zonation; pr wf33 $R5/hormone_zonation; pr wf39b $RC/task05b_sex_axis_rank
     pr wf07g $V --map Fig3FG_matched_ULM.csv=fig3fg_matched/Fig3FG_matched_ULM.csv --map Fig3FG_matched_lipids.csv=fig3fg_matched/Fig3FG_matched_lipids.csv --map Fig3F-G_matched.pdf=fig3fg_matched/Fig3F-G_matched.pdf ;;

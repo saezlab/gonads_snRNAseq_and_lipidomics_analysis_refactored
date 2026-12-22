@@ -77,7 +77,7 @@ nuc <- data.frame(gene = lf$gene,
   nuclei_male_lfc = -lf$portaltestes_vs_centraltestes)
 nuc$nuclei_sexzone_lfc <- nuc$nuclei_female_lfc - nuc$nuclei_male_lfc
 sel <- read.csv("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv")
-stopifnot(nrow(sel) > 1L)  # 173 at 4.4; 134 at 4.7 since 22 Dec 2026
+stopifnot(nrow(sel) > 1L)  # 173 at 4.4
 
 m <- merge(nuc, sorted, by = "gene")
 m$sex_polarized_173 <- m$gene %in% sel$gene

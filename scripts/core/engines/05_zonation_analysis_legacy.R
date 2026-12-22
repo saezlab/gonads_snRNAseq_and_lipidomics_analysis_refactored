@@ -963,20 +963,20 @@ optimal_metrics <- entropy_by_threshold %>%
 
 optimal_idx <- which.max(optimal_metrics$combined_score)
 optimal_threshold <- optimal_metrics$threshold[optimal_idx]
-# FCG05_ZONATION_THRESHOLD (21 Dec 2026, lipid deduplication re-run): hold the threshold at a
-# pre-specified value instead of the argmax. The combined score is nearly flat (4.4 scored
-# 0.2708 in the released run; after deduplication 4.4 scores 0.2677 and 5.5 scores 0.2703), so
-# the argmax can jump between distant thresholds on fourth-decimal differences.
-.fixed_threshold <- Sys.getenv("FCG05_ZONATION_THRESHOLD")
-if (nzchar(.fixed_threshold)) {
+# The zonation threshold is fixed at |t| > 4.4 (James, 22 Dec 2026). The combined score is a plateau:
+# 4.4-4.8 all lie within 1% of its maximum (4.4 scores 0.2660, the maximum is 0.2684 at 4.7), and the
+# 134 genes at 4.7 are a subset of the 173 at 4.4. The metrics table and Figure S24A still show the
+# whole curve. FCG05_ZONATION_THRESHOLD=<value> tests another grid value; "argmax" takes the maximum.
+.fixed_threshold <- Sys.getenv("FCG05_ZONATION_THRESHOLD", "4.4")
+if (!identical(.fixed_threshold, "argmax")) {
   .fixed_threshold <- as.numeric(.fixed_threshold)
   stopifnot(!is.na(.fixed_threshold), any(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9))
-  cat("\n  Argmax threshold", optimal_threshold, "overridden by FCG05_ZONATION_THRESHOLD =", .fixed_threshold, "\n")
+  cat("\n  Score maximum at", optimal_threshold, "; threshold used:", .fixed_threshold, "\n")
   optimal_idx <- which(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9)
   optimal_threshold <- optimal_metrics$threshold[optimal_idx]
 }
 
-cat("\n  Optimal threshold:", optimal_threshold, "\n")
+cat("\n  Selected threshold:", optimal_threshold, "\n")
 cat("  At this threshold:\n")
 cat("    - Entropy (associated):", round(optimal_metrics$entropy_associated[optimal_idx], 3), "\n")
 cat("    - Stability:", round(optimal_metrics$stability[optimal_idx], 3), "\n")

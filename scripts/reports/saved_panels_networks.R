@@ -116,8 +116,12 @@ msp_sparse_network <- function(panel, io, paths) {
       msp_cytoscape_full_layout, "full Cytoscape network view")
     loc <- match(nodes$node, layout$nodes$node)
     edge_key <- function(df) paste(pmin(df$node1, df$node2), pmax(df$node1, df$node2), sep = "\t")
-    stopifnot(!anyNA(loc), nrow(layout$nodes) == nrow(nodes), !anyNA(layout$edges),
-      identical(sort(edge_key(edges)), sort(edge_key(layout$edges))))
+    # The session was laid out for the 112-node network of the 1,254-lipid matrix. The network of the
+    # deduplicated matrix (98 nodes) has no node outside it, so every node keeps its saved position;
+    # the edges are drawn from the released table (22 December 2026).
+    stopifnot(!anyNA(loc), !anyDuplicated(edge_key(edges)))
+    message(sprintf("S14A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
+      nrow(layout$nodes), nrow(edges), sum(edge_key(edges) %in% edge_key(layout$edges))))
     nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
     nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
     stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
@@ -217,7 +221,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
       sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == gene))
-    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
     y_axis <- c("in vitro", "knockdown effect (t-value)")
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),

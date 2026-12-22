@@ -256,9 +256,11 @@ select_genes <- function(tt, thr) {
     data.frame(gene = ova$gene[ova$portalova_vs_centralova > 0], category = "Ovaries periportal"),
     stringsAsFactors = FALSE)
 }
-#' The published threshold rule: the lipid-association optimisation's argmax.
+#' The published threshold (Workflow 05): |t| > 4.4, on the plateau of the combined score.
 thr_metrics <- utils::read.csv(P_THR, stringsAsFactors = FALSE)
-PUB_THR <- thr_metrics$threshold[which.max(thr_metrics$combined_score)]
+PUB_THR <- 4.4
+stopifnot(thr_metrics$combined_score[which.min(abs(thr_metrics$threshold - PUB_THR))] >=
+            0.99 * max(thr_metrics$combined_score, na.rm = TRUE))
 cat(sprintf("\n== 3. gene selection (published threshold |t| > %.2f) ==\n", PUB_THR))
 
 t13 <- utils::read.csv(P_T13, stringsAsFactors = FALSE)

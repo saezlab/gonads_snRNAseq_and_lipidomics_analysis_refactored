@@ -527,8 +527,7 @@ record("Q3", "Spearman rho, generic 25 March duplex axis vs round-2 shared axis"
 # PART 4 - Q4, the specificity claim with a null
 # =========================================================================
 t13 <- utils::read.csv(P_T13, stringsAsFactors = FALSE)
-# The manuscript claim was "133 of 173" at the 4.4 threshold; Table S13 has 134 genes at 4.7 since
-# the lipid re-run (22 Dec 2026), so the counts below are read from the table, not fixed.
+# The counts below are read from Table S13 (173 genes at the 4.4 threshold), not fixed.
 N13 <- nrow(t13)
 stopifnot(N13 > 1L, all(t13$category %in% names(CONTEXT)))
 cat("\n", strrep("=", 70), sprintf("\n[Q4] THE MTMR11 SPECIFICITY CLAIM (%d networks)\n", N13), strrep("=", 70), "\n", sep = "")

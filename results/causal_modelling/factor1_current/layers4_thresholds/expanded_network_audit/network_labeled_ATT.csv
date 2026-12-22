@@ -1,0 +1,17 @@
+source,score,level,type,RNA_input,node_id,label,pkn_label,node_type,reaction_id,catalysts,compartment,chemical_id,measurement_feature_id,candidate_identity_condition,factor1_weight,moon_score
+Enzyme__7fcb15cb93c6e256,0.760504709533693,1,other,,Enzyme__7fcb15cb93c6e256,Pld1 [species rule 32dcd26f],LIPID_RULE:32dcd26fc41dfdb29191 forward,enzyme_reaction_instance,LIPID_RULE:32dcd26fc41dfdb29191,Gene__Pld1,,,,,,0.760504709533693
+Enzyme__aecccacdc6888f8e,0.952368650151983,1,other,,Enzyme__aecccacdc6888f8e,Pld1 [species rule ef511242],LIPID_RULE:ef5112420a6f6986c169 forward,enzyme_reaction_instance,LIPID_RULE:ef5112420a6f6986c169,Gene__Pld1,,,,,,0.952368650151983
+Enzyme__d94256490020a701,0.760504709533693,1,other,,Enzyme__d94256490020a701,Enpp2 [species rule 32dcd26f],LIPID_RULE:32dcd26fc41dfdb29191 forward,enzyme_reaction_instance,LIPID_RULE:32dcd26fc41dfdb29191,Gene__Enpp2,,,,,,0.760504709533693
+Enzyme__faf4ef24daa34a22,0.952368650151983,1,other,,Enzyme__faf4ef24daa34a22,Enpp2 [species rule ef511242],LIPID_RULE:ef5112420a6f6986c169 forward,enzyme_reaction_instance,LIPID_RULE:ef5112420a6f6986c169,Gene__Enpp2,,,,,,0.952368650151983
+Gene__Cebpa,0.963761500599183,3,other,0.169156001193107,Gene__Cebpa,Cebpa,Cebpa,gene_product,,,,,,,,0.963761500599183
+Gene__Enpp2,1.3173060793808,2,other,0.0357529302527672,Gene__Enpp2,Enpp2,Enpp2,gene_product,,,,,,,,1.3173060793808
+Gene__Klf10,-0.855190957621221,4,upstream_input,-0.398949614119062,Gene__Klf10,Klf10,Klf10,gene_product,,,,,,,,-0.855190957621221
+Gene__Mycn,0.963761500599183,3,other,0.00367626740835765,Gene__Mycn,Mycn,Mycn,gene_product,,,,,,,,0.963761500599183
+Gene__Nr2f1,0.946308386770676,4,upstream_input,-3.38892852284361e-05,Gene__Nr2f1,Nr2f1,Nr2f1,gene_product,,,,,,,,0.946308386770676
+Gene__Nr4a2,1.04085469886141,4,upstream_input,-0.000266205269674639,Gene__Nr4a2,Nr4a2,Nr4a2,gene_product,,,,,,,,1.04085469886141
+Gene__Pld1,1.3173060793808,2,other,0.00111369099882716,Gene__Pld1,Pld1,Pld1,gene_product,,,,,,,,1.3173060793808
+Gene__Rora,-1.02137682404667,4,upstream_input,-0.0837723822765991,Gene__Rora,Rora,Rora,gene_product,,,,,,,,-1.02137682404667
+Gene__Rxra,0.963761500599183,3,other,-0.0020165556716398,Gene__Rxra,Rxra,Rxra,gene_product,,,,,,,,0.963761500599183
+Gene__Tbx2,-0.784978342112489,4,upstream_input,-9.54981339304987e-07,Gene__Tbx2,Tbx2,Tbx2,gene_product,,,,,,,,-0.784978342112489
+Metab__MeasuredLipid:PA(16:1_18:2)_unknown,0.497336919674175,0,level0,,Metab__MeasuredLipid:PA(16:1_18:2)_unknown,PA(16:1_18:2),PA(16:1_18:2),metabolite,,,unknown,MeasuredLipid:PA(16:1_18:2),,,0.497336919674175,
+Metab__MeasuredLipid:PA(18:1_18:2)_unknown,0.588211387186926,0,level0,,Metab__MeasuredLipid:PA(18:1_18:2)_unknown,PA(18:1_18:2),PA(18:1_18:2),metabolite,,,unknown,MeasuredLipid:PA(18:1_18:2),,,0.588211387186926,

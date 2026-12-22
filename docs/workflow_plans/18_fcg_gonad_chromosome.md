@@ -17,7 +17,7 @@ rules from [Workflow 02](02_fcg_pseudobulk_analysis.md) and
 
 | Assay | Input | Effect unit |
 | --- | --- | --- |
-| Liver lipidomics | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`, log2 transformed | Difference in log2 intensity |
+| Liver lipidomics | `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`, log2 transformed | Difference in log2 intensity |
 | Hepatocyte pseudobulk | `data/RNA/scaled_RNA_{1,2,3}.csv`, Hepatocytes columns | Difference in scaled expression |
 | Matched sample roster | `data/Suppl_Table_1_OverviewData.xlsx` and `data/RNA/meta_data_df.csv` | 43 mice, with 10 XXO and 11 each in XXT, XYO and XYT |
 

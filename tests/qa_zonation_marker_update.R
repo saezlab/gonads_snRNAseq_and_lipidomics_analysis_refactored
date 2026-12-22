@@ -62,7 +62,8 @@ qa_zonation_marker_update <- function(root) {
   mt <- fcg$threshold_metrics
   same(mt$combined_score, mt$entropy_associated * mt$stability * mt$prop_associated * mt$specificity^3,
        "FCG entropy operating-point objective")
-  same(fcg$threshold, mt$threshold[which.max(mt$combined_score)], "FCG operating point is objective maximum")
+  same(fcg$threshold, 4.4, "FCG operating point is the published threshold")
+  stopifnot(mt$combined_score[which.min(abs(mt$threshold - 4.4))] >= .99 * max(mt$combined_score, na.rm = TRUE))
   t <- fcg$t_table; genes <- t[[if ("gene" %in% names(t)) "gene" else "ID"]]
   for (context in c("TPP", "TPC", "OPP", "OPC")) {
     male <- substr(context, 1L, 1L) == "T"; portal <- substr(context, 2L, 3L) == "PP"

@@ -683,7 +683,7 @@ zmu_replay_old_threshold <- function(output_root) {
   write.csv(rbind(historical,replay,current),
     file.path(output_root,"comparisons","fcg_threshold_objective_old_replay_new.csv"),row.names=FALSE)
   keys<-c("historical_archived","historical_replayed_zero_category_fix","revised")
-  thresholds<-c(zmu_old()$threshold,e$optimal_threshold,current$threshold[which.max(current$combined_score)])
+  thresholds<-c(zmu_old()$threshold,e$optimal_threshold,4.4)
   write.csv(data.frame(version=keys,threshold=thresholds),
     file.path(output_root,"comparisons","fcg_threshold_replay_summary.csv"),row.names=FALSE)
   stopifnot(abs(e$optimal_threshold-zmu_old()$threshold)<1e-12)

@@ -55,7 +55,7 @@ limma, statmod, digest, jsonlite, decoupleR and the existing plot dependencies.
 |---|---|
 | `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `data/RNA/meta_data_df.csv` | Original whole-hepatocyte FCG profiles/metadata |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original 1,254-feature lipid matrix |
+| `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | Original 1,254-feature lipid matrix |
 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv`, `data/Suppl_Table_1_OverviewData.xlsx` | Independently checked original FCG groups |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Historical 828-edge Cyp2c38 universe |
 | `data/proteomics/cyp2c38ko/` (P4562 gene-level maxLFQ matrix, facility metadata, CSB327 sample key, byte manifest) | Phase 4 protein-lipid pairing; see its `README.md` |

@@ -109,7 +109,7 @@ meas = merged.set_index('canonical')
 E = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS14_current_thresholded_zonal_network.csv'))
 E = E[E.edge_type == 'gene_lipid'].copy()
 G = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS13_selected_zonation_genes.csv'))
-# 173 genes / 580 lipids before the lipid re-run; 134 genes at 4.7 since 22 Dec 2026
+# 173 genes at 4.4
 assert G.gene.nunique() > 1 and E.node2.nunique() > 1
 E['sexkey'] = np.where(E.category.str.startswith('T'), 'male', 'female')
 E['zone'] = E.category.str[1:]          # PC / PP

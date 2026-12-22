@@ -235,7 +235,7 @@ weights_from_sif <- function(sif, genes, value_column) {
   W
 }
 t13 <- utils::read.csv(P_T13)
-# Table S13: 173 genes at threshold 4.4 before the lipid re-run, 134 at 4.7 since 22 Dec 2026
+# Table S13: 173 genes at threshold 4.4
 stopifnot(nrow(t13) > 1L, all(t13$category %in% names(CONTEXT)))
 gene_context <- stats::setNames(CONTEXT[t13$category], t13$gene)
 W_zonal <- matrix(0, nrow = nrow(t13), ncol = NL, dimnames = list(t13$gene, LIPID))

@@ -70,7 +70,7 @@ source("scripts/visualization/heatmaps.R")
 ## Input Files
 
 - `data/RNA/scaled_RNA_{1,2,3}.csv` - Workflow 01 main RNA matrix.
-- `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+- `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
 - `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/RNA/mofa_res_*factor.hdf5` - Retained pre-trained models; a count below11 triggers automatic training of missing5-15 factors.
 - `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData` - Later weight fallback if no model is available; it does not suppress the earlier training gate or the MOFA2 package requirement.
 - `data/Suppl_Table_1_OverviewData.xlsx` via `load_metadata()`.

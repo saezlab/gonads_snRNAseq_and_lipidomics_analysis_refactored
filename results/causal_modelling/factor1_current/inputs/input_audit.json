@@ -1,0 +1,17 @@
+{
+  "lipids": 1069,
+  "names_not_in_audited_panel": [],
+  "mapped_observations": 146,
+  "mapped_observations_frozen": 155,
+  "released_by_deduplication": [],
+  "expanded_observations": 399,
+  "expanded_observations_frozen": 423,
+  "expanded_lost": ["PC(14:0_18:2)", "PC(19:1_18:2)", "PC(18:2_22:6)", "Cer(18:1;O2/22:2)", "DG(16:0_16:0)", "LPC(14:0/0:0)", "LPC(15:0/0:0)", "LPC(16:0/0:0)", "LPC(16:1/0:0)", "LPC(17:0/0:0)", "LPC(17:1/0:0)", "LPC(18:0/0:0)", "LPC(18:1/0:0)", "LPC(18:3/0:0)", "LPC(19:0/0:0)", "LPC(19:1/0:0)", "LPC(20:1/0:0)", "LPC(22:0/0:0)", "LPC(22:1/0:0)", "LPC(24:0/0:0)", "LPC(24:1/0:0)", "PC(18:0_20:2)", "PC(18:3_22:6)", "PE(20:4_20:4)"],
+  "expanded_gained": [],
+  "orientation": {
+    "r_rna_loadings_with_frozen_bundle": 0.99793838,
+    "r_lipid_weights_with_gonadal_t": 0.87170253
+  },
+  "tf_activity_r_with_frozen": 0.99888133,
+  "tfs_over_2": [51, 52]
+}

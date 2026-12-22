@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Install re-rendered saved panels and refresh results/figure_panels/panel_manifest.csv.
+
+Usage: install_panels_20261222.py RENDER_DIR [RENDER_DIR ...] [--write]
+A panel is replaced only where its picture changed (60 dpi comparison), in the folder that holds it now:
+FigureN/, or _illustrator_superseded/FigureN/ for the panels James rebuilds in Illustrator.
+Later RENDER_DIRs win. Without --write it only reports.
+"""
+import csv, glob, hashlib, os, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+FP = 'results/figure_panels'
+def raster(f): return subprocess.run(['pdftoppm', '-r', '60', '-gray', f], capture_output=True, check=True).stdout
+def shelf(ref):
+    fig = re.match(r'(S?\d+)', ref).group(1)
+    for base in (FP, FP + '/_illustrator_superseded'):
+        p = f'{base}/Figure{fig}/Figure{ref}.pdf'
+        if os.path.exists(p): return p
+def compare(item):
+    ref, new = item; old = shelf(ref)
+    if not old: return ref, new, None, 'not on the shelf'
+    a, b = raster(new), raster(old)
+    if len(a) != len(b): return ref, new, old, 'CHANGED (page size)'
+    n = sum(abs(x - y) > 40 for x, y in zip(a, b)) / len(a)
+    return ref, new, old, f'CHANGED {n:.2%}' if n > 0 else 'same'
+dirs = [a for a in sys.argv[1:] if a != '--write']; write = '--write' in sys.argv
+new = {}
+for d in dirs:
+    for f in glob.glob(d + '/**/Figure*.pdf', recursive=True):
+        new[re.match(r'Figure(.+)\.pdf', os.path.basename(f)).group(1)] = f
+with ThreadPoolExecutor(8) as ex: rows = list(ex.map(compare, sorted(new.items())))
+for ref, src, old, state in rows:
+    if state != 'same': print(ref, state, old or '')
+    if write and old and state.startswith('CHANGED'): shutil.copyfile(src, old)
+print(len(rows), 'panels rendered,', sum(r[3] == 'same' for r in rows), 'unchanged')
+if write:
+    m = FP + '/panel_manifest.csv'; lines = list(csv.DictReader(open(m))); lost = []
+    for r in lines:
+        if not os.path.exists(f"{FP}/{r['file']}") and os.path.exists(f"{FP}/_illustrator_superseded/{r['file']}"):
+            r['file'] = '_illustrator_superseded/' + r['file']
+        p = f"{FP}/{r['file']}"
+        if os.path.exists(p): r['sha256'] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+        else: lost.append(r['file'])
+    with open(m, 'w', newline='') as h:
+        w = csv.DictWriter(h, lines[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(lines)
+    print('manifest refreshed;', len(lost), 'files missing', lost)

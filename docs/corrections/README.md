@@ -18,3 +18,4 @@ dated addendum at the end.
 | 2026-12-09 | [XYT-WT mice included in Workflow 08 and the S4H markers](2026-12-09_xyt_wt_in_primary_analyses.md) | `d5f8bd9` | Workflow 08 outputs; Figure S4H marker table |
 | 2026-12-17 | [The C24 lipid-treatment arm is labelled C24:0 but received C24:1](2026-12-17_c24_ceramide_arm_mislabelled.md) | this branch | Figure S17A arm label; `figure_s16.R`, `cohort_panels_assay_transcripts.R` |
 | 2026-12-20 | [`sirna_duplexes.csv` lost its column alignment to an unquoted comma](2026-12-20_sirna_duplexes_csv_unquoted_comma.md) | this branch | Workflow 45 re-runnability and its stale `duplex_seeds.csv`; no published number |
+| 2026-12-21 | [Lipids counted more than once, and matched between experiments by name](2026-12-21_duplicate_lipid_features.md) | this branch | Every lipid analysis; Figures 1, 3, 5, 6 and their supplements; Tables S1, S5, S8, S14 |

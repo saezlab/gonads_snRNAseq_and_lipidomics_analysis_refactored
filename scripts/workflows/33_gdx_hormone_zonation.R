@@ -73,8 +73,8 @@ HZ_CONTRASTS <- c(
 HZ_REGRESSION <- list(
   genes_tested = 14149L, sham_sex_zonation_genes = 57L,
   rho_m_gdx = -0.841, rho_m_testo = 0.779, rho_f_testo = 0.606,
-  # Figure 5 set = Table S13, 134 genes since the 22 Dec 2026 re-run (before: 160, 0.686, 0.594 of 173)
-  fig5_testable = 126L, fig5_sham_sex_rho = 0.704, fig5_m_testo_rho = 0.630)
+  # Figure 5 set = Table S13, 173 genes
+  fig5_testable = 160L, fig5_sham_sex_rho = 0.686, fig5_m_testo_rho = 0.594)
 
 hz_fit <- function() {
   src <- ctc_read(HZ_ROLE)
@@ -181,13 +181,13 @@ hz_amplitude <- function(f) {
     row.names = NULL)
 }
 
-# The FCG sex-polarised zonation genes of Figure 5 (Table S13: 134 at threshold 4.7), tested here.
+# The FCG sex-polarised zonation genes of Figure 5 (Table S13: 173 at threshold 4.4), tested here.
 # Table S27 scores zonation as periportal-minus-pericentral, the opposite
 # polarity to this fit, so its interaction t is negated before comparison; the
 # check below fails if that convention ever changes.
 hz_fig5 <- function(x) {
   s27 <- utils::read.csv(HZ_FIG5, stringsAsFactors = FALSE)
-  stopifnot(all(c("gene", "category", "interaction_t", "zonation_testes_t") %in% names(s27)), nrow(s27) > 1L)  # 173 at 4.4; 134 at 4.7 since 22 Dec 2026
+  stopifnot(all(c("gene", "category", "interaction_t", "zonation_testes_t") %in% names(s27)), nrow(s27) > 1L)  # 173 at 4.4
   g <- intersect(s27$gene, rownames(x$t))
   ref <- -s27$interaction_t[match(g, s27$gene)]
   polarity <- stats::cor(s27$zonation_testes_t[match(g, s27$gene)], x$t[g, "zon_sham_sex"], method = "spearman")
