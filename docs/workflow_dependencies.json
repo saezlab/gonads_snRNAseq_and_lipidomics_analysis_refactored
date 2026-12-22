@@ -5967,7 +5967,7 @@
       "notes": [
         "Workflow 04 supplies the original Factor 1 basis through the saved completed fits.",
         "The four-layer 0.75/0.75 selection is the node Jaccard reference. Signed route retention is checked by internal ID at each cutoff.",
-        "S14B marks the unscored Cebpb literature extension, the draft S16B transcript checks and the pending enzyme lipid readouts."
+        "S14B marks the unscored Cebpb literature extension and the draft S16B transcript checks. The CSB336 enzyme lipid readouts have arrived and annotate the fitted edges; an edge is drawn only where the fit scores it, never because it was tested."
       ],
       "evidence": [
         "scripts/moon/lib/manuscript_panel_data.R",

@@ -47,8 +47,17 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   The audit and raw source files retain the original signed network.
 - Mark the Rxra and Cebpb transcript outcomes as unsupported according to the
   December draft's Figure S16B description. The drawing uses qualitative
-  annotations. The pending enzyme lipid readouts are labelled as knockdown
-  tests. These labels support experimental interpretation of hypotheses.
+  annotations. These labels support experimental interpretation of hypotheses.
+- The CSB336 enzyme lipid readouts have arrived and are no longer pending. Each
+  enzyme-to-lipid edge carries its own result from
+  `csb336_prespecified_readouts.csv` through `moon_ms_attach_knockdown()`,
+  including where the result does not support the edge.
+- **An experiment never puts an edge on the panel.** Within the reviewed route
+  set, an edge is drawn only where this fit scores it; CSB336 readouts annotate
+  those edges and nothing more. The arms were designed from the published
+  network, so drawing an edge because it was tested would let the earlier fit
+  choose what a later fit displays (James, 22 December 2026). See the addendum
+  to [the display-set correction](../corrections/2026-12-22_moon_display_set_and_lpc_duplicate.md).
 
 ## Methods sensitivity for S15A and Table S17
 
@@ -76,6 +85,30 @@ selected six-layer network gives 0.803. The draft's 0.80–0.99 range
 needs a named set of comparisons if used in Methods. Route retention
 at low Jaccard is evidence that this route persists even when the rest of
 the extracted network changes.
+
+## The deduplicated refit, and which fit a render uses
+
+`MOON_MS_FIT_ROOT` selects the fit. Unset, the renderer reads the frozen
+expanded fits, asserts the signed route and the reviewed display set, and
+reproduces the published panels byte-for-byte. Set, it reads that root and
+*reports* both quantities instead of asserting them, so a fit made from other
+measurements can render and say what it found rather than being required to
+reach the published conclusion first.
+
+`results/causal_modelling/factor1_current/` is the sensitivity refit on the
+1,069-lipid deduplicated panel, with Aurelien's method and cutoffs unchanged.
+It does not replace the published fits. At 0.75/0.75 it gives 16 edges and 16
+nodes at both depths, against 138/94 and 177/117 published, and retains two of
+the three PA species: the signed three-PA route is **not** retained.
+PA(16:0_18:2) scores 0.491 and returns at primary 0.50. That folder's
+`README.md` carries the input-swap and random-dropout analysis showing the
+cause is the 24 observations no longer mapped, not duplication as such.
+
+Panels from the refit are **not promoted**. `results/figure_panels` and
+`results/current` still hold the pre-deduplication S14B, S15A and Table S17,
+and the manuscript legends and Results text still describe the three-PA route.
+Promotion, the assembled Figure S14 rebuild, the S14A Cytoscape relayout and
+the text changes are tracked in `../TASKS.md` under **moon-rerun**.
 
 ## Execution, provenance and outputs
 

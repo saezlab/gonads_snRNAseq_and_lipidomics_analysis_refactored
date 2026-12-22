@@ -2553,7 +2553,7 @@ Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --validate-onl
 
 - Workflow 04 supplies the original Factor 1 basis through the saved completed fits.
 - The four-layer 0.75/0.75 selection is the node Jaccard reference. Signed route retention is checked by internal ID at each cutoff.
-- S14B marks the unscored Cebpb literature extension, the draft S16B transcript checks and the pending enzyme lipid readouts.
+- S14B marks the unscored Cebpb literature extension and the draft S16B transcript checks. The CSB336 enzyme lipid readouts have arrived and annotate the fitted edges; an edge is drawn only where the fit scores it, never because it was tested.
 
 **Code checked:** [scripts/moon/lib/manuscript_panel_data.R](../scripts/moon/lib/manuscript_panel_data.R), [scripts/moon/lib/manuscript_panel_plots.R](../scripts/moon/lib/manuscript_panel_plots.R), [scripts/moon/moon_safe_helpers.R](../scripts/moon/moon_safe_helpers.R), [scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R](../scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R), [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R), [tests/test_moon_manuscript_route.R](../tests/test_moon_manuscript_route.R).
 

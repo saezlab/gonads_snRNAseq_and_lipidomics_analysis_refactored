@@ -283,18 +283,11 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   }
   wanted$interaction <- signs$interaction[match(wanted$key, signs$key)]
 
-  # A reviewed enzyme-to-lipid edge is also drawn when we silenced that enzyme and measured
-  # that lipid, whether or not this fit scores the edge: the experiment, not an earlier fit,
-  # is what puts it on the panel, and a readout that went the wrong way is shown as such.
+  # The fit alone decides which reviewed edges are drawn. The CSB336 targets were chosen from
+  # an earlier network, so letting a knockdown put an edge on the panel would be circular. Its
+  # readouts only annotate edges this fit scores (James, 22 Dec 2026).
   wanted <- moon_ms_attach_knockdown(wanted, knockdown)
-  drawn <- wanted$in_4_layers | wanted$in_6_layers | wanted$knockdown_tested
-  if (!assert_display_set && any(drawn & !(wanted$in_4_layers | wanted$in_6_layers))) {
-    message("display edges carried by CSB336 alone: ",
-      paste(sub("\t", " -> ", gsub("Gene__|Metab__MeasuredLipid:|_unknown", "",
-        wanted$key[drawn & !(wanted$in_4_layers | wanted$in_6_layers)])), collapse = "; "))
-  }
-  wanted <- wanted[drawn, ]
-  wanted$interaction[is.na(wanted$interaction)] <- 1
+  wanted <- wanted[wanted$in_4_layers | wanted$in_6_layers, ]
   stopifnot(all(wanted$key[wanted$interaction == -1] %in% "Gene__Gnai1\tGene__Pld2"))
 
   exclusions <- data.frame(source = gene(c("Cebpa", "Gata6")), target = gene(c("Pld1", "Mapk1")),
@@ -313,8 +306,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   shown <- rbind(wanted, extension[names(wanted)])
   shown$retained_by_fit <- shown$in_4_layers | shown$in_6_layers
   shown$evidence <- ifelse(shown$in_4_layers, "fitted_four_and_six_layers",
-    ifelse(shown$in_6_layers, "fitted_six_layers",
-      ifelse(shown$knockdown_tested, "tested_not_fitted", "unscored_literature_extension")))
+    ifelse(shown$in_6_layers, "fitted_six_layers", "unscored_literature_extension"))
   # The lipid outcomes have arrived (CSB336), so each tested edge now carries its own result
   # rather than the "pending" placeholder, including where the result does not support it.
   shown$knockdown_readout <- ifelse(shown$knockdown_tested,

@@ -109,18 +109,16 @@ moon_ms_network_plot <- function(nodes, edges) {
   seg <- data.frame(edges, x = from$x + ux * a, y = from$y + uy * a,
     xend = to$x - ux * b, yend = to$y - uy * b, ux = ux, uy = uy,
     width = ifelse(edges$style == "tested", .63, .39),
-    lty = ifelse(edges$style == "unsupported" | !edges$retained_by_fit, "22", "solid"))
+    lty = ifelse(edges$style == "unsupported", "22", "solid"))
 
   # Draw the legend with the same edge and endpoint geometries as the network.
   legend <- data.frame(
-    style = c("fitted", "fitted", "six", "tested", "unsupported", "tested"),
-    interaction = c(1, -1, 1, 1, 1, 1),
+    style = c("fitted", "fitted", "six", "tested", "unsupported"),
+    interaction = c(1, -1, 1, 1, 1),
     label = c("Activation", "Inhibition", "Six-layer only", "Enzyme knockdown",
-      "Transcript check unsupported", "Tested, not retained by this fit"),
+      "Transcript check unsupported"),
     used = c(TRUE, any(edges$interaction == -1), any(edges$style == "six"),
-      any(edges$style == "tested" & edges$retained_by_fit),
-      any(edges$style == "unsupported"),
-      any(!edges$retained_by_fit & edges$knockdown_tested)))
+      any(edges$style == "tested"), any(edges$style == "unsupported")))
   legend <- legend[legend$used, ]
   i <- seq_len(nrow(legend)) - 1L
   legend$x <- c(.14, 1.55, 3.38)[i %/% 2L + 1L]
@@ -130,8 +128,7 @@ moon_ms_network_plot <- function(nodes, edges) {
   legend$ux <- 1
   legend$uy <- 0
   legend$width <- ifelse(legend$style == "tested", .63, .39)
-  legend$lty <- ifelse(legend$style == "unsupported" | legend$label ==
-    "Tested, not retained by this fit", "22", "solid")
+  legend$lty <- ifelse(legend$style == "unsupported", "22", "solid")
   styling <- c("x", "y", "xend", "yend", "ux", "uy", "style", "interaction", "width", "lty")
   all <- rbind(seg[styling], legend[styling])
   act <- all[all$interaction == 1, ]
@@ -148,10 +145,6 @@ moon_ms_network_plot <- function(nodes, edges) {
       label = head_lab[header], family = font, size = pt, colour = "grey30") +
     (if (any(edges$evidence == "fitted_six_layers"))
       ggplot2::annotate("text", x = 1.90, y = 1.26, label = "Pld2 route found only at six layers",
-        family = font, colour = "grey35", size = pt)) +
-    (if (any(!edges$retained_by_fit & edges$knockdown_tested))
-      ggplot2::annotate("text", x = 1.90, y = min(nodes$y) - .25,
-        label = "Dashed: tested in CSB336, not retained by this fit",
         family = font, colour = "grey35", size = pt)) +
     ggplot2::geom_segment(data = all, ggplot2::aes(x, y, xend = xend, yend = yend,
       colour = edge_colours[style], linetype = lty, linewidth = width)) +

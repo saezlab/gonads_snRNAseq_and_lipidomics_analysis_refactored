@@ -25,8 +25,7 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
   }
   section <- "03_gonadal_sex_biased_regulatory_circuitry"
   lipid_path <- "01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
-  # CSB336 silenced Pld1, Pld1+Pld2, Rxra, Cebpb and Pla2g4a and measured the prespecified
-  # lipid readouts, so an enzyme-to-lipid edge can be displayed on its experiment.
+  # CSB336 readouts annotate enzyme-to-lipid edges the fit scores; they never add an edge.
   kd_path <- file.path("03_gonadal_sex_biased_regulatory_circuitry", "in_vitro_validation",
     "tf_knockdown_csb336", "csb336_prespecified_readouts.csv")
   depths <- c(4L, 6L)
@@ -80,7 +79,7 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
     "The expanded Factor 1 TF-to-lipid workflow supplies the frozen fits and selected networks. Workflow 03 supplies lipid colour and Workflow 04 supplies the Factor 1 inputs.",
     "The extraction uses the same signed, adjacent-level graph at each threshold within a depth. The four-layer network at 0.75/0.75 is the node Jaccard reference.",
     "A route is retained only when the actual signed edges reach all three measured PA species through their catalyst-reaction IDs. Empty networks have blank Jaccard values.",
-    "S14B shows association with Factor 1 and prior-supported hypotheses. The draft S16B transcript check and pending lipid endpoints are explicitly annotated in source_data.",
+    "S14B shows association with Factor 1 and prior-supported hypotheses. An edge is drawn only where this fit scores it, within the reviewed route set; the CSB336 lipid readouts and the draft S16B transcript checks annotate those edges in source_data, including where a readout does not support the edge.",
     "See docs/workflow_plans/moon_factor1_manuscript_panels.md for the full workflow and manuscript links."),
     file.path(staging, "README.md"), useBytes = TRUE)
   jsonlite::write_json(list(panels = c("Figure S14B", "Figure S15A", "Table S17"), factor = 1L, rescored = FALSE,

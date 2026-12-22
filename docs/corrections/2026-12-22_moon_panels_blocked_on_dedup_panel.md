@@ -54,3 +54,27 @@ present this network as the figure. Every way forward changes one of his choices
    signed route, which is the claim the panels exist to support.
 
 Do not pick by editing the assertion. The assertion is the finding.
+
+## Addendum, 22 December 2026: how it was resolved
+
+The header above still reads "open; needs James's decision", and the index row already read
+"fixed". Both were true of different things, so this records which.
+
+**The decision was option 1, in a form that keeps the renderer usable.** None of Aurelien's
+choices changed: primary 0.75, secondary 0.75, 4 and 6 layers, currency policy v2, six pruning
+steps, and the signed route defined as all three PA species downstream of Pld1. The assertion
+was not edited away. It is now a *reported* quantity for any fit other than the published one
+and remains an assertion for the published fit, which is what commits `638c7b9` and `9671cbc`
+did. `MOON_MS_FIT_ROOT` selects between the two behaviours.
+
+So the deduplicated fit renders, and what it renders says that the three-PA route is not
+retained at 0.75/0.75: two of three PA species, 16 edges and 16 nodes at both depths, against
+138/94 and 177/117 published. The figure reports the shortfall instead of being blocked by it.
+
+What remains open is not this defect but what the paper says: the S14/S15 legends and the
+Results text still describe the three-PA route, and the promoted panels under
+`results/figure_panels` and `results/current` are still the pre-deduplication ones. Those are
+tracked in `../TASKS.md` under **moon-rerun**, not here.
+
+The route condition itself was never relaxed and the cutoff was never lowered. PA(16:0_18:2)
+returns at primary 0.50; that is a sensitivity statement in Table S17, not the selected fit.
