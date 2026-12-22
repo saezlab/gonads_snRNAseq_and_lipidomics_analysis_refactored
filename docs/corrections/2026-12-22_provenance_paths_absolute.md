@@ -44,3 +44,55 @@ Then re-run the affected workflows and confirm
 
 Paths outside the repository (`misc/data`, `gdx_fish/`, `imaging/dkfz/`) are legitimate records
 of where an input came from; they need the markers, not deletion.
+
+## Addendum, 22 December 2026: the durable fix is in
+
+The producing code now writes portable records, so a re-run no longer reintroduces the absolute
+paths. Two helpers sit beside `analysis_provenance()` in `scripts/config/analysis_release.R`:
+
+- `analysis_portable_path()` maps one path: repo-relative inside the repository, otherwise
+  `$FCGL_ROOT/...` for anything under `fcgl_paper/`. It is **idempotent** — an already-relative
+  record maps to itself — and leaves a path outside both roots alone.
+- `analysis_portable_manifest()` applies it to the path-bearing columns of a manifest
+  (`path`, `resolved_path`, `opened_path`, `file`, `generated_file`, `source_table`, ...).
+
+The note above proposed `$FCGL_PAPER` for the second case. That marker does not exist in this
+repository; `$FCGL_ROOT` is the one already in use — `29_zonation_sex_neutral_markers.R` writes
+it into a manifest and `00b/00d/00e` read it from the environment — so the fix follows the
+existing convention instead of adding a second one.
+
+The conversion happens **at the moment of writing**, after the during-render re-hash, exactly as
+this note required: `resolved_path` stays an openable absolute path in memory, so
+`cohort_panel_io.R`'s "Input changed during rendering" check still works.
+
+Writers changed: `cohort_panel_io.R`, `18_fcg_gonad_chromosome.R`, `05_zonation_analysis.R`,
+`zonation_update_fcg.R` (reference provenance, both panel manifests, the source-fit hashes and
+`zmu_append_panel`), `cf453_standalone.R` (`cf6_write`, which covers the whole diet chain),
+`cf453_figure6a_layouts.R` (core and report), the three CF453 panel-manifest writers, and the
+MOON panel renderer.
+
+**Two readers had to change with them.** `cf453_diet_impact.R` and `cf453_diet_rewiring.R`
+recover an input's expected hash with `match(paths, prior$path)` against the parent's
+`provenance_sha256.csv`. Making the manifest portable broke that match and Workflow 15 failed
+with "Missing recorded input hash"; four downstream stages failed with it. Both now match on
+`analysis_portable_path()` of each side, which works against a portable manifest and against the
+absolute ones still promoted under `results/current`.
+
+## How it was checked
+
+Three full `scripts + data -> outputs` runs, 11 stages each (Workflows 05 FCG, 07 zonal, 05 GDX,
+18, 14, 15, 16, the three Figure 6 reports and the 47-panel saved-panel replay):
+
+| run | stages passing | files with an absolute path |
+| --- | --- | --- |
+| `results/runs/e2e_20261222` (before) | 11 of 11 | 17 |
+| `results/runs/e2e_20261222b` (writers only) | 6 of 11 | 1 |
+| `results/runs/e2e_20261222c` (writers + readers) | **11 of 11** | **0** |
+
+Against the pre-fix run, run `c` has **221 CSVs byte-identical, 0 content differences**; the only
+files that changed are the 19 manifests, which is the fix. `grep -rl "/omics/odcf"` over the run
+is empty.
+
+**Not done here: the promoted tree.** The 18 affected files under `results/current` are still
+absolute, because promoting re-run outputs is James's decision, not a side effect of a code fix.
+Until they are re-run and promoted, `grep -rl "/omics/odcf" results/current` still returns 18.

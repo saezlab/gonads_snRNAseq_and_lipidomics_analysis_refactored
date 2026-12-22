@@ -9,7 +9,9 @@ cfdi_fit <- function(parent=analysis_current("cf453_models/models.rds"), provena
   if(is.null(provenance_path))provenance_path<-file.path(dirname(parent),"provenance_sha256.csv")
   prior<-utils::read.csv(provenance_path,stringsAsFactors=FALSE)
   paths<-unname(a$input_paths)
-  expected<-prior$sha256[match(paths,prior$path)]
+  # Match on the portable identity, so a manifest written either way resolves (the mapping is
+  # idempotent: an already-relative record maps to itself).
+  expected<-prior$sha256[match(analysis_portable_path(paths),analysis_portable_path(prior$path))]
   input_verification<-analysis_verify_inputs(paths,expected)
   pm<-a$profile_metadata; cells<-colnames(a$design)
   cell<-function(s,d,z)as.numeric(cells==paste(s,d,z,sep="_"))

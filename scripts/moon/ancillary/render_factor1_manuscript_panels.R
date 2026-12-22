@@ -65,7 +65,7 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
   manuscript_panel_graphics(moon_ms_grid_plot(metrics),
     file.path(staging, panel_dir, "FigureS15A"), 166, 83)
   tables <- stats::setNames(list(nodes, network$edges, network$raw_paths, network$source_audit, network$knockdown_designs,
-    metrics, grid$membership, provenance), c(file.path(source_dir, c("FigureS14B_nodes", "FigureS14B_edges",
+    metrics, grid$membership, analysis_portable_manifest(provenance)), c(file.path(source_dir, c("FigureS14B_nodes", "FigureS14B_edges",
     "FigureS14B_fitted_paths", "FigureS14B_source_audit", "FigureS14B_knockdown_designs")),
     file.path(table_dir, c("TableS17", "TableS17_node_membership")), "input_sha256"))
   for (name in names(tables)) moon_write_csv(tables[[name]], file.path(staging, paste0(name, ".csv")))

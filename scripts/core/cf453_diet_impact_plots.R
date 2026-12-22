@@ -237,6 +237,6 @@ cfdi_make_panels <- function(a, output) {
   )
   rownames(manifest) <- NULL
   if (nrow(manifest) != 12L || length(unique(manifest$panel)) != 4L) stop("Compact output must have exactly four panel groups.")
-  utils::write.csv(manifest, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(manifest), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   manifest
 }

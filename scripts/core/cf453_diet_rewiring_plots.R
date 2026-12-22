@@ -273,6 +273,6 @@ cfdr_make_panels <- function(a, output) {
     cfdr_save_panel(result_c, output, "Fig6C_network_gain_loss", 10.0, 8.7, "C"))
   rownames(manifest) <- NULL
   if (nrow(manifest) != 9L || length(unique(manifest$panel)) != 3L) stop("Exactly three panel groups are required.")
-  utils::write.csv(manifest, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(manifest), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   manifest
 }

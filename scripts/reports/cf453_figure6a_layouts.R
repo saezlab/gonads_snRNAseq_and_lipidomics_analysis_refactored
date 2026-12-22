@@ -22,7 +22,7 @@ cf6a_run <- function(args=commandArgs(TRUE)) {
   manifest<-rbind(
     cf6a_export(cf6a_heatmap(d),output,"Fig6A_option1_heatmap",6.8,9.5,"1: paired heatmap"),
     cf6a_export(cf6a_dots(d),output,"Fig6A_option2_paired_dots",9.0,8.0,"2: paired dots"))
-  utils::write.csv(manifest,file.path(output,"panel_manifest.csv"),row.names=FALSE)
+  utils::write.csv(analysis_portable_manifest(manifest),file.path(output,"panel_manifest.csv"),row.names=FALSE)
   writeLines(c("# Figure6A: two layout candidates", "",
     paste("Both views use the same",nrow(d),"unique genes from",sum(d$n_anchors),"saved SD/WD anchor selections, the same model estimates, and the same direct-test annotations."), "",
     "- [Option1: four-state heatmap](panels/Fig6A_option1_heatmap.pdf)",

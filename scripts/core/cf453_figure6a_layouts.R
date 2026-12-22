@@ -83,9 +83,9 @@ cf6a_provenance <- function(parent,output,original) {
     "tests/qa_cf453_figure6a_layouts.R","docs/workflow_plans/16_cf453_diet_rewiring_figure6.md")
   files<-files[file.exists(files)]
   ledger<-data.frame(path=normalizePath(files),sha256=vapply(files,digest::digest,character(1L),file=TRUE,algo="sha256"))
-  utils::write.csv(ledger,file.path(output,"provenance_sha256.csv"),row.names=FALSE)
+  utils::write.csv(analysis_portable_manifest(ledger),file.path(output,"provenance_sha256.csv"),row.names=FALSE)
   verification<-analysis_verify_inputs(original$path,original$sha256)
-  utils::write.csv(verification,file.path(output,"retained_original_verification.csv"),row.names=FALSE)
-  utils::write.csv(original,file.path(output,"retained_original_sha256.csv"),row.names=FALSE)
+  utils::write.csv(analysis_portable_manifest(verification),file.path(output,"retained_original_verification.csv"),row.names=FALSE)
+  utils::write.csv(analysis_portable_manifest(original),file.path(output,"retained_original_sha256.csv"),row.names=FALSE)
   writeLines(capture.output(sessionInfo()),file.path(output,"sessionInfo.txt"))
 }

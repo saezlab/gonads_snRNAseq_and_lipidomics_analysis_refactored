@@ -549,6 +549,6 @@ cf6_make_panels <- function(analysis, output) {
   if (!is.null(markers)) add(cf6_plot_markers(markers), "FigS5_zonation_markers", 7.2, 9.2, "supplementary_QC")
   out <- do.call(rbind, manifest)
   rownames(out) <- NULL
-  utils::write.csv(out, file.path(output, "panel_manifest.csv"), row.names = FALSE, na = "")
+  utils::write.csv(analysis_portable_manifest(out), file.path(output, "panel_manifest.csv"), row.names = FALSE, na = "")
   out
 }

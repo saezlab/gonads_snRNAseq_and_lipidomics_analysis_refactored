@@ -233,9 +233,9 @@ zmu_run07 <- function(output_root, checkpoint = NULL,
   result <- list(scores=e$sszb_validation_scores,on_target=e$validation_set_only_sszb,
     structural=e$all_regression_stats,prespecified=ulm,prespecified_source=fixed)
   panel <- zmu_fig5f_panel(output_root)
-  utils::write.csv(analysis_provenance(c(reference_files, kd_path)),
+  utils::write.csv(analysis_portable_manifest(analysis_provenance(c(reference_files, kd_path))),
     file.path(output, "reference_provenance.csv"), row.names = FALSE)
-  utils::write.csv(panel, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(panel), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   combined <- file.path(output_root, "fcg_panel_manifest.csv")
   same_root_parent <- file.path(output_root, "fcg05/fcg05_checkpoint.rds")
   if (file.exists(combined) && file.exists(same_root_parent) &&
@@ -555,6 +555,7 @@ zmu_fig5f_panel <- function(output_root) {
 
 zmu_append_panel <- function(path, entry) {
   manifest <- utils::read.csv(path, check.names = FALSE)
+  entry <- analysis_portable_manifest(entry)
   utils::write.csv(rbind(manifest[manifest$panel_id != entry$panel_id, ], entry), path, row.names = FALSE)
 }
 
@@ -608,7 +609,7 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
   }
   if (include_validation) rows[[length(rows) + 1L]] <- zmu_fig5f_panel(output_root)
   manifest<-do.call(rbind,rows)
-  write.csv(manifest,file.path(output_root,"fcg_panel_manifest.csv"),row.names=FALSE)
+  write.csv(analysis_portable_manifest(manifest),file.path(output_root,"fcg_panel_manifest.csv"),row.names=FALSE)
   invisible(manifest)
 }
 
@@ -651,7 +652,7 @@ zmu_patch_manifest <- function(output_root, include_validation = TRUE) {
   }
   write.csv(m,file.path(output_root,"fcg_runtime_adapter_manifest.csv"),row.names=FALSE)
   hash<-data.frame(path=normalizePath(files),sha256=vapply(files,digest::digest,character(1),file=TRUE,algo="sha256"))
-  write.csv(hash,file.path(output_root,"fcg_source_fit_sha256.csv"),row.names=FALSE)
+  write.csv(analysis_portable_manifest(hash),file.path(output_root,"fcg_source_fit_sha256.csv"),row.names=FALSE)
   invisible(m)
 }
 

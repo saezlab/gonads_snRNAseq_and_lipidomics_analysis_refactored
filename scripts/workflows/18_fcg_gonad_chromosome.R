@@ -177,7 +177,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
   tables <- list("supplementary_tables/TableS4" = rbind(lipid$table, rna$table),
     "supplementary_tables/TableS4_summary" = rbind(lipid$summary, rna$summary),
     "supplementary_tables/TableS4_within_chromosome_concordance" = rbind(lipid$correlations, rna$correlations),
-    samples = inputs$samples, input_sha256 = provenance)
+    samples = inputs$samples, input_sha256 = analysis_portable_manifest(provenance))
   for (name in names(tables)) {
     utils::write.csv(tables[[name]], file.path(staging, paste0(name, ".csv")), row.names = FALSE, na = "")
   }

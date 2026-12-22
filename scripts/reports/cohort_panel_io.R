@@ -56,7 +56,7 @@ cohort_publish <- function(result, output) {
     changed <- unname(actual) != result$provenance$sha256
     if (any(changed)) stop("Input changed during rendering: ", paste(result$provenance$path[changed], collapse = ", "))
   }
-  write_table("input_sha256.csv", result$provenance)
+  write_table("input_sha256.csv", analysis_portable_manifest(result$provenance))
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
   writeLines(c(paste("#", result$title), "", result$description, "",
     sprintf("- [%s](%s)", basename(outputs[!grepl("\\.(svg|png)$", outputs)]),

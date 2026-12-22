@@ -180,3 +180,30 @@ analysis_provenance <- function(paths,root=".") {
   })
   unique(do.call(rbind,rows))
 }
+
+# Record a path portably instead of by this machine's absolute location. A manifest column must
+# stay an openable absolute path in memory, because writers re-hash it to prove an input did not
+# change during rendering, so this converts only at the moment a manifest is written:
+# repo-relative inside the repository, otherwise $FCGL_ROOT for anything under fcgl_paper/ --
+# the marker 29_zonation_sex_neutral_markers.R already writes and 00b/00d/00e read from the
+# environment. See docs/corrections/2026-12-22_provenance_paths_absolute.md.
+analysis_portable_path <- function(paths,root=".") {
+  repo<-normalizePath(root,mustWork=FALSE)
+  paper<-normalizePath(file.path(repo,".."),mustWork=FALSE)
+  under<-function(a,b)nzchar(b)&&startsWith(a,paste0(b,"/"))
+  vapply(as.character(paths),function(p){
+    if(is.na(p)||!nzchar(p))return(p)
+    a<-gsub("\\\\","/",normalizePath(p,mustWork=FALSE))
+    if(under(a,repo))return(substring(a,nchar(repo)+2L))
+    if(under(a,paper))return(paste0("$FCGL_ROOT/",substring(a,nchar(paper)+2L)))
+    a
+  },character(1L),USE.NAMES=FALSE)
+}
+
+# Apply analysis_portable_path() to every path-bearing column of a manifest, immediately before
+# it is written. Columns not present are ignored.
+analysis_portable_manifest <- function(x,root=".",columns=c("path","resolved_path","opened_path",
+    "file","generated_file","source_table","input","output")) {
+  for(column in intersect(columns,names(x)))x[[column]]<-analysis_portable_path(x[[column]],root)
+  x
+}
