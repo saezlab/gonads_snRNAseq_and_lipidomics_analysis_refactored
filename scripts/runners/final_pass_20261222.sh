@@ -1,0 +1,67 @@
+#!/bin/bash
+# 22 Dec 2026: the final pass of the lipid re-run, in dependency order, after Workflow 49 stopped
+# borrowing names (6ccb797). Runs every lipid-dependent step with the tag _final and promotes it.
+# Usage: final_pass_20261222.sh submit | backup | core | wf05 | mofa | cohorts | cf453 | nets | wf11 | invitro | qa
+W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
+case "$W" in */gonads_rerun_lipid_dedup) ;; *) echo "refusing: not the re-run worktree"; exit 3 ;; esac
+export RR_TAG=_final RR_WF05=results/runs/rerun_wf05_final
+T=final; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
+RS=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript; export R_LIBS="$W/.local/R-library"
+P="python3 -I scripts/runners/promote_run_20261222.py"
+C=results/current; R1=$C/01_gonadal_sex_and_hepatic_lipid_homeostasis; R2=$C/02_gonadal_sex_and_hepatocyte_gene_expression
+R3=$C/03_gonadal_sex_biased_regulatory_circuitry; V=$R3/in_vitro_validation; R5=$C/05_sex_polarised_zonation_gene_lipid_interactions
+R6=$C/06_western_diet_and_gene_lipid_circuitry; RC=results/revision_controls; FP=results/figure_panels
+M=$(cd ../gonads_snRNAseq_and_lipidomics_analysis_refactored && pwd)
+ok(){ grep -q "^$1_$T exit=0" $L/SUMMARY.txt || { echo "FAILED $1"; exit 1; }; }
+go(){ for s in "$@"; do $RUN $s & done; wait; for s in "$@"; do ok $s; done; }
+pr(){ echo "$1 -> $2"; $P $X/rerun_$1_$T "$2" "${@:3}" | head -1 || exit 1; }
+direct(){ local n=$1; shift; "$@" > $L/${n}_$T.log 2>&1; echo "${n}_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok $n; }
+case "$1" in
+  submit)
+    s(){ local n=$1 c=$2 m=$3 w=$4; bsub -q long -n $c -R "span[hosts=1] rusage[mem=${m}G]" -M ${m}G -J fp_$n ${w:+-w "$w"} -o $L/lsf_fp_$n.txt "$W/scripts/runners/final_pass_20261222.sh $n"; }
+    s backup 1 8
+    s core 2 32 "done(fp_backup)"; s wf05 2 32 "done(fp_backup)"; s mofa 2 48 "done(fp_backup)"; s cohorts 4 48 "done(fp_core)"; s cf453 4 64 "done(fp_core)"
+    s nets 6 64 "done(fp_core) && done(fp_wf05) && done(fp_mofa)"; s wf11 8 64 "done(fp_core) && done(fp_mofa)"
+    s invitro 6 64 "done(fp_nets) && done(fp_cohorts)"
+    s qa 4 48 "done(fp_cf453) && done(fp_nets)" ;;
+  backup)
+    B=$X/before_final_20261222; [ -e $B ] && { echo "refusing: $B exists"; exit 1; }; mkdir -p $B
+    git ls-files -m > $B/files.txt; git rev-parse HEAD > $B/HEAD; tar cf $B/modified_results.tar -T $B/files.txt && tar tf $B/modified_results.tar | wc -l ;;
+  core) for s in wf03 wf06 wf08 wf18; do go $s; done
+    pr wf18 $R2/fcg_gonad_chromosome
+    cp $X/rerun_wf18_$T/01_*/panels/FigureS2D.pdf $FP/FigureS2/; cp $X/rerun_wf18_$T/02_*/panels/FigureS6D.pdf $FP/FigureS6/ ;;
+  wf05) go wf05; python3 -I scripts/runners/promote_wf05_20261221.py $RR_WF05 || exit 1 ;;
+  mofa) # input, the eleven models as jobs of their own, Workflow 04
+    go mofa_prep; scripts/runners/mofa_train_20261221.sh $X/mofa_input_$T/MOFA_data.RData $X/mofa_dedup_$T || exit 1
+    for i in $(seq 240); do n=$(grep -c 'exit=0' $X/mofa_dedup_$T/logs/SUMMARY.txt 2>/dev/null); [ "${n:-0}" = 11 ] && break
+      grep -qE 'exit=[1-9]' $X/mofa_dedup_$T/logs/SUMMARY.txt 2>/dev/null && { echo "MOFA training failed"; exit 1; }; sleep 15; done
+    [ "${n:-0}" = 11 ] || { echo "MOFA training not finished in 1 h"; exit 1; }
+    cp $X/mofa_dedup_$T/mofa_res_*factor.hdf5 $R3/mofa/RNA/ && go wf04 ;;
+  cohorts)
+    direct wf19_gdx $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=gdx --panels=S8D --input=../misc/data/for_aurelien_20261204/2_gdx_hormone_replacement --output=$X/rerun_wf19_gdx_$T
+    direct wf19_plasma $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma --input=$M/results/runs/beyene_2020 --output=$X/rerun_wf19_plasma_$T
+    go wf19xo wf19s3b pnpla3 csb336fit; go csb336pre csb336s16a
+    Q=$X/rerun_wf19_gdx_$T/02_gonadal_sex_and_hepatocyte_gene_expression; $P $Q $R2 | head -1; cp $Q/panels/FigureS8D.pdf $FP/FigureS8/
+    Q=$X/rerun_wf19_plasma_$T/01_gonadal_sex_and_hepatic_lipid_homeostasis; $P $Q $R1 | head -1; cp $Q/panels/Figure1[JK].pdf $FP/Figure1/; cp $Q/panels/FigureS3A.pdf $FP/FigureS3/
+    Q=$X/rerun_wf19_xo_$T; cp $Q/01_*/supplementary_tables/TableS5.csv $R1/supplementary_tables/; cp $Q/input_sha256.csv $R1/supplementary_tables/TableS5_input_sha256.csv; cp $Q/01_*/panels/FigureS2B.pdf $FP/FigureS2/
+    cp $X/rerun_wf19_assays_S3B_$T/01_*/panels/FigureS3B.pdf $FP/FigureS3/ ;;
+  cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan fig6rev
+    pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
+    cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv ;;
+  nets) go wf40 wf33 wf39b wf07g
+    pr wf40 $RC/task06_composition_adjusted_zonation; pr wf33 $R5/hormone_zonation; pr wf39b $RC/task05b_sex_axis_rank
+    pr wf07g $V --map Fig3FG_matched_ULM.csv=fig3fg_matched/Fig3FG_matched_ULM.csv --map Fig3FG_matched_lipids.csv=fig3fg_matched/Fig3FG_matched_lipids.csv --map Fig3F-G_matched.pdf=fig3fg_matched/Fig3F-G_matched.pdf ;;
+  wf11) go wf11; pr wf11 $R3/cyp2c38_in_vivo ;;
+  invitro) go wf07f wf07z wf07e wf07l wf37 wf43
+    pr wf07f $V/fig3fg_matched; $P $X/rerun_wf07z_$T/fcg07 $R5/fcg07 | head -1; $P $X/rerun_wf07z_$T/fcg07/structural_consistency $V/structural_consistency | head -1
+    S=consistency_structural_regression_summary.csv; { cat $X/rerun_wf07g_$T/structural_consistency/$S; tail -n +2 $X/rerun_wf07z_$T/fcg07/structural_consistency/$S; } > $V/structural_consistency/$S
+    pr wf07e $V/enzyme_knockdown; pr wf07l $V/lipid_treatment; pr wf37 $RC/task03_within_arm_dose_response; pr wf43 $RC/task09_mediation
+    go wf36 wf39 wf35; pr wf35 $RC/task01_knockdown_cross_scoring; pr wf36 $RC/task02_shared_transfection_response; pr wf39 $RC/task05_within_sex_correlations
+    go wf38 wf35b; pr wf38 $RC/task04_target_expression_gate; pr wf35b $RC/task01_knockdown_cross_scoring
+    go wf48; pr wf48 $RC/task48_shared_lipid_axis ;;
+  qa) go fig6stab; pr fig6stab $R6/cf453_gene_lipid_stability
+    direct qa15 $RS tests/qa_cf453_diet_impact.R $X/rerun_wf15_$T/diet_analysis.rds $X/rerun_wf15_$T/QA/independent_actual &
+    direct qa16 $RS tests/qa_cf453_diet_rewiring.R $X/rerun_wf16_$T/rewiring_analysis.rds $X/rerun_wf16_$T/QA/independent_actual & wait; ok qa15; ok qa16
+    for p in 15:cf453_direct_diet 16:cf453_rewiring; do cp $X/rerun_wf${p%%:*}_$T/QA/independent_actual/independent_checks.csv $R6/${p##*:}/QA/independent_actual/; done ;;
+  *) echo "unknown step $1"; exit 2 ;;
+esac
