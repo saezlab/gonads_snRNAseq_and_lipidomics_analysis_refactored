@@ -37,6 +37,8 @@ EXPERIMENTS = [
      {m: f"{MISC}/lipidomics_per_mode_extract_20261221/cyp2c38ko/Lipidomics/20260609_Liver_Cyp2c38KO_Lipidomics_{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("cf453_liver_diet_20260617", "CF453 standard vs Western diet liver", "TIC",
      {m: f"{MISC}/lipidomics_per_mode_extract_20261221/cf453/{m}/TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+    ("b6_38wk_liver_csb343", "38-week-old C57BL/6J liver, standard diet, CSB343 (Exp5)", "TIC",
+     {m: f"{ROOT}/data/{M}/b6_38wk/20261119_Liver_Lipidomics_Exp5/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("pnpla3ko_liver_20250424", "Pnpla3 knockout liver", "TIC",
      {m: f"{ROOT}/data/{M}/pnpla3ko/20250424_TissueLipidomics/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("transfections_hepatocytes_20250423", "Primary hepatocyte siRNA transfections, 23 April 2025", "TIC",

@@ -1,4 +1,5 @@
 experiment,features,kept,duplicate_same_name_lower_QC,duplicate_coeluting_lower_QC,internal_standard,isotope_labelled,non_lipid,unannotated,named_from_partner,cross_mode_offset_pairs,samples
+b6_38wk_liver_csb343,2112,1502,350,241,19,0,0,0,0,457,12
 cf453_liver_diet_20260617,1519,1058,265,177,19,0,0,0,0,291,28
 cyp2c38ko_liver_20260609,1606,1120,279,186,20,1,0,0,0,300,32
 enzyme_kd_csb334_exp2_20261111,1170,798,204,154,14,0,0,0,0,291,24
