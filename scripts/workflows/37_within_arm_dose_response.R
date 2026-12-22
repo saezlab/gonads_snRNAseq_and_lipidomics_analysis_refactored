@@ -139,7 +139,7 @@ stopifnot(nrow(samples) == 24L, !anyDuplicated(samples$sample_id),
 paths <- ekd_inputs()
 for (m in c("neg", "pos")) need(unname(paths[[m]]), sprintf("enzyme-knockdown TIC-normalised lipidomics, %s mode", m))
 merged <- ekd_merge(paths, samples)
-Ylip <- merged$y                       # 890 lipids x 24 wells, log2 TIC
+Ylip <- merged$y                       # 744 lipids x 24 wells, log2 TIC (Workflow 49, 22 Dec)
 stopifnot(ncol(Ylip) == 24L, identical(colnames(Ylip), samples$sample_id))
 cat(sprintf("Lipidomics: %d lipids x %d wells\n", nrow(Ylip), ncol(Ylip)))
 

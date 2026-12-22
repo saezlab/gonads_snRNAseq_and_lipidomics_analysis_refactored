@@ -17,13 +17,17 @@ EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeO
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
 EKD_SPHINGOLIPIDS <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 # Fixed by the 11 December 2026 delivery; a different input fails loudly.
-EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 882L, qc = 9L)
+EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 744L, qc = 9L,
+  experiment = "enzyme_kd_csb334_exp2_20261111")
 
 ekd_inputs <- function() {
   modes <- c("neg", "pos")
   tic <- file.path(EKD_DELIVERY, modes, "Normalized_TIC/Normalized-TIC_curated_TIC.txt")
   names(tic) <- modes
-  paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG)
+  e <- EKD_EXPECTED$experiment
+  paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG,
+    lipids = file.path("data/lipidomics", e, paste0(e, "_lipids.csv")),
+    crosswalk = "data/lipidomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing enzyme-knockdown input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }
@@ -66,45 +70,44 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   list(ledger = ledger, values = values[, samples$sample_id, drop = FALSE])
 }
 
-#' Merge both ion modes and clean them as the FCG/GDX lipid inputs were cleaned:
-#' drop internal standards and isotope-labelled features; where one annotation is
-#' measured more than once keep the ion with the highest mean QC intensity; drop the
-#' repository-excluded classes and acyl-sphingolipid ontologies; canonical names
-#' must then be unique (a collision would also keep the higher mean QC).
+#' One experiment's lipids, deduplicated and named as everywhere else in the paper
+#' (22 December 2026, task 28/30, option 1). Reads the Workflow 49 table
+#' data/lipidomics/<experiment>/<experiment>_lipids.csv - both ion modes, one row per
+#' compound (same annotation, or same formula co-eluting, incl. the "LPC 18:0" /
+#' "LPC 18:0/0:0" lyso pairs), values from the most intense QC ion; internal standards,
+#' isotope-labelled features and non-lipids already removed, every dropped feature in
+#' <experiment>_feature_ledger.csv - and names each lipid through the Workflow 50
+#' crosswalk (an FCG lipid's name when it is the same peak). The repository-excluded
+#' classes and acyl-sphingolipid ontologies are then dropped, as before.
+#' `expected$experiment` names the Workflow 49 experiment and `expected$kept` pins the
+#' kept count. `paths` is unused here (the callers hash the raw exports for provenance).
 ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
-  parts <- lapply(c("neg", "pos"), function(mode) ekd_read_mode(paths[[mode]], mode, samples, expected))
-  ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
-  values <- do.call(rbind, lapply(parts, `[[`, "values"))
-  ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
-  # A lyso lipid is written two ways by MS-DIAL: "LPC 18:0" in negative mode and
-  # "LPC 18:0/0:0" in positive, where "/0:0" only states that the sn-2 position is
-  # vacant. They are one compound - in both deliveries the two ions co-elute - so the
-  # trailing "/0:0" is dropped here and the pair then falls to the canonical-collision
-  # rule below, which keeps the higher mean QC. Without this they survive as two rows
-  # under two spellings and the species is counted twice (James, 21 December 2026:
-  # "taking only the duplicate the higher QC score in case of duplicates - so we dont
-  # double count"). This is stripped for the merge only; wp1_canonical_lipid(), which
-  # other datasets share, is unchanged.
-  ledger$canonical_lipid <- sub("/0:0\\)$", ")", ledger$canonical_lipid)
-  ledger$lipid_class <- harmonised_lipid_class(ledger$canonical_lipid)
-  fate <- rep("", nrow(ledger))
-  fate[startsWith(ledger$metabolite_name, "IS") | ledger$ontology == "IS"] <- "internal_standard"
-  fate[fate == "" & grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", ledger$metabolite_name)] <- "isotope_labelled"
-  first_by_qc <- function(key) {
-    o <- order(key, -ledger$avg_qc)
-    o <- o[fate[o] == ""]
-    o[duplicated(key[o])]
-  }
-  fate[first_by_qc(ledger$metabolite_name)] <- "replicate_ion_lower_QC"
-  fate[fate == "" & ledger$lipid_class %in% EKD_EXCLUDED_CLASSES] <- "excluded_class"
-  fate[fate == "" & ledger$ontology %in% EKD_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
-  fate[first_by_qc(ledger$canonical_lipid)] <- "canonical_collision_lower_QC"
-  fate[fate == ""] <- "kept"
+  exp <- expected$experiment
+  stopifnot(is.character(exp), length(exp) == 1L)
+  source("scripts/core/lipid_crosswalk.R", local = TRUE)
+  lip <- utils::read.csv(file.path("data/lipidomics", exp, paste0(exp, "_lipids.csv")), check.names = FALSE,
+    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  if (!all(samples$sample_id %in% names(lip)))
+    stop(exp, ": samples missing from the Workflow 49 table: ",
+      paste(utils::head(setdiff(samples$sample_id, names(lip)), 3L), collapse = ", "), call. = FALSE)
+  ledger <- data.frame(ion_mode = lip$ion_mode, alignment_id = lip$alignment_id,
+    metabolite_name = lip$metabolite_name, workflow49_lipid = lip$lipid, adduct = lip$adduct,
+    ontology = lip$ontology, average_mz = lip$mz, average_rt_min = lip$rt_min, avg_qc = lip$avg_qc,
+    qc_cv_percent = lip$qc_cv_percent, n_features_merged = lip$n_features_merged,
+    canonical_lipid = lipid_crosswalk_names(exp, lip$lipid), stringsAsFactors = FALSE)
+  # Class from Workflow 49 (its reviewed class for "Others" annotations, e.g. SPB), harmonised
+  ledger$lipid_class <- harmonised_lipid_class(lip$class)
+  fate <- rep("kept", nrow(ledger))
+  fate[ledger$lipid_class %in% EKD_EXCLUDED_CLASSES] <- "excluded_class"
+  fate[fate == "kept" & ledger$ontology %in% EKD_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
   ledger$fate <- fate
   kept <- fate == "kept"
-  x <- values[kept, , drop = FALSE]
+  x <- as.matrix(lip[kept, samples$sample_id, drop = FALSE])
+  storage.mode(x) <- "double"
   rownames(x) <- ledger$canonical_lipid[kept]
-  stopifnot(sum(kept) == expected$kept, !anyDuplicated(rownames(x)))
+  stopifnot(all(is.finite(x)), all(x > 0), !anyDuplicated(rownames(x)))
+  if (!is.null(expected$kept) && sum(kept) != expected$kept)
+    stop(exp, ": ", sum(kept), " lipids kept, expected ", expected$kept, call. = FALSE)
   list(ledger = ledger, x = x, y = log2(x))
 }
 

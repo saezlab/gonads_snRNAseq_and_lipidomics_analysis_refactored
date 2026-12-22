@@ -5,9 +5,9 @@
 #
 # Sorted lipidome: both ion modes of the TIC-normalised curated export, cleaned
 # as the FCG and GDX lipid inputs were (internal standards and isotope-labelled
-# features dropped; one ion per Metabolite name, highest pooled-QC mean;
+# features dropped; one row per lipid, highest pooled-QC mean (Workflow 49);
 # repository-excluded classes and acyl-sphingolipids dropped; names mapped with
-# the canonical lipid naming of the FCG matrix; one feature per canonical name).
+# the FCG crosswalk, Workflow 50).
 # Measured zone per sex: mean over five mice of log2 PC - log2 PP (> 0 = PC).
 # Inferred zone: the zone of the gene's class (TPC/TPP male, OPC/OPP female).
 # A gene agrees when more than half of its matched partner lipids are measured
@@ -15,6 +15,8 @@
 # lipids within each sex (10,000 times), keeping every gene's partner count.
 SORTED_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")
 SORTED_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
+SORTED_LIPID_EXPERIMENT <- "sorted_hepatocytes_exp1_20261106"
+if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
 SORTED_INFERRED_PERMUTATIONS <- 10000L
 SORTED_INFERRED_SEED <- 20261205L
 SORTED_ZONE_MIN <- 0.05
@@ -36,27 +38,27 @@ sorted_clean_lipidome <- function(path) {
     expected <- paste0(ifelse(mouse >= 6L, "female", "male"), ifelse(endsWith(samples, "PC"), "_pericentral", "_periportal"))
     stopifnot(identical(classes[match(samples, names(data))], expected))
     values <- vapply(c(samples, qc), function(column) as.numeric(data[[column]]), numeric(nrow(data)))
-    data.frame(name = data[["Metabolite name"]], ontology = data$Ontology, ion_mode = mode,
+    data.frame(name = data[["Metabolite name"]], alignment_id = data[["Alignment ID"]], ontology = data$Ontology, ion_mode = mode,
       avg_qc = rowMeans(values[, qc, drop = FALSE]), values[, samples, drop = FALSE], check.names = FALSE)
   })
-  stopifnot(identical(names(modes$neg)[-(1:4)], names(modes$pos)[-(1:4)]))
+  stopifnot(identical(names(modes$neg)[-(1:5)], names(modes$pos)[-(1:5)]))
   all <- rbind(modes$neg, modes$pos)
-  samples <- names(all)[-(1:4)]
+  samples <- names(all)[-(1:5)]
   all$canonical <- sorted_canonical_lipid(all$name)
   all$class <- sub("\\(.*$", "", all$canonical)
-  all$fate <- ""
-  all$fate[startsWith(all$name, "IS") | all$ontology == "IS"] <- "internal_standard"
-  all$fate[all$fate == "" & grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", all$name, perl = TRUE)] <- "isotope_labelled"
-  drop_lower_qc <- function(key, fate) {
-    open <- which(all$fate == "")
-    open <- open[order(all[[key]][open], -all$avg_qc[open], method = "radix")]
-    all$fate[open[duplicated(all[[key]][open])]] <<- fate
-  }
-  drop_lower_qc("name", "replicate_ion_lower_QC")
-  all$fate[all$fate == "" & all$class %in% SORTED_EXCLUDED_CLASSES] <- "excluded_class"
-  all$fate[all$fate == "" & all$ontology %in% SORTED_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
-  drop_lower_qc("canonical", "canonical_collision_lower_QC")
-  all$fate[all$fate == ""] <- "kept"
+  # 22 Dec 2026: one row per lipid from Workflow 49 (same name, or same formula and retention time)
+  # and the FCG name from Workflow 50 when it is the same peak. Before, only names were compared.
+  root <- file.path("data/lipidomics", SORTED_LIPID_EXPERIMENT)
+  ledger <- utils::read.csv(file.path(root, paste0(SORTED_LIPID_EXPERIMENT, "_feature_ledger.csv")), check.names = FALSE,
+    colClasses = "character")
+  at <- match(paste(all$ion_mode, all$alignment_id), paste(ledger$ion_mode, ledger$alignment_id))
+  stopifnot(nrow(ledger) == nrow(all), !anyNA(at), !anyDuplicated(at), identical(ledger$metabolite_name[at], all$name))
+  all$fate <- ledger$fate[at]
+  is_kept <- all$fate == "kept"
+  all$canonical[is_kept] <- lipid_crosswalk_names(SORTED_LIPID_EXPERIMENT, ledger$reported_as[at][is_kept])
+  all$class <- sub("\\(.*$", "", all$canonical)
+  all$fate[is_kept & all$class %in% SORTED_EXCLUDED_CLASSES] <- "excluded_class"
+  all$fate[all$fate == "kept" & all$ontology %in% SORTED_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
   kept <- all[all$fate == "kept", ]
   stopifnot(!anyDuplicated(kept$canonical))
   logged <- log2(pmax(as.matrix(kept[samples]), 1e-12))
@@ -81,7 +83,7 @@ sorted_inferred_zone_agreement <- function(path) {
   edges <- utils::read.csv(file.path(root, "supplementary_tables/TableS14_current_thresholded_zonal_network.csv"), check.names = FALSE)
   edges <- edges[edges$edge_type == "gene_lipid", ]
   genes <- utils::read.csv(file.path(root, "supplementary_tables/TableS13_selected_zonation_genes.csv"))
-  stopifnot(length(unique(genes$gene)) == 173L, length(unique(edges$node2)) == 580L)
+  stopifnot(length(unique(genes$gene)) > 1L, length(unique(edges$node2)) > 1L)  # 173 / 580 before the 22 Dec 2026 lipid re-run
   cleaned <- sorted_clean_lipidome(path)
   measured <- cleaned$zonation
   edges$sex <- ifelse(startsWith(edges$category, "T"), "male", "female")

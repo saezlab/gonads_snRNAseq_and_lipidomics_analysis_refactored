@@ -110,7 +110,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     input_link("frozen two-marker paired zonation Seurat pseudobulks", analysis_path("historical_wdsd_zonation_transport")), "; ",
     input_link("CF453 SD/WD lipidomics export", "data/metabolomics/wdsd/lipidomics_cf453.csv"), "; ",
     input_link("raw FCG lipid annotation export", "data/metabolomics/fcg/lipidomics_fcg.csv"), "; and ",
-    input_link("cleaned FCG lipid matrix", "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"),
+    input_link("cleaned FCG lipid matrix", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
     ". The raw FCG annotation table supplements the fixed cleaned matrix rather than replacing it.")
   report <- c(
     "# WP2: pooled and zonation network conservation, followed by diet-associated changes", "",

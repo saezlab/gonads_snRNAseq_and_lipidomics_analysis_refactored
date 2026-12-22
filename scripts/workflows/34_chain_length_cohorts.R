@@ -73,10 +73,13 @@ CL_PUBLISHED <- file.path(CL_SEC1, "figure_script_source_data",
 # Values the reviewer letter and the run README cite. A change here is a change
 # to a quoted number and must be noticed, as in Workflow 27's GR_EXPECTED.
 CL_EXPECTED <- list(
-  fcg_species = 1254L, fcg_chain_resolved = 863L, fcg_single_chain = 170L,
-  fcg_no_chain_info = 221L, fcg_published_chains = 154L,
-  csb177_species = 1207L, csb177_chain_resolved = 874L, xo_species = 942L,
-  rho_m_gdx = -0.497, rho_m_testo = 0.526, rho_sham_sex = 0.400, rho_xo = 0.071)
+  # 22 Dec 2026, deduplicated lipids + crosswalk (before: 1254, 863, 170, 221, 154; 1207, 874, 942;
+  # rho -0.497, 0.526, 0.400, 0.071)
+  # 6ccb797: names no longer borrowed, so 2 FCG and 11 csb177 lipids lose chain detail (800, 843, 150 chains; rho XO 0.040)
+  fcg_species = 1069L, fcg_chain_resolved = 798L, fcg_single_chain = 152L,
+  fcg_no_chain_info = 119L, fcg_published_chains = 146L,
+  csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 798L,
+  rho_m_gdx = -0.511, rho_m_testo = 0.526, rho_sham_sex = 0.419, rho_xo = 0.035)
 
 cl_check <- function(label, got, want, tol = 0) {
   ok <- if (tol > 0) abs(got - want) <= tol else identical(as.integer(got), as.integer(want))
@@ -135,7 +138,7 @@ cl_cols <- list(n_species = identity, n_classes = identity, n_reference = identi
 cl_bad <- sum(vapply(names(cl_cols), function(cc)
   sum(!cl_same(cl_cols[[cc]](cl_fcg_tab[[cc]][cl_m]), cl_pub[[cc]])), integer(1)))
 stopifnot(cl_bad == 0, identical(cl_fcg_tab$classes[cl_m], cl_pub$classes))
-cat("  VALIDATED: all 154 chains reproduce the published table, every column\n")
+cat(sprintf("  VALIDATED: all %d chains reproduce the published table, every column\n", nrow(cl_pub)))
 
 ## ---- stage 2: per-chain statistics for every contrast ----------------------
 cat("\n== Stage 2: per-chain statistics, all contrasts ==\n")
@@ -420,9 +423,14 @@ cl_write(cl_c22, "c22_nacyl_by_length.csv")
 
 cl_c22sum <- do.call(rbind, lapply(split(cl_c22, cl_c22$contrast), function(d) {
   e <- d[d$n >= CHAIN_MIN_SPECIES, ]
-  male <- e$len[e$median_t > 0]
+  # Male-biased: median t > 0 with a nominal signed-rank p < 0.05. A sign alone is not enough:
+  # after the 22 Dec 2026 deduplication C20 (n = 8) sits at median t +0.45, four of eight species
+  # male-leaning, p = 0.64 (before: -0.26, p = 0.36), i.e. unbiased either way.
+  positive <- e$len[e$median_t > 0]
+  male <- e$len[e$median_t > 0 & !is.na(e$p_signedrank) & e$p_signedrank < 0.05]
   has22 <- 22 %in% e$len
   data.frame(contrast = d$contrast[1], n_lengths_tested = nrow(e),
+             positive_median_lengths = paste(sort(positive), collapse = ","),
              male_biased_lengths = paste(sort(male), collapse = ","),
              c22_n = if (has22) e$n[e$len == 22] else NA_integer_,
              c22_median_t = if (has22) e$median_t[e$len == 22] else NA_real_,

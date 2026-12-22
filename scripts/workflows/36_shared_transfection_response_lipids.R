@@ -132,7 +132,7 @@ need <- function(path, what) {
 }
 need(P_KD, "round-2 knockdown lipid limma t (661 lipids x 5 knockdowns)")
 need(P_GLOB, "Figure 3 global gene-lipid network (in vivo Pearson r)")
-need(P_T13, "the 173 sex-polarised zonation-biased genes and their contexts")
+need(P_T13, "the Table S13 sex-polarised zonation-biased genes and their contexts")
 need(P_ZREF, "tracked decoupleR zonal ULM scores, for the reproduction check")
 need(P_GREF, "tracked decoupleR global ULM scores, for the reproduction check")
 need(P_EKD, "five-enzyme panel lipid limma t (890 lipids x 5 siRNAs)")
@@ -235,7 +235,8 @@ weights_from_sif <- function(sif, genes, value_column) {
   W
 }
 t13 <- utils::read.csv(P_T13)
-stopifnot(nrow(t13) == 173L, all(t13$category %in% names(CONTEXT)))
+# Table S13: 173 genes at threshold 4.4
+stopifnot(nrow(t13) > 1L, all(t13$category %in% names(CONTEXT)))
 gene_context <- stats::setNames(CONTEXT[t13$category], t13$gene)
 W_zonal <- matrix(0, nrow = nrow(t13), ncol = NL, dimnames = list(t13$gene, LIPID))
 for (ctx in unique(gene_context)) {

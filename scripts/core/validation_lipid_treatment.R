@@ -23,13 +23,16 @@ LTX_NOT_DETECTED <- character(0)
 LTX_TENTATIVE <- "LPS"
 # Fixed by the 21 December 2026 delivery (third export: negative mode re-exported with
 # LPS 18:0*; positive mode byte-identical to the 11 December second export).
-LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 836L, qc = 10L)
+LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 688L, qc = 10L,
+  experiment = "lipid_treatment_csb335_exp3_20261113")
 
 ltx_inputs <- function() {
   modes <- c("neg", "pos")
   tic <- file.path(LTX_DELIVERY, modes, "Normalized_TIC/Normalized-TIC_curated_TIC.txt")
   names(tic) <- modes
-  paths <- c(samples = LTX_SAMPLES, tic)
+  paths <- c(samples = LTX_SAMPLES, tic,
+    lipids = file.path("data/lipidomics", LTX_EXPECTED$experiment, paste0(LTX_EXPECTED$experiment, "_lipids.csv")),
+    crosswalk = "data/lipidomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing lipid-treatment input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }

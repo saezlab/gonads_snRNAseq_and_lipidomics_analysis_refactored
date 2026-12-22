@@ -1,0 +1,33 @@
+{
+  "fit_reference": "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_rerun_lipid_dedup/results/causal_modelling/factor1_current/layers6",
+  "no_rescoring": true,
+  "source_fit_mode": "expanded",
+  "layer_consistent_extraction": true,
+  "extraction_edges": 15440,
+  "scoring_graph_unchanged": true,
+  "pruning_steps": 6,
+  "n_layers": 6,
+  "compression": "same_saved_safe_compressed_fit",
+  "grid_rows": 210,
+  "valid_pairs": 165,
+  "validated_pairs": 165,
+  "eligible_combinations": 16,
+  "selected_solution_available": true,
+  "selected": {
+    "primary": 0.75,
+    "secondary": 0.75,
+    "valid_pair": true,
+    "status": "ok",
+    "edges": 16,
+    "nodes": 16,
+    "upstream_tfs": 5,
+    "observed_lipids": 2,
+    "validated": true,
+    "eligible": true
+  },
+  "selection_policy": "Within-grid representative: 0<edges<500, >=2TFs and >=2observations; descending secondary then primary then observation/TF coverage then fewer edges. Not a calibrated optimum.",
+  "selected_TFs": ["Gene__Klf10", "Gene__Nr2f1", "Gene__Nr4a2", "Gene__Rora", "Gene__Tbx2"],
+  "selected_lipids": ["Metab__MeasuredLipid:PA(16:1_18:2)_unknown", "Metab__MeasuredLipid:PA(18:1_18:2)_unknown"],
+  "interpretation": "Threshold sensitivity of saved fit; lower cutoffs indicate weaker numerical evidence, not calibrated significance.",
+  "finished_utc": "2026-12-22 10:45:00 UTC"
+}

@@ -81,7 +81,7 @@ source("scripts/visualization/heatmaps.R")
 
 ## Input Files
 
-- `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+- `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
 - `data/Suppl_Table_1_OverviewData.xlsx` via `load_metadata()`
 - `data/RNA/meta_data_df.csv` - Used to keep lipid samples shared with RNA.
 - `data/metabolomics/lipidomics_gdxhr.csv` - Optional GDX lipid validation input.

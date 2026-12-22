@@ -257,15 +257,15 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
   paths <- c(
     original_annotation = file.path(root, "data/metabolomics/fcg/lipidomics_fcg.csv"),
     new_annotation = file.path(root, "data/metabolomics/wdsd/lipidomics_cf453.csv"),
-    original_network_features = file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+    original_network_features = file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   )
   if (any(!file.exists(paths))) stop("Missing lipid overlap input(s): ",
     paste(paths[!file.exists(paths)], collapse = ", "))
   reference <- utils::read.csv(paths[["original_network_features"]], nrows = 0L,
                               check.names = FALSE, stringsAsFactors = FALSE)
-  if (!identical(names(reference)[1L], "Unnamed: 0") || ncol(reference) != 1255L ||
+  if (!identical(names(reference)[1L], "Unnamed: 0") || ncol(reference) != 1070L ||
       anyDuplicated(names(reference)[-1L])) {
-    stop("Expected an original mouse-ID column and 1,254 unique lipid annotations.")
+    stop("Expected a mouse-ID column and 1,069 unique FCG lipid annotations (1,254 before 22 Dec 2026).")
   }
   ledger <- data$lipid_ledger
   original <- utils::read.csv(paths[["original_annotation"]], check.names = FALSE, stringsAsFactors = FALSE)

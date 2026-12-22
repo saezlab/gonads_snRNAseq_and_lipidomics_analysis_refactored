@@ -2187,18 +2187,20 @@
       "sections": [
         "03"
       ],
-      "title": "Lipid response scored against predicted knockdown effects",
-      "gap_category": "pending_experimental_data",
-      "next_action": "Obtain CSB336 lipidomics with sample and contrast keys and the prespecified predictions and scoring rules.",
-      "state": "partial",
+      "title": "Lipid response to five TF and enzyme knockdowns, by lipid class (CSB336)",
+      "state": "output",
       "workflows": [
-        "07",
-        "MOON_TF_TO_LIPID"
+        "49",
+        "50"
       ],
       "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv"
+        "scripts/reports/csb336_figure_s16a.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_lipid_effects.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS16A_source_data.csv",
+        "results/figure_panels/FigureS16/FigureS16A.pdf"
       ],
-      "note": "Workflow 07 supplies the original global-network scores. The CSB336 handoff supplies transcript contrasts. The prespecified perturbation lipid effects and scoring inputs still need to be generated."
+      "note": "Median log2 change against control and number of lipids at FDR < 0.05 per class and arm, over 799 lipids (scripts/reports/csb336_lipidomics_fit.R). The arms share a large transfection response, so the panel does not show arm-specific effects; csb336_prespecified_readouts.csv holds those tests.",
+      "producer": "07"
     },
     {
       "refs": [
@@ -2291,6 +2293,26 @@
         "data/RNA/primary_hepatocytes/salmon/coldata_JC_20261024.csv"
       ],
       "note": "CSB335 treatment-versus-vehicle fits supply the differential gene counts, C22:0 ceramide volcano, top-30 heatmap and Table S21."
+    },
+    {
+      "refs": [
+        "FigS17C"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "LPS 18:0* in lipid-treated hepatocytes, vehicle and LPS(18:0) per replicate set",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/lps_uptake_panel.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS17C_lps_per_replicate.csv",
+        "results/figure_panels/FigureS17/FigureS17C.pdf"
+      ],
+      "note": "Drawn from the CSB335 lipid-treatment intensities. The LPS 18:0* annotation is tentative (the facility's asterisk). Higher in the LPS arm in 3 of 4 replicate sets, 1.26-fold, FDR 0.66."
     },
     {
       "refs": [
@@ -3953,6 +3975,21 @@
   "support": [
     {
       "workflows": [
+        "49",
+        "50"
+      ],
+      "sections": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "role": "Lipid tables behind every lipid analysis: one row per lipid in each experiment (49), and the match of each experiment to the FCG liver reference (50)."
+    },
+    {
+      "workflows": [
         "00",
         "01"
       ],
@@ -4323,67 +4360,69 @@
       "00d": "d478d26f16cb4c3b4d93e7d5696048fd1498e8d3f22e87befd8cf373976380f9",
       "00e": "8a6cd5ccccbbed776535604fa6ab3c6a2a7710ce81db9bcc3c49e4d419638433",
       "00f": "f887a3b45e689d98cff1ccc7d731e7dace39a6599204681f4cb74bc5ee73dbc3",
-      "01": "03883f029e4a07a690b6a431cd925057c0d57388abf2f4560c9b515d50c18e7f",
-      "02": "22fb53e86f38fe20bda0d1d1c4c1f44f860620704f15de7c7a88253f37e1cd56",
-      "03": "8b332d71b9c85f4ef07b2dc9d4159926d7239c852c4b6bd10eecf6b8c3966ae5",
+      "01": "7c76994a9016d108210a91e844ece408678ae0e82719e8998d385944066b180c",
+      "02": "978b8a7d38625fb68523bd4de94a6cb95478e53b33700e6df12a320ea1446647",
+      "03": "9761fc3c4b89e966618213f23aae42d7f9bf49307b680bb22b33c2e6827574b4",
       "04": "bc996240ec774fb8c4f3382ac0f33256a0bf43efb31b8352be1004592a58c235",
-      "05": "22e45dc61802a77886efd5aed800cfbfb4a60c1fc2eab74beada3855ef1c70a9",
+      "05": "a343a07e5b5e6c97f69850c95be58b021fcfc572f37fceb45941f8eb1b71eab9",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
-      "06": "51a25b23c2be1b9a2083381d1ebb90ae041d6336999d066b978c69009e1337ec",
-      "07": "ab38258a457704c384b6a6aa08de40b27d9c5567b33a5039290905de562c6477",
-      "07b": "0c39294bd2540046854b85779feab72c2be7cbb7c5551409de195c632abf963e",
-      "07c": "3e919872d9780a5a6f6cb6ba1ca82c48fc79a814f7bfef3ddc34992f86172fd1",
-      "08": "05485dc07abc5e84cf8a97f61bbdbf57844c450531260a3e961a88e72dee01c9",
+      "06": "a036b7fccd8006386a1568b19aab496ebb74b48cf3ff340453dc0e2d09a1a09b",
+      "07": "956985e21e195e3928578a39ebd697570d89fdfe1d3932e67df7ed9840050d8c",
+      "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
+      "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
+      "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "d25bfbf60b2f12b7ad6abef9e43d625bc287eec2b2fcacc4dedd3bdb856042eb",
-      "11": "8bf7bd2626a9610cfccd36abd50dbaf52a2a28c8f8d886a90aa3e0270d98cc58",
-      "12": "7b4d9147a443008f9064d2a86b2b0b02d574788dce536136b6f1a67bceb18324",
+      "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
+      "12": "d9feb7fcb801bb3f2f93c61946a7a3e38c075f4101007c7ab49796ee1bc88a19",
       "13": "4e9264217e6076497425859db67f7db4069b8b63c9b94e0380ab55972b7e1d2d",
-      "14": "cfd04a49d43c00d0cd683355d987bc3f042343fa190d8264f93bda699cc19d83",
-      "15": "984d2a5498f62c53aeb40c828a534231118734db2b2587f32b92f41f290c220f",
-      "16": "cb04d6a296946f3b8f1a4573d925865a3d54aaa98b5ea6e72f1e24a93041f516",
-      "17": "8eee3c38e771221bb588af3f86257af754e8b58ee4902200708adcece9c8ab5c",
-      "18": "4acb39ba04a9c17a6047fa97eb3b89516f490ad5a3ecc300f491ebbe74f5feb5",
-      "19": "33a607c2ced99ddbefe59b18848a7b40dcbf36d41073c3918f5a38c40faff4b7",
-      "23": "d2adbf8c8f81079f090c21a4c9b362c333576375ef47eb4730493993048741b6",
-      "24": "0755f5af905608bbb6cb75daba0a2d0bcc7adf7b90f37f8da44e4c63bdaf7669",
+      "14": "04a7728656943b78a21ceaf6f78ad6ccc5bb1860244a92e7ae962d57af15d24f",
+      "15": "cac5a18b7b0e73f7e03fa0ecdbd6f49f58c7cc7b88f33a676ae6c0e46d552fc6",
+      "16": "cfa7545c2e8712e2d8d65d74c2b3670f88d5eba45576049be221f9480ba02eab",
+      "17": "9eff828bacf1668a34c68e562ede34a22c921598ca1b8c20dda5944de13ad24a",
+      "18": "eddfa4de27ebfa6abb993b823ca60a3313072d9fc4c081d2c3a6b842ecaa7091",
+      "19": "e2c6910122a6ee9a6fc0457a51ebf3cffc0d17c2c7f2b88d4e2242e717576d0c",
+      "23": "47d58c01fbf2af51ed9bc08fbece645886bea28b827ae83387427d68f51a175a",
+      "24": "eeb731034a7757f9a0fe2e95d41797c085773983b28b7b82b2e9fd13bbee2c10",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
-      "26": "ada572faa410a2b6fe86de1097e5a78c9b49d6f4dae4ca582f697ce2466c0683",
+      "26": "7af7f7e852e09aa135d83ac9ce9d1bd04dae8be61fedf1bb7b5b4ae7c82eb075",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
-      "28": "67448b578c25d99b6a65f29f2ec3d0dc1ec9a051e6a0991ba1ba4b307c374b99",
+      "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
-      "30": "26ed2528b2b34a8517711d7dd8bff2ed5fed91529d15c6d2b3d58f1e99b424ba",
-      "31": "d0b4220dd871303e8bb36d354ec73d6c1ad2a59d6a444847f487ee1bb821fdcd",
+      "30": "2d5ce63601ec029cbedb3d423f9573032dc0136955dd37824c581cc2ffb4fb86",
+      "31": "5cc824b701c8e9bd1dffb79d742ac731486d6e909dd6fb23576219861b371329",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "fc257df80532c2e4cd4c471832f784a7172afbb83dbf10c222eb084d3ea56ed0",
-      "34": "bbbaac3188c1ed79bf55ab29f18e605f58f39be781de35e8e567b114c323961c",
-      "35": "a719349f1bb357e5679fc8515ea2635dca7204ea4cef40e0f5eb78b520b990ba",
+      "33": "eb982ce0836175fa0430d366e5c6d53a63ecf42407ad4650c07f1bcf8ab5368f",
+      "34": "cf412d9a932cc0cea44d3d7badc810717a1d10642c9cf930beadec92b0bd39aa",
+      "35": "d3cf638c565c71872463ad04a84756cff93a2c71511644cf5de58ba2dd662b8a",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
-      "36": "c559e28ae324ed6d466a91a0b87a86ec3ab9940a86239a31aab39bc012f69c4d",
-      "37": "c02056780ca2b4785a1cfe4ebeb37ef50412bbad1a636fb6af6b7ea9a6eb041a",
-      "38": "8c00cbbdd8f596af379ccc4a8de3c2af54531f91fc2f677bc91538f8aa67597d",
-      "39": "f5455908fbd65e1ee288ac018dcb6f4be321700b143fa3e6809a4499066b5475",
-      "39b": "4cbe8ea9f58b2e46d0dbe813d1fac791217d5fe63ebad82ee93f82cc961d6803",
-      "40": "1de71e50a89af3a13a73de8af08156019dbe14e41b41513810474e5652f2e6b7",
-      "41": "4a2ec3e97fd4c6c0cde2fd68b9c1d90f77412b402029a7d04857f75f954fa433",
+      "36": "38a33218fae90d76061af552e60e664cea20187295a9af61c545bf04f0c3c429",
+      "37": "aa71cbb1c07c231ab8af65f147c56a84689bb5c4f7b74f85ca8ea377505ef5c9",
+      "38": "149ab2401053e46a525db9fc6196ed3928dcf42da93c012106b794a31decf74b",
+      "39": "69542077950594586e4f271fa9b4ba0babae4142b7b387eefe7a9d22f57b6449",
+      "39b": "bb4c8f068d6690c15cecb17c4513868b173ffc9eb149676d1247628f9be64447",
+      "40": "c6e428b2a2d83fb196f60cc6cc1276e1bfeda9e5826be2794843e49e79de2fcd",
+      "41": "8cb2fc95d3f66b8fb524559b28c1678436dbabfb59157b1601a89a6209a72ebb",
       "42": "40fd05232f2420f475cbebdd311d5f950cfa43f51e748de21f3f220e9604f7ac",
-      "43": "d62cace773f4e3f7d737ee016d503e108f2a15a76374860ac3a3be26e6b1524a",
+      "43": "93d3303cb42396abf8fc7474f04b568a18bee8751879fc4f47500aeb922beb0d",
       "45": "9ade150ff25feb681833b6715a04d4f4b5e3d7974d25507a7fa579cf7f1ab5e6",
       "46": "bac61f472ba6db0b43eae5c56f49b1a557c3f5d80dcf95af9de4bff187d40c3b",
       "47": "d0dd0098db271e1eed7039f398b923dc2786244c9e3a260977035f4866d13958",
-      "48": "edfd6bd3dc05df98e2a8f07124f953c5464900725dc8561de1d5ec1c95ec2452",
+      "48": "297185a7e2479f28b829f7956e5629a29f12d8bf31ea82538f1aef31a8bb36cb",
+      "49": "61a1e638513750b8e760635b1da3bfb17e52e771dab1bf4e62bcad9fc6030726",
+      "50": "d301483512bc319d65bfbf2a4736ec19324f10ca85161fddabc2c23e045e0a26",
       "6A_layouts": "d1605a38f0dcf831cc36c211d2d9f8f4d2d1bbddbb83ef38ce05c6dade87e7c2",
-      "6BE_manuscript": "6ad1ef2a75ef1178bc013e9b4a9683c21e7c66511c4962b4ebc43aad7f236184",
-      "6BE_revised": "37c45c6684631673e39f3a3ba8e0707defd95e856bba62ec535cc93e911d4a6d",
-      "MOON_EXPANDED": "b6da64338a95f0eec8212ccf49cfb508b83931f9d5fe2730adefa4931cb37233",
+      "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
+      "6BE_revised": "fa2bef82b14aee15b4871e05527cd03046dbbf021018b7bcd017178c6a8ab78b",
+      "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "9f279ffa23ef0005238c4fcea4fa9a1b0b153f01c8a46451d4d0a617e66c4824",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "13b42f217e61539cac1d012db425311aa498a35075fd39b66a0532425bb2b87d",
+      "MOON_MANUSCRIPT": "21f71230a12b441cd08153b0c3dd2667919c4a8703578be22f90c67b62031da8",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
-      "MOON_TF_TO_LIPID": "11e3fe4d1807342a29d95318b7153774a4ba376e1efd80929e90d69228ffebf3",
+      "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "9fdbe6d367192d1942859a87bb6b0ac5bd2215aa95e6fb1a81fecd182a903ffb"
+      "saved_manuscript_panels": "4e9c8f579dd1ee2caace45e665a6929c0a58d599b039696543cdbbeb1f54bb5b"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4393,20 +4432,21 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "42d98509f0ec1694dfe9b5ed5ee45ef8965976eede6ac966906029cd757db278",
-      "scripts/core": "10d75f316a438a000bce0e6d61674cad05f36962d9ad8e931670d66f8253fbb5",
+      "scripts/config": "5545bcd6160801b7cd26fde17189e249b5865545f7a1dbbdc5b9c301fc6ebe19",
+      "scripts/core": "bcc2d791b3d1ca3dc62206cf9b518356c7bd18d8324ff55c673c662baead0461",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
-      "scripts/core/sorted_hepatocytes": "c457a94b82b2445de785a1f3863a46e498fbe2393d5a6cef45b979427c509cc6",
-      "scripts/figures": "87433c9394bee65ec343df962c053de338e519d1e660f964014e15dd26ed6e8e",
+      "scripts/core/sorted_hepatocytes": "f8a7d9ada3a8349e6735d3142ca638aaf63747a51cc32e5e0c2b3bfe2a00938a",
+      "scripts/figures": "cccf8740a8d5b72cfaabe67ce71f37a60406c2c62dbfa45b997ce876ddfccbe1",
       "scripts/figures/assemble": "51187ed8cd12f9c29ccf97dda69b1c1468dd2e0c45211420578b472ab23e9279",
-      "scripts/maintenance": "320d7b9dfba1c21313cb84d1961c152ad3006fb7f318130951dfc9a9e8a60377",
+      "scripts/maintenance": "1768f74553d13eec3553590b50ccd3e0ffbb372b6e308808dbe3b8fcbd1578f7",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "8237f746396b82854e808c4078332ec7d4d2029f09d9cedfead425c35c7f81d4",
+      "scripts/reports": "89160b0df2b41ef7db626282ccaedcdd89da3b05abd008c2b0b3e18155909161",
+      "scripts/runners": "e748c0b005be03a1b4efe75d009371d97693c17e3213aa1a17665268ea7651d9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "db5334b88c075eb50a6fbfcd62b6302184e671d16a60053ed7fed80c09ae337a"
+      "tests": "e5635a403638db54b6ac5dc73a3a1d2864a7af679735c3edea8394b9240f5be9"
     }
   }
 }

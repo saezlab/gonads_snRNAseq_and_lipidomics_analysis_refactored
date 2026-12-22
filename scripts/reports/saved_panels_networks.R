@@ -116,8 +116,12 @@ msp_sparse_network <- function(panel, io, paths) {
       msp_cytoscape_full_layout, "full Cytoscape network view")
     loc <- match(nodes$node, layout$nodes$node)
     edge_key <- function(df) paste(pmin(df$node1, df$node2), pmax(df$node1, df$node2), sep = "\t")
-    stopifnot(!anyNA(loc), nrow(layout$nodes) == nrow(nodes), !anyNA(layout$edges),
-      identical(sort(edge_key(edges)), sort(edge_key(layout$edges))))
+    # The session was laid out for the 112-node network of the 1,254-lipid matrix. The network of the
+    # deduplicated matrix (98 nodes) has no node outside it, so every node keeps its saved position;
+    # the edges are drawn from the released table (22 December 2026).
+    stopifnot(!anyNA(loc), !anyDuplicated(edge_key(edges)))
+    message(sprintf("S14A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
+      nrow(layout$nodes), nrow(edges), sum(edge_key(edges) %in% edge_key(layout$edges))))
     nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
     nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
     stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
@@ -217,7 +221,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
       sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == gene))
-    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+    labels <- if (letter == "F") "PC(18:0_20:4)" else c("PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
     y_axis <- c("in vitro", "knockdown effect (t-value)")
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
@@ -237,8 +241,10 @@ msp_lipid_validation <- function(panel, io, paths) {
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
     limits <- c(-1, 1, min(-5.4, points$t), max(4.8, points$t))
     ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
+    # 3K: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
+    # gives it its FCG name, SM 17:1;O2/22:0 (22 December 2026)
     labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
-      c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
+      c("Cer(18:1;O2/26:4)", "SM(17:1;O2/22:0)", "TG(16:0_18:1_24:5)")
     y_axis <- c("in vivo hetKO", sprintf("effect in %ss (t-value)", sex))
     placement <- if (sex == "female") data.frame(lipid = labels, label_x = c(.70, .98, -.95),
       label_y = c(-4.45, -5.15, 3.1), hjust = c(1, 1, 0), lead_x = c(.44, .95, -.42), lead_y = c(-4.2, -4.9, 2.85)) else

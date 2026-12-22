@@ -86,9 +86,13 @@ if (R03 != "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis") {
   if (dir.exists(R03) && length(list.files(R03))) stop("--output must be a fresh directory")
   dir.create(file.path(R03, "lipidomic"), recursive = TRUE, showWarnings = FALSE)
 }
-W03_LIPIDS <- .w03_arg("lipids", "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
-W03_GDX <- .w03_arg("gdx-lipids", "data/metabolomics/lipidomics_gdxhr.csv")
-W03_GDX_LOG2 <- "--gdx-log2" %in% .w03_args
+W03_LIPIDS <- .w03_arg("lipids", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+W03_GDX <- .w03_arg("gdx-lipids", "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv")
+# log2 before limma is the default from 21 Dec 2026 (the released GDX fit ran on untransformed
+# TIC; docs/corrections). --gdx-untransformed reproduces the released fit; --gdx-log2 is kept
+# as an explicit no-op for older run scripts.
+W03_GDX_LOG2 <- !("--gdx-untransformed" %in% .w03_args)
+source("scripts/core/lipid_crosswalk.R")
 
 cat("\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
@@ -331,6 +335,9 @@ if (file.exists(gdx_data_file)) {
       "csb177-01_m_s_v", "csb177-19_m_s_v", "csb177-23_m_s_v", "csb177-26_m_s_v", "csb177-33_m_s_v", "csb177-41_m_s_v")
     stopifnot(all(gdx_vehicle %in% names(lipidomic_gdx)))
     lipidomic_gdx <- lipidomic_gdx[, c("lipid", gdx_vehicle)]
+    # Same compound as an FCG lipid -> the FCG name (Workflow 50 crosswalk, RT-checked), so
+    # the FCG-GDX comparison pairs peaks, not chain-level names that differ between runs
+    lipidomic_gdx$lipid <- lipid_crosswalk_names("gdx_hormone_csb177", lipidomic_gdx$lipid)
   } else {
     lipidomic_gdx <- lipidomic_gdx[, c(4, 47:68)]
   }

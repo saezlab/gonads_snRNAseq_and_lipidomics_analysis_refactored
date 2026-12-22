@@ -113,7 +113,7 @@ P_BIN <- file.path(A5, "fcg05/lipid_category_binary_matrix.csv")
 P_5C <- file.path(A5, "fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv")
 P_COMP <- file.path(A4, "zonation_sex_neutral_markers/tables/per_mouse_composition.csv")
 P_NUC <- "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz"
-P_LIP <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+P_LIP <- "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 
 inventory <- list()
 need <- function(path, what) {
@@ -256,20 +256,22 @@ select_genes <- function(tt, thr) {
     data.frame(gene = ova$gene[ova$portalova_vs_centralova > 0], category = "Ovaries periportal"),
     stringsAsFactors = FALSE)
 }
-#' The published threshold rule: the lipid-association optimisation's argmax.
+#' The published threshold (Workflow 05): |t| > 4.4, on the plateau of the combined score.
 thr_metrics <- utils::read.csv(P_THR, stringsAsFactors = FALSE)
-PUB_THR <- thr_metrics$threshold[which.max(thr_metrics$combined_score)]
+PUB_THR <- 4.4
+stopifnot(thr_metrics$combined_score[which.min(abs(thr_metrics$threshold - PUB_THR))] >=
+            0.99 * max(thr_metrics$combined_score, na.rm = TRUE))
 cat(sprintf("\n== 3. gene selection (published threshold |t| > %.2f) ==\n", PUB_THR))
 
 t13 <- utils::read.csv(P_T13, stringsAsFactors = FALSE)
 pub_sel <- select_genes(rep_fit$t, PUB_THR)
 stopifnot(setequal(pub_sel$gene, t13$gene))
-cat(sprintf("Published rule on the refitted t table returns the 173 Table S13 genes: yes\n"))
+cat(sprintf("Published rule on the refitted t table returns the %d Table S13 genes: yes\n", nrow(t13)))
 
 adj_sel <- select_genes(adj_t, PUB_THR)
 kept <- intersect(t13$gene, adj_sel$gene)
-cat(sprintf("Adjusted at the published threshold: %d genes, %d of the 173 kept (%.1f%%)\n",
-            nrow(adj_sel), length(kept), 100 * length(kept) / nrow(t13)))
+cat(sprintf("Adjusted at the published threshold: %d genes, %d of the %d Table S13 genes kept (%.1f%%)\n",
+            nrow(adj_sel), length(kept), nrow(t13), 100 * length(kept) / nrow(t13)))
 
 # the threshold the published rule would re-derive on the adjusted t table is
 # the same optimisation, which depends on the lipid step; it is recomputed in (b)
@@ -290,8 +292,8 @@ add_sel("published", pub_sel, PUB_THR)
 add_sel("composition-adjusted", adj_sel, PUB_THR)
 
 changes <- rbind(
-  data.frame(gene = setdiff(t13$gene, adj_sel$gene), change = "lost", stringsAsFactors = FALSE),
-  data.frame(gene = setdiff(adj_sel$gene, t13$gene), change = "gained", stringsAsFactors = FALSE))
+  data.frame(gene = setdiff(t13$gene, adj_sel$gene), change = rep("lost", length(setdiff(t13$gene, adj_sel$gene))), stringsAsFactors = FALSE),
+  data.frame(gene = setdiff(adj_sel$gene, t13$gene), change = rep("gained", length(setdiff(adj_sel$gene, t13$gene))), stringsAsFactors = FALSE))
 ip <- match(changes$gene, mm$gene); ia <- match(changes$gene, adj_t$gene)
 changes$interaction_t_published <- mm$testes_effect_zonation.pub[ip]
 changes$interaction_t_adjusted <- adj_t$testes_effect_zonation[ia]
@@ -318,7 +320,7 @@ sens_df <- do.call(rbind, sens)
 print(sens_df)
 w(sens_df, "composition_sensitivity.csv")
 for (i in seq_len(nrow(sens_df))) {
-  record("3_selection", sprintf("fraction of the 173 kept, %s", sens_df$score[i]),
+  record("3_selection", sprintf("fraction of the %d published kept, %s", nrow(t13), sens_df$score[i]),
          sens_df$fraction_kept[i], sprintf("%d genes selected", sens_df$n_genes[i]))
 }
 
@@ -467,10 +469,10 @@ sel_df <- do.call(rbind, sel_rows)
 sel_df$verdict <- c(NA_character_, verdict)
 print(sel_df)
 w(sel_df, "gene_selection.csv")
-cat(sprintf("\nDECISION RULE: %.1f%% of the 173 kept (needs >= %.0f%%) and Figure 5C rho = %.3f (needs >= %.2f)\n",
-            100 * frac_kept, 100 * SURVIVE_MIN, rho, RHO_MIN))
+cat(sprintf("\nDECISION RULE: %.1f%% of the %d published kept (needs >= %.0f%%) and Figure 5C rho = %.3f (needs >= %.2f)\n",
+            100 * frac_kept, nrow(t13), 100 * SURVIVE_MIN, rho, RHO_MIN))
 cat(sprintf("VERDICT: %s\n", verdict))
-record("verdict", "fraction of the 173 genes kept", frac_kept,
+record("verdict", sprintf("fraction of the %d published genes kept", nrow(t13)), frac_kept,
        sprintf("rule: >= %.2f", SURVIVE_MIN))
 record("verdict", "verdict", NA_real_, verdict)
 

@@ -1,41 +1,41 @@
 "model","reference_universe","contrast","reference_set","primary_comparison","n_mice","n_matched_lipids","ULM_score","ULM_nominal_p","permutation","permutation_draws","permutation_p_two_sided","permutation_p_aligned"
-"primary_measured_sex_weighted","full","pooled_slope","pooled",TRUE,29,856,4.67208401990809,3.4625827930897e-06,"CYP2C38 within sex",1999,0.5525,0.285
-"primary_measured_sex_weighted","full","female_slope","female",TRUE,29,856,1.19698750705382,0.231643588964596,"CYP2C38 within sex",1999,0.816,0.4105
-"primary_measured_sex_weighted","full","male_slope","male",TRUE,29,856,7.32884295130502,5.38261883753975e-13,"CYP2C38 within sex",1999,0.311,0.1705
-"primary_measured_sex_weighted","full","female_slope","pooled",FALSE,29,856,-6.88460655249196,1.12234033016775e-11,"CYP2C38 within sex",1999,0.1895,0.9035
-"primary_measured_sex_weighted","full","male_slope","pooled",FALSE,29,856,8.41818327203612,1.60282930932417e-16,"CYP2C38 within sex",1999,0.299,0.158
-"primary_measured_sex_weighted","fixed828","pooled_slope","pooled",TRUE,29,552,3.77401168645609,0.000178097911991322,"CYP2C38 within sex",1999,0.6165,0.3195
-"primary_measured_sex_weighted","fixed828","female_slope","female",TRUE,29,552,2.89107879325421,0.00399093763143903,"CYP2C38 within sex",1999,0.4745,0.234
-"primary_measured_sex_weighted","fixed828","male_slope","male",TRUE,29,552,5.60981049649514,3.21222272789383e-08,"CYP2C38 within sex",1999,0.3905,0.2145
-"primary_measured_sex_weighted","fixed828","female_slope","pooled",FALSE,29,552,-6.1014600214909,1.98388007110047e-09,"CYP2C38 within sex",1999,0.197,0.8975
-"primary_measured_sex_weighted","fixed828","male_slope","pooled",FALSE,29,552,7.23418956535124,1.58030487997463e-12,"CYP2C38 within sex",1999,0.3525,0.18
-"genotype_adjusted_within_group","full","pooled_slope","pooled",TRUE,29,856,6.38777912674917,2.76253578262419e-10,"CYP2C38 within sex and genotype",1999,0.4215,0.2135
-"genotype_adjusted_within_group","full","female_slope","female",TRUE,29,856,4.49772648253866,7.81753050619744e-06,"CYP2C38 within sex and genotype",1999,0.4005,0.204
-"genotype_adjusted_within_group","full","male_slope","male",TRUE,29,856,5.92296823846352,4.58021416330072e-09,"CYP2C38 within sex and genotype",1999,0.479,0.236
-"genotype_adjusted_within_group","full","female_slope","pooled",FALSE,29,856,-0.890068415770543,0.373679814982721,"CYP2C38 within sex and genotype",1999,0.868,0.5665
-"genotype_adjusted_within_group","full","male_slope","pooled",FALSE,29,856,8.70630107423901,1.60378410277863e-17,"CYP2C38 within sex and genotype",1999,0.329,0.171
-"genotype_adjusted_within_group","fixed828","pooled_slope","pooled",TRUE,29,552,5.01001181245956,7.34622974794219e-07,"CYP2C38 within sex and genotype",1999,0.4965,0.2475
-"genotype_adjusted_within_group","fixed828","female_slope","female",TRUE,29,552,5.05322525012663,5.92205509502918e-07,"CYP2C38 within sex and genotype",1999,0.22,0.112
-"genotype_adjusted_within_group","fixed828","male_slope","male",TRUE,29,552,5.18673130614521,3.01328950397236e-07,"CYP2C38 within sex and genotype",1999,0.5265,0.26
-"genotype_adjusted_within_group","fixed828","female_slope","pooled",FALSE,29,552,-1.75156783028829,0.08040550997629,"CYP2C38 within sex and genotype",1999,0.7115,0.648
-"genotype_adjusted_within_group","fixed828","male_slope","pooled",FALSE,29,552,7.91620144682227,1.35880691789392e-14,"CYP2C38 within sex and genotype",1999,0.3565,0.1845
-"undetected_at_floor_all_32","full","pooled_slope","pooled",TRUE,32,856,4.53791997941983,6.49506232541951e-06,"",,,
-"undetected_at_floor_all_32","full","female_slope","female",TRUE,32,856,1.21890560561607,0.223216601002497,"",,,
-"undetected_at_floor_all_32","full","male_slope","male",TRUE,32,856,5.95055047483916,3.89719494180028e-09,"",,,
-"undetected_at_floor_all_32","full","female_slope","pooled",FALSE,32,856,-6.84855258936329,1.42590160340977e-11,"",,,
-"undetected_at_floor_all_32","full","male_slope","pooled",FALSE,32,856,10.4678914189995,3.29120571735335e-24,"",,,
-"undetected_at_floor_all_32","fixed828","pooled_slope","pooled",TRUE,32,552,3.78492142505877,0.000170654003111088,"",,,
-"undetected_at_floor_all_32","fixed828","female_slope","female",TRUE,32,552,2.9444657506598,0.00337189338602816,"",,,
-"undetected_at_floor_all_32","fixed828","male_slope","male",TRUE,32,552,4.88993451101544,1.32603274961383e-06,"",,,
-"undetected_at_floor_all_32","fixed828","female_slope","pooled",FALSE,32,552,-6.06187149014489,2.50036320355565e-09,"",,,
-"undetected_at_floor_all_32","fixed828","male_slope","pooled",FALSE,32,552,9.34801337784722,2.22531778634331e-19,"",,,
-"unweighted_measured","full","pooled_slope","pooled",TRUE,29,856,4.47190932158012,8.79908897671279e-06,"",,,
-"unweighted_measured","full","female_slope","female",TRUE,29,856,1.26681941720706,0.205565246814958,"",,,
-"unweighted_measured","full","male_slope","male",TRUE,29,856,7.07959520618813,3.01838927677233e-12,"",,,
-"unweighted_measured","full","female_slope","pooled",FALSE,29,856,-6.73790650607166,2.95271839804371e-11,"",,,
-"unweighted_measured","full","male_slope","pooled",FALSE,29,856,8.23037168787537,6.94541832277663e-16,"",,,
-"unweighted_measured","fixed828","pooled_slope","pooled",TRUE,29,552,3.53667998383201,0.000439388238659869,"",,,
-"unweighted_measured","fixed828","female_slope","female",TRUE,29,552,2.96593597111247,0.00314867667111324,"",,,
-"unweighted_measured","fixed828","male_slope","male",TRUE,29,552,5.34156242436319,1.35106213938649e-07,"",,,
-"unweighted_measured","fixed828","female_slope","pooled",FALSE,29,552,-5.94948840173653,4.78975445284274e-09,"",,,
-"unweighted_measured","fixed828","male_slope","pooled",FALSE,29,552,7.00901862352141,7.05401577894388e-12,"",,,
+"primary_measured_sex_weighted","full","pooled_slope","pooled",TRUE,29,755,3.83540355339793,0.0001358510538908,"CYP2C38 within sex",1999,0.6015,0.311
+"primary_measured_sex_weighted","full","female_slope","female",TRUE,29,755,1.63389500934015,0.102698891935607,"CYP2C38 within sex",1999,0.7705,0.3825
+"primary_measured_sex_weighted","full","male_slope","male",TRUE,29,755,7.69673946694726,4.38620287541939e-14,"CYP2C38 within sex",1999,0.277,0.153
+"primary_measured_sex_weighted","full","female_slope","pooled",FALSE,29,755,-6.66051945729733,5.26432194993285e-11,"CYP2C38 within sex",1999,0.176,0.91
+"primary_measured_sex_weighted","full","male_slope","pooled",FALSE,29,755,7.4439318467073,2.67591154439001e-13,"CYP2C38 within sex",1999,0.347,0.181
+"primary_measured_sex_weighted","fixed828","pooled_slope","pooled",TRUE,29,487,2.98115680499723,0.00301595742941496,"CYP2C38 within sex",1999,0.6785,0.3555
+"primary_measured_sex_weighted","fixed828","female_slope","female",TRUE,29,487,3.36659456924424,0.000821492775939864,"CYP2C38 within sex",1999,0.4465,0.219
+"primary_measured_sex_weighted","fixed828","male_slope","male",TRUE,29,487,5.21879412960599,2.67472102313288e-07,"CYP2C38 within sex",1999,0.4115,0.2205
+"primary_measured_sex_weighted","fixed828","female_slope","pooled",FALSE,29,487,-5.74457934622567,1.62882679814739e-08,"CYP2C38 within sex",1999,0.19,0.903
+"primary_measured_sex_weighted","fixed828","male_slope","pooled",FALSE,29,487,6.18491732905897,1.32114647942767e-09,"CYP2C38 within sex",1999,0.4165,0.2125
+"genotype_adjusted_within_group","full","pooled_slope","pooled",TRUE,29,755,5.8440986698134,7.58186242236942e-09,"CYP2C38 within sex and genotype",1999,0.44,0.222
+"genotype_adjusted_within_group","full","female_slope","female",TRUE,29,755,5.34960554106228,1.17050249018641e-07,"CYP2C38 within sex and genotype",1999,0.351,0.178
+"genotype_adjusted_within_group","full","male_slope","male",TRUE,29,755,7.75477726596943,2.87565810991182e-14,"CYP2C38 within sex and genotype",1999,0.346,0.1725
+"genotype_adjusted_within_group","full","female_slope","pooled",FALSE,29,755,-0.827260713865567,0.408351383973002,"CYP2C38 within sex and genotype",1999,0.873,0.5655
+"genotype_adjusted_within_group","full","male_slope","pooled",FALSE,29,755,8.24485231980407,7.34176113611772e-16,"CYP2C38 within sex and genotype",1999,0.3395,0.1755
+"genotype_adjusted_within_group","fixed828","pooled_slope","pooled",TRUE,29,487,4.49853965154712,8.57270009875523e-06,"CYP2C38 within sex and genotype",1999,0.522,0.261
+"genotype_adjusted_within_group","fixed828","female_slope","female",TRUE,29,487,6.07595880163469,2.49448165304965e-09,"CYP2C38 within sex and genotype",1999,0.1695,0.084
+"genotype_adjusted_within_group","fixed828","male_slope","male",TRUE,29,487,6.58535177941458,1.18241926036334e-10,"CYP2C38 within sex and genotype",1999,0.39,0.196
+"genotype_adjusted_within_group","fixed828","female_slope","pooled",FALSE,29,487,-1.64879309874812,0.0998375803943062,"CYP2C38 within sex and genotype",1999,0.711,0.6475
+"genotype_adjusted_within_group","fixed828","male_slope","pooled",FALSE,29,487,7.41375709333617,5.51306789361627e-13,"CYP2C38 within sex and genotype",1999,0.365,0.1875
+"undetected_at_floor_all_32","full","pooled_slope","pooled",TRUE,32,755,3.71511313389607,0.000218136281826038,"",,,
+"undetected_at_floor_all_32","full","female_slope","female",TRUE,32,755,1.67598004250318,0.0941572191152659,"",,,
+"undetected_at_floor_all_32","full","male_slope","male",TRUE,32,755,6.73044480304637,3.3522751453316e-11,"",,,
+"undetected_at_floor_all_32","full","female_slope","pooled",FALSE,32,755,-6.62946071291419,6.4245704635022e-11,"",,,
+"undetected_at_floor_all_32","full","male_slope","pooled",FALSE,32,755,9.61270691049254,1.0306032623202e-20,"",,,
+"undetected_at_floor_all_32","fixed828","pooled_slope","pooled",TRUE,32,487,3.09744380532388,0.00206513390370626,"",,,
+"undetected_at_floor_all_32","fixed828","female_slope","female",TRUE,32,487,3.42283961860055,0.000672172230092,"",,,
+"undetected_at_floor_all_32","fixed828","male_slope","male",TRUE,32,487,4.97001753722104,9.29971423122747e-07,"",,,
+"undetected_at_floor_all_32","fixed828","female_slope","pooled",FALSE,32,487,-5.69619869225671,2.12675209659202e-08,"",,,
+"undetected_at_floor_all_32","fixed828","male_slope","pooled",FALSE,32,487,8.42994485752397,3.97478738817116e-16,"",,,
+"unweighted_measured","full","pooled_slope","pooled",TRUE,29,755,3.59950881785724,0.000339697008943527,"",,,
+"unweighted_measured","full","female_slope","female",TRUE,29,755,1.73072895961767,0.083909781482078,"",,,
+"unweighted_measured","full","male_slope","male",TRUE,29,755,7.45966189457454,2.39462644907262e-13,"",,,
+"unweighted_measured","full","female_slope","pooled",FALSE,29,755,-6.52486578724385,1.24917646817248e-10,"",,,
+"unweighted_measured","full","male_slope","pooled",FALSE,29,755,7.2267433774571,1.21557105631603e-12,"",,,
+"unweighted_measured","fixed828","pooled_slope","pooled",TRUE,29,487,2.72544050730519,0.00665377131857744,"",,,
+"unweighted_measured","fixed828","female_slope","female",TRUE,29,487,3.44149422665658,0.000628522478817755,"",,,
+"unweighted_measured","fixed828","male_slope","male",TRUE,29,487,4.91551384884082,1.21363393560155e-06,"",,,
+"unweighted_measured","fixed828","female_slope","pooled",FALSE,29,487,-5.59365103714284,3.7204156773359e-08,"",,,
+"unweighted_measured","fixed828","male_slope","pooled",FALSE,29,487,5.9450010145875,5.29013982892584e-09,"",,,

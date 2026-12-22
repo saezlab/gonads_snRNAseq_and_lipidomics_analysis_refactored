@@ -1,12 +1,12 @@
 "file","used_for","bytes"
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","Figure 3 global gene-lipid network: the edge roster and the published coefficient",26457055
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","Figure 3 global gene-lipid network: the edge roster and the published coefficient",22595687
 "data/RNA/scaled_RNA_1.csv","hepatocyte pseudobulk scaled RNA (split file)",28841571
 "data/RNA/scaled_RNA_2.csv","hepatocyte pseudobulk scaled RNA (split file)",29229723
 "data/RNA/scaled_RNA_3.csv","hepatocyte pseudobulk scaled RNA (split file)",20519603
-"data/metabolomics/Lipid_data_file_JPC_cleaned.csv","cleaned FCG lipid table, one row per mouse",624065
+"data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table, one row per mouse",1079171
 "data/RNA/meta_data_df.csv","RNA sample metadata: gonadal type per sample",28382
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","round-2 knockdown lipid t-table, for the ULM rescoring",69836
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 3G / 4G matched-lipid ULM, for reproduction",201
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17428
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","one Figure 5 zonal network, for the within-sex-by-construction check",873529
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","round-2 knockdown lipid t-table, for the ULM rescoring",59905
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 3F / 3G matched-lipid ULM, for reproduction",200
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17432
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","one Figure 5 zonal network, for the within-sex-by-construction check",750741
 "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv","FCG zone pseudobulk counts, to recompute that network inside one gonad type",5564594

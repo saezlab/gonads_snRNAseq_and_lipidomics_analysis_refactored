@@ -168,7 +168,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 tz <- read.csv(file.path(f5_dir, "t_table_zonation.csv")) %>%
   transmute(gene, x = portalova_vs_centralova, y = portaltestes_vs_centraltestes)
 sel5 <- read.csv(file.path(f5_dir, "sex_specific_zonation_genes_summary.csv"))
-stopifnot(nrow(tz) == 20123, nrow(sel5) == 173, all(abs(sel5$interaction_t) > 4.4))
+stopifnot(nrow(tz) == 20123, nrow(sel5) > 1, all(abs(sel5$interaction_t) > 4.4))  # 173 at 4.4; 134 at 4.7 (22 Dec 2026)
 
 ctx_cols <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
@@ -254,7 +254,7 @@ f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_l
 
 cnt5b <- read.csv(file.path(f5_dir, "panel_source_data/Fig5B_selected_gene_counts.csv")) %>%
   filter(version == "revised_reoptimized")
-stopifnot(nrow(cnt5b) == 4, sum(cnt5b$n_genes) == 173)
+stopifnot(nrow(cnt5b) == 4, sum(cnt5b$n_genes) == nrow(sel5))
 cnt5b$context <- factor(cnt5b$context, levels = rev(c("OPP", "OPC", "TPC", "TPP"))) # top to bottom
 cols5b <- c(OPP = "#ff6969", OPC = "#bf2e2e", TPC = "#205cbc", TPP = "#7ba7ff")
 

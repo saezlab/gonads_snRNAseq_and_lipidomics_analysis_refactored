@@ -3,9 +3,12 @@ msp_zonation_contrasts <- function(io, paths) {
   io$csv(file.path(paths$zone, "ttop_full_long.csv"))
 }
 
-msp_optimized_threshold <- function(metrics) {
-  stopifnot(any(is.finite(metrics$combined_score)))
-  metrics$threshold[which.max(metrics$combined_score)]
+# The published threshold, |sex x zone interaction t| > 4.4 (Workflow 05), which must lie on the
+# plateau of the combined score, within 1% of its maximum.
+msp_selected_threshold <- function(metrics, threshold = 4.4) {
+  row <- which(abs(metrics$threshold - threshold) < 1e-9)
+  stopifnot(length(row) == 1L, metrics$combined_score[row] >= .99 * max(metrics$combined_score, na.rm = TRUE))
+  metrics$threshold[row]
 }
 
 msp_zone_scatter <- function(panel, io, paths) {
@@ -34,7 +37,7 @@ msp_zone_scatter <- function(panel, io, paths) {
   } else {
     data <- io$csv(file.path(paths$zone, "t_table_zonation.csv"))
     selected <- io$csv(file.path(paths$zone, "sex_specific_zonation_genes_summary.csv"))
-    threshold <- msp_optimized_threshold(io$csv(file.path(paths$zone, "optimal_threshold_metrics.csv")))
+    threshold <- msp_selected_threshold(io$csv(file.path(paths$zone, "optimal_threshold_metrics.csv")))
     msp_require(selected, c("category", "interaction_t", "zonation_ovaries_t", "zonation_testes_t"), "gene")
     index <- match(selected$gene, data$gene)
     stopifnot(!anyNA(index), all(abs(selected$interaction_t) > threshold),
@@ -271,9 +274,9 @@ msp_zone_threshold <- function(io, paths) {
   metric <- io$csv(file.path(paths$zone, "optimal_threshold_metrics.csv"))
   thresholds <- io$csv(file.path(paths$zone, "threshold_sensitivity_total.csv"))
   msp_require(thresholds, c("count", "total"), c("threshold", "zonation"))
-  optimum <- msp_optimized_threshold(metric)
+  selected <- msp_selected_threshold(metric)
   totals <- stats::aggregate(count ~ threshold, thresholds, sum)
-  stopifnot(all(thresholds$total == totals$count[match(thresholds$threshold, totals$threshold)]), optimum %in% thresholds$threshold)
+  stopifnot(all(thresholds$total == totals$count[match(thresholds$threshold, totals$threshold)]), any(abs(thresholds$threshold - selected) < 1e-9))
   d <- tidyr::complete(thresholds[c("threshold", "zonation", "count")], threshold, zonation, fill = list(count = 0))
   d$total <- totals$count[match(d$threshold, totals$threshold)]
   d$proportion <- d$count / d$total
@@ -281,14 +284,14 @@ msp_zone_threshold <- function(io, paths) {
   d$zonation <- factor(d$zonation, levels = names(fills))
   p <- ggplot2::ggplot(d, ggplot2::aes(threshold, proportion, fill = zonation)) +
     ggplot2::geom_area(stat = "identity", colour = "black", linewidth = .18) +
-    ggplot2::geom_vline(xintercept = optimum, linetype = "dashed", colour = "#B72626", linewidth = .42) +
-    ggplot2::annotate("text", x = optimum + .22, y = .40, label = paste("Optimum", optimum), hjust = 0,
+    ggplot2::geom_vline(xintercept = selected, linetype = "dashed", colour = "#B72626", linewidth = .42) +
+    ggplot2::annotate("text", x = selected + .22, y = .40, label = paste("Selected", selected), hjust = 0,
       colour = "#B72626", family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_fill_manual(values = fills, labels = c("Periportal", "Both", "Pericentral", "No association"), name = NULL) +
     ggplot2::scale_y_continuous(labels = scales::label_percent()) +
     ggplot2::labs(x = "Absolute interaction t threshold", y = "Share of lipid species") + msp_theme() +
     ggplot2::theme(legend.position = "top")
-  msp_panel(p, list(proportions = d, optimization = metric, selected = subset(metric, threshold == optimum)), 102, 61)
+  msp_panel(p, list(proportions = d, optimization = metric, selected = metric[abs(metric$threshold - selected) < 1e-9, ]), 102, 61)
 }
 
 msp_zonation <- function(panel, io, paths) {

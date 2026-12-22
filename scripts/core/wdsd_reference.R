@@ -39,7 +39,7 @@ wp2_load_reference <- function(root = ".") {
   )
   rna_file <- analysis_path("historical_fcg_zonation_csv",root)
   metadata_file <- analysis_path("historical_fcg_zonation_metadata",root)
-  lipid_file <- file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+  lipid_file <- file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   genotype_file <- file.path(root, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv")
   network_dir <- file.path(analysis_path("historical_fcg05",root),"networks")
   network_paths <- unlist(lapply(definition$archive_stem, function(stem) {
@@ -96,8 +96,8 @@ wp2_load_reference <- function(root = ".") {
     stop("Original scaled zonation RNA must be finite numeric measurements.")
   }
   lipid_table <- read_table(lipid_file)
-  if (!identical(names(lipid_table)[1L], "Unnamed: 0") || ncol(lipid_table) != 1255L) {
-    stop("Expected an original mouse-ID column and 1,254 measured lipidomics features.")
+  if (!identical(names(lipid_table)[1L], "Unnamed: 0") || ncol(lipid_table) != 1070L) {
+    stop("Expected a mouse-ID column and 1,069 FCG lipid species (1,254 before the 22 Dec 2026 lipid re-run).")
   }
   assert_unique(names(lipid_table)[-1L], "Original lipid annotations")
   lipid_mouse <- gsub("-", "_", gsub("-0", "-", lipid_table[[1L]], fixed = TRUE))

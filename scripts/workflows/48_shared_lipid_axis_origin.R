@@ -89,7 +89,10 @@ record <- function(part, quantity, value, detail = NA_character_, source = NA_ch
 }
 
 P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-P_LIP2  <- "data/metabolomics/lipidomics_20250423transfections.csv"
+# Workflow 49 table via the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing the
+# facility merge data/metabolomics/lipidomics_20250423transfections.csv
+P_LIP2  <- "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv"
+source("scripts/core/lipid_crosswalk.R")
 P_FCG   <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
 P_DUP   <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_MAT   <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
@@ -109,7 +112,7 @@ need(P_FCG, "in vivo FCG lipid t statistics, including Testes vs Ovaries")
 need(P_DUP, "the 11 Silencer Select duplex sequences")
 need(P_MAT, "Workflow 45 3'UTR seed-match matrix")
 need(P_CLS, "per-arm gene-level limma classifications (April arms)")
-need(P_T13, "the 173 sex-polarised zonation genes and their contexts")
+need(P_T13, "the Table S13 sex-polarised zonation genes and their contexts")
 need(P_ZREF, "tracked decoupleR zonal ULM scores, for the reproduction check")
 need(P_ARM, "per-arm target expression and knockdown depth")
 need(P_R1, "round-1 lipid limma fits (2025-03-19 and 2025-03-25)")
@@ -340,8 +343,7 @@ record("Q1", "decision: cross-seed enrichment either way (1 = yes)", as.integer(
 # =========================================================================
 cat("\n", strrep("=", 70), "\n[Q2] BATCH EFFECT\n", strrep("=", 70), "\n", sep = "")
 
-raw <- utils::read.csv(P_LIP2, check.names = FALSE, fileEncoding = "UTF-8-BOM",
-                       stringsAsFactors = FALSE)
+raw <- lipid_crosswalk_wide("transfections_hepatocytes_20250423")  # historical column order
 names(raw)[1L] <- "metabolite_name"
 vals <- as.matrix(raw[, -1L, drop = FALSE]); storage.mode(vals) <- "double"
 stopifnot(all(is.finite(vals)), all(vals > 0))
@@ -524,10 +526,11 @@ record("Q3", "Spearman rho, generic 25 March duplex axis vs round-2 shared axis"
 # =========================================================================
 # PART 4 - Q4, the specificity claim with a null
 # =========================================================================
-cat("\n", strrep("=", 70), "\n[Q4] THE 133 OF 173 CLAIM\n", strrep("=", 70), "\n", sep = "")
-
 t13 <- utils::read.csv(P_T13, stringsAsFactors = FALSE)
-stopifnot(nrow(t13) == 173L, all(t13$category %in% names(CONTEXT)))
+# The counts below are read from Table S13 (173 genes at the 4.4 threshold), not fixed.
+N13 <- nrow(t13)
+stopifnot(N13 > 1L, all(t13$category %in% names(CONTEXT)))
+cat("\n", strrep("=", 70), sprintf("\n[Q4] THE MTMR11 SPECIFICITY CLAIM (%d networks)\n", N13), strrep("=", 70), "\n", sep = "")
 gene_context <- stats::setNames(CONTEXT[t13$category], t13$gene)
 weights_from_sif <- function(sif, genes, value_column) {
   sif <- sif[sif$node1 %in% genes & grepl("[(]", sif$node2), ]
@@ -572,9 +575,9 @@ record("Q4", "reproduction of tracked zonal ULM, max abs difference", max_diff,
        sprintf("%d scores", sum(ok)), P_ZREF)
 
 n_sig <- colSums(P < 0.05)
-cat("\nNetworks moved at nominal p < 0.05, out of 173:\n")
+cat(sprintf("\nNetworks moved at nominal p < 0.05, out of %d:\n", N13))
 print(n_sig)
-for (k in KD) record("Q4", sprintf("networks at p < 0.05, si-%s", k), n_sig[[k]], "of 173", P_ZREF)
+for (k in KD) record("Q4", sprintf("networks at p < 0.05, si-%s", k), n_sig[[k]], sprintf("of %d", N13), P_ZREF)
 
 # Where does the Mtmr11 network rank for its own knockdown?
 s_m <- S[, "mtmr11"]
@@ -583,15 +586,15 @@ pct_score <- 100 * (rank_score - 0.5) / length(s_m)
 rank_abs <- rank(-abs(s_m))[["Mtmr11"]]
 pct_abs <- 100 * (rank_abs - 0.5) / length(s_m)
 cat(sprintf("\nThe Mtmr11 network under si-Mtmr11: ULM %.2f\n", s_m[["Mtmr11"]]))
-cat(sprintf("  rank by signed score (1 = most negative): %d of 173, percentile %.1f\n",
-            rank_score, pct_score))
-cat(sprintf("  rank by |score| (1 = strongest):          %d of 173, percentile %.1f\n",
-            rank_abs, pct_abs))
+cat(sprintf("  rank by signed score (1 = most negative): %d of %d, percentile %.1f\n",
+            rank_score, N13, pct_score))
+cat(sprintf("  rank by |score| (1 = strongest):          %d of %d, percentile %.1f\n",
+            rank_abs, N13, pct_abs))
 cat(sprintf("  the same network under si-Cyp2d9: ULM %.2f\n", S[["Mtmr11", "cyp2d9"]]))
 record("Q4", "Mtmr11 network ULM under si-Mtmr11", s_m[["Mtmr11"]], "", P_ZREF)
-record("Q4", "its rank among the 173 by signed score", rank_score, "1 = most negative", P_ZREF)
-record("Q4", "its percentile among the 173 by signed score", pct_score, "", P_ZREF)
-record("Q4", "its rank among the 173 by absolute score", rank_abs, "1 = strongest", P_ZREF)
+record("Q4", "its rank among the Table S13 networks by signed score", rank_score, "1 = most negative", P_ZREF)
+record("Q4", "its percentile among the Table S13 networks by signed score", pct_score, "", P_ZREF)
+record("Q4", "its rank among the Table S13 networks by absolute score", rank_abs, "1 = strongest", P_ZREF)
 record("Q4", "Mtmr11 network ULM under si-Cyp2d9", S[["Mtmr11", "cyp2d9"]], "", P_ZREF)
 
 # How much do the 173 networks overlap?
@@ -606,25 +609,25 @@ wcor_off <- abs(wcor[upper.tri(wcor)])
 ev <- eigen(stats::cor(t(W)), only.values = TRUE)$values
 n_eff <- sum(ev)^2 / sum(ev^2)
 n_distinct_sets <- length(unique(apply(memb, 1L, function(v) paste(which(v), collapse = ","))))
-cat(sprintf("\nOverlap among the 173 networks:\n"))
-cat(sprintf("  distinct lipid membership sets among the 173: %d\n", n_distinct_sets))
+cat(sprintf("\nOverlap among the %d networks:\n", N13))
+cat(sprintf("  distinct lipid membership sets among the %d: %d\n", N13, n_distinct_sets))
 cat(sprintf("  set size: %d-%d lipids\n", min(sizes), max(sizes)))
 cat(sprintf("  pairwise Jaccard of lipid membership: min %.3f, median %.3f\n",
             min(jac_off), stats::median(jac_off)))
 if (n_distinct_sets == 1L)
-  cat("  -> the 173 'networks' are 173 WEIGHTINGS of one and the same lipid set,\n     not 173 different lipid sets. Jaccard cannot separate them.\n")
+  cat(sprintf("  -> the %d 'networks' are %d WEIGHTINGS of one and the same lipid set,\n     not %d different lipid sets. Jaccard cannot separate them.\n", N13, N13, N13))
 cat(sprintf("  median |correlation| between weight vectors: %.3f\n", stats::median(wcor_off)))
-cat(sprintf("  effective number of independent networks:    %.1f of 173\n", n_eff))
-record("Q4", "distinct lipid membership sets among the 173 networks", n_distinct_sets,
+cat(sprintf("  effective number of independent networks:    %.1f of %d\n", n_eff, N13))
+record("Q4", "distinct lipid membership sets among the Table S13 networks", n_distinct_sets,
        sprintf("each of %d lipids", sizes[[1L]]), P_T13)
-record("Q4", "median pairwise Jaccard, lipid membership of the 173 networks",
+record("Q4", "median pairwise Jaccard, lipid membership of the Table S13 networks",
        stats::median(jac_off), sprintf("min %.3f; identical membership by construction",
                                        min(jac_off)), P_T13)
 record("Q4", "median absolute correlation between network weight vectors",
        stats::median(wcor_off), "", P_T13)
-record("Q4", "effective number of independent networks", n_eff, "participation ratio of 173", P_T13)
+record("Q4", "effective number of independent networks", n_eff, sprintf("participation ratio of %d", N13), P_T13)
 
-# Permutation null for "how many of 173 does a perturbation of this magnitude move".
+# Permutation null for "how many of the Table S13 networks does a perturbation of this magnitude move".
 perm_count <- function(labels_fun) {
   vapply(seq_len(NPERM), function(i) {
     yp <- matrix(s_perm_source[labels_fun()], ncol = 1L)
@@ -642,17 +645,17 @@ within_class <- perm_count(function() {
 })
 summarise_null <- function(x, label) {
   p_emp <- (1 + sum(x >= n_sig[["mtmr11"]])) / (length(x) + 1)
-  cat(sprintf("  %-22s median %3.0f, 95%% interval %3.0f-%3.0f, P(>= 133) = %.4f\n",
-              label, stats::median(x), stats::quantile(x, .025), stats::quantile(x, .975), p_emp))
+  cat(sprintf("  %-22s median %3.0f, 95%% interval %3.0f-%3.0f, P(>= %d) = %.4f\n",
+              label, stats::median(x), stats::quantile(x, .025), stats::quantile(x, .975), n_sig[["mtmr11"]], p_emp))
   record("Q4", sprintf("permutation null (%s): median networks at p < 0.05", label),
          stats::median(x), sprintf("95%% interval %.0f-%.0f, %d draws",
                                    stats::quantile(x, .025), stats::quantile(x, .975), length(x)), P_KD)
-  record("Q4", sprintf("permutation null (%s): P(count >= observed 133)", label), p_emp,
+  record("Q4", sprintf("permutation null (%s): P(count >= observed %d)", label, n_sig[["mtmr11"]]), p_emp,
          sprintf("%d draws", length(x)), P_KD)
   p_emp
 }
 cat(sprintf("\nPermutation null, %d draws, si-Mtmr11 t values reshuffled over lipids\n", NPERM))
-cat(sprintf("(observed: %d of 173):\n", n_sig[["mtmr11"]]))
+cat(sprintf("(observed: %d of %d):\n", n_sig[["mtmr11"]], N13))
 p_free <- summarise_null(free, "free permutation")
 p_class <- summarise_null(within_class, "within lipid class")
 

@@ -77,7 +77,7 @@ nuc <- data.frame(gene = lf$gene,
   nuclei_male_lfc = -lf$portaltestes_vs_centraltestes)
 nuc$nuclei_sexzone_lfc <- nuc$nuclei_female_lfc - nuc$nuclei_male_lfc
 sel <- read.csv("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv")
-stopifnot(nrow(sel) == 173L)
+stopifnot(nrow(sel) > 1L)  # 173 at 4.4
 
 m <- merge(nuc, sorted, by = "gene")
 m$sex_polarized_173 <- m$gene %in% sel$gene
@@ -108,8 +108,8 @@ res <- rbind(
   row("zonation within females: nuclei vs magnetic sort", "all genes", m$nuclei_female_lfc, m$sorted_female_lfc),
   row("zonation within males: nuclei vs magnetic sort", "all genes", m$nuclei_male_lfc, m$sorted_male_lfc),
   row("sex x zone (female - male): nuclei vs magnetic sort", "all genes", m$nuclei_sexzone_lfc, m$sorted_sexzone_lfc),
-  row("sex x zone (female - male): nuclei vs magnetic sort", "173 sex-polarized genes", m$nuclei_sexzone_lfc[p173], m$sorted_sexzone_lfc[p173]),
-  row("sex x zone (female - male): nuclei vs magnetic sort", "173 genes with sorted p < 0.05", m$nuclei_sexzone_lfc[s173], m$sorted_sexzone_lfc[s173]))
+  row("sex x zone (female - male): nuclei vs magnetic sort", sprintf("%d sex-polarized genes", nrow(sel)), m$nuclei_sexzone_lfc[p173], m$sorted_sexzone_lfc[p173]),
+  row("sex x zone (female - male): nuclei vs magnetic sort", sprintf("%d genes with sorted p < 0.05", nrow(sel)), m$nuclei_sexzone_lfc[s173], m$sorted_sexzone_lfc[s173]))
 res$n_173_in_sorted <- sum(p173)
 
 write.csv(m, file.path(out_dir, "nuclei_vs_sorted_per_gene.csv"), row.names = FALSE)

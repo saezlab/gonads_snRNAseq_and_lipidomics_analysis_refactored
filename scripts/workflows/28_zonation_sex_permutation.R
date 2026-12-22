@@ -24,8 +24,10 @@ suppressPackageStartupMessages(library(limma))
 ZP_RNA <- "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
 ZP_META <- "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv"
 ZP_LEVELS <- c("Pericentral_Ovaries", "Periportal_Ovaries", "Pericentral_Testes", "Periportal_Testes")
+# Threshold of Workflow 05 (4.4). --threshold= tests another value, e.g. 4.7, the maximum of its score.
 ZP_THRESHOLD <- 4.4
-ZP_EXPECTED <- c(TPC = 93L, TPP = 39L, OPC = 17L, OPP = 24L)
+ZP_EXPECTED_BY_THRESHOLD <- list("4.4" = c(TPC = 93L, TPP = 39L, OPC = 17L, OPP = 24L),
+  "4.7" = c(TPC = 66L, TPP = 32L, OPC = 16L, OPP = 20L))
 
 zp_inputs <- function() {
   x <- as.matrix(utils::read.csv(ZP_RNA, row.names = 1, check.names = FALSE))
@@ -69,7 +71,7 @@ zp_permutations <- function(inp, n, seed, correlation) {
   out <- vector("list", n)
   for (i in seq_len(n)) {
     g <- stats::setNames(sample(unname(inp$gonad)), mice)
-    s <- zp_select(zp_fit(inp, g, correlation)$t)
+    s <- zp_select(zp_fit(inp, g, correlation)$t, ZP_THRESHOLD)
     out[[i]] <- data.frame(permutation = i, n_selected = nrow(s),
       n_relabelled = sum(g != inp$gonad), TPC = sum(s$context == "TPC"), TPP = sum(s$context == "TPP"),
       OPC = sum(s$context == "OPC"), OPP = sum(s$context == "OPP"))
@@ -80,23 +82,27 @@ zp_permutations <- function(inp, n, seed, correlation) {
 
 run_zonation_permutation <- function(args = commandArgs(TRUE)) {
   usage <- paste("Rscript scripts/workflows/28_zonation_sex_permutation.R",
-    "--validate-only | --output=FRESH_DIR [--permutations=200] [--seed=20261212] [--fixed-correlation]")
+    "--validate-only | --output=FRESH_DIR [--threshold=4.4] [--permutations=200] [--seed=20261212] [--fixed-correlation]")
   if (identical(args, "--help")) return(cat(usage, "\n"))
   validate <- identical(args, "--validate-only")
   opt <- function(key, default) {
     v <- args[startsWith(args, paste0(key, "="))]
     if (length(v)) sub("^[^=]*=", "", v) else default
   }
-  known <- grepl("^--(output|permutations|seed)=.+$", args) | args %in% c("--validate-only", "--fixed-correlation")
+  known <- grepl("^--(output|permutations|seed|threshold)=.+$", args) | args %in% c("--validate-only", "--fixed-correlation")
   if (!all(known) || (!validate && !any(startsWith(args, "--output=")))) stop(usage, call. = FALSE)
+  ZP_THRESHOLD <<- as.numeric(opt("--threshold", ZP_THRESHOLD))
+  expected <- ZP_EXPECTED_BY_THRESHOLD[[format(ZP_THRESHOLD)]]
+  if (is.null(expected)) stop("No expected selection recorded for threshold ", ZP_THRESHOLD, call. = FALSE)
   inp <- zp_inputs()
   obs <- zp_fit(inp, inp$gonad)
-  sel <- zp_select(obs$t)
-  counts <- table(factor(sel$context, levels = names(ZP_EXPECTED)))
+  sel <- zp_select(obs$t, ZP_THRESHOLD)
+  counts <- table(factor(sel$context, levels = names(expected)))
   print(counts)
-  if (nrow(sel) != 173L || !all(counts[names(ZP_EXPECTED)] == ZP_EXPECTED))
-    stop("Observed 173-gene selection no longer reproduces", call. = FALSE)
-  message("Observed: 173 genes (93 TPC, 39 TPP, 17 OPC, 24 OPP); within-mouse correlation ", round(obs$correlation, 4))
+  if (nrow(sel) != sum(expected) || !all(counts[names(expected)] == expected))
+    stop("Observed ", sum(expected), "-gene selection at |t| > ", ZP_THRESHOLD, " no longer reproduces", call. = FALSE)
+  message("Observed: ", nrow(sel), " genes at |t| > ", ZP_THRESHOLD, " (", paste(names(expected), expected, collapse = ", "),
+    "); within-mouse correlation ", round(obs$correlation, 4))
   if (validate) return(invisible(sel))
 
   output <- analysis_assert_not_approved_output(opt("--output", NA))

@@ -946,16 +946,37 @@ stability_data <- sensitivity_df %>%
 # Compute combined score and find optimal threshold
 optimal_metrics <- entropy_by_threshold %>%
   dplyr::left_join(stability_data, by = "threshold") %>%
+  dplyr::arrange(threshold) %>%
+  # Stability is symmetric from 21 Dec 2026: the share of lipids whose zonation category changes
+  # on stepping INTO this threshold (prop_changed, from the previous grid value) and OUT of it
+  # (to the next grid value), averaged. The earlier one-sided form counted only the step in, so a
+  # threshold right after a large reclassification scored as maximally stable: after lipid
+  # deduplication 5.5 (one change, after 90 at 5.4) became the argmax on a 0.0005 margin. The
+  # symmetric form reproduces the published 4.4 on the pre-deduplication data and has the same
+  # argmax for windows of +-1, +-2 and +-3 grid steps. stability_one_sided keeps the old term.
   dplyr::mutate(
-    stability = 1 - prop_changed,
+    stability_one_sided = 1 - prop_changed,
+    stability = 1 - (prop_changed + dplyr::coalesce(dplyr::lead(prop_changed), 0)) / 2,
     specificity = 1 - prop_both,
     combined_score = entropy_associated * stability * prop_associated * specificity^3
   )
 
 optimal_idx <- which.max(optimal_metrics$combined_score)
 optimal_threshold <- optimal_metrics$threshold[optimal_idx]
+# The zonation threshold is fixed at |t| > 4.4 (James, 22 Dec 2026). The combined score is a plateau:
+# 4.4-4.8 all lie within 1% of its maximum (4.4 scores 0.2660, the maximum is 0.2684 at 4.7), and the
+# 134 genes at 4.7 are a subset of the 173 at 4.4. The metrics table and Figure S24A still show the
+# whole curve. FCG05_ZONATION_THRESHOLD=<value> tests another grid value; "argmax" takes the maximum.
+.fixed_threshold <- Sys.getenv("FCG05_ZONATION_THRESHOLD", "4.4")
+if (!identical(.fixed_threshold, "argmax")) {
+  .fixed_threshold <- as.numeric(.fixed_threshold)
+  stopifnot(!is.na(.fixed_threshold), any(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9))
+  cat("\n  Score maximum at", optimal_threshold, "; threshold used:", .fixed_threshold, "\n")
+  optimal_idx <- which(abs(optimal_metrics$threshold - .fixed_threshold) < 1e-9)
+  optimal_threshold <- optimal_metrics$threshold[optimal_idx]
+}
 
-cat("\n  Optimal threshold:", optimal_threshold, "\n")
+cat("\n  Selected threshold:", optimal_threshold, "\n")
 cat("  At this threshold:\n")
 cat("    - Entropy (associated):", round(optimal_metrics$entropy_associated[optimal_idx], 3), "\n")
 cat("    - Stability:", round(optimal_metrics$stability[optimal_idx], 3), "\n")

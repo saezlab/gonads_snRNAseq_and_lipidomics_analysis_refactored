@@ -33,11 +33,10 @@ never merged: MS-DIAL already aligned them as separate peaks.
 
 Features are visited from the highest mean QC intensity down; each is kept unless it
 is one compound with a feature already kept, so every compound keeps its most intense
-ion (James's "keep the higher QC" rule) for its VALUES. Its NAME is the most
-structurally resolved annotation in its group (most acyl chains resolved), so a
-sum-composition [M+Na]+ ion that wins on intensity still carries the chain-resolved
-name its negative-mode acetate partner was given; ties keep the kept ion's own name.
-A name that another kept feature already carries is not borrowed.
+ion ("keep the higher QC", the facility's own rule) with that ion's values AND its own
+MS-DIAL name. Names are never taken from a merged partner (James, 22 December 2026:
+within an experiment the facility's annotation has priority; this module only
+deduplicates). Between experiments the FCG liver run is the reference (Workflow 50).
 
 Separate peaks that share one annotation (e.g. n-3 vs n-6 22:5 isomers) fall under
 (1) and keep one row, as before; peaks with different annotations that do not
@@ -68,6 +67,24 @@ def is_internal_standard(name, ontology=""):
     return str(name).startswith("IS") or str(ontology) == "IS"
 
 
+# MS-DIAL files a few annotations under ontology "Others". Each was reviewed by hand
+# (21 Dec 2026, every experiment): a nucleotide sugar and a plasticiser are not lipids
+# and are removed; the tentative sphinganine is a sphingoid base and is kept as SPB.
+# Workflow 49 stops on any "Others" annotation not listed here, so a new one is
+# reviewed before it can reach an analysis.
+NON_LIPID_PREFIXES = (
+    "Uridine-5-diphosphoacetylglucosamine",  # UDP-GlcNAc, nucleotide sugar (FCG liver, neg)
+    "Dioctyl phthalate",                     # plasticiser contaminant (transfections 23 Apr, pos)
+)
+OTHERS_LIPID_CLASS = {
+    "C18-Sphinganine*": "SPB",  # tentative (Bernie's asterisk), CSB335 pos; RT 2.41, not the SPB 18:0;O2 peak
+}
+
+
+def is_non_lipid(name):
+    return str(name).strip().startswith(NON_LIPID_PREFIXES)
+
+
 def is_isotope_labelled(name):
     return re.search(r"\([dD][0-9]+\)|\b[0-9]+[Cc]\b", str(name)) is not None
 
@@ -75,14 +92,6 @@ def is_isotope_labelled(name):
 def annotation(name):
     """The most resolved name MS-DIAL gives: the text after the last '|'."""
     return str(name).split("|")[-1].strip()
-
-
-def resolution(name):
-    """Number of resolved acyl/alkyl chains in an annotation (vacant 0:0 not counted)."""
-    a = annotation(name)
-    tail = a.split(" ", 1)[1] if " " in a else ""
-    chains = [c for c in re.split(r"[_/]", tail) if c and not c.startswith("0:0")]
-    return len(chains) if re.search(r"[_/]", tail) else (1 if tail else 0)
 
 
 def offset_pairs(features):
@@ -125,9 +134,9 @@ def deduplicate(features):
     """features: list of dicts with keys id, name, formula, adduct, rt, avg_qc
     (and optionally ontology). Adds 'mode', 'fate' and 'duplicate_of' to each and
     returns (features, n_offset_pairs). fate is one of kept, unannotated,
-    internal_standard, isotope_labelled, duplicate_same_name_lower_QC,
+    internal_standard, isotope_labelled, non_lipid, duplicate_same_name_lower_QC,
     duplicate_coeluting_lower_QC. Kept features also get 'lipid', the annotation the
-    row is reported under, and 'name_from', the id of the feature that name came from."""
+    row is reported under (its own), and 'name_from', its own id."""
     for f in features:
         f["mode"] = ion_mode(f["adduct"])
         f["duplicate_of"] = ""
@@ -139,6 +148,8 @@ def deduplicate(features):
             f["fate"] = "internal_standard"
         elif is_isotope_labelled(f["name"]):
             f["fate"] = "isotope_labelled"
+        elif is_non_lipid(f["name"]):
+            f["fate"] = "non_lipid"
         else:
             f["fate"] = ""
     live = [f for f in features if f["fate"] == ""]
@@ -159,16 +170,6 @@ def deduplicate(features):
         by_name[annotation(f["name"])] = f
         if f["formula"]:
             by_formula.setdefault(f["formula"], []).append(f)
-    members = {}
-    for f in features:
-        if f["fate"].startswith("duplicate"):
-            members.setdefault(f["duplicate_of"], []).append(f)
-    taken = {annotation(k["name"]) for k in kept}
     for k in kept:
         k["lipid"], k["name_from"] = annotation(k["name"]), k["id"]
-        best = max(members.get(k["id"], []), key=lambda d: (resolution(d["name"]), d["avg_qc"]), default=None)
-        if best is not None and resolution(best["name"]) > resolution(k["name"]) and annotation(best["name"]) not in taken:
-            taken.discard(k["lipid"])
-            k["lipid"], k["name_from"] = annotation(best["name"]), best["id"]
-            taken.add(k["lipid"])
     return features, len(pairs)

@@ -1,18 +1,18 @@
 "part","quantity","value","detail"
-"0_correction","zonal edges compared",21318,"data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
-"0_correction","max absolute difference",1.16573417585641e-15,"exact to 1e-10: tracked matrix reproduces the published weights"
+"0_correction","zonal edges compared",18173,"data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
+"0_correction","max absolute difference",1.50657264441634e-13,"exact to 1e-10: tracked matrix reproduces the published weights"
 "0_correction","correlation with published weights",1,NA
-"reproduction","max |recomputed - tracked| pooled r",1.0100427438875e-15,"636732 edges"
-"2_axis_explains","R^2 of pooled r on the sex axis",0.716577445728177,"all tracked edges"
-"2_axis_explains","median |r_within|",0.0882739,"all tracked edges"
-"2_axis_explains","share of edges whose sign the axis gives",0.79950748509577,"all tracked edges"
-"2_axis_explains","R^2 of pooled r on the sex axis",0.953898108429845,"displayed edges (|r| >= 0.65)"
-"2_axis_explains","median |r_within|",0.0495177,"displayed edges (|r| >= 0.65)"
-"2_axis_explains","share of edges whose sign the axis gives",0.996182634730539,"displayed edges (|r| >= 0.65)"
-"3_topology","displayed edges recovered by the axis ranking",9351,"70.0% of 13360; 33.4-fold over the 280 expected by chance"
-"3_topology","Jaccard index, axis ranking vs displayed set",0.538372963325465,NA
-"4_range","median lambda, genes",0.0732016663684903,"57 of 769 genes above 0.5"
-"4_range","median lambda, lipids",0.299473497192928,"227 of 828 lipids above 0.5"
+"reproduction","max |recomputed - tracked| pooled r",1.09690034832965e-13,"540796 edges"
+"2_axis_explains","R^2 of pooled r on the sex axis",0.720621920807133,"all tracked edges"
+"2_axis_explains","median |r_within|",0.08840935,"all tracked edges"
+"2_axis_explains","share of edges whose sign the axis gives",0.802572504234499,"all tracked edges"
+"2_axis_explains","R^2 of pooled r on the sex axis",0.955925360368518,"displayed edges (|r| >= 0.65)"
+"2_axis_explains","median |r_within|",0.0498543,"displayed edges (|r| >= 0.65)"
+"2_axis_explains","share of edges whose sign the axis gives",0.996977076160887,"displayed edges (|r| >= 0.65)"
+"3_topology","displayed edges recovered by the axis ranking",8314,"69.8% of 11909; 31.7-fold over the 262 expected by chance"
+"3_topology","Jaccard index, axis ranking vs displayed set",0.53624871001032,NA
+"4_range","median lambda, genes",0.0761188034302605,"57 of 766 genes above 0.5"
+"4_range","median lambda, lipids",0.31543442262353,"201 of 706 lipids above 0.5"
 "4_range","Cyp2b9: between-sex difference / within-sex SD",15.4883669278886,"lambda 0.984; within-sex SD 0.188 log2"
 "4_range","Cyp2c38: between-sex difference / within-sex SD",5.15291609164821,"lambda 0.874; within-sex SD 0.334 log2"
 "4_range","Cyp2d9: between-sex difference / within-sex SD",8.07237356565351,"lambda 0.945; within-sex SD 0.365 log2"
@@ -20,15 +20,15 @@
 "4_range","Scd1: between-sex difference / within-sex SD",0.853216421476272,"lambda 0.160; within-sex SD 1.220 log2"
 "4_range","Sgms1: between-sex difference / within-sex SD",1.92076312574949,"lambda 0.492; within-sex SD 0.391 log2"
 "4_range","Elovl1: between-sex difference / within-sex SD",1.65927592629803,"lambda 0.419; within-sex SD 0.435 log2"
-"5_chromosome","median lambda_chromosome, genes (ovaries)",0.0379646972231258,NA
-"5_chromosome","median lambda_chromosome, genes (testes)",0.0174418964869737,NA
-"5_chromosome","median lambda_chromosome, lipids (ovaries)",0.0363762814653386,NA
-"5_chromosome","median lambda_chromosome, lipids (testes)",0.0121460785073827,NA
-"5_chromosome","median lambda_gonad, genes",0.0732016663684903,NA
-"5_chromosome","median lambda_gonad, lipids",0.299473497192928,NA
-"5_chromosome","correlation of the two chromosomal axes across edges",-0.021952909512214,NA
-"5_chromosome","correlation of the chromosomal (ovaries) and gonadal axes",-0.00886430186369095,NA
-"5_chromosome","correlation of the chromosomal (testes) and gonadal axes",-0.00221854731553656,NA
-"5_chromosome","R^2 of pooled r on the gonadal axis alone",0.717189128229553,"630936 edges"
-"5_chromosome","R^2 adding both chromosomal axes",0.725892910031838,"630936 edges"
-"5_chromosome","edges consistent in both gonads at |r| >= 0.4",13224,"1419 of them are displayed in Figure 3"
+"5_chromosome","median lambda_chromosome, genes (ovaries)",0.0386402429938357,NA
+"5_chromosome","median lambda_chromosome, genes (testes)",0.0173077305376343,NA
+"5_chromosome","median lambda_chromosome, lipids (ovaries)",0.0422019325938429,NA
+"5_chromosome","median lambda_chromosome, lipids (testes)",0.0121220207441565,NA
+"5_chromosome","median lambda_gonad, genes",0.0761188034302605,NA
+"5_chromosome","median lambda_gonad, lipids",0.31543442262353,NA
+"5_chromosome","correlation of the two chromosomal axes across edges",-0.0241138918604103,NA
+"5_chromosome","correlation of the chromosomal (ovaries) and gonadal axes",-0.00854082486327278,NA
+"5_chromosome","correlation of the chromosomal (testes) and gonadal axes",-0.00114042812048834,NA
+"5_chromosome","R^2 of pooled r on the gonadal axis alone",0.721253068937173,"535854 edges"
+"5_chromosome","R^2 adding both chromosomal axes",0.729890198664379,"535854 edges"
+"5_chromosome","edges consistent in both gonads at |r| >= 0.4",11617,"1243 of them are displayed in Figure 3"

@@ -9,7 +9,7 @@ test_cf453_manuscript_panels <- function() {
   e <- cf453_manuscript_figure6e(lipids, edges)
 
   stopifnot(
-    identical(as.integer(table(b$source$category)), c(9L, 2L, 0L, 5L, 1113L)),
+    identical(as.integer(table(b$source$category)), c(9L, 2L, 0L, 5L, 950L)),  # 1113 "other" before the 22 Dec 2026 deduplication
     nrow(e$source) == 24L, all(table(e$source$context) == 6L)
   )
   e_layers <- ggplot2::ggplot_build(e$plot)$data

@@ -13,6 +13,10 @@ different peaks (chain isomers). Retention time is the independent check.
 Rule, per experiment E against the FCG liver run (fcg_liver_csb126), per ion mode:
   1. RT map: LOWESS (frac 0.3, 3 robustifying iterations) of RT_E - RT_FCG on RT_FCG, over anchor
      ions with the same annotation and adduct, each unique in both runs.
+     Class offset (22 Dec 2026): lipid classes sit off that curve by a near-constant amount (SM
+     +0.03 to +0.10 min in every run; PI/PS/PG/SM +0.04 to +0.10 in 23 Apr 2025, where 35-52% of
+     their same-name anchors failed RT_TOL). The median residual of each class with >= 5 anchors
+     in that mode is subtracted from every pair of that class (class of the FCG ion).
   2. Ion pairs: an E ion and an FCG ion pair up when they have the same neutral formula and their
      RT residual after the map is <= 0.10 min (RT_TOL; calibrated 21 Dec 2026 on all 11 runs:
      same-name pairs fall off steadily to 0.10, different-name pairs have their trough at
@@ -37,10 +41,13 @@ Output (--output; --promote copies lipid_crosswalk.csv to data/lipidomics/):
                                fcg_lipid, fcg_in_matrix, n_ion_pairs, rt_residual_min, ...
   lipid_crosswalk_ion_pairs.csv every ion pair within RT_TOL
   lipid_crosswalk_rt_map.csv    the LOWESS map per experiment and mode, on a 0.1 min grid
+  lipid_crosswalk_class_offsets.csv  per experiment, mode and class (>= MIN_CLASS_ANCHORS anchors):
+                               median anchor residual off the LOWESS map, subtracted before RT_TOL
   lipid_crosswalk_summary.csv   counts per experiment and status
 Run from the repository root:
   python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_crosswalk_YYYYMMDD [--promote]
 """
+import hashlib
 import argparse
 import os
 import re
@@ -57,6 +64,7 @@ REF = "fcg_liver_csb126"
 RT_TOL = 0.10
 LOWESS_FRAC, LOWESS_IT = 0.3, 3
 MIN_ANCHORS = 30
+MIN_CLASS_ANCHORS = 5  # a class needs this many unique same-name anchors for its own offset
 
 P = argparse.ArgumentParser()
 P.add_argument("--output", required=True)
@@ -72,6 +80,11 @@ def matrix_name(lipid):
     """CLASS(chains), the naming of the FCG matrix (Workflow 31 lipid_name)."""
     m = re.match(r"^(\S+) (.+)$", lipid)
     return f"{m.group(1)}({m.group(2)})" if m else lipid
+
+
+def lipid_class(names):
+    """Class token of an MS-DIAL annotation (the text before the first space or bracket)."""
+    return pd.Series(names, dtype=str).str.extract(r"^([^ (]+)", expand=False).values
 
 
 def ions(exp):
@@ -92,7 +105,7 @@ matrix = pd.read_csv(os.path.join(SRC, REF, f"{REF}_matrix.csv"), nrows=0).colum
 in_matrix = set(matrix)
 fcg_names = set(fcg_lipids.lipid)
 
-rows, pair_tables, maps, summary = [], [], [], []
+rows, pair_tables, maps, summary, class_offsets = [], [], [], [], []
 for exp in experiments:
     oth = ions(exp)
     lipids = sorted(set(oth.reported_as))
@@ -116,7 +129,17 @@ for exp in experiments:
                                       shift_min=np.interp(grid, fit[:, 0], fit[:, 1]), n_anchors=len(anc))))
         f = a.merge(b, on="formula", suffixes=("_r", "_o"))
         f = f[f.formula.notna() & (f.formula != "nan")]
-        f["res"] = f.rt_min_o - f.rt_min_r - np.interp(f.rt_min_r, fit[:, 0], fit[:, 1])
+        # classes elute off the global curve by a small constant (SM late in every run; PI/PS/PG
+        # late in 23 Apr 2025): the median anchor residual of each class with enough anchors is
+        # taken off before the tolerance, so a class-wide offset does not read as a different peak
+        anc["cls"] = lipid_class(anc.ann)
+        anc["res"] = anc.rt_min_o - anc.rt_min_r - np.interp(anc.rt_min_r, fit[:, 0], fit[:, 1])
+        n_cls = anc.groupby("cls").res.size()
+        offset = anc.groupby("cls").res.median()[n_cls >= MIN_CLASS_ANCHORS]
+        class_offsets.append(pd.DataFrame(dict(experiment=exp, ion_mode=mode, lipid_class=offset.index,
+                                               offset_min=offset.values, n_anchors=n_cls[offset.index].values)))
+        f["res"] = (f.rt_min_o - f.rt_min_r - np.interp(f.rt_min_r, fit[:, 0], fit[:, 1])
+                    - pd.Series(lipid_class(f.ann_r)).map(offset).fillna(0.0).values)
         tested_far.update(zip(f.reported_as_o[f.res.abs() > RT_TOL], f.reported_as_r[f.res.abs() > RT_TOL]))
         near = f[f.res.abs() <= RT_TOL].assign(experiment=exp, ion_mode=mode)
         pairs.append(near)
@@ -191,9 +214,24 @@ cw["rename_level"] = [rename_level(l, f) if s == "rt_matched_renamed" else ""
 cw = cw[["experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "status", "rename_level", "fcg_lipid",
          "fcg_in_matrix", "n_ion_pairs", "rt_residual_min", "n_fcg_candidates"]]
 # a name_conflict lipid keeps its own name, but that name is an FCG name: make it distinct so no
-# downstream join can pair it with the FCG lipid of the same name
+# downstream join can pair it with the FCG lipid of the same name ("@experiment", no space, so
+# the legacy space-to-bracket renaming leaves it intact)
+# Experiments processed as one MS-DIAL alignment (identical feature annotation, e.g. the 19 and
+# 25 March 2025 transfection rounds) carry one peak under one name, so they share the tag: the
+# first experiment of the group (22 Dec 2026; per-experiment tags split the March rounds' joins).
+def alignment_fingerprint(exp):
+    t = pd.read_csv(os.path.join(SRC, exp, f"{exp}_lipids.csv"), dtype=str)
+    cols = ["lipid", "ion_mode", "adduct", "metabolite_name", "alignment_id", "rt_min", "mz", "formula"]
+    return hashlib.sha256(t[cols].to_csv(index=False).encode()).hexdigest()
+
+
+fingerprint = {e: alignment_fingerprint(e) for e in cw.experiment.unique()}
+tag = {e: min(x for x in fingerprint if fingerprint[x] == fingerprint[e]) for e in fingerprint}
+for e in sorted(fingerprint):
+    if tag[e] != e:
+        print(f"{e}: same MS-DIAL alignment as {tag[e]}, shares its conflict tag")
 clash = cw.status.isin(["name_conflict", "conflict_target_taken"]) & cw.canonical_lipid.isin(fcg_names)
-cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + " [" + cw.loc[clash, "experiment"] + "]"
+cw.loc[clash, "canonical_lipid"] = cw.loc[clash, "canonical_lipid"] + "@" + cw.loc[clash, "experiment"].map(tag)
 cw.loc[clash, "canonical_matrix_name"] = cw.loc[clash, "canonical_lipid"].map(matrix_name)
 for exp, g in cw.groupby("experiment"):
     assert not g.lipid.duplicated().any()
@@ -203,6 +241,7 @@ for exp, g in cw.groupby("experiment"):
 cw.to_csv(os.path.join(out, "lipid_crosswalk.csv"), index=False)
 pd.concat(pair_tables).to_csv(os.path.join(out, "lipid_crosswalk_ion_pairs.csv"), index=False)
 pd.concat(maps).to_csv(os.path.join(out, "lipid_crosswalk_rt_map.csv"), index=False)
+pd.concat(class_offsets).to_csv(os.path.join(out, "lipid_crosswalk_class_offsets.csv"), index=False)
 s = cw.pivot_table(index="experiment", columns="status", values="lipid", aggfunc="count", fill_value=0)
 s["lipids"] = s.sum(axis=1)
 s["matched_to_fcg"] = cw[cw.fcg_lipid.notna()].groupby("experiment").size().reindex(s.index, fill_value=0)

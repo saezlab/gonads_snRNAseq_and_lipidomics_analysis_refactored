@@ -1,11 +1,11 @@
 "file","used_for","bytes"
 "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv","tracked FCG zone matrix: 20,123 genes x 86 zone pseudobulks",30770784
 "data/RNA/zonation/current/fcg/meta_data_df_zonation.csv","zone pseudobulk metadata: mouse, zone and gonad per profile",5356
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv","published zonation t table, for the reproduction check",2600588
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the 173 published sex-polarised zonation genes",17428
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv","published optimal-threshold metrics, for the published threshold",14731
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv","published lipid category matrix, for the gonad bias of each lipid",61966
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv","published Figure 5C proportions",7044
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv","published zonation t table, for the reproduction check",2598476
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the 173 published sex-polarised zonation genes",17432
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/optimal_threshold_metrics.csv","published optimal-threshold metrics, for the published threshold",16299
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/lipid_category_binary_matrix.csv","published lipid category matrix, for the gonad bias of each lipid",55603
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv","published Figure 5C proportions",7773
 "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv","per-mouse pericentral fraction, the covariate",27710
 "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz","per-nucleus continuous zonation score, 280,620 nuclei",14405451
-"data/metabolomics/Lipid_data_file_JPC_cleaned.csv","cleaned FCG lipid table",624065
+"data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table",1079171

@@ -4,11 +4,9 @@
 # BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half
 # brings the acidic phospholipids - PA, PI, PS, PG - and cardiolipin into the figure.
 #
-# The modes are merged, not shown side by side: where a lipid was measured in both, the
-# ion with the higher mean QC intensity is kept and the other is dropped, so no species
-# is counted twice (James, 21 December 2026). ekd_merge() does this, the same function
-# the CSB334 fit uses. One row per lipid class, over 965 lipids; 262 duplicate ions were
-# dropped on the way in.
+# The modes are merged, not shown side by side: Workflow 49 keeps one row per lipid, the ion
+# with the higher mean QC intensity (James, 21 December 2026). One row per lipid class,
+# over 799 lipids.
 #
 # Per class and knockdown arm: the median log2 fold change against Control (blocked
 # limma, scripts/reports/csb336_lipidomics_fit.R), the interquartile range, and the
@@ -76,7 +74,7 @@ plot <- ggplot(summary_tbl, aes(x = median_logFC, y = lipid_class)) +
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 files <- manuscript_panel_graphics(plot, file.path(OUT_DIR, "FigureS16A"),
   width = 180, height = 76)
-utils::write.csv(summary_tbl, file.path(OUT_DIR, "FigureS16A_source_data.csv"), row.names = FALSE)
+utils::write.csv(summary_tbl, file.path(dirname(FIT), "FigureS16A_source_data.csv"), row.names = FALSE)
 message("wrote ", paste(files, collapse = ", "))
 message(sprintf("%d classes x %d arms; %d of %d merged lipids summarised",
   nlevels(summary_tbl$lipid_class), length(arm_order),

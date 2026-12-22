@@ -76,7 +76,9 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
     if (!requireNamespace(package, quietly = TRUE)) stop("Missing package: ", package)
   }
   input_paths <- c(
-    lipidomics = file.path(root, "data/metabolomics/wdsd/lipidomics_cf453.csv"),
+    # 22 Dec 2026 (task 28/30): deduplicated Workflow 49 table + crosswalk names, replacing the
+    # facility merge data/metabolomics/wdsd/lipidomics_cf453.csv
+    lipidomics = file.path(root, "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv"),
     hepatocytes = analysis_path("wdsd_hepatocytes_transport",root),
     zonation = analysis_path("current_wdsd_zonation_transport",root)
   )
@@ -93,8 +95,8 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   sys.source(file.path(root, "scripts/core/cyp2c38_reference.R"), envir = canonical_helpers)
   sys.source(file.path(root, "scripts/core/lipid_classes.R"), envir = canonical_helpers)
 
-  raw <- utils::read.csv(input_paths[["lipidomics"]], check.names = FALSE,
-                         stringsAsFactors = FALSE)
+  sys.source(file.path(root, "scripts/core/lipid_intake_wf49.R"), envir = canonical_helpers)
+  raw <- canonical_helpers$lipid_intake_wf49("cf453_liver_diet_20260617", root)
   if (anyDuplicated(names(raw)) || !all(c("Metabolite name", "Alignment ID",
                                          "Adduct type", "Ontology") %in% names(raw))) {
     stop("Lipidomics requires unique column names and the named annotation fields.")
@@ -113,8 +115,8 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   if (anyNA(names_raw) || any(!nzchar(trimws(names_raw)))) stop("Empty lipid annotation.")
   ledger <- raw[, setdiff(names(raw), c(lipid_samples, qc_columns)), drop = FALSE]
   ledger$feature_id <- sprintf("WDSD_%04d", seq_len(nrow(raw)))
-  ledger$canonical_lipid <- canonical_helpers$wp1_canonical_lipid(names_raw)
-  ledger$lipid_class <- canonical_helpers$harmonised_lipid_class(ledger$canonical_lipid)
+  # canonical_lipid is the Workflow 50 crosswalk name (carried by lipid_intake_wf49)
+  ledger$lipid_class <- canonical_helpers$harmonised_lipid_class(raw$workflow49_class)
   ledger$internal_standard <- grepl("^IS:", names_raw) | raw$Ontology == "IS"
   ledger$isotope_labelled <- grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", names_raw)
   excluded_classes <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")
@@ -126,8 +128,9 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   ledger$qc_cv_percent <- 100 * apply(qc_matrix, 1L, stats::sd) / rowMeans(qc_matrix)
   ledger$keep_qc30 <- ledger$keep_primary & ledger$qc_cv_percent <= 30
   multiplicity <- function(value) as.integer(table(value)[as.character(value)])
-  ledger$alignment_id_multiplicity <- multiplicity(ledger[["Alignment ID"]])
-  ledger$alignment_adduct_multiplicity <- multiplicity(paste(ledger[["Alignment ID"]], ledger[["Adduct type"]], sep = "__"))
+  # Alignment IDs are unique within an ion mode only
+  ledger$alignment_id_multiplicity <- multiplicity(paste(ledger$ion_mode, ledger[["Alignment ID"]]))
+  ledger$alignment_adduct_multiplicity <- multiplicity(paste(ledger$ion_mode, ledger[["Alignment ID"]], ledger[["Adduct type"]], sep = "__"))
   ledger$original_annotation_multiplicity <- multiplicity(names_raw)
   ledger$canonical_annotation_multiplicity <- multiplicity(ledger$canonical_lipid)
   ledger$pipe_delimited_annotation <- grepl("|", names_raw, fixed = TRUE)
@@ -347,5 +350,5 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
        preprocessing = list(lipid_primary = "log2_supplied_positive_intensities",
                             RNA_primary = "stored_scale.data_layer",
                             RNA_sensitivity = "row_scaled_stored_data_layer_full_original_profile_roster",
-                            canonical_lipid = "wp1_canonical_lipid; final pipe segment; class formatting only"))
+                            canonical_lipid = "Workflow 50 crosswalk name of the Workflow 49 lipid (FCG name when the same peak)"))
 }

@@ -97,7 +97,7 @@ load_rna_data <- function(data_dir = "data/RNA",
 #' Loads and preprocesses lipidomic abundance data.
 #'
 #' @param file_path Character. Path to lipidomic data file.
-#'                  Default: "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+#'                  Default: "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 #' @param log_transform Logical. Apply log2 transformation. Default: TRUE
 #' @param sample_subset Character vector. Sample names to keep. If NULL, keep all.
 #'                      Default: NULL
@@ -118,7 +118,7 @@ load_rna_data <- function(data_dir = "data/RNA",
 #' @examples
 #' lipid_data <- load_lipidomic_data()
 #' lipid_data <- load_lipidomic_data(log_transform = FALSE)
-load_lipidomic_data <- function(file_path = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+load_lipidomic_data <- function(file_path = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
                                  log_transform = TRUE,
                                  sample_subset = NULL,
                                  clean_names = TRUE,

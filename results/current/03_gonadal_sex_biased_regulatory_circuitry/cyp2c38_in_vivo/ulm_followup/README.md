@@ -1,8 +1,8 @@
 # Cyp2c38 in vivo lipidomics: ULM scores, bootstrap tests and regenerated gonadal networks
 
-Completed run: 2026-10-07 01:19:31 UTC. Every result table below comes from the saved outputs.
+Completed run: 2026-12-22 10:18:48 UTC. Every result table below comes from the saved outputs.
 
-The regenerated testicular-network comparison gives male ULM = -5.706 and nominal ULM p = 1.59e-08; its KO-only bootstrap p is 0.4828 and KO-plus-reference bootstrap p is 0.4488. The male association has the predicted direction and a small nominal p-value, but the whole-animal test does not establish robust evidence under its contrast-null model.
+The regenerated testicular-network comparison gives male ULM = -5.124 and nominal ULM p = 3.81e-07; its KO-only bootstrap p is 0.5344 and KO-plus-reference bootstrap p is 0.5098. The male association has the predicted direction and a small nominal p-value, but the whole-animal test does not establish robust evidence under its contrast-null model.
 
 The regenerated ovarian-network comparison has a positive ULM score, so its observed direction does not support the predicted inverse response to reduced Cyp2c38.
 
@@ -12,21 +12,21 @@ The native ULM score is the slope t-statistic from a linear model with an interc
 
 | KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pooled KO − WT / pooled FCG | 856 | -1.930 | 0.0539 | 0.8178 | 0.8200 |
-| Female KO − WT / ovarian FCG | 856 | 0.331 | 0.7406 | 0.9528 | 0.9452 |
-| Male KO − WT / testicular FCG | 856 | -5.706 | 1.59e-08 | 0.4828 | 0.4488 |
+| Pooled KO − WT / pooled FCG | 755 | -1.230 | 0.2190 | 0.8780 | 0.8798 |
+| Female KO − WT / ovarian FCG | 755 | 0.110 | 0.9122 | 0.9802 | 0.9854 |
+| Male KO − WT / testicular FCG | 755 | -5.124 | 3.81e-07 | 0.5344 | 0.5098 |
 
-All **1,254 original lipidomics features** were regenerated without MOFA selection or a correlation/significance threshold. There are **856 unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,237 curated endogenous KO features.
+All **1,069 FCG lipid species** were regenerated without MOFA selection or a correlation/significance threshold. There are **755 unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,237 curated endogenous KO features.
 
 ## Historical feature-universe sensitivity
 
 | KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pooled KO − WT / pooled FCG | 552 | -1.473 | 0.1412 | 0.8470 | 0.8446 |
-| Female KO − WT / ovarian FCG | 552 | -1.497 | 0.1350 | 0.7404 | 0.7054 |
-| Male KO − WT / testicular FCG | 552 | -3.961 | 8.45e-05 | 0.6272 | 0.5848 |
+| Pooled KO − WT / pooled FCG | 487 | -0.879 | 0.3799 | 0.9092 | 0.9028 |
+| Female KO − WT / ovarian FCG | 487 | -1.724 | 0.0853 | 0.7254 | 0.6766 |
+| Male KO − WT / testicular FCG | 487 | -2.793 | 0.0054 | 0.7390 | 0.7040 |
 
-The historical 828-edge MOFA-derived universe retains **552 shared species**. Its pooled and within-gonad coefficients numerically reproduce the original WP1 reference. Reporting this subset alongside the complete regenerated network makes the expanded feature universe explicit rather than attributing changed ULM scores to a different KO model.
+The 706-edge MOFA-derived universe retains **487 shared species**. Its pooled and within-gonad coefficients numerically reproduce the original WP1 reference. Reporting this subset alongside the complete regenerated network makes the expanded feature universe explicit rather than attributing changed ULM scores to a different KO model.
 
 ## What the bootstrap p-values test
 
@@ -34,18 +34,18 @@ The earlier ordinary bootstrap resampled the observed cohorts to estimate uncert
 
 For the main KO-only wild bootstrap, fit the weighted four-group model, impose the tested mean-contrast restriction, and form null means. Use unrestricted four-group residuals divided by the square root of one minus their leverage (HC2). One independent Rademacher multiplier, −1 or +1 with equal probability, multiplies each whole-mouse residual lipid vector. This retains covariance among lipids and allows differing residual scales. Refit sex precision weights, robust/trend limma moderation, the KO t-statistics and ULM in every draw. This construction follows the null-imposed wild-bootstrap framework described by [Davidson and MacKinnon, Bootstrap Methods in Econometrics](https://www.russell-davidson.research.mcgill.ca/articles/bsurvey.pdf); finite-sample validity remains an assumption assessed below.
 
-The reference network stays fixed in the KO-only column. The KO-plus-reference sensitivity additionally resamples paired original FCG RNA/lipid mice within XXO=10, XYO=11, XXT=11 and XYT=11 and recomputes each reference network. It therefore adds network-estimation uncertainty and answers a broader question. The run uses **4999 null bootstrap draws**, **1999 within-sex genotype permutations**, seed **20261007**, and 3 workers. Empirical p-values use `(1 + number of null |ULM| values at least as large as observed)/(1 + valid draws)`. Invalid-draw counts and reproducible draw seeds are retained in the full outputs.
+The reference network stays fixed in the KO-only column. The KO-plus-reference sensitivity additionally resamples paired original FCG RNA/lipid mice within XXO=10, XYO=11, XXT=11 and XYT=11 and recomputes each reference network. It therefore adds network-estimation uncertainty and answers a broader question. The run uses **4999 null bootstrap draws**, **1999 within-sex genotype permutations**, seed **20261007**, and 8 workers. Empirical p-values use `(1 + number of null |ULM| values at least as large as observed)/(1 + valid draws)`. Invalid-draw counts and reproducible draw seeds are retained in the full outputs.
 
 A null-restricted-residual bootstrap is a sensitivity because those residuals can absorb a real KO signal and change the null distribution. The original within-sex genotype permutation is also retained as an independent comparison; it assumes exchangeability of genotype labels within sex. Neither bootstrap nor permutation treats molecular edges as independent experimental animals.
 
 | Universe / contrast | Bootstrap p, restricted residuals | Genotype permutation p |
 | --- | ---: | ---: |
-| Full / Pooled | 0.8105 | 0.8060 |
-| Full / Female | 0.9555 | 0.9455 |
-| Full / Male | 0.4885 | 0.4590 |
-| Historical / Pooled | 0.8425 | 0.8400 |
-| Historical / Female | 0.7275 | 0.7105 |
-| Historical / Male | 0.6280 | 0.6075 |
+| Full / Pooled | 0.8725 | 0.8675 |
+| Full / Female | 0.9860 | 0.9820 |
+| Full / Male | 0.5420 | 0.5130 |
+| Historical / Pooled | 0.8985 | 0.8980 |
+| Historical / Female | 0.7090 | 0.6965 |
+| Historical / Male | 0.7445 | 0.7245 |
 
 ## Why nominal ULM and whole-mouse p-values differ
 
@@ -53,13 +53,13 @@ The fixed fitted-null bank gives a quantitative dependence diagnostic. Under the
 
 | Full-network contrast | Fitted-null draws | Null ULM SD | Fraction with nominal ULM p≤0.05 |
 | --- | ---: | ---: | ---: |
-| Pooled | 4999 | 7.175 | 81.5% |
-| Female | 4999 | 5.085 | 73.0% |
-| Male | 4999 | 7.401 | 81.4% |
+| Pooled | 4999 | 6.893 | 81.0% |
+| Female | 4999 | 5.408 | 74.8% |
+| Male | 4999 | 7.571 | 81.6% |
 
 These fractions describe draws from this fitted contrast-null bank; they are not empirical population-wide error rates or the nested end-to-end calibration results below. They show that many nominal ULM p-values can be small even under the imposed mean-null when shared whole-mouse lipid variation is retained.
 
-The KO-only bootstrap p-values are 0.8178/0.9528/0.4828, compared with genotype-permutation p-values 0.8060/0.9455/0.4590 (pooled/female/male). Adding paired FCG uncertainty gives 0.8200/0.9452/0.4488. Their agreement is evidence that the discrepancy with nominal ULM p-values is not caused solely by adding reference-estimation uncertainty.
+The KO-only bootstrap p-values are 0.8780/0.9802/0.5344, compared with genotype-permutation p-values 0.8675/0.9820/0.5130 (pooled/female/male). Adding paired FCG uncertainty gives 0.8798/0.9854/0.5098. Their agreement is evidence that the discrepancy with nominal ULM p-values is not caused solely by adding reference-estimation uncertainty.
 
 ## Is the bootstrap overly conservative because the KO contrast is underpowered?
 
@@ -69,12 +69,12 @@ The null-calibration audit generates globally null datasets with no female or ma
 
 | Universe / contrast | Null rejections / datasets | Null rejection rate | Monte Carlo SE, percentage points | Median bootstrap p | Exact binomial p vs 5% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Full / Pooled | 5 / 120 | 4.2% | 1.8 | 0.535 | 0.8352 |
-| Full / Female | 10 / 120 | 8.3% | 2.5 | 0.450 | 0.0942 |
-| Full / Male | 9 / 120 | 7.5% | 2.4 | 0.475 | 0.2049 |
-| Historical / Pooled | 4 / 120 | 3.3% | 1.6 | 0.535 | 0.5306 |
-| Historical / Female | 14 / 120 | 11.7% | 2.9 | 0.527 | 0.0028 |
-| Historical / Male | 9 / 120 | 7.5% | 2.4 | 0.435 | 0.2049 |
+| Full / Pooled | 4 / 120 | 3.3% | 1.6 | 0.547 | 0.5306 |
+| Full / Female | 14 / 120 | 11.7% | 2.9 | 0.492 | 0.0028 |
+| Full / Male | 11 / 120 | 9.2% | 2.6 | 0.490 | 0.0540 |
+| Historical / Pooled | 3 / 120 | 2.5% | 1.4 | 0.542 | 0.2918 |
+| Historical / Female | 15 / 120 | 12.5% | 3.0 | 0.537 | 9.94e-04 |
+| Historical / Male | 11 / 120 | 9.2% | 2.6 | 0.475 | 0.0540 |
 
 These fitted-scenario simulations do not demonstrate excessive conservatism by the exact binomial check. Some comparisons reject above the 5% target with diagnostic p<0.05. These unadjusted checks across six comparisons do not establish universal calibration, particularly with a small number of simulated datasets.
 
@@ -86,11 +86,11 @@ Known-effect injection curves add deliberately concordant, network-shaped KO eff
 
 | Full-network contrast | Datasets per setting | λ=0 | λ=0.1 | λ=0.2 | λ=0.4 | λ=0.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pooled | 399 | 5.5% | 27.1% | 68.9% | 100.0% | 100.0% |
-| Female | 399 | 4.8% | 26.6% | 71.4% | 99.7% | 100.0% |
-| Male | 399 | 5.8% | 14.0% | 36.6% | 90.5% | 100.0% |
+| Pooled | 399 | 6.0% | 25.8% | 66.4% | 99.7% | 100.0% |
+| Female | 399 | 5.0% | 22.8% | 62.2% | 98.7% | 100.0% |
+| Male | 399 | 5.0% | 11.8% | 31.6% | 86.0% | 100.0% |
 
-At λ=0.8, the median absolute injected log2 effects are pooled 0.201; female 0.148; male 0.247. Every setting's physical effect size is retained in the linked complete injection table.
+At λ=0.8, the median absolute injected log2 effects are pooled 0.203; female 0.157; male 0.239. Every setting's physical effect size is retained in the linked complete injection table.
 
 Injection strength is a controlled scenario parameter: shifts oppose the centered, SD-standardized full-network correlation pattern and are scaled by the original within-sex residual SD. Detection compares each simulated absolute ULM score with the observed-data null bank's 95th percentile, held fixed; it does not run a fresh inner test for every injected dataset. These are fitted-scenario sensitivity calculations, not an estimate of post-hoc power for the unknown true biological effect. Poor detection of small injected effects supports a sample-size/noise limitation; it does not by itself diagnose an overly conservative test. These diagnostics do not justify interpreting a large bootstrap p-value as proof that Cyp2c38 has no lipid effect.
 
@@ -105,12 +105,12 @@ KO models use log2 supplied positive intensities, four group means, sex-specific
 - [Complete ULM and p-value summary](ULM_summary.csv), [network export manifest](network_manifest.csv), [ULM concordance figures](plots/ULM_concordance.pdf), [run provenance](provenance.json).
 - [Fitted-null dependence diagnostics](null_distribution_diagnostics.csv).
 - [Null-calibration summary](diagnostics/calibration_null_rejection_summary.csv) and [complete aligned-effect injection curves](diagnostics/aligned_effect_injection_summary.csv).
-- [Ovaries_and_Testes, full network](networks/Cyp2c38_pooled_full_SIF.csv): 1254 molecular edges, 43 paired FCG mice.
-- [Ovaries_and_Testes, fixed828 network](networks/Cyp2c38_pooled_fixed828_SIF.csv): 828 molecular edges, 43 paired FCG mice.
-- [Ovaries, full network](networks/Cyp2c38_ovaries_full_SIF.csv): 1254 molecular edges, 21 paired FCG mice.
-- [Ovaries, fixed828 network](networks/Cyp2c38_ovaries_fixed828_SIF.csv): 828 molecular edges, 21 paired FCG mice.
-- [Testes, full network](networks/Cyp2c38_testes_full_SIF.csv): 1254 molecular edges, 22 paired FCG mice.
-- [Testes, fixed828 network](networks/Cyp2c38_testes_fixed828_SIF.csv): 828 molecular edges, 22 paired FCG mice.
+- [Ovaries_and_Testes, full network](networks/Cyp2c38_pooled_full_SIF.csv): 1069 molecular edges, 43 paired FCG mice.
+- [Ovaries_and_Testes, fixed828 network](networks/Cyp2c38_pooled_fixed828_SIF.csv): 706 molecular edges, 43 paired FCG mice.
+- [Ovaries, full network](networks/Cyp2c38_ovaries_full_SIF.csv): 1069 molecular edges, 21 paired FCG mice.
+- [Ovaries, fixed828 network](networks/Cyp2c38_ovaries_fixed828_SIF.csv): 706 molecular edges, 21 paired FCG mice.
+- [Testes, full network](networks/Cyp2c38_testes_full_SIF.csv): 1069 molecular edges, 22 paired FCG mice.
+- [Testes, fixed828 network](networks/Cyp2c38_testes_fixed828_SIF.csv): 706 molecular edges, 22 paired FCG mice.
 
 ## Reproduce
 
@@ -118,8 +118,8 @@ Run from the repository root, preserving the completed output with a fresh desti
 
 ```sh
 Rscript scripts/workflows/07c_cyp2c38_ulm_resampling.R \
-  --bootstraps=4999 --permutations=1999 --seed=20261007 --workers=3 \
-  --output=results/validation/cyp2c38_in_vivo/ulm_followup_replay
+  --bootstraps=4999 --permutations=1999 --seed=20261007 --workers=8 \
+  --output=results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup_replay
 ```
 
 The saved provenance, input hashes, R session details and all resampling draws identify the numerical run. Keep the same null, contrast orientation, molecular matching and feature universes when comparing replays.

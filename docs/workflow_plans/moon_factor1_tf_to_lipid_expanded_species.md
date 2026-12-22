@@ -155,3 +155,14 @@ map is `docs/CAUSAL_ANALYSIS_MAP.md`. No numerical settings, graph policy, mappi
 score or fitted result changed. Saved-artifact extraction/reference replay passed
 without fitting or scoring. Full-fit version gates remain unchanged; the installed
 decoupleR 2.9.7 differs from the pinned 2.17.0 and blocks full-fit validation.
+
+## Refit on the deduplicated lipid panel (22 December 2026)
+
+`scripts/runners/moon_current_20261222.sh` repeats the V2, layer-consistent fit at
+4 and 6 layers on the current 1,069-lipid MOFA model. It is a sensitivity
+analysis: the manuscript panels keep the fits above. The result, and why the
+network is smaller, are in
+[factor1_current](../../results/causal_modelling/factor1_current/README.md).
+
+`moon_score()` has a `tie_tolerance` (default 0, off). The refit uses 1e-12, so
+that scores which cancel to zero do not take a sign from rounding.

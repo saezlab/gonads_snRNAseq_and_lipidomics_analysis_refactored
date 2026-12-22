@@ -567,8 +567,8 @@ wp2_make_report <- function(out) {
       any(coverage$n_original_full_genes != coverage$n_eligible_full_genes)) {
     stop("Report coverage statement requires the audited common lipid universe and complete reference-gene coverage.")
   }
-  coverage_note <- paste0(shared_lipids, " of 1,254 original molecular annotations have strict eligible matches (",
-                           1254L - shared_lipids, " lack a strict match), giving ", sum(full$n_edges),
+  coverage_note <- paste0(shared_lipids, " of 1,069 FCG lipid species have strict eligible matches (",
+                           1069L - shared_lipids, " lack a strict match), giving ", sum(full$n_edges),
                            " eligible full pairs and ", sum(primary$n_edges), " eligible displayed pairs. ",
                            "All originally selected context genes are measurable and varying in both diets. ",
                            "Here feature loss is driven by exact species matching, rather than absent genes or invariant observed measurements. ",

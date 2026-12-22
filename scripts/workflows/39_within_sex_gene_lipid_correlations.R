@@ -100,7 +100,7 @@ A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
 A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 P_GLOB <- file.path(A3, "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv")
 P_RNA <- paste0("data/RNA/scaled_RNA_", 1:3, ".csv")
-P_LIP <- "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+P_LIP <- "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 P_META <- "data/RNA/meta_data_df.csv"
 P_KDT <- file.path(A3, "in_vitro_validation/knockdown_t_table.csv")
 P_FIG <- file.path(A3, "in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv")
