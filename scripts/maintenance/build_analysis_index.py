@@ -15,6 +15,8 @@ NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
 # Current renders of the panels James assembles in Illustrator (moved here on 21 December 2026).
 SUPERSEDED = "_illustrator_superseded/"
+# Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
+CANDIDATES = "_candidates/"
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -69,10 +71,14 @@ def check_canonical_panels(spec, inventory):
     assert panels, "Canonical panel manifest is empty"
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
         "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
-    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels.
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels,
+    # and neither are candidates: panels offered for a figure the manuscript does not yet carry, which
+    # have no manuscript reference to be indexed against until James takes one up (22 Dec 2026).
     actual = {path for path in inventory if path.startswith(CANON + "/")
-              and not path.startswith(CANON + "/full_supp_figures/")}
-    extra = actual - recorded - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md"}
+              and not path.startswith(CANON + "/full_supp_figures/")
+              and not path.startswith(CANON + "/" + CANDIDATES)}
+    extra = actual - recorded - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
+                                 f"{CANON}/{CANDIDATES}README.md"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
 

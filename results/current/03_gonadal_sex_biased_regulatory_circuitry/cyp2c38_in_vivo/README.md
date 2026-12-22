@@ -1,6 +1,6 @@
 # Cyp2c38 in vivo heterozygous knockout: lipidomics and predictive validation
 
-Completed run: 2026-12-22 10:08:47 UTC. All numerical statements below are read from the saved result tables.
+Completed run: 2026-12-22 12:07:58 UTC. All numerical statements below are read from the saved result tables.
 
 **This dataset does not establish robust in vivo validation of the fixed Cyp2c38–lipid predictions.** None of the three primary animal-calibrated concordance tests passes BH FDR 0.05, and no individual primary lipid contrast produces an FDR discovery. This is inconclusive evidence, not proof that Cyp2c38 has no lipid effect.
 

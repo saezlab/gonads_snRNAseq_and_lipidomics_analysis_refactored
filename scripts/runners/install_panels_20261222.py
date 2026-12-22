@@ -9,6 +9,7 @@ Later RENDER_DIRs win. Without --write it only reports.
 import csv, glob, hashlib, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 FP = 'results/figure_panels'
+SUPERSEDED = '_illustrator_superseded/'
 def raster(f): return subprocess.run(['pdftoppm', '-r', '60', '-gray', f], capture_output=True, check=True).stdout
 def shelf(ref):
     fig = re.match(r'(S?\d+)', ref).group(1)
@@ -35,8 +36,15 @@ print(len(rows), 'panels rendered,', sum(r[3] == 'same' for r in rows), 'unchang
 if write:
     m = FP + '/panel_manifest.csv'; lines = list(csv.DictReader(open(m))); lost = []
     for r in lines:
-        if not os.path.exists(f"{FP}/{r['file']}") and os.path.exists(f"{FP}/_illustrator_superseded/{r['file']}"):
-            r['file'] = '_illustrator_superseded/' + r['file']
+        # A panel is wherever it is now: parked under _illustrator_superseded/, or back in
+        # FigureN/ because James has come back to it. Follow it in either direction; following
+        # it only into the parked folder left the manifest stale on the way back (22 Dec 2026).
+        if not os.path.exists(f"{FP}/{r['file']}"):
+            bare = r['file'][len(SUPERSEDED):] if r['file'].startswith(SUPERSEDED) else r['file']
+            for cand in (bare, SUPERSEDED + bare):
+                if os.path.exists(f"{FP}/{cand}"):
+                    r['file'] = cand
+                    break
         p = f"{FP}/{r['file']}"
         if os.path.exists(p): r['sha256'] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
         else: lost.append(r['file'])

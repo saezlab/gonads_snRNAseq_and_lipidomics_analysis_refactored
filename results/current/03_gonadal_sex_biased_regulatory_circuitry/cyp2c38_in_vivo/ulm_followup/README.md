@@ -1,6 +1,6 @@
 # Cyp2c38 in vivo lipidomics: ULM scores, bootstrap tests and regenerated gonadal networks
 
-Completed run: 2026-12-22 10:18:48 UTC. Every result table below comes from the saved outputs.
+Completed run: 2026-12-22 12:18:13 UTC. Every result table below comes from the saved outputs.
 
 The regenerated testicular-network comparison gives male ULM = -5.124 and nominal ULM p = 3.81e-07; its KO-only bootstrap p is 0.5344 and KO-plus-reference bootstrap p is 0.5098. The male association has the predicted direction and a small nominal p-value, but the whole-animal test does not establish robust evidence under its contrast-null model.
 
