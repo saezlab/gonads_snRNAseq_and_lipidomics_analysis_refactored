@@ -52,6 +52,12 @@ case "$step" in
   fig6rev) run $R scripts/reports/cf453_revised_figure6.R --full-edges=results/runs/rerun_wf16$T/tables/edges.csv --output=results/runs/rerun_fig6rev$T ;;
   wf33) run $R scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/rerun_wf33$T ;;
   wf34) run $R scripts/workflows/34_chain_length_cohorts.R --output=results/runs/rerun_wf34$T ;;
+  wf19xo) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --input=. --output=results/runs/rerun_wf19_xo$T ;;
+  wf19s3b) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=S3B --input=. --output=results/runs/rerun_wf19_assays_S3B$T ;;
+  pnpla3) run $R scripts/reports/pnpla3_ko_lipidomics.R ;;           # writes in place
+  csb336fit) run $R scripts/reports/csb336_lipidomics_fit.R ;;        # writes in place
+  csb336pre) run $R scripts/reports/csb336_prespecified_readouts.R ;; # writes in place, after csb336fit
+  csb336s16a) run $R scripts/reports/csb336_figure_s16a.R ;;          # writes in place, after csb336fit
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac

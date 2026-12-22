@@ -93,7 +93,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
     refs$unordered_CL_candidate_alignment_ids[j] <- paste(ledger[["Alignment ID"]][ii], collapse = ";")
     refs$unordered_CL_reference_multiplicity[j] <- sum(rk == rk[j])
   }
-  stopifnot(sum(!is.na(refs$feature_id)) == 483L,
+  stopifnot(sum(!is.na(refs$feature_id)) == 487L,
             !anyDuplicated(stats::na.omit(refs$feature_id)), identical(colnames(y), meta$sample_id))
   map <- refs[!is.na(refs$feature_id), , drop = FALSE]
   cat("WP1 intake:", nrow(y), "endogenous features;", ncol(y), "mice;", nrow(map), "fixed reference matches\n")
@@ -348,7 +348,7 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
   coefficients$feature_id[!coefficients$feature_id %in% rownames(y)] <- NA_character_
   coefficients$match_status <- ifelse(is.na(coefficients$feature_id), "unmatched_exact_molecular_annotation", "unique_exact")
   map <- coefficients[!is.na(coefficients$feature_id), , drop = FALSE]
-  stopifnot(nrow(map) == 743L, sum(map$fixed_reference) == 483L, !anyDuplicated(map$feature_id))
+  stopifnot(nrow(map) == 755L, sum(map$fixed_reference) == 487L, !anyDuplicated(map$feature_id))
   primary <- wp1_fit(y, meta)
   replay_difference <- NA_real_
   if (is.null(intake)) {
@@ -497,7 +497,7 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
   provenance <- list(completed_at = format(Sys.time(), tz = "UTC", usetz = TRUE), seed = seed, bootstraps = B, permutations = P, workers = workers,
                      calibration_datasets = ncal, calibration_inner = ninner, injection_datasets = ninjection,
                      KO_model_replay_max_difference = replay_difference, network_archive_max_difference = reference$max_archive_difference,
-                     full_network_features = 1069L, fixed_network_features = 706L, full_matches = 743L, fixed_matches = 483L,
+                     full_network_features = 1069L, fixed_network_features = 706L, full_matches = 755L, fixed_matches = 487L,
                      model = "Unchanged 07b four-group sex-precision-weighted robust/trend limma on log2 supplied abundances",
                      null = "Tested KO contrast equals zero for every lipid, retaining other group-effect nuisance parameters",
                      wild_bootstrap = "Null-restricted means plus HC2-adjusted full-model residuals, shared Rademacher multiplier per mouse; refit weights and moderation",
@@ -550,7 +550,7 @@ wp1_pairing_run <- function(args = commandArgs(trailingOnly = TRUE), intake = NU
   map <- reference$coefficients
   map$feature_id <- ledger$feature_id[match(map$reference_lipid, ledger$canonical_lipid)]
   map <- map[!is.na(map$feature_id) & map$feature_id %in% rownames(y), , drop = FALSE]
-  stopifnot(nrow(map) == 743L, sum(map$fixed_reference) == 483L, !anyDuplicated(map$feature_id))
+  stopifnot(nrow(map) == 755L, sum(map$fixed_reference) == 487L, !anyDuplicated(map$feature_id))
   primary <- wp1_pairing_fit(y, d, d$log2_CYP2C38)
   stopifnot(primary$n_mice == 29L, all(is.finite(primary$fit$t)),
             max(abs(primary$fit$coefficients[, "pooled_slope"] -
