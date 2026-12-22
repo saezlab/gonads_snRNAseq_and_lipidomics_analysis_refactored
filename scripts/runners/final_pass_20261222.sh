@@ -6,9 +6,18 @@ W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
 # These steps overwrite results under results/current and results/revision_controls, so the
 # working tree must be clean: anything they replace can then be recovered with git. Set
 # FCGL_FORCE=1 to run anyway. FCGL_RSCRIPT and FCGL_R_LIBS override the R installation.
-if [ -z "$FCGL_FORCE" ] && [ -n "$(git -C "$W" status --porcelain -- results 2>/dev/null)" ]; then
+#
+# The check belongs to "submit" ALONE, and only submit. Each step is its own LSF job, and the
+# first step to write into results/ makes the tree dirty, so a check repeated per step refuses
+# every later step in the chain -- which is what silently happened on 22 Dec 2026: eight of the
+# nine jobs printed this refusal, ran nothing, and were still reported "Successfully completed".
+# Cleanliness is therefore established once, before anything runs, and the step jobs inherit
+# FCGL_FORCE=1 so neither this script nor the inner runner can refuse mid-chain.
+if [ "$1" = submit ] && [ -z "$FCGL_FORCE" ] \
+   && [ -n "$(git -C "$W" status --porcelain -- results 2>/dev/null)" ]; then
   echo "refusing: results/ has uncommitted changes; commit or stash them, or set FCGL_FORCE=1"; exit 3
 fi
+export FCGL_FORCE=1
 export RR_TAG=_final RR_WF05=results/runs/rerun_wf05_final
 T=final; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
 RS=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}; export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"
@@ -21,6 +30,10 @@ ok(){ grep "^$1_$T exit=" $L/SUMMARY.txt | tail -1 | grep -q 'exit=0' || { echo 
 go(){ for s in "$@"; do $RUN $s & done; wait; for s in "$@"; do ok $s; done; }
 pr(){ echo "$1 -> $2"; $P $X/rerun_$1_$T "$2" "${@:3}" | head -1 || exit 1; }
 direct(){ local n=$1; shift; "$@" > $L/${n}_$T.log 2>&1; echo "${n}_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok $n; }
+# Every job records its own real exit status, because LSF's report cannot be trusted: on
+# 22 Dec 2026 jobs that exited 3 without running a step were logged "Successfully completed".
+# JOBS.txt is the record to read when asking whether a pass finished; one line per job.
+trap 'rc=$?; mkdir -p "$L" 2>/dev/null; echo "JOB $1 exit=$rc $(date -Is)" >> "$L/JOBS.txt"' EXIT
 case "$1" in
   submit)
     s(){ local n=$1 c=$2 m=$3 w=$4; bsub -q long -n $c -R "span[hosts=1] rusage[mem=${m}G]" -M ${m}G -J fp_$n ${w:+-w "$w"} -o $L/lsf_fp_$n.txt "$W/scripts/runners/final_pass_20261222.sh $n"; }
