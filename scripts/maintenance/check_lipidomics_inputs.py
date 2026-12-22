@@ -38,12 +38,25 @@ def sha(p):
     return h.hexdigest()
 
 
+# The manifest names two files per experiment: `output`, the deduplicated table committed here,
+# and `source`, the facility export it came from. The exports live outside the repository and are
+# not shipped, so in a clone they are absent by design and their absence is not a fault -- it was
+# reported as one until 22 Dec 2026, which made a correct clone fail this check. A missing export
+# is counted and named; a present one is still hashed, because that is the stronger check when it
+# can be made. --require-sources demands them all, as verify_repository_organization.py's
+# --require-full-archive demands its historical payloads.
+REQUIRE_SOURCES = "--require-sources" in sys.argv
+absent_sources = []
 manifest = list(csv.DictReader(open(os.path.join(SRC, "manifest.csv"))))
 for m in manifest:
     for col, path in (("source_sha256", m["source"]), ("output_sha256", m["output"])):
         p = os.path.join(R, path)
+        external = not os.path.abspath(p).startswith(R + os.sep)
         if not os.path.isfile(p):
-            bad(m["experiment"], f"manifest file missing: {path}")
+            if external and not REQUIRE_SOURCES:
+                absent_sources.append(f"{m['experiment']}: {path}")
+            else:
+                bad(m["experiment"], f"manifest file missing: {path}")
         elif sha(p) != m[col]:
             bad(m["experiment"], f"SHA-256 differs from manifest: {path}")
 
@@ -127,6 +140,11 @@ for exp in exps:
 print(f"{'experiment':38s} {'features':>8s} {'lipids':>7s} {'samples':>7s} {'dup pairs':>9s} {'X & X/0:0 both kept':>20s}")
 for r in rows_out:
     print(f"{r[0]:38s} {r[1]:8d} {r[2]:7d} {r[3]:7d} {r[4]:9d} {r[5]:20d}")
+if absent_sources:
+    print(f"\nFacility exports not present here ({len(absent_sources)}); the committed tables were"
+          " still checked. Pass --require-sources to demand them:")
+    for a in absent_sources:
+        print(f"  - {a}")
 if fail:
     print("\nFAILED:")
     for f in fail:

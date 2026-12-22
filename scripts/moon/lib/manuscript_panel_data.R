@@ -52,14 +52,32 @@ moon_ms_route <- function(ans) {
   prefix <- edges[edges$source %in% roots & edges$target == "Gene__Rxra" & edges$interaction == 1, ]
   middle <- any(edges$source == "Gene__Rxra" & edges$target == "Gene__Pld1" & edges$interaction == 1)
   tails <- moon_ms_catalyst_paths(edges, "Gene__Pld1", moon_ms_pa_ids)
-  retained <- middle && all(moon_ms_pa_ids %in% tails$target[tails$interaction == 1])
+  signed_pa <- moon_ms_pa_ids %in% tails$target[tails$interaction == 1]
+  retained <- middle && all(signed_pa)
   signed_roots <- retained & roots %in% intersect(prefix$source, nodes[ans$ATT$type == "upstream_input"])
   stopifnot(!any(signed_roots) || has_nodes)
-  c(route_nodes_present = has_nodes, signed_route_retained = any(signed_roots),
-    nr2f1_route_retained = signed_roots[1L], nr4a2_route_retained = signed_roots[2L])
+  # pa_species_retained counts how many of the three PA species carry the signed route, so a
+  # network that keeps part of it is reported as such instead of only as "not retained".
+  # signed_route_retained keeps its all-three definition unchanged.
+  #
+  # A data.frame, not c(): one integer among logicals in a vector coerces every element to
+  # numeric, and the flags then fail isTRUE() even when they are true. rbind() over one-row
+  # data.frames keeps each column's own type.
+  data.frame(route_nodes_present = has_nodes, signed_route_retained = any(signed_roots),
+    nr2f1_route_retained = signed_roots[1L], nr4a2_route_retained = signed_roots[2L],
+    pa_species_retained = sum(signed_pa), pld1_to_pa_signed = middle)
 }
 
-moon_ms_replay_depth <- function(depth, paths) {
+# assert_signed_route: whether a selected solution that does not retain the full signed route is
+# an error. Every other check on a selected solution compares the re-extraction with the saved
+# network read from this same fit, so each one asks "does re-extraction reproduce this fit?" and
+# holds for any fit. The signed-route check is the one exception: it compares against a fixed
+# expectation, not against saved state. Asserting it on a fit made from different measurements
+# would mean the code could only ever run when the route is retained, and so could only ever
+# report that it is -- the conclusion would be a precondition. It therefore stays an assertion
+# for the fit it was pinned to, and becomes a reported quantity elsewhere; retention is written
+# to the grid either way, so nothing is hidden (James, 22 Dec 2026).
+moon_ms_replay_depth <- function(depth, paths, assert_signed_route = TRUE) {
   read_csv <- function(key) utils::read.csv(paths[[key]], check.names = FALSE)
   manifest <- jsonlite::read_json(paths[["manifest"]], simplifyVector = TRUE)
   summary <- jsonlite::read_json(paths[["summary"]], simplifyVector = TRUE)
@@ -133,8 +151,15 @@ moon_ms_replay_depth <- function(depth, paths) {
       stopifnot(!anyNA(m), nrow(reference_nodes) == nrow(ans$ATT),
         setequal(moon_edge_keys(reference_edges), moon_edge_keys(ans$SIF)),
         all(reference_nodes$level == ans$ATT$level[m]), all(reference_nodes$type == ans$ATT$type[m]),
-        isTRUE(all.equal(reference_nodes$score, ans$ATT$score[m], tolerance = 1e-12)),
-        isTRUE(routes[[j]][["signed_route_retained"]]))
+        isTRUE(all.equal(reference_nodes$score, ans$ATT$score[m], tolerance = 1e-12)))
+      if (assert_signed_route) {
+        stopifnot(isTRUE(routes[[j]][["signed_route_retained"]]))
+      } else {
+        message(depth, " layers, primary ", primary, ", secondary ", secondary,
+          ": signed route retained = ", routes[[j]][["signed_route_retained"]],
+          "; PA species on the signed route = ", routes[[j]][["pa_species_retained"]], " of ",
+          length(moon_ms_pa_ids), "; Rxra to Pld1 signed = ", routes[[j]][["pld1_to_pa_signed"]])
+      }
     }
   }
   grid <- data.frame(layers = depth, grid, selected = selected, do.call(rbind, routes), row.names = NULL)

@@ -30,7 +30,12 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
   source_audit <- "docs/cosmos_factor1_ko_validation_targets.md"
   provenance <- analysis_provenance(c(unlist(depth_paths), file.path(analysis_release()$paths$current_root, lipid_path),
     source_audit))
-  replays <- stats::setNames(lapply(depths, function(d) moon_ms_replay_depth(d, depth_paths[[as.character(d)]])), depths)
+  # The signed route is an assertion for the published fit and a reported quantity for any other,
+  # so that a fit made from different measurements cannot be required to reach the published
+  # conclusion before it is allowed to report one.
+  assert_route <- !nzchar(Sys.getenv("MOON_MS_FIT_ROOT", ""))
+  replays <- stats::setNames(lapply(depths, function(d) moon_ms_replay_depth(d,
+    depth_paths[[as.character(d)]], assert_signed_route = assert_route)), depths)
   grid <- moon_ms_grid(replays)
   network <- moon_ms_display_edges(replays)
   lipids <- utils::read.csv(analysis_current(lipid_path, mustWork = TRUE), check.names = FALSE)
