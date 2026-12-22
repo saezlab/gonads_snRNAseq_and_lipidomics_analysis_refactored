@@ -22,4 +22,5 @@ dated addendum at the end.
 | 2026-12-22 | [The two zonal rows of `validation_summary.csv` come from the retired zonation release](2026-12-22_validation_summary_zonal_rows_stale.md) | not fixed | `validation_summary.csv` zonal rows only; no manuscript number |
 | 2026-12-22 | [Provenance manifests record this machine's absolute paths](2026-12-22_provenance_paths_absolute.md) | not fixed | `input_sha256.csv` and `run_manifest.json` under `results/current`; no manuscript number |
 | 2026-12-22 | [The WDSD lipid overlap audit was left on the pre-deduplication annotations](2026-12-22_wdsd_overlap_audit_half_migrated.md) | not fixed | `tests/test_wdsd_lipid_overlap_audit.R`; no manuscript number |
-| 2026-12-22 | [The panel renderer will not build S14B, S15A and Table S17 from the deduplicated fit](2026-12-22_moon_panels_blocked_on_dedup_panel.md) | not fixed | Figures S14B, S15A, Table S17; the signed-route claim |
+| 2026-12-22 | [The panel renderer will not build S14B, S15A and Table S17 from the deduplicated fit](2026-12-22_moon_panels_blocked_on_dedup_panel.md) | fixed | Figures S14B, S15A, Table S17; the signed-route claim |
+| 2026-12-22 | [The Figure S14B display set presumed a fit, and one lipid node was drawn twice](2026-12-22_moon_display_set_and_lpc_duplicate.md) | fixed | Figures S14B, S15A; the LPC(18:0) node |

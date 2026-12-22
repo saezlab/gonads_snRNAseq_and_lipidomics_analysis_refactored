@@ -25,21 +25,27 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
   }
   section <- "03_gonadal_sex_biased_regulatory_circuitry"
   lipid_path <- "01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+  # CSB336 silenced Pld1, Pld1+Pld2, Rxra, Cebpb and Pla2g4a and measured the prespecified
+  # lipid readouts, so an enzyme-to-lipid edge can be displayed on its experiment.
+  kd_path <- file.path("03_gonadal_sex_biased_regulatory_circuitry", "in_vitro_validation",
+    "tf_knockdown_csb336", "csb336_prespecified_readouts.csv")
   depths <- c(4L, 6L)
   depth_paths <- stats::setNames(lapply(depths, moon_ms_paths), depths)
   source_audit <- "docs/cosmos_factor1_ko_validation_targets.md"
-  provenance <- analysis_provenance(c(unlist(depth_paths), file.path(analysis_release()$paths$current_root, lipid_path),
-    source_audit))
-  # The signed route is an assertion for the published fit and a reported quantity for any other,
-  # so that a fit made from different measurements cannot be required to reach the published
-  # conclusion before it is allowed to report one.
+  provenance <- analysis_provenance(c(unlist(depth_paths),
+    file.path(analysis_release()$paths$current_root, c(lipid_path, kd_path)), source_audit))
+  # The signed route and the reviewed display set are assertions for the published fit and
+  # reported quantities for any other, so that a fit made from different measurements cannot be
+  # required to reach the published conclusion before it is allowed to report one.
   assert_route <- !nzchar(Sys.getenv("MOON_MS_FIT_ROOT", ""))
   replays <- stats::setNames(lapply(depths, function(d) moon_ms_replay_depth(d,
     depth_paths[[as.character(d)]], assert_signed_route = assert_route)), depths)
   grid <- moon_ms_grid(replays)
-  network <- moon_ms_display_edges(replays)
+  knockdown <- utils::read.csv(analysis_current(kd_path, mustWork = TRUE), check.names = FALSE)
+  network <- moon_ms_display_edges(replays, assert_display_set = assert_route,
+    knockdown = knockdown)
   lipids <- utils::read.csv(analysis_current(lipid_path, mustWork = TRUE), check.names = FALSE)
-  nodes <- moon_ms_display_nodes(replays, network, lipids)
+  nodes <- moon_ms_display_nodes(replays, network, lipids, assert_display_set = assert_route)
   metrics <- grid$metrics
   print(metrics[metrics$selected, c("layers", "primary", "secondary", "edges", "nodes", "upstream_tfs",
     "observed_lipids", "signed_route_retained", "node_jaccard_vs_4_layer_reference")], row.names = FALSE)

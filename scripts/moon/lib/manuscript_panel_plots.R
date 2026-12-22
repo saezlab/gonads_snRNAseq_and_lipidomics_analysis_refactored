@@ -1,6 +1,6 @@
 # Layout and visual encoding for revised Figures S14B and S15A.
 
-moon_ms_display_nodes <- function(replays, network, lipids) {
+moon_ms_display_nodes <- function(replays, network, lipids, assert_display_set = TRUE) {
   msp_require(lipids, c("ID", "Testes vs Ovaries_tval"), "ID")
   genes <- c("Nr2f1", "Nr4a2", "Rxra", "Cebpb", "Pld1", "Hoxa10", "Ednra", "Ptger3",
     "Gnai1", "Pld2", "Mapk1", "Pla2g4a")
@@ -29,29 +29,56 @@ moon_ms_display_nodes <- function(replays, network, lipids) {
   z$moon_score_4 <- a4$moon_score
   z$moon_score_6 <- a6$moon_score
   z$factor1_weight <- a6$factor1_weight
-  z$fcg_gonadal_t <- lipids[["Testes vs Ovaries_tval"]][match(ifelse(is_lipid, z$display_label, NA), lipids$ID)]
+  # CHEBI:73858 is 1-stearoyl-sn-glycero-3-phosphocholine: the same compound the measured
+  # LPC(18:0) node carries, so it takes that compound's measured gonadal contrast.
+  alias <- z$node_id == "Metab__CHEBI:73858_unknown"
+  measured_label <- ifelse(alias, moon_ms_lpc[1L], z$display_label)
+  z$fcg_gonadal_t <- lipids[["Testes vs Ovaries_tval"]][match(ifelse(is_lipid, measured_label, NA), lipids$ID)]
   z$colour_source <- ifelse(is_lipid, "Workflow 03 FCG gonadal t",
     ifelse(is_literature, "unscored literature extension", "signed MOON score (testes-positive Factor 1)"))
   z$colour_value <- ifelse(is_lipid, z$fcg_gonadal_t, z$moon_score_6)
   z$colour_group <- ifelse(is.na(z$colour_value), "Unscored",
     ifelse(z$colour_value > 0, "Testes-associated", "Ovaries-associated"))
-  alias <- z$node_id == "Metab__CHEBI:73858_unknown"
-  common_scores <- z$in_4_layers & !is_lipid
-  stopifnot(setequal(z$node_id, c(network$edges$source, network$edges$target)),
-    all(z$in_6_layers == !is_literature), !anyNA(z$moon_score_6[!is_lipid & !is_literature]),
-    all(is.na(z$moon_score_6[is_lipid | is_literature])),
-    all(z$display_label[!alias & !is_literature] == a6$label[!alias & !is_literature]),
-    all(a6$chemical_id[alias] == "CHEBI:73858"),
-    all(z$moon_layer_6[!is_literature] == z$display_column[!is_literature]),
+  # A node is drawn when an edge of the reviewed display set reaches it in this fit. For the
+  # published fit that is the whole layout; a reduced fit drops the rows it never scored.
+  drawn <- z$node_id %in% c(network$edges$source, network$edges$target)
+  if (assert_display_set) {
+    stopifnot(all(drawn), all(z$in_6_layers == !is_literature))
+  } else if (!all(drawn)) {
+    message("display nodes absent from this fit: ", paste(z$display_label[!drawn], collapse = ", "))
+  }
+  stopifnot(setequal(z$node_id[drawn], c(network$edges$source, network$edges$target)))
+  keep <- function(x) if (is.data.frame(x)) x[drawn, , drop = FALSE] else x[drawn]
+  complete <- all(drawn)
+  z <- keep(z); a4 <- keep(a4); a6 <- keep(a6)
+  is_lipid <- keep(is_lipid); is_literature <- keep(is_literature); alias <- keep(alias)
+
+  scored_6 <- z$in_6_layers & !is_lipid & !is_literature
+  common_scores <- z$in_4_layers & z$in_6_layers & !is_lipid
+  fitted_lipid <- is_lipid & z$in_6_layers
+  stopifnot(!anyNA(z$moon_score_6[scored_6]), all(is.na(z$moon_score_6[is_lipid | is_literature])),
+    all(z$display_label[!alias & !is_literature & z$in_6_layers] ==
+      a6$label[!alias & !is_literature & z$in_6_layers]),
+    all(a6$chemical_id[alias & z$in_6_layers] == "CHEBI:73858"),
+    all(z$moon_layer_6[!is_literature & z$in_6_layers] ==
+      z$display_column[!is_literature & z$in_6_layers]),
     all(z$moon_layer_4[z$in_4_layers] == z$display_column[z$in_4_layers]),
     all(sign(z$moon_score_4[common_scores]) == sign(z$moon_score_6[common_scores])),
     !anyNA(z$fcg_gonadal_t[is_lipid]),
-    all(sign(z$fcg_gonadal_t[is_lipid]) == sign(z$factor1_weight[is_lipid])),
-    all(z$colour_value[!is_literature] != 0))
+    all(sign(z$fcg_gonadal_t[fitted_lipid]) == sign(z$factor1_weight[fitted_lipid])),
+    all(z$colour_value[!is_literature & !is.na(z$colour_value)] != 0))
+  # The published layout is hand-placed: only a panel that lost nodes is re-spaced.
+  attr(z, "layout_complete") <- complete
   z
 }
 
 moon_ms_network_plot <- function(nodes, edges) {
+  lvl <- sort(unique(nodes$y), decreasing = TRUE)
+  if (!isTRUE(attr(nodes, "layout_complete")) && length(lvl) > 1L) {
+    gap <- pmin(-diff(lvl), .45)
+    nodes$y <- (lvl[1L] - c(0, cumsum(gap)))[match(nodes$y, lvl)]
+  }
+  shift <- min(nodes$y) - .50
   gonad <- get_color_palette("gonadal")
   colours <- c("Testes-associated" = unname(gonad["Testes"]),
     "Ovaries-associated" = unname(gonad["Ovaries"]), "Unscored" = "#868686")
@@ -82,34 +109,50 @@ moon_ms_network_plot <- function(nodes, edges) {
   seg <- data.frame(edges, x = from$x + ux * a, y = from$y + uy * a,
     xend = to$x - ux * b, yend = to$y - uy * b, ux = ux, uy = uy,
     width = ifelse(edges$style == "tested", .63, .39),
-    lty = ifelse(edges$style == "unsupported", "22", "solid"))
+    lty = ifelse(edges$style == "unsupported" | !edges$retained_by_fit, "22", "solid"))
 
   # Draw the legend with the same edge and endpoint geometries as the network.
-  legend <- data.frame(x = c(.14, .14, 1.55, 1.55, 3.38),
-    y = c(-.06, -.36, -.06, -.36, -.06),
-    style = c("fitted", "fitted", "six", "tested", "unsupported"),
-    interaction = c(1, -1, 1, 1, 1),
-    label = c("Activation", "Inhibition", "Six-layer only", "Enzyme knockdown", "Transcript check unsupported"))
+  legend <- data.frame(
+    style = c("fitted", "fitted", "six", "tested", "unsupported", "tested"),
+    interaction = c(1, -1, 1, 1, 1, 1),
+    label = c("Activation", "Inhibition", "Six-layer only", "Enzyme knockdown",
+      "Transcript check unsupported", "Tested, not retained by this fit"),
+    used = c(TRUE, any(edges$interaction == -1), any(edges$style == "six"),
+      any(edges$style == "tested" & edges$retained_by_fit),
+      any(edges$style == "unsupported"),
+      any(!edges$retained_by_fit & edges$knockdown_tested)))
+  legend <- legend[legend$used, ]
+  i <- seq_len(nrow(legend)) - 1L
+  legend$x <- c(.14, 1.55, 3.38)[i %/% 2L + 1L]
+  legend$y <- c(-.06, -.36)[i %% 2L + 1L] + shift
   legend$xend <- legend$x + .34
   legend$yend <- legend$y
   legend$ux <- 1
   legend$uy <- 0
   legend$width <- ifelse(legend$style == "tested", .63, .39)
-  legend$lty <- ifelse(legend$style == "unsupported", "22", "solid")
+  legend$lty <- ifelse(legend$style == "unsupported" | legend$label ==
+    "Tested, not retained by this fit", "22", "solid")
   styling <- c("x", "y", "xend", "yend", "ux", "uy", "style", "interaction", "width", "lty")
   all <- rbind(seg[styling], legend[styling])
   act <- all[all$interaction == 1, ]
   inh <- all[all$interaction == -1, ]
   uns <- all[all$style == "unsupported", ]
   lx <- c(.4, 2.35, 4.2)
-  ly <- -.95
+  ly <- -.95 + shift
+  head_x <- c(.47, 1.42, 2.37, 3.32, 4.62)
+  head_lab <- c("Layer 5", "Layer 4", "Layer 3", "Layer 2", "Measured lipids")
+  header <- head_x %in% nodes$x
 
   ggplot2::ggplot() +
-    ggplot2::annotate("text", x = c(.47, 1.42, 2.37, 3.32, 4.62), y = 3.97,
-      label = c("Layer 5", "Layer 4", "Layer 3", "Layer 2", "Measured lipids"), family = font,
-      size = pt, colour = "grey30") +
-    ggplot2::annotate("text", x = 1.90, y = 1.26, label = "Pld2 route found only at six layers",
-      family = font, colour = "grey35", size = pt) +
+    ggplot2::annotate("text", x = head_x[header], y = 3.97,
+      label = head_lab[header], family = font, size = pt, colour = "grey30") +
+    (if (any(edges$evidence == "fitted_six_layers"))
+      ggplot2::annotate("text", x = 1.90, y = 1.26, label = "Pld2 route found only at six layers",
+        family = font, colour = "grey35", size = pt)) +
+    (if (any(!edges$retained_by_fit & edges$knockdown_tested))
+      ggplot2::annotate("text", x = 1.90, y = min(nodes$y) - .25,
+        label = "Dashed: tested in CSB336, not retained by this fit",
+        family = font, colour = "grey35", size = pt)) +
     ggplot2::geom_segment(data = all, ggplot2::aes(x, y, xend = xend, yend = yend,
       colour = edge_colours[style], linetype = lty, linewidth = width)) +
     ggplot2::geom_segment(data = act, ggplot2::aes(x = xend - ux * .08, y = yend - uy * .08,
@@ -133,13 +176,13 @@ moon_ms_network_plot <- function(nodes, edges) {
       family = font, colour = "white", size = pt) +
     ggplot2::geom_text(data = legend, ggplot2::aes(xend + .06, y, label = label), hjust = 0,
       family = font, size = pt) +
-    ggplot2::annotate("text", x = c(.14, 3.38), y = -.66, hjust = 0, family = font, size = pt,
+    ggplot2::annotate("text", x = c(.14, 3.38), y = -.66 + shift, hjust = 0, family = font, size = pt,
       label = c("Orange outline marks a knockdown target", "Cebpb is a literature extension")) +
     ggplot2::annotate("text", x = lx, y = ly, label = names(colours),
       colour = unname(colours), family = font, size = pt, hjust = 0) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_linewidth_identity() + ggplot2::scale_linetype_identity() +
-    ggplot2::coord_fixed(xlim = c(0, 5.30), ylim = c(-1.12, 4.15), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = c(0, 5.30), ylim = c(-1.12 + shift, 4.15), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = font) +
     ggplot2::theme(plot.margin = ggplot2::margin(2, 2, 2, 2, "mm"))
 }

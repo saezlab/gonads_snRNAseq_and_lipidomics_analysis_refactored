@@ -190,7 +190,49 @@ moon_ms_grid <- function(replays) {
   list(metrics = grid, membership = nodes)
 }
 
-moon_ms_display_edges <- function(replays) {
+# Which CSB336 siRNA arm tests each reviewed enzyme. Pld2 is only ever silenced together with
+# Pld1, so the combined arm is the only readout that bears on a Pld2 edge.
+moon_ms_kd_arm <- c(Pld1 = "Pld1", Pld2 = "Pld1_Pld2", Pla2g4a = "Pla2g4a",
+  Rxra = "Rxra", Cebpb = "Cebpb")
+
+# Join each reviewed enzyme-to-lipid edge to its CSB336 prespecified readout. An edge counts as
+# tested only when an arm silenced that enzyme AND the lipid was measured in that experiment;
+# "supported" additionally requires significance in the predicted direction.
+moon_ms_attach_knockdown <- function(wanted, knockdown) {
+  label <- stats::setNames(c(moon_ms_pa, moon_ms_lpc), c(moon_ms_pa_ids, moon_ms_lpc_ids))
+  wanted$knockdown_feature <- unname(label[wanted$target])
+  wanted$knockdown_arm <- unname(moon_ms_kd_arm[sub("^Gene__", "", wanted$source)])
+  blank <- rep(NA, nrow(wanted))
+  wanted$knockdown_logFC <- as.numeric(blank)
+  wanted$knockdown_adj_P <- as.numeric(blank)
+  wanted$knockdown_significant <- as.logical(blank)
+  wanted$knockdown_as_predicted <- as.logical(blank)
+  wanted$knockdown_specific <- as.logical(blank)
+  if (!is.null(knockdown)) {
+    msp_require(knockdown, c("feature", "sirna", "logFC", "adj.P.Val", "measured",
+      "as_predicted", "significant", "as_predicted_and_specific"))
+    k <- knockdown[knockdown$feature %in% label & knockdown$sirna %in% moon_ms_kd_arm, ]
+    k <- unique(k[c("feature", "sirna", "logFC", "adj.P.Val", "measured", "as_predicted",
+      "significant", "as_predicted_and_specific")])
+    key <- paste(k$feature, k$sirna, sep = "\t")
+    stopifnot(!anyDuplicated(key))
+    i <- match(paste(wanted$knockdown_feature, wanted$knockdown_arm, sep = "\t"), key)
+    ok <- !is.na(i) & c(FALSE, k$measured)[ifelse(is.na(i), 1L, i + 1L)]
+    i[!ok] <- NA_integer_
+    wanted$knockdown_logFC <- k$logFC[i]
+    wanted$knockdown_adj_P <- k$adj.P.Val[i]
+    wanted$knockdown_significant <- k$significant[i]
+    wanted$knockdown_as_predicted <- k$as_predicted[i]
+    wanted$knockdown_specific <- k$as_predicted_and_specific[i]
+  }
+  wanted$knockdown_tested <- !is.na(wanted$knockdown_logFC)
+  wanted$knockdown_supported <- wanted$knockdown_tested &
+    !is.na(wanted$knockdown_significant) & wanted$knockdown_significant &
+    !is.na(wanted$knockdown_as_predicted) & wanted$knockdown_as_predicted
+  wanted
+}
+
+moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown = NULL) {
   gene <- function(x) paste0("Gene__", x)
   # The requested display is a source-reviewed subset of the frozen fit.
   direct <- rbind(
@@ -226,28 +268,63 @@ moon_ms_display_edges <- function(replays) {
     shown
   }))
   signs <- unique(raw[c("key", "interaction")])
-  stopifnot(!anyDuplicated(signs$key), setequal(raw$key[raw$layers == 6], wanted$key),
-    setequal(raw$key[raw$layers == 4], wanted$key[wanted$route != "Pld2"]))
+  # The reviewed set bounds the display: an edge is drawn only if the fit scored it, and no
+  # edge outside the review is ever added. For the published fit the two sets coincide, and
+  # that identity is asserted; for any other fit the shortfall is reported, not presumed.
+  stopifnot(!anyDuplicated(signs$key), all(raw$key %in% wanted$key))
   wanted$in_4_layers <- wanted$key %in% raw$key[raw$layers == 4]
-  wanted$in_6_layers <- TRUE
+  wanted$in_6_layers <- wanted$key %in% raw$key[raw$layers == 6]
+  if (assert_display_set) {
+    stopifnot(all(wanted$in_6_layers), identical(wanted$in_4_layers, wanted$route != "Pld2"))
+  } else if (!all(wanted$in_6_layers)) {
+    message("display edges absent from this fit at both depths: ",
+      paste(sub("\t", " -> ", gsub("Gene__|Metab__MeasuredLipid:|_unknown", "",
+        wanted$key[!wanted$in_6_layers & !wanted$in_4_layers])), collapse = "; "))
+  }
   wanted$interaction <- signs$interaction[match(wanted$key, signs$key)]
-  stopifnot(identical(wanted$key[wanted$interaction == -1], "Gene__Gnai1\tGene__Pld2"))
+
+  # A reviewed enzyme-to-lipid edge is also drawn when we silenced that enzyme and measured
+  # that lipid, whether or not this fit scores the edge: the experiment, not an earlier fit,
+  # is what puts it on the panel, and a readout that went the wrong way is shown as such.
+  wanted <- moon_ms_attach_knockdown(wanted, knockdown)
+  drawn <- wanted$in_4_layers | wanted$in_6_layers | wanted$knockdown_tested
+  if (!assert_display_set && any(drawn & !(wanted$in_4_layers | wanted$in_6_layers))) {
+    message("display edges carried by CSB336 alone: ",
+      paste(sub("\t", " -> ", gsub("Gene__|Metab__MeasuredLipid:|_unknown", "",
+        wanted$key[drawn & !(wanted$in_4_layers | wanted$in_6_layers)])), collapse = "; "))
+  }
+  wanted <- wanted[drawn, ]
+  wanted$interaction[is.na(wanted$interaction)] <- 1
+  stopifnot(all(wanted$key[wanted$interaction == -1] %in% "Gene__Gnai1\tGene__Pld2"))
 
   exclusions <- data.frame(source = gene(c("Cebpa", "Gata6")), target = gene(c("Pld1", "Mapk1")),
     action = "omit_from_display", source_record = "docs/cosmos_factor1_ko_validation_targets.md",
     reason = c("The audited promoter study supports CEBPB in adipocytes.",
       "The audited source shows ERK phosphorylation of GATA6."))
-  stopifnot(all(keys(exclusions) %in% keys(replays[["4"]]$edges)))
-  extension <- data.frame(source = gene("Cebpb"), target = gene("Pld1"), route = "Cebpb",
-    key = paste(gene("Cebpb"), gene("Pld1"), sep = "\t"), in_4_layers = FALSE,
-    in_6_layers = FALSE, interaction = 1)
+  excluded_scored <- keys(exclusions) %in% keys(replays[["4"]]$edges)
+  if (assert_display_set) {
+    stopifnot(all(excluded_scored))
+  }
+  exclusions <- exclusions[excluded_scored, ]
+  extension <- moon_ms_attach_knockdown(data.frame(source = gene("Cebpb"), target = gene("Pld1"),
+    route = "Cebpb", key = paste(gene("Cebpb"), gene("Pld1"), sep = "\t"), in_4_layers = FALSE,
+    in_6_layers = FALSE, interaction = 1), NULL)
   stopifnot(!extension$source %in% replays[["6"]]$nodes$node_id)
-  shown <- rbind(wanted, extension)
+  shown <- rbind(wanted, extension[names(wanted)])
+  shown$retained_by_fit <- shown$in_4_layers | shown$in_6_layers
   shown$evidence <- ifelse(shown$in_4_layers, "fitted_four_and_six_layers",
-    ifelse(shown$in_6_layers, "fitted_six_layers", "unscored_literature_extension"))
-  shown$knockdown_readout <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
-    "Pld1 transcript check unsupported (draft Figure S16B)",
-    ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "lipid outcome pending", ""))
+    ifelse(shown$in_6_layers, "fitted_six_layers",
+      ifelse(shown$knockdown_tested, "tested_not_fitted", "unscored_literature_extension")))
+  # The lipid outcomes have arrived (CSB336), so each tested edge now carries its own result
+  # rather than the "pending" placeholder, including where the result does not support it.
+  shown$knockdown_readout <- ifelse(shown$knockdown_tested,
+    paste0(shown$knockdown_arm, " knockdown: log2FC ", sprintf("%+.2f", shown$knockdown_logFC),
+      ", adj.P ", signif(shown$knockdown_adj_P, 2),
+      ifelse(shown$knockdown_supported,
+        ifelse(shown$knockdown_specific, " (as predicted, arm-specific)", " (as predicted)"),
+        " (not supported)")),
+    ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
+      "Pld1 transcript check unsupported (draft Figure S16B)", ""))
   shown$style <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
     ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "tested",
       ifelse(shown$in_4_layers, "fitted", "six")))
@@ -256,7 +333,10 @@ moon_ms_display_edges <- function(replays) {
     reason = "Source-corrected literature extension from the adipocyte promoter study."))
   designs <- data.frame(design = c("Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
-    annotation = c("lipid outcome pending", "lipid outcome pending",
-      rep("Pld1 transcript check unsupported (draft Figure S16B)", 2), "lipid outcome pending"))
+    annotation = c(rep(if (is.null(knockdown)) "lipid outcome pending" else
+      "lipid outcome measured (CSB336, Figure S16A)", 2),
+      rep("Pld1 transcript check unsupported (draft Figure S16B)", 2),
+      if (is.null(knockdown)) "lipid outcome pending" else
+        "lipid outcome measured (CSB336, Figure S16A)"))
   list(edges = shown, raw_paths = raw, source_audit = notes, knockdown_designs = designs)
 }
