@@ -108,8 +108,13 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
   input_files_note <- paste0("WP2 local inputs: ",
     input_link("whole-hepatocyte Seurat pseudobulks", "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"), "; ",
     input_link("frozen two-marker paired zonation Seurat pseudobulks", analysis_path("historical_wdsd_zonation_transport")), "; ",
-    input_link("CF453 SD/WD lipidomics export", "data/metabolomics/wdsd/lipidomics_cf453.csv"), "; ",
-    input_link("raw FCG lipid annotation export", "data/metabolomics/fcg/lipidomics_fcg.csv"), "; and ",
+    # Corrected 22 December 2026: this note still named the CF453 facility merge after
+    # wdsd_intake.R had moved to the Workflow 49 table. The FCG facility merge is named
+    # because the lipid annotation audit genuinely reads it, as the comparison it audits.
+    input_link("CF453 SD/WD deduplicated lipids (Workflow 49)",
+      "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv"), "; ",
+    input_link("raw FCG lipid annotation export, for the annotation audit only",
+      "data/metabolomics/fcg/lipidomics_fcg.csv"), "; and ",
     input_link("cleaned FCG lipid matrix", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
     ". The raw FCG annotation table supplements the fixed cleaned matrix rather than replacing it.")
   report <- c(

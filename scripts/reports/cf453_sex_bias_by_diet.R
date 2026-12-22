@@ -278,8 +278,11 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"), 84, 46)
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
-  utils::write.csv(data.frame(role = names(paths), path = unname(paths),
-    sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
+  # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
+  # repository root so the promoted manifest does not carry this checkout's location (22 Dec 2026).
+  utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
+    sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
+    file.path(output, "input_sha256.csv"), row.names = FALSE)
   message("Wrote Figure 6G, Figure S25C, Figure S25D and their tables to ", output)
   invisible(result)
 }

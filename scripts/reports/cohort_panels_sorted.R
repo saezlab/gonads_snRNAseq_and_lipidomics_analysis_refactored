@@ -4,29 +4,57 @@ source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_maldi.R", local = TRUE)
 
-sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, deduplicate = FALSE) {
+# One normalisation of one ion mode of the sorted-fraction export, reduced to the Workflow 49
+# feature set and named through the Workflow 50 crosswalk, as cohort_panels_sorted_inferred.R
+# already does and as every other lipidome in the paper is handled.
+#
+# Until 22 December 2026 this deduplicated by metabolite name alone, keeping the highest pooled-QC
+# mean, which left co-eluting duplicates of one compound in: 491 negative-mode features where
+# Workflow 49 keeps 460 (of 515 after internal standards; 43 same-name and 12 co-eluting
+# duplicates). The raw export is still read, because the three normalisations compared here
+# (RawData, TIC, BMIS) exist only in the delivery and Workflow 49 covers TIC alone; what is taken
+# from Workflow 49 is the decision about which feature is which compound, applied to whichever
+# normalisation is being read. See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md,
+# gap B.
+sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, experiment = NULL) {
   lines <- assay_sorted_fraction_lines(path, mode, export)
-  data <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "")
-  msp_require(data, c("Metabolite name", "Ontology"))
+  data <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "",
+    colClasses = c(`Alignment ID` = "character"))
+  msp_require(data, c("Metabolite name", "Ontology", "Alignment ID"))
   samples <- grep("^[0-9]+_M[0-9]+_P[CP]$", names(data), value = TRUE)
   qc <- grep("^QC", names(data), value = TRUE)
   mouse <- as.integer(sub("^[0-9]+_M([0-9]+)_.*$", "\\1", samples))
   zone <- sub("^.*_(P[CP])$", "\\1", samples)
   stopifnot(length(samples) == 20L, length(qc) == 8L, setequal(mouse, 1:10),
     setequal(zone, c("PC", "PP")), all(table(mouse, zone) == 1L))
-  features <- data[!startsWith(data[["Metabolite name"]], "IS"), ]
-  if (deduplicate) {
+  if (is.null(experiment)) {
+    # The metabolomics delivery (S21C) has no Workflow 49 table: metabolites are not lipids and
+    # the deduplication rule is defined over lipid annotations. Internal standards are dropped
+    # and one row per name is kept, as before.
+    features <- data[!startsWith(data[["Metabolite name"]], "IS"), ]
     features <- features[order(rowMeans(features[qc]), decreasing = TRUE), ]
     features <- features[!duplicated(features[["Metabolite name"]]), ]
+    names_out <- features[["Metabolite name"]]
+  } else {
+    ledger <- utils::read.csv(file.path("data/lipidomics", experiment,
+      paste0(experiment, "_feature_ledger.csv")), check.names = FALSE, colClasses = "character")
+    ledger <- ledger[ledger$ion_mode == mode, , drop = FALSE]
+    at <- match(data[["Alignment ID"]], ledger$alignment_id)
+    stopifnot(!anyNA(at), !anyDuplicated(at), nrow(ledger) == nrow(data),
+      identical(ledger$metabolite_name[at], data[["Metabolite name"]]))
+    kept <- ledger$fate[at] == "kept"
+    features <- data[kept, , drop = FALSE]
+    names_out <- lipid_crosswalk_names(experiment, ledger$reported_as[at][kept])
   }
   msp_require(features, "Ontology", "Metabolite name")
   values <- log2(as.matrix(features[samples]))
-  rownames(values) <- features[["Metabolite name"]]
-  stopifnot(all(is.finite(values)))
+  rownames(values) <- names_out
+  stopifnot(all(is.finite(values)), !anyDuplicated(rownames(values)))
   medians <- apply(values, 2L, stats::median)
   if (centre) values <- sweep(values, 2L, medians)
   sex <- factor(ifelse(mouse <= 5L, "Male", "Female"), levels = c("Female", "Male"))
   list(values = values, features = data.frame(feature = rownames(values), class = features$Ontology,
+      alignment_id = features[["Alignment ID"]],
       qc_cv = apply(features[qc], 1L, function(v) stats::sd(v) / mean(v))),
     samples = data.frame(sample = samples, mouse = mouse, sex = sex, zone = zone, log2_median_raw_area = medians))
 }
@@ -71,7 +99,8 @@ sorted_metabolite_sources <- function(path) {
 
 sorted_lipid_sources <- function(path) {
   fits <- lapply(c("neg", "pos"), function(mode) {
-    profiles <- sorted_fraction_profiles(path, mode, "RawData/RawData_curated_raw.txt", centre = TRUE, deduplicate = TRUE)
+    profiles <- sorted_fraction_profiles(path, mode, "RawData/RawData_curated_raw.txt", centre = TRUE,
+      experiment = SORTED_LIPID_EXPERIMENT)
     samples <- profiles$samples
     pooled <- vapply(1:10, function(mouse) rowMeans(profiles$values[, samples$mouse == mouse, drop = FALSE]),
       numeric(nrow(profiles$values)))
@@ -102,11 +131,13 @@ sorted_lipid_sources <- function(path) {
 # log2 PC / PP; the sex x zone interaction compares the five female and five
 # male paired ratios (pooled-variance t-test, and the exact test over all 252
 # relabellings of sex).
-SORTED_ZONATION_LIPIDS <- c("PI 36:2" = "PI 36:2|PI 18:0_18:2", "PI 40:6" = "PI 40:6|PI 18:0_22:6")
+# Workflow 50 crosswalk names since 22 December 2026 (gap B); the delivery annotations were
+# "PI 36:2|PI 18:0_18:2" and "PI 40:6|PI 18:0_22:6", both kept in negative mode by Workflow 49.
+SORTED_ZONATION_LIPIDS <- c("PI 36:2" = "PI(18:0_18:2)", "PI 40:6" = "PI(18:0_22:6)")
 
 sorted_lipid_zonation_panel <- function(path) {
   profiles <- sorted_fraction_profiles(path, "neg", "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-    deduplicate = TRUE)
+    experiment = SORTED_LIPID_EXPERIMENT)
   stopifnot(all(SORTED_ZONATION_LIPIDS %in% rownames(profiles$values)))
   delta <- sorted_pc_minus_pp(profiles)[SORTED_ZONATION_LIPIDS, , drop = FALSE]
   rownames(delta) <- names(SORTED_ZONATION_LIPIDS)

@@ -84,6 +84,7 @@ SIRNA_NETWORK_ROUNDS <- c("2025-03-19", "2025-03-25", "2025-04-23")
 sirna_matched_ulm <- function(inputs, genes) {
   source("scripts/core/cyp2c38_reference.R", local = TRUE)        # wp1_canonical_lipid
   source("scripts/core/validation_fig3fg.R", local = TRUE)        # fig3fg_matched_ulm
+  source("scripts/core/lipid_crosswalk.R", local = TRUE)          # lipid_crosswalk_wide
   source("scripts/core/validation_all_round_concordance.R", local = TRUE)
 
   sif <- cohort_csv(inputs[["network"]])
@@ -98,8 +99,11 @@ sirna_matched_ulm <- function(inputs, genes) {
   stopifnot(all(t13$category %in% names(ALLROUND_CONTEXT)))
   gene_context <- stats::setNames(unname(ALLROUND_CONTEXT[t13$category]), t13$gene)
 
+  # allround_read_lipids() takes the Workflow 49 experiment folder, as Workflow 38 does;
+  # the paths above are carried for provenance hashing.
   round1 <- allround_round1_t_table(c(
-    "2025-03-19" = inputs[["march19-lipids"]], "2025-03-25" = inputs[["march25-lipids"]]))
+    "2025-03-19" = "transfections_hepatocytes_20250319",
+    "2025-03-25" = "transfections_hepatocytes_20250325"))
   round2 <- cohort_csv(inputs[["knockdown"]])
   t_tables <- list("2025-03-19" = round1, "2025-03-25" = round1, "2025-04-23" = round2)
   april <- genes$gene[genes$round == "2025-04-23"]
@@ -257,7 +261,12 @@ sirna_efficiency_panel <- function(table, points, roster) {
 }
 
 sirna_cohort_panels <- function(input, panels, overrides = character()) {
-  transfer <- file.path(input, "large_transfer/primary_heps_rnaseq")
+  # The counts and sample sheets were imported into the repository on 12 December 2026
+  # (data/RNA/primary_hepatocytes/README.md, docs/provenance/offrepo_data_import_20261212.csv) but
+  # this cohort still pointed at the analysis share it came from, so it could not run from a clean
+  # checkout. Repointed 22 December 2026 after checking every file is byte-identical to its copy
+  # under fcgl_paper/misc/data. --march19=PATH and the rest still override.
+  transfer <- "data/RNA/primary_hepatocytes"
   march19 <- file.path(transfer, "20250319transfections")
   march25 <- file.path(transfer, "20250325transfections")
   april <- file.path(transfer, "20250423transfections")
@@ -267,23 +276,28 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "march25-metadata" = file.path(march25, "metadata.csv"),
     april = file.path(april, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
     "april-metadata" = file.path(april, "metadata.csv"),
-    csb334 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv",
-    csb336 = "../original_datasets/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv",
+    csb334 = file.path(transfer, "salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"),
+    csb336 = file.path(transfer, "salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"),
     ulm = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv"),
     knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
     network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
     "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
     # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
     # arm of every round can be scored against the network it was drawn from.
-    "march19-lipids" = "data/metabolomics/lipidomics_20250319transfections.csv",
-    "march25-lipids" = "data/metabolomics/lipidomics_20250325transfections.csv",
+    # Workflow 49 tables, read through the Workflow 50 crosswalk, exactly as Workflow 38
+    # reads them (22 Dec 2026, gap C); the retired facility merges were
+    # data/metabolomics/lipidomics_2025031{9,25}transfections.csv.
+    "march19-lipids" = "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
+    "march25-lipids" = "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
     "table-s13" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
     "network-ova_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
     "network-Ovaries_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),
     "network-testes_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
     "network-testes_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
     "task04" = "results/revision_controls/task04_target_expression_gate/concordance_scores.csv",
-    "table-s19" = file.path(input, "exports/TableS19_knockdown_efficiency_all_rounds.csv"))
+    # The handoff this panel verifies its own 27 rows against, imported alongside the counts on
+    # 22 December 2026; it was read from the handoff tree's exports/ until then.
+    "table-s19" = file.path(transfer, "TableS19_knockdown_efficiency_handoff.csv"))
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)

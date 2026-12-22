@@ -43,7 +43,6 @@
 #' - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_plot.pdf: Paper figure
 #' - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_scores.RData: Enrichment data
 #' - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/: LINEX2 network files
-#' - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/bubbles_DBC/: Bubble plots (C vs DB) for each lipid class
 
 library(dplyr)
 library(tidyr)
@@ -885,88 +884,16 @@ if (file.exists("support/linex2_adjacency_matrix_OT.csv")) {
   cat("  Expected: support/linex2_adjacency_matrix_OT.csv\n\n")
 }
 
-# ==============================================================================
-# STEP 7.5: Lipid Structural Bubble Plots (C vs DB)
-# ==============================================================================
-cat(paste(rep("=", 80), collapse = ""), "\n")
-cat("STEP 7.5: Lipid Structural Bubble Plots\n")
-cat(paste(rep("=", 80), collapse = ""), "\n\n")
-
-cat("Creating bubble plots showing lipid chain length (C) vs. double bonds (DB)...\n\n")
-
-# Check if bubble plot data directory exists
-bubble_data_dir <- "data/metabolomics/for_bubbles/"
-
-if (dir.exists(bubble_data_dir)) {
-  # List all lipid class CSV files
-  all_lipid_class_files <- list.files(bubble_data_dir, pattern = "\\.csv$", full.names = TRUE)
-
-  cat("  Found", length(all_lipid_class_files), "lipid classes with structural data\n\n")
-
-  # Create output directory
-  dir.create(paste0(R03, "/lipidomic/bubbles_DBC"), recursive = TRUE, showWarnings = FALSE)
-
-  # Generate bubble plot for each lipid class
-  for (lipid_class_file in all_lipid_class_files) {
-    # Read lipid structural data
-    df <- read.csv(lipid_class_file)
-
-    # Extract lipid class name from filename
-    lipid_class <- gsub("\\.csv$", "", basename(lipid_class_file))
-
-    cat("  Processing:", lipid_class, "\n")
-
-    # Calculate automatic axis limits with padding
-    # Add 10% padding on each side to prevent bubbles from being cropped
-    c_range <- range(df$C, na.rm = TRUE)
-    c_padding <- diff(c_range) * 0.1
-    c_limits <- c(c_range[1] - c_padding, c_range[2] + c_padding)
-
-    db_range <- range(df$DB, na.rm = TRUE)
-    db_padding <- diff(db_range) * 0.1
-    db_limits <- c(db_range[1] - db_padding, db_range[2] + db_padding)
-
-    # Create bubble plot
-    bubbleplot <- ggplot(df, aes(x = C, y = DB)) +
-      geom_point(size = 6, aes(color = LogFC), shape = 15) + #square shape 15 / circle 19
-      scale_color_gradient2(
-        low = "#4173d8",
-        mid = "white",
-        high = "#e54141",
-        midpoint = 0,
-        name = "log2 FC\n(T vs O)"
-      ) +
-      scale_size_continuous(range = c(1, 6)) +
-      labs(
-        title = paste("Lipid class:", lipid_class, "- Testes vs. Ovaries"),
-        x = "Chain Length (C)",
-        y = "Double Bonds (DB)"
-      ) +
-      xlim(c_limits) +
-      ylim(db_limits) +
-      theme_classic() +
-      theme(
-        plot.title = element_text(face = "bold", size = 11),
-        legend.position = "right"
-      )
-
-    # Save plot
-    output_file <- file.path(paste0(R03, "/lipidomic/bubbles_DBC"), paste0(lipid_class, ".pdf"))
-    ggsave(
-      filename = output_file,
-      plot = bubbleplot,
-      width = 8.42,
-      height = 5.53
-    )
-  }
-
-  cat(paste0("\nBubble plots saved to: ", R03, "/lipidomic/bubbles_DBC/\n"))
-  cat("  Total plots generated:", length(all_lipid_class_files), "\n\n")
-
-} else {
-  cat("  Bubble plot data directory not found:", bubble_data_dir, "\n")
-  cat("  Skipping bubble plot generation.\n\n")
-}
+# STEP 7.5 (removed 22 December 2026): per-class chain-length vs double-bond bubble PDFs.
+# It drew data/metabolomics/for_bubbles/*.csv, whose C, DB and LogFC columns were precomputed
+# from the pre-deduplication Testes-vs-Ovaries fit, so the 34 PDFs it wrote into
+# lipidomic/bubbles_DBC/ carried stale fold changes after Workflow 49. Nothing read them: they
+# are in no panel manifest and no supplementary table, and the manuscript's chain-length vs
+# double-bond panels (1E-1H, S1F-H, S2A) are rendered by
+# scripts/reports/render_saved_manuscript_panels.R from the deduplicated structural_model
+# results. Removed rather than rebuilt so there is no second structural pipeline; the
+# for_bubbles tables themselves are kept as Aurelien's source data.
+# See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md, gap E.
 
 # ==============================================================================
 # STEP 8: Summary Statistics
@@ -1050,7 +977,6 @@ cat("  Network:\n")
 cat(paste0("    - ", R03, "/lipidomic/network/*_SIF.csv (Cytoscape import)\n"))
 cat(paste0("    - ", R03, "/lipidomic/network/*_ATT.csv (node attributes)\n"))
 cat("  Bubble Plots:\n")
-cat(paste0("    - ", R03, "/lipidomic/bubbles_DBC/*.pdf (C vs DB plots by lipid class)\n"))
 cat("\n")
 
 cat("This refactored workflow produces IDENTICAL results to lipidomic_DA.R\n")

@@ -15,8 +15,9 @@
 # explicit per-gene assignment. A gene with no lipid edges in its network is not
 # scorable and is reported as such rather than scored against something else.
 #
-# Source scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) and
-# scripts/core/validation_fig3fg.R (fig3fg_matched_ulm) into the same
+# Source scripts/core/cyp2c38_reference.R (wp1_canonical_lipid),
+# scripts/core/validation_fig3fg.R (fig3fg_matched_ulm) and
+# scripts/core/lipid_crosswalk.R (lipid_crosswalk_wide) into the same
 # environment before use.
 #
 # These values are checked against the independent Workflow 38 computation
@@ -37,10 +38,18 @@ ALLROUND_CONTEXT <- c("Ovaries pericentral" = "ova_central",
                       "Testes pericentral" = "testes_central",
                       "Testes periportal" = "testes_portal")
 
-# One round-1 lipidomics export as log2 intensities, one row per canonical lipid.
-allround_read_lipids <- function(path, control) {
-  raw <- utils::read.csv(path, check.names = FALSE, fileEncoding = "UTF-8-BOM",
-                         stringsAsFactors = FALSE)
+# One round-1 lipidome as log2 intensities, one row per canonical lipid.
+#
+# `experiment` is a Workflow 49 experiment folder under data/lipidomics. Read through
+# lipid_crosswalk_wide(), exactly as read_lipids() in Workflow 38 does, so the two really are
+# the same computation: until 22 December 2026 this read the retired facility merges
+# data/metabolomics/lipidomics_2025031{9,25}transfections.csv while Workflow 38 read the
+# deduplicated tables, which made the agreement check below a comparison of two different
+# lipid sets. LIPID_LEGACY_COLUMNS fixes the historical column order and, for 19 March,
+# leaves out the unused neg2 well. Source scripts/core/lipid_crosswalk.R first.
+# See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md, gap C.
+allround_read_lipids <- function(experiment, control) {
+  raw <- lipid_crosswalk_wide(experiment)
   names(raw)[1L] <- "metabolite_name"
   values <- as.matrix(raw[, -1L, drop = FALSE])
   storage.mode(values) <- "double"
@@ -74,7 +83,7 @@ allround_fit_lipids <- function(d, round_label) {
 
 #' Round-1 lipid t-statistics in the shape fig3fg_matched_ulm() expects.
 #'
-#' @param lipid_paths named character vector, round -> lipidomics export.
+#' @param lipid_paths named character vector, round -> Workflow 49 experiment folder name.
 #' @return data.frame of ID plus one lowercase column per transfected arm, over
 #'   the lipids measured in both rounds; pooled exactly as Workflow 38 pools them.
 allround_round1_t_table <- function(lipid_paths) {

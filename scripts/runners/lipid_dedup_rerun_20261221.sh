@@ -54,6 +54,10 @@ case "$step" in
   fig6lay) run $R scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/rerun_wf16$T/rewiring_analysis.rds --output=results/runs/rerun_fig6lay$T ;;
   fig6pan) run $R scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/rerun_wf15$T/tables/lipid_results.csv --edges=results/runs/rerun_wf16$T/source_data/Fig6C_network_gain_loss.csv --output=results/runs/rerun_fig6pan$T ;;
   fig6stab) run $R scripts/reports/cf453_gene_lipid_stability.R --output=results/runs/rerun_fig6stab$T ;;
+  # Figures 6G, S25C and S25D. Missed by the 21 Dec pass and found by the 22 Dec intake audit
+  # (gap D): it reads cf453_direct_diet/tables/lipid_results.csv through analysis_current(), so it
+  # follows Workflow 15, but it was never re-run after Workflow 15 was.
+  fig6sbd) run $R scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/rerun_fig6sbd$T ;;
   fig6rev) run $R scripts/reports/cf453_revised_figure6.R --full-edges=results/runs/rerun_wf16$T/tables/edges.csv --output=results/runs/rerun_fig6rev$T ;;
   wf33) run $R scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/rerun_wf33$T ;;
   wf34) run $R scripts/workflows/34_chain_length_cohorts.R --output=results/runs/rerun_wf34$T ;;

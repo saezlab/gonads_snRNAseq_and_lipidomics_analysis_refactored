@@ -9,5 +9,5 @@ Written by `scripts/reports/cf453_sex_bias_by_diet.R`. Method, results and limit
 | `tables/sensitivity.csv` | The same test with other gene and lipid sets |
 | `tables/sex_biased_lipids.csv` | Figure 6G, right |
 | `tables/classes.csv` | Figure S25D: sex difference of each lipid class on each diet |
-| `tables/interaction_patterns.csv` | How the sex difference changes in the 267 lipids with a diet-by-sex interaction |
+| `tables/interaction_patterns.csv` | How the sex difference changes in the 249 lipids with a diet-by-sex interaction |
 | `tables/body_weight.csv`, `tables/body_weight_summary.csv` | Figure S25C: interaction effects with and without body weight in the model |

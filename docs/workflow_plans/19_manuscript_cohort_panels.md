@@ -336,7 +336,7 @@ The manuscript index determines the output section for each panel and table.
 | --- | --- | --- |
 | 3E, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
 | 3I | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
-| S3B | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Remove standards, deduplicate by highest mean QC, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 491-feature fit supply the sorted component of Table S3. |
+| S3B | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
 | S5C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
 | S7A | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
 | S15B, S24C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S15B shades log10 of the mean raw count plus one. S24C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
@@ -592,7 +592,7 @@ core-facility tar files.
   mouse-level average for sex and PC minus PP within each mouse for the two
   zone contrasts and their interaction. Each ion mode and contrast has its
   own BH family. These are relative abundance estimates.
-- In S21D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are cleaned as for the FCG lipidome (internal standards, labelled and excluded classes removed; one ion per name, highest pooled-QC mean), giving 914 lipids, 580 of them Figure 5 partners and 304 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 46 of 112 genes agree (41.1%), against a null of 40.2% (95% range 30.4–50.9%; p = 0.93), and no gene class departs from its null (TPC 25/56, TPP 12/29, OPC 3/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table.
+- In S21D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are reduced by [Workflow 49](49_lipid_feature_dedup.md) and named through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, giving 797 lipids, 580 of them Figure 5 partners and 287 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 38 of 107 genes agree (35.5%), against a null of 40.2% (95% range 29.9–51.4%; p = 0.46), and no gene class departs from its null (TPC 18/52, TPP 12/28, OPC 2/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table. Before 22 December 2026 the two modes were cleaned by annotation name alone (internal standards and excluded classes removed; one ion per name, highest pooled-QC mean), which gave 914 lipids, 304 matched and 46 of 112 genes (41.1%); the conclusion is the same either way, and neither departs from its null.
   The code is `scripts/reports/cohort_panels_sorted_inferred.R` (port of the
   13 December 2026 python check; values identical).
 
@@ -610,22 +610,36 @@ from a 12 December 2026 rerun, byte-identical to the 9 December run.
 S21E (added 19 December 2026, `scripts/reports/cohort_panels_sorted_maldi.R`)
 compares, lipid by lipid, the sex × zone interaction in the sorted fractions
 with MALDI-MSI. Sorted side: every species of both ion modes, TIC-normalised,
-one feature per name (higher pooled-QC mean), per-mouse log2 PC / PP, female
-minus male, tested as in S21D (pooled t-test and exact relabelling test). MALDI
+reduced by [Workflow 49](49_lipid_feature_dedup.md) and named through the
+[Workflow 50](50_lipid_crosswalk.md) crosswalk (797 species; before 22 December
+2026 it was one feature per annotation name, higher pooled-QC mean, 947
+species), per-mouse log2 PC / PP, female minus male, tested as in S21D (pooled
+t-test and exact relabelling test). MALDI
 side: the Workflow 24 ion tables (Table S26, FISH zones); Experiment 4 (three
 cores per sex, unflagged ions) carries the interaction test and Experiment 2
 (one section per sex) is a sign check. Matching is by m/z: species with a
 negative-mode [M-H]- ion at their reference m/z (primary); species without one
 (PC, SM, Cer ...) at [M+Cl]-, PC and SM also at [M-CH3]- (tentative); target
 inside the ion's m/z bin widened by 5 ppm; one species per ion (primary first,
-then lower QC CV). Result: 121 Experiment 4 ions (103 primary); Spearman
-rho = 0.24 (p = 0.008) between the two interaction estimates; of the 16 ions
-with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 3
-in the opposite one (one-sided Fisher p = 0.041 for the overlap). No sorted
-interaction survives BH over the lipidome (lowest q = 0.47), so the panel
-argues from cross-platform agreement, not from either test alone. The
-concordant ten are PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6,
-PE 42:6, PE 39:6, PE 38:7 and CL 74:8.
+then lower QC CV). Result: 125 Experiment 4 ions (103 primary); Spearman
+rho = 0.23 (p = 0.009) between the two interaction estimates; of the 17 ions
+with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4
+in the opposite one (one-sided Fisher p = 0.026 for the overlap). No sorted
+interaction survives BH over the lipidome (lowest q = 0.157, negative mode, in
+the S21D lipid fits), so the panel argues from cross-platform agreement, not
+from either test alone. The concordant ten are PI(18:0_18:2), PI(16:0_18:2),
+SM(18:1;O2/22:0), SM(18:1;O2/16:0), PE(20:1_22:6), PE(18:0_22:6),
+PE(20:0_22:6), PE(17:0_22:6), PE(16:1_22:6) and CL(18:1_18:2_18:2_20:3).
+
+The Workflow 49 reduction changed the matched set but not the panel's claim.
+The concordant ten are the same ten lipids under their crosswalk names (PI
+36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6,
+PE 38:7, CL 74:8); the discordant set grew from three to four with PI(38:6).
+Before the reduction the figures were 121 ions, rho = 0.24 (p = 0.008), 16
+sorted ions with p < 0.1, 10 concordant and 3 discordant (Fisher p = 0.041).
+Experiment 2's sign check moved from 66 of 110 ions (binomial p = 0.045) to 67
+of 115 (p = 0.093) over all ions, and is unchanged at 57 of 93 (p = 0.038) on
+the primary tier, which is the tier the panel reports.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S21E \

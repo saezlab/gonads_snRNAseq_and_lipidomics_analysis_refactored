@@ -27,14 +27,15 @@ SORTED_MALDI_TABLES <- c(
 sorted_maldi_species <- function(path) {
   dplyr::bind_rows(lapply(c("neg", "pos"), function(mode) {
     export <- "Normalized_TIC/Normalized-TIC_curated_TIC.txt"
-    profiles <- sorted_fraction_profiles(path, mode, export, deduplicate = TRUE)
+    profiles <- sorted_fraction_profiles(path, mode, export, experiment = SORTED_LIPID_EXPERIMENT)
     lines <- assay_sorted_fraction_lines(path, mode, export)
-    meta <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "")
-    qc <- grep("^QC", names(meta), value = TRUE)
-    meta <- meta[!startsWith(meta[["Metabolite name"]], "IS"), ]
-    meta <- meta[order(rowMeans(meta[qc]), decreasing = TRUE), ]
-    meta <- meta[match(rownames(profiles$values), meta[["Metabolite name"]]), ]
-    stopifnot(identical(meta[["Metabolite name"]], rownames(profiles$values)))
+    meta <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "",
+      colClasses = c(`Alignment ID` = "character"))
+    # Realigned on Alignment ID since 22 December 2026 (gap B): the profile rows are now the
+    # Workflow 49 kept features under their Workflow 50 crosswalk names, so matching on the
+    # delivery's own metabolite name no longer identifies them.
+    meta <- meta[match(profiles$features$alignment_id, meta[["Alignment ID"]]), ]
+    stopifnot(identical(meta[["Alignment ID"]], profiles$features$alignment_id))
     reference <- suppressWarnings(as.numeric(meta[["Reference m/z"]]))
     reference[is.na(reference)] <- as.numeric(meta[["Average Mz"]][is.na(reference)])
     shift <- unname(SORTED_MALDI_ADDUCTS[meta[["Adduct type"]]])

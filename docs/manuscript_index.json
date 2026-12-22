@@ -1123,7 +1123,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
       ],
-      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (454) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The bars count Workflow 15 lipids with a sex difference at q <= 0.05 on each diet."
+      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (427) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The bars count Workflow 15 lipids with a sex difference at q <= 0.05 on each diet."
     },
     {
       "refs": [
@@ -2853,7 +2853,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight_summary.csv"
       ],
-      "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 267 lipids with a diet-by-sex interaction."
+      "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 249 lipids with a diet-by-sex interaction."
     },
     {
       "refs": [
@@ -4361,7 +4361,7 @@
       "00f": "f887a3b45e689d98cff1ccc7d731e7dace39a6599204681f4cb74bc5ee73dbc3",
       "01": "7c76994a9016d108210a91e844ece408678ae0e82719e8998d385944066b180c",
       "02": "978b8a7d38625fb68523bd4de94a6cb95478e53b33700e6df12a320ea1446647",
-      "03": "9761fc3c4b89e966618213f23aae42d7f9bf49307b680bb22b33c2e6827574b4",
+      "03": "3ebfeb30be5dd51d8bcc2b9e12a2725d285c83027a6f9a13644c0dd46b4ce93d",
       "04": "bc996240ec774fb8c4f3382ac0f33256a0bf43efb31b8352be1004592a58c235",
       "05": "57a1e72e12a20763ceb8cf7211fa551f80024d37ab1643b27522b1e3699f6deb",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
@@ -4374,13 +4374,13 @@
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "d25bfbf60b2f12b7ad6abef9e43d625bc287eec2b2fcacc4dedd3bdb856042eb",
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
-      "12": "2fbacc40b1582e326724e6a020236c4d5ceba718237cb9f42c956064e1cff711",
+      "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "3ead3ad883c4a2268d599ce927429684acce9a2b863a76f3bc67f28b0456c462",
+      "15": "ab4758efa3ed5f98574f097df5cd2623eff19cd1ea02945c73bb35dfe9981144",
       "16": "c21a46eb8a4c06120c6781a280c948226cbf7ed3b63bab7cf44b43b0901b3262",
       "17": "a06bcc9be3ec3dfbb44d9147b700193f2058cc9becf7ad3de43b48ea70ec0439",
       "18": "73ca63d2186c046f3bac88dcd8583d31e6e8a616b1d65b2570078a0719aee53e",
-      "19": "a0c3c79d0b76507eedeb38224d37d1e542642c6927ced5e5c1dc7011b619f318",
+      "19": "8e2c7b3db5857629eb8178b5d7378b4c664c0955cddec60a66f3ca2345e16117",
       "23": "47d58c01fbf2af51ed9bc08fbece645886bea28b827ae83387427d68f51a175a",
       "24": "eeb731034a7757f9a0fe2e95d41797c085773983b28b7b82b2e9fd13bbee2c10",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
@@ -4431,7 +4431,7 @@
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "c1b85214d229a80623880d37660dab9c4a654f2982fdde0f641f14bb03714ce6",
-      "scripts/core": "6575bd9c59118328fb6bd0f8e7206710c596d6229458afe954bff13b7fd435bc",
+      "scripts/core": "4f94e35430614dbce4d0d320656b48bd42671be9f4b79223ce8d83601ea594bd",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
       "scripts/core/sorted_hepatocytes": "f8a7d9ada3a8349e6735d3142ca638aaf63747a51cc32e5e0c2b3bfe2a00938a",
       "scripts/figures": "fb3cb29133aca7c5a0c2d912be4fbf60264f925a8bbb2dc71a6f3ad8c687d24b",
@@ -4440,8 +4440,8 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "34ef2f72c92e35adc0fa6ea375512fe72e9a38aca33b95561bb4232b3736c56f",
-      "scripts/runners": "e02626970c0dcb4e7814f66257605315fc06e26e7176bd498cfbfabc43afd841",
+      "scripts/reports": "5758523e9a7da1036c82022d951e5906cbbf6dbae18eccbbbe772e87dc955b91",
+      "scripts/runners": "4e8a368cfbe39c3a5e752f078fc5426fc971afaa57192723356e5ff904964dbf",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "a01bd83724c9a00ff93ee90f3a4902d9f76e7cc0a9f9d23a701af7a6d9fc7749"

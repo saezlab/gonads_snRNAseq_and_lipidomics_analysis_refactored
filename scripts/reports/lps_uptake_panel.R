@@ -12,18 +12,19 @@
 suppressPackageStartupMessages(library(ggplot2))
 source("scripts/reports/manuscript_panel_io.R")
 
-delivery <- "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
-lines <- readLines(delivery)
-classes <- strsplit(lines[1], "\t", fixed = TRUE)[[1]]
-header <- strsplit(lines[5], "\t", fixed = TRUE)[[1]]
-body <- strsplit(lines[-(1:5)], "\t", fixed = TRUE)
-row <- Filter(function(r) length(r) >= 4L && r[4] == "LPS 18:0*", body)
-stopifnot(length(row) == 1L)
-row <- row[[1]]
+# The Workflow 49 table, as everywhere else in the paper, rather than the raw export this
+# panel read until 22 December 2026. LPS 18:0* is kept by Workflow 49 (neg, alignment 3333,
+# n_features_merged = 1), so every plotted value is unchanged; reading the deduplicated table
+# is what keeps it that way if the feature is ever folded into a co-eluting partner.
+source("scripts/core/lipid_intake_wf49.R")
+lipids <- lipid_intake_wf49("lipid_treatment_csb335_exp3_20261113")
+row <- lipids[lipids[["Metabolite name"]] == "LPS 18:0*", , drop = FALSE]
+stopifnot(nrow(row) == 1L, row$ion_mode == "neg", row$n_features_merged == 1L)
 
 samples <- read.csv("data/metabolomics/lipid_treatment/samples.csv", stringsAsFactors = FALSE)
 d <- samples[samples$treatment %in% c("VO", "LPS"), c("sample_id", "treatment", "replicate_block")]
-d$value <- as.numeric(row[match(d$sample_id, header)]) * 1e6   # parts per million of TIC
+stopifnot(all(d$sample_id %in% attr(lipids, "samples")))
+d$value <- as.numeric(row[1L, d$sample_id]) * 1e6   # parts per million of TIC
 stopifnot(nrow(d) == 8L, !anyNA(d$value), all(table(d$treatment) == 4L))
 d$arm <- factor(ifelse(d$treatment == "VO", "Vehicle", "LPS(18:0)"), levels = c("Vehicle", "LPS(18:0)"))
 

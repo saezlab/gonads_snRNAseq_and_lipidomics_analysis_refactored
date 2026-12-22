@@ -791,17 +791,6 @@
           "mode": "default",
           "role": "Significant lipid-reaction subnetwork.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
-        },
-        {
-          "name": "Bubble annotation tables",
-          "paths": [
-            "data/metabolomics/for_bubbles/*.csv"
-          ],
-          "registry_keys": [],
-          "producer": "curated",
-          "mode": "default",
-          "role": "Class-specific structural bubble displays.",
-          "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
       "outputs": [
@@ -830,8 +819,7 @@
             "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/pca/*.pdf",
             "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/volcanos/*.pdf",
             "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/significant_lipids_network_SIF.csv",
-            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/significant_lipids_network_ATT.csv",
-            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/bubbles_DBC/*.pdf"
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/significant_lipids_network_ATT.csv"
           ],
           "registry_keys": [],
           "mode": "default"

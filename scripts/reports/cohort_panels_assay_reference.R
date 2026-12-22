@@ -98,11 +98,25 @@ assay_sorted_lipid_panel <- function(path, reference) {
   zone <- sub("^.*_(P[CP])$", "\\1", samples)
   stopifnot(length(samples) == 20L, length(qc) == 8L, setequal(mouse, 1:10),
     setequal(zone, c("PC", "PP")), all(table(mouse, zone) == 1L))
-  features <- input[!startsWith(input[["Metabolite name"]], "IS"), ]
-  features <- features[order(rowMeans(features[qc]), decreasing = TRUE), ]
-  features <- features[!duplicated(features[["Metabolite name"]]), ]
+  # Which feature is which compound is Workflow 49's decision, not a name match (gap B, 22 December
+  # 2026). Until now the fit ran on 491 features deduplicated by annotation name alone, which kept
+  # co-eluting ions of one compound apart and dropped the lower-QC ion of a shared name without
+  # checking retention time. It now runs on the negative-mode features Workflow 49 kept, named
+  # through the Workflow 50 crosswalk, so the sorted lipidome is read exactly like every other
+  # lipidome in the paper. The archive is still the source of the raw areas: Workflow 49 covers the
+  # TIC normalisation alone, and this panel needs the raw areas.
+  msp_require(input, "Alignment ID")
+  ledger <- utils::read.csv(file.path("data/lipidomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
+    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  ledger <- ledger[ledger$ion_mode == "neg", ]
+  at <- match(as.character(input[["Alignment ID"]]), ledger$alignment_id)
+  stopifnot(!anyNA(at))
+  kept <- ledger$fate[at] == "kept"
+  features <- input[kept, , drop = FALSE]
+  if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
+  features$lipid_name <- lipid_crosswalk_names(SORTED_EXPERIMENT, ledger$reported_as[at][kept])
   matrix <- log2(as.matrix(features[samples]))
-  rownames(matrix) <- features[["Metabolite name"]]
+  rownames(matrix) <- features$lipid_name
   stopifnot(nrow(matrix) > 0L, all(is.finite(matrix)))
   centred <- sweep(matrix, 2L, apply(matrix, 2L, stats::median))
   pooled <- vapply(1:10, function(id) rowMeans(centred[, mouse == id, drop = FALSE]), numeric(nrow(matrix)))
@@ -111,23 +125,11 @@ assay_sorted_lipid_panel <- function(path, reference) {
   sex <- factor(ifelse(1:10 <= 5L, "male", "female"), levels = c("female", "male"))
   fit <- limma::eBayes(limma::lmFit(pooled, stats::model.matrix(~ sex)))
   effects <- followup_fit_table(fit, "sexmale", "lipid")
-  effects$class <- features$Ontology[match(effects$lipid, features[["Metabolite name"]])]
-  # FCG counterpart through Workflow 49 and the Workflow 50 crosswalk (22 Dec 2026, task 30 option 1):
-  # the negative ion's compound in the Workflow 49 ledger, then its RT-checked FCG name. An ion
-  # Workflow 49 removed, or a compound with no FCG peak, stays unmatched. Before: name rewrite.
-  ledger <- utils::read.csv(file.path("data/lipidomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
-    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
-  ledger <- ledger[ledger$ion_mode == "neg" & grepl("^(kept|duplicate)", ledger$fate), ]
-  msp_require(features, "Alignment ID")
-  compound <- ledger$reported_as[match(as.character(features[["Alignment ID"]][match(effects$lipid, features[["Metabolite name"]])]),
-    ledger$alignment_id)]
-  if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
-  effects$lipid_fcg <- NA_character_
-  u <- unique(compound[!is.na(compound)])
-  effects$lipid_fcg[!is.na(compound)] <- lipid_crosswalk_names(SORTED_EXPERIMENT, u, matrix = TRUE)[match(compound[!is.na(compound)], u)]
-  # several ions of one compound: keep the one with the highest pooled-QC mean (Workflow 49's choice)
-  qc_mean <- rowMeans(features[qc])[match(effects$lipid, features[["Metabolite name"]])]
-  effects <- effects[order(is.na(effects$lipid_fcg), -qc_mean), ]
+  effects$class <- features$Ontology[match(effects$lipid, features$lipid_name)]
+  # The fit is already keyed by the Workflow 50 crosswalk name (22 Dec 2026, task 30 option 1 and
+  # gap B), so the FCG counterpart is a direct name match against the saved FCG matrix. A compound
+  # with no FCG peak stays unmatched. Before: name rewrite, then a per-ion ledger lookup.
+  effects$lipid_fcg <- effects$lipid
   env <- new.env(parent = emptyenv())
   load(reference, envir = env)
   fcg <- env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
