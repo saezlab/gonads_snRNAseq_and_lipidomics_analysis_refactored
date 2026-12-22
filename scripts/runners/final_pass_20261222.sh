@@ -18,8 +18,12 @@ if [ "$1" = submit ] && [ -z "$FCGL_FORCE" ] \
   echo "refusing: results/ has uncommitted changes; commit or stash them, or set FCGL_FORCE=1"; exit 3
 fi
 export FCGL_FORCE=1
-export RR_TAG=_final RR_WF05=results/runs/rerun_wf05_final
-T=final; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
+# FP_TAG names the pass, so a later pass writes beside the first instead of into it. It must be
+# exported by "submit" AND inherited by every step job, so it is set once here and the step jobs
+# read it back: a tag given only to submit would leave the nine step jobs on the default.
+T=${FP_TAG:-final}
+export FP_TAG=$T RR_TAG=_$T RR_WF05=results/runs/rerun_wf05_$T
+ X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
 RS=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}; export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"
 P="python3 -I scripts/runners/promote_run_20261222.py"
 C=results/current; R1=$C/01_gonadal_sex_and_hepatic_lipid_homeostasis; R2=$C/02_gonadal_sex_and_hepatocyte_gene_expression
@@ -36,14 +40,14 @@ direct(){ local n=$1; shift; "$@" > $L/${n}_$T.log 2>&1; echo "${n}_$T exit=$? $
 trap 'rc=$?; mkdir -p "$L" 2>/dev/null; echo "JOB $1 exit=$rc $(date -Is)" >> "$L/JOBS.txt"' EXIT
 case "$1" in
   submit)
-    s(){ local n=$1 c=$2 m=$3 w=$4; bsub -q long -n $c -R "span[hosts=1] rusage[mem=${m}G]" -M ${m}G -J fp_$n ${w:+-w "$w"} -o $L/lsf_fp_$n.txt "$W/scripts/runners/final_pass_20261222.sh $n"; }
+    s(){ local n=$1 c=$2 m=$3 w=$4; bsub -q long -n $c -R "span[hosts=1] rusage[mem=${m}G]" -M ${m}G -J fp${T}_$n ${w:+-w "$w"} -o $L/lsf_fp_${T}_$n.txt "$W/scripts/runners/final_pass_20261222.sh $n"; }
     s backup 1 8
-    s core 2 32 "done(fp_backup)"; s wf05 2 32 "done(fp_backup)"; s mofa 2 48 "done(fp_backup)"; s cohorts 4 48 "done(fp_core)"; s cf453 4 64 "done(fp_core)"
-    s nets 6 64 "done(fp_core) && done(fp_wf05) && done(fp_mofa)"; s wf11 8 64 "done(fp_core) && done(fp_mofa)"
-    s invitro 6 64 "done(fp_nets) && done(fp_cohorts)"
-    s qa 4 48 "done(fp_cf453) && done(fp_nets)" ;;
+    s core 2 32 "done(fp${T}_backup)"; s wf05 2 32 "done(fp${T}_backup)"; s mofa 2 48 "done(fp${T}_backup)"; s cohorts 4 48 "done(fp${T}_core)"; s cf453 4 64 "done(fp${T}_core)"
+    s nets 6 64 "done(fp${T}_core) && done(fp${T}_wf05) && done(fp${T}_mofa)"; s wf11 8 64 "done(fp${T}_core) && done(fp${T}_mofa)"
+    s invitro 6 64 "done(fp${T}_nets) && done(fp${T}_cohorts)"
+    s qa 4 48 "done(fp${T}_cf453) && done(fp${T}_nets)" ;;
   backup)
-    B=$X/before_final_20261222; [ -e $B ] && { echo "refusing: $B exists"; exit 1; }; mkdir -p $B
+    B=$X/before_$T\_20261222; [ -e $B ] && { echo "refusing: $B exists"; exit 1; }; mkdir -p $B
     git ls-files -m > $B/files.txt; git rev-parse HEAD > $B/HEAD; tar cf $B/modified_results.tar -T $B/files.txt && tar tf $B/modified_results.tar | wc -l ;;
   core) for s in wf03 wf06 wf08 wf18; do go $s; done
     pr wf18 $R2/fcg_gonad_chromosome
@@ -62,7 +66,19 @@ case "$1" in
     Q=$X/rerun_wf19_gdx_$T/02_gonadal_sex_and_hepatocyte_gene_expression; $P $Q $R2 | head -1; cp $Q/panels/FigureS8D.pdf $FP/FigureS8/
     Q=$X/rerun_wf19_plasma_$T/01_gonadal_sex_and_hepatic_lipid_homeostasis; $P $Q $R1 | head -1; cp $Q/panels/Figure1[JK].pdf $FP/Figure1/; cp $Q/panels/FigureS3A.pdf $FP/FigureS3/
     Q=$X/rerun_wf19_xo_$T; cp $Q/01_*/supplementary_tables/TableS5.csv $R1/supplementary_tables/; cp $Q/input_sha256.csv $R1/supplementary_tables/TableS5_input_sha256.csv; cp $Q/01_*/panels/FigureS2B.pdf $FP/FigureS2/
-    cp $X/rerun_wf19_assays_S3B_$T/01_*/panels/FigureS3B.pdf $FP/FigureS3/ ;;
+    cp $X/rerun_wf19_assays_S3B_$T/01_*/panels/FigureS3B.pdf $FP/FigureS3/
+    # Added 22 Dec 2026 (gap B and gap C): these two cohorts changed with the Workflow 49 read and
+    # were not in the first pass. S21C needs --sorted-rna to render; without it the sorted cohort
+    # exports S21D and S21E, which is what changed.
+    direct wf19_sorted $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --input=. --output=$X/rerun_wf19_sorted_$T
+    direct wf19_sirna $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=. --output=$X/rerun_wf19_sirna_$T
+    Q=$X/rerun_wf19_sorted_$T/04_pericentral_and_periportal_hepatocyte_bias; $P $Q $C/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions | head -1
+    cp $Q/panels/FigureS21[DE].pdf $FP/FigureS21/
+    Q=$X/rerun_wf19_sirna_$T/03_gonadal_sex_biased_regulatory_circuitry; $P $Q $R3 | head -1
+    cp $Q/panels/FigureS16C.pdf $FP/FigureS16/
+    go fig6sbd
+    pr fig6sbd $R6/cf453_sex_bias_by_diet
+    cp $X/rerun_fig6sbd_$T/panels/Figure6G.pdf $FP/Figure6/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/ ;;
   cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
     cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv
