@@ -597,7 +597,7 @@ Validation is workflow-specific. The complete reference describes its exact scop
 
 | Branch | Required reference | Boundary |
 | --- | --- | --- |
-| Historical12/13 and phase wrappers05b/05c | Original two-marker inputs/networks selected by explicit historical registry keys | Do not substitute current zones; CF459 lacks matching expanded-marker input |
+| Historical12 and phase wrappers05b/05c | Original two-marker inputs/networks selected by explicit historical registry keys | Do not substitute current zones |
 | Independent11 and wrappers07b/07c | Whole-hepatocyte FCG, frozen04 pairs, independent KO data | No expanded-marker zonation dependency |
 | Historical human bulk liver (09) and Xenium (10) | External raw inputs and software/resources | The bulk liver comparison is archived. Xenium (10) rebuilds its tables from the public BioImage Archive deposit S-BIAD3448 and checks them against the retained workbooks; its environment is `scripts/core/xenium/environment.yml`. |
 | COSMOS/MOON/PKN | Frozen factors/priors/extraction states and branch-specific references | Active optional extension; see [causal map](docs/CAUSAL_ANALYSIS_MAP.md); full fits have a separate pinned environment |

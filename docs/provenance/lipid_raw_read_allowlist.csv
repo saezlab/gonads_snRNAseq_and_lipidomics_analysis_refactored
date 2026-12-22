@@ -1,0 +1,34 @@
+path,literals,category,status,reason
+scripts/config/datasets.R,2,no_workflow49_table,ok,validation_expt1 (lipidomics_gonad_validation.csv) is absent from the repository and validation_expt2 (lipidomics_expt2.csv) is an sx42-well plate with no Workflow 49 table; both already carry that annotation at the path.
+scripts/core/engines/07_validation_experiments_legacy.R,2,frozen_engine,ok,"Frozen engine, hash-pinned by tests/test_analysis_release.R. The live path is scripts/core/validation_global.R, which reads the Workflow 49 table."
+scripts/core/sorted_hepatocytes/sorted_lipidomics_clean.py,1,audit,ok,Cleans a facility tarball and checks the result against data/lipidomics/sorted_hepatocytes_exp1_20261106; reading the raw export is the point. Applies the same excluded classes and ontologies as ekd_merge().
+scripts/core/sorted_hepatocytes/tier4_inferred_vs_sorted_zone_association.py,1,sensitivity,ok,Declared sum-composition sensitivity: reads only the Metabolite name column of the FCG facility merge to match the 276 Figure 5 lipids that do not match by canonical name.
+scripts/core/structural_analysis.R,1,dead_code,ok,load_lipid_structural_features() default data_dir. The function is defined and never called anywhere in the repository.
+scripts/core/validation_enzyme_kd.R,2,provenance,ok,"ekd_merge() reads data/lipidomics/<exp>/<exp>_lipids.csv and the Workflow 50 crosswalk; the raw per-mode export is hashed for provenance only (see the ekd_merge() doc comment, 22 Dec 2026, task 28/30 option 1)."
+scripts/core/validation_global.R,2,provenance,ok,Input documentation and provenance hash; the values come from the Workflow 49 table named two lines above.
+scripts/core/validation_lipid_treatment.R,2,provenance,ok,"As validation_enzyme_kd.R: ekd_merge() on the Workflow 49 table, raw export hashed for provenance."
+scripts/core/wdsd_lipid_overlap_audit.R,1,audit,ok,The audit compares the FCG facility merge against the deduplicated annotation on purpose.
+scripts/core/wp2_report.R,2,documentation,ok,"input_link() prose in the generated report. The data is read through wdsd_intake.R, which reads the Workflow 49 table; the prose still names the facility exports. See gap F."
+scripts/figures/figure_1.R,1,superseded,ok,James's original source block. Not referenced by any runner or by the workflow documentation; the live producer of 1B-1H is scripts/reports/render_saved_manuscript_panels.R from Workflow 03's deduplicated results. See docs/workflow_plans/saved_manuscript_panels.md.
+scripts/figures/figure_s1.R,4,superseded,ok,As figure_1.R.
+scripts/figures/figure_s2.R,2,superseded,ok,As figure_1.R.
+scripts/figures/figure_s22.R,4,superseded,ok,As figure_1.R; the live producers are the Workflow 19 sorted cohorts.
+scripts/figures/figure_s24.R,1,superseded,ok,As figure_1.R. Reads the CF453 facility merge with WDSD_%04d feature IDs; the live S24 panels come from the Workflow 49 CF453 table.
+scripts/figures/figure_s3.R,2,superseded,ok,As figure_1.R.
+scripts/figures/figure_s8.R,2,superseded,ok,As figure_1.R. The csb177 fit it wrote is reused frozen as TableS10b_hormone_replacement_lipids.csv (see docs/WORKFLOW_REFERENCE.md).
+scripts/maintenance/build_lipidomics_inputs.py,14,intake,ok,This script is the intake: it builds data/lipidomics/ from the facility exports. Reading them is its purpose.
+scripts/reports/audit_duplicate_features.py,3,audit,ok,Audits duplicate features in the raw exports.
+scripts/reports/cohort_panels_assay_reference.R,3,parallel_dedup,open,Reads the spatial-sorting raw per-mode exports through sorted_fraction_profiles(). See gap B.
+scripts/reports/cohort_panels_sirna.R,2,pre_dedup_matrix,open,"march19-lipids and march25-lipids read data/metabolomics/lipidomics_2025031{9,25}transfections.csv, while scripts/config/datasets.R and Workflow 38 read the Workflow 49 tables for the same two rounds (396 lipids each). See gap C."
+scripts/reports/cohort_panels_sorted.R,4,parallel_dedup,open,"sorted_fraction_profiles() reads the raw per-mode export, drops only IS features, defaults deduplicate=FALSE, and when enabled deduplicates by metabolite name keeping the highest mean QC. Workflow 49 keeps 797 of 1,187 features for this experiment by the co-elution rule. See gap B."
+scripts/reports/cohort_panels_sorted_inferred.R,1,parallel_dedup,open,Reads the raw export through sorted_fraction_profiles(). See gap B.
+scripts/reports/cohort_panels_sorted_maldi.R,1,parallel_dedup,open,Reads the raw export through sorted_fraction_profiles(). See gap B.
+scripts/reports/csb336_lipidomics_fit.R,3,provenance,ok,"ekd_merge() on the Workflow 49 table; the delivery path and sample sheet are read for provenance and the well map. The 847 -> 799 gap is EKD_EXCLUDED_CLASSES and EKD_EXCLUDED_ONTOLOGY, not a second deduplication."
+scripts/reports/lps_uptake_panel.R,2,single_feature,ok,"Reads one named feature, LPS 18:0* (neg, alignment 3333), from the raw export plus the sample sheet; Workflow 49 keeps that feature, so the plotted values equal the deduplicated ones. The statistic comes from the saved Workflow 07 table. See gap G."
+scripts/reports/lysolipid_coverage_for_bernie.R,1,raw_coverage_tally,ok,Counts lysolipid annotations across the raw deliveries for a collaborator; the raw exports are the subject.
+scripts/reports/pnpla3_ko_lipidomics.R,3,provenance,ok,ekd_merge() on the Workflow 49 table; delivery paths hashed for provenance. The 859 -> 811 gap is the declared class and ontology exclusions.
+scripts/workflows/03_fcg_lipidomic_analysis.R,1,legacy_side_output,open,Step 7.5 builds lipidomic/bubbles_DBC/*.pdf from the pre-deduplication per-class tables in data/metabolomics/for_bubbles/. The analysis itself runs on data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv. No manuscript panel reads bubbles_DBC. See gap E.
+scripts/workflows/30_table_s30.py,11,roster,ok,"Sample rosters, READMEs and documentation strings, not abundance matrices."
+scripts/workflows/31_fcg_lipid_matrix.py,2,audit,ok,Builds the deduplicated FCG matrix and compares it against the tracked pre-deduplication matrix; reading both is the point.
+scripts/workflows/37_within_arm_dose_response.R,1,roster,ok,Sample roster only.
+scripts/workflows/41_internal_standard_renormalisation.R,25,sensitivity,ok,Declared sensitivity analysis of the facility normalisation itself: it must read the raw and legacy exports to compare normalisations. The CF459 export was removed from its inventory when that cohort was dropped on 22 December 2026.

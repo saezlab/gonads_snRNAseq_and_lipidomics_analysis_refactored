@@ -4054,13 +4054,12 @@
       "workflows": [
         "12",
         "05b",
-        "05c",
-        "13"
+        "05c"
       ],
       "sections": [
         "05"
       ],
-      "role": "Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models."
+      "role": "Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models."
     },
     {
       "workflows": [
@@ -4376,7 +4375,6 @@
       "10": "d25bfbf60b2f12b7ad6abef9e43d625bc287eec2b2fcacc4dedd3bdb856042eb",
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "2fbacc40b1582e326724e6a020236c4d5ceba718237cb9f42c956064e1cff711",
-      "13": "4e9264217e6076497425859db67f7db4069b8b63c9b94e0380ab55972b7e1d2d",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
       "15": "3ead3ad883c4a2268d599ce927429684acce9a2b863a76f3bc67f28b0456c462",
       "16": "c21a46eb8a4c06120c6781a280c948226cbf7ed3b63bab7cf44b43b0901b3262",
@@ -4403,7 +4401,7 @@
       "39": "69542077950594586e4f271fa9b4ba0babae4142b7b387eefe7a9d22f57b6449",
       "39b": "bb4c8f068d6690c15cecb17c4513868b173ffc9eb149676d1247628f9be64447",
       "40": "c6e428b2a2d83fb196f60cc6cc1276e1bfeda9e5826be2794843e49e79de2fcd",
-      "41": "8cb2fc95d3f66b8fb524559b28c1678436dbabfb59157b1601a89a6209a72ebb",
+      "41": "703d799238ee26e36ee75550e0120590a371a5f92fec9434793aa62e0d1ddc62",
       "42": "40fd05232f2420f475cbebdd311d5f950cfa43f51e748de21f3f220e9604f7ac",
       "43": "93d3303cb42396abf8fc7474f04b568a18bee8751879fc4f47500aeb922beb0d",
       "45": "9ade150ff25feb681833b6715a04d4f4b5e3d7974d25507a7fa579cf7f1ab5e6",
@@ -4432,21 +4430,21 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "5545bcd6160801b7cd26fde17189e249b5865545f7a1dbbdc5b9c301fc6ebe19",
-      "scripts/core": "02d4b657807444932bdcb928f4597d1029293868d7a34025602991fbfd3326c5",
+      "scripts/config": "c1b85214d229a80623880d37660dab9c4a654f2982fdde0f641f14bb03714ce6",
+      "scripts/core": "6575bd9c59118328fb6bd0f8e7206710c596d6229458afe954bff13b7fd435bc",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
       "scripts/core/sorted_hepatocytes": "f8a7d9ada3a8349e6735d3142ca638aaf63747a51cc32e5e0c2b3bfe2a00938a",
       "scripts/figures": "fb3cb29133aca7c5a0c2d912be4fbf60264f925a8bbb2dc71a6f3ad8c687d24b",
       "scripts/figures/assemble": "cf668e31c3287acdd6f5f2b2aa098937ec713ac07958bbfe8fa034a013e564e1",
-      "scripts/maintenance": "50e6e230563f92d7d14026a635fb6d2d87a373091b0a74dcd4ba23cdac20e2bd",
+      "scripts/maintenance": "5285b05240b5e3a83e32ec3f39322c30c9019d0952d98f7baa05dd1ad4e1d883",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "f8f5c13b0fdce3c743d5d140b7c7512e4e8908dfa0f0faaddb11c7a141648b66",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "4a39aa5ba4428ab8888f7fe6027be44f3676719d70e990d7d7b504d5e25baa98",
+      "scripts/reports": "34ef2f72c92e35adc0fa6ea375512fe72e9a38aca33b95561bb4232b3736c56f",
       "scripts/runners": "e02626970c0dcb4e7814f66257605315fc06e26e7176bd498cfbfabc43afd841",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "5f4c4261d30b284a85400a3e075e7f4f49fa4d9402e8edba67dc3d6a78332384"
+      "tests": "a01bd83724c9a00ff93ee90f3a4902d9f76e7cc0a9f9d23a701af7a6d9fc7749"
     }
   }
 }

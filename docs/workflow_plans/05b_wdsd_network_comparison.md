@@ -20,9 +20,10 @@ conditional on the original compartment definition.
 **Entry point:** `scripts/workflows/05b_wdsd_network_comparison.R`.
 **Authorized scope:** Work package 2 of the 5 October 2026 meeting plan: four
 original Figure 5 versus WDSD standard-diet network comparisons, followed by
-four within-WDSD Western versus standard-diet comparisons. CF459 cross-cohort
-robustness is WP3. Optional composition/Xenium and TF-gene replication are
-outside the defined WP2 network analysis.
+four within-WDSD Western versus standard-diet comparisons. Optional
+composition/Xenium and TF-gene replication are outside the defined WP2 network
+analysis. (WP3, the CF459 cross-cohort robustness comparison, was dropped with
+that cohort on 22 December 2026.)
 
 Read the meeting plan, Workflow 05 plan and cross-workflow overview before
 editing. Reuse existing results as a frozen reference; preserve Workflow 05,

@@ -22,8 +22,8 @@ wrappers. Their plans retain detailed scientific specifications and original
 production results/QA. Read both, this plan and the meta overview before changes.
 
 Organization and data paths changed; statistical implementations and primary
-numerical outputs were preserved. CF459/WP3, nucleus-level processing and
-TF-gene replication remain outside WP2.
+numerical outputs were preserved. Nucleus-level processing and TF-gene
+replication remain outside WP2; WP3 (CF459) was dropped on 22 December 2026.
 
 ## Sections and execution order
 

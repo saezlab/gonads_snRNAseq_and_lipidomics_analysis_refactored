@@ -152,7 +152,7 @@ the [script relocation ledger](provenance/script_relocations_20261203.csv) recor
 | --- | --- | --- |
 | `results/zonation/` | `miscellaneous/older_results/zonation_two_marker/` | Original FCG model/networks; frozen old/new and 12/13 references |
 | `results/cf453_{standalone,diet_impact,diet_rewiring}_figure6/` | Same basenames under `miscellaneous/older_results/` | Superseded Figure6 versions; old/new comparison only |
-| `results/wdsd_network_comparison/`, `wd_crosscohort_robustness/` | Same basenames under `miscellaneous/comparisons/` | Original-compartment cross-cohort comparisons, not current Figure6 |
+| `results/wdsd_network_comparison/` | Same basename under `miscellaneous/comparisons/` | Original-compartment cross-cohort comparison, not current Figure6 |
 | Old `data/RNA/*zonation*` and WDSD zonation RDS | `miscellaneous/older_inputs/two_marker_zonation/RNA/` | Historical inputs kept separate from new defaults |
 | `data/RNA/legacy/` | `miscellaneous/older_inputs/legacy_rna/` | Includes culture counts still used by optional KO expression audit |
 | `results/mofa/RNA/old_*/` | `miscellaneous/older_results/mofa/` | Earlier trained-model generations; current unversioned model set stays in place |

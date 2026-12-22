@@ -1,5 +1,6 @@
 #!/usr/bin/env Rscript
-# Export only the seven declared sample-level pseudobulk inputs; no nuclei.
+# Export only the five declared sample-level pseudobulk inputs; no nuclei.
+# (Seven until 22 December 2026, when CF459's two were dropped with that cohort.)
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
 if (is.na(script)) stop("Run with Rscript from this repository")
 setwd(normalizePath(file.path(dirname(script), "../.."), mustWork = TRUE))
@@ -19,9 +20,8 @@ sources <- c(
   current_gdx_zonation = "data/RNA/zonation/current/gdx_zonation_pseudobulks_score.rds",
   current_wdsd_zonation = "data/RNA/zonation/current/wdsd_zonation_pseudobulks_score.rds",
   wdsd_hepatocytes = "data/RNA/wdsd/wdsd_hep_pseudobulks.rds",
-  historical_wdsd_zonation = "miscellaneous/older_inputs/two_marker_zonation/RNA/wdsd/wdsd_zonation_pseudobulks.rds",
-  wd_cell_types = "data/RNA/wd/wd_pseudobulks.rds",
-  wd_zonation = "data/RNA/wd/wd_zonation_pseudobulks.rds")
+  # wd_cell_types and wd_zonation (CF459) were dropped with that cohort on 22 Dec 2026.
+  historical_wdsd_zonation = "miscellaneous/older_inputs/two_marker_zonation/RNA/wdsd/wdsd_zonation_pseudobulks.rds")
 selected <- args[startsWith(args, "--dataset=")]
 if (length(selected)) {
   name <- sub("^--dataset=", "", selected)

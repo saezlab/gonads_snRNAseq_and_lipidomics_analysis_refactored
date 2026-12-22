@@ -30,7 +30,6 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [10](#workflow-10) | Executable; verified rerun 9 December 2026 | [10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py) | [10_xenium_analysis.md](workflow_plans/10_xenium_analysis.md) |
 | [11](#workflow-11) | active independent extension | [11_cyp2c38_in_vivo_validation.R](../scripts/workflows/11_cyp2c38_in_vivo_validation.R) | [11_cyp2c38_in_vivo_validation.md](workflow_plans/11_cyp2c38_in_vivo_validation.md) |
 | [12](#workflow-12) | active historical-definition comparison | [12_wdsd_network_comparison.R](../scripts/workflows/12_wdsd_network_comparison.R) | [12_wdsd_network_comparison.md](workflow_plans/12_wdsd_network_comparison.md) |
-| [13](#workflow-13) | active historical-definition comparison | [13_wd_crosscohort_robustness.R](../scripts/workflows/13_wd_crosscohort_robustness.R) | [13_wd_crosscohort_robustness.md](workflow_plans/13_wd_crosscohort_robustness.md) |
 | [14](#workflow-14) | current upstream model stage; full presentation alternative | [14_cf453_standalone_figure6.R](../scripts/workflows/14_cf453_standalone_figure6.R) | [14_cf453_standalone_figure6.md](workflow_plans/14_cf453_standalone_figure6.md) |
 | [15](#workflow-15) | current upstream direct-evidence stage; four-panel alternative | [15_cf453_diet_impact_figure6.R](../scripts/workflows/15_cf453_diet_impact_figure6.R) | [15_cf453_diet_impact_figure6.md](workflow_plans/15_cf453_diet_impact_figure6.md) |
 | [16](#workflow-16) | current Figure6 presentation | [16_cf453_diet_rewiring_figure6.R](../scripts/workflows/16_cf453_diet_rewiring_figure6.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
@@ -970,7 +969,7 @@ Original Figure3/5 conservation versus CF453 SD and descriptive WD-SD changes
 
 **Manuscript sections** — [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** --validate-only runs both actual intake/reference phases without saved WP2 result caches, resampling or writes; historical FCG reference payloads are still required.
 
@@ -1025,79 +1024,6 @@ Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only
 **Code checked:** [scripts/core/wp2_workflow.R](../scripts/core/wp2_workflow.R), [scripts/core/wdsd_reference.R](../scripts/core/wdsd_reference.R), [scripts/core/wdsd_pooled_reference.R](../scripts/core/wdsd_pooled_reference.R), [scripts/core/wdsd_lipid_overlap_audit.R](../scripts/core/wdsd_lipid_overlap_audit.R), [scripts/core/wp2_report.R](../scripts/core/wp2_report.R).
 
 
-## Workflow 13
-
-**Male WD cross-cohort robustness and original-FCG anchor — active historical-definition comparison**
-
-Compare CF459 WD with CF453 WD and original male FCG on fixed three-cohort pairs
-
-**Entry:** `scripts/workflows/13_wd_crosscohort_robustness.R`
-
-**Manuscript sections** — [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
-
-**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
-
-**Validation:** Fresh --validate-only checks input/reference/matching and native ULM without saved13 outputs or resampling; still needs ignored original FCG references.
-
-**Writes / overwrite behavior:** Full run rejects nonempty output. Extension-only requires fresh extension destination; --comparison-output only valid with extension-only. Report-only rewrites Markdown/extension figures.
-
-| Required input / role | File or registry key | Producer / mode | Availability and action |
-| --- | --- | --- | --- |
-| CF453 whole-hepatocyte pseudobulk transport<br>required | `data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json`<br>`data/RNA/pseudobulk_csv/wdsd_hepatocytes/*.csv`<br>`registry:wdsd_hepatocytes_transport → data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| CF453 lipid measurements<br>required | `data/metabolomics/wdsd/lipidomics_cf453.csv` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| Frozen original CF453 zone transport<br>required | `data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json`<br>`data/RNA/pseudobulk_csv/historical_wdsd_zonation/*.csv`<br>`registry:historical_wdsd_zonation_transport → data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json` | frozen<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| CF459 WD cell-type and zone transports<br>required | `data/RNA/pseudobulk_csv/wd_cell_types/manifest.json`<br>`data/RNA/pseudobulk_csv/wd_cell_types/*.csv`<br>`data/RNA/pseudobulk_csv/wd_zonation/manifest.json`<br>`data/RNA/pseudobulk_csv/wd_zonation/*.csv`<br>`registry:wd_cell_types_transport → data/RNA/pseudobulk_csv/wd_cell_types/manifest.json`<br>`registry:wd_zonation_transport → data/RNA/pseudobulk_csv/wd_zonation/manifest.json` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| CF459 WD lipid export<br>required | `data/metabolomics/wd/lipidomics_wd.csv` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| Frozen original FCG zone matrices<br>required | `miscellaneous/older_inputs/two_marker_zonation/RNA/scaled_RNA_zonation.csv`<br>`miscellaneous/older_inputs/two_marker_zonation/RNA/meta_data_df_zonation.csv`<br>`registry:historical_fcg_zonation_csv → miscellaneous/older_inputs/two_marker_zonation/RNA/scaled_RNA_zonation.csv`<br>`registry:historical_fcg_zonation_metadata → miscellaneous/older_inputs/two_marker_zonation/RNA/meta_data_df_zonation.csv` | frozen<br>all | Absent locally; restore or generate<br>Retained local archive; payloads excluded from ordinary Git; restore through migration/recovery ledger |
-| Four frozen Figure5 context references<br>required | `miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_portal_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_portal_full_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_portal_full_ATT.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_central_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_central_full_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_testes_central_full_ATT.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_Ovaries_portal_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_Ovaries_portal_full_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_Ovaries_portal_full_ATT.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_ova_central_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_ova_central_full_SIF.csv`<br>`miscellaneous/older_results/zonation_two_marker/networks/cormat_ova_central_full_ATT.csv`<br>`registry:historical_fcg05 → miscellaneous/older_results/zonation_two_marker` | frozen<br>all | Absent locally; restore or generate<br>Retained local archive; numerical payloads mostly ignored; restore original selected SIF/full-SIF/full-ATT, not current expanded-marker networks |
-| Original lipid measurements<br>required | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | curated<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| Original FCG group/PCA roster<br>required | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv` | 02<br>all | Shipped in Git<br>Shipped current artifact or source input |
-| Prior WP2 coefficient replay<br>optional replay only | `miscellaneous/comparisons/wdsd_network_comparison/network_edges.csv`<br>`registry:historical_wf12 → miscellaneous/comparisons/wdsd_network_comparison` | 12<br>all | Shipped in Git; incomplete: declared paths absent<br>If absent, comparison proceeds and records replay unavailable |
-| Saved base draw banks and contexts<br>required | `miscellaneous/comparisons/wd_crosscohort_robustness/contexts.rds`<br>`miscellaneous/comparisons/wd_crosscohort_robustness/analysis.rds`<br>`registry:historical_wf13 → miscellaneous/comparisons/wd_crosscohort_robustness` | 13<br>--fcg-comparison-only | Shipped in Git; incomplete: declared paths absent<br>Ignored generated caches; restore or regenerate full13 |
-| Saved report bundle<br>required | `miscellaneous/comparisons/wd_crosscohort_robustness/report_bundle.rds`<br>`miscellaneous/comparisons/wd_crosscohort_robustness/fcg_comparison/analysis.rds`<br>`registry:historical_wf13 → miscellaneous/comparisons/wd_crosscohort_robustness` | 13<br>--report-only | Shipped in Git; incomplete: declared paths absent<br>Bundle required; extension cache used when present, otherwise bundle extension |
-
-| Output | Location | Mode |
-| --- | --- | --- |
-| Full comparison | `miscellaneous/comparisons/wd_crosscohort_robustness/`<br>`registry:historical_wf13 → miscellaneous/comparisons/wd_crosscohort_robustness` | full |
-| Original-FCG extension | `miscellaneous/comparisons/wd_crosscohort_robustness/fcg_comparison/`<br>`registry:historical_wf13 → miscellaneous/comparisons/wd_crosscohort_robustness` | full or --fcg-comparison-only |
-| Saved report/extension figures | `miscellaneous/comparisons/wd_crosscohort_robustness/README.md`<br>`miscellaneous/comparisons/wd_crosscohort_robustness/plots/`<br>`registry:historical_wf13 → miscellaneous/comparisons/wd_crosscohort_robustness` | --report-only |
-
-**Command examples** (not executed by this documentation audit):
-
-Observed fixed-reference validation
-
-```sh
-Rscript scripts/workflows/13_wd_crosscohort_robustness.R --validate-only
-```
-
-Full comparison, sensitivities and original-FCG extension
-
-```sh
-Rscript scripts/workflows/13_wd_crosscohort_robustness.R --output=results/runs/wp3
-```
-
-Reuse saved WD draws; compute extension/FCG draws
-
-```sh
-Rscript scripts/workflows/13_wd_crosscohort_robustness.R --fcg-comparison-only --output=PATH --comparison-output=FRESH_PATH
-```
-
-Saved report and extension-plot refresh
-
-```sh
-Rscript scripts/workflows/13_wd_crosscohort_robustness.R --report-only --output=PATH
-```
-
-**Important distinctions:**
-
-- No CF459 SD arm and no expanded-marker CF459 transport.
-- WF12 execution is not mandatory; optional replay is not feature selection.
-- Extension-only rejects bootstrap-count overrides and reuses saved counts.
-- Retain user-corrected ages and conditional, descriptive interpretation.
-
-**Code checked:** [scripts/core/wd_crosscohort_workflow.R](../scripts/core/wd_crosscohort_workflow.R), [scripts/core/wd_crosscohort_setup.R](../scripts/core/wd_crosscohort_setup.R), [scripts/core/wd_crosscohort_presentation.R](../scripts/core/wd_crosscohort_presentation.R), [scripts/core/wd_fcg_comparison.R](../scripts/core/wd_fcg_comparison.R), [scripts/core/wd_intake.R](../scripts/core/wd_intake.R), [scripts/core/lipid_classes.R](../scripts/core/lipid_classes.R).
-
-
 ## Workflow 14
 
 **CF453 standalone models and legacy complete presentation — current upstream model stage; full presentation alternative**
@@ -1145,7 +1071,7 @@ Rscript scripts/workflows/14_cf453_standalone_figure6.R --finish --output=FRESH_
 **Important distinctions:**
 
 - Whole-hepatocyte28-profile transport is a hard shared-intake dependency, even models-only.
-- Primary RNA uses supplied normalized zone layer; no FCG, CF459 or MOFA reference.
+- Primary RNA uses supplied normalized zone layer; no FCG or MOFA reference.
 - Options --input-zonation for fresh fit only, --bootstraps=999, --seed=20261030.
 - Source-loading does not run pipeline; saved caches excluded from public Git.
 
@@ -2082,7 +2008,7 @@ Compatibility phase of complete workflow
 
 **Manuscript sections** — [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** Observed intake/reference checks only; no savedWP2analysis or resampling.
 
@@ -2127,7 +2053,7 @@ Compatibility phase of complete workflow
 
 **Manuscript sections** — [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet and cross-cohort comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** Observed intake/pooledreference/mapping checks only; no savedWP2analysis or resampling.
 

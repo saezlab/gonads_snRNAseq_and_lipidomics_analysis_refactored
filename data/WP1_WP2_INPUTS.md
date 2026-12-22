@@ -28,8 +28,7 @@ reference inputs. The raw FCG annotation CSV supplements the cleaned feature
 matrix and does not replace it. Only the two WDSD input RDS files receive a
 narrow `.gitignore` exception; the general generated-RDS rule remains intact.
 
-CF459 WD-only inputs are now separately imported for Workflow 13/WP3; see
-[WP3_INPUTS.md](WP3_INPUTS.md). Other datasets outside these work packages
+Other datasets outside these work packages
 remain in their existing archive locations. Collaborator statistical result exports
 are not runtime inputs: WP1 models are refitted from the integrated KO export.
 

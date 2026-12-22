@@ -21,8 +21,6 @@ All nine exports live under `data/RNA/pseudobulk_csv/`. The release registry map
 | `published_labels_wdsd_zonation` | 56 | The same cohort with the collaborator's original labels; used for Figure 6 until 16 December 2026, kept for comparison |
 | `published_labels_wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles with the original labels; read by the historical Workflows 05b, 12 and 13 |
 | `historical_wdsd_zonation` | 56 | Original zone definition, retained for frozen comparison workflows |
-| `wd_cell_types` | 40 | Cell-type pseudobulks from the WD comparison cohort; this object is not hepatocyte-only |
-| `wd_zonation` | 16 | Original zone profiles from the WD comparison cohort |
 
 The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All nine source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 

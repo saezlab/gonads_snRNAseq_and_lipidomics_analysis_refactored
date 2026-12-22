@@ -441,7 +441,8 @@ say("Plan: docs/workflow_plans/41_internal_standard_renormalisation.md")
 inventory_paths <- unique(c(
   "data/metabolomics/fcg/lipidomics_fcg.csv", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
   "data/metabolomics/wdsd/lipidomics_cf453.csv", "data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv",
-  "data/metabolomics/lipidomics_gdxhr.csv", "data/metabolomics/wd/lipidomics_wd.csv",
+  # data/metabolomics/wd/lipidomics_wd.csv (CF459) was dropped with that cohort on 22 Dec 2026.
+  "data/metabolomics/lipidomics_gdxhr.csv",
   "data/metabolomics/lipidomics_expt2.csv", "data/metabolomics/lipidomics_20250319transfections.csv",
   "data/metabolomics/lipidomics_20250325transfections.csv",
   "data/metabolomics/lipidomics_20250423transfections.csv",

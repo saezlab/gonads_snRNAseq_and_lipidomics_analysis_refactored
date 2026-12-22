@@ -3,7 +3,6 @@ if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library")
 source("scripts/config/analysis_release.R")
 source("scripts/core/pseudobulk_csv.R")
 source("scripts/core/wdsd_intake.R")
-source("scripts/core/wd_intake.R")
 
 qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
   rows<-list()
@@ -15,9 +14,10 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
       stop("CSV smoke forbids opening a source pseudobulk RDS: ",file)
   }))
   on.exit(untrace("readRDS",where=baseenv()),add=TRUE)
-  for(role in c("wdsd_current","wdsd_historical","wd")){
+  # The "wd" role (CF459) was dropped with that cohort on 22 December 2026.
+  for(role in c("wdsd_current","wdsd_historical")){
     x<-switch(role,wdsd_current=wp2_load_inputs(),
-      wdsd_historical=wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")),wd=wd_load_inputs())
+      wdsd_historical=wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")))
     check(paste(role,"all provenance inputs are real files"),all(file.exists(x$input_paths)))
     check(paste(role,"CSV preferred while local RDS exists"),!any(grepl("[.]rds$",x$input_paths,ignore.case=TRUE)))
     if(!is.null(baseline_dir)){

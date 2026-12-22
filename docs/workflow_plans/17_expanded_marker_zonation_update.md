@@ -191,8 +191,9 @@ replacement notebooks that do not match the supplied cohort.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
   results and WF11 KO remain unchanged. WF12 zonal rebase is conditional on
   inclusion of those comparisons, and must update reference and RNA together;
-  pooled WF12 remains unchanged. WF13 expanded-marker rebase is on hold
-  without equivalent CF459 zone inputs. Figure3 editorial revisions are separate.
+  pooled WF12 remains unchanged. WF13, which was on hold without equivalent
+  CF459 zone inputs, was dropped with that cohort on 22 December 2026.
+  Figure3 editorial revisions are separate.
 
 ### Audit rules
 

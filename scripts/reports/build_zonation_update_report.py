@@ -65,7 +65,6 @@ def panel_trace(root):
     add("GDX supporting analysis", "New paired support; no main-panel replacement", "Repaired four-group GDX branch", ["gdx_zonation/GDX_zonation_interaction_comparison.pdf"], "Old/new inputs fitted with the same explicit paired model; not the incompatible legacy hormone-replacement analysis.", "No verified current main-figure consumer")
     add("Figures1-3 / S1-S3", "Preserved", "Whole-hepatocyte / lipid / MOFA / KO", [], "No zone-input dependency. Figure3 editorial/KO network-version decisions remain separate.", "Unchanged manuscript sections")
     add("WF12 zonal comparison", "Historical snapshot retained", "Conditional cross-cohort rebase", [], "Must refresh FCG reference and zone RNA together before reuse with the new definitions. Not required for standalone Figure6.", "Optional supporting comparison, not a refreshed main panel")
-    add("WF13 CF459 comparison", "Held pending equivalent CF459 zones", "Three-cohort robustness", [], "No expanded-marker CF459 input supplied; do not mix compartment definitions.", "Historical supporting comparison retained")
     # Merge any production-agent panel manifests so the trace follows actual exports.
     manifests = [p for p in root.rglob("*manifest*.csv") if "inputs" not in p.parts and "report" not in p.parts]
     for path in manifests:

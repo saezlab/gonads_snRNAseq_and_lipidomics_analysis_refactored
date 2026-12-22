@@ -58,7 +58,7 @@ standalone analysis plan, preserving all previous cohort-comparison outputs.
 
 Use only local CF453 paired RNA/lipid inputs documented in `data/WP1_WP2_INPUTS.md`.
 Reuse `scripts/core/wdsd_intake.R` for named-layer access and explicit mouse
-alignment, not its frozen-reference workflow. No original FCG, CF459, MOFA,
+alignment, not its frozen-reference workflow. No original FCG, MOFA,
 original selected genes/thresholds, cached enrichment or cross-cohort lipid
 overlap enters the statistical models or panel selection. Canonical lipid
 formatting is the pure helper in `scripts/core/cyp2c38_reference.R`.

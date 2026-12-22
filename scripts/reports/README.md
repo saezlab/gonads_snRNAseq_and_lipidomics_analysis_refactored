@@ -25,7 +25,7 @@ folder holds the individual artwork for manual figure assembly.
 | Figures 6I, 6J, 6K and S25E | `cf453_gene_lipid_stability.R` | Which sex- and zone-resolved gene-lipid associations are the same on both diets, which differ, and how they compare with the FCG cohort |
 | Figure 6A study design | `cf453_study_design_panel.R` | Livers drawn to mean weight and steatosis score, with the two assays |
 | Earlier Figure6 presentations | `package_cf453_figure6.py`, `package_cf453_diet_impact.py` | Require an explicit full Workflow14/15 output directory; these are not the current main Figure6 |
-| Optional historical comparison PDFs | `build_wdsd_wp2_pdf.py`, `build_wp2_report_pdf.py`, `build_wdsd_pooled_followup_pdf.py`, `build_wp3_report_pdf.py` | Resolve saved WF12/13 inputs through historical release keys |
+| Optional historical comparison PDFs | `build_wdsd_wp2_pdf.py`, `build_wp2_report_pdf.py`, `build_wdsd_pooled_followup_pdf.py` | Resolve saved WF12 inputs through historical release keys |
 | Other optional reports | `build_cyp2c38_ulm_pdf.py`, `render_cosmos_ko_validation_pdf.py` | Separate in-vivo validation and causal follow-up reports |
 
 Find the December panel sources and their replay commands in the
