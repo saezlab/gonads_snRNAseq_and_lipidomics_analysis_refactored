@@ -8,10 +8,20 @@ moon_ms_pa_ids <- moon_ms_measured_id(moon_ms_pa)
 moon_ms_lpc <- c("LPC(18:0)", "LPC(18:0/0:0)")
 moon_ms_lpc_ids <- c(moon_ms_measured_id(moon_ms_lpc[1L]), "Metab__CHEBI:73858_unknown")
 
-moon_ms_paths <- function(depth) {
+# The fit these panels are read from. The default is Aurelien's published fit and is what runs
+# unless MOON_MS_FIT_ROOT names another; the refit on the deduplicated lipid panel lives in
+# results/causal_modelling/factor1_current and writes the same file names, so only the two
+# directory stems differ. Nothing about the method, the cutoffs or the extraction changes here
+# (James, 22 Dec 2026: preserve Aurelien's analysis approach).
+moon_ms_paths <- function(depth, root = Sys.getenv("MOON_MS_FIT_ROOT", "")) {
+  if (nzchar(root)) {
+    fit <- file.path(root, sprintf("layers%d", depth))
+    extraction <- paste0(fit, "_thresholds")
+  } else {
   fit <- file.path("results/causal_modelling/factor1_tf_to_lipid_expanded_species",
     sprintf("currency_v2_expanded_layers%d", depth))
   extraction <- paste0(fit, "_lower_thresholds")
+  }
   c(manifest = file.path(fit, "completed_manifest.json"),
     state = file.path(fit, "run_state.rds"), inputs = file.path(fit, "analysis_inputs.rds"),
     grid = file.path(extraction, "threshold_grid_results.csv"),
