@@ -53,27 +53,30 @@ expect_error(wp2_row_scale(bad), "finite numeric")
 message("Loading and checking supplied WDSD inputs...")
 input <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
 expected_local_inputs <- c(
-  lipidomics = "data/metabolomics/wdsd/lipidomics_cf453.csv",
+  lipidomics = "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
   zonation = analysis_path("historical_wdsd_zonation_transport")
 )
 stopifnot(identical(unname(input$input_paths[names(expected_local_inputs)]),
                     unname(vapply(expected_local_inputs, normalizePath, character(1L), mustWork = TRUE))))
+# Workflow 49 table (deduplicated, internal standards already removed) with Workflow 50 names
+crosswalk <- utils::read.csv("data/lipidomics/lipid_crosswalk.csv", stringsAsFactors = FALSE)
+crosswalk <- crosswalk[crosswalk$experiment == "cf453_liver_diet_20260617", ]
 stopifnot(identical(input$metadata$mouse_id, mouse_ids),
-          identical(dim(input$lipid), c(1177L, 28L)),
+          identical(dim(input$lipid), c(1009L, 28L)),
           identical(colnames(input$lipid), mouse_ids),
-          nrow(input$lipid_ledger) == 1240L,
-          sum(input$lipid_ledger$keep_primary) == 1177L,
-          sum(input$lipid_ledger$keep_qc30) == 1129L,
-          sum(input$lipid_ledger$exclusion_reason == "internal_standard") == 14L,
+          nrow(input$lipid_ledger) == 1058L,
+          sum(input$lipid_ledger$keep_primary) == 1009L,
+          sum(input$lipid_ledger$keep_qc30) == 966L,
+          sum(input$lipid_ledger$exclusion_reason == "internal_standard") == 0L,
           sum(input$lipid_ledger$exclusion_reason == "repository_excluded_class") == 49L,
           !anyDuplicated(input$lipid_ledger$feature_id),
           !anyDuplicated(input$lipid_ledger$canonical_lipid),
-          sum(duplicated(input$lipid_ledger[["Alignment ID"]])) == 67L,
+          sum(duplicated(input$lipid_ledger[["Alignment ID"]])) == 44L,
           all(input$lipid_ledger$alignment_adduct_multiplicity == 1L),
           max(abs(input$lipid - log2(input$lipid_supplied))) == 0,
           all(input$lipid_ledger$keep_qc30 <= input$lipid_ledger$keep_primary),
-          all(input$lipid_ledger$canonical_lipid == wp1_canonical_lipid(input$lipid_ledger[["Metabolite name"]])))
+          setequal(input$lipid_ledger$canonical_lipid, crosswalk$canonical_matrix_name))
 for (zone in c("Periportal", "Pericentral")) {
   stopifnot(identical(dim(input$rna[[zone]]), c(20123L, 28L)),
             identical(colnames(input$rna[[zone]]), mouse_ids),
