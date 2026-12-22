@@ -42,8 +42,13 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   product for the displayed edge. The ChEBI ID 73858 is displayed as
   `LPC(18:0/0:0)`, per the supplied panel and chemical-alias audit.
 - Apply the [KO source audit](../cosmos_factor1_ko_validation_targets.md) in
-  the display. Omit Cebpa→Pld1 and Gata6→Mapk1. The Cebpb→Pld1 literature
-  extension has no fitted MOON score or level. Its position is for layout.
+  the display. From 22 December 2026 a disputed edge the fit scores is drawn and
+  marked **disputed**, not omitted: with the fit deciding the panel, withholding
+  one of its edges would mean showing a fitted network that has been edited.
+  Cebpa→Pld1 is in the deduplicated fit and is drawn that way; Gata6→Mapk1 is
+  not in it. The reason and the record travel with the panel in
+  `FigureS14B_source_audit.csv`. The Cebpb→Pld1 literature extension has no
+  fitted MOON score or level; it sits one column upstream of Pld1 for layout.
   The audit and raw source files retain the original signed network.
 - Mark the Rxra and Cebpb transcript outcomes as unsupported according to the
   December draft's Figure S16B description. The drawing uses qualitative
@@ -52,12 +57,25 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   enzyme-to-lipid edge carries its own result from
   `csb336_prespecified_readouts.csv` through `moon_ms_attach_knockdown()`,
   including where the result does not support the edge.
-- **An experiment never puts an edge on the panel.** Within the reviewed route
-  set, an edge is drawn only where this fit scores it; CSB336 readouts annotate
-  those edges and nothing more. The arms were designed from the published
-  network, so drawing an edge because it was tested would let the earlier fit
-  choose what a later fit displays (James, 22 December 2026). See the addendum
-  to [the display-set correction](../corrections/2026-12-22_moon_display_set_and_lpc_duplicate.md).
+- **An experiment never puts an edge on the panel.** An edge is drawn only where
+  this fit scores it; CSB336 readouts annotate those edges and nothing more. The
+  arms were designed from the published network, so drawing an edge because it
+  was tested would let the earlier fit choose what a later fit displays (James,
+  22 December 2026).
+- **The fit draws itself.** From 22 December 2026 the panel is the whole fitted
+  network — every edge the fit scores, with catalyst reaction instances
+  collapsed — and not a reviewed subset of it (James). The route set reviewed
+  for the published panel is kept as an annotation: `in_reviewed_set` on every
+  edge, and the run log lists the reviewed routes a fit does not score. Only one
+  thing outside the fit is added, the unscored Cebpb→Pld1 extension, marked as
+  such. Node columns are the MOON layer and rows come from a barycentric pass,
+  so the layout follows the fit instead of hand-placed coordinates.
+- **"Measured after knockdown" follows the readout, not the gene.** An edge takes
+  the knockdown colour only where that lipid was measured in that arm. On the
+  deduplicated fit this matters: CSB336 has no row for PA(16:1_18:2), and the
+  species its Pld1 arm supported, PA(16:0_18:2), is not in the fit.
+  See the addenda to
+  [the display-set correction](../corrections/2026-12-22_moon_display_set_and_lpc_duplicate.md).
 
 ## Methods sensitivity for S15A and Table S17
 
@@ -88,12 +106,17 @@ the extracted network changes.
 
 ## The deduplicated refit, and which fit a render uses
 
-`MOON_MS_FIT_ROOT` selects the fit. Unset, the renderer reads the frozen
+`MOON_MS_FIT_ROOT` selects the fit. Unset, the renderer reads
+`results/causal_modelling/factor1_current/`, the refit on the deduplicated
+panel, because only the deduplicated panel appears in the paper (James, 22
+December 2026). Set to `moon_ms_published_fit_root` it reads Aurelien's frozen
 expanded fits, asserts the signed route and the reviewed display set, and
-reproduces the published panels byte-for-byte. Set, it reads that root and
-*reports* both quantities instead of asserting them, so a fit made from other
-measurements can render and say what it found rather than being required to
-reach the published conclusion first.
+reproduces the published panels; set to anything else it reads that root. For
+every fit but the published one both quantities are *reported* instead of
+asserted, so a fit made from other measurements can render and say what it
+found rather than being required to reach the published conclusion first. For
+the deduplicated fit they are reported: the signed route holds for 2 of the 3
+PA species, and the panel shows that rather than asserting it away.
 
 `results/causal_modelling/factor1_current/` is the sensitivity refit on the
 1,069-lipid deduplicated panel, with Aurelien's method and cutoffs unchanged.

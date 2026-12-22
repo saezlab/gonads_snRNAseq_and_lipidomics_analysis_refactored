@@ -35,8 +35,9 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
     file.path(analysis_release()$paths$current_root, c(lipid_path, kd_path)), source_audit))
   # The signed route and the reviewed display set are assertions for the published fit and
   # reported quantities for any other, so that a fit made from different measurements cannot be
-  # required to reach the published conclusion before it is allowed to report one.
-  assert_route <- !nzchar(Sys.getenv("MOON_MS_FIT_ROOT", ""))
+  # required to reach the published conclusion before it is allowed to report one. The panel is
+  # built from the deduplicated refit, so for the panel they are reported.
+  assert_route <- identical(moon_ms_fit_root(), moon_ms_published_fit_root)
   replays <- stats::setNames(lapply(depths, function(d) moon_ms_replay_depth(d,
     depth_paths[[as.character(d)]], assert_signed_route = assert_route)), depths)
   grid <- moon_ms_grid(replays)
@@ -79,7 +80,9 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
     "The expanded Factor 1 TF-to-lipid workflow supplies the frozen fits and selected networks. Workflow 03 supplies lipid colour and Workflow 04 supplies the Factor 1 inputs.",
     "The extraction uses the same signed, adjacent-level graph at each threshold within a depth. The four-layer network at 0.75/0.75 is the node Jaccard reference.",
     "A route is retained only when the actual signed edges reach all three measured PA species through their catalyst-reaction IDs. Empty networks have blank Jaccard values.",
-    "S14B shows association with Factor 1 and prior-supported hypotheses. An edge is drawn only where this fit scores it, within the reviewed route set; the CSB336 lipid readouts and the draft S16B transcript checks annotate those edges in source_data, including where a readout does not support the edge.",
+    "S14B draws this fit's whole network: every edge it scores, with the enzyme reaction instances collapsed into the catalyst-to-lipid edges they mediate, and nothing selected by hand. The route set reviewed for the published panel no longer decides what is shown; FigureS14B_edges.csv records, per edge, whether it is in that reviewed set, and the run log lists the reviewed routes this fit does not score.",
+    "Nothing outside the fit is added except one unscored literature extension, Cebpb to Pld1, marked as such. Where the source audit disputes the citation behind an edge the fit scores, the edge is drawn and marked disputed rather than withheld; FigureS14B_source_audit.csv carries the reason.",
+    "The CSB336 lipid readouts and the draft S16B transcript checks annotate edges, and never add one: the knockdown targets were chosen from an earlier network, so letting an experiment place an edge would be circular. An edge is drawn as measured only where that lipid was measured in that arm, which is why one PA edge is not, and the readouts are reported including where they do not support the edge.",
     "See docs/workflow_plans/moon_factor1_manuscript_panels.md for the full workflow and manuscript links."),
     file.path(staging, "README.md"), useBytes = TRUE)
   jsonlite::write_json(list(panels = c("Figure S14B", "Figure S15A", "Table S17"), factor = 1L, rescored = FALSE,

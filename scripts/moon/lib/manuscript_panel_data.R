@@ -8,17 +8,27 @@ moon_ms_pa_ids <- moon_ms_measured_id(moon_ms_pa)
 moon_ms_lpc <- c("LPC(18:0)", "LPC(18:0/0:0)")
 moon_ms_lpc_ids <- c(moon_ms_measured_id(moon_ms_lpc[1L]), "Metab__CHEBI:73858_unknown")
 
-# The fit these panels are read from. The default is Aurelien's published fit and is what runs
-# unless MOON_MS_FIT_ROOT names another; the refit on the deduplicated lipid panel lives in
-# results/causal_modelling/factor1_current and writes the same file names, so only the two
-# directory stems differ. Nothing about the method, the cutoffs or the extraction changes here
-# (James, 22 Dec 2026: preserve Aurelien's analysis approach).
-moon_ms_paths <- function(depth, root = Sys.getenv("MOON_MS_FIT_ROOT", "")) {
-  if (nzchar(root)) {
+# The fit these panels are read from. Nothing about the method, the cutoffs or the extraction
+# changes here (James, 22 Dec 2026: preserve Aurelien's analysis approach); only which fit is read.
+#
+# The panels are built from the refit on the deduplicated lipid panel, because only the
+# deduplicated panel appears in the paper (James, 22 Dec 2026). Aurelien's published fit on the
+# 1,254-lipid model stays in the repository as the record it is, and MOON_MS_FIT_ROOT still reads
+# it or any other fit. The two write the same file names under different directory stems.
+moon_ms_published_fit_root <- "results/causal_modelling/factor1_tf_to_lipid_expanded_species"
+moon_ms_panel_fit_root <- "results/causal_modelling/factor1_current"
+
+moon_ms_fit_root <- function() {
+  root <- Sys.getenv("MOON_MS_FIT_ROOT", "")
+  if (nzchar(root)) root else moon_ms_panel_fit_root
+}
+
+moon_ms_paths <- function(depth, root = moon_ms_fit_root()) {
+  if (!identical(root, moon_ms_published_fit_root)) {
     fit <- file.path(root, sprintf("layers%d", depth))
     extraction <- paste0(fit, "_thresholds")
   } else {
-  fit <- file.path("results/causal_modelling/factor1_tf_to_lipid_expanded_species",
+  fit <- file.path(moon_ms_published_fit_root,
     sprintf("currency_v2_expanded_layers%d", depth))
   extraction <- paste0(fit, "_lower_thresholds")
   }
@@ -234,79 +244,106 @@ moon_ms_attach_knockdown <- function(wanted, knockdown) {
 
 moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown = NULL) {
   gene <- function(x) paste0("Gene__", x)
-  # The requested display is a source-reviewed subset of the frozen fit.
-  direct <- rbind(
+  keys <- function(x) paste(x$source, x$target, sep = "\t")
+
+  # The route set reviewed for the published panel. From 22 Dec 2026 it no longer chooses what is
+  # drawn -- the whole fitted network is (James) -- but it is kept and reported, so that a reader
+  # can still see which of the published routes this fit scores and which it does not.
+  reviewed <- rbind(
     data.frame(source = gene(c("Nr2f1", "Nr4a2")), target = gene("Rxra"), route = "Pld1"),
     data.frame(source = gene("Rxra"), target = gene("Pld1"), route = "Pld1"),
     data.frame(source = gene("Hoxa10"), target = gene(c("Ednra", "Ptger3")), route = "Pld2"),
     data.frame(source = gene(c("Ednra", "Ptger3")), target = gene("Gnai1"), route = "Pld2"),
     data.frame(source = gene("Gnai1"), target = gene("Pld2"), route = "Pld2"),
-    data.frame(source = gene("Mapk1"), target = gene("Pla2g4a"), route = "Pla2g4a"))
-  tails <- rbind(
+    data.frame(source = gene("Mapk1"), target = gene("Pla2g4a"), route = "Pla2g4a"),
     data.frame(source = gene("Pld1"), target = moon_ms_pa_ids, route = "Pld1"),
     data.frame(source = gene("Pld2"), target = moon_ms_pa_ids, route = "Pld2"),
     data.frame(source = gene("Pla2g4a"), target = moon_ms_lpc_ids, route = "Pla2g4a"))
-  wanted <- rbind(direct, tails)
-  keys <- function(x) paste(x$source, x$target, sep = "\t")
-  wanted$key <- keys(wanted)
+  reviewed$key <- keys(reviewed)
+
+  # Every edge this fit scores, at either depth. Each enzyme reaction instance is collapsed into
+  # the catalyst-to-lipid edge it mediates, so a measured lipid is reached by its catalysing gene;
+  # the instance and its two signs are kept in raw_paths. Nothing else is filtered: the fit decides
+  # the panel, so an edge the fit scores is drawn whether or not the published review listed it.
   raw <- do.call(rbind, lapply(names(replays), function(depth) {
     edges <- replays[[depth]]$edges
     att <- replays[[depth]]$nodes
-    path <- moon_ms_catalyst_paths(edges, unique(tails$source), unique(tails$target))
-    path <- path[keys(path) %in% keys(tails), ]
+    instance <- att$node_id[att$node_type == "enzyme_reaction_instance"]
+    observed <- att$node_id[att$level == 0L]
+    catalyst <- unique(edges$source[edges$target %in% instance])
+    path <- moon_ms_catalyst_paths(edges, catalyst, observed)
     i <- match(path$via, att$node_id)
     stopifnot(all(att$node_type[i] == "enzyme_reaction_instance"), all(att$level[i] == 1L),
       all(att$catalysts[i] == path$source))
     via <- merge(path, att[, c("node_id", "reaction_id")], by.x = "via", by.y = "node_id")
-    raw_direct <- edges[keys(edges) %in% keys(direct), c("source", "target", "interaction")]
-    raw_direct$via <- raw_direct$reaction_id <- NA_character_
-    raw_direct$interaction_in <- raw_direct$interaction
-    raw_direct$interaction_out <- NA_real_
-    shown <- rbind(raw_direct, via[names(raw_direct)])
+    # No leg of a collapsed instance is lost: every edge touching an instance is one of the two
+    # legs of a path that is drawn.
+    legs <- edges$target %in% instance | edges$source %in% instance
+    stopifnot(all(keys(edges[legs, , drop = FALSE]) %in%
+      c(paste(path$source, path$via, sep = "\t"), paste(path$via, path$target, sep = "\t"))))
+    plain <- edges[!legs, c("source", "target", "interaction")]
+    plain$via <- NA_character_
+    plain$reaction_id <- NA_character_
+    plain$interaction_in <- plain$interaction
+    plain$interaction_out <- NA_real_
+    columns <- c("source", "target", "interaction", "via", "reaction_id",
+      "interaction_in", "interaction_out")
+    shown <- rbind(plain[columns], via[columns])
     shown$layers <- as.integer(depth)
     shown$key <- keys(shown)
+    stopifnot(!anyDuplicated(shown$key))
     shown
   }))
   signs <- unique(raw[c("key", "interaction")])
-  # The reviewed set bounds the display: an edge is drawn only if the fit scored it, and no
-  # edge outside the review is ever added. For the published fit the two sets coincide, and
-  # that identity is asserted; for any other fit the shortfall is reported, not presumed.
-  stopifnot(!anyDuplicated(signs$key), all(raw$key %in% wanted$key))
-  wanted$in_4_layers <- wanted$key %in% raw$key[raw$layers == 4]
-  wanted$in_6_layers <- wanted$key %in% raw$key[raw$layers == 6]
+  stopifnot(!anyDuplicated(signs$key))
+
+  shown <- unique(raw[c("source", "target")])
+  rownames(shown) <- NULL
+  shown$key <- keys(shown)
+  shown$in_4_layers <- shown$key %in% raw$key[raw$layers == 4]
+  shown$in_6_layers <- shown$key %in% raw$key[raw$layers == 6]
+  shown$interaction <- signs$interaction[match(shown$key, signs$key)]
+  shown$in_reviewed_set <- shown$key %in% reviewed$key
+  shown$route <- ifelse(shown$in_reviewed_set,
+    reviewed$route[match(shown$key, reviewed$key)], "outside the reviewed set")
+
+  # Which of the published routes this fit still scores, reported rather than required.
+  reviewed$in_4_layers <- reviewed$key %in% raw$key[raw$layers == 4]
+  reviewed$in_6_layers <- reviewed$key %in% raw$key[raw$layers == 6]
   if (assert_display_set) {
-    stopifnot(all(wanted$in_6_layers), identical(wanted$in_4_layers, wanted$route != "Pld2"))
-  } else if (!all(wanted$in_6_layers)) {
-    message("display edges absent from this fit at both depths: ",
+    stopifnot(all(reviewed$in_6_layers), identical(reviewed$in_4_layers, reviewed$route != "Pld2"))
+  } else if (!all(reviewed$in_4_layers & reviewed$in_6_layers)) {
+    message("reviewed routes this fit does not score at either depth: ",
       paste(sub("\t", " -> ", gsub("Gene__|Metab__MeasuredLipid:|_unknown", "",
-        wanted$key[!wanted$in_6_layers & !wanted$in_4_layers])), collapse = "; "))
+        reviewed$key[!reviewed$in_6_layers & !reviewed$in_4_layers])), collapse = "; "))
   }
-  wanted$interaction <- signs$interaction[match(wanted$key, signs$key)]
 
-  # The fit alone decides which reviewed edges are drawn. The CSB336 targets were chosen from
-  # an earlier network, so letting a knockdown put an edge on the panel would be circular. Its
-  # readouts only annotate edges this fit scores (James, 22 Dec 2026).
-  wanted <- moon_ms_attach_knockdown(wanted, knockdown)
-  wanted <- wanted[wanted$in_4_layers | wanted$in_6_layers, ]
-  stopifnot(all(wanted$key[wanted$interaction == -1] %in% "Gene__Gnai1\tGene__Pld2"))
+  # The CSB336 targets were chosen from an earlier network, so letting a knockdown put an edge on
+  # the panel would be circular. Its readouts only annotate edges this fit scores (James, 22 Dec
+  # 2026). Enpp2 was not an arm, so its edges carry no readout.
+  shown <- moon_ms_attach_knockdown(shown, knockdown)
 
+  # The source audit disputes the citation behind two prior edges. Since the fit now decides the
+  # panel, a disputed edge that the fit scores is drawn and marked, not removed: the panel would
+  # otherwise claim a fitted network while quietly withholding part of it. The audit record and
+  # the reason travel with the panel in source_audit, and Cebpa below is drawn as disputed.
   exclusions <- data.frame(source = gene(c("Cebpa", "Gata6")), target = gene(c("Pld1", "Mapk1")),
-    action = "omit_from_display", source_record = "docs/cosmos_factor1_ko_validation_targets.md",
+    action = "source_disputed", source_record = "docs/cosmos_factor1_ko_validation_targets.md",
     reason = c("The audited promoter study supports CEBPB in adipocytes.",
       "The audited source shows ERK phosphorylation of GATA6."))
-  excluded_scored <- keys(exclusions) %in% keys(replays[["4"]]$edges)
-  if (assert_display_set) {
-    stopifnot(all(excluded_scored))
-  }
-  exclusions <- exclusions[excluded_scored, ]
+  exclusions$key <- keys(exclusions)
+  exclusions$drawn_by_this_fit <- exclusions$key %in% shown$key
+  shown$source_disputed <- shown$key %in% exclusions$key
   extension <- moon_ms_attach_knockdown(data.frame(source = gene("Cebpb"), target = gene("Pld1"),
-    route = "Cebpb", key = paste(gene("Cebpb"), gene("Pld1"), sep = "\t"), in_4_layers = FALSE,
-    in_6_layers = FALSE, interaction = 1), NULL)
+    key = paste(gene("Cebpb"), gene("Pld1"), sep = "\t"), in_4_layers = FALSE,
+    in_6_layers = FALSE, interaction = 1, in_reviewed_set = FALSE, route = "Cebpb",
+    source_disputed = FALSE), NULL)
   stopifnot(!extension$source %in% replays[["6"]]$nodes$node_id)
-  shown <- rbind(wanted, extension[names(wanted)])
+  shown <- rbind(shown, extension[names(shown)])
   shown$retained_by_fit <- shown$in_4_layers | shown$in_6_layers
-  shown$evidence <- ifelse(shown$in_4_layers, "fitted_four_and_six_layers",
-    ifelse(shown$in_6_layers, "fitted_six_layers", "unscored_literature_extension"))
+  shown$evidence <- ifelse(shown$in_4_layers & shown$in_6_layers, "fitted_four_and_six_layers",
+    ifelse(shown$in_6_layers, "fitted_six_layers",
+      ifelse(shown$in_4_layers, "fitted_four_layers", "unscored_literature_extension")))
   # The lipid outcomes have arrived (CSB336), so each tested edge now carries its own result
   # rather than the "pending" placeholder, including where the result does not support it.
   shown$knockdown_readout <- ifelse(shown$knockdown_tested,
@@ -317,12 +354,22 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
         " (not supported)")),
     ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
       "Pld1 transcript check unsupported (draft Figure S16B)", ""))
-  shown$style <- ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
-    ifelse(shown$source %in% gene(c("Pld1", "Pld2", "Pla2g4a")), "tested",
-      ifelse(shown$in_4_layers, "fitted", "six")))
-  notes <- rbind(exclusions, data.frame(source = extension$source, target = extension$target,
-    action = "add_unscored_extension", source_record = "docs/cosmos_factor1_ko_validation_targets.md",
-    reason = "Source-corrected literature extension from the adipocyte promoter study."))
+  # "tested" marks an edge CSB336 actually measured, not one whose gene happened to be an arm.
+  # On the deduplicated fit that distinction matters: PA(16:1_18:2) has no CSB336 row at all, so
+  # drawing its edge as tested would imply a measurement that was never made. The species the Pld1
+  # arm did support, PA(16:0_18:2), is not in this fit (James, 22 Dec 2026).
+  shown$style <- ifelse(shown$source_disputed, "disputed",
+    ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
+      ifelse(shown$knockdown_tested, "tested",
+        ifelse(shown$in_6_layers | shown$in_4_layers,
+          ifelse(shown$in_4_layers & shown$in_6_layers, "fitted", "six"), "fitted"))))
+  notes <- rbind(exclusions[c("source", "target", "action", "source_record", "reason",
+    "drawn_by_this_fit")],
+    data.frame(source = extension$source, target = extension$target,
+      action = "add_unscored_extension",
+      source_record = "docs/cosmos_factor1_ko_validation_targets.md",
+      reason = "Source-corrected literature extension from the adipocyte promoter study.",
+      drawn_by_this_fit = TRUE))
   designs <- data.frame(design = c("Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
     annotation = c(rep(if (is.null(knockdown)) "lipid outcome pending" else

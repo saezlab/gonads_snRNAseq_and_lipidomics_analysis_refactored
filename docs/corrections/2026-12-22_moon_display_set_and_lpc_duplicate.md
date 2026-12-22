@@ -85,3 +85,72 @@ edges the whole fitted network could be drawn instead. The Enpp2 catalyst assign
 excluded by the KO source audit as unverified autotaxin chemistry, which bears on that choice.
 Whether Cebpb → Pld1 stays as an unscored extension is also open. Both are James's calls and
 can be revisited with Aurelien.
+
+---
+
+## Addendum, 22 December 2026 (second): the fit draws itself, and the panel is the deduplicated one
+
+James settled both questions this note left open: Figure S14B shows the whole fitted network, and
+`Cebpb -> Pld1` stays as an unscored literature extension. He also settled the panel's fit: only
+the deduplicated lipid panel appears in the paper.
+
+**What changed.** `moon_ms_display_edges()` no longer filters the fit down to a hardcoded list.
+It takes every edge the fit scores at either depth, collapses each enzyme reaction instance into
+the catalyst-to-lipid edge it mediates, and draws that. `moon_ms_display_nodes()` likewise takes
+its nodes from the fit and places them: the column is the MOON layer, and rows come from one
+barycentric pass from the measured lipids upstream, replacing the hand-placed coordinates. The
+reviewed route set is kept as a recorded annotation (`in_reviewed_set` on every edge) and the
+routes this fit does not score are listed in the run log, so nothing about the published panel is
+lost — it simply no longer decides what is drawn.
+
+`moon_ms_paths()` now defaults to `results/causal_modelling/factor1_current`, the refit on the
+deduplicated panel. Aurelien's published fit stays in the repository and `MOON_MS_FIT_ROOT` still
+reads it; the pinned expectations (the full signed route, the reviewed display set) remain
+assertions for that fit and reported quantities for any other, which is what they were written to
+be. For the deduplicated fit they are reported: the signed route is retained for 2 of the 3 PA
+species, and that is now visible on the panel rather than asserted away.
+
+**The panel.** 13 edges over 13 nodes, in four columns:
+
+```
+Klf10 -| Mycn,  Tbx2 -| Mycn,  Mycn -> Enpp2,  Rora -| Cebpa,  Cebpa -> Pld1,
+Nr2f1 -> Rxra,  Nr4a2 -> Rxra,  Rxra -> Pld1,  Cebpb -> Pld1 (unscored extension),
+Pld1 -> PA(16:1_18:2),  Pld1 -> PA(18:1_18:2),  Enpp2 -> PA(16:1_18:2),  Enpp2 -> PA(18:1_18:2)
+```
+
+Six of these were hidden by the hardcoded list: the whole `Klf10/Tbx2 -| Mycn -> Enpp2` arm and
+both `Enpp2 ->` PA edges, plus `Rora -| Cebpa`. That arm reaches the same two PA species as Pld1
+does, which is the point the previous display could not show.
+
+**Two things this surfaced, both now visible on the panel rather than buried.**
+
+1. *`Cebpa -> Pld1` is in the fit.* This note's parent listed it as `omit_from_display`, because
+   the audited promoter study supports CEBPB in adipocytes, not CEBPA. With the fit deciding the
+   panel, withholding an edge it scores would mean claiming a fitted network while quietly
+   editing it. The edge is drawn and marked **disputed** (its own colour and legend row), and
+   `FigureS14B_source_audit.csv` carries the reason and the record. The consequence is that S14B
+   now shows both `Cebpa -> Pld1` (fitted, citation disputed) and `Cebpb -> Pld1` (unscored,
+   citation-supported) entering Pld1. That reads oddly at first glance and is the honest picture:
+   the fit scored one gene, the literature supports the other. James has been told. The second
+   audit exclusion, `Gata6 -> Mapk1`, is not in this fit and so does not arise.
+2. *One drawn PA edge has no experiment behind it.* CSB336 has no row at all for
+   `PA(16:1_18:2)`: it was never measured. The species the Pld1 arm did support,
+   `PA(16:0_18:2)`, scores 0.491 and is not in this fit. So of the two PA species drawn, one was
+   never measured and the other, `PA(18:1_18:2)`, was measured in the Pld1 arm and **not**
+   supported there (log2FC -0.23, adj.P 0.18; it is significant in the Pld1+Pld2 arm). The
+   "tested" style therefore now follows the readout, not the gene: an edge is drawn as measured
+   only where that lipid was measured in that arm. Previously any edge out of Pld1, Pld2 or
+   Pla2g4a took the knockdown colour, which on this fit would have put an orange arrow on a lipid
+   CSB336 never looked at. The legend row reads "Lipid measured after knockdown".
+
+**Checked.** `--validate-only` and a full render both exit 0. The render reports 16 edges and 16
+nodes at both depths, node Jaccard 1 between them, 5 upstream TFs and 2 observed lipids, and lists
+the twelve reviewed edges this fit does not score. The panel was rasterised and read.
+
+**Promoted**, per James: `FigureS14B.pdf`, `FigureS15A.pdf`, the five S14B source-data tables,
+`TableS17.csv` and `TableS17_node_membership.csv` now come from the deduplicated refit.
+
+**Still to do, outside the repository.** The Figure S14 and S15 legends and the Results text still
+describe the three-PA route and the Pld2 and Pla2g4a branches, none of which this fit scores, and
+Figure S14A's Cytoscape layout is still the published network. Those are manuscript edits and are
+not made here.
