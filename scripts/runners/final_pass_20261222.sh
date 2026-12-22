@@ -3,7 +3,7 @@
 # borrowing names (6ccb797). Runs every lipid-dependent step with the tag _final and promotes it.
 # Usage: final_pass_20261222.sh submit | backup | core | wf05 | mofa | cohorts | cf453 | nets | wf11 | invitro | qa
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
-case "$W" in */gonads_rerun_lipid_dedup) ;; *) echo "refusing: not the re-run worktree"; exit 3 ;; esac
+case "$W" in */gonads_rerun_lipid_dedup|*/gonads_scratch_rerun) ;; *) echo "refusing: not the re-run worktree"; exit 3 ;; esac
 export RR_TAG=_final RR_WF05=results/runs/rerun_wf05_final
 T=final; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
 RS=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript; export R_LIBS="$W/.local/R-library"

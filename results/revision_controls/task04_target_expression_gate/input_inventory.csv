@@ -1,21 +1,21 @@
 "file","used_for","bytes"
-"data/metabolomics/lipidomics_20250319transfections.csv","round-1 lipidomics, 2025-03-19",50835
-"data/metabolomics/lipidomics_20250325transfections.csv","round-1 lipidomics, 2025-03-25",75579
+"data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv","round-1 lipidomics, 2025-03-19",146773
+"data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv","round-1 lipidomics, 2025-03-25",190848
 "data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv","round-1 RNA-seq counts, 2025-03-19",2286287
 "data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv","round-1 RNA-seq counts, 2025-03-25",2824749
 "data/RNA/primary_hepatocytes/20250319transfections/metadata.csv","round-1 sample sheet, 2025-03-19",346
 "data/RNA/primary_hepatocytes/20250325transfections/metadata.csv","round-1 sample sheet, 2025-03-25",456
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv","Table S19: control-well CPM and knockdown efficiency, every arm",5930
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","tracked round-2 lipid t-table",69836
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 3G / 4G matched-lipid ULM, for reproduction",201
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","global (Figure 3) gene-lipid network",26457055
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17428
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv","Table S19: control-well CPM and knockdown efficiency, every arm",6408
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","tracked round-2 lipid t-table",59905
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 3F / 3G matched-lipid ULM, for reproduction",200
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","global (Figure 3) gene-lipid network",22595687
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17432
 "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv","FCG hepatocyte zonal pseudobulk counts, for in vivo CPM",5564594
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS15D_april_knockdown_summary.csv","tracked round-2 and CSB336 off-target burden",730
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS16D_april_knockdown_summary.csv","tracked round-2 and CSB336 off-target burden",730
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv","CSB334 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort",10650506
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv","CSB336 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort",10203678
-"results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv","Workflow 35 design scores, for reproduction",1509
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","zonal network",873529
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv","zonal network",1233369
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv","zonal network",4765452
-"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv","zonal network",1998726
+"results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv","Workflow 35 design scores, for reproduction",1507
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","zonal network",750741
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv","zonal network",1060133
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv","zonal network",4108365
+"results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv","zonal network",1718719

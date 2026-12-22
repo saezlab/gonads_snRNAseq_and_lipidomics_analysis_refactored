@@ -13,6 +13,8 @@ from repository_paths import ROOT, panel_formats
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
+# Current renders of the panels James assembles in Illustrator (moved here on 21 December 2026).
+SUPERSEDED = "_illustrator_superseded/"
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -50,7 +52,7 @@ def check_canonical_panels(spec, inventory):
             assert ref in stems and entries[ref].get("producer"), (
                 "Canonical panel requires an indexed workflow producer", ref
             )
-            assert fmt in panel_formats(ref) and row["file"] == f"{stems[ref]}.{fmt}", (
+            assert fmt in panel_formats(ref) and row["file"].removeprefix(SUPERSEDED) == f"{stems[ref]}.{fmt}", (
                 "Canonical panel path or format disagrees with the manuscript label", row
             )
             path = f"{CANON}/{row['file']}"
@@ -70,7 +72,7 @@ def check_canonical_panels(spec, inventory):
     # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels.
     actual = {path for path in inventory if path.startswith(CANON + "/")
               and not path.startswith(CANON + "/full_supp_figures/")}
-    extra = actual - recorded - {ledger, f"{CANON}/README.md"}
+    extra = actual - recorded - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
 

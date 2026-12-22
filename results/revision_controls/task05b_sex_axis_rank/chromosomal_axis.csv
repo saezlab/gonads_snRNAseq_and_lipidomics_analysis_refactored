@@ -1,10 +1,10 @@
 "quantity","value"
-"median lambda_chromosome, genes (ovaries)",0.0379646972231258
-"median lambda_chromosome, genes (testes)",0.0174418964869737
-"median lambda_chromosome, lipids (ovaries)",0.0363762814653386
-"median lambda_chromosome, lipids (testes)",0.0121460785073827
-"median lambda_gonad, genes",0.0732016663684903
-"median lambda_gonad, lipids",0.299473497192928
-"correlation of the two chromosomal axes across edges",-0.021952909512214
-"correlation of the chromosomal (ovaries) and gonadal axes",-0.00886430186369095
-"correlation of the chromosomal (testes) and gonadal axes",-0.00221854731553656
+"median lambda_chromosome, genes (ovaries)",0.0386402429938357
+"median lambda_chromosome, genes (testes)",0.0173077305376343
+"median lambda_chromosome, lipids (ovaries)",0.0422019325938429
+"median lambda_chromosome, lipids (testes)",0.0121220207441565
+"median lambda_gonad, genes",0.0761188034302605
+"median lambda_gonad, lipids",0.31543442262353
+"correlation of the two chromosomal axes across edges",-0.0241138918604103
+"correlation of the chromosomal (ovaries) and gonadal axes",-0.00854082486327278
+"correlation of the chromosomal (testes) and gonadal axes",-0.00114042812048834

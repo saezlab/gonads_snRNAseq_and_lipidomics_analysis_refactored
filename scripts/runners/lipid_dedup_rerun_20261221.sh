@@ -9,7 +9,7 @@
 #   second pass (22 Dec: the 1,069-lipid matrix after the non-lipids were dropped) writes fresh.
 W=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$W" || exit 1
-case "$W" in */gonads_rerun_lipid_dedup) ;; *) echo "refusing: not the re-run worktree ($W)"; exit 3 ;; esac
+case "$W" in */gonads_rerun_lipid_dedup|*/gonads_scratch_rerun) ;; *) echo "refusing: not the re-run worktree ($W)"; exit 3 ;; esac
 R=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript
 export R_LIBS="$W/.local/R-library"
 L=results/runs/rerun_logs
@@ -26,7 +26,7 @@ case "$step" in
   wf05_sym) run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05_sym$T ;;
   wf05_t44) FCG05_ZONATION_THRESHOLD=4.4 run $R scripts/workflows/05_zonation_analysis.R --output=results/runs/rerun_wf05_t44$T ;;
   wf04) run $R scripts/workflows/04_mofa_integration.R ;;
-  wf28) run $R scripts/workflows/28_zonation_sex_permutation.R --output=results/runs/rerun_wf28$T --threshold=4.7 ;;
+  wf28) run $R scripts/workflows/28_zonation_sex_permutation.R --output=results/runs/rerun_wf28$T ;;
   wf39) run $R scripts/workflows/39_within_sex_gene_lipid_correlations.R --output=results/runs/rerun_wf39$T ;;
   wf39b) run $R scripts/workflows/39b_sex_axis_rank_and_identifiability.R --output=results/runs/rerun_wf39b$T ;;
   wf40) run $R scripts/workflows/40_composition_adjusted_zonation.R --output=results/runs/rerun_wf40$T ;;

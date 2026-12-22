@@ -5736,6 +5736,7 @@
         "scripts/moon/ancillary/prepare_expanded_factor1_mapping.py",
         "scripts/moon/ancillary/build_currency_traversal_policy.py",
         "scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R",
+        "scripts/moon/ancillary/build_current_factor1_inputs.R",
         "scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R",
         "scripts/moon/ancillary/export_expanded_factor1_network.py"
       ],
@@ -5829,6 +5830,14 @@
           ],
           "registry_keys": [],
           "mode": "saved separate lower-threshold extraction"
+        },
+        {
+          "name": "Refit on the deduplicated lipid panel",
+          "paths": [
+            "results/causal_modelling/factor1_current/"
+          ],
+          "registry_keys": [],
+          "mode": "scripts/runners/moon_current_20261222.sh; sensitivity only, not a manuscript panel"
         }
       ],
       "calls": [],
@@ -5860,7 +5869,10 @@
         "scripts/moon/ancillary/build_currency_traversal_policy.py",
         "scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R",
         "scripts/moon/ancillary/reextract_expanded_factor1_thresholds.R",
-        "scripts/moon/config/factor1_tf_to_lipid_expanded_species.json"
+        "scripts/moon/config/factor1_tf_to_lipid_expanded_species.json",
+        "scripts/moon/ancillary/build_current_factor1_inputs.R",
+        "scripts/moon/config/factor1_current_expanded_species.json",
+        "scripts/moon/config/factor1_current_tf_to_lipid.json"
       ]
     },
     {
@@ -8933,9 +8945,7 @@
           "mode": "--promote"
         }
       ],
-      "calls": [
-        "scripts/core/lipid_feature_dedup.py"
-      ],
+      "calls": [],
       "validation": "Stops on an unreviewed \"Others\" annotation, a repeated lipid name or a missing sample column.",
       "overwrite": "Requires a fresh output directory. --promote replaces the tables in data/lipidomics.",
       "commands": [

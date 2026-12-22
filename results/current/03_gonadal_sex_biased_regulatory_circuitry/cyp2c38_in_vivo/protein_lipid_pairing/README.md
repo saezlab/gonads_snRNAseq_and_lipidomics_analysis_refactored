@@ -51,18 +51,18 @@ Permutation p: CYP2C38 values shuffled among mice of the same sex (primary) or t
 
 | model | universe | contrast | mice | lipids | ULM score | nominal p | permutation p |
 |---|---|---|---:|---:|---:|---:|---:|
-| primary_measured_sex_weighted | full | pooled_slope | 29 | 856 | 4.67 | 3.5e-06 | 0.55 |
-| primary_measured_sex_weighted | full | female_slope | 29 | 856 | 1.20 | 0.23 | 0.82 |
-| primary_measured_sex_weighted | full | male_slope | 29 | 856 | 7.33 | 5.4e-13 | 0.31 |
-| primary_measured_sex_weighted | fixed828 | pooled_slope | 29 | 552 | 3.77 | 0.00018 | 0.62 |
-| primary_measured_sex_weighted | fixed828 | female_slope | 29 | 552 | 2.89 | 0.004 | 0.47 |
-| primary_measured_sex_weighted | fixed828 | male_slope | 29 | 552 | 5.61 | 3.2e-08 | 0.39 |
-| genotype_adjusted_within_group | full | pooled_slope | 29 | 856 | 6.39 | 2.8e-10 | 0.42 |
-| genotype_adjusted_within_group | full | female_slope | 29 | 856 | 4.50 | 7.8e-06 | 0.4 |
-| genotype_adjusted_within_group | full | male_slope | 29 | 856 | 5.92 | 4.6e-09 | 0.48 |
-| genotype_adjusted_within_group | fixed828 | pooled_slope | 29 | 552 | 5.01 | 7.3e-07 | 0.5 |
-| genotype_adjusted_within_group | fixed828 | female_slope | 29 | 552 | 5.05 | 5.9e-07 | 0.22 |
-| genotype_adjusted_within_group | fixed828 | male_slope | 29 | 552 | 5.19 | 3e-07 | 0.53 |
+| primary_measured_sex_weighted | full | pooled_slope | 29 | 755 | 3.84 | 0.00014 | 0.6 |
+| primary_measured_sex_weighted | full | female_slope | 29 | 755 | 1.63 | 0.1 | 0.77 |
+| primary_measured_sex_weighted | full | male_slope | 29 | 755 | 7.70 | 4.4e-14 | 0.28 |
+| primary_measured_sex_weighted | fixed828 | pooled_slope | 29 | 487 | 2.98 | 0.003 | 0.68 |
+| primary_measured_sex_weighted | fixed828 | female_slope | 29 | 487 | 3.37 | 0.00082 | 0.45 |
+| primary_measured_sex_weighted | fixed828 | male_slope | 29 | 487 | 5.22 | 2.7e-07 | 0.41 |
+| genotype_adjusted_within_group | full | pooled_slope | 29 | 755 | 5.84 | 7.6e-09 | 0.44 |
+| genotype_adjusted_within_group | full | female_slope | 29 | 755 | 5.35 | 1.2e-07 | 0.35 |
+| genotype_adjusted_within_group | full | male_slope | 29 | 755 | 7.75 | 2.9e-14 | 0.35 |
+| genotype_adjusted_within_group | fixed828 | pooled_slope | 29 | 487 | 4.50 | 8.6e-06 | 0.52 |
+| genotype_adjusted_within_group | fixed828 | female_slope | 29 | 487 | 6.08 | 2.5e-09 | 0.17 |
+| genotype_adjusted_within_group | fixed828 | male_slope | 29 | 487 | 6.59 | 1.2e-10 | 0.39 |
 
 The primary slope combines the genotype difference with variation within genotype. The genotype-adjusted slope uses only variation among mice of the same sex and genotype, so it asks whether protein level matters beyond the genotype label. It has much less spread in CYP2C38 and less power.
 
@@ -72,9 +72,9 @@ Correlation across the 1,237 lipids between dose-response slope t and KO-minus-W
 
 | dose-response | KO contrast | Pearson r | Spearman r |
 |---|---|---:|---:|
-| pooled_slope | pooled_KO_vs_WT | -0.87 | -0.86 |
+| pooled_slope | pooled_KO_vs_WT | -0.88 | -0.87 |
 | female_slope | female_KO_vs_WT | -0.95 | -0.94 |
-| male_slope | male_KO_vs_WT | -0.84 | -0.85 |
+| male_slope | male_KO_vs_WT | -0.85 | -0.85 |
 
 ## Per-mouse network score against CYP2C38
 
@@ -82,10 +82,10 @@ Each mouse's lipid profile, standardised within sex, scored on the sex-matched F
 
 | network | genotype | mice | Spearman rho | p |
 |---|---|---:|---:|---:|
-| female | all | 16 | 0.09 | 0.74 |
-| female | +/+ | 8 | -0.29 | 0.5 |
-| female | +/- | 8 | 0.90 | 0.0046 |
-| male | all | 13 | 0.16 | 0.6 |
+| female | all | 16 | 0.06 | 0.83 |
+| female | +/+ | 8 | -0.33 | 0.43 |
+| female | +/- | 8 | 0.86 | 0.011 |
+| male | all | 13 | 0.21 | 0.48 |
 | male | +/+ | 7 | 0.36 | 0.44 |
 | male | +/- | 6 | -0.26 | 0.66 |
 
@@ -97,7 +97,7 @@ Each mouse's lipid profile, standardised within sex, scored on the sex-matched F
 | primary_measured_sex_weighted | female_slope | 29 | 0 | 0 | 0 |
 | undetected_at_floor_all_32 | female_slope | 32 | 0 | 0 | 0 |
 | unweighted_measured | female_slope | 29 | 0 | 0 | 0 |
-| genotype_adjusted_within_group | male_slope | 29 | 1 | 1 | 0 |
+| genotype_adjusted_within_group | male_slope | 29 | 0 | 0 | 0 |
 | primary_measured_sex_weighted | male_slope | 29 | 0 | 0 | 0 |
 | undetected_at_floor_all_32 | male_slope | 32 | 0 | 0 | 0 |
 | unweighted_measured | male_slope | 29 | 0 | 0 | 0 |

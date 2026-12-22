@@ -1,8 +1,8 @@
 "contrast","max_abs_deviation"
-"portal_vs_Central",7.8159700933611e-14
-"testes_vs_ova",5.6843418860808e-14
-"portalova_vs_centralova",7.105427357601e-14
-"portaltestes_vs_centraltestes",6.03961325396085e-14
-"centraltestes_vs_centralova",1.06581410364015e-13
-"portaltestes_vs_portalova",1.06581410364015e-13
-"testes_effect_zonation",6.75015598972095e-14
+"portal_vs_Central",5.6843418860808e-14
+"testes_vs_ova",6.03961325396085e-14
+"portalova_vs_centralova",5.32907051820075e-14
+"portaltestes_vs_centraltestes",5.32907051820075e-14
+"centraltestes_vs_centralova",5.15143483426073e-14
+"portaltestes_vs_portalova",5.32907051820075e-14
+"testes_effect_zonation",4.79616346638068e-14

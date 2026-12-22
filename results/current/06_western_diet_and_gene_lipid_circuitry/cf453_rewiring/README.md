@@ -22,13 +22,13 @@ Arrows track the same genes across diets even if their destination classificatio
 | male_PC | 10 |
 | male_PP | 8 |
 
-Both diets use the same per-context union of anchor genes and 1,129 eligible lipid features. Across the class/context cells, ΔE ranges from -23.52 to 89.08 percentage points. Defined bootstrap draws range from 991 to 993 of 999 per context; intervals and directional fractions condition on those defined draws.
+Both diets use the same per-context union of anchor genes and 966 eligible lipid features. Across the class/context cells, ΔE ranges from -24.07 to 88.55 percentage points. Defined bootstrap draws range from 999 to 999 of 999 per context; intervals and directional fractions condition on those defined draws.
 
-0/108 conditional 95% percentile ranges exclude zero; 1 cells meet the descriptive ≥0.90 directional marker. The largest absolute displayed change is LPG in female PC (1 measured lipid). Small class denominators can generate extreme rates; marker stability is not class-level significance.
+0/108 conditional 95% percentile ranges exclude zero; 2 cells meet the descriptive ≥0.90 directional marker. The largest absolute displayed change is LPG in female PC (1 measured lipid). Small class denominators can generate extreme rates; marker stability is not class-level significance.
 
 For class C, E is its fraction of gene–lipid pairs with |r|≥0.65 minus the corresponding fraction across all other lipid classes. Panel B shows ΔE=E_WD−E_SD. Positive ΔE means increased relative association-display density, not increased lipid abundance or spatial localization.
 
-The explicitly selected pair/context/diet family contains 79,030 correlation tests; 0 pass its BH q≤0.05 threshold. This is conditional on the selected RNA programmes and is not a test of differential correlation.
+The explicitly selected pair/context/diet family contains 67,620 correlation tests; 0 pass its BH q≤0.05 threshold. This is conditional on the selected RNA programmes and is not a test of differential correlation.
 
 ## Selected gain/loss examples
 
