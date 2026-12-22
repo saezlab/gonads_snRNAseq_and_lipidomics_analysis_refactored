@@ -67,6 +67,18 @@ validation_global_runtime <- function(output) {
     'cat("  File: data/lipidomics/transfections_hepatocytes_20250423 (Workflow 49 + 50 crosswalk)\\n\\n")',
     branch, fixed = TRUE)
   stopifnot(!any(grepl("lipidomics_20250423transfections", branch, fixed = TRUE)))
+  # A global-only run never executes sections 8-9, so the two zonation metrics in section 10 describe
+  # nothing it computed. The frozen engine falls back to 0 for both -- `if (exists(...)) ... else 0`,
+  # and with available_zonation injected as character(0) above, to length 0 -- which states a result,
+  # no genes and no edges, where there is in fact an absence of one. The zonal validation reports 2
+  # genes and 216,423 gene-lipid edges from fcg07/ (Figure 5F, Table S29). The rows are therefore
+  # dropped rather than written as zero; see
+  # docs/corrections/2026-12-22_validation_summary_zonal_rows_stale.md (James, 22 Dec 2026).
+  at_summary <- which(branch == "print(summary_stats)")
+  stopifnot(length(at_summary) == 1L)
+  branch <- append(branch,
+    'summary_stats <- summary_stats[!grepl("zonation", summary_stats$Metric, fixed = TRUE), , drop = FALSE]',
+    after = at_summary - 1L)
   branch <- gsub("results/validation",output,branch,fixed=TRUE)
   branch <- gsub("results/mofa/", "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/", branch, fixed=TRUE)
   branch <- gsub("results/lipidomic/", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/", branch, fixed=TRUE)
