@@ -37,5 +37,12 @@ stayed in 18 of 30 runs and the LPC branch in 10 of 30. The size of the network 
 
 A gene whose inputs cancel scores exactly 0 on this cluster and about 1e-16 on
 the computer that made the published fits, and the RNA coherence filter reads
-the sign. The refit sets scores below `tie_tolerance` (1e-12) to zero. The option
-is off by default, so the published configurations are unaffected.
+the sign. `tie_tolerance` sets scores below it to zero, and it is off by default.
+
+**This refit did not use it.** Its config, `factor1_current_expanded_species.json`,
+sets no `tie_tolerance`, so scoring defaulted to 0 and matched Aurelien's method
+exactly; both `completed_manifest.json` files record no value. The option is set
+only in `factor1_current_tf_to_lipid.json`, the lipid-to-TF direction, to reproduce
+the published fits on this cluster. Every method choice here is Aurelien's: primary
+0.75, secondary 0.75, 4 and 6 layers, currency policy v2 `no_generic_substrate`,
+layer-consistent extraction, 6 pruning steps. Only the lipid panel changed.
