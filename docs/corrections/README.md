@@ -21,3 +21,4 @@ dated addendum at the end.
 | 2026-12-21 | [Lipids counted more than once, and matched between experiments by name](2026-12-21_duplicate_lipid_features.md) | this branch | Every lipid analysis; Figures 1, 3, 5, 6 and their supplements; Tables S1, S5, S8, S14 |
 | 2026-12-22 | [The two zonal rows of `validation_summary.csv` come from the retired zonation release](2026-12-22_validation_summary_zonal_rows_stale.md) | not fixed | `validation_summary.csv` zonal rows only; no manuscript number |
 | 2026-12-22 | [Provenance manifests record this machine's absolute paths](2026-12-22_provenance_paths_absolute.md) | not fixed | `input_sha256.csv` and `run_manifest.json` under `results/current`; no manuscript number |
+| 2026-12-22 | [The WDSD lipid overlap audit was left on the pre-deduplication annotations](2026-12-22_wdsd_overlap_audit_half_migrated.md) | not fixed | `tests/test_wdsd_lipid_overlap_audit.R`; no manuscript number |
