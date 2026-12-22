@@ -478,10 +478,10 @@ pos,1308,LPC 22:0/0:0,[M+H]+,6.093,C30H62NO7P,1.0825e-05,duplicate_coeluting_low
 pos,1310,Cer 37:1;O2|Cer 18:1;O2/19:0,[M+H]+,11.482,C37H73NO3,3.85125e-06,duplicate_same_name_lower_QC,neg,2421,Cer 37:1;O2|Cer 18:1;O2/19:0,Cer 18:1;O2/19:0
 pos,1316,DG 32:2|DG 14:0_18:2,[M+NH4]+,9.982,C35H64O5,8.53125e-05,kept,,,,DG 14:0_18:2
 pos,1327,DG 32:1|DG 16:0_16:1,[M+NH4]+,10.844,C35H66O5,6.8975e-05,kept,,,,DG 16:0_16:1
-pos,1340,DG 32:0|DG 16:0_16:0,[M+NH4]+,11.769,C35H68O5,1.04625e-05,duplicate_coeluting_lower_QC,pos,1361,DG 32:0,DG 16:0_16:0
+pos,1340,DG 32:0|DG 16:0_16:0,[M+NH4]+,11.769,C35H68O5,1.04625e-05,duplicate_coeluting_lower_QC,pos,1361,DG 32:0,DG 32:0
 pos,1350,DG 32:1,[M+Na]+,10.842,C35H66O5,2.80125e-05,duplicate_coeluting_lower_QC,pos,1327,DG 32:1|DG 16:0_16:1,DG 16:0_16:1
 pos,1356,Cer 39:1;O2|Cer 17:1;O2/22:0,[M+H-H2O]+,12.498,C39H77NO3,5.8625e-06,duplicate_same_name_lower_QC,neg,2678,Cer 39:1;O2|Cer 17:1;O2/22:0,Cer 17:1;O2/22:0
-pos,1361,DG 32:0,[M+Na]+,11.767,C35H68O5,1.185e-05,kept,,,,DG 16:0_16:0
+pos,1361,DG 32:0,[M+Na]+,11.767,C35H68O5,1.185e-05,kept,,,,DG 32:0
 pos,1386,LPC 23:0/0:0,[M+H]+,6.599,C31H64NO7P,2.4225e-06,kept,,,,LPC 23:0/0:0
 pos,1389,Cer 38:1;O2|Cer 18:1;O2/20:0,[M+H]+,11.98,C38H75NO3,4.065e-05,duplicate_same_name_lower_QC,neg,2555,Cer 38:1;O2|Cer 18:1;O2/20:0,Cer 18:1;O2/20:0
 pos,1395,DG 33:2|DG 15:0_18:2,[M+NH4]+,10.522,C36H66O5,1.23875e-05,kept,,,,DG 15:0_18:2

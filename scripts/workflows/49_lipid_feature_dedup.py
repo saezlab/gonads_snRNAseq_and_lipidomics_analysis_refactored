@@ -11,7 +11,7 @@ scripts/maintenance/build_lipidomics_inputs.py):
   <experiment>_samples.csv               facility column -> sample ID used by the analyses
 
 Rule: scripts/core/lipid_feature_dedup.py (one compound, one row; values from the
-most intense QC ion, name from the most resolved annotation of that compound).
+most intense QC ion, under that ion's own MS-DIAL name).
 Internal standards, isotope-labelled, unannotated and non-lipid features (a nucleotide
 sugar and a plasticiser, reviewed by hand) are removed.
 
