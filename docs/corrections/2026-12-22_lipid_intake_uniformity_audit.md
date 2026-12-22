@@ -183,3 +183,102 @@ this branch holds every removed file.
 | `tests/test_approved_output_guard.R`, `test_moon_manuscript_route.R`, `test_wdsd_lipid_overlap_audit.R` | pass |
 | `tests/test_workflow_documentation.py`, `test_github_readiness_links.py`, `test_catalog_promotion.py` | pass |
 | `tests/test_analysis_release.R` | stops where it did before, on the ignored `results/current/06_.../cf453_models/models.rds`, which is absent from this checkout |
+
+---
+
+## Addendum, 22 December 2026 (evening): every gap closed
+
+The findings above stand as written. James asked for a judgement call on each of the six gaps
+left open and then for them to be fixed, so this records what was decided and what changed.
+Commits `43786ba` and `cddcd48`; gap A was already closed by `0a0cdaf`.
+
+**B — fixed, and the design question it raised answered.** The reason the sorted panels read the
+raw per-mode export is real and not a mistake: the delivery carries three normalisations
+(RawData, TIC, BMIS) and Workflow 49 covers TIC alone, so a panel that needs raw areas cannot
+read the Workflow 49 table. The fix separates the two things that were conflated. *Which feature
+is which compound* is Workflow 49's decision and is now taken from the feature ledger and the
+Workflow 50 crosswalk; *which normalisation* is still the panel's. This is the pattern
+`cohort_panels_sorted_inferred.R` had already adopted on 22 December. It is opt-in through a new
+`experiment =` argument, because `sorted_metabolite_sources()` reads the **metabolomics**
+delivery, which has no Workflow 49 table at all — the first attempt broke S21C by assuming it did.
+
+What moved:
+
+| Panel | Before | After |
+| --- | --- | --- |
+| S3B fit | 491 features, name-deduplicated | 460 Workflow 49 compounds |
+| S3B FCG match | 400 lipids, rho 0.7557, 87.27% agree | 369 (a strict subset), rho 0.7545, 87.30% |
+| S21D two plotted PI lipids | — | identical to the last digit; only the feature label changed |
+| S21D lipidome-wide fits | 947 lipids | 797 |
+| S21E Experiment 4 ions | 121, rho 0.24, 10 concordant / 3 discordant | 125, rho 0.23, the same ten lipids / 4 |
+| S21D inferred zone | 46 of 112 genes (41.1%) | 38 of 107 (35.5%) — already true in the promoted output; only the plan text was stale |
+
+Over the 369 lipids S3B still matches, the t statistics correlate at 0.9998 (median |Δt| 0.05).
+Two of them change sign, both within rounding of zero. S21E's Experiment 2 sign check crosses
+0.05 the wrong way over all ions (66/110, p = 0.045 → 67/115, p = 0.093) and is unchanged on the
+primary tier, which is the tier the panel reports; that is now stated in the Workflow 19 plan
+rather than left for a reader to discover.
+
+**C — fixed and verified against Workflow 38.** The decisive check was running the old facility
+read and the new Workflow 49 read side by side against the saved Workflow 38 scores: the new read
+reproduces Workflow 38 to 5.3e-15, the old one does not (max |ΔULM| 2.42). That settles which of
+the two was right, rather than leaving it a preference.
+
+The follow-up that could not be run in the afternoon — regenerating Table S19's round-1 ULM — was
+unblocked in the evening when James supplied the bulk RNA at
+`fcgl_paper/misc/data/primary_heps_rnaseq`. Checking it turned up something better: all eight of
+the cohort's count and sample-sheet inputs are **byte-identical** to copies imported into
+`data/RNA/primary_hepatocytes/` on 12 December. The cohort had simply never been repointed, so it
+could not run from a clean checkout even though its data were present. Repointed, with the
+knockdown-efficiency handoff imported beside them. Promoted Table S19 now has the deduplicated
+ULM: 121 → 155 and 220 → 265 matched lipids, and three scores change sign — Cyp2b13 (+1.31 →
+−1.00) and Cyp2d9 (−1.54 → +0.67) in round 1, Cyp2d9 (−0.37 → +0.72) in round 3. **All three are
+non-significant before and after**, so no claim rested on their direction, but the reviewer letter
+quotes round-1 scores and must be re-checked against the new table. A stale `Fig. S10A–D`
+cross-reference also became `S13A–D`.
+
+**D — fixed; this was the only gap that changed a promoted figure's numbers.** Added to the runner
+as step `fig6sbd` and re-run. The gene rows of `main.csv` and `sensitivity.csv` came back
+byte-identical, which is the check that the change is confined to lipids. The 6G lipid gap went
+from +52% (p = 0.0066) to +56% (p = 0.0045) and S25D kept the same nine significant classes in the
+same directions, so every conclusion survived — but `tables/body_weight.csv` had been serving 1,129
+pre-deduplication rows to Figures 6G, S25C and S25D until now. Full delta table in the Workflow 15
+plan.
+
+**E — removed rather than rebuilt.** The 34 bubble PDFs could have been regenerated from the
+deduplicated matrix, but nothing in the manuscript reads them and keeping a second, differently
+computed view of the FCG lipidome inside `results/current` is how this class of problem starts.
+Step 7.5, the PDFs, their 34 ledger rows and the declared outputs are gone; the
+`for_bubbles/*.csv` input tables stay, so the step can be restored from history if a bubble figure
+is ever wanted.
+
+**F and G — fixed, no numbers involved.** `wp2_report.R`'s prose now names the Workflow 49 CF453
+table (the FCG facility merge line stays, relabelled "for the annotation audit only").
+`lps_uptake_panel.R` reads `lipid_intake_wf49()` and asserts that `LPS 18:0*` is `fate = kept`
+with `n_features_merged = 1`, so the values are provably unchanged — the re-run's source CSV was
+byte-identical and only the PDF's `/CreationDate` differed, so the tracked PDF was left alone.
+
+Also fixed while here: `cf453_sex_bias_by_diet.R` wrote **absolute paths** into its promoted
+`input_sha256.csv` for the two roles that resolve through `analysis_current()` and
+`analysis_path()`, so the promoted manifest published this checkout's location. It now goes
+through `analysis_portable_manifest()`. That is one of the 18 promoted files known to carry
+absolute paths; the other 17 are still open.
+
+### Checks after the fixes
+
+| Check | Result |
+| --- | --- |
+| `check_lipid_consumer_uniformity.py` (no `--allow-open`) | **passes** — 31 scripts, 104 raw reads, 31 allowed, no open rows. First time it passes strictly |
+| `build_workflow_documentation.py --check` | pass, after regenerating |
+| `verify_repository_organization.py` | `passed: true` |
+| `audit_github_readiness.py --strict` | `ready=True`, 4,488 files, 0 above 100 MiB |
+| Workflow 19 `--cohort=sirna --validate-only` | reproduces Workflow 38; verifies all 27 Table S19 rows against the handoff |
+| Workflow 19 `--cohort=sorted`, `--cohort=assays --panels=S3B` | run clean; deltas above |
+
+### Still open after this note
+
+- The reviewer letter's round-1 ULM quotes have not been re-checked against the new Table S19.
+- 17 promoted files under `results/current` still carry absolute paths, and
+  `docs/workflow_dependencies.json` plus three generated outputs still hand-write the absolute root.
+- The manuscript and letter text has not been updated to any of the numbers above (register #5,
+  `rerun-text-changes`).
