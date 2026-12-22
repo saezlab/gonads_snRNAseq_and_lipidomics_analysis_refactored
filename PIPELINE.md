@@ -19,7 +19,11 @@ flowchart TD
   RNA --> W02[02 RNA differential analysis]
   RNA --> W03[03 lipid models on matched mice]
   RNA --> W18[18 gonad × chromosome models]
-  LIP[Supplied FCG lipids and overview metadata] --> W03
+  EXP[Curated MS-DIAL exports of the 13 experiments] --> W49[49 one row per lipid]
+  W49 --> W50[50 match each experiment to the FCG reference]
+  W49 --> LIP[FCG lipid table and overview metadata]
+  W50 --> XWALK[Crosswalk read by every other-cohort analysis]
+  LIP --> W03
   LIP --> W18
   RNA --> W04[04 MOFA and global networks]
   LIP --> W04
@@ -98,6 +102,34 @@ Registry `current_input_root` and the `*_rds` keys identify local originals or
 compatibility exports.
 
 ## Reproducing from a public checkout
+
+### Lipid tables first
+
+Every lipid analysis reads the tables under `data/lipidomics/`. They are committed,
+so the rest of the pipeline runs without rebuilding them. To rebuild them from the
+facility's curated MS-DIAL exports, which are committed too, run the two workflows
+below before any other lipid step.
+
+```sh
+# One row per lipid in each of the 13 experiments (Python standard library only).
+python3 -I scripts/workflows/49_lipid_feature_dedup.py --output=results/runs/lipid_dedup
+
+# Match each experiment to the FCG liver reference by formula and retention time.
+# Needs numpy, pandas and statsmodels: pip install -r envs/python_lipidomics.txt
+python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_crosswalk
+```
+
+Both refuse to write into a directory that exists. Add `--promote` to copy the
+tables over `data/lipidomics/`, which is what every downstream workflow reads;
+without it the run only writes to its own output directory. Workflow 49
+reproduces the 13 committed tables byte for byte, and Workflow 50 the committed
+crosswalk, in the environment pinned in `envs/python_lipidomics.txt`.
+
+The rules, and what changed when they were introduced, are in the plans of
+[Workflow 49](docs/workflow_plans/49_lipid_feature_dedup.md) and
+[Workflow 50](docs/workflow_plans/50_lipid_crosswalk.md), and in
+[the correction note](docs/corrections/2026-12-21_duplicate_lipid_features.md).
+
 
 Run maintained R entries from the repository root with the required packages installed. Reading shipped panels and tables needs no model refit. Reproducing full Workflow01 requires excluded original whole-cell-type FCG/GDX Seurat objects; public downstream analyses can start from the committed cell-type CSVs instead. Workflow00 is a legacy HPC preprocessing reference, with an explicit external import/name handoff to01; it did not generate the current expanded-marker transports as a reproducible numbered step.
 

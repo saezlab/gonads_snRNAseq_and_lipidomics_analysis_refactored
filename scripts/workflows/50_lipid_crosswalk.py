@@ -56,7 +56,13 @@ import sys
 
 import numpy as np
 import pandas as pd
-from statsmodels.nonparametric.smoothers_lowess import lowess
+try:
+    from statsmodels.nonparametric.smoothers_lowess import lowess
+except ModuleNotFoundError as missing:  # pragma: no cover - environment guard
+    raise SystemExit(
+        f"{missing.name} is not installed. The lipid crosswalk needs numpy, pandas and "
+        "statsmodels: pip install -r envs/python_lipidomics.txt (Workflow 49 needs none of them)."
+    ) from missing
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SRC = os.path.join(R, "data", "lipidomics")

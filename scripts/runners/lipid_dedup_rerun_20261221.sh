@@ -1,7 +1,7 @@
 #!/bin/bash
 # 21 Dec 2026, task 28/30: re-run every lipid-dependent workflow on the deduplicated lipidomes
 # (Workflow 49) and the RT-checked crosswalk (Workflow 50), in dependency order. Run inside the
-# re-run worktree (branch james/lipid-dedup-rerun). Workflows whose default output is
+# repository root. Workflows whose default output is
 # results/current write in place there; the others write to results/runs/rerun_<step> and are
 # copied over their tracked paths after review.
 # Usage: [RR_TAG=_1069] lipid_dedup_rerun_20261221.sh STEP
@@ -9,9 +9,14 @@
 #   second pass (22 Dec: the 1,069-lipid matrix after the non-lipids were dropped) writes fresh.
 W=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$W" || exit 1
-case "$W" in */gonads_rerun_lipid_dedup|*/gonads_scratch_rerun) ;; *) echo "refusing: not the re-run worktree ($W)"; exit 3 ;; esac
-R=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript
-export R_LIBS="$W/.local/R-library"
+# These steps overwrite results under results/current and results/revision_controls, so the
+# working tree must be clean: anything they replace can then be recovered with git. Set
+# FCGL_FORCE=1 to run anyway. FCGL_RSCRIPT and FCGL_R_LIBS override the R installation.
+if [ -z "$FCGL_FORCE" ] && [ -n "$(git -C "$W" status --porcelain -- results 2>/dev/null)" ]; then
+  echo "refusing: results/ has uncommitted changes; commit or stash them, or set FCGL_FORCE=1"; exit 3
+fi
+R=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}
+export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"
 L=results/runs/rerun_logs
 mkdir -p $L
 step=$1

@@ -6,7 +6,7 @@
   "uncommitted_workflow_code_or_inputs": true,
   "scheduler": "lsf",
   "vsi_dir": "/omics/odcf/analysis/OE0538_projects/DO-0012/imaging/dkfz/20261217_cyp2c38ko_fish",
-  "level13_dir": "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/runs/workflow23_hetko_rna_fish_20261217_final/work/level13",
+  "level13_dir": "results/runs/workflow23_hetko_rna_fish_20261217_final/work/level13",
   "from_segmentation": null,
   "python": "3.15.2",
   "packages": {

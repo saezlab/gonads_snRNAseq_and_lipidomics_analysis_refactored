@@ -2,9 +2,14 @@
 # 22 Dec 2026: the zonation threshold is 4.4. Promotes the Workflow 05/07 run at 4.4 on the final
 # lipid table and repeats every analysis that reads its gene lists (Table S13) or networks (S14).
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
-case "$W" in */gonads_rerun_lipid_dedup) ;; *) echo "refusing: not the re-run worktree"; exit 3 ;; esac
+# These steps overwrite results under results/current and results/revision_controls, so the
+# working tree must be clean: anything they replace can then be recovered with git. Set
+# FCGL_FORCE=1 to run anyway. FCGL_RSCRIPT and FCGL_R_LIBS override the R installation.
+if [ -z "$FCGL_FORCE" ] && [ -n "$(git -C "$W" status --porcelain -- results 2>/dev/null)" ]; then
+  echo "refusing: results/ has uncommitted changes; commit or stash them, or set FCGL_FORCE=1"; exit 3
+fi
 T=t44; export RR_TAG=_$T RR_WF05=results/runs/rerun_wf05_t44_1069; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
-RS=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript; export R_LIBS="$W/.local/R-library"; P="python3 -I scripts/runners/promote_run_20261222.py"
+RS=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}; export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"; P="python3 -I scripts/runners/promote_run_20261222.py"
 C=results/current; V=$C/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation; R4=$C/04_pericentral_and_periportal_hepatocyte_bias; R5=$C/05_sex_polarised_zonation_gene_lipid_interactions; R6=$C/06_western_diet_and_gene_lipid_circuitry; RC=results/revision_controls
 ok(){ grep "^$1_$T exit=" $L/SUMMARY.txt | tail -1 | grep -q 'exit=0' || { echo "FAILED $1"; exit 1; }; }
 go(){ for s in "$@"; do $RUN $s & done; wait; for s in "$@"; do ok $s; done; }

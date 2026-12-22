@@ -1,5 +1,5 @@
 {
-  "fit_reference": "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_rerun_lipid_dedup/results/causal_modelling/factor1_current/layers4",
+  "fit_reference": "results/causal_modelling/factor1_current/layers4",
   "no_rescoring": true,
   "source_fit_mode": "expanded",
   "layer_consistent_extraction": true,

@@ -1,0 +1,16 @@
+# Python packages for the lipid table workflows, with the versions that reproduce
+# the tables committed under data/lipidomics (22 December 2026).
+#
+#   python -m venv .venv && . .venv/bin/activate
+#   pip install -r envs/python_lipidomics.txt
+#
+# Workflow 49 (scripts/workflows/49_lipid_feature_dedup.py) uses only the Python
+# standard library and runs without any of these.
+# Workflow 50 (scripts/workflows/50_lipid_crosswalk.py) needs all three.
+#
+# Older versions give the same matches; the retention-time columns can differ in
+# the last decimal places, so the output is equal rather than byte-identical
+# (pandas 1.5.3 with numpy 1.x differs from the committed file by about 1e-17).
+numpy==2.5.5
+pandas==3.1.2
+statsmodels==0.15.0

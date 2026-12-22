@@ -3,10 +3,15 @@
 # borrowing names (6ccb797). Runs every lipid-dependent step with the tag _final and promotes it.
 # Usage: final_pass_20261222.sh submit | backup | core | wf05 | mofa | cohorts | cf453 | nets | wf11 | invitro | qa
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
-case "$W" in */gonads_rerun_lipid_dedup|*/gonads_scratch_rerun) ;; *) echo "refusing: not the re-run worktree"; exit 3 ;; esac
+# These steps overwrite results under results/current and results/revision_controls, so the
+# working tree must be clean: anything they replace can then be recovered with git. Set
+# FCGL_FORCE=1 to run anyway. FCGL_RSCRIPT and FCGL_R_LIBS override the R installation.
+if [ -z "$FCGL_FORCE" ] && [ -n "$(git -C "$W" status --porcelain -- results 2>/dev/null)" ]; then
+  echo "refusing: results/ has uncommitted changes; commit or stash them, or set FCGL_FORCE=1"; exit 3
+fi
 export RR_TAG=_final RR_WF05=results/runs/rerun_wf05_final
 T=final; X=results/runs; L=$X/rerun_logs; RUN=scripts/runners/lipid_dedup_rerun_20261221.sh
-RS=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript; export R_LIBS="$W/.local/R-library"
+RS=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}; export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"
 P="python3 -I scripts/runners/promote_run_20261222.py"
 C=results/current; R1=$C/01_gonadal_sex_and_hepatic_lipid_homeostasis; R2=$C/02_gonadal_sex_and_hepatocyte_gene_expression
 R3=$C/03_gonadal_sex_biased_regulatory_circuitry; V=$R3/in_vitro_validation; R5=$C/05_sex_polarised_zonation_gene_lipid_interactions
