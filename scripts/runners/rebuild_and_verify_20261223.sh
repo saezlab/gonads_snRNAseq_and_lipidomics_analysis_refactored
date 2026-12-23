@@ -41,7 +41,7 @@ steps() { cat <<'EOF'
   valgenes  figures/figure_6.R (validated genes)       -> 06_*/fig6_validated_genes            (gap)
   wf47      47_human_fig6_support.R                    -> revision_controls/task14_human_fig6  (gap)
   wf19c453  19_manuscript_cohort_panels.R --cohort=cf453 -> 06_* panels S25A, 6B, 6C, 6E       (gap)
-  reproc    reports/cf453_reprocessing_comparison.R    -> 06_*/cf453_reprocessing              (gap)
+  reproc    reports/cf453_reprocessing_comparison.R    -> 06_*/cf453_reprocessing   (gap, needs FCGL_REPROC_RUNS)
   wf35      35_knockdown_network_cross_scoring.R       -> revision_controls/task01
   wf36      36_shared_transfection_response_lipids.R   -> revision_controls/task02
   wf38      38_target_expression_gate.R                -> revision_controls/task04
@@ -55,7 +55,10 @@ ALL="wf28 wf32 wf34 c22 anchor valgenes wf47 wf19c453 reproc wf35 wf36 wf38 wf48
 
 # Each step writes into $O/<step> and names the promoted folder to compare with.
 run_step() {
-  local s=$1 out=$O/$1 rc; mkdir -p "$out" "$L"
+  local s=$1 out=$O/$1 rc; mkdir -p "$L"
+  # wf28, anchor, wf19c453, fig6stab and fig6rev all refuse a destination that already exists,
+  # so the step's own folder is left for the script to create.
+  rmdir "$out" 2>/dev/null
   case "$s" in
     wf28)     $RS scripts/workflows/28_zonation_sex_permutation.R --output="$out" ;;
     wf32)     $RS scripts/workflows/32_derived_statistics.R --output="$out" ;;
@@ -66,30 +69,52 @@ run_step() {
     wf47)     $RS scripts/workflows/47_human_fig6_support.R --stage=all --prep-dir="$out" ;;
     wf19c453) $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
                  --input=data/cohorts/cf453 --output="$out" ;;
-    reproc)   $RS scripts/reports/cf453_reprocessing_comparison.R --output="$out" ;;
+    reproc)   # Needs NAME=RUN_DIR for each nucleus set: directories holding fresh Workflow 14,
+              # 15 and 16 output as models/models.rds, direct/diet_analysis.rds and rewiring/.
+              # FCGL_REPROC_RUNS supplies them, e.g. "rebuilt=/path/to/run rerun=/path/to/run".
+              if [ -z "${FCGL_REPROC_RUNS:-}" ]; then
+                echo "reproc needs FCGL_REPROC_RUNS=\"name=dir [name=dir]\"; the reprocessed-nuclei"
+                echo "runs behind results/current/06_*/cf453_reprocessing are not in the repository,"
+                echo "so this comparison cannot be re-run until they are rebuilt (see"
+                echo "docs/workflow_plans/00d_wdsd_zonation_preprocessing.md, Independent reprocessing)."
+                return 4
+              fi
+              $RS scripts/reports/cf453_reprocessing_comparison.R --output="$out" $FCGL_REPROC_RUNS ;;
     wf35)     $RS scripts/workflows/35_knockdown_network_cross_scoring.R --output="$out" ;;
     wf36)     $RS scripts/workflows/36_shared_transfection_response_lipids.R --output="$out" ;;
     wf38)     $RS scripts/workflows/38_target_expression_gate.R --output="$out" ;;
     wf48)     $RS scripts/workflows/48_shared_lipid_axis_origin.R --output="$out" ;;
     wf07e)    $RS scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output="$out" ;;
-    fig6stab) rmdir "$out" 2>/dev/null; $RS scripts/reports/cf453_gene_lipid_stability.R --output="$out" ;;
-    fig6rev)  rmdir "$out" 2>/dev/null; $RS scripts/reports/cf453_revised_figure6.R \
+    fig6stab) $RS scripts/reports/cf453_gene_lipid_stability.R --output="$out" ;;
+    fig6rev)  $RS scripts/reports/cf453_revised_figure6.R \
                  --full-edges=$R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv --output="$out" ;;
     *) echo "unknown step $s"; return 2 ;;
   esac
 }
 
+# One or more PREFIX=DESTINATION rules per step. PREFIX is a path inside the run folder ("." for
+# all of it); DESTINATION is the promoted folder its files are compared with. A step with no rule
+# writes nothing that is promoted, and the comparison says so instead of passing vacuously.
 dest_of() {
   case "$1" in
-    wf28) echo "$R5/zonation_sex_permutation" ;;      wf32) echo "$C" ;;
-    wf34) echo "$C/01_gonadal_sex_and_hepatic_lipid_homeostasis/chain_length_cohorts" ;;
-    c22)  echo "$V/chain_specificity" ;;              anchor) echo "$R6/anchor_persistence" ;;
-    valgenes) echo "$R6/fig6_validated_genes" ;;      wf47) echo "$RC/task14_human_fig6" ;;
-    wf19c453) echo "$R6" ;;                           reproc) echo "$R6/cf453_reprocessing" ;;
-    wf35) echo "$RC/task01_knockdown_cross_scoring" ;; wf36) echo "$RC/task02_shared_transfection_response" ;;
-    wf38) echo "$RC/task04_target_expression_gate" ;;  wf48) echo "$RC/task48_shared_lipid_axis" ;;
-    wf07e) echo "$V/enzyme_knockdown" ;;              fig6stab) echo "$R6/cf453_gene_lipid_stability" ;;
-    fig6rev) echo "$R6/cf453_revised_figure6" ;;
+    wf28) echo ".=$R5/zonation_sex_permutation" ;;
+    wf32) echo ".=$C/01_gonadal_sex_and_hepatic_lipid_homeostasis/derived_statistics" ;;
+    wf34) echo "" ;;                                  # analysis-only: nothing of it is promoted
+    c22)  echo ".=$V/chain_specificity" ;;
+    anchor) echo ".=$R6/anchor_persistence" ;;
+    valgenes) echo ".=$R6/fig6_validated_genes" ;;
+    wf47) echo ".=$RC/task14_human_fig6" ;;
+    wf19c453) echo "06_western_diet_and_gene_lipid_circuitry/source_data=$R6/cf453_phenotype/source_data" \
+                   "06_western_diet_and_gene_lipid_circuitry/panels/FigureS25A.pdf=results/figure_panels/FigureS25" \
+                   "06_western_diet_and_gene_lipid_circuitry/panels=results/figure_panels/Figure6" ;;
+    reproc) echo ".=$R6/cf453_reprocessing" ;;
+    wf35) echo ".=$RC/task01_knockdown_cross_scoring" ;;
+    wf36) echo ".=$RC/task02_shared_transfection_response" ;;
+    wf38) echo ".=$RC/task04_target_expression_gate" ;;
+    wf48) echo ".=$RC/task48_shared_lipid_axis" ;;
+    wf07e) echo ".=$V/enzyme_knockdown" ;;
+    fig6stab) echo ".=$R6/cf453_gene_lipid_stability" ;;
+    fig6rev) echo "panels=results/figure_panels/Figure6" ;;   # source_data/ is not promoted
   esac
 }
 
@@ -153,17 +178,23 @@ for s in $SEL; do
       echo "$s skipped-dirty-tree $(date -Is)" >> "$L/SUMMARY.txt"; continue
     fi
     flock -x 9; guarded_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
-    cmp_run=$O/$s/_inplace; cmp_dest=$W
+    cmp_run=$O/$s/_inplace; cmp_dest=".=$W"
   else
     flock -s 9; run_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
     cmp_run=$O/$s; cmp_dest=$(dest_of "$s")
+    if [ -z "$cmp_dest" ]; then
+      echo "  no promoted copy: this step's output is not on the shelf, so there is nothing to compare."
+      continue
+    fi
   fi
   echo "$s exit=$rc $(date -Is)" >> "$L/SUMMARY.txt"
   if [ $rc -ne 0 ]; then echo "  FAILED (exit $rc); see $L/$s.log"; fi
   [ -d "$cmp_run" ] || continue
   python3 -I - "$cmp_run" "$cmp_dest" <<'PY'
 import os, re, sys, hashlib
-run, dest = sys.argv[1], sys.argv[2]
+run = sys.argv[1]
+rules = [r.split('=', 1) for r in sys.argv[2].split()]   # [[prefix, destination], ...]
+unmapped = []
 # A re-run always rewrites its own record of when and where it ran; that is not a result.
 RECORD = re.compile(r'(session_?info|input_sha256|provenance|run_manifest|README)', re.I)
 DATEY  = re.compile(rb'/(CreationDate|ModDate) ?\([^)]*\)')
@@ -173,7 +204,18 @@ for root, _, files in os.walk(run):
         rel = os.path.relpath(os.path.join(root, f), run)
         if rel.startswith('logs/'):
             continue
-        d = os.path.join(dest, rel)
+        hit = None
+        for pre, dst in rules:
+            if pre == '.':
+                hit = os.path.join(dst, rel); break
+            if rel == pre:
+                hit = os.path.join(dst, os.path.basename(rel)); break
+            if rel.startswith(pre + os.sep):
+                hit = os.path.join(dst, os.path.relpath(rel, pre)); break
+        if hit is None:
+            unmapped.append(rel)
+            continue
+        d = hit
         if not os.path.isfile(d):
             absent += 1
             continue
@@ -190,6 +232,8 @@ for r in sorted(record)[:3]:
     print('  RUNRECORD', r)
 print(f'  {len(changed)} changed, {len(record)} run-record only, {same} identical, '
       f'{absent} file(s) the run writes that the shelf does not hold')
+if unmapped:
+    print(f'  {len(unmapped)} file(s) outside every rule, e.g. ' + ', '.join(sorted(unmapped)[:3]))
 if not (changed or record or same):
     print('  NOTHING COMPARED: the step produced no file that the shelf also holds.')
     print('  Treat this as a failure of the check, not as agreement.')
