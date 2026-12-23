@@ -53,6 +53,9 @@ P_DUP <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_CLS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                    "knockdown_shared_response/FigureS16D_classifications.csv.gz")
 P_MAT <- file.path(OUT, "seed_match_matrix.csv")
+# A run into another --output reads the tracked matrix; --gencode builds a new one there.
+P_MAT_TRACKED <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
+if (!file.exists(P_MAT) && is.na(GENCODE) && file.exists(P_MAT_TRACKED)) stopifnot(file.copy(P_MAT_TRACKED, P_MAT))
 APRIL <- c("Cyp2b9", "Cyp2c38", "Cyp2d9", "Sult3a1", "Mtmr11")
 
 stopifnot(file.exists(P_DUP), file.exists(P_CLS))
