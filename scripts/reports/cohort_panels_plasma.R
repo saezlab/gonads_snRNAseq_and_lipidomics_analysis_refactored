@@ -140,8 +140,11 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   message("Figure 1J: ", nrow(species), " species in ", nlevels(species$class), " of Figure 1D's ",
     length(rows), " classes; dropped (not in Figure 1D): ", paste(dropped, collapse = ", "), ".")
 
+  # 23 December 2026, James: name the comparison rather than the jargon. The order is kept as
+  # after / before, because the value plotted is log2(post / pre) and the two columns beside it
+  # are ratios; writing "before / after" would invert what the points mean.
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmen / women",
-    human_meno_log2 = "Human plasma\npost / pre")
+    human_meno_log2 = "Human females\nafter / before\nmenopause")
   # 20 December 2026, second pass: the panel drew 792 points over 42 cells with nothing to read them by.
   # Two changes, both about emphasis rather than content. (1) Rows are ordered by the mouse class mean
   # instead of by Figure 1D's order, so the mouse column reads as one male-to-female gradient and the two
@@ -156,6 +159,10 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
   long$direction <- ifelse(long$value > 0, "positive", "negative")
+  # 23 December 2026, James: in the menopause column a positive value means higher AFTER menopause,
+  # which is still a female state and must not carry the male colour. Those points are dark red;
+  # the pre-menopausal side keeps the female red, so the column reads as one sex throughout.
+  long$direction[long$contrast == "human_meno_log2" & long$direction == "positive"] <- "post_menopause"
   # The class means are no longer drawn (James, 20 December 2026, for the second time:
   # dropped on the morning of 20 December, restored by the emphasis pass, dropped again
   # here). They stay in the panel's source data, and Figure S3A still draws them as bars
@@ -256,7 +263,9 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
       "by class and sum composition. See [Beyene S5 Table](%s) and [Beyene S1 Data](%s) for the human effects."),
       dois[["sex-effects"]], dois[["figure-data"]]))
   colors <- get_color_palette("gonadal")
-  palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]])
+  # post_menopause: a darker shade of the female red, used only in Figure 1J's menopause column
+  # (James, 23 December 2026: "post menopause is not the same as male").
+  palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
   if ("S3A" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel took its
   # letter, so 1J is the class panel. The sphingolipid chain panel went out to a lipid Figure 3
