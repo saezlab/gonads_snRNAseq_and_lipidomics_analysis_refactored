@@ -254,15 +254,25 @@ gls_panel_6j <- function(classes, class_order) {
     ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(17, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 45, hjust = 1, vjust = 1, size = 6.5),
-      legend.title = ggplot2::element_text(size = 6.5), legend.box.spacing = grid::unit(1, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+      # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
+      # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 25" into the bar.
+      legend.title = ggplot2::element_text(size = 6.5, margin = ggplot2::margin(b = 2, unit = "mm")),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")),
+      legend.box.spacing = grid::unit(1, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
 # Units are millimetres. Each block's content is 48.3 mm wide; the rest of the width is split into three equal gaps.
+# A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
 gls_panel_6k <- function(shown, width = 205, height = 66) {
-  content <- 48.3; block_width <- content + (width - 4 * content) / 3; step <- 4.15; colours <- gls_colours()
+  content <- 48.3; step <- 4.15; colours <- gls_colours()
+  extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
+  gap <- (width - 4 * content - sum(extra)) / 3
+  stopifnot(gap >= 2)
+  lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
   sd <- 41; wd <- 45.9; tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
-    e$left <- (match(e$context[1L], gls_blocks$context) - 1) * block_width
+    e$left <- lefts[[e$context[1L]]]
+    e$sd <- e$left + sd + extra[[e$context[1L]]]; e$wd <- e$left + wd + extra[[e$context[1L]]]
     top <- tops[[e$kind[1L]]]
     e$y <- top - (seq_len(nrow(e)) - 1) * step
     e$hub <- top - 2.5 * step
@@ -272,12 +282,12 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   strong <- ifelse(abs(d$r_SD) > abs(d$r_WD), d$r_SD, d$r_WD)
   d$direction <- ifelse(strong > 0, "positive", "negative")
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
-  cells <- rbind(data.frame(x = d$left + sd, y = d$y, r = d$r_SD), data.frame(x = d$left + wd, y = d$y, r = d$r_WD))
+  cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
   cells$text <- sub("0.", ".", sub("-", "−", sprintf("%.2f", cells$r), fixed = TRUE), fixed = TRUE)
-  titles <- data.frame(x = (seq_len(4L) - 1) * block_width + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
-  heads <- unique(d[c("left", "kind")]); heads$y <- tops[heads$kind] + 3.9
+  titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
+  heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
-  diet <- rbind(data.frame(x = heads$left + sd, y = heads$y, label = "SD"), data.frame(x = heads$left + wd, y = heads$y, label = "WD"))
+  diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
     ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 15.2, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
