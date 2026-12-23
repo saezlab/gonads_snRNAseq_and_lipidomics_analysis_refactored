@@ -2,6 +2,29 @@
 
 Analysis code and results for the Four Core Genotypes mouse liver study, with independent validation and a standalone sex × diet × liver-zonation analysis.
 
+> ### Why the December 2026 revision branch is so large — read this first
+>
+> `james/revision-20261219` changes more than two thousand files. One defect is
+> responsible for most of it. On 21 December we found that **we had been counting
+> the same lipid more than once, and matching lipids between experiments by
+> name.** The curated exports carry one row per lipid *name*, so a single peak
+> detected as two adducts was two rows: 185 of the 1,254 FCG liver features were
+> duplicates or not lipids, and the matrix is now **1,069** (Western diet: 1,129
+> → **966**). Names are not stable between runs, so every cross-experiment
+> comparison in the paper had been joined on the wrong key.
+>
+> Fixing it meant re-running every analysis that reads a lipid, and everything
+> downstream of one. Two conclusions reversed; most numbers moved a little;
+> several became *stronger*, and one new result (Figure S3C) only became visible
+> once the lipidomes were matched properly.
+>
+> - [What was wrong, with the evidence and the full before/after table](docs/corrections/2026-12-21_duplicate_lipid_features.md)
+> - [Why the branch diverged, and how to check it without reading 333 commits](docs/handoffs/2026-12-23_why_this_branch_diverged.md)
+> - The new rules: [Workflow 49, deduplication within an experiment](docs/workflow_plans/49_lipid_feature_dedup.md) · [Workflow 50, matching between experiments](docs/workflow_plans/50_lipid_crosswalk.md)
+>
+> The data are untouched: peak detection, identification, normalisation and the
+> facility's names are the same files as before.
+
 ## Current analysis
 
 **The expanded-marker zonation analysis approved on 16 November 2026 is the default.** Its verified outputs are in the [manuscript-organized Results tree](results/README.md). Current FCG, gonadectomy and standard/Western-diet pseudobulk inputs are distributed under `data/RNA/pseudobulk_csv/` as numbered CSV parts, each strictly under 50 MB. Seurat/RNA RDS objects stay local and are excluded from Git. See [the CSV input guide](docs/PSEUDOBULK_CSV_INPUTS.md) and [the public input manifest](docs/provenance/current_input_manifest.csv).
