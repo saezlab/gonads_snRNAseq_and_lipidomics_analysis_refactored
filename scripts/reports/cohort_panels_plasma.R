@@ -228,7 +228,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     inherit.aes = FALSE, params = list(xmin = -Inf, xmax = Inf,
       ymin = match(class, levels(long$class)) - .5, ymax = match(class, levels(long$class)) + .5,
       grob = grid::rectGrob(x = grid::unit(-left, "mm"), width = grid::unit(1, "npc") + grid::unit(left + .7, "mm"),
-        just = "left", gp = grid::gpar(fill = "#fbe3e3", col = NA))))
+        just = "left", gp = grid::gpar(fill = "grey92", col = NA))))
   bands <- unlist(lapply(names(tracks)[tracks], function(k) list(band(k, 1L, 13.6), band(k, 2:3, .7))), recursive = FALSE)
   row_label <- function(x) ifelse(tracks[x], sprintf("<b>%s (%d)</b>", x, n_species[x]), sprintf("%s (%d)", x, n_species[x]))
 
