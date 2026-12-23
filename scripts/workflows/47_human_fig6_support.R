@@ -46,12 +46,16 @@ suppressWarnings(suppressMessages({
 
 # ---------------------------------------------------------------- arguments --
 args <- commandArgs(trailingOnly = TRUE)
+# A run replaces the tracked results, so an option that is not known stops here instead of being ignored.
+if (length(args) && !all(grepl("^--(stage|snrna-dir|lipid-dir|prep-dir)=.+$", args)))
+  stop("Usage: [--stage=inventory|slice|analysis|all|prepare] [--snrna-dir=PATH] [--lipid-dir=PATH] [--prep-dir=PATH]", call. = FALSE)
 arg_value <- function(name, default) {
   hit <- grep(paste0("^--", name, "="), args, value = TRUE)
   if (!length(hit)) return(default)
   sub(paste0("^--", name, "="), "", hit[[1]])
 }
 stage <- arg_value("stage", "all")
+if (!stage %in% c("inventory", "slice", "analysis", "all", "prepare")) stop("Unknown stage: ", stage, call. = FALSE)
 snrna_dir <- path.expand(arg_value("snrna-dir", "~/public_data_downloads/task14_human_masld_snrna"))
 lipid_dir <- path.expand(arg_value("lipid-dir", "~/public_data_downloads/task14_human_liver_lipidomics"))
 prep_dir <- path.expand(arg_value("prep-dir", file.path(snrna_dir, "prepared")))
@@ -214,7 +218,8 @@ inventory_rows <- function() {
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
       "the same 6J estimates with their bootstrap intervals and contexts", "yes", "secondary"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv",
-      "CF453 per-lipid diet effects within sex (1,129 lipids)", "yes",
+      sprintf("CF453 per-lipid diet effects within sex (%s lipids)", format(length(unique(utils::read.csv(
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv")$lipid)), big.mark = ",")), "yes",
       "mouse side of the lipidome comparison (contrasts diet_female and diet_male)"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
       "CF453 per-gene direct diet contrasts", "no",
