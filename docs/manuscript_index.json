@@ -288,7 +288,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. Redrawn 20 December in the style of Figure 1D: one row per lipid class, every matched species a point and the class mean a crossbar. Rows are Figure 1D's classes in Figure 1D's order, from the Workflow 03 class enrichment. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer fall below lipid_class_min_species and are not drawn, leaving 264 in 14 classes. The per-class n and direction agreement stay in the source data and in Figure S3A, which keeps the earlier bar form. Each class is tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). No class is significantly concordant - the strongest is SM at 16 of 21 species, p = 0.027, q = 0.25 - and none is both female-biased and pre-menopausal, so no class carries a star. SM and PI are significantly female-biased (q = 0.0031 and 0.0047) and significantly higher after menopause (q = 0.0088 and 0.0034); they carry a dagger. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 3.1e-05)."
+      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. One row per lipid class, every matched species a point. Rows are Figure 1D's classes, from the Workflow 03 class enrichment, ordered by the mean mouse effect with the most female-biased class at the top. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer fall below lipid_class_min_species and are not drawn, leaving 264 in 14 classes. The shaded rows with bold labels are the classes that track across the three columns (James, 23 December 2026: \"make it more obvious which lipid classes track across the three comparisons\"); the others are drawn fainter. A class leans in a column when at least two thirds of its species lie on one side of zero, and tracks when it leans the same way in mouse liver and in the human sex column, leans in the menopause column and holds at least lipid_class_min_species. Two do: SM (16 of 21 species female-biased in mouse, 19 higher in women, 17 higher after menopause) and Cer (17, 17 and 23 of 24), the same two at any cut-off from 59% to 70%. The shading describes direction and is not a test. LPI is male, male and after in all 4 of its species, too few to call. The class means, per-class n and direction agreement stay in the source data and in Figure S3A, which keeps the earlier bar form. Each class is tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). No class is significantly concordant - the strongest is SM at 16 of 21 species, p = 0.027, q = 0.25 - and none is both female-biased and pre-menopausal. SM and PI are significantly female-biased (q = 0.0031 and 0.0047) and significantly higher after menopause (q = 0.0088 and 0.0034); Cer is higher in women without reaching significance (q = 0.11). The star and dagger that marked these tests were dropped on 23 December 2026 at James's request. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 3.1e-05)."
     },
     {
       "refs": [
@@ -4377,11 +4377,11 @@
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
       "15": "a7bee5d35a437555ff767816e09b03f642530576a3edce33b9533aea45fbc4dc",
-      "16": "8992ef3c34e635e11a2a16fd534bd18745d1e40e0f5238f273d2149dda8f7062",
+      "16": "28423e4358618e82d0d9835eeacc8616b950f6e9bbadb6ad09debf3104935bc9",
       "17": "a06bcc9be3ec3dfbb44d9147b700193f2058cc9becf7ad3de43b48ea70ec0439",
       "18": "73ca63d2186c046f3bac88dcd8583d31e6e8a616b1d65b2570078a0719aee53e",
-      "19": "dea57524e48950189fdbf64f184e14380f2f52ec04eb9904e8838c056ee48607",
-      "23": "47d58c01fbf2af51ed9bc08fbece645886bea28b827ae83387427d68f51a175a",
+      "19": "8d5d5ab6461aab74278cf6044994d7f217a9cd60239afefe7f39edcf4caa49b8",
+      "23": "7ec1456fe227a0ff13577712ca1800ec2e65d7ba85743b5719fccb00c4d6bb58",
       "24": "eeb731034a7757f9a0fe2e95d41797c085773983b28b7b82b2e9fd13bbee2c10",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
       "26": "99f3cec962d4d2ba584db6cd70861380e306bc800663cac5c1653e5053967c03",
@@ -4412,7 +4412,7 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "ad8c7915bef804dca644c7c8665ab3b1071f87fa459921e893a2d1fd75a02910",
+      "6BE_revised": "6c1a496060aa1932c52f709d0e4e2cb69819055b5755d47782f240aa34af6361",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -4420,7 +4420,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "8dc0619b349671bb3c7c547a1370787d39bd69a2d0f132d540897e2eb41f6524"
+      "saved_manuscript_panels": "7f11923d536a52db71d3922a9bb11ad72968ea75212c158c1f67d60a256655fb"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4440,7 +4440,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "c4437a1fbdac47a660c13b0562655b56cf619238d6c958a72e052e311d7b8ca5",
+      "scripts/reports": "b52c2dfc7dbfb96eefcf4a42aa8842aa5a02dc3d8dd7e2c2ca92eac478680e30",
       "scripts/runners": "cd22e9dfc6df54c9ea60036f6d3ffcc42006ea9003d33870bfb8b399704b0f62",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

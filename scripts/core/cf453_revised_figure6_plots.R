@@ -20,48 +20,49 @@ cf6_revised_plot_b <- function(data) {
   colours <- c(other = "#C8C8C8", female = GONADAL_COLORS[["Ovaries"]], male = GONADAL_COLORS[["Testes"]])
   data <- data[order(match(data$larger_diet_effect, names(colours))), ]
   xlim <- max(1, max(abs(data$diet_sex_male_minus_female)) * 1.08)
-  ylim <- max(-log10(cf6_revised_q), data$minus_log10_q) * 1.18
+  ylim <- max(-log10(cf6_revised_q), data$minus_log10_q) * 1.32
   labels <- subset(data, larger_diet_effect != "other")
   labels$plot_label <- ifelse(labels$labelled, labels$lipid_label, "")
-  # Three labelled points a side, each with a leader you can actually see (James, 23 December 2026:
-  # "i want 3 points on each side ... clear connectors"). The data carry exactly three female and
-  # three male labels. The hand-placed red block this replaces wrapped SM(38:1;O2(FA 18:0)) onto a
-  # second line, so four lines of red text read as four labels, and two of its three leaders were
-  # under 3 pt long - one of them 2.4 pt - so the red side looked like two connected points. Blue
-  # fared worse: one 2.5 pt stub for three labels.
-  #
-  # Both sides are now repelled off the cloud into the empty corners - red up and left, blue up and
-  # right - far enough that every leader is drawn at a visible length. No label is wrapped.
-  female <- labels$labelled & labels$larger_diet_effect == "female"
-  male <- labels$labelled & labels$larger_diet_effect == "male"
-  nudge_x <- nudge_y <- numeric(nrow(labels))
-  nudge_x[female] <- -.34 * xlim
-  nudge_y[female] <- .24 * ylim
-  nudge_x[male] <- .20 * xlim
-  nudge_y[male] <- .17 * ylim
+  # Three labelled points a side, each with a leader that is easy to follow (James, 23 December 2026:
+  # "i want 3 points on each side ... clear connectors"). At the 7 pt floor most of these names are as wide
+  # as half the panel, and ggrepel ran leaders through other labels, so the six are placed by hand: x and y
+  # are where the text ends (hjust 1) or starts (hjust 0), lead_x and lead_y where its leader leaves it.
+  # The left limit is a little wider than the right one so that the CoQ8 leader clears the PC label. A lipid
+  # that is not listed here, after a change in the data, still gets a repelled label.
+  place <- data.frame(
+    lipid_label = c("SM(38:1;O2(FA 18:0))", "PC(20:0_20:4)", "CoQ8", "PE(17:0_20:3)", "PE(18:0_22:1)", "PI(17:0_20:3)"),
+    x = c(-1.95, -.9, -.2, 3.3, 6.45, .25), y = c(3.92, 5.2, 6, 6.95, 7.7, 4.75), hjust = c(1, 1, 1, 1, 1, 0),
+    lead_x = c(-2.15, -1.05, -.5, 1.38, 3.65, 1.78), lead_y = c(3.4, 4.93, 5.73, 6.68, 7.43, 5))
+  place$text <- sub("(FA", "\n(FA", place$lipid_label, fixed = TRUE)
+  place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
+  labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
     ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .23) +
     ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "grey38", linewidth = .26) +
     ggplot2::geom_point(ggplot2::aes(colour = larger_diet_effect), shape = 16, size = .53) +
-    ggplot2::annotate("text", x = -xlim * .97, y = .07, hjust = 0, vjust = 0, size = 6.5,
+    ggplot2::geom_segment(data = place, ggplot2::aes(x = lead_x, y = lead_y, colour = larger_diet_effect,
+      xend = diet_sex_male_minus_female + (lead_x - diet_sex_male_minus_female) * .06,
+      yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
+    ggplot2::geom_text(data = place, ggplot2::aes(x, y, label = text, hjust = hjust, colour = larger_diet_effect),
+      lineheight = .8, size = 6.5, size.unit = "pt", family = cf6_revised_font) +
+    ggplot2::annotate("text", x = -1.2 * xlim, y = .07, hjust = 0, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["female"]], family = cf6_revised_font,
       label = paste("\u2640", sum(data$larger_diet_effect == "female"))) +
     ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
-    # force_pull is low and box.padding generous so a label settles well clear of its point and the
-    # leader has room to be seen; min.segment.length = 0 draws one for every label.
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
-      size = 6.5 / ggplot2::.pt, family = cf6_revised_font, seed = 1606, nudge_x = nudge_x, nudge_y = nudge_y,
-      point.size = .53, point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"),
-      segment.size = .22, min.segment.length = 0, max.overlaps = Inf,
-      force = 3, force_pull = .12, max.iter = 20000, max.time = Inf) +
+      size = 6.5 / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
+      point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"), segment.size = .22,
+      min.segment.length = 0, max.overlaps = Inf, max.iter = 5000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
+    ggplot2::scale_x_continuous(breaks = scales::breaks_width(3)) +
+    ggplot2::coord_cartesian(xlim = c(-1.24 * xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
     # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
     ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD/SD)",
       y = "\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
-    cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05))
+    cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
+      plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
 cf6_revised_plot_c <- function(data) {

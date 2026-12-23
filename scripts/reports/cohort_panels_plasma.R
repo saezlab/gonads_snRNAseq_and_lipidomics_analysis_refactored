@@ -4,6 +4,7 @@
 # to the end of Figure 1 as before"). Figure 1 runs A-K, with the class panel as 1J and the
 # chain panel as 1K. Figure S3A still carries both scatters and the bar form of the class panel.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
+source("scripts/core/lipid_classes.R", local = TRUE)  # lipid_class_min_species
 
 plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
   points <- data.frame(lipid = matched$lipid, fcg_log2FC = matched$fcg_log2FC,
@@ -90,7 +91,8 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   band <- chain[chain$highlighted, ]
   stopifnot(nrow(band) == length(contrasts), all(band$log2FC > 0))
   plot <- ggplot2::ggplot(long, ggplot2::aes(n_acyl, log2FC)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .25) +
+    # 23 December 2026, James: "1K make the zero line 0.2 pt as well". S3A's copy keeps its own weight.
+    ggplot2::geom_hline(yintercept = 0, linewidth = if (supplementary) .25 else msp_pt_to_linewidth(MSP_AXIS_PT)) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
@@ -125,12 +127,10 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
 # this puts them back, so Figure 1J and Figure 1D share one class vocabulary.
 plasma_ether_lump <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-" = "LPE")
 
-# Figure 1J (the class panel, 1L before 20 December 2026) in the style of Figure 1D: one row per lipid
-# class, every matched species a point, the class mean a crossbar. Rows are Figure 1D's classes in
-# Figure 1D's order (class_order is the Workflow 03 enrichment file Figure 1D itself reads), so the two
-# panels can be read against each other. A discrete y axis fills from the bottom, so the enrichment
-# file's own order - TG first - puts Cer at the top as in Figure 1D. Rows Figure 1D has but the human
-# match does not are dropped, leaving 14 of its 20.
+# Figure 1J (the class panel, 1L before 20 December 2026): one row per lipid class, every matched species
+# a point. Rows are Figure 1D's classes (class_order is the Workflow 03 enrichment file Figure 1D itself
+# reads), ordered by the mean mouse effect with the most female-biased class at the top, the end Figure 1D
+# also starts from. Rows Figure 1D has but the human match does not are dropped, leaving 14 of its 20.
 #
 # Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer and GM3, 1-3 matched species each - are
 # dropped, not folded into HexCer. They are distinct classes in the FCG export (lactosyl- and
@@ -154,30 +154,17 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmen / women",
-    human_meno_log2 = "Human females\nafter / before\nmenopause")
-  # 20 December 2026, second pass: the panel drew 792 points over 42 cells with nothing to read them by.
-  # Two changes, both about emphasis rather than content. (1) Rows are ordered by the mouse class mean
-  # instead of by Figure 1D's order, so the mouse column reads as one male-to-female gradient and the two
-  # human columns are read against that ordering rather than against an order unrelated to any of them.
-  # The cross-reading against Figure 1D now rests on the class names, which are the same 14. (2) The class
-  # mean comes back as the foreground layer - a crossbar per cell - with the species dropped to a light
-  # background, so the eye reads 42 means first and 264 species second. The means were dropped on
-  # 20 December when the panel was points-only; they are restored here in the opposite role.
+    human_meno_log2 = "Human females\nafter / before menopause")
+  # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
+  # discrete y axis fills from the bottom, hence decreasing = TRUE.
   class_mouse <- tapply(species$fcg_log2FC, species$class, mean)
-  species$class <- factor(as.character(species$class), levels = names(sort(class_mouse)))
-  # 23 December 2026, James: "i want the lipid classes that are significantly (i) concordant between
-  # left mouse panel and human middle panel and (ii) female-biased in middle human panel and
-  # pre-menopause biased in right human panel annotated with a star".
-  #
-  # (i) Concordance, per class: an exact two-sided binomial test on the number of species whose mouse
-  #     and human sex effects share a sign, against one half. Starred only when agreement is above
-  #     half, so a class that significantly DISagrees is never marked as agreeing.
-  # (ii) Direction, per class: two-sided Wilcoxon signed-rank tests that the human sex effects, and
-  #     the human menopause effects, differ from zero. Starred only when both medians are negative,
-  #     that is higher in women and higher before menopause.
-  # Each family is corrected across the fourteen classes with Benjamini-Hochberg, and a star means
-  # q <= 0.05. Classes hold 4 to 58 species, so a small class cannot reach significance whatever its
-  # effect: an unstarred row is not evidence of disagreement, only of too few species to tell.
+  species$class <- factor(as.character(species$class), levels = names(sort(class_mouse, decreasing = TRUE)))
+  # Per-class tests, kept in the source data. Nothing is drawn from them since James dropped the symbols
+  # ("i dont like the daggers", 23 December 2026).
+  # Concordance: exact two-sided binomial test on the number of species whose mouse and human sex effects
+  # share a sign, against one half. Direction: two-sided Wilcoxon signed-rank tests that the human sex and
+  # menopause effects differ from zero. Each family is Benjamini-Hochberg corrected across the fourteen
+  # classes. Classes hold 4 to 58 species, so a small class cannot reach significance whatever its effect.
   class_tests <- do.call(rbind, lapply(levels(species$class), function(k) {
     d <- species[species$class == k, ]
     agree <- sum(sign(d$fcg_log2FC) == sign(d$human_sex_log2))
@@ -193,32 +180,31 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   class_tests$q_concordance <- stats::p.adjust(class_tests$p_concordance, "BH")
   class_tests$q_sex <- stats::p.adjust(class_tests$p_sex, "BH")
   class_tests$q_meno <- stats::p.adjust(class_tests$p_meno, "BH")
-  class_tests$star_concordant <- class_tests$q_concordance <= .05 & class_tests$agree_pct > 50
+  class_tests$concordant <- class_tests$q_concordance <= .05 & class_tests$agree_pct > 50
   class_tests$q_rho <- stats::p.adjust(class_tests$p_rho, "BH")
-  class_tests$star_female_and_pre <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
+  class_tests$female_and_pre <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
     class_tests$q_meno <= .05 & class_tests$median_meno < 0
-  # The combination James called the result of the panel: higher in women AND higher after menopause,
-  # which is the opposite of what estrogen loss alone predicts. It is marked with a dagger so that the
-  # two asked-for criteria and this one cannot be confused. 23 December 2026.
-  class_tests$dagger_female_and_post <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
+  # Higher in women and higher after menopause: the opposite of what estrogen loss alone predicts.
+  class_tests$female_and_post <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
     class_tests$q_meno <= .05 & class_tests$median_meno > 0
-  # The star sits in the column whose comparison completes the claim: concordance with the mouse is
-  # marked in the human sex column, the female-and-pre-menopausal direction in the menopause column.
-  starred <- function(cls, column, symbol) if (length(cls))
-    data.frame(class = cls, contrast = column, symbol = symbol) else
-    data.frame(class = character(0), contrast = character(0), symbol = character(0))
-  stars <- rbind(
-    starred(class_tests$class[class_tests$star_concordant], "human_sex_log2", "*"),
-    starred(class_tests$class[class_tests$star_female_and_pre], "human_meno_log2", "*"),
-    starred(class_tests$class[class_tests$dagger_female_and_post], "human_meno_log2", "\u2020"))
-  stars$class <- factor(as.character(stars$class), levels = levels(species$class))
-  stars$contrast <- factor(as.character(stars$contrast), levels = names(contrasts))
-  message("Figure 1J: concordant with mouse ",
-    paste(c(class_tests$class[class_tests$star_concordant], "none")[1], collapse = ", "),
-    "; female and pre-menopausal ",
-    paste(c(class_tests$class[class_tests$star_female_and_pre], "none")[1], collapse = ", "),
-    "; female and post-menopausal ",
-    paste(class_tests$class[class_tests$dagger_female_and_post], collapse = ", "), ".")
+
+  # 23 December 2026, James: "make it more obvious which lipid classes track across the three comparisons.
+  # e.g. female-biased in the first two comparisons then after-menopause-biased in the third". A class leans
+  # in a column when at least two thirds of its species lie on one side of zero. It tracks when it leans the
+  # same way in mouse liver and in the human sex column and also leans in the menopause column. The rule
+  # describes direction; it is not a test. The two classes it finds are the same for any cut-off from 59% to
+  # 70%. Classes under lipid_class_min_species are not called: with four species (LPI, which leans male, male,
+  # after) a class passes by coin flips 12% of the time. The legend names the classes, hence the check.
+  share <- sapply(names(contrasts), function(k) tapply(species[[k]] > 0, species$class, mean))
+  lean <- (share >= 2 / 3) - (share <= 1 / 3)
+  tracks <- lean[, 1L] != 0 & lean[, 1L] == lean[, 2L] & lean[, 3L] != 0 &
+    c(table(species$class)) >= lipid_class_min_species
+  stopifnot(setequal(names(tracks)[tracks], c("Cer", "SM")), lean[tracks, 1:2] == -1, lean[tracks, 3L] == 1)
+  class_tests[c("pct_male_mouse", "pct_men_human", "pct_after_menopause")] <- 100 * share[class_tests$class, ]
+  class_tests$tracks <- unname(tracks[class_tests$class])
+  message("Figure 1J: female-biased in both species and higher after menopause ",
+    paste(names(tracks)[tracks], collapse = ", "), "; significant in both human columns ",
+    paste(class_tests$class[class_tests$female_and_post], collapse = ", "), ".")
 
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
@@ -228,40 +214,47 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # which is still a female state and must not carry the male colour. Those points are dark red;
   # the pre-menopausal side keeps the female red, so the column reads as one sex throughout.
   long$direction[long$contrast == "human_meno_log2" & long$direction == "positive"] <- "post_menopause"
-  # The class means are no longer drawn (James, 20 December 2026, for the second time:
-  # dropped on the morning of 20 December, restored by the emphasis pass, dropped again
-  # here). They stay in the panel's source data, and Figure S3A still draws them as bars
-  # with the per-class counts and direction-agreement percentages.
+  # The class means are not drawn (James, 20 December 2026, twice). They stay in the panel's source data,
+  # and Figure S3A still draws them as bars with the per-class counts and direction-agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
 
-  plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) +
+  long$tracks <- unname(tracks[as.character(long$class)])
+  # One band per tracking class, continuous from the class name to the right edge. Each facet draws its own
+  # piece and reaches half-way into the gap beside it; the first also runs left under the class names.
+  band <- function(class, facets, left) ggplot2::layer(
+    data = data.frame(contrast = factor(names(contrasts)[facets], levels = names(contrasts))),
+    stat = ggplot2::StatIdentity, position = ggplot2::PositionIdentity, geom = ggplot2::GeomCustomAnn,
+    inherit.aes = FALSE, params = list(xmin = -Inf, xmax = Inf,
+      ymin = match(class, levels(long$class)) - .5, ymax = match(class, levels(long$class)) + .5,
+      grob = grid::rectGrob(x = grid::unit(-left, "mm"), width = grid::unit(1, "npc") + grid::unit(left + .7, "mm"),
+        just = "left", gp = grid::gpar(fill = "#fbe3e3", col = NA))))
+  bands <- unlist(lapply(names(tracks)[tracks], function(k) list(band(k, 1L, 13.6), band(k, 2:3, .7))), recursive = FALSE)
+  row_label <- function(x) ifelse(tracks[x], sprintf("<b>%s (%d)</b>", x, n_species[x]), sprintf("%s (%d)", x, n_species[x]))
+
+  plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) + bands +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    # 20 December 2026, James: the species points keep the size and opacity they had before the
-    # emphasis pass (1.1 and .85, not .9 and .32). With the class means gone as well, the species
-    # scatter is the panel's only layer again, as it was before that pass.
-    ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
+    # Classes that track keep the point opacity James settled on (.85); the others step back so that the
+    # pattern is read first, but every species stays on the panel in its own colour.
+    ggplot2::geom_point(ggplot2::aes(colour = direction, alpha = tracks), size = 1.1, stroke = 0,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
-    ggplot2::geom_text(data = stars, ggplot2::aes(x = Inf, y = class, label = symbol),
-      inherit.aes = FALSE, hjust = 1.15, vjust = .62, size = 8, size.unit = "pt", colour = "grey15") +
+    ggplot2::scale_alpha_manual(values = c(`TRUE` = .85, `FALSE` = .32), guide = "none") +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
-    ggplot2::scale_y_discrete(labels = function(x) sprintf("%s (%d)", x, n_species[x])) +
+    ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +
     # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
-    # x axis title at the 9 pt Figures 1B-1D use; the tick labels and the two-line strips are set here at
-    # 7 and 7.5 pt rather than left to the save-time clamp, which was silently lifting 5.6, 6.2 and 6.5 pt
-    # text to the 7 pt floor and so printed three nominal sizes as one.
+    # x axis title at the 9 pt Figures 1B-1D use; tick labels and strips are set at 7 and 7.5 pt here
+    # rather than left to the save-time clamp.
     ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(9) +
-    ggplot2::theme(axis.text = ggplot2::element_text(size = 7),
-      strip.background = ggplot2::element_blank(),
+    # The menopause column is wider so that its title fits on two lines (James, 23 December 2026) and
+    # stands 3 mm clear of the middle one while staying centred over its own axis.
+    ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
+      strip.background = ggplot2::element_blank(), strip.clip = "off",
       strip.text = ggplot2::element_text(size = 7.5, lineheight = .95),
-      panel.spacing.x = grid::unit(1.4, "mm"))
-  # Widened when the species scatter was dropped from the row (20 December 2026), then re-cut on
-  # 23 December 2026 when James asked for 1K to be narrowed so that both panels could be drawn bigger.
-  # 1J keeps 83 of the ~126 mm the row leaves the two of them once 1I is redrawn at 18 mm, which gives
-  # each of the three facets 20.9 mm: wider than the 18.5 mm its longest strip line needs at 7.5 pt, and
-  # wider than the 18.3 mm of digits the menopause facet's five tick labels need at 7 pt.
+      panel.widths = grid::unit(c(17, 17, 30.8), "null"), panel.spacing.x = grid::unit(1.4, "mm"),
+      plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
+  # 83 x 74 mm: the share of the ~126 mm row left to this panel once 1I is drawn at 18 mm and 1K at 43 mm.
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 83, 74)
 }
 

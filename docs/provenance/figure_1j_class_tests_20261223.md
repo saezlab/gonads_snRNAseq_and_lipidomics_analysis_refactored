@@ -28,3 +28,8 @@ The corrected figures are the ones printed in the Figure 1J entry of
 `docs/manuscript_index.json` and `results/current_panels.md`, and they are what
 any manuscript or letter text should quote. Both are recomputable from the
 table alone; `scripts/reports/cohort_panels_plasma.R` writes it.
+
+Later the same day the dagger was dropped from the panel at James's request, so
+these tests are no longer drawn. The table keeps them, with the columns renamed
+to `concordant`, `female_and_pre` and `female_and_post`, and gains the share of
+species on each side of zero that the panel's shading is based on.

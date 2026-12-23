@@ -696,7 +696,7 @@ lipids in mice and plasma lipids in humans.
 
 | Panel | Plotted values |
 | --- | --- |
-| 1J | One row per lipid class, every matched species a point and the class mean a crossbar, for the mouse sex effect and both human contrasts. |
+| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Shaded rows are the classes whose species lean in a consistent direction across all three (SM and Cer). |
 | 1K | Mouse and human sex effects for the 58 matched sphingolipid compositions, one point each, placed by N-acyl carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds more than one. Shaded bands identify mouse C22 and human C24. |
 | S3A | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 
@@ -718,9 +718,9 @@ but mouse C22 now rests on 8 compositions rather than 3 and human C24 on 11
 rather than 2. The chain range runs to C28 because only ceramides are measured
 beyond C25.
 
-Figure 1J shows Figure 1D's classes in Figure 1D's order, read from the
-Workflow 03 enrichment CSV that Figure 1D itself reads, so the two panels can
-be compared row by row. Ether species are lumped back into PC, PE, LPC and
+Figure 1J shows Figure 1D's classes, read from the Workflow 03 enrichment CSV
+that Figure 1D itself reads, ordered by the mean mouse effect with the most
+female-biased class at the top. Ether species are lumped back into PC, PE, LPC and
 LPE, where `harmonised_lipid_class()` and Figure 1D already count them; the
 Beyene matching splits them out by headgroup. Of the 270 matches, 264 fall in
 14 of Figure 1D's 20 classes. The remaining 6 are in GM3, Hex2Cer and Hex3Cer,

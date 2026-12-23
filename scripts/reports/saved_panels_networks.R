@@ -58,7 +58,8 @@ msp_mofa_factors <- function(io, paths) {
     # floor; the keys come down a little to pay for the second row
     # (James, 23 December 2026).
     ggplot2::theme(axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(), legend.position = "bottom",
-      legend.key.size = grid::unit(2.4, "mm"), legend.key.spacing.y = grid::unit(0.4, "mm"))
+      legend.key.size = grid::unit(2.4, "mm"), legend.key.spacing.y = grid::unit(0.4, "mm"),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = 2)))  # aligned, clear of the keys
   msp_panel(patchwork::wrap_plots(heat, gain, widths = c(1.45, 1)), list(variance = d, gonadal_enrichment = enrichment), 92, 63)
 }
 
