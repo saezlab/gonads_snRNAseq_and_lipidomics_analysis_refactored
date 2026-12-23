@@ -155,6 +155,61 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # 20 December when the panel was points-only; they are restored here in the opposite role.
   class_mouse <- tapply(species$fcg_log2FC, species$class, mean)
   species$class <- factor(as.character(species$class), levels = names(sort(class_mouse)))
+  # 23 December 2026, James: "i want the lipid classes that are significantly (i) concordant between
+  # left mouse panel and human middle panel and (ii) female-biased in middle human panel and
+  # pre-menopause biased in right human panel annotated with a star".
+  #
+  # (i) Concordance, per class: an exact two-sided binomial test on the number of species whose mouse
+  #     and human sex effects share a sign, against one half. Starred only when agreement is above
+  #     half, so a class that significantly DISagrees is never marked as agreeing.
+  # (ii) Direction, per class: two-sided Wilcoxon signed-rank tests that the human sex effects, and
+  #     the human menopause effects, differ from zero. Starred only when both medians are negative,
+  #     that is higher in women and higher before menopause.
+  # Each family is corrected across the fourteen classes with Benjamini-Hochberg, and a star means
+  # q <= 0.05. Classes hold 4 to 58 species, so a small class cannot reach significance whatever its
+  # effect: an unstarred row is not evidence of disagreement, only of too few species to tell.
+  class_tests <- do.call(rbind, lapply(levels(species$class), function(k) {
+    d <- species[species$class == k, ]
+    agree <- sum(sign(d$fcg_log2FC) == sign(d$human_sex_log2))
+    rho <- suppressWarnings(stats::cor.test(d$fcg_log2FC, d$human_sex_log2, method = "spearman"))
+    data.frame(class = k, n = nrow(d), n_agree = agree, agree_pct = 100 * agree / nrow(d),
+      p_concordance = stats::binom.test(agree, nrow(d), 0.5)$p.value,
+      rho_mouse_human = unname(rho$estimate), p_rho = rho$p.value,
+      median_sex = stats::median(d$human_sex_log2),
+      p_sex = stats::wilcox.test(d$human_sex_log2, mu = 0, exact = FALSE)$p.value,
+      median_meno = stats::median(d$human_meno_log2),
+      p_meno = stats::wilcox.test(d$human_meno_log2, mu = 0, exact = FALSE)$p.value)
+  }))
+  class_tests$q_concordance <- stats::p.adjust(class_tests$p_concordance, "BH")
+  class_tests$q_sex <- stats::p.adjust(class_tests$p_sex, "BH")
+  class_tests$q_meno <- stats::p.adjust(class_tests$p_meno, "BH")
+  class_tests$star_concordant <- class_tests$q_concordance <= .05 & class_tests$agree_pct > 50
+  class_tests$q_rho <- stats::p.adjust(class_tests$p_rho, "BH")
+  class_tests$star_female_and_pre <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
+    class_tests$q_meno <= .05 & class_tests$median_meno < 0
+  # The combination James called the result of the panel: higher in women AND higher after menopause,
+  # which is the opposite of what estrogen loss alone predicts. It is marked with a dagger so that the
+  # two asked-for criteria and this one cannot be confused. 23 December 2026.
+  class_tests$dagger_female_and_post <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
+    class_tests$q_meno <= .05 & class_tests$median_meno > 0
+  # The star sits in the column whose comparison completes the claim: concordance with the mouse is
+  # marked in the human sex column, the female-and-pre-menopausal direction in the menopause column.
+  starred <- function(cls, column, symbol) if (length(cls))
+    data.frame(class = cls, contrast = column, symbol = symbol) else
+    data.frame(class = character(0), contrast = character(0), symbol = character(0))
+  stars <- rbind(
+    starred(class_tests$class[class_tests$star_concordant], "human_sex_log2", "*"),
+    starred(class_tests$class[class_tests$star_female_and_pre], "human_meno_log2", "*"),
+    starred(class_tests$class[class_tests$dagger_female_and_post], "human_meno_log2", "\u2020"))
+  stars$class <- factor(as.character(stars$class), levels = levels(species$class))
+  stars$contrast <- factor(as.character(stars$contrast), levels = names(contrasts))
+  message("Figure 1J: concordant with mouse ",
+    paste(c(class_tests$class[class_tests$star_concordant], "none")[1], collapse = ", "),
+    "; female and pre-menopausal ",
+    paste(c(class_tests$class[class_tests$star_female_and_pre], "none")[1], collapse = ", "),
+    "; female and post-menopausal ",
+    paste(class_tests$class[class_tests$dagger_female_and_post], collapse = ", "), ".")
+
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
@@ -177,6 +232,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     # scatter is the panel's only layer again, as it was before that pass.
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
+    ggplot2::geom_text(data = stars, ggplot2::aes(x = Inf, y = class, label = symbol),
+      inherit.aes = FALSE, hjust = 1.15, vjust = .62, size = 2.9, colour = "grey15") +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
@@ -187,7 +244,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
       strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
       panel.spacing.x = grid::unit(1.4, "mm"))
   # Widened when the species scatter was dropped from the row (20 December 2026).
-  msp_panel(plot, list(species = species, class_means = means), 99, 66)
+  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 99, 66)
 }
 
 # Figure S3A keeps the class means as bars with the per-class n and direction agreement beside them.
