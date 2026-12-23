@@ -1,5 +1,10 @@
 # CF453 hepatocytes: original labels against reprocessing
 
+> **23 December 2026 — the tables below are stale and cannot be regenerated from this repository.**
+> They predate the 22 December lipid deduplication, while the sibling folders were re-run on it.
+> What is stale, by how much, and why no refresh is possible here:
+> [`2026-12-23_STALE_pending_dedup_rerun.md`](2026-12-23_STALE_pending_dedup_rerun.md).
+
 Since 16 December 2026 the manuscript Figure 6G, 6I–K and S25A use hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (the `rebuilt` set). This folder compares them with the collaborator's original labels
 ("published"). Method, thresholds and limits: [workflow 00d plan](../../../../docs/workflow_plans/00d_wdsd_zonation_preprocessing.md),
