@@ -15,6 +15,7 @@
 # Run from the repository root:
 #   Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
 #     [--output=results/revision_controls/task11_waxman_dhs] \
+#     [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
 #     [--public=data/public/task11_waxman_dhs] \
 #     [--downloads=~/public_data_downloads/task11_waxman_dhs] \
 #     [--stage=all|inventory] [--flank=10000]
@@ -45,15 +46,19 @@ opt <- function(name, default) {
   hit <- grep(paste0("^--", name, "="), args, value = TRUE)
   if (!length(hit)) default else sub(paste0("^--", name, "="), "", hit[[1L]])
 }
-OUT <- opt("output", "results/revision_controls/task11_waxman_dhs")
-PUB <- opt("public", "data/public/task11_waxman_dhs")
+OUT_DEFAULT <- "results/revision_controls/task11_waxman_dhs"
+OUT <- opt("output", OUT_DEFAULT)
+# With another --output, the public slice and the Table S32 sheets go below it too, so that a trial
+# run leaves the tracked files alone. --public and --supptable still override.
+beside <- function(default, name) if (sub("/+$", "", OUT) == OUT_DEFAULT) default else file.path(OUT, name)
+PUB <- opt("public", beside("data/public/task11_waxman_dhs", "public"))
 DL <- path.expand(opt("downloads", "~/public_data_downloads/task11_waxman_dhs"))
 STAGE <- opt("stage", "all")
 # The two supplementary-table sheets this workflow contributes to Table S32, which
 # already holds the GH/STAT5 public reanalysis (Workflow 25). Written from the same
 # objects as enrichment_tests.csv and gene_level_table.csv in the same run, so the
 # published table and the control directory cannot drift apart.
-SUPP <- opt("supptable", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables")
+SUPP <- opt("supptable", beside("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables", "supplementary_tables"))
 FLANK <- as.integer(opt("flank", "10000"))   # identical to Figure S7E
 SEED <- as.integer(opt("seed", "20261219"))
 MAX_PUBLIC_BYTES <- 50000000L

@@ -302,11 +302,13 @@ margin, PDF only via `grDevices::cairo_pdf`, plain "log2".
 Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
   [--output=results/revision_controls/task11_waxman_dhs] \
   [--public=data/public/task11_waxman_dhs] \
+  [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
   [--downloads=~/public_data_downloads/task11_waxman_dhs] \
   [--stage=all|inventory] [--flank=10000] [--seed=20261219]
 ```
 
-Runtime is a few minutes, single-threaded, no forking.
+Runtime is a few minutes, single-threaded, no forking. With another `--output`, the public slice
+and the Table S32 sheets default to `public/` and `supplementary_tables/` below it.
 
 ## 12. Changes after the plan was fixed
 
