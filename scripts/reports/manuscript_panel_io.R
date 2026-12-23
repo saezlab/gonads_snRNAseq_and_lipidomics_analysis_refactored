@@ -39,11 +39,24 @@ manuscript_panel_merge_svg_labels <- function(file) {
   writeLines(svg[!joined], file, useBytes = TRUE)
 }
 
+# A panel that must keep its dashed reference line under the data, against the rule below. The only
+# one in the paper is Figure 1D, whose zero line separates the two gonadal sexes: the version James
+# approved into FCGL_Fig1.ai draws it under the cloud, so the species nearest zero stay visible.
+# Mark the finished plot with this and msp_reference_lines_on_top() leaves the line where it is;
+# the type and axis rules, and the band rule, still apply. Remove the call to put 1D back under the
+# paper-wide rule - it changes 466 of the panel's 644,000 pixels, all in the zero line.
+msp_reference_lines_under <- function(plot) {
+  attr(plot, "msp_reference_lines") <- "under"
+  plot
+}
+
 # Dashed reference lines (thresholds, zero lines, identity lines drawn with geom_hline, geom_vline or geom_abline)
 # go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
 # lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
 # patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
 msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
+  # Read the marker before the type rules, which rebuild the plot and drop its attributes.
+  under <- identical(attr(plot, "msp_reference_lines"), "under")
   # The paper-wide type and axis rules ride along, so every producer that calls this gets them.
   if (type_rules && exists("msp_type_rules", mode = "function")) plot <- msp_type_rules(plot)
   if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
@@ -72,7 +85,7 @@ msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
   }
   reference <- vapply(plot$layers, function(layer)
     inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
-  if (any(reference)) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
+  if (any(reference) && !under) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
   plot
 }
 
@@ -88,6 +101,15 @@ msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
 MSP_TEXT_PT <- c(7, 9)
 MSP_AXIS_PT <- 0.2
 msp_pt_to_linewidth <- function(pt) pt / (ggplot2::.pt * 72.27 / 96)
+
+# Points of stroke per ggplot2 linewidth unit, exactly: ggplot2 passes lwd = linewidth * .pt and R's
+# lwd unit is 1/96 inch, so one linewidth unit draws .pt * 72/96 = 2.1340 pt. Use msp_linewidth()
+# wherever a data line has to carry an exact printed weight - Figure 1C's trendline is set to the
+# axis weight this way, and at 200 dpi the difference from msp_pt_to_linewidth() above is visible
+# along a diagonal. msp_pt_to_linewidth() divides by .pt * 72.27/96 instead, so an axis asked for
+# 0.2 pt is drawn at 0.1993 pt; that is 0.4% thin, invisible at print size, and every panel in
+# results/figure_panels/ was rendered with it, so it is left exactly as it is.
+msp_linewidth <- function(pt) pt / (ggplot2::.pt * 72 / 96)
 
 msp_type_rules <- function(plot) {
   if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
@@ -162,15 +184,19 @@ msp_axis_title <- function(bold, rest, second_line = FALSE) {
   if (second_line) paste0("**", bold, "**<br>", rest) else bquote(bold(.(bold)) ~ .(rest))
 }
 
-msp_markdown_titles <- function(axes = c("x", "y")) {
-  elements <- list(x = ggtext::element_markdown(lineheight = 1.05),
-    y = ggtext::element_markdown(lineheight = 1.05, angle = 90))
+msp_markdown_titles <- function(axes = c("x", "y"), lineheight = 1.05) {
+  elements <- list(x = ggtext::element_markdown(lineheight = lineheight),
+    y = ggtext::element_markdown(lineheight = lineheight, angle = 90))
   do.call(ggplot2::theme, stats::setNames(elements[axes], paste0("axis.title.", axes)))
 }
 
 # Gene name as the coloured, bold-italic keyword of a first-submission axis title ("Cyp2d9 in vitro
 # knockdown effect"). ggtext markdown; the plot also needs msp_markdown_titles().
 msp_gene_markdown <- function(gene, colour) sprintf("<span style='color:%s'>***%s***</span>", colour, gene)
+
+# Axis break labels with a typographic minus (U+2212) in place of the hyphen, as the first
+# submission sets them. Use as labels = msp_minus.
+msp_minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE))
 
 # First-submission axes label only the ends and zero and leave the ticks between them unlabelled.
 # Use as labels = msp_sparse_labels(c(-10, 0, 10)) with breaks that include the unlabelled ticks.
@@ -191,18 +217,20 @@ msp_zone_corner_labels <- function(size = 7) {
 
 # Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
 # column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
-# the text, or at lead_x, lead_y where those are given.
-msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain") {
+# the text, or at lead_x, lead_y where those are given, and a FALSE in a lead column leaves it out for a label
+# that already sits beside its point (Figure 2B).
+msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain", line = .2) {
   d <- merge(points, placement, by = key)
   stopifnot(nrow(d) == nrow(placement))
   colours <- if (length(colour) == 1L) rep(colour, nrow(d)) else unname(colour[as.character(d$category)])
   faces <- if ("face" %in% names(d)) d$face else rep(face, nrow(d))
   beside <- if ("lead_x" %in% names(d)) is.na(d$lead_x) else rep(TRUE, nrow(d))
+  drawn <- if ("lead" %in% names(d)) d$lead else rep(TRUE, nrow(d))
   leaders <- data.frame(x = d$label_x + ifelse(d$hjust == 1, gap, -gap), y = d$label_y, xend = d[[x]], yend = d[[y]])
   if (any(!beside)) leaders[!beside, c("x", "y")] <- d[!beside, c("lead_x", "lead_y")]
   list(
-    ggplot2::geom_segment(data = leaders, ggplot2::aes(x, y, xend = xend, yend = yend), inherit.aes = FALSE,
-      colour = colours, linewidth = .2),
+    if (any(drawn)) ggplot2::geom_segment(data = leaders[drawn, ], ggplot2::aes(x, y, xend = xend, yend = yend),
+      inherit.aes = FALSE, colour = colours[drawn], linewidth = line),
     ggplot2::annotate("text", x = d$label_x, y = d$label_y, label = d[[key]], hjust = d$hjust, colour = colours,
       fontface = faces, family = manuscript_panel_font, size = size, size.unit = "pt"))
 }
@@ -306,9 +334,10 @@ msp_x <- function(v) grid::unit(v, "bigpts")
 msp_y <- function(v) grid::unit(1, "npc") - grid::unit(v, "bigpts")
 msp_lwd <- function(pt) pt * 96 / 72  # grid line width for a line of pt points
 
-# x, y: start (hjust = 0), middle (.5) or end (1) of the baseline.
-msp_page_text <- function(label, x, y, size = 8, colour = "black", face = "plain", hjust = 0) {
-  grid::textGrob(label, msp_x(x), msp_y(y), hjust = hjust, vjust = 0,
+# x, y: start (hjust = 0), middle (.5) or end (1) of the baseline. rot turns the text about that point,
+# counter-clockwise in degrees; rot = -90 reads downwards with the ascenders to the right (Figure 2C).
+msp_page_text <- function(label, x, y, size = 8, colour = "black", face = "plain", hjust = 0, rot = 0) {
+  grid::textGrob(label, msp_x(x), msp_y(y), hjust = hjust, vjust = 0, rot = rot,
     gp = grid::gpar(fontsize = size, col = colour, fontface = face, fontfamily = manuscript_panel_font))
 }
 
@@ -420,7 +449,9 @@ msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, 
 # A page of width x height points holding furniture (a list of the grobs above) and, if given, a plot in the region
 # c(left, top, width, height). The plot is drawn exactly as it would be on a page of its own of that size. Without a
 # plot, layers can be added to the page itself: its data units are the same points, y counted down from the top.
-# Save with msp_page_mm() of the same width and height and a transparent background.
+# Several plots are placed by passing a list of plots and the matching list of regions (Figures 2B and 2C put the
+# ridges and the volcano on one page). Save with msp_page_mm() of the same width and height and a transparent
+# background.
 msp_page <- function(width, height, furniture = list(), plot = NULL, region = NULL) {
   bare <- ggplot2::theme(plot.background = ggplot2::element_blank(), plot.margin = ggplot2::margin())
   page <- ggplot2::ggplot() + ggplot2::theme_void(base_family = manuscript_panel_font) + bare +
@@ -429,10 +460,16 @@ msp_page <- function(width, height, furniture = list(), plot = NULL, region = NU
     ggplot2::coord_cartesian(clip = "off") + ggplot2::geom_blank(data = data.frame(x = 0, y = 0), ggplot2::aes(x, y)) +
     ggplot2::annotation_custom(do.call(grid::grobTree, furniture))
   if (is.null(plot)) return(page)
-  page + patchwork::inset_element(plot + ggplot2::theme(plot.background = ggplot2::element_blank()),
-      left = msp_x(region[1L]), top = msp_y(region[2L]), right = msp_x(region[1L] + region[3L]),
-      bottom = msp_y(region[2L] + region[4L]), align_to = "full", clip = FALSE) +
-    patchwork::plot_annotation(theme = bare)
+  plots <- if (inherits(plot, "ggplot")) list(plot) else plot
+  regions <- if (is.list(region)) region else list(region)
+  stopifnot(length(plots) == length(regions))
+  for (index in seq_along(plots)) {
+    at <- regions[[index]]
+    page <- page + patchwork::inset_element(plots[[index]] + ggplot2::theme(plot.background = ggplot2::element_blank()),
+      left = msp_x(at[1L]), top = msp_y(at[2L]), right = msp_x(at[1L] + at[3L]),
+      bottom = msp_y(at[2L] + at[4L]), align_to = "full", clip = FALSE)
+  }
+  page + patchwork::plot_annotation(theme = bare)
 }
 
 # Points to the millimetres msp_panel() takes. The PDF device cuts a page down to whole points; the hundredth added

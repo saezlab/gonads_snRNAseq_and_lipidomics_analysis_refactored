@@ -4,6 +4,14 @@ These individual panels are ready for manual figure assembly and final polishing
 The [manuscript index](../current_panels.md) links panels to analyses. The local catalog at
 `results/runs/manuscript_catalog.json` links plotted data and any matching assembled proofs.
 
+The script named in the Workflow column is the canonical producer: re-running it reproduces
+the file here exactly, page size included, and a change to a panel is made there and nowhere
+else. For Figures 1B, 1C and 1D that is `saved_manuscript_panels`
+(`scripts/reports/saved_panels_lipids.R`). `scripts/figures/figure_1.R` holds James's own
+source block for the same three panels and drew them at other page sizes until 23 December
+2026, when the saved route took over their layouts; it is kept for reference only, and the
+page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
+
 [Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)
 
 | Panel | Formats | Workflow |

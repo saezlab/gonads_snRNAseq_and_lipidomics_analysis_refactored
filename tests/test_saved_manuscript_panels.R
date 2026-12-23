@@ -33,6 +33,19 @@ rna_direction <- groups(rna, hep$group, hep$sample)
 s7b <- msp_expression("S6B", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
+# Figures 2B-D are linked where James's artwork was, so their pages keep its size in points. The PC1 axis of 2B and
+# 2C stops at the drawn range and both axes of 2D at the drawn caps; in_display_range marks what those cuts hide.
+fig2 <- lapply(c("2B", "2C", "2D"), msp_expression, io = io, paths = paths)
+pages <- vapply(fig2, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
+stopifnot(identical(pages, cbind(c(156, 337), c(156, 337), c(197, 178))))
+two_b <- fig2[[1L]]$data$PC1
+two_d <- fig2[[3L]]$data$points
+stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b$in_display_range) == 1L,
+  identical(fig2[[2L]]$data$PC1$PC1, two_b$PC1), sum(!two_d$in_display_range) == 4L,
+  setequal(two_d$ID[!two_d$in_display_range], c("Cyp2b9", "Cyp2b13", "Cyp2d9", "Mup20")),
+  all(two_d$plot_x == pmax(-25, pmin(25, two_d$RNA))), all(two_d$plot_y == pmax(-10, pmin(10, two_d$reference))),
+  all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
+
 two_f <- msp_expression("2F", io, paths)$data$points
 four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),

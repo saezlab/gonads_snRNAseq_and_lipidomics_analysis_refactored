@@ -15,10 +15,19 @@ overview workbook, scaled pseudobulk CSVs and gene lists are read from the check
 Each output uses the first Results section assigned to that label in the
 [manuscript index](../../results/current_panels.md).
 
-| Manuscript panels | Parent workflows and handoffs | James’s source blocks |
+The source blocks in the third column are where each layout came from. They are *not* a second
+producer: this entry point is the canonical one for every panel below, and what it writes is what
+is committed in `results/figure_panels/` and linked into the Illustrator files. Figures 1B, 1C and
+1D are the case to know about — until 23 December 2026 `figure_1.R` and this route drew them at
+different page sizes (154x147 against 155x147 pt, 176x190 against 184x187, 169x493 against
+192x493), and it was `figure_1.R`'s versions that were committed and linked. This route now
+reproduces those three exactly, page size and pixels; `figure_1.R` is reference only, and a change
+to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
+
+| Manuscript panels | Parent workflows and handoffs | Source blocks the layouts came from |
 | --- | --- | --- |
-| 1B, S1A | 01 and 03. Centred PCA on the 43 lipid-profiled FCG mice shared with the RNA cohort, using all eligible lipid features. | `figure_1.R`, `figure_s1.R` |
-| 1C–D, S1B–E | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R`, `figure_s1.R` |
+| 1B, S1A | 01 and 03. Centred PCA on the 43 lipid-profiled FCG mice shared with the RNA cohort, using all eligible lipid features. | `figure_1.R` (1B, reproduced exactly), `figure_s1.R` |
+| 1C–D, S1B–E | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R` (1C–D, reproduced exactly), `figure_s1.R` |
 | 1E–H, S1F–H, S2A | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R`, `figure_s1.R`, `figure_s2.R` |
 | S12A–B, S25B | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | 2B–D, S4G, S5B, S6A–C | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |

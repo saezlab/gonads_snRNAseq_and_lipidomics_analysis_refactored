@@ -1,5 +1,18 @@
 # Saved lipidome panels adapted from figure_1.R, figure_s1.R, figure_s2.R,
 # figure_s11.R and figure_s24.R.
+#
+# Figures 1B, 1C and 1D are drawn here exactly as scripts/figures/figure_1.R draws them. Until
+# 23 December 2026 the two scripts drew them differently, and it was figure_1.R's versions that
+# were committed to results/figure_panels/Figure1/ and linked, at 100%, into FCGL_Fig1.ai. James
+# confirmed on 23 December that the page sizes now in the artwork are the ones he wants, so those
+# versions are the canonical ones and this route reproduces them: same page, same layout, same
+# numbers. The page sizes below are figure_1.R's inch sizes written in mm (2.15 x 2.05, 2.45 x 2.65
+# and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
+# The supplementary panels that share these readers (S1A, S1C) keep their own layouts.
+FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
+FIG1C_PAGE_MM <- c(62.23, 67.31)   # 2.45 x 2.65 in
+FIG1D_PAGE_MM <- c(59.69, 173.99)  # 2.35 x 6.85 in
+
 msp_lipid_pca <- function(io, paths, chromosome) {
   pca <- io$read(c(paths$fcg_matrix, paths$overview, paths$rna_meta), function(p) {
     matrix <- load_lipidomic_data(p[1L], verbose = FALSE)
@@ -16,10 +29,36 @@ msp_lipid_pca <- function(io, paths, chromosome) {
   colours <- if (chromosome) ALLOSOME_COLORS else GONADAL_COLORS
   stopifnot(all(d$group %in% names(colours)))
   axes <- sprintf("%s (%.0f%%)", pca$variance$PC, pca$variance$percent)
+  tables <- list(points = d, variance = pca$variance)
+  if (chromosome) {
+    p <- ggplot2::ggplot(d, ggplot2::aes(PC1, PC2, colour = group)) +
+      ggplot2::geom_point(size = 1.55) + ggplot2::scale_colour_manual(values = colours, name = NULL) +
+      ggplot2::labs(x = axes[1L], y = axes[2L]) + msp_theme() + ggplot2::theme(legend.position = "top")
+    return(msp_panel(p, tables, 55, 52))
+  }
+  # Figure 1B, as figure_1.R draws it: the two gonadal sexes named in their own colour above the
+  # panel instead of a legend box, and all 43 mice drawn (the first-submission panel's y range hid
+  # three of them). The 43 are the lipid-profiled mice that also have snRNA-seq.
+  stopifnot(nrow(d) == 43L, sum(d$group == "Ovaries") == 21L, sum(d$group == "Testes") == 22L)
+  key <- sprintf("<span style='color:%s'>%s</span>&emsp;&emsp;<span style='color:%s'>%s</span>",
+    GONADAL_COLORS[["Ovaries"]], GONADAL_LABELS[["Ovaries"]],
+    GONADAL_COLORS[["Testes"]], GONADAL_LABELS[["Testes"]])
   p <- ggplot2::ggplot(d, ggplot2::aes(PC1, PC2, colour = group)) +
-    ggplot2::geom_point(size = 1.55) + ggplot2::scale_colour_manual(values = colours, name = NULL) +
-    ggplot2::labs(x = axes[1L], y = axes[2L]) + msp_theme() + ggplot2::theme(legend.position = "top")
-  msp_panel(p, list(points = d, variance = pca$variance), 55, 52)
+    ggplot2::geom_point(size = 1.9, shape = 16) +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = seq(-20, 20, 20), labels = msp_minus) +
+    ggplot2::scale_y_continuous(breaks = seq(-20, 30, 10), labels = msp_minus) +
+    ggplot2::labs(x = axes[1L], y = axes[2L], title = key) +
+    ggplot2::theme_classic(base_size = 11, base_family = manuscript_panel_font) +
+    ggplot2::theme(
+      plot.title = ggtext::element_markdown(size = 8.5, hjust = .5, family = manuscript_panel_font,
+        margin = ggplot2::margin(b = 8)),
+      plot.title.position = "plot",
+      axis.title = ggplot2::element_text(size = 9),
+      axis.text = ggplot2::element_text(size = 7, colour = "black"),
+      axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
+      axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"))
+  msp_panel(p, tables, FIG1B_PAGE_MM[1L], FIG1B_PAGE_MM[2L])
 }
 
 msp_lipid_gdx <- function(io, paths, supplementary) {
@@ -42,7 +81,9 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     test <- stats::cor.test(group$fcgl, group$gdx_t)
     stopifnot(ref$n_lipids == nrow(group), abs(unname(test$estimate) - ref$r) < 1e-12,
       abs(test$p.value / ref$p_value - 1) < 1e-6)
-    bounds <- if (supplementary) range(d$fcgl) else c(-20, 20)
+    # Figure 1C clamps the cloud to +/-20 and draws the band right out to the panel edge at
+    # +/-20.5, so the fit does not stop short of the axis; Figure S1C shows the whole range.
+    bounds <- if (supplementary) range(d$fcgl) else c(-20.5, 20.5)
     x <- data.frame(fcgl = seq(bounds[1L], bounds[2L], length.out = 200L))
     fit <- stats::lm(gdx_t ~ fcgl, data = group)
     data.frame(contrast = contrast, x, stats::predict(fit, x, interval = "confidence"))
@@ -51,33 +92,74 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   d$contrast <- factor(d$contrast, levels = names(titles))
   line$contrast <- factor(line$contrast, levels = names(titles))
   s$contrast <- factor(s$contrast, levels = names(titles))
-  s$label <- if (supplementary) sprintf("r = %.3f\np = %s", s$r, msp_format_p(s$p_value)) else sprintf("r = %.3f", s$r)
-  p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
-    ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
-      fill = "grey70", alpha = .58) +
-    ggplot2::geom_point(ggplot2::aes(colour = group), size = .69, stroke = 0) +
-    ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, linewidth = .26) +
-    ggplot2::geom_text(data = s, ggplot2::aes(label = label), x = Inf, y = Inf, inherit.aes = FALSE,
-      hjust = 1.10, vjust = 1.2, family = manuscript_panel_font, size = 7, size.unit = "pt") +
-    ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Gonadectomy vs intact (t)") + msp_theme()
   if (supplementary) {
-    p <- p + ggplot2::facet_wrap(~contrast, labeller = ggplot2::as_labeller(titles)) +
+    s$label <- sprintf("r = %.3f\np = %s", s$r, msp_format_p(s$p_value))
+    p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
+      ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
+        fill = "grey70", alpha = .58) +
+      ggplot2::geom_point(ggplot2::aes(colour = group), size = .69, stroke = 0) +
+      ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, linewidth = .26) +
+      ggplot2::geom_text(data = s, ggplot2::aes(label = label), x = Inf, y = Inf, inherit.aes = FALSE,
+        hjust = 1.10, vjust = 1.2, family = manuscript_panel_font, size = 7, size.unit = "pt") +
+      ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+      ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Gonadectomy vs intact (t)") + msp_theme() +
+      ggplot2::facet_wrap(~contrast, labeller = ggplot2::as_labeller(titles)) +
       ggplot2::theme(strip.background = ggplot2::element_blank())
-  } else {
-    placement <- data.frame(ID = labels, label_x = c(-9, -9, -9, 7, 7, 7),
-      label_y = c(6.4, 5.65, 4.9, -5.1, -5.85, -6.6))
-    labels <- dplyr::inner_join(subset(d, labelled), placement, by = "ID")
-    labels$hjust <- ifelse(labels$group == "Ovaries", 0, 1)
-    labels$leader_x <- labels$label_x + ifelse(labels$group == "Ovaries", -.5, .5)
-    p <- p + ggplot2::geom_segment(data = labels, ggplot2::aes(plot_t, gdx_t, xend = leader_x, yend = label_y,
-      colour = group), linewidth = .22) + ggplot2::geom_text(data = labels,
-      ggplot2::aes(label_x, label_y, label = ID, colour = group, hjust = hjust), family = manuscript_panel_font,
-      size = 6.2, size.unit = "pt")
+    return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 98, 66))
   }
-  tables <- list(points = d, correlation = s, display_trend = line)
-  if (!supplementary) tables$labels <- labels
-  msp_panel(p, tables, if (supplementary) 98 else 65, 66)
+  # Figure 1C, as figure_1.R draws it. The six labelled lipids are placed by msp_place_labels(), so
+  # that no label or leader touches a point, another label or the panel edge; the leader directions
+  # keep the ovary labels in the upper half and the testis labels in the lower half, which is what
+  # stops the two colours reaching across each other (James, 23 December 2026). The r value sits in
+  # the empty top-right corner - the correlation is negative, so no point is there - on its own: with
+  # one series and one line a leader would only cross the white space it was moved into.
+  r <- stats::cor(d$fcgl, d$gdx_t)
+  stopifnot(nrow(s) == 1L, abs(r - s$r) < 1e-12, sum(d$labelled) == length(labels),
+    all((d$group[d$labelled] == "Testes") == (d$fcgl[d$labelled] > 0)))
+  marked <- d[d$labelled, ]
+  p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
+    ggplot2::geom_point(ggplot2::aes(colour = group), size = .75, shape = 16) +
+    ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
+      fill = "grey50", alpha = .5) +
+    # trendline at the axis weight (James, 23 December 2026); a data line, so it is set in exact
+    # printed points rather than through the type rules' own conversion
+    ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, colour = "black",
+      linewidth = msp_linewidth(MSP_AXIS_PT)) +
+    ggplot2::annotate("text", x = 20, y = 7, hjust = 1, vjust = 1, size = 8 / ggplot2::.pt,
+      family = manuscript_panel_font, parse = TRUE,
+      label = sprintf("italic(r)~'= %s'", msp_minus(sprintf("%.3f", r)))) +
+    ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
+    ggplot2::scale_y_continuous(breaks = c(-6, 0, 6), labels = msp_minus) +
+    ggplot2::coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-11, 7.4), expand = FALSE, clip = "off") +
+    ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-value)", second_line = TRUE),
+      y = msp_axis_title("Gonadectomy", "gonadal sex bias (t-value)", second_line = TRUE)) +
+    ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
+    ggplot2::theme(
+      axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
+        lineheight = 1.2, halign = .5),
+      axis.title.y = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
+        lineheight = 1.2, halign = .5),
+      axis.text = ggplot2::element_text(size = 7.5, colour = "black"),
+      axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
+      axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
+      plot.margin = ggplot2::margin(4, 6, 4, 4))
+  placed <- msp_place_labels(p, data.frame(x = d$plot_t, y = d$gdx_t),
+    data.frame(x = marked$plot_t, y = marked$gdx_t, label = marked$ID),
+    width = FIG1C_PAGE_MM[1L] / 25.4, height = FIG1C_PAGE_MM[2L] / 25.4, fontsize = 7.5,
+    r_in = .008, pad_in = .008, seg_pad_in = .004,
+    seg_pts = data.frame(x = 1e6, y = 1e6),   # leaders may cross points: the cloud is dense
+    angles = lapply(marked$group, function(g) if (g == "Ovaries")
+      c(seq(25, 115, 5), seq(120, 160, 5), seq(0, 20, 5)) else
+      c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5))))
+  placed$group <- marked$group[match(placed$label, marked$ID)]
+  p <- p + ggplot2::geom_segment(data = placed, ggplot2::aes(x = x, y = y, xend = sx, yend = ly,
+      colour = group), inherit.aes = FALSE, linewidth = .3) +
+    ggplot2::geom_text(data = placed, ggplot2::aes(x = lx, y = ly, label = label, hjust = hjust,
+      colour = group), inherit.aes = FALSE, size = 7.5 / ggplot2::.pt,
+      family = manuscript_panel_font, vjust = .5)
+  msp_panel(p, list(points = d, correlation = s, display_trend = line, labels = placed),
+    FIG1C_PAGE_MM[1L], FIG1C_PAGE_MM[2L])
 }
 
 msp_lipid_class_strip <- function(io, paths) {
@@ -88,20 +170,49 @@ msp_lipid_class_strip <- function(io, paths) {
   d <- tt[tt$lipid_class %in% classes$lipid_class, ]
   d$lipid_class <- factor(d$lipid_class, levels = rev(classes$lipid_class))
   d$group <- ifelse(d$t > 0, "Testes", "Ovaries")
-  class_names <- c(Cer = "Ceramides", SM = "Sphingomyelins", HexCer = "Hexosylceramides", ST = "Sterols",
-    BMP = "Bis(monoacylglycero)\nphosphates", LPG = "Lysophosphatidylglycerols", FA = "Fatty acids",
-    CL = "Cardiolipins", PS = "Phosphatidylserines", LPC = "Lysophosphatidylcholines", CE = "Cholesteryl esters",
-    PC = "Phosphatidylcholines", PG = "Phosphatidylglycerols", LPI = "Lysophosphatidylinositols",
-    PA = "Phosphatidic acids", DG = "Diglycerides", LPE = "Lysophosphatidylethanolamines",
-    PE = "Phosphatidylethanolamines", PI = "Phosphatidylinositols", TG = "Triglycerides")
-  ticks <- function(x) ifelse(x %in% names(class_names), paste0(class_names[x], "\n(", x, ")"), x)
+  # The 20 classes of the Workflow 03 class enrichment (ulm, >= 5 species), read top to bottom by
+  # increasing enrichment score: Cer most female-biased, TG most male-biased. 1,048 of the 1,069
+  # species fall in them; Figure S1I carries the nine classes that are too small to be tested.
+  stopifnot(identical(rev(levels(d$lipid_class)), c("Cer", "HexCer", "SM", "ST", "BMP", "LPG", "FA",
+    "CL", "PS", "LPC", "PC", "CE", "PG", "DG", "LPI", "PA", "LPE", "PE", "PI", "TG")),
+    nrow(d) == 1048L, all(table(d$lipid_class) >= 5L))
+  # Full name over the bold abbreviation, broken as in the first submission. Class-name typos of the
+  # assembled panel are fixed here (LPG = Lysophosphatidylglycerols; Lysophosphatidyl-ethanolamines).
+  class_names <- c(
+    Cer = "Ceramides<br>**(Cer)**", SM = "Sphingomyelins<br>**(SM)**",
+    HexCer = "Hexosylceramides<br>**(HexCer)**", ST = "Sterols<br>**(ST)**",
+    BMP = "Bis(monoacylglycero)-<br>phosphates **(BMP)**",
+    LPG = "Lysophosphatidylglycerols<br>**(LPG)**", FA = "Fatty acids<br>**(FA)**",
+    CL = "Cardiolipins<br>**(CL)**", PS = "Phosphatidylserines<br>**(PS)**",
+    LPC = "Lysophosphatidylcholines<br>**(LPC)**", CE = "Cholesteryl esters<br>**(CE)**",
+    PC = "Phosphatidylcholines<br>**(PC)**", PG = "Phosphatidylglycerols<br>**(PG)**",
+    LPI = "Lysophosphatidyl-<br>inositols **(LPI)**", PA = "Phosphatidic acids<br>**(PA)**",
+    DG = "Diglycerides<br>**(DG)**", LPE = "Lysophosphatidyl-<br>ethanolamines **(LPE)**",
+    PE = "Phosphatidylethanol-<br>amines **(PE)**", PI = "Phosphatidylinositols<br>**(PI)**",
+    TG = "Triglycerides<br>**(TG)**")
   p <- ggplot2::ggplot(d, ggplot2::aes(t, lipid_class, colour = group)) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", linewidth = .25) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0, height = .25, seed = 1), size = .85) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", linewidth = .35) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0, height = .25, seed = 1),
+      size = .95, shape = 16) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_y_discrete(labels = ticks) + ggplot2::labs(x = "Gonadal sex bias (t)", y = NULL) +
-    msp_theme(7.5) + ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.5, lineheight = .94))
-  msp_panel(p, list(points = d, classes = classes), 68, 174)
+    ggplot2::scale_y_discrete(labels = class_names) +
+    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
+    ggplot2::coord_cartesian(xlim = c(-23.6, 29.5), ylim = c(.35, 20.65), expand = FALSE) +
+    ggplot2::labs(x = "Gonadal sex bias<br>(t-value)", y = NULL) +
+    ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
+    ggplot2::theme(
+      axis.text.y = ggtext::element_markdown(size = 7.4, colour = "black",
+        family = manuscript_panel_font, halign = 1, hjust = 1, lineheight = 1.15),
+      axis.text.x = ggplot2::element_text(size = 7.5, colour = "black"),
+      axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
+        halign = .5, lineheight = 1.2),
+      # 0.2 pt axes, as 1B and 1C (James, 23 December 2026). The dashed zero line is data, not
+      # furniture, so it keeps its own weight.
+      axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
+      axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
+      plot.margin = ggplot2::margin(4, 4, 4, 2))
+  msp_panel(msp_reference_lines_under(p), list(points = d, classes = classes),
+    FIG1D_PAGE_MM[1L], FIG1D_PAGE_MM[2L])
 }
 
 msp_lipid_structure <- function(io, paths, class, tiles) {
