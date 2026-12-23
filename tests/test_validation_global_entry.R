@@ -4,6 +4,21 @@ source("scripts/workflows/07_validation_experiments.R")
 zonation_validation_run(c("--global-only","--validate-only"))
 stopifnot(isTRUE(zonation_validation_run(c("--fig3fg-only","--validate-only"))))
 stopifnot(!any(grepl('"results/zonation/',validation_global_runtime(tempfile("validation_global_test_")),fixed=TRUE)))
+# The matched-lipid ULM recomputed from the saved t table and network must equal the saved Figure 3F-G scores.
+local({
+  source("scripts/core/validation_fig3fg.R",local=TRUE)
+  dir<-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation"
+  t_table<-utils::read.csv(file.path(dir,"knockdown_t_table.csv"),check.names=FALSE)
+  network<-utils::read.csv(validation_global_network_path)
+  names(network)[match(c("node1","node2"),names(network))]<-c("source","target")
+  saved<-utils::read.csv(file.path(dir,"fig3fg_matched","Fig3FG_matched_ULM.csv"))
+  stopifnot(setequal(saved$gene,c("Cyp2d9","Cyp2c38")))
+  for(i in seq_len(nrow(saved))){
+    fit<-fig3fg_matched_ulm(t_table,network,saved$gene[i])
+    stopifnot(fit$n_matched_lipids==saved$n_matched_lipids[i],abs(fit$score-saved$ULM_score[i])<1e-10,
+              abs(fit$p_value-saved$nominal_ULM_p[i])<1e-12)
+  }
+})
 args<-commandArgs(TRUE)
 if(length(args)>1L)stop("Usage: Rscript tests/test_validation_global_entry.R [FRESH_GLOBAL_OUTPUT]")
 if(length(args)){
