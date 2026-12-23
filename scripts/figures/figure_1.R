@@ -312,16 +312,18 @@ cols_1c <- c(Ovaries = "#e54141", Testes = "#4173d8")
 w1c <- 2.45
 h1c <- 2.65
 
-# r annotation: text above the line at the right edge, short leader to the line
-r_x <- 10.8
-r_y <- predict(fit_1c, data.frame(x = r_x))
-
+# r annotation: 23 December 2026, James, "move the r = -0.718 up to a free white
+# space". The correlation is negative, so the cloud runs from upper left to lower
+# right and the top right corner is empty: 0 of the 699 points sit above y = 4.33
+# at x > 5.12, and the angle preference below keeps the red leaders in the upper
+# left. The value sits there on its own - with one series and one line a leader
+# would only cross the white space the value was moved into.
 p1c <- ggplot(d1c, aes(x = xc, y = y)) +
   geom_point(aes(colour = direction), size = 0.75, shape = 16) +
   geom_ribbon(data = line_1c, aes(x = x, ymin = lwr, ymax = upr), inherit.aes = FALSE, fill = "grey50", alpha = 0.5) +
-  geom_line(data = line_1c, aes(x = x, y = fit), inherit.aes = FALSE, colour = "black", linewidth = 0.35) +
-  annotate("segment", x = r_x, y = r_y, xend = 11.8, yend = -1.3, linewidth = 0.3) +
-  annotate("text", x = 20.5, y = -0.75, hjust = 1, vjust = 0.5, size = 8 / .pt, family = "Arial",
+  # trendline at the axis weight (James, 23 December 2026), was 0.35 linewidth = 0.75 pt
+  geom_line(data = line_1c, aes(x = x, y = fit), inherit.aes = FALSE, colour = "black", linewidth = pt_lw(0.2)) +
+  annotate("text", x = 20.0, y = 7.0, hjust = 1, vjust = 1, size = 8 / .pt, family = "Arial",
            label = sprintf("italic(r)~'= %s'", minus(sprintf("%.3f", r_1c))), parse = TRUE) +
   scale_colour_manual(values = cols_1c, guide = "none") +
   scale_x_continuous(breaks = c(-20, 0, 20), labels = minus) +
