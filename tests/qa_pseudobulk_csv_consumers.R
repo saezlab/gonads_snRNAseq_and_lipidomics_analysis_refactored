@@ -45,7 +45,7 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
   check("Workflow17 CSV-only validation",isTRUE(zu17_run("--validate-only")))
   a<-readRDS(analysis_current("cf453_models/models.rds"))
   prior<-utils::read.csv(analysis_current("cf453_models/provenance_sha256.csv"))
-  p<-unname(a$input_paths);expected<-prior$sha256[match(p,prior$path)]
+  p<-unname(a$input_paths);expected<-prior$sha256[match(analysis_portable_path(p),analysis_portable_path(prior$path))]
   verification<-analysis_verify_inputs(p,expected)
   check("Frozen approved model sources verified without opening RDS",all(verification$verified))
   check("Frozen raw RDS identities use verified CSV bridges",all(verification$verification[grepl("[.]rds$",p,ignore.case=TRUE)]=="verified_lossless_pseudobulk_CSV_export"))

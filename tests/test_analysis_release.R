@@ -21,7 +21,7 @@ roots<-analysis_current("cf453_models")
 if("--with-historical"%in%args)roots<-c(roots,analysis_path("historical_cf453_models"))
 for(root in roots){
   a<-readRDS(file.path(root,"models.rds"));p<-utils::read.csv(file.path(root,"provenance_sha256.csv"))
-  recorded<-unname(a$input_paths);expected<-p$sha256[match(recorded,p$path)]
+  recorded<-unname(a$input_paths);expected<-p$sha256[match(analysis_portable_path(recorded),analysis_portable_path(p$path))]
   actual<-analysis_verify_inputs(recorded,expected)
   stopifnot(!anyNA(expected),identical(recorded,actual$path),all(actual$verified))
   cat("Verified raw-input bytes and recorded provenance identity:",root,"\n")

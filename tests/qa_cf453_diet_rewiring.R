@@ -300,7 +300,13 @@ qa_cf453_diet_rewiring <- function(analysis_file,
   }
   prior <- utils::read.csv(file.path(dirname(a$source_paths[["parent"]]), "provenance_sha256.csv"), stringsAsFactors = FALSE)
   paths <- unname(parent$input_paths)
-  expected <- prior$sha256[match(paths, prior$path)]
+  # Manifests record repo-relative paths since 9c51bc7; the model keeps absolute ones. Compare on
+  # the repo-relative form of both, so either style resolves. The hashes are still compared exactly.
+  repo_relative <- function(p) {
+    p <- normalizePath(p, mustWork = FALSE); root <- paste0(normalizePath("."), "/")
+    ifelse(startsWith(p, root), substring(p, nchar(root) + 1L), p)
+  }
+  expected <- prior$sha256[match(repo_relative(paths), repo_relative(prior$path))]
   actual <- vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")
   stopifnot(!anyNA(expected), identical(unname(expected), unname(actual)),
             all(paths %in% a$source_paths), !any(grepl("CF459|scaled_RNA|results/zonation/|results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/", a$source_paths)))
