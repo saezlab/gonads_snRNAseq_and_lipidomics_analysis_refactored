@@ -34,8 +34,11 @@ WF=scripts/workflows/23_gdx_rna_fish_zonation.sh
 CORE=scripts/core/gdx_rna_fish
 COHORT=gdx
 for arg in "$@"; do case $arg in --cohort=*) COHORT=${arg#*=} ;; esac; done
+ART=
 case $COHORT in
-  gdx) DATA=data/RNA_FISH/gdx_csb177; SAMPLES=$DATA/csb177_fish_samples.csv; NEXP=17 ;;
+  # ART: the slide and scanner pictures of the Figure 4B heading row, which figure_4b_gdx.py draws.
+  gdx) DATA=data/RNA_FISH/gdx_csb177; SAMPLES=$DATA/csb177_fish_samples.csv; NEXP=17
+       ART="$DATA/artwork/rna_fish_slide.png $DATA/artwork/slide_scanner.png" ;;
   cyp2c38ko) DATA=data/RNA_FISH/cyp2c38ko_csb327; SAMPLES=$DATA/csb327_fish_samples.csv; NEXP=12 ;;
   *) die "--cohort must be gdx or cyp2c38ko" ;;
 esac
@@ -70,7 +73,7 @@ n_inputs=0
 for v in "$VSI" "$LEVEL_DIR" "$FROM_SEG"; do [ -n "$v" ] && n_inputs=$((n_inputs + 1)); done
 [ "$n_inputs" -eq 1 ] || die "give exactly one of --vsi, --level-dir or --from-segmentation"
 case $SCHED in local|lsf) ;; *) die "--scheduler must be local or lsf" ;; esac
-for f in "$ACQ" "$SAMPLES" "$EXCLUDED"; do [ -s "$f" ] || die "missing $f"; done
+for f in "$ACQ" "$SAMPLES" "$EXCLUDED" $ART; do [ -s "$f" ] || die "missing $f"; done
 "$PY" -I -c "import numpy, scipy, skimage, tifffile, pandas, matplotlib" 2>/dev/null \
   || die "the Python at '$PY' lacks numpy/scipy/scikit-image/tifffile/pandas/matplotlib; see $CORE/environment.yml"
 
@@ -108,7 +111,7 @@ esac
 # ---------------------------------------------------------------- run
 # record the code state before anything runs: commit, and whether the code or inputs differ from it
 COMMIT=$(git rev-parse HEAD)
-DIRTY=$(git status --porcelain -- "$CORE" "$WF" "$ACQ" "$SAMPLES" "$EXCLUDED" | wc -l)
+DIRTY=$(git status --porcelain -- "$CORE" "$WF" "$ACQ" "$SAMPLES" "$EXCLUDED" $ART | wc -l)
 mkdir -p "$OUTPUT"
 OUT=$(cd "$OUTPUT" && pwd)
 mkdir -p "$OUT"/{code,work/parts,logs,segment_maps,tables,figures,qc_segment,panels,source_data}
@@ -167,7 +170,7 @@ else
     figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
   mkdir -p work/figure4b
   $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
-    tables/segment_tests.csv work/figure4b/Figure4B > logs/figure4b_stdout.txt
+    tables/segment_tests.csv work/figure4b/Figure4B "$ROOT/$DATA/artwork" > logs/figure4b_stdout.txt
   mv work/figure4b/Figure4B.pdf panels/
   mv work/figure4b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
   mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/figure4b/Figure4B_fields.csv source_data/
@@ -179,6 +182,9 @@ fi
   echo "role,path,bytes,sha256"
   for f in "$ROOT/$ACQ" "$ROOT/$SAMPLES" "$ROOT/$EXCLUDED"; do
     echo "Section metadata,${f#$ROOT/},$(stat -c %s "$f"),$(sha256sum "$f" | cut -c1-64)"
+  done
+  for f in $ART; do
+    echo "Figure 4B heading-row picture,$f,$(stat -c %s "$ROOT/$f"),$(sha256sum "$ROOT/$f" | cut -c1-64)"
   done
   for f in $INPUT_FILES; do
     role="Level-13 OME-TIFF export"; [ -n "$FROM_SEG" ] && role="Saved segmentation"

@@ -46,9 +46,19 @@ Each output uses the first Results section assigned to that label in the
   displays 325 matched lipid points. The Mtmr11 reference is the male PP network.
 - Figures 3A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
   100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. The links sit
-  at (16, 17.5), (326.3, 6.2) and (309.7, 61.2) pt and measure 249 x 192, 199 x 55 and 289 x 148 pt. The 3C page
+  at (16, 17.5), (326.3, 6.2) and (309.7, 61.2) pt and measure 249 x 192, 90 x 55 and 289 x 148 pt. The 3C page
   covers the panel letter C, so its link lies behind the letters. The panel letters and the line from 3A to 3B are
   drawn in Illustrator.
+- James asked on 23 December 2026 for "3B network only, no arrows or text", so the 3B page holds the nodes and the
+  edges and nothing else, and is 90 pt wide instead of 199 at the same top left corner. Three things it used to draw
+  are in FCGL_Fig3.ai instead: the title FULL SPECIES-LEVEL NETWORK (Arial 9 pt, centred on x 477.56, baselines 20.59
+  and 31.39); the arrow in from Figure 3A, 0.4 pt with a 3.98 pt head, (288.78, 39.68) to a tip at (331.34, 39.68);
+  and the 0.4 pt line on to the Figure 3C frame, (419.47, 39.68) to (524.83, 39.68) and down to (524.83, 72.51). The
+  arrow ends inside the page, so the 3B page is drawn clear instead of white and never hides it, whichever way round
+  the two are stacked; new nodes are still kept clear of its footprint.
+- He asked at the same time for "3C make the top edge of the black rectangle a straight line instead of the zig
+  zag". The frame is one rectangle, (310.13, 61.42) to (598.36, 208.73); it used to step down to y 74.15 over the
+  left half. The 3C page is unchanged.
 - The node positions of Figure 3B were read off the artwork, because no saved Cytoscape session holds that view.
   `support/Fig3B_network_layout.csv` gives the node centres in the same points. Seven nodes of the current network
   were not in the artwork (Ahr, Hnf4a, Nr1i2, Echdc2, Pon1, St3gal6 and FA(28:5;O)). The script places such nodes

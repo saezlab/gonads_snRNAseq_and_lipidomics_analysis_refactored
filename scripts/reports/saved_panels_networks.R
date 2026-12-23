@@ -21,15 +21,16 @@ msp_mofa_variance <- function(model) {
 # 23 December 2026 the script draws that artwork, so that they can be links like the other panels. Everything is
 # placed in points from the top left of the Figure 3 artboard, so each number can be compared with FCGL_Fig3.ai.
 # page = left, top, width and height of the link on the artboard, in whole points because Cairo cuts a page down to
-# whole points. Panel letters and the line from 3A to 3B stay in Illustrator.
-msp_artboard_panel <- function(layers, data, page) {
+# whole points. Panel letters and the line from 3A to 3B stay in Illustrator. bg is the page behind the panel: white,
+# which hides whatever the link covers, unless something drawn in Illustrator has to show through it.
+msp_artboard_panel <- function(layers, data, page, bg = "white") {
   stopifnot(length(page) == 4L, page[3:4] == round(page[3:4]))
   plot <- ggplot2::ggplot() + layers + ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_alpha_identity() + ggplot2::scale_y_reverse() +
     ggplot2::coord_fixed(xlim = page[1L] + c(0, page[3L]), ylim = page[2L] + c(page[4L], 0), expand = FALSE) +
     ggplot2::theme_void(base_family = manuscript_panel_font) + ggplot2::theme(plot.margin = ggplot2::margin())
   mm <- ceiling(page[3:4] * 2540 / 72) / 100
-  msp_panel(plot, data, mm[1L], mm[2L])
+  msp_panel(plot, data, mm[1L], mm[2L], bg = bg)
 }
 
 # Text on its baseline, straight lines, and arrows with a filled equilateral head whose tip is at xend, yend.
@@ -113,7 +114,14 @@ msp_mofa_factors <- function(io, paths) {
   tile <- c(16.863, 13.576)
   column_x <- 42.31 + tile[1L] * (seq_along(views) - .5)
   row_y <- 72.92 + tile[2L] * (1:10 - .5)
-  middle <- row_y + .35  # arrows, numbers and bars sit a hair below the middle of the heatmap row
+  # James set the heatmap, the arrows, the factor boxes, their numbers and the bars as five separate columns of
+  # objects, so each kept its own row pitch when he placed them: 13.576 pt for the heatmap and the boxes, 13.520 for
+  # the arrows, 13.546 for the numbers and 13.542 for the bars. Measured from FCGL_Fig3.ai; a single pitch leaves a
+  # row up to 0.45 pt from the artwork. Each is the centre of the object, except number_y, which is a text baseline.
+  arrow_y <- 80.33 + 13.52 * (0:9)
+  box_y <- 79.79 + 13.5756 * (0:9)
+  number_y <- 82.758 + 13.5456 * (0:9)
+  bar_y <- 80.475 + 13.542 * (0:9)
   ink <- scales::gradient_n_pal(c("white", "grey70", "black"),
     scales::rescale(c(min(d$variance_percent), stats::median(d$variance_percent), max(d$variance_percent))))
   shade <- function(percent) ink(scales::rescale(percent, from = range(d$variance_percent)))
@@ -122,14 +130,17 @@ msp_mofa_factors <- function(io, paths) {
   key_top <- 10 * floor(max(d$variance_percent) / 10)
   key <- data.frame(top = seq(166.15, 206.06, length.out = 101L)[-101L],
     fill = shade(seq(key_top, 0, length.out = 100L)))
-  bars <- data.frame(y = middle[number(enrichment$factor)], end = 180.78 + 2.184 * enrichment$absolute_ULM)
+  bars <- data.frame(y = bar_y[number(enrichment$factor)], end = 180.78 + 2.184 * enrichment$absolute_ULM)
   bar <- function(gonad, top) ggplot2::geom_rect(data = bars, ggplot2::aes(xmin = 180.78, xmax = end, ymin = y + top,
     ymax = y + top + 4.5), fill = GONADAL_COLORS[[gonad]], colour = "black", linewidth = msp_pt_to_linewidth(.305))
   ticks <- c(0, 10, 20, 30)
   tick_x <- 180.78 + 2.184 * ticks
   page <- c(16, 17.5, 249, 192)
   matrix_icon <- msp_matrix_icon((232.45 - page[1L]) / page[3L], 1 - (140.58 - page[2L]) / page[4L], 48.1 / page[3L],
-    44.87 / page[4L], columns = 10, rows = 6)
+    44.87 / page[4L], columns = 10, rows = 6, line_pt = .313)
+  # In the artwork the ninth and tenth column lines of the icon were left in front of the white box, so they cross
+  # the end of "Correlation" while the other seven are hidden. Drawn again here, so the link matches the artwork.
+  over_box <- 232.45 + 4.81 * c(3, 4)
   layers <- list(
     msp_text_pt(152.65, 25.05, "MULTICELLULAR FACTOR ANALYSIS", 9),
     # Variance explained per view and factor
@@ -140,11 +151,13 @@ msp_mofa_factors <- function(io, paths) {
     msp_text_pt(28.08, 163.2, "R\u00b2", hjust = 0),
     msp_text_pt(26.53, c(171.97, 208.51), c(key_top, 0), hjust = 1),
     # Factor numbers
-    msp_arrow_pt(148.47, middle, 162.06, middle, .4, 1.99, "grey30"),
+    # In the artwork these arrows are black under one 70% group opacity, which is grey30 on white. Drawn as grey30,
+    # so that the short overlap where the shaft runs into the head does not darken, as it would with a per-object alpha.
+    msp_arrow_pt(148.47, arrow_y, 162.06, arrow_y, .4, 1.99, "grey30"),
     msp_text_pt(174.84, 70.63, "Factor", hjust = 0, angle = 90),
-    ggplot2::annotate("rect", xmin = 166.64, xmax = 177.32, ymin = middle - 5.795, ymax = middle + 5.795, fill = NA,
+    ggplot2::annotate("rect", xmin = 166.64, xmax = 177.32, ymin = box_y - 5.795, ymax = box_y + 5.795, fill = NA,
       colour = "black", linewidth = msp_pt_to_linewidth(.5)),
-    msp_text_pt(171.98, middle + 2.87, 1:10),
+    msp_text_pt(171.98, number_y, 1:10),
     # Gonadal enrichment: the two indicators share one |t|, ovaries above testes
     bar("Ovaries", -5.635), bar("Testes", 1.135),
     msp_line_pt(180.78, 71.83, 264.04, 71.83, .305),
@@ -156,6 +169,7 @@ msp_mofa_factors <- function(io, paths) {
     msp_text_pt(232.45, 112.8, "gene"), msp_text_pt(203.36, 141.08, "lipid", angle = 90),
     ggplot2::annotation_custom(matrix_icon),
     ggplot2::annotate("rect", xmin = 212.05, xmax = 252.74, ymin = 127.98, ymax = 153.19, fill = "white", alpha = .8),
+    msp_line_pt(over_box, 118.145, over_box, 163.015, .313),
     msp_text_pt(232.45, c(137.95, 147.55), c("Correlation", "matrix")),
     msp_arrow_pt(232.45, 165.94, 232.45, 180.96, .6, 5.98),
     msp_text_pt(232.45, c(189.86, 199.46), c("Top 3 correlated", "genes per lipid")))
@@ -259,9 +273,12 @@ msp_species_network <- function(io, paths) {
   loc <- match(nodes$node, layout$node)
   nodes <- cbind(nodes, shape[nodes$type, ], x = layout$x_pt[loc], y = layout$y_pt[loc],
     position = ifelse(is.na(loc), "beside its neighbours", "artwork"))
+  # The arrow from Figure 3A is drawn in Illustrator, but it still ends inside the page, so new nodes keep clear of it.
   arrow <- data.frame(x = 340.2, y = 39.68, width = 28, height = 4)
   nodes <- msp_place_new_nodes(nodes, edges, arrow)
-  page <- c(326.3, 6.2, 199, 55)  # the lower edge meets the page of Figure 3C
+  # James, 23 December 2026: "3B network only, no arrows or text". The page holds the nodes and the edges and nothing
+  # else; its top left and height are those of the old page, so the network stays where it is on the artboard.
+  page <- c(326.3, 6.2, 90, 55)
   stopifnot(!anyDuplicated(nodes[c("x", "y")]),
     all(abs(nodes$x - page[1L] - page[3L] / 2) + nodes$width / 2 < page[3L] / 2),
     all(abs(nodes$y - page[2L] - page[4L] / 2) + nodes$height / 2 < page[4L] / 2))
@@ -292,13 +309,9 @@ msp_species_network <- function(io, paths) {
     # The fill covers the inner half of the outline, as in the artwork.
     ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node), fill = NA, colour = "#666666",
       linewidth = thin),
-    ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)),
-    msp_text_pt(477.56, c(20.59, 31.39), c("FULL SPECIES-LEVEL", "NETWORK"), 9),
-    # The end of the line from Figure 3A, and the line on to the frame of Figure 3C
-    msp_arrow_pt(288.78, 39.68, 354.17, 39.68, .4, 3.98),
-    ggplot2::annotate("path", x = c(418.86, 524.83, 524.83), y = c(39.68, 39.68, 61.42),
-      linewidth = msp_pt_to_linewidth(.4), linejoin = "mitre"))
-  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
+    ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)))
+  # The arrow drawn in Illustrator ends inside this page, so the page is clear rather than white and never hides it.
+  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page, bg = "transparent")
 }
 
 msp_cyp_subnetwork <- function(io, paths) {
@@ -329,8 +342,11 @@ msp_cyp_subnetwork <- function(io, paths) {
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
     label = unlist(lines))
   layers <- list(
-    ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
-      y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
+    # James, 23 December 2026: "3C make the top edge of the black rectangle a straight line instead of the zig zag".
+    # The frame used to step down to 74.15 over the left half, where Figure 3B's network ends; it is now one rectangle
+    # at the higher edge, 61.42, which keeps the title inside it and still clears the page of Figure 3B above.
+    ggplot2::annotate("polygon", x = c(310.13, 310.13, 598.36, 598.36), fill = NA, colour = "black",
+      y = c(208.73, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),

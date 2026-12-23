@@ -24,6 +24,9 @@ environment, without the images.
   25 November and 4 December 2026, on the DKFZ analysis share (see
   [the data README](../../data/RNA_FISH/gdx_csb177/README.md)). Not distributed.
 - **Channels:** FITC = Cyp2e1 (pericentral), Cy3 = Cyp2f2 (periportal). No nuclear stain.
+- **Figure 4B heading row:** `data/RNA_FISH/gdx_csb177/artwork/rna_fish_slide.png` and
+  `slide_scanner.png`, the two pictures of the cartoon above the panel. Drawings, not data; see
+  [the data README](../../data/RNA_FISH/gdx_csb177/README.md) for where they came from.
 - **Mice:** one section each from 17 csb177 mice. Groups are from the csb177
   sci-RNA-seq metadata, the same cohort as [Workflow 00c](00c_gdx_zonation_preprocessing.md).
 
@@ -115,7 +118,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/`. Since 23 December 2026 with the RNA-FISH heading row, on a transparent page of 152 × 223 pt at the size used in Figure 4; the slide and scanner pictures in that row are added in Illustrator |
+| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/`. Since 23 December 2026 with the RNA-FISH heading row, on a transparent page of 152 × 223 pt at the size used in Figure 4. The heading row is complete: later the same day the slide, its two probe squares and the slide scanner, which had been added by hand in Illustrator, became part of the panel, so nothing in Figure 4B is assembled outside the repository |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |

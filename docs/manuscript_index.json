@@ -4382,7 +4382,7 @@
       "17": "a06bcc9be3ec3dfbb44d9147b700193f2058cc9becf7ad3de43b48ea70ec0439",
       "18": "d2e82a54375d6b7b791b870b7a88b9382f3e1736f6a36e7a22cccc4edb9609ba",
       "19": "086c4aec0a8c2e87ba81db6032a8652d87fbba3625573a00397daa5751efdd6c",
-      "23": "6963be38871a132f10e1191462e968ac8a57bd0abc554719a9267aa1b6c61eb6",
+      "23": "4b947665ccaae5bc59a2ea14d79d5f58305a2e2ff1ede42f60a40c4402dcadf7",
       "24": "3d66bccfd79381126968ef7af424375b308ea6a83a57e29db5dfd824c3f2da2a",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
       "26": "f964736b64669cf8c8fb79bdab9cf29324ec99dd382d46fbcc2427639805434b",
@@ -4421,7 +4421,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "27680cbbfa969196b2eb16bd1be758a4d83d3e1c50af8275263ff6667d3af1dc"
+      "saved_manuscript_panels": "63038981743b33783ab42c08467331ea65b6f36d6bd724f704c8cf3ac6241d37"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

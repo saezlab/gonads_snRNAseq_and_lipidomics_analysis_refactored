@@ -2,8 +2,11 @@
 """Figure 4B (GDX version): pericentral / periportal share of each csb177 section.
 
 usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
+                                  [artwork_dir]
 reads  <parts_dir>/*.map.npz from fish_zone_segment.py (label 0 background,
        1 excluded tissue, 2 PC, 3 PP; 5.2 um/px)
+       <artwork_dir>/rna_fish_slide.png and slide_scanner.png for the heading row
+       (default: an artwork/ folder beside <samples.csv>)
 writes <out_prefix>.pdf       full panel: heading row, black rectangle with a
                                         3 mm field of every section + dot plot below
        <out_prefix>_plot.pdf  dot plot only
@@ -25,9 +28,11 @@ medians). Open circles = GDX. PC = 100 - PP of the analysed tissue (two-probe
 local-z rule). The p value is the Welch test in segment_tests.csv (GDX vs male
 sham, all animals); the script recomputes it and stops if the two disagree, and
 checks every map's % PP against segment_per_slide.csv.
-The heading row (RNA-FISH, two arrows, "zones") leaves room for the pictures of a
-slide and of the slide scanner, which are added in Illustrator; its page is
-transparent so that it cannot hide them.
+The heading row is drawn whole: RNA-FISH, the slide with its two coloured
+squares, an arrow, the slide scanner, an arrow and "zones". The slide and the
+scanner are the pictures that used to be added in Illustrator, now read from
+<artwork_dir> and placed at the page points they occupied there, so the panel
+can be linked instead of assembled by hand. The page stays transparent.
 """
 import os
 import re
@@ -42,6 +47,7 @@ from scipy import stats
 from scipy.signal import fftconvolve
 
 parts_dir, samples_csv, seg_csv, tests_csv, out = sys.argv[1:6]
+art_dir = sys.argv[6] if len(sys.argv) > 6 else os.path.join(os.path.dirname(samples_csv), "artwork")
 PAL = {"f_s_v": ("#bf2e2e", "#ff6969"), "m_s_v": ("#205cbc", "#7ba7ff"), "m_g_v": ("#205cbc", "#7ba7ff")}
 GLAB = {"f_s_v": "♀ sham", "m_s_v": "♂ sham", "m_g_v": "♂ GDX"}
 GROUPS = ["f_s_v", "m_s_v", "m_g_v"]
@@ -195,6 +201,18 @@ def axes_at(x, y, width, height):
     return fig.add_axes([x / PAGE_W, 1 - (y + height) / PAGE_H, width / PAGE_W, height / PAGE_H])
 
 
+# The slide and the scanner, the heading row's two pictures, at the page points they occupied in
+# FCGL_Fig4.ai (x and y of the top left corner, width, height), so that the link needs no repositioning.
+# They go on their own axes first, so the squares and the type below are drawn over them.
+# interpolation="none" keeps them at their own 1130 and 1159 dpi instead of resampling to the figure's.
+for png, (px, py, pw, ph) in (("rna_fish_slide.png", (19.832, 18.036, 29.960, 10.964)),
+                              ("slide_scanner.png", (68.774, 13.109, 20.000, 21.367))):
+    pic = plt.imread(os.path.join(art_dir, png))
+    assert abs(pic.shape[1] / pic.shape[0] / (pw / ph) - 1) < 1e-3, (png, pic.shape)   # never stretched
+    ax_pic = axes_at(px, py, pw, ph)
+    ax_pic.imshow(pic, interpolation="none", aspect="equal")
+    ax_pic.set_axis_off()
+
 page = axes_at(0, 0, PAGE_W, PAGE_H)
 page.set(xlim=(0, PAGE_W), ylim=(PAGE_H, 0))
 page.set_axis_off()
@@ -203,6 +221,9 @@ for x in (54.4, 90.5):                  # slide -> scanner, scanner -> zones
     page.plot([x, x + 9], [23.8, 23.8], color="k", lw=0.4, solid_capstyle="butt")
     page.fill([x + 12.17, x + 8.71, x + 8.71], [23.8, 21.8, 25.8], color="k", lw=0)
 page.text(104.4, 26.1, "zones", fontsize=8)
+# The two squares on the slide: the pericentral and periportal probes, in the Cyp2e1 and Cyp2f2 colours.
+for sx, colour in ((32.070, "#e54141"), (38.156, "#4173d8")):
+    page.fill([sx, sx + 5.203, sx + 5.203, sx], [20.916, 20.916, 26.119, 26.119], color=colour, lw=0)
 
 axi = axes_at(29.12, 48.39, 101.92, 101.92 * CH / CW)      # centred over the dot-plot axes
 axi.imshow(comp, interpolation="none", aspect="equal")
