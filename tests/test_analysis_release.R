@@ -21,7 +21,9 @@ roots<-analysis_current("cf453_models")
 if("--with-historical"%in%args)roots<-c(roots,analysis_path("historical_cf453_models"))
 for(root in roots){
   a<-readRDS(file.path(root,"models.rds"));p<-utils::read.csv(file.path(root,"provenance_sha256.csv"))
-  recorded<-unname(a$input_paths);expected<-p$sha256[match(analysis_portable_path(recorded),analysis_portable_path(p$path))]
+  # models.rds keeps the absolute paths of the checkout that fitted it: relocate before matching.
+  recorded<-unname(a$input_paths);key<-function(x)analysis_portable_path(analysis_resolve_recorded_path(x))
+  expected<-p$sha256[match(key(recorded),key(p$path))]
   actual<-analysis_verify_inputs(recorded,expected)
   stopifnot(!anyNA(expected),identical(recorded,actual$path),all(actual$verified))
   cat("Verified raw-input bytes and recorded provenance identity:",root,"\n")

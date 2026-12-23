@@ -45,13 +45,20 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
   check("Workflow17 CSV-only validation",isTRUE(zu17_run("--validate-only")))
   a<-readRDS(analysis_current("cf453_models/models.rds"))
   prior<-utils::read.csv(analysis_current("cf453_models/provenance_sha256.csv"))
-  p<-unname(a$input_paths);expected<-prior$sha256[match(analysis_portable_path(p),analysis_portable_path(prior$path))]
+  # models.rds keeps the absolute paths of the checkout that fitted it: relocate before matching.
+  p<-unname(a$input_paths);key<-function(x)analysis_portable_path(analysis_resolve_recorded_path(x))
+  expected<-prior$sha256[match(key(p),key(prior$path))]
   verification<-analysis_verify_inputs(p,expected)
   check("Frozen approved model sources verified without opening RDS",all(verification$verified))
-  check("Frozen raw RDS identities use verified CSV bridges",all(verification$verification[grepl("[.]rds$",p,ignore.case=TRUE)]=="verified_lossless_pseudobulk_CSV_export"))
+  # The current models.rds was fitted from the CSV exports, so it records no RDS: test the bridge on the
+  # source RDS that the zonation transport itself declares, never on a possibly empty selection.
+  source_rds<-jsonlite::read_json(analysis_path("current_fcg_zonation_transport"))$source
+  bridged<-analysis_verify_inputs(source_rds$path,source_rds$sha256)
+  check("Frozen raw RDS identities use verified CSV bridges",nrow(bridged)==1L&&isTRUE(bridged$verified)&&
+    bridged$verification=="verified_lossless_pseudobulk_CSV_export")
   bad<-tryCatch(analysis_verify_inputs(p[1L],paste(rep("0",64L),collapse="")),error=identity)
   check("Changed expected input identity is rejected",inherits(bad,"error"))
-  ledger<-analysis_provenance(p)
+  ledger<-analysis_provenance(source_rds$path)
   check("Original source RDS and opened CSV hashes remain distinct",all(c("recorded_source_RDS_identity","file_bytes")%in%ledger$sha256_scope))
   source("tests/qa_current_zonation_release.R",local=TRUE)
   check("Approved current scientific invariants accept CSV bridges",all(qa_current_zonation_release()$passed))
