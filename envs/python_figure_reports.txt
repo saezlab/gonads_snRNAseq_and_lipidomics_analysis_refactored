@@ -1,0 +1,21 @@
+# Python packages for the figure-assembly reports, with the versions that
+# reproduce results/figure_panels/full_supp_figures (23 December 2026).
+#
+#   python -m venv .venv && . .venv/bin/activate
+#   pip install -r envs/python_figure_reports.txt
+#
+# Used by scripts/reports/assemble_supplementary_figures.py and
+# scripts/reports/assemble_manuscript_figures.py.
+#
+# pypdf has to be pinned. Measured on 23 December 2026: with pypdf 7.4.2,
+# `python3 scripts/reports/assemble_supplementary_figures.py` dies in its first
+# merge_transformed_page() with
+#
+#   pypdf.errors.LimitReachedError: Reached maximum number of tokens per stream
+#
+# raised by _check_limits() in pypdf/generic/_data_structures.py, so a checkout
+# with a current pypdf cannot rebuild the proofs at all. The staging directory
+# is a TemporaryDirectory, so the failed run leaves the published folder alone.
+# 5.4.0 assembles all 26 pages.
+pypdf==5.4.0
+reportlab==5.1.3

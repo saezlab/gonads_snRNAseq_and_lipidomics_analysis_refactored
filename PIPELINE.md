@@ -565,7 +565,10 @@ The catalog refresh keeps this folder; rerun the report after panels change.
 python3 scripts/reports/assemble_supplementary_figures.py
 ```
 
-It needs `pypdf` and `reportlab`.
+It needs `pypdf` and `reportlab`, at the versions in
+`envs/python_figure_reports.txt`. The pin on `pypdf` is load-bearing: 7.x stops
+on the first panel merge with `LimitReachedError`, so a current pypdf cannot
+rebuild these pages.
 
 ### Batch reproduction and manuscript audit
 
