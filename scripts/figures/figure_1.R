@@ -465,8 +465,10 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
     axis.text.y = element_markdown(size = 7.4, colour = "black", family = "Arial", halign = 1, hjust = 1, lineheight = 1.15),
     axis.text.x = element_text(size = 7.5, colour = "black"),
     axis.title.x = element_markdown(size = 9, family = "Arial", halign = 0.5, lineheight = 1.2),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black"),
+    # 0.2 pt axes, as 1B and 1C (James, 23 December 2026). The dashed zero line
+    # above is data, not furniture, so it keeps its own weight.
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black"),
     plot.margin = margin(4, 4, 4, 2)
   )
 

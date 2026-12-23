@@ -97,17 +97,27 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures S10G and S12C (20 December 2026).
-    ggplot2::labs(x = "N-acyl chain length (carbons)",
+    # The same axis is titled the same way in Figures S10G and S12C (20 December 2026). In Figure 1K
+    # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
+    # wider than the whole narrowed panel, so a single line would be cut off at the page edge.
+    ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
-    msp_theme(if (supplementary) 7 else 8) +
+    # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
+    # axis titles at the 9 pt the rest of Figure 1 uses and the tick labels at 7.2 pt, inside the
+    # 21 December type rule's 7-9 pt band, so nothing is lifted by the clamp at save time any more.
+    # Figure S3A's copy of this panel is untouched: every change here is gated on !supplementary.
+    msp_theme(if (supplementary) 7 else 9) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
+      strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
+  # 23 December 2026, James: "please make 1K narrower so that it and 1J can be made bigger". One facet
+  # column over eight x bins needs far less width than 1J's three, so 1K gives up 25 mm of the row to it
+  # (68 -> 43) and both grow 8 mm taller. 43 mm still leaves 28 mm of plotting width, which puts the eight
+  # N-acyl tick labels 3.7 mm apart at 7.2 pt (2.8 mm of digits) and holds the widest strip line, 26 mm.
   msp_panel(plot, list(sphingolipid_species = species, sphingolipid_chain_summary = chain),
-    if (supplementary) 39 else 68, 66)  # widened when the species scatter left Figure 1
+    if (supplementary) 39 else 43, if (supplementary) 66 else 74)
 }
 
 # The FCG lipidome writes ether species as PC(O-34:1), so harmonised_lipid_class() already counts them
@@ -233,18 +243,26 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.1, stroke = 0, alpha = .85,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
     ggplot2::geom_text(data = stars, ggplot2::aes(x = Inf, y = class, label = symbol),
-      inherit.aes = FALSE, hjust = 1.15, vjust = .62, size = 2.9, colour = "grey15") +
+      inherit.aes = FALSE, hjust = 1.15, vjust = .62, size = 8, size.unit = "pt", colour = "grey15") +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
     ggplot2::scale_y_discrete(labels = function(x) sprintf("%s (%d)", x, n_species[x])) +
-    ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(7) +
-    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
+    # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
+    # x axis title at the 9 pt Figures 1B-1D use; the tick labels and the two-line strips are set here at
+    # 7 and 7.5 pt rather than left to the save-time clamp, which was silently lifting 5.6, 6.2 and 6.5 pt
+    # text to the 7 pt floor and so printed three nominal sizes as one.
+    ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(9) +
+    ggplot2::theme(axis.text = ggplot2::element_text(size = 7),
       strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 6.5, lineheight = .95),
+      strip.text = ggplot2::element_text(size = 7.5, lineheight = .95),
       panel.spacing.x = grid::unit(1.4, "mm"))
-  # Widened when the species scatter was dropped from the row (20 December 2026).
-  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 99, 66)
+  # Widened when the species scatter was dropped from the row (20 December 2026), then re-cut on
+  # 23 December 2026 when James asked for 1K to be narrowed so that both panels could be drawn bigger.
+  # 1J keeps 83 of the ~126 mm the row leaves the two of them once 1I is redrawn at 18 mm, which gives
+  # each of the three facets 20.9 mm: wider than the 18.5 mm its longest strip line needs at 7.5 pt, and
+  # wider than the 18.3 mm of digits the menopause facet's five tick labels need at 7 pt.
+  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 83, 74)
 }
 
 # Figure S3C: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for
