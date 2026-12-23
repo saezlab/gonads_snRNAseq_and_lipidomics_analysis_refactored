@@ -3,14 +3,20 @@
 The Results section **Gonadal sex-biased gene-lipid associations in hepatocytes**
 focuses on the selected four-layer Factor 1 network at 0.75/0.75, linked to
 [Figure S14B](../../results/current_panels.md#figs14b). The cutoff and depth
-comparison supports [Methods](#methods-sensitivity-for-s12a-and-table-s17)
+comparison supports [Methods](#methods-sensitivity-for-s15a-and-table-s17)
 through [Figure S15A](../../results/current_panels.md#figs15a) and
 [Table S17](../../results/current_panels.md#tables17). This is the repository
 entry for James's `figure_s12.R` (S14B) and `figure_s13.R` (S15A).
 
 ## Upstream handoff
 
-Use the frozen [expanded TF-to-lipid fits](moon_factor1_tf_to_lipid_expanded_species.md)
+> Since 22 December 2026 the panels and Table S17 show the refit in
+> `results/causal_modelling/factor1_current/`
+> ([below](#the-deduplicated-refit-and-which-fit-a-render-uses)). The edge,
+> node, Jaccard and route numbers in this section, in the first S14B bullet and
+> in the Methods sensitivity section describe the earlier 1,254-lipid fits.
+
+The earlier panels used the frozen [expanded TF-to-lipid fits](moon_factor1_tf_to_lipid_expanded_species.md)
 in `results/causal_modelling/factor1_tf_to_lipid_expanded_species/`.
 `currency_v2_expanded_layers4/` and `currency_v2_expanded_layers6/` each
 supply their completion manifest, `run_state.rds` and `analysis_inputs.rds`.
@@ -120,18 +126,17 @@ PA species, and the panel shows that rather than asserting it away.
 
 `results/causal_modelling/factor1_current/` is the sensitivity refit on the
 1,069-lipid deduplicated panel, with Aurelien's method and cutoffs unchanged.
-It does not replace the published fits. At 0.75/0.75 it gives 16 edges and 16
+At 0.75/0.75 it gives 16 edges and 16
 nodes at both depths, against 138/94 and 177/117 published, and retains two of
 the three PA species: the signed three-PA route is **not** retained.
 PA(16:0_18:2) scores 0.491 and returns at primary 0.50. That folder's
 `README.md` carries the input-swap and random-dropout analysis showing the
 cause is the 24 observations no longer mapped, not duplication as such.
 
-Panels from the refit are **not promoted**. `results/figure_panels` and
-`results/current` still hold the pre-deduplication S14B, S15A and Table S17,
-and the manuscript legends and Results text still describe the three-PA route.
-Promotion, the assembled Figure S14 rebuild, the S14A Cytoscape relayout and
-the text changes are tracked in `../TASKS.md` under **moon-rerun**.
+Panels from the refit were promoted on 22 December 2026: `results/figure_panels`
+and `results/current` hold its S14B, S15A and Table S17. The manuscript legends
+and Results text (which described the three-PA route), the assembled Figure S14
+and the S14A Cytoscape relayout are tracked in `../TASKS.md` under **moon-rerun**.
 
 ## Execution, provenance and outputs
 

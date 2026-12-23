@@ -1,10 +1,9 @@
-# Factor 1 MOON refit on the deduplicated lipid panel (sensitivity analysis)
+# Factor 1 MOON refit on the deduplicated lipid panel
 
-Figure S14B, Figure S15A and Table S17 show the fits in
-`factor1_tf_to_lipid_expanded_species/` and `factor1_lipid_to_tf/`, made on the
-1,254-lipid MOFA model. This folder repeats the TF-to-lipid fit on the
-1,069-lipid model, with the same network, policies and cutoffs. It does not
-replace the published fits.
+Since 22 December 2026 Figure S14B, Figure S15A and Table S17 show this fit: the
+TF-to-lipid fit on the 1,069-lipid MOFA model, with the same network, policies and
+cutoffs as the earlier fits in `factor1_tf_to_lipid_expanded_species/`, made on the
+1,254-lipid model ("Published" below).
 
 Inputs come from `scripts/moon/ancillary/build_current_factor1_inputs.R`, which
 reuses the audited lipid-to-node assignments and adds none. Runs:
