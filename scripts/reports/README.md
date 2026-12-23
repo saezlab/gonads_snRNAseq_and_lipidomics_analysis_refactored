@@ -22,6 +22,7 @@ folder holds the individual artwork for manual figure assembly.
 | Optional November manuscript audit | `zonation_update_manuscript_audit.py`, `build_zonation_update_report.py`, `package_zonation_marker_update.py`, `compare_cf453_zonation_update.R` | Explicit Workflow 17 audit mode, using the November draft and historical comparison inputs |
 | November A4 diet layouts | `cf453_manuscript_panels.R` | Within-sex t-statistic scatter and correlation trajectories from the saved Workflow 15 and 16 tables |
 | Figures 6G, S25C and S25D | `cf453_sex_bias_by_diet.R` | Sex differences in genes, lipids and lipid classes on each diet, and the interaction with body weight in the model |
+| Figure 6 robustness: a second background | `b6_vs_f1_standard_diet_sex_bias.R` | Whether the CF453 standard-diet lipid sex differences hold in an independent 38-week pure C57BL/6J cohort, by exact permutation of the twelve B6 sex labels; writes `results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/` |
 | Figures 6I, 6J, 6K and S25E | `cf453_gene_lipid_stability.R` | Which sex- and zone-resolved gene-lipid associations are the same on both diets, which differ, and how they compare with the FCG cohort |
 | Figure 6A study design | `cf453_study_design_panel.R` | Livers drawn to mean weight and steatosis score, with the two assays |
 | Earlier Figure6 presentations | `package_cf453_figure6.py`, `package_cf453_diet_impact.py` | Require an explicit full Workflow14/15 output directory; these are not the current main Figure6 |
