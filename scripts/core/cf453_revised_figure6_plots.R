@@ -40,6 +40,17 @@ cf6_revised_plot_b <- function(data) {
     fixed$text_y <- fixed$minus_log10_q + c(ifelse(1:2 == upper, .20, .10), -.026) * ylim
     fixed$lead_x <- c(ifelse(1:2 == upper, -.125, -.19), -.37) * xlim
     fixed$lead_y <- fixed$text_y - c(ifelse(1:2 == upper, .035, .01), 0) * ylim
+  } else if (length(female_labels) == 3L && diff(sort(female_x))[1] > .1 * xlim && max(female_x) < 0 &&
+      min(female_y) > .35 * ylim && max(female_y) < .5 * ylim) {
+    # One label's point lies left of the other two: it takes two lines directly above its point, the middle
+    # point the row above, the right-hand point the top row with a leader past the end of the middle label.
+    rows <- female_labels[order(female_x)]
+    fixed <- labels[rows, ]
+    fixed$lipid_label[1] <- sub("(FA", "\n(FA", fixed$lipid_label[1], fixed = TRUE)
+    fixed$text_x <- c(-.235, -.055, .01) * xlim
+    fixed$text_y <- fixed$minus_log10_q[c(1, 2, 2)] + c(.095, .155, .235) * ylim
+    fixed$lead_x <- c(fixed$diet_sex_male_minus_female[1:2], -.016 * xlim)
+    fixed$lead_y <- fixed$text_y - c(.07, .035, .035) * ylim
   } else fixed$text_x <- fixed$text_y <- fixed$lead_x <- fixed$lead_y <- numeric()
   labels$plot_label[rows] <- ""
   nudge_x <- nudge_y <- numeric(nrow(labels))
@@ -57,7 +68,7 @@ cf6_revised_plot_b <- function(data) {
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
     ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = lead_x, yend = lead_y),
       colour = colours[["female"]], linewidth = .22) +
-    ggplot2::geom_text(data = fixed, ggplot2::aes(text_x, text_y, label = lipid_label), hjust = 1,
+    ggplot2::geom_text(data = fixed, ggplot2::aes(text_x, text_y, label = lipid_label), hjust = 1, lineheight = .85,
       colour = colours[["female"]], size = 6.5, size.unit = "pt", family = cf6_revised_font) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
       size = 6.5 / ggplot2::.pt, family = cf6_revised_font, seed = 1606, nudge_x = nudge_x, nudge_y = nudge_y,

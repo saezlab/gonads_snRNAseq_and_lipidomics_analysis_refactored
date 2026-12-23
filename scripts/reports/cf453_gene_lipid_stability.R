@@ -303,7 +303,7 @@ gls_panel_s19e <- function(fcg) {
     ggplot2::geom_point(ggplot2::aes(fill = diet), shape = 21, size = 1.9, stroke = .4) +
     ggplot2::geom_text(ggplot2::aes(x = 1.12, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_fill_manual(values = c(SD = "white", WD = "black"), name = NULL) +
-    ggplot2::scale_x_continuous(limits = c(-1.02, 1.55), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
     ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
