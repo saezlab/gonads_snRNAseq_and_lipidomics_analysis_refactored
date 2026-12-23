@@ -7,7 +7,7 @@
 # axis       (primary) position on the WD-minus-SD axis of the animal's own sex, 0 = SD mean, 1 = average WD
 #            response; the axis is computed without the animal itself
 # magnitude  root-mean-square distance from the same-sex SD mean
-# Lipids are the 1,129 features of the Figure 6 models (log2, analytical QC CV <= 30%), scaled by their pooled within-group SD.
+# Lipids are the 966 features of the Figure 6 models (log2, analytical QC CV <= 30%), scaled by their pooled within-group SD.
 # Test: sum over sexes of the rank covariance with pathology; p from permuting pathology within sex (two-sided).
 # Usage: Rscript scripts/reports/cf453_lipid_response_pathology.R --output=FRESH_DIR | --validate-only
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -47,7 +47,7 @@ lrp_run <- function(args = commandArgs(TRUE)) {
   md <- input$metadata[match(colnames(x), input$metadata$mouse_id), ]
   ph <- utils::read.csv("data/cohorts/cf453/Mouse_phenotypes.csv", check.names = FALSE)
   ph <- ph[match(md$mouse_id, ph[["Cf, library index"]]), ]
-  stopifnot(nrow(x) == 1129L, ncol(x) == 28L, !anyNA(ph[["Composite pathology score"]]),
+  stopifnot(nrow(x) == 966L, ncol(x) == 28L, !anyNA(ph[["Composite pathology score"]]),
     all(tolower(ph$Group) == paste(md$sex, tolower(md$diet), sep = "-")), all(table(md$sex, md$diet) == 7L))
   wd <- md$diet == "WD"; sex <- md$sex[wd]
   class <- sub("\\(.*$", "", input$lipid_ledger$canonical_lipid[match(rownames(x), input$lipid_ledger$feature_id)])
