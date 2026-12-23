@@ -57,6 +57,35 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 
 Do not rewrite a frozen embedded provenance path/hash to hide a move. Resolve recorded paths with `analysis_resolve_recorded_path()` (R) or `resolve_recorded_path()` (Python). Add a relocation record for any subsequent move, and verify bytes.
 
+### Scratch space: never leave it in `/tmp`
+
+`/tmp` on these hosts is a shared 150 GB volume. On 23 December 2026 it reached 100% and
+blocked every other user of the host.
+
+Most of this repository does **not** redirect temporary files. Counted over `scripts/` and
+`tests/`: of 50 R `tempfile()`/`tempdir()` call sites, 13 pass `tmpdir=`; of 27 Python
+`tempfile` call sites, 8 pass `dir=`. So **56 of 77 default to `/tmp`**, and there is no
+global redirection anywhere — no `tempfile.tempdir` assignment and no `TMPDIR` export in
+code, docs or CI.
+
+The 21 safe ones are the ones that stage real output volume: they use the atomic-staging
+idiom `tempfile(..., tmpdir = dirname(output))`, which writes beside the output rather than
+in `/tmp`. The 56 unredirected ones are mostly incidental — a single PDF or CSV — with two
+that are not: `tests/test_approved_output_guard.R` builds a miniature repository and runs six
+workflow stages inside it, and `scripts/workflows/05_zonation_analysis.R` writes the scaled
+zonation inputs into `tempfile("fcg_zonation_")` under `--validate-only`. Both unlink on a
+normal exit; a kill, an OOM or a cancelled LSF job leaves the tree behind.
+
+Export a scratch directory on your own filesystem before running anything, and R and Python
+both follow it:
+
+```sh
+export TMPDIR=/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/<your scratch>/tmp
+mkdir -p "$TMPDIR"
+```
+
+Do not write analysis output, clones, sandboxes or logs under `/tmp` by hand either.
+
 Before handing off changes, run `python3 scripts/maintenance/verify_repository_organization.py` and `python3 scripts/maintenance/audit_github_readiness.py --strict`, plus tests appropriate to code changes. No automatic staging, commit, push, publication or destructive cleanup is implied. Keep private manuscript source, local histories/settings, caches, oversized downloads and generated bundles out of ordinary commits.
 
 ## Manuscript index and contributions
