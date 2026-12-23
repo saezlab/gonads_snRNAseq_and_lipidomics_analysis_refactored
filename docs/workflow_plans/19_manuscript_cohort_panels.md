@@ -89,9 +89,9 @@ Rendering needs no Seurat and under 1 GB of memory.
 ## FCG nuclei and executed marker sets
 
 [4A](../../results/current_panels.md#fig4a),
-[S18B](../../results/current_panels.md#figs17b),
-[S18C](../../results/current_panels.md#figs17c),
-[S20A](../../results/current_panels.md#figs19a) and
+[S18B](../../results/current_panels.md#figs18b),
+[S18C](../../results/current_panels.md#figs18c),
+[S20A](../../results/current_panels.md#figs20a) and
 [Table S22](../../results/current_panels.md#tables22) belong to
 **Distinct gonadal sex biases in pericentral and periportal hepatocytes**.
 James's `preprocessing_01_fcg_snrnaseq.R` supplies the scored nuclei.
@@ -194,7 +194,7 @@ matched R session record, so the source of the differences is unresolved.
 [Figure 6B](../../results/current_panels.md#fig6b) (body weight),
 [6C](../../results/current_panels.md#fig6c) (liver weight),
 [6E](../../results/current_panels.md#fig6e) (composite pathology score) and
-[S25A](../../results/current_panels.md#figs24a) belong to
+[S25A](../../results/current_panels.md#figs25a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
 Since 16 December 2026 the nuclei come from `scripts/reports/cf453_reprocessing.R`
 ([workflow 00d plan](00d_wdsd_zonation_preprocessing.md)), which replaces the handoff tables. [Workflow 14](14_cf453_standalone_figure6.md)
@@ -396,7 +396,7 @@ for S16C and Table S19.
 
 `--cohort=phenotype` reads the tracked organ-collection table and the CSB327
 omics sample key.
-[Figure S17B](../../results/current_panels.md#figs16b) belongs to
+[Figure S17B](../../results/current_panels.md#figs17b) belongs to
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
@@ -436,7 +436,7 @@ so the core panel was removed. Its renderer remains in Git history at commit
 
 ## siRNA efficiency across five rounds
 
-`--cohort=sirna` replays [Figure S16C](../../results/current_panels.md#figs15c)
+`--cohort=sirna` replays [Figure S16C](../../results/current_panels.md#figs16c)
 and [Table S19](../../results/current_panels.md#tables19) in
 **Gonadal sex-biased gene-lipid associations in hepatocytes**. Its five
 RNA-seq rounds contain 100 libraries. The 19 March and 25 March rounds
@@ -465,10 +465,11 @@ was below `2.5e-14`. The verified summary is the
 Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
 is the **matched-lipid** ULM, the statistic
 [Figure 3F](../../results/current_panels.md#fig3f) and
-[Figure S15E](../../results/current_panels.md#figs14e) plot: the univariate fit
+[Figure 3G](../../results/current_panels.md#fig3g) plot: the univariate fit
 is restricted to the 210 lipids the in vivo network assigns to the gene, rather
 than run across all 661 measured lipids with a weight of zero outside the set.
-Cyp2b9 −2.47 (p = 0.014), Cyp2c38 −4.27 (p = 3e−5), Cyp2d9 −0.37 (p = 0.71).
+Cyp2b9 −3.46 (p = 0.00066), Cyp2c38 −3.39 (p = 0.00083), Cyp2d9 0.72 (p = 0.47)
+(deduplicated lipids, 22 December 2026).
 The replay recomputes it with `decoupleR::run_ulm` through
 `fig3fg_matched_ulm()` in [scripts/core/validation_fig3fg.R](../../scripts/core/validation_fig3fg.R)
 and stops unless Cyp2c38 and Cyp2d9 come out at the saved
@@ -558,7 +559,7 @@ The sorted inputs are the tracked curated exports in
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
 
-- [S21C](../../results/current_panels.md#figs20d) uses the executed paired
+- [S21C](../../results/current_panels.md#figs21c) uses the executed paired
   TFN29 limma-voom fit supplied by James for ten mice. The marker display
   includes 34 tested PC and PP markers after excluding Cdh1. Twenty-eight
   meet BH q < 0.05 in the expected direction. The optional FACS cross-check
@@ -576,7 +577,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S21C` without the RNA override to export just the
   metabolite source analysis.
-- [S21D](../../results/current_panels.md#figs21a) shows the two Figure 4J
+- [S21D](../../results/current_panels.md#figs21d) shows the two Figure 4J
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -841,7 +842,7 @@ the roster, the selected features and the points behind the panel.
 
 ## Score-based and two-marker zonation
 
-[Figure S20B](../../results/current_panels.md#figs19b) and
+[Figure S20B](../../results/current_panels.md#figs20b) and
 [Table S23](../../results/current_panels.md#tables23) belong to
 **Distinct gonadal sex biases in pericentral and periportal hepatocytes**.
 The executed B1 files arrived as `TableS23_score_vs_two_marker_per_gene_t.csv.gz`

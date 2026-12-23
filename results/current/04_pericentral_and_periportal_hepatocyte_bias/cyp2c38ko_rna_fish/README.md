@@ -1,7 +1,7 @@
 # Whole-section RNA FISH zonation, male Cyp2c38 hetKO versus wild type
 
 Outputs of [Workflow 23](../../../../docs/workflow_plans/23_gdx_rna_fish_zonation.md) with `--cohort=cyp2c38ko`, for the
-hetKO arm of [Figure S19B](../../../current_panels.md#figs18b). One Cyp2e1/Cyp2f2 section from each of 12 male csb327
+hetKO arm of [Figure S19B](../../../current_panels.md#figs19b). One Cyp2e1/Cyp2f2 section from each of 12 male csb327
 mice (6 per genotype). Run: `results/runs/workflow23_hetko_rna_fish_20261217_final`, from the raw slides.
 
 Result: periportal tissue 53.8 ± 2.8% (wild type) versus 53.1 ± 1.5% (hetKO), difference −0.7 points

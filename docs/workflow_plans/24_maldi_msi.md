@@ -30,7 +30,7 @@ Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of 
 | [Figure 4I–J](../../results/current_panels.md#fig4i) | Producer (19 December 2026). Female core 05 and male core 02 of Experiment 4: same-section Cyp2e1/Cyp2f2 RNA FISH, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 and PI 40:6 (4J), every scale shared between the sexes. See [Figure 4I–J](#figure-4ij). |
 | [Figure S22D–E](../../results/current_panels.md#figs21e) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S22D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22E: PI 36:2 (861.55) and PI 40:6 (909.55). Until 13 December 2026 these were Figure 4I–J, then hand-assembled zoomed crops of them until 19 December 2026. |
 | [Figure S23A–C](../../results/current_panels.md#figs22a) | Producer (18 December 2026). Experiment 4 zoned without Cyp2f2: zone maps (A), bile-duct orientation and per-mouse FISH–Leiden agreement (B), ion effects under both zonings (C). See [Cyp2f2-free zoning check](#cyp2f2-free-zoning-check). |
-| [Figure S21A](../../results/current_panels.md#figs20a) | Producer. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
+| [Figure S21A](../../results/current_panels.md#figs21a) | Producer. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
 | Figure S22A | Producer (new panel). Experiment 4 per-mouse log2 PC / PP of the four Figure 4 lipids and the sex × zone interaction test. |
 | Figure S22B | Producer (new panel). Experiment 2 zonation × sex scatter, 373 ions; reproduces 54 / 50 / 55 / 42. |
 | Figure S22C | Producer (new panel). Agreement between the experiments on 283 one-to-one matched, unflagged ions. |

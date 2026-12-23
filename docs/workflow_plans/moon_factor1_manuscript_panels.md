@@ -2,9 +2,9 @@
 
 The Results section **Gonadal sex-biased gene-lipid associations in hepatocytes**
 focuses on the selected four-layer Factor 1 network at 0.75/0.75, linked to
-[Figure S14B](../../results/current_panels.md#figs13b). The cutoff and depth
+[Figure S14B](../../results/current_panels.md#figs14b). The cutoff and depth
 comparison supports [Methods](#methods-sensitivity-for-s12a-and-table-s17)
-through [Figure S15A](../../results/current_panels.md#figs14a) and
+through [Figure S15A](../../results/current_panels.md#figs15a) and
 [Table S17](../../results/current_panels.md#tables17). This is the repository
 entry for James's `figure_s12.R` (S14B) and `figure_s13.R` (S15A).
 
