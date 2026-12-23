@@ -56,6 +56,11 @@ library(readxl)
 library(ggplot2)
 library(ggtext)
 
+# ggplot2 linewidth -> stroke width in points. R's lwd unit is 1/96 in and ggplot2
+# passes lwd = linewidth * .pt, so one linewidth unit draws .pt * 0.75 = 2.134 pt.
+# Verified against the cairo_pdf output: linewidth 0.3 emits "0.640187 w".
+pt_lw <- function(pt) pt / (.pt * 0.75)
+
 repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
@@ -106,8 +111,8 @@ p1b <- ggplot(d1b, aes(x = pc1, y = pc2, colour = gonad)) +
     plot.title.position = "plot",
     axis.title = element_text(size = 9),
     axis.text = element_text(size = 7, colour = "black"),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black")
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black")
   )
 
 ggsave(
@@ -331,8 +336,8 @@ p1c <- ggplot(d1c, aes(x = xc, y = y)) +
     axis.title.x = element_markdown(size = 9, family = "Arial", lineheight = 1.2, halign = 0.5),
     axis.title.y = element_markdown(size = 9, family = "Arial", lineheight = 1.2, halign = 0.5),
     axis.text = element_text(size = 7.5, colour = "black"),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black"),
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black"),
     plot.margin = margin(4, 6, 4, 4)
   )
 
