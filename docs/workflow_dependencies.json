@@ -5390,6 +5390,15 @@
           "role": "Gene definitions for 2F, 4D, S6C and S20C"
         },
         {
+          "name": "Drawn node positions of Figure 3B",
+          "paths": [
+            "support/Fig3B_network_layout.csv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Node centres read off the Figure 3 artwork, in points from the top left of the artboard"
+        },
+        {
           "name": "Expanded-marker FCG zonation results and panel tables",
           "paths": [
             "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",

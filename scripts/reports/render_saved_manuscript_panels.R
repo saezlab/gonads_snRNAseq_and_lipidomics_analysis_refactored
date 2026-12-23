@@ -78,7 +78,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
     dir.create(file.path(staging, section, "source_data"), recursive = TRUE, showWarnings = FALSE)
     stem <- file.path(section, "panels", paste0("Figure", panel))
     files <- file.path(section, "panels", basename(manuscript_panel_graphics(result$plot,
-      file.path(staging, stem), result$width, result$height)))
+      file.path(staging, stem), result$width, result$height, result$bg)))
     manifest[[panel]] <- data.frame(panel = panel, section = entry$sections[[1L]], title = entry$title,
       upstream_workflows = paste(unlist(entry$workflows), collapse = ", "), format = toupper(tools::file_ext(files)),
       file = files, width_mm = result$width, height_mm = result$height)

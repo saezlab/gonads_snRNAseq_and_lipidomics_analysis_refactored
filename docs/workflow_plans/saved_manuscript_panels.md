@@ -23,7 +23,7 @@ Each output uses the first Results section assigned to that label in the
 | S12A–B, S25B | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | 2B–D, S4G, S5B, S6A–C | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
-| 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. | `figure_3.R` |
+| 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S14A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 3F–G, 3J–K, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the prespecified male-periportal result. | `figure_3.R`, `figure_5.R` |
 | 4C, 5A–D, S20C, S19A, S24A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
@@ -44,6 +44,16 @@ Each output uses the first Results section assigned to that label in the
   the animal-level KO bootstrap p value alongside the nominal ULM p value.
   Figure 5F uses the saved ULM against the full 554-lipid KD background and
   displays 325 matched lipid points. The Mtmr11 reference is the male PP network.
+- Figures 3A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
+  100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. The links sit
+  at (16, 17.5), (326.3, 6.2) and (309.7, 61.2) pt and measure 249 x 192, 199 x 55 and 289 x 148 pt. The 3C page
+  covers the panel letter C, so its link lies behind the letters. The panel letters and the line from 3A to 3B are
+  drawn in Illustrator.
+- The node positions of Figure 3B were read off the artwork, because no saved Cytoscape session holds that view.
+  `support/Fig3B_network_layout.csv` gives the node centres in the same points. Seven nodes of the current network
+  were not in the artwork (Ahr, Hnf4a, Nr1i2, Echdc2, Pon1, St3gal6 and FA(28:5;O)). The script places such nodes
+  beside their neighbours, names them in its log and marks them in `Figure3B_nodes.csv`; a row in the table fixes a
+  position by hand. Colours, edges and opacities always come from the released tables.
 - Figure S14A takes its node positions from the full Cytoscape graph and its
   edges from the released table. The session was laid out for the 112-node network
   of the 1,254-lipid matrix; the 98 current nodes and 231 edges are all in it. The render retains the saved TF and enzyme positions, distributes
@@ -70,6 +80,13 @@ Each output uses the first Results section assigned to that label in the
   prints three significant digits so that it matches the value quoted in the legend.
   Figures 1C, 2D and S6A keep the hyphen of their published panels: James prefers those
   exports and they stay on the shelf unchanged.
+- Since 23 December 2026 the furniture that had been drawn over Figures 4C, 4D, 5A, 5B and
+  5D in Illustrator is part of the panels, so that each can be linked at 100% (James):
+  the lobule wedges, sex symbols, brackets and headings, and the arrows and correlation-matrix
+  icons that lead from 5B to 5C. `msp_page()` in `manuscript_panel_io.R` lays them out in
+  points on a transparent page around the unchanged plot. 5B is redrawn as restyled in the
+  artwork, from the same counts; its page overlaps the left margin of 5C. No plotted value
+  changed.
 
 ## Exports and prerequisites
 
@@ -94,9 +111,8 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 ## Pending source files
 
-The renderer produces the 3A heatmap and bars and the 5B count bars for final
-assembly. Layouts such as the PP–PC schematics, microscopy and design drawings
-are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
+The renderer produces Figures 3A–C and 5B whole. Microscopy and design
+drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
 rebuilds Figures 1J–L, S3A and Table S3b from the published workbooks.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)
 replays Figure S20B and Table S23 from the 8 December B1 exports.

@@ -97,28 +97,87 @@ msp_zone_scatter <- function(panel, io, paths) {
     # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
     (if (panel == "5A") ggplot2::theme(axis.title.y = ggplot2::element_text(
       margin = ggplot2::margin(r = 1.3))) else NULL)
-  msp_panel(plot, c(list(points = d), output_tables), if (panel == "4C") 70 else 62, 68)
+  tables <- c(list(points = d), output_tables)
+  if (panel == "4C") {
+    # Along the y axis the female slice above the male one, each with its sex; under the x axis the two zones in grey,
+    # pericentral to the left and periportal to the right of zero. The heading is 12 pt bold, like the other headings
+    # that name an assay in Figure 4 (XENIUM, MALDI-MS IMAGING); it is the one text here above the 9 pt of the paper.
+    grey <- c(PC = "#666666", PP = "#BBBBBB")
+    furniture <- list(msp_page_text("SCI-RNA-SEQ", 99.31, 10.49, 12, face = "bold"),
+      msp_lobule_wedge(29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
+      msp_lobule_wedge(29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
+        boundary = c(.53, .35), labels = NA_character_),
+      msp_page_bracket(9.89, c(60.99, 96.55)), msp_page_bracket(9.89, c(113.19, 148.75)),
+      msp_page_sex("female", 4.61, 77.04), msp_page_sex("male", 4.1, 132.63),
+      msp_lobule_wedge(133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
+        labels = NA_character_),
+      msp_lobule_wedge(116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,
+        zones = "PP", labels = NA_character_),
+      msp_page_bracket(96.94, c(211.6, 226.42)), msp_page_bracket(178.32, c(211.6, 226.42), arm = -2.435),
+      msp_page_text("PC", 82.95, 221.27), msp_page_text("PP", 180.12, 221.27))
+    return(msp_panel(msp_page(224, 229, furniture, plot, c(26, 18, 198, 192)), tables,
+      msp_page_mm(224), msp_page_mm(229), "transparent"))
+  }
+  # 5A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
+  # pericentral to periportal as its axis does. The plot itself keeps the 175 x 192 pt it had as a page of its own.
+  wedges <- list(
+    msp_lobule_wedge(16.7, 113.45, 61.8, 14.93, msp_wedge_colours("Testes"), boundary = c(.512, .336), short = .883,
+      label_at = c(PC = .227, PP = .766), label_across = .5, vein = c(5.69, 8.71)),
+    msp_lobule_wedge(96.31, 195.93, 57.44, 14.97, msp_wedge_colours("Ovaries"), towards = "right", long_side = "bottom",
+      boundary = c(.551, .424), label_at = c(PC = .297, PP = .747), label_across = .54, vein = c(5.69, 8.71)))
+  msp_panel(msp_page(194, 198, wedges, plot, c(19, 0, 175, 192)), tables, msp_page_mm(194), msp_page_mm(198), "transparent")
 }
 
+# How many genes were selected in each context, and what was done with them: correlation with the lipids, which gives
+# the associations in 5C. Laid out in points of its own page (171 x 154, y down from the top) as James had restyled the
+# panel in Illustrator. The page is transparent and reaches 45 pt over the left margin of 5C, so that the last four
+# arrows can end at its bars; in Illustrator the link has to lie in front of 5C.
 msp_zone_counts <- function(io, paths) {
   counts <- subset(io$csv(file.path(paths$zone, "panel_source_data/Fig5B_selected_gene_counts.csv")), version == "revised_reoptimized")
   genes <- io$csv(file.path(paths$zone, "sex_specific_zonation_genes_summary.csv"))
   cats <- c(OPP = "Ovaries periportal", OPC = "Ovaries pericentral", TPC = "Testes pericentral", TPP = "Testes periportal")
   stopifnot(nrow(counts) == length(cats), setequal(counts$context, names(cats)),
     all(counts$n_genes == table(genes$category)[cats[counts$context]]))
-  counts$context <- factor(counts$context, levels = rev(names(cats)))
-  # Display only; the OPP/OPC/TPC/TPP keys and the `cats` names above are unchanged.
-  # Spelled "Gonadal", not plain "male"/"female": this paper's whole point is the
-  # gonadal/chromosomal distinction, so a bare "Female PC" could be read as XX.
-  labels <- c(OPP = "Gonadal female PP", OPC = "Gonadal female PC",
-    TPC = "Gonadal male PC", TPP = "Gonadal male PP")
-  p <- ggplot2::ggplot(counts, ggplot2::aes(n_genes, context, fill = context)) +
-    ggplot2::geom_col(width = .62) +
-    ggplot2::geom_text(ggplot2::aes(label = n_genes), hjust = -.22, size = 7, size.unit = "pt", family = manuscript_panel_font) +
+  counts$context <- factor(counts$context, levels = names(cats))
+  # Axis from 0 to 100 genes; bars in the order of names(cats) from the top. The bars carry no row labels: their
+  # colours are those of 5A, whose wedges name the zones.
+  zero <- 5
+  gene <- .59085
+  axis <- 137.7
+  bars <- data.frame(context = counts$context, n_genes = counts$n_genes, end = zero + counts$n_genes * gene,
+    y = 32.87 + 29.11 * (as.integer(counts$context) - 1))
+  stopifnot(max(bars$n_genes) <= 100)
+  icon <- c(left = 97.2, width = 17.94, height = 16.73)
+  # The last arrows end at the segments of the first class (TG) in 5C that hold each context's lipids: periportal and
+  # pericentral female above, pericentral and periportal male below.
+  link <- data.frame(context = names(cats), bend = c(130.98, NA, 130.98, 123.76), y = c(44.3, 61.9, 120.9, 130.4))
+  link <- link[match(bars$context, link$context), ]
+  arrows <- lapply(seq_len(nrow(bars)), function(i) {
+    y <- bars$y[i]
+    from <- icon[["left"]] + icon[["width"]] + 1.4
+    list(msp_page_arrow(c(bars$end[i] + 2.1, 95), c(y, y)),
+      msp_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 10, 6),
+      if (is.na(link$bend[i])) msp_page_arrow(c(from, 170), c(y, y)) else
+        msp_page_arrow(c(from, link$bend[i], link$bend[i], 170), c(y, y, link$y[i], link$y[i])))
+  })
+  ticks <- data.frame(genes = c(0, 50, 100), label = c("0", "", "100"))
+  ticks$x <- zero + ticks$genes * gene
+  type <- function(...) ggplot2::geom_text(..., inherit.aes = FALSE, size = 7, size.unit = "pt", vjust = 0,
+    family = manuscript_panel_font)
+  axis_line <- msp_pt_to_linewidth(MSP_AXIS_PT)
+  p <- msp_page(171, 154, c(unlist(arrows, recursive = FALSE),
+      list(msp_page_text("gene x lipid", 106.2, 8.8, hjust = .5), msp_page_text("correlations", 106.2, 18.4, hjust = .5)))) +
+    ggplot2::geom_rect(data = bars, ggplot2::aes(xmin = zero, xmax = end, ymin = y - 9.02, ymax = y + 9.02, fill = context),
+      inherit.aes = FALSE) +
     ggplot2::scale_fill_manual(values = ZONATION_GONAD_COLORS, guide = "none") +
-    ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0, .19))) + ggplot2::scale_y_discrete(labels = labels) +
-    ggplot2::labs(x = "Selected genes", y = NULL) + msp_theme(7.5) + ggplot2::theme(axis.ticks.y = ggplot2::element_blank())
-  msp_panel(p, counts, 42, 58)
+    type(data = bars, ggplot2::aes(end - 1, y + 2.5, label = n_genes), colour = "white", hjust = 1) +
+    ggplot2::annotate("segment", x = c(zero, zero), xend = c(zero, zero + 100 * gene), y = c(15.4, axis), yend = c(axis, axis),
+      linewidth = axis_line, lineend = "square") +
+    ggplot2::geom_segment(data = ticks, ggplot2::aes(x, axis, xend = x, yend = axis + 1.5), inherit.aes = FALSE,
+      linewidth = axis_line) +
+    type(data = ticks, ggplot2::aes(x, axis + 7.3, label = label)) +
+    type(data = data.frame(x = 34.5, y = axis + 14.6, label = "Gene no."), ggplot2::aes(x, y, label = label))
+  msp_panel(p, counts, msp_page_mm(171), msp_page_mm(154), "transparent")
 }
 
 msp_zone_classes <- function(io, paths) {
@@ -183,7 +242,9 @@ msp_zone_classes <- function(io, paths) {
 
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
-    x = c(22.6, 69.4, 22.6, 69.4), y = c(52.6, 52.6, 25.2, 25.2))  # mm; rows 4 mm apart (James, 21 Dec; was 9.6 mm for lobule wedges)
+    # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5. Rows 4 mm
+    # apart (James, 21 Dec).
+    x = c(22.6, 69.4, 22.6, 69.4), y = c(52.6, 52.6, 25.2, 25.2))
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
   genes$text <- "white"
   wrap <- function(s) {
@@ -201,7 +262,7 @@ msp_zonal_boxes <- function(io, paths) {
       length(unique(data$n_animals)) == 1L)
     data <- data[order(-abs(data$r_new)), ]
     k <- seq_len(nrow(data))
-    data$box_x <- g$x + c(-1, 0, 1, -1, 0, 1)[k] * 15.1
+    data$box_x <- g$x + c(-1, 0, 1, -1, 0, 1)[k] * 15.35  # boxes wide enough for "LPE(O-20:0)" at 7 pt
     data$box_y <- g$y - 10.6 - c(0, 0, 0, 1, 1, 1)[k] * 7
     data$gene_x <- g$x
     data$gene_y <- g$y
@@ -212,22 +273,30 @@ msp_zonal_boxes <- function(io, paths) {
     data
   }))
   key <- data.frame(x = c(.5, 27), xend = c(6.5, 33), y = 1.6, correlation_sign = c("Positive r", "Negative r"))
-  boxes <- msp_round_box(transform(nodes, x = box_x, y = box_y), width = 14.4, height = 6.2, radius = 1)
+  boxes <- msp_round_box(transform(nodes, x = box_x, y = box_y), width = 14.85, height = 6.2, radius = 1)
   plot <- ggplot2::ggplot() +
-    ggplot2::geom_segment(data = nodes, ggplot2::aes(gene_x, gene_y - 2.6, xend = box_x, yend = box_y + 3.1, linetype = correlation_sign), linewidth = .25) +
-    ggplot2::geom_polygon(data = boxes, ggplot2::aes(x, y, group = box, fill = fill), colour = "black", linewidth = .15) +
+    ggplot2::geom_segment(data = nodes, ggplot2::aes(gene_x, gene_y - 2.6, xend = box_x, yend = box_y + 3.1, linetype = correlation_sign), linewidth = .24) +
+    ggplot2::geom_polygon(data = boxes, ggplot2::aes(x, y, group = box, fill = fill), colour = "black", linewidth = .14) +
     ggplot2::geom_text(data = nodes, ggplot2::aes(box_x, box_y, label = display_label, colour = text),
-      size = 6.5, size.unit = "pt", lineheight = .88, family = manuscript_panel_font) +
-    ggplot2::geom_polygon(data = msp_ellipse(genes, 7.6, 2.7), ggplot2::aes(x, y, group = gene, fill = fill), colour = "black", linewidth = .25) +
+      size = 7, size.unit = "pt", lineheight = .84, family = manuscript_panel_font) +
+    ggplot2::geom_polygon(data = msp_ellipse(genes, 7.6, 2.7), ggplot2::aes(x, y, group = gene, fill = fill), colour = "black", linewidth = .24) +
     ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = gene, colour = text),
-      size = 8, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
-    ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = xend, yend = y, linetype = correlation_sign), linewidth = .25) +
+      size = 7.6, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
+    ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = xend, yend = y, linetype = correlation_sign), linewidth = .24) +
     ggplot2::geom_text(data = key, ggplot2::aes(xend + 1, y, label = correlation_sign), hjust = 0,
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_linetype_manual(values = c(`Positive r` = "solid", `Negative r` = "22"), guide = "none") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
-    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 55.9), expand = FALSE) + ggplot2::theme_void(base_family = manuscript_panel_font)
-  msp_panel(plot, list(pairs = nodes, representative_genes = genes), 92, 55.9)
+    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 55.9), expand = FALSE, clip = "off") +
+    ggplot2::theme_void(base_family = manuscript_panel_font)
+  # The female slice of the lobule above the male one, meeting at the central vein: the key to the four colours.
+  wedges <- list(
+    msp_lobule_wedge(15.95, 70.14, 53.7, 13.98, msp_wedge_colours("Ovaries"), boundary = c(.551, .424),
+      label_at = c(PC = .305, PP = .76), vein = c(5.32, 8.16)),
+    msp_lobule_wedge(15.95, 74.87, 53.7, 13.98, msp_wedge_colours("Testes"), towards = "down", boundary = c(.551, .362),
+      label_at = c(PC = .236, PP = .67), vein = c(5.32, 8.16)))
+  msp_panel(msp_page(276, 152, wedges, plot, c(26, 0, 247.58, 150.45)), list(pairs = nodes, representative_genes = genes),
+    msp_page_mm(276), msp_page_mm(152), "transparent")
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {

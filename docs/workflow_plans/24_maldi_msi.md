@@ -98,6 +98,7 @@ One core per sex from Experiment 4: female core 05 and male core 02, the cores c
 - **FISH image of record.** The copy of `Image_20260612_FISH_postMALDI_15.tif` inside `James_Expt4_update.tar` reproduces the stored `fish_Cyp2e1` and `fish_Cyp2f2` of every pixel exactly. The copy in `Expt4_new/FISH_images/` differs (its Cyp2f2 channel is about a third as bright) and does not; `derive_expt4_fig4ij.py` stops unless the FISH it reads reproduces the stored values.
 - **Pixel grid.** Rows and columns are (spatial − minimum) / 15 rounded. The notebook floors the same quotient, which leaves empty rows wherever floating point puts a pixel a hair under an integer; rounding removes them without moving any pixel by more than its own width.
 - **Core size.** At the 15 µm pitch each core holds about 5 mm of tissue across (6 mm punch).
+- **Frame and caption.** Part of the panels since 23 December 2026; they had been drawn in Illustrator. The tiles kept their size and place.
 
 Source data: `Figure4IJ_display.csv` gives, per panel, core and row, the display limits and the square cut from the core; the pixels are in `data/maldi_msi/expt4/figure4ij_cores.npz`.
 

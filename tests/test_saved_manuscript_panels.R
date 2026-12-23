@@ -44,6 +44,17 @@ stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
+# Figures 3A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 3B shows
+# the network of S14A, with every node on its own free place.
+fig3 <- lapply(c("3A", "3B", "3C"), msp_networks, io = io, paths = paths)
+pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
+stopifnot(identical(pages, cbind(c(249, 192), c(199, 55), c(289, 148))))
+network <- fig3[[2L]]$data
+apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
+clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, network$nodes$height)
+stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
+  sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
+
 for (label in c("3F", "3G", "3J", "3K", "5F")) {
   validation <- msp_networks(label, io, paths)$data
   n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 755L, `3K` = 755L, `5F` = 325L)

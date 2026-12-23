@@ -115,7 +115,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/` |
+| `panels/Figure4B.pdf` | Figure 4B, as promoted to `results/figure_panels/Figure4/`. Since 23 December 2026 with the RNA-FISH heading row, on a transparent page of 152 × 223 pt at the size used in Figure 4; the slide and scanner pictures in that row are added in Illustrator |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |

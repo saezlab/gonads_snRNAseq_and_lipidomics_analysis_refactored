@@ -129,14 +129,17 @@ msp_type_rules <- function(plot) {
   plot
 }
 
-manuscript_panel_graphics <- function(plot, stem, width, height) {
+# bg: page background, white unless the panel says otherwise. Pages from msp_page() are transparent, because they
+# reach over a panel letter or the empty margin of a neighbouring panel.
+manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
+  if (is.null(bg)) bg <- "white"
   plot <- msp_reference_lines_on_top(plot)
   devices <- list(pdf = manuscript_panel_pdf)
   if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
   for (index in seq_along(devices)) {
     ggplot2::ggsave(files[index], plot, width = width, height = height,
-      units = "mm", device = devices[[index]], bg = "white")
+      units = "mm", device = devices[[index]], bg = bg)
   }
   if ("svg" %in% names(devices)) manuscript_panel_merge_svg_labels(paste0(stem, ".svg"))
   invisible(files)
@@ -271,9 +274,9 @@ msp_require <- function(data, columns, key = NULL) {
   invisible(data)
 }
 
-msp_panel <- function(plot, data, width, height) {
+msp_panel <- function(plot, data, width, height, bg = "white") {
   if (is.data.frame(data)) data <- list(points = data)
-  list(plot = plot, data = data, width = width, height = height)
+  list(plot = plot, data = data, width = width, height = height, bg = bg)
 }
 
 msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE) {
@@ -292,3 +295,144 @@ msp_ellipse <- function(nodes, x_radius, y_radius) {
   corners$y <- corners$y + y_radius * rep(sin(theta), nrow(nodes))
   corners
 }
+
+# Furniture around a plot: lobule wedges, headings, brackets and connecting arrows. These were drawn by hand in
+# Illustrator until 23 December 2026, when James asked for every panel to be a link to this repository. They are
+# grid grobs, laid out like the artwork they replace: in points (1/72 inch) from the top left corner of the page,
+# x to the right and y down, as Illustrator shows them. Text drawn here is not reached by msp_type_rules(), so it is
+# given at 7-9 pt; the exceptions, all taken over from the artwork, are the 12 pt headings of 4C and 4D and the 5 pt
+# "CV" inside the veins of 4A.
+msp_x <- function(v) grid::unit(v, "bigpts")
+msp_y <- function(v) grid::unit(1, "npc") - grid::unit(v, "bigpts")
+msp_lwd <- function(pt) pt * 96 / 72  # grid line width for a line of pt points
+
+# x, y: start (hjust = 0), middle (.5) or end (1) of the baseline.
+msp_page_text <- function(label, x, y, size = 8, colour = "black", face = "plain", hjust = 0) {
+  grid::textGrob(label, msp_x(x), msp_y(y), hjust = hjust, vjust = 0,
+    gp = grid::gpar(fontsize = size, col = colour, fontface = face, fontfamily = manuscript_panel_font))
+}
+
+msp_page_line <- function(x, y, line = .4, colour = "black") {
+  grid::linesGrob(msp_x(x), msp_y(y), gp = grid::gpar(col = colour, lwd = msp_lwd(line), lineend = "butt", linejoin = "mitre"))
+}
+
+# Square bracket: a vertical line at x between the two values of y, with a short arm at each end (arm < 0: to the left).
+msp_page_bracket <- function(x, y, arm = 2.435, line = .4) {
+  msp_page_line(c(x + arm, x, x, x + arm), rep(y, each = 2L), line)
+}
+
+# Line through the given corners, ending in a filled arrowhead whose tip is the last corner.
+msp_page_arrow <- function(x, y, line = .4, head = 2.76, half = 1.6) {
+  n <- length(x)
+  step <- c(x[n] - x[n - 1L], y[n] - y[n - 1L])
+  step <- step / sqrt(sum(step^2))
+  base <- c(x[n], y[n]) - head * step
+  grid::grobTree(msp_page_line(c(x[-n], base[1L] + .2 * step[1L]), c(y[-n], base[2L] + .2 * step[2L]), line),
+    grid::polygonGrob(msp_x(c(x[n], base[1L] + c(-1, 1) * half * step[2L])),
+      msp_y(c(y[n], base[2L] + c(1, -1) * half * step[1L])), gp = grid::gpar(fill = "black", col = NA)))
+}
+
+# Female or male symbol in strokes, 7.5 pt tall; x, y is the centre of its ring. See msp_sex_symbol() for why it is
+# not set as text; that one is placed inside a plot, this one on the page.
+msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
+  female <- sex == "female"
+  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(line), lineend = "square", linejoin = "mitre")
+  strokes <- if (female) list(x = c(0, 0, -1.9, 1.9), y = c(1.92, 5.5, 3.69, 3.69), id = c(1, 1, 2, 2)) else
+    list(x = c(.79, 2.35, -.08, 2.35, 3.01), y = c(-1.83, -5.3, -4.11, -5.3, -2.67), id = c(1, 1, 2, 2, 2))
+  grid::grobTree(grid::circleGrob(msp_x(x), msp_y(y), grid::unit(if (female) 1.92 else 1.985, "bigpts"), gp = gp),
+    grid::polylineGrob(msp_x(x + strokes$x), msp_y(y + strokes$y), id = strokes$id, gp = gp))
+}
+
+# A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
+# the two shades of one sex (Figures 4A, 4C, 5A and 5D).
+#   x, y       the corner at the central vein, on the long side of the slice
+#   length     along the long side; width: across the slice
+#   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")
+#   towards    where the portal end points: "up", "down", "left" or "right"
+#   long_side  the side with the vein: "left" or "right" of an upright slice, "top" or "bottom" of a lying one
+#   boundary   where the pericentral zone ends on the long and on the short side, and short: where the slice ends on
+#              the short side; both as fractions of the length
+#   zones      one of the two zones alone, or both
+#   labels     names written in the zones (NA for none), centred at the fractions label_at of the length
+#   vein       radii across and along the slice of the dashed arc around the central vein, or NULL
+#   vein_label letters stacked inside that arc, at the 5 pt that fit there
+msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_side = "right",
+                             boundary = c(.53, .41), short = .875, zones = c("PC", "PP"), labels = zones,
+                             label_at = c(PC = .27, PP = .75), label_size = 7, label_across = .53,
+                             vein = NULL, vein_label = NULL) {
+  stopifnot(all(zones %in% c("PC", "PP")), all(c("PC", "PP") %in% names(colours)))
+  along <- list(up = c(0, -1), down = c(0, 1), left = c(-1, 0), right = c(1, 0))[[towards]]
+  across <- list(left = c(1, 0), right = c(-1, 0), top = c(0, 1), bottom = c(0, -1))[[long_side]]
+  stopifnot(sum(along * across) == 0)
+  # Page position of a point given along and across the slice, both measured from the corner x, y.
+  at_x <- function(a, b) msp_x(x + a * along[1L] + b * across[1L])
+  at_y <- function(a, b, down = 0) msp_y(y + a * along[2L] + b * across[2L] + down)
+  # The two curved edges, from the long to the short side, as cubic curves with the control points of the artwork.
+  edge <- function(long, short, cross, drop) {
+    t <- seq(0, 1, length.out = 33L)
+    curve <- function(p) (1 - t)^3 * p[1L] + 3 * (1 - t)^2 * t * p[2L] + 3 * (1 - t) * t^2 * p[3L] + t^3 * p[4L]
+    list(a = length * curve(short + (long - short) * c(1, drop, 0)), b = width * curve(c(0, cross, 1)))
+  }
+  outer <- edge(1, short, c(.406, .734), c(.83, .474))
+  inner <- edge(boundary[1L], boundary[2L], c(.47, .79), c(.865, .482))
+  area <- function(a, b, fill) grid::polygonGrob(at_x(a, b), at_y(a, b), gp = grid::gpar(fill = fill, col = NA))
+  parts <- list()
+  # With both zones the periportal one is drawn as the whole slice, so that no gap shows along the boundary.
+  if ("PP" %in% zones) parts <- c(parts, list(if ("PC" %in% zones)
+    area(c(0, outer$a, 0), c(0, outer$b, width), colours[["PP"]]) else
+    area(c(inner$a, rev(outer$a)), c(inner$b, rev(outer$b)), colours[["PP"]])))
+  if ("PC" %in% zones) parts <- c(parts, list(area(c(0, inner$a, 0), c(0, inner$b, width), colours[["PC"]])))
+  if (!is.null(vein)) {
+    angle <- seq(0, pi / 2, length.out = 33L)
+    parts <- c(parts, list(grid::linesGrob(at_x(vein[2L] * cos(angle), vein[1L] * sin(angle)),
+      at_y(vein[2L] * cos(angle), vein[1L] * sin(angle)),
+      gp = grid::gpar(col = "white", lwd = msp_lwd(1), lty = "22", lineend = "butt"))))
+  }
+  # Capitals are .716 of the type size tall in Arial, so a baseline .358 lower centres them.
+  white_text <- function(label, a, b, size, down = 0) grid::textGrob(label, at_x(a, b), at_y(a, b, down + .358 * size),
+    vjust = 0, gp = grid::gpar(col = "white", fontsize = size, fontfamily = manuscript_panel_font))
+  for (i in seq_along(zones)) if (!is.na(labels[i])) {
+    parts <- c(parts, list(white_text(labels[i], label_at[[zones[i]]] * length, label_across * width, label_size)))
+  }
+  if (!is.null(vein_label)) {
+    down <- 4 * (seq_along(vein_label) - (length(vein_label) + 1) / 2)
+    parts <- c(parts, lapply(seq_along(vein_label), function(i)
+      white_text(vein_label[i], .41 * vein[2L], .3 * vein[1L], 5, down[i])))
+  }
+  do.call(grid::grobTree, parts)
+}
+
+msp_wedge_colours <- function(gonad) {
+  stats::setNames(unname(ZONATION_GONAD_COLORS[paste0(if (gonad == "Ovaries") "O" else "T", c("PC", "PP"))]), c("PC", "PP"))
+}
+
+# Small correlation-matrix icon: a grid of empty cells, x, y at its top left corner.
+msp_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, colour = "black") {
+  across <- x + width * seq(0, 1, length.out = columns + 1L)
+  down <- y + height * seq(0, 1, length.out = rows + 1L)
+  grid::segmentsGrob(msp_x(c(across, rep(x, rows + 1L))), msp_y(c(rep(y, columns + 1L), down)),
+    msp_x(c(across, rep(x + width, rows + 1L))), msp_y(c(rep(y + height, columns + 1L), down)),
+    gp = grid::gpar(col = colour, lwd = msp_lwd(line), lineend = "square"))
+}
+
+# A page of width x height points holding furniture (a list of the grobs above) and, if given, a plot in the region
+# c(left, top, width, height). The plot is drawn exactly as it would be on a page of its own of that size. Without a
+# plot, layers can be added to the page itself: its data units are the same points, y counted down from the top.
+# Save with msp_page_mm() of the same width and height and a transparent background.
+msp_page <- function(width, height, furniture = list(), plot = NULL, region = NULL) {
+  bare <- ggplot2::theme(plot.background = ggplot2::element_blank(), plot.margin = ggplot2::margin())
+  page <- ggplot2::ggplot() + ggplot2::theme_void(base_family = manuscript_panel_font) + bare +
+    ggplot2::scale_x_continuous(limits = c(0, width), expand = c(0, 0)) +
+    ggplot2::scale_y_reverse(limits = c(height, 0), expand = c(0, 0)) +
+    ggplot2::coord_cartesian(clip = "off") + ggplot2::geom_blank(data = data.frame(x = 0, y = 0), ggplot2::aes(x, y)) +
+    ggplot2::annotation_custom(do.call(grid::grobTree, furniture))
+  if (is.null(plot)) return(page)
+  page + patchwork::inset_element(plot + ggplot2::theme(plot.background = ggplot2::element_blank()),
+      left = msp_x(region[1L]), top = msp_y(region[2L]), right = msp_x(region[1L] + region[3L]),
+      bottom = msp_y(region[2L] + region[4L]), align_to = "full", clip = FALSE) +
+    patchwork::plot_annotation(theme = bare)
+}
+
+# Points to the millimetres msp_panel() takes. The PDF device cuts a page down to whole points; the hundredth added
+# here keeps rounding in the conversion from costing one.
+msp_page_mm <- function(points) (points + .01) / 72 * 25.4

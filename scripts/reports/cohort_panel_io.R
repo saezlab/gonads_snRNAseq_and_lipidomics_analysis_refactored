@@ -38,7 +38,8 @@ cohort_publish <- function(result, output) {
     if (is.null(section)) section <- result$section
     stem <- file.path(section, "panels", paste0("Figure", panel))
     dir.create(dirname(file.path(staging, stem)), recursive = TRUE, showWarnings = FALSE)
-    graphics <- manuscript_panel_graphics(rendered$plot, file.path(staging, stem), rendered$width, rendered$height)
+    graphics <- manuscript_panel_graphics(rendered$plot, file.path(staging, stem), rendered$width, rendered$height,
+      rendered$bg)
     outputs <- c(outputs, file.path(dirname(stem), basename(graphics)))
     write_panel_sources(panel, section, rendered$data)
   }

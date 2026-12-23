@@ -109,7 +109,8 @@ scored profiles are checked against the paired mouse roster used by
 
 - 4A divides each zone's count by **all** hepatocyte nuclei from that mouse.
   The exported tests compare gonadal groups per zone with two-sided
-  Wilcoxon rank-sum tests. This is the quantitative component beside the cartoon.
+  Wilcoxon rank-sum tests. The lobule wedges that name the four rows were drawn in
+  Illustrator until 23 December 2026 and are now part of the panel.
 - S18B verifies the assignment from globally standardised PC and PP UCell scores.
   It uses only scorable nuclei for the histogram and separately counts unassigned nuclei.
 - S18C takes the ten most zone-specific detected candidates per pole using

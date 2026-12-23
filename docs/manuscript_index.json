@@ -497,7 +497,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/factor_enrichment_gonadal.RData"
       ],
       "producer": "saved_manuscript_panels",
-      "note": "The two quantitative components use the selected HDF5 model and the saved gonadal enrichment fit. The correlation schematic is an assembly asset."
+      "note": "The heatmap and the bars use the selected HDF5 model and the saved gonadal enrichment fit. The script also draws the correlation schematic, in the layout of the Figure 3 artwork."
     },
     {
       "refs": [
@@ -515,9 +515,10 @@
       "assets": [
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv",
+        "support/Fig3B_network_layout.csv"
       ],
-      "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction.",
+      "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction. Node positions were read off the Figure 3 artwork; nodes that are new since then are placed beside their neighbours.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -880,7 +881,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5B_selected_gene_counts.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
       ],
-      "note": "The bars reproduce the saved counts by gonad and zone. The correlation design schematic is an assembly asset.",
+      "note": "The bars reproduce the saved counts by gonad and zone. The arrows and correlation-matrix icons that lead to 5C are part of the panel since 23 December 2026.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -4379,12 +4380,12 @@
       "15": "a7bee5d35a437555ff767816e09b03f642530576a3edce33b9533aea45fbc4dc",
       "16": "28423e4358618e82d0d9835eeacc8616b950f6e9bbadb6ad09debf3104935bc9",
       "17": "a06bcc9be3ec3dfbb44d9147b700193f2058cc9becf7ad3de43b48ea70ec0439",
-      "18": "73ca63d2186c046f3bac88dcd8583d31e6e8a616b1d65b2570078a0719aee53e",
-      "19": "fd6f9a755e07302b99c00a8ac2713322f0af972f9a21bea8828c2d104dbaee2d",
-      "23": "7ec1456fe227a0ff13577712ca1800ec2e65d7ba85743b5719fccb00c4d6bb58",
-      "24": "eeb731034a7757f9a0fe2e95d41797c085773983b28b7b82b2e9fd13bbee2c10",
+      "18": "d5597f9bc9754117fe624f5c34f019ba7c584f0cbdf8d1370a7e8fd8fc2b0c3c",
+      "19": "ed3e51d3a82abf2d515bd08690f65680b577f5cdacb5499e860986d8e92a8a5b",
+      "23": "6963be38871a132f10e1191462e968ac8a57bd0abc554719a9267aa1b6c61eb6",
+      "24": "3d66bccfd79381126968ef7af424375b308ea6a83a57e29db5dfd824c3f2da2a",
       "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
-      "26": "99f3cec962d4d2ba584db6cd70861380e306bc800663cac5c1653e5053967c03",
+      "26": "15240fd4ff8ccbfbf1067c10d23fe74cdf1469ec809599868b0043036ab68be2",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
@@ -4412,15 +4413,15 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "6c1a496060aa1932c52f709d0e4e2cb69819055b5755d47782f240aa34af6361",
+      "6BE_revised": "01dfadc81ed4cedd5b39b8d5242fdfdade5fb8ae3d49fc32aa15328bf748ef25",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "621eed0a711291b444d705b7a18cadc1d4b6b1c822507616f768e04272968b97",
+      "MOON_MANUSCRIPT": "08de969ec9af4b4e71fc6d3245e000ba102f38ed7ae2068e6551dd6e77c00067",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "7f11923d536a52db71d3922a9bb11ad72968ea75212c158c1f67d60a256655fb"
+      "saved_manuscript_panels": "442ea24278ff6272e5887d62d66da43bb905b0deaee87db1092d4d56bb9495ee"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

@@ -4,7 +4,7 @@
 usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
 reads  <parts_dir>/*.map.npz from fish_zone_segment.py (label 0 background,
        1 excluded tissue, 2 PC, 3 PP; 5.2 um/px)
-writes <out_prefix>.pdf       full panel: black rectangle with a
+writes <out_prefix>.pdf       full panel: heading row, black rectangle with a
                                         3 mm field of every section + dot plot below
        <out_prefix>_plot.pdf  dot plot only
        <out_prefix>_points.csv, <out_prefix>_summary.csv, <out_prefix>_fields.csv
@@ -25,6 +25,9 @@ medians). Open circles = GDX. PC = 100 - PP of the analysed tissue (two-probe
 local-z rule). The p value is the Welch test in segment_tests.csv (GDX vs male
 sham, all animals); the script recomputes it and stops if the two disagree, and
 checks every map's % PP against segment_per_slide.csv.
+The heading row (RNA-FISH, two arrows, "zones") leaves room for the pictures of a
+slide and of the slide scanner, which are added in Illustrator; its page is
+transparent so that it cannot hide them.
 """
 import os
 import re
@@ -140,33 +143,34 @@ CH, CW = comp.shape[:2]
 
 
 # ---------------------------------------------------------------- drawing
-def draw_plot(ax, fs):
+def draw_plot(ax, fs, k=1):
+    """Dot plot with type of fs points; k scales the points and the lines that carry data."""
     rng = np.random.default_rng(1)
     for i, (grp, z) in enumerate(rows):
         col = PAL[grp][0 if z == "PC" else 1]
         d = pts.loc[pts.row == i]
         y = YPOS[i] + rng.uniform(-0.15, 0.15, len(d))
-        ax.scatter(d.pct_area, y, s=14, linewidths=1.0,  # 20% smaller diameter than s=22 (21 Dec)
+        ax.scatter(d.pct_area, y, s=14 * k ** 2, linewidths=1.0 * k,  # 20% smaller diameter than s=22 (21 Dec)
                    zorder=3,
                    facecolors="white" if grp == "m_g_v" else col, edgecolors=col)
         m = summ.loc[summ.row == i, "mean_pct"].iloc[0]
-        ax.plot([m, m], [YPOS[i] - 0.38, YPOS[i] + 0.38], color=col, lw=1.6, zorder=2)
+        ax.plot([m, m], [YPOS[i] - 0.38, YPOS[i] + 0.38], color=col, lw=1.6 * k, zorder=2)
     ax.set_yticks(YPOS)
     ax.set_yticklabels([GLAB[g] for g, _ in rows])
     for t, (grp, z) in zip(ax.get_yticklabels(), rows):
         t.set_color(PAL[grp][0 if z == "PC" else 1])
-    ax.tick_params(axis="y", length=0, pad=2)
+    ax.tick_params(axis="y", length=0, pad=2 * k)
     for z, ys in (("PC", YPOS[:3]), ("PP", YPOS[3:])):
         ax.text(-0.40, 1 - (np.mean(ys) + 0.6) / (YPOS[-1] + 1.2), z, transform=ax.transAxes,
                 ha="center", va="center", rotation=90, fontsize=fs, fontweight="bold")
     ax.set_ylim(YPOS[-1] + 0.6, -0.6)
-    ax.axvline(50, color="0.75", lw=0.5, ls=(0, (2, 2)), zorder=4)  # dashed reference line above the points
+    ax.axvline(50, color="0.75", lw=0.5 * k, ls=(0, (2, 2)), zorder=4)  # dashed reference line above the points
     ax.set_xlabel("% analysed tissue area")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     x = pts.pct_area.max() + 0.6
     ya, yb = YPOS[rows.index(("m_s_v", "PP"))], YPOS[rows.index(("m_g_v", "PP"))]
-    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5, clip_on=False)
+    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5 * k, clip_on=False)
     ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs, clip_on=False)
     ax.set_xlim(41, 59)
     ax.set_xticks([45, 50, 55])
@@ -179,36 +183,51 @@ FS = 7.5
 plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
                      "axes.linewidth": 0.2, "xtick.major.width": 0.2, "ytick.major.width": 0.2})
 
-# full panel
-fig_w = 62 / 25.4
-left, right = 0.27, 0.97
-img_w = (right - left) * fig_w
-img_h = img_w * CH / CW
-plot_h = 50 / 25.4
-plot_right = 0.83                       # room for the p value right of the axis
-fig_h = img_h + plot_h + 0.12
-fig = plt.figure(figsize=(fig_w, fig_h))
-img_left = (left + plot_right) / 2 - (right - left) / 2   # image centred over the dot-plot axes, same size
-axi = fig.add_axes([img_left, 1 - (img_h + 0.04) / fig_h, right - left, img_h / fig_h])
+# Full panel: a page of 152 x 223 pt laid out in points from its top left corner. Below the heading row it is the
+# former 62 mm page at the 82.8% at which that had been placed in Figure 4 (James's request of 23 December 2026 that
+# panels are linked at 100%), but with type at 7 pt, the least the paper allows, instead of the 6.2 pt it came to.
+PAGE_W, PAGE_H = 152, 223
+K, FS_PANEL = 0.8285, 7
+fig = plt.figure(figsize=(PAGE_W / 72, PAGE_H / 72))
+
+
+def axes_at(x, y, width, height):
+    return fig.add_axes([x / PAGE_W, 1 - (y + height) / PAGE_H, width / PAGE_W, height / PAGE_H])
+
+
+page = axes_at(0, 0, PAGE_W, PAGE_H)
+page.set(xlim=(0, PAGE_W), ylim=(PAGE_H, 0))
+page.set_axis_off()
+page.text(60.9, 8, "RNA-FISH", fontsize=8)
+for x in (54.4, 90.5):                  # slide -> scanner, scanner -> zones
+    page.plot([x, x + 9], [23.8, 23.8], color="k", lw=0.4, solid_capstyle="butt")
+    page.fill([x + 12.17, x + 8.71, x + 8.71], [23.8, 21.8, 25.8], color="k", lw=0)
+page.text(104.4, 26.1, "zones", fontsize=8)
+
+axi = axes_at(29.12, 48.39, 101.92, 101.92 * CH / CW)      # centred over the dot-plot axes
 axi.imshow(comp, interpolation="none", aspect="equal")
 axi.set_axis_off()
 for r_i, grp in enumerate(GROUPS):
     yc = (gap + r_i * (h + gap) + h / 2) / CH
-    axi.text(-0.03, 1 - yc, GLAB[grp], transform=axi.transAxes, ha="right", va="center", fontsize=FS)
-# scale bar in the empty last cell of the GDX row
+    axi.text(-0.03, 1 - yc, GLAB[grp], transform=axi.transAxes, ha="right", va="center", fontsize=FS_PANEL)
+# scale bar in the empty last cell of the GDX row, a little left of its middle so that the label clears the edge
 bar = SCALE_MM * 1000 / um
-x1 = CW - gap - w / 2 + bar / 2
+x1 = CW - 1.6 * gap - w / 2 + bar / 2
 yb_ = CH - gap - h / 2
-axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2, solid_capstyle="butt")
-axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS)
-axp = fig.add_axes([left, 0.36 / fig_h, plot_right - left, (plot_h - 0.45) / fig_h])
-draw_plot(axp, FS)
-fig.savefig(f"{out}.pdf", dpi=600)
+axi.plot([x1 - bar, x1], [yb_, yb_], color="white", lw=1.2 * K, solid_capstyle="butt")
+axi.text(x1 - bar / 2, yb_ - h * 0.08, f"{SCALE_MM} mm", color="white", ha="center", va="bottom", fontsize=FS_PANEL)
+axp = axes_at(39.31, 110.13, 81.54, 90.58)
+draw_plot(axp, FS_PANEL, K)
+axp.tick_params(axis="x", length=3.5 * K, pad=3.5 * K)
+axp.tick_params(labelsize=FS_PANEL)
+axp.xaxis.labelpad = 2.4
+axp.xaxis.label.set_size(FS_PANEL)
+fig.savefig(f"{out}.pdf", dpi=600, transparent=True)
 plt.close(fig)
 
 # plot only
 fig, ax = plt.subplots(figsize=(62 / 25.4, 56 / 25.4))
-fig.subplots_adjust(left=left, right=plot_right, top=0.97, bottom=0.18)
+fig.subplots_adjust(left=0.27, right=0.83, top=0.97, bottom=0.18)      # room for the p value right of the axis
 draw_plot(ax, FS)
 fig.savefig(f"{out}_plot.pdf")
 plt.close(fig)

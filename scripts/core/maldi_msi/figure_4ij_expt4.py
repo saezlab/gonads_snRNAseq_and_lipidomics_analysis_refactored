@@ -12,7 +12,7 @@ darker than periportal. The FISH sets display only; the zones of record are the 
 
 The cores were chosen as those closest to their sex's mean per-mouse log2 PC / PP over the four lipids (female 05; male
 02, as close as 04, whose FISH has a fibre across it). Each tile is the same 400 x 400 MALDI-pixel square (6.0 mm)
-centred on the core; scale bars are 500 um.
+centred on the core; scale bars are 500 um. A frame and a caption under the tiles say what each panel shows.
 
 Usage: python figure_4ij_expt4.py INPUT_NPZ OUTPUT_DIR
 """
@@ -29,6 +29,8 @@ SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
+CAPTION = {"Figure4I": "SEX AND ZONATION BIAS", "Figure4J": "SEX-INVERTED ZONATION BIAS"}
+PAGE_W, PAGE_H = 183, 286      # points
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 7, "pdf.fonttype": 42})
 
@@ -76,7 +78,7 @@ os.makedirs(os.path.join(OUT, "source_data"), exist_ok=True)
 log = []
 for panel, lipids in PANELS.items():
     rows = ["FISH"] + lipids
-    fig, axes = plt.subplots(len(rows), 2, figsize=(2.6, len(rows) * 1.15 + 0.15))
+    fig, axes = plt.subplots(len(rows), 2, figsize=(PAGE_W / 72, PAGE_H / 72))
     for j, (core, sex) in enumerate(zip(cores, sexes)):
         for i, row in enumerate(rows):
             ax = axes[i, j]
@@ -107,8 +109,13 @@ for panel, lipids in PANELS.items():
                             square_origin_row=int(d[f"origin_{core}"][0]), square_origin_column=int(d[f"origin_{core}"][1]),
                             square_maldi_pixels=int(d["square"]), image_pixels=tile.shape[0],
                             um_per_image_pixel=pixel_um / up if row == "FISH" else pixel_um))
-    plt.subplots_adjust(wspace=0.04, hspace=0.04, left=0.2, right=0.98, top=0.95, bottom=0.01)
-    fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"))
+    # The tiles keep the size and the place they had on the former page of 187.2 x 259.2 pt.
+    plt.subplots_adjust(wspace=0.04, hspace=0.04, left=27.44 / PAGE_W, right=173.46 / PAGE_W, top=1 - 17.96 / PAGE_H,
+                        bottom=1 - 261.61 / PAGE_H)
+    fig.add_artist(plt.Rectangle((0.35 / PAGE_W, 1 - 285.35 / PAGE_H), 182.03 / PAGE_W, 284.89 / PAGE_H, fill=False,
+                                 edgecolor="black", linewidth=0.3, joinstyle="miter", transform=fig.transFigure))
+    fig.text(91.37 / PAGE_W, 1 - 276.6 / PAGE_H, CAPTION[panel], fontsize=9, ha="center", va="baseline")
+    fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
     print("wrote", panel)
 with open(os.path.join(OUT, "source_data", "Figure4IJ_display.csv"), "w", newline="") as f:

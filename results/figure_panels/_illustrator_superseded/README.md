@@ -22,8 +22,10 @@ panels, a moved or relabelled legend. Two (1C, 2D) differ in axis wording.
 
 ## Moved
 
-Still here on 22 December 2026: 2B, 2C, 2D, 3C, 4A, 4C, 4I, 4J and 5B. Figure 1, 3A, 3B and 5A
-are back in `FigureN/`. The list as moved on 21 December:
+Still here on 23 December 2026: **2B, 2C and 2D only.** On 23 December 3C, 4A, 4C, 4I, 4J and
+5B went back to `FigureN/`, because the repo now draws the Illustrator furniture that had been
+added over them by hand, so each can be linked at 100% instead of assembled. Figure 1, 3A, 3B
+and 5A had gone back earlier. The list as moved on 21 December:
 
 Figure 1: 1B, 1C, 1D, 1E, 1F, 1G, 1H
 Figure 2: 2B, 2C, 2D

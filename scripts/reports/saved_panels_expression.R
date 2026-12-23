@@ -215,7 +215,9 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::scale_y_continuous(breaks = seq(-8, 8, 2), labels = msp_sparse_labels(c(-8, -4, 0, 4, 8))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
-  msp_panel(p, d, 64, 61)
+  # The heading names the assay, 12 pt bold like SCI-RNA-SEQ over 4C; the plot keeps the 181 x 172 pt of its own page.
+  heading <- msp_page_text("XENIUM", 67.17, 10.51, 12, face = "bold")
+  msp_panel(msp_page(181, 194, list(heading), p, c(0, 22, 181, 172)), d, msp_page_mm(181), msp_page_mm(194), "transparent")
 }
 
 msp_expression <- function(panel, io, paths) {
