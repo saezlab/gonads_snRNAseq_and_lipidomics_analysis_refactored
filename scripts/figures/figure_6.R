@@ -565,7 +565,7 @@ source("scripts/core/lipid_classes.R")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
 ord6 <- cls_f1[cls_f1 %in% n_cls$lipid_class[n_cls$n >= lipid_class_min_species]]
-stopifnot(length(ord6) %% 2 == 0) # two equal columns of tiles (10 + 10)
+stopifnot(length(ord6) %% 2 == 0) # two equal columns of tiles (9 + 9 since the 22 December deduplication)
 n_half <- length(ord6) / 2
 tile6 <- cls6 %>%
   filter(lipid_class %in% ord6) %>%
@@ -578,7 +578,9 @@ tile6 <- cls6 %>%
     val = round(delta_percentage_points),
     txt = ifelse(val == 0, "0", sub("-", "−", sprintf("%+d", val)))
   )
-# 20 classes split 10 + 10 into two side-by-side columns
+# 18 classes split 9 + 9 into two side-by-side columns. It was 20 (10 + 10) before the
+# 22 December lipid deduplication, which folded FAHFA into FA and left LPI below the
+# five-species minimum; the count is read from the data, not fixed here.
 
 p6d <- ggplot(tile6, aes(x = context, y = row, fill = abs(delta_percentage_points))) +
   geom_tile() + # no cell borders, as in Fig. 3A
