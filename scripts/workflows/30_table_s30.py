@@ -604,6 +604,7 @@ PANELS = [
  ("S16", "D", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS16D"),
  ("S17", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS17A"),
  ("S17", "B", "Liver and body weight, hetKO omics mice (Fig 3H-K)", ["KO_PHENO"], S17B_N, "FigS17B"),
+ ("S17", "C", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS17C"),
  ("S18", "A", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS18A"),
  ("S18", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS18B"),
  ("S18", "C", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS18C"),
