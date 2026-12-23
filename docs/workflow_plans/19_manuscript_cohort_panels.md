@@ -683,7 +683,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
 ```
 
 The mode reads the cleaned whole-liver lipid CSV, sample overview workbook and
-RNA mouse roster. The Testes minus Ovaries fit on the 1,254 original features
+RNA mouse roster. The Testes minus Ovaries fit on the 1,069 deduplicated features
 checks the orientation against the released Workflow 03 limma result for the
 43 shared mice. The comparison sums abundances per mouse within each
 harmonized class and sum composition, then refits on the log2 scale. Human
@@ -712,7 +712,7 @@ the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
 its own left 21 compositions spread over 11 bins, one to three a bin. Pooling
 does not create the chain-length trend: its sign is the same within each class
 taken alone (Spearman rho of the mouse log2 effect against N-acyl carbons,
-Cer +0.22 over 24, SM +0.26 over 21, HexCer +0.53 over 7). Nor does it move
+Cer +0.22 over 24, SM +0.27 over 21, HexCer +0.53 over 7). Nor does it move
 the bands - the mouse maximum is still C22 and the human maximum still C24 -
 but mouse C22 now rests on 8 compositions rather than 3 and human C24 on 11
 rather than 2. The chain range runs to C28 because only ceramides are measured
@@ -730,7 +730,9 @@ mean something Figure 1D's does not. Six of Figure 1D's classes have no human
 match and are not drawn.
 
 The verified replay reproduces all 270 Table S3b rows from James's source and
-matches all 1,254 released mouse log2 effects within `1.3e-14`. Figure S3A
+matches all 1,069 released mouse log2 effects exactly (maximum log2
+difference 0; before the 22 December 2026 deduplication it was 1,254 features
+within `1.3e-14`). Figure S3A
 reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement for the
 menopause comparison.
 The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`

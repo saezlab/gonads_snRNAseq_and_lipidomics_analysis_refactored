@@ -52,7 +52,7 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
 # N-acyl inference applies to all of them, and pooling them is what makes the panel readable:
 # 58 matched compositions rather than SM's 21, over the same bins. It does not manufacture the
 # chain-length trend, which has the same sign in each class on its own (mouse log2FC against
-# N-acyl, Spearman rho: Cer +0.22 of 24, SM +0.26 of 21, HexCer +0.53 of 7), and it does not move
+# N-acyl, Spearman rho: Cer +0.22 of 24, SM +0.27 of 21, HexCer +0.53 of 7), and it does not move
 # the highlighted bins: the mouse maximum is still C22 and the human maximum still C24. What it
 # changes is how much they rest on - mouse C22 goes from 3 species to 8, human C24 from 2 to 11.
 plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
