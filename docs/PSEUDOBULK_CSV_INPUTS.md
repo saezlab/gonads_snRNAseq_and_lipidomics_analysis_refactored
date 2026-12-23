@@ -74,7 +74,7 @@ The commit audit rejects serialized RNA input objects, incomplete/hash-inconsist
 
 ## Local re-export and direct reading
 
-`Rscript scripts/maintenance/export_pseudobulk_csv.R --validate-only` compares the existing exports against all seven original local objects without modifying them or running scientific models. Re-exporting or this source comparison requires the local originals; ordinary CSV reading and scientific default validation do not.
+`Rscript scripts/maintenance/export_pseudobulk_csv.R --validate-only` compares the exports of the five declared roles against their original local objects without modifying them or running scientific models. Re-exporting or this source comparison requires the local originals; ordinary CSV reading and scientific default validation do not.
 
 ```r
 source("scripts/config/analysis_release.R")

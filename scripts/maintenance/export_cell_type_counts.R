@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Export the raw counts layer of the FCG and GDX cell-type pseudobulks as CSV.
 #
-# The seven declared pseudobulk transports (export_pseudobulk_csv.R) carry
+# The declared pseudobulk transports (export_pseudobulk_csv.R) carry
 # zone-level and diet-study profiles. The enzyme-panel analysis (Workflow 26)
 # needs the whole-cell-type FCG profiles (5 cell types x 43 mice) and the
 # gonadectomy hepatocyte profiles (22 vehicle mice) as raw counts, so that

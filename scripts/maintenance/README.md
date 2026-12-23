@@ -9,7 +9,7 @@ Run from the repository root. None of these tools stages, commits or pushes.
 | `verify_repository_organization.py` | Verify available records and mandatory current inputs; report absent external payloads separately |
 | `build_analysis_index.py` | Render the manuscript index and reverse references from the curated mapping, or invoke the full documentation build |
 | `build_workflow_documentation.py` / `--check` / `--check-shared` | Render the workflow and manuscript indices, validate the code snapshot and canon, or check the shared contract from a sparse checkout |
-| `export_pseudobulk_csv.R` | Export or verify seven declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
+| `export_pseudobulk_csv.R` | Export or verify the five declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
 | `build_pseudobulk_input_index.py` | Rebuild the public CSV/JSON input hash index; never includes RDS objects |
 | `repository_paths.py` | Shared Python resolver for original paths in immutable provenance |
 | `replay_manuscript_results.py --scratch results/runs/NAME` | Recompute manuscript workflows into a parallel subsection layout using saved MOFA models and record execution paths and checksums |

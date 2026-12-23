@@ -46,7 +46,7 @@ def main():
     assert len({r["path"] for r in rows}) == len(rows)
     target = ROOT / "docs/provenance/current_input_manifest.csv"
     with target.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     print(f"Public input index: {len(rows)} CSV/JSON/source files across {len(ROLES)} pseudobulk transports; no serialized RNA objects")
 
 

@@ -9,7 +9,7 @@ source("scripts/core/pseudobulk_csv.R")
 args <- commandArgs(trailingOnly = TRUE)
 if ("--help" %in% args) {
   cat("Usage: Rscript scripts/maintenance/export_pseudobulk_csv.R [--validate-only] [--dataset=ROLE]\n",
-      "Exports seven declared pseudobulks to data/RNA/pseudobulk_csv; originals and approved results are preserved.\n",
+      "Exports the five declared pseudobulks to data/RNA/pseudobulk_csv; originals and approved results are preserved.\n",
       "Existing manifests are verified/reused. Local source RDS is required for exact round-trip validation.\n")
   quit(save = "no")
 }
