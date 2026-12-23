@@ -232,11 +232,14 @@ msp_lipid_chains <- function(io, paths, length_only) {
 # Figure S1I: the classes Figure 1D cannot show. Figure 1D's rows are the Workflow 03 class
 # enrichment, which tests a class only when it holds at least lipid_class_min_species species
 # (5, scripts/core/lipid_classes.R; it is the decoupleR minsize, not a drawing rule, so lowering
-# it would change every class score and the BH correction with them). Ten classes fall below it.
+# it would change every class score and the BH correction with them). Nine classes fall below it.
 # The threshold is about how many species the export annotates, not how large their effects are:
-# of these 22 species SHexCer(34:2;O2) has the 7th largest |t| in the whole 1,254-feature
-# lipidome and three Hex3Cer species are inside the top 15%, while others are flat. The panel
-# shows all of them with their rank, so both halves of that are visible.
+# of these 21 species SHexCer(34:2;O2) has the 6th largest |t| in the whole 1,069-feature
+# lipidome and two of the three Hex3Cer species are inside the top 15% (the third is just
+# outside, rank 164 of 1,069), while others are flat. The panel shows all of them with their
+# rank, so both halves of that are visible.
+# (Before the 22 December deduplication, Workflow 49, this read ten classes, 22 species, 7th
+# largest |t| in 1,254 features and all three Hex3Cer species inside the top 15%.)
 # Uridine-5-diphosphoacetylglucosamine is a nucleotide sugar, not a lipid; it is in the export
 # and so in this panel, under its usual abbreviation.
 msp_sparse_lipid_classes <- function(io, paths) {
