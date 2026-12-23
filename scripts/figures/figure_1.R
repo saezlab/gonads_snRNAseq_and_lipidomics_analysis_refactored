@@ -344,8 +344,20 @@ lp1c <- place_labels(
   width = w1c, height = h1c, fontsize = 7.5,
   r_in = 0.008, pad_in = 0.008, seg_pad_in = 0.004,
   seg_pts = data.frame(x = 1e6, y = 1e6),
-  # as in the assembled panel: ovary labels up-right, testis labels down-left
-  angles = lapply(lab1c$direction, function(d) if (d == "Ovaries") seq(0, 110, 5) else seq(180, 290, 5))
+  # Leaders point away from the cloud centre. Ovary points sit at x < 0 and testis
+  # points at x > 0, so the assembled panel's sectors (ovary up-right 0-110, testis
+  # down-left 180-290, kept until 2026-12-23) sent every red leader rightward and
+  # every blue leader leftward, and the two colours reached across each other.
+  # Mirroring the same 110-degree spans outward removes that by construction.
+  # place_labels takes the first feasible angle in the list, so order is preference.
+  # The leading block keeps red leaders in the upper half and blue in the lower half,
+  # which is what stops them reaching across each other; the trailing block is a
+  # fallback so a long label (TG(16:0_15:2_22:6)) still has a position rather than
+  # aborting the script.
+  angles = lapply(lab1c$direction, function(d) {
+    if (d == "Ovaries") c(seq(25, 115, 5), seq(120, 160, 5), seq(0, 20, 5))
+    else c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5))
+  })
 )
 lp1c$direction <- lab1c$direction[match(lp1c$label, lab1c$ID)]
 p1c <- p1c +
