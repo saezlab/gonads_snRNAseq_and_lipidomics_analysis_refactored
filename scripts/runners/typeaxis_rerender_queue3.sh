@@ -9,10 +9,10 @@
 #             not in the for_aurelien_20261204 handoff.
 #   p14       the three pseudobulk objects are off-repo under ../misc/data/*_sci/
 #             (recorded as a source-data gap for task 21 Dec #18).
-cd /omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 R=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript
 W=scripts/workflows/19_manuscript_cohort_panels.R
-L=results/runs/typeaxis_20261221_logs
+L=results/runs/typeaxis_20261221_logs; mkdir -p "$L"
 summary=$L/SUMMARY3.txt
 echo "queue3 started $(date -Is)" >> "$summary"
 go () {  # name output -- command...

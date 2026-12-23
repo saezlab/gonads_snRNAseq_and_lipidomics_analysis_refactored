@@ -5,10 +5,10 @@
 # with the same exports/ and large_transfer/ layout the cohorts expect. The few files it
 # does not carry are in misc/data (recorded as source-data gaps for task 21 Dec #18).
 # Every invocation below was checked with --validate-only on 21 Dec 2026.
-cd /omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 R=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript
 W=scripts/workflows/19_manuscript_cohort_panels.R
-L=results/runs/typeaxis_20261221_logs
+L=results/runs/typeaxis_20261221_logs; mkdir -p "$L"
 H=../misc/records/archive/2026-12-08/handed_to_aurelien_20261208
 S=../misc/data/figure_source_data
 P=../misc/data/proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1

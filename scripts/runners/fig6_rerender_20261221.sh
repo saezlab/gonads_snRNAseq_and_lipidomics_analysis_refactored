@@ -1,7 +1,7 @@
 #!/bin/bash
 # Task 6 / task 7: re-render the Figure 6 chain so its panels pick up the 7-9 pt
 # type rules and the 0.2 pt axis hook. 14 -> 15 -> 16 -> layouts -> manuscript panels.
-cd /omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 R=/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript
 B=results/runs/fig6_20261221
 L=$B/logs; mkdir -p "$L"
