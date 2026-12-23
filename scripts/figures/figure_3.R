@@ -1200,9 +1200,15 @@ jk_panels <- list(
     code = "3J", title = "Female", col = "#D54D48",
     labels = c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)")
   ),
+  # 3K: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0, a name the
+  # 22 December deduplication (Workflow 49) removed from the FCG lipidome. The
+  # RT-checked crosswalk (Workflow 50, docs/corrections/2026-12-21_duplicate_
+  # lipid_features.md) gives that peak its FCG name, SM 17:1;O2/22:0, which is
+  # what the saved edge table now carries and what the canonical renderer
+  # (scripts/reports/saved_panels_networks.R) labels.
   male = list(
     code = "3K", title = "Male", col = "#526FB1",
-    labels = c("Cer(18:1;O2/26:4)", "SM(18:1;O2/21:0)", "TG(16:0_18:1_24:5)")
+    labels = c("Cer(18:1;O2/26:4)", "SM(17:1;O2/22:0)", "TG(16:0_18:1_24:5)")
   )
 )
 
@@ -1226,7 +1232,7 @@ for (sx in names(jk_panels)) {
       reference_universe == "full", contrast == !!contrast, reference_set == sx,
       primary_comparison
     )
-  stopifnot(nrow(st) == 1, nrow(pts) == st$n_matched_lipids, nrow(pts) == 856)
+  stopifnot(nrow(st) == 1, nrow(pts) == st$n_matched_lipids, nrow(pts) == 755)
 
   # check: ULM recomputed from the plotted points equals the saved score
   ulm_check <- run_ulm(
