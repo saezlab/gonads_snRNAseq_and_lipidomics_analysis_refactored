@@ -82,7 +82,7 @@ if (length(args)) {
     setequal(source$panel, expected), setequal(inputs$panel, expected), setequal(inputs$path, hashes$path),
     all(file.exists(file.path(out, c(manifest$file, source$path)))), !anyDuplicated(manifest$file),
     all(expected %in% manifest$panel[manifest$format == "PDF"]),
-    setequal(paste0("Figure", manifest$panel[manifest$format != "PDF"]), intersect(paste0("Figure", expected), manuscript_svg_panels)),
+    setequal(sprintf("Figure%s", manifest$panel[manifest$format != "PDF"]), intersect(paste0("Figure", expected), manuscript_svg_panels)),
     all(vapply(hashes$path, digest::digest, character(1L), algo = "sha256", file = TRUE, USE.NAMES = FALSE) == hashes$sha256))
 }
 cat("Saved manuscript panel source checks passed.\n")
