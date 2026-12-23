@@ -34,7 +34,7 @@ if (!nzchar(FCGL_FIGDIR)) {
 source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 fcg <- readRDS(fcgl_path("fcgl_paper/fcg_sci/doubletless.rds"))
 # Drop scale.data before subsetting: it is a dense layer over all 466,412
@@ -175,7 +175,7 @@ df %>%
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(dplyr)

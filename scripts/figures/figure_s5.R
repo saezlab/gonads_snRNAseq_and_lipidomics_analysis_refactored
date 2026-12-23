@@ -38,7 +38,7 @@ if (!nzchar(FCGL_FIGDIR)) {
 source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(ggplot2)
@@ -76,7 +76,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS5A_celltype_UMAP.
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 # PCA of all 215 pseudobulk samples (5 cell types x 43 FCG mice) on the shipped
 # scaled pseudobulk matrix (complete genes, prcomp center = TRUE, no scaling),
@@ -137,7 +137,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS5B_PCA_all_celltypes
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(dplyr)
