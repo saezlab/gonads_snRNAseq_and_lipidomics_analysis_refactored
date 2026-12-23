@@ -543,7 +543,9 @@ if (!is.null(model)) {
     # Create pheatmap version (simple heatmap)
     cat("Creating pheatmap version...\n")
     pdf("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf", width = 8, height = 6)
-    pheatmap(r2_per_factor,
+    # ComplexHeatmap, attached above, masks pheatmap() with a version that draws only when printed;
+    # unqualified, this call left a PDF without a page.
+    pheatmap::pheatmap(r2_per_factor,
              display_numbers = TRUE,
              angle_col = "315",
              legend_labels = c("0", "10", "20", "30", "40", "Variance\n\n"),
