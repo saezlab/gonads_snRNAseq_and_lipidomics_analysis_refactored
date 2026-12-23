@@ -77,7 +77,7 @@ The new primary family differs from Workflow 14's SD/WD sex-zone family;
 do not transfer its FDR detection counts, including the old 194 count.
 Raw three-way estimates/p values must replay the prior model.
 
-Lipid inference retains the direct sex x diet contrast on 1,129 primary
+Lipid inference retains the direct sex x diet contrast on 966 primary
 features (one measurement per mouse, no lipid zone replicates), BH across
 that interaction's species. Plot female and male WD-minus-SD effects; the
 direct interaction tests their difference. Do not compare separate-diet

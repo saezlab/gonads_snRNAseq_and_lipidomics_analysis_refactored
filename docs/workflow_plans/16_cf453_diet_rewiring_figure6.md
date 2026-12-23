@@ -97,7 +97,7 @@ The November 6B layout uses female and male moderated WD-minus-SD t statistics w
 asinh(t/2) display axes. The fixed Figure 5A display rule requires absolute
 diet-by-sex t above 4.4 and absolute t below 1 in the opposing sex. The
 published categories contain 9 female decreases, 2 female increases and
-5 male increases among 1,129 eligible lipids. The low-t band is descriptive.
+5 male increases among 966 eligible lipids. The low-t band is descriptive.
 The saved interaction BH q values remain available in the source table.
 
 The November 6E layout uses the saved representative and up to six saved partners in
@@ -394,27 +394,27 @@ The null reassigns whole lipid profiles among the seven WD mice (4,999 draws).
 
 | Sex and zone | Agreement | 95% by chance | p | q |
 | --- | ---: | --- | ---: | ---: |
-| Female pericentral | 0.16 | -0.13 to 0.14 | 0.013 | 0.033 |
-| Female periportal | -0.03 | -0.14 to 0.15 | 0.64 | 0.64 |
-| Male pericentral | 0.14 | -0.15 to 0.14 | 0.024 | 0.033 |
-| Male periportal | 0.15 | -0.13 to 0.14 | 0.017 | 0.033 |
-| Mean of the four | 0.11 | -0.07 to 0.07 | 0.0022 | |
+| Female pericentral | 0.16 | -0.13 to 0.14 | 0.014 | 0.038 |
+| Female periportal | -0.02 | -0.13 to 0.14 | 0.60 | 0.60 |
+| Male pericentral | 0.14 | -0.14 to 0.14 | 0.033 | 0.044 |
+| Male periportal | 0.14 | -0.13 to 0.14 | 0.019 | 0.038 |
+| Mean of the four | 0.10 | -0.07 to 0.07 | 0.0022 | |
 
 The mean stays above chance with rank correlations, log2 CPM, without triglycerides and without any one mouse (p at most
-0.029). The single blocks are less secure: without male cf453-21, neither male block is significant.
+0.021). The single blocks are less secure: without male cf453-21, neither male block is significant.
 
 **Change.** No block changes between diets more than expected when the diet labels are reassigned (all 3,432 reassignments;
-p = 0.16 to 0.70). With seven mice per group this does not show that nothing changes.
+p = 0.16 to 0.64). With seven mice per group this does not show that nothing changes.
 
-**6K, links.** Stable: uncorrected p <= 0.05 on both diets in the same direction (88 links, 56 expected by chance, p = 0.046).
-The excess is in males (pericentral 39 against 19, periportal 30 against 10); in females the number is no higher than by chance
-(11 against 12, 8 against 15). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
+**6K, links.** Stable: uncorrected p <= 0.05 on both diets in the same direction (71 links, 48 expected by chance, p = 0.073).
+The excess is in males (pericentral 32 against 16, p = 0.060; periportal 25 against 9, p = 0.041); in females the number is no higher
+than by chance (7 against 10, 7 against 12). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
 single correlation passes BH q <= 0.05.
 
-**S25E, FCG cohort.** With the sexes pooled, the Figure 3 network (108 matched links) and the Figure 5 genes (8,428 pairs with
-FCG |r| >= 0.65) agree with the FCG cohort on both diets (p at most 0.008). These associations largely reflect sex differences
-that genes and lipids share. Within one sex, the 776 matched Figure 5 links are not reproduced on either diet (p = 0.49 and
-0.076; 50% and 55% in the same direction).
+**S25E, FCG cohort.** With the sexes pooled, the Figure 3 network (93 matched links) and the Figure 5 genes (8,119 pairs with
+FCG |r| >= 0.65) agree with the FCG cohort on both diets (p at most 0.0046). These associations largely reflect sex differences
+that genes and lipids share. Within one sex, the 796 matched Figure 5 links are not reproduced on either diet (p = 0.46 and
+0.098; 51% and 54% in the same direction).
 
 **Order of the tests.** The comparison with the FCG cohort and the test of change were run first. The test of agreement was
 added because the results pointed towards stability. Pooled partial correlations over all 28 mice gave no link at q <= 0.05.
@@ -430,3 +430,21 @@ The class summary has 108 rows (27 classes x 4 contexts) instead of 120. Every c
 FA (70 species) in Figure 6J: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
 -1, -8, +18 and -24. CoQ (3 species) is computed but not shown. All 108 bootstrap ranges include zero. LPI (3 species) is no
 longer shown in 6J. Edges, gains, losses, networks and 6K are unchanged; two 6K/6C edges now carry class FA instead of FAHFA.
+
+## Re-run on the deduplicated lipidome (22 December 2026)
+
+Workflows 14 to 16 and the 6I-K and S25E tables were re-run on the Workflow 49 CF453 lipids. The section "Figures 6I, 6J, 6K and
+S25E" above gives the re-run values; the dated sections before it keep the numbers of their time. Genes, anchors and retention
+(33 of 40) did not change.
+
+| Quantity | Before | After |
+| --- | --- | --- |
+| Lipids, pairs, within-diet tests | 1,129; 39,515; 79,030 | 966; 33,810; 67,620 |
+| Tests at BH q <= 0.05 | 0 | 0 |
+| Class shifts whose 95% interval includes zero | 108 of 108 | 108 of 108 |
+| 6I agreement, mean of the four | 0.11, p = 0.0022 | 0.10, p = 0.0022 |
+| 6I q, female PC / female PP / male PC / male PP | 0.033 / 0.64 / 0.033 / 0.033 | 0.038 / 0.60 / 0.044 / 0.038 |
+| 6K stable links, all | 88, 56 by chance, p = 0.046 | 71, 48 by chance, p = 0.073 |
+| S25E Figure 5 links within one sex, SD / WD | p = 0.49 / 0.076 | p = 0.46 / 0.098 |
+
+The number of stable links over all four blocks is therefore no longer above chance at p <= 0.05.

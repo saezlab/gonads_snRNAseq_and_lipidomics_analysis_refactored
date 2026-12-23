@@ -1,7 +1,7 @@
 # Sex differences on each diet (Figures 6G, S25C and S25D)
 
 Written by `scripts/reports/cf453_sex_bias_by_diet.R`. Method, results and limits:
-[workflow 15 plan](../../../../docs/workflow_plans/15_cf453_diet_impact_figure6.md#figures-6g-s19c-and-s19d-16-december-2026).
+[workflow 15 plan](../../../../docs/workflow_plans/15_cf453_diet_impact_figure6.md#figures-6g-s25c-and-s25d-16-december-2026).
 
 | File | Content |
 | --- | --- |
