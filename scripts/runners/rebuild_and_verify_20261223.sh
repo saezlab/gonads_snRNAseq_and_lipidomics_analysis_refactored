@@ -141,6 +141,18 @@ in_place() { case " $IN_PLACE " in *" $1 "*) return 0 ;; esac; return 1; }
 # other steps ask of their promoted folder.
 guarded_step() {
   local s=$1 keep=$O/$1/_inplace rc before=$L/$1.untracked_before stamp=$L/$1.stamp
+  # figure_6.R resolves "fcgl_paper/figure_panels" through FCGL_ROOT, which points OUTSIDE the
+  # repository (../misc/data by default). git cannot restore what it does not track, so a verify
+  # run would quietly overwrite the shared panel folder. The step gets a shadow root instead: every
+  # entry symlinked so reads still work, with figure_panels a real, empty directory that the capture
+  # below collects. 23 December 2026.
+  local shadow="" real="${FCGL_ROOT:-$(cd "$W/../misc/data" 2>/dev/null && pwd)}"
+  if [ "$s" = valgenes ] && [ -d "$real" ]; then
+    shadow=$O/$1/_fcgl_root; rm -rf "$shadow"; mkdir -p "$shadow"
+    local e; for e in "$real"/*; do ln -sfn "$e" "$shadow/$(basename "$e")"; done
+    rm -f "$shadow/figure_panels"; mkdir -p "$shadow/figure_panels"
+    export FCGL_ROOT="$shadow"
+  fi
   git ls-files --others --exclude-standard | sort > "$before"
   touch "$stamp"; sleep 1
   run_step "$s"; rc=$?
@@ -155,6 +167,12 @@ guarded_step() {
   git checkout -- .                  # the tree was clean before the step, so this undoes its doing
   git ls-files --others --exclude-standard | sort > "$before.after"
   comm -13 "$before" "$before.after" | while IFS= read -r f; do rm -f "$f"; done
+  # Anything the step wrote through the shadow root is a result too, kept beside the rest.
+  if [ -n "$shadow" ] && [ -n "$(ls -A "$shadow/figure_panels" 2>/dev/null)" ]; then
+    mkdir -p "$keep/_fcgl_root_figure_panels"
+    cp -p "$shadow"/figure_panels/* "$keep/_fcgl_root_figure_panels/"
+  fi
+  [ -n "$shadow" ] && unset FCGL_ROOT
   rm -f "$before" "$before.after" "$stamp"
   return $rc
 }
@@ -188,7 +206,10 @@ for s in $SEL; do
       echo "$s skipped-dirty-tree $(date -Is)" >> "$L/SUMMARY.txt"; continue
     fi
     flock -x 9; guarded_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
-    cmp_run=$O/$s/_inplace; cmp_dest=".=$W"
+    cmp_run=$O/$s/_inplace
+    cmp_dest=".=$W"
+    [ -d "$O/$s/_inplace/_fcgl_root_figure_panels" ] &&
+      cmp_dest="_fcgl_root_figure_panels=$(cd "$W/../misc/data/figure_panels" && pwd) .=$W"
   else
     flock -s 9; run_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
     cmp_run=$O/$s; cmp_dest=$(dest_of "$s")

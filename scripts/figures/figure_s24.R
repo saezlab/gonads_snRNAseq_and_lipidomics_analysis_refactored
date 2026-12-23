@@ -206,7 +206,10 @@ s12b_wd <- s12b_res %>%
   dplyr::filter(contrast %in% c("diet_female", "diet_male")) %>%
   dplyr::select(lipid, lipid_label, lipid_class, contrast, effect, q) %>%
   tidyr::pivot_wider(names_from = contrast, values_from = c(effect, q))
-stopifnot(nrow(s12b_wd) == 1129, !anyDuplicated(s12b_wd$lipid_label))
+# 23 December 2026: 1,129 was the CF453 lipid count before the 22 December deduplication
+# (Workflow 49). The table this reads now holds 966 lipids, so the guard was failing the run
+# rather than catching a change. The live S24 panels come from the Workflow 49 table.
+stopifnot(nrow(s12b_wd) == 966, !anyDuplicated(s12b_wd$lipid_label))
 
 # sign check: effect = mean log2(WD) - mean log2(SD) on the raw export
 s12b_raw <- read.csv(file.path(s12b_repo, "data/metabolomics/wdsd/lipidomics_cf453.csv"), check.names = FALSE)

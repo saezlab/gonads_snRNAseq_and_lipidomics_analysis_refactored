@@ -210,8 +210,12 @@ p6b <- ggplot(lip6, aes(effect, logq)) +
   # wording and wrapping set for the 42 mm panel: the spelled-out counts met in
   # the middle and the x title overran the panel. The sex symbols match 6D, and
   # the legend carries the full sentence.
-  annotate("text", x = -xb, y = 0.05, label = "♀ 39", hjust = 0, vjust = 0, colour = "#e04848", size = pt(FCG$annot_small), family = "Arial") +
-  annotate("text", x = xb, y = 0.05, label = "♂ 228", hjust = 1, vjust = 0, colour = "#4a7fd6", size = pt(FCG$annot_small), family = "Arial") +
+  # 23 December 2026: 39 and 228 were the counts before the 22 December lipid deduplication.
+  # The section's own stopifnot already asserted 28 and 221, so the panel contradicted its
+  # own check. The live panel is Figure 6F from cf453_revised_figure6_plots.R, which carries
+  # the same two numbers; this superseded section is corrected so the two cannot disagree.
+  annotate("text", x = -xb, y = 0.05, label = "♀ 28", hjust = 0, vjust = 0, colour = "#e04848", size = pt(FCG$annot_small), family = "Arial") +
+  annotate("text", x = xb, y = 0.05, label = "♂ 221", hjust = 1, vjust = 0, colour = "#4a7fd6", size = pt(FCG$annot_small), family = "Arial") +
   coord_cartesian(xlim = c(-xb, xb), ylim = c(0, yt), clip = "off") +
   labs(x = "Male − female<br>difference in<br>log<sub>2</sub>(WD / SD)", y = "−log<sub>10</sub>(BH q)") +
   fcgl_theme() +
