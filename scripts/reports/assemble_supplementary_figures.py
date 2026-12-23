@@ -178,8 +178,17 @@ def assemble(figure, curated, slots, directory):
     drawing.save()
     sheet.merge_page(PdfReader(labels_pdf).pages[0])
     sheet.compress_content_streams()
+    # Each merge_transformed_page() call replaces the sheet's content stream and leaves the
+    # previous one in the writer, unreferenced; write() serialises it anyway, so the file
+    # carries one uncompressed copy of the page per panel. On pypdf 5.4.0 that took Figure S9
+    # from 1.0 MB to 28.8 MB and the folder from 21 MB to 172 MB. Cloning the finished
+    # document keeps only what the page tree reaches. Checked: text and a 60 dpi raster of
+    # every page are identical either way.
+    staged = io.BytesIO()
+    writer.write(staged)
+    staged.seek(0)
     with (directory / f"Figure{figure}.pdf").open("wb") as stream:
-        writer.write(stream)
+        PdfWriter(clone_from=PdfReader(staged)).write(stream)
     return placements
 
 
