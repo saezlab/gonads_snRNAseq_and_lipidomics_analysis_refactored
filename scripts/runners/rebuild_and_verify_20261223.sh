@@ -18,8 +18,10 @@
 #   CHANGED   a tracked number, table or panel differs
 #   RUNRECORD only session info, a recorded path or a date differs (every re-run moves these)
 #
-# c22, valgenes and wf47 ignore --output and write into the checkout. They need a clean working
-# tree: the script keeps what they wrote in the run folder, then restores every tracked file.
+# c22, valgenes and wf47 write into the checkout whatever --output says (c22 and valgenes have
+# no such flag; wf47's --output moves its own results but not the tracked data/public slice).
+# They need a clean working tree: the script keeps what they wrote in the run folder, then
+# restores every tracked file.
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
 RS=${FCGL_RSCRIPT:-/software/R/4.4.3-GCCcore-14.1.0/bin/Rscript}
 export R_LIBS="${FCGL_R_LIBS:-$W/.local/R-library}"
@@ -66,7 +68,12 @@ run_step() {
     c22)      $RS scripts/reports/c22_ceramide_chain_specificity.R --output="$out" ;;
     anchor)   $RS scripts/reports/cf453_anchor_persistence.R --output="$out" ;;
     valgenes) $RS scripts/figures/figure_6.R --section=validated_genes --output="$out" ;;
-    wf47)     $RS scripts/workflows/47_human_fig6_support.R --stage=all --prep-dir="$out" ;;
+    # --prep-dir is where 47 READS the flattened GSE202379 tables, not where it writes;
+    # pointing it at the empty run folder stopped stage=slice. The default prep dir is
+    # right, and the step stays in-place so the comparison below sees everything it
+    # rewrites, the data/public slice included. (47 now also takes --output=DIR, which
+    # moves its own results but not that slice.)
+    wf47)     $RS scripts/workflows/47_human_fig6_support.R --stage=all ;;
     wf19c453) $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
                  --input=data/cohorts/cf453 --output="$out" ;;
     reproc)   # Needs NAME=RUN_DIR for each nucleus set: directories holding fresh Workflow 14,
@@ -119,8 +126,11 @@ dest_of() {
 }
 
 # Three steps ignore --output and write into the repo itself: c22 has no output flag,
-# valgenes (figure_6.R) draws its panels into results/figure_panels, and 47_human_fig6_support.R
-# hard-codes out_dir to results/revision_controls/task14_human_fig6. Verifying them still must
+# valgenes (figure_6.R) has no argument parsing at all and writes its validated-gene tables
+# into results/current/06_*/fig6_validated_genes (its panels go to the local, non-repository
+# panel folder named by FCGL_ROOT, which this comparison therefore does not see), and
+# 47_human_fig6_support.R writes the data/public/task14_human_fig6 slice into the repository
+# whatever --output says. Verifying them still must
 # not promote anything, so git is the safety net: the tree has to be clean, everything the step
 # writes is copied into the run folder, and the checkout is then put back exactly as it was.
 IN_PLACE="c22 valgenes wf47"
