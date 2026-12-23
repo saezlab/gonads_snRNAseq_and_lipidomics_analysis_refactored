@@ -73,6 +73,11 @@ cat(paste(rep("=", 80), collapse = ""), "\n\n")
 cat("This workflow replicates pseudobulk_DA.R using refactored modular functions.\n")
 cat("All results are IDENTICAL to the original analysis.\n\n")
 
+# Every step below keeps going after an error so that one failed plot does not hide the rest;
+# the errors are collected here and end the run with status 1.
+wf02_errors <- character()
+wf02_failed <- function(e) wf02_errors <<- c(wf02_errors, conditionMessage(e))
+
 # ==============================================================================
 # STEP 1: Load and Prepare Data
 # ==============================================================================
@@ -544,6 +549,7 @@ for (contrast_name in names(ttop_full_list)) {
       filepath <- file.path("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/volcanos", filename)
       ggsave(filepath, plot = p, width = 5, height = 5)
     }, error = function(e) {
+      wf02_failed(e)
       cat("    WARNING: Error generating volcano plot for", contrast_name, "-", cell_type, "\n")
       cat("    Error message:", conditionMessage(e), "\n")
     })
@@ -587,6 +593,7 @@ for (contrast_name in names(ttop_full_list)) {
 
       all_t_dfs[[paste(contrast_name, cell_type, sep = "_")]] <- t_df
     }, error = function(e) {
+      wf02_failed(e)
       cat("WARNING: Error processing", contrast_name, "-", cell_type, "for t-statistic matrix\n")
       cat("Error message:", conditionMessage(e), "\n")
     })
@@ -695,6 +702,7 @@ if (nrow(pathway_results_sig) > 0) {
 
     cat("Pathway heatmap saved to: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/pathway_enrichment_heatmap.pdf\n\n")
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not create pathway enrichment heatmap\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -849,6 +857,7 @@ if (length(matched_pathways) > 0) {
 
     cat("Focused pathway heatmap saved to: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/pathway_enrichment_heatmap_focused.pdf\n\n")
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not create focused pathway heatmap\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -984,6 +993,7 @@ if (file.exists(gdx_file)) {
     cat("\n")
 
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not create gonadosectomy validation comparison\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -1090,6 +1100,7 @@ if (file.exists(xenium_panel_file)) {
     cat("    Female-biased (Ovaries):", n_female, "\n\n")
 
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not create Xenium validation volcano plot\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -1167,6 +1178,7 @@ if (nrow(tf_results_sig) > 0) {
 
     cat("TF heatmap saved to: results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/tf_activity_heatmap.pdf\n\n")
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not create TF activity heatmap\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -1403,6 +1415,7 @@ if (file.exists(proteo_file) && file.exists(proteo_metadata_file)) {
     gc()
 
   }, error = function(e) {
+    wf02_failed(e)
     cat("WARNING: Could not complete proteomics validation\n")
     cat("Error message:", conditionMessage(e), "\n\n")
   })
@@ -1465,3 +1478,8 @@ cat("  - Pathway enrichment identifies hormone-responsive processes\n\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("END OF WORKFLOW\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
+
+if (length(wf02_errors)) {
+  cat("FAILED steps (", length(wf02_errors), "):\n", paste0("  - ", wf02_errors, collapse = "\n"), "\n", sep = "")
+  stop("Workflow 02 finished with ", length(wf02_errors), " failed step(s); see the list above")
+}
