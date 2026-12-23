@@ -45,7 +45,7 @@ The published sex-by-zone calls are robust to composition if **both** at least
 the Figure 5C class proportions rank-correlate with the published ones at
 Spearman rho >= 0.80. One of the two gives "mixed".
 
-The verified run returns 99.4% and rho = 0.669, so: **mixed**.
+The verified run returns 99.4% and rho = 0.676, so: **mixed**.
 
 ## An honest limit on part (a)
 

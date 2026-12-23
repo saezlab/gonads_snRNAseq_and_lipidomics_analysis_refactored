@@ -1103,7 +1103,7 @@ covariate, and Figure 4C is rebuilt from the adjusted assignments.
 
 **Decision rule, fixed before the numbers.** The published sex-by-zone calls are
 robust to composition if **both** at least 70% of the 173 published genes are
-reselected at the published threshold **and** the Figure 4C class proportions
+reselected at the published threshold **and** the Figure 5C class proportions
 rank-correlate with the published ones at Spearman rho >= 0.80. One of the two
 gives "mixed".
 
@@ -1144,34 +1144,36 @@ calls, not that the gene calls have been shown robust to composition in general.
 ### Result (b) — the lipid layer does move, and this is the real finding
 
 The gene-lipid step correlates across the 21 or 22 animals of one gonad, where
-the covariate varies and can act. **206 of 1,254 lipids change zonation class**
-(83.6% unchanged).
+the covariate varies and can act. **187 of 1,069 lipids change zonation class**
+(82.5% unchanged). (Numbers of the 22 December 2026 rerun on the deduplicated
+lipid panel; Figure 5C was Figure 4C when this section was written.)
 
 | published \ adjusted | both | no assoc. | pericentral | periportal |
 |---|---:|---:|---:|---:|
-| both | 168 | 3 | 11 | 10 |
-| no association | 3 | 583 | 43 | 45 |
-| pericentral | 30 | 17 | 190 | 3 |
-| periportal | 23 | 17 | 1 | 107 |
+| both | 159 | 3 | 10 | 11 |
+| no association | 3 | 467 | 37 | 42 |
+| pericentral | 29 | 13 | 163 | 1 |
+| periportal | 22 | 15 | 1 | 93 |
 
-The movement is **towards more association, not less**: 580 associated lipids
-become 634, and 88 lipids move out of "no association" while only 37 move into
+The movement is **towards more association, not less**: 520 associated lipids
+become 571, and 82 lipids move out of "no association" while only 31 move into
 it. Adjusting for composition does not dissolve the zonal lipid signal; it finds
-more of it. The published Figure 4C is conservative in that direction.
+more of it. The published Figure 5C is conservative in that direction.
 
-On Figure 4C's class proportions the prespecified statistic is **Spearman
-rho = 0.669** over 118 class-by-bias-by-zonation cells (Pearson r = 0.681),
+On Figure 5C's class proportions the prespecified statistic is **Spearman
+rho = 0.676** over 116 class-by-bias-by-zonation cells (Pearson r = 0.680),
 **below the 0.80 the rule required**. The rule therefore returns:
 
-**VERDICT: mixed** — 99.4% of the genes kept (rule: >= 70%), Figure 4C
-rho = 0.669 (rule: >= 0.80).
+**VERDICT: mixed** — 99.4% of the genes kept (rule: >= 70%), Figure 5C
+rho = 0.676 (rule: >= 0.80).
 
 Descriptively, and *not* as a revision of the rule: that rho is driven by classes
 holding one or two lipids, where a single reassignment moves a proportion from 0
 to 1 (DG-Ovaries and LPG-Ovaries each flip 1.000 to 0.000 on one lipid).
-Restricted to the 79 cells in classes with at least 10 lipids, **rho = 0.819**.
+Restricted to the 75 cells whose class-by-bias group holds at least 10 lipids after
+adjustment, **rho = 0.819**.
 The largest shift in a well-populated class is FA, where pericentral-only falls
-from 0.409 to 0.045 in testes and from 0.417 to 0.083 in ovaries while "both"
+from 0.364 to 0.045 in testes and from 0.417 to 0.083 in ovaries while "both"
 roughly doubles. The threshold was fixed in advance and is not moved; both
 numbers are reported.
 
