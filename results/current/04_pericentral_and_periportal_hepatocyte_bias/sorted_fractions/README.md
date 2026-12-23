@@ -14,13 +14,14 @@ The rerun is byte-identical to the 9 December run behind the promoted
   lipidome-wide relative-abundance fits and the sample table.
 - `FigureS21D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
   inferred (Figure 5) vs measured (sorted) zone agreement with permutation
-  nulls; 46 of 112 genes agree (41.1%; null 40.2%, p = 0.93).
+  nulls; 38 of 107 genes agree (35.5%; null 40.2%, p = 0.46).
 - `FigureS21D_sorted_lipidome_zonation.csv`, `FigureS21D_sorted_lipidome_ledger.csv`:
-  the cleaned two-mode sorted lipidome (914 lipids) with per-sex PC − PP, and
+  the cleaned two-mode sorted lipidome (764 lipids) with per-sex PC − PP, and
   the fate of every measured feature.
 
 The inferred-zone tables and the two-part panel were added on 13 December 2026;
-the four earlier tables were unchanged by that rerun.
+the four earlier tables were unchanged by that rerun. The counts above are those of the
+22 December 2026 rerun on Workflow 49/50 features (before: 914 lipids, 46 of 112 genes, p = 0.93).
 
 Rerun:
 
@@ -36,13 +37,14 @@ curated exports and the Workflow 24 tables `TableS26_expt4_ion_statistics.csv`
 and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS21/FigureS21E.pdf`.
 
 - `FigureS21E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
-  ion (121; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
+  ion (125; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
   log2 PC / PP, both interaction tests, Experiment 2 sign, `concordant` (both
-  p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 3).
+  p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 4).
+  Counts of the 22 December 2026 rerun (before: 121 ions, 3 discordant, 1,049 species).
 - `FigureS21E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
   overlap of the two significant sets at p < 0.05 and < 0.1 (primary and all).
 - `FigureS21E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
 - `FigureS21E_sorted_maldi_species.csv`: every sorted species with its interaction
-  statistics (1,049; the S21D values for PI 36:2 and PI 40:6 are reproduced).
+  statistics (797; the S21D values for PI 36:2 and PI 40:6 are reproduced).
 - `FigureS21E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
 

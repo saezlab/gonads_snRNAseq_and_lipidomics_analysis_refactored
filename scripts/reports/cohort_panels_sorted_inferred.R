@@ -155,8 +155,8 @@ sorted_inferred_zone_agreement <- function(path) {
   }))
   summary <- rbind(summary, lipid_summary)
   primary <- summary[summary$comparison == "unsigned, all matched partners (primary)" & startsWith(summary$level, "gene"), ]
-  message(sprintf("S21D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of 580 lipids matched",
-    primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(lipids)))
+  message(sprintf("S21D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 5 lipids matched",
+    primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(unique(matched$node2)), length(unique(edges$node2))))
   list(summary = summary, per_gene = as.data.frame(per_gene),
     per_edge = matched[c("node1", "node2", "category", "sex", "zone", "correlation", "sorted_log2_PC_PP", "sorted_p",
       "supported", "agree", "agree_signed")],
