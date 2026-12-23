@@ -26,7 +26,16 @@
 #   --lipid-dir=PATH   directory holding the ST000915 mwTab files
 #                      (default ~/public_data_downloads/task14_human_liver_lipidomics)
 #   --prep-dir=PATH    directory holding the flattened Seurat tables written by
-#                      --stage=prepare
+#                      --stage=prepare. This is an INPUT directory, not a place to
+#                      write results; use --output for that.
+#   --output=PATH      directory for this script's own results - the inventory, the
+#                      tables/ and panels/ folders, decision_rule.csv, all_statistics.csv
+#                      and sessionInfo.txt. Relative paths are taken from the repository
+#                      root. Default, unchanged: results/revision_controls/task14_human_fig6.
+#                      It does NOT move the committed public slice, which stays in
+#                      data/public/task14_human_fig6/ because it is tracked input data
+#                      rather than a result. Use it to verify a run without overwriting
+#                      the promoted folder.
 #   --stage=prepare    read the GSE202379 Seurat object and flatten it to
 #                      per-nucleus metadata, a sample x cell-type pseudobulk and
 #                      a nucleus-count table (needs the 2.7 GB object; slow)
@@ -47,8 +56,8 @@ suppressWarnings(suppressMessages({
 # ---------------------------------------------------------------- arguments --
 args <- commandArgs(trailingOnly = TRUE)
 # A run replaces the tracked results, so an option that is not known stops here instead of being ignored.
-if (length(args) && !all(grepl("^--(stage|snrna-dir|lipid-dir|prep-dir)=.+$", args)))
-  stop("Usage: [--stage=inventory|slice|analysis|all|prepare] [--snrna-dir=PATH] [--lipid-dir=PATH] [--prep-dir=PATH]", call. = FALSE)
+if (length(args) && !all(grepl("^--(stage|snrna-dir|lipid-dir|prep-dir|output)=.+$", args)))
+  stop("Usage: [--stage=inventory|slice|analysis|all|prepare] [--snrna-dir=PATH] [--lipid-dir=PATH] [--prep-dir=PATH] [--output=PATH]", call. = FALSE)
 arg_value <- function(name, default) {
   hit <- grep(paste0("^--", name, "="), args, value = TRUE)
   if (!length(hit)) return(default)
@@ -61,7 +70,11 @@ lipid_dir <- path.expand(arg_value("lipid-dir", "~/public_data_downloads/task14_
 prep_dir <- path.expand(arg_value("prep-dir", file.path(snrna_dir, "prepared")))
 
 repo_root <- normalizePath(".", mustWork = TRUE)
-out_dir <- file.path(repo_root, "results/revision_controls/task14_human_fig6")
+# --output redirects only this script's own results. The default is the promoted folder,
+# so a plain run behaves exactly as before; a relative path is resolved against the
+# repository root, which is also how the default is written.
+out_rel <- path.expand(arg_value("output", "results/revision_controls/task14_human_fig6"))
+out_dir <- if (startsWith(out_rel, "/")) out_rel else file.path(repo_root, out_rel)
 tab_dir <- file.path(out_dir, "tables")
 panel_dir <- file.path(out_dir, "panels")
 slice_dir <- file.path(repo_root, "data/public/task14_human_fig6")
