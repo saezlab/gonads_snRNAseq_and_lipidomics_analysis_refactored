@@ -2,7 +2,8 @@ source("scripts/config/analysis_release.R")
 # Verify fresh reduced-draw CLI reproduction without replacing production draws.
 args<-commandArgs(TRUE)
 production<-if(length(args)>=1L)args[1L] else analysis_path("historical_cf453_models")
-smoke<-if(length(args)>=2L)args[2L] else "/private/tmp/cf453_full_cli_smoke_20261030"
+if(length(args)<2L)stop("Usage: Rscript tests/qa_cf453_cli_replay.R WF14_OUTPUT FRESH_WF14_REPLAY_WITH_19_DRAWS",call.=FALSE)
+smoke<-args[2L]
 a<-readRDS(file.path(production,"analysis.rds"))
 b<-readRDS(file.path(smoke,"analysis.rds"))
 rows<-list()
