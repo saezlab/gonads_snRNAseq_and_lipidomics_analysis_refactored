@@ -156,7 +156,7 @@ msp_zone_counts <- function(io, paths) {
     y <- bars$y[i]
     from <- icon[["left"]] + icon[["width"]] + 1.4
     list(msp_page_arrow(c(bars$end[i] + 2.1, 95), c(y, y)),
-      msp_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 10, 6),
+      msp_page_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 10, 6),
       if (is.na(link$bend[i])) msp_page_arrow(c(from, 170), c(y, y)) else
         msp_page_arrow(c(from, link$bend[i], link$bend[i], 170), c(y, y, link$y[i], link$y[i])))
   })

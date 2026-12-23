@@ -406,8 +406,10 @@ msp_wedge_colours <- function(gonad) {
   stats::setNames(unname(ZONATION_GONAD_COLORS[paste0(if (gonad == "Ovaries") "O" else "T", c("PC", "PP"))]), c("PC", "PP"))
 }
 
-# Small correlation-matrix icon: a grid of empty cells, x, y at its top left corner.
-msp_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, colour = "black") {
+# Small correlation-matrix icon on the page: a grid of empty cells, x, y at its top left corner, in points.
+# Named apart from msp_matrix_icon() in saved_panels_networks.R, which places the 3A icon in shares of its
+# plotting area from its centre; that file is sourced after this one, so a shared name would hide this one.
+msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, colour = "black") {
   across <- x + width * seq(0, 1, length.out = columns + 1L)
   down <- y + height * seq(0, 1, length.out = rows + 1L)
   grid::segmentsGrob(msp_x(c(across, rep(x, rows + 1L))), msp_y(c(rep(y, columns + 1L), down)),
