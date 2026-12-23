@@ -776,7 +776,9 @@ cat("data/RNA/meta_data_df.csv\n")
 cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_biosample.pdf\n")
 cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_celltype.pdf\n")
 cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/sample_celltype_design.csv\n")
-cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/experimental_design.csv\n")
+# written only when the metadata carry a group column
+if ("group" %in% colnames(metadata))
+  cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/experimental_design.csv\n")
 cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/PCA_all_samples_by_celltype.pdf\n")
 cat("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/PCA_[celltype].pdf (for each cell type)\n")
 

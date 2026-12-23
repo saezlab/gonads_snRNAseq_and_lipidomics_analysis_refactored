@@ -6,11 +6,11 @@
 #
 # Three cohorts, all from saved limma fits -- nothing is refitted here:
 #   FCG (reference)  results/current/01_.../lipidomic/ttop_full_list.RData,
-#                    "Testes vs Ovaries", 1,254 species, 43 mice
-#   csb177           TableS10b_hormone_replacement_lipids.csv, 1,207 species,
+#                    "Testes vs Ovaries", 1,069 species, 43 mice
+#   csb177           TableS10b_hormone_replacement_lipids.csv, 1,129 species,
 #                    38 mice in eight groups, seven contrasts
 #                    (scripts/figures/figure_s8.R, Workflow 19)
-#   XO / XX          TableS5.csv, 942 species, 14 XO vs 10 XX females
+#   XO / XX          TableS5.csv, 798 species, 14 XO vs 10 XX females
 #                    (Workflow 19 --cohort=xo)
 #
 # There is no standalone gonadectomy lipidomics cohort in the repository.

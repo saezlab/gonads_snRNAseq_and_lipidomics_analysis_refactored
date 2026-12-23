@@ -72,8 +72,11 @@ panels are not copied there; the canonical renders stay in `results/figure_panel
 
 ## December manuscript reconciliation
 
-- The lipid fit reproduces 1,254 species, two chromosome main-effect hits and
-  zero interaction hits at BH q < 0.05. It gives 744 gonadal main-effect hits.
+- Since the 22 December 2026 deduplication the lipid fit has 1,069 species: 646
+  gonadal main-effect hits, one chromosome hit and no interaction hit at BH
+  q < 0.05, with 503 hits within XX (`TableS4_summary.csv`).
+- Before it, the lipid fit reproduced 1,254 species, two chromosome main-effect hits and
+  zero interaction hits at BH q < 0.05. It gave 744 gonadal main-effect hits.
   The 565 in the reviewer response matches the number of within-XX gonadal hits
   in this run. These counts identify different tests.
 - James's supplied S6D scaled-expression fit contains 20,123 genes and yields

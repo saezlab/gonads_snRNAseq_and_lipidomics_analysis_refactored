@@ -128,8 +128,8 @@ the matched species separately for each sex.
 
 - Lipid class enrichment uses `minsize = 5`.
 - The enrichment plot marks classes with `abs(enrichment) > 1.8`.
-- The loader reads the supplied cleaned lipid matrix, then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
-- The script's header and final printed count differ (`733/1,386` vs `773/1,386`); generated result files should be treated as the quantitative source for exact counts.
+- The loader reads the deduplicated lipid matrix (`data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`), then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
+- The final printed counts are computed from the fit: 648 of 1,069 lipids are gonad-dependent at FDR < 0.05 and none is chromosome-dependent (since the 22 December 2026 deduplication; 773 of 1,254 before).
 
 ## Contrasts and Table S1
 

@@ -157,6 +157,10 @@ structural results (`class_level_tests.csv`, `class_level_correlation.csv`,
 
 ## What the 18 December 2026 run found
 
+> This run predates the 22 December 2026 lipid deduplication. Its numbers below, and those under
+> Method and Vulnerabilities, are the ones of that run and have not been replaced; rerun the
+> workflow for current values.
+
 Androgen-dependent, not X-dosage-dependent. Species-level Spearman against the
 FCG gonadal effect: male castration **-0.50** (p = 1.8e-34), testosterone
 replacement **+0.53** (p = 4.7e-39), the csb177 sham sex effect **+0.40**

@@ -11,7 +11,7 @@
 #' Key improvements:
 #' - Uses modular functions from core/ and visualization/
 #' - 80% code reduction vs. legacy script
-#' - Produces IDENTICAL results to original analysis
+#' - Reproduced the original analysis when written; since 22 Dec 2026 it reads the deduplicated lipids
 #' - Cleaner, more maintainable, better documented
 #'
 #' Analysis steps:
@@ -28,7 +28,8 @@
 #' 8. Summary statistics
 #'
 #' Key findings:
-#' - 733/1,386 lipids (53%) are gonad-dependent (FDR < 0.05)
+#' - 648 of 1,069 lipids (61%) are gonad-dependent (FDR < 0.05; 773 of 1,254 before the 22 Dec 2026
+#'   deduplication)
 #' - NO lipids show sex chromosome effects
 #' - Male-biased: TG, DG, glycerophospholipids (PI, PE, LPE, PA, LPC, PG, PC)
 #' - Female-biased: Sphingolipids (SM, Cer, HexCer)
@@ -99,7 +100,7 @@ cat("FCG LIPIDOMIC ANALYSIS - REFACTORED WORKFLOW\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
 cat("This workflow replicates lipidomic_DA.R using refactored modular functions.\n")
-cat("All results are IDENTICAL to the original analysis.\n\n")
+cat("Input: the deduplicated lipid matrix (Workflow 49/31).\n\n")
 
 # ==============================================================================
 # STEP 1: Load and Prepare Data
@@ -976,15 +977,15 @@ cat(paste0("    - ", R03, "/lipidomic/enrichment/lipid_class_enrichment_plot.pdf
 cat("  Network:\n")
 cat(paste0("    - ", R03, "/lipidomic/network/*_SIF.csv (Cytoscape import)\n"))
 cat(paste0("    - ", R03, "/lipidomic/network/*_ATT.csv (node attributes)\n"))
-cat("  Bubble Plots:\n")
 cat("\n")
 
-cat("This refactored workflow produces IDENTICAL results to lipidomic_DA.R\n")
-cat("with 80% less code and improved maintainability.\n\n")
-
-cat("Key findings reproduced:\n")
-cat("  - 773/1,386 lipids (61.9%) are gonad-dependent\n")
-cat("  - NO lipids show sex chromosome effects\n")
+key_n <- function(x) sum(x$adj.P.Val < 0.05, na.rm = TRUE)
+key_gonad <- ttop_full_list[["Testes vs Ovaries"]][[1]]
+key_chromosome <- ttop_full_list[["XY vs XX"]][[1]]
+cat("Key findings:\n")
+cat(sprintf("  - %d/%d lipids (%.1f%%) are gonad-dependent\n", key_n(key_gonad), nrow(key_gonad),
+            100 * key_n(key_gonad) / nrow(key_gonad)))
+cat(sprintf("  - %d lipids show a sex chromosome effect\n", key_n(key_chromosome)))
 cat("  - Male-biased: TG, DG, glycerophospholipids\n")
 cat("  - Female-biased: Sphingolipids (SM, Cer, HexCer)\n")
 cat("  - LINEX2 network shows interconnected lipid metabolism\n\n")
