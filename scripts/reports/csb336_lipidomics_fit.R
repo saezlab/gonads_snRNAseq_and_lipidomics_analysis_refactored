@@ -19,9 +19,9 @@
 # features and non-lipids removed), names lipids through the Workflow 50 crosswalk and drops
 # the repository-excluded classes and acyl-sphingolipid ontologies.
 #
-# For CSB336 that takes 1,295 delivered features (757 positive, 538 negative) to 965
-# lipids. 262 of them are dropped as replicate_ion_lower_QC: those are precisely the
-# species that an unmerged, per-mode fit would have counted twice.
+# For CSB336 that takes 1,295 delivered features (757 positive, 538 negative) to the 847
+# rows of its Workflow 49 table and, after the 48 of excluded classes, to 799 lipids. An
+# unmerged, per-mode fit would have counted a lipid seen in both modes twice.
 #
 # Design: 24 wells, six arms in four blocks of six (data/metabolomics/enzyme_knockdown/
 # samples_csb336.csv). Arms: Control, Cebpb, Rxra (the two transcription-factor designs of
