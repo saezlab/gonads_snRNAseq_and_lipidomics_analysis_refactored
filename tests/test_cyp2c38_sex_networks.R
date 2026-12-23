@@ -27,7 +27,7 @@ for (group in c("Ovaries", "Testes")) {
     stopifnot(abs(direct - reordered) < 1e-12)
   }
 }
-out <- "/private/tmp/wp1_sex_network_audit"
+out <- tempfile("wp1_sex_network_audit_")
 manifest <- wp1_export_sex_networks(out, full)
 stopifnot(nrow(manifest) == 6L,
           all(manifest$n_edges[manifest$universe == "full"] == 1069L),

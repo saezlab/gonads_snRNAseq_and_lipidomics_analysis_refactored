@@ -3,7 +3,7 @@ if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library")
 source("scripts/workflows/07_validation_experiments.R")
 zonation_validation_run(c("--global-only","--validate-only"))
 stopifnot(isTRUE(zonation_validation_run(c("--fig3fg-only","--validate-only"))))
-stopifnot(!any(grepl('"results/zonation/',validation_global_runtime("/private/tmp/validation_global_test"),fixed=TRUE)))
+stopifnot(!any(grepl('"results/zonation/',validation_global_runtime(tempfile("validation_global_test_")),fixed=TRUE)))
 args<-commandArgs(TRUE)
 if(length(args)>1L)stop("Usage: Rscript tests/test_validation_global_entry.R [FRESH_GLOBAL_OUTPUT]")
 if(length(args)){
