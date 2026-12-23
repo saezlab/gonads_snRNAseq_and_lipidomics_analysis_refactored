@@ -2610,7 +2610,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21E_sorted_maldi_summary.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
-      "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 121 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.008); of 16 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 3 in the opposite one (one-sided Fisher p = 0.041). No sorted interaction survives BH over the lipidome (lowest q = 0.47). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8."
+      "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 125 unflagged Experiment 4 ions (103 primary): Spearman rho 0.23 (p = 0.009); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.026). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
     },
     {
       "refs": [
@@ -4434,14 +4434,14 @@
       "scripts/core": "5fba606750e05452db8c8e9dc5732118c4e05b8c2132a17eeb4fe63b56abb626",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
-      "scripts/figures": "74e007ed0c9f2bbe2edd5c8c3e36e7b037c8a6fd2e605f3e76fec8baeb46d3ad",
+      "scripts/figures": "22065ea760ba4134b0c45996b8448b841e5d067d2a89c233ca3472188f2d08ac",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
       "scripts/maintenance": "83f7edc66ab2d01ef5a2018413d24226bfa7db6cb3f0ab9d1a4657cd49bb3189",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
       "scripts/reports": "1a6cbe13eefaa6842961aa11c637c204a68ec13c1dbdc406d5d4f612482ae211",
-      "scripts/runners": "fb13c00c9eedaa5cea1daf6351bbe8ace1811e6d9710ac8c4cc5bd6d05ae5780",
+      "scripts/runners": "705e3bdc7fd150e5a4abf4e63640dc2d0681da19ddc3320aa3b60e1ce75b3b26",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "877863f86160c3ca152dba0e3e9b98e40598b91201f1b07f553cdb04a205f591"

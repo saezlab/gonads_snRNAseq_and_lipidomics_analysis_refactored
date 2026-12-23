@@ -148,8 +148,8 @@ Limch1 (diet x zone, +0.8022413), Meg3 (three-way, +0.8781388) and Cyp3a11
 mouse values per example and all 16 fitted group means/nominal intervals
 are retained. No original network ranking determines these examples.
 
-Direct lipid sex x diet interaction: 267/1,129 primary species (228 positive,
-39 negative). This is a test of differential mean diet response, distinct from
+Direct lipid sex x diet interaction: 249/966 primary species (221 positive,
+28 negative). This is a test of differential mean diet response, distinct from
 the exploratory gene-lipid correlation tests in Workflow 14.
 
 Independent actual-data verification passes 170 check groups, maximum absolute
