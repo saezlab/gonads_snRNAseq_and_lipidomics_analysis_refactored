@@ -420,7 +420,7 @@ burden_for_round <- function(round_label, control = "neg2", not_a_knockdown = "l
   dge <- edgeR::DGEList(counts = d$counts)
   keep <- edgeR::filterByExpr(dge, design = design)
   dge <- edgeR::calcNormFactors(dge[keep, , keep.lib.sizes = FALSE])
-  v <- limma::voom(dge, design)
+  v <- limma::voom(dge, design, adaptive.span = FALSE)
   arms <- setdiff(make.names(levels(condition)), make.names(control))
   fit <- limma::eBayes(limma::contrasts.fit(limma::lmFit(v, design),
     limma::makeContrasts(contrasts = paste0(arms, "-", make.names(control)), levels = design)))

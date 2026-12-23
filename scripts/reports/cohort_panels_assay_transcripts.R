@@ -178,7 +178,8 @@ assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
     condition = condition, block = factor(block), metadata_crosscheck = !is.null(metadata_path)))
 }
 
-assay_csb_fit <- function(input, control, keep_genes = character(), voom_options = list()) {
+assay_csb_fit <- function(input, control, keep_genes = character(),
+    voom_options = list(adaptive.span = FALSE)) { # limma >= 3.64 defaults to TRUE
   metadata <- input$metadata
   condition <- factor(metadata$condition, levels = unique(metadata$condition))
   labels <- levels(condition)

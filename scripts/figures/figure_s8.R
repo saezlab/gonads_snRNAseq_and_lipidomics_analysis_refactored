@@ -97,7 +97,7 @@ voom_fit <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 hep_counts <- function(path, cell = "Hepatocytes") {
@@ -271,7 +271,7 @@ voom_fit <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 hep_counts <- function(path, cell = "Hepatocytes") {
   pb <- readRDS(path)
@@ -404,7 +404,7 @@ fgon <- factor(fmd$gonadal_type, levels = c("Ovaries", "Testes"))
 fdes <- model.matrix(~ fgon)
 fy <- DGEList(fcnt); fy <- fy[filterByExpr(fy, group = fgon), , keep.lib.sizes = FALSE]
 fy <- calcNormFactors(fy)
-ftt <- topTable(eBayes(lmFit(voom(fy, fdes), fdes)), coef = "fgonTestes", number = Inf, sort.by = "none")
+ftt <- topTable(eBayes(lmFit(voom(fy, fdes, adaptive.span = FALSE), fdes)), coef = "fgonTestes", number = Inf, sort.by = "none")
 pc$adult_logFC <- ftt$logFC[match(pc$gene, rownames(ftt))]
 pc$adult_fdr <- ftt$adj.P.Val[match(pc$gene, rownames(ftt))]
 print(pc[, c("gene", "adult_logFC", "adult_fdr", "p14_logFC", "p14_fdr")], row.names = FALSE, digits = 3)
@@ -542,7 +542,7 @@ des_ha <- model.matrix(~ 0 + grp_ha); colnames(des_ha) <- levels(grp_ha)
 y_ha <- DGEList(cnt_ha)
 y_ha <- calcNormFactors(y_ha[filterByExpr(y_ha, group = grp_ha), , keep.lib.sizes = FALSE])
 cm_ha <- makeContrasts(contrasts = contr_ha, levels = des_ha); colnames(cm_ha) <- names(contr_ha)
-ef_ha <- eBayes(contrasts.fit(lmFit(voom(y_ha, des_ha), des_ha), cm_ha))
+ef_ha <- eBayes(contrasts.fit(lmFit(voom(y_ha, des_ha, adaptive.span = FALSE), des_ha), cm_ha))
 de_ha <- do.call(rbind, lapply(names(contr_ha), function(k) {
   tt <- topTable(ef_ha, coef = k, number = Inf, sort.by = "none")
   data.frame(contrast = k, gene = rownames(tt), logFC = tt$logFC, t = tt$t, P.Value = tt$P.Value, adj.P.Val = tt$adj.P.Val)

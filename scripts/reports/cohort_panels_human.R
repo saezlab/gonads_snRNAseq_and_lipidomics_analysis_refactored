@@ -82,9 +82,9 @@ human_donor_fit <- function(bundle, roster, run, min_cells = 20L) {
   design <- followup_cell_design(group)
   y <- edgeR::DGEList(counts[, keep, drop = FALSE])
   y <- edgeR::calcNormFactors(y[edgeR::filterByExpr(y, group = group), , keep.lib.sizes = FALSE], method = "TMM")
-  v <- limma::voom(y, design)
+  v <- limma::voom(y, design, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
-  v <- limma::voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation)
+  v <- limma::voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
   linear <- limma::lmFit(v, design, block = md$donor_id, correlation = dc$consensus.correlation)
   cm <- limma::makeContrasts(sex_overall = (M.PC + M.PP - F.PC - F.PP) / 2,

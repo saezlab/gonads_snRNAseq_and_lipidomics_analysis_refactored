@@ -68,7 +68,7 @@ voom_s5a <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 pb_s5a <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
@@ -326,7 +326,7 @@ voom_s5b <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----
@@ -582,7 +582,7 @@ voom_s5c <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- cell-type expression ----

@@ -96,9 +96,9 @@ hz_fit <- function() {
   colnames(des) <- levels(gz)
   # voom and duplicateCorrelation are iterated once: the first pass supplies the
   # weights used to estimate the within-mouse correlation, the second uses it.
-  v <- limma::voom(y, des)
+  v <- limma::voom(y, des, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, des, block = mouse)
-  v <- limma::voom(y, des, block = mouse, correlation = dc$consensus)
+  v <- limma::voom(y, des, block = mouse, correlation = dc$consensus, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, des, block = mouse)
   fit <- limma::lmFit(v, des, block = mouse, correlation = dc$consensus)
   list(fit = fit, design = des, genes = rownames(y), consensus = dc$consensus,
@@ -223,7 +223,7 @@ hz_heps_fit <- function() {
   y <- edgeR::calcNormFactors(y[edgeR::filterByExpr(y, group = grp), , keep.lib.sizes = FALSE])
   des <- stats::model.matrix(~ 0 + grp)
   colnames(des) <- levels(grp)
-  list(fit = limma::lmFit(limma::voom(y, des), des), design = des, genes = rownames(y))
+  list(fit = limma::lmFit(limma::voom(y, des, adaptive.span = FALSE), des), design = des, genes = rownames(y))
 }
 
 # The same group contrast taken inside one zone, for both zones.

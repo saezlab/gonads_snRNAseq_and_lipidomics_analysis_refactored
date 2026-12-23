@@ -475,9 +475,10 @@ c22r <- subset(rna, contrast == "C22-Cer")
 c22l <- subset(ltx_lip, treatment == "C22-Cer")
 cer22 <- cf453[cf453$lipid_label == "Cer(18:1;O2/22:0)", c("contrast", "effect", "t", "q")]
 summary_lines <- c(
-  sprintf("FCG lipidome: %d N-acyl-resolved sphingolipids; C22 median t = %+.2f (n = %d); every other chain length with n >= 3 is female-biased (median t %+.2f to %+.2f).",
+  sprintf("FCG lipidome: %d N-acyl-resolved sphingolipids; C22 median t = %+.2f (n = %d). Other chain lengths with n >= 3: %s.",
           nrow(sp), chain$median_t[chain$C == 22], chain$n[chain$C == 22],
-          max(chain$median_t[chain$C != 22]), min(chain$median_t[chain$C != 22])),
+          paste(sprintf("C%d %+.2f (n = %d)", as.integer(chain$C), chain$median_t, as.integer(chain$n))[chain$C != 22],
+                collapse = ", ")),
   sprintf("CSB335 transcriptome: C22:0 ceramide changed %d genes (%d up, %d down); C16 %d, C18 %d, C24 %d, SM %d, LPS %d.",
           de$total[de$contrast == "C22-Cer"], de$up[de$contrast == "C22-Cer"], de$down[de$contrast == "C22-Cer"],
           de$total[de$contrast == "C16-Cer"], de$total[de$contrast == "C18-Cer"],

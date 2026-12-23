@@ -463,7 +463,7 @@ stage_analysis <- function() {
   dge <- edgeR::calcNormFactors(dge)
   des <- stats::model.matrix(~ 0 + grp)
   colnames(des) <- levels(grp)
-  v <- limma::voom(dge, des)
+  v <- limma::voom(dge, des, adaptive.span = FALSE)
   fit <- limma::lmFit(v, des)
   cm <- limma::makeContrasts(
     diet_main = ((female_wd + male_wd) - (female_sd + male_sd)) / 2,
@@ -515,7 +515,7 @@ stage_analysis <- function() {
     k <- edgeR::filterByExpr(d, design = design)
     d <- d[k, , keep.lib.sizes = FALSE]
     d <- edgeR::calcNormFactors(d)
-    vv <- limma::voom(d, design)
+    vv <- limma::voom(d, design, adaptive.span = FALSE)
     if (is.null(block)) {
       ff <- limma::eBayes(limma::lmFit(vv, design))
       consensus <- NA_real_

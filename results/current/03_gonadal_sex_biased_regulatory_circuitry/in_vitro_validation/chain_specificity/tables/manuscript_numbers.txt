@@ -1,5 +1,5 @@
-FCG lipidome: 148 N-acyl-resolved sphingolipids; C22 median t = +4.56 (n = 24); every other chain length with n >= 3 is female-biased (median t -0.26 to -16.35).
+FCG lipidome: 138 N-acyl-resolved sphingolipids; C22 median t = +4.93 (n = 23). Other chain lengths with n >= 3: C16 -7.21 (n = 14), C18 -16.34 (n = 7), C19 -7.50 (n = 3), C20 +0.44 (n = 8), C23 -8.05 (n = 7), C24 -3.92 (n = 43), C25 -8.85 (n = 13), C26 -8.70 (n = 13).
 CSB335 transcriptome: C22:0 ceramide changed 1726 genes (807 up, 919 down); C16 2, C18 0, C24 0, SM 0, LPS 2.
-CSB335 lipidome: C22:0 ceramide changed 285 lipids (30 up, 255 down).
+CSB335 lipidome: C22:0 ceramide changed 231 lipids (14 up, 217 down).
 Delivery: C18:0 ceramide rose 39.8-fold and C22:0 ceramide 23.8-fold over vehicle.
-CF453 replication, Cer(18:1;O2/22:0): sex_SD effect +1.36, t = 8.54, q = 7.2e-08; sex_WD effect +0.93, t = 5.83, q = 2.4e-05; diet_female effect +0.76, t = 4.80, q = 0.00011; diet_male effect +0.33, t = 2.09, q = 0.061; sex_diet effect -0.43, t = -1.92, q = 0.16.
+CF453 replication, Cer(18:1;O2/22:0): sex_SD effect +1.36, t = 8.54, q = 7.4e-08; sex_WD effect +0.93, t = 5.83, q = 2.4e-05; diet_female effect +0.76, t = 4.80, q = 0.00011; diet_male effect +0.33, t = 2.09, q = 0.062; sex_diet effect -0.43, t = -1.91, q = 0.16.

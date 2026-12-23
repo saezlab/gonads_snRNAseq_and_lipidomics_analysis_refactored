@@ -66,7 +66,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))

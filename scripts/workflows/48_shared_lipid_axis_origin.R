@@ -106,7 +106,7 @@ P_ZREF  <- paste0("results/current/05_sex_polarised_zonation_gene_lipid_interact
 P_ARM   <- "results/revision_controls/task04_target_expression_gate/arm_table.csv"
 P_R1    <- "results/revision_controls/task04_target_expression_gate/round1_lipid_fits.csv"
 
-need(P_KD, "round-2 lipid limma t, 661 lipids x 5 arms")
+need(P_KD, "round-2 lipid limma t, lipids x 5 arms")
 need(P_LIP2, "round-2 per-replicate lipid abundances, 2025-04-23")
 need(P_FCG, "in vivo FCG lipid t statistics, including Testes vs Ovaries")
 need(P_DUP, "the 11 Silencer Select duplex sequences")

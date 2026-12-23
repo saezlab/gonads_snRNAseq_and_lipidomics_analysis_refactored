@@ -40,14 +40,14 @@ keep <- filterByExpr(y, group = zone)
 y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
 
 d1 <- model.matrix(~ mouse + zone)
-f1 <- eBayes(lmFit(voom(y, d1), d1))
+f1 <- eBayes(lmFit(voom(y, d1, adaptive.span = FALSE), d1))
 overall <- topTable(f1, coef = "zonePC", number = Inf, sort.by = "none")
 
 d2 <- cbind(model.matrix(~ mouse),
   female_PC = as.numeric(sex == "female" & zone == "PC"),
   male_PC = as.numeric(sex == "male" & zone == "PC"))
 colnames(d2)[1] <- "Intercept"
-f2 <- lmFit(voom(y, d2), d2)
+f2 <- lmFit(voom(y, d2, adaptive.span = FALSE), d2)
 f2 <- eBayes(contrasts.fit(f2, makeContrasts(female = female_PC, male = male_PC,
   female_minus_male = female_PC - male_PC, levels = d2)))
 tt <- function(k) topTable(f2, coef = k, number = Inf, sort.by = "none")

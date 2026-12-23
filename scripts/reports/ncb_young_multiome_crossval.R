@@ -173,7 +173,7 @@ fit_contrast <- function(cols, design_fun, coef) {
   y <- DGEList(pb[, cols, drop = FALSE])
   y <- calcNormFactors(y[filterByExpr(y), , keep.lib.sizes = FALSE])
   d <- design_fun(pb_meta[cols, , drop = FALSE])
-  f <- eBayes(lmFit(voom(y, d), d))
+  f <- eBayes(lmFit(voom(y, d, adaptive.span = FALSE), d))
   topTable(f, coef = coef, number = Inf, sort.by = "none")
 }
 # Overall: both zones, sex adjusted for zone. Within zone: that zone only.

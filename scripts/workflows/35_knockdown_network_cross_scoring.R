@@ -13,6 +13,10 @@
 #     [--output=results/revision_controls/task01_knockdown_cross_scoring] \
 #     [--permutations=10000] [--seed=20261219]
 #
+# NOTE, 23 December 2026: the plan below keeps the lipid and gene counts it was fixed with (19-20 December).
+# After the lipid re-run of 22 December the round-2 matrix has 554 lipids, the five-enzyme panel 744, and the
+# global network 766 genes x 706 lipids. The rules did not change.
+#
 # PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
 #
 # 1. ULM definition. The paper's score is decoupleR::run_ulm with .mor set to
@@ -130,7 +134,7 @@ need <- function(path, what) {
     file = path, used_for = what, bytes = file.info(path)$size)
   path
 }
-need(P_KD, "knockdown lipid limma t (661 lipids x 5 knockdowns)")
+need(P_KD, "knockdown lipid limma t (lipids x 5 knockdowns)")
 need(P_GLOB, "Figure 3 global gene-lipid network (in vivo Pearson r)")
 need(P_T13, "the Table S13 sex-polarised zonation-biased genes and their contexts")
 need(P_ZREF, "tracked decoupleR zonal ULM scores, for the reproduction check")
@@ -303,7 +307,7 @@ arm_row <- function(network, S_t, R_t, null, own_map, n_set, context_of) {
 decision <- rbind(
   arm_row(sprintf("zonal (%d sex-polarised zonation genes)", nrow(t13)), Sz, R_zonal, null_z, own_z,
           n_set_zonal, function(g) unname(gene_context[g])),
-  arm_row("global (769-gene Figure 3 network)", Sg, R_global, null_g, own_g,
+  arm_row(sprintf("global (%d-gene Figure 3 network)", ncol(Sg)), Sg, R_global, null_g, own_g,
           n_set_global, function(g) "global"))
 # BH over the five design arms only; the off-design arm is reported but is not
 # allowed to move the other genes' q values.

@@ -608,7 +608,7 @@ voom_s3f <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----

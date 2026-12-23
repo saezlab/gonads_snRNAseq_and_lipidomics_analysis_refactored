@@ -12,6 +12,10 @@
 #     [--output=results/revision_controls/task02_shared_transfection_response] \
 #     [--permutations=10000] [--seed=20261219]
 #
+# NOTE, 23 December 2026: the plan below keeps the lipid and gene counts it was fixed with (19-20 December).
+# After the lipid re-run of 22 December the round-2 matrix has 554 lipids, the five-enzyme panel 744, and the
+# global network 766 genes x 706 lipids. The rules did not change.
+#
 # PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
 #
 # 1. Two readout matrices, both already tracked, neither recomputed here.
@@ -130,12 +134,12 @@ need <- function(path, what) {
     file = path, used_for = what, bytes = file.info(path)$size, stringsAsFactors = FALSE)
   path
 }
-need(P_KD, "round-2 knockdown lipid limma t (661 lipids x 5 knockdowns)")
+need(P_KD, "round-2 knockdown lipid limma t (lipids x 5 knockdowns)")
 need(P_GLOB, "Figure 3 global gene-lipid network (in vivo Pearson r)")
 need(P_T13, "the Table S13 sex-polarised zonation-biased genes and their contexts")
 need(P_ZREF, "tracked decoupleR zonal ULM scores, for the reproduction check")
 need(P_GREF, "tracked decoupleR global ULM scores, for the reproduction check")
-need(P_EKD, "five-enzyme panel lipid limma t (890 lipids x 5 siRNAs)")
+need(P_EKD, "five-enzyme panel lipid limma t (lipids x 5 siRNAs)")
 need(P_EREF, "tracked prespecified chain tests, for the reproduction check")
 for (ctx in CONTEXT) need(file.path(P_ZDIR, sprintf("cormat_%s_full_SIF.csv", ctx)),
                           sprintf("zonal gene-lipid network, %s", ctx))

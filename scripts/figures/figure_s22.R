@@ -201,7 +201,7 @@ stopifnot(all(table(mouse_s22e, zone_s22e) == 1))
 y_s22e <- DGEList(cnt_s22e, genes = data.frame(gene_name = x_s22e$gene_name))
 y_s22e <- calcNormFactors(y_s22e[filterByExpr(y_s22e, group = zone_s22e), , keep.lib.sizes = FALSE])
 des_s22e <- model.matrix(~ mouse_s22e + zone_s22e)
-v_s22e <- voom(y_s22e, des_s22e)
+v_s22e <- voom(y_s22e, des_s22e, adaptive.span = FALSE)
 tt_s22e <- topTable(eBayes(lmFit(v_s22e, des_s22e)), coef = "zone_s22ePC", number = Inf, sort.by = "none")
 cat(sprintf("TFN29: %d genes tested; PC vs PP FDR < 0.05: %d (PC %d, PP %d)\n", nrow(tt_s22e),
             sum(tt_s22e$adj.P.Val < 0.05), sum(tt_s22e$adj.P.Val < 0.05 & tt_s22e$logFC > 0),
