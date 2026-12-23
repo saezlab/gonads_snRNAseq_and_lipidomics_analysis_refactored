@@ -29,9 +29,9 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | [Figure S13](FigureS13.pdf) | AB | S13 | 100% |
 | [Figure S14](FigureS14.pdf) | AB | S14 | 80% |
 | [Figure S15](FigureS15.pdf) | ABC | S15 | 100% |
-| [Figure S16](FigureS16.pdf) | ABCD | S16 | 77% |
-| [Figure S17](FigureS17.pdf) | AB | S17 | 100% |
-| [Figure S18](FigureS18.pdf) | ABCD | S18 | 84% |
+| [Figure S16](FigureS16.pdf) | ABCD | S16 | 71% |
+| [Figure S17](FigureS17.pdf) | ABC | S17 | 100% |
+| [Figure S18](FigureS18.pdf) | ABCD | S18 | 100% |
 | [Figure S19](FigureS19.pdf) | AB | S19 | 100% |
 | [Figure S20](FigureS20.pdf) | ABC | S20 | 99% |
 | [Figure S21](FigureS21.pdf) | ABCDE | S21 | 80% |
@@ -47,7 +47,6 @@ python3 scripts/reports/assemble_supplementary_figures.py
 | --- | --- | --- | --- |
 | S10A | S10A | schematic | Pnpla3 knockout mouse design |
 | S10H | S10H | schematic | Schematic of the primary-hepatocyte lipid treatment experiment |
-| S16A | S16A | partial | Lipid response scored against predicted knockdown effects |
 | S18A | S18A | external | Representative Xenium images of pericentral and periportal markers |
 | S18D | S18D | external | Xenium cell segmentation examples |
 | S21B | S21B | external | On-tissue MS/MS identifications |
