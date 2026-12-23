@@ -17,10 +17,10 @@
 
 ### Fig. 6 - Direct diet x sex effects on whole-liver lipids (6B) ###
 #
-# 1,129 whole-liver lipid features (CF453): x = male WD-vs-SD log2 change minus
-# the female change; y = -log10 BH q of the interaction (1,129-test family).
-# 267 features pass q <= 0.05 (dashed line): 228 with a larger diet effect in
-# males (blue) and 39 in females (red). The three strongest per direction are
+# 966 whole-liver lipid features (CF453, Workflow 49 table): x = male WD-vs-SD log2 change minus
+# the female change; y = -log10 BH q of the interaction (966-test family).
+# 249 features pass q <= 0.05 (dashed line): 221 with a larger diet effect in
+# males (blue) and 28 in females (red). The three strongest per direction are
 # labelled. Data as the 2026-11-20 PI-meeting redraw.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -186,8 +186,8 @@ lip6 <- read.csv(file.path(f6_dir, "cf453_direct_diet/tables/lipid_results.csv")
     grp = case_when(q <= 0.05 & effect > 0 ~ "male", q <= 0.05 & effect < 0 ~ "female", TRUE ~ "ns")
   )
 stopifnot(
-  nrow(lip6) == 1129, !any(duplicated(lip6$lipid)), all(lip6$family == "lipid_interaction"),
-  sum(lip6$grp == "male") == 228, sum(lip6$grp == "female") == 39
+  nrow(lip6) == 966, !any(duplicated(lip6$lipid)), all(lip6$family == "lipid_interaction"),
+  sum(lip6$grp == "male") == 221, sum(lip6$grp == "female") == 28
 )
 cols6b <- c(ns = "#c8c8c8", female = "#e04848", male = "#4a7fd6")
 lip6 <- lip6 %>% mutate(grp = factor(grp, levels = c("ns", "female", "male"))) %>% arrange(grp)
@@ -517,8 +517,8 @@ fcgl_save(p6c, "Fig6C_anchor_zonation_shifts.pdf", W6C, H6C, dir = panel_dir)
 #
 # Within each sex and RNA zone, E = fraction of gene-lipid pairs in a lipid
 # class with |r| >= 0.65 minus the fraction in all other classes (same gene
-# union and 1,129 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
-# percentage points; n = lipid species per class. All 120 conditional bootstrap
+# union and 966 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
+# percentage points; n = lipid species per class. All 108 conditional bootstrap
 # intervals include zero. Data as the 2026-11-20 PI-meeting redraw. Shown: the
 # Fig. 1 classes in Fig. 1 order with at least 5 species in CF453
 # (scripts/core/lipid_classes.R; FAHFA species are in FA); shading = |change|.
@@ -536,11 +536,11 @@ W6D <- 110; H6D <- 76
 cls6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv"))
 n_cls <- cls6 %>% group_by(lipid_class) %>% summarise(n = first(n_lipids), .groups = "drop")
 stopifnot(
-  nrow(cls6) == 4 * nrow(n_cls), sum(n_cls$n) == 1129,
+  nrow(cls6) == 4 * nrow(n_cls), sum(n_cls$n) == 966,
   all(cls6$bootstrap_low <= 0 & cls6$bootstrap_high >= 0)
 )
 # Display the Fig. 1 lipid classes in Fig. 1 order that have at least 5 species
-# in CF453. E is still computed against all 1,129 eligible lipids.
+# in CF453. E is still computed against all 966 eligible lipids.
 source("scripts/core/lipid_classes.R")
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
@@ -598,7 +598,7 @@ fcgl_save(p6d, "Fig6D_lipid_class_association_shifts.pdf", W6D, H6D, dir = panel
 # Layout as Fig. 5D: gene ellipse on top, two rows of three lipid boxes below.
 # Edge colour: black, higher |r| on WD; light grey, lower |r| on WD (line style
 # is not used, because in Fig. 5D dashed means negative r). Exploratory: 0 of
-# 79,030 conditional correlation tests pass BH q <= 0.05. Data as the
+# 67,620 conditional correlation tests pass BH q <= 0.05. Data as the
 # 2026-11-20 PI-meeting redraw.
 
 library(dplyr)
@@ -615,7 +615,7 @@ net6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6C_network_gai
 edges_all <- read.csv(fcgl_path("fcgl_paper/figure_source_data/cf453_rewiring_edges.csv"))
 stopifnot(
   nrow(net6) == 24, all(table(net6$context) == 6),
-  sum(!is.na(edges_all$p_SD)) + sum(!is.na(edges_all$p_WD)) == 79030,
+  sum(!is.na(edges_all$p_SD)) + sum(!is.na(edges_all$p_WD)) == 67620,
   sum(edges_all$q_SD <= 0.05, na.rm = TRUE) + sum(edges_all$q_WD <= 0.05, na.rm = TRUE) == 0,
   all((net6$plot_direction == "gained") == (abs(net6$r_WD) > abs(net6$r_SD)))
 )
