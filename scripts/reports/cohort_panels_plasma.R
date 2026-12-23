@@ -238,11 +238,10 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) + bands +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    # Classes that track keep the point opacity James settled on (.85); the others step back so that the
-    # pattern is read first, but every species stays on the panel in its own colour.
-    ggplot2::geom_point(ggplot2::aes(colour = direction, alpha = tracks), size = 1.1, stroke = 0,
+    # 23 December 2026, James: "in 1J make all points the same transparency... the grey box does the
+    # job". Every species is drawn at the same opacity; the shading alone marks the classes that track.
+    ggplot2::geom_point(ggplot2::aes(colour = direction), alpha = .85, size = 1.1, stroke = 0,
       position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
-    ggplot2::scale_alpha_manual(values = c(`TRUE` = .85, `FALSE` = .32), guide = "none") +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
