@@ -256,6 +256,8 @@ def check_spec(spec, registry, tracked, shared_inventory=None):
                 state, _ = availability(item, registry, tracked)
                 if state != "Shipped in Git":
                     assert item.get("availability_note"), (w["id"], "Missing restoration/generation note", item["name"], state)
+                    assert not item["availability_note"].startswith("Tracked"), (
+                        w["id"], "Input described as tracked is not in Git; correct its path", item["name"], state)
     paths = (shared_inventory if shared_inventory is not None else
              (p.relative_to(ROOT).as_posix() for p in (ROOT / "scripts/workflows").rglob("*") if p.is_file()))
     entries = {p for p in paths if p.startswith("scripts/workflows/") and Path(p).suffix.lower() in CODE_SUFFIXES}
