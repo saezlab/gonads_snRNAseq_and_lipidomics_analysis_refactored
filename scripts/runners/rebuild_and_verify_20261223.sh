@@ -141,17 +141,26 @@ in_place() { case " $IN_PLACE " in *" $1 "*) return 0 ;; esac; return 1; }
 # other steps ask of their promoted folder.
 guarded_step() {
   local s=$1 keep=$O/$1/_inplace rc before=$L/$1.untracked_before stamp=$L/$1.stamp
-  # figure_6.R resolves "fcgl_paper/figure_panels" through FCGL_ROOT, which points OUTSIDE the
-  # repository (../misc/data by default). git cannot restore what it does not track, so a verify
-  # run would quietly overwrite the shared panel folder. The step gets a shadow root instead: every
-  # entry symlinked so reads still work, with figure_panels a real, empty directory that the capture
-  # below collects. 23 December 2026.
-  local shadow="" real="${FCGL_ROOT:-$(cd "$W/../misc/data" 2>/dev/null && pwd)}"
-  if [ "$s" = valgenes ] && [ -d "$real" ]; then
+  # Figure scripts resolve their output folders through FCGL_ROOT, which points OUTSIDE the
+  # repository (../misc/data by default): figure_panels, but also supp_figures and
+  # figure_source_data. git cannot restore what it does not track, so a verify run would quietly
+  # overwrite the shared build area. The step gets a shadow root instead.
+  #
+  # Symlinking each top-level entry is NOT enough, and that mistake cost 55 overwritten files in
+  # ../misc/data on 23 December 2026: a write through a symlinked DIRECTORY lands on the real
+  # target. The shadow therefore mirrors the whole tree with real directories and symlinks only at
+  # the leaves (cp -as), and the directories the scripts write into are real copies, so a write
+  # creates or replaces a file inside the shadow and never reaches the original.
+  local shadow="" real="${FCGL_ROOT:-$(cd "$W/../misc/data" 2>/dev/null && pwd)}" rstamp=$L/$1.rootstamp
+  if in_place "$s" && [ -d "$real" ]; then
     shadow=$O/$1/_fcgl_root; rm -rf "$shadow"; mkdir -p "$shadow"
-    local e; for e in "$real"/*; do ln -sfn "$e" "$shadow/$(basename "$e")"; done
-    rm -f "$shadow/figure_panels"; mkdir -p "$shadow/figure_panels"
+    cp -as "$real/." "$shadow/" 2>/dev/null || true
+    local w; for w in figure_panels supp_figures figure_source_data; do
+      rm -rf "${shadow:?}/$w"
+      [ -e "$real/$w" ] && cp -a "$real/$w" "$shadow/$w" || mkdir -p "$shadow/$w"
+    done
     export FCGL_ROOT="$shadow"
+    touch "$rstamp"; sleep 1
   fi
   git ls-files --others --exclude-standard | sort > "$before"
   touch "$stamp"; sleep 1
@@ -168,12 +177,24 @@ guarded_step() {
   git ls-files --others --exclude-standard | sort > "$before.after"
   comm -13 "$before" "$before.after" | while IFS= read -r f; do rm -f "$f"; done
   # Anything the step wrote through the shadow root is a result too, kept beside the rest.
-  if [ -n "$shadow" ] && [ -n "$(ls -A "$shadow/figure_panels" 2>/dev/null)" ]; then
-    mkdir -p "$keep/_fcgl_root_figure_panels"
-    cp -p "$shadow"/figure_panels/* "$keep/_fcgl_root_figure_panels/"
+  if [ -n "$shadow" ]; then
+    local w
+    for w in figure_panels supp_figures figure_source_data; do
+      [ -n "$(ls -A "$shadow/$w" 2>/dev/null)" ] || continue
+      mkdir -p "$keep/_fcgl_root/$w"
+      cp -a "$shadow/$w/." "$keep/_fcgl_root/$w/" 2>/dev/null || true
+    done
+    # The shadow is a precaution, not a proof. This is the proof: if the step reached the real
+    # folder anyway, say so and fail the step, because nothing here can put those bytes back.
+    local escaped; escaped=$(find "$real" -type f -newer "$rstamp" -not -path '*/.snapshot/*' 2>/dev/null | wc -l)
+    if [ "$escaped" -gt 0 ]; then
+      echo "ESCAPED THE SANDBOX: $s wrote $escaped file(s) into $real, which git cannot restore:" >&2
+      find "$real" -type f -newer "$rstamp" -not -path '*/.snapshot/*' 2>/dev/null | sed "s|^|  |" >&2
+      rc=1
+    fi
+    unset FCGL_ROOT
   fi
-  [ -n "$shadow" ] && unset FCGL_ROOT
-  rm -f "$before" "$before.after" "$stamp"
+  rm -f "$before" "$before.after" "$stamp" "$rstamp"
   return $rc
 }
 
@@ -208,8 +229,13 @@ for s in $SEL; do
     flock -x 9; guarded_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
     cmp_run=$O/$s/_inplace
     cmp_dest=".=$W"
-    [ -d "$O/$s/_inplace/_fcgl_root_figure_panels" ] &&
-      cmp_dest="_fcgl_root_figure_panels=$(cd "$W/../misc/data/figure_panels" && pwd) .=$W"
+    # Files the step wrote through the shadow root compare against the real folder they would
+    # have overwritten, one mapping per write target, repository-relative paths last.
+    for w in figure_panels supp_figures figure_source_data; do
+      [ -d "$O/$s/_inplace/_fcgl_root/$w" ] || continue
+      [ -d "$W/../misc/data/$w" ] || continue
+      cmp_dest="_fcgl_root/$w=$(cd "$W/../misc/data/$w" && pwd) $cmp_dest"
+    done
   else
     flock -s 9; run_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
     cmp_run=$O/$s; cmp_dest=$(dest_of "$s")
