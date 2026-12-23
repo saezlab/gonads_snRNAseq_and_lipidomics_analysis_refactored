@@ -323,8 +323,11 @@ cat(sprintf("Figure S10B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cp
 ##
 ## Nothing is refitted: the p values are the saved FCG hepatocyte fit (ttop_full_long.csv,
 ## the fit behind Table S3), the same source as S10B's gonadal p value.
+## One home for these two tables: the in_vitro_validation folder that
+## docs/manuscript_index.json cites (23 December 2026; the second, identical copy
+## directly under the section folder was removed).
 enz_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
-                "chain_specificity/tables")
+                "in_vitro_validation/chain_specificity/tables")
 dir.create(enz_tab, recursive = TRUE, showWarnings = FALSE)
 
 enz <- fcg_all[fcg_all$gene %in% ENZYMES, , drop = FALSE]
