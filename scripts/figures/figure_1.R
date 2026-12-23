@@ -20,10 +20,18 @@
 #
 # PCA of the FCG liver lipidome, recomputed exactly as in Aurelien's workflow
 # 03_fcg_lipidomic_analysis.R (step 2, nicePCA): log2 of
-# Lipid_data_file_JPC_cleaned.csv, samples restricted to the 43 mice that also
+# fcg_liver_csb126_matrix.csv, samples restricted to the 43 mice that also
 # have snRNA-seq (21 ovaries, 22 testes), prcomp(center = TRUE, scale. = FALSE)
-# on all 1,254 lipids. Explained variance must be PC1 38.37%, PC2 15.84%
-# (as printed in his pca/pca_lipidomic_gonadal_type.pdf).
+# on all 1,069 lipids. Explained variance must be PC1 39.16%, PC2 15.69%.
+#
+# 2026-12-23: the input was repointed from the superseded
+# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# (1,069 features), which the 22 December deduplication (Workflow 49) made the
+# matrix every saved result is now fitted on. The two files have the same
+# layout, so only the path changed; every count below was re-measured on the
+# new matrix. The old explained variance was PC1 38.37%, PC2 15.84% (as printed
+# in Aurelien's pca/pca_lipidomic_gonadal_type.pdf, drawn on the 1,254 features).
 # Red = gonadal female (ovaries), blue = gonadal male (testes).
 # The assembled panel's y range (about -13 to 17) hid 3 of the 43 mice
 # (PC2 = 32.3, -23.2, -24.6); here all 43 are drawn. Set crop_to_assembled to
@@ -52,7 +60,7 @@ repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip1b) <- lip1b[["Unnamed: 0"]]
 lip1b <- log2(as.data.frame(t(lip1b[, -1])))
 names(lip1b) <- gsub("-", "_", gsub("-0", "-", names(lip1b)))
@@ -64,12 +72,12 @@ names(meta1b)[1] <- "sample"
 rna_mice_1b <- unique(gsub("-", "_", read.csv(file.path(repo_1b, "data/RNA/meta_data_df.csv"))$sample_name))
 lip1b <- lip1b[, colnames(lip1b) %in% rna_mice_1b & colnames(lip1b) %in% meta1b$sample]
 meta1b <- meta1b[match(colnames(lip1b), meta1b$sample), ]
-stopifnot(ncol(lip1b) == 43, nrow(lip1b) == 1254, all(is.finite(as.matrix(lip1b))))
+stopifnot(ncol(lip1b) == 43, nrow(lip1b) == 1069, all(is.finite(as.matrix(lip1b))))
 
 ## ---- PCA (nicePCA: centred, not scaled) ----
 pca1b <- prcomp(t(lip1b[complete.cases(lip1b), ]), center = TRUE, scale. = FALSE)
 expl1b <- 100 * pca1b$sdev^2 / sum(pca1b$sdev^2)
-stopifnot(round(expl1b[1], 2) == 38.37, round(expl1b[2], 2) == 15.84)
+stopifnot(round(expl1b[1], 2) == 39.16, round(expl1b[2], 2) == 15.69)
 
 d1b <- data.frame(
   sample = colnames(lip1b),
@@ -117,13 +125,22 @@ ggsave(
 # x: FCG gonadal sex bias, limma t for Testes vs Ovaries (43 mice; positive =
 #    male/testes-biased). y: male gonadectomy, limma t for castrated vs intact
 #    males (GDX experiment). Both from Aurelien's saved
-#    fcg_gdx_correlation_source.csv (workflow 03, step 4.5), the 730 lipids
+#    fcg_gdx_correlation_source.csv (workflow 03, step 4.5), the 699 lipids
 #    measured in both experiments. Colour = FCG direction (red: t < 0,
 #    ovaries; blue: t > 0, testes).
 # Pearson r and the regression line + 95% band use the raw t values; r must
-# equal fcg_gdx_correlation_statistics.csv (r = -0.718, n = 730). Points with
+# equal fcg_gdx_correlation_statistics.csv (r = -0.718, n = 699). Points with
 # |x| > 20 are drawn at +/-20, as in the assembled panel.
 # Labelled lipids (three per direction) as in the assembled panel.
+#
+# 2026-12-23: the saved source table was refitted on the deduplicated lipidome
+# (Workflow 49, 22 December), so the matched set fell from 730 to 699 lipids; r
+# is unchanged at -0.718. The y range was widened from the assembled panel's
+# (-8, 7.4) to (-11, 7.4) because the refit moved three points below -8, one of
+# them the labelled TG(16:0_15:2_22:6) (gonadectomy t -4.11 -> -10.35); with the
+# old range that point fell outside the panel and place_labels() could not place
+# its label at all. Widening keeps every one of the 699 points visible, as the
+# 1B section already does for the three mice the assembled panel cropped.
 
 library(dplyr)
 library(ggplot2)
@@ -266,7 +283,7 @@ stats_1c <- read.csv(file.path(dir_1c, "fcg_gdx_correlation_statistics.csv")) %>
   filter(contrast == "testes_gonadosectomy")
 r_1c <- cor(d1c$x, d1c$y)
 stopifnot(
-  nrow(d1c) == 730, !any(duplicated(d1c$ID)), stats_1c$n_lipids == 730,
+  nrow(d1c) == 699, !any(duplicated(d1c$ID)), stats_1c$n_lipids == 699,
   abs(r_1c - stats_1c$r) < 1e-12, round(r_1c, 3) == -0.718,
   all((d1c$x > 0) == (d1c$direction == "Testes"))
 )
@@ -304,7 +321,7 @@ p1c <- ggplot(d1c, aes(x = xc, y = y)) +
   scale_colour_manual(values = cols_1c, guide = "none") +
   scale_x_continuous(breaks = c(-20, 0, 20), labels = minus) +
   scale_y_continuous(breaks = c(-6, 0, 6), labels = minus) +
-  coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-8, 7.4), expand = FALSE, clip = "off") +
+  coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-11, 7.4), expand = FALSE, clip = "off") +
   labs(
     x = "<b>Four Core Genotypes</b><br>gonadal sex bias (t-value)",
     y = "<b>Gonadectomy</b><br>gonadal sex bias (t-value)"
@@ -357,7 +374,7 @@ ggsave(
 # The 20 classes are those of the class enrichment (ulm, >= 5 lipids;
 # enrichment/lipid_class_enrichment_gonadal.csv), ordered top to bottom by
 # increasing enrichment score (Cer most female-biased, TG most male-biased).
-# 1,232 of the 1,254 lipids fall in these classes. Vertical jitter is seeded. Class-name typos of the assembled panel fixed
+# 1,048 of the 1,069 lipids fall in these classes. Vertical jitter is seeded. Class-name typos of the assembled panel fixed
 # (LPG = Lysophosphatidylglycerols; Lysophosphatidyl-ethanolamines).
 
 library(dplyr)
@@ -371,13 +388,13 @@ env_1d <- new.env()
 load(file.path(dir_1d, "ttop_full_list.RData"), envir = env_1d)
 tt1d <- env_1d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_1d)
-stopifnot(nrow(tt1d) == 1254, !any(duplicated(tt1d$ID)))
+stopifnot(nrow(tt1d) == 1069, !any(duplicated(tt1d$ID)))
 
 enr_1d <- read.csv(file.path(dir_1d, "enrichment/lipid_class_enrichment_gonadal.csv"))
 class_order_1d <- enr_1d$lipid_class[order(enr_1d$enrichment_score)] # top (female) to bottom (male)
 stopifnot(identical(class_order_1d, c(
-  "Cer", "SM", "HexCer", "ST", "BMP", "LPG", "FA", "CL", "PS", "LPC",
-  "CE", "PC", "PG", "LPI", "PA", "DG", "LPE", "PE", "PI", "TG"
+  "Cer", "HexCer", "SM", "ST", "BMP", "LPG", "FA", "CL", "PS", "LPC",
+  "PC", "CE", "PG", "DG", "LPI", "PA", "LPE", "PE", "PI", "TG"
 )))
 
 d1d <- tt1d %>%
@@ -388,7 +405,7 @@ d1d <- tt1d %>%
     direction = ifelse(t > 0, "Testes", "Ovaries")
   )
 n_1d <- table(d1d$class)
-stopifnot(sum(n_1d) == 1232, all(n_1d >= 5))
+stopifnot(sum(n_1d) == 1048, all(n_1d >= 5))
 
 # y labels: full name + bold abbreviation (line breaks as in the assembled panel)
 names_1d <- c(
@@ -477,7 +494,7 @@ stopifnot(
 panels_1eh <- data.frame(
   panel = c("E", "F", "G", "H"),
   class = c("SM", "BMP", "PG", "TG"),
-  n = c(59, 22, 48, 180) # all lipids of the class in the FCG table
+  n = c(35, 22, 48, 164) # all lipids of the class in the FCG table
 )
 
 minus <- function(v) sub("^-", "−", format(v, trim = TRUE))

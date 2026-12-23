@@ -2,7 +2,7 @@
 
 The scripts that render every main and supplementary figure panel of the manuscript,
 and that carry several analyses which exist nowhere else in this repository. Copied
-from the local copies as they stood on 2026-12-04, with two later changes:
+from the local copies as they stood on 2026-12-04, with three later changes:
 
 - 2026-12-08: the dead `source()` path to the old local script folder was replaced.
   Each script now finds its own folder (`FCGL_FIGDIR` environment variable, else
@@ -10,6 +10,20 @@ from the local copies as they stood on 2026-12-04, with two later changes:
   replacement records the old path.
 - 2026-12-09: `figure_s1.R` and `figure_s7.R` drop their manual `logFC` negation and
   invert their sign assertions, following the contrast fix in `3c7a135`.
+- 2026-12-23: `figure_1.R`, `figure_s1.R`, `figure_s2.R` and `figure_s3.R` read the
+  FCG liver lipid matrix from
+  `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` (1,069 features)
+  instead of the superseded `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+  (1,254). The 22 December deduplication (Workflow 49) refitted every saved lipid
+  result on the smaller matrix, so these four scripts were loading a superseded
+  matrix and a current result table side by side and could not run. The two files
+  have the same layout, so only the path changed; every hard-coded count in them was
+  re-measured by running the code against the new matrix. A dated comment in each
+  affected section records what changed and gives the superseded value. No shipped
+  panel changes: `scripts/reports/saved_panels_lipids.R` and
+  `scripts/reports/cohort_panels_*.R` are the canonical renderers and already read
+  the canonical matrix. `figure_3.R` got the same treatment for the two counts that
+  the deduplication moved, but it does not yet run end to end (see REPORT).
 
 The data folders these scripts named by absolute path (`fcgl_paper/figure_source_data/`,
 the cohort folders) were moved locally on 2026-12-12. The analysis files the scripts read are now tracked

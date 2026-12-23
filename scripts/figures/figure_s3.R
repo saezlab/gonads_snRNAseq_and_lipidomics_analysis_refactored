@@ -76,11 +76,17 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 library(tidyr)
 
+# 2026-12-23: the lipid-matrix read below was repointed from the superseded
+# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# (1,069 features) that the 22 December deduplication (Workflow 49) made
+# canonical. Same layout, so only the path changed; the counts in this file
+# were re-measured on the new matrix.
 repo_s1l <- FCGL_REPO
 bey_dir_s1l <- "fcgl_paper/figure_source_data/published/beyene_2020"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (as Fig. S2C) ----
-lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1l) <- lip_s1l[["Unnamed: 0"]]
 lip_s1l <- as.data.frame(t(lip_s1l[, -1]))
 names(lip_s1l) <- gsub("-", "_", gsub("-0", "-", names(lip_s1l)))
@@ -89,7 +95,7 @@ names(meta_s1l)[1] <- "sample"
 rna_s1l <- unique(gsub("-", "_", read.csv(file.path(repo_s1l, "data/RNA/meta_data_df.csv"))$sample_name))
 meta_s1l <- meta_s1l %>% filter(sample %in% colnames(lip_s1l), sample %in% rna_s1l)
 raw_s1l <- as.matrix(lip_s1l[, meta_s1l$sample])
-stopifnot(all(dim(raw_s1l) == c(1254, 43)), all(raw_s1l > 0))
+stopifnot(all(dim(raw_s1l) == c(1069, 43)), all(raw_s1l > 0))
 gon_s1l <- factor(meta_s1l$gonadal_type, levels = c("Ovaries", "Testes"))
 stopifnot(sum(gon_s1l == "Testes") == 22, sum(gon_s1l == "Ovaries") == 21)
 
@@ -348,7 +354,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # Bulk lipidomics, NEGATIVE ion mode so far (run 20261106; positive mode
 # pending - extend this section when it arrives).
 # FCG: whole-liver limma Testes vs Ovaries (workflow 03 ttop_full_list.RData,
-# as Figure 1 / S1), 1,254 lipids. Matched by molecular species (MS-DIAL
+# as Figure 1 / S1), 1,069 lipids. Matched by molecular species (MS-DIAL
 # "PC 34:1|PC 16:0_18:1" -> FCG "PC(16:0_18:1)").
 # Panel: sorted-hepatocyte male - female t against the FCG gonadal t (FCG t
 # beyond +/-20 drawn at +/-20); colour = FCG FDR < 0.05 (blue male-, red
@@ -356,9 +362,12 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # FCG-significant lipids.
 # Writes figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv.
 # NOTE (numbers, computed): 491 sorted lipids, 243 sex-biased at FDR < 0.05;
-# 388 matched to FCG; rho 0.74; of the 258 FCG-significant lipids 87% in the
-# same direction; of the 156 significant in both, 96%; log2FC slope (sorted on
-# FCG, through the origin) 1.01. (Per fraction, for reference: rho 0.76 / 0.71.)
+# 375 matched to FCG; rho 0.74; of the 252 FCG-significant lipids 87% in the
+# same direction; of the 151 significant in both, 96%; log2FC slope (sorted on
+# FCG, through the origin) 1.00. (Per fraction, for reference: rho 0.75 / 0.71.)
+# On the superseded 1,254-feature FCG matrix these were 388 matched, 258
+# FCG-significant, 156 significant in both, slope 1.01, per fraction 0.76 / 0.71;
+# the sorted-hepatocyte side (491, 243) is unchanged.
 # Classes as Figure 1 (ceramides, hexosylceramides, sphingomyelins, sulfatides
 # and ether PCs female; PI, PE, PC male); exceptions PG (male in sorted cells,
 # flat in FCG) and cardiolipins (weak).
@@ -397,7 +406,7 @@ load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_home
 f_s3b <- env_s3b$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_s3b)
 f_s3b$lipid_fcg <- if ("ID" %in% names(f_s3b)) f_s3b$ID else rownames(f_s3b)
-stopifnot(nrow(f_s3b) == 1254)
+stopifnot(nrow(f_s3b) == 1069)
 mi_s3b <- match(res_s3b$lipid_fcg, f_s3b$lipid_fcg)
 res_s3b$fcg_logFC <- f_s3b$logFC[mi_s3b]; res_s3b$fcg_t <- f_s3b$t[mi_s3b]; res_s3b$fcg_adj.P.Val <- f_s3b$adj.P.Val[mi_s3b]
 write.csv(res_s3b[order(res_s3b$P.Value), ],
