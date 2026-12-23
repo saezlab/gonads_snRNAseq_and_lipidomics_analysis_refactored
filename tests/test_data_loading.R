@@ -76,7 +76,7 @@ cat(paste(rep("-", 80), collapse = ""), "\n")
 
 # Old way (from lipidomic_DA.R)
 cat("  Loading lipidomic data using OLD method...\n")
-lipidomic_old <- as.data.frame(read_csv("data/metabolomics/Lipid_data_file_JPC_cleaned.csv", show_col_types = FALSE))
+lipidomic_old <- as.data.frame(read_csv("data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", show_col_types = FALSE))
 row.names(lipidomic_old) <- lipidomic_old$`Unnamed: 0`
 lipidomic_old <- as.data.frame(t(lipidomic_old[, -1]))
 lipidomic_old <- log2(lipidomic_old)
@@ -131,8 +131,13 @@ cat("  Loading metadata using OLD method...\n")
 Suppl_Table_1_OverviewData <- as.data.frame(read_excel("data/Suppl_Table_1_OverviewData.xlsx"))
 Suppl_Table_1_OverviewData <- Suppl_Table_1_OverviewData[, -4]
 meta_data_df_old <- as.data.frame(read_csv("data/RNA/meta_data_df.csv", show_col_types = FALSE))
-meta_data_df_old <- merge(meta_data_df_old, Suppl_Table_1_OverviewData,
-                          by.x = "sample_name", by.y = "sequencing_name")
+# The RNA table writes sx42-1 and the overview sx42_1; look each sample up under the overview's spelling
+hit <- match(gsub("-", "_", meta_data_df_old$sample_name), Suppl_Table_1_OverviewData$sequencing_name)
+stopifnot(!anyNA(hit))
+shared <- intersect(names(meta_data_df_old), names(Suppl_Table_1_OverviewData))
+names(meta_data_df_old)[names(meta_data_df_old) %in% shared] <- paste0(shared, ".x")
+names(Suppl_Table_1_OverviewData)[names(Suppl_Table_1_OverviewData) %in% shared] <- paste0(shared, ".y")
+meta_data_df_old <- cbind(meta_data_df_old, Suppl_Table_1_OverviewData[hit, ])
 
 cat("    Old method: ", nrow(meta_data_df_old), "samples\n")
 
@@ -156,7 +161,12 @@ cat("    Dimensions match:  ", identical_dims, "\n")
 cat("    Samples match:     ", identical_samples, "\n")
 cat("    Column names match:", identical_colnames, "\n")
 
-test3_pass <- identical_dims && identical_samples && identical_colnames
+identical_values <- identical_colnames && identical_samples &&
+  isTRUE(all.equal(meta_data_df_old[order(meta_data_df_old$sample), cols_old],
+                   meta_data_df_new[order(meta_data_df_new$sample), cols_old], check.attributes = FALSE))
+cat("    Values match:      ", identical_values, "\n")
+
+test3_pass <- identical_dims && identical_samples && identical_colnames && identical_values
 if (test3_pass) {
   cat("  ✓ Test 3 PASSED: Metadata loading produces identical results\n")
 } else {
@@ -232,3 +242,4 @@ if (all_tests_pass) {
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("\n")
+if (!all_tests_pass) quit(status = 1, save = "no")
