@@ -1,7 +1,15 @@
 # Revision controls
 
 Analyses run to answer the reviewers' robustness questions directly, each with its
-plan and decision rule fixed before any result was printed. One section per task.
+plan and decision rule fixed before any result was printed.
+
+> **Rewritten 23 December 2026.** Every result below is read again from the tables in
+> this directory as they stand after the 22 December lipid re-run (Workflows 49 and 50:
+> one row per lipid, the deduplicated panel) and after `adaptive.span = FALSE` was pinned
+> at every voom call. Each task's "Plan, fixed before results" keeps the wording it was
+> given before its numbers were seen; only the results, the drafted sentences and the
+> input shapes are restated. Two verdicts change against the 20 December version and are
+> marked where they occur (Task 1: Cyp2b9 and Cyp2d9 swap). One section per task.
 Every number traces to a script in `scripts/workflows/` and an output file in
 `results/revision_controls/<task>/`; no number in this report was typed from memory.
 
@@ -33,16 +41,16 @@ All five inputs are tracked files on the PR branch; none sits outside the reposi
 
 | File | Shape | Supplies |
 |---|---|---|
-| `results/current/03_.../in_vitro_validation/knockdown_t_table.csv` | 661 lipids x 5 knockdowns | the knockdown limma t statistics |
-| `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 636,732 rows = 769 genes x 828 targets | global in vivo gene-lipid Pearson r |
+| `results/current/03_.../in_vitro_validation/knockdown_t_table.csv` | 554 lipids x 5 knockdowns | the knockdown limma t statistics |
+| `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 540,796 rows = 766 genes x 706 targets | global in vivo gene-lipid Pearson r |
 | `results/current/05_.../fcg05/networks/cormat_{ova_central,Ovaries_portal,testes_central,testes_portal}_full_SIF.csv` | 21,617 / 30,566 / 121,158 / 49,721 rows | zonal in vivo Pearson r, per gonad x zone context |
 | `results/current/05_.../supplementary_tables/TableS13_selected_zonation_genes.csv` | 173 rows | the sex-polarised zonation-biased genes and their contexts |
-| `results/current/05_.../fcg07/zonation_network_validation_scores.csv` and `.../in_vitro_validation/global_network_validation_scores.csv` | 865 and 3,845 rows | the tracked decoupleR scores, used only to verify this script's ULM |
+| `results/current/05_.../fcg07/zonation_network_validation_scores.csv` and `.../in_vitro_validation/global_network_validation_scores.csv` | 865 and 3,830 rows | the tracked decoupleR scores, used only to verify this script's ULM |
 
 Context counts in Table S13: Testes pericentral 93, Testes periportal 39,
 Ovaries periportal 24, Ovaries pericentral 17 — 173 genes. Each selected gene
-carries its complete 1,251-lipid correlation vector in its own context network;
-345 of those lipids are also in the 661-lipid knockdown table (210 for the
+carries its complete 1,067-lipid correlation vector in its own context network;
+325 of those lipids are also in the 554-lipid knockdown table (210 for the
 global network).
 
 ### The round-2 design
@@ -55,11 +63,11 @@ candidates are Sult3a1/Mtmr11 when available."*
 
 | Gene | Nominated by | Set taken from | Genes in that network | Set lipids in the knockdown table |
 |---|---|---|---|---|
-| Cyp2b9 | **Figure 3** | global network | 769 | 210 |
-| Cyp2c38 | **Figure 3** | global network | 769 | 210 |
-| Cyp2d9 | **Figure 3** | global network | 769 | 210 |
-| Mtmr11 | **Figure 4** | zonal, testes periportal | 173 | 345 |
-| Sult3a1 | **Figure 4** | zonal, ovaries pericentral | 173 | 345 |
+| Cyp2b9 | **Figure 3** | global network | 766 | 210 |
+| Cyp2c38 | **Figure 3** | global network | 766 | 210 |
+| Cyp2d9 | **Figure 3** | global network | 766 | 210 |
+| Mtmr11 | **Figure 4** | zonal, testes periportal | 173 | 325 |
+| Sult3a1 | **Figure 4** | zonal, ovaries pericentral | 173 | 325 |
 
 Every knockdown is scored against every gene set in both networks. The **design
 matrix** takes each column from the network that nominated that gene, so its
@@ -70,7 +78,7 @@ arm the experiment was not designed around would change the other genes' q value
 ### Plan, fixed before results
 
 1. **ULM definition.** The paper's score is `decoupleR::run_ulm` with `.mor` set
-   to the in vivo gene-lipid Pearson r, run on the 661-lipid knockdown t matrix.
+   to the in vivo gene-lipid Pearson r, run on the 554-lipid knockdown t matrix.
    decoupleR fits the readout on the weight vector across *every* feature of the
    matrix, with weight 0 outside the set; the score is the slope's t value. The
    script reimplements this in closed form so 10,000 permutations are affordable,
@@ -82,7 +90,7 @@ arm the experiment was not designed around would change the other genes' q value
 3. **Double-centring**, `S_resid[k, g] = S[k, g] - rowmean(k) - colmean(g) +
    grandmean`, applied twice: within the 5 x 5 design matrix (a description,
    four off-diagonal entries per row), and within each gene's design-network
-   background of 769 or 173 columns, which is where z, rank and the
+   background of 766 or 173 columns, which is where z, rank and the
    permutation p come from.
 4. **Permutation null.** 10,000 draws, seed 20261219. Each draw applies one
    permutation of the lipid labels to the whole knockdown t matrix — all five
@@ -98,21 +106,21 @@ arm the experiment was not designed around would change the other genes' q value
    across the **five design arms**. Two-sided p is reported but is not the
    criterion.
 6. Every arm appears in the decision table whatever its outcome, and all
-   5 x 173 and 5 x 769 scores are written out.
+   5 x 173 and 5 x 766 scores are written out.
 
 ### Verification of the implementation
 
 `reproduction_check.csv`. The closed-form ULM reproduces every tracked
-decoupleR score: 865 zonal scores, maximum absolute difference 6.0e-14;
-3,845 global scores, maximum absolute difference 9.8e-15. The two numbers the
-manuscript quotes come back exactly — Cyp2d9 scores **-7.661** on the Mtmr11
-set against **-6.791** for Mtmr11 itself.
+decoupleR score: 865 zonal scores, maximum absolute difference 8.9e-15;
+3,830 global scores, maximum absolute difference 8.4e-15. The crossing the
+manuscript quotes comes back on the current panel too — Cyp2d9 scores
+**-7.522** on the Mtmr11 set against **-6.646** for Mtmr11 itself.
 
 ### Result
 
 #### (b) The full matrices
 
-`scores_zonal_long.csv` (5 x 173), `scores_global_long.csv` (5 x 769),
+`scores_zonal_long.csv` (5 x 173), `scores_global_long.csv` (5 x 766),
 `scores_zonal_wide.csv`, `scores_global_wide.csv` and the double-centred
 counterparts carry every score; nothing is filtered. The design matrix is
 `scores_5x5_design.csv`; the per-network blocks are `scores_5x5_zonal.csv` and
@@ -123,14 +131,14 @@ nominated that gene; own-gene cells in bold):
 
 |  | Cyp2b9 *(F3)* | Cyp2c38 *(F3)* | Cyp2d9 *(F3)* | Mtmr11 *(F5)* | Sult3a1 *(F5)* |
 |---|---|---|---|---|---|
-| Cyp2b9 KD | **-2.43** | -2.28 | +2.31 | -2.94 | +0.18 |
-| Cyp2c38 KD | -3.85 | **-4.00** | +3.83 | +0.53 | +2.36 |
-| Cyp2d9 KD | +0.30 | +0.73 | **-0.46** | **-7.66** | -0.24 |
-| Mtmr11 KD | -0.51 | -0.06 | +0.35 | **-6.79** | -1.82 |
-| Sult3a1 KD | -2.10 | -2.50 | +2.19 | +2.55 | **+1.77** |
+| Cyp2b9 KD | **-3.12** | -2.77 | +2.98 | -3.36 | -1.12 |
+| Cyp2c38 KD | -3.02 | **-3.13** | +2.98 | -0.12 | +0.72 |
+| Cyp2d9 KD | -0.69 | -0.06 | **+0.51** | **-7.52** | -1.50 |
+| Mtmr11 KD | -1.16 | -0.64 | +0.99 | **-6.65** | -3.09 |
+| Sult3a1 KD | -0.58 | -1.25 | +0.69 | +2.28 | **+2.36** |
 
-Double-centred within the 5 x 5, the diagonal reads -0.50, **-2.97**, -1.46,
-**-2.98**, +0.11, against a Cyp2d9-knockdown-on-Mtmr11-set cell of **-4.15**.
+Double-centred within the 5 x 5, the diagonal reads -0.98, **-2.09**, -0.31,
+**-2.51**, +1.13, against a Cyp2d9-knockdown-on-Mtmr11-set cell of **-3.65**.
 
 **Diagonal dominance.** Asking of each gene whether its own-gene cell is the
 most negative in both its row and its column:
@@ -138,10 +146,10 @@ most negative in both its row and its column:
 | Gene | Most negative in its column? | Most negative in its row? | Beaten by |
 |---|---|---|---|
 | Cyp2c38 | **yes** | **yes** | — |
-| Cyp2d9 | yes | no | its own knockdown hits the Mtmr11 set harder (-7.66 vs -0.46) |
-| Mtmr11 | no | yes | the Cyp2d9 knockdown (-7.66 vs -6.79) |
-| Cyp2b9 | no | no | the Cyp2c38 knockdown (-3.85 vs -2.43); the Mtmr11 set (-2.94) |
-| Sult3a1 | no | no | own score is positive (+1.77) |
+| Cyp2b9 | **yes** | no | its own knockdown hits the Mtmr11 set harder (-3.36 vs -3.12) |
+| Cyp2d9 | no | no | own score is positive (+0.51); its knockdown hits the Mtmr11 set at -7.52 |
+| Mtmr11 | no | yes | the Cyp2d9 knockdown (-7.52 vs -6.65) |
+| Sult3a1 | no | no | own score is positive (+2.36) |
 
 **One of five genes shows full diagonal dominance.** The Cyp2d9 / Mtmr11
 crossing is a cross-*network* result as well as a cross-gene one: a Figure 3
@@ -149,76 +157,86 @@ nomination hits a Figure 4 set harder than its own set, and harder than that
 set's own gene does.
 
 How many networks each knockdown moves at nominal p < 0.05, out of the 173
-Figure 4 sets: Cyp2b9 61 (36 negative), Cyp2c38 45 (11 negative), Cyp2d9 132
-(87 negative), **Mtmr11 133 (84 negative)**, Sult3a1 85 (28 negative). The
-manuscript's "133 of 173" is confirmed. Out of the 769 Figure 3 sets: Cyp2b9
-326, Cyp2c38 580, Cyp2d9 406, Mtmr11 387, Sult3a1 422.
+Figure 4 sets: Cyp2b9 87 (70 negative), Cyp2c38 35 (17 negative), Cyp2d9 139
+(93 negative), **Mtmr11 131 (89 negative)**, Sult3a1 102 (39 negative). The
+manuscript's "133 of 173" is **131 of 173** on the current panel and has to be
+restated. Out of the 766 Figure 3 sets: Cyp2b9 450, Cyp2c38 473, Cyp2d9 388,
+Mtmr11 369, Sult3a1 280.
 
 #### (c)-(d) Own-gene residual against its design-network background
 
 `own_gene_specificity.csv`. Five design arms in the BH family; three pass.
+**Two verdicts have swapped since the 20 December version of this report:
+Cyp2b9 now passes and Cyp2d9 now fails.**
 
 | Nominated by | Knockdown | Set lipids | Own ULM | Own residual | z vs row | Rank in row | Network size | Perm p (1-sided) | BH q | **Gene-specific?** |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Figure 3 | **Cyp2b9** | 210 | -2.431 | -0.715 | -0.78 | 214 | 769 | 0.095 | 0.119 | **no** |
-| Figure 3 | **Cyp2c38** | 210 | -4.000 | -2.418 | -1.09 | 140 | 769 | <1e-4 | 2.5e-4 | **yes** |
-| Figure 3 | **Cyp2d9** | 210 | -0.461 | -2.073 | -0.77 | 222 | 769 | 1.2e-3 | 2.0e-3 | **yes** |
-| Figure 4 | **Mtmr11** | 345 | -6.791 | -3.115 | -1.31 | **8** | 173 | <1e-4 | 2.5e-4 | **yes** |
-| Figure 4 | **Sult3a1** | 345 | **+1.766** | +0.406 | +0.12 | 82 | 173 | 0.676 | 0.676 | **no** |
-| *off-design* | *Cyp2b9, zonal* | 345 | *+2.334* | *+0.143* | *+0.17* | *100* | *173* | *0.600* | *excluded* | *—* |
+| Figure 3 | **Cyp2b9** | 210 | -3.118 | -1.360 | -1.12 | 126 | 766 | 4.5e-3 | 7.5e-3 | **yes** |
+| Figure 3 | **Cyp2c38** | 210 | -3.126 | -1.595 | -1.01 | 151 | 766 | 1.9e-3 | 4.7e-3 | **yes** |
+| Figure 3 | **Cyp2d9** | 210 | **+0.514** | -1.061 | -0.44 | 265 | 766 | 0.059 | 0.074 | **no** |
+| Figure 4 | **Mtmr11** | 325 | -6.646 | -2.807 | -1.21 | **15** | 173 | <1e-4 | 5.0e-4 | **yes** |
+| Figure 4 | **Sult3a1** | 325 | **+2.356** | +1.664 | +0.40 | 100 | 173 | 0.968 | 0.968 | **no** |
+| *off-design* | *Cyp2b9, zonal* | 325 | *+1.416* | *+0.911* | *+1.03* | *145* | *173* | *0.958* | *excluded* | *—* |
 
 Two readings matter and they point opposite ways.
 
 *Against specificity.* The z against the own row is small everywhere: the most
-extreme is Mtmr11 at **-1.31 SD**, and seven of the other 172 Figure 4 sets take
-a *more* negative residual than Mtmr11's own — Psmc5 -3.50, Fmn1 -3.47, Jmjd1c
--3.42, Elovl3 -3.38, Enpp6 -3.32, Cyb5r3 -3.31, Mgat5 -3.20, against Mtmr11
--3.11. Only Cyp2c38 is diagonally dominant in the design matrix. The raw ULM
+extreme is Mtmr11 at **-1.21 SD**, and fourteen of the other 172 Figure 4 sets
+take a *more* negative residual than Mtmr11's own — Psmc5 -3.76, Fmn1 -3.51,
+Mgat5 -3.44, Enpp6 -3.34, Jmjd1c -3.16, Nol4l -3.08, Elovl3 -3.08 and seven
+more, against Mtmr11 -2.81; eleven sets also take a more negative *raw* score.
+Only Cyp2c38 is diagonally dominant in the design matrix. The raw ULM
 score is therefore not evidence that a lipid response belongs to the gene
 knocked down.
 
 *For specificity.* Against the permutation null — which keeps the shared
 transfection response and breaks only the gene-lipid pairing — the own-gene
-residual is still further negative than chance for Cyp2c38 and Mtmr11
-(both p < 1e-4) and Cyp2d9 (p = 1.2e-3). Cyp2b9 fails (q = 0.119) and Sult3a1
-fails (q = 0.676); Sult3a1 scores *positively* on its own set, the wrong sign
+residual is still further negative than chance for Mtmr11 (p < 1e-4), Cyp2c38
+(p = 1.9e-3) and Cyp2b9 (p = 4.5e-3). Cyp2d9 fails (q = 0.074) and Sult3a1
+fails (q = 0.968); both score *positively* on their own sets, the wrong sign
 for the validation claim, as does Cyp2b9 on its off-design zonal set.
 
 So the two nominating networks do not come out alike. Of the three Figure 3
-nominations, one is specific on both readings (Cyp2c38), one passes only after
-centring (Cyp2d9) and one fails (Cyp2b9). Of the two Figure 4 nominations, one
-passes the null but is not diagonally dominant (Mtmr11) and one fails outright
-(Sult3a1).
+nominations, one is specific on both readings (Cyp2c38), one passes the null
+without being diagonally dominant in its row (Cyp2b9) and one fails (Cyp2d9).
+Of the two Figure 4 nominations, one passes the null but is not diagonally
+dominant (Mtmr11) and one fails outright (Sult3a1).
 
-Note the two faces of Cyp2d9: nominally null on its own Figure 3 set
-(-0.461, p = 0.65) yet significant after double-centring (q = 2.0e-3), because
-the Cyp2d9 knockdown moves the whole network *positively* on average, so a
-score of zero is already below its own row's expectation. That is a real signal
-about the row, not a rescue of the Figure 3F claim, and should not be presented
-as one.
+Note what the deduplicated panel does to Cyp2d9. Its own-gene score is now
+*positive* (+0.514, p = 0.61) and the double-centring no longer rescues it
+(q = 0.074), where the 20 December version of this analysis had it passing after
+centring only; Cyp2b9 moved the other way, from q = 0.12 to q = 7.5e-3. This is
+not a new experiment — it is the same five arms scored on one row per lipid
+instead of a panel carrying duplicate features — but any sentence written from
+the earlier numbers is wrong in its verdict, not only in its digits.
 
 #### (e) Drafted sentences
 
-**Mtmr11.** "The Mtmr11 knockdown shifts 133 of the 173 sex-polarised zonation
-networks (nominal p < 0.05), and seven of them more strongly than its own, so
+**Mtmr11.** "The Mtmr11 knockdown shifts 131 of the 173 sex-polarised zonation
+networks (nominal p < 0.05), and fourteen of them more strongly than its own, so
 the lipid response is not specific to the MTMR11 network in any descriptive
 sense; after removing the per-knockdown and per-network marginals, the
 own-network effect nonetheless remains further negative than 10,000 lipid-label
-permutations allow (double-centred residual -3.11, one-sided p < 1e-4, BH
-q = 2.5e-4)."
+permutations allow (double-centred residual -2.81, one-sided p < 1e-4, BH
+q = 5.0e-4)."
 
 **Cyp2c38.** "Cyp2c38 is the one arm that is specific on every reading: its
-knockdown reverses its own in vivo lipid associations (ULM -4.00, p = 7.0e-5),
+knockdown reverses its own in vivo lipid associations (ULM -3.13, p = 1.9e-3),
 its own-network score is the most negative in both its row and its column of the
 five-by-five design matrix, and the effect survives double-centring against the
-769-gene network (residual -2.42, one-sided permutation p < 1e-4, BH q = 2.5e-4)."
+766-gene network (residual -1.60, one-sided permutation p = 1.9e-3, BH q = 4.7e-3)."
+
+**Cyp2b9.** "The Cyp2b9 knockdown reverses its own in vivo lipid associations
+(ULM -3.12, p = 1.9e-3) and the effect survives double-centring against the
+766-gene network (residual -1.36, one-sided permutation p = 4.5e-3, BH
+q = 7.5e-3), although its own-network score is not the most negative in its row:
+the Mtmr11 set is moved slightly harder (-3.36)."
 
 **Cyp2d9.** "The Cyp2d9 knockdown does not reverse its own in vivo lipid
-associations (ULM -0.46, p = 0.65); it acts more strongly on the Mtmr11
-zonation network (-7.66) than on its own or than the Mtmr11 knockdown itself
-does, and its apparent significance after double-centring (q = 2.0e-3) reflects
-a positive shift across the whole network rather than an effect on its own
-targets."
+associations (ULM +0.51, p = 0.61) and does not reach significance after
+double-centring either (BH q = 0.074); it acts far more strongly on the Mtmr11
+zonation network (-7.52) than on its own, and more strongly than the Mtmr11
+knockdown itself does."
 
 #### Figures
 
@@ -232,13 +250,13 @@ Arial, PDF, house theme.
 - The permutation preserves the shared transfection response by construction, so
   it tests gene-lipid pairing, not independence of the arms. Task 2 is the test
   that removes the shared response itself.
-- Sult3a1 scores positively on its own set and Cyp2b9 on its off-design zonal
-  set. Under the fixed one-sided rule those are failures, not nulls; the
-  two-sided p values (0.66 and 0.79) show they are not significant in either
-  direction.
+- Sult3a1 and Cyp2d9 score positively on their own sets, and Cyp2b9 does so on
+  its off-design zonal set. Under the fixed one-sided rule those are failures,
+  not nulls; the two-sided p values (0.061, 0.12 and 0.089) show they are not
+  significant in either direction.
 - The 5 x 5 double-centring has four off-diagonal entries per row. It is
   reported because the task asks for it, but every z, rank and p in the decision
-  table comes from the 769- or 173-column background, not from the 5 x 5.
+  table comes from the 766- or 173-column background, not from the 5 x 5.
 
 ---
 
@@ -256,8 +274,8 @@ decision rule.
 
 ### Inputs
 
-Both readouts are tracked and neither is recomputed here: the 661 x 5 round-2
-limma t matrix that Task 1 and Figures 3G/4G use, and the 890 x 5
+Both readouts are tracked and neither is recomputed here: the 554 x 5 round-2
+limma t matrix that Task 1 and Figures 3G/4G use, and the 744 x 5
 five-enzyme matrix (column `t` of Table S15) that Figure S13A-B uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
@@ -268,20 +286,20 @@ Three checks run before any result is printed, all passed:
 
 | Check | Values compared | Max absolute difference |
 |---|---|---|
-| Closed-form zonal ULM against tracked decoupleR | 865 | 5.9e-14 |
-| Closed-form global ULM against tracked decoupleR | 3,845 | 9.8e-15 |
-| Raw prespecified chain tests against tracked | 20 | 1.3e-15 |
+| Closed-form zonal ULM against tracked decoupleR | 865 | 8.9e-15 |
+| Closed-form global ULM against tracked decoupleR | 3,830 | 8.4e-15 |
+| Raw prespecified chain tests against tracked | 25 | 1.8e-15 |
 
 ### Result (a) — the shared component is large
 
 | Matrix | Mean off-diagonal r | PC1 share of variance |
 |---|---|---|
-| Round 2, 661 lipids x 5 knockdowns | 0.462 | 68.1% |
-| Five-enzyme panel, 890 lipids x 5 siRNAs | 0.435 | 54.4% |
+| Round 2, 554 lipids x 5 knockdowns | 0.454 | 67.7% |
+| Five-enzyme panel, 744 lipids x 5 siRNAs | 0.445 | 55.3% |
 
-In the round-2 matrix the strongest pair is Cyp2d9 with Mtmr11 (r = 0.877) —
+In the round-2 matrix the strongest pair is Cyp2d9 with Mtmr11 (r = 0.868) —
 two arms designed against *different* networks — and the weakest is Cyp2d9 with
-Sult3a1 (r = -0.093). More than two thirds of the variance in the round-2 lipid
+Sult3a1 (r = -0.113). More than two thirds of the variance in the round-2 lipid
 readout lies on a single direction shared across arms. The reviewer's concern
 is well founded on the descriptive numbers.
 
@@ -292,31 +310,32 @@ negative permutation p, BH across the five design arms, q < 0.05.
 
 | Arm | Raw q | PC1-residual q | Mean-residual q | Verdict |
 |---|---|---|---|---|
-| Cyp2c38 | 2.5e-4 | 5.0e-4 | 2.5e-4 | **specific on all three readouts** |
-| Mtmr11 | 2.5e-4 | 7.3e-3 | 2.5e-4 | specific on all three |
-| Cyp2d9 | 1.3e-3 | 1.0e-3 | 8.3e-4 | specific on all three, with the Task 1 caveat below |
-| Cyp2b9 | 0.121 | 0.018 | 0.069 | **the readouts disagree** |
-| Sult3a1 | 0.676 | 0.919 | 0.869 | fails on all three |
+| Cyp2c38 | 5.5e-3 | 3.5e-3 | 5.7e-3 | **specific on all three readouts** |
+| Mtmr11 | 5.0e-4 | 0.025 | 5.0e-4 | specific on all three |
+| Cyp2b9 | 0.010 | 5.7e-3 | 0.013 | specific on all three |
+| Cyp2d9 | 0.075 | 0.013 | 0.032 | **the readouts disagree** |
+| Sult3a1 | 0.968 | 0.989 | 0.991 | fails on all three |
 
-**Cyp2c38 is unaffected by the correction in either form**, and its own-gene ULM
-actually strengthens when the shared component is taken out (-4.00 raw, -4.68
-after PC1, -4.35 after the mean). That is the opposite of what a
-transfection artefact would do, and it is the strongest single argument against
-the reviewer's reading of that arm.
+**Cyp2c38 is unaffected by the correction in either form**: own-gene ULM -3.13
+raw, -3.09 after PC1, -2.78 after the mean, q between 3.5e-3 and 5.7e-3. That is
+not what a transfection artefact would do, and it is the strongest single
+argument against the reviewer's reading of that arm. On the deduplicated panel
+the arm no longer *strengthens* under correction, as the 20 December version
+reported; it is simply unmoved.
 
-Mtmr11 survives but weakens sharply under PC1 removal (own-gene ULM -6.79 raw to
--1.69), so most of its raw magnitude *is* shared response; what remains is still
+Mtmr11 survives but weakens sharply under PC1 removal (own-gene ULM -6.65 raw to
+-1.10), so most of its raw magnitude *is* shared response; what remains is still
 beyond the permutation null.
 
-Cyp2b9 is the one arm where the answer depends on which correction is used. It
-is null raw (q = 0.121), passes after PC1 removal (q = 0.018) and fails again
-after mean removal (q = 0.069). No claim should be made for it in either
-direction.
+Cyp2b9 now passes on all three readouts (q = 0.010, 5.7e-3 and 0.013), where the
+20 December version had it disagreeing between corrections.
 
-Cyp2d9 carries forward Task 1's caveat unchanged: its raw own-gene ULM is
--0.46 (p = 0.65) and it reaches significance only through the double-centring,
-because the Cyp2d9 knockdown moves the whole network positively on average. The
-correction does not change that reading.
+Cyp2d9 is now the arm whose answer depends on the correction, and in the reverse
+of the pattern the earlier report described: it **fails raw** (q = 0.075,
+own-gene ULM +0.51) and passes only once the shared component is removed
+(q = 0.013 after PC1, 0.032 after the mean). Removing a component shared across
+arms turns its positive own-gene score negative; that is a statement about its
+row, not evidence for the Figure 3F claim, and no claim should be made for it.
 
 ### Result (c) — the prespecified chain tests
 
@@ -326,10 +345,10 @@ median as published.
 
 | siRNA | Test | Raw p | PC1-residual p | Mean-residual p | Survives |
 |---|---|---|---|---|---|
-| Cers6 | C16:0 N-acyl sphingolipids | 9.3e-7 | 3.9e-6 | 3.1e-6 | yes, both |
-| Scd1 | 16:1/18:1 glycerolipids | 1.6e-23 | 1.7e-15 | 4.4e-20 | yes, both |
-| Sgms1 | SM | 2.8e-14 | 2.4e-23 | 3.5e-23 | yes, both |
-| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.581 | 0.441 | 0.317 | no, as published |
+| Cers6 | C16:0 N-acyl sphingolipids | 8.8e-7 | 3.2e-6 | 2.4e-6 | yes, both |
+| Scd1 | 16:1/18:1 glycerolipids | 1.7e-16 | 5.8e-10 | 2.9e-13 | yes, both |
+| Sgms1 | SM | 4.3e-12 | 6.3e-18 | 8.4e-18 | yes, both |
+| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.557 | 0.383 | 0.267 | no, as published |
 
 Every enzyme-to-lipid test the paper makes survives both corrections with the
 direction intact, and the prespecified negative control stays null throughout.
@@ -344,16 +363,16 @@ resolved by dropping one.
 ### Drafted sentences
 
 **For the letter.** "The lipid responses of the five round-2 arms do share a
-large common component (mean pairwise r = 0.46; 68% of the variance on one
+large common component (mean pairwise r = 0.45; 68% of the variance on one
 direction), and we have now removed it in two independent ways — subtracting the
 leading principal component, and regressing out the across-arm mean — and
 repeated every network test on the corrected readouts. The Cyp2c38 result does
-not depend on that component: its own-network score strengthens rather than
-weakens after correction (ULM -4.00 raw, -4.68 and -4.35 after the two
-corrections; permutation q < 0.001 throughout). The Mtmr11 result survives both
-corrections but loses most of its raw magnitude to the shared component, and the
-Cyp2b9 arm gives different answers under the two corrections, so we now make no
-claim for it."
+not depend on that component: its own-network score is essentially unmoved by
+either correction (ULM -3.13 raw, -3.09 and -2.78 after the two corrections;
+permutation q between 0.003 and 0.006 throughout). The Mtmr11 and Cyp2b9 results
+also survive both corrections, Mtmr11 losing most of its raw magnitude to the
+shared component, while the Cyp2d9 arm is significant only after correction and
+not before, so we make no claim for it."
 
 **For the Methods.** "The shared transfection response was removed from the
 lipid readouts in two ways — subtraction of the leading principal component and
@@ -379,7 +398,7 @@ readout). Arial, PDF, house theme.
 - The permutation is applied to the residualised matrix, so each p is a null for
   the statistic it accompanies, not for the raw one.
 - Five arms give the double-centring four off-diagonal entries per row. As in
-  Task 1, every z, rank and p comes from the 769- or 173-column background, not
+  Task 1, every z, rank and p comes from the 766- or 173-column background, not
   from the 5 x 5.
 ---
 
@@ -397,14 +416,14 @@ left out rather than approximated.
 | File | Shape | Supplies |
 |---|---|---|
 | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | 24 wells | TMM log2 CPM per well; all targeted transcripts forced through the expression filter |
-| `data/metabolomics/enzyme_knockdown/*` | 890 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
+| `data/metabolomics/enzyme_knockdown/*` | 744 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
 
 ### Plan, fixed before results
 
 Four prespecified target-set pairings, taken from the repository's own enzyme
 chain tests, not invented here: Cers6 to C16:0 N-acyl sphingolipids (10 lipids
-in set), Sgms1 to SM (48), Scd1 to 16:1/18:1 chain-resolved glycerolipids (304),
-and the Elovl1 arm (siElovl3) to C22-C26 species (263). **Elovl6 was skipped**:
+in set), Sgms1 to SM (33), Scd1 to 16:1/18:1 chain-resolved glycerolipids (251),
+and the Elovl1 arm (siElovl3) to C22-C26 species (247). **Elovl6 was skipped**:
 it has no prespecified lipid set anywhere in the repository or the task brief,
 and inventing one after seeing the data is exactly what the ground rules forbid.
 
@@ -438,26 +457,26 @@ knockdown effect itself (log2 CPM):
 | Sgms1 | 0.826 | 0.352 | -2.70 |
 
 The per-arm models split cleanly on that fact. The block-adjusted model over all
-8 wells gives a positive, significant slope in every arm (Cers6 1.343,
-p = 3.5e-4; Elovl1 0.128, p = 1.0e-2; Scd1 0.297, p = 1.7e-3; Sgms1 0.387,
-p = 3.9e-3) — but those 8 wells include the arm's 4 Neg2 controls, so the slope
+8 wells gives a positive, significant slope in every arm (Cers6 1.364,
+p = 3.3e-4; Elovl1 0.116, p = 1.9e-3; Scd1 0.258, p = 3.6e-3; Sgms1 0.422,
+p = 3.0e-3) — but those 8 wells include the arm's 4 Neg2 controls, so the slope
 is the knockdown-versus-control contrast re-expressed on a CPM axis, **not** a
 dose-response. Restricted to the 4 treated wells, every slope reverses sign and
 none is distinguishable from zero:
 
 | Arm | Within-arm slope | 95% CI | p |
 |---|---|---|---|
-| Cers6 | -0.475 | -8.99 to 8.04 | 0.83 |
-| Elovl1 (siElovl3) | -0.340 | -1.76 to 1.08 | 0.41 |
-| Scd1 | -0.254 | -0.654 to 0.145 | 0.11 |
-| Sgms1 | -0.008 | -0.898 to 0.882 | 0.97 |
+| Cers6 | -0.504 | -8.91 to 7.90 | 0.82 |
+| Elovl1 (siElovl3) | -0.230 | -1.46 to 1.00 | 0.51 |
+| Scd1 | -0.141 | -0.404 to 0.123 | 0.15 |
+| Sgms1 | -0.059 | -1.055 to 0.937 | 0.82 |
 
 The pooled estimates disagree with each other on the same 16 wells, which is
-itself the finding. The two all-well models both give +0.405 (lme4
-p = 1.3e-7, **singular** random-effect fit; lm p = 1.1e-6), and both are the
-contrast again. Treated wells only gives **-0.076 (95% CI -0.449 to 0.297,
-p = 0.66)**. The meta-analysis of the four within-arm slopes gives -0.221
-(95% CI -0.382 to -0.061, p = 0.007, Q = 1.34, tau-squared = 0), but each of those
+itself the finding. The two all-well models both give +0.390 (lme4
+p = 5.7e-7, **singular** random-effect fit; lm p = 4.2e-6), and both are the
+contrast again. Treated wells only gives **-0.093 (95% CI -0.464 to 0.278,
+p = 0.59)**. The meta-analysis of the four within-arm slopes gives -0.139
+(95% CI -0.253 to -0.026, p = 0.016, tau-squared = 0), but each of those
 slopes rests on 2 residual degrees of freedom, so that interval is far narrower
 than the data support. Neither pooled within-arm number should be quoted.
 
@@ -472,7 +491,7 @@ not that depth and lipid change are unrelated, but that four wells spanning
 range 0.15 to 0.83, against arm-versus-control differences of 2.0 to 4.7), and
 within treated wells the set score shows no dependence on residual target
 expression in any of the four prespecified enzyme-to-lipid pairings (pooled
-slope -0.08, 95% CI -0.45 to 0.30); the design therefore supports a
+slope -0.09, 95% CI -0.46 to 0.28); the design therefore supports a
 knockdown-versus-control comparison but not a dose-response one."
 
 ### Figures
@@ -547,10 +566,10 @@ lipid edges in either network). Seven are hits.
 | Sensitivity: the manuscript's own 0.1 CPM threshold | 12 | 5 | 0.417 |
 
 **The gate removes five of the seven hits.** Among them are both Cyp2c38 arms —
-the single validation the paper leans on hardest (19 March ULM -3.10,
-p = 2.4e-3 at 0.043 CPM; 23 April -4.27, p = 3.0e-5 at 0.248 CPM) — and both
+the single validation the paper leans on hardest (19 March ULM -4.96,
+p = 1.8e-6 at 0.043 CPM; 23 April -3.39, p = 8.3e-4 at 0.248 CPM) — and both
 Cyp2b9 arms. The one arm the manuscript excludes for non-expression, Sult3a1 on
-25 March at 0.000 CPM, is itself a **hit** (-4.07, p = 6.3e-5). Applied
+25 March at 0.000 CPM, is itself a **hit** (-4.04, p = 7.0e-5). Applied
 symmetrically, the criterion discards the result it was introduced to protect
 and keeps a failure it was introduced to excuse.
 
@@ -565,9 +584,9 @@ knockdown is informative.
 
 ### Result (c) — expression does not predict concordance
 
-Spearman between control-well CPM and concordance score: **rho = 0.273
-(n = 10 round-1 arms, p = 0.45)** and **rho = 0.011 (n = 15 scored arms,
-p = 0.97)**. There is no relationship in these data, in either direction. The
+Spearman between control-well CPM and concordance score: **rho = 0.564
+(n = 10 round-1 arms, p = 0.096)** and **rho = 0.164 (n = 15 scored arms,
+p = 0.56)**. There is no relationship in these data, in either direction. The
 premise of the expression gate is not supported by the experiment it is applied
 to.
 
@@ -592,15 +611,15 @@ across-arm mean.
 | 2025-03-25 | Mindy3 | 4,508 | 0.824 | 0.76 | 193 |
 | 2025-03-25 | Esco2 | 2,207 | 0.725 | 0.50 | 91 |
 | 2025-03-25 | Kitl | 4,101 | 0.767 | 0.13 | 241 |
-| 2025-04-23 | Cyp2b9 | 10,696 | 0.815 | 1.61 | 799 |
-| 2025-04-23 | Cyp2c38 | 7,305 | 0.785 | 0.92 | **96** |
-| 2025-04-23 | Cyp2d9 | 10,774 | 0.773 | 1.27 | 761 |
-| 2025-04-23 | Sult3a1 | 9,498 | 0.743 | 0.98 | 430 |
-| 2025-04-23 | Mtmr11 | 10,253 | 0.883 | 0.97 | 170 |
+| 2025-04-23 | Cyp2b9 | 10,704 | 0.815 | 1.61 | 803 |
+| 2025-04-23 | Cyp2c38 | 7,304 | 0.785 | 0.92 | **97** |
+| 2025-04-23 | Cyp2d9 | 10,776 | 0.773 | 1.27 | 764 |
+| 2025-04-23 | Sult3a1 | 9,490 | 0.744 | 0.98 | 431 |
+| 2025-04-23 | Mtmr11 | 10,256 | 0.883 | 0.98 | 173 |
 
-Two things follow. **Cyp2c38 carries the lowest off-target burden of any
-targeting arm in both rounds it was run in** (72 and 96 target-specific genes,
-against 873 and 799 for Cyp2b9) — the arm the paper leans on is the cleanest one,
+Two things follow. **Cyp2c38 carries the lowest off-target
+burden of any targeting arm in both rounds it was run in** (72 and 97
+target-specific genes, against 873 and 803 for Cyp2b9) — the arm the paper leans on is the cleanest one,
 not a lucky one. And the 19 March **luciferase control siRNA shows the strongest
 interferon response of the whole round** (median log2FC 2.22, 788 genes past the
 residual threshold), which places the shared response on transfection itself
@@ -615,7 +634,7 @@ same burden definition rather than refitting them.
 | cohort | arms | target-specific genes | mean interferon log2FC |
 |---|---|---|---|
 | 19 and 25 March (round 1) | 11 targeting + 1 control | 60 (Abcb1a) to 873 (Cyp2b9) | +0.13 to +2.22 |
-| 23 April (round 2) | 5 | 96 (Cyp2c38) to 799 (Cyp2b9) | +0.92 to +1.61 |
+| 23 April (round 2) | 5 | 97 (Cyp2c38) to 803 (Cyp2b9) | +0.92 to +1.61 |
 | CSB334 | 5 | 48 (Sgms1) to 582 (Cers6) | +0.40 to +1.68 |
 | CSB336 | 5 | 71 (Pld1) to 1,096 (Rxra) | −0.33 to +0.43 |
 
@@ -624,8 +643,8 @@ Two results carry weight for the letter.
 **The burden is a property of the siRNA, not of the experiment.** The five genes
 transfected in both round 1 and round 2 keep the **identical rank order** of
 target-specific genes across two independent transfections (Spearman rho =
-1.00): Cyp2c38 lowest in both (72 and 96), then Mtmr11 (159 and 170), Sult3a1
-(232 and 430), Cyp2d9 (701 and 761), Cyp2b9 (873 and 799). The two arms whose
+1.00): Cyp2c38 lowest in both (72 and 97), then Mtmr11 (159 and 173), Sult3a1
+(232 and 431), Cyp2d9 (701 and 764), Cyp2b9 (873 and 803). The two arms whose
 lipid predictions validate are the two cleanest, in both rounds independently.
 
 **The shared component is a response to transfection, not to targeting.** In the
@@ -645,9 +664,9 @@ tracked lipidomics:
 
 | Gene | Letter | Matched-lipid (here) | Whole-matrix (here) |
 |---|---|---|---|
-| Sult3a1 | -3.45 | -4.068 | -4.017 |
-| Mtmr11 | -2.93 | -4.204 | -3.873 |
-| Cyp2c38 | -2.89 | -3.097 | -3.073 |
+| Sult3a1 | -3.45 | -4.042 | -3.955 |
+| Mtmr11 | -2.93 | -3.959 | -3.657 |
+| Cyp2c38 | -2.89 | -4.962 | -4.841 |
 | Abcb1a | +4.42 | not scorable | not scorable |
 
 All three signs and the ordering agree, but the magnitudes do not, and Abcb1a is
@@ -655,22 +674,22 @@ in neither network so no ULM of either kind exists for it. The letter's numbers
 are therefore from a pipeline that is not in the repository. **This is an open
 item for the letter, not something to reconcile here**: the values above are the
 ones that trace to tracked files. Separately, the letter's Mtmr11 figure of
--6.79 is the whole-matrix score; the matched-lipid score over the same 345
-lipids, the statistic Table S19 and Figure 3F now report, is -7.685
-(p = 1.6e-13).
+-6.79 is the whole-matrix score; the matched-lipid score over the same 325
+lipids, the statistic Table S19 and Figure 3F now report, is -7.192
+(p = 4.5e-12).
 
 ### Drafted sentences
 
 **Replacing the expression excuse.** "Target abundance in culture bears no
-relation to whether a knockdown reverses its in vivo lipid associations
-(Spearman rho = 0.01 across fifteen arms), and the genes whose zonal biology the
+relation to whether a knockdown reverses its in vivo lipid
+associations (Spearman rho = 0.16, p = 0.56, across fifteen arms), and the genes whose zonal biology the
 network describes are largely lost on plating: Cyp2c38 and Cyp2b9 are among the
 most abundant hepatocyte transcripts in vivo yet sit below 2 CPM in control
 wells. We therefore do not use culture expression to admit or exclude arms."
 
 **Resting the Cyp2c38 case elsewhere.** "The Cyp2c38 arm reverses its in vivo
-lipid associations in both rounds it was run in (ULM -3.10 and -4.27), with the
-lowest off-target burden of any targeting arm in either round (72 and 96
+lipid associations in both rounds it was run in (ULM -4.96 and -3.39), with the
+lowest off-target burden of any targeting arm in either round (72 and 97
 target-specific genes); the same direction is seen in the hepatocyte-specific
 knockout and in the matched proteomics, which do not depend on transfection at
 all."
@@ -711,15 +730,15 @@ splits each edge's covariance into its between-sex and within-sex parts.
 The edges are the tracked ones; only the coefficient is recomputed, from the
 two matrices Workflow 04 used — the hepatocyte pseudobulk `scaled_RNA` split
 files and the cleaned FCG lipid table — over the same 43 paired animals
-(21 gonadal females, 22 gonadal males). All 828 targets of the tracked network
-are present in the lipid table, so all 636,732 edges are recomputed.
+(21 gonadal females, 22 gonadal males). All 706 targets of the tracked network
+are present in the lipid table, so all 540,796 edges are recomputed.
 
 ### Verification of the implementation
 
 | Check | Values compared | Max absolute difference |
 |---|---|---|
-| Recomputed vs tracked Figure 3 edge coefficients | 636,732 | 1.0e-15 |
-| Recomputed vs tracked Figure 3G / 4G matched-lipid ULM | 2 | 5.3e-15 |
+| Recomputed vs tracked Figure 3 edge coefficients | 540,796 | 1.1e-13 |
+| Recomputed vs tracked Figure 3G / 4G matched-lipid ULM | 2 | 4.0e-15 |
 
 The within-sex numbers below are therefore the same quantity as the published
 one, measured in a subset, and not a reimplementation of it.
@@ -738,26 +757,26 @@ keep |r| >= 0.65 in both sexes.
 
 | Stratum | Edges at \|r\| >= 0.65 | Median \|r\| | Median \|r\| under independence | r with pooled | Median \|r\| on the displayed edges |
 |---|---|---|---|---|---|
-| pooled (43) | 13,360 | 0.192 | 0.106 | 1 | 0.711 |
-| female (21) | 3,138 | 0.171 | 0.156 | 0.409 | 0.228 |
-| male (22) | 7,238 | 0.188 | 0.152 | 0.438 | 0.251 |
-| partial, sex adjusted (43) | 806 | 0.133 | 0.107 | 0.555 | 0.198 |
+| pooled (43) | 11,909 | 0.195 | 0.106 | 1 | 0.711 |
+| female (21) | 2,709 | 0.172 | 0.156 | 0.403 | 0.227 |
+| male (22) | 6,406 | 0.189 | 0.152 | 0.438 | 0.253 |
+| partial, sex adjusted (43) | 672 | 0.135 | 0.107 | 0.550 | 0.200 |
 
-On the 13,360 displayed edges the median |within-sex r| is **0.238** (rule:
-< 0.30) and only **1.1%** keep |r| >= 0.65 in both sexes (rule: < 25%). Both
+On the 11,909 displayed edges the median |within-sex r| is **0.239** (rule:
+< 0.30) and only **0.9%** keep |r| >= 0.65 in both sexes (rule: < 25%). Both
 criteria are met, so the fixed verdict is **shared sex bias**.
 
 The "median |r| under independence" column is the median |r| a stratum of that
-size produces when nothing is going on at all. Across all 636,732 edges the
-within-sex medians (0.171 and 0.188) sit barely above that noise floor (0.156
+size produces when nothing is going on at all. Across all 540,796 edges the
+within-sex medians (0.172 and 0.189) sit barely above that noise floor (0.156
 and 0.152): within a sex, the network as a whole is close to what independent
 data would give. On the displayed edges the within-sex coefficients are
-distinguishably above noise (0.228 and 0.251 against 0.15), so the signal does
+distinguishably above noise (0.227 and 0.253 against 0.15), so the signal does
 not vanish entirely — but it falls by two thirds from 0.711, and the
-sex-adjusted partial network keeps only 806 of 13,360 edges past the threshold.
+sex-adjusted partial network keeps only 672 of 11,909 edges past the threshold.
 
 A small number of edges have no coefficient in one sex because the gene has no
-variance there (2,484 edges over 3 genes in females, 3,312 over 4 genes in
+variance there (2,118 edges over 3 genes in females, 2,824 over 4 genes in
 males). They are carried as missing and counted, never dropped silently.
 
 ### Result (a) — the Figure 4 zonal networks are already within-sex
@@ -770,7 +789,7 @@ the `Pericentral_Ovaries` columns against the lipids of those same animals — s
 That design was checked rather than taken on trust: the `cormat_ova_central`
 edges were recomputed from the tracked zone pseudobulk counts over the 21
 ovaries-pericentral animals alone, giving **r = 0.981 against the published
-weights** with a median absolute difference of 0.014 over 14,059 edges.
+weights** with a median absolute difference of 0.014 over 12,002 edges.
 
 **Withdrawn, 19 December 2026 — there is no repository gap here.** This section
 first reported that exact reproduction was impossible because the published
@@ -782,9 +801,9 @@ run's input directory before the engine is sourced, so it is never read as
 written. The matrix is tracked at
 `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv`, and Workflow 05's
 default input regenerates it from the tracked pseudobulk transport in any case.
-Recomputing from the tracked matrix returns **all 21,318 published
-`cormat_ova_central_full` weights exactly** (max absolute difference
-1.17e-15, median 1.4e-16, r = 1.000000). The r = 0.981 above is the agreement of
+Recomputing from the tracked matrix returns **all 18,173 published
+`cormat_ova_central_full` weights exactly** (max absolute difference 1.5e-13,
+r = 1.000000). The r = 0.981 above is the agreement of
 the zone pseudobulk *counts*, a different normalisation chosen here as a
 substitute; it measures that substitute, not the repository.
 
@@ -795,9 +814,9 @@ network, with nothing else changed:
 
 | Arm | Tracked / pooled | Female network | Male network | Partial network |
 |---|---|---|---|---|
-| Cyp2c38 | **-4.27** (p = 3.0e-5) | +0.57 (p = 0.57) | -1.01 (p = 0.31) | -0.70 (p = 0.49) |
-| Cyp2b9 | -2.47 (p = 0.014) | **+3.11** (p = 2.1e-3) | +0.40 (p = 0.69) | **+3.24** (p = 1.4e-3) |
-| Cyp2d9 | -0.37 (p = 0.71) | **-4.26** (p = 3.1e-5) | **-3.50** (p = 5.8e-4) | **-4.13** (p = 5.2e-5) |
+| Cyp2c38 | **-3.39** (p = 8.3e-4) | +0.70 (p = 0.48) | -1.04 (p = 0.30) | -0.66 (p = 0.51) |
+| Cyp2b9 | **-3.46** (p = 6.6e-4) | **+3.28** (p = 1.2e-3) | +0.34 (p = 0.73) | **+3.25** (p = 1.3e-3) |
+| Cyp2d9 | +0.72 (p = 0.47) | **-4.72** (p = 4.3e-6) | **-3.22** (p = 1.5e-3) | **-3.77** (p = 2.2e-4) |
 
 This is the sharpest negative in the whole set and it has to be reported as
 one. The Cyp2c38 concordance, the paper's strongest in vitro validation, is
@@ -822,12 +841,12 @@ Median between-sex share of the edge covariance, by lipid class:
 
 | Highest | Share | | Lowest | Share |
 |---|---|---|---|---|
-| SHexCer | 0.992 | | DG | 0.391 |
-| GM3 | 0.953 | | FA | 0.310 |
-| Hex3Cer | 0.935 | | LPS | 0.310 |
-| SM | 0.933 | | MLCL | 0.294 |
-| LPA | 0.903 | | UDP-GlcNAc | 0.232 |
-| HexCer | 0.895 | | LPG | 0.146 |
+| SHexCer | 0.991 | | DG | 0.387 |
+| GM3 | 0.955 | | FA | 0.343 |
+| SM | 0.948 | | LPS | 0.315 |
+| Hex3Cer | 0.938 | | MLCL | 0.299 |
+| LPA | 0.900 | | LPG | 0.148 |
+| HexCer | 0.897 | | | |
 
 The sphingolipid and glycosphingolipid classes — exactly the classes the paper's
 sex-difference story rests on — are the ones whose gene-lipid covariance is
@@ -839,7 +858,7 @@ the most within-sex covariance.
 **Drafted paragraph.** "The gene-lipid associations we report are properties of
 the contrast between gonadal sexes rather than of variation within either sex.
 Recomputing every edge of the network separately in the 21 gonadal females and
-the 22 gonadal males leaves 1.1% of the displayed edges above the threshold used
+the 22 gonadal males leaves 0.9% of the displayed edges above the threshold used
 to draw it, and the median coefficient on those edges falls from 0.71 to 0.24,
 close to what independent data of this size would give. The same holds after
 adjusting for gonadal sex directly. We therefore read these edges as
@@ -914,8 +933,8 @@ recomputable from the public repository. That was wrong on three counts.
    `current_fcg_zonation_csv`), and Workflow 05's default input regenerates it
    from the tracked pseudobulk transport in any case.
 3. Recomputing from the tracked matrix returns **all 21,318 published
-   `cormat_ova_central_full` weights exactly**: maximum absolute difference
-   **1.17e-15**, median 1.4e-16, r = 1.000000.
+   `cormat_ova_central_full` weights exactly**: 18,173 weights, maximum absolute
+   difference **1.5e-13**, r = 1.000000.
 
 The r = 0.981 in Task 5 (a) is the agreement of a substitute matrix — zone
 pseudobulk counts, a different normalisation — and measures that substitute, not
@@ -948,18 +967,18 @@ any identifiability.
 
 | edge set | n | R² of pooled r on the axis | median \|r_within\| | median axis share | sign given by the axis |
 |---|---:|---:|---:|---:|---:|
-| all tracked edges | 636,732 | 0.717 | 0.088 | 0.822 | 80.0% |
-| displayed (\|r\| ≥ 0.65) | 13,360 | **0.954** | 0.050 | **0.938** | **99.6%** |
+| all tracked edges | 540,796 | 0.721 | 0.088 | 0.831 | 80.3% |
+| displayed (\|r\| ≥ 0.65) | 11,909 | **0.956** | 0.050 | **0.938** | **99.7%** |
 
-On the edges Figure 3 draws, 94% of the coefficient is the axis and the axis
-alone gives the right sign 996 times in 1,000.
+On the edges Figure 3 draws, 96% of the coefficient is the axis and the axis
+alone gives the right sign 997 times in 1,000.
 
 ### Result (ii) — the axis alone redraws 70% of the figure
 
-Ranking all 636,732 edges by `|r_axis|` and taking the top 13,360 — as many as
-the published network displays — recovers **9,351 of them (70.0%)**, a Jaccard
-index of 0.538, against the **280** expected if the two rankings were
-independent (33.4-fold). Two per-feature vectors, carrying no pairwise
+Ranking all 540,796 edges by `|r_axis|` and taking the top 11,909 — as many as
+the published network displays — recovers **8,314 of them (69.8%)**, a Jaccard
+index of 0.536, against the **262** expected if the two rankings were
+independent (31.7-fold). Two per-feature vectors, carrying no pairwise
 information whatever, reproduce seven tenths of the displayed topology.
 
 The remaining 30% is the part of the figure that is not the axis.
@@ -985,10 +1004,10 @@ analysis asked those genes a question their variance cannot answer.
 The internal control points the same way. Scd1 is the only arm with substantial
 within-sex range (λ = 0.16, within-sex SD 1.22 log2), and Scd1 is the arm whose
 chain test survives every correction applied in Tasks 2 to 5
-(16:1/18:1, p = 1.6e-23).
+(16:1/18:1, p = 1.7e-16).
 
-Across the whole roster the asymmetry is milder — median λ is 0.073 for genes
-and 0.299 for lipids, with 57 of 769 genes and 227 of 828 lipids above 0.5 — so
+Across the whole roster the asymmetry is milder — median λ is 0.076 for genes
+and 0.315 for lipids, with 57 of 766 genes and 201 of 706 lipids above 0.5 — so
 this is a property of the validated arms in particular, which were chosen for
 sex bias, rather than of the network as a whole.
 
@@ -996,17 +1015,17 @@ sex bias, rather than of the network as a whole.
 
 The chromosomal (XX vs XY) contrast is genuinely independent of gonad in this
 design, but it is small: median λ 0.038 (ovaries) and 0.017 (testes) for genes.
-Adding both chromosomal axes to the gonadal one moves the fit from R² 0.717 to
-**0.726**, and the two chromosomal axes are uncorrelated with each other
-(r = −0.022) as well as with the gonadal axis. At 10 or 11 mice per cell this is
+Adding both chromosomal axes to the gonadal one moves the fit from R² 0.721 to
+**0.730**, and the two chromosomal axes are uncorrelated with each other
+(r = −0.024) as well as with the gonadal axis. At 10 or 11 mice per cell this is
 weak evidence and is reported as a measurement, not as an absence.
 
-The useful result is elsewhere. **13,224 edges (2.08%) hold |r| ≥ 0.4 with the
-same sign in both gonad types, and 1,419 of those are displayed edges, over 642
-distinct genes.** These are supported by within-gonad covariation twice over, in
+The useful result is elsewhere. **11,617 edges (2.15%) hold |r| ≥ 0.4 with the
+same sign in both gonad types, and 1,243 of those are displayed edges, over 631
+distinct genes, 213 of them among the displayed ones.** These are supported by within-gonad covariation twice over, in
 two independent groups of animals, and the gonadal contrast cannot manufacture
 them. Some have essentially no axis component at all: the strongest,
-Chka–PG(16:0_16:0), has r = 0.827 pooled, 0.816 in ovaries and 0.891 in testes,
+Chka–PG(16:0_16:0), has r = 0.827 pooled, 0.815 in ovaries and 0.891 in testes,
 with an axis contribution of −0.005. They are listed in
 `both_gonads_consistent.csv`.
 
@@ -1018,14 +1037,14 @@ either the published framing or Task 5's verdict label.
 - The claim that **gonadal sex coordinately sets hepatic gene expression and
   lipid composition** is what the between-sex covariance measures, and it stands.
 - The claim that **a particular gene is coupled to a particular lipid** is not
-  established by the correlation network, because 94% of a displayed edge is a
+  established by the correlation network, because 96% of a displayed edge is a
   quantity that carries no pairwise information and 70% of the topology follows
   from two vectors.
 - Coupling is **not refuted** either, and for the validated arms it could not
   have been: those genes have no within-sex range to test.
 - What settles coupling is perturbation, and for the arms where it was done it
-  points one way: Cyp2c38 at −4.27 (p 3.0e-5), Scd1's chain test at p 1.6e-23.
-- A subset of 1,419 displayed edges is identifiable from the correlations alone.
+  points one way: Cyp2c38 at −3.39 (p 8.3e-4), Scd1's chain test at p 1.7e-16.
+- A subset of 1,243 displayed edges is identifiable from the correlations alone.
 
 ### Draft sentences for the manuscript
 
@@ -1033,16 +1052,16 @@ For the Figure 3 Results, replacing a framing in which the network's edges are
 themselves the evidence:
 
 > Because gonadal sex is the dominant axis of variation across the 43 animals,
-> the correlation network is best read as a map of that axis: on the 13,360
-> displayed edges the gonadal contrast accounts for 94% of each coefficient and
-> determines its sign in 99.6% of cases, and ranking edges on gonadal bias alone
-> recovers 9,351 of them. We therefore treat the network as a means of
+> the correlation network is best read as a map of that axis: on the 11,909
+> displayed edges the gonadal contrast accounts for 96% of each coefficient and
+> determines its sign in 99.7% of cases, and ranking edges on gonadal bias alone
+> recovers 8,314 of them. We therefore treat the network as a means of
 > generating candidate gene-lipid relationships rather than as evidence for any
 > individual edge, and test the candidates by perturbation.
 
 And, where the within-sex control is reported:
 
-> Recomputing every edge within each gonad type leaves 1.1% of the displayed
+> Recomputing every edge within each gonad type leaves 0.9% of the displayed
 > edges above the display threshold. For the enzymes taken forward this reflects
 > dynamic range rather than an absence of coupling: 98.4% of Cyp2b9 and 87.4% of
 > Cyp2c38 expression variance lies between gonads, leaving 5- to 15-fold less
@@ -1056,7 +1075,7 @@ And, where the within-sex control is reported:
   within-gonad cross-product set to zero.
 - Nothing here establishes causality for any edge. It says which edges the
   correlation structure could have identified on its own.
-- The 1,419 two-gonad-consistent edges are selected on the same data that
+- The 1,243 two-gonad-consistent edges are selected on the same data that
   display them; they are a nameable subset, not a validated one.
 
 ---
@@ -1441,18 +1460,18 @@ Three filters, in this order (`pair_roster.csv`):
 
 1. **Mediators** — the a priori 97-enzyme lipid-metabolic panel
    (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S11 / Table S15
-   panel): 97 → **89** expressed in hepatocytes → **62** also among the published
-   network's 769 genes.
-2. **Outcomes** — the network's 828 lipid targets: all 828 are in the FCG lipid
-   table, **481** are also measured in the GDX table, so both cohorts test the
+   panel): 97 → **89** expressed in hepatocytes → **64** also among the published
+   network's 766 genes.
+2. **Outcomes** — the network's 706 lipid targets: all 706 are in the FCG lipid
+   table, **458** are also measured in the GDX table, so both cohorts test the
    same species.
-3. **Pairs** — of 62 × 481 = 29,822 candidates, the **886** whose published
+3. **Pairs** — of 64 × 458 = 29,312 candidates, the **867** whose published
    network coefficient is |r| ≥ 0.65, the threshold the manuscript uses to display
-   an edge: **22 enzymes × 210 lipids**.
+   an edge: **23 enzymes × 208 lipids**.
 
-Enzymes carried through: Acnat2, Acot12, Acot3, Acot4, Acot7, Acsl3, Acsl5, Acsm2,
-Acss2, Cers2, Cers5, Cers6, Cyb5a, Elovl1, Elovl3, Elovl5, Fads2, Hacd3, Oxsm,
-Pla2g6, Scd1, Slc27a4.
+Enzymes carried through: Acnat2, Acot12, Acot3, Acot4, Acot7, Acsl3, Acsl5,
+Acsm2, Acss2, Cers2, Cers5, Cers6, Cyb5a, Elovl1, Elovl3, Elovl5, Fads2, Hacd3,
+Oxsm, Pla2g6, Scd1, Slc27a2, Slc27a4.
 
 **Declared before results:** filter 3 selects on a correlation computed in the FCG
 animals, so the FCG estimates are post-selection and their nominal significance is
@@ -1474,7 +1493,7 @@ ACME = a b     ADE = c'     total = c = a b + c'
 FCG because the Four Core Genotypes design crosses it with gonad; GDX is wild type,
 where gonad and chromosome are confounded, so GDX carries no covariate.
 
-Four contrasts, the same 886 pairs in each:
+Four contrasts, the same 867 pairs in each:
 
 | Contrast | n | X = 1 | X = 0 |
 |---|---|---|---|
@@ -1486,12 +1505,12 @@ Four contrasts, the same 886 pairs in each:
 10,000 nonparametric bootstrap resamples of mice, stratified by exposure group so
 group sizes stay fixed; 95% percentile CIs; two-sided bootstrap
 p = 2 min(Pr(ACME\* ≤ 0), Pr(ACME\* ≥ 0)) floored at 1/B; Benjamini–Hochberg across
-the 886 pairs within each contrast. **No resample was degenerate** in any contrast
-(0 of 8,860,000 pair × resample cells, four times over).
+the 867 pairs within each contrast. **No resample was degenerate** in any contrast
+(0 of 8,670,000 pair × resample cells, four times over).
 
 Two internal checks pass to machine precision in every contrast: the exact identity
 ACME + ADE = total effect (max |gap| 2.7e-15 in FCG) and the Imai closed form
-`a σ1 ρ̃ / σ2 = a b` (max |gap| 1.4e-15 in FCG).
+`a σ1 ρ̃ / σ2 = a b` (max |gap| 1.2e-15 in FCG).
 
 ## Sensitivity over rho
 
@@ -1516,53 +1535,53 @@ total variance). A worked curve for one pair is in `sensitivity_curve_example.cs
 
 | Quantity | Value |
 |---|---|
-| Pairs with BH q < 0.05 for the ACME | **247 of 886** |
-| …of those, with ACME sign matching the total effect | **246** |
-| Pairs whose 95% bootstrap CI for the ACME excludes zero | 352 of 886 |
-| Pairs whose 95% bootstrap CI for the **ADE** excludes zero | **762 of 886** |
-| Median \|total effect\| | 1.022 log2 units |
+| Pairs with BH q < 0.05 for the ACME | **239 of 867** |
+| …of those, with ACME sign matching the total effect | **238** |
+| Pairs whose 95% bootstrap CI for the ACME excludes zero | 349 of 867 |
+| Pairs whose 95% bootstrap CI for the **ADE** excludes zero | **740 of 867** |
+| Median \|total effect\| | 1.009 log2 units |
 | Median \|ACME\| | **0.170 log2 units** |
-| Median \|ADE\| | **0.811 log2 units** |
-| Median proportion mediated (all pairs) | **0.155** (IQR 0.036–0.342) |
-| Median proportion mediated (the 246 significant pairs) | 0.402 (IQR 0.265–0.605) |
+| Median \|ADE\| | **0.785 log2 units** |
+| Median proportion mediated (all pairs) | **0.163** (IQR 0.042–0.361) |
+| Median proportion mediated (the 238 significant pairs) | 0.415 (IQR 0.281–0.612) |
 
-Significant pairs by enzyme: Elovl1 52, Elovl3 36, Acot12 32, Acot4 23, Cers6 17,
-Acsm2 16, Oxsm 13, Scd1 13, Acnat2 12, Cers2 11, Elovl5 6, Acot3 5, Cyb5a 3,
-Hacd3 3, Slc27a4 3, Pla2g6 1.
+Significant pairs by enzyme: Elovl1 46, Elovl3 37, Acot12 29, Acot4 23, Cers6 18,
+Acsm2 17, Oxsm 15, Acnat2 12, Scd1 12, Cers2 11, Acot3 5, Elovl5 5, Cyb5a 3,
+Hacd3 3, Pla2g6 1, Slc27a4 1.
 
 A non-zero indirect effect is therefore demonstrable for a **minority** of the pairs
 the network asserts, and where it exists it is **small beside the direct effect**:
 the gonadal-sex effect on a lipid survives adjustment for the enzyme almost
-everywhere (762 of 886 ADEs exclude zero).
+everywhere (740 of 867 ADEs exclude zero).
 
 ### Sensitivity (FCG)
 
 | Quantity | Value |
 |---|---|
-| Median \|ρ\*\|, all 886 pairs | **0.239** (IQR 0.110–0.375) |
-| Median \|ρ\*\|, the 246 significant pairs | **0.448** (IQR 0.391–0.547) |
-| Pairs with \|ρ\*\| ≥ 0.5 | 105 of 886; 85 of the 246 significant |
-| Median ρ\*² (residual-variance R² product), significant pairs | 0.201 |
-| Median ρ\*²(1−R²_M)(1−R²_Y) (total-variance R² product), significant pairs | 0.027 |
+| Median \|ρ\*\|, all 867 pairs | **0.243** (IQR 0.120–0.377) |
+| Median \|ρ\*\|, the 238 significant pairs | **0.445** (IQR 0.394–0.538) |
+| Pairs with \|ρ\*\| ≥ 0.5 | 100 of 867; 77 of the 238 significant |
+| Median ρ\*² (residual-variance R² product), significant pairs | 0.198 |
+| Median ρ\*²(1−R²_M)(1−R²_Y) (total-variance R² product), significant pairs | 0.028 |
 
-Worked example, the largest \|ACME\| in the data — **Acot12 → DG(28:4)**:
-a = −0.667, b = −2.451, ACME = 1.636 (95% CI 0.819–2.564), ADE = 0.203
-(95% CI −0.968–1.427), total = 1.839, proportion mediated 0.890, bootstrap
-p = 1e-4, q = 1.9e-3, **ρ\* = −0.536**. Even this, the single strongest mediation
+Worked example, the largest \|ACME\| in the data — **Elovl3 → SM(18:1;O2/24:4)**:
+a = +2.604, b = −0.874, ACME = −2.276 (95% CI −5.114 to −0.759), ADE = −0.990
+(95% CI −2.053 to +0.896), total = −3.265, proportion mediated 0.697, bootstrap
+p = 2e-4, q = 3.2e-3, **ρ\* = −0.425**. Even this, the single strongest mediation
 in the dataset, is abolished by an unobserved mediator–outcome confounder
-correlating the two error terms at −0.54.
+correlating the two error terms at −0.43.
 
 ### GDX, independent replication
 
 | Contrast | n | BH q < 0.05 | nominal p < 0.05 | nominal p < 0.05 **and** FCG sign | ACME sign agreement with FCG | median proportion mediated |
 |---|---|---|---|---|---|---|
-| `GDX_A` sham testes vs sham ovaries | 12 | **0** | 75 | 41 (4.6%) | **55.4%** (491/886) | 0.033 |
-| `GDX_B` male gonadectomy | 11 | **0** | 62 | — | 52.0% | −0.012 |
-| `GDX_C` ovariectomy | 11 | **0** | 2 | — | 46.8% | −0.00005 |
+| `GDX_A` sham testes vs sham ovaries | 12 | **0** | 66 | 33 (3.8%) | **55.5%** (481/867) | 0.033 |
+| `GDX_B` male gonadectomy | 11 | **0** | 58 | — | 51.2% | −0.018 |
+| `GDX_C` ovariectomy | 11 | **0** | 2 | — | 46.1% | −0.00005 |
 
-The smallest BH q anywhere in `GDX_A` is 0.177 (smallest bootstrap p 2e-4). The
-only signal is a weak sign agreement: 491 of 886 ACME point estimates share the FCG
-sign, exact binomial p = 0.0014 against 0.5 — better than chance, but a 55% sign
+The smallest BH q anywhere in `GDX_A` is 0.347 (smallest bootstrap p 4e-4). The
+only signal is a weak sign agreement: 481 of 867 ACME point estimates share the
+FCG sign, exact binomial p = 0.0014 against 0.5 — better than chance, but a 55% sign
 match is not replication of a mediation model. The GDX cohort is small (n = 11–12),
 so this is a **null with wide intervals**, not a demonstration of absence.
 
@@ -1570,11 +1589,11 @@ so this is a **null with wide intervals**, not a demonstration of absence.
 
 | Rule | Prespecified threshold | Value | Verdict |
 |---|---|---|---|
-| **D1** FCG: share BH-significant with ACME sign == total-effect sign | ≥ 0.50 | **0.278** | **not supported** |
+| **D1** FCG: share BH-significant with ACME sign == total-effect sign | ≥ 0.50 | **0.275** | **not supported** |
 | **D2** GDX_A: share BH-significant with the FCG sign | ≥ 0.25 | **0.000** | **not replicated** |
-| D2 (reported only) nominal p, FCG sign | — | 0.046 | — |
+| D2 (reported only) nominal p, FCG sign | — | 0.038 | — |
 | D2 (reported only) sign concordance binomial p | two-sided vs 0.5 | 0.0014 | — |
-| **D3** median \|ρ\*\| over FCG-significant pairs | robust ≥ 0.50, fragile < 0.30 | **0.448** | **mixed** |
+| **D3** median \|ρ\*\| over FCG-significant pairs | robust ≥ 0.50, fragile < 0.30 | **0.445** | **mixed** |
 
 **Claim gate: CLOSED.** The letter may not assert that gonadal sex acts on the
 lipidome *through* these enzymes on the strength of this analysis.
@@ -1583,15 +1602,15 @@ lipidome *through* these enzymes on the strength of this analysis.
 
 * It **does** show that the gonadal-sex → enzyme → lipid pathway is estimable in
   properly paired animals, and that for a minority of the network's strongest
-  edges (246 of 886) a non-zero indirect effect is present in FCG.
+  edges (238 of 867) a non-zero indirect effect is present in FCG.
 * It **does not** show that the enzymes carry the bulk of the effect. The median
   pair has ~16% of the gonadal-sex effect running through the enzyme, and the
-  direct effect remains non-zero for 86% of pairs.
+  direct effect remains non-zero for 85% of pairs.
 * It **does not** replicate in the gonadectomy cohort at the prespecified level.
 * The single-mediator model assumes no unmeasured mediator–outcome confounding.
   With a transcriptome in which thousands of genes move together with gonadal sex,
   a competing enzyme correlated with both would be exactly such a confounder, and
-  the median ρ\* of 0.45 says a moderate one suffices.
+  the median ρ\* of 0.44 says a moderate one suffices.
 * Mediator and outcome are measured at one time in the same animal, so nothing here
   establishes temporal ordering; and hepatocyte pseudobulk expression is paired with
   whole-liver lipid measurements.
@@ -1604,15 +1623,15 @@ lipidome *through* these enzymes on the strength of this analysis.
 > adjusting for sex-chromosome complement, with 10,000 bootstrap resamples and an
 > Imai-type sensitivity analysis, and repeated it in the 22 gonadectomy-cohort
 > animals (plan and decision rule fixed before any estimate; Workflow 43,
-> `results/revision_controls/task09_mediation/`). Across the 886 enzyme–lipid pairs
+> `results/revision_controls/task09_mediation/`). Across the 867 enzyme–lipid pairs
 > that the a priori lipid-metabolic enzyme panel contributes to the Figure 3 network,
-> 246 show an indirect effect whose bootstrap confidence interval excludes zero, but
+> 238 show an indirect effect whose bootstrap confidence interval excludes zero, but
 > the median proportion of the gonadal-sex effect carried by any single enzyme is
-> 0.16, the direct effect remains non-zero for 762 of the 886 pairs, the model does
-> not replicate at our prespecified level in the gonadectomy cohort (0 of 886 pairs
+> 0.16, the direct effect remains non-zero for 740 of the 867 pairs, the model does
+> not replicate at our prespecified level in the gonadectomy cohort (0 of 867 pairs
 > significant after correction; sign agreement 55%, p = 0.0014), and the sensitivity
 > analysis shows the typical indirect effect is abolished by a mediator–outcome
-> error correlation of only 0.45. We therefore now describe these enzymes as
+> error correlation of only 0.44. We therefore now describe these enzymes as
 > candidate effectors whose knockdown reproduces part of the lipid signature, rather
 > than as the channel through which gonadal sex acts, and we have added this analysis
 > as a supplementary control.
@@ -1625,11 +1644,11 @@ lipidome *through* these enzymes on the strength of this analysis.
 |---|---|
 | `input_inventory.csv` | every file read, size, sha256, role |
 | `sample_linkage.csv` | 65 rows: the per-mouse exposure/mediator/outcome linkage used |
-| `pair_roster.csv` | the 886 pairs and their network coefficients |
-| `mediation_estimates.csv` | 3,544 rows = 886 pairs × 4 contrasts, every path, interval, p, q, ρ\*, R² product and resample count |
+| `pair_roster.csv` | the 867 pairs and their network coefficients |
+| `mediation_estimates.csv` | 3,468 rows = 867 pairs × 4 contrasts, every path, interval, p, q, ρ\*, R² product and resample count |
 | `contrast_summary.csv` | per-contrast counts and medians |
 | `decision_rule.csv` | D1, D2, D3 against their prespecified thresholds |
-| `sensitivity_curve_example.csv` | ACME(ρ) over ρ ∈ [−0.9, 0.9] for Acot12 → DG(28:4) |
+| `sensitivity_curve_example.csv` | ACME(ρ) over ρ ∈ [−0.9, 0.9] for Elovl3 → SM(18:1;O2/24:4) |
 | `all_statistics.csv` | 61 rows, one per statistic reported |
 | `Task9_mediation.pdf` | three panels: ACME vs total effect (FCG), the \|ρ\*\| distribution, FCG vs GDX replication |
 | `sessionInfo.txt` | R and package versions |
@@ -2524,10 +2543,10 @@ sides: BMP, CE, Cer, DG, FA, HexCer, LPC, LPE, PA, PC, PE, PI, PS, SM, ST, TG.
 
 | quantity | estimate | 95% CI | p |
 | --- | --- | --- | --- |
-| Spearman ρ across classes, Steatosis − Normal | 0.174 | −0.370 to 0.642 | 0.520 |
+| Spearman ρ across classes, Steatosis − Normal | 0.221 | −0.325 to 0.652 | 0.412 |
 | sign concordance across classes | 0.500 (8 of 16) | 0.247 to 0.753 | 1.000 |
 
-**Not supported** (BH q = 0.520). The scatter
+**Not supported** (BH q = 0.412). The scatter
 ([`panels/Task14B_lipid_classes.pdf`](panels/Task14B_lipid_classes.pdf)) shows
 why the rank test is flat while the biology is not entirely absent: the three
 storage-lipid classes agree well and strongly — CE (mouse +7.22, human +1.10),
@@ -2552,14 +2571,14 @@ per-species fits:
 | --- | --- | --- | --- | --- |
 | S1 | anchor ρ, within-sex mouse diet vs within-sex human steatosis, women (14 samples) | 0.013 | −0.143 to 0.155 | 0.858 |
 | S1 | the same, men (26 samples) | 0.150 | 0.003 to 0.293 | 0.034 |
-| S1 | class ρ, women | 0.147 | −0.381 to 0.626 | 0.587 |
-| S1 | class ρ, men (14 classes) | 0.125 | −0.456 to 0.576 | 0.670 |
+| S1 | class ρ, women | 0.162 | −0.384 to 0.648 | 0.549 |
+| S1 | class ρ, men (14 classes) | 0.187 | −0.422 to 0.643 | 0.523 |
 | S2 | anchor ρ, mouse diet vs human disease ladder, 59 samples | −0.024 | −0.171 to 0.129 | 0.740 |
 | S2 | sign concordance, the same | 0.493 | 0.421 to 0.564 | 0.888 |
 | S3 | ρ, Figure 5J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
-| S5 | class ρ, NASH − Normal | 0.156 | −0.478 to 0.639 | 0.564 |
+| S5 | class ρ, NASH − Normal | 0.191 | −0.464 to 0.700 | 0.478 |
 | S5 | sign concordance, NASH − Normal | 0.688 (11 of 16) | 0.413 to 0.890 | 0.210 |
-| S5 | class ρ, Cirrhosis − Normal | **−0.691** | −0.868 to −0.358 | 0.003 |
+| S5 | class ρ, Cirrhosis − Normal | **−0.721** | −0.878 to −0.364 | 0.0016 |
 
 The cirrhosis contrast is the only secondary with a large, interval-excluding
 estimate, and it points the **wrong way**: the lipid classes the mouse Western
@@ -2636,49 +2655,49 @@ its file, in `task48_shared_lipid_axis/SECTION.md`; all 89 statistics in that
 directory's `all_statistics.csv`.
 
 The question: the manuscript says the si-Mtmr11 lipid response is "not specific to
-the Mtmr11 network". Is the response shared with si-Cyp2d9 (r = 0.877 over 661
-lipids) a seed artefact, a batch effect or a real phenotype, and is "133 of 173"
-surprising?
+the Mtmr11 network". Is the response shared with si-Cyp2d9 (r = 0.868 over 554
+lipids) a seed artefact, a batch effect or a real phenotype, and is the "133 of 173" count (now **131 of 173**) surprising?
 
 **Not a seed artefact.** si-Mtmr11 (seed CACUUGC) and si-Cyp2d9 (UCUGUCA) share
 **1 of 7 bases** and have no 6-of-7 contiguous overlap; across all 55 duplex pairs
 the maximum identity is 4 of 7. Each arm is enriched for its own seed and depleted
-for the other's: si-Cyp2d9 scored against the Mtmr11 seed gives OR 0.82 (0.53–1.22),
-si-Mtmr11 against the Cyp2d9 seed OR 0.57 (0.23–1.19), on Workflow 45's 13,426-gene
-universe.
+for the other's: si-Cyp2d9 scored against the Mtmr11 seed gives OR 0.85 (0.56–1.26),
+si-Mtmr11 against the Cyp2d9 seed OR 0.54 (0.22–1.13), on Workflow 45's
+13,426-gene universe.
 
 **Not a batch effect, with a gap declared.** The round-2 lipidomics carries no
 extraction batch, plate position or injection order anywhere in the repository, so
 those three tests are recorded as NOT RUN rather than approximated. On the one
 grouping variable that exists, the design is fully balanced and removing it does
-not weaken the correlation: r = 0.887 unblocked, **0.894** with the replicate block,
-**0.893** with replicate means removed; within-replicate median 0.816 (replicate 4
-alone 0.440, named rather than hidden).
+not weaken the correlation: r = 0.873 unblocked, **0.881** with the replicate
+block, **0.880** with replicate means removed; within-replicate median 0.793
+(replicate 4 alone 0.416, named rather than hidden).
 
 **Question 3 is non-discriminating, by the rule fixed in advance.** Both Mtmr11
-rounds used duplex s101451, so the round-to-round agreement (r = 0.563, 96.0%
-direction agreement where |t| > 2) is reproducibility, not evidence about seeds.
+rounds used duplex s101451, so the round-to-round agreement (r = 0.552, over 287 shared
+lipids) is reproducibility, not evidence about seeds.
 
 **What the axis actually is.** The 25 March round is the only one carrying duplexes
 against unrelated genes on the same lipid panel, and they produce the same axis:
-mean pairwise r between its seven arms **0.429**, si-Mtmr11 against si-Mindy3
-**0.87**, si-Abcb1a 0.80, si-Kitl 0.70. The saturation signature is theirs too
-(rho against total double bonds: Mindy3 +0.36, Kitl +0.33, Abcb1a +0.29, against
-Mtmr11's +0.44), and the generic axis matches the round-2 shared axis at
-**rho = +0.467**. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
+mean pairwise r between its seven arms **0.431**, si-Mtmr11 against si-Mindy3
+**0.88**, si-Abcb1a 0.82, si-Kitl 0.72. The saturation signature is theirs too
+(rho against total double bonds: Mindy3 +0.39, Kitl +0.38, Abcb1a +0.37, against
+Mtmr11's +0.48), and the generic axis matches the round-2 shared axis at
+**rho = +0.465**. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
 response cannot run through Cyp2d9. The axis belongs to **transfection**; si-Mtmr11
 carries the strongest version of it, which is why an Mtmr11-specific component still
 survives Task 2's correction.
 
-**On "133 of 173".** The count is confirmed and is far beyond either permutation
+**On "133 of 173".** The count is now **131 of 173** and is far beyond either permutation
 null (10,000 draws: free permutation median 4, 95% interval 0–46; within lipid class
-median 31, interval 4–80; P < 1e-4 both ways), so the lipid shift is real and
+median 25, interval 1–73; P < 1e-4 both ways), so the lipid shift is real and
 coordinated. But the 173 networks are **173 weightings of one and the same
-345-lipid set** — exactly one distinct membership set, every pairwise Jaccard 1.000,
-median |correlation| between weight vectors 0.296, an effective **5.8** independent
-networks. And the Mtmr11 network ranks **10 of 173** (5.5th percentile) for its own
-knockdown, with si-Cyp2d9 moving it harder (−7.66 against −6.79). So 133 is one
-shared axis restated, not 133 independent findings.
+325-lipid set** — exactly one distinct membership set, every pairwise Jaccard
+1.000, median |correlation| between weight vectors 0.295, an effective **5.7**
+independent networks. And the Mtmr11 network ranks **12 of 173** (6.6th
+percentile) for its own knockdown, with si-Cyp2d9 moving it harder (−7.52
+against −6.65). So the count is one shared axis restated, not that many
+independent findings.
 
 **Repository defect found and fixed.** `data/RNA/primary_hepatocytes/sirna_duplexes.csv`
 had an unquoted comma in `source` since `1ae9cbc`, shifting every column under
@@ -2691,8 +2710,7 @@ its three statistical outputs byte for byte, so no published number moves. See
 the comparator is not the Mtmr11 network against 172 others, it is the si-Mtmr11
 arm against transfection itself. The defensible claim is Task 2's — si-Mtmr11 carries
 the strongest saturation-axis response of any duplex tested and keeps a specific
-component after the shared component is removed — not that the knockdown "shifts 133
-of 173 networks". **Needs James.**
+component after the shared component is removed — not that the knockdown "shifts 133 of 173 networks" (131 on the current panel). **Needs James.**
 
 ## Files
 
