@@ -4,10 +4,11 @@
 # to the end of Figure 1 as before"). Figure 1 runs A-K, with the class panel as 1J and the
 # chain panel as 1K. Figure S3A still carries both scatters and the bar form of the class panel.
 # 23 December 2026, James: "change 1J men / women to males / females... always use sex instead of
-# gender in the paper". The human sex column of every panel drawn here now reads males / females,
-# matching the mouse male / female label beside it. Only the strip text changed: column names,
-# factor levels and the source data are untouched, so no number moves. The menopause column
-# already said "Human females", and keeps its wording.
+# gender in the paper", then "in J and K it should be simply male / female, not males / females,
+# not gonadal male / female". Every sex contrast drawn here is therefore labelled "male / female",
+# singular and without "gonadal"; the legend carries the gonadal/chromosomal distinction. Only the
+# strip text changed: column names, factor levels and the source data are untouched, so no number
+# moves. The menopause columns keep their wording.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
 source("scripts/core/lipid_classes.R", local = TRUE)  # lipid_class_min_species
 
@@ -71,7 +72,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   stopifnot(all(species$n_acyl %in% 14:28))
   # No figure says testes/ovaries (James, 20 December 2026); the lower case matches the
   # human strips beside it. Factor levels and column names are untouched, so no result moves.
-  contrasts <- c(mouse = "Mouse liver\ngonadal male / female", sex = "Human plasma\nmales / females",
+  contrasts <- c(mouse = "Mouse liver\nmale / female", sex = "Human plasma\nmale / female",
     meno = "Human plasma\npost / pre")
   if (supplementary) {
     species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
@@ -156,7 +157,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # 23 December 2026, James: name the comparison rather than the jargon. The order is kept as
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
-  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmales / females",
+  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmale / female",
     human_meno_log2 = "Human females\nafter / before menopause")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
@@ -327,7 +328,7 @@ plasma_ether_panel <- function(matched, palette) {
     levels = as.vector(rbind(paste0(order_h, " O-"), order_h)))
   stopifnot(!anyNA(species$row))
 
-  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmales / females",
+  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmale / female",
     human_meno_log2 = "Human females\nafter / before\nmenopause")
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(row = species$row, lipid = species$lipid, value = species[[k]],
@@ -370,7 +371,7 @@ plasma_class_panel <- function(matched, palette) {
       agree_sex_pct = 100 * mean(agree_sex), agree_meno_pct = 100 * mean(agree_meno), .groups = "drop") |>
     dplyr::arrange(mouse_pct)
   # Matches the sphingolipid block beside it in Figure S3A (James, 20 December 2026).
-  contrast_labels <- c(mouse_pct = "Mouse liver\ngonadal\nmale / female", sex_pct = "Human\nplasma\nmales / females",
+  contrast_labels <- c(mouse_pct = "Mouse\nliver\nmale / female", sex_pct = "Human\nplasma\nmale / female",
     meno_pct = "Human\nplasma\npost / pre")
   effects <- classes |>
     tidyr::pivot_longer(cols = dplyr::all_of(names(contrast_labels)), names_to = "contrast", values_to = "percent") |>
