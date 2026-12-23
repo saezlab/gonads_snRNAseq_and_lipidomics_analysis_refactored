@@ -81,7 +81,11 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
   ph <- grid::convertHeight(grid::unit(1, "npc"), "in", TRUE)
   gp <- grid::gpar(fontfamily = family, fontsize = fontsize, fontface = fontface)
   tw <- sapply(lab$label, function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in", TRUE))
-  th <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  # One line's height, then the height of each label's own box: a label may carry a line
+  # break, and its box is that many lines tall. A single-line label keeps exactly the
+  # height this function has always used, so no existing placement moves.
+  th1 <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  th <- th1 * (1 + lengths(regmatches(lab$label, gregexpr("\n", lab$label, fixed = TRUE))))
 
   b <- ggplot_build(p)
   xr <- b$layout$panel_params[[1]]$x.range
@@ -122,7 +126,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
         u <- c(cos(ang), sin(ang))
         c0 <- a + d * u
         right <- u[1] >= -1e-9
-        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th / 2, c0[2] + th / 2)
+        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th[k] / 2, c0[2] + th[k] / 2)
         rp <- r + c(-1, 1, -1, 1) * pad_in
         if (rp[1] < 0 || rp[2] > pw || rp[3] < 0 || rp[4] > ph) next
         if (any(rect_pt_dist(rp, P) < r_in)) next
@@ -220,16 +224,24 @@ hits6b <- lip6 %>% filter(grp != "ns")
 # the two corner counts are drawn by annotate(), which place_labels cannot see;
 # declare them as obstacles so lipid labels do not land on top of them
 corner6b <- data.frame(x = c(-xb * 0.78, xb * 0.78), y = c(0.3, 0.3))
+# A species named with its fatty acyl spelled out is wider than this 42 mm panel: the
+# plotting region is 33.0 mm and SM(38:1;O2(FA 18:0)), one of the three strongest female
+# hits since the 22 December re-run, is 22.7 mm at 6.5 pt, so no position beside its point
+# lies inside the panel and place_labels() stops. Break it before the acyl, exactly as the
+# renderer of the manuscript panel that supersedes this one does for the same species at
+# the same size (scripts/core/cf453_revised_figure6_plots.R, cf6_revised_plot_b). Labels
+# without "(FA" are untouched.
+lab6b$plot_label <- sub("(FA", "\n(FA", lab6b$lipid_label, fixed = TRUE)
 lp6b <- place_labels(
   p6b, rbind(data.frame(x = hits6b$effect, y = hits6b$logq), corner6b),
-  data.frame(x = lab6b$effect, y = lab6b$logq, label = lab6b$lipid_label),
+  data.frame(x = lab6b$effect, y = lab6b$logq, label = lab6b$plot_label),
   width = W6B / 25.4, height = H6B / 25.4, fontsize = FCG$annot_small,
   # clearances are absolute (inches), so they scale with the panel: the old
   # defaults were tuned on a 178 mm canvas and leave no feasible placement here
   r_in = 0.012, pad_in = 0.016, seg_pad_in = 0.006, n_orders = 60, max_cand = 900,
   seg_pts = data.frame(x = 1e6, y = 1e6)
 )
-lp6b$col <- cols6b[as.character(lab6b$grp[match(lp6b$label, lab6b$lipid_label)])]
+lp6b$col <- cols6b[as.character(lab6b$grp[match(lp6b$label, lab6b$plot_label)])]
 p6b <- p6b +
   geom_segment(data = lp6b, aes(x = x, y = y, xend = sx, yend = ly), colour = lp6b$col, linewidth = 0.25) +
   geom_text(data = lp6b, aes(x = lx, y = ly, label = label, hjust = hjust), colour = lp6b$col, size = pt(FCG$annot_small), family = "Arial")
@@ -282,7 +294,11 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
   ph <- grid::convertHeight(grid::unit(1, "npc"), "in", TRUE)
   gp <- grid::gpar(fontfamily = family, fontsize = fontsize, fontface = fontface)
   tw <- sapply(lab$label, function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in", TRUE))
-  th <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  # One line's height, then the height of each label's own box: a label may carry a line
+  # break, and its box is that many lines tall. A single-line label keeps exactly the
+  # height this function has always used, so no existing placement moves.
+  th1 <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  th <- th1 * (1 + lengths(regmatches(lab$label, gregexpr("\n", lab$label, fixed = TRUE))))
 
   b <- ggplot_build(p)
   xr <- b$layout$panel_params[[1]]$x.range
@@ -323,7 +339,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
         u <- c(cos(ang), sin(ang))
         c0 <- a + d * u
         right <- u[1] >= -1e-9
-        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th / 2, c0[2] + th / 2)
+        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th[k] / 2, c0[2] + th[k] / 2)
         rp <- r + c(-1, 1, -1, 1) * pad_in
         if (rp[1] < 0 || rp[2] > pw || rp[3] < 0 || rp[4] > ph) next
         if (any(rect_pt_dist(rp, P) < r_in)) next
