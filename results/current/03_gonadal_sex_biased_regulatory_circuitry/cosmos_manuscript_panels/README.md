@@ -1,8 +1,8 @@
 # Factor 1 MOON manuscript panels
 
-- [Figure S14B](03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS14B.pdf) with [displayed nodes](03_gonadal_sex_biased_regulatory_circuitry/source_data/FigureS14B_nodes.csv), [edges](03_gonadal_sex_biased_regulatory_circuitry/source_data/FigureS14B_edges.csv), and [internal signed paths](03_gonadal_sex_biased_regulatory_circuitry/source_data/FigureS14B_fitted_paths.csv).
-- [Figure S15A](03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS15A.pdf) with [Table S17](03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv) and [node membership by cutoff](03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv).
-- [Replay settings](run_manifest.json) and [input file hashes](input_sha256.csv).
+- [Figure S14B](../../../figure_panels/FigureS14/FigureS14B.pdf) with [displayed nodes](FigureS14B_nodes.csv), [edges](FigureS14B_edges.csv), and [internal signed paths](FigureS14B_fitted_paths.csv).
+- [Figure S15A](../../../figure_panels/FigureS15/FigureS15A.pdf) with [Table S17](../supplementary_tables/TableS17.csv) and [node membership by cutoff](../supplementary_tables/TableS17_node_membership.csv).
+- Replay settings and [input file hashes](input_sha256.csv).
 
 The expanded Factor 1 TF-to-lipid workflow supplies the frozen fits and selected networks. Workflow 03 supplies lipid colour and Workflow 04 supplies the Factor 1 inputs.
 The extraction uses the same signed, adjacent-level graph at each threshold within a depth. The four-layer network at 0.75/0.75 is the node Jaccard reference.

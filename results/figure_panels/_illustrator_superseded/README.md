@@ -22,6 +22,9 @@ panels, a moved or relabelled legend. Two (1C, 2D) differ in axis wording.
 
 ## Moved
 
+Still here on 22 December 2026: 2B, 2C, 2D, 3C, 4A, 4C, 4I, 4J and 5B. Figure 1, 3A, 3B and 5A
+are back in `FigureN/`. The list as moved on 21 December:
+
 Figure 1: 1B, 1C, 1D, 1E, 1F, 1G, 1H
 Figure 2: 2B, 2C, 2D
 Figure 3: 3A, 3B, 3C
@@ -40,9 +43,7 @@ Figure 5: 5A, 5B
 
 ## Follow-up still owed
 
-`results/figure_panels/panel_manifest.csv` and `docs/manuscript_index.json` still
-reference these panels at their old paths. They are generated files, so they were
-not hand-edited; refresh the catalogue rather than patching them.
+`results/figure_panels/panel_manifest.csv` follows the panels to this folder.
 
 `scripts/transfer_jobs/push_panels_dropbox.sh` globs
 `results/figure_panels/Figure[1-6]/Figure[1-6]*.pdf`, so the moved panels are no
