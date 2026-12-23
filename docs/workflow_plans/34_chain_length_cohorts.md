@@ -43,30 +43,29 @@ csb177 against XO/XX, with FCG as the published reference.
 Nothing is refitted. All moderated t come from saved limma fits:
 
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData`:
-  the FCG lipidomics fit, "Testes vs Ovaries", 1,254 species from 43 mice. The
+  the FCG lipidomics fit, "Testes vs Ovaries", 1,069 species from 43 mice. The
   reference effect, and the subject of the stage 1 reproduction check.
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv`:
-  the csb177 fit, 1,207 species, 38 mice in eight groups, seven contrasts, from
+  the csb177 fit, 1,129 species, 38 mice in eight groups, seven contrasts, from
   `scripts/figures/figure_s8.R` (Workflow 19).
 - `results/current/01_.../supplementary_tables/TableS5.csv`: the XO-versus-XX
-  fit, 942 species, 14 XO against 10 XX females (Workflow 19 `--cohort=xo`).
+  fit, 798 species, 14 XO against 10 XX females (Workflow 19 `--cohort=xo`).
   No lipid in it reaches BH FDR < 0.05.
 - `data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv`: the group
   roster, for group sizes and the power statement.
 - `results/current/01_.../lipidomic/enrichment/lipid_class_enrichment_gonadal.csv`:
   the published class enrichment. The eight classes with p < 0.05 are the eight
   the manuscript calls, and are read from here rather than hard-coded.
-- `results/current/01_.../figure_script_source_data/FigS12AB_acyl_chain_sex_bias.csv`:
-  the published FCG chain table, the stage 1 validation target. Renamed from
-  `FigS11AB_...` by the supplementary renumbering on 18 December 2026; the
-  workflow accepts either name.
+- `results/current/01_.../figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv`:
+  the published FCG chain table, the stage 1 validation target. The panels
+  are now S12A/B; the file keeps its older name, and the workflow accepts either.
 - `results/current/01_.../lipidomic/structural_model/lipid_only_chain_length_effects.csv`:
   the saved FCG within-class carbon coefficients, a second validation target.
 
 Cleanup (mode aggregation, internal-standard removal, QC-based deduplication,
 log2) was applied when those fits were made and is **not** re-applied here, so
 per-step feature counts are not recoverable from this workflow. Surviving
-feature counts are 1,207, 942 and 1,254.
+feature counts are 1,129, 798 and 1,069.
 
 ## Method
 
@@ -105,8 +104,8 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 ### Stages
 
 1. **Reproduce the published FCG chain analysis.** Decompose the FCG fit and
-   compare the result with `FigS12AB_acyl_chain_sex_bias.csv` column by column.
-   All 154 chains and every column must match, at the precision the published
+   compare the result with `FigS11AB_acyl_chain_sex_bias.csv` column by column.
+   All 146 chains and every column must match, at the precision the published
    CSV was written to. The workflow stops otherwise, so a change to the shared
    module cannot silently alter the published analysis.
 2. **Per-chain statistics for all nine contrasts**, with chain-resolution
@@ -131,10 +130,10 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 ## Guards
 
 `CL_EXPECTED` holds the values the reviewer letter and the run README quote:
-the FCG species and status counts (1,254; 863 / 170 / 221), the 154 published
-chains, the csb177 and XO species counts (1,207 and 942), csb177 chain-resolved
-(874), and the four species-level correlations (-0.497, +0.526, +0.400,
-+0.071). A change in any of them stops the workflow with the old and new value,
+the FCG species and status counts (1,069; 798 / 152 / 119), the 146 published
+chains, the csb177 and XO species counts (1,129 and 798), csb177 chain-resolved
+(832), and the four species-level correlations (-0.511, +0.526, +0.419,
++0.035). A change in any of them stops the workflow with the old and new value,
 as `GR_EXPECTED` does in Workflow 27. Stage 4 additionally requires that the
 FCG structural coefficients reproduce the saved file to 1e-8, and stage 5 that
 C22 is still the only male-leaning N-acyl length in the FCG cohort.

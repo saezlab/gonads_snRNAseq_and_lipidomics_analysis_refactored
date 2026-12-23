@@ -3147,7 +3147,7 @@
           ],
           "producer": "49",
           "mode": "plasma and mouse",
-          "role": "The original 1,254 lipid features and the 43 mice used to sum abundances and fit the mouse gonadal effect."
+          "role": "The 1,069 deduplicated lipids and the 43 mice used to sum abundances and fit the mouse gonadal effect."
         },
         {
           "name": "Beyene 2020 plasma lipidomics supplements",
@@ -6337,7 +6337,7 @@
           ],
           "producer": "03",
           "mode": "all",
-          "role": "Testes vs Ovaries moderated t, 1,254 species from 43 mice. The reference effect and the stage 1 validation input.",
+          "role": "Testes vs Ovaries moderated t, 1,069 species from 43 mice. The reference effect and the stage 1 validation input.",
           "availability_note": "Tracked."
         },
         {
@@ -6383,12 +6383,12 @@
         {
           "name": "Published FCG chain table (validation target)",
           "paths": [
-            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS12AB_acyl_chain_sex_bias.csv"
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv"
           ],
           "producer": "frozen",
           "mode": "all",
-          "role": "The 154-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column.",
-          "availability_note": "Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. Renamed from FigS11AB_acyl_chain_sex_bias.csv by the supplementary renumbering on 18 December 2026; the workflow accepts either name."
+          "role": "The 146-chain table written by scripts/figures/figure_s11.R. Stage 1 must reproduce it column by column.",
+          "availability_note": "Tracked. Written by scripts/figures/figure_s11.R and reused frozen as a validation target. The panels are now S12A/B; the file keeps its older name, and the workflow accepts either."
         },
         {
           "name": "Published FCG structural coefficients (validation target)",
@@ -6455,7 +6455,7 @@
         }
       ],
       "calls": [],
-      "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 154 chains with FigS12AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the four saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.497, +0.526, +0.400, +0.071); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
+      "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 146 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the four saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.511, +0.526, +0.419, +0.035); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
       "overwrite": "Writes only under --output, and nothing at all under --validate-only; a full rerun requires a fresh directory.",
       "commands": [
         {
@@ -8299,8 +8299,8 @@
         {
           "name": "Zonation gene statistics",
           "paths": [
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_all_gene_t_statistics.csv",
-            "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS13_selected_zonation_genes.csv"
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv",
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
           ],
           "producer": "05",
           "mode": "all",

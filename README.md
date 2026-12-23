@@ -111,7 +111,7 @@ The Figure 4A composition rescored without sex-biased zonation markers is
 for each supplementary table.
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
-The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
+The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 108 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 
 ## Optional analyses and historical references
 
