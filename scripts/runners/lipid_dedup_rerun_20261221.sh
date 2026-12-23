@@ -21,7 +21,7 @@ L=results/runs/rerun_logs
 mkdir -p $L
 step=$1
 T=${RR_TAG:-}
-run() { "$@" > $L/$step$T.log 2>&1; echo "$step$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; }
+run() { local rc; "$@" > $L/$step$T.log 2>&1; rc=$?; echo "$step$T exit=$rc $(date -Is)" >> $L/SUMMARY.txt; return $rc; }
 case "$step" in
   wf03) run $R scripts/workflows/03_fcg_lipidomic_analysis.R ;;
   wf06) run $R scripts/workflows/06_structural_analysis.R ;;
