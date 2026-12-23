@@ -6131,7 +6131,7 @@
           "producer": "03",
           "mode": "base mapping",
           "role": "Measured lipid DA/catalogue",
-          "availability_note": "Shipped saved output, frozen: an older Workflow 03 fit (773 lipids at FDR < 0.05 vs 744 in the canonical ttop_full_list.RData) that no current workflow writes. Its SHA256 is recorded in results/causal_modelling/cosmos_mouse_pkn/mapping_metadata.json; use it only as the PKN feature universe, not for counts."
+          "availability_note": "Shipped saved output, frozen: an older Workflow 03 fit (773 lipids at FDR < 0.05 vs 648 in the canonical ttop_full_list.RData) that no current workflow writes. Its SHA256 is recorded in results/causal_modelling/cosmos_mouse_pkn/mapping_metadata.json; use it only as the PKN feature universe, not for counts."
         },
         {
           "name": "MOFA selected-feature context",

@@ -122,7 +122,7 @@ so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/
 Figure S21D's statistics existed only in the gitignored `results/runs/`, so they are
 now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 `lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
-744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
+648) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
 `ttop_full_list.RData` for lipid counts.
 
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label

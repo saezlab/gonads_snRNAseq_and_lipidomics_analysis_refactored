@@ -93,7 +93,7 @@ results <- list()
 
 results$wf01 <- run_workflow(
   1,
-  "workflows/01_data_preparation_qc.R",
+  "scripts/workflows/01_data_preparation_qc.R",
   "Data Preparation & QC"
 )
 
@@ -112,7 +112,7 @@ if (results$wf01) {
 
 results$wf02 <- run_workflow(
   2,
-  "workflows/02_fcg_pseudobulk_analysis.R",
+  "scripts/workflows/02_fcg_pseudobulk_analysis.R",
   "FCG Pseudobulk RNA-seq Analysis"
 )
 
@@ -185,7 +185,7 @@ if (results$wf02) {
 
 results$wf03 <- run_workflow(
   3,
-  "workflows/03_fcg_lipidomic_analysis.R",
+  "scripts/workflows/03_fcg_lipidomic_analysis.R",
   "FCG Lipidomic Analysis"
 )
 
@@ -247,7 +247,7 @@ if (results$wf03) {
 
 results$wf04 <- run_workflow(
   4,
-  "workflows/04_mofa_integration.R",
+  "scripts/workflows/04_mofa_integration.R",
   "MOFA Multi-Omic Integration"
 )
 
@@ -265,7 +265,7 @@ if (results$wf04) {
 
 results$wf05 <- run_workflow(
   5,
-  "workflows/05_zonation_analysis.R",
+  "scripts/workflows/05_zonation_analysis.R",
   "Zonation-Specific Analysis"
 )
 
@@ -281,7 +281,7 @@ if (results$wf05) {
 
 results$wf06 <- run_workflow(
   6,
-  "workflows/06_structural_analysis.R",
+  "scripts/workflows/06_structural_analysis.R",
   "Lipid Structural Analysis"
 )
 

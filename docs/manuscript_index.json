@@ -2997,7 +2997,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipid_matrix_provenance/fcg_lipid_matrix_summary.csv"
       ],
-      "note": "Workflow 31 rebuilds the 1,254-species FCG matrix that Workflow 03 fits from the facility's mTIC-normalised, mode-merged export: 132 features in 18 non-analysed ontologies are dropped, and every lipid name and all but one cell match the tracked matrix to rounding.",
+      "note": "Workflow 31 rebuilds the pre-deduplication 1,254-species FCG matrix from the facility's mTIC-normalised, mode-merged export: 132 features in 18 non-analysed ontologies are dropped, and every lipid name and all but one cell match the tracked matrix to rounding.",
       "producer": "03"
     },
     {
@@ -4445,7 +4445,7 @@
       "scripts/runners": "cd22e9dfc6df54c9ea60036f6d3ffcc42006ea9003d33870bfb8b399704b0f62",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "d0476d42745e211fa65bc401e23a17adc7a19a25a59d9adc2bb6323af1081bbe"
+      "tests": "fc5c8d64e27885aff12511be10e31b2c9b03a7bf7a1d8078bc8c1b4b26a40ebe"
     }
   }
 }
