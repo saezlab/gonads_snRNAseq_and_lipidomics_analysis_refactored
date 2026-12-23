@@ -491,6 +491,7 @@ if (core_tests_pass) {
   cat("\n")
   cat("Core functionality issues detected. Review failures above.\n")
 }
+if (!(core_tests_pass && advanced_tests_pass)) stop("Structural analysis tests failed; see above.")
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("\n")
