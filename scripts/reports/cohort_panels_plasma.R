@@ -101,7 +101,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_y_continuous(n.breaks = 3) +
     # The same axis is titled the same way in Figures S10G and S12C (20 December 2026). In Figure 1K
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
-    # wider than the whole narrowed panel, so a single line would be cut off at the page edge.
+    # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
@@ -114,12 +114,10 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
       strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  # 23 December 2026, James: "please make 1K narrower so that it and 1J can be made bigger". One facet
-  # column over eight x bins needs far less width than 1J's three, so 1K gives up 25 mm of the row to it
-  # (68 -> 43) and both grow 8 mm taller. 43 mm still leaves 28 mm of plotting width, which puts the eight
-  # N-acyl tick labels 3.7 mm apart at 7.2 pt (2.8 mm of digits) and holds the widest strip line, 26 mm.
+  # 23 December 2026, James: "please make 1K narrower so that it and 1J can be made bigger" (68 -> 43 mm), then
+  # "you can make K a bit wider" once the row had room: 146 pt, see 1J for how the row is shared.
   msp_panel(plot, list(sphingolipid_species = species, sphingolipid_chain_summary = chain),
-    if (supplementary) 39 else 43, if (supplementary) 66 else 74)
+    if (supplementary) 39 else 51.6, if (supplementary) 66 else 74)
 }
 
 # The FCG lipidome writes ether species as PC(O-34:1), so harmonised_lipid_class() already counts them
@@ -247,15 +245,17 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     # x axis title at the 9 pt Figures 1B-1D use; tick labels and strips are set at 7 and 7.5 pt here
     # rather than left to the save-time clamp.
     ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(9) +
-    # The menopause column is wider so that its title fits on two lines (James, 23 December 2026) and
-    # stands 3 mm clear of the middle one while staying centred over its own axis.
+    # The menopause column is the widest so that its title fits on two lines (James, 23 December 2026) and
+    # stands clear of the middle one while staying centred over its own axis.
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
       strip.text = ggplot2::element_text(size = 7.5, lineheight = .95),
-      panel.widths = grid::unit(c(17, 17, 30.8), "null"), panel.spacing.x = grid::unit(1.4, "mm"),
+      panel.widths = grid::unit(c(23.5, 23.5, 32.5), "null"), panel.spacing.x = grid::unit(1.4, "mm"),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
-  # 83 x 74 mm: the share of the ~126 mm row left to this panel once 1I is drawn at 18 mm and 1K at 43 mm.
-  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 83, 74)
+  # 23 December 2026, James: "make K a bit wider... and also J ... i want the total width of the row to be the
+  # same as the above row, 574.4779 pt wide", from 500.4595 pt. The 74 pt are shared in the ratio of the old
+  # widths: 1J goes from 235 to 284 pt and 1K from 121 to 146 pt (the device rounds a page down to whole points).
+  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 100.3, 74)
 }
 
 # Figure S3C: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for
