@@ -1,5 +1,6 @@
 # Four independent panels for the direct CF453 diet-interaction analysis.
 # Sourcing defines functions only. Models, tests and example selection are inputs.
+source("scripts/config/analysis_release.R")  # analysis_portable_manifest()
 
 cfdi_theme <- function(size = 11) {
   ggplot2::theme_classic(base_size = size, base_family = "Helvetica") +

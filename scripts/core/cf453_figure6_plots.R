@@ -1,5 +1,6 @@
 # Publication panels for the CF453 standalone analysis.
 # Sourcing this module defines functions only; analysis is performed elsewhere.
+source("scripts/config/analysis_release.R")  # analysis_portable_manifest()
 
 cf6_plot_colors <- c(
   female_pericentral = "#B83338", female_periportal = "#ED8585",
