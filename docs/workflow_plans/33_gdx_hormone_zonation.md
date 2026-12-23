@@ -86,16 +86,16 @@ Programme induction (question 4), ρ with MOFA Factor 1 hepatocyte weights:
 
 | Contrast | All hepatocytes | Pericentral | Periportal |
 | --- | --- | --- | --- |
-| Sham sex | +0.439 | +0.401 | +0.422 |
-| Male GDX | −0.396 | −0.361 | −0.362 |
-| **Male GDX + T** | **+0.246** | **+0.233** | **+0.216** |
-| Male GDX + E2 | −0.087 | −0.100 | −0.098 |
-| Female GDX + T | +0.113 | — | — |
+| Sham sex | +0.445 | +0.406 | +0.428 |
+| Male GDX | −0.398 | −0.362 | −0.364 |
+| **Male GDX + T** | **+0.242** | **+0.228** | **+0.212** |
+| Male GDX + E2 | −0.097 | −0.110 | −0.108 |
+| Female GDX + T | +0.110 | — | — |
 
 TF activity (278 TFs), ρ with the FCG gonadal sex TF profile: sham sex +0.754 (an
 independent replication of the Figure 2–3 programme), male GDX −0.698 (Workflow 27
 gives −0.65 on the 22-mouse cohort), male GDX + T +0.202, male GDX + E2 −0.230.
-Against the Factor 1 TF weights, male GDX + T is +0.296.
+Against the Factor 1 TF weights, male GDX + T is +0.285.
 
 **The induction is not zonal.** Factor 1 agreement is the same in both zones, so the
 result belongs with Figure 3 rather than Figure 5, and it is a separate layer from
