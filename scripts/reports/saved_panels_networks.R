@@ -273,12 +273,9 @@ msp_species_network <- function(io, paths) {
   loc <- match(nodes$node, layout$node)
   nodes <- cbind(nodes, shape[nodes$type, ], x = layout$x_pt[loc], y = layout$y_pt[loc],
     position = ifelse(is.na(loc), "beside its neighbours", "artwork"))
-  # The arrow from Figure 3A is drawn in Illustrator, but it still ends inside the page, so new nodes keep clear of it.
   arrow <- data.frame(x = 340.2, y = 39.68, width = 28, height = 4)
   nodes <- msp_place_new_nodes(nodes, edges, arrow)
-  # James, 23 December 2026: "3B network only, no arrows or text". The page holds the nodes and the edges and nothing
-  # else; its top left and height are those of the old page, so the network stays where it is on the artboard.
-  page <- c(326.3, 6.2, 90, 55)
+  page <- c(326.3, 6.2, 199, 55)  # the lower edge meets the page of Figure 3C
   stopifnot(!anyDuplicated(nodes[c("x", "y")]),
     all(abs(nodes$x - page[1L] - page[3L] / 2) + nodes$width / 2 < page[3L] / 2),
     all(abs(nodes$y - page[2L] - page[4L] / 2) + nodes$height / 2 < page[4L] / 2))
@@ -309,9 +306,13 @@ msp_species_network <- function(io, paths) {
     # The fill covers the inner half of the outline, as in the artwork.
     ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node), fill = NA, colour = "#666666",
       linewidth = thin),
-    ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)))
-  # The arrow drawn in Illustrator ends inside this page, so the page is clear rather than white and never hides it.
-  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page, bg = "transparent")
+    ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)),
+    msp_text_pt(477.56, c(20.59, 31.39), c("FULL SPECIES-LEVEL", "NETWORK"), 9),
+    # The end of the line from Figure 3A, and the line on to the frame of Figure 3C
+    msp_arrow_pt(288.78, 39.68, 354.17, 39.68, .4, 3.98),
+    ggplot2::annotate("path", x = c(418.86, 524.83, 524.83), y = c(39.68, 39.68, 61.42),
+      linewidth = msp_pt_to_linewidth(.4), linejoin = "mitre"))
+  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
 }
 
 msp_cyp_subnetwork <- function(io, paths) {
@@ -342,11 +343,8 @@ msp_cyp_subnetwork <- function(io, paths) {
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
     label = unlist(lines))
   layers <- list(
-    # James, 23 December 2026: "3C make the top edge of the black rectangle a straight line instead of the zig zag".
-    # The frame used to step down to 74.15 over the left half, where Figure 3B's network ends; it is now one rectangle
-    # at the higher edge, 61.42, which keeps the title inside it and still clears the page of Figure 3B above.
-    ggplot2::annotate("polygon", x = c(310.13, 310.13, 598.36, 598.36), fill = NA, colour = "black",
-      y = c(208.73, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
+    ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
+      y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),
