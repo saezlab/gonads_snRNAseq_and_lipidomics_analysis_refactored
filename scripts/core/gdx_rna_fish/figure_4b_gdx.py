@@ -173,8 +173,11 @@ def draw_plot(ax, fs):
 
 
 FS = 7.5
+# Axis lines and ticks at 0.2 pt (James, 23 December 2026, after 1B, 1C and 1D). matplotlib line widths
+# are already points, so these are the printed widths; the dashed 50% reference line, the p-value bracket
+# and the scale bar are data furniture and keep their own weights.
 plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
-                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6})
+                     "axes.linewidth": 0.2, "xtick.major.width": 0.2, "ytick.major.width": 0.2})
 
 # full panel
 fig_w = 62 / 25.4

@@ -217,7 +217,12 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   d$comparison <- factor(d$contrast, c("fcg_gonadal", "fcg_chromosomal"), c("Gonadal", "Chromosomal"))
   if (by_sex_type) {
     plot <- ggplot2::ggplot(d, ggplot2::aes(comparison, spearman_rho, fill = age)) +
-      ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
+      # Every rho here is positive, so the y scale starts at zero and this zero line
+      # lands exactly on axis.line.x.bottom. Drawn at .26 it printed the x axis at
+      # 0.555 pt against the left spine's 0.199 - 2.8x, and visibly heavier at 300 dpi.
+      # Tie it to the axis constant so the two strokes stay one weight
+      # (James, 23 December 2026, after 1B, 1C and 1D).
+      ggplot2::geom_hline(yintercept = 0, linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)) +
       ggplot2::geom_col(width = .80, position = ggplot2::position_dodge(.80)) +
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
         vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.80),

@@ -48,9 +48,17 @@ msp_mofa_factors <- function(io, paths) {
       axis.ticks = ggplot2::element_blank(), legend.position = "bottom")
   gain <- ggplot2::ggplot(bars, ggplot2::aes(absolute_ULM, factor, fill = gonad)) +
     ggplot2::geom_col(position = ggplot2::position_dodge(width = .65), width = .57, colour = "grey22", linewidth = .17) +
-    ggplot2::scale_fill_manual(values = GONADAL_COLORS, labels = gonad_labels, name = NULL) + ggplot2::scale_x_continuous(position = "top") +
+    ggplot2::scale_fill_manual(values = GONADAL_COLORS, labels = gonad_labels, name = NULL,
+      guide = ggplot2::guide_legend(nrow = 2)) + ggplot2::scale_x_continuous(position = "top") +
     ggplot2::labs(x = "Gonadal enrichment (|ULM|)", y = NULL) + msp_theme(7) +
-    ggplot2::theme(axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(), legend.position = "bottom")
+    # The legend sits under this subplot, which is only 1/2.45 of the 92 mm panel
+    # (about 106 pt). Side by side the two entries need about 115 pt, so "Gonadal male"
+    # ran off the page edge and printed as "Gonadal ma". Stacking them (nrow = 2 above)
+    # needs only the wider entry, about 62 pt, and keeps both labels whole at the 7 pt
+    # floor; the keys come down a little to pay for the second row
+    # (James, 23 December 2026).
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(), legend.position = "bottom",
+      legend.key.size = grid::unit(2.4, "mm"), legend.key.spacing.y = grid::unit(0.4, "mm"))
   msp_panel(patchwork::wrap_plots(heat, gain, widths = c(1.45, 1)), list(variance = d, gonadal_enrichment = enrichment), 92, 63)
 }
 

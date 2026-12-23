@@ -23,39 +23,22 @@ cf6_revised_plot_b <- function(data) {
   ylim <- max(-log10(cf6_revised_q), data$minus_log10_q) * 1.18
   labels <- subset(data, larger_diet_effect != "other")
   labels$plot_label <- ifelse(labels$labelled, labels$lipid_label, "")
-  female_labels <- which(labels$labelled & labels$larger_diet_effect == "female")
-  female_labels <- female_labels[order(labels$interaction_BH_q[female_labels])]
-  female_x <- labels$diet_sex_male_minus_female[female_labels]
-  female_y <- labels$minus_log10_q[female_labels]
-  # Separate the three closely spaced red labels into rows on the left.
-  clustered <- length(female_labels) == 3L && all(female_x > -.18 * xlim) &&
-    diff(range(female_y)) < .055 * ylim && min(female_y) > .20 * ylim && max(female_y) < .80 * ylim
-  rows <- if (clustered) female_labels else integer()
-  fixed <- labels[rows, ]
-  if (clustered) {
-    # Of the two strongest, the right-hand point takes the upper label with a leader straight down; the other
-    # label ends further left, so the leaders cross neither each other nor the text.
-    upper <- which.max(fixed$diet_sex_male_minus_female[1:2])
-    fixed$text_x <- c(ifelse(1:2 == upper, -.10, -.205), -.39) * xlim
-    fixed$text_y <- fixed$minus_log10_q + c(ifelse(1:2 == upper, .20, .10), -.026) * ylim
-    fixed$lead_x <- c(ifelse(1:2 == upper, -.125, -.19), -.37) * xlim
-    fixed$lead_y <- fixed$text_y - c(ifelse(1:2 == upper, .035, .01), 0) * ylim
-  } else if (length(female_labels) == 3L && diff(sort(female_x))[1] > .1 * xlim && max(female_x) < 0 &&
-      min(female_y) > .35 * ylim && max(female_y) < .5 * ylim) {
-    # One label's point lies left of the other two: it takes two lines directly above its point, the middle
-    # point the row above, the right-hand point the top row with a leader past the end of the middle label.
-    rows <- female_labels[order(female_x)]
-    fixed <- labels[rows, ]
-    fixed$lipid_label[1] <- sub("(FA", "\n(FA", fixed$lipid_label[1], fixed = TRUE)
-    fixed$text_x <- c(-.235, -.055, .01) * xlim
-    fixed$text_y <- fixed$minus_log10_q[c(1, 2, 2)] + c(.095, .155, .235) * ylim
-    fixed$lead_x <- c(fixed$diet_sex_male_minus_female[1:2], -.016 * xlim)
-    fixed$lead_y <- fixed$text_y - c(.07, .035, .035) * ylim
-  } else fixed$text_x <- fixed$text_y <- fixed$lead_x <- fixed$lead_y <- numeric()
-  labels$plot_label[rows] <- ""
+  # Three labelled points a side, each with a leader you can actually see (James, 23 December 2026:
+  # "i want 3 points on each side ... clear connectors"). The data carry exactly three female and
+  # three male labels. The hand-placed red block this replaces wrapped SM(38:1;O2(FA 18:0)) onto a
+  # second line, so four lines of red text read as four labels, and two of its three leaders were
+  # under 3 pt long - one of them 2.4 pt - so the red side looked like two connected points. Blue
+  # fared worse: one 2.5 pt stub for three labels.
+  #
+  # Both sides are now repelled off the cloud into the empty corners - red up and left, blue up and
+  # right - far enough that every leader is drawn at a visible length. No label is wrapped.
+  female <- labels$labelled & labels$larger_diet_effect == "female"
+  male <- labels$labelled & labels$larger_diet_effect == "male"
   nudge_x <- nudge_y <- numeric(nrow(labels))
-  nudge_x[female_labels] <- -.25 * xlim
-  nudge_y[female_labels] <- c(.15, .07, -.05)[seq_along(female_labels)] * ylim
+  nudge_x[female] <- -.34 * xlim
+  nudge_y[female] <- .24 * ylim
+  nudge_x[male] <- .20 * xlim
+  nudge_y[male] <- .17 * ylim
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
     ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .23) +
     ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "grey38", linewidth = .26) +
@@ -66,15 +49,13 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
-    ggplot2::geom_segment(data = fixed, ggplot2::aes(xend = lead_x, yend = lead_y),
-      colour = colours[["female"]], linewidth = .22) +
-    ggplot2::geom_text(data = fixed, ggplot2::aes(text_x, text_y, label = lipid_label), hjust = 1, lineheight = .85,
-      colour = colours[["female"]], size = 6.5, size.unit = "pt", family = cf6_revised_font) +
+    # force_pull is low and box.padding generous so a label settles well clear of its point and the
+    # leader has room to be seen; min.segment.length = 0 draws one for every label.
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
       size = 6.5 / ggplot2::.pt, family = cf6_revised_font, seed = 1606, nudge_x = nudge_x, nudge_y = nudge_y,
-      point.size = .53, point.padding = grid::unit(.25, "mm"), box.padding = grid::unit(.45, "mm"),
+      point.size = .53, point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"),
       segment.size = .22, min.segment.length = 0, max.overlaps = Inf,
-      force = 2, force_pull = .5, max.iter = 5000, max.time = Inf) +
+      force = 3, force_pull = .12, max.iter = 20000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE) +
     # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
