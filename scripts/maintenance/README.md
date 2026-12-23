@@ -34,6 +34,9 @@ the `code_snapshot` field in `docs/manuscript_index.json`. The snapshot hashes
 maintained source files and each workflow's declared code. Review the curated
 index when panel labels, results or handoffs change. The builder verifies
 panel and table coverage, workflow and artifact links, and the canon panel
-checksums. The full builder inventories the local checkout, including CSV
-transport payloads. GitHub uses `--check-shared` and checks the generated
-documentation against its recorded availability labels.
+checksums. Availability labels come from the Git index, including the payloads
+each CSV transport manifest declares, so a declared path Git does not track
+reads as local-only in every checkout and the generated documentation is the
+same in a clean clone as in a working checkout full of local caches. GitHub
+uses `--check-shared` and checks the generated documentation against its
+recorded availability labels.

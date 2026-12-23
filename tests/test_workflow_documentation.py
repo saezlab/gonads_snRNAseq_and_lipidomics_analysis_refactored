@@ -14,6 +14,37 @@ import build_analysis_index as index
 
 
 class InputAvailability(unittest.TestCase):
+    def test_label_ignores_untracked_files_the_checkout_happens_to_hold(self):
+        """Availability states what Git ships, so no label may move with the working directory.
+
+        Before this was enforced, a clean clone reported "Shipped in Git" for a
+        group whose ignored payload was simply absent, while the same commit in a
+        populated checkout reported the group as mixed.
+        """
+        item = {"paths": ["tracked.csv", "cache.rds", "ignored_outputs/"]}
+        for present in ([], ["cache.rds"], ["ignored_outputs/part.csv"],
+                        ["cache.rds", "ignored_outputs/part.csv", "ignored_outputs/extra.csv"]):
+            with tempfile.TemporaryDirectory() as folder, self.subTest(present=present):
+                root = Path(folder)
+                (root / "tracked.csv").write_text("gene,sample\nA,1\n")
+                for name in present:
+                    (root / name).parent.mkdir(parents=True, exist_ok=True)
+                    (root / name).write_text("local only\n")
+                with mock.patch.object(docs, "ROOT", root):
+                    state, shipped = docs.availability(item, {"paths": {}}, {"tracked.csv"})
+                self.assertEqual(state, "Mixed: some files are local-only")
+                self.assertEqual(shipped, ["tracked.csv"])
+
+    def test_directory_resolves_from_the_index_without_the_directory_on_disk(self):
+        item = {"paths": ["data/transport/"]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(docs, "ROOT", Path(folder)):
+            tracked = {"data/transport/one.csv", "data/transport/deep/two.csv", "data/other.csv"}
+            state, shipped = docs.availability(item, {"paths": {}}, tracked)
+            self.assertEqual(state, "Shipped in Git")
+            self.assertEqual(shipped, ["data/transport/deep/two.csv", "data/transport/one.csv"])
+            state, _ = docs.availability({"paths": ["data/absent/"]}, {"paths": {}}, tracked)
+            self.assertEqual(state, "Local-only; restore or regenerate")
+
     def test_partial_file_group_is_not_complete(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -21,7 +52,7 @@ class InputAvailability(unittest.TestCase):
             with mock.patch.object(docs, "ROOT", root):
                 state, _ = docs.availability(
                     {"paths": ["present.csv", "absent.csv"]}, {"paths": {}}, {"present.csv"})
-            self.assertEqual(state, "Shipped in Git; incomplete: declared paths absent")
+            self.assertEqual(state, "Mixed: some files are local-only")
 
     def test_transport_requires_every_payload_and_registry_resolution(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -32,12 +63,13 @@ class InputAvailability(unittest.TestCase):
             item = {"registry_keys": ["transport"]}
             with mock.patch.object(docs, "ROOT", root):
                 state, _ = docs.availability(item, registry, {"manifest.json"})
-                self.assertEqual(state, "Mixed: some files are local-only; incomplete: declared paths absent")
+                self.assertEqual(state, "Mixed: some files are local-only")
+                # An unshipped payload stays unshipped once a local copy appears.
                 (root / "part.csv").write_text("gene,sample\nA,1\n")
-                state, _ = docs.availability(item, registry, {"manifest.json", "part.csv"})
-                self.assertEqual(state, "Shipped in Git")
                 state, _ = docs.availability(item, registry, {"manifest.json"})
                 self.assertEqual(state, "Mixed: some files are local-only")
+                state, _ = docs.availability(item, registry, {"manifest.json", "part.csv"})
+                self.assertEqual(state, "Shipped in Git")
 
     def test_runtime_resources_have_explicit_classification(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(docs, "ROOT", Path(folder)):
@@ -49,14 +81,14 @@ class InputAvailability(unittest.TestCase):
     def test_runtime_placeholder_does_not_hide_missing_local_dependency(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(docs, "ROOT", Path(folder)):
             item = {"paths": ["absent.csv", "<external-root>/matrix.csv"]}
-            state, local = docs.availability(item, {"paths": {}}, set())
-            self.assertEqual(state, "External / runtime-supplied; incomplete: declared paths absent")
-            self.assertEqual(local, [])
+            state, shipped = docs.availability(item, {"paths": {}}, set())
+            self.assertEqual(state, "Local-only; restore or regenerate; also runtime/external paths")
+            self.assertEqual(shipped, [])
             (Path(folder) / "present.csv").write_text("gene,sample\nA,1\n")
             item["paths"].append("present.csv")
-            state, local = docs.availability(item, {"paths": {}}, {"present.csv"})
-            self.assertEqual(state, "Shipped in Git; incomplete: declared paths absent; also runtime/external paths")
-            self.assertEqual(local, ["present.csv"])
+            state, shipped = docs.availability(item, {"paths": {}}, {"present.csv"})
+            self.assertEqual(state, "Mixed: some files are local-only; also runtime/external paths")
+            self.assertEqual(shipped, ["present.csv"])
 
 
 class WorkflowIdentifiers(unittest.TestCase):
