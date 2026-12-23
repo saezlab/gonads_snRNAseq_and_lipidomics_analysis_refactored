@@ -10,7 +10,6 @@ scripts/core/validation_lipid_treatment.R,2,provenance,ok,"As validation_enzyme_
 scripts/core/wdsd_lipid_overlap_audit.R,1,audit,ok,The audit compares the FCG facility merge against the deduplicated annotation on purpose.
 scripts/core/wp2_report.R,1,documentation,ok,"input_link() prose in the generated report. Corrected on 22 December 2026 (gap F): the note now names the Workflow 49 CF453 table that wdsd_intake.R actually reads. The remaining raw path is the FCG facility merge, named because the lipid annotation audit reads it as the comparison it audits."
 scripts/figures/figure_s22.R,4,superseded,ok,As figure_1.R; the live producers are the Workflow 19 sorted cohorts.
-scripts/figures/figure_s24.R,1,superseded,ok,As figure_1.R. Reads the CF453 facility merge with WDSD_%04d feature IDs; the live S24 panels come from the Workflow 49 CF453 table.
 scripts/figures/figure_s3.R,1,superseded,ok,"As figure_1.R, but only for the sorted-hepatocyte facility export (RawData_curated_raw.txt, Figure S3B). On 23 December 2026 the FCG lipid matrix read was repointed to data/lipidomics/fcg_liver_csb126/, as it was in figure_1.R, figure_s1.R and figure_s2.R, whose rows this change removed."
 scripts/figures/figure_s8.R,2,superseded,ok,As figure_1.R. The csb177 fit it wrote is reused frozen as TableS10b_hormone_replacement_lipids.csv (see docs/WORKFLOW_REFERENCE.md).
 scripts/maintenance/build_lipidomics_inputs.py,15,intake,ok,This script is the intake: it builds data/lipidomics/ from the facility exports. Reading them is its purpose.

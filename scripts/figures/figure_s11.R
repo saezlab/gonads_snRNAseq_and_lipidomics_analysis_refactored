@@ -220,7 +220,10 @@ e_s5e <- new.env()
 load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5e)
 lip_s5e <- e_s5e$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5e)
-stopifnot(nrow(lip_s5e) == 1254)
+# 23 December 2026: 1,254 was the FCG lipidome before the 22 December deduplication
+# (Workflow 49). ttop_full_list "Testes vs Ovaries" now holds 1,069, so this guard was
+# failing the run rather than catching a change.
+stopifnot(nrow(lip_s5e) == 1069)
 
 sl_s5e <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 lip_s5e$cls <- sub("\\(.*$", "", lip_s5e$ID)
