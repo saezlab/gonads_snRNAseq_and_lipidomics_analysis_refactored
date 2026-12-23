@@ -1,8 +1,13 @@
 # Task 48 — Is the si-Mtmr11 / si-Cyp2d9 shared lipid axis an artefact?
 
-Workflow 48, `scripts/workflows/48_shared_lipid_axis_origin.R`, run 20 December 2026
-with `--permutations=10000 --seed=20261220`. Every number below is footnoted to the
-file in `results/revision_controls/task48_shared_lipid_axis/` that holds it; the
+Workflow 48, `scripts/workflows/48_shared_lipid_axis_origin.R`, first run 20 December
+2026 with `--permutations=10000 --seed=20261220` and re-run unchanged on the
+deduplicated lipid panel, last on 23 December 2026 (`d5b2dae`). **Every number below
+is from that last run**, not from the 20 December one: the 22 December deduplication
+(Workflow 49) took the round-2 transfection panel from 661 to 554 lipids and the
+Table S13 networks from 345 to 325, and almost every estimate here moved with them.
+Each is footnoted to the file in
+`results/revision_controls/task48_shared_lipid_axis/` that holds it; the
 machine-readable list of all 89 statistics is `all_statistics.csv`, one row each
 with its source file.
 
@@ -16,28 +21,38 @@ which a smaller Mtmr11-specific component sits. The datum that decides it is in 
 
 ## 0. The premises reproduce
 
-Every figure quoted in the brief comes back from the tracked files, within rounding.
+Every figure quoted in the brief comes back from the tracked files. The brief's
+column was computed on the 1,254-feature lipidome; the recomputed column is the
+deduplicated panel, so the two agree in sign, size and meaning rather than to the
+decimal.
 
 | Quantity | Brief | Recomputed | Source |
 |---|---|---|---|
-| Pearson r, si-Mtmr11 vs si-Cyp2d9 lipid t | 0.877 | **0.877** (661 lipids) | [^5] |
-| Direction agreement, \|t\| > 2 in both | 96% of 335 | **96.4%**, 323/335 | [^5] |
-| Shared rank axis, R² per arm | .92 / .92 / .43 / .19 / .00 | **0.921 / 0.921 / 0.440 / 0.193 / 0.0002** (Cyp2d9, Mtmr11, Cyp2b9, Cyp2c38, Sult3a1) | [^5] |
-| Shared axis vs total double bonds | +0.308, p = 5.8e-16 | **+0.308, p = 5.79e-16** (n = 660) | [^5] |
-| Shared axis vs total carbons | −0.065, ns | **−0.065, p = 0.093** | [^5] |
-| PC/PE/PI/PS, ≤1 vs ≥4 double bonds | −4.94 vs +0.42, p = 1.8e-9 | **−4.94 (n = 52) vs +0.42 (n = 110), p = 1.84e-9** | [^5] |
+| Pearson r, si-Mtmr11 vs si-Cyp2d9 lipid t | 0.877 | **0.868** (554 lipids) | [^5] |
+| Direction agreement, \|t\| > 2 in both | 96% of 335 | **96.0%**, 262/273 | [^5] |
+| Shared rank axis, R² per arm | .92 / .92 / .43 / .19 / .00 | **0.914 / 0.914 / 0.438 / 0.197 / 0.0005** (Cyp2d9, Mtmr11, Cyp2b9, Cyp2c38, Sult3a1) | [^5] |
+| Shared axis vs total double bonds | +0.308, p = 5.8e-16 | **+0.308, p = 2.4e-13** (n = 540) | [^5] |
+| Shared axis vs total carbons | −0.065, ns | **−0.043, p = 0.32** | [^5] |
+| PC/PE/PI/PS, ≤1 vs ≥4 double bonds | −4.94 vs +0.42, p = 1.8e-9 | **−5.30 (n = 44) vs +0.20 (n = 81), p = 3.19e-9** | [^5] |
 | Mtmr11 control CPM / knockdown | 101 CPM, −1.96 | **98.3 CPM, −1.98** | [^6] |
 
-Two differences worth naming, neither changing a conclusion:
+Three differences worth naming:
 
 - **The sex-axis matching.** The brief matched 317 lipids by class plus chain
-  composition. The two tables already share one canonical vocabulary, so this run
-  matched on the name itself and got **345** lipids [^7]. The conclusion is the same:
-  neither arm tracks the in vivo gonadal axis (si-Mtmr11 rho **+0.014**, p = 0.79;
-  si-Cyp2d9 **−0.020**, p = 0.71) while si-Cyp2c38 (**+0.246**, p = 4.1e-6) and
-  si-Sult3a1 (**+0.138**, p = 0.010) do [^7]. Partialling the sex axis out of the
-  Mtmr11/Cyp2d9 rank correlation moves it **0.824 → 0.824** — it explains none of
-  the sharing, as the brief found [^7].
+  composition. The two tables now share one canonical vocabulary, so this run
+  matched on the name itself and got **331** lipids [^7]. The conclusion the brief
+  drew is the same: neither of the two arms that carry the shared axis tracks the
+  in vivo gonadal axis (si-Mtmr11 rho **+0.041**, p = 0.46; si-Cyp2d9 **+0.022**,
+  p = 0.69) [^7]. Partialling the sex axis out of the Mtmr11/Cyp2d9 rank
+  correlation moves it **0.8014 → 0.8014** — it explains none of the sharing, as
+  the brief found [^7].
+- **Which of the other arms track the sex axis has changed, and this is a real
+  change, not rounding.** On the deduplicated panel si-Cyp2c38 still does
+  (**+0.190**, p = 5.1e-4) and si-Cyp2b9 now does as well (**+0.193**, p = 4.2e-4),
+  while **si-Sult3a1 no longer does** (+0.041, p = 0.46, against +0.138, p = 0.010
+  before) [^7]. Nothing in this section's verdict rests on the Sult3a1 arm, whose
+  target has no reads left in any case, but the earlier sentence that si-Sult3a1
+  tracks the gonadal axis does not survive and is withdrawn here.
 - **Sult3a1's knockdown is −Inf, not a number**: no reads remain. It is shown at the
   axis floor in the figure and flagged "(no reads left)" [^6].
 
@@ -64,10 +79,10 @@ carry an annotated 3'UTR) and its arm-specific-down definition [^2]:
 
 | Gene list | Seed tested | n down | matched | OR (95% CI) | one-sided p |
 |---|---|---|---|---|---|
-| si-Cyp2d9 | **Cyp2d9** (own) | 262 | 62 | 1.42 (1.05–1.90) | 0.012 |
-| si-Cyp2d9 | Mtmr11 (other) | 262 | 28 | **0.82 (0.53–1.22)** | 0.86 |
-| si-Mtmr11 | Cyp2d9 (other) | 72 | 8 | **0.57 (0.23–1.19)** | 0.96 |
-| si-Mtmr11 | **Mtmr11** (own) | 72 | 16 | 1.98 (1.06–3.51) | 0.017 |
+| si-Cyp2d9 | **Cyp2d9** (own) | 263 | 63 | 1.44 (1.06–1.93) | 0.0090 |
+| si-Cyp2d9 | Mtmr11 (other) | 263 | 29 | **0.85 (0.56–1.26)** | 0.82 |
+| si-Mtmr11 | Cyp2d9 (other) | 75 | 8 | **0.54 (0.22–1.13)** | 0.97 |
+| si-Mtmr11 | **Mtmr11** (own) | 75 | 16 | 1.88 (1.01–3.32) | 0.024 |
 
 Each arm is enriched for its **own** seed and, if anything, **depleted** for the
 other's — both cross odds ratios are below 1 and neither CI reaches 1.3. The
@@ -82,7 +97,8 @@ signatures of these two duplexes are as unrelated as their seeds.
 > now quoted; Workflow 45 reproduces `seed_enrichment.csv`, `cross_seed_odds_ratios.csv`
 > and `genes_quoted_in_the_letter.csv` **byte for byte**, and the stale `duplex_seeds.csv`
 > (which still carried the pre-19-December `source` text) has been refreshed. No
-> published number changes. See `docs/corrections/20261220_sirna_duplexes_csv_quoting.md`.
+> published number changes. See
+> `docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md`.
 
 ---
 
@@ -101,13 +117,13 @@ of the four replicates — so arm cannot be confounded with replicate [^3].
 
 | si-Mtmr11 vs si-Cyp2d9 | r | Source |
 |---|---|---|
-| Published fit (no replicate block) | 0.887 | [^10] |
-| Replicate added as a limma block | **0.894** | [^10] |
-| Replicate means removed per lipid | **0.893** | [^10] |
-| Within replicate 1 / 2 / 3 / 4 | 0.831 / 0.811 / 0.821 / **0.440** | [^3] |
+| Published fit (no replicate block) | 0.873 | [^10] |
+| Replicate added as a limma block | **0.881** | [^10] |
+| Replicate means removed per lipid | **0.880** | [^10] |
+| Within replicate 1 / 2 / 3 / 4 | 0.828 / 0.781 / 0.805 / **0.416** | [^3] |
 
 Removing the block does not weaken the correlation; it strengthens it very slightly.
-Replicate 4 alone falls to 0.440 — one replicate of four, against a median of 0.816.
+Replicate 4 alone falls to 0.416 — one replicate of four, against a median of 0.793.
 
 > **Prespecification note.** The fixed rule said the correlation must fall below
 > r = 0.5 "when the replicate block is taken out" without saying whether the
@@ -127,73 +143,83 @@ not. Only the facility can close that.
 `s101451` was used in **both** the 25 March and the 23 April rounds [^11]. Under the
 rule fixed before the result was seen, round-to-round agreement therefore **cannot**
 be evidence against a seed artefact, and is reported as reproducibility only:
-354 lipids in common, Pearson r = 0.563, Spearman rho = 0.523, and 96.0% direction
-agreement (48/50) where \|t\| > 2 in both [^11].
+287 lipids in common, Pearson r = 0.552, Spearman rho = 0.487, and 97.7% direction
+agreement (43/44) where \|t\| > 2 in both [^11].
 
 **The 25 March round is what settles the question.** It carries seven arms, five of
 them duplexes against genes with no relation to each other or to any lipid network
 (Abcb1a, Cyp2a4, Esco2, Kitl, Mindy3). Their lipid responses are not independent [^12]:
 
-- mean pairwise r between the seven arms = **0.429** (range −0.109 to 0.874);
-- si-Mtmr11 against the five unrelated duplexes: **Mindy3 0.87, Abcb1a 0.80,
-  Kitl 0.70, Esco2 0.45, Cyp2a4 0.24**.
+- mean pairwise r between the seven arms = **0.431** (range −0.108 to 0.880);
+- si-Mtmr11 against the five unrelated duplexes: **Mindy3 0.88, Abcb1a 0.82,
+  Kitl 0.72, Esco2 0.47, Cyp2a4 0.22**.
 
 The saturation signature is not Mtmr11's either [^13]:
 
 | 25 March arm | rho, lipid t vs total double bonds | p |
 |---|---|---|
-| **Mtmr11** | **+0.442** | 3.8e-23 |
-| Mindy3 | +0.361 | 1.7e-15 |
-| Kitl | +0.327 | 7.9e-13 |
-| Abcb1a | +0.286 | 5.4e-10 |
-| Sult3a1 | +0.093 | 0.047 |
-| Cyp2a4 | +0.083 | 0.078 |
-| Esco2 | +0.015 | 0.75 |
+| **Mtmr11** | **+0.482** | 3.9e-24 |
+| Mindy3 | +0.387 | 2.2e-15 |
+| Kitl | +0.383 | 4.5e-15 |
+| Abcb1a | +0.365 | 9.2e-14 |
+| Sult3a1 | +0.096 | 0.058 |
+| Cyp2a4 | +0.071 | 0.16 |
+| Esco2 | +0.043 | 0.39 |
 
 And the two rounds' shared directions are the same direction: the mean response of
 the five unrelated 25 March duplexes correlates with the round-2 si-Mtmr11/si-Cyp2d9
-shared axis at **rho = +0.467** (p < 1e-16, 354 lipids) [^14].
+shared axis at **rho = +0.465** (p < 1e-16, 287 lipids) [^14].
 
 si-Mtmr11 has the **strongest** such signature, which is why an Mtmr11-specific
-component survives correction (Task 2: own-network ULM −6.79 raw, −1.69 after PC1
-removal, still beyond the permutation null). But the axis itself belongs to
-transfection, not to Mtmr11 or Cyp2d9.
+component survives correction (Task 2: own-network ULM −6.65 raw, −1.10 after PC1
+removal, residual −1.80 at BH q = 0.025, still beyond the permutation null). But the
+axis itself belongs to transfection, not to Mtmr11 or Cyp2d9.
 
 ---
 
-## 4. "133 of 173" — the number is real, the framing is not
+## 4. "133 of 173" — 131 on the current panel; the count is real, the framing is not
 
-The ULM reimplementation reproduces the tracked decoupleR scores to 5.9e-14 over
+The ULM reimplementation reproduces the tracked decoupleR scores to 8.9e-15 over
 865 values before any of this is computed [^15].
 
-**Where the Mtmr11 network ranks for its own knockdown** [^16]: ULM = −6.79, rank
-**10 of 173** by signed score — the **5.5th percentile** — and 17 of 173 by absolute
-score (9.5th percentile). Nine other networks are moved more negatively by si-Mtmr11
-than Mtmr11's own, and si-Cyp2d9 moves the Mtmr11 network harder still (−7.66).
+**The count itself has moved.** The manuscript's "133 of 173" was computed on the
+1,254-feature lipidome. On the deduplicated panel the si-Mtmr11 count is **131 of
+173** [^19]. Everything below is about that number; the manuscript's own sentence
+needs the count corrected as well as the framing.
+
+**Where the Mtmr11 network ranks for its own knockdown** [^16]: ULM = −6.65, rank
+**12 of 173** by signed score — the **6.6th percentile** — and 16 of 173 by absolute
+score (9.0th percentile). Eleven other networks are moved more negatively by
+si-Mtmr11 than Mtmr11's own, and si-Cyp2d9 moves the Mtmr11 network harder still
+(−7.52).
 
 **How much the 173 networks overlap** [^17]: this is the finding that reframes the
-sentence. All 173 contain **exactly the same 345 lipids** — there is **one** distinct
+sentence. All 173 contain **exactly the same 325 lipids** — there is **one** distinct
 membership set among the 173, so every pairwise Jaccard is **1.000**. They are 173
 *weightings* of a single lipid set, not 173 lipid sets. On the weights themselves the
-median \|correlation\| is 0.296, and the participation ratio of the weight-vector
-correlation matrix gives an **effective 5.8 independent networks out of 173**.
+median \|correlation\| is 0.295, and the participation ratio of the weight-vector
+correlation matrix gives an **effective 5.7 independent networks out of 173**.
 
 **What a random perturbation of the same magnitude achieves** [^18], 10,000 draws,
 the si-Mtmr11 t values reshuffled over lipids:
 
-| Null | median networks at p < 0.05 | 95% interval | P(≥ 133) |
+| Null | median networks at p < 0.05 | 95% interval | P(≥ 131) |
 |---|---|---|---|
 | Free permutation | 4 | 0–46 | < 1e-4 |
-| Within lipid class (conservative) | 31 | 4–80 | < 1e-4 |
+| Within lipid class (conservative) | 25 | 1–73 | < 1e-4 |
 
-So **133 of 173 is not what overlapping networks always give** — it is far beyond
-either null. The lipid shift is real and coordinated. What the overlap does mean is
-that 133 is **not 133 independent findings**: with ~6 effective networks over one
-345-lipid set, "133 of 173" is close to a restatement of "one strong shared axis
-moved", and the manuscript should not read as though 133 separate networks responded.
+So **131 of 173 is not what overlapping networks always give** — it is far beyond
+either null, and by a wider margin than before, because the conservative null's
+median fell from 31 to 25 while the observed count fell only from 133 to 131. The
+lipid shift is real and coordinated. What the overlap does mean is that 131 is **not
+131 independent findings**: with ~6 effective networks over one 325-lipid set, the
+count is close to a restatement of "one strong shared axis moved", and the manuscript
+should not read as though that many separate networks responded.
 
-For context, the same count per arm [^19]: si-Mtmr11 133, si-Cyp2d9 132, si-Sult3a1 85,
-si-Cyp2b9 61, si-Cyp2c38 45.
+For context, the same count per arm [^19]: si-Mtmr11 131, si-Cyp2d9 139, si-Sult3a1 102,
+si-Cyp2b9 87, si-Cyp2c38 35. The ordering has changed with the panel: **si-Cyp2d9 now
+moves more of the 173 networks than si-Mtmr11 does** (139 against 131), which is the
+same point the rank makes, in the other currency.
 
 ---
 
@@ -210,9 +236,9 @@ the axis spares polyunsaturated species while saturated and monounsaturated
 phospholipids fall [^5], a membrane-remodelling signature with no enzymatic specificity.
 
 **What decides it:** Question 1 removes the seed explanation (1 of 7 shared bases,
-cross-seed odds ratios 0.57 and 0.82, both below 1). Question 2 removes the batch
-explanation (r 0.887 → 0.894 with the block removed). The 25 March round — five
-unrelated duplexes giving the same axis, Mindy3 at r = 0.87 with Mtmr11 — is what
+cross-seed odds ratios 0.54 and 0.85, both below 1). Question 2 removes the batch
+explanation (r 0.873 → 0.881 with the block removed). The 25 March round — five
+unrelated duplexes giving the same axis, Mindy3 at r = 0.88 with Mtmr11 — is what
 rules out convergent *enzyme* biology and names the cause.
 
 **Consequence for the manuscript.** The sentence "not specific to the Mtmr11 network"
@@ -221,7 +247,9 @@ against 172 others, it is the Mtmr11 arm against transfection itself. The defens
 claim is the one Task 2 already supports — si-Mtmr11 carries the strongest
 saturation-axis response of any duplex tested, and an Mtmr11-specific component
 survives removal of the shared component — not that the knockdown "shifts 133 of 173
-networks", which conflates one axis with 133 findings.
+networks", which conflates one axis with that many findings. The count also has to be
+corrected to **131 of 173** on the deduplicated panel, and si-Cyp2d9's 139 stated
+beside it.
 
 ---
 
@@ -246,7 +274,7 @@ networks", which conflates one axis with 133 findings.
 [^19]: `all_statistics.csv` rows `Q4 / networks at p < 0.05, si-…`.
 
 **Figure.** `Task48_shared_axis.pdf` — **A** si-Mtmr11 against si-Cyp2d9 lipid t,
-660 lipids with a resolvable chain composition, coloured by total double bonds
+540 lipids with a resolvable chain composition, coloured by total double bonds
 (capped at 6+); dashed lines mark zero and identity. **B** per-arm target expression
 in the round-2 control wells against knockdown depth; the dashed vertical line is the
 CPM ≥ 5 interpretability gate, filled points clear it. Sult3a1 is drawn at the axis
