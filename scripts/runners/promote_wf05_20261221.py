@@ -93,6 +93,8 @@ def main():
         if (rel / r).is_file():
             shutil.copy2(f, rel / r)
             n += 1
+    if n == 0:
+        sys.exit(f"nothing promoted: no file in {run} matches {rel}")
     print(f"copied {n} files present in both trees")
     psd = run / "fcg05/panel_source_data"
     for stem in ("Fig5C_faithful_butterfly_proportions", "Fig5C_lipid_species_membership"):

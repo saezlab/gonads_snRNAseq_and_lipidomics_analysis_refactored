@@ -54,6 +54,8 @@ for root, _, files in os.walk(run):
             copied.append(t)
             if not A.dry_run:
                 shutil.copyfile(os.path.join(run, rel), d)
+if not copied and not same:
+    sys.exit(f"nothing promoted: none of the {len(no_counterpart)} files in {run} has a counterpart in {dest}")
 not_written = []
 for root, _, files in os.walk(dest):
     for f in files:
