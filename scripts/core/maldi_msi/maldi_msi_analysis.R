@@ -406,9 +406,11 @@ maldi_zone_panel <- function(pixels, sections) {
     ggplot2::facet_grid(method ~ sex) + ggplot2::coord_fixed(expand = FALSE) +
     ggplot2::scale_fill_manual(values = colours, name = NULL, breaks = names(colours),
       labels = c(names(colours)[1:4], "Excluded (vessel or edge)")) +
-    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 3, byrow = TRUE)) +
     ggplot2::theme_void(base_family = manuscript_panel_font, base_size = 7) +
     ggplot2::theme(legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = 1, unit = "mm")),
+      legend.margin = ggplot2::margin(1, 0, 1, 0, "mm"),
       strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(1, 1, 1, 1, "mm")))
 }
 
