@@ -116,6 +116,9 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   r <- stats::cor(d$fcgl, d$gdx_t)
   stopifnot(nrow(s) == 1L, abs(r - s$r) < 1e-12, sum(d$labelled) == length(labels),
     all((d$group[d$labelled] == "Testes") == (d$fcgl[d$labelled] > 0)))
+  # The y axis and the corner of the r value are fixed, so the lipids have to stay inside them.
+  stopifnot("A lipid of Figure 1C lies outside its y axis" = all(d$gdx_t > -11 & d$gdx_t < 7.4),
+    "A lipid of Figure 1C lies under the r value" = !any(d$plot_t > 5 & d$gdx_t > 4.3))
   marked <- d[d$labelled, ]
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = .75, shape = 16) +
@@ -175,7 +178,8 @@ msp_lipid_class_strip <- function(io, paths) {
   # species fall in them; Figure S1I carries the nine classes that are too small to be tested.
   stopifnot(identical(rev(levels(d$lipid_class)), c("Cer", "HexCer", "SM", "ST", "BMP", "LPG", "FA",
     "CL", "PS", "LPC", "PC", "CE", "PG", "DG", "LPI", "PA", "LPE", "PE", "PI", "TG")),
-    nrow(d) == 1048L, all(table(d$lipid_class) >= 5L))
+    nrow(d) == 1048L, all(table(d$lipid_class) >= 5L),
+    "A lipid of Figure 1D lies outside its axis" = all(d$t > -23.6 & d$t < 29.5))
   # Full name over the bold abbreviation, broken as in the first submission. Class-name typos of the
   # assembled panel are fixed here (LPG = Lysophosphatidylglycerols; Lysophosphatidyl-ethanolamines).
   class_names <- c(

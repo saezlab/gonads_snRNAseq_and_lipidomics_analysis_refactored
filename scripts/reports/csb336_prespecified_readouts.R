@@ -19,13 +19,16 @@
 # twice (James, 21 December 2026).
 #
 # PA3 can therefore be tested at last - but only in part. Of its three prespecified species,
-# ONE survives into the merged table:
-#   PA(18:1_18:2)  present
-#   PA(16:0_18:2)  absent - the delivery's PA 34:2 is assigned PA 16:1_18:1, a different isomer
+# TWO are in the table this script reads:
+#   PA(18:1_18:2)  present, annotated so in this experiment and in the FCG panel
+#   PA(16:0_18:2)  present since 22 December 2026 under the FCG name: the delivery assigns its
+#                  PA 34:2 to PA 16:1_18:1, and Workflow 50 matches that peak to the FCG lipid
+#                  PA 16:0_18:2 by formula and aligned retention time (0.003 min apart)
 #   PA(16:1_18:2)  absent - no PA 34:3 feature at all
-# So PA3 is a one-of-three test, not the three-species panel that was prespecified, and it
-# should be reported that way. A single annotated species carries the usual isomer caveat:
-# MS1 sum composition plus MS/MS does not always resolve which acyl pair is present.
+# So PA3 is a two-of-three test, not the three-species panel that was prespecified, and it
+# should be reported that way. Both carry the usual isomer caveat: MS1 sum composition plus
+# MS/MS does not always resolve which acyl pair is present, and for PA(16:0_18:2) the two
+# experiments were annotated differently.
 #
 # Panel features are written in the canonical naming wp1_canonical_lipid() produces, which
 # is also the naming the prespecification itself uses; a name that does not match is
