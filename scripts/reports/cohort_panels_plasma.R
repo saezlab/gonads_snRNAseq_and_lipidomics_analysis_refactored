@@ -146,7 +146,12 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   species <- matched[, c("class", "lipid", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
   species$class <- ifelse(species$class %in% names(plasma_ether_lump),
     plasma_ether_lump[species$class], species$class)
-  rows <- unique(utils::read.csv(class_order, stringsAsFactors = FALSE)$lipid_class)
+  # The enrichment file is read whole, not just for its row order: its univariate linear model score
+  # per class is the mouse column's own class-level statistic, the one Figure 1D draws, computed over
+  # every species of the class rather than over the handful that matched a human measurement.
+  enrichment <- utils::read.csv(class_order, stringsAsFactors = FALSE)
+  enrichment <- enrichment[!duplicated(enrichment$lipid_class), ]
+  rows <- enrichment$lipid_class
   dropped <- sort(setdiff(unique(species$class), rows))
   species <- species[species$class %in% rows, ]
   species$class <- droplevels(factor(species$class, levels = rows))
@@ -161,8 +166,22 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     human_meno_log2 = "Human females\nafter / before menopause")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
-  class_mouse <- tapply(species$fcg_log2FC, species$class, mean)
+  #
+  # 24 December 2026: the order is the class enrichment score, so these fourteen rows run in exactly the
+  # order Figure 1D puts them in. Until today it was the mean of the matched species, which for DG said
+  # the opposite of Figure 1D in the same figure: 11 of the 13 matched DG compositions are ovaries-higher,
+  # against 50 of the 75 DG species in the lipidome that are testes-higher, so DG sat fourth from the top,
+  # among the female-biased classes, while Figure 1D has it fourteenth of twenty, male-leaning. The
+  # matched species are a small, non-random draw - they are the ones a plasma panel also measures - and
+  # the enrichment score is the statistic for the class. James, 24 December 2026: "DGs are 7th from the
+  # bottom in 1D... they look male biased to me".
+  class_mouse <- stats::setNames(enrichment$enrichment_score, enrichment$lipid_class)[levels(species$class)]
   species$class <- factor(as.character(species$class), levels = names(sort(class_mouse, decreasing = TRUE)))
+  # msp_lipid_class_strip() builds Figure 1D's rows as rev(order(enrichment_score)); these fourteen must
+  # be that same sequence with the six classes Figure 1J cannot draw taken out, or the two panels read
+  # down the page differently.
+  stopifnot(identical(levels(species$class),
+    rev(intersect(enrichment$lipid_class[order(enrichment$enrichment_score)], levels(species$class)))))
   # Per-class tests, kept in the source data. Nothing is drawn from them since James dropped the symbols
   # ("i dont like the daggers", 23 December 2026).
   # Concordance: exact two-sided binomial test on the number of species whose mouse and human sex effects
@@ -198,7 +217,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # same way in mouse liver and in the human sex column and also leans in the menopause column. The rule
   # describes direction; it is not a test. The two classes it finds are the same for any cut-off from 59% to
   # 70%. Classes under lipid_class_min_species are not called: with four species (LPI, which leans male, male,
-  # after) a class passes by coin flips 12% of the time. The legend names the classes, hence the check.
+  # after) a class passes by coin flips 12% of the time.
   share <- sapply(names(contrasts), function(k) tapply(species[[k]] > 0, species$class, mean))
   lean <- (share >= 2 / 3) - (share <= 1 / 3)
   tracks <- lean[, 1L] != 0 & lean[, 1L] == lean[, 2L] & lean[, 3L] != 0 &
@@ -206,9 +225,59 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   stopifnot(setequal(names(tracks)[tracks], c("Cer", "SM")), lean[tracks, 1:2] == -1, lean[tracks, 3L] == 1)
   class_tests[c("pct_male_mouse", "pct_men_human", "pct_after_menopause")] <- 100 * share[class_tests$class, ]
   class_tests$tracks <- unname(tracks[class_tests$class])
-  message("Figure 1J: female-biased in both species and higher after menopause ",
-    paste(names(tracks)[tracks], collapse = ", "), "; significant in both human columns ",
-    paste(class_tests$class[class_tests$female_and_post], collapse = ", "), ".")
+
+  # 24 December 2026, James: "ideally i want the text to mention all these interesting things, and the
+  # figure to somehow exagerrate all of them as well, instead of just two classes as it is right now".
+  # The lean rule above describes only two classes and says nothing about the other twelve, so what is
+  # drawn is now a test, one per cell of the panel, and every class that passes one is marked:
+  #
+  #   mouse column  the Workflow 03 univariate linear model class enrichment, i.e. the statistic
+  #                 Figure 1D itself draws, over every species of the class rather than the 4-58
+  #                 that matched a human measurement. A sign test on the matched species alone has
+  #                 no power: it reaches q <= 0.05 for no class at all, Cer and SM included.
+  #   human columns an exact binomial sign test on the matched species against one half, which asks
+  #                 only whether the class moves one way, not how far.
+  #
+  # Benjamini-Hochberg within each column over the fourteen classes, q <= 0.05, and a class is not
+  # called on fewer than lipid_class_min_species. A cell that passes is tinted on the side the class
+  # moves to; a class marked in two or three columns carries a bold label. Nothing else is added:
+  # the shading is the whole device, so the panel gains no text.
+  moved <- matrix(0L, nrow = nlevels(species$class), ncol = length(contrasts),
+    dimnames = list(levels(species$class), names(contrasts)))
+  ulm <- enrichment[match(rownames(moved), enrichment$lipid_class), ]
+  stopifnot(!anyNA(ulm$enrichment_score), !anyNA(ulm$p_value))
+  class_tests$mouse_ulm_score <- ulm$enrichment_score[match(class_tests$class, rownames(moved))]
+  class_tests$q_mouse_ulm <- stats::p.adjust(ulm$p_value, "BH")[match(class_tests$class, rownames(moved))]
+  moved[, 1L] <- ifelse(class_tests$q_mouse_ulm[match(rownames(moved), class_tests$class)] <= .05,
+    sign(class_tests$mouse_ulm_score[match(rownames(moved), class_tests$class)]), 0)
+  for (j in 2:3) {
+    k <- names(contrasts)[j]
+    p <- tapply(species[[k]], species$class, function(v) stats::binom.test(sum(v > 0), length(v), .5)$p.value)
+    q <- stats::p.adjust(p, "BH")
+    class_tests[[paste0("q_sign_", c("sex", "meno")[j - 1L])]] <- unname(q[class_tests$class])
+    moved[, j] <- ifelse(q <= .05, sign(share[, j] - .5), 0)
+  }
+  moved[c(table(species$class)) < lipid_class_min_species, ] <- 0L
+  class_tests$n_columns_moved <- rowSums(moved != 0)[class_tests$class]
+  # Where the matched compositions point the other way from the class they belong to. The mark now comes
+  # from the enrichment score, so a class is never called on its matched subset alone, but the points a
+  # reader sees are still the subset: DG, PC and LPE are drawn leaning the way their class does not.
+  class_tests$matched_direction_differs <-
+    sign(class_tests$mouse_ulm_score) != sign(tapply(species$fcg_log2FC, species$class, mean)[class_tests$class])
+  marked <- rownames(moved)[rowSums(moved != 0) >= 2L]
+  # The five are named in the legend and in the Results, so a data change that loses one must fail here.
+  stopifnot(setequal(marked, c("Cer", "HexCer", "SM", "TG", "PI")))
+  # The classes whose human menopause shift goes the way the mouse gonadal contrast predicts: a
+  # male-biased class higher after menopause, a female-biased class higher before it. This is the
+  # direction estrogen withdrawal predicts, and it is not what Cer and SM do.
+  class_tests$menopause_follows_mouse <- moved[class_tests$class, 1L] != 0 &
+    moved[class_tests$class, 3L] == moved[class_tests$class, 1L]
+  stopifnot(setequal(class_tests$class[class_tests$menopause_follows_mouse], c("TG", "PI", "HexCer")))
+  message("Figure 1J: marked in two or more columns ", paste(marked, collapse = ", "),
+    "; menopause follows the mouse gonadal bias in ",
+    paste(class_tests$class[class_tests$menopause_follows_mouse], collapse = ", "),
+    "; against it in ", paste(setdiff(marked, c(class_tests$class[class_tests$menopause_follows_mouse])),
+      collapse = ", "), ".")
 
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
@@ -223,18 +292,25 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
 
-  long$tracks <- unname(tracks[as.character(long$class)])
-  # One band per tracking class, continuous from the class name to the right edge. Each facet draws its own
-  # piece and reaches half-way into the gap beside it; the first also runs left under the class names.
-  band <- function(class, facets, left) ggplot2::layer(
-    data = data.frame(contrast = factor(names(contrasts)[facets], levels = names(contrasts))),
+  long$marked <- as.character(long$class) %in% marked
+  # One tint per cell that passed its test, in the colour its species points already carry on the side
+  # the class moves to, so the reader meets the result in the panel's own vocabulary and no ink is added
+  # that has to be explained. A tint reaches half-way into the gap beside it; the first column's also
+  # runs left under the class names, so a marked row reads continuously from its label.
+  tint <- function(colour) grDevices::colorRampPalette(c("white", colour))(100L)[16L]
+  cell <- function(class, facet, direction, left) ggplot2::layer(
+    data = data.frame(contrast = factor(names(contrasts)[facet], levels = names(contrasts))),
     stat = ggplot2::StatIdentity, position = ggplot2::PositionIdentity, geom = ggplot2::GeomCustomAnn,
     inherit.aes = FALSE, params = list(xmin = -Inf, xmax = Inf,
       ymin = match(class, levels(long$class)) - .5, ymax = match(class, levels(long$class)) + .5,
       grob = grid::rectGrob(x = grid::unit(-left, "mm"), width = grid::unit(1, "npc") + grid::unit(left + .7, "mm"),
-        just = "left", gp = grid::gpar(fill = "grey92", col = NA))))
-  bands <- unlist(lapply(names(tracks)[tracks], function(k) list(band(k, 1L, 13.6), band(k, 2:3, .7))), recursive = FALSE)
-  row_label <- function(x) ifelse(tracks[x], sprintf("<b>%s (%d)</b>", x, n_species[x]), sprintf("%s (%d)", x, n_species[x]))
+        just = "left", gp = grid::gpar(fill = tint(
+          palette[[if (direction < 0) "negative" else if (facet == 3L) "post_menopause" else "positive"]]),
+          col = NA))))
+  bands <- unlist(lapply(rownames(moved), function(k) lapply(which(moved[k, ] != 0), function(j)
+    cell(k, j, moved[k, j], if (j == 1L) 13.6 else .7))), recursive = FALSE)
+  row_label <- function(x) ifelse(x %in% marked, sprintf("<b>%s (%d)</b>", x, n_species[x]),
+    sprintf("%s (%d)", x, n_species[x]))
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) + bands +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
