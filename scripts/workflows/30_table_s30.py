@@ -694,7 +694,7 @@ TABLES = [
  ("S28", "Zonation gene-lipid-TF network", ["FCG_ZON", "FCG_LIP"]), ("S29", "Zonation network validation scores", ["FCG_ZON", "KD_MTMR11_LIP"]),
  ("S31", "Lipidomic response of primary hepatocytes to lipid treatment", ["LIPTREAT"]),
  ("S32", "Gonadal hepatocyte effects against public GH/STAT5 perturbations", ["FCG_RNA", "GHPUB"]),
- ("S33", "Western diet x gonadal sex and x zone interactions, per hepatocyte gene", ["WD"]),
+ ("S33", "Western diet x sex and x zone interactions, per hepatocyte gene", ["WD"]),
 ]
 for t, what, keys in TABLES:
     j = join(*keys)
