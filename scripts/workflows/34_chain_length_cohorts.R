@@ -10,7 +10,7 @@
 #   csb177           TableS10b_hormone_replacement_lipids.csv, 1,129 species,
 #                    38 mice in eight groups, seven contrasts
 #                    (scripts/figures/figure_s8.R, Workflow 19)
-#   XO / XX          TableS5.csv, 798 species, 14 XO vs 10 XX females
+#   XO / XX          TableS5.csv, 799 species, 14 XO vs 10 XX females
 #                    (Workflow 19 --cohort=xo)
 #
 # There is no standalone gonadectomy lipidomics cohort in the repository.
@@ -78,12 +78,9 @@ CL_EXPECTED <- list(
   # 6ccb797: names no longer borrowed, so 2 FCG and 11 csb177 lipids lose chain detail (800, 843, 150 chains; rho XO 0.040)
   fcg_species = 1069L, fcg_chain_resolved = 798L, fcg_single_chain = 152L,
   fcg_no_chain_info = 119L, fcg_published_chains = 146L,
-  # 24 Dec 2026: xo_species must become 799L IN THE SAME COMMIT that promotes the
-  # regenerated TableS5.csv. The BMP/PG repair of that date gives the XX/XO run 799 kept
-  # lipids instead of 798 (Workflow 19 --cohort=xo --validate-only already prints "799
-  # tested lipids"), but the committed TableS5.csv this guard reads still has 798 rows,
-  # so raising it before that rerun would stop Workflow 34 on a table that is merely stale.
-  csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 798L,
+  # 24 Dec 2026: xo_species 798 -> 799 with the regenerated TableS5.csv, promoted in the
+  # same commit. The BMP/PG repair gives the XX/XO run 799 kept lipids instead of 798.
+  csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 799L,
   rho_m_gdx = -0.511, rho_m_testo = 0.526, rho_sham_sex = 0.419, rho_xo = 0.035)
 
 cl_check <- function(label, got, want, tol = 0) {
