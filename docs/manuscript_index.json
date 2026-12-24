@@ -452,10 +452,24 @@
         "02"
       ],
       "title": "Mouse and human single-nucleus RNA-seq comparison design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "02",
         "32"
+      ],
+      "note": "The design links the Workflow 02 FCG hepatocyte contrast to the Rahman GSE210077 donor-zone fits matched in Workflow 19. Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_2h_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 2. The mouse counts (43 mice, 280,620 hepatocyte nuclei) are counted from the tracked per-nucleus zonation score and agree mouse by mouse with the Workflow 19 atlas export and with the Workflow 02 limma design. The human counts (35 fitted donors, 119,218 hepatocyte nuclei) come from human_rahman_cells.csv.gz and the fitted roster; the drawn nucleus count is the hepatocyte call itself and not the per-donor zone counts, which come to 119,200 because eighteen hepatocyte nuclei have no zone. The 12,421 matched orthologs come from the <=50 y run of Table S14, each pair checked against the resolved orthologue list and the Workflow 02 t-statistics; that count is the <=50 y run only, because the >50 y run matches 12,234 pairs and the all-ages run 12,289, so the one number in the box does not cover both comparisons drawn below it. The <=50 y and >50 y labels are read from human_rahman_run_summary.csv rather than typed. Its type was 6 pt in the artwork, under the paper's 7 pt floor; the script draws the whole schematic at 7/6 of the artwork's size, so the link page is 109 x 163 pt rather than 95 x 142 pt and has to be repositioned once, and James places the link at 92% in Illustrator as he does Figure 1I. The line spacing follows the same rule as Figure 1I (James, 24 December 2026): 5.892 pt under a bold heading and 5.202 pt between every other pair of lines, each block re-centred on the midpoint the artwork gave it, so the third box no longer has wider gaps than the rest.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_2h_design_schematic.R",
+        "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS5A_per_mouse.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/sample_celltype_design.csv",
+        "data/human_gse210077/human_rahman_cells.csv.gz",
+        "data/human_gse210077/human_rahman_fitted_donors.csv",
+        "data/human_gse210077/human_rahman_orthologs_resolved.csv",
+        "data/human_gse210077/human_rahman_run_summary.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_matched_gene_statistics.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/tval_full_df.csv"
       ]
     },
     {

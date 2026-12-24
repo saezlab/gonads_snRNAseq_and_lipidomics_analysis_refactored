@@ -30,6 +30,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [2C](../current_panels.md#fig2c) | [PDF](Figure2/Figure2C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2D](../current_panels.md#fig2d) | [PDF](Figure2/Figure2D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2F](../current_panels.md#fig2f) | [PDF](Figure2/Figure2F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2H](../current_panels.md#fig2h) | [PDF](Figure2/Figure2H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2I](../current_panels.md#fig2i) | [PDF](Figure2/Figure2I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2J](../current_panels.md#fig2j) | [PDF](Figure2/Figure2J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2K](../current_panels.md#fig2k) | [PDF](Figure2/Figure2K.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
