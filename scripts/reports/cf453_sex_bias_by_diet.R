@@ -107,6 +107,20 @@ sbd_analysis <- function(paths) {
 
   fcg_genes <- utils::read.csv(paths[["genes"]])
   fcg_genes <- fcg_genes[fcg_genes$sex_FDR <= .05 & fcg_genes$gene %in% rownames(counts), ]
+  # Zone-resolved CF453 (24 December 2026). The zonation pseudobulk transport carries one periportal and
+  # one pericentral profile for each of the same 28 mice, on the same gene roster as the hepatocyte
+  # profiles (scripts/core/wdsd_intake.R). The feature set, the detection rule, the TMM normalisation, the
+  # bootstrap and the diet x sex test are all redone inside each zone; nothing is carried over from the
+  # whole-hepatocyte fit. The lipids are measured in whole liver and cannot be split this way.
+  zone_counts <- lapply(input$rna_counts, function(z) as.matrix(z)[, mice$mouse_id, drop = FALSE])
+  stopifnot(identical(names(zone_counts), c("Periportal", "Pericentral")),
+    vapply(zone_counts, function(z) identical(rownames(z), rownames(counts)), TRUE))
+  zone_keep <- lapply(zone_counts, function(z) rowSums(z[fcg_genes$gene, , drop = FALSE] > 0) >= 14L)
+  zone_expression <- lapply(zone_counts, function(z)
+    edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(z)), log = TRUE, prior.count = 2))
+  zone_gap <- function(zone) sbd_gap(paste0("Genes, ", tolower(zone)),
+    zone_expression[[zone]][fcg_genes$gene[zone_keep[[zone]]], ],
+    sign(fcg_genes$sex_logFC[zone_keep[[zone]]]), male, western)
   fcg_genes <- fcg_genes[rowSums(counts[fcg_genes$gene, ] > 0) >= 14L, ]
   tests <- utils::read.csv(paths[["lipids"]])
   contrast <- function(name) {
@@ -130,6 +144,7 @@ sbd_analysis <- function(paths) {
   strong <- abs(fcg_genes$sex_t) > 4
   no_tg <- sd$lipid_class[use] != "TG"
   main <- rbind(sbd_gap("Genes", expression[fcg_genes$gene, ], gene_direction, male, western),
+    zone_gap("Pericentral"), zone_gap("Periportal"),
     sbd_gap("Lipids", lipid[use, ], lipid_direction, male, western))
   log_normalised <- as.matrix(input$rna_hepatocytes_data)[fcg_genes$gene, mice$mouse_id]
   sensitivity <- rbind(
