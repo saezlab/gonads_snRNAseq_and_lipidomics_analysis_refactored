@@ -472,11 +472,16 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
     plot.margin = margin(4, 4, 4, 2)
   )
 
+# 2026-12-24: the page is drawn 1.085 x the old 2.35 x 6.85 in. FCGL_Fig1.ai placed the old page
+# (169 x 493 pt) in a 183.362 x 534.892 pt frame, so the link was 108.5% and the 9 pt x axis title
+# printed at 9.765 pt, outside the 7-9 pt band 1B and 1C keep. Drawn at the size it is placed, a
+# 100% link prints the sizes set above. Kept in step with FIG1D_LINK_SCALE in
+# scripts/reports/saved_panels_lipids.R, the canonical renderer.
 ggsave(
   filename = fcgl_path("fcgl_paper/figure_panels/Fig1D_lipid_class_sex_bias.pdf"),
   plot = p1d,
-  width = 2.35,
-  height = 6.85,
+  width = 2.35 * 1.085,
+  height = 6.85 * 1.085,
   units = "in",
   device = cairo_pdf
 )

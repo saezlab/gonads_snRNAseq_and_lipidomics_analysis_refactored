@@ -15,6 +15,14 @@ pca <- msp_lipids("1B", io, paths)$data
 stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
   sum(pca$points$group == "Testes") == 22L, identical(round(pca$variance$percent, 2L), c(39.16, 15.69)))
 
+# Figures 1B and 1C link at 100% in FCGL_Fig1.ai and keep figure_1.R's page in points. Figure 1D is
+# drawn 1.085 x that page because the artwork holds it in a 183.36 x 534.89 pt frame; at its old
+# 169 x 493 pt the link was 108.5% and the 9 pt x axis title printed at 9.765 pt, over the
+# MSP_TEXT_PT ceiling. Shrink 1D back and the title leaves the 7-9 pt band again.
+fig1 <- lapply(c("1B", "1C", "1D"), msp_lipids, io = io, paths = paths)
+pages <- vapply(fig1, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
+stopifnot(identical(pages, cbind(c(154, 147), c(176, 190), c(183, 535))))
+
 lipids <- load_lipidomic_data(verbose = FALSE)
 roster <- load_metadata(paths$overview, verbose = FALSE)
 groups <- function(data, group, id) {

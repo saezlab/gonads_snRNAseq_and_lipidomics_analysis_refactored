@@ -13,6 +13,17 @@ FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
 FIG1C_PAGE_MM <- c(62.23, 67.31)   # 2.45 x 2.65 in
 FIG1D_PAGE_MM <- c(59.69, 173.99)  # 2.35 x 6.85 in
 
+# 1B and 1C link at 100%, 1D does not: FCGL_Fig1.ai places its 169 x 493 pt page in a
+# 183.362 x 534.892 pt frame, measured off the artboard, so the link is 108.5% and every size in it
+# reaches the page 8.5% large. The 9 pt x axis title printed at 9.765 pt, over the MSP_TEXT_PT
+# ceiling - the last panel in the paper outside the 7-9 pt band - and the 0.2 pt axes at 0.217 pt,
+# while 1B and 1C beside it print what they are given. So 1D is drawn 1.085 x larger, the area it
+# already occupies, and a 100% link prints what the clamp promises. The printed area is unchanged to
+# within half a point (183 x 535 pt drawn against the 183.36 x 534.89 placed). James must set this
+# one link to 100%; until he does it will place 8.5% large. This is the only panel of Figure 1 whose
+# page moves, so it is the only relink.
+FIG1D_LINK_SCALE <- 1.085
+
 msp_lipid_pca <- function(io, paths, chromosome) {
   pca <- io$read(c(paths$fcg_matrix, paths$overview, paths$rna_meta), function(p) {
     matrix <- load_lipidomic_data(p[1L], verbose = FALSE)
@@ -215,8 +226,9 @@ msp_lipid_class_strip <- function(io, paths) {
       axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
       axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
       plot.margin = ggplot2::margin(4, 4, 4, 2))
+  # Drawn at the size FCGL_Fig1.ai places it, so the 7.4, 7.5 and 9 pt above are printed points.
   msp_panel(msp_reference_lines_under(p), list(points = d, classes = classes),
-    FIG1D_PAGE_MM[1L], FIG1D_PAGE_MM[2L])
+    FIG1D_PAGE_MM[1L] * FIG1D_LINK_SCALE, FIG1D_PAGE_MM[2L] * FIG1D_LINK_SCALE)
 }
 
 msp_lipid_structure <- function(io, paths, class, tiles) {
