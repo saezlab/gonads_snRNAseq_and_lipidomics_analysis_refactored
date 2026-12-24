@@ -232,28 +232,36 @@ FIG2H_LINES <- data.frame(
 
 # James's rule, 24 December 2026: within a box the gap from a bold heading to the next line is
 # FIG2H_HEAD_GAP and every other line-to-line gap is FIG2H_LINE_GAP, these being the two gaps the
-# regular boxes of the artwork already use. The block is then re-centred on the midpoint between the
-# artwork's first and last baseline, so each box keeps the vertical position it was drawn in.
+# regular boxes of the artwork already use. The block is then re-centred on the midpoint the box is
+# given below, so each box keeps the vertical position it was drawn in.
 FIG2H_HEAD_GAP <- 5.892
 FIG2H_LINE_GAP <- 5.202
 
-fig2h_regular_baselines <- function(lines = FIG2H_LINES) {
+# The midpoint each box's regularised block is centred on. James, 24 December 2026: "please format 2H
+# the same as 1I". Three of the four are the midpoint between that box's own first and last artwork
+# baseline, which is also what Figure 1I uses; box 3 is Figure 1I's midpoint rather than 2H's own,
+# because FCGL_Fig2.ai drew that one block a point higher in an otherwise identical box (same top,
+# same height) and the two panels sit side by side in the paper. It moves box 3 down 1.0001 pt.
+FIG2H_BOX_CENTRE <- c(15.9469, 57.2952, 94.9375, 126.3942)
+
+fig2h_regular_baselines <- function(lines = FIG2H_LINES, centres = FIG2H_BOX_CENTRE) {
   lines$baseline <- NA_real_
   for (b in unique(lines$box)) {
     i <- which(lines$box == b)
     gaps <- ifelse(lines$face[i][-length(i)] == "bold", FIG2H_HEAD_GAP, FIG2H_LINE_GAP)
     offsets <- c(0, cumsum(gaps))
-    centre <- mean(range(lines$artwork_baseline[i]))
-    lines$baseline[i] <- offsets - mean(range(offsets)) + centre
+    lines$baseline[i] <- offsets - mean(range(offsets)) + centres[b]
   }
   stopifnot(
-    "Each box of Figure 2H keeps the centre the artwork gave its text block" =
-      all(abs(vapply(split(lines, lines$box), function(x)
-        mean(range(x$baseline)) - mean(range(x$artwork_baseline)), numeric(1L))) < 1e-9),
+    "Each box of Figure 2H is centred on the midpoint it is given" =
+      all(abs(vapply(split(lines, lines$box), function(x) mean(range(x$baseline)), numeric(1L)) -
+        centres) < 1e-9),
     "Figure 2H's lines stay in the order the artwork set them" =
       all(diff(lines$baseline) > 0),
-    "No line of Figure 2H moves more than a point and a half from where it was drawn" =
-      max(abs(lines$baseline - lines$artwork_baseline)) < 1.5)
+    # Box 3 moves furthest, by the 1.0001 pt its centre was shifted onto Figure 1I's plus the 0.9990
+    # pt the spacing rule itself costs its two lines; every other line moves under half a point.
+    "No line of Figure 2H moves more than two and a half points from where it was drawn" =
+      max(abs(lines$baseline - lines$artwork_baseline)) < 2.5)
   lines
 }
 
