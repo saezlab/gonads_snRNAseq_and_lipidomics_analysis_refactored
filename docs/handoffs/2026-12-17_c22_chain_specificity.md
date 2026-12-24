@@ -19,7 +19,7 @@ response". Outputs:
 
 | Panel | Claim |
 |---|---|
-| Figure 3L (new main panel) | Over the 148 chain-resolved sphingolipids of the FCG lipidome, C22 is the only N-acyl length with a positive median gonadal t (+4.93, n = 23); every other length with n ≥ 3 is female-biased. C22 is also the only applied chain that changed transcription (1,726 genes). |
+| Figure 3L (new main panel) | Over the 138 N-acyl-resolved sphingolipids of the FCG lipidome, C22 is the only N-acyl length with a positive median gonadal t (+4.93, n = 23); every other length with n ≥ 3 is female-biased. C22 is also the only applied chain that changed transcription (1,726 genes). |
 | Figure S14C | The same C22 peak in CF453, an independent cohort, on both diets. Cer(18:1;O2/22:0): standard diet t = 8.54 (q = 7.2e-08), Western diet t = 5.83 (q = 2.4e-05). |
 | Figure S14D | Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over vehicle and changed nothing, against 23.8-fold and 1,726 genes for C22:0. |
 | Figure S14E | Hallmark GSEA of the C22:0 arm: MYC, E2F, G2M, mTORC1 and the unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and fatty-acid metabolism down. |
@@ -29,7 +29,7 @@ Tables are in
 (`manuscript_numbers.txt` holds every number quoted above).
 
 Chain parsing follows `saved_panels_lipids.R::msp_lipid_chains`, the rule behind
-Figure S11, and reproduces its 148 chain-resolved sphingolipids.
+Figure S11, and reproduces its 138 N-acyl-resolved sphingolipids.
 
 ## What these data do NOT support
 
