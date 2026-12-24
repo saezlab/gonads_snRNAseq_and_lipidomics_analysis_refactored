@@ -211,6 +211,7 @@ def all_images(doc: dict) -> list[dict]:
                 "width": size.get("width", {}).get("magnitude"),
                 "height": size.get("height", {}).get("magnitude"),
                 "sourceUri": embedded.get("imageProperties", {}).get("sourceUri"),
+                "contentUri": embedded.get("imageProperties", {}).get("contentUri"),
                 "crop": embedded.get("imageProperties", {}).get("cropProperties"),
                 "paragraphStart": element.get("startIndex"),
                 "paragraphEnd": element.get("endIndex"),
@@ -593,7 +594,13 @@ def cmd_verify(args) -> int:
             print(f"Figure {n}: FAILED -- no longer locatable beneath its legend")
             ok = False
             continue
-        if was and was["objectId"] == now["objectId"]:
+        # replaceImage KEEPS the objectId, so the id alone cannot tell whether
+        # the picture changed. Google re-hosts every new image under a fresh
+        # contentUri, and a push also stamps sourceUri, so compare all three.
+        def fingerprint(image: dict) -> tuple:
+            return (image["objectId"], image.get("sourceUri"), image.get("contentUri"))
+
+        if was and fingerprint(was) == fingerprint(now):
             # Untouched by this write: no need to go to Dropbox for it at all.
             print(f"Figure {n}: unchanged ({now['objectId']})")
             continue
@@ -602,12 +609,25 @@ def cmd_verify(args) -> int:
         digest = sha256(png)
         want = round(now["width"] * height / width, 2)
         got = round(now["height"], 2)
-        shape_ok = abs(want - got) <= 0.5
+        # Judge by the same relative rule `plan` uses, so the two never
+        # disagree about the same figure. An absolute point threshold would
+        # be stricter on a tall figure than a short one for no good reason.
+        off_pct = (want - got) / got * 100
+        shape_ok = abs(off_pct) <= RATIO_TOLERANCE * 100
         ok = ok and shape_ok
-        print(f"Figure {n}: {was['objectId'] if was else '?'} -> {now['objectId']}")
+        if was and was["objectId"] == now["objectId"]:
+            print(f"Figure {n}: replaced in place, {now['objectId']} "
+                  "(replaceImage keeps the id)")
+        else:
+            print(f"Figure {n}: {was['objectId'] if was else '?'} -> {now['objectId']}")
         print(f"            frame {round(now['width'], 4)} x {got} pt; this PNG "
-              f"wants {want} pt  {'OK' if shape_ok else 'WRONG SHAPE'}")
-        print(f"            crop {now.get('crop')}   (empty means nothing was cut off)")
+              f"wants {want} pt ({off_pct:+.3f}%)  "
+              f"{'OK' if shape_ok else 'WRONG SHAPE'}")
+        crop = now.get("crop") or {}
+        worst = max((abs(v) for v in crop.values()), default=0.0)
+        print(f"            crop {crop if crop else '{}'}"
+              + (f"  -> at most {worst * 100:.3f}% a side" if crop else
+                 "   (empty means nothing was cut off)"))
         print(f"            sourceUri {now['sourceUri']}")
         if args.commit_record:
             record["figures"][str(n)] = {

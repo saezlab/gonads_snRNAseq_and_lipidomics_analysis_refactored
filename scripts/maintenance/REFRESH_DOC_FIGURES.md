@@ -109,22 +109,18 @@ image bytes cannot be read with the tools available. Comparing modification
 times was rejected as too weak. The sha256 record is the next best thing and is
 exact from the first push onwards.
 
-Figures never pushed by this tool therefore read `UNKNOWN`, which is honest
-rather than reassuring. As at 24 Dec 2026 that is Figures 2–6.
+A figure never pushed by this tool reads `UNKNOWN`, which is honest rather than
+reassuring. **As at 24 Dec 2026 there are none: all six were pushed and
+recorded, so `check` is now exact for every figure.**
 
-What *would* settle them: the Doc's own image bytes. Any of these would do it —
-an authenticated fetch of `contentUri` (a browser session, or Drive scopes this
-connector does not carry), a Drive export once the Doc is small enough to
-export, or James saving a local copy of the Doc and pointing the script at its
-`word/media/` images. None is available today.
+If a figure ever falls back to `UNKNOWN` — somebody pastes one by hand — these
+would settle it directly, and none is available today: an authenticated fetch
+of `contentUri` (a browser session, or Drive scopes this connector does not
+carry), a Drive export once the Doc is under the 10 MB limit, or James saving a
+local copy of the Doc and pointing the script at its `word/media/` images.
 
-What closes the gap instead: one `plan --figure all` run (the Doc must be free
-of other editors). That pushes the current Dropbox PNG for every figure and
-records its sha256, after which `check` is exact for all six forever. The
-circumstantial evidence says Figures 2–6 are already current — each was
-replaced by hand within minutes of its `.ai` being exported, and all five frame
-ratios match their PNG to within 0.09% — but circumstantial is not the same as
-known, and the tool does not pretend otherwise.
+The practical answer is to push it: one `plan --figure N` run records the
+sha256 and `check` is exact again.
 
 ---
 
@@ -162,6 +158,24 @@ go to Dropbox at all for a figure that did not change.
 that view. `PREVIEW_SUGGESTIONS_ACCEPTED` gives different indices and would make
 `--resize` cut the wrong character. The script refuses any other mode.
 
+**`replaceImage` keeps the objectId.** It swaps the picture inside the existing
+object, so the id is identical before and after. An early version of `verify`
+compared ids and cheerfully reported "unchanged" for five figures it had just
+replaced — and so recorded nothing. Change is therefore detected on
+`(objectId, sourceUri, contentUri)`: Google re-hosts every new image under a
+fresh `contentUri`, and a push also stamps `sourceUri`. Only `--resize`
+(delete + insert) mints a new id.
+
+**Compare hashes, never sizes or timestamps.** On 24 Dec 2026 James re-exported
+all six figures. `FCGL_Fig1.png` came back at 712,098 bytes — exactly its
+previous size — and its sha256 was identical too, so it was skipped rather than
+pushed twice. Its `.ai` had meanwhile grown by 116 bytes, which looked like a
+change the export had missed; rendering both `.ai` files at 200 dpi showed **0
+differing pixels of 3.74 million**, and the byte differences sat at offsets 185
+and 1334, in the PDF metadata. Illustrator rewrites save bookkeeping on every
+save. A size match, a size mismatch and a timestamp all told the wrong story
+there; only the content hash and the rendered pixels were right.
+
 **Figures are found by their legend, not by a remembered id.** An inline image's
 objectId changes every time anybody replaces it — James included. The script
 locates each figure as "the image-only paragraph above the `Figure N:` legend",
@@ -196,11 +210,20 @@ back with `SUGGESTIONS_INLINE` showed the base
 `sizeSuggestionState` empty (the frame is not part of the suggestion). So the
 accepted document keeps the old image until James accepts.
 
-**Default: `writeMode: "EDIT"`**, set in `cmd_plan`'s `writeControl`. To put
-figure pushes back under review, change that one string to `"SUGGEST"`; nothing
-else needs to change. Note that under `SUGGEST` the `--resize` path shows both
-the old and the new image until the suggestion is accepted, because a suggested
-deletion does not remove anything yet.
+**Default: `writeMode: "EDIT"`.** It is one string, in `cmd_plan`, in the
+payload it writes out:
+
+```python
+"writeControl": {"requiredRevisionId": doc["revisionId"], "writeMode": "EDIT"},
+```
+
+`grep -n '"writeMode"' scripts/maintenance/refresh_doc_figures.py` finds it.
+Change `"EDIT"` to `"SUGGEST"` and nothing else needs to change.
+
+Note that under `SUGGEST` the `--resize` path shows both the old and the new
+image until the suggestion is accepted, because a suggested deletion does not
+remove anything yet. Plain `replaceImage` under `SUGGEST` does not have that
+problem.
 
 Because these are direct edits with no suggestion for James to review, `verify`
 compares the whole body text before and after, character for character, and
@@ -208,14 +231,24 @@ reports anything else that moved.
 
 ## Object ids as at 24 Dec 2026
 
-| Figure | objectId | Frame (pt) |
-| --- | --- | --- |
-| 1 | `kix.j77qr3w9sj11` | 451.2756 × 572.16 — pushed by this tool |
-| 2 | `kix.6htofzek31lq` | 451.2756 × 567 |
-| 3 | `kix.v9pkn1xpypku` | 451.2756 × 531 |
-| 4 | `kix.ec9m76lqnb9r` | 451.2756 × 558 |
-| 5 | `kix.570fosifj497` | 451.2756 × 440 |
-| 6 | `kix.kl76jy23yt9m` | 451.2756 × 589 |
+All six have been pushed by this tool and are recorded.
 
-These change whenever an image is replaced. `docs/doc_main_figure_images.json`
-is the live record; this table is only a snapshot for orientation.
+| Figure | objectId | Frame (pt) | Residual crop |
+| --- | --- | --- | --- |
+| 1 | `kix.j77qr3w9sj11` | 451.2756 × 572.1627 | none (`--resize`) |
+| 2 | `kix.6htofzek31lq` | 451.2756 × 567 | 0.028% top/bottom |
+| 3 | `kix.v9pkn1xpypku` | 451.2756 × 531 | 0.012% left/right |
+| 4 | `kix.ec9m76lqnb9r` | 451.2756 × 558 | 0.026% left/right |
+| 5 | `kix.570fosifj497` | 451.2756 × 440 | 0.001% left/right |
+| 6 | `kix.kl76jy23yt9m` | 451.2756 × 589 | 0.047% top/bottom |
+
+Figure 1 was delete-and-reinserted at the corrected height, so its frame is
+exact and nothing is cropped. The other five kept frames James had set, which
+are within 0.1% of their artwork; the residual crop is at most 1.5 px of a
+3236 px image, and every one was checked against the figure's own ink bounding
+box before writing. If you ever want those five exact too, `plan --figure all
+--resize --force` would reset each frame to its PNG's true proportions.
+
+These ids change whenever an image is replaced *by hand*;
+`replaceImage` keeps them. `docs/doc_main_figure_images.json` is the live
+record, and this table is only a snapshot for orientation.
