@@ -434,6 +434,7 @@ if (sys.nframe() == 0L) {
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_diet_rewiring.R REWIRING_RDS [QA_DIR]\n")
     cat("       Rscript tests/qa_cf453_diet_rewiring.R --exports-only REWIRING_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else if (args[1L] == "--exports-only") {
     stopifnot(length(args) >= 2L)
     qa_cf453_rewiring_exports(args[2L], if (length(args) >= 3L) args[3L] else "tests/outputs/cf453_diet_rewiring")
