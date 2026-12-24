@@ -36,6 +36,15 @@ HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX",
 HZ_PAGE_5G_PT <- c(width = 189, height = 122)
 HZ_W5H <- 55; HZ_H5H <- 55
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
+# Type of 5G and 5H (James, 24 December 2026: "the text is too small"). Both panels used to draw
+# their in-panel text, row labels and tick labels at 7 pt and their axis titles at 8 pt, the sizes
+# msp_type_rules() clamps them to; with both links set to 100% that is what reaches the reader, and
+# 5G read smaller than it had when FCGL_Fig5.ai placed it at 107.88% (7.55 / 8.63 pt). These two
+# constants raise the whole of both panels one step inside MSP_TEXT_PT's 7-9 pt band, to sizes the
+# paper already uses elsewhere (8 pt appears 58 times and 9 pt 17 times across the six figures).
+# Set them back to c(7, 8) to put the panels back where they were; nothing else has to change.
+HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels
+HZ_TITLE_PT <- 9   # axis titles and the sex headings of 5G
 # S8E names the group contrasts, which drop the zon_ prefix of the 5H rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
@@ -69,27 +78,30 @@ hz_panels <- function(rest, reps, fig5, prog, outdir) {
   m$sex <- r$sex[match(m$contrast, r$contrast)]
   m$lab <- factor(HZ_LABELS[m$contrast], levels = levels(r$lab))
   m$dir <- ifelse(m$rho_with_sex > 0, "male", "female")
+  # The "Towards male" heading of the per cent column is set in the male blue, so that it keys the
+  # blue of the dots without a legend; red dots are the other end of the paper's own sex pair.
   g <- ggplot(r, aes(rho_with_sex, lab)) +
     geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
-    geom_point(data = m, aes(colour = dir), size = 1.1, alpha = 0.8, stroke = 0,
+    geom_point(data = m, aes(colour = dir), size = 1.35, alpha = 0.8, stroke = 0,
       position = position_jitter(width = 0, height = 0.12, seed = 1)) +
-    geom_errorbar(aes(xmin = rho_with_sex, xmax = rho_with_sex), width = 0.5, linewidth = 0.5, colour = "black") +
-    geom_text(aes(x = 1.08, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
-      family = font, size = 7, size.unit = "pt") +
+    geom_errorbar(aes(xmin = rho_with_sex, xmax = rho_with_sex), width = 0.55, linewidth = 0.6, colour = "black") +
+    geom_text(aes(x = 1.06, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
+      family = font, size = HZ_TYPE_PT, size.unit = "pt") +
     geom_text(data = data.frame(sex = factor("Males", levels = c("Males", "Females"))),
-      aes(x = 1.08, y = Inf, label = "Towards\nmale"), inherit.aes = FALSE, hjust = 0, vjust = -0.25,
-      lineheight = 0.9, family = font, size = 6.5, size.unit = "pt") +
+      aes(x = 1.14, y = Inf, label = "Towards\nmale"), inherit.aes = FALSE, hjust = 0.5, vjust = -0.05,
+      lineheight = 0.9, family = font, size = HZ_TYPE_PT, size.unit = "pt",
+      colour = HZ_SEX_COLS[["male"]]) +
     facet_grid(sex ~ ., switch = "y", labeller = as_labeller(sex_strip)) +
     scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
     scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5, 1), labels = msp_sparse_labels(c(-1, 0, 1))) +
     labs(x = msp_axis_title("Zonation", "sex bias restored (\u03c1)"), y = NULL) +
     coord_cartesian(xlim = c(-1, 1), clip = "off") +
-    msp_theme() +
+    msp_theme(size = HZ_TITLE_PT) +
     theme(axis.ticks.y = element_blank(), axis.line.y = element_blank(),
-      axis.text.y = element_text(size = 7, colour = "black"),
-      strip.text.y.left = ggtext::element_markdown(size = 8, angle = 90),
+      axis.text = element_text(size = HZ_TYPE_PT, colour = "black"),
+      strip.text.y.left = ggtext::element_markdown(size = HZ_TITLE_PT, angle = 90),
       strip.placement = "outside", strip.background = element_blank(),
-      panel.spacing.y = unit(2.5, "mm"), plot.margin = margin(6, 10, 2, 2, "mm"))
+      panel.spacing.y = unit(2.2, "mm"), plot.margin = margin(6, 7.2, 1, 1, "mm"))
   save(g, "Figure5G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
 
   ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort
@@ -104,25 +116,31 @@ hz_panels <- function(rest, reps, fig5, prog, outdir) {
   s <- fig5$summary
   lab <- sprintf("\u03c1 = %.2f\n%.0f%% same direction",
     s$rho_with_fcg_interaction[s$contrast == "zon_m_testo"], s$pct_same_direction[s$contrast == "zon_m_testo"])
-  # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and male).
+  # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and
+  # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
+  # at HZ_TYPE_PT the written-out names are wider than the 155 pt page, and this is less text besides.
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
-    c("Female PC", "Female PP", "Male PC", "Male PP")), collapse = "\u2003")
+    c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")), collapse = "\u2003")
   h <- ggplot(d, aes(fcg, zon_m_testo)) +
     geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
     geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
     geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
       se = TRUE, fill = "grey85") +
-    geom_point(aes(colour = class), size = 0.7, shape = 16) +
+    geom_point(aes(colour = class), size = 0.95, shape = 16) +
     annotate("text", x = -HZ_CLAMP, y = Inf, label = lab, hjust = 0, vjust = 1.15,
-      family = font, size = 7, size.unit = "pt", lineheight = 1.05) +
+      family = font, size = HZ_TYPE_PT, size.unit = "pt", lineheight = 1.05) +
     scale_colour_manual(values = HZ_CLASS_COLS, guide = "none", drop = FALSE) +
     scale_x_continuous(limits = c(-HZ_CLAMP, HZ_CLAMP), breaks = seq(-15, 15, 5), labels = msp_sparse_labels(c(-15, 0, 15))) +
     scale_y_continuous(breaks = -4:4, labels = msp_sparse_labels(c(-4, 0, 2))) +
-    labs(x = msp_axis_title("FCG", "sex \u00d7 zone interaction (t-value)"),
-      y = msp_axis_title("GDX + T", "zonation (t-value)"), caption = key) +
-    msp_theme() +
-    theme(plot.caption = ggtext::element_markdown(size = 6.5, hjust = 0.5, margin = margin(2, 0, 0, 0)),
-      plot.caption.position = "plot")
+    # Two-line axis titles, the form 5F beside it uses: at 9 pt the one-line titles are wider than
+    # the 155 pt page, and the bold keyword on its own line is the first-submission idiom.
+    labs(x = msp_axis_title("FCG", "sex \u00d7 zone interaction (t-value)", second_line = TRUE),
+      y = msp_axis_title("GDX + T", "zonation (t-value)", second_line = TRUE), caption = key) +
+    msp_theme(size = HZ_TITLE_PT) +
+    msp_markdown_titles() +
+    theme(axis.text = element_text(size = HZ_TYPE_PT, colour = "black"),
+      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0.5, margin = margin(1, 0, 0, 0)),
+      plot.caption.position = "plot", plot.margin = margin(2, 2, 1, 1, "mm"))
   save(h, "Figure5H.pdf", HZ_W5H, HZ_H5H)
 
   ## S8E - is the Figure 2-3 regulatory programme induced, and is it zonal?
