@@ -100,7 +100,7 @@ pixel-identical at 150 dpi, and Workflow 50 rebuilds the committed
 | Figure S2B, S3B, S13B, S16C | redrawn; S3B's matched lipids 369 -> 368 |
 | Figure S17C | **pixel-identical**, so it was not re-committed |
 | B6 against F1 | 221 of 310 (p 0.135) -> 222 of 310 (p 0.131); `gap_sex.csv` byte-identical, so Figure 6G does not move |
-| revision controls | Task 3's meta-analysis -0.139 (p 0.016) -> -0.086 (p 0.24), a prespecified negative before and after; Task 4's Cyp2c38 -4.96 -> -5.07 with its gate verdict unchanged |
+| revision controls | Task 3's meta-analysis -0.139 (p 0.016) -> -0.086 (p 0.24), a prespecified negative before and after; Task 4's Cyp2c38 -4.96 -> -5.07 with its gate verdict unchanged; Task 2's enzyme panel r 0.445 -> 0.450 and PC1 55.3% -> 55.7%, its round-2 side byte-identical; Task 48's shared axis over 400 lipids instead of 390 |
 
 **No panel changed its file name or its page size**, so every Illustrator link
 updates in place. `FigureS16A.pdf` is 510 x 215 pt before and after even though
@@ -120,12 +120,8 @@ Two things are **not** done:
   all 155 rows hash to their file. These are layout proofs, not the artwork.
 - The manuscript still says "463 of 744" where the table now gives 473 of 758,
   along with the other figures above. The Google Docs were not touched.
-- Revision controls Task 2 (Workflow 36) and Task 48 (Workflow 48) were still
-  re-running when this note was written. Neither writes a manuscript panel or a
-  supplementary table. Their logs already give Workflow 36's two headline
-  numbers, mean off-diagonal r 0.445 -> 0.450 and PC1 55.3% -> 55.7%, and
-  Workflow 48's structural answers unchanged (set size 325 lipids, pairwise
-  Jaccard 1.000, 5.7 effectively independent networks of 173).
+(Revision controls Tasks 2 and 48 were outstanding when this note was first
+written. Both have since been re-run and promoted; they are in the table above.)
 
 ## How the shift is anchored, and why a list of one class is not enough
 

@@ -286,7 +286,7 @@ decision rule.
 ### Inputs
 
 Both readouts are tracked and neither is recomputed here: the 554 x 5 round-2
-limma t matrix that Task 1 and Figures 3G/4G use, and the 744 x 5
+limma t matrix that Task 1 and Figures 3G/4G use, and the 758 x 5
 five-enzyme matrix (column `t` of Table S15) that Figure S13A-B uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
@@ -306,13 +306,24 @@ Three checks run before any result is printed, all passed:
 | Matrix | Mean off-diagonal r | PC1 share of variance |
 |---|---|---|
 | Round 2, 554 lipids x 5 knockdowns | 0.454 | 67.7% |
-| Five-enzyme panel, 744 lipids x 5 siRNAs | 0.445 | 55.3% |
+| Five-enzyme panel, 758 lipids x 5 siRNAs | 0.450 | 55.7% |
 
 In the round-2 matrix the strongest pair is Cyp2d9 with Mtmr11 (r = 0.868) —
 two arms designed against *different* networks — and the weakest is Cyp2d9 with
 Sult3a1 (r = -0.113). More than two thirds of the variance in the round-2 lipid
 readout lies on a single direction shared across arms. The reviewer's concern
 is well founded on the descriptive numbers.
+
+**The 24 December 2026 re-run.** The five-enzyme panel became 758 lipids in the
+BMP/PG repair (`docs/corrections/2026-12-24_bmp_merged_into_pg.md`), so this task
+was re-run on it. The round-2 side does not move at all: the 23 April lipidome is
+one of the six the repair leaves byte-identical, and `scores_zonal_long.csv`,
+`scores_global_long.csv`, `scores_5x5_design.csv`, `own_gene_specificity_readouts.csv`
+and `round2_*` are unchanged, so **every verdict in Result (b) is the same table
+it was**. What moved is the enzyme panel's description — mean off-diagonal r
+0.445 to 0.450, PC1 55.3% to 55.7% — and the chain-test p values in Result (c),
+in the same direction and with the same survival calls, the Cers6 and
+negative-control p values not moving at all.
 
 ### Result (b) — which arms survive the correction
 
@@ -357,9 +368,9 @@ median as published.
 | siRNA | Test | Raw p | PC1-residual p | Mean-residual p | Survives |
 |---|---|---|---|---|---|
 | Cers6 | C16:0 N-acyl sphingolipids | 8.8e-7 | 3.2e-6 | 2.4e-6 | yes, both |
-| Scd1 | 16:1/18:1 glycerolipids | 1.7e-16 | 5.8e-10 | 2.9e-13 | yes, both |
-| Sgms1 | SM | 4.3e-12 | 6.3e-18 | 8.4e-18 | yes, both |
-| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.557 | 0.383 | 0.267 | no, as published |
+| Scd1 | 16:1/18:1 glycerolipids | 3.3e-17 | 2.4e-10 | 8.4e-14 | yes, both |
+| Sgms1 | SM | 1.2e-11 | 1.7e-17 | 2.0e-17 | yes, both |
+| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.557 | 0.377 | 0.267 | no, as published |
 
 Every enzyme-to-lipid test the paper makes survives both corrections with the
 direction intact, and the prespecified negative control stays null throughout.

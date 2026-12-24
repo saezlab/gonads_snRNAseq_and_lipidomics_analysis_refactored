@@ -1,76 +1,76 @@
 "sirna","test_target","prespecified","test","n_set","n_reference","median_t_set","median_t_reference","p_ranksum","readout","direction_set_below_reference","same_direction_as_raw","survives"
-"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-10.7119665462761,2.99496003741948,8.76659602005857e-07,"raw",TRUE,TRUE,NA
-"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.0802604259218685,1.4582323834907,0.708624058443922,"raw",TRUE,TRUE,NA
-"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-3.65090220627471,1.00871012919141,0.00225145112095031,"raw",TRUE,TRUE,NA
-"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-2.88013919674321,4.21581348350383,0.0456058289624482,"raw",TRUE,TRUE,NA
-"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.63652900825014,-0.915727465501,0.5570356960884,"raw",TRUE,TRUE,NA
-"Cers6","Sgms1",FALSE,"SM vs all other lipids",33,711,3.06418871679209,0.912497995375498,0.019724355276443,"raw",FALSE,TRUE,NA
-"Elovl3","Sgms1",FALSE,"SM vs all other lipids",33,711,2.68486681886572,-0.200369962654163,0.0300081780148441,"raw",FALSE,TRUE,NA
-"Elovl6","Sgms1",FALSE,"SM vs all other lipids",33,711,-1.97271783911834,1.77232713348914,2.16188776429232e-06,"raw",TRUE,TRUE,NA
-"Scd1","Sgms1",FALSE,"SM vs all other lipids",33,711,4.7196046619166,0.216046740960677,0.0824491843894988,"raw",FALSE,TRUE,NA
-"Sgms1","Sgms1",TRUE,"SM vs all other lipids",33,711,-6.50352680963512,0.319921086493195,4.28226425670439e-12,"raw",TRUE,TRUE,NA
-"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-10.7119665462761,2.99496003741948,8.76659602005857e-07,"raw",TRUE,TRUE,NA
-"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.0802604259218685,1.4582323834907,0.708624058443922,"raw",TRUE,TRUE,NA
-"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-3.65090220627471,1.00871012919141,0.00225145112095031,"raw",TRUE,TRUE,NA
-"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-2.88013919674321,4.21581348350383,0.0456058289624482,"raw",TRUE,TRUE,NA
-"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.63652900825014,-0.915727465501,0.5570356960884,"raw",TRUE,TRUE,NA
-"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,0.688118439220256,1.08710959735224,0.217614789785114,"raw",TRUE,TRUE,NA
-"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-2.06044392754946,-0.00703790777851006,2.78046108943022e-05,"raw",TRUE,TRUE,NA
-"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,2.42586385567617,1.76707318513565,0.949856347134005,"raw",FALSE,TRUE,NA
-"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-3.40879075510784,2.12394987521811,1.66907144445819e-16,"raw",TRUE,TRUE,NA
-"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-0.237605157967346,0.966902857247999,0.000786332099128797,"raw",TRUE,TRUE,NA
-"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.58865458299477,1.72188701624259,0.0138897585029123,"raw",FALSE,TRUE,NA
-"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-7.78716801360456,4.89991131429742,1.99478487475508e-11,"raw",TRUE,TRUE,NA
-"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,2.38969080723433,-0.876869022762591,0.000434723292393412,"raw",FALSE,TRUE,NA
-"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.689140660158847,6.31065988151165,0.0010968238811567,"raw",TRUE,TRUE,NA
-"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-0.431307309148574,-1.46250591574454,0.156587660163261,"raw",FALSE,TRUE,NA
-"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.48786808078816,1.52837565947938,3.21663553900784e-06,"pc1_residual",TRUE,TRUE,TRUE
-"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.38375844267354,0.495474566615884,0.0230933329065109,"pc1_residual",FALSE,FALSE,FALSE
-"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.37948814571129,-1.01749225558513,0.357869606580044,"pc1_residual",TRUE,TRUE,FALSE
-"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.09106552713213,1.08381121823841,0.170608744850832,"pc1_residual",FALSE,FALSE,FALSE
-"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.268608995099131,-1.77690055514415,0.383220631285644,"pc1_residual",FALSE,FALSE,FALSE
-"Cers6","Sgms1",FALSE,"SM vs all other lipids",33,711,1.61979012803667,0.0730169662438982,0.0417747923849758,"pc1_residual",FALSE,TRUE,TRUE
-"Elovl3","Sgms1",FALSE,"SM vs all other lipids",33,711,2.29418658377312,0.460440060275588,0.0118867267328658,"pc1_residual",FALSE,TRUE,TRUE
-"Elovl6","Sgms1",FALSE,"SM vs all other lipids",33,711,-4.06077507658205,-0.184091755665186,3.5738637088766e-08,"pc1_residual",TRUE,TRUE,TRUE
-"Scd1","Sgms1",FALSE,"SM vs all other lipids",33,711,3.77186888176242,0.126370534068515,0.000601269032651616,"pc1_residual",FALSE,TRUE,TRUE
-"Sgms1","Sgms1",TRUE,"SM vs all other lipids",33,711,-5.33405938853334,0.210545833884969,6.34941297486844e-18,"pc1_residual",TRUE,TRUE,TRUE
-"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.48786808078816,1.52837565947938,3.21663553900784e-06,"pc1_residual",TRUE,TRUE,TRUE
-"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.38375844267354,0.495474566615884,0.0230933329065109,"pc1_residual",FALSE,FALSE,FALSE
-"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.37948814571129,-1.01749225558513,0.357869606580044,"pc1_residual",TRUE,TRUE,FALSE
-"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.09106552713213,1.08381121823841,0.170608744850832,"pc1_residual",FALSE,FALSE,FALSE
-"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.268608995099131,-1.77690055514415,0.383220631285644,"pc1_residual",FALSE,FALSE,FALSE
-"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,0.706954899549405,-0.212071782978446,3.19015102261793e-05,"pc1_residual",FALSE,FALSE,FALSE
-"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-0.177623008474587,0.297328405524611,0.966966245972729,"pc1_residual",TRUE,TRUE,FALSE
-"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,1.4000046793714,-0.955054421441744,5.83176708758366e-09,"pc1_residual",FALSE,TRUE,TRUE
-"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-1.55649892399449,0.844352804743472,5.82281812156359e-10,"pc1_residual",TRUE,TRUE,TRUE
-"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,0.619155125652918,-0.0171730803746558,0.0001333619773558,"pc1_residual",FALSE,FALSE,FALSE
-"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.57497731588423,-1.24318099497526,1.761185419364e-08,"pc1_residual",FALSE,TRUE,TRUE
-"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-3.99072423254542,3.93593174406554,9.25335165793848e-13,"pc1_residual",TRUE,TRUE,TRUE
-"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,1.03082956825629,-2.85119817880561,5.1764683063964e-10,"pc1_residual",FALSE,TRUE,TRUE
-"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.116285205767892,2.31114320828742,0.0892729139920071,"pc1_residual",TRUE,TRUE,FALSE
-"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-1.13477216524064,-3.14576070318159,0.00144890691230463,"pc1_residual",FALSE,TRUE,TRUE
-"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.17272616533451,1.79837828790307,2.40766526456953e-06,"mean_residual",TRUE,TRUE,TRUE
-"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.89062816909958,0.699167948530761,0.0179428113356381,"mean_residual",FALSE,FALSE,FALSE
-"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.1440652766004,-0.911887645903702,0.656401779704325,"mean_residual",TRUE,TRUE,FALSE
-"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.34234077709625,1.77954768593589,0.502669333967594,"mean_residual",FALSE,FALSE,FALSE
-"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,0.115317537248976,-1.80443067022461,0.267322202470904,"mean_residual",FALSE,FALSE,FALSE
-"Cers6","Sgms1",FALSE,"SM vs all other lipids",33,711,2.22823190600279,-0.0176920909325954,0.00150684996591149,"mean_residual",FALSE,TRUE,TRUE
-"Elovl3","Sgms1",FALSE,"SM vs all other lipids",33,711,2.67590375028113,0.34683990546574,0.00214802980408729,"mean_residual",FALSE,TRUE,TRUE
-"Elovl6","Sgms1",FALSE,"SM vs all other lipids",33,711,-3.28292729185554,-0.308951510158672,3.06129245790211e-07,"mean_residual",TRUE,TRUE,TRUE
-"Scd1","Sgms1",FALSE,"SM vs all other lipids",33,711,4.35937393706015,0.257985891501403,0.000240517993682749,"mean_residual",FALSE,TRUE,TRUE
-"Sgms1","Sgms1",TRUE,"SM vs all other lipids",33,711,-5.14016971050131,0.173383532123552,8.41686810049819e-18,"mean_residual",TRUE,TRUE,TRUE
-"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.17272616533451,1.79837828790307,2.40766526456953e-06,"mean_residual",TRUE,TRUE,TRUE
-"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.89062816909958,0.699167948530761,0.0179428113356381,"mean_residual",FALSE,FALSE,FALSE
-"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.1440652766004,-0.911887645903702,0.656401779704325,"mean_residual",TRUE,TRUE,FALSE
-"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.34234077709625,1.77954768593589,0.502669333967594,"mean_residual",FALSE,FALSE,FALSE
-"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,0.115317537248976,-1.80443067022461,0.267322202470904,"mean_residual",FALSE,FALSE,FALSE
-"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,0.774564507883662,-0.257889630532755,0.000159765272334309,"mean_residual",FALSE,FALSE,FALSE
-"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-0.289010870350642,0.210983269425141,0.244599884346195,"mean_residual",TRUE,TRUE,FALSE
-"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,1.25029573027926,-0.998850829397422,1.0907093760882e-08,"mean_residual",FALSE,TRUE,TRUE
-"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,-2.00537783458283,1.38262816959469,2.91454899541781e-13,"mean_residual",TRUE,TRUE,TRUE
-"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",251,252,0.371050287444763,0.0626412000806045,0.00136898967218424,"mean_residual",FALSE,FALSE,FALSE
-"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.32752468588259,-0.502511493296023,3.72267784434856e-08,"mean_residual",FALSE,TRUE,TRUE
-"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-5.01282856386734,4.6046537429409,3.76954085854073e-14,"mean_residual",TRUE,TRUE,TRUE
-"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,1.05550666329317,-2.63630608532036,1.09812661449874e-10,"mean_residual",FALSE,TRUE,TRUE
-"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.421149379737282,3.40280791802786,0.0294434220206316,"mean_residual",TRUE,TRUE,TRUE
-"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-1.00910373911129,-2.92787815206946,0.00141304484062977,"mean_residual",FALSE,TRUE,TRUE
+"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-10.725127105326,2.99742739022731,8.76659602005857e-07,"raw",TRUE,TRUE,NA
+"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.0802431649412045,1.45903588133473,0.708624058443922,"raw",TRUE,TRUE,NA
+"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-3.65381079413703,1.00956667909407,0.00225145112095031,"raw",TRUE,TRUE,NA
+"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-2.88270003761895,4.21843969631412,0.0456058289624482,"raw",TRUE,TRUE,NA
+"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.63871929282617,-0.917131898925384,0.5570356960884,"raw",TRUE,TRUE,NA
+"Cers6","Sgms1",FALSE,"SM vs all other lipids",32,726,3.37343104226374,0.903238656676167,0.00921568635615088,"raw",FALSE,TRUE,NA
+"Elovl3","Sgms1",FALSE,"SM vs all other lipids",32,726,2.09882913717276,-0.231517174929852,0.043224471978851,"raw",FALSE,TRUE,NA
+"Elovl6","Sgms1",FALSE,"SM vs all other lipids",32,726,-1.77848544014926,1.77327046792922,4.97893789111713e-06,"raw",TRUE,TRUE,NA
+"Scd1","Sgms1",FALSE,"SM vs all other lipids",32,726,5.15560317092616,0.211825695881348,0.0756464330113832,"raw",FALSE,TRUE,NA
+"Sgms1","Sgms1",TRUE,"SM vs all other lipids",32,726,-6.78525750409881,0.317724612442849,1.15598947157815e-11,"raw",TRUE,TRUE,NA
+"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-10.725127105326,2.99742739022731,8.76659602005857e-07,"raw",TRUE,TRUE,NA
+"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.0802431649412045,1.45903588133473,0.708624058443922,"raw",TRUE,TRUE,NA
+"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-3.65381079413703,1.00956667909407,0.00225145112095031,"raw",TRUE,TRUE,NA
+"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-2.88270003761895,4.21843969631412,0.0456058289624482,"raw",TRUE,TRUE,NA
+"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.63871929282617,-0.917131898925384,0.5570356960884,"raw",TRUE,TRUE,NA
+"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,0.558032154407925,1.00605693886235,0.175528952430751,"raw",TRUE,TRUE,NA
+"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-2.1331757523266,-0.126962766806278,1.64934503381972e-05,"raw",TRUE,TRUE,NA
+"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,2.38616392357858,1.76185681553387,0.964069799335953,"raw",FALSE,TRUE,NA
+"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-3.62997789470051,2.12585134713544,3.34588362571864e-17,"raw",TRUE,TRUE,NA
+"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-0.25851624189064,0.949405164233312,0.000653065306617748,"raw",TRUE,TRUE,NA
+"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.59110703811543,1.72412173148,0.0138897585029123,"raw",FALSE,TRUE,NA
+"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-7.79479919724063,4.90406374606149,1.99478487475508e-11,"raw",TRUE,TRUE,NA
+"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,2.39233177149079,-0.877392171418453,0.000434723292393412,"raw",FALSE,TRUE,NA
+"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.689520531913751,6.3220527046404,0.0010968238811567,"raw",TRUE,TRUE,NA
+"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-0.431544439409995,-1.46305580255931,0.156587660163261,"raw",FALSE,TRUE,NA
+"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.45689724966537,1.55033235239825,3.21663553900784e-06,"pc1_residual",TRUE,TRUE,TRUE
+"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.37408865311927,0.477411370467101,0.0230933329065109,"pc1_residual",FALSE,FALSE,FALSE
+"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.37991173690081,-1.02321525550531,0.357869606580044,"pc1_residual",TRUE,TRUE,FALSE
+"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.10014233550583,1.06161122320796,0.163324339544934,"pc1_residual",FALSE,FALSE,FALSE
+"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.243860492763318,-1.75384476802981,0.376781953922269,"pc1_residual",FALSE,FALSE,FALSE
+"Cers6","Sgms1",FALSE,"SM vs all other lipids",32,726,1.87195259163569,0.0122740690890554,0.0189474201122512,"pc1_residual",FALSE,TRUE,TRUE
+"Elovl3","Sgms1",FALSE,"SM vs all other lipids",32,726,2.22173500860401,0.434465714822073,0.0218038753887464,"pc1_residual",FALSE,TRUE,TRUE
+"Elovl6","Sgms1",FALSE,"SM vs all other lipids",32,726,-3.99166212925757,-0.219912071746717,1.06335210355222e-07,"pc1_residual",TRUE,TRUE,TRUE
+"Scd1","Sgms1",FALSE,"SM vs all other lipids",32,726,3.54492237857034,0.173570782172213,0.00100667639776708,"pc1_residual",FALSE,TRUE,TRUE
+"Sgms1","Sgms1",TRUE,"SM vs all other lipids",32,726,-5.47676867743937,0.200319592645389,1.65840100888752e-17,"pc1_residual",TRUE,TRUE,TRUE
+"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.45689724966537,1.55033235239825,3.21663553900784e-06,"pc1_residual",TRUE,TRUE,TRUE
+"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.37408865311927,0.477411370467101,0.0230933329065109,"pc1_residual",FALSE,FALSE,FALSE
+"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.37991173690081,-1.02321525550531,0.357869606580044,"pc1_residual",TRUE,TRUE,FALSE
+"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.10014233550583,1.06161122320796,0.163324339544934,"pc1_residual",FALSE,FALSE,FALSE
+"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-0.243860492763318,-1.75384476802981,0.376781953922269,"pc1_residual",FALSE,FALSE,FALSE
+"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,0.697667169840547,-0.297264590201061,4.22949758593886e-05,"pc1_residual",FALSE,FALSE,FALSE
+"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-0.186292841174259,0.322233733457749,0.871126076786218,"pc1_residual",TRUE,TRUE,FALSE
+"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,1.4010639011613,-0.976123792284401,1.69911896152929e-09,"pc1_residual",FALSE,TRUE,TRUE
+"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-1.52939808100712,0.817285870186538,2.43537001436158e-10,"pc1_residual",TRUE,TRUE,TRUE
+"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,0.653625918702722,-0.0158581566994328,7.23089892855165e-05,"pc1_residual",FALSE,FALSE,FALSE
+"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.5969395935364,-1.2070747273076,1.83675830747696e-08,"pc1_residual",FALSE,TRUE,TRUE
+"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-4.03192644938368,3.96583403792049,8.77788003296638e-13,"pc1_residual",TRUE,TRUE,TRUE
+"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,1.02572145350397,-2.86908400648339,5.4207570373012e-10,"pc1_residual",FALSE,TRUE,TRUE
+"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.113994897833804,2.32853156824466,0.0813819910990408,"pc1_residual",TRUE,TRUE,FALSE
+"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-1.12858347134718,-3.15194172327616,0.00148560620431875,"pc1_residual",FALSE,TRUE,TRUE
+"Cers6","Cers6",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.14983784466964,1.82660281698819,2.40766526456953e-06,"mean_residual",TRUE,TRUE,TRUE
+"Elovl3","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.87402093103166,0.687512449174693,0.0179428113356381,"mean_residual",FALSE,FALSE,FALSE
+"Elovl6","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.15334290420789,-0.921332407609943,0.656401779704325,"mean_residual",TRUE,TRUE,FALSE
+"Scd1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.32908613529028,1.76440189316039,0.502669333967594,"mean_residual",FALSE,FALSE,FALSE
+"Sgms1","Cers6",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,0.125103965091557,-1.7980367881736,0.267322202470904,"mean_residual",FALSE,FALSE,FALSE
+"Cers6","Sgms1",FALSE,"SM vs all other lipids",32,726,2.4770588169193,-0.03809775079782,0.000487619899946671,"mean_residual",FALSE,TRUE,TRUE
+"Elovl3","Sgms1",FALSE,"SM vs all other lipids",32,726,2.64780974635804,0.32089008862949,0.00435228143334786,"mean_residual",FALSE,TRUE,TRUE
+"Elovl6","Sgms1",FALSE,"SM vs all other lipids",32,726,-3.12645515107663,-0.320701413869924,8.70982324397417e-07,"mean_residual",TRUE,TRUE,TRUE
+"Scd1","Sgms1",FALSE,"SM vs all other lipids",32,726,4.19251853411972,0.261911264812613,0.0004188877760004,"mean_residual",FALSE,TRUE,TRUE
+"Sgms1","Sgms1",TRUE,"SM vs all other lipids",32,726,-5.28585246535258,0.167887379350892,2.03812269361698e-17,"mean_residual",TRUE,TRUE,TRUE
+"Cers6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-6.14983784466964,1.82660281698819,2.40766526456953e-06,"mean_residual",TRUE,TRUE,TRUE
+"Elovl3","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,4.87402093103166,0.687512449174693,0.0179428113356381,"mean_residual",FALSE,FALSE,FALSE
+"Elovl6","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,-1.15334290420789,-0.921332407609943,0.656401779704325,"mean_residual",TRUE,TRUE,FALSE
+"Scd1","Sgms1",FALSE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,3.32908613529028,1.76440189316039,0.502669333967594,"mean_residual",FALSE,FALSE,FALSE
+"Sgms1","Sgms1",TRUE,"C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",10,87,0.125103965091557,-1.7980367881736,0.267322202470904,"mean_residual",FALSE,FALSE,FALSE
+"Cers6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,0.774243833831532,-0.241939190718298,0.00024309992841008,"mean_residual",FALSE,FALSE,FALSE
+"Elovl3","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-0.315330289859062,0.248743074992364,0.193437805897668,"mean_residual",TRUE,TRUE,FALSE
+"Elovl6","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,1.28864968005849,-1.02989354325719,3.34851304857041e-09,"mean_residual",FALSE,TRUE,TRUE
+"Scd1","Scd1",TRUE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,-2.02063816279477,1.36919004045748,8.3951295253575e-14,"mean_residual",TRUE,TRUE,TRUE
+"Sgms1","Scd1",FALSE,"Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",255,262,0.391146870822306,0.077641149706592,0.00074610340930533,"mean_residual",FALSE,FALSE,FALSE
+"Cers6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,3.35879326517993,-0.475901339351283,4.04137012454398e-08,"mean_residual",FALSE,TRUE,TRUE
+"Elovl3","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-5.04338729910122,4.5742207387007,3.76954085854073e-14,"mean_residual",TRUE,TRUE,TRUE
+"Elovl6","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,1.05007897657192,-2.64530869595404,1.09812661449874e-10,"mean_residual",FALSE,TRUE,TRUE
+"Scd1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,0.405745994235248,3.38990196754854,0.02890759504758,"mean_residual",TRUE,TRUE,TRUE
+"Sgms1","Elovl3",FALSE,"C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",44,53,-1.00436747266611,-2.92972561164431,0.00137800272983673,"mean_residual",FALSE,TRUE,TRUE

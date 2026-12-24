@@ -4,8 +4,8 @@
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the Table S13 sex-polarised zonation-biased genes and their contexts",17432
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv","tracked decoupleR zonal ULM scores, for the reproduction check",66516
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv","tracked decoupleR global ULM scores, for the reproduction check",231291
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv","five-enzyme panel lipid limma t (lipids x 5 siRNAs)",1140643
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv","tracked prespecified chain tests, for the reproduction check",75405
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv","five-enzyme panel lipid limma t (lipids x 5 siRNAs)",1162867
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv","tracked prespecified chain tests, for the reproduction check",75901
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","zonal gene-lipid network, ova_central",750741
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv","zonal gene-lipid network, Ovaries_portal",1060133
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv","zonal gene-lipid network, testes_central",4108365
