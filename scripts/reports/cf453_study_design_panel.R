@@ -113,7 +113,6 @@ sdp_plot <- function(g, umap) {
   }
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font, lineheight = .95)
   rows <- data.frame(sex = c("Female", "Male"), y = c(high * 1.5 + gap, high / 2))
-  heads$fill <- ifelse(heads$diet == "SD", "white", "black")
   # Assays below the grid, centred on the two columns.
   centre <- heads$cx[match(c("SD", "WD"), heads$diet)]
   middle <- mean(centre)
@@ -129,15 +128,20 @@ sdp_plot <- function(g, umap) {
     ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-16.4, -7.4, -7.4, -16.4) - drop, linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.5, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
     text(data = data.frame(x = centre, y = -33.2 - drop, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
-  # The cohort heading, in Figure 1A's own setting: 9 pt Arial bold, left aligned on the leftmost ink
-  # of the drawing below it, which is the rotated sex labels. Its baseline sits in the band the page
-  # gained (see sdp_title_mm), so nothing underneath it moves.
-  p + text(data = data.frame(x = left - 2.55, y = top + 4.2 + sdp_title_mm / 2, label = "Western diet"),
-      ggplot2::aes(x, y, label = label), size = sdp_title_pt, hjust = 0, fontface = "bold") +
-    ggplot2::geom_point(data = heads, ggplot2::aes(cx - 2.05, top + 1.9, fill = fill), shape = 21, size = 1.3, stroke = .35) +
-    text(data = heads, ggplot2::aes(cx - .35, top + 1.9, label = diet), size = 7, hjust = 0) +
+  # The cohort heading, in Figure 1A's size and weight (9 pt Arial bold) but centred on the grid rather
+  # than left aligned (James, 24 December 2026: "please center the new western diet heading"). Figure 1A
+  # sets its own "Four Core Genotypes" flush left, so the two headings now differ in alignment; they are
+  # the same type. Its baseline sits in the band the page gained (see sdp_title_mm), so nothing
+  # underneath it moves and the page keeps its 81 x 179 pt.
+  # The open and filled circles that used to stand beside SD and WD moved to Figure 6G on 24 December
+  # 2026 ("move the closed/open circle key to 6G where it is needed"), which is where open-for-SD and
+  # filled-for-WD has to be read. The two words stay: they are this grid's column heads, and without
+  # them neither column says which diet it is.
+  p + text(data = data.frame(x = middle, y = top + 4.2 + sdp_title_mm / 2, label = "Western diet"),
+      ggplot2::aes(x, y, label = label), size = sdp_title_pt, hjust = .5, fontface = "bold") +
+    text(data = heads, ggplot2::aes(cx, top + 1.9, label = diet), size = 7, hjust = .5) +
     text(data = rows, ggplot2::aes(left - 1.9, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
-    ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9 - drop, top + 4.2 + sdp_title_mm), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }

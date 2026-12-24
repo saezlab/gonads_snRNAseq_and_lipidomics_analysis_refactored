@@ -238,19 +238,31 @@ sbd_panel_6g <- function(result) {
   stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
   # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
   # biased and female biased"). The red and blue are now carried by the legend, as they are in 6H and 6J.
+  # The open-for-SD, filled-for-WD key, moved here from Figure 6A on 24 December 2026 (James: "move the
+  # closed/open circle key to 6G where it is needed ... below the bottom x axes with a nice little gap
+  # in between the axis titles and the key"). It is the only thing on the page that says what an open
+  # circle means, now that the colour key has gone to the legend. Shape, not colour, so it is drawn as
+  # two symbols rather than as coloured words: two black circles, two short words, no box, no title,
+  # as Figure S25D already sets its own. The diet is mapped only to raise the guide; both values are
+  # shape 21 and the fill stays the identity fill the points already carry.
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35) +
-    ggplot2::geom_point(ggplot2::aes(fill = fill), shape = 21, size = 2, stroke = .45) +
+    ggplot2::geom_point(ggplot2::aes(fill = fill, shape = diet), size = 2, stroke = .45) +
     ggplot2::facet_wrap(~set, nrow = 1, labeller = ggplot2::as_labeller(heads)) +
     text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
+    ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), name = NULL,
+      guide = ggplot2::guide_legend(override.aes = list(colour = "black", fill = c("white", "black"), size = 1.6, stroke = .4))) +
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
-    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7)
+    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7) +
+    ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 7),
+      legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(1.6, "mm"),
+      legend.key.spacing.x = grid::unit(1, "mm"), legend.key.size = grid::unit(2.6, "mm"))
 }
 
 sbd_panel_s19d <- function(result) {
