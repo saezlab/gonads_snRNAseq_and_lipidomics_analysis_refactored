@@ -11,6 +11,7 @@ b6_38wk_liver_csb343,BMP 18:2_20:4,BMP 18:2_20:4,BMP(18:2_20:4),rt_matched_same_
 b6_38wk_liver_csb343,BMP 18:2_22:5,BMP 18:2_22:5,BMP(18:2_22:5),not_in_fcg,,,False,0.0,,0
 b6_38wk_liver_csb343,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.02029200331838521,1
 b6_38wk_liver_csb343,BMP 18:3_22:6,BMP 18:3_22:6,BMP(18:3_22:6),rt_matched_same_name,,BMP 18:3_22:6,True,1.0,0.05005614645160417,1
+b6_38wk_liver_csb343,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.02083010162408147,1
 b6_38wk_liver_csb343,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.03675589688308675,1
 b6_38wk_liver_csb343,BMP 20:5_22:6,BMP 20:5_22:6,BMP(20:5_22:6),rt_matched_same_name,,BMP 20:5_22:6,True,1.0,0.06647770077323242,1
 b6_38wk_liver_csb343,BMP 22:5_22:6,BMP 22:5_22:6@b6_38wk_liver_csb343,BMP(22:5_22:6@b6_38wk_liver_csb343),name_conflict,,,False,0.0,,0
@@ -893,7 +894,7 @@ b6_38wk_liver_csb343,PG 20:3_20:4,PG 20:3_20:4,PG(20:3_20:4),not_in_fcg,,,False,
 b6_38wk_liver_csb343,PG 20:3_22:4,PG 20:3_22:4,PG(20:3_22:4),not_in_fcg,,,False,0.0,,0
 b6_38wk_liver_csb343,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.02385986165952725,1
 b6_38wk_liver_csb343,PG 20:4_22:4,PG 20:4_22:4,PG(20:4_22:4),rt_matched_same_name,,PG 20:4_22:4,True,1.0,0.011204934071918693,1
-b6_38wk_liver_csb343,PG 20:4_22:5,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_renamed,class,BMP 20:3_22:6,True,1.0,0.02083010162408147,1
+b6_38wk_liver_csb343,PG 20:4_22:5,PG 20:4_22:5@b6_38wk_liver_csb343,PG(20:4_22:5@b6_38wk_liver_csb343),name_conflict,,,False,0.0,,0
 b6_38wk_liver_csb343,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.025759278237417083,1
 b6_38wk_liver_csb343,PG 20:5_20:5,PG 18:4_22:6,PG(18:4_22:6),rt_matched_renamed,chains,PG 18:4_22:6,True,1.0,0.0711047287229151,1
 b6_38wk_liver_csb343,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.05396672717988285,1
@@ -3680,13 +3681,26 @@ cyp2c38ko_liver_20260609,TG O-22:1_18:0_18:2,TG O-22:1_18:0_18:2,TG(O-22:1_18:0_
 cyp2c38ko_liver_20260609,TG O-22:1_18:1_18:2,TG O-22:1_18:1_18:2,TG(O-22:1_18:1_18:2),not_in_fcg,,,False,0.0,,0
 cyp2c38ko_liver_20260609,TG O-22:5_16:0_16:0,TG O-22:5_16:0_16:0,TG(O-22:5_16:0_16:0),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,BMP 16:0_18:1,BMP 16:0_18:1,BMP(16:0_18:1),not_in_fcg,,,False,0.0,,0
+enzyme_kd_csb334_exp2_20261111,BMP 16:0_22:6,BMP 16:0_22:6,BMP(16:0_22:6),not_in_fcg,,,False,0.0,,0
+enzyme_kd_csb334_exp2_20261111,BMP 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_same_name,,BMP 16:1_18:1,True,1.0,0.03719585006057834,1
+enzyme_kd_csb334_exp2_20261111,BMP 16:1_22:6,BMP 16:1_22:6,BMP(16:1_22:6),rt_matched_same_name,,BMP 16:1_22:6,True,1.0,0.015240399932409374,1
+enzyme_kd_csb334_exp2_20261111,BMP 16:2_22:6,BMP 16:2_22:6,BMP(16:2_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,BMP 18:0_22:6,BMP 18:0_22:6,BMP(18:0_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,BMP 18:1_16:2,BMP 18:1_16:2,BMP(18:1_16:2),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,BMP 18:1_18:1,BMP 18:1_18:1,BMP(18:1_18:1),rt_matched_same_name,,BMP 18:1_18:1,True,1.0,0.030759927573237575,1
 enzyme_kd_csb334_exp2_20261111,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.043348243622810964,1
 enzyme_kd_csb334_exp2_20261111,BMP 18:1_20:3,BMP 18:1_20:3,BMP(18:1_20:3),rt_matched_same_name,,BMP 18:1_20:3,True,1.0,0.05327255584715822,1
+enzyme_kd_csb334_exp2_20261111,BMP 18:1_20:4,BMP 18:1_20:4,BMP(18:1_20:4),rt_matched_same_name,,BMP 18:1_20:4,True,1.0,0.002727444152841832,1
 enzyme_kd_csb334_exp2_20261111,BMP 18:1_22:5,BMP 18:1_22:5,BMP(18:1_22:5),rt_matched_same_name,,BMP 18:1_22:5,True,1.0,0.002727444152841832,1
+enzyme_kd_csb334_exp2_20261111,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.011135528676886261,1
+enzyme_kd_csb334_exp2_20261111,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.00763456176810752,1
 enzyme_kd_csb334_exp2_20261111,BMP 20:1_22:6,BMP 20:1_22:6,BMP(20:1_22:6),not_in_fcg,,,False,0.0,,0
+enzyme_kd_csb334_exp2_20261111,BMP 20:2_22:6,BMP 20:4_22:4,BMP(20:4_22:4),rt_matched_renamed,chains,BMP 20:4_22:4,True,1.0,0.0664163979121647,1
+enzyme_kd_csb334_exp2_20261111,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.01372542617563556,1
+enzyme_kd_csb334_exp2_20261111,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.05312770164705265,1
+enzyme_kd_csb334_exp2_20261111,BMP 20:5_22:6,BMP 20:5_22:6,BMP(20:5_22:6),rt_matched_same_name,,BMP 20:5_22:6,True,1.0,0.0730298998153328,1
+enzyme_kd_csb334_exp2_20261111,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.04626943643621802,1
+enzyme_kd_csb334_exp2_20261111,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.06759769368179123,1
 enzyme_kd_csb334_exp2_20261111,CAR 16:0,CAR 16:0@enzyme_kd_csb334_exp2_20261111,CAR(16:0@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,CAR 18:0,CAR 18:0,CAR(18:0),rt_matched_same_name,,CAR 18:0,False,1.0,0.07731968571904502,1
 enzyme_kd_csb334_exp2_20261111,CAR 18:1,CAR 18:1,CAR(18:1),rt_matched_same_name,,CAR 18:1,False,1.0,0.03853204319912561,1
@@ -3957,15 +3971,13 @@ enzyme_kd_csb334_exp2_20261111,LPC 17:0/0:0,LPC 17:0,LPC(17:0),rt_matched_rename
 enzyme_kd_csb334_exp2_20261111,LPC 18:0,LPC 18:0,LPC(18:0),rt_matched_same_name,,LPC 18:0,True,5.0,0.014290385997093286,1
 enzyme_kd_csb334_exp2_20261111,LPC 18:1,LPC 18:1,LPC(18:1),rt_matched_same_name,,LPC 18:1,True,5.0,0.004389869779645311,1
 enzyme_kd_csb334_exp2_20261111,LPC 18:2,LPC 18:2,LPC(18:2),rt_matched_same_name,,LPC 18:2,True,1.0,0.03128581267116268,1
-enzyme_kd_csb334_exp2_20261111,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,1.0,0.03398462873356459,1
-enzyme_kd_csb334_exp2_20261111,LPC 20:0/0:0,LPC 20:0/0:0,LPC(20:0/0:0),rt_matched_same_name,,LPC 20:0/0:0,True,1.0,0.015098701842877787,2
+enzyme_kd_csb334_exp2_20261111,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,2.0,0.03398462873356459,2
 enzyme_kd_csb334_exp2_20261111,LPC 20:1,LPC 20:1,LPC(20:1),rt_matched_same_name,,LPC 20:1,True,3.0,0.00925512780790086,1
 enzyme_kd_csb334_exp2_20261111,LPC 20:3,LPC 20:3/0:0,LPC(20:3/0:0),rt_matched_renamed,chains,LPC 20:3/0:0,True,1.0,0.022247254864408025,1
 enzyme_kd_csb334_exp2_20261111,LPC 20:4,LPC 20:4,LPC(20:4),rt_matched_same_name,,LPC 20:4,True,1.0,0.02794150295848427,1
 enzyme_kd_csb334_exp2_20261111,LPC 20:4/0:0,LPC 20:4/0:0,LPC(20:4/0:0),rt_matched_same_name,,LPC 20:4/0:0,True,1.0,0.044273804381623566,2
 enzyme_kd_csb334_exp2_20261111,LPC 22:0/0:0,LPC 22:0,LPC(22:0),rt_matched_renamed,chains,LPC 22:0,True,2.0,0.013663055173614824,1
-enzyme_kd_csb334_exp2_20261111,LPC 22:1,LPC 22:1,LPC(22:1),rt_matched_same_name,,LPC 22:1,True,1.0,0.04255580403141834,1
-enzyme_kd_csb334_exp2_20261111,LPC 22:1/0:0,LPC 22:1/0:0,LPC(22:1/0:0),conflict_target_taken,,,False,0.0,,1
+enzyme_kd_csb334_exp2_20261111,LPC 22:1,LPC 22:1,LPC(22:1),rt_matched_same_name,,LPC 22:1,True,2.0,0.04111415444577668,1
 enzyme_kd_csb334_exp2_20261111,LPC 22:6,LPC 22:6,LPC(22:6),rt_matched_same_name,,LPC 22:6,True,1.0,0.053428907497155786,1
 enzyme_kd_csb334_exp2_20261111,LPC 24:0/0:0,LPC 24:0,LPC(24:0),rt_matched_renamed,chains,LPC 24:0,True,1.0,0.06823929024930658,1
 enzyme_kd_csb334_exp2_20261111,LPC 24:1,LPC 24:1,LPC(24:1),rt_matched_same_name,,LPC 24:1,True,1.0,0.00925512780790086,1
@@ -4168,9 +4180,9 @@ enzyme_kd_csb334_exp2_20261111,PG 16:0_18:0,PG 16:0_18:0,PG(16:0_18:0),not_in_fc
 enzyme_kd_csb334_exp2_20261111,PG 16:0_18:1,PG 16:0_18:1,PG(16:0_18:1),rt_matched_same_name,,PG 16:0_18:1,True,1.0,0.047413538554200274,1
 enzyme_kd_csb334_exp2_20261111,PG 16:0_22:6,PG 16:0_22:6,PG(16:0_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PG 16:1_16:1,PG 16:1_16:1,PG(16:1_16:1),not_in_fcg,,,False,0.0,,0
-enzyme_kd_csb334_exp2_20261111,PG 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_renamed,class,BMP 16:1_18:1,True,1.0,0.03719585006057834,1
+enzyme_kd_csb334_exp2_20261111,PG 16:1_18:1,PG 16:1_18:1,PG(16:1_18:1),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PG 16:1_18:2,PG 16:1_18:2,PG(16:1_18:2),rt_matched_same_name,,PG 16:1_18:2,True,1.0,0.053733075575751854,1
-enzyme_kd_csb334_exp2_20261111,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.033136970149331646,2
+enzyme_kd_csb334_exp2_20261111,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.033136970149331646,1
 enzyme_kd_csb334_exp2_20261111,PG 16:2_22:6,PG 16:2_22:6@enzyme_kd_csb334_exp2_20261111,PG(16:2_22:6@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PG 17:1_18:1,PG 17:1_18:1,PG(17:1_18:1),rt_matched_same_name,,PG 17:1_18:1,True,1.0,0.015621177188744173,1
 enzyme_kd_csb334_exp2_20261111,PG 17:1_22:6,PG 17:1_22:6,PG(17:1_22:6),not_in_fcg,,,False,0.0,,0
@@ -4180,28 +4192,28 @@ enzyme_kd_csb334_exp2_20261111,PG 18:1_18:3,PG 18:1_18:3,PG(18:1_18:3),not_in_fc
 enzyme_kd_csb334_exp2_20261111,PG 18:1_20:1,PG 18:1_20:1,PG(18:1_20:1),rt_matched_same_name,,PG 18:1_20:1,True,1.0,0.027808396777526057,1
 enzyme_kd_csb334_exp2_20261111,PG 18:1_20:2,PG 18:1_20:2,PG(18:1_20:2),rt_matched_same_name,,PG 18:1_20:2,True,1.0,0.04724993784092474,1
 enzyme_kd_csb334_exp2_20261111,PG 18:1_20:3,PG 18:1_20:3,PG(18:1_20:3),not_in_fcg,,,False,0.0,,0
-enzyme_kd_csb334_exp2_20261111,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.004981545522677988,2
+enzyme_kd_csb334_exp2_20261111,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.004981545522677988,1
 enzyme_kd_csb334_exp2_20261111,PG 18:1_22:5,PG 18:1_22:5,PG(18:1_22:5),rt_matched_same_name,,PG 18:1_22:5,True,1.0,0.015466694249125224,1
-enzyme_kd_csb334_exp2_20261111,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.016237950324446027,2
+enzyme_kd_csb334_exp2_20261111,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.016237950324446027,1
 enzyme_kd_csb334_exp2_20261111,PG 18:2_18:2,PG 18:2_18:2@enzyme_kd_csb334_exp2_20261111,PG(18:2_18:2@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
-enzyme_kd_csb334_exp2_20261111,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.017802799603244435,2
+enzyme_kd_csb334_exp2_20261111,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.017802799603244435,1
 enzyme_kd_csb334_exp2_20261111,PG 18:3_22:6,PG 18:3_22:6,PG(18:3_22:6),rt_matched_same_name,,PG 18:3_22:6,True,1.0,0.019805396894104044,1
 enzyme_kd_csb334_exp2_20261111,PG 20:1_22:6,PG 20:1_22:6,PG(20:1_22:6),rt_matched_same_name,,PG 20:1_22:6,True,1.0,0.0,1
-enzyme_kd_csb334_exp2_20261111,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.06530242791745189,2
-enzyme_kd_csb334_exp2_20261111,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.0033008016725202816,2
-enzyme_kd_csb334_exp2_20261111,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.054207254483870426,2
-enzyme_kd_csb334_exp2_20261111,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.08523322330713057,2
+enzyme_kd_csb334_exp2_20261111,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.06530242791745189,1
+enzyme_kd_csb334_exp2_20261111,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.0033008016725202816,1
+enzyme_kd_csb334_exp2_20261111,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.054207254483870426,1
+enzyme_kd_csb334_exp2_20261111,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.08523322330713057,1
 enzyme_kd_csb334_exp2_20261111,PG 22:3_22:6,PG 22:4_22:5,PG(22:4_22:5),rt_matched_renamed,chains,PG 22:4_22:5,True,1.0,0.03625428172787876,1
 enzyme_kd_csb334_exp2_20261111,PG 22:4_22:6,PG 22:4_22:6,PG(22:4_22:6),rt_matched_same_name,,PG 22:4_22:6,True,1.0,0.043297413468721846,1
-enzyme_kd_csb334_exp2_20261111,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.038615093606435835,2
-enzyme_kd_csb334_exp2_20261111,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.06926033629226191,2
+enzyme_kd_csb334_exp2_20261111,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.038615093606435835,1
+enzyme_kd_csb334_exp2_20261111,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.06926033629226191,1
 enzyme_kd_csb334_exp2_20261111,PI 16:0_18:2,PI 16:0_18:2@enzyme_kd_csb334_exp2_20261111,PI(16:0_18:2@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 16:0_18:3,PI 16:0_18:3,PI(16:0_18:3),rt_matched_same_name,,PI 16:0_18:3,True,1.0,0.09944411500895317,1
 enzyme_kd_csb334_exp2_20261111,PI 16:0_19:3,PI 16:0_19:3,PI(16:0_19:3),rt_matched_same_name,,PI 16:0_19:3,True,1.0,0.003160480850242897,1
-enzyme_kd_csb334_exp2_20261111,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.009421046134031774,2
+enzyme_kd_csb334_exp2_20261111,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.009421046134031774,1
 enzyme_kd_csb334_exp2_20261111,PI 16:0_20:5,PI 16:0_20:5,PI(16:0_20:5),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 16:0_22:5,PI 16:0_22:5,PI(16:0_22:5),not_in_fcg,,,False,0.0,,0
-enzyme_kd_csb334_exp2_20261111,PI 16:0_22:6,PI 16:0_22:6,PI(16:0_22:6),rt_matched_same_name,,PI 16:0_22:6,True,1.0,0.02577550586670435,2
+enzyme_kd_csb334_exp2_20261111,PI 16:0_22:6,PI 16:0_22:6,PI(16:0_22:6),rt_matched_same_name,,PI 16:0_22:6,True,1.0,0.02577550586670435,1
 enzyme_kd_csb334_exp2_20261111,PI 16:1_18:1,PI 16:0_18:2,PI(16:0_18:2),rt_matched_renamed,chains,PI 16:0_18:2,True,1.0,0.09919909085290013,1
 enzyme_kd_csb334_exp2_20261111,PI 16:1_20:4,PI 16:1_20:4,PI(16:1_20:4),rt_matched_same_name,,PI 16:1_20:4,True,1.0,0.027338811848782563,1
 enzyme_kd_csb334_exp2_20261111,PI 17:0_20:4,PI 17:0_20:4,PI(17:0_20:4),rt_matched_same_name,,PI 17:0_20:4,True,1.0,0.0014740934922652937,1
@@ -4223,20 +4235,24 @@ enzyme_kd_csb334_exp2_20261111,PI 18:1_19:3,PI 18:1_19:3,PI(18:1_19:3),not_in_fc
 enzyme_kd_csb334_exp2_20261111,PI 18:1_20:3,PI 18:1_20:3,PI(18:1_20:3),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 18:1_20:4,PI 18:1_20:4,PI(18:1_20:4),rt_matched_same_name,,PI 18:1_20:4,True,1.0,0.025659425293608096,1
 enzyme_kd_csb334_exp2_20261111,PI 18:1_22:5,PI 18:1_22:5,PI(18:1_22:5),not_in_fcg,,,False,0.0,,0
-enzyme_kd_csb334_exp2_20261111,PI 18:1_22:6,PI 18:1_22:6,PI(18:1_22:6),rt_matched_same_name,,PI 18:1_22:6,True,1.0,0.04329647725373831,2
+enzyme_kd_csb334_exp2_20261111,PI 18:1_22:6,PI 18:1_22:6,PI(18:1_22:6),rt_matched_same_name,,PI 18:1_22:6,True,1.0,0.04329647725373831,1
 enzyme_kd_csb334_exp2_20261111,PI 18:2_20:4,PI 18:2_20:4,PI(18:2_20:4),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 20:0_20:3,PI 20:0_20:3@enzyme_kd_csb334_exp2_20261111,PI(20:0_20:3@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 20:0_20:4,PI 20:0_20:4,PI(20:0_20:4),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 20:1_20:4,PI 20:1_20:4,PI(20:1_20:4),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 34:2,PI 34:2,PI(34:2),rt_matched_same_name,,PI 34:2,True,1.0,0.010452051533489562,1
+enzyme_kd_csb334_exp2_20261111,PI 34:3,PI 34:3@enzyme_kd_csb334_exp2_20261111,PI(34:3@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 36:1,PI 36:1,PI(36:1),rt_matched_same_name,,PI 36:1,True,1.0,0.059907499032190795,1
 enzyme_kd_csb334_exp2_20261111,PI 36:3,PI 36:3,PI(36:3),rt_matched_same_name,,PI 36:3,True,2.0,0.013202642389782485,1
+enzyme_kd_csb334_exp2_20261111,PI 36:4,PI 36:4,PI(36:4),rt_matched_same_name,,PI 36:4,True,4.0,9.100378809780152e-05,1
 enzyme_kd_csb334_exp2_20261111,PI 37:3,PI 37:3,PI(37:3),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 37:4,PI 37:4,PI(37:4),rt_matched_same_name,,PI 37:4,True,2.0,0.0010910037880972473,1
 enzyme_kd_csb334_exp2_20261111,PI 38:4,PI 38:4,PI(38:4),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PI 38:5,PI 38:5,PI(38:5),rt_matched_same_name,,PI 38:5,True,4.0,0.0005471653969761764,1
+enzyme_kd_csb334_exp2_20261111,PI 38:6,PI 38:6,PI(38:6),rt_matched_same_name,,PI 38:6,True,2.0,0.019468988944829305,1
 enzyme_kd_csb334_exp2_20261111,PI 40:5,PI 40:5,PI(40:5),rt_matched_same_name,,PI 40:5,True,1.0,0.0031630961599776325,1
 enzyme_kd_csb334_exp2_20261111,PI 40:6,PI 40:6,PI(40:6),rt_matched_same_name,,PI 40:6,True,4.0,0.001511884005871142,1
+enzyme_kd_csb334_exp2_20261111,PI 40:7,PI 40:7,PI(40:7),rt_matched_same_name,,PI 40:7,True,2.0,0.04207504887025877,1
 enzyme_kd_csb334_exp2_20261111,PMeOH 16:0_18:1,PMeOH 16:0_18:1,PMeOH(16:0_18:1),rt_matched_same_name,,PMeOH 16:0_18:1,False,1.0,0.01290312207686295,1
 enzyme_kd_csb334_exp2_20261111,PMeOH 16:0_18:2,PMeOH 16:0_18:2,PMeOH(16:0_18:2),rt_matched_same_name,,PMeOH 16:0_18:2,False,1.0,0.0,1
 enzyme_kd_csb334_exp2_20261111,PMeOH 16:0_20:4,PMeOH 16:0_20:4,PMeOH(16:0_20:4),rt_matched_same_name,,PMeOH 16:0_20:4,False,1.0,0.020018980820969923,1
@@ -4250,7 +4266,7 @@ enzyme_kd_csb334_exp2_20261111,PS 16:0_18:2,PS 16:0_18:2,PS(16:0_18:2),rt_matche
 enzyme_kd_csb334_exp2_20261111,PS 16:0_18:3,PS 16:0_18:3,PS(16:0_18:3),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 16:0_20:3,PS 16:0_20:3,PS(16:0_20:3),rt_matched_same_name,,PS 16:0_20:3,True,1.0,0.008483045236186565,1
 enzyme_kd_csb334_exp2_20261111,PS 16:0_20:4,PS 16:0_20:4,PS(16:0_20:4),rt_matched_same_name,,PS 16:0_20:4,True,1.0,0.003043365228326683,1
-enzyme_kd_csb334_exp2_20261111,PS 16:0_22:6,PS 16:0_22:6,PS(16:0_22:6),rt_matched_same_name,,PS 16:0_22:6,True,1.0,0.011078857650499568,2
+enzyme_kd_csb334_exp2_20261111,PS 16:0_22:6,PS 16:0_22:6,PS(16:0_22:6),rt_matched_same_name,,PS 16:0_22:6,True,1.0,0.011078857650499568,1
 enzyme_kd_csb334_exp2_20261111,PS 17:0_20:4,PS 17:0_20:4,PS(17:0_20:4),rt_matched_same_name,,PS 17:0_20:4,True,1.0,0.0045920840369993166,1
 enzyme_kd_csb334_exp2_20261111,PS 18:0_16:1,PS 18:0_16:1,PS(18:0_16:1),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 18:0_18:1,PS 18:0_18:1,PS(18:0_18:1),rt_matched_same_name,,PS 18:0_18:1,True,1.0,0.05168416144843521,1
@@ -4274,6 +4290,7 @@ enzyme_kd_csb334_exp2_20261111,PS 36:4,PS 36:4,PS(36:4),not_in_fcg,,,False,0.0,,
 enzyme_kd_csb334_exp2_20261111,PS 38:3,PS 38:3,PS(38:3),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 38:4,PS 38:4@enzyme_kd_csb334_exp2_20261111,PS(38:4@enzyme_kd_csb334_exp2_20261111),name_conflict,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 38:5,PS 38:5,PS(38:5),not_in_fcg,,,False,0.0,,0
+enzyme_kd_csb334_exp2_20261111,PS 38:6,PS 38:6,PS(38:6),rt_matched_same_name,,PS 38:6,True,2.0,0.010377207089476703,1
 enzyme_kd_csb334_exp2_20261111,PS 40:6,PS 40:6,PS(40:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 40:7,PS 40:7,PS(40:7),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,PS 40:9,PS 40:9,PS(40:9),not_in_fcg,,,False,0.0,,0
@@ -4296,7 +4313,7 @@ enzyme_kd_csb334_exp2_20261111,SM 17:1;O2/16:0,SM 17:1;O2/16:0,SM(17:1;O2/16:0),
 enzyme_kd_csb334_exp2_20261111,SM 17:1;O2/24:1,SM 17:1;O2/24:1,SM(17:1;O2/24:1),rt_matched_same_name,,SM 17:1;O2/24:1,True,1.0,0.0,1
 enzyme_kd_csb334_exp2_20261111,SM 18:0;O2/20:0,SM 18:0;O2/20:0,SM(18:0;O2/20:0),name_untestable,,SM 18:0;O2/20:0,True,0.0,,0
 enzyme_kd_csb334_exp2_20261111,SM 18:0;O2/22:0,SM 18:0;O2/22:0,SM(18:0;O2/22:0),rt_matched_same_name,,SM 18:0;O2/22:0,True,2.0,0.002567849266745026,1
-enzyme_kd_csb334_exp2_20261111,SM 18:1;O2/14:0,SM 18:1;O2/14:0,SM(18:1;O2/14:0),rt_matched_same_name,,SM 18:1;O2/14:0,True,3.0,0.031387785211043406,1
+enzyme_kd_csb334_exp2_20261111,SM 18:1;O2/14:0,SM 18:1;O2/14:0,SM(18:1;O2/14:0),rt_matched_same_name,,SM 18:1;O2/14:0,True,5.0,0.031387785211043406,1
 enzyme_kd_csb334_exp2_20261111,SM 18:1;O2/16:0,SM 18:1;O2/16:0,SM(18:1;O2/16:0),rt_matched_same_name,,SM 18:1;O2/16:0,True,5.0,0.012208587574093155,1
 enzyme_kd_csb334_exp2_20261111,SM 18:1;O2/18:0,SM 18:1;O2/18:0,SM(18:1;O2/18:0),rt_matched_same_name,,SM 18:1;O2/18:0,True,5.0,0.0013522344952752174,1
 enzyme_kd_csb334_exp2_20261111,SM 18:1;O2/20:0,SM 18:1;O2/20:0,SM(18:1;O2/20:0),rt_matched_same_name,,SM 18:1;O2/20:0,True,5.0,0.015330394432934824,1
@@ -4312,7 +4329,6 @@ enzyme_kd_csb334_exp2_20261111,SM 18:2;O2/22:0,SM 18:2;O2/22:0,SM(18:2;O2/22:0),
 enzyme_kd_csb334_exp2_20261111,SM 18:2;O2/23:0,SM 18:2;O2/23:0,SM(18:2;O2/23:0),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,SM 18:2;O2/24:0,SM 18:2;O2/24:0,SM(18:2;O2/24:0),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,SM 18:2;O2/24:1,SM 18:1;O2/24:2,SM(18:1;O2/24:2),rt_matched_renamed,chains,SM 18:1;O2/24:2,True,1.0,0.02700625955551611,1
-enzyme_kd_csb334_exp2_20261111,SM 32:1;O2,SM 32:1;O2,SM(32:1;O2),conflict_target_taken,,,False,0.0,,1
 enzyme_kd_csb334_exp2_20261111,SM 32:2;O2,SM 32:2;O2,SM(32:2;O2),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,SM 34:0;O2,SM 18:0;O2/16:0,SM(18:0;O2/16:0),rt_matched_renamed,chains,SM 18:0;O2/16:0,True,2.0,0.023211258509660965,1
 enzyme_kd_csb334_exp2_20261111,SM 36:0;O2,SM 36:0;O2,SM(36:0;O2),rt_matched_same_name,,SM 36:0;O2,True,1.0,0.01189094601731594,1
@@ -4478,12 +4494,18 @@ enzyme_kd_csb334_exp2_20261111,TG O-20:5_18:1_18:1,TG O-20:5_18:1_18:1,TG(O-20:5
 enzyme_kd_csb334_exp2_20261111,TG O-22:5_16:1_16:1,TG O-22:5_16:1_16:1,TG(O-22:5_16:1_16:1),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb334_exp2_20261111,TG O-22:6_16:0_16:0,TG O-22:6_16:0_16:0,TG(O-22:6_16:0_16:0),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,BMP 16:0_22:6,BMP 16:0_22:6,BMP(16:0_22:6),not_in_fcg,,,False,0.0,,0
+enzyme_kd_csb336_exp4_20261119,BMP 16:1_22:6,BMP 16:1_22:6,BMP(16:1_22:6),rt_matched_same_name,,BMP 16:1_22:6,True,1.0,0.07624018431791565,1
 enzyme_kd_csb336_exp4_20261119,BMP 18:1_18:1,BMP 18:1_18:1,BMP(18:1_18:1),rt_matched_same_name,,BMP 18:1_18:1,True,1.0,0.05913909962135036,1
 enzyme_kd_csb336_exp4_20261119,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.04943233620000123,1
 enzyme_kd_csb336_exp4_20261119,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.022931519698323688,1
+enzyme_kd_csb336_exp4_20261119,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.0,1
+enzyme_kd_csb336_exp4_20261119,BMP 18:3_22:6,BMP 18:3_22:6,BMP(18:3_22:6),rt_matched_same_name,,BMP 18:3_22:6,True,1.0,0.0689680991863437,1
 enzyme_kd_csb336_exp4_20261119,BMP 20:2_22:6,BMP 20:2_22:6,BMP(20:2_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.00077559542771094,1
+enzyme_kd_csb336_exp4_20261119,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.020731237273223485,1
+enzyme_kd_csb336_exp4_20261119,BMP 20:5_22:6,BMP 20:5_22:6,BMP(20:5_22:6),rt_matched_same_name,,BMP 20:5_22:6,True,1.0,0.04449898470703792,1
 enzyme_kd_csb336_exp4_20261119,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.01180228436935618,1
+enzyme_kd_csb336_exp4_20261119,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.03466486333339927,1
 enzyme_kd_csb336_exp4_20261119,CE 18:1,CE 18:1,CE(18:1),rt_matched_same_name,,CE 18:1,True,1.0,0.0801710661627803,1
 enzyme_kd_csb336_exp4_20261119,CE 18:2,CE 18:2@enzyme_kd_csb336_exp4_20261119,CE(18:2@enzyme_kd_csb336_exp4_20261119),name_conflict,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,CE 22:6,CE 22:6,CE(22:6),rt_matched_same_name,,CE 22:6,True,1.0,0.09916028176275121,1
@@ -4727,8 +4749,7 @@ enzyme_kd_csb336_exp4_20261119,LPC 18:0,LPC 18:0,LPC(18:0),rt_matched_same_name,
 enzyme_kd_csb336_exp4_20261119,LPC 18:1,LPC 18:1,LPC(18:1),rt_matched_same_name,,LPC 18:1,True,3.0,0.015353060024495574,1
 enzyme_kd_csb336_exp4_20261119,LPC 18:2,LPC 18:2,LPC(18:2),rt_matched_same_name,,LPC 18:2,True,1.0,0.029487800757221655,1
 enzyme_kd_csb336_exp4_20261119,LPC 18:2/0:0,LPC 18:2/0:0@enzyme_kd_csb336_exp4_20261119,LPC(18:2/0:0@enzyme_kd_csb336_exp4_20261119),conflict_target_taken,,,False,0.0,,2
-enzyme_kd_csb336_exp4_20261119,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,1.0,0.032476802896402784,1
-enzyme_kd_csb336_exp4_20261119,LPC 20:0/0:0,LPC 20:0/0:0,LPC(20:0/0:0),rt_matched_same_name,,LPC 20:0/0:0,True,1.0,0.0035300109561976767,2
+enzyme_kd_csb336_exp4_20261119,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,2.0,0.032476802896402784,2
 enzyme_kd_csb336_exp4_20261119,LPC 20:1,LPC 20:1,LPC(20:1),rt_matched_same_name,,LPC 20:1,True,3.0,0.007877465858974142,1
 enzyme_kd_csb336_exp4_20261119,LPC 20:3,LPC 20:3,LPC(20:3),rt_matched_same_name,,LPC 20:3,True,2.0,0.0,1
 enzyme_kd_csb336_exp4_20261119,LPC 20:4,LPC 20:4,LPC(20:4),rt_matched_same_name,,LPC 20:4,True,1.0,0.033097099569749155,1
@@ -4950,7 +4971,7 @@ enzyme_kd_csb336_exp4_20261119,PG 16:0_18:1,PG 16:0_18:1,PG(16:0_18:1),rt_matche
 enzyme_kd_csb336_exp4_20261119,PG 16:0_18:2,PG 16:0_18:2,PG(16:0_18:2),rt_matched_same_name,,PG 16:0_18:2,True,1.0,0.003939082306024133,1
 enzyme_kd_csb336_exp4_20261119,PG 16:0_22:6,PG 16:0_22:6,PG(16:0_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,PG 16:1_18:2,PG 16:1_18:2@enzyme_kd_csb336_exp4_20261119,PG(16:1_18:2@enzyme_kd_csb336_exp4_20261119),name_conflict,,,False,0.0,,0
-enzyme_kd_csb336_exp4_20261119,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.014786484552174073,2
+enzyme_kd_csb336_exp4_20261119,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.014786484552174073,1
 enzyme_kd_csb336_exp4_20261119,PG 16:2_22:6,PG 16:2_22:6@enzyme_kd_csb336_exp4_20261119,PG(16:2_22:6@enzyme_kd_csb336_exp4_20261119),name_conflict,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,PG 17:1_22:6,PG 17:1_22:6,PG(17:1_22:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,PG 18:0_18:1,PG 18:0_18:1,PG(18:0_18:1),rt_matched_same_name,,PG 18:0_18:1,True,1.0,0.09281824721250032,1
@@ -4964,16 +4985,16 @@ enzyme_kd_csb336_exp4_20261119,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matche
 enzyme_kd_csb336_exp4_20261119,PG 18:1_20:5,PG 18:2_20:4,PG(18:2_20:4),rt_matched_renamed,chains,PG 18:2_20:4,True,1.0,0.04868290407000181,1
 enzyme_kd_csb336_exp4_20261119,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.018598575658428262,1
 enzyme_kd_csb336_exp4_20261119,PG 18:2_18:2,PG 18:2_18:2@enzyme_kd_csb336_exp4_20261119,PG(18:2_18:2@enzyme_kd_csb336_exp4_20261119),name_conflict,,,False,0.0,,0
-enzyme_kd_csb336_exp4_20261119,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.03862164013510666,2
-enzyme_kd_csb336_exp4_20261119,PG 18:3_22:6,PG 18:3_22:6,PG(18:3_22:6),rt_matched_same_name,,PG 18:3_22:6,True,1.0,0.027606185649542758,2
+enzyme_kd_csb336_exp4_20261119,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.03862164013510666,1
+enzyme_kd_csb336_exp4_20261119,PG 18:3_22:6,PG 18:3_22:6,PG(18:3_22:6),rt_matched_same_name,,PG 18:3_22:6,True,1.0,0.027606185649542758,1
 enzyme_kd_csb336_exp4_20261119,PG 20:1_22:6,PG 20:1_22:6,PG(20:1_22:6),rt_matched_same_name,,PG 20:1_22:6,True,1.0,0.003939082306024133,1
 enzyme_kd_csb336_exp4_20261119,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.05307652810246083,1
 enzyme_kd_csb336_exp4_20261119,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.04612031872469807,1
-enzyme_kd_csb336_exp4_20261119,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.051232222177780895,2
-enzyme_kd_csb336_exp4_20261119,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.07853499374804696,2
+enzyme_kd_csb336_exp4_20261119,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.051232222177780895,1
+enzyme_kd_csb336_exp4_20261119,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.07853499374804696,1
 enzyme_kd_csb336_exp4_20261119,PG 22:4_22:6,PG 22:4_22:6,PG(22:4_22:6),rt_matched_same_name,,PG 22:4_22:6,True,1.0,0.04568677303076579,1
 enzyme_kd_csb336_exp4_20261119,PG 22:5_22:6,PG 22:5_22:6@enzyme_kd_csb336_exp4_20261119,PG(22:5_22:6@enzyme_kd_csb336_exp4_20261119),name_conflict,,,False,0.0,,0
-enzyme_kd_csb336_exp4_20261119,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.06273324293290228,2
+enzyme_kd_csb336_exp4_20261119,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.06273324293290228,1
 enzyme_kd_csb336_exp4_20261119,PG 22:6_24:6,PG 22:6_24:6,PG(22:6_24:6),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,PI 16:0_16:1,PI 16:0_16:1,PI(16:0_16:1),not_in_fcg,,,False,0.0,,0
 enzyme_kd_csb336_exp4_20261119,PI 16:0_18:2,PI 16:0_18:2,PI(16:0_18:2),rt_matched_same_name,,PI 16:0_18:2,True,1.0,0.007677184221445477,1
@@ -7650,9 +7671,21 @@ gdx_hormone_csb177,TG O-22:1_18:2_18:2,TG O-22:1_18:2_18:2,TG(O-22:1_18:2_18:2),
 gdx_hormone_csb177,TG O-22:1_18:2_19:0,TG O-22:1_18:2_19:0,TG(O-22:1_18:2_19:0),not_in_fcg,,,False,0.0,,0
 gdx_hormone_csb177,VAE 16:0,VAE 16:0,VAE(16:0),rt_matched_same_name,,VAE 16:0,False,1.0,0.014135986612399926,1
 gdx_hormone_csb177,VAE 16:1,VAE 16:1,VAE(16:1),not_in_fcg,,,False,0.0,,0
+lipid_treatment_csb335_exp3_20261113,BMP 16:0_22:6,BMP 16:0_22:6,BMP(16:0_22:6),not_in_fcg,,,False,0.0,,0
+lipid_treatment_csb335_exp3_20261113,BMP 16:1_22:6,BMP 16:1_22:6,BMP(16:1_22:6),rt_matched_same_name,,BMP 16:1_22:6,True,1.0,0.06864316915900656,1
 lipid_treatment_csb335_exp3_20261113,BMP 18:1_18:1,BMP 18:1_18:1,BMP(18:1_18:1),rt_matched_same_name,,BMP 18:1_18:1,True,1.0,0.01442932534205324,1
 lipid_treatment_csb335_exp3_20261113,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.027475444443531144,1
+lipid_treatment_csb335_exp3_20261113,BMP 18:1_20:4,BMP 18:1_20:4,BMP(18:1_20:4),rt_matched_same_name,,BMP 18:1_20:4,True,1.0,0.015845555309553477,1
+lipid_treatment_csb335_exp3_20261113,BMP 18:1_22:5,BMP 18:1_22:5,BMP(18:1_22:5),rt_matched_same_name,,BMP 18:1_22:5,True,1.0,0.0,1
+lipid_treatment_csb335_exp3_20261113,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.009600112831818192,1
+lipid_treatment_csb335_exp3_20261113,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.01153331598513302,1
+lipid_treatment_csb335_exp3_20261113,BMP 20:2_22:6,BMP 20:4_22:4,BMP(20:4_22:4),rt_matched_renamed,chains,BMP 20:4_22:4,True,1.0,0.08430704841804482,1
+lipid_treatment_csb335_exp3_20261113,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.001007804714714594,1
+lipid_treatment_csb335_exp3_20261113,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.031122976606734076,1
+lipid_treatment_csb335_exp3_20261113,BMP 20:5_22:6,BMP 20:5_22:6,BMP(20:5_22:6),rt_matched_same_name,,BMP 20:5_22:6,True,1.0,0.05913606869481139,1
+lipid_treatment_csb335_exp3_20261113,BMP 22:4_22:6,BMP 22:4_22:6,BMP(22:4_22:6),rt_matched_same_name,,BMP 22:4_22:6,True,1.0,0.012558126098348638,1
 lipid_treatment_csb335_exp3_20261113,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.018929337428882337,1
+lipid_treatment_csb335_exp3_20261113,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.04903376979909954,1
 lipid_treatment_csb335_exp3_20261113,C18-Sphinganine*,C18-Sphinganine*,C18-Sphinganine*,not_in_fcg,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,CAR 16:0,CAR 16:0@lipid_treatment_csb335_exp3_20261113,CAR(16:0@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,CAR 18:0,CAR 18:0@lipid_treatment_csb335_exp3_20261113,CAR(18:0@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
@@ -8022,34 +8055,34 @@ lipid_treatment_csb335_exp3_20261113,PG 16:0_18:1,PG 16:0_18:1,PG(16:0_18:1),rt_
 lipid_treatment_csb335_exp3_20261113,PG 16:0_18:2,PG 16:0_18:2,PG(16:0_18:2),rt_matched_same_name,,PG 16:0_18:2,True,1.0,0.030660438447395966,1
 lipid_treatment_csb335_exp3_20261113,PG 16:0_22:6,PG 16:0_22:6,PG(16:0_22:6),not_in_fcg,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 16:1_18:1,PG 16:1_18:1,PG(16:1_18:1),not_in_fcg,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.011216708388723018,2
+lipid_treatment_csb335_exp3_20261113,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.011216708388723018,1
 lipid_treatment_csb335_exp3_20261113,PG 16:2_22:6,PG 16:2_22:6@lipid_treatment_csb335_exp3_20261113,PG(16:2_22:6@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 18:0_18:1,PG 18:0_18:1,PG(18:0_18:1),rt_matched_same_name,,PG 18:0_18:1,True,1.0,0.07088188329613876,1
 lipid_treatment_csb335_exp3_20261113,PG 18:0_18:2,PG 18:0_18:2,PG(18:0_18:2),rt_matched_same_name,,PG 18:0_18:2,True,1.0,0.05675479647147108,1
-lipid_treatment_csb335_exp3_20261113,PG 18:0_22:6,BMP 18:1_22:5,BMP(18:1_22:5),rt_matched_renamed,class,BMP 18:1_22:5,True,1.0,0.0,1
+lipid_treatment_csb335_exp3_20261113,PG 18:0_22:6,PG 18:0_22:6,PG(18:0_22:6),not_in_fcg,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 18:1_18:1,PG 18:1_18:1,PG(18:1_18:1),not_in_fcg,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 18:1_20:3,PG 18:1_20:3,PG(18:1_20:3),not_in_fcg,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.005141408353033727,2
+lipid_treatment_csb335_exp3_20261113,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.005141408353033727,1
 lipid_treatment_csb335_exp3_20261113,PG 18:1_22:4,PG 18:1_22:4,PG(18:1_22:4),rt_matched_same_name,,PG 18:1_22:4,True,1.0,0.011241844095687181,1
 lipid_treatment_csb335_exp3_20261113,PG 18:1_22:5,PG 18:1_22:5,PG(18:1_22:5),rt_matched_same_name,,PG 18:1_22:5,True,1.0,0.005141408353033727,1
-lipid_treatment_csb335_exp3_20261113,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.006708346887559613,2
+lipid_treatment_csb335_exp3_20261113,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.006708346887559613,1
 lipid_treatment_csb335_exp3_20261113,PG 18:2_18:2,PG 18:2_18:2@lipid_treatment_csb335_exp3_20261113,PG(18:2_18:2@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 18:2_20:4,PG 18:2_20:4,PG(18:2_20:4),rt_matched_same_name,,PG 18:2_20:4,True,1.0,0.024386509859835204,1
-lipid_treatment_csb335_exp3_20261113,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.03450470238055786,2
+lipid_treatment_csb335_exp3_20261113,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.03450470238055786,1
 lipid_treatment_csb335_exp3_20261113,PG 18:3_22:6,PG 18:3_22:6,PG(18:3_22:6),rt_matched_same_name,,PG 18:3_22:6,True,1.0,0.027664406181074214,1
-lipid_treatment_csb335_exp3_20261113,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.06862973160526303,2
-lipid_treatment_csb335_exp3_20261113,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.03091835260211251,2
+lipid_treatment_csb335_exp3_20261113,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.06862973160526303,1
+lipid_treatment_csb335_exp3_20261113,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.03091835260211251,1
 lipid_treatment_csb335_exp3_20261113,PG 20:4_22:5,PG 20:4_22:5@lipid_treatment_csb335_exp3_20261113,PG(20:4_22:5@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.045398660170280075,2
-lipid_treatment_csb335_exp3_20261113,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.07643065652693065,2
-lipid_treatment_csb335_exp3_20261113,PG 22:4_22:6,PG 22:4_22:6,PG(22:4_22:6),rt_matched_same_name,,PG 22:4_22:6,True,1.0,0.036667255725653436,2
+lipid_treatment_csb335_exp3_20261113,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.045398660170280075,1
+lipid_treatment_csb335_exp3_20261113,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.07643065652693065,1
+lipid_treatment_csb335_exp3_20261113,PG 22:4_22:6,PG 22:4_22:6,PG(22:4_22:6),rt_matched_same_name,,PG 22:4_22:6,True,1.0,0.036667255725653436,1
 lipid_treatment_csb335_exp3_20261113,PG 22:5_22:5,PG 22:5_22:5,PG(22:5_22:5),not_in_fcg,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PG 22:5_22:6,PG 22:5_22:6@lipid_treatment_csb335_exp3_20261113,PG(22:5_22:6@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.059765693360215755,2
+lipid_treatment_csb335_exp3_20261113,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.059765693360215755,1
 lipid_treatment_csb335_exp3_20261113,PI 16:0_18:2,PI 16:0_18:2,PI(16:0_18:2),rt_matched_same_name,,PI 16:0_18:2,True,1.0,0.013818903214887324,1
 lipid_treatment_csb335_exp3_20261113,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.001423856116831268,1
 lipid_treatment_csb335_exp3_20261113,PI 16:0_20:5,PI 16:0_20:5,PI(16:0_20:5),not_in_fcg,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PI 16:0_22:6,PI 16:0_22:6,PI(16:0_22:6),rt_matched_same_name,,PI 16:0_22:6,True,1.0,0.014618342312283206,2
+lipid_treatment_csb335_exp3_20261113,PI 16:0_22:6,PI 16:0_22:6,PI(16:0_22:6),rt_matched_same_name,,PI 16:0_22:6,True,1.0,0.014618342312283206,1
 lipid_treatment_csb335_exp3_20261113,PI 17:0_20:4,PI 17:0_20:4,PI(17:0_20:4),rt_matched_same_name,,PI 17:0_20:4,True,1.0,0.0076584137391573215,1
 lipid_treatment_csb335_exp3_20261113,PI 18:0_18:1,PI 18:0_18:1,PI(18:0_18:1),rt_matched_same_name,,PI 18:0_18:1,True,1.0,0.03169930625959322,1
 lipid_treatment_csb335_exp3_20261113,PI 18:0_18:2,PI 18:0_18:2,PI(18:0_18:2),rt_matched_same_name,,PI 18:0_18:2,True,1.0,0.008385719711979434,1
@@ -8077,7 +8110,7 @@ lipid_treatment_csb335_exp3_20261113,PI 36:4,PI 36:4,PI(36:4),rt_matched_same_na
 lipid_treatment_csb335_exp3_20261113,PI 37:4,PI 37:4,PI(37:4),rt_matched_same_name,,PI 37:4,True,2.0,0.009879375187845346,1
 lipid_treatment_csb335_exp3_20261113,PI 38:3,PI 38:3,PI(38:3),rt_matched_same_name,,PI 38:3,True,2.0,0.00031743032597381093,1
 lipid_treatment_csb335_exp3_20261113,PI 38:4,PI 38:4,PI(38:4),not_in_fcg,,,False,0.0,,0
-lipid_treatment_csb335_exp3_20261113,PI 38:5,PI 38:5@lipid_treatment_csb335_exp3_20261113,PI(38:5@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
+lipid_treatment_csb335_exp3_20261113,PI 38:6,PI 38:6,PI(38:6),rt_matched_same_name,,PI 38:6,True,2.0,0.02169284789445461,1
 lipid_treatment_csb335_exp3_20261113,PI 40:5,PI 40:5@lipid_treatment_csb335_exp3_20261113,PI(40:5@lipid_treatment_csb335_exp3_20261113),name_conflict,,,False,0.0,,0
 lipid_treatment_csb335_exp3_20261113,PI 40:6,PI 40:6,PI(40:6),rt_matched_same_name,,PI 40:6,True,4.0,0.006057929494411474,1
 lipid_treatment_csb335_exp3_20261113,PI 40:7,PI 40:7,PI(40:7),rt_matched_same_name,,PI 40:7,True,2.0,0.006057929494411474,1
@@ -9221,6 +9254,14 @@ pnpla3ko_liver_20250424,TG O-22:1_16:0_18:2,TG O-22:1_16:0_18:2,TG(O-22:1_16:0_1
 pnpla3ko_liver_20250424,TG O-22:1_16:0_20:1,TG O-22:1_16:0_20:1,TG(O-22:1_16:0_20:1),not_in_fcg,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,BA 24:1;O3;T,BA 24:1;O3;T@sorted_hepatocytes_exp1_20261106,BA(24:1;O3;T@sorted_hepatocytes_exp1_20261106),name_conflict,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.060241320588707126,1
+sorted_hepatocytes_exp1_20261106,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.03558523408042949,1
+sorted_hepatocytes_exp1_20261106,BMP 18:2_18:2,BMP 18:2_18:2,BMP(18:2_18:2),rt_matched_same_name,,BMP 18:2_18:2,True,1.0,0.030580693826762928,1
+sorted_hepatocytes_exp1_20261106,BMP 18:2_20:4,BMP 18:2_20:4,BMP(18:2_20:4),rt_matched_same_name,,BMP 18:2_20:4,True,1.0,0.01585097373370864,1
+sorted_hepatocytes_exp1_20261106,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.0,1
+sorted_hepatocytes_exp1_20261106,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.0032437795854647067,1
+sorted_hepatocytes_exp1_20261106,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.018750783149911632,1
+sorted_hepatocytes_exp1_20261106,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.010252932507438278,1
+sorted_hepatocytes_exp1_20261106,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.032648409726255045,1
 sorted_hepatocytes_exp1_20261106,CAR 14:0,CAR 14:0,CAR(14:0),rt_matched_same_name,,CAR 14:0,False,1.0,0.0050870891093810905,1
 sorted_hepatocytes_exp1_20261106,CAR 16:0,CAR 16:0@sorted_hepatocytes_exp1_20261106,CAR(16:0@sorted_hepatocytes_exp1_20261106),name_conflict,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,CAR 16:1,CAR 16:1,CAR(16:1),rt_matched_same_name,,CAR 16:1,False,1.0,0.006716166946021035,1
@@ -9439,8 +9480,7 @@ sorted_hepatocytes_exp1_20261106,LPC 18:2,LPC 18:2,LPC(18:2),rt_matched_same_nam
 sorted_hepatocytes_exp1_20261106,LPC 18:2/0:0,LPC 18:2/0:0@sorted_hepatocytes_exp1_20261106,LPC(18:2/0:0@sorted_hepatocytes_exp1_20261106),conflict_target_taken,,,False,0.0,,2
 sorted_hepatocytes_exp1_20261106,LPC 18:3,LPC 18:3,LPC(18:3),rt_matched_same_name,,LPC 18:3,True,1.0,0.03611437242618437,1
 sorted_hepatocytes_exp1_20261106,LPC 19:0,LPC 19:0,LPC(19:0),rt_matched_same_name,,LPC 19:0,True,3.0,0.010823760891560036,1
-sorted_hepatocytes_exp1_20261106,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,2.0,0.020442332724124157,2
-sorted_hepatocytes_exp1_20261106,LPC 20:0/0:0,LPC 20:0/0:0@sorted_hepatocytes_exp1_20261106,LPC(20:0/0:0@sorted_hepatocytes_exp1_20261106),conflict_target_taken,,,False,0.0,,2
+sorted_hepatocytes_exp1_20261106,LPC 20:0,LPC 20:0,LPC(20:0),rt_matched_same_name,,LPC 20:0,True,3.0,0.020442332724124157,2
 sorted_hepatocytes_exp1_20261106,LPC 20:1,LPC 20:1,LPC(20:1),rt_matched_same_name,,LPC 20:1,True,3.0,0.0,1
 sorted_hepatocytes_exp1_20261106,LPC 20:3,LPC 20:3,LPC(20:3),rt_matched_same_name,,LPC 20:3,True,2.0,0.001944805965449034,1
 sorted_hepatocytes_exp1_20261106,LPC 20:4,LPC 20:4,LPC(20:4),rt_matched_same_name,,LPC 20:4,True,1.0,0.027021643143215576,1
@@ -9521,7 +9561,7 @@ sorted_hepatocytes_exp1_20261106,PC 18:1_20:4,PC 18:1_20:4,PC(18:1_20:4),rt_matc
 sorted_hepatocytes_exp1_20261106,PC 18:1_22:3;O,PC 18:1_22:3;O,PC(18:1_22:3;O),rt_matched_same_name,,PC 18:1_22:3;O,True,1.0,0.01836158582614661,1
 sorted_hepatocytes_exp1_20261106,PC 18:1_22:6,PC 18:1_22:6,PC(18:1_22:6),rt_matched_same_name,,PC 18:1_22:6,True,5.0,0.027177436926748927,1
 sorted_hepatocytes_exp1_20261106,PC 18:3_20:5,PC 18:3_20:5,PC(18:3_20:5),rt_matched_same_name,,PC 18:3_20:5,True,1.0,0.0699923535212118,1
-sorted_hepatocytes_exp1_20261106,PC 18:3_22:6,PC 18:3_22:6,PC(18:3_22:6),not_in_fcg,,,False,0.0,,0
+sorted_hepatocytes_exp1_20261106,PC 18:3_22:6,PC 20:4_20:5,PC(20:4_20:5),rt_matched_renamed,chains,PC 20:4_20:5,True,2.0,0.08852499082781787,1
 sorted_hepatocytes_exp1_20261106,PC 19:0_18:1,PC 19:0_18:1,PC(19:0_18:1),rt_matched_same_name,,PC 19:0_18:1,True,1.0,0.033041015845514776,1
 sorted_hepatocytes_exp1_20261106,PC 19:0_18:2,PC 19:0_18:2,PC(19:0_18:2),rt_matched_same_name,,PC 19:0_18:2,True,5.0,0.014074565074588402,1
 sorted_hepatocytes_exp1_20261106,PC 19:0_20:3,PC 19:0_20:3,PC(19:0_20:3),rt_matched_same_name,,PC 19:0_20:3,True,1.0,0.0004206993284460725,1
@@ -9557,7 +9597,6 @@ sorted_hepatocytes_exp1_20261106,PC 38:2,PC 18:1_20:1,PC(18:1_20:1),rt_matched_r
 sorted_hepatocytes_exp1_20261106,PC 38:7,PC 16:1_22:6,PC(16:1_22:6),rt_matched_renamed,chains,PC 16:1_22:6,True,1.0,0.03741371750993783,1
 sorted_hepatocytes_exp1_20261106,PC 39:4,PC 39:4,PC(39:4),conflict_target_taken,,,False,0.0,,1
 sorted_hepatocytes_exp1_20261106,PC 40:4,PC 18:0_22:4,PC(18:0_22:4),rt_matched_renamed,chains,PC 18:0_22:4,True,2.0,0.012230652702834272,1
-sorted_hepatocytes_exp1_20261106,PC 40:9,PC 20:4_20:5,PC(20:4_20:5),rt_matched_renamed,chains,PC 20:4_20:5,True,2.0,0.08852499082781787,1
 sorted_hepatocytes_exp1_20261106,PC 42:4,PC 42:4,PC(42:4),rt_matched_same_name,,PC 42:4,True,1.0,0.001767285274072522,1
 sorted_hepatocytes_exp1_20261106,PC O-16:0_16:0,PC O-16:0_16:0,PC(O-16:0_16:0),rt_matched_same_name,,PC O-16:0_16:0,True,2.0,0.05809283203928822,1
 sorted_hepatocytes_exp1_20261106,PC O-16:0_20:4,PC O-16:0_20:4,PC(O-16:0_20:4),rt_matched_same_name,,PC O-16:0_20:4,True,2.0,0.010903510598168631,1
@@ -9685,19 +9724,19 @@ sorted_hepatocytes_exp1_20261106,PG 18:1_18:2,PG 18:1_18:2@sorted_hepatocytes_ex
 sorted_hepatocytes_exp1_20261106,PG 18:1_20:3,PG 18:1_20:3,PG(18:1_20:3),not_in_fcg,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.010000385463832862,1
 sorted_hepatocytes_exp1_20261106,PG 18:1_22:5,PG 18:1_22:5,PG(18:1_22:5),rt_matched_same_name,,PG 18:1_22:5,True,1.0,0.0016864773151697987,1
-sorted_hepatocytes_exp1_20261106,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.0,2
-sorted_hepatocytes_exp1_20261106,PG 18:2_18:2,PG 18:2_18:2,PG(18:2_18:2),rt_matched_same_name,,PG 18:2_18:2,True,1.0,0.001581659071546171,2
+sorted_hepatocytes_exp1_20261106,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.0,1
+sorted_hepatocytes_exp1_20261106,PG 18:2_18:2,PG 18:2_18:2,PG(18:2_18:2),rt_matched_same_name,,PG 18:2_18:2,True,1.0,0.001581659071546171,1
 sorted_hepatocytes_exp1_20261106,PG 18:2_18:3,PG 18:2_18:3,PG(18:2_18:3),rt_matched_same_name,,PG 18:2_18:3,True,1.0,0.02152821744307648,1
-sorted_hepatocytes_exp1_20261106,PG 18:2_20:4,PG 18:2_20:4,PG(18:2_20:4),rt_matched_same_name,,PG 18:2_20:4,True,1.0,0.015975983273466554,2
-sorted_hepatocytes_exp1_20261106,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.027362860126458832,2
+sorted_hepatocytes_exp1_20261106,PG 18:2_20:4,PG 18:2_20:4,PG(18:2_20:4),rt_matched_same_name,,PG 18:2_20:4,True,1.0,0.015975983273466554,1
+sorted_hepatocytes_exp1_20261106,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.027362860126458832,1
 sorted_hepatocytes_exp1_20261106,PG 18:3_22:6,PG 18:3_22:6,PG(18:3_22:6),rt_matched_same_name,,PG 18:3_22:6,True,1.0,0.04903450390394665,1
-sorted_hepatocytes_exp1_20261106,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.034811179982774054,2
+sorted_hepatocytes_exp1_20261106,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.034811179982774054,1
 sorted_hepatocytes_exp1_20261106,PG 20:4_22:4,PG 20:4_22:4,PG(20:4_22:4),rt_matched_same_name,,PG 20:4_22:4,True,1.0,0.033549615024317914,1
-sorted_hepatocytes_exp1_20261106,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.035643001410123554,2
+sorted_hepatocytes_exp1_20261106,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.035643001410123554,1
 sorted_hepatocytes_exp1_20261106,PG 20:5_22:6,PG 20:5_22:6,PG(20:5_22:6),rt_matched_same_name,,PG 20:5_22:6,True,1.0,0.06013861590819597,1
 sorted_hepatocytes_exp1_20261106,PG 22:4_22:6,PG 22:4_22:6,PG(22:4_22:6),rt_matched_same_name,,PG 22:4_22:6,True,1.0,0.030872109235408896,1
-sorted_hepatocytes_exp1_20261106,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.023868079615776416,2
-sorted_hepatocytes_exp1_20261106,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.04930537529804524,2
+sorted_hepatocytes_exp1_20261106,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.023868079615776416,1
+sorted_hepatocytes_exp1_20261106,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.04930537529804524,1
 sorted_hepatocytes_exp1_20261106,PI 15:0_20:4,PI 15:0_20:4,PI(15:0_20:4),rt_matched_same_name,,PI 15:0_20:4,True,1.0,0.009001043596025687,1
 sorted_hepatocytes_exp1_20261106,PI 16:0_18:2,PI 16:0_18:2,PI(16:0_18:2),rt_matched_same_name,,PI 16:0_18:2,True,1.0,0.013862035508294984,1
 sorted_hepatocytes_exp1_20261106,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.0024281290458229854,1
@@ -9709,7 +9748,7 @@ sorted_hepatocytes_exp1_20261106,PI 17:0_20:3,PI 17:0_20:3,PI(17:0_20:3),rt_matc
 sorted_hepatocytes_exp1_20261106,PI 17:0_20:4,PI 17:0_20:4,PI(17:0_20:4),rt_matched_same_name,,PI 17:0_20:4,True,1.0,0.007267540215896123,1
 sorted_hepatocytes_exp1_20261106,PI 17:0_22:6,PI 17:0_22:6,PI(17:0_22:6),rt_matched_same_name,,PI 17:0_22:6,True,1.0,0.0445279660421424,1
 sorted_hepatocytes_exp1_20261106,PI 17:1_18:2,PI 17:1_18:2,PI(17:1_18:2),not_in_fcg,,,False,0.0,,0
-sorted_hepatocytes_exp1_20261106,PI 17:1_20:4,PI 17:1_20:4,PI(17:1_20:4),rt_matched_same_name,,PI 17:1_20:4,True,1.0,0.0024281290458229854,2
+sorted_hepatocytes_exp1_20261106,PI 17:1_20:4,PI 17:1_20:4,PI(17:1_20:4),rt_matched_same_name,,PI 17:1_20:4,True,1.0,0.0024281290458229854,1
 sorted_hepatocytes_exp1_20261106,PI 18:0_18:2,PI 18:0_18:2,PI(18:0_18:2),rt_matched_same_name,,PI 18:0_18:2,True,1.0,0.020663540464500946,1
 sorted_hepatocytes_exp1_20261106,PI 18:0_20:2,PI 18:0_20:2@sorted_hepatocytes_exp1_20261106,PI(18:0_20:2@sorted_hepatocytes_exp1_20261106),name_conflict,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PI 18:0_20:3,PI 18:0_20:3,PI(18:0_20:3),rt_matched_same_name,,PI 18:0_20:3,True,1.0,0.009731579617730107,1
@@ -9732,6 +9771,7 @@ sorted_hepatocytes_exp1_20261106,PI 36:2,PI 36:2,PI(36:2),rt_matched_same_name,,
 sorted_hepatocytes_exp1_20261106,PI 36:3,PI 36:3@sorted_hepatocytes_exp1_20261106,PI(36:3@sorted_hepatocytes_exp1_20261106),name_conflict,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PI 36:4,PI 36:4,PI(36:4),rt_matched_same_name,,PI 36:4,True,2.0,0.001634265593276854,1
 sorted_hepatocytes_exp1_20261106,PI 37:4,PI 37:4,PI(37:4),rt_matched_same_name,,PI 37:4,True,2.0,0.00569949973887722,1
+sorted_hepatocytes_exp1_20261106,PI 37:5,PI 37:5,PI(37:5),rt_matched_same_name,,PI 37:5,True,1.0,0.005746355953551788,1
 sorted_hepatocytes_exp1_20261106,PI 38:3,PI 38:3,PI(38:3),rt_matched_same_name,,PI 38:3,True,2.0,0.011218396726025023,1
 sorted_hepatocytes_exp1_20261106,PI 38:4,PI 38:4,PI(38:4),not_in_fcg,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PI 38:5,PI 38:5,PI(38:5),rt_matched_same_name,,PI 38:5,True,4.0,0.006920825215609425,1
@@ -9765,6 +9805,7 @@ sorted_hepatocytes_exp1_20261106,PS 20:0_22:6,PS 20:0_22:6,PS(20:0_22:6),rt_matc
 sorted_hepatocytes_exp1_20261106,PS 20:1_22:6,PS 20:1_22:6,PS(20:1_22:6),rt_matched_same_name,,PS 20:1_22:6,True,1.0,0.005693903127333366,1
 sorted_hepatocytes_exp1_20261106,PS 20:4_22:6,PS 20:4_22:6,PS(20:4_22:6),rt_matched_same_name,,PS 20:4_22:6,True,1.0,0.056557074958787534,1
 sorted_hepatocytes_exp1_20261106,PS 36:4,PS 36:4,PS(36:4),not_in_fcg,,,False,0.0,,0
+sorted_hepatocytes_exp1_20261106,PS 36:5,PS 36:5,PS(36:5),not_in_fcg,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PS 38:4,PS 38:4@sorted_hepatocytes_exp1_20261106,PS(38:4@sorted_hepatocytes_exp1_20261106),name_conflict,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PS 38:5,PS 38:5,PS(38:5),not_in_fcg,,,False,0.0,,0
 sorted_hepatocytes_exp1_20261106,PS 38:6,PS 38:6,PS(38:6),rt_matched_same_name,,PS 38:6,True,2.0,0.0069856779392931945,1
@@ -10016,11 +10057,21 @@ sorted_hepatocytes_exp1_20261106,TG O-18:0_16:0_18:1,TG O-18:0_16:0_18:1,TG(O-18
 sorted_hepatocytes_exp1_20261106,TG O-18:1_16:0_16:0,TG O-18:0_16:0_16:1,TG(O-18:0_16:0_16:1),rt_matched_renamed,chains,TG O-18:0_16:0_16:1,True,2.0,0.04193685758531135,1
 sorted_hepatocytes_exp1_20261106,TG O-18:1_16:0_18:1,TG O-18:1_16:0_18:1,TG(O-18:1_16:0_18:1),rt_matched_same_name,,TG O-18:1_16:0_18:1,True,2.0,0.012931672806168026,1
 sorted_hepatocytes_exp1_20261106,TG O-18:1_16:0_18:2,TG O-18:1_16:0_18:2,TG(O-18:1_16:0_18:2),rt_matched_same_name,,TG O-18:1_16:0_18:2,True,2.0,0.0007231852716649279,1
+transfections_hepatocytes_20250319,BMP 16:0_22:6,BMP 16:0_22:6,BMP(16:0_22:6),not_in_fcg,,,False,0.0,,0
+transfections_hepatocytes_20250319,BMP 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_same_name,,BMP 16:1_18:1,True,1.0,0.00042725330740889245,1
+transfections_hepatocytes_20250319,BMP 16:1_22:6,BMP 16:1_22:6,BMP(16:1_22:6),rt_matched_same_name,,BMP 16:1_22:6,True,1.0,0.023239975513060396,1
 transfections_hepatocytes_20250319,BMP 18:1_18:1,BMP 18:1_18:1,BMP(18:1_18:1),rt_matched_same_name,,BMP 18:1_18:1,True,1.0,0.00042725330740889245,1
 transfections_hepatocytes_20250319,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.029403085191971268,1
 transfections_hepatocytes_20250319,BMP 18:1_20:2,BMP 18:1_20:2,BMP(18:1_20:2),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250319,BMP 18:1_20:3,BMP 18:1_20:3,BMP(18:1_20:3),rt_matched_same_name,,BMP 18:1_20:3,True,1.0,0.04745725375231566,1
+transfections_hepatocytes_20250319,BMP 18:1_20:4,BMP 18:1_20:4,BMP(18:1_20:4),rt_matched_same_name,,BMP 18:1_20:4,True,1.0,0.014575828516483424,1
 transfections_hepatocytes_20250319,BMP 18:1_22:5,BMP 18:1_22:5,BMP(18:1_22:5),rt_matched_same_name,,BMP 18:1_22:5,True,1.0,0.016542746247684398,1
+transfections_hepatocytes_20250319,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.017297435177342335,1
+transfections_hepatocytes_20250319,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.0005640419571159572,1
+transfections_hepatocytes_20250319,BMP 20:2_22:6,BMP 20:4_22:4,BMP(20:4_22:4),rt_matched_renamed,chains,BMP 20:4_22:4,True,1.0,0.06978351693186294,1
+transfections_hepatocytes_20250319,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.02266092633485825,1
+transfections_hepatocytes_20250319,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.03449118271875401,1
+transfections_hepatocytes_20250319,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.046455678909544024,1
 transfections_hepatocytes_20250319,CAR 11:0,CAR 11:0,CAR(11:0),rt_matched_same_name,,CAR 11:0,False,1.0,0.010771647675067483,1
 transfections_hepatocytes_20250319,CL 16:0_16:1_18:1_18:2,CL 16:0_18:1_16:1_18:2,CL(16:0_18:1_16:1_18:2),rt_matched_renamed,chains,CL 16:0_18:1_16:1_18:2,True,2.0,0.01629846554436462,1
 transfections_hepatocytes_20250319,CL 16:0_18:1_16:0_18:1,CL 16:0_18:1_16:0_18:1,CL(16:0_18:1_16:0_18:1),rt_matched_same_name,,CL 16:0_18:1_16:0_18:1,True,2.0,0.026187161399872566,1
@@ -10205,23 +10256,23 @@ transfections_hepatocytes_20250319,PE O-18:2_20:4,PE O-18:2_20:4,PE(O-18:2_20:4)
 transfections_hepatocytes_20250319,PE O-18:2_22:6,PE O-18:2_22:6,PE(O-18:2_22:6),rt_matched_same_name,,PE O-18:2_22:6,True,2.0,0.0007390671765116208,1
 transfections_hepatocytes_20250319,PG 16:0_18:1,PG 16:0_18:1,PG(16:0_18:1),rt_matched_same_name,,PG 16:0_18:1,True,1.0,0.01152671419082496,1
 transfections_hepatocytes_20250319,PG 16:0_22:6,PG 16:0_22:6,PG(16:0_22:6),not_in_fcg,,,False,0.0,,0
-transfections_hepatocytes_20250319,PG 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_renamed,class,BMP 16:1_18:1,True,1.0,0.00042725330740889245,1
-transfections_hepatocytes_20250319,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.0065358257869981284,2
+transfections_hepatocytes_20250319,PG 16:1_18:1,PG 16:1_18:1,PG(16:1_18:1),not_in_fcg,,,False,0.0,,0
+transfections_hepatocytes_20250319,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.0065358257869981284,1
 transfections_hepatocytes_20250319,PG 18:0_18:1,PG 18:0_18:1,PG(18:0_18:1),rt_matched_same_name,,PG 18:0_18:1,True,1.0,0.03416600103899403,1
 transfections_hepatocytes_20250319,PG 18:1_18:1,PG 18:1_18:1,PG(18:1_18:1),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250319,PG 18:1_18:2,PG 18:1_18:2,PG(18:1_18:2),rt_matched_same_name,,PG 18:1_18:2,True,1.0,0.033445711634803865,1
 transfections_hepatocytes_20250319,PG 18:1_20:2,PG 18:1_20:2,PG(18:1_20:2),rt_matched_same_name,,PG 18:1_20:2,True,1.0,0.024351623651715282,1
 transfections_hepatocytes_20250319,PG 18:1_20:3,PG 18:1_20:3,PG(18:1_20:3),not_in_fcg,,,False,0.0,,0
-transfections_hepatocytes_20250319,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.0,2
+transfections_hepatocytes_20250319,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.0,1
 transfections_hepatocytes_20250319,PG 18:1_22:5,PG 18:1_22:5,PG(18:1_22:5),rt_matched_same_name,,PG 18:1_22:5,True,1.0,0.013361212419607416,1
-transfections_hepatocytes_20250319,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.005711683522160116,2
+transfections_hepatocytes_20250319,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.005711683522160116,1
 transfections_hepatocytes_20250319,PG 18:2_18:2,PG 18:2_18:2@transfections_hepatocytes_20250319,PG(18:2_18:2@transfections_hepatocytes_20250319),name_conflict,,,False,0.0,,0
-transfections_hepatocytes_20250319,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.0012571982621706335,2
-transfections_hepatocytes_20250319,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.08214343024531351,2
-transfections_hepatocytes_20250319,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.02096950879691356,2
+transfections_hepatocytes_20250319,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.0012571982621706335,1
+transfections_hepatocytes_20250319,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.08214343024531351,1
+transfections_hepatocytes_20250319,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.02096950879691356,1
 transfections_hepatocytes_20250319,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.0263384931625896,1
-transfections_hepatocytes_20250319,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.015114026004701409,2
-transfections_hepatocytes_20250319,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.03304748385201883,2
+transfections_hepatocytes_20250319,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.015114026004701409,1
+transfections_hepatocytes_20250319,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.03304748385201883,1
 transfections_hepatocytes_20250319,PI 16:0_18:2,PI 16:0_18:2,PI(16:0_18:2),rt_matched_same_name,,PI 16:0_18:2,True,1.0,0.0,1
 transfections_hepatocytes_20250319,PI 16:0_20:3,PI 16:0_20:3,PI(16:0_20:3),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250319,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.002984896314193075,1
@@ -10412,11 +10463,21 @@ transfections_hepatocytes_20250319,TG O-18:1_18:1_18:1,TG O-18:0_18:1_18:2,TG(O-
 transfections_hepatocytes_20250319,TG O-18:1_18:1_20:1,TG O-18:1_18:1_20:1,TG(O-18:1_18:1_20:1),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250319,TG O-18:1_18:1_22:6,TG O-18:1_18:1_22:6,TG(O-18:1_18:1_22:6),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250319,TG O-20:5_18:1_18:1,TG O-20:5_18:1_18:1,TG(O-20:5_18:1_18:1),not_in_fcg,,,False,0.0,,0
+transfections_hepatocytes_20250325,BMP 16:0_22:6,BMP 16:0_22:6,BMP(16:0_22:6),not_in_fcg,,,False,0.0,,0
+transfections_hepatocytes_20250325,BMP 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_same_name,,BMP 16:1_18:1,True,1.0,0.00042725330740889245,1
+transfections_hepatocytes_20250325,BMP 16:1_22:6,BMP 16:1_22:6,BMP(16:1_22:6),rt_matched_same_name,,BMP 16:1_22:6,True,1.0,0.023239975513060396,1
 transfections_hepatocytes_20250325,BMP 18:1_18:1,BMP 18:1_18:1,BMP(18:1_18:1),rt_matched_same_name,,BMP 18:1_18:1,True,1.0,0.00042725330740889245,1
 transfections_hepatocytes_20250325,BMP 18:1_18:2,BMP 18:1_18:2,BMP(18:1_18:2),rt_matched_same_name,,BMP 18:1_18:2,True,1.0,0.029403085191971268,1
 transfections_hepatocytes_20250325,BMP 18:1_20:2,BMP 18:1_20:2,BMP(18:1_20:2),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250325,BMP 18:1_20:3,BMP 18:1_20:3,BMP(18:1_20:3),rt_matched_same_name,,BMP 18:1_20:3,True,1.0,0.04745725375231566,1
+transfections_hepatocytes_20250325,BMP 18:1_20:4,BMP 18:1_20:4,BMP(18:1_20:4),rt_matched_same_name,,BMP 18:1_20:4,True,1.0,0.014575828516483424,1
 transfections_hepatocytes_20250325,BMP 18:1_22:5,BMP 18:1_22:5,BMP(18:1_22:5),rt_matched_same_name,,BMP 18:1_22:5,True,1.0,0.016542746247684398,1
+transfections_hepatocytes_20250325,BMP 18:1_22:6,BMP 18:1_22:6,BMP(18:1_22:6),rt_matched_same_name,,BMP 18:1_22:6,True,1.0,0.017297435177342335,1
+transfections_hepatocytes_20250325,BMP 18:2_22:6,BMP 18:2_22:6,BMP(18:2_22:6),rt_matched_same_name,,BMP 18:2_22:6,True,1.0,0.0005640419571159572,1
+transfections_hepatocytes_20250325,BMP 20:2_22:6,BMP 20:4_22:4,BMP(20:4_22:4),rt_matched_renamed,chains,BMP 20:4_22:4,True,1.0,0.06978351693186294,1
+transfections_hepatocytes_20250325,BMP 20:3_22:6,BMP 20:3_22:6,BMP(20:3_22:6),rt_matched_same_name,,BMP 20:3_22:6,True,1.0,0.02266092633485825,1
+transfections_hepatocytes_20250325,BMP 22:5_22:6,BMP 22:5_22:6,BMP(22:5_22:6),rt_matched_same_name,,BMP 22:5_22:6,True,1.0,0.03449118271875401,1
+transfections_hepatocytes_20250325,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.046455678909544024,1
 transfections_hepatocytes_20250325,CAR 11:0,CAR 11:0,CAR(11:0),rt_matched_same_name,,CAR 11:0,False,1.0,0.010771647675067483,1
 transfections_hepatocytes_20250325,CL 16:0_16:1_18:1_18:2,CL 16:0_18:1_16:1_18:2,CL(16:0_18:1_16:1_18:2),rt_matched_renamed,chains,CL 16:0_18:1_16:1_18:2,True,2.0,0.01629846554436462,1
 transfections_hepatocytes_20250325,CL 16:0_18:1_16:0_18:1,CL 16:0_18:1_16:0_18:1,CL(16:0_18:1_16:0_18:1),rt_matched_same_name,,CL 16:0_18:1_16:0_18:1,True,2.0,0.026187161399872566,1
@@ -10601,23 +10662,23 @@ transfections_hepatocytes_20250325,PE O-18:2_20:4,PE O-18:2_20:4,PE(O-18:2_20:4)
 transfections_hepatocytes_20250325,PE O-18:2_22:6,PE O-18:2_22:6,PE(O-18:2_22:6),rt_matched_same_name,,PE O-18:2_22:6,True,2.0,0.0007390671765116208,1
 transfections_hepatocytes_20250325,PG 16:0_18:1,PG 16:0_18:1,PG(16:0_18:1),rt_matched_same_name,,PG 16:0_18:1,True,1.0,0.01152671419082496,1
 transfections_hepatocytes_20250325,PG 16:0_22:6,PG 16:0_22:6,PG(16:0_22:6),not_in_fcg,,,False,0.0,,0
-transfections_hepatocytes_20250325,PG 16:1_18:1,BMP 16:1_18:1,BMP(16:1_18:1),rt_matched_renamed,class,BMP 16:1_18:1,True,1.0,0.00042725330740889245,1
-transfections_hepatocytes_20250325,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.0065358257869981284,2
+transfections_hepatocytes_20250325,PG 16:1_18:1,PG 16:1_18:1,PG(16:1_18:1),not_in_fcg,,,False,0.0,,0
+transfections_hepatocytes_20250325,PG 16:1_22:6,PG 16:1_22:6,PG(16:1_22:6),rt_matched_same_name,,PG 16:1_22:6,True,1.0,0.0065358257869981284,1
 transfections_hepatocytes_20250325,PG 18:0_18:1,PG 18:0_18:1,PG(18:0_18:1),rt_matched_same_name,,PG 18:0_18:1,True,1.0,0.03416600103899403,1
 transfections_hepatocytes_20250325,PG 18:1_18:1,PG 18:1_18:1,PG(18:1_18:1),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250325,PG 18:1_18:2,PG 18:1_18:2,PG(18:1_18:2),rt_matched_same_name,,PG 18:1_18:2,True,1.0,0.033445711634803865,1
 transfections_hepatocytes_20250325,PG 18:1_20:2,PG 18:1_20:2,PG(18:1_20:2),rt_matched_same_name,,PG 18:1_20:2,True,1.0,0.024351623651715282,1
 transfections_hepatocytes_20250325,PG 18:1_20:3,PG 18:1_20:3,PG(18:1_20:3),not_in_fcg,,,False,0.0,,0
-transfections_hepatocytes_20250325,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.0,2
+transfections_hepatocytes_20250325,PG 18:1_20:4,PG 18:1_20:4,PG(18:1_20:4),rt_matched_same_name,,PG 18:1_20:4,True,1.0,0.0,1
 transfections_hepatocytes_20250325,PG 18:1_22:5,PG 18:1_22:5,PG(18:1_22:5),rt_matched_same_name,,PG 18:1_22:5,True,1.0,0.013361212419607416,1
-transfections_hepatocytes_20250325,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.005711683522160116,2
+transfections_hepatocytes_20250325,PG 18:1_22:6,PG 18:1_22:6,PG(18:1_22:6),rt_matched_same_name,,PG 18:1_22:6,True,1.0,0.005711683522160116,1
 transfections_hepatocytes_20250325,PG 18:2_18:2,PG 18:2_18:2@transfections_hepatocytes_20250319,PG(18:2_18:2@transfections_hepatocytes_20250319),name_conflict,,,False,0.0,,0
-transfections_hepatocytes_20250325,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.0012571982621706335,2
-transfections_hepatocytes_20250325,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.08214343024531351,2
-transfections_hepatocytes_20250325,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.02096950879691356,2
+transfections_hepatocytes_20250325,PG 18:2_22:6,PG 18:2_22:6,PG(18:2_22:6),rt_matched_same_name,,PG 18:2_22:6,True,1.0,0.0012571982621706335,1
+transfections_hepatocytes_20250325,PG 20:2_22:6,PG 20:4_22:4,PG(20:4_22:4),rt_matched_renamed,chains,PG 20:4_22:4,True,1.0,0.08214343024531351,1
+transfections_hepatocytes_20250325,PG 20:3_22:6,PG 20:4_22:5,PG(20:4_22:5),rt_matched_renamed,chains,PG 20:4_22:5,True,1.0,0.02096950879691356,1
 transfections_hepatocytes_20250325,PG 20:4_22:6,PG 20:4_22:6,PG(20:4_22:6),rt_matched_same_name,,PG 20:4_22:6,True,1.0,0.0263384931625896,1
-transfections_hepatocytes_20250325,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.015114026004701409,2
-transfections_hepatocytes_20250325,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.03304748385201883,2
+transfections_hepatocytes_20250325,PG 22:5_22:6,PG 22:5_22:6,PG(22:5_22:6),rt_matched_same_name,,PG 22:5_22:6,True,1.0,0.015114026004701409,1
+transfections_hepatocytes_20250325,PG 22:6_22:6,PG 22:6_22:6,PG(22:6_22:6),rt_matched_same_name,,PG 22:6_22:6,True,1.0,0.03304748385201883,1
 transfections_hepatocytes_20250325,PI 16:0_18:2,PI 16:0_18:2,PI(16:0_18:2),rt_matched_same_name,,PI 16:0_18:2,True,1.0,0.0,1
 transfections_hepatocytes_20250325,PI 16:0_20:3,PI 16:0_20:3,PI(16:0_20:3),not_in_fcg,,,False,0.0,,0
 transfections_hepatocytes_20250325,PI 16:0_20:4,PI 16:0_20:4,PI(16:0_20:4),rt_matched_same_name,,PI 16:0_20:4,True,1.0,0.002984896314193075,1
@@ -11400,6 +11461,7 @@ xx_vs_xo_20260619,BMP 20:4_22:4,BMP 20:4_22:4,BMP(20:4_22:4),rt_matched_same_nam
 xx_vs_xo_20260619,BMP 20:4_22:6,BMP 20:4_22:6,BMP(20:4_22:6),rt_matched_same_name,,BMP 20:4_22:6,True,1.0,0.03026454110308109,1
 xx_vs_xo_20260619,BMP 20:5_22:6,BMP 20:5_22:6,BMP(20:5_22:6),rt_matched_same_name,,BMP 20:5_22:6,True,1.0,0.053125349204104305,1
 xx_vs_xo_20260619,BMP 22:4_22:6,BMP 22:4_22:6,BMP(22:4_22:6),rt_matched_same_name,,BMP 22:4_22:6,True,1.0,0.005288984124967422,1
+xx_vs_xo_20260619,BMP 22:5_22:6,BMP 22:5_22:6@xx_vs_xo_20260619,BMP(22:5_22:6@xx_vs_xo_20260619),name_conflict,,,False,0.0,,0
 xx_vs_xo_20260619,BMP 22:6_22:6,BMP 22:6_22:6,BMP(22:6_22:6),rt_matched_same_name,,BMP 22:6_22:6,True,1.0,0.03953278320812319,1
 xx_vs_xo_20260619,CAR 10:0,CAR 10:0@xx_vs_xo_20260619,CAR(10:0@xx_vs_xo_20260619),name_conflict,,,False,0.0,,0
 xx_vs_xo_20260619,CAR 12:0,CAR 12:0,CAR(12:0),rt_matched_same_name,,CAR 12:0,False,1.0,0.08550720084504226,1
