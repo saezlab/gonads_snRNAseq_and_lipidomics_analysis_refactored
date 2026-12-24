@@ -1,5 +1,10 @@
 # December Figure 6 panel layouts adapted from James's figure_6.R.
 cf6_revised_font <- "Arial"
+# Figure 6F's lipid species labels: 6 pt, down from 6.5 on 24 December 2026 (James: "please make the
+# red/blue lipid labels slightly smaller so they arent so crowded and are nicely contained within the
+# white space between the axes and the cloud of points"). 6 pt is the floor this paper prints; fewer
+# labels, not smaller ones, is the next move. The two sex counts in the corners keep their 6.5 pt.
+cf6_revised_label_pt <- 6
 cf6_revised_colours <- stats::setNames(
   unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), cf6_revised_contexts
 )
@@ -31,15 +36,20 @@ cf6_revised_plot_b <- function(data) {
   labels <- subset(data, larger_diet_effect != "other")
   labels$plot_label <- ifelse(labels$labelled, labels$lipid_label, "")
   # Three labelled points a side, each with a leader that is easy to follow (James, 23 December 2026:
-  # "i want 3 points on each side ... clear connectors"). At the 7 pt floor most of these names are as wide
+  # "i want 3 points on each side ... clear connectors"). Even at 6 pt most of these names are as wide
   # as half the panel, and ggrepel ran leaders through other labels, so the six are placed by hand: x and y
   # are where the text ends (hjust 1) or starts (hjust 0), lead_x and lead_y where its leader leaves it.
   # The left limit is a little wider than the right one so that the CoQ8 leader clears the PC label. A lipid
   # that is not listed here, after a change in the data, still gets a repelled label.
+  # The three left-hand positions were re-tuned when the type dropped to 6 pt on 24 December 2026, so each
+  # name sits in the white space between the y axis and the point cloud rather than against the axis rule.
+  # The six names are the three smallest BH q a side and are not chosen for their length: the long
+  # SM(38:1;O2(FA 18:0)) stays because its nearest shorter neighbour, PC(16:0_20:4), is a weaker result
+  # (q = 0.0019 against 0.0014, and -0.68 against -1.62 log2), so trading it would flatter the panel.
   place <- data.frame(
     lipid_label = c("SM(38:1;O2(FA 18:0))", "PC(20:0_20:4)", "CoQ8", "PE(17:0_20:3)", "PE(18:0_22:1)", "PI(17:0_20:3)"),
-    x = c(-1.95, -.9, -.2, 3.3, 6.45, .25), y = c(3.92, 5.2, 6, 6.95, 7.7, 4.75), hjust = c(1, 1, 1, 1, 1, 0),
-    lead_x = c(-2.15, -1.05, -.5, 1.38, 3.65, 1.78), lead_y = c(3.4, 4.93, 5.73, 6.68, 7.43, 5))
+    x = c(-1.6, -.42, -.2, 3.3, 6.45, .25), y = c(3.92, 5.2, 6, 6.95, 7.7, 4.75), hjust = c(1, 1, 1, 1, 1, 0),
+    lead_x = c(-1.8, -.95, -.3, 1.38, 3.65, 1.78), lead_y = c(3.4, 4.93, 5.73, 6.68, 7.43, 5))
   place$text <- sub("(FA", "\n(FA", place$lipid_label, fixed = TRUE)
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
@@ -51,7 +61,7 @@ cf6_revised_plot_b <- function(data) {
       xend = diet_sex_male_minus_female + (lead_x - diet_sex_male_minus_female) * .06,
       yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
     ggplot2::geom_text(data = place, ggplot2::aes(x, y, label = text, hjust = hjust, colour = larger_diet_effect),
-      lineheight = .8, size = 6.5, size.unit = "pt", family = cf6_revised_font) +
+      lineheight = .8, size = cf6_revised_label_pt, size.unit = "pt", family = cf6_revised_font) +
     ggplot2::annotate("text", x = -1.2 * xlim, y = .07, hjust = 0, vjust = 0, size = 6.5,
       size.unit = "pt", colour = colours[["female"]], family = cf6_revised_font,
       label = paste("\u2640", sum(data$larger_diet_effect == "female"))) +
@@ -59,7 +69,7 @@ cf6_revised_plot_b <- function(data) {
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
-      size = 6.5 / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
+      size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
       point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"), segment.size = .22,
       min.segment.length = 0, max.overlaps = Inf, max.iter = 5000, max.time = Inf) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
@@ -67,15 +77,19 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::coord_cartesian(xlim = c(-1.24 * xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
     # No in-panel title (the legend names the bulk lipidome); two-line x title. The axis titles of
     # Figure 6 are plain, without the bold keyword of Figures 1-5 (James, 24 December 2026).
+    # The y title names what is being tested, so the panel reads as a lipid panel at a glance
+    # (James, 24 December 2026); each point is one whole-liver lipid species.
     ggplot2::labs(x = "Diet effect<br>male \u2212 female (log2 WD/SD)",
-      y = "\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
+      y = "Lipid species<br>\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
+      axis.title.y = ggtext::element_markdown(lineheight = 1.05, angle = 90),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
 # Figure 6H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
-# open and Western diet filled. All 35 genes of the 40 selections are drawn; the ones with a direct diet x sex x zone
-# interaction at q <= 0.05 are at full strength with their name in bold, the others are pale (James, 24 December 2026:
+# open and Western diet filled. All 35 genes of the 40 selections are drawn at full strength; the ones with a direct
+# diet x sex x zone interaction at q <= 0.05 have their name in bold and carry a black star in the gap between the two
+# panels (James, 24 December 2026:
 # every gene is named, and what the symbols and the bold type mean is in the legend, not on the panel). Until that day
 # this was two female-against-male scatters of 40 arrows: a gene is selected for having no zonation in the other sex,
 # so every arrow lay on one of the two axes, on top of the others.
@@ -125,7 +139,10 @@ cf6_revised_plot_c <- function(data) {
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
     ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
     text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
-    text(data = stars, ggplot2::aes(column, y = limits[1], label = "*"), colour = "black", vjust = 1) +
+    # 9 pt and bold, not the 7 pt of the class labels (James, 24 December 2026): the star now carries
+    # significance on its own, so it has to be seen.
+    ggplot2::geom_text(data = stars, ggplot2::aes(column, y = limits[1], label = "*"), colour = "black",
+      vjust = 1, size = 9, size.unit = "pt", fontface = "bold", family = cf6_revised_font) +
     # The rows carry no names (James, 24 December 2026); the legend says females are on top.
     ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +

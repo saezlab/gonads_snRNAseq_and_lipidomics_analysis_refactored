@@ -77,7 +77,9 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
 
   manifest <- rbind(
     cf6_revised_export("Figure6F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
-    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 141.2, 56, staged),
+    # 120 x 56 mm (340 x 158 pt) since 24 December 2026, down from 141.2 mm: the 60 pt pays for the third
+    # panel 6G gained when its gene plot was drawn once for each zone. The row still holds 572 pt.
+    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 120, 56, staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_plot_d(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
@@ -102,7 +104,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   writeLines(c(
     "# Revised manuscript Figure 6F and 6H", "",
     "- [6F · Diet × sex interaction in whole-liver lipids](panels/Figure6F.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family.",
-    "- [6H · Bidirectional tracking of sex-polarised zonation](panels/Figure6H.pdf). Each column is one of the 35 tracked genes. Open circles are SD and filled circles are WD. All 35 genes are named; the genes named in bold and drawn at full colour have a direct diet × sex × zone BH q ≤ 0.05, the others are pale. Selection can induce regression towards zero.",
+    "- [6H · Bidirectional tracking of sex-polarised zonation](panels/Figure6H.pdf). Each column is one of the 35 tracked genes. Open circles are SD and filled circles are WD. All 35 genes are named and all are drawn at full colour; the ten named in bold carry a black star in the gap between the two panels and have a direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
     "- [Two-block layout of 6J · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 6J. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order and shows classes with at least five species; FAHFA species are counted as FA (scripts/core/lipid_classes.R).",
     "- [Network reference for 6K · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 6K; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6J and 6K are exploratory.",
     "", "Red indicates female and blue indicates male. PC is darker and PP is lighter. RNA is zone-specific and lipids are measured in whole liver.",

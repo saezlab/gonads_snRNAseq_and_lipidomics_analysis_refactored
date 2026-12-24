@@ -6,7 +6,9 @@
 #   male-minus-female log2 difference of the FCG male-biased and of the FCG female-biased features, on each diet.
 #   The tested quantity is half the gap between the two, so a shift of all features towards one sex cancels out. The
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
-#   Genes: whole-hepatocyte pseudobulk counts, TMM log2 CPM. Lipids: log2 abundance.
+#   Genes: zone-resolved pseudobulk counts, TMM log2 CPM, drawn once for the pericentral and once for the
+#   periportal zone (24 December 2026). Lipids: log2 abundance, whole liver and not zone-resolved. The
+#   whole-hepatocyte gene measurement stays in main.csv for the text but is no longer drawn.
 # Text only. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05);
 #   drawn beside 6G until 24 December 2026.
 # S25D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
@@ -118,9 +120,11 @@ sbd_analysis <- function(paths) {
   zone_keep <- lapply(zone_counts, function(z) rowSums(z[fcg_genes$gene, , drop = FALSE] > 0) >= 14L)
   zone_expression <- lapply(zone_counts, function(z)
     edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(z)), log = TRUE, prior.count = 2))
+  zone_set <- lapply(names(zone_counts), function(zone) list(
+    genes = fcg_genes$gene[zone_keep[[zone]]], direction = sign(fcg_genes$sex_logFC[zone_keep[[zone]]])))
+  names(zone_set) <- names(zone_counts)
   zone_gap <- function(zone) sbd_gap(paste0("Genes, ", tolower(zone)),
-    zone_expression[[zone]][fcg_genes$gene[zone_keep[[zone]]], ],
-    sign(fcg_genes$sex_logFC[zone_keep[[zone]]]), male, western)
+    zone_expression[[zone]][zone_set[[zone]]$genes, ], zone_set[[zone]]$direction, male, western)
   fcg_genes <- fcg_genes[rowSums(counts[fcg_genes$gene, ] > 0) >= 14L, ]
   tests <- utils::read.csv(paths[["lipids"]])
   contrast <- function(name) {
@@ -190,31 +194,59 @@ sbd_points <- function(d, x_SD, x_WD, ...) {
     data.frame(x = x_WD, y = d$WD, low = d$WD_low, high = d$WD_high, diet = "WD", ...))
 }
 
+# The four-colour zonation scheme the rest of Figure 6 uses (ZONATION_GONAD_COLORS, as cf6_revised_colours in
+# scripts/core/cf453_revised_figure6_plots.R draws 6H and 6J): dark red and dark blue for the pericentral zone,
+# light red and light blue for the periportal one. The lipids are measured in whole liver and have no zone, so
+# they keep the plain gonadal red and blue of 6F.
+sbd_zone_colours <- function() {
+  zone <- get_color_palette("zonation_gonad")
+  list("Genes, pericentral" = c(female = unname(zone[["OPC"]]), male = unname(zone[["TPC"]])),
+    "Genes, periportal" = c(female = unname(zone[["OPP"]]), male = unname(zone[["TPP"]])),
+    "Lipids" = sbd_sex_colours())
+}
+
 # SD open and WD filled: mean male-minus-female difference of the features that are male- or female-biased in FCG. A
 # third plot, the number of lipids that differ between the sexes, was dropped on 24 December 2026 (James): it repeated
 # the lipid plot, as a count that depends on the q cut-off and carries no test. Its numbers are in the text.
+# The gene plot is drawn twice on 24 December 2026, once for each zone (James: "is it possible to show the gene panel
+# twice for PC and PP, with appropriate 4x reds/blues? this figure should be all about zonation"), in the colours of
+# 6H and 6J. Each zone's measurement is made inside that zone: its own feature set, bootstrap and diet x sex test.
+# The whole-hepatocyte gene row stays in main.csv, where the text quotes it, but is no longer drawn.
 sbd_panel_6g <- function(result) {
-  colours <- sbd_sex_colours()
-  main <- result$main[result$main$quantity != "half the gap", ]
+  sets <- c("Genes, pericentral", "Genes, periportal", "Lipids")
+  palette <- sbd_zone_colours()
+  shown <- result$main[match(sets, result$main$set), ]
+  stopifnot("Figure 6G is missing one of its three measurements" = !anyNA(shown$set))
+  main <- result$main[result$main$set %in% sets & result$main$quantity != "half the gap", ]
   main$sex <- ifelse(main$quantity == "FCG male-biased", "male", "female")
-  points <- sbd_points(main, "SD", "WD", set = main$set, sex = main$sex)
-  tests <- result$main[result$main$quantity == "half the gap", ]
+  points <- sbd_points(main, "SD", "WD", set = factor(main$set, sets), sex = main$sex)
+  colour_of <- function(set, sex) unname(mapply(function(s, x) palette[[s]][[x]], as.character(set), sex))
+  points$colour <- colour_of(points$set, points$sex)
+  points$fill <- ifelse(points$diet == "SD", "white", points$colour)
+  tests <- result$main[result$main$set %in% sets & result$main$quantity == "half the gap", ]
+  tests$set <- factor(tests$set, sets)
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
-  heads <- stats::setNames(paste(format(tests$features, big.mark = ",", trim = TRUE), tolower(tests$set)), tests$set)
+  # Two lines: on one line "4,087 genes, pericentral" is half as wide again as its panel and runs into
+  # the strip beside it (strips are unboxed, so nothing clips it).
+  heads <- stats::setNames(paste(format(tests$features, big.mark = ",", trim = TRUE),
+    c("genes\nPericentral", "genes\nPeriportal", "lipids\nWhole liver")[match(tests$set, sets)]), as.character(tests$set))
   range <- c(-1.05, 1.5)
   stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
-  names <- data.frame(set = tests$set[1L], x = 1.5, y = c(.74, -.9), sex = c("male", "female"), label = c("Male-biased", "Female-biased"))
+  # The colour key is written as two coloured words, in the leftmost panel only; the strips name each panel's
+  # zone and 6H and 6J carry the same four colours, so repeating the words in every panel would only crowd it.
+  names <- data.frame(set = factor(sets[1L], sets), x = 1.5, y = c(.74, -.9), sex = c("male", "female"),
+    label = c("Male-biased", "Female-biased"))
+  names$colour <- colour_of(names$set, names$sex)
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
-  points$fill <- ifelse(points$diet == "SD", "white", colours[points$sex])
-  ggplot2::ggplot(points, ggplot2::aes(x, y, colour = sex)) +
+  ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35) +
     ggplot2::geom_point(ggplot2::aes(fill = fill), shape = 21, size = 2, stroke = .45) +
-    ggplot2::facet_wrap(~set, labeller = ggplot2::as_labeller(heads)) +
-    text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE) +
+    ggplot2::facet_wrap(~set, nrow = 1, labeller = ggplot2::as_labeller(heads)) +
+    text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
     text(data = names, ggplot2::aes(label = label)) +
-    ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
@@ -282,9 +314,10 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 172 x 130 pt since 24 December 2026; the width of the dropped third plot goes to 6H beside it (400 x 158 pt).
+  # 232 x 130 pt since 24 December 2026, when the gene plot was drawn once for each zone and needed a third
+  # panel's width. The row keeps the 572 pt it already had: 6H gives back the 60 pt (400 -> 340 pt).
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"),
-    msp_page_mm(172), msp_page_mm(130))
+    msp_page_mm(232), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
