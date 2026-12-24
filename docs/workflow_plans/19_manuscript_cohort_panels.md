@@ -917,6 +917,23 @@ S10 likewise so that they agree with the panels and the text. The S9 values
 match the text either way: Xist −10.06 (FDR 7.0 × 10⁻⁷), interval exclusion 68.2% in the
 bottom half. The largest-effect decile is 96.7%, which the letter rounds down to 96%.
 
+**Note added 24 December 2026: the version split above no longer exists, and the paragraph
+is kept only as the record of what was seen in December.** The whole of the difference was
+`voom()`'s `adaptive.span`, whose default changed from FALSE to TRUE in limma 3.66.0;
+d5b2dae9 (23 December 2026) pins it to FALSE at every call, so limma 3.62.2 and 3.68.5 now
+give the same fits. Measured in one checkout on 24 December 2026, `--cohort=human` under
+3.68.5 and under 3.62.2: panels 2I, 2J, 2K and S9A–D pixel-identical, concordance summary
+and age comparison byte-identical, per-gene statistics equal to 3.3 × 10⁻¹³. Every other
+function that changed between the two versions differs only in arguments this repository
+does not pass. Consequently **505/855 (59.1%, p = 1.3 × 10⁻⁷) and 485/845 are what limma
+3.68.5 gives**, not 508/855 and 484/845; the McNemar test reads p = 0.39, not 0.29; and the
+S9D periportal agreement is 358/663 = 54.0% at p = 0.043, not 53.4% at p = 0.087. Those are
+the values the canonical panels have printed since b4754f3, so no panel needed re-rendering.
+Tables S9 and S14 were re-exported on 24 December 2026 to match; S10 was already within
+2 × 10⁻¹³ of the current fit and was left alone. The pinned package set is in
+[`envs/R_limma_edger.txt`](../../envs/R_limma_edger.txt). The manuscript and reply letter
+still quote the December values and are the coordinator's to change.
+
 `--cohort=xo` previously failed on R builds where `readLines()` cannot read a whole zip
 member from a connection pre-opened with `unz(..., open = "rt")` ("seek not enabled").
 `xo_curated_lipids()` now lets `readLines()` open the member itself; the output is unchanged
