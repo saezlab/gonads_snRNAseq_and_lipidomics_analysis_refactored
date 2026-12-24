@@ -16,7 +16,7 @@ workflow produces no manuscript panel; it is a revision control, like 35–47.
 
 | File | Supplies | Tracked |
 |---|---|---|
-| `results/current/03_.../in_vitro_validation/knockdown_t_table.csv` | round-2 lipid limma t, 661 lipids × 5 arms | yes |
+| `results/current/03_.../in_vitro_validation/knockdown_t_table.csv` | round-2 lipid limma t, 554 lipids × 5 arms | yes |
 | `data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv` with `data/lipidomics/lipid_crosswalk.csv` | round-2 per-replicate abundances, 577 lipids × 24 wells, read through the Workflow 50 crosswalk | yes |
 | `results/current/01_.../lipidomic/tval_full_df.csv` | in vivo FCG lipid t, including Testes vs Ovaries | yes |
 | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | the 11 Silencer Select duplexes | yes |

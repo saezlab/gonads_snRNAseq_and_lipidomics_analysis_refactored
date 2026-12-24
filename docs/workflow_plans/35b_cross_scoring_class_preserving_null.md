@@ -35,8 +35,8 @@ permutation *p*.
 ## How the class-preserving null is built
 
 Lipid class is the token before `(` in the lipid ID, so `PI(36:2)` is `PI`
-and `SM(18:1;O2/16:0)` is `SM`. The 661 measured lipids fall into 26 classes.
-A draw permutes lipids only within their own class; the nine singleton classes
+and `SM(18:1;O2/16:0)` is `SM`. The 554 measured lipids fall into 24 classes.
+A draw permutes lipids only within their own class; the seven singleton classes
 are therefore fixed points, which is the conservative behaviour.
 
 Everything else follows Workflow 35: one relabelling is applied to all five

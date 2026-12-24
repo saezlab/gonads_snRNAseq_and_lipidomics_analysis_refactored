@@ -30,7 +30,7 @@ identical point estimates and a coarser permutation p in about 20 seconds.
 ## The ULM, exactly as the paper computes it
 
 The paper's score is `decoupleR::run_ulm` with `.mor` set to the in vivo
-gene–lipid Pearson *r*, run on the 661-lipid knockdown limma *t* matrix
+gene–lipid Pearson *r*, run on the 554-lipid knockdown limma *t* matrix
 (`scripts/core/validation_fig3fg.R`, `scripts/core/validation_global.R`).
 decoupleR fits the readout on the weight vector across **every feature of the
 matrix**, with weight 0 for lipids outside the set, and reports the slope's

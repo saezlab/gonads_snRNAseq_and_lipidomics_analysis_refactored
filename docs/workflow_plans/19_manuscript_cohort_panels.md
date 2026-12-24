@@ -468,7 +468,7 @@ is the **matched-lipid** ULM, the statistic
 [Figure 3F](../../results/current_panels.md#fig3f) and
 [Figure 3G](../../results/current_panels.md#fig3g) plot: the univariate fit
 is restricted to the 210 lipids the in vivo network assigns to the gene, rather
-than run across all 661 measured lipids with a weight of zero outside the set.
+than run across all 554 measured lipids with a weight of zero outside the set.
 Cyp2b9 −3.46 (p = 0.00066), Cyp2c38 −3.39 (p = 0.00083), Cyp2d9 0.72 (p = 0.47)
 (deduplicated lipids, 22 December 2026).
 The replay recomputes it with `decoupleR::run_ulm` through

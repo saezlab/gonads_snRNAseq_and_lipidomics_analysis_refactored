@@ -6508,7 +6508,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns; the readout the ULM regresses.",
+          "role": "554 lipids x 5 round-2 knockdowns; the readout the ULM regresses.",
           "availability_note": "Tracked."
         },
         {
@@ -6642,7 +6642,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns; the readout the ULM regresses.",
+          "role": "554 lipids x 5 round-2 knockdowns; the readout the ULM regresses.",
           "availability_note": "Tracked."
         },
         {
@@ -6709,7 +6709,7 @@
         }
       ],
       "notes": [
-        "Lipid class is the token before \"(\" in the lipid ID: 661 lipids in 26 classes, nine of them singletons. A singleton is a fixed point under the class-preserving permutation, which is the conservative behaviour.",
+        "Lipid class is the token before \"(\" in the lipid ID: 554 lipids in 24 classes, seven of them singletons. A singleton is a fixed point under the class-preserving permutation, which is the conservative behaviour.",
         "Result: the class-preserving null is NARROWER than the free one (sd ratio 0.65 to 0.85), so Workflow 35's free permutation is the conservative choice, not the anti-conservative one. All five verdicts are unchanged at 0.05. The largest move is Cyp2d9, BH q 0.0020 to 0.0147, still passing.",
         "This is a sensitivity analysis, not a replacement: the reported p values in the Task 1 report remain Workflow 35's."
       ],
@@ -6735,7 +6735,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3G/4G use.",
+          "role": "554 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3G/4G use.",
           "availability_note": "Tracked."
         },
         {
@@ -7009,7 +7009,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "661 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3G and 4G that the reproduction check must return.",
+          "role": "554 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3G and 4G that the reproduction check must return.",
           "availability_note": "Tracked."
         },
         {

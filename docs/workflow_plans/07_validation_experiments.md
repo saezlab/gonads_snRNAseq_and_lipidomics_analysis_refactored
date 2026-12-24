@@ -315,7 +315,9 @@ set to avoid inherited interactive state, redirects only validation output paths
 and supplies the t-based mean-CI plotting helper. The global adapter skips the
 old edge-table plotting loop for the two Figure 3 genes. The legacy
 `global_network_validation_scores.csv` records the original 661-feature
-background for the independent global analysis.
+background for the independent global analysis. (24 December 2026: that
+background predates the 22 December deduplication and is left as the record of
+what the legacy file holds; the current knockdown matrix has 554 features.)
 
 Zonal outputs under `<ROOT>/fcg07/` include:
 
@@ -391,10 +393,10 @@ and panel prevent an adaptive context choice from changing the manuscript's
 stated validation target. All four historical Figure 5D genes continue to meet
 the revised gene-selection rule, including Mtmr11.
 
-Native `decoupleR::run_ulm()` uses the full 661-feature knockdown matrix and
+Native `decoupleR::run_ulm()` uses the full 554-feature knockdown matrix and
 zero prediction weights for features absent from the reference network. The
 scatter contains the 345 matched lipids with measured in-vivo correlations;
-it must not imply that all 661 features have measured correlation zero. A
+it must not imply that all 554 features have measured correlation zero. A
 separate background ledger distinguishes unmatched zero ULM weights from
 measured correlations. Preserving this background exactly reproduces the
 archived Mtmr11 score -7.211103 (`p=1.527607e-12`); the revised reference gives

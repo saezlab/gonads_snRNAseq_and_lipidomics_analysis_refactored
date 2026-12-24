@@ -232,7 +232,11 @@ the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 
 Prespecified male-PP Mtmr11 validation replays the archived nativeULM exactly
 on all661 KD lipid targets (zero prediction weights for unmatched targets),
--7.211103/1.5276e-12 -> -6.791136/2.4875e-11. The plotted scatter has345
+-7.211103/1.5276e-12 -> -6.791136/2.4875e-11. (24 December 2026: those are the
+archived values, replayed on the pre-deduplication 661-target matrix; the
+current matrix has 554 targets and these numbers no longer reproduce, as
+docs/corrections/ records. The archived figures are kept, not rewritten.)
+The plotted scatter has345
 matched lipid species and22 reference animals; these are three distinct units.
 Experimental KD t-values remain unchanged. Gene-programme class fractions
 and the historical butterfly's lipid-abundance-sex fractions are both exported
