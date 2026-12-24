@@ -6,7 +6,8 @@ S25A) and the Figure 6D histology tiles.
 
 | File | Content |
 | --- | --- |
-| `Mouse_phenotypes.csv` | Per-mouse phenotype table (the `Mouse_phenotypes` sheet of the handoff workbook `Supplementary_file_1.xlsx`): composite pathology score, body weight, absolute liver weight (missing for one female WD mouse) and the individual histopathology scores. |
+| `Mouse_phenotypes.csv` | Per-mouse phenotype table (the `Mouse_phenotypes` sheet of the handoff workbook `Supplementary_file_1.xlsx`): composite pathology score, body weight, absolute liver weight (missing for one female WD mouse) and five of the seventeen histopathological scores. The five are the ones the figures use; they are a subset, so they do not add up to the composite. |
+| `Histopathology_scores.csv` | All seventeen scored items per mouse and the composite, read from the pathologist's scoring sheet `Befund_Cleland_v0840_2023.xlsx` (Tanja Poth, CMCP, 2023). The composite is the row sum, and equals the `Sum of Score` row of that sheet for all 28 mice. `CMCP slide ID` carries the slide numbering (`v0840-02` … `v0840-164`) so the scores can be traced back to the sheet. The five columns shared with `Mouse_phenotypes.csv` agree cell for cell. |
 | `Supplementary_file_1.csv` | The same table as exported earlier; kept because `scripts/figures/figure_s24.R` reads it. |
 | `reprocessed/` | Nuclei behind Figure 6 and S25A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
 | `cell_metadata.csv`, `qc_cells_per_sample.csv`, `zonation_score_per_nucleus.csv.gz`, `zonation_score_marker_detection.csv` | The same information with the collaborator's original labels. Kept for comparison. |
@@ -14,8 +15,13 @@ S25A) and the Figure 6D histology tiles.
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
 
 Histopathology (H&E and Sirius Red) was scored by Tanja Poth (Center for Model System and Comparative
-Pathology, Institute of Pathology, Heidelberg University Hospital), as described for the composite score
-in `Mouse_phenotypes.csv`.
+Pathology, Institute of Pathology, Heidelberg University Hospital), blind to group, on a panel adapted from
+Kleiner et al., *Hepatology* (2005) as modified by Liang et al., *PLOS ONE* (2014). Seventeen items are scored:
+macrovesicular and microvesicular steatosis with their zonal location, hepatocellular hypertrophy, fibrosis,
+lobular and portal inflammation, microgranulomas, large lipogranulomas, necrosis of cell groups, ballooning,
+apoptotic hepatocytes, megamitochondria, oval cell proliferation, glycogenated nuclei and neoplasia (foci of
+cellular alteration). The composite pathology score is the sum of all seventeen, as `Histopathology_scores.csv`
+records; `Mouse_phenotypes.csv` carries only the five items the figures plot.
 
 Figure 6D (artwork, assembled by hand) uses all three rows. `scripts/reports/cf453_histology_tiles.py` cuts
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into

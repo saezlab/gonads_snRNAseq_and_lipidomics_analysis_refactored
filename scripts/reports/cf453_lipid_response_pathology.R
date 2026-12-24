@@ -49,6 +49,18 @@ lrp_run <- function(args = commandArgs(TRUE)) {
   ph <- ph[match(md$mouse_id, ph[["Cf, library index"]]), ]
   stopifnot(nrow(x) == 966L, ncol(x) == 28L, !anyNA(ph[["Composite pathology score"]]),
     all(tolower(ph$Group) == paste(md$sex, tolower(md$diet), sep = "-")), all(table(md$sex, md$diet) == 7L))
+  # The composite is the sum of all seventeen scored items, not of the five that Mouse_phenotypes.csv carries.
+  hp <- utils::read.csv("data/cohorts/cf453/Histopathology_scores.csv", check.names = FALSE)
+  hp <- hp[match(md$mouse_id, hp[["Cf, library index"]]), ]
+  hp_items <- hp[, grepl("\\(score\\)$", names(hp)), drop = FALSE]
+  stopifnot("The seventeen-item histopathology panel is incomplete" = ncol(hp_items) == 17L,
+    "A composite pathology score is not the sum of its seventeen items" =
+      all(rowSums(hp_items, na.rm = TRUE) == hp[["Composite pathology score"]]),
+    "Mouse_phenotypes.csv and Histopathology_scores.csv disagree on the composite" =
+      all(hp[["Composite pathology score"]] == ph[["Composite pathology score"]]),
+    "Mouse_phenotypes.csv and Histopathology_scores.csv disagree on a scored item" =
+      all(vapply(intersect(names(ph), names(hp_items)),
+        function(k) all(ph[[k]] == hp_items[[k]]), logical(1))))
   wd <- md$diet == "WD"; sex <- md$sex[wd]
   class <- sub("\\(.*$", "", input$lipid_ledger$canonical_lipid[match(rownames(x), input$lipid_ledger$feature_id)])
   storage <- class %in% c("TG", "DG", "CE")
