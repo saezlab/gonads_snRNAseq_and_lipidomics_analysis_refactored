@@ -54,7 +54,8 @@ if (length(args)) {
   e <- cf6_revised_network(network, full, b, programmes)
   edges <- subset(e$source, row_type == "selected_edge")
   reps <- subset(e$source, row_type == "context_representative")
-  stopifnot(e$pairs == 39515L, e$tests == 79030L, e$discoveries == 0L, nrow(edges) == 24L,
+  # 35 genes x 966 lipids since the 22 Dec 2026 deduplication (before: 39,515 pairs, 79,030 tests)
+  stopifnot(e$pairs == 33810L, e$tests == 67620L, e$discoveries == 0L, nrow(edges) == 24L,
     all(reps$n_edges == 6L), setequal(reps$gene, c("Fmo3", "Cyp3a41a", "Col27a1", "Osbpl3")),
     all((abs(edges$r_WD) > abs(edges$r_SD)) == (edges$plot_direction == "gained")))
   bad <- network
