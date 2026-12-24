@@ -524,7 +524,14 @@ msp_lipid_validation <- function(panel, io, paths) {
     p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
     tables$fixed_labels <- merge(points, placement, by = "lipid")[c("lipid", "x", "plot_t", "label_x", "label_y")]
   }
-  msp_panel(p, tables, 59, if (fig3) 67 else 62)
+  # 3F, 3G, 3J and 3K were drawn 59 x 67 mm (167 x 189 pt) and placed at 116.2% in FCGL_Fig3.ai, so none of
+  # their type reached the page at the size it was given: the clamped 7 and 8 pt arrived as 8.1 and 9.3 pt,
+  # over the MSP_TEXT_PT ceiling and visibly larger than 3E and 3I beside them, which link at 100% (James,
+  # 24 December 2026, on the four: "help me to fix"). The artboard holds all four in a 194.06 x 219.62 pt
+  # frame, so they are drawn 1.162 x larger, 194 x 220 pt, and a 100% link prints what the clamp promises.
+  # The printed area is unchanged to within half a point; James must set these four links to 100%, and
+  # until he does they will place 16% large. 5F keeps 59 x 62 mm: its Figure 5 placement is its own.
+  if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, 59, 62)
 }
 
 msp_networks <- function(panel, io, paths) {
