@@ -8,7 +8,7 @@ lipids kept: 764 (by retained mode {'neg': 438, 'pos': 326})
 Figure 5 network vs sorted data
 ==============================================================================
 Figure 5: 123 genes with partners (of 173), 520 lipids, 1176 edges
-lipids matched by canonical name in sorted data: 287 / 580; edges matched 650 / 1176; genes with >= 1 matched partner 107
+lipids matched by canonical name in sorted data: 287 / 520; edges matched 650 / 1176; genes with >= 1 matched partner 107
 
 Base rate of PC-enriched lipids in sorted cells (log2 PC/PP > 0):
   male  : all merged lipids 45.9%; the matched Figure 5 lipids 42.2%
@@ -47,7 +47,7 @@ GENE and EDGE level: inferred zone of the gene vs measured zone of its partner l
 ==============================================================================
 SENSITIVITY: exact name OR unique sum-composition match
 ==============================================================================
-extra lipids matched by sum composition: 17; total lipids 304 / 580; edges 689; genes 111
+extra lipids matched by sum composition: 17; total lipids 304 / 520; edges 689; genes 111
 [unsigned, exact + sum-composition matches]
   genes agreeing (> 50% of matched partners in the inferred zone): 41 / 111 = 36.9%   (ties at 50%: 15)
      null mean 40.0% [95% 29.7%-51.4%], two-sided perm p = 0.63
