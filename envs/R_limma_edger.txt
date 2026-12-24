@@ -34,8 +34,24 @@
 # subsets its output and the single confint call here does not.
 #
 # edgeR supplies filterByExpr and TMM for the same fits; statmod supplies the
-# duplicateCorrelation solver. The versions below are the ones recorded in
-# results/current/02_*/supplementary_tables/TableS14_session_info.txt.
-limma==3.68.5
+# duplicateCorrelation solver.
+#
+# WHICH VERSION THE SHELF WAS PUBLISHED FROM - both, and that is fine (24
+# December 2026). Six promoted runs record a limma version: five say 3.62.2 and
+# one, results/current/02_*/supplementary_tables/TableS14_session_info.txt, says
+# 3.68.5 (as does 03_*/cyp2c38_in_vivo/package_installation_provenance.csv). No
+# checkout on this host has 3.68.5 installed; .local/R-library is 3.62.2. A
+# single pinned version therefore cannot be read as "what produced the shelf",
+# and an earlier version of this file that gave only 3.68.5 was misleading.
+#
+# It does not move a number, and that has been measured twice: Workflow 19
+# --cohort=human is pixel-identical and byte-identical across the two versions
+# (above), and under 3.62.2 the pinned and unpinned voom fits for the sorted
+# hepatocyte cohort are identical over 12,999 genes (max |logFC| difference 0),
+# both reproducing FigS21C_sorted_hepatocyte_rnaseq_zone.csv to 5.3e-15. What
+# holds the numbers still is `adaptive.span = FALSE` at every voom() call, not
+# the version number. Keep that argument when adding a voom fit; treat the two
+# versions below as the range the shelf is reproducible across.
+limma==3.62.2  # also reproducible under 3.68.5; see above
 edgeR==4.4.2
 statmod==1.5.1

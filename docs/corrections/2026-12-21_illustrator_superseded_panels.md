@@ -1,4 +1,17 @@
-# Panels superseded by James's Illustrator assemblies
+# Panels superseded by James's Illustrator assemblies - now empty
+
+**This folder is empty as of 24 December 2026: every panel has gone back to
+`results/figure_panels/FigureN/`.** It is kept only for the record below, which says
+what was parked here and why. The last three, 2B, 2C and 2D, went back on 24 December:
+`FCGL_Fig2.ai` links all three at 100%, and the files it links on Dropbox are
+byte-identical to the repo's renders, so the premise for parking them - that James used
+his own assembly instead - had stopped being true. Nothing moves on Dropbox when a panel
+changes folder here, because the Dropbox panel folder is flat and
+`push_panels_dropbox.sh` globs both locations.
+
+The original note follows.
+
+---
 
 Moved here on 21 December 2026 at James's request: for these panels he does not
 use the file this repository renders, but a version he assembled in Illustrator
@@ -22,7 +35,8 @@ panels, a moved or relabelled legend. Two (1C, 2D) differ in axis wording.
 
 ## Moved
 
-Still here on 23 December 2026: **2B, 2C and 2D only.** On 23 December 3C, 4A, 4C, 4I, 4J and
+Nothing is still here on 24 December 2026. 2B, 2C and 2D were the last, and went back
+that morning. Before that, on 23 December: On 23 December 3C, 4A, 4C, 4I, 4J and
 5B went back to `FigureN/`, because the repo now draws the Illustrator furniture that had been
 added over them by hand, so each can be linked at 100% instead of assembled. Figure 1, 3A, 3B
 and 5A had gone back earlier. The list as moved on 21 December:
@@ -47,8 +61,9 @@ Figure 5: 5A, 5B
 
 `results/figure_panels/panel_manifest.csv` follows the panels to this folder.
 
-`scripts/transfer_jobs/push_panels_dropbox.sh` globs
+~~`scripts/transfer_jobs/push_panels_dropbox.sh` globs
 `results/figure_panels/Figure[1-6]/Figure[1-6]*.pdf`, so the moved panels are no
-longer pushed to the Dropbox folder that the Illustrator files link to. That is
-the intended effect, but it does mean a later change to one of these panels will
-not reach Dropbox until it is moved back.
+longer pushed to the Dropbox folder that the Illustrator files link to.~~ **Settled on
+23 December 2026:** the push script now globs this folder too, and the Stop hook
+`autopush_panels_if_changed.sh` fingerprints both. A panel parked here still reaches
+Dropbox when it changes.
