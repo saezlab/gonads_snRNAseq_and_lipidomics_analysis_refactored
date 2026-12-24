@@ -23,7 +23,7 @@
 #
 # Entropy-optimised choice of the sex x zone interaction threshold. For each
 # threshold on |interaction t| (zonation x gonad; 0-10 in steps of 0.1), the
-# 1,254 whole-liver lipid species are classed by their gene-lipid associations
+# 1,069 whole-liver lipid species are classed by their gene-lipid associations
 # with the genes selected at that threshold: periportal only, both, pericentral
 # only, or no association. Stacked areas: proportion of all species per class.
 # Dashed line: optimal threshold, the maximum of the combined score
