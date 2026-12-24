@@ -173,36 +173,32 @@ write.csv(
   row.names = FALSE
 )
 
-if (nrow(lipid_only_sig$classes_with_chain_effect) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_chain_effect,
-    file = file.path(structural_dir, "lipid_only_chain_length_effects.csv"),
-    row.names = FALSE
-  )
-}
+# These three are always written, header only when no class passes p < 0.05, so that a
+# file from an earlier run can never be left standing.
+write.csv(
+  lipid_only_sig$classes_with_chain_effect,
+  file = file.path(structural_dir, "lipid_only_chain_length_effects.csv"),
+  row.names = FALSE
+)
 
-if (nrow(lipid_only_sig$classes_with_db_effect) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_db_effect,
-    file = file.path(structural_dir, "lipid_only_db_position_effects.csv"),
-    row.names = FALSE
-  )
-}
+write.csv(
+  lipid_only_sig$classes_with_db_effect,
+  file = file.path(structural_dir, "lipid_only_db_position_effects.csv"),
+  row.names = FALSE
+)
 
-if (nrow(lipid_only_sig$classes_with_interaction) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_interaction,
-    file = file.path(structural_dir, "lipid_only_interaction_effects.csv"),
-    row.names = FALSE
-  )
-}
+write.csv(
+  lipid_only_sig$classes_with_interaction,
+  file = file.path(structural_dir, "lipid_only_interaction_effects.csv"),
+  row.names = FALSE
+)
 
 cat("\nSaved lipid-only structural analysis results:\n")
 cat("  - lipid_only_class_coefficients.csv\n")
 cat("  - lipid_only_class_summaries.csv\n")
-cat("  - lipid_only_chain_length_effects.csv (if any)\n")
-cat("  - lipid_only_db_position_effects.csv (if any)\n")
-cat("  - lipid_only_interaction_effects.csv (if any)\n")
+cat("  - lipid_only_chain_length_effects.csv (header only if none)\n")
+cat("  - lipid_only_db_position_effects.csv (header only if none)\n")
+cat("  - lipid_only_interaction_effects.csv (header only if none)\n")
 
 #-------------------------------------------------------------------------------
 # 5b. VISUALIZE LIPID-ONLY STRUCTURAL EFFECTS

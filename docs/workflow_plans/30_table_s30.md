@@ -16,7 +16,7 @@ RDS or h5ad object. The promoted copy is in
 
 | File | Content |
 | --- | --- |
-| `TableS30.csv` | One row per panel (155) and per supplementary table (S1–S32): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
+| `TableS30.csv` | One row per panel (173) and per supplementary table (S1–S33): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
 | `TableS30_cohorts.csv` | One row per dataset, with the same fields and the file the count came from |
 | `TableS30_discrepancies.csv` | Legend or Methods statements set against the data, with a severity |
 | `TableS30_inputs.csv` | Every file read, with its SHA-256 |
@@ -45,17 +45,43 @@ datasets it joins.
 | siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `data/metabolomics/lipidomics_20250423transfections.csv`; `data/metabolomics/enzyme_knockdown/samples.csv`; `data/metabolomics/lipid_treatment/samples.csv` |
 | Western diet CF453 (28) | Workflow 14 `cf453_models/tables/metadata.csv` |
 | Human snRNA-seq (35 donors) | `data/human_gse210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
+| *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
 
-Strains follow Methods. Where Methods still carries a placeholder (XO cohort,
-P14 source), the strain column is XYZ.
+Strains follow Methods; no strain is XYZ. The *Pnpla3* strain and zygosity are
+James's statement of 24 December 2026.
+
+### Facts taken from records outside the repository
+
+**Ages of the *Pnpla3* mice.** The facility's delivery gives none. The laboratory
+notebook gives birth and collection dates for all 21 (CSB245, organ-collection
+sheet; CSB256, animal list), and CSB263 lists the same 21 dates of death. CSB245
+calls its nine mice "9 wks", but its own dates make them exactly 10 weeks.
+
+| Mouse labels | Born | Collected | Age (days) | Entry |
+| --- | --- | --- | --- | --- |
+| 4, 5, 6, 9, 11 | 5 Nov 2024 | 14 Jan 2025 | 70 | CSB245 |
+| 13, 14, 15, 16 | 15 Nov 2024 | 24 Jan 2025 | 70 | CSB245 |
+| 17, 18, 19, 20, 21, 22 | 29 Nov 2024 | 7 Feb 2025 | 70 | CSB256 |
+| 26 | 8 Dec 2024 | 17 Feb 2025 | 71 | CSB256 |
+| 27, 28, 29, 31, 34 | 24 Dec 2024 | 10 Mar 2025 | 76 | CSB256 |
+
+Diet and body weight are in none of these records.
+
+***Cyp2c38* hetKO organ records.** The CSB327 sample sheet gives weights and time
+of death per mouse. It shows that organ row 4, labelled 19, is label 20, and it
+gives the sample key's genotype for labels 23, 24 and 27.
+
+**GH pulse.** GEO series GSE93381 and GSE93379 state "8 Individual RNA samples were
+pooled to make 2 biological replicates per condition". They do not say whether that
+is eight per condition or per replicate, so the table repeats the wording.
 
 ## Confidence values
 
 - `verified-from-data`: counted from the roster or data file the panel uses.
 - `from-legend-only`: no tracked file gives the n; taken from the legend or Methods (published human plasma data).
 - `from-repo-doc`: stated in a workflow plan but not counted (published mouse lipidomes, Ben-Moshe reference, GH/STAT5 studies).
-- `unknown`: no source gives the n (ChIP-seq peak sets in S6C).
+- `unknown`: no source gives the n (no row at present). The ChIP-seq libraries of S6C are `from-repo-doc`; the number of mice behind them is not in the deposit.
 
 ## Checks
 

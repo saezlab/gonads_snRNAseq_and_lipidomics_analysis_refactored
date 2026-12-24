@@ -314,13 +314,13 @@ miss = [r["sample_id"] for r in pm if r["CYP2C38_measured"] != "TRUE"]
 KO = ["F_WT", "F_KO", "M_WT", "M_KO"]
 pk = rd("data/metabolomics/pnpla3ko/samples.csv", "Pnpla3 hetKO tissue lipidomics mice")
 pkc = Counter(r["group"] for r in pk)
-C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (+/+) liver, April 2025; no male hetKO group, so the genotype "
+C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (+/+) liver, mice 10-11 weeks old (70-76 days), lipidomics April 2025; no male hetKO group, so the genotype "
                         "contrast is within females and the sex contrast within controls",
                      pl="LC-MS/MS lipidomics (liver tissue)", unit="mice",
                      n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())).replace("KO", "hetKO") + " mice, one batch, 8 pooled QC injections",
                      total=f"{len(pk)} mice",
-                     ex="Age, diet and body weight are not recorded in the delivery.",
-                     conf=V, ev="data/metabolomics/pnpla3ko/samples.csv; data/metabolomics/pnpla3ko/README.md")
+                     ex="None: all 21 mice of the two notebook animal lists were analysed. Diet and body weight are recorded neither in the delivery nor in the notebook.",
+                     conf=V, ev="data/metabolomics/pnpla3ko/samples.csv; data/metabolomics/pnpla3ko/README.md; laboratory notebook entries CSB245 and CSB256 (birth and collection dates) and CSB263 (dates of death)")
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
                n=fmt(kc, KO).replace("_", " ").replace("KO", "hetKO"), total=str(len(pm)),
@@ -332,14 +332,16 @@ labs = Counter((r["Sex"], r["Label"]) for r in org)
 dup = [f"{s}/{l}" for (s, l), n in labs.items() if n > 1]
 # Figure S14B shows the 32 omics mice, selected exactly as in Workflow 19
 # (scripts/reports/cohort_panels_phenotype.R, phenotype_omics_subset): batch-1
-# organ rows 1-32 joined to the CSB327 sample key; row 8 (a second label 19) is
-# inferred to be label 20; labels 23, 24 and 27 take the key's genotype.
+# organ rows 1-32 joined to the CSB327 sample key; row 4 (one of two labelled 19) is
+# label 20; labels 23, 24 and 27 take the key's genotype. The sample sheet of laboratory
+# notebook entry CSB327 settles both: it gives label 20 the weights and time of row 4,
+# and the key's genotype for all 32 mice.
 key = rd("data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv", "CSB327 omics sample key (S14B selection)")
 b1 = org[:len(key)]
 assert len(key) == 32 and len({r["mouse_label"] for r in key}) == 32 and len(org) > 32
 assert not any(r["Label"] in {k["mouse_label"] for k in key} for r in org[32:])
 assert [i for i, r in enumerate(b1, 1) if r["Label"] == "19"] == [4, 8] and not any(r["Label"] == "20" for r in b1)
-b1_labels = [r["Label"] for r in b1]; b1_labels[7] = "20"
+b1_labels = [r["Label"] for r in b1]; b1_labels[3] = "20"
 kbl = {k["mouse_label"]: k for k in key}
 assert set(b1_labels) == set(kbl)
 gflip = sorted(int(l) for r, l in zip(b1, b1_labels) if ("KO" if r["Genotype"] == "ko" else "WT") != kbl[l]["genotype"])
@@ -350,10 +352,10 @@ S14B_N = f"females {sc[('F','WT')]} WT, {sc[('F','KO')]} hetKO; males {sc[('M','
 C["KO_PHENO"] = dict(ds="Cyp2c38 hetKO omics mice (CSB327 key; batch-1 organ records)", pl="Body and liver weight", unit="mice",
                      n=f"F WT {sc[('F','WT')]}, F hetKO {sc[('F','KO')]}, M WT {sc[('M','WT')]}, M hetKO {sc[('M','KO')]}", total=str(len(b1)),
                      ex=f"Batch-2 records ({len(org) - len(b1)}) not plotted (historical 53-record version: --omics-key=all). "
-                        "Organ row 8 carries a second label 19; inferred to be label 20 (pending confirmation). "
-                        f"Labels {', '.join(map(str, gflip))}: organ-table genotype disagrees with the key; key (protein-verified) used, pending confirmation.",
+                        "Organ row 4 is labelled 19 but is label 20 (weights and time of death in the CSB327 sample sheet). "
+                        f"Labels {', '.join(map(str, gflip))}: organ-table genotype is wrong; the key, the CSB327 sample sheet and the proteomics agree and are used.",
                      conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv; data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv; "
-                        "results/current/03_*/cyp2c38_organ_weights/FigureS14B_collection_records.csv")
+                        "results/current/03_*/cyp2c38_organ_weights/FigureS14B_collection_records.csv; laboratory notebook entry CSB327 (sample sheet)")
 
 # ---------------------------------------------------------------- knockdowns and treatments
 def kd_cols(path, why):
@@ -428,10 +430,10 @@ gh = rd("docs/provenance/gh_stat5_public_tables.csv", "GH/STAT5 public GEO table
 C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict.fromkeys(r["accession"] for r in gh)) +
                   " (Hao and Waxman 2021; Connerney et al. 2017; Lau-Corona et al. 2022)",
                   pl="Bulk RNA-seq (authors' processed GEO differential-expression tables)", unit="published gene-level statistics",
-                  n="Stat5a/b KO study 2 pooled libraries per group (5-6 mice per sex and genotype, 2-3 livers per library); GH pulse 2 pooled libraries per time point; STAT5ca 4 control and 5 AAV8-STAT5ca males, one library per mouse (GSE196015 sample records)",
-                  total="33 published RNA-seq libraries across the four series; mice per pooled library not stated in the deposit for the GH-pulse study",
+                  n="Stat5a/b KO study 2 pooled libraries per group (5-6 mice per sex and genotype, 2-3 livers per library); GH pulse 2 pooled libraries per condition (8 individual RNA samples pooled into 2 replicates per condition, as the GEO series record puts it); STAT5ca 4 control and 5 AAV8-STAT5ca males, one library per mouse (GSE196015 sample records)",
+                  total="33 published RNA-seq libraries across the four series",
                   ex="Not applicable (published summary statistics).", conf=D,
-                  ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md")
+                  ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md; GEO series records GSE93381 and GSE93379 (overall design)")
 C["PLASMA"] = dict(ds="Published human plasma lipidomes: AusDiab and Busselton (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
                    unit="lipid species (matched); participants (published)", n="270 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
                    total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/published/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/published/beyene_2020/PROVENANCE.md")
@@ -444,7 +446,7 @@ C["CHIP"] = dict(ds="Published AR and ERalpha liver ChIP-seq (Li et al. 2012; E-
 C["BENMOSHE"] = dict(ds="Ben-Moshe et al. 2019 FACS-sorted zonal hepatocytes (reference)", pl="Bulk RNA-seq of 8 FACS gates (public)", unit="mice (published)",
                      n="5 reference mice (gates 1-4 PC, 5-8 PP)", total="5", ex="None (all 40 samples, 5 mice x 8 gates, used)", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
 
-# Strain as stated in Methods (XYZ where Methods still has a placeholder).
+# Strain as stated in Methods; Pnpla3 as noted below.
 B6J = "C57BL/6J wild type (Janvier Labs)"
 STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG on C57BL/6J background (JAX 010905); wild-type C57BL/6J males (Janvier Labs)",
           "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": B6J,
@@ -567,7 +569,7 @@ PANELS = [
  ("S7", "C", "Loss of sex bias in Stat5a/b-KO liver, observed vs expected", ["FCG_RNA", "GHPUB"], "-", "FigS7C"),
  ("S7", "D", "Odds ratio for GH-pulse responsiveness by expression decile", ["FCG_RNA", "GHPUB"], "-", "FigS7D"),
  ("S7", "E", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS7E"),
- ("S8", "A", "P14 hepatocyte sex bias vs adult gonadal effect (364 genes)", ["P14", "FCG_RNA"], "3 male, 3 female", "FigS8A"),
+ ("S8", "A", "P14 hepatocyte sex bias vs adult gonadal effect (363 genes)", ["P14", "FCG_RNA"], "3 male, 3 female", "FigS8A"),
  ("S8", "B", "P14 CI exclusion by adult effect-size band", ["P14", "FCG_RNA"], "as S8A", "FigS8B"),
  ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes)", ["GDX_HR"], "no n in legend; Methods: 38 after excluding 6", "FigS8C"),
  ("S8", "D", "Hormone replacement: lipids (351 sex-biased lipids)", ["GDX_HR"], "as S8C", "FigS8D"),
@@ -709,28 +711,26 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "after exclusion of six mice with failed hormone delivery, 38 mice were analysed",
+    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "after exclusion of six mice with failed hormone delivery, 38 mice were analyzed",
          "Vehicle-only analyses use 22 mice incl. " + ", ".join(veh_nopump),
          "The vehicle mice without a pump are excluded from S8C-D (hormone replacement) but retained in all vehicle-only GDX analyses and Fig 4B. Methods state the exclusion only for the hormone-replacement analysis; one rule should be stated.", "medium")
 disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S18C, S18D, S24B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
-     "Legends give no sample n. Unit = TMA cores; mice per core not documented; tests treat cells as replicates.", "medium")
+     "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
 disc("Fig 3E-G, 5E-F, S13A-B, S16A, S24C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends.", "low")
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 3E, 5E and S13A-B; the legends of S16A and S24C give no n.", "low")
 disc("Fig S17D / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
-     "Consistent (no exclusions), but n differs between rounds; not stated in the legend.", "low")
-disc("Fig 2I-K, S8, Table S14", "donors aged 50 years or younger (9 women, 4 men) or older than 50 years (22 donors", C["HUMAN"]["n"],
+     "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
+disc("Fig 2I-K, S9, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
      "Matches Methods. Figure legends state no donor n.", "low")
 disc("Methods: FCG roster", "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries and 11 XY-Testes", C["FCG_LIP"]["n"], "Matches data.", "info")
-disc("Fig S8C-D / Table S10", "38 mice were analysed", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
+disc("Fig S8C-D / Table S10", "38 mice were analyzed", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
 disc("Fig S25A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
-disc("Fig 1I-K, S3B", "n = 1,920", "published summary statistics only", "Men-versus-women contrast participant n not stated.", "low")
-disc("Fig S14B vs 3H", "This cohort is larger than the subset submitted for lipidomics and proteomics", C["KO_PHENO"]["n"],
-     "S14B now shows the 32 omics mice of Fig 3H-K (Workflow 19), so the legend sentence describes the historical 53-record version and should be revised. "
-     "Join assumptions pending confirmation: organ row 8 (second label 19) taken as label 20; labels 23, 24 and 27 use the key's genotype, not the organ table's.", "medium")
-disc("Methods: strains", "XO and XX female mice (XYZ; XYZ weeks old", "strain/source placeholders for XO, P14 and Western-diet cohorts",
-     "Strain column carries XYZ where Methods does.", "medium")
+disc("Fig 1I-K, S3B", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
+     "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")
+disc("Fig S14B vs 3H", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
+     "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
 
 # ---------------------------------------------------------------- write
 os.makedirs(a.out, exist_ok=True)

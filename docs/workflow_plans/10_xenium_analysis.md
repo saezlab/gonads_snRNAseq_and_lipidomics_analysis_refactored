@@ -143,8 +143,8 @@ exports on the slide and extracted the S18D cell outlines; a redraw does not nee
 `cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
 scikit-image and pyarrow.
 
-Open, for James: the S18C vein outlines, the S24B colour-scale numbers and the weak male Aox3 bias. The
-[README](../../data/Xenium/image_panels/README.md#open-james-still-has-to-check) states each.
+Checked against the transcripts on 24 December 2026: the S18C vein outlines, the S24B colour-scale numbers and the male Aox3 bias. The
+[README](../../data/Xenium/image_panels/README.md#checked-against-the-transcripts-24-december-2026) gives the numbers.
 
 ## Verification (9 December 2026)
 

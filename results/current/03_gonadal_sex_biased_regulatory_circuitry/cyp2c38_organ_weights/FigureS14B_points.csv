@@ -8,9 +8,9 @@
 3,18,18,"Cyp-3","ctrl","WT",FALSE,"Male","+/+",FALSE,"Body (g)",28.29
 3,18,18,"Cyp-3","ctrl","WT",FALSE,"Male","+/+",FALSE,"Liver (g)",1.6092
 3,18,18,"Cyp-3","ctrl","WT",FALSE,"Male","+/+",FALSE,"Liver/body (%)",5.68822905620361
-4,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Body (g)",25.87
-4,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Liver (g)",1.3899
-4,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Liver/body (%)",5.37263239273289
+4,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Body (g)",25.87
+4,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Liver (g)",1.3899
+4,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Liver/body (%)",5.37263239273289
 5,1,1,"Cyp-1","ko","KO",FALSE,"Female","+/−",FALSE,"Body (g)",22.1
 5,1,1,"Cyp-1","ko","KO",FALSE,"Female","+/−",FALSE,"Liver (g)",1.2094
 5,1,1,"Cyp-1","ko","KO",FALSE,"Female","+/−",FALSE,"Liver/body (%)",5.47239819004525
@@ -20,9 +20,9 @@
 7,25,25,"Cyp-7","ctrl","WT",FALSE,"Male","+/+",FALSE,"Body (g)",26.38
 7,25,25,"Cyp-7","ctrl","WT",FALSE,"Male","+/+",FALSE,"Liver (g)",1.4339
 7,25,25,"Cyp-7","ctrl","WT",FALSE,"Male","+/+",FALSE,"Liver/body (%)",5.43555724033359
-8,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Body (g)",27.77
-8,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Liver (g)",1.3905
-8,19,20,"Cyp-8","ko","KO",FALSE,"Male","+/−",TRUE,"Liver/body (%)",5.00720201656464
+8,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Body (g)",27.77
+8,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Liver (g)",1.3905
+8,19,19,"Cyp-4","ko","KO",FALSE,"Male","+/−",TRUE,"Liver/body (%)",5.00720201656464
 9,17,17,"Cyp-9","ko","KO",FALSE,"Female","+/−",FALSE,"Body (g)",24.94
 9,17,17,"Cyp-9","ko","KO",FALSE,"Female","+/−",FALSE,"Liver (g)",1.3918
 9,17,17,"Cyp-9","ko","KO",FALSE,"Female","+/−",FALSE,"Liver/body (%)",5.58059342421812

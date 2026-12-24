@@ -586,7 +586,7 @@ Parse main lipid DE structures and fit class-specific logFC ~ chain_length + db_
 
 **Validation:** No CLI/source guard/validate-only. Parses nested03 result with structural helper.
 
-**Writes / overwrite behavior:** Overwrites fixed structural root; conditional empty results do not remove stale previous CSVs. Use isolated checkout/copy.
+**Writes / overwrite behavior:** Overwrites fixed structural root. The three significant-term CSVs are always written, header only when no class qualifies. Use isolated checkout/copy.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -595,7 +595,7 @@ Parse main lipid DE structures and fit class-specific logFC ~ chain_length + db_
 | Output | Location | Mode |
 | --- | --- | --- |
 | Structural features and regressions | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv` | default |
-| Conditional significant terms | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_db_position_effects.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv` | only when qualifying terms exist |
+| Conditional significant terms | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_db_position_effects.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv` | default; header only when no class qualifies |
 | Structural figures | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_summary_heatmap.pdf`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_plots/*_structural_effects.pdf` | default |
 
 **Command examples** (not executed by this documentation audit):
@@ -893,7 +893,7 @@ python -s scripts/core/xenium/xenium_image_panels.py
 - The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.
 - The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.
 - The tissue-image panels of Figures 2G, 4E and 4F are not reproduced from code.
-- Open for James on Figures S18C and S24B: the vein outlines, the inferred colour-scale numbers and the weak male Aox3 bias (data/Xenium/image_panels/README.md).
+- Checked against the transcripts on 24 December 2026: the S18C outlines, the S24B colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).
 - Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/.
 
 **Code checked:** [scripts/workflows/10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py), [scripts/core/xenium/environment.yml](../scripts/core/xenium/environment.yml), [scripts/core/xenium/xenium_image_panels.py](../scripts/core/xenium/xenium_image_panels.py), [scripts/core/xenium/xenium_image_panels_prepare.py](../scripts/core/xenium/xenium_image_panels_prepare.py), [scripts/core/xenium/xenium_image_panels_register.py](../scripts/core/xenium/xenium_image_panels_register.py), [data/Xenium/image_panels/README.md](../data/Xenium/image_panels/README.md), [docs/provenance/xenium_s_biad3448_snapshot.json](../docs/provenance/xenium_s_biad3448_snapshot.json).

@@ -4,10 +4,10 @@
 # The 53 organ-collection records hold two batches. Rows 1-32 (batch 1) are the 32
 # mice of the CSB327 omics sample key, which supplied tissue for the lipidomics and
 # proteomics of Figure 3H-K. Two batch-1 rows carry label 19 and none carries label 20;
-# both rows are male hetKO in both tables, so row 8 is taken as label 20 (the key's
-# Cyp-8; rows otherwise follow the key's Cyp numbers, except that Cyp-1 and Cyp-5
-# are swapped). Labels 23, 24 and 27 have opposite genotypes in the two tables. The
-# key is used: the proteomics agrees with it (every female hetKO in the key has less
+# both rows are male hetKO. Row 4 is label 20: the sample sheet of laboratory notebook
+# entry CSB327 gives label 20 the weights and time of death of row 4, and label 19 those
+# of row 8. Labels 23, 24 and 27 have opposite genotypes in the two tables. The key is
+# used: that sample sheet agrees with it, and so does the proteomics (every female hetKO in the key has less
 # CYP2C38 than every female WT, and Cyp-11, label 27, sits at the male hetKO level;
 # data/proteomics/cyp2c38ko/README.md).
 phenotype_omics_subset <- function(records, key) {
@@ -17,7 +17,7 @@ phenotype_omics_subset <- function(records, key) {
     !any(records$Label[-batch1] %in% key$mouse_label),
     identical(which(records$Label[batch1] == 19), c(4L, 8L)), !any(records$Label[batch1] == 20))
   label <- records$Label[batch1]
-  label[8L] <- 20L
+  label[4L] <- 20L
   stopifnot(setequal(label, key$mouse_label))
   matched <- key[match(label, key$mouse_label), ]
   stopifnot(identical(toupper(records$Sex[batch1]), matched$sex))

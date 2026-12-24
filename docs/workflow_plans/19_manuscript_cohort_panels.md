@@ -403,8 +403,8 @@ to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
 proteomics of Figure 3H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
 and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
-both carry label 19 (label 20 is absent); both are male heterozygotes, and row 8
-is taken as label 20. Labels 23, 24 and 27 have opposite genotypes in the organ
+both carry label 19 (label 20 is absent); both are male heterozygotes, and row 4
+is label 20 by the CSB327 sample sheet. Labels 23, 24 and 27 have opposite genotypes in the organ
 table and the key; the key's genotypes are used because the proteomics agrees
 with them (see the
 [organ-weight README](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md)).

@@ -1217,7 +1217,7 @@
             "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv"
           ],
           "registry_keys": [],
-          "mode": "only when qualifying terms exist"
+          "mode": "default; header only when no class qualifies"
         },
         {
           "name": "Structural figures",
@@ -1231,7 +1231,7 @@
       ],
       "calls": [],
       "validation": "No CLI/source guard/validate-only. Parses nested03 result with structural helper.",
-      "overwrite": "Overwrites fixed structural root; conditional empty results do not remove stale previous CSVs. Use isolated checkout/copy.",
+      "overwrite": "Overwrites fixed structural root. The three significant-term CSVs are always written, header only when no class qualifies. Use isolated checkout/copy.",
       "commands": [
         {
           "command": "Rscript scripts/workflows/06_structural_analysis.R",
@@ -1838,7 +1838,7 @@
         "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
         "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
         "The tissue-image panels of Figures 2G, 4E and 4F are not reproduced from code.",
-        "Open for James on Figures S18C and S24B: the vein outlines, the inferred colour-scale numbers and the weak male Aox3 bias (data/Xenium/image_panels/README.md).",
+        "Checked against the transcripts on 24 December 2026: the S18C outlines, the S24B colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
         "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
       ],
       "evidence": [

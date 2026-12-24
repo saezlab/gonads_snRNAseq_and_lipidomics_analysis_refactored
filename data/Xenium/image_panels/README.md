@@ -10,14 +10,21 @@ python -s scripts/core/xenium/xenium_image_panels.py                 # results/f
 python -s scripts/core/xenium/xenium_image_panels.py --output=DIR    # the same panels in another folder
 ```
 
-## Open: James still has to check
+## Checked against the transcripts, 24 December 2026
 
-- **S18C, vein outlines.** The outlines are computed, and which vessel is the portal tract (PT) and
-  which the central vein (CV) was chosen from the zone each lies in. Not yet confirmed by eye.
-- **S24B, colour-scale numbers.** The scale ends (Cyp2f2 1–55, Aox3 1–22 transcripts per 10 µm bin) are
-  inferred from the number of colour steps and the bundle's counts, not read from Xenium Explorer.
-- **S24B, male Aox3.** The periportal bias in the male field is weak to the eye, as is its measured effect
-  (log fold change, portal versus central: male 0.65, female −1.73).
+Tested on `transcripts.parquet` (quality value 20 or more) and the DAPI focus image of S-BIAD3448.
+
+- **S18C, vein outlines: confirmed.** The CV lumen is ringed by *Glul* (24 to 27 transcripts per 100 µm²
+  within 50 µm, against 3 to 5 at the portal vessels), without *Krt19*. Around the PT lumen *Cyp2f2* and
+  *Hal* are high, and *Krt19*-positive bile-duct cells lie at its edge (113 *Krt19* transcripts within
+  25 µm, against 0 at the CV). Both lumens hold almost no transcripts and no nuclei. The panel has no
+  arterial marker, so PT is a portal tract; the hepatic artery is not shown.
+- **S24B, colour-scale numbers: confirmed.** In every sampled bin of the four exports the colour step equals the
+  transcripts in that 10 × 10 µm bin. The lowest step holds 0 and 1, the highest 55 or more (*Cyp2f2*) or
+  22 or more (*Aox3*).
+- **S24B, *Aox3*: the sex inversion holds in all ten cores.** Mean log2(periportal/pericentral) transcripts
+  per hepatocyte, one value per core: female −1.42 (−1.52 to −1.35), male 0.35 (0.28 to 0.42). The male bias
+  is consistent but small, about 1.3-fold. The male core drawn has the smallest bias of the five.
 
 ## Files
 
