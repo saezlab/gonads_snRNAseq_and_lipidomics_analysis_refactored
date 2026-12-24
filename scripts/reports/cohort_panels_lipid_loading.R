@@ -1,11 +1,12 @@
 # Loading of an applied lipid in the CSB335 primary-hepatocyte treatment, per well.
 #
 # Added 24 December 2026 for the right-hand half of Figure 3E (James: "we can get rid of teh
-# Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading").
-# Figure 3D describes two perturbations, an siRNA transfection and a lipid treatment, and
-# Figure 3E now shows that each one landed: the knockdown took the transcript down, and the
-# applied ceramide went in. The two halves are drawn to the same width so they read as one
-# measurement made twice.
+# Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading"), and
+# its own panel, Figure 3F, from the evening of the same day ("please split E into E+F and
+# renumber everything accordingly"). Figure 3D describes two perturbations, an siRNA transfection
+# and a lipid treatment, and Figures 3E and 3F show that each one landed: the knockdown took the
+# transcript down, and the applied ceramide went in. The two are drawn to the same size so they
+# read as one measurement made twice.
 #
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well) and the saved
@@ -65,22 +66,20 @@ assay_applied_loading <- function(arm = "C22-Cer", label = "Cer", gene_title = "
     ggplot2::scale_y_continuous(limits = c(0, ymax), breaks = c(0, 50, 100),
       labels = msp_sparse_labels(c(0, 100)), expand = ggplot2::expansion(mult = c(0, .02))) +
     # Markdown rather than plotmath: this panel is placed in Illustrator, which opens a plotmath
-    # title as loose pieces. The sibling half of Figure 3E sets its title the same way.
+    # title as loose pieces. Figure 3E beside it sets its title the same way.
     ggplot2::labs(x = NULL, y = msp_axis_title(gene_title, "(thousand ppm of TIC)", second_line = TRUE)) +
     msp_theme() + msp_markdown_titles("y")
   list(plot = plot, points = points[c("sample_id", "arm", "replicate_block", "value")], stats = stats)
 }
 
-# Figure 3E: the two perturbations of Figure 3D, each shown to have landed. The knockdown half is
-# the single-gene panel of 18 December 2026 (commit d4553ec), recovered unchanged at 30 x 42 mm;
-# the loading half is drawn beside it at the same size. One letter covers both.
-assay_knockdown_and_loading <- function(counts, gene = "Cyp2c38") {
-  knockdown <- assay_april_efficiency(counts, gene)
+# Figure 3F. The two perturbations of Figure 3D are each shown to have landed, and from the
+# evening of 24 December 2026 each has its own letter: James, "please split E into E+F and
+# renumber everything accordingly". E is the Cyp2c38 knockdown, F this loading plot. They shared
+# one letter for a few hours earlier that day and were drawn as two halves of a 60 x 42 mm page;
+# the drawing is unchanged by the split, so F keeps the 30 x 42 mm of the knockdown panel beside
+# it -- the single-gene page of 18 December 2026 (commit d4553ec) -- and the two panels still
+# print at the same size, as a measurement made twice should.
+assay_applied_loading_panel <- function() {
   loading <- assay_applied_loading()
-  stopifnot("The knockdown half is not the single-gene panel" =
-    knockdown$width == 30 && knockdown$height == 42)
-  plot <- patchwork::wrap_plots(knockdown$plot, loading$plot, widths = c(1, 1))
-  msp_panel(plot, list(knockdown_points = knockdown$data$points,
-    knockdown_tests = knockdown$data$tests, loading_points = loading$points,
-    loading_statistics = loading$stats), 2 * knockdown$width, knockdown$height)
+  msp_panel(loading$plot, list(points = loading$points, statistics = loading$stats), 30, 42)
 }

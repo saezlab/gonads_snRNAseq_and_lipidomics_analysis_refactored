@@ -338,6 +338,23 @@ msp_cyp_subnetwork <- function(io, paths) {
   edges$yend <- 116.03
   gene_nodes <- nodes[seq_along(genes), ]
   lipid_nodes <- nodes[-seq_along(genes), ]
+  # 24 December 2026. The two arms of Figure 3D have to be readable against this panel: the Cyp2c38
+  # knockdown is obvious here, the applied ceramide is not (James: "the cyp2c38 arm of D is obvious
+  # given fig 3C, but the Cer treatment less so as its not clearly shown in fig 3C"). So the
+  # sphingolipids among the ten lipids drawn here are ringed: a second 0.2 pt outline 1.6 pt inside
+  # the tile, nothing else. The channel is deliberately not colour, which already carries the
+  # Workflow 03 gonadal t on the lipids and the Factor 1 direction on the genes and TFs in 3B and 3C
+  # alike, and no node, edge or coordinate moves. It marks a class, not a chain: three of the ten
+  # lipids here are sphingolipids, which is a minority of the excerpt, and no C22 ceramide edges
+  # Cyp2c38 anywhere in the network -- its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The
+  # C22 chain comes from the FCG mice (Figures 3H and S12C), never from the network.
+  sphingo <- grepl("Cer", harmonised_lipid_class(lipid_nodes$node), fixed = TRUE) |
+    harmonised_lipid_class(lipid_nodes$node) %in% c("SM", "SPB", "SPBP")
+  # The ring has to be the panel's sphingolipids and all of them, so a changed network cannot leave
+  # one unmarked or ring something that is not one.
+  stopifnot("The ringed nodes are not exactly the sphingolipids of the Figure 3C excerpt" =
+    setequal(lipid_nodes$node[sphingo],
+      c("Cer(18:0;O2/24:4)", "HexCer(18:1;O2/18:0)", "SHexCer(34:2;O2)")))
   lines <- strsplit(lipid_nodes$label, "\n", fixed = TRUE)
   baseline <- lapply(lengths(lines), function(n) if (n == 1L) 2.13 else c(-2.66, 6.94))
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
@@ -351,12 +368,15 @@ msp_cyp_subnetwork <- function(io, paths) {
     ggplot2::geom_polygon(data = msp_ellipse(gene_nodes, 23.52, 10.45), ggplot2::aes(x, y, group = node, fill = fill)),
     ggplot2::geom_polygon(data = msp_round_box(lipid_nodes, 62.59, 21.56, 1.9),
       ggplot2::aes(x, y, group = node, fill = fill), colour = "black", linewidth = msp_pt_to_linewidth(.2)),
+    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], 59.39, 18.36, 1.3),
+      ggplot2::aes(x, y, group = node), fill = NA, colour = "black", linewidth = msp_pt_to_linewidth(.2)),
     msp_text_pt(gene_nodes$x, gene_nodes$y + 2.14, gene_nodes$node, colour = "white", fontface = "italic"),
     msp_text_pt(lipid_names$x, lipid_names$y, lipid_names$label, colour = "white"),
     msp_line_pt(583.39, c(92.69, 133.1), 583.39, c(120.87, 202.01), 1),
     msp_text_pt(587.21, c(106.78, 167.55), c("Genes", "Lipids"), angle = 270),
     msp_gonad_symbol("Testes", 335, 193.66), msp_text_pt(338.19, 195.29, "-biased", 9, hjust = 0),
     msp_gonad_symbol("Ovaries", 528.36, 190.05), msp_text_pt(531.59, 195.29, "-biased", 9, hjust = 0))
+  nodes$sphingolipid_ring <- c(rep(FALSE, length(genes)), sphingo)
   msp_artboard_panel(layers, list(nodes = nodes, edges = edges), c(309.7, 61.2, 289, 148))
 }
 
@@ -563,17 +583,19 @@ msp_full_network <- function(io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "S14E")) {
+  if (panel %in% c("3G", "S14E")) {
     # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
     # figure's: F = Cyp2d9, G = Cyp2c38. They have parted company from the figure twice. On 24 December
     # 2026 James moved the Cyp2c38 scatter into Figure 3F and sent the Cyp2d9 scatter to the supplement
     # ("pls move G to F, and add the Cer22 data as new G"), which is the arrangement of 18 December
     # (commit d4553ec) restored: the Cyp2d9 knockdown is null on its own network set -- ULM +0.72,
-    # p = 0.47 on the deduplicated lipid panel -- so it earns a supplementary panel and not a main one,
-    # and Figure 3G is now the C22:0 ceramide chain-specificity panel
-    # (scripts/reports/c22_ceramide_chain_specificity.R). The map is kept because everything below keys
-    # off the data letter, whatever the figure does next.
-    letter <- c("3F" = "G", "S14E" = "F")[[panel]]
+    # p = 0.47 on the deduplicated lipid panel -- so it earns a supplementary panel and not a main one.
+    # That evening the Cyp2c38 scatter moved on one letter again, to Figure 3G, when James split the
+    # knockdown and the loading into Figures 3E and 3F ("please split E into E+F and renumber
+    # everything accordingly"); the C22:0 ceramide chain-specificity panel
+    # (scripts/reports/c22_ceramide_chain_specificity.R) moved with it, to 3H. The map is kept because
+    # everything below keys off the data letter, whatever the figure does next.
+    letter <- c("3G" = "G", "S14E" = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -592,8 +614,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
       label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
-  } else if (panel %in% c("3J", "3K")) {
-    sex <- if (panel == "3J") "female" else "male"
+  } else if (panel %in% c("3K", "3L")) {
+    sex <- if (panel == "3K") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
     data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
       reference_universe == "full" & contrast == comparison & reference_set == sex)
@@ -606,7 +628,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
     limits <- c(-1, 1, min(-5.4, points$t), max(4.8, points$t))
     ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
-    # 3K: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
+    # 3L: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
     # gives it its FCG name, SM 17:1;O2/22:0 (22 December 2026)
     labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
       c("Cer(18:1;O2/26:4)", "SM(17:1;O2/22:0)", "TG(16:0_18:1_24:5)")
@@ -651,9 +673,9 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
-  # Main-figure scatters: 67 mm tall to fill the Figure 3 rows. Figure 3G left this set on
-  # 24 December 2026, when it became the C22:0 ceramide panel.
-  fig3 <- panel %in% c("3F", "3J", "3K")
+  # Main-figure scatters: 67 mm tall to fill the Figure 3 rows. The C22:0 ceramide panel left this
+  # set on 24 December 2026, when it took the letter the Cyp2c38 scatter had held.
+  fig3 <- panel %in% c("3G", "3K", "3L")
   # Scores to two significant figures on the Figure 3 scatters and on the Cyp2d9 scatter that
   # left Figure 3 for the supplement the same day, so the two Cyp knockdowns stay readable
   # against each other wherever they are printed.
@@ -675,9 +697,9 @@ msp_lipid_validation <- function(panel, io, paths) {
     p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
     tables$fixed_labels <- merge(points, placement, by = "lipid")[c("lipid", "x", "plot_t", "label_x", "label_y")]
   }
-  # 3F, 3G, 3J and 3K were drawn 59 x 67 mm (167 x 189 pt) and placed at 116.2% in FCGL_Fig3.ai, so none of
+  # The four Figure 3 scatters (3G, 3H, 3K and 3L since the split of 24 December 2026) were drawn 59 x 67 mm (167 x 189 pt) and placed at 116.2% in FCGL_Fig3.ai, so none of
   # their type reached the page at the size it was given: the clamped 7 and 8 pt arrived as 8.1 and 9.3 pt,
-  # over the MSP_TEXT_PT ceiling and visibly larger than 3E and 3I beside them, which link at 100% (James,
+  # over the MSP_TEXT_PT ceiling and visibly larger than 3E and 3J beside them, which link at 100% (James,
   # 24 December 2026, on the four: "help me to fix"). The artboard holds all four in a 194.06 x 219.62 pt
   # frame, so they are drawn 1.162 x larger, 194 x 220 pt, and a 100% link prints what the clamp promises.
   # The printed area is unchanged to within half a point; James must set these four links to 100%, and

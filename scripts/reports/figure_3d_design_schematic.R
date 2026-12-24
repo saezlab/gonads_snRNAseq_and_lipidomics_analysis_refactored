@@ -1,7 +1,18 @@
 # Figure 3D: the primary-hepatocyte perturbation design, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_3d_design_schematic.R                 # to results/figure_panels/Figure3/
 #   Rscript scripts/reports/figure_3d_design_schematic.R --output=DIR    # to a scratch directory
+#
+# PARKED, 24 December 2026, pending James's hand-drawn version. He took 3D back: "i will make 3D
+# manually for now so you can see what i want". So this script no longer produces a canonical
+# panel: results/figure_panels/Figure3/Figure3D.pdf is withdrawn, 3D is a hand-made panel in the
+# index again, and --output is required so a run cannot drop an uncatalogued file into the
+# canonical folder. The script is kept, and kept working, because this is a step towards scripting
+# 3D and not a retreat from the linked-panel rule: the reason it was withdrawn is that the
+# artwork's five pictograms -- perfusion unit, six-well plate, hepatocytes with siRNA duplexes,
+# mass spectrometer, sequencer -- are drawn illustrations that no script or data here can make, so
+# the scripted panel could only be a text-and-arrow schematic. When James's version shows what the
+# panel should look like, the geometry below is what it will be rebuilt on, and everything in
+# fig3d_numbers() is still recomputed and asserted from tracked files on every run.
 #
 # James, 24 December 2026, on Figure 3: "we can add lipid treatment as an arm to D alongside siRNA
 # transfection", and on the schematics generally: "please try to make 3D and all other handmade
@@ -40,7 +51,8 @@
 # box grid rather than on the cartoon's, so this is not a redraw in the artwork's own coordinates:
 # there are no coordinates to recover for a layout the artwork never had. What is kept is the region.
 # The page is 170 x 110 pt and goes at artboard x 20, y 214, which left-aligns it with the new
-# Figure 3E below it and keeps its right edge at 190 pt, clear of Figure 3F at 200.5 pt.
+# Figure 3E below it and keeps its right edge at 190 pt, clear of the scatter at 200.5 pt
+# (Figure 3F when this was written, Figure 3G after the split of 24 December 2026).
 #
 # TYPE SIZE. Measurements below are in the artwork's 6 pt units, as Figures 1I and 2H keep theirs, so
 # that they can be compared with the .ai; FIG3D_SCALE lifts the whole drawing to the paper's 7 pt
@@ -244,9 +256,14 @@ fig3d_panel <- function(numbers) {
 ## ---- run --------------------------------------------------------------------
 
 fig3d_run <- function(args = commandArgs(TRUE)) {
-  if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_3d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
+  # --output is required while the panel is parked: 3D is hand-made again, so nothing here may be
+  # written into results/figure_panels/, where every file has to be a catalogued canonical panel.
+  if (length(args) != 1L || !startsWith(args, "--output="))
+    stop("Usage: figure_3d_design_schematic.R --output=DIRECTORY (the panel is parked: see the ",
+      "note at the top of this script)", call. = FALSE)
+  output <- sub("^--output=", "", args)
+  if (startsWith(normalizePath(output, mustWork = FALSE), normalizePath("results/figure_panels", mustWork = FALSE)))
+    stop("Figure 3D is hand-made again; do not write it into results/figure_panels/.", call. = FALSE)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- fig3d_numbers()
   panel <- fig3d_panel(numbers)

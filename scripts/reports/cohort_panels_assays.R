@@ -18,10 +18,13 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
-    markers = "data/RNA/zonation/current/Zonation_Genes.csv")
+    markers = "data/RNA/zonation/current/Zonation_Genes.csv",
+    # Figure 3F reads tracked files only. The sample sheet stands for them in the input ledger:
+    # it is what says which well had which treatment, and the panel is wrong if it changes.
+    "lipid-treatment-samples" = "data/metabolomics/lipid_treatment/samples.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("S10F" = "csb334", "3E" = "april", "S14D" = "april",
-    "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
+  required <- list("S10F" = "csb334", "3E" = "april", "3F" = "lipid-treatment-samples",
+    "S14D" = "april", "3J" = c("ko-intensities", "ko-limma"), "5E" = "april",
     S3A = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S7A = c("fcg", "gdx"),
     S16A = "april", S16B = "csb336", S17C = "csb336", S17A = c("april", "csb336"),
     S14A = "csb335", S24C = c("april", "markers"))
@@ -62,13 +65,16 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Cyp2c38 only again from 24 December 2026, and this time with the loading of the applied
-    # C22:0 ceramide beside it (James: "we can get rid of teh Cyp2d9 from E as well, to make space
-    # for a new panel to the right, with Cer22 loading"). The panel was Cyp2c38 only once before,
-    # between 18 and 20 December, when the Cyp2d9 knockdown was a supplementary panel; it is one
-    # again, as Figure S14D. One letter covers both plots because James lettered the panels either
-    # side of them and not this one, so Figure 3 stays A-K.
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_knockdown_and_loading(counts)
+    # Cyp2c38 only again from 24 December 2026 (James: "we can get rid of teh Cyp2d9 from E as
+    # well, to make space for a new panel to the right, with Cer22 loading"). The panel was
+    # Cyp2c38 only once before, between 18 and 20 December, when the Cyp2d9 knockdown was a
+    # supplementary panel; it is one again, as Figure S14D.
+    #
+    # The loading of the applied C22:0 ceramide, which shared this letter for a few hours on
+    # 24 December, is its own panel from the same evening: James, "please split E into E+F and
+    # renumber everything accordingly". Each perturbation of Figure 3D therefore has its own
+    # letter -- E the knockdown, F the loading -- and Figure 3 runs A-L.
+    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, "Cyp2c38")
     if ("S14D" %in% panels) result$panels[["S14D"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S16A" %in% panels) result$panels[["S16A"]] <- assay_april_markers(counts)
@@ -76,7 +82,11 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     if ("S17A" %in% panels) april_response <- counts
     rm(counts)
   }
-  if ("3I" %in% panels) result$panels[["3I"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
+  # The loading of the applied C22:0 ceramide reads tracked files only -- the Workflow 49 intake,
+  # the sample sheet and the saved uptake table -- so it needs no delivery path and sits outside
+  # the April block.
+  if ("3F" %in% panels) result$panels[["3F"]] <- assay_applied_loading_panel()
+  if ("3J" %in% panels) result$panels[["3J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
   if ("S3A" %in% panels) result$panels[["S3A"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
   if ("S5C" %in% panels) {
     receptors <- assay_receptor_panel(paths[["fcg"]])

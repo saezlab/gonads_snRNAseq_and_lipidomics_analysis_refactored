@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3G, S10G, S10I-S10J and Figure S12C) ###
+### C22:0 ceramide chain specificity (Figure 3H, S10G, S10I-S10J and Figure S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -19,8 +19,10 @@
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
 #
-# 24 December 2026: the chain-length result returns to the main figures as Figure 3G
-# (James: "pls move G to F, and add the Cer22 data as new G"), and he named the design
+# 24 December 2026: the chain-length result returns to the main figures (James: "pls move
+# G to F, and add the Cer22 data as new G"), as Figure 3G that afternoon and as Figure 3H
+# from the evening, when he split the knockdown and the loading into Figures 3E and 3F
+# ("please split E into E+F and renumber everything accordingly"), and he named the design
 # he wanted: "there should be an older version of Fig3 from a few days ago with the
 # panels I am talking about - you can use that". That is commit d4553ec, 18 December,
 # "Reorganise Figure 3 around the C22 ceramide result", whose Figure 3G is the stacked
@@ -175,9 +177,9 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
 ## This was done knowing what it cost: those two arms were the delivery controls that
 ## carried the "delivery does not explain the response" claim. See the reply of 20 December
-## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3G from
+## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3H from
 ## 24 December, with the 18 December design; the restriction below now applies to S10I only.
-## 24 December 2026: the chain-length panel is a main figure again (Figure 3G), drawn to
+## 24 December 2026: the chain-length panel is a main figure again (Figure 3H), drawn to
 ## the 18 December design, and that design plots the whole ceramide chain series. All four
 ## ceramide arms are back in the figure, which is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
@@ -336,8 +338,8 @@ load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species[applied_sp$treat
                   c("lipid", "treatment", "logFC", "adj.P.Val")]
 ## James, 20 December 2026: "flip I axes for consistency with J". The treatments are the
 ## rows, running down the panel in chain order as they run along the chain axis of
-## Figure 3G, and the measured species run along the x axis; nothing else about the
-## panel changed when the chain-length block it was matched to became Figure 3G.
+## Figure 3H, and the measured species run along the x axis; nothing else about the
+## panel changed when the chain-length block it was matched to became Figure 3H.
 load_m$arm <- factor(load_m$treatment, levels = rev(ARMS), labels = rev(LABELS))
 sp_order <- applied_sp$applied_species[match(ARMS, applied_sp$treatment)]
 sp_label <- sub("^C", "Cer ", sub(" Cer$", "", LABELS))
@@ -390,7 +392,7 @@ p_3j <- ggplot(load_m, aes(species, arm)) +
 
 manuscript_panel_graphics(p_3j, file.path(panel_main, "FigureS10I"), 46, 62)
 
-## ---- Figure 3G: the sex-biased chain is the bioactive chain ----------------
+## ---- Figure 3H: the sex-biased chain is the bioactive chain ----------------
 ##
 ## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
 ## ceramide result"), whose Figure 3G this is: the FCG sex effect by N-acyl chain length
@@ -407,17 +409,19 @@ manuscript_panel_graphics(p_3j, file.path(panel_main, "FigureS10I"), 46, 62)
 ## species. The gene counts it prints are unaffected by that repair (1,726 against 2, 0
 ## and 0), and so are the chain curve and C22's median t.
 ##
-## One addition to the 18 December panel, and the only one: a single line naming the range
-## of delivery. Between 18 and 20 December the delivery control had a panel of its own
-## (S14D, then dropped); without it, a reader has no way to see inside this panel that the
-## arms that changed nothing were nevertheless loaded, and the C18:0 arm reached 39.8-fold
-## against C22:0's 23.8-fold. One computed line carries that and costs no space. It is the
-## obvious thing to cut if James wants the panel leaner still.
+## The panel is 18 December's and nothing is added to it. A single computed line naming the
+## range of delivery was added on 24 December and cut on 25 December at James's request
+## ("3g drop the delivery 5-40x in every arm"); it was called the obvious thing to cut if he
+## wanted the panel leaner, and he did. The control it carried now belongs to the text: the
+## C18:0 arm reached 39.8-fold over vehicle against C22:0's 23.8-fold and changed no genes,
+## so the arms that changed nothing were nevertheless loaded. Between 18 and 20 December that
+## control had a panel of its own (S14D, then dropped). The values stay in
+## delivery_versus_response.csv, in Table S31 and in the run summary below.
 
 applied <- applied[order(applied$C), ]
-stopifnot("Figure 3G expects the four ceramide arms" = nrow(applied) == 4L,
-          "A Figure 3G gene count is off the axis" = max(applied$total) < 2200,
-          "A Figure 3G chain curve point is off the axis" =
+stopifnot("Figure 3H expects the four ceramide arms" = nrow(applied) == 4L,
+          "A Figure 3H gene count is off the axis" = max(applied$total) < 2200,
+          "A Figure 3H chain curve point is off the axis" =
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
                 chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8))
 
@@ -439,10 +443,17 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
-## The delivery line, computed rather than written, so it cannot go stale.
+## The delivery control, kept as a computation and dropped from the drawing. James, 25 December
+## 2026: "3g drop the delivery 5-40x in every arm" -- less in-panel text, and this line was the most
+## expendable thing on the panel. What it carried is not expendable and moves into the text: the
+## C18:0 ceramide arm was delivered 39.8-fold over vehicle, MORE than C22:0's 23.8-fold, and changed
+## no genes, which is what rules out the reading that C22 "worked" because more of it got into the
+## cells. The range is still computed here and still asserted, and every arm's fold change is still
+## written to delivery_versus_response.csv and Table S31, so a future data change fails loudly and
+## the numbers stay reproducible; only the drawn text is gone.
 delivery_range <- range(uptake$fold_change[uptake$treatment %in% FIG3_ARMS])
-stopifnot("The delivery line would misreport an arm" = all(is.finite(delivery_range)),
-          "An arm of Figure 3G has no delivery measurement" =
+stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery_range)),
+          "An arm of Figure 3H has no delivery measurement" =
             sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
 
 p_bot <- ggplot(applied, aes(C, total)) +
@@ -450,10 +461,6 @@ p_bot <- ggplot(applied, aes(C, total)) +
   geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
   geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
             family = manuscript_panel_font) +
-  annotate("text", x = x_lim[1] + 0.2, y = 1450, hjust = 0, size = msp_fs, colour = "grey35",
-           family = manuscript_panel_font,
-           label = sprintf("delivery %.0f\u2013%.0f\u00d7 in every arm",
-                           delivery_range[1L], delivery_range[2L])) +
   scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
   scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
   scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
@@ -462,7 +469,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
   msp_theme() +
   theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
-p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
+p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 
 ## 18 December drew this 59 x 67 mm and FCGL_Fig3.ai placed it at 116.2%, so its clamped
 ## 7 and 8 pt type reached the page at 8.1 and 9.3 pt, over the MSP_TEXT_PT ceiling and
@@ -470,7 +477,7 @@ p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 ## 24 December for exactly this reason (saved_panels_networks.R), and this panel takes the
 ## same frame, so a 100% link prints what the clamp promises and the printed area is
 ## unchanged.
-manuscript_panel_graphics(p_3g, file.path(panel_fig3, "Figure3G"), 59 * 1.162, 67 * 1.162)
+manuscript_panel_graphics(p_3h, file.path(panel_fig3, "Figure3H"), 59 * 1.162, 67 * 1.162)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
