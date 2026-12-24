@@ -29,9 +29,8 @@
 #   - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_quality_report.txt
 #
 # Dataset scale:
-#   - 466,986 high-quality nuclei
-#   - 48 samples (43 FCG + 5 WT males)
-#   - 5 major liver cell types
+#   - 466,412 high-quality nuclei in the annotated atlas (48 livers: 43 FCG + 5 WT males)
+#   - 215 pseudobulk samples read here: the 43 FCG mice x 5 major liver cell types
 #   - 20,123 genes detected
 #
 ################################################################################
