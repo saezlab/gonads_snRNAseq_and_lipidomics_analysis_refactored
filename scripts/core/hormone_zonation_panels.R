@@ -30,10 +30,12 @@ HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX",
 # at 107.88%, the largest departure from 100% left in the paper (24 December 2026). The artboard
 # holds it in a 188.797 x 121.909 pt frame, so the 7 pt row labels printed at 7.55 pt and the 8 pt
 # axis title at 8.63 pt - inside MSP_TEXT_PT's 7-9 pt band, but visibly larger than 5E, 5F and 5H
-# around it, which link at 100%. It is now drawn at the size it is placed, 189 x 122 pt, so a 100%
+# around it, which link at 100%. It is now drawn at the size it is placed, so a 100%
 # link prints the sizes the clamp promises; James must set this link to 100%, and until he does it
 # will place 8% large. msp_page_mm() turns these into the millimetres the device takes.
-HZ_PAGE_5G_PT <- c(width = 189, height = 122)
+# 5G turned a quarter turn (James, 24 December 2026). The old page was 189 x 122 pt; the rotated panel
+# is 122 pt wide and takes 5H's own 155 pt height, so the two sit at the same height side by side.
+HZ_PAGE_5G_PT <- c(width = 122, height = 155)
 HZ_W5H <- 55; HZ_H5H <- 55
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # Type of 5G and 5H (James, 24 December 2026: "the text is too small"). Both panels used to draw
@@ -80,28 +82,39 @@ hz_panels <- function(rest, reps, fig5, prog, outdir) {
   m$dir <- ifelse(m$rho_with_sex > 0, "male", "female")
   # The "Towards male" heading of the per cent column is set in the male blue, so that it keys the
   # blue of the dots without a legend; red dots are the other end of the paper's own sex pair.
-  g <- ggplot(r, aes(rho_with_sex, lab)) +
-    geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
+  # James, 24 December 2026: "can you pls rotate 5G by 90 degrees to match 5H". The panel is turned a
+  # quarter turn, not restyled: the four arms run left to right in the order they used to run top to
+  # bottom, rho is now the vertical axis as it is in 5H, and the per cent read-out sits above each arm
+  # and the "Towards male" note becoming a caption in the male blue. The sex strips move from the left to
+  # the top, which is where 5H's own key sits, so the two panels are read the same way round.
+  r$lab <- factor(as.character(r$lab), levels = rev(levels(r$lab)))
+  m$lab <- factor(as.character(m$lab), levels = levels(r$lab))
+  g <- ggplot(r, aes(lab, rho_with_sex)) +
+    geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
     geom_point(data = m, aes(colour = dir), size = 1.35, alpha = 0.8, stroke = 0,
-      position = position_jitter(width = 0, height = 0.12, seed = 1)) +
-    geom_errorbar(aes(xmin = rho_with_sex, xmax = rho_with_sex), width = 0.55, linewidth = 0.6, colour = "black") +
-    geom_text(aes(x = 1.06, label = sprintf("%.0f%%", pct_towards_male)), hjust = 0,
+      position = position_jitter(width = 0.12, height = 0, seed = 1)) +
+    geom_errorbar(aes(ymin = rho_with_sex, ymax = rho_with_sex), width = 0.55, linewidth = 0.6, colour = "black") +
+    geom_text(aes(y = 1.06, label = sprintf("%.0f%%", pct_towards_male)), vjust = 0,
       family = font, size = HZ_TYPE_PT, size.unit = "pt") +
-    geom_text(data = data.frame(sex = factor("Males", levels = c("Males", "Females"))),
-      aes(x = 1.14, y = Inf, label = "Towards\nmale"), inherit.aes = FALSE, hjust = 0.5, vjust = -0.05,
-      lineheight = 0.9, family = font, size = HZ_TYPE_PT, size.unit = "pt",
-      colour = HZ_SEX_COLS[["male"]]) +
-    facet_grid(sex ~ ., switch = "y", labeller = as_labeller(sex_strip)) +
+    facet_grid(. ~ sex, labeller = as_labeller(sex_strip)) +
     scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
-    scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5, 1), labels = msp_sparse_labels(c(-1, 0, 1))) +
-    labs(x = msp_axis_title("Zonation", "sex bias restored (\u03c1)"), y = NULL) +
-    coord_cartesian(xlim = c(-1, 1), clip = "off") +
+    scale_y_continuous(breaks = c(-1, -0.5, 0, 0.5, 1), labels = msp_sparse_labels(c(-1, 0, 1))) +
+    labs(y = msp_axis_title("Zonation", "sex bias restored (\u03c1)", second_line = TRUE), x = NULL,
+      # Rotated, the old "Towards male" heading would sit on the sex strips, so it becomes a caption
+      # set in the male blue, which is how 5H carries its own key and keeps both panels legend-free.
+      caption = sprintf("<span style='color:%s'>Labels, %% of genes towards male</span>",
+        HZ_SEX_COLS[["male"]])) +
+    coord_cartesian(ylim = c(-1, 1), clip = "off") +
     msp_theme(size = HZ_TITLE_PT) +
-    theme(axis.ticks.y = element_blank(), axis.line.y = element_blank(),
+    msp_markdown_titles("y") +
+    theme(axis.ticks.x = element_blank(), axis.line.x = element_blank(),
       axis.text = element_text(size = HZ_TYPE_PT, colour = "black"),
-      strip.text.y.left = ggtext::element_markdown(size = HZ_TITLE_PT, angle = 90),
+      axis.text.x = element_text(size = HZ_TYPE_PT, colour = "black", angle = 90, hjust = 1, vjust = 0.5),
+      strip.text.x = ggtext::element_markdown(size = HZ_TITLE_PT),
       strip.placement = "outside", strip.background = element_blank(),
-      panel.spacing.y = unit(2.2, "mm"), plot.margin = margin(6, 7.2, 1, 1, "mm"))
+      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0.5, margin = margin(1.5, 0, 0, 0)),
+      plot.caption.position = "plot",
+      panel.spacing.x = unit(2.2, "mm"), plot.margin = margin(3.6, 2, 1, 1, "mm"))
   save(g, "Figure5G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
 
   ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort

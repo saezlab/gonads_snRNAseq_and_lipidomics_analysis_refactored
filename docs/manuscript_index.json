@@ -3887,7 +3887,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_amplitude.csv",
         "data/RNA/cell_type_counts/gdx_hormone_zonation/counts.csv"
       ],
-      "note": "Paired pericentral/periportal pseudobulks, blocked on mouse: the 38-mouse hormone cohort for the two hormone rows, and, since 24 December 2026, all 22 vehicle mice for the two sham-versus-GDX rows (rule B). Each row's rho is measured against the sham sex axis of its own fit; GDX vs sham reads \u22120.871 in males and +0.409 in females, where the single 38-mouse fit gave \u22120.841 and +0.446. 57 genes carry sex-biased zonation in the shams of the 38-mouse fit and 99 in the 22-mouse vehicle fit; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups."
+      "note": "Paired pericentral/periportal pseudobulks, blocked on mouse: the 38-mouse hormone cohort for the two hormone rows, and, since 24 December 2026, all 22 vehicle mice for the two sham-versus-GDX rows (rule B). Each row's rho is measured against the sham sex axis of its own fit; GDX vs sham reads \u22120.871 in males and +0.409 in females, where the single 38-mouse fit gave \u22120.841 and +0.446. 57 genes carry sex-biased zonation in the shams of the 38-mouse fit and 99 in the 22-mouse vehicle fit; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups. James, 24 December 2026: \"can you pls rotate 5G by 90 degrees to match 5H\". The panel is turned a quarter turn, not restyled: the four arms run left to right, rho is the vertical axis as in 5H, the sex strips move to the top and the \"Towards male\" note becomes a caption in the male blue, as 5H carries its own key. The page goes from 189 x 122 pt to 122 x 155 pt, taking 5H's height, so the link has to be re-placed rather than updated, at 100%."
     },
     {
       "refs": [
@@ -4503,7 +4503,7 @@
       "30": "e9ce0b2ca1fd6c4bd9a1b90c8b64480da4c17a483ad986c912c0ef4af44f16c9",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "cde65f5bec4f4c065b17177b3360b8eaf3c12eb40d8810e1679d6306a4280488",
+      "33": "d7fe7b6bddbddfcc4687367bd00716045e09fc3948f9bda48411b579756bd9d7",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
@@ -4552,7 +4552,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "947b3ddda646122c6c7160b306733c53e3c8cf9f1661625d976f65818f3279be",
+      "scripts/reports": "dfbc96c66ccf75c9dda10e5e57c8af6f94e1e9785e6fec7fc01067cee349483b",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
