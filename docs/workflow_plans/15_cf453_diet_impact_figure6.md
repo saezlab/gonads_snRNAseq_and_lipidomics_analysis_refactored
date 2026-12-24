@@ -197,7 +197,7 @@ the unrelated version-root name `results/current/`.
 
 `scripts/reports/cf453_lipid_response_pathology.R` tests whether animals with a larger lipid response to Western diet have
 a higher composite pathology score (14 animals, 7 per sex). It finds no clear relation: the rank correlation within sex is
-0.36 (females 0.76, males -0.05; permutation p = 0.24). The lipid response varies little between animals (93% to 105% of the
+0.27 (females 0.60, males -0.05; permutation p = 0.37). The lipid response varies little between animals (93% to 105% of the
 average for their sex), and the test has little power. Supporting check only: it is not used in a figure or in the text.
 
 ## Reprocessed hepatocytes (16 December 2026)
