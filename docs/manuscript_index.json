@@ -3869,11 +3869,16 @@
         "03"
       ],
       "title": "Pnpla3 knockout mouse design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "03"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10A. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10A."
+      "note": "Final position after the evening of 20 December 2026: Figure S10A. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3H artwork and recomputes every group and n from data/metabolomics/pnpla3ko/samples.csv, so it now has both. Two things are deliberately absent: the allele and background strain, which the April 2025 delivery does not record and which the manuscript may not state until the colony records are read; and a male knockout group, because none exists (Female-Ctrl 7, Female-KO 9, Male-Ctrl 5), so the genotype contrast is within females and the sex contrast within controls. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10A.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_s10_design_schematics.R",
+        "data/metabolomics/pnpla3ko/samples.csv"
+      ]
     },
     {
       "refs": [
@@ -3950,11 +3955,16 @@
         "03"
       ],
       "title": "Schematic of the primary-hepatocyte lipid treatment experiment",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "07"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10H. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so there is no panel PDF and no panel_manifest row. It opens the last block of Figure 3 and introduces the CSB335 experiment that Figures 3I-3K report. Relettered twice on 20 December 2026, 3F and then 3G, as panels were added ahead of it. Relettered one letter up on 20 December 2026, to Fig3H, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3I, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10G."
+      "note": "Final position after the evening of 20 December 2026: Figure S10H. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Drawn by James in Illustrator on 20 December 2026 and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3D artwork and recomputes the seven arms and 28 wells from data/metabolomics/lipid_treatment/samples.csv, so it now has both. The schematic shows the design only: whether the applied LPS(18:0) was taken up is a result, not a design fact, and at 1.26-fold with q = 0.66 it cannot be shown either way. It opens the last block of Figure 3 and introduces the CSB335 experiment that Figures 3I-3K report. Relettered twice on 20 December 2026, 3F and then 3G, as panels were added ahead of it. Relettered one letter up on 20 December 2026, to Fig3H, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3I, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10G.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_s10_design_schematics.R",
+        "data/metabolomics/lipid_treatment/samples.csv"
+      ]
     },
     {
       "refs": [
