@@ -215,6 +215,13 @@ gh_mantel_haenszel <- function(row, col, stratum) {
 }
 
 gh_analyse <- function(fcg, pub) {
+  # Units, settled 24 December 2026. `fcg_logFC` keeps limma's column name but is NOT a log2 fold
+  # change: Workflow 02 fits the Seurat `scale.data` layer, so the coefficient is a difference of
+  # mean per-gene z-scores and its unit is a standard deviation across pseudobulk profiles (checked
+  # on all 20,123 genes, max discrepancy 1.8e-15). Every `wx_*`, `gh_*` and `ca_*` column IS a log2
+  # fold change, from the authors' processed GEO tables. Spearman rho and direction agreement are
+  # invariant to the scale, so no statistic here moves; only what the panel and the text may call
+  # the FCG axis. The |fcg_logFC| > 1 selection is therefore a one-SD cut, not a two-fold cut.
   tvo <- dplyr::filter(fcg, .data$contrast == "Testes vs Ovaries")
   tvo <- dplyr::transmute(tvo, gene = .data$gene, fcg_logFC = .data$logFC, fcg_fdr = .data$fdr,
     fcg_sig = .data$fdr < GH_FDR)
@@ -433,7 +440,10 @@ gh_panels <- function(res, stem) {
     ggplot2::geom_point(data = named, shape = 21, fill = NA, colour = "black", size = 1.6, stroke = .35) +
     msp_labels(named, ggplot2::aes(label = gene), italic = TRUE, colour = "black") +
     ggplot2::scale_colour_manual(values = cols, name = NULL) +
-    ggplot2::labs(x = "FCG hepatocyte gonadal log2FC (testes vs ovaries)", y = "Intact liver log2FC (male vs female)",
+    # x is the FCG pseudobulk coefficient, a difference of mean per-gene z-scores, so its unit is a
+    # standard deviation and not a log2 fold change (24 December 2026; see gh_analyse above). y is a
+    # genuine log2 fold change, from the authors' edgeR table for GSE103885.
+    ggplot2::labs(x = "FCG hepatocyte difference, testes vs ovaries (SD)", y = "Intact liver log2FC (male vs female)",
       subtitle = sprintf("Spearman rho = %.3f, %.1f%% same direction, n = %d", stat("axis_rho_fcg_abs_logfc_gt1"),
         stat("axis_agreement_fcg_abs_logfc_gt1"), nrow(g))) + msp_theme() + ggplot2::theme(legend.position = "top")
   h <- res$specificity

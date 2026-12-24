@@ -158,7 +158,9 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-2, 0, 2), labels = c("−2", "0", "2")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  labs(x = "log2FC", y = "-log10(p-value)") +
+  # 2026-12-24: the saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
+  # fold change, so the axis is in SD units (was "log2FC").
+  labs(x = "Difference (SD)", y = "-log10(p-value)") +
   theme_classic(base_size = 9, base_family = "Arial") +
   theme(legend.position = "none",
         axis.text = element_text(size = 9, colour = "black"),
@@ -310,7 +312,9 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-4, 0, 4), labels = c("−4", "0", "4")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  labs(x = "log2FC", y = "-log10(p-value)") +
+  # 2026-12-24: the saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
+  # fold change, so the axis is in SD units (was "log2FC").
+  labs(x = "Difference (SD)", y = "-log10(p-value)") +
   theme_classic(base_size = 9, base_family = "Arial") +
   theme(legend.position = "none",
         axis.text = element_text(size = 9, colour = "black"),
