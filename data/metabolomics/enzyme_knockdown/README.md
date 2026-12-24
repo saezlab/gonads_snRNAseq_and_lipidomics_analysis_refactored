@@ -68,10 +68,10 @@ in the delivery are not, being derivable. CRLF line endings were converted to LF
 **The two modes are merged and deduplicated, as for every other lipidomics data set here**
 (James, 21 December 2026; the first fit, earlier that day, kept them apart).
 [Workflow 49](../../../docs/workflow_plans/49_lipid_feature_dedup.md) keeps one row per compound,
-from the ion with the higher pooled-QC mean, and turns the 1,295 delivered features into 852;
-the 48 of excluded classes then leave 804 lipids in the fit (852 and 804 since 24 December
-2026, when Workflow 49 stopped merging BMP into the PG of the same formula; 847 and 799
-before, and the published Figure S16A still shows the 799). The `ion_mode` column of the
+from the ion with the higher pooled-QC mean, and turns the 1,295 delivered features into 851;
+the 48 of excluded classes then leave 803 lipids in the fit (851 and 803 since 24 December
+2026, when Workflow 49 stopped merging BMP into the PG of the same formula and stopped
+letting isomeric pairs set the cross-mode shift; 847 and 799 before). The `ion_mode` column of the
 results names the mode each value came from. Negative mode is where the acidic phospholipids
 live - PA, PI, PS, PG - and cardiolipin; positive mode carries the neutral lipids, TG and DG
 above all.

@@ -19,7 +19,10 @@ lipid when either
 1. they carry the same annotation (the facility's own rule), or
 2. they have the same molecular formula, are not a pair of isomeric lipid
    classes (BMP and PG; `ISOMERIC_CLASS_PAIRS` in the rule), and co-elute,
-   although their names differ:
+   although their names differ. The run's own positive-minus-negative shift is
+   read only from pairs within `ANCHOR_TOL_MIN` (0.10 min) of the median over
+   pairs that carry the same annotation in both modes, which are certainly one
+   compound, so that isomers cannot set it:
    - in different ion modes: within 0.05 min after the run's own
      positive-minus-negative shift at that retention time;
    - in the same ion mode but as different adducts, for example `[M+Na]+` and
@@ -42,9 +45,9 @@ removed. The rule and its calibration are documented in
 | *Cyp2c38* knockout liver | 1,120 |
 | Standard/Western diet liver (`cf453`) | 1,058 |
 | *Pnpla3* knockout liver | 859 |
-| CSB336, CSB334, CSB335 hepatocytes | 852, 813, 722 |
+| CSB336, CSB334, CSB335 hepatocytes | 851, 812, 722 |
 | XX versus XO liver | 799 |
-| Sorted hepatocytes | 805 |
+| Sorted hepatocytes | 807 |
 | April and March 2025 transfections | 577, 406 |
 | B6 liver at 38 weeks | 1,503 |
 

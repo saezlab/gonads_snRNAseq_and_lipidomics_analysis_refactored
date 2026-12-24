@@ -9,7 +9,7 @@
 # negative mode, and taking only the duplicate with the higher QC score in case of
 # duplicates - so we dont double count"). This is the convention the rest of the paper
 # already uses: ekd_merge() in scripts/core/validation_enzyme_kd.R does it for CSB334, and
-# the Methods describe the CSB334 fit over "the 759 lipid species retained after merging
+# the Methods describe the CSB334 fit over "the 758 lipid species retained after merging
 # ion modes as for the in vivo data". This script now calls that same function, so CSB336
 # and CSB334 are merged by identical code rather than by two descriptions of one rule.
 #
@@ -19,8 +19,8 @@
 # features and non-lipids removed), names lipids through the Workflow 50 crosswalk and drops
 # the repository-excluded classes and acyl-sphingolipid ontologies.
 #
-# For CSB336 that takes 1,295 delivered features (757 positive, 538 negative) to the 852
-# rows of its Workflow 49 table and, after the 48 of excluded classes, to 804 lipids. An
+# For CSB336 that takes 1,295 delivered features (757 positive, 538 negative) to the 851
+# rows of its Workflow 49 table and, after the 48 of excluded classes, to 803 lipids. An
 # unmerged, per-mode fit would have counted a lipid seen in both modes twice.
 #
 # Design: 24 wells, six arms in four blocks of six (data/metabolomics/enzyme_knockdown/
@@ -48,10 +48,10 @@ DELIVERY <- "data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_
 # Fixed by the revised 21 December 2026 delivery; a different input fails loudly, as for
 # CSB334. qc is named by mode because this delivery is not balanced: 9 QC injections in
 # positive mode, 7 in negative.
-# kept 799 -> 804 on 24 December 2026, for the reason given in validation_enzyme_kd.R:
-# the CSB336 Workflow 49 table carries 852 rows instead of 847 once BMP is no longer
-# merged into the PG of the same formula.
-CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 804L, qc = c(neg = 7L, pos = 9L),
+# kept 799 -> 803 on 24 December 2026, for the reason given in validation_enzyme_kd.R:
+# the CSB336 Workflow 49 table carries 851 rows instead of 847 once BMP is no longer
+# merged into the PG of the same formula and isomeric pairs no longer set the shift.
+CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 803L, qc = c(neg = 7L, pos = 9L),
   experiment = "enzyme_kd_csb336_exp4_20261119")
 
 samples <- utils::read.csv(file.path("data/metabolomics/enzyme_knockdown", "samples_csb336.csv"),

@@ -46,10 +46,10 @@ Sixty-one BMP species across eight runs. No conclusion of the paper changes.
 
 | Experiment | Lipids before | after |
 | --- | --- | --- |
-| `enzyme_kd_csb334_exp2_20261111` | 798 | 813 |
+| `enzyme_kd_csb334_exp2_20261111` | 798 | 812 |
 | `lipid_treatment_csb335_exp3_20261113` | 710 | 722 |
-| `enzyme_kd_csb336_exp4_20261119` | 847 | 852 |
-| `sorted_hepatocytes_exp1_20261106` | 797 | 805 |
+| `enzyme_kd_csb336_exp4_20261119` | 847 | 851 |
+| `sorted_hepatocytes_exp1_20261106` | 797 | 807 |
 | `transfections_hepatocytes_20250319` | 396 | 406 |
 | `transfections_hepatocytes_20250325` | 396 | 406 |
 | `b6_38wk_liver_csb343` | 1,502 | 1,503 |
@@ -63,13 +63,16 @@ after. The FCG lipidome of 1,069 and the CF453 count of 966 do not move, so
 Figures 1, 3F, 3G, 5F and 6 do not move. `lipid_crosswalk.csv` changes rows for
 the eight runs above and no other.
 
-One bookkeeping column does move in three unaffected runs, because BMP/PG pairs
-no longer anchor the shift: `cross_mode_offset_pairs` in
-`lipid_feature_dedup_summary.csv` goes 291 to 290 for CF453, 300 to 295 for the
-*Cyp2c38* knockout and 241 to 240 for the hormone cohort. Nothing reads it.
+One bookkeeping column moves in every run, including the six whose tables do not
+change, because the anchor set is now narrowed: `cross_mode_offset_pairs` in
+`lipid_feature_dedup_summary.csv` goes 385 to 370 for the FCG liver, 291 to 278
+for CF453, 300 to 265 for the *Cyp2c38* knockout, 241 to 218 for the hormone
+cohort, 239 to 229 for the *Pnpla3* knockout and 196 to 192 for the 23 April
+round. It is the number of pairs the shift was read from; no lipid, table, panel
+or claim uses it.
 
-Guards that moved with the fix: `validation_enzyme_kd.R` 744 to 759,
-`validation_lipid_treatment.R` 688 to 700, `csb336_lipidomics_fit.R` 799 to 804.
+Guards that moved with the fix: `validation_enzyme_kd.R` 744 to 758,
+`validation_lipid_treatment.R` 688 to 700, `csb336_lipidomics_fit.R` 799 to 803.
 
 ## Still to do
 
@@ -87,18 +90,24 @@ in this note's commit. Until they are:
 - Panels that will change when those runs are promoted: S2B, S3B, S13A, S13B,
   S16A, S16C, S21D, S21E, and Tables S5, S15, S19 and S31.
 
-## What the fix does not do
+## How the shift is anchored, and why a list of one class is not enough
 
-The shift is still estimated from same-formula pairs, with only the known
-isomeric classes removed. In `sorted_hepatocytes_exp1_20261106` five PI features
-are still merged into a chain-resolved PI about 0.14 min away, against a
-same-annotation shift of -0.066 min for that run; every other experiment has
-none left. Anchoring the estimate on same-annotation pairs alone does **not**
-fix this and makes things worse elsewhere: in CSB335, CSB336 and the sorted
-hepatocytes the same-annotation pairs in the 5-7.5 min window are themselves
-dominated by `SL` annotations whose two peaks are 0.15-0.19 min apart, so that
-variant still loses 2, 3 and 7 BMP species respectively. A robust variant that
-keeps only the same-formula pairs within 0.10 min of the global same-annotation
-median does clear the five, and leaves all six unaffected runs byte-identical,
-but it moves three counts the 24 December record does not carry (CSB334 813 to
-812, CSB336 852 to 851, sorted 805 to 807) and was therefore not applied.
+Blocking BMP/PG alone leaves the estimator contaminated by every isomer pair
+nobody has written down. With that block and nothing else, five PI features of
+`sorted_hepatocytes_exp1_20261106` were still merged into a chain-resolved PI
+about 0.14 min away, against a same-annotation shift of -0.066 min for that run.
+
+Anchoring the estimate on same-annotation pairs *alone* does not fix it and is
+worse elsewhere: in CSB335, CSB336 and the sorted hepatocytes the
+same-annotation pairs in the 5-7.5 min window are themselves dominated by `SL`
+annotations whose two peaks are 0.15-0.19 min apart, and that variant loses 2, 3
+and 7 BMP species respectively.
+
+What is in the code (`ANCHOR_TOL_MIN`, approved by James on 24 December 2026) is
+both: the class block, and then the anchor set narrowed to the same-formula
+pairs within 0.10 min of the run's GLOBAL same-annotation median. The global
+median is well placed even where the local one is not. After it, **no run has a
+single cross-mode merge that disagrees with its own same-annotation shift by
+more than 0.10 min** (CSB334 21 before the repair, CSB335 13, CSB336 6, each
+March round 10, sorted 15; 0 everywhere now). Every count above is identical for
+a tolerance of 0.08, 0.09, 0.10, 0.11 or 0.12 min, in all fourteen experiments.

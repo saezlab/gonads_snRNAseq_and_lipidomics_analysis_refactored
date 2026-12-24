@@ -114,11 +114,11 @@ must match both ion-mode headers (class labels and injection order). Negative an
 mode are stacked (544 + 626 features, 9 pooled QCs each). Since 22 December 2026 the
 cleaning that was done here is done once, upstream, by Workflow 49: internal standards,
 isotope-labelled features and non-lipids are removed and each annotation is kept once, at
-its most intense QC ion, so `<experiment>_lipids.csv` supplies 813 compounds and
+its most intense QC ion, so `<experiment>_lipids.csv` supplies 812 compounds and
 `<experiment>_feature_ledger.csv` in `data/lipidomics/` records what Workflow 49 dropped.
 `ekd_merge()` then names each lipid through the Workflow 50 crosswalk and drops the
-repository-excluded classes and the acyl-sphingolipid ontologies (54). 759 lipids remain.
-The `feature_ledger.csv` written here records the fate of those 813.
+repository-excluded classes and the acyl-sphingolipid ontologies (54). 758 lipids remain.
+The `feature_ledger.csv` written here records the fate of those 812.
 
 Those two counts were 798 and 744 until 24 December 2026, when Workflow 49 stopped merging
 BMP into the PG of the same formula (`ISOMERIC_CLASS_PAIRS`). **The results below, and the
