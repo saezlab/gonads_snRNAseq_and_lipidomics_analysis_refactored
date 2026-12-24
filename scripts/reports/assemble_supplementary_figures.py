@@ -22,8 +22,24 @@ import string
 import tempfile
 import textwrap
 
+import pypdf
 from pypdf import PdfReader, PdfWriter, Transformation
 import reportlab
+
+# This script was written against pypdf 5.4.0. pypdf 6 and 7 added parsing budgets that abort on a
+# PDF whose content streams are long, a defence against hostile files; our own panels trip
+# stream_parsing_work_maximum_count and the assembly dies with LimitReachedError part way through.
+# The inputs here are the repository's own checksummed panels, listed in panel_manifest.csv and
+# verified against it below, so the budgets are raised rather than the panels simplified. Older
+# pypdf has no configuration API and needs none.
+if hasattr(pypdf, "overwrite_configuration"):
+    pypdf.overwrite_configuration(pypdf.get_configuration().with_overwrites(
+        stream_parsing_work_maximum_count=200_000_000,
+        stream_decoding_work_maximum_length=3_000_000_000,
+        array_maximum_element_count=10_000_000,
+        dictionary_maximum_element_count=10_000_000,
+    ))
+
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
