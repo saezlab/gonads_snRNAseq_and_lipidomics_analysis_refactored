@@ -450,6 +450,7 @@ zmu_class_sources <- function(output_root,checkpoint,versions=c("historical","re
     s$n_contexts<-rowSums(s[,names(sets)])
     pp<-s$TPP|s$OPP;pc<-s$TPC|s$OPC
     s$zonation<-ifelse(pp&pc,"both",ifelse(pp,"periportal",ifelse(pc,"pericentral","no_association")))
+    stopifnot("A lipid of the correlation matrix has no row in the lipid sex contrast"=!anyNA(match(s$lipid,tt$ID)))
     s$gonad_bias<-ifelse(tt$logFC[match(s$lipid,tt$ID)]>0,"Testes","Ovaries")
     s$version<-v
     s$unique_context<-ifelse(s$n_contexts==0,"unassigned",ifelse(s$n_contexts>1,"shared",
@@ -714,6 +715,7 @@ zmu_fixed_threshold_membership <- function(output_root,checkpoint) {
   s$zonation<-ifelse(pp&pc,"both",ifelse(pp,"periportal",ifelse(pc,"pericentral","no_association")))
   le<-new.env();load("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",envir=le)
   tt<-le$ttop_full_list[["Testes vs Ovaries"]];if(is.list(tt)&&!is.data.frame(tt))tt<-tt[[1]]
+  stopifnot("A lipid of the correlation matrix has no row in the lipid sex contrast"=!anyNA(match(s$lipid,tt$ID)))
   s$gonad_bias<-ifelse(tt$logFC[match(s$lipid,tt$ID)]>0,"Testes","Ovaries")
   s$version<-"revised_fixed_historical_threshold"
   s$unique_context<-ifelse(s$n_contexts==0,"unassigned",ifelse(s$n_contexts>1,"shared",
