@@ -93,6 +93,10 @@ Worth recording, because each looked like one:
   Workflow 50 crosswalk; it was rewritten to do so on 22 December. The raw delivery paths it
   also names are hashed for provenance only. The 847 → 799 and 859 → 811 gaps against the dedup
   summary are `EKD_EXCLUDED_CLASSES` and `EKD_EXCLUDED_ONTOLOGY`, not a second deduplication.
+  (24 December 2026: the first gap now reads 851 → 803, the CSB336 dedup summary having gained
+  four compounds in the BMP/PG repair, `docs/corrections/2026-12-24_bmp_merged_into_pg.md`. The
+  second is pnpla3, which that repair does not touch, and still reads 859 → 811. The exclusions
+  themselves are unchanged.)
 - Everything under `scripts/figures/` is James's original source block, superseded by
   `scripts/reports/render_saved_manuscript_panels.R`. No runner and no workflow document calls
   them. `figure_1.R`, `figure_s1.R`, `figure_s2.R` and `figure_s3.R` still recompute from the
