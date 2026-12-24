@@ -2695,16 +2695,20 @@ block, **0.880** with replicate means removed; within-replicate median 0.793
 (replicate 4 alone 0.416, named rather than hidden).
 
 **Question 3 is non-discriminating, by the rule fixed in advance.** Both Mtmr11
-rounds used duplex s101451, so the round-to-round agreement (r = 0.552, over 287 shared
+rounds used duplex s101451, so the round-to-round agreement (r = 0.541, over 297 shared
 lipids) is reproducibility, not evidence about seeds.
 
 **What the axis actually is.** The 25 March round is the only one carrying duplexes
 against unrelated genes on the same lipid panel, and they produce the same axis:
-mean pairwise r between its seven arms **0.431**, si-Mtmr11 against si-Mindy3
-**0.88**, si-Abcb1a 0.82, si-Kitl 0.72. The saturation signature is theirs too
-(rho against total double bonds: Mindy3 +0.39, Kitl +0.38, Abcb1a +0.37, against
-Mtmr11's +0.48), and the generic axis matches the round-2 shared axis at
-**rho = +0.465**. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
+mean pairwise r between its seven arms **0.430**, si-Mtmr11 against si-Mindy3
+**0.88**, si-Abcb1a 0.80, si-Kitl 0.72. The saturation signature is theirs too
+(rho against total double bonds over 400 lipids: Mindy3 +0.37, Kitl +0.35,
+Abcb1a +0.31, against Mtmr11's +0.47), and the generic axis matches the round-2
+shared axis at **rho = +0.438**. The seventh arm, si-Sult3a1, is the one whose
+saturation correlation crosses 0.05 on the repaired panel: rho +0.096
+(p = 0.058) over 390 lipids became +0.105 (p = 0.035) over 400. It is a
+descriptive correlation, not a decision rule, and it is the weakest of the
+seven either way; it is recorded here because it crossed. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
 response cannot run through Cyp2d9. The axis belongs to **transfection**; si-Mtmr11
 carries the strongest version of it, which is why an Mtmr11-specific component still
 survives Task 2's correction.

@@ -7,8 +7,8 @@
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS16D_classifications.csv.gz","per-arm gene-level limma classifications (April arms)",8868300
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the Table S13 sex-polarised zonation genes and their contexts",17432
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/zonation_network_validation_scores.csv","tracked decoupleR zonal ULM scores, for the reproduction check",66516
-"results/revision_controls/task04_target_expression_gate/arm_table.csv","per-arm target expression and knockdown depth",6062
-"results/revision_controls/task04_target_expression_gate/round1_lipid_fits.csv","round-1 lipid limma fits (2025-03-19 and 2025-03-25)",601133
+"results/revision_controls/task04_target_expression_gate/arm_table.csv","per-arm target expression and knockdown depth",6060
+"results/revision_controls/task04_target_expression_gate/round1_lipid_fits.csv","round-1 lipid limma fits (2025-03-19 and 2025-03-25)",616196
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","zonal gene-lipid network, ova_central",750741
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv","zonal gene-lipid network, Ovaries_portal",1060133
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv","zonal gene-lipid network, testes_central",4108365
