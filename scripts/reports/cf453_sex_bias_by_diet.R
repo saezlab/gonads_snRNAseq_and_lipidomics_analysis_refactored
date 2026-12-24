@@ -214,7 +214,15 @@ sbd_panel_6g <- function(result) {
       colours[["male"]], colours[["female"]])) + msp_theme(7) + msp_markdown_titles("y") +
     ggplot2::theme(plot.title = ggtext::element_markdown(size = 6.5, hjust = .5, lineheight = 1.1,
       margin = ggplot2::margin(b = 2)), plot.title.position = "panel")
-  patchwork::wrap_plots(left, right, widths = c(1.75, 1))
+  # patchwork draws the wrapper's own plot.margin outside each sub-plot's, and takes the wrapper's
+  # theme from theme_get() rather than from the plots it holds, so this composition paid ggplot's
+  # default 5.5 pt on top of msp_theme()'s 2 mm at every edge: 4 mm of blank paper where every other
+  # panel in the paper keeps 2 mm, and 11 pt across the page in each dimension. Nothing is drawn in
+  # that band and neither sub-plot reaches into it. This is msp_no_wrapper_margin() in
+  # scripts/reports/saved_panels_lipids.R, written out here because this script does not source that
+  # file; both sub-plots keep msp_theme()'s own 2 mm, so the wrapper goes to nothing (24 Dec 2026).
+  patchwork::wrap_plots(left, right, widths = c(1.75, 1)) +
+    patchwork::plot_annotation(theme = ggplot2::theme(plot.margin = ggplot2::margin()))
 }
 
 sbd_panel_s19d <- function(result) {
@@ -278,7 +286,12 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"), 84, 46)
+  # 227 x 119 pt against the 238 x 130 pt of 84 x 46 mm: exactly the 11 pt of duplicated wrapper
+  # margin taken off the page (above), so both sub-plots keep the size they are drawn at. 6G is
+  # linked into FCGL_Fig6.ai at 100%, so James must nudge it 5.48 pt right and 5.48 pt down to leave
+  # the drawing exactly where it is now; the panel then gives back 11 pt of paper (24 Dec 2026).
+  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"),
+    msp_page_mm(227), msp_page_mm(119))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the

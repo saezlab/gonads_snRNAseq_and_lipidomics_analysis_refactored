@@ -300,10 +300,11 @@ msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
   p <- patchwork::wrap_plots(draw("chain_length", "Carbons", TRUE), draw("db_position", "Double bonds", FALSE), nrow = 1)
   page <- c(91, 43)
   if (trim_wrapper) {
-    # S1F, S1G and S1H only: 87 x 39 mm is 246 x 110 pt against the 257 x 121 pt of 91 x 43, exactly
-    # the 11 pt of duplicated wrapper margin, so the two regressions keep the size they are drawn at
-    # and the panel keeps the same 2 mm of clear paper as every other panel in the figure. S2A, which
-    # shares this branch, is left at 91 x 43 so that Figure S2 is unchanged.
+    # 87 x 39 mm is 246 x 110 pt against the 257 x 121 pt of 91 x 43, exactly the 11 pt of duplicated
+    # wrapper margin, so the two regressions keep the size they are drawn at and the panel keeps the
+    # same 2 mm of clear paper as every other panel in the figure. S2A was held at 91 x 43 while the
+    # Figure S1 work was in flight, so that Figure S2 stayed byte-identical through it; it joined the
+    # others on 24 December 2026, once that had landed, and Figure S2 is re-measured in that commit.
     p <- msp_no_wrapper_margin(p)
     page <- c(87, 39)
   }
@@ -503,7 +504,7 @@ msp_lipids <- function(panel, io, paths) {
   classes <- stats::setNames(c("SM", "BMP", "PG", "TG", "SM", "BMP", "PG", "TG"),
     c("1E", "1F", "1G", "1H", "S1F", "S1G", "S1H", "S2A"))
   if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]], startsWith(panel, "1"),
-    trim_wrapper = panel %in% c("S1F", "S1G", "S1H")))
+    trim_wrapper = panel %in% c("S1F", "S1G", "S1H", "S2A")))
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
   if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))

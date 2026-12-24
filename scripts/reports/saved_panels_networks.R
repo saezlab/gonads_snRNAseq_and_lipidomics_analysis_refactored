@@ -640,8 +640,14 @@ msp_lipid_validation <- function(panel, io, paths) {
   # 24 December 2026, on the four: "help me to fix"). The artboard holds all four in a 194.06 x 219.62 pt
   # frame, so they are drawn 1.162 x larger, 194 x 220 pt, and a 100% link prints what the clamp promises.
   # The printed area is unchanged to within half a point; James must set these four links to 100%, and
-  # until he does they will place 16% large. 5F keeps 59 x 62 mm: its Figure 5 placement is its own.
-  if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, 59, 62)
+  # until he does they will place 16% large.
+  # 5F had the same fault in Figure 5, less of it (24 December 2026). It was drawn 59 x 62 mm
+  # (167 x 175 pt) and placed at 106.43% in FCGL_Fig5.ai, which holds it in a 177.744 x 186.259 pt
+  # frame, so its 7 pt labels printed at 7.45 pt and its 8 pt axis titles at 8.51 pt - inside the
+  # 7-9 pt band, but half a point larger than 5E and 5H beside it, which link at 100%. It is now
+  # drawn 178 x 186 pt, the frame it already occupies, so a 100% link prints what the clamp
+  # promises; James must set this link to 100% too, and the printed area then moves by 0.26 pt.
+  if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186))
 }
 
 msp_networks <- function(panel, io, paths) {

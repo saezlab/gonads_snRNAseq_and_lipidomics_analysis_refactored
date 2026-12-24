@@ -25,7 +25,15 @@ HZ_CLASS_COLS <- c(
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
 HZ_LABELS <- c(zon_m_gdx = "GDX vs sham", zon_m_testo = "GDX + T vs GDX",
   zon_f_gdx = "GDX vs sham", zon_f_testo = "GDX + T vs GDX")
-HZ_W5G <- 62; HZ_H5G <- 40  # four rows since the E2 rows went (21 Dec)
+# 5G's page, in points, because that is the unit the artwork places it in. It was 62 x 40 mm
+# (175 x 113 pt) for the four rows left after the E2 rows went (21 Dec), and FCGL_Fig5.ai placed it
+# at 107.88%, the largest departure from 100% left in the paper (24 December 2026). The artboard
+# holds it in a 188.797 x 121.909 pt frame, so the 7 pt row labels printed at 7.55 pt and the 8 pt
+# axis title at 8.63 pt - inside MSP_TEXT_PT's 7-9 pt band, but visibly larger than 5E, 5F and 5H
+# around it, which link at 100%. It is now drawn at the size it is placed, 189 x 122 pt, so a 100%
+# link prints the sizes the clamp promises; James must set this link to 100%, and until he does it
+# will place 8% large. msp_page_mm() turns these into the millimetres the device takes.
+HZ_PAGE_5G_PT <- c(width = 189, height = 122)
 HZ_W5H <- 55; HZ_H5H <- 55
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # S8E names the group contrasts, which drop the zon_ prefix of the 5H rows.
@@ -82,7 +90,7 @@ hz_panels <- function(rest, reps, fig5, prog, outdir) {
       strip.text.y.left = ggtext::element_markdown(size = 8, angle = 90),
       strip.placement = "outside", strip.background = element_blank(),
       panel.spacing.y = unit(2.5, "mm"), plot.margin = margin(6, 10, 2, 2, "mm"))
-  save(g, "Figure5G.pdf", HZ_W5G, HZ_H5G)
+  save(g, "Figure5G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
 
   ## 5H - the Figure 5A-B genes in the independent gonadectomy cohort
   d <- fig5$genes
