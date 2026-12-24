@@ -106,7 +106,23 @@ test1a_pass <- nrow(cor_matrix_new) > 0 && ncol(cor_matrix_new) > 0
 test1b_pass <- !any(is.na(rownames(cor_matrix_new))) && !any(is.na(colnames(cor_matrix_new)))
 test1c_pass <- min(cor_matrix_new, na.rm = TRUE) >= -1 && max(cor_matrix_new, na.rm = TRUE) <= 1
 
-test1_pass <- test1a_pass && test1b_pass && test1c_pass
+# The values themselves: Pearson r over the mice both datasets share, recomputed here for
+# a spread of gene-lipid pairs. The range check above also passes for a rank correlation.
+hepatocyte_columns <- grep("_Hepatocytes", colnames(scaled_RNA), value = TRUE)
+mouse_of_column <- gsub("-", "_", gsub("_(Testes|Ovaries|Hepatocytes)", "", hepatocyte_columns))
+shared_mice <- intersect(mouse_of_column, colnames(lipidomic))
+check_genes <- rownames(cor_matrix_new)[unique(round(seq(1, nrow(cor_matrix_new), length.out = 6)))]
+check_lipids <- colnames(cor_matrix_new)[unique(round(seq(1, ncol(cor_matrix_new), length.out = 6)))]
+expected_r <- sapply(check_lipids, function(lipid) sapply(check_genes, function(gene) {
+  x <- unlist(scaled_RNA[gene, hepatocyte_columns[match(shared_mice, mouse_of_column)]])
+  y <- unlist(lipidomic[lipid, shared_mice])
+  sum((x - mean(x)) * (y - mean(y))) / sqrt(sum((x - mean(x))^2) * sum((y - mean(y))^2))
+}))
+test1d_pass <- length(shared_mice) > 2 &&
+  max(abs(expected_r - cor_matrix_new[check_genes, check_lipids])) < 1e-10
+cat("  Pearson r recomputed for", length(expected_r), "gene-lipid pairs over", length(shared_mice), "mice\n")
+
+test1_pass <- test1a_pass && test1b_pass && test1c_pass && test1d_pass
 
 if (test1_pass) {
   cat("\n  ✓ Test 1 PASSED: Correlation matrix computed correctly\n")
@@ -115,6 +131,7 @@ if (test1_pass) {
   if (!test1a_pass) cat("    - Matrix has zero dimensions\n")
   if (!test1b_pass) cat("    - Matrix has missing row/column names\n")
   if (!test1c_pass) cat("    - Correlation values outside [-1, 1] range\n")
+  if (!test1d_pass) cat("    - Values differ from an independent Pearson correlation\n")
 }
 
 # ==============================================================================
