@@ -46,12 +46,17 @@ msp_line_pt <- function(x, y, xend, yend, pt, ...) {
 # A picture placed in artboard points, for the stock instrument photographs of the design schematics. These are
 # drawn illustrations of particular machines; no script or data in this repository can produce them, so they are
 # cropped out of James's own artwork at 1200 dpi with transparency and placed here at the position they occupy on
-# the artboard. x and y are the top left corner, as everywhere else in these panels. The page is drawn with
-# scale_y_reverse(), while annotation_raster lays its first row at ymin, so the rows are flipped here to cancel it.
+# the artboard. x and y are the top left corner, as everywhere else in these panels.
+#
+# The rows are NOT flipped. These pages are drawn with scale_y_reverse(), and the first version of this helper
+# reversed the raster to cancel it, reasoning that annotation_raster lays its first row at ymin. That was wrong and
+# shipped both pictures of Figure 3I upside down (James, 25 December 2026: "in 3I the cartoons are 180 degrees
+# off"). annotation_raster already resolves ymin and ymax through the scale, so the reversal mirrored them.
+# Checked numerically rather than by eye, which is what missed it the first time: rendered against the source crop,
+# the drawn picture now matches it and not its mirror.
 msp_picture_pt <- function(file, x, y, width, height) {
   stopifnot("An instrument picture of a design schematic is missing" = file.exists(file))
-  image <- grDevices::as.raster(png::readPNG(file))
-  ggplot2::annotation_raster(image[rev(seq_len(nrow(image))), , drop = FALSE],
+  ggplot2::annotation_raster(grDevices::as.raster(png::readPNG(file)),
     xmin = x, xmax = x + width, ymin = y, ymax = y + height, interpolate = TRUE)
 }
 
