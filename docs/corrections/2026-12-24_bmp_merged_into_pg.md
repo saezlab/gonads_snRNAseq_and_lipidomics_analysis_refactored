@@ -74,21 +74,58 @@ or claim uses it.
 Guards that moved with the fix: `validation_enzyme_kd.R` 744 to 758,
 `validation_lipid_treatment.R` 688 to 700, `csb336_lipidomics_fit.R` 799 to 803.
 
-## Still to do
+## What was regenerated
 
-The published tables and panels of the eight runs have **not** been regenerated
-in this note's commit. Until they are:
+Everything downstream was re-run on the repaired tables and promoted, in the
+commits that follow this note on the same branch. Each workflow was first run
+from the pre-repair tree and checked against the published result, so that every
+move below is the repair and nothing else: Workflow 07 (both modes), Workflow 19
+(`--cohort=assays --panels=S3B`), Workflow 37 and Workflow 38 reproduce their
+published tables **byte for byte** from `efd0c62`, with `FigureS13A`,
+`FigureS13B`, `FigureS3B`, `Task3_dose_response.pdf` and `Task4_gate.pdf`
+pixel-identical at 150 dpi, and Workflow 50 rebuilds the committed
+`lipid_crosswalk.csv` byte for byte.
 
-- `scripts/workflows/34_chain_length_cohorts.R` keeps `xo_species = 798L`, which
-  matches the committed `TableS5.csv`; it must become `799L` in the same commit
-  that promotes the regenerated table.
-- Workflow 07 (`--enzyme-kd-only`, `--lipid-treatment-only`), Workflow 19
-  (`--cohort=xo`, `sorted`, `assays`, `sirna`), Workflows 34, 36, 37, 38, 48 and
-  the CSB336 reports still ship the 11-21 December runs on the pre-repair input.
-  The numbers a fresh Workflow 07 run gives are recorded in
-  `docs/workflow_plans/07_validation_experiments.md`.
-- Panels that will change when those runs are promoted: S2B, S3B, S13A, S13B,
-  S16A, S16C, S21D, S21E, and Tables S5, S15, S19 and S31.
+| what | moved |
+|---|---|
+| Table S5 | 798 -> 799 rows; no lipid below BH 0.05 either way; 609 matched to the FCG contrast before and after |
+| Table S15 | 3,720 -> 3,790 rows; 744 -> 758 lipids per arm; BH < 0.05 per arm 338-567 -> 348-579 |
+| Table S19 | all ten knockdown scores shift in the second decimal (155 -> 161 and 265 -> 273 matched lipids); none changes sign or crosses BH 0.05 |
+| Table S30 | two legends only, Figure S16A 799 -> 803 lipids and Figure S21E 125 -> 126 ions; `TableS30_discrepancies.csv` byte-identical |
+| Table S31 | 4,128 -> 4,200 rows; 688 -> 700 lipids per arm |
+| Figure S13A | 445 -> 458 matched lipids; Scd1 rho -0.23 -> -0.22, Elovl6 +0.19 -> +0.20 |
+| Figure S16A | gains a fifteenth class, **BMP** |
+| Figure S21D | 38 of 107 genes (p 0.46) -> 37 of 107 (p 0.371) |
+| Figure S21E | 125 -> 126 ions; rho 0.23 (p 0.009) -> 0.24 (p 0.0076); the ten concordant species unchanged |
+| Figure S2B, S3B, S13B, S16C | redrawn; S3B's matched lipids 369 -> 368 |
+| Figure S17C | **pixel-identical**, so it was not re-committed |
+| B6 against F1 | 221 of 310 (p 0.135) -> 222 of 310 (p 0.131); `gap_sex.csv` byte-identical, so Figure 6G does not move |
+| revision controls | Task 3's meta-analysis -0.139 (p 0.016) -> -0.086 (p 0.24), a prespecified negative before and after; Task 4's Cyp2c38 -4.96 -> -5.07 with its gate verdict unchanged |
+
+**No panel changed its file name or its page size**, so every Illustrator link
+updates in place. `FigureS16A.pdf` is 510 x 215 pt before and after even though
+it now draws a fifteenth class.
+
+`scripts/workflows/34_chain_length_cohorts.R` holds `xo_species = 799L`,
+promoted in the same commit as the regenerated `TableS5.csv`. Workflow 34 itself
+writes only to `results/runs/`, so it promotes nothing; all of its guards pass.
+
+Two things are **not** done:
+
+- `results/figure_panels/full_supp_figures/` still assembles the pre-repair S2,
+  S3, S13, S16 and S21 panels, and `assembly.csv` still holds their old source
+  hashes. Rebuilding needs pypdf 5.4.0 (`envs/python_figure_reports.txt`), which
+  is not installed; the pin's own comment records that pypdf 7.x cannot assemble
+  these pages at all. `results/figure_panels/panel_manifest.csv` IS up to date:
+  all 155 rows hash to their file. These are layout proofs, not the artwork.
+- The manuscript still says "463 of 744" where the table now gives 473 of 758,
+  along with the other figures above. The Google Docs were not touched.
+- Revision controls Task 2 (Workflow 36) and Task 48 (Workflow 48) were still
+  re-running when this note was written. Neither writes a manuscript panel or a
+  supplementary table. Their logs already give Workflow 36's two headline
+  numbers, mean off-diagonal r 0.445 -> 0.450 and PC1 55.3% -> 55.7%, and
+  Workflow 48's structural answers unchanged (set size 325 lipids, pairwise
+  Jaccard 1.000, 5.7 effectively independent networks of 173).
 
 ## How the shift is anchored, and why a list of one class is not enough
 
