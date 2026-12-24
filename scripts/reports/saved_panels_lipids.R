@@ -351,8 +351,9 @@ msp_lipid_chains <- function(io, paths, length_only) {
 # rank, so both halves of that are visible.
 # (Before the 22 December deduplication, Workflow 49, this read ten classes, 22 species, 7th
 # largest |t| in 1,254 features and all three Hex3Cer species inside the top 15%.)
-# Uridine-5-diphosphoacetylglucosamine is a nucleotide sugar, not a lipid; it is in the export
-# and so in this panel, under its usual abbreviation.
+# Uridine-5-diphosphoacetylglucosamine is a nucleotide sugar, not a lipid. It was in the export and
+# so in this panel, as UDP-GlcNAc, until the 22 December deduplication removed it. The relabel below
+# matches nothing today; it is kept in case an export brings the species back.
 msp_sparse_lipid_classes <- function(io, paths) {
   tt <- msp_lipid_effects(io, paths, "Testes vs Ovaries")
   tested <- io$csv(file.path(paths$lipid, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
@@ -375,10 +376,10 @@ msp_sparse_lipid_classes <- function(io, paths) {
   strongest <- tapply(abs(d$t), d$lipid_class, max)
   d <- d[order(-strongest[d$lipid_class], -d$t), ]
   d$label <- factor(d$label, levels = rev(d$label))
-  # Two columns of eleven. One column of 22 rows needs about 86 mm of height, and Figure S1 has no
-  # page left for that even after its own panels were cut down (20 December 2026); eleven rows fit a
-  # 42 mm row beside them. The split is purely layout: the order is unchanged and reads down the
-  # first column, then the second.
+  # Two columns, eleven rows and ten (21 species; 11 + 11 before the 22 December deduplication). One
+  # column of all of them needs about 86 mm of height, and Figure S1 has no page left for that even
+  # after its own panels were cut down (20 December 2026); eleven rows fit a 42 mm row beside them.
+  # The split is purely layout: the order is unchanged and reads down the first column, then the second.
   limits <- range(c(0, d$t)) * 1.08   # zero always in view; no empty half when one side is longer
   d$column <- rep(1:2, each = ceiling(nrow(d) / 2))[seq_len(nrow(d))]
   column_plot <- function(part) {
