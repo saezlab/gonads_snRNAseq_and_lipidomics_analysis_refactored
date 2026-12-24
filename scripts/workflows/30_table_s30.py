@@ -265,11 +265,11 @@ xc = rd("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/ch
 xs = Counter(r["sex"] for r in xc)
 heps = sum(int(r["hepatocytes"]) for r in xc)
 C["XEN"] = dict(ds="Wild-type 12-wk C57BL/6J liver tissue microarray, one slide; public BioImage Archive S-BIAD3448",
-                pl="10x Xenium in situ (mMulti 100-gene panel)", unit="TMA cores (cells analysed; mice per core XYZ)",
-                n=f"female {xs['female']} cores, male {xs['male']} cores ({heps:,} hepatocytes after merging)", total=f"{len(xc)} cores; mice XYZ",
+                pl="10x Xenium in situ (mMulti 100-gene panel)", unit="TMA cores (cells analysed; one 3 mm biopsy core per mouse)",
+                n=f"female {xs['female']} cores, male {xs['male']} cores ({heps:,} hepatocytes after merging)", total=f"{len(xc)} cores; 10 mice",
                 ex="No cores excluded. Cell-level: cells with <10 marker-gene counts removed (252,071 of 253,169 kept); 2 artefact nuclei outlines dropped; 14,694 touching hepatocyte nucleus pairs merged. "
                    "Statistics are cell-level Wilcoxon (cells as replicates).",
-                conf=V, ev="results/current/02_*/xenium/checks/sex_by_core_xist.csv (Workflow 10); docs/workflow_plans/10_xenium_analysis.md")
+                conf=V, ev="results/current/02_*/xenium/checks/sex_by_core_xist.csv (Workflow 10); docs/workflow_plans/10_xenium_analysis.md; laboratory notebook entry CSB199 (mouse list, one biopsy per mouse)")
 
 # ---------------------------------------------------------------- MALDI
 m2 = track("data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv", "MALDI experiment 2 ion export (373 ions)")
@@ -428,15 +428,16 @@ gh = rd("docs/provenance/gh_stat5_public_tables.csv", "GH/STAT5 public GEO table
 C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict.fromkeys(r["accession"] for r in gh)) +
                   " (Hao and Waxman 2021; Connerney et al. 2017; Lau-Corona et al. 2022)",
                   pl="Bulk RNA-seq (authors' processed GEO differential-expression tables)", unit="published gene-level statistics",
-                  n="Stat5a/b KO study 2 per group; GH pulse 2 per time point; STAT5ca XYZ (as published, not re-derived)", total="XYZ",
+                  n="Stat5a/b KO study 2 pooled libraries per group (5-6 mice per sex and genotype, 2-3 livers per library); GH pulse 2 pooled libraries per time point; STAT5ca 4 control and 5 AAV8-STAT5ca males, one library per mouse (GSE196015 sample records)",
+                  total="33 published RNA-seq libraries across the four series; mice per pooled library not stated in the deposit for the GH-pulse study",
                   ex="Not applicable (published summary statistics).", conf=D,
                   ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md")
 C["PLASMA"] = dict(ds="Published human plasma lipidomes: AusDiab and Busselton (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
                    unit="lipid species (matched); participants (published)", n="270 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
                    total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/published/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/published/beyene_2020/PROVENANCE.md")
 C["PUBMOUSE"] = dict(ds="Published mouse liver lipidomes: Soares et al. 2017 (digitised Fig 5) and Surma et al. 2021 (Suppl. Data 1)", pl="Published lipidomics",
-                     unit="mice (published)", n="Soares XYZ; Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares XYZ; Surma 23",
-                     ex="Soares XYZ; Surma none (all 23 liver samples used)", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
+                     unit="mice (published)", n="Soares male 10, female 10 (cohort; no separate n is given for the LC-MS); Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares 20; Surma 23",
+                     ex="Soares no animal exclusion stated; species below 1% of the class signal in both sexes not considered by the authors; Surma none (all 23 liver samples used)", conf=D, ev="data/published/soares_2017/PROVENANCE.md; docs/workflow_plans/19_manuscript_cohort_panels.md")
 C["CHIP"] = dict(ds="Published AR and ERalpha liver ChIP-seq (Li et al. 2012; E-MTAB-805, GLITR peaks)", pl="ChIP-seq (public)", unit="ChIP-seq peak sets",
                  n="one library per receptor: AR, untreated male; ERalpha, untreated female (number of mice not deposited)", total="2 libraries",
                   ex="Other libraries of the series not used", conf=D, ev="data/published/E-MTAB-805/E-MTAB-805.sdrf.txt; Workflow 19 --cohort=binding inputs")
@@ -451,8 +452,8 @@ STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG o
           "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
-          # The April 2025 delivery records neither allele nor background; XYZ until the colony records are read.
-          "PNPLA3KO": "Pnpla3 knockout, allele XYZ, on XYZ background, with controls of the same colony"}
+          # The April 2025 delivery records neither allele nor background; name them here once the colony records are read.
+          "PNPLA3KO": "Pnpla3 knockout with controls of the same colony; allele and background strain not recorded in the delivery"}
 for k, c in C.items():
     c["st"] = STRAIN.get(k) or next(v for p_, v in sorted(STRAIN.items(), key=lambda kv: -len(kv[0])) if k.startswith(p_))
 def join(*keys):
