@@ -58,7 +58,9 @@ stopifnot(nrow(r2) == 10, identical(views, c("Cholangiocytes", "Endothelial cell
 # paper column order (workflow 04: columns 3, 2, 4, 5, 1, 6)
 r2 <- r2[, c("Hepatocytes", "Endothelial cells", "Immune cells", "Stellate cells", "Cholangiocytes", "lipidomic")]
 col_labs <- c("Hep RNA", "End RNA", "Imm RNA", "Ste RNA", "Cho RNA", "Lipids")
-stopifnot(abs(r2["Factor1", "lipidomic"] - 29.96) < 0.01, abs(r2["Factor1", "Hepatocytes"] - 8.91) < 0.01)
+# 29.96 and 8.91 before the 22 December 2026 lipid deduplication; the model was refitted then
+# (docs/corrections/2026-12-23_variance_explained_pheatmap_no_page.md gives the same two values)
+stopifnot(abs(r2["Factor1", "lipidomic"] - 30.11) < 0.01, abs(r2["Factor1", "Hepatocytes"] - 8.94) < 0.01)
 
 # factor scores (samples x factors) and gonadal type per sample
 Z <- h5read(model_file, "expectations/Z/single_group")
@@ -70,7 +72,7 @@ stopifnot(all(rownames(Z) %in% targets$target))
 ulm <- run_ulm(Z, targets)
 enr <- ulm[ulm$source == "Testes", ]
 enr <- abs(setNames(enr$score, enr$condition)[rownames(r2)])
-stopifnot(abs(enr[["Factor1"]] - 36.31) < 0.01)
+stopifnot(abs(enr[["Factor1"]] - 33.80) < 0.01) # 36.31 before the deduplication
 
 # ---- geometry (inches; y measured upwards) ----
 W <- 3.12; H <- 2.22
@@ -147,7 +149,8 @@ ggsave(file.path(panel_dir, "Fig3A_MOFA_variance_explained_gonad_enrichment.pdf"
 #
 # The sparse TF-gene-lipid network (TableS8_sparse_gene_lipid_TF_edges.csv,
 # identical to mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv;
-# 112 nodes, 267 edges) with the node attributes of
+# 98 nodes, 231 edges; 112 and 267 before the 22 December 2026 lipid
+# deduplication) with the node attributes of
 # hepatocyte_TF_gene_lipid_network_full_ATT.csv. Shapes and relative sizes as
 # in the Cytoscape style of mofa_cytoscape_layout/cor_networks_MOFA.cys
 # (genes and TFs: 75 x 35 ellipses, TFs with a grey (#999999) outline, genes
@@ -179,7 +182,7 @@ col_f <- "#E54141"; col_m <- "#4173D8"
 sif <- read.csv(file.path(f3_dir, "supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv"))
 att <- read.csv(file.path(f3_dir, "mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"))
 lip_t <- read.csv(file.path(f1_dir, "supplementary_tables/TableS1_FCG_lipids_as_run.csv"), check.names = FALSE)
-stopifnot(nrow(sif) == 267, nrow(att) == 112, setequal(att$node, c(sif$node1, sif$node2)))
+stopifnot(nrow(sif) == 231, nrow(att) == 98, setequal(att$node, c(sif$node1, sif$node2)))
 
 att$t <- lip_t[["Testes vs Ovaries_tval"]][match(att$node, lip_t$ID)]
 stopifnot(!anyNA(att$t[att$type == "lipid"]), !anyNA(att$weight))
@@ -500,8 +503,9 @@ fcgl_save(p_kd, "Fig3E_KD_efficiency_Cyp2d9_Cyp2c38.pdf", W3E, H3E)
 # other genes' weights set to 0 (the column at x = 0), and ran ULM against the
 # whole network. That gave Cyp2d9 -0.46 and Cyp2c38 -4.00.
 # Reproduces results/validation/knockdown_t_table.csv to < 1e-13 and the repo's
-# Fig3FG_matched_ULM.csv (Cyp2d9 -0.366, p 0.715; Cyp2c38 -4.271, p 2.96e-5),
-# both asserted below.
+# Fig3FG_matched_ULM.csv (Cyp2d9 0.719, p 0.473; Cyp2c38 -3.390, p 8.3e-4;
+# before the 22 December 2026 lipid deduplication Cyp2d9 -0.366, p 0.715 and
+# Cyp2c38 -4.271, p 2.96e-5). Both are asserted below.
 
 library(dplyr)
 library(ggplot2)
@@ -517,15 +521,16 @@ kd_dir <- "fcgl_paper/primary_heps_lipidomics"  # old-path key; files resolved b
 # They were 165 x 198 mm with 16-20 pt type, placed at 0.31 scale.
 W3FG <- 50; H3FG <- 58
 
-## ---- clean_lipid_data(), verbatim from primary_heps_lipidomics/support_functions.R ----
+## ---- clean_lipid_data(), a copy of scripts/config/support_functions.R ----
 clean_lipid_data <- function(df, exclude_classes = c(
                                "BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE"
                              )) {
   colnames(df)[1] <- "Lipid"
   df <- df %>%
     dplyr::mutate(Lipid = ifelse(grepl("\\|", Lipid), sub(".*\\|(.*)", "\\1", Lipid), Lipid))
+  # a name already in the Class(...) format may keep an inner space ("(FA 18:0)")
   df <- df %>%
-    dplyr::mutate(Lipid = ifelse(grepl(" ", Lipid),
+    dplyr::mutate(Lipid = ifelse(grepl(" ", Lipid) & !grepl("^[^ (]+\\(", Lipid),
       gsub(" ", "(", Lipid) %>% paste0(")"),
       Lipid
     ))
@@ -742,21 +747,24 @@ kd_net <- read.csv(fcgl_path(kd_dir, "hepatocyte_gene_lipid_network_full_SIF.csv
 names(kd_net) <- c("source", "target", "mor")
 kd_net <- kd_net[grepl("[(]", kd_net$target), ]
 
-# Repo values to check against (results/current/03_.../fig3fg_matched/)
-kd_ref <- data.frame(
-  gene  = c("Cyp2d9", "Cyp2c38"),
-  n     = c(210L, 210L),
-  score = c(-0.366014862897499, -4.27131566381738),
-  p     = c(0.714725976607458, 2.95548633034889e-05)
-)
+# Repo values to check against, read from the table that Workflow 07 writes. They were typed
+# here until 24 December 2026 and still held the scores from before the lipid deduplication.
+kd_ref <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry",
+  "in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"))
+kd_ref <- data.frame(gene = kd_ref$gene, n = kd_ref$n_matched_lipids,
+  score = kd_ref$ULM_score, p = kd_ref$nominal_ULM_p)
+stopifnot(setequal(kd_ref$gene, c("Cyp2d9", "Cyp2c38")), !anyNA(kd_ref))
 
 ## ---- scatter plots ----
 fg_panels <- list(
   Cyp2d9 = list(code = "3F", col = "#526FB1", labels = character(0)),
   Cyp2c38 = list(
     code = "3G", col = "#D54D48",
+    # the six labels of the published panel (saved_panels_networks.R). PS(16:0_20:3) and
+    # PI(38:3) were labelled until 22 December 2026, but in the transfection run those names
+    # belong to other peaks than in FCG (docs/corrections/2026-12-21_duplicate_lipid_features.md)
     labels = c(
-      "PS(16:0_20:3)", "PI(36:3)", "PI(38:3)",
+      "PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)"
     )
   )
@@ -995,14 +1003,15 @@ fcgl_save(p_cyp, "Fig3I_Cyp2c38_KO_proteomics.pdf", W3I, H3I)
 # (workflow 11_cyp2c38_in_vivo_validation.R, run 2026-11-20; that script is in
 # the manuscript Dropbox repository, not on the cluster).
 #   x: Cyp2c38-lipid Pearson r within each gonadal sex in FCG hepatocytes
-#      (21 ovary / 22 testis mice), full 1,254-feature lipid reference
+#      (21 ovary / 22 testis mice), full 1,069-feature lipid reference
+#      (1,254 before the 22 December 2026 lipid deduplication)
 #   y: KO - WT moderated lipid t (joint four-group limma, log2 intensities,
 #      sex precision weights, robust/trend eBayes)
-#   856 exactly matched lipids per panel. Grey line/band: descriptive OLS fit
+#   755 exactly matched lipids per panel (856 before). Grey line/band: descriptive OLS fit
 #   and pointwise 95% CI. Inference: whole-mouse wild bootstrap of the KO
 #   cohort (4,999 draws); the ULM p treats lipids as independent and is
 #   descriptive only.
-# The two input tables match the SHA-256 recorded in
+# Until the deduplication the two input tables matched the SHA-256 recorded in
 # pi_meeting_panels_20261120/source/numerical_sources_sha256.csv.
 
 library(dplyr)

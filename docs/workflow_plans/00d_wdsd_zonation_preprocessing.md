@@ -17,6 +17,12 @@ not the code that produces them. It was added on 2026-12-07 so that the handoff 
 published producer. Its code is unmodified from the version that generated the
 manuscript results; only comments were added.
 
+One path has changed since then. On 2026-12-24 the marker list was pointed at the copy
+tracked in this repository, `data/RNA/zonation/current/Zonation_Genes.csv`, instead of
+`james_misc/gene_lists/Zonation_Genes.csv` under `DO_ROOT`. The two files are
+byte-identical, so no result changes, but the script now has to be run from the
+repository root.
+
 ## Upstream: from counts to cell-type labels
 
 `scripts/core/cf453_scanvi_labels/` holds the scripts that select the nuclei and make the

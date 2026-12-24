@@ -29,9 +29,8 @@
 #   - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_quality_report.txt
 #
 # Dataset scale:
-#   - 466,986 high-quality nuclei
-#   - 48 samples (43 FCG + 5 WT males)
-#   - 5 major liver cell types
+#   - 466,412 high-quality nuclei in the annotated atlas (48 livers: 43 FCG + 5 WT males)
+#   - 215 pseudobulk samples read here: the 43 FCG mice x 5 major liver cell types
 #   - 20,123 genes detected
 #
 ################################################################################
@@ -675,7 +674,8 @@ validation_results$data_range <- data_range
 cat("  Data range:", round(data_range[1], 3), "to", round(data_range[2], 3), "\n")
 
 # 6. Check for duplicated genes
-n_dup_genes <- sum(duplicated(rownames(pseudobulk_df)))
+# (on the matrix as read: a data frame cannot carry duplicated row names)
+n_dup_genes <- sum(duplicated(rownames(scaled_data)))
 validation_results$duplicated_genes <- n_dup_genes
 cat("  Duplicated gene names:", n_dup_genes, ifelse(n_dup_genes == 0, "✓", "⚠"), "\n")
 
@@ -760,7 +760,7 @@ cat(strrep("-", 80), "\n")
 cat("Missing values:        ", round(validation_results$missing_values, 3), "%\n")
 cat("Infinite values:       ", validation_results$infinite_values, "\n")
 cat("Zero-variance genes:   ", validation_results$zero_variance_genes, "\n")
-cat("Complete samples:      ", validation_results$complete_samples, "/", ncol(pseudobulk_df), "\n")
+cat("Complete samples:      ", validation_results$complete_samples, "/", ncol(pseudobulk_numeric), "\n")
 cat("Data range:            ", round(validation_results$data_range[1], 3), "to",
     round(validation_results$data_range[2], 3), "\n")
 cat("Duplicated genes:      ", validation_results$duplicated_genes, "\n")
@@ -999,10 +999,10 @@ cat("  ✓ Metadata extracted and saved\n")
 cat("  ✓ Pseudobulk data verified (already aggregated)\n")
 cat("  ✓ Data split into 3 files for GitHub\n")
 cat("  ✓ Quality control plots generated\n")
-cat("  ✓ Data validation completed\n")
+cat(if (all_checks_pass) "  ✓ Data validation passed\n" else "  ⚠ DATA VALIDATION FAILED\n")
 cat("  ✓ QC report generated\n")
-cat("  ✓ Zonation pseudobulk CSVs generated\n")
-cat("  ✓ GDX pseudobulk CSVs generated\n\n")
+cat(if (file.exists(zonation_rds_path)) "  ✓ Zonation pseudobulk CSVs generated\n" else "  - Zonation pseudobulk CSVs skipped (no transport)\n")
+cat(if (file.exists(gdx_rds_path)) "  ✓ GDX pseudobulk CSVs generated\n\n" else "  - GDX pseudobulk CSVs skipped (no Seurat object)\n\n")
 
 cat("Output files:\n")
 cat("  - data/RNA/scaled_RNA_1.csv\n")
@@ -1017,9 +1017,11 @@ cat("  - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/ (QC p
 
 cat("Next steps:\n")
 cat("  Run workflow 02: Pseudobulk differential analysis\n")
-cat("  source('workflows/02_fcg_pseudobulk_analysis.R')\n\n")
+cat("  source('scripts/workflows/02_fcg_pseudobulk_analysis.R')\n\n")
 
 cat("This workflow provides the foundation data for all subsequent analyses.\n")
 
 cat("\n")
 cat(strrep("=", 80), "\n\n")
+
+if (!all_checks_pass) stop("Workflow 01: the data validation failed, see ", report_file, call. = FALSE)

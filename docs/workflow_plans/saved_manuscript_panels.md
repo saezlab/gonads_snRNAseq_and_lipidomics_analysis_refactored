@@ -7,7 +7,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/r
 Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels
 ```
 
-The default renders all 46 labels below using the selected release. `--panels`
+The default renders all 47 labels below using the selected release. `--panels`
 takes comma-separated manuscript labels and `--input-root` selects a different
 result tree with the same section folders. The input tree must contain the
 saved results needed by the requested panels. Curated inputs such as the mouse

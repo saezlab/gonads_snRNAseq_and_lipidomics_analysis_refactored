@@ -561,7 +561,7 @@ stopifnot(
 )
 # Display the Fig. 1 lipid classes in Fig. 1 order that have at least 5 species
 # in CF453. E is still computed against all 966 eligible lipids.
-source("scripts/core/lipid_classes.R")
+source(file.path(FCGL_REPO, "scripts/core/lipid_classes.R"))
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
 ord6 <- cls_f1[cls_f1 %in% n_cls$lipid_class[n_cls$n >= lipid_class_min_species]]
@@ -775,20 +775,19 @@ close(con)
 # functionally validated. Do the validated genes show the same thing?
 #
 # Genes. Only two have an established causal link in the confirmatory n = 4
-# knockdown round (2025-04-23):
-#   Cyp2c38  global-network ULM -4.27, p 3.0e-5, plus the in vivo hetKO (Fig 3H-K)
-#   Mtmr11   prespecified male-PP network ULM -6.79, p 2.5e-11 (Fig 5E-F)
+# knockdown round (2025-04-23). Scores are the matched-lipid ULMs of Table S19
+# (TableS19_knockdown_efficiency_all_rounds.csv), all on the deduplicated lipids:
+#   Cyp2c38  global network -3.39, p 8.3e-4, plus the in vivo hetKO (Fig 3H-K)
+#   Mtmr11   male-PP network -7.19, p 4.5e-12 (Fig 5E-F, which prints -6.65: the
+#            same lipids scored together with the unmatched ones at zero)
 # Cyp2d9 is carried as a NEGATIVE CONTROL: it was knocked down in the same
-# round and showed no concordance (-0.37, p 0.72). Cyp2b9 and Sult3a1 are not
+# round and showed no concordance (0.72, p 0.47). Cyp2b9 and Sult3a1 are not
 # validated and are left out.
 #
-# NOTE on Cyp2b9: its only on-target score, -2.43 (p = 0.015), comes from the
-# EDGE-BASED TableS9_global_knockdown_ULM.csv, NOT from the matched-lipid
-# rebuild of commit 1ae1ecc, which covers only Cyp2d9 and Cyp2c38 (the two
-# Figure 3F-G panels). It is therefore not comparable with the -4.27 and -0.366
-# quoted above for those two, and no matched figure for Cyp2b9 exists in the
-# repository. Its zonation-network score is +2.33 (p = 0.020), the opposite
-# sign. Sult3a1 is +1.77 (p = 0.078): it did not replicate its round-1 result.
+# NOTE on Cyp2b9 and Sult3a1: Table S19 scores both, but neither siRNA lowered
+# its target. Cyp2b9 rose 1.5-fold (-3.46, p 6.6e-4), and Sult3a1 is not
+# expressed in these cells and its score changes sign between the rounds
+# (-4.04 on 25 March, +2.13 on 23 April).
 #
 # Method. Deliberately NOT a reimplementation: this sources the repository's own
 # intake and model code and its own correlation function, so the numbers are

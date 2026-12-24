@@ -2,11 +2,13 @@
 
 The maintained scripts are `scripts/moon/ancillary/audit_normalized_rules_topology.py` and `scripts/moon/ancillary/audit_normalized_rules_pruning.R`. The two script copies in this result directory are byte-preserved snapshots whose hashes remain in the original dependency manifests; use the maintained versions for a replay.
 
-From the project root, choose new output directories:
+From the project root, choose new output directories on a filesystem with room for them.
+Do not use `/tmp`: on the DKFZ/ODCF hosts it is a small shared volume, and a replay that
+fills it blocks every other user.
 
 ```sh
-python3 scripts/moon/ancillary/audit_normalized_rules_topology.py --analysis results/causal_modelling/factor1_lipid_to_tf --output /tmp/normalized_rules_topology_replay
-Rscript scripts/moon/ancillary/audit_normalized_rules_pruning.R --analysis=results/causal_modelling/factor1_lipid_to_tf --topology=/tmp/normalized_rules_topology_replay --output=/tmp/normalized_rules_pruning_replay
+python3 scripts/moon/ancillary/audit_normalized_rules_topology.py --analysis results/causal_modelling/factor1_lipid_to_tf --output NEW_EMPTY_DIRECTORY
+Rscript scripts/moon/ancillary/audit_normalized_rules_pruning.R --analysis=results/causal_modelling/factor1_lipid_to_tf --topology=THE_TOPOLOGY_DIRECTORY_ABOVE --output=ANOTHER_NEW_EMPTY_DIRECTORY
 ```
 
 Both maintained scripts refuse occupied output directories and hash their dependencies. No original PKN, fit, or accepted measurement mapping is changed. Migration replays reproduced all ten topology result files and all fourteen pruning/equivalence CSVs byte-for-byte; only the reproduction documentation, script paths and dependency manifests differ.

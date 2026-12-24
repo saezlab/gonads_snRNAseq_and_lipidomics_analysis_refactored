@@ -51,11 +51,16 @@ maldi_mid <- function(table) (as.numeric(table$mz_low) + as.numeric(table$mz_hig
 
 maldi_lfc <- function(a, b) log2((rowMeans(a) + MALDI_EPS) / (rowMeans(b) + MALDI_EPS))
 
+# One p value per ion. A test that cannot be computed (constant values) gets p = 1, the rule of the analysis
+# notebook. A warning counts such ions, so that they cannot pass for tested, non-significant ones.
 maldi_row_p <- function(a, b, test) {
   p <- vapply(seq_len(nrow(a)), function(i) {
-    value <- tryCatch(test(a[i, ], b[i, ])$p.value, error = function(e) NA_real_)
-    if (is.finite(value)) value else 1
+    tryCatch(test(a[i, ], b[i, ])$p.value, error = function(e) NA_real_)
   }, numeric(1))
+  failed <- !is.finite(p)
+  if (any(failed)) warning(sum(failed), " of ", length(p), " ion tests could not be computed; their p value is set to 1",
+    call. = FALSE)
+  p[failed] <- 1
   p
 }
 

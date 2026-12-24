@@ -35,7 +35,8 @@
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its code is unmodified from the version that produced
-# the manuscript results; comments were updated on 2026-12-15.
+# the manuscript results, apart from the path of the marker list (see below);
+# comments were updated on 2026-12-15.
 #
 # Original filename: preprocessing_03_wdsd_snrnaseq.R
 ################################################################################
@@ -58,7 +59,10 @@
 # The original two-gene Cyp2e1/Cyp2f2 zonation assignment, and the comparison
 # of it with the score-based assignment, have been removed.
 #
-# Also reads the marker list james_misc/gene_lists/Zonation_Genes.csv.
+# Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
+# copy tracked in this repository, so run this script from the repository root.
+# Until 2026-12-24 it read james_misc/gene_lists/Zonation_Genes.csv under
+# DO_ROOT; the two files are byte-identical.
 #
 # Standalone: loads its own packages.
 
@@ -219,7 +223,7 @@ if (!"data" %in% Layers(heps_score, assay = "RNA")) {
 
 ## Marker sets ##
 
-zonation_gene_file <- file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv")
+zonation_gene_file <- "data/RNA/zonation/current/Zonation_Genes.csv"
 stopifnot(file.exists(zonation_gene_file))
 zonation_genes <- read.csv(zonation_gene_file, stringsAsFactors = FALSE)
 names(zonation_genes)[1:2] <- c("gene", "zone")

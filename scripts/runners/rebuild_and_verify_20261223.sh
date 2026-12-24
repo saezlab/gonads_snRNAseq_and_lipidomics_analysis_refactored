@@ -239,13 +239,15 @@ for s in $SEL; do
   else
     flock -s 9; run_step "$s" > "$L/$s.log" 2>&1; rc=$?; flock -u 9
     cmp_run=$O/$s; cmp_dest=$(dest_of "$s")
-    if [ -z "$cmp_dest" ]; then
-      echo "  no promoted copy: this step's output is not on the shelf, so there is nothing to compare."
-      continue
-    fi
   fi
+  # Record the exit status before deciding whether there is anything to compare: a step whose
+  # output is not promoted (wf34) still has to report that it crashed.
   echo "$s exit=$rc $(date -Is)" >> "$L/SUMMARY.txt"
   if [ $rc -ne 0 ]; then echo "  FAILED (exit $rc); see $L/$s.log"; fi
+  if [ -z "$cmp_dest" ]; then
+    echo "  no promoted copy: this step's output is not on the shelf, so there is nothing to compare."
+    continue
+  fi
   [ -d "$cmp_run" ] || continue
   python3 -I - "$cmp_run" "$cmp_dest" <<'PY'
 import os, re, sys, hashlib

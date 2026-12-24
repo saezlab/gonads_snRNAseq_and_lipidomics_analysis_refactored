@@ -643,7 +643,7 @@ PANELS = [
 ]
 
 SPECIAL = {  # per-panel overrides on top of the cohort join
- ("S24", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (legend; not re-checked in data)."),
+ ("S25", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A"),
@@ -721,7 +721,7 @@ disc("Fig 2I-K, S8, Table S14", "donors aged 50 years or younger (9 women, 4 men
      "Matches Methods. Figure legends state no donor n.", "low")
 disc("Methods: FCG roster", "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries and 11 XY-Testes", C["FCG_LIP"]["n"], "Matches data.", "info")
 disc("Fig S8C-D / Table S10", "38 mice were analysed", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
-disc("Fig S25A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Phenotype sheet not in the repository; not re-checked.", "low")
+disc("Fig S25A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
 disc("Fig 1I-K, S3A", "n = 1,920", "published summary statistics only", "Men-versus-women contrast participant n not stated.", "low")
 disc("Fig S17B vs 3H", "This cohort is larger than the subset submitted for lipidomics and proteomics", C["KO_PHENO"]["n"],
      "S17B now shows the 32 omics mice of Fig 3H-K (Workflow 19), so the legend sentence describes the historical 53-record version and should be revised. "

@@ -341,8 +341,9 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
   draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
   draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS25E", 90, 60)
-  utils::write.csv(data.frame(role = names(paths), path = unname(paths),
-    sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256")), file.path(output, "input_sha256.csv"), row.names = FALSE)
+  # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
+  utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
+    sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
   message("Wrote Figures 6I, 6J, 6K and S25E with their tables to ", output)
 }
 

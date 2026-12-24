@@ -3,6 +3,13 @@
 
 Run from the repository root:
     python3 -I scripts/workflows/31_fcg_lipid_matrix.py --output=FRESH_DIRECTORY
+    python3 -I scripts/workflows/31_fcg_lipid_matrix.py --from-dedup --output=FRESH_DIRECTORY
+
+Since 22 December 2026 the FCG analyses read the deduplicated matrix of 1,069
+lipids, data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv. The second
+command builds it from the Workflow 49 table, with the ontology filter and the
+naming described below; --promote writes it to that path. The rest of this text
+describes the first command and the earlier matrix of 1,254 lipids.
 
 Input: data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv, the
 lipidomics facility's curated MS-DIAL export (CSB126). In that export the
@@ -15,7 +22,7 @@ None of those three steps can be rerun here: the per-mode raw alignments were
 not delivered.
 
 This workflow performs the remaining steps that turn the export into the
-1,254-species matrix every FCG lipid analysis reads
+1,254-species matrix every FCG lipid analysis read until 22 December 2026
 (data/metabolomics/Lipid_data_file_JPC_cleaned.csv):
   1. drop 18 MS-DIAL ontologies that are not part of the analysed lipidome
      (acylcarnitines, bile acids, sulfonolipids, sphingoid bases, acylated
