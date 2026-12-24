@@ -65,7 +65,7 @@ Nothing is refitted. All moderated t come from saved limma fits:
 Cleanup (mode aggregation, internal-standard removal, QC-based deduplication,
 log2) was applied when those fits were made and is **not** re-applied here, so
 per-step feature counts are not recoverable from this workflow. Surviving
-feature counts are 1,129, 798 and 1,069.
+feature counts are 1,129, 799 and 1,069.
 
 ## Method
 
@@ -131,7 +131,7 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 
 `CL_EXPECTED` holds the values the reviewer letter and the run README quote:
 the FCG species and status counts (1,069; 798 / 152 / 119), the 146 published
-chains, the csb177 and XO species counts (1,129 and 798), csb177 chain-resolved
+chains, the csb177 and XO species counts (1,129 and 799), csb177 chain-resolved
 (832), and the four species-level correlations (-0.511, +0.526, +0.419,
 +0.035). A change in any of them stops the workflow with the old and new value,
 as `GR_EXPECTED` does in Workflow 27. Stage 4 additionally requires that the

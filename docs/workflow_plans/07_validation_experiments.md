@@ -182,9 +182,10 @@ with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with 
 1.6 × 10⁻²³ with Scd1.
 
 **Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
-are wells, not animals, and many lipids pass BH in every contrast (338–567 of 744). That
+are wells, not animals, and many lipids pass BH in every contrast (348–579 of 758). That
 includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
-PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a description of this
+PC1 (33% of variance; `sample_pca_variance.csv`; the 36% quoted here until
+24 December 2026 did not match that table at any point it can be checked). Read the per-lipid BH calls as a description of this
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for
 gene-specific claims. The facility's own pairwise t-tests in the delivery are per ion mode
 and undeduplicated, and are not used.
