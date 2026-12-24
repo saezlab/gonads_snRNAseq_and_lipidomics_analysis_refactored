@@ -466,7 +466,7 @@ gh_panels <- function(res, stem) {
     ggplot2::geom_hline(yintercept = stat("gh_pulse_or_expression_matched"), linewidth = .3, linetype = 2, colour = "grey30") +
     ggplot2::geom_col(fill = "grey55", width = .7) + ggplot2::scale_y_log10() +
     ggplot2::labs(x = "Expression decile (intact liver)", y = "Odds ratio, GH-pulse responsive\n(gonadal sex-biased vs other genes)",
-      subtitle = sprintf("Expression-matched OR = %.2f (dashed); unmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
+      subtitle = sprintf("Expression-matched OR = %.2f (dashed)\nUnmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
         stat("gh_pulse_or_unmatched"))) + msp_theme()
   f <- res$feminisation
   fl <- rbind(data.frame(bias = f$fcg_bias, response = "Repressed by STAT5ca", n = f$n_repressed),
