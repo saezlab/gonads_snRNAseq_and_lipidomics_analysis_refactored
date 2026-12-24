@@ -45,18 +45,20 @@ run_workflow <- function(workflow_num, workflow_path, workflow_name) {
   cat("Running workflow...\n")
   start_time <- Sys.time()
 
-  # Capture both errors AND warnings
+  # Collect warnings and let the workflow run on. A warning handler in tryCatch() would leave source() at the first
+  # warning, and the unfinished workflow would count as a success.
+  warnings_seen <- character()
   result <- tryCatch({
     # Suppress verbose output but capture any errors
-    suppressMessages({
+    withCallingHandlers(suppressMessages({
       source(workflow_path, local = new.env(), echo = FALSE, print.eval = FALSE)
+    }), warning = function(w) {
+      warnings_seen <<- c(warnings_seen, conditionMessage(w))
+      invokeRestart("muffleWarning")
     })
-    list(success = TRUE, error = NULL, warning = NULL)
+    list(success = TRUE, error = NULL)
   }, error = function(e) {
-    list(success = FALSE, error = e$message, warning = NULL)
-  }, warning = function(w) {
-    # Continue execution but note warning
-    list(success = TRUE, error = NULL, warning = w$message)
+    list(success = FALSE, error = conditionMessage(e))
   })
 
   end_time <- Sys.time()
@@ -66,8 +68,8 @@ run_workflow <- function(workflow_num, workflow_path, workflow_name) {
 
   if (result$success) {
     cat("✓ Workflow completed successfully\n")
-    if (!is.null(result$warning)) {
-      cat("  ⚠ Note: Warnings were generated (check workflow output)\n")
+    if (length(warnings_seen)) {
+      cat(sprintf("  ⚠ Note: %d warnings, the first: %s\n", length(warnings_seen), warnings_seen[1]))
     }
   } else {
     cat("✗ Workflow FAILED with error:\n")
@@ -329,3 +331,4 @@ if (n_fail == 0) {
 
 cat("\n")
 cat("================================================================================\n\n")
+if (n_fail > 0) stop(n_fail, " of ", n_total, " workflows failed", call. = FALSE)

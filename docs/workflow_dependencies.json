@@ -526,7 +526,7 @@
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_biosample.pdf",
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_celltype.pdf",
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/sample_celltype_design.csv",
-            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/samples_per_group_celltype.csv",
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/experimental_design.csv",
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/PCA_*.pdf"
           ],
           "registry_keys": [],
@@ -1455,7 +1455,7 @@
         }
       ],
       "calls": [],
-      "validation": "Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. --enzyme-kd-only --validate-only checks the roster against both ion-mode headers, the merge counts (890 lipids) and fits in memory. --lipid-treatment-only --validate-only does the same for CSB335 (835 lipids) and checks that every applied species except LPS(18:0) is found. Source-safe.",
+      "validation": "Default --validate-only checks the selected 05 checkpoint, adjacent networks, KD table/fit and packages. --global-only --validate-only checks raw/global/structural inputs and runtime syntax. --fig3fg-only --validate-only checks the saved table, reference matches and matched-only ULM in memory. --enzyme-kd-only --validate-only checks the roster against both ion-mode headers, the merge counts (744 lipids) and fits in memory. --lipid-treatment-only --validate-only does the same for CSB335 (688 lipids) and checks that every applied species except LPS(18:0) is found. Source-safe.",
       "overwrite": "The shared guard protects approved and legacy output roots. An existing fcg07 checkpoint protects a complete zonal run. The independent modes require explicit empty or fresh output directories.",
       "commands": [
         {
@@ -6745,7 +6745,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "890 lipids x 5 siRNAs, column t; the readout Figure S13A-B and Table S15 use.",
+          "role": "744 lipids x 5 siRNAs, column t; the readout Figure S13A-B and Table S15 use.",
           "availability_note": "Tracked."
         },
         {
@@ -6904,7 +6904,7 @@
           ],
           "producer": "49",
           "mode": "all",
-          "role": "890 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use.",
+          "role": "744 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use.",
           "availability_note": "Tracked."
         }
       ],
@@ -8157,7 +8157,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "In vitro knockdown cohort: 14 standards, 890 lipids, 24 wells. Passes the prespecified rule.",
+          "role": "In vitro knockdown cohort: 14 standards, 744 lipids, 24 wells. Passes the prespecified rule.",
           "availability_note": "Tracked."
         },
         {
@@ -8169,7 +8169,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "In vitro treatment cohort: 18 standards, 835 lipids, 28 wells. The only run that ships both a raw and a TIC-normalised export of the same injections, which is what lets the script prove the pipeline normalisation is a single per-sample scalar.",
+          "role": "In vitro treatment cohort: 18 standards, 688 lipids, 28 wells. The only run that ships both a raw and a TIC-normalised export of the same injections, which is what lets the script prove the pipeline normalisation is a single per-sample scalar.",
           "availability_note": "Tracked."
         },
         {

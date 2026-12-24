@@ -833,12 +833,12 @@ delivered ZIPs; see its README). Rebuilding from them reproduces Table S5 and S2
 The replay reads the curated tables. It removes internal
 standards and selects one feature per full lipid name by highest mean QC
 abundance across the two ion modes. It fits log2 TIC abundance with limma,
-using XX as the reference and testing one BH family of 942 lipids.
+using XX as the reference and testing one BH family of 798 lipids.
 Matching uses the species alias after the MS-DIAL pipe where present.
-Figure S2B plots the 698 distinct FCG matches and highlights nominal
-XO–XX p < 0.05. Spearman ρ is 0.418 overall and 0.244 after centring
-both t statistics within lipid class. None of the 942 tests passes
-BH q < 0.05. Table S5 also preserves James's BMIS sensitivity columns.
+Figure S2B plots the 609 distinct FCG matches and highlights nominal
+XO–XX p < 0.05. Spearman ρ is 0.42 overall and 0.25 after centring
+both t statistics within lipid class. None of the 798 tests passes
+BH q < 0.05 (the smallest is 0.44). Table S5 also preserves James's BMIS sensitivity columns.
 The regenerated table matched the delivered reference within `5.0e-14`
 across the numeric fields. The run records the archive and FCG fit hashes,
 the roster, the selected features and the points behind the panel.
