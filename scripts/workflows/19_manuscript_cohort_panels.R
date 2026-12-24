@@ -8,12 +8,12 @@ source("scripts/reports/cohort_panel_io.R")
 source("scripts/core/followup_pseudobulk.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
-  panel_sets <- list(fcg = c("4A", "S18B", "S18C", "S20A"), atlas = c("S4A", "S4B", "S4C", "S4D", "S4E", "S4F", "S4H", "S5A"),
+  panel_sets <- list(fcg = c("4A", "S18B", "S18A", "S19A"), atlas = c("S4A", "S4B", "S4C", "S4D", "S4E", "S4F", "S4H", "S5A"),
     cf453 = c("6B", "6C", "6E", "S25A"),
     gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S9C", "S9D"),
-    assays = c("S10F", "3E", "3I", "5E", "S3B", "S5C", "S7A", "S15B", "S15C", "S16B", "S16D", "S17A", "S24C"),
-    plasma = c("1J", "1K", "S3A", "S3C"), mouse = "S2C", xo = "S2B", binding = "S6E",
-    sorted = c("S21C", "S21D", "S21E"), assignment = "S20B", phenotype = "S17B", sirna = "S16C")
+    assays = c("S10F", "3E", "3I", "5E", "S3A", "S5C", "S7A", "S16A", "S16B", "S17C", "S17A", "S14A", "S24C"),
+    plasma = c("1J", "1K", "S3B", "S3C"), mouse = "S2A", xo = "S2B", binding = "S6C",
+    sorted = c("S22C", "S22D", "S22E"), assignment = "S19B", phenotype = "S14B", sirna = "S17D")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
@@ -33,7 +33,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   usage <- paste(
     "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
-    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S21C in sorted mode.")
+    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S22C in sorted mode.")
   if (identical(args, "--help")) {
     cat(usage, "\n")
     for (cohort in names(panel_sets)) cat(cohort, paste(panel_sets[[cohort]], collapse = ", "), "\n")

@@ -3,7 +3,7 @@
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
-produces [Figure S11A–C](../../results/current_panels.md#figs10a) and the panel
+produces [Figure S11A–C](../../results/current_panels.md#figs10b) and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
 `--enzyme-kd-only`.

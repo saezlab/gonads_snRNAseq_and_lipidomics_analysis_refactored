@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figure S21B: on-tissue iPRM-PASEF MS/MS of the four Figure 4I-J lipids (MALDI experiment 4).
+"""Figure S22B: on-tissue iPRM-PASEF MS/MS of the four Figure 4I-J lipids (MALDI experiment 4).
 
-usage: python3 -I figure_s21b_msms.py <repo>/data/maldi_msi/expt4 <out.pdf>
+usage: python3 -I figure_s22b_msms.py <repo>/data/maldi_msi/expt4 <out.pdf>
 
 No raw export of this acquisition exists, so the plots are the validation report's own images
 (msms_report/, see its README). They are embedded as pixels, never digitised or redrawn. What the
@@ -29,7 +29,7 @@ from matplotlib import image as mpimg
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-PAGE = (174.0, 84.0)      # mm: Figure S21 may be 297 mm high, which leaves 84.9 mm for this row
+PAGE = (174.0, 84.0)      # mm: Figure S22 may be 297 mm high, which leaves 84.9 mm for this row
 PT = 7
 MM = 1 / 25.4
 
@@ -267,7 +267,7 @@ def main(folder, out):
     pg.run(5.0, y + h / 2, [("1/K0", "normal")], "center", 90)
 
     pg.check()
-    pg.fig.savefig(out, format="pdf", metadata={"CreationDate": None, "Title": "Figure S21B"})
+    pg.fig.savefig(out, format="pdf", metadata={"CreationDate": None, "Title": "Figure S22B"})
     seen = set()
     for name, a, b, mw, mh, dx, dy in pg.resolution:
         if (name, a, b) not in seen:

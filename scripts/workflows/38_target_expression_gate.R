@@ -120,7 +120,7 @@ P_GLOB <- file.path(A3, "mofa/networks/hepatocyte_gene_lipid_network_full_SIF.cs
 P_ZDIR <- file.path(A5, "fcg05/networks")
 P_T13 <- file.path(A5, "supplementary_tables/TableS13_selected_zonation_genes.csv")
 P_PB <- "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv"
-P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS16D_april_knockdown_summary.csv")
+P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS17A_april_knockdown_summary.csv")
 P_S20A <- file.path(A3, "supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv")
 P_S20B <- file.path(A3, "supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv")
 P_WF35 <- "results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv"
@@ -486,7 +486,7 @@ burden <- rbind(
     interferon_median_log2FC = shared_tracked$interferon_median_log2FC,
     interferon_genes_measured = lengths(strsplit(shared_tracked$interferon_genes, ";")),
     target_specific_genes = shared_tracked$target_specific_genes,
-    source = "tracked FigureS16D_april_knockdown_summary.csv", stringsAsFactors = FALSE),
+    source = "tracked FigureS17A_april_knockdown_summary.csv", stringsAsFactors = FALSE),
   burden_from_limma_table(P_S20A, "CSB334 (2026-10)"),
   burden_from_limma_table(P_S20B, "CSB336 (2026-11)"))
 cat("\n(d) off-target burden, every arm with RNA-seq:\n")

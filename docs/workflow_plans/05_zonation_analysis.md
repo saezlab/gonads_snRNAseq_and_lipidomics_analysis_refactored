@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 4C, 5A–D, S20C, S19A and S24A layouts read the saved
+The December Figure 4C, 5A–D, S19C, S20B and S24A layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -45,7 +45,7 @@ lipid DE/enrichment products are being rebuilt. Paired RNA zones remain within
 mouse; the lipid vector is one whole-liver measurement per mouse.
 
 [Workflow 19's FCG mode](19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets)
-links the scored-nucleus handoff and marker QC to 4A, S18B, S18C, S20A
+links the scored-nucleus handoff and marker QC to 4A, S18B, S18A, S19A
 and Table S22. Aggregating the supplied nucleus counts reproduced the
 released FCG count transport for all 86 mouse-by-zone profiles. Workflow 19's
 human mode uses the Workflow 05 paired-zone contrast

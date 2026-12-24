@@ -17,13 +17,13 @@ W=scripts/workflows
 go wf19_xo results/runs/typeaxis_xo_20261221 -- \
   $R $W/19_manuscript_cohort_panels.R --cohort=xo --output=results/runs/typeaxis_xo_20261221
 go wf19_sortedS21D results/runs/typeaxis_sortedS21D_20261221 -- \
-  $R $W/19_manuscript_cohort_panels.R --cohort=sorted --panels=S21D --output=results/runs/typeaxis_sortedS21D_20261221
+  $R $W/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D --output=results/runs/typeaxis_sortedS21D_20261221
 go wf19_atlas results/runs/typeaxis_atlas_20261221 -- \
   $R $W/19_manuscript_cohort_panels.R --cohort=atlas --input=results/runs/fcg_nucleus_exports_20261209 --output=results/runs/typeaxis_atlas_20261221
 go wf19_plasma results/runs/typeaxis_plasma_20261221 -- \
   $R $W/19_manuscript_cohort_panels.R --cohort=plasma --input=results/runs/beyene_2020 --output=results/runs/typeaxis_plasma_20261221
 go wf19_phenoS17B results/runs/typeaxis_phenoS17B_20261221 -- \
-  $R $W/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S17B \
+  $R $W/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S14B \
     --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
     --output=results/runs/typeaxis_phenoS17B_20261221
 go wf07_enzyme_kd results/runs/typeaxis_wf07_enzkd_20261221 -- \

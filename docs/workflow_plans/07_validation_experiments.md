@@ -32,8 +32,8 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S15B–C, S16B, S16D and
-S24C. S16D uses the April and CSB336 blocked fits to classify shared and
+renders the companion RNA-seq measurements in 3E, 5E, S16A–B, S17C, S17A and
+S24C. S17A uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -195,7 +195,7 @@ and undeduplicated, and are not used.
 `--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
 experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
-wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S17A
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S14A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
 [`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
 
@@ -236,24 +236,24 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
-response (Figure S17A).
+response (Figure S14A).
 
-### Chain specificity of the C22:0 response (Figures S17C–E)
+### Chain specificity of the C22:0 response (Figures S10G, S10I–K and S12C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
 - **3G** (Figure S15F until 18 December 2026). Over the 138 N-acyl-resolved sphingolipids of the FCG lipidome (chain rule as
-  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S14), C22 is the only
+  `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S15), C22 is the only
   N-acyl length whose median gonadal t is positive (+4.93, n = 23); every other length with
   n >= 3 is female-biased. C22 is also the only applied chain that changed transcription.
-- **S17C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+- **S14C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **S17D.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
+- **S10I.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
   vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0.
-- **S17E.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+- **S10K.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
 
@@ -347,7 +347,7 @@ retrospective FCG report driver/Workflow17 audit mode, not to the plain07 wrappe
 
 ## Method and interpretation contracts
 
-[Figure S16C and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+[Figure S17D and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 use the saved April global-network on-target ULM scores from this workflow.
 Workflow 19 refits the five RNA-seq rounds and pairs the outcomes with the
 transcript efficiency measurements.

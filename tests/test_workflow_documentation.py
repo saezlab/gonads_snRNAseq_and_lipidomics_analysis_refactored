@@ -153,7 +153,7 @@ class ManuscriptIndex(unittest.TestCase):
                              {"revision": "draft", "code_snapshot": latest})
 
     def test_canon_checks_manifest_scope_and_bytes(self):
-        spec = {"figures": {"S6": "E"}, "entries": [{"refs": ["FigS6E"], "producer": "19"}]}
+        spec = {"figures": {"S6": "C"}, "entries": [{"refs": ["FigS6C"], "producer": "19"}]}
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(index, "ROOT", Path(folder)):
             root = Path(folder)
             asset_dir = root / index.CANON / "FigureS6"
@@ -163,15 +163,15 @@ class ManuscriptIndex(unittest.TestCase):
                 writer = csv.writer(stream)
                 writer.writerow(("reference", "format", "file", "sha256"))
                 for fmt in ("pdf",):
-                    relative = f"FigureS6/FigureS6E.{fmt}"
+                    relative = f"FigureS6/FigureS6C.{fmt}"
                     data = fmt.encode()
                     (root / index.CANON / relative).write_bytes(data)
                     inventory.add(f"{index.CANON}/{relative}")
-                    writer.writerow(("FigS6E", fmt, relative, hashlib.sha256(data).hexdigest()))
+                    writer.writerow(("FigS6C", fmt, relative, hashlib.sha256(data).hexdigest()))
             self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
-            (asset_dir / "FigureS6E.pdf").write_bytes(b"edited")
+            (asset_dir / "FigureS6C.pdf").write_bytes(b"edited")
             with self.assertRaisesRegex(AssertionError, "checksum changed"):
                 index.check_canonical_panels(spec, inventory)
 

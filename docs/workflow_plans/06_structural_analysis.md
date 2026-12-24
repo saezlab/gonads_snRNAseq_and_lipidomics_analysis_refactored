@@ -9,7 +9,7 @@
 ## Current execution contract (audited 18 November 2026)
 
 The December Figure 1E–H tiles use the saved structural annotations. S1F–H
-and S2A also use the saved class regression coefficients and summaries. See the
+and S2D also use the saved class regression coefficients and summaries. See the
 [saved-panel replay](saved_manuscript_panels.md).
 
 This direct script executes under both `source()` and `Rscript`; there is no CLI

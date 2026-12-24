@@ -893,7 +893,7 @@ if (file.exists("support/linex2_adjacency_matrix_OT.csv")) {
 # from the pre-deduplication Testes-vs-Ovaries fit, so the 34 PDFs it wrote into
 # lipidomic/bubbles_DBC/ carried stale fold changes after Workflow 49. Nothing read them: they
 # are in no panel manifest and no supplementary table, and the manuscript's chain-length vs
-# double-bond panels (1E-1H, S1F-H, S2A) are rendered by
+# double-bond panels (1E-1H, S1F-H, S2D) are rendered by
 # scripts/reports/render_saved_manuscript_panels.R from the deduplicated structural_model
 # results. Removed rather than rebuilt so there is no second structural pipeline; the
 # for_bubbles tables themselves are kept as Aurelien's source data.

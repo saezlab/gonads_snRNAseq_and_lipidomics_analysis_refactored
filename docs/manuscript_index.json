@@ -20,16 +20,16 @@
     "S11": "ABC",
     "S12": "ABC",
     "S13": "AB",
-    "S14": "AB",
-    "S15": "ABC",
-    "S16": "ABCD",
-    "S17": "ABC",
+    "S14": "ABC",
+    "S15": "AB",
+    "S16": "ABC",
+    "S17": "ABCD",
     "S18": "ABCD",
-    "S19": "AB",
-    "S20": "ABC",
-    "S21": "ABCDE",
+    "S19": "ABC",
+    "S20": "AB",
+    "S21": "ABC",
     "S22": "ABCDE",
-    "S23": "ABC",
+    "S23": "ABCDE",
     "S24": "ABC",
     "S25": "ABCDE",
     "S26": "ABCDE"
@@ -288,7 +288,7 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R"
       ],
-      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. One row per lipid class, every matched species a point. Rows are Figure 1D's classes, from the Workflow 03 class enrichment, ordered by the mean mouse effect with the most female-biased class at the top. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer fall below lipid_class_min_species and are not drawn, leaving 264 in 14 classes. The grey rows with bold labels are the classes that track across the three columns (James, 23 December 2026: \"make it more obvious which lipid classes track across the three comparisons\"); the others are drawn fainter. A class leans in a column when at least two thirds of its species lie on one side of zero, and tracks when it leans the same way in mouse liver and in the human sex column, leans in the menopause column and holds at least lipid_class_min_species. Two do: SM (16 of 21 species female-biased in mouse, 19 higher in women, 17 higher after menopause) and Cer (17, 17 and 23 of 24), the same two at any cut-off from 59% to 70%. The shading describes direction and is not a test. LPI is male, male and after in all 4 of its species, too few to call. The class means, per-class n and direction agreement stay in the source data and in Figure S3A, which keeps the earlier bar form. Each class is tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). No class is significantly concordant - the strongest is SM at 16 of 21 species, p = 0.027, q = 0.25 - and none is both female-biased and pre-menopausal. SM and PI are significantly female-biased (q = 0.0031 and 0.0047) and significantly higher after menopause (q = 0.0088 and 0.0034); Cer is higher in women without reaching significance (q = 0.11). The star and dagger that marked these tests were dropped on 23 December 2026 at James's request. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 3.1e-05)."
+      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it; 1K is unchanged. One row per lipid class, every matched species a point. Rows are Figure 1D's classes, from the Workflow 03 class enrichment, ordered by the mean mouse effect with the most female-biased class at the top. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer fall below lipid_class_min_species and are not drawn, leaving 264 in 14 classes. The grey rows with bold labels are the classes that track across the three columns (James, 23 December 2026: \"make it more obvious which lipid classes track across the three comparisons\"); the others are drawn fainter. A class leans in a column when at least two thirds of its species lie on one side of zero, and tracks when it leans the same way in mouse liver and in the human sex column, leans in the menopause column and holds at least lipid_class_min_species. Two do: SM (16 of 21 species female-biased in mouse, 19 higher in women, 17 higher after menopause) and Cer (17, 17 and 23 of 24), the same two at any cut-off from 59% to 70%. The shading describes direction and is not a test. LPI is male, male and after in all 4 of its species, too few to call. The class means, per-class n and direction agreement stay in the source data and in Figure S3B, which keeps the earlier bar form. Each class is tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). No class is significantly concordant - the strongest is SM at 16 of 21 species, p = 0.027, q = 0.25 - and none is both female-biased and pre-menopausal. SM and PI are significantly female-biased (q = 0.0031 and 0.0047) and significantly higher after menopause (q = 0.0088 and 0.0034); Cer is higher in women without reaching significance (q = 0.11). The star and dagger that marked these tests were dropped on 23 December 2026 at James's request. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 3.1e-05)."
     },
     {
       "refs": [
@@ -842,7 +842,7 @@
         "data/maldi_msi/expt4/figure4ij_cores.npz",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4IJ_display.csv"
       ],
-      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S22D-E as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel."
+      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S23C-D as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel."
     },
     {
       "refs": [
@@ -1400,7 +1400,7 @@
     },
     {
       "refs": [
-        "FigS2A"
+        "FigS2D"
       ],
       "sections": [
         "01"
@@ -1443,7 +1443,7 @@
     },
     {
       "refs": [
-        "FigS2C"
+        "FigS2A"
       ],
       "sections": [
         "01"
@@ -1468,7 +1468,7 @@
     },
     {
       "refs": [
-        "FigS2D"
+        "FigS2C"
       ],
       "sections": [
         "01",
@@ -1487,11 +1487,11 @@
         "scripts/workflows/18_fcg_gonad_chromosome.R",
         "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
       ],
-      "note": "Workflow 18 fits the sum-coded model on the 43 RNA-matched mice and renders FigureS2D from the lipid arm of Table S4."
+      "note": "Workflow 18 fits the sum-coded model on the 43 RNA-matched mice and renders FigureS2C from the lipid arm of Table S4."
     },
     {
       "refs": [
-        "FigS3A"
+        "FigS3B"
       ],
       "sections": [
         "01"
@@ -1515,7 +1515,7 @@
     },
     {
       "refs": [
-        "FigS3B"
+        "FigS3A"
       ],
       "sections": [
         "01",
@@ -1680,7 +1680,7 @@
     },
     {
       "refs": [
-        "FigS6A"
+        "FigS6D"
       ],
       "sections": [
         "02"
@@ -1716,7 +1716,7 @@
     },
     {
       "refs": [
-        "FigS6C"
+        "FigS6E"
       ],
       "sections": [
         "02"
@@ -1735,7 +1735,7 @@
     },
     {
       "refs": [
-        "FigS6D"
+        "FigS6A"
       ],
       "sections": [
         "02",
@@ -1759,7 +1759,7 @@
     },
     {
       "refs": [
-        "FigS6E"
+        "FigS6C"
       ],
       "sections": [
         "02"
@@ -2056,7 +2056,7 @@
     },
     {
       "refs": [
-        "FigS14A"
+        "FigS15A"
       ],
       "sections": [
         "03"
@@ -2076,7 +2076,7 @@
     },
     {
       "refs": [
-        "FigS14B"
+        "FigS15B"
       ],
       "sections": [
         "03"
@@ -2100,7 +2100,7 @@
     },
     {
       "refs": [
-        "FigS15A"
+        "FigS16C"
       ],
       "sections": [
         "03"
@@ -2124,7 +2124,7 @@
     },
     {
       "refs": [
-        "FigS15B"
+        "FigS16A"
       ],
       "sections": [
         "03"
@@ -2142,7 +2142,7 @@
     },
     {
       "refs": [
-        "FigS15C"
+        "FigS16B"
       ],
       "sections": [
         "03"
@@ -2184,7 +2184,7 @@
     },
     {
       "refs": [
-        "FigS16A"
+        "FigS17B"
       ],
       "sections": [
         "03"
@@ -2196,17 +2196,17 @@
         "50"
       ],
       "assets": [
-        "scripts/reports/csb336_figure_s16a.R",
+        "scripts/reports/csb336_figure_s17b.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_lipid_effects.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS16A_source_data.csv",
-        "results/figure_panels/FigureS16/FigureS16A.pdf"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS17B_source_data.csv",
+        "results/figure_panels/FigureS17/FigureS17B.pdf"
       ],
       "note": "Median log2 change against control and number of lipids at FDR < 0.05 per class and arm, over 803 lipids (scripts/reports/csb336_lipidomics_fit.R). The arms share a large transfection response, so the panel does not show arm-specific effects; csb336_prespecified_readouts.csv holds those tests.",
       "producer": "07"
     },
     {
       "refs": [
-        "FigS16B"
+        "FigS17C"
       ],
       "sections": [
         "03"
@@ -2220,11 +2220,11 @@
       "assets": [
         "scripts/reports/cohort_panels_assay_transcripts.R"
       ],
-      "note": "The same CSB336 fit as S15C supplies the four cross-target contrasts and control-normalised expression values."
+      "note": "The same CSB336 fit as S16B supplies the four cross-target contrasts and control-normalised expression values."
     },
     {
       "refs": [
-        "FigS16C"
+        "FigS17D"
       ],
       "sections": [
         "03"
@@ -2251,7 +2251,7 @@
     },
     {
       "refs": [
-        "FigS16D"
+        "FigS17A"
       ],
       "sections": [
         "03"
@@ -2270,13 +2270,13 @@
         "scripts/reports/cohort_panels_assay_responses.R",
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS16D_april_knockdown_summary.csv"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS17A_april_knockdown_summary.csv"
       ],
       "note": "Source tables, including the full per-gene April results and the shared-component summary the response letter quotes (Reviewer 2 point 5), are in results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/ (13 December 2026 run). Replays blocked limma-voom for April 2025 and CSB336. The points on the Cyp2c bars are the four replicate transfection sets of one hepatocyte preparation, not biological replicates. The 8 December sheet confirms all 24 April treatment labels. The public SDRF confirms replicate blocks for 16 libraries. The other eight blocks are inferred from the sequencing ID order."
     },
     {
       "refs": [
-        "FigS17A"
+        "FigS14A"
       ],
       "sections": [
         "03"
@@ -2298,7 +2298,7 @@
     },
     {
       "refs": [
-        "FigS17C"
+        "FigS14C"
       ],
       "sections": [
         "03"
@@ -2311,14 +2311,14 @@
       ],
       "assets": [
         "scripts/reports/lps_uptake_panel.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS17C_lps_per_replicate.csv",
-        "results/figure_panels/FigureS17/FigureS17C.pdf"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS14C_lps_per_replicate.csv",
+        "results/figure_panels/FigureS14/FigureS14C.pdf"
       ],
       "note": "Drawn from the CSB335 lipid-treatment intensities. The LPS 18:0* annotation is tentative (the facility's asterisk). Higher in the LPS arm in 3 of 4 replicate sets, 1.26-fold, FDR 0.66."
     },
     {
       "refs": [
-        "FigS17B"
+        "FigS14B"
       ],
       "sections": [
         "03"
@@ -2339,7 +2339,7 @@
     },
     {
       "refs": [
-        "FigS18A"
+        "FigS18C"
       ],
       "sections": [
         "04"
@@ -2376,7 +2376,7 @@
     },
     {
       "refs": [
-        "FigS18C"
+        "FigS18A"
       ],
       "sections": [
         "04"
@@ -2411,7 +2411,7 @@
     },
     {
       "refs": [
-        "FigS19A"
+        "FigS20B"
       ],
       "sections": [
         "04"
@@ -2425,14 +2425,14 @@
       "assets": [
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS19A_wnt_hif2a_sex_t.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS20B_wnt_hif2a_sex_t.csv"
       ],
       "note": "The eight Wnt and HIF pathway genes are displayed in the three saved RNA contexts with their existing BH values.",
       "producer": "saved_manuscript_panels"
     },
     {
       "refs": [
-        "FigS19B"
+        "FigS20A"
       ],
       "sections": [
         "04"
@@ -2443,14 +2443,14 @@
       "assets": [
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_per_slide.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS19B_points.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS20A_points.csv"
       ],
       "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure 4B (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure 4B.",
       "producer": "23"
     },
     {
       "refs": [
-        "FigS20A"
+        "FigS19A"
       ],
       "sections": [
         "04"
@@ -2471,7 +2471,7 @@
     },
     {
       "refs": [
-        "FigS20B"
+        "FigS19B"
       ],
       "sections": [
         "04"
@@ -2495,7 +2495,7 @@
     },
     {
       "refs": [
-        "FigS20C"
+        "FigS19C"
       ],
       "sections": [
         "04"
@@ -2510,14 +2510,14 @@
         "data/RNA/zonation/current/Zonation_Genes.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS20C_zonation_marker_sex_t.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/figure_script_source_data/FigS19C_zonation_marker_sex_t.csv"
       ],
       "note": "The published PC and PP marker list is joined to saved whole-hepatocyte, within-PC and within-PP sex effects and BH values.",
       "producer": "saved_manuscript_panels"
     },
     {
       "refs": [
-        "FigS21A"
+        "FigS22A"
       ],
       "sections": [
         "04"
@@ -2535,7 +2535,7 @@
     },
     {
       "refs": [
-        "FigS21B"
+        "FigS22B"
       ],
       "sections": [
         "04"
@@ -2546,7 +2546,7 @@
       "workflows": [],
       "assets": [
         "scripts/workflows/24_maldi_msi.R",
-        "scripts/core/maldi_msi/figure_s21b_msms.py",
+        "scripts/core/maldi_msi/figure_s22b_msms.py",
         "data/maldi_msi/expt4/msms_report/README.md",
         "data/maldi_msi/expt4/msms_identifications.csv"
       ],
@@ -2554,7 +2554,7 @@
     },
     {
       "refs": [
-        "FigS21C"
+        "FigS22C"
       ],
       "sections": [
         "04",
@@ -2567,8 +2567,8 @@
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
         "scripts/reports/cohort_panels_sorting_qc.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS21C_sorted_hepatocyte_rnaseq_zone.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS21C_sorted_hepatocyte_metabolomics_sex.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_zone.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_metabolomics_sex.csv",
         "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/RawData/RawData_curated_raw.txt",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
         "data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
@@ -2577,7 +2577,7 @@
     },
     {
       "refs": [
-        "FigS21D"
+        "FigS22D"
       ],
       "sections": [
         "04",
@@ -2589,15 +2589,15 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21D_sorted_lipid_zonation_stats.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_sorted_lipid_zonation_stats.csv",
         "scripts/reports/cohort_panels_sorted_inferred.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21D_inferred_zone_summary.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_inferred_zone_summary.csv"
       ],
       "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 37 of 107 genes agree (34.6%), null 40.2% (95% range 29.9–51.4%), permutation p = 0.371, over 292 of 520 matched Figure 5 lipids; no gene class departs from its null."
     },
     {
       "refs": [
-        "FigS21E"
+        "FigS22E"
       ],
       "sections": [
         "04"
@@ -2608,15 +2608,15 @@
       "workflows": [],
       "assets": [
         "scripts/reports/cohort_panels_sorted_maldi.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21E_sorted_maldi_ions.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21E_sorted_maldi_summary.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_maldi_ions.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22E_sorted_maldi_summary.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
       "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 126 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.0076); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.024). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
     },
     {
       "refs": [
-        "FigS22A"
+        "FigS23E"
       ],
       "sections": [
         "04"
@@ -2633,7 +2633,7 @@
     },
     {
       "refs": [
-        "FigS22B"
+        "FigS23A"
       ],
       "sections": [
         "04"
@@ -2650,7 +2650,7 @@
     },
     {
       "refs": [
-        "FigS22C"
+        "FigS23B"
       ],
       "sections": [
         "04"
@@ -2667,8 +2667,8 @@
     },
     {
       "refs": [
-        "FigS22D",
-        "FigS22E"
+        "FigS23C",
+        "FigS23D"
       ],
       "sections": [
         "04"
@@ -2682,11 +2682,11 @@
         "scripts/core/maldi_msi/maldi_msi_analysis.R",
         "data/maldi_msi/expt2/pixels.csv.gz"
       ],
-      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S22D: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S22E: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; zoomed crops of them were 4I-J until 19 December 2026, when 4I-J became Experiment 4 cores (one per sex, shared scales)."
+      "note": "Workflow 24 renders the entire Experiment 2 sections (one per sex) from the per-pixel table: registered Cyp2f2 FISH and RMS-normalised ion images, contrast set per section. S23C: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S23D: PI 36:2 at 861.55 (the earlier image showed the 862.55 isotope) and PI 40:6 (909.55). These were Figure 4I-J until 13 December 2026; zoomed crops of them were 4I-J until 19 December 2026, when 4I-J became Experiment 4 cores (one per sex, shared scales)."
     },
     {
       "refs": [
-        "FigS23A"
+        "FigS21A"
       ],
       "sections": [
         "04"
@@ -2705,7 +2705,7 @@
     },
     {
       "refs": [
-        "FigS23B"
+        "FigS21B"
       ],
       "sections": [
         "04"
@@ -2723,7 +2723,7 @@
     },
     {
       "refs": [
-        "FigS23C"
+        "FigS21C"
       ],
       "sections": [
         "04"
@@ -3053,7 +3053,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv"
       ],
-      "note": "Workflow 19 exports the published mouse comparison as Table S3a and the human plasma comparison as Table S3b. The full sorted-hepatocyte fit supplying Table S3c is in the S3B source data."
+      "note": "Workflow 19 exports the published mouse comparison as Table S3a and the human plasma comparison as Table S3b. The full sorted-hepatocyte fit supplying Table S3c is in the S3A source data."
     },
     {
       "refs": [
@@ -3076,7 +3076,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4_summary.csv"
       ],
-      "note": "Workflow 18 writes TableS4.csv with both assays and the same fits used for S2D and S6D, plus summary and within-chromosome concordance tables. The 12 December 2026 run is published in the section 02 fcg_gonad_chromosome folder."
+      "note": "Workflow 18 writes TableS4.csv with both assays and the same fits used for S2C and S6A, plus summary and within-chromosome concordance tables. The 12 December 2026 run is published in the section 02 fcg_gonad_chromosome folder."
     },
     {
       "refs": [
@@ -3130,7 +3130,7 @@
         "scripts/reports/cohort_panels_binding.R",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv"
       ],
-      "note": "Contains the expression results and binding overlap flags for all 20,123 tested hepatocyte genes. Figure S6E uses the 19,584 with matched GENCODE M23 annotation. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its S6E panel differs from the canonical render only in font substitution."
+      "note": "Contains the expression results and binding overlap flags for all 20,123 tested hepatocyte genes. Figure S6C uses the 19,584 with matched GENCODE M23 annotation. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its S6C panel differs from the canonical render only in font substitution."
     },
     {
       "refs": [
@@ -3372,7 +3372,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
       ],
-      "note": "Methods source table for S15A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status in route_retained_all_three_PA (called signed_route_retained before 24 December 2026; the definition is unchanged, and FALSE means \"not to all three PA species\", not \"route absent\"). TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
+      "note": "Methods source table for S16C. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status in route_retained_all_three_PA (called signed_route_retained before 24 December 2026; the definition is unchanged, and FALSE means \"not to all three PA species\", not \"route absent\"). TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
     },
     {
       "refs": [
@@ -3457,7 +3457,7 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"
       ],
-      "note": "All three components give per-gene blocked limma-voom contrasts versus Neg2. Table S20c is the April 2025 round (Cyp2b9, Cyp2c38, Cyp2d9, Mtmr11, Sult3a1), 16,351 genes per contrast, the fit behind Figure S16D and the hit counts the response letter quotes for Reviewer 2 point 5. The April/CSB336 shared-response classifications are in the Figure S16D source CSV."
+      "note": "All three components give per-gene blocked limma-voom contrasts versus Neg2. Table S20c is the April 2025 round (Cyp2b9, Cyp2c38, Cyp2d9, Mtmr11, Sult3a1), 16,351 genes per contrast, the fit behind Figure S17A and the hit counts the response letter quotes for Reviewer 2 point 5. The April/CSB336 shared-response classifications are in the Figure S17A source CSV."
     },
     {
       "refs": [
@@ -3475,7 +3475,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv"
       ],
-      "note": "The six CSB335 limma-voom treatment-versus-vehicle tables behind S17A retain log fold changes, moderated t, nominal p and per-contrast BH values."
+      "note": "The six CSB335 limma-voom treatment-versus-vehicle tables behind S14A retain log fold changes, moderated t, nominal p and per-contrast BH values."
     },
     {
       "refs": [
@@ -3495,7 +3495,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_per_mouse.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS22_zonation_assignment_robustness_summary.csv"
       ],
-      "note": "Workflow 19 exports all nine per-mouse variants, the exact removed markers and the Wilcoxon summaries behind S20A."
+      "note": "Workflow 19 exports all nine per-mouse variants, the exact removed markers and the Wilcoxon summaries behind S19A."
     },
     {
       "refs": [
@@ -3674,7 +3674,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
-      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 700 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S17C). The paired RNA is Table S21."
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 700 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S14C). The paired RNA is Table S21."
     },
     {
       "refs": [
@@ -3744,7 +3744,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S12C. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. The C22 peak of the FCG liver lipidome (median t +4.93, n = 23 of the 138 N-acyl-resolved sphingolipids) beside the same curve in the independent CF453 wild-type cohort on its standard-diet arm, the Western diet being held back until Figure 6. From saved tables; nothing refitted. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, which is also how Figure S12B's N-acyl-resolved sphingolipids are counted. The panel's route: Figure 3L, then Figure S15F on 17 December 2026, then Figure S17C and Figure 3C-E on 20 December, then Figure 3D the same day, and finally out of the main figure altogether at the author's request - \"move current panel C (the one with independent wild type validation) to supp, because very similar conceptually to current B\" - to sit with the acyl-chain decomposition panels it belongs with. The plotted values have not changed since 17 December."
+      "note": "Final position after the evening of 20 December 2026: Figure S12C. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. The C22 peak of the FCG liver lipidome (median t +4.93, n = 23 of the 138 N-acyl-resolved sphingolipids) beside the same curve in the independent CF453 wild-type cohort on its standard-diet arm, the Western diet being held back until Figure 6. From saved tables; nothing refitted. Chain parsing follows saved_panels_lipids.R::msp_lipid_chains, which is also how Figure S12B's N-acyl-resolved sphingolipids are counted. The panel's route: Figure 3L, then Figure S15F on 17 December 2026, then Figure S14C and Figure 3C-E on 20 December, then Figure 3D the same day, and finally out of the main figure altogether at the author's request - \"move current panel C (the one with independent wild type validation) to supp, because very similar conceptually to current B\" - to sit with the acyl-chain decomposition panels it belongs with. The plotted values have not changed since 17 December."
     },
     {
       "refs": [
@@ -3863,7 +3863,7 @@
     },
     {
       "refs": [
-        "FigS10A"
+        "FigS10B"
       ],
       "sections": [
         "03"
@@ -3873,7 +3873,7 @@
       "workflows": [
         "03"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10A. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3H artwork and recomputes every group and n from data/metabolomics/pnpla3ko/samples.csv, so it now has both. Two things are deliberately absent: the allele and background strain, which the April 2025 delivery does not record and which the manuscript may not state until the colony records are read; and a male knockout group, because none exists (Female-Ctrl 7, Female-KO 9, Male-Ctrl 5), so the genotype contrast is within females and the sex contrast within controls. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10A.",
+      "note": "Final position after the evening of 20 December 2026: Figure S10B. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3H artwork and recomputes every group and n from data/metabolomics/pnpla3ko/samples.csv, so it now has both. Two things are deliberately absent: the allele and background strain, which the April 2025 delivery does not record and which the manuscript may not state until the colony records are read; and a male knockout group, because none exists (Female-Ctrl 7, Female-KO 9, Male-Ctrl 5), so the genotype contrast is within females and the sex contrast within controls. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10B.",
       "producer": "19",
       "assets": [
         "scripts/reports/figure_s10_design_schematics.R",
@@ -3882,7 +3882,7 @@
     },
     {
       "refs": [
-        "FigS10B"
+        "FigS10A"
       ],
       "sections": [
         "03",
@@ -3902,7 +3902,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10B. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Redrawn the same evening (James: \"i want to show biological replicates as points, and i dont want to show so many datasets. drop the chromosomal sex and P14\"): five two-group comparisons with one point per mouse, from two cohorts only - gonadal sex in the 43 FCG mice, and gonadectomy in each sex plus testosterone and estradiol add-back in gonadectomised males in the 38-mouse csb177 hormone replacement cohort. Points are hepatocyte pseudobulk CPM scaled to the largest mouse this panel draws from each cohort; nothing is refitted, so the printed p values are the saved fits' (FCG 7.5e-04 from ttop_full_long.csv, the fit behind Table S3; gonadectomy 0.051 female and 0.040 male, testosterone 0.62, estradiol 0.022, all Table S10a). The hormone and gonadectomy p values are nominal. Chromosomal sex (-0.89, null) and the P14 cohort (+3.18, the adult bias absent before puberty) were dropped from the panel on 20 December and remain in Tables S3 and S9. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. One plot, not five: the comparisons run down the left axis as pairs of horizontal boxes, each box its own axis tick, with the comparison named outside the axis against the middle of its pair and the p value bracketed on the right (James: \"i dont want 5 separate plots. i want one plot, with 5 groups along the left axis\"). Every box is red and the gene name in the axis title is red, because the colour says Pnpla3 is a female-biased gene rather than which sex each box came from; the pair labels carry the sex instead. 80 x 105 mm, then 50 x 58 mm. Relettered one letter up on 20 December 2026, to Fig3B, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Redrawn twice on 20 December 2026 without changing anything it plots: first at 91 x 52.9 mm (150 pt) beside the new schematic, then portrait at 80 x 105 mmTurned portrait the same evening (James: \"please rotate B and F so they are longer than they are wide\", \"with the groups down the left and the gene expression along the bottom\", then \"pls do the same for C\" and \"also for I and J pls, tall and narrow\"). The layout is the one asked for earlier - comparisons down the left axis, expression along the bottom - so only the panel's shape turned; the left margin (21 mm) carries the comparison labels and the x range runs to 1.90 to keep the widest p value on the page. Rebuilt once more the same evening (James: \"i want B to show just gonadal male vs gonadal female, male sham vs gdx and be formatted as in 4D\"): two comparisons only - gonadal sex in the 43 FCG mice and sham against gonadectomised males in the hormone cohort - drawn in Figure 4D's geometry, two boxes per facet with the groups on the x axis and the facet named under it, each facet scaled to its own largest mouse. The three comparisons it no longer draws (gonadectomy in females, testosterone, estradiol) stay in both source tables, flagged in_figure, so every number the text takes from them is still written here. The p values are set on their side (James: \"rotate the pvalues so they are vertical, then shrink the x axis\"), which is what lets the panel be 50 x 58 mm; upright, 7.5 x 10^-4 is wider than its own facet. This supersedes the portrait layout of an hour earlier. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10B."
+      "note": "Final position after the evening of 20 December 2026: Figure S10A. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026, when Figure 3 gained a first block on the candidate the field would reach for first (James: \"consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field\"). Redrawn the same evening (James: \"i want to show biological replicates as points, and i dont want to show so many datasets. drop the chromosomal sex and P14\"): five two-group comparisons with one point per mouse, from two cohorts only - gonadal sex in the 43 FCG mice, and gonadectomy in each sex plus testosterone and estradiol add-back in gonadectomised males in the 38-mouse csb177 hormone replacement cohort. Points are hepatocyte pseudobulk CPM scaled to the largest mouse this panel draws from each cohort; nothing is refitted, so the printed p values are the saved fits' (FCG 7.5e-04 from ttop_full_long.csv, the fit behind Table S3; gonadectomy 0.051 female and 0.040 male, testosterone 0.62, estradiol 0.022, all Table S10a). The hormone and gonadectomy p values are nominal. Chromosomal sex (-0.89, null) and the P14 cohort (+3.18, the adult bias absent before puberty) were dropped from the panel on 20 December and remain in Tables S3 and S9. The panel deliberately makes no claim that Pnpla3 explains the lipid phenotype - it does not, and both knockout arms are null, replicating the published description of the Basantani allele. One plot, not five: the comparisons run down the left axis as pairs of horizontal boxes, each box its own axis tick, with the comparison named outside the axis against the middle of its pair and the p value bracketed on the right (James: \"i dont want 5 separate plots. i want one plot, with 5 groups along the left axis\"). Every box is red and the gene name in the axis title is red, because the colour says Pnpla3 is a female-biased gene rather than which sex each box came from; the pair labels carry the sex instead. 80 x 105 mm, then 50 x 58 mm. Relettered one letter up on 20 December 2026, to Fig3B, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Redrawn twice on 20 December 2026 without changing anything it plots: first at 91 x 52.9 mm (150 pt) beside the new schematic, then portrait at 80 x 105 mmTurned portrait the same evening (James: \"please rotate B and F so they are longer than they are wide\", \"with the groups down the left and the gene expression along the bottom\", then \"pls do the same for C\" and \"also for I and J pls, tall and narrow\"). The layout is the one asked for earlier - comparisons down the left axis, expression along the bottom - so only the panel's shape turned; the left margin (21 mm) carries the comparison labels and the x range runs to 1.90 to keep the widest p value on the page. Rebuilt once more the same evening (James: \"i want B to show just gonadal male vs gonadal female, male sham vs gdx and be formatted as in 4D\"): two comparisons only - gonadal sex in the 43 FCG mice and sham against gonadectomised males in the hormone cohort - drawn in Figure 4D's geometry, two boxes per facet with the groups on the x axis and the facet named under it, each facet scaled to its own largest mouse. The three comparisons it no longer draws (gonadectomy in females, testosterone, estradiol) stay in both source tables, flagged in_figure, so every number the text takes from them is still written here. The p values are set on their side (James: \"rotate the pvalues so they are vertical, then shrink the x axis\"), which is what lets the panel be 50 x 58 mm; upright, 7.5 x 10^-4 is wider than its own facet. This supersedes the portrait layout of an hour earlier. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10A."
     },
     {
       "refs": [
@@ -4399,13 +4399,13 @@
       "00f": "a77c59fa5717347c4c823f0183dcdff93d40e5a0cfe2168291cda0e45806a576",
       "01": "59776074580e6ebfc9af4c4c228104d18c41cd3840f7cf25befa1e9ea51ff4e2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
-      "03": "b9d2ba15b09b2ea950fb69a77412fe19c8695c18d723ec9ba35ed17af8920011",
-      "04": "7f96844ca3ec963c0b6f10326f9fa71997bba0ad25ff4f0fb03509c684f19597",
+      "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
+      "04": "ae06025fcad64b1420a186534ee7cc9c934824b57e6a74abd0f9ae8d49d00d1a",
       "05": "f3ec9f183dc6665ea5a5112446fa6e3cc77b19bf255fbbf40ac6355f09aca9b3",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
-      "06": "ff13ff67280dd6096a60c4a72129d1a0e9a6c942f06c67719a491e6a89c78428",
-      "07": "4013695632326c4536fddabc9ba448f3475869164e82db5c0420c36544afdcea",
+      "06": "dbae2744fdedd2b0902e9120febc685b9102cb22ab34fb8715a6fc67af913ea5",
+      "07": "11fc2d958de8183e77ec20e957fe773eb3d543f734a43214e539ebc36f05a943",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4414,51 +4414,51 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "6fc4b21219bc3f6107b9973286e03ce217a0b18559a1218a347696c3d415d6bc",
-      "16": "f11ab8147b55cf904294a8448f1b7e07cdc557fe208678d82a22a7a553bd55d0",
-      "17": "4c90d556e301eea99035207950addbfa85167db2458ecaca9c5da83a1f2ddbdc",
-      "18": "d5eea9399bdd5d6ef5ec40cb3b0e3314ebc9f727f4cb1d5262f92b6eafbd022d",
-      "19": "b2ccba1ac59c724cac7c84c0baf7d98e5c765a4b7db5a97b433ec3bb2ce08381",
-      "23": "4b947665ccaae5bc59a2ea14d79d5f58305a2e2ff1ede42f60a40c4402dcadf7",
-      "24": "1049e740d007dbe8f555b88aad88ca43ede38b0b2c5a0a46af20e3e054fa269d",
+      "15": "5047974ce90b640af70b1b03dd9d6b76859a26c438c68700b1e3176d7bf70d41",
+      "16": "95d1ada43290306866003191fbfeaf1fcb41393d165b410296d313c7c8d6774f",
+      "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
+      "18": "545d06045a06f029b600319e9bcd7596e60197f903da5297e32b8f05880ec3af",
+      "19": "48264f41f9e55df3f8910b1b4187367f0b11e08032c5131534cd596de96a6981",
+      "23": "5d52f11e10e42a5c81581abdd4c94cb0b869298cf6af5c4a7bb347ea2f4cd3dd",
+      "24": "51df670b9fb15c0805252bcfd9c36b7bd8c477d50805581ef4c50f3370b7fb3a",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "a0680e0af34776f22c0b4643ef7971b9ad94d87308a373bcf6bb564fd878ff79",
+      "26": "7abccb6c45a2010100f1a64f9cc2377540fe1c39bc698670219245cd1196a6f7",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "fcf32de552670c93bad1e137ce58353b62f5c2199fbc526766f7a179b67fe60d",
+      "30": "bfcaf1bde7983b6402195f178ea4f265b6c3c57be2e6ab1ecc199b8cc29a693e",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "226e9f8aef8ab9d40a1e247be2e2f11f275ca37ffc7a732e5d21d9380d7cceab",
+      "33": "65ab83773ea2bcd4e6159627db736382c4b767933d3f4a6997a47a0b1f767b7d",
       "34": "e7b4fea6fe770eefcbe0a27f2b1587f31aa128625dd6c70f66519e0bc637eca5",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
       "36": "628c76967bc5e222cbe1c24b0c38ae00003620c6580c3291369f9e16013311a3",
       "37": "aa71cbb1c07c231ab8af65f147c56a84689bb5c4f7b74f85ca8ea377505ef5c9",
-      "38": "16ec4af30dafb12bf3d0f3491ca56c4262559fa985de8470e965e1f6232ae872",
+      "38": "684ea87dfb83408953733d11b6eef4e3610420ff84ecbdea86b1a82bda4da15a",
       "39": "69542077950594586e4f271fa9b4ba0babae4142b7b387eefe7a9d22f57b6449",
       "39b": "bb4c8f068d6690c15cecb17c4513868b173ffc9eb149676d1247628f9be64447",
       "40": "c6e428b2a2d83fb196f60cc6cc1276e1bfeda9e5826be2794843e49e79de2fcd",
       "41": "703d799238ee26e36ee75550e0120590a371a5f92fec9434793aa62e0d1ddc62",
       "42": "40fd05232f2420f475cbebdd311d5f950cfa43f51e748de21f3f220e9604f7ac",
       "43": "93d3303cb42396abf8fc7474f04b568a18bee8751879fc4f47500aeb922beb0d",
-      "45": "6f1706b6ebd018554074f48f1085f8d8e00ddf45d98fb943fc166a607c9689c7",
+      "45": "88352d45ee3fa812dec5d7cb4e5d59aefaf5f86625900f54a9e52d4787aee2da",
       "46": "76f6a1c470cc11a5e430fcbec6312e30f8565297a88010e6bac9cc58801b0263",
       "47": "098222f3b00fe7dd283e2a82c3302f262342620422508b1ca023b0ac2db8e7a0",
-      "48": "ab3e01d8790766a9da242e6f89e2ca43c085ef833e3cd553f084fa6f3bb9d8f0",
+      "48": "15ee0d4a5d4db6a98a2a20e4e9313d8ca966558e687602b95f0246f3a9e37c4d",
       "49": "01a65aa14b551d67ee1ddf3fa4e1cb44b3a34c51425093d233d504dc739315be",
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "a0911c1d26db13d6693393bcb9c4278b8ea9d9db3275b579b4cdf1cc0832f703",
+      "6BE_revised": "d807095550e1454053ec5b18937a98d295ced896eca6cf2937dd50d141a1ac62",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "c41b9c89be240ea15b50d5034c1a21d14935b8a8ea0df3b2dfb9e14eb09a759e",
+      "MOON_MANUSCRIPT": "ea3444f748a30915d7c7b4dbc74da4c279d44dd3b77e42c70e33a43bc98da4be",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "d06fc3ffdba13c8d0d7ceeb527d8f09bf87468aac198a0b504d5ba394aac4dc5"
+      "saved_manuscript_panels": "95750354608371e17c4fd252173d604e45435aa1df265c42e7247bf2f0fe9ac6"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4468,21 +4468,21 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "c1b85214d229a80623880d37660dab9c4a654f2982fdde0f641f14bb03714ce6",
-      "scripts/core": "5fba606750e05452db8c8e9dc5732118c4e05b8c2132a17eeb4fe63b56abb626",
-      "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
+      "scripts/config": "0d929183ed68699b15892e7a52771f94253195822628a3e25dc06f029f301f21",
+      "scripts/core": "fc2ed3819095ddeedb4290745b6d89a0f976eb8fc5f35bd0faf5b559d2316c42",
+      "scripts/core/maldi_msi": "6ecb33fd87a5f3748b8c3fb6d3604ecdfa94674a9d96c05fc780bcb72b464174",
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
       "scripts/figures": "afa80e03b5f7ec94c23078dda8fd29f5cc157c1e809014b8a571d702092f9893",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "9f53ac2782e0ff7721e7a1de624ac1b6185653e44599aadbb966db12674b326e",
+      "scripts/maintenance": "079ee2b118ed9516f9b9cdc888a1c3540f8abc8b56b1ea94b215f23a7d97c561",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "15d93f47e6def35385b12212b2485a51bfaf5fc5b7564f89612e1a756f95d5a6",
-      "scripts/runners": "ae758172f0157b83a75a8df0314c26de111ff3678e00d7c79f32217b8d60d7a9",
+      "scripts/reports": "cbbe455a2153067c317e682577df0fdc93c9337be09734024e6aeb3ea2cd74b6",
+      "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "6775800fc304986ec7c17de99db6dd845be3e23b26ada6adcd4629850d0148e5"
+      "tests": "5a2ea08f70daf62f8856e723b89d4d364731c00306c43d84a79acae5f2e4a7fc"
     }
   }
 }

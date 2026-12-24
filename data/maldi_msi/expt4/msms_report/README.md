@@ -1,6 +1,6 @@
 # On-tissue MS/MS validation report: plot images
 
-The 13 plot images that [Figure S21B](../../../../docs/workflow_plans/24_maldi_msi.md#on-tissue-msms-figure-s21b) is built from. They are the only record of this acquisition's spectra, mobilograms and ion images here: no raw file, spectrum export or pixel table exists for it (confirmed 24 December 2026).
+The 13 plot images that [Figure S22B](../../../../docs/workflow_plans/24_maldi_msi.md#on-tissue-msms-figure-s22b) is built from. They are the only record of this acquisition's spectra, mobilograms and ion images here: no raw file, spectrum export or pixel table exists for it (confirmed 24 December 2026).
 
 **Origin.** Experiment 4 validation report, dated 1 October 2026: `Expt4_new/validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx` in the MALDI upload (SHA-256 `c0799a4d74d3e0ff26762d567ec19e3fab53046bab067660082411be8314d9f6`). The files are the images embedded in that document, unchanged except for their names; copied 24 December 2026. The PDF version of the report holds the same 13 images pixel for pixel. The report's four full-scale spectra are not copied, because they show little but the precursor.
 

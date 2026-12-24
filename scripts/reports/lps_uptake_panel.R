@@ -1,4 +1,4 @@
-# Figure S17C: the tentative LPS 18:0* in each replicate, vehicle versus LPS(18:0)-treated
+# Figure S14C: the tentative LPS 18:0* in each replicate, vehicle versus LPS(18:0)-treated
 # primary hepatocytes (CSB335, 21 December 2026 third export).
 #
 # Every value is read from tracked files: the TIC-normalized negative-mode MS-DIAL table of
@@ -46,9 +46,9 @@ p <- ggplot(d, aes(arm, value)) +
   labs(x = NULL, y = msp_axis_title("LPS 18:0*", "(ppm of TIC)")) +
   msp_theme()
 
-out <- "results/figure_panels/FigureS17"
+out <- "results/figure_panels/FigureS14"
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
-manuscript_panel_graphics(p, file.path(out, "FigureS17C"), 38, 45)
+manuscript_panel_graphics(p, file.path(out, "FigureS14C"), 38, 45)
 src <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables"
-write.csv(d[c("sample_id", "arm", "replicate_block", "value")], file.path(src, "FigureS17C_lps_per_replicate.csv"), row.names = FALSE)
-cat("Wrote", file.path(out, "FigureS17C.pdf"), "\n")
+write.csv(d[c("sample_id", "arm", "replicate_block", "value")], file.path(src, "FigureS14C_lps_per_replicate.csv"), row.names = FALSE)
+cat("Wrote", file.path(out, "FigureS14C.pdf"), "\n")

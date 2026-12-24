@@ -254,7 +254,7 @@ beside it.
 ---
 
 [^1]: `duplex_seeds_recomputed.csv`; `all_statistics.csv` rows `Q1 / si-Mtmr11 / si-Cyp2d9 identical seed bases`. From `data/RNA/primary_hepatocytes/sirna_duplexes.csv`.
-[^2]: `cross_seed_enrichment_with_ci.csv` (all 55 arm × duplex combinations). Universe and classification from `results/.../knockdown_shared_response/FigureS16D_classifications.csv.gz` and `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv`.
+[^2]: `cross_seed_enrichment_with_ci.csv` (all 55 arm × duplex combinations). Universe and classification from `results/.../knockdown_shared_response/FigureS17A_classifications.csv.gz` and `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv`.
 [^3]: `batch_within_replicate.csv`; `all_statistics.csv` part `Q2`.
 [^4]: `round1_arm_correlations.csv`; `all_statistics.csv` part `Q3`.
 [^5]: `all_statistics.csv` part `premise`; source `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv`. Panel A source data: `figure_panel_a_source.csv`.

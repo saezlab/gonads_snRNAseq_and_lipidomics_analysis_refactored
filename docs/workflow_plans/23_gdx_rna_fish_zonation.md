@@ -14,7 +14,7 @@ environment, without the images.
 | Reference | Role |
 | --- | --- |
 | [Figure 4B](../../results/current_panels.md#fig4b) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
-| [Figure S19B](../../results/current_panels.md#figs19b) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 4B. |
+| [Figure S20A](../../results/current_panels.md#figs20a) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 4B. |
 | Results, section 04 | Female versus male sham: no difference. Male GDX versus male sham: % PP 52.8 versus 49.7, p = 0.051. |
 | Methods, whole-section zonation | Describes this segmentation. |
 
@@ -71,7 +71,7 @@ and `fish_overview_figure.py` also check every map against `segment_per_slide.cs
 Male wild type (csb327-3, 7, 15, 23, 27, 31) versus male hetKO (4, 8, 11, 16, 28, 32), one section each, scanned on
 17 December 2026 ([data README](../../data/RNA_FISH/cyp2c38ko_csb327/README.md)). Segmentation and parameters are those of
 the csb177 arm. These scans carry DAPI as channel 0, so the probes are selected by name through the `plane0` and `plane1`
-columns of `acquisition.tsv`. `hetko_zone_summary.py` runs the Welch tests and draws `panels/FigureS19B.pdf`.
+columns of `acquisition.tsv`. `hetko_zone_summary.py` runs the Welch tests and draws `panels/FigureS20A.pdf`.
 
 | % periportal, mean ± SD | Wild type | hetKO | hetKO − wild type (95% CI) | Welch p |
 | --- | --- | --- | --- | --- |

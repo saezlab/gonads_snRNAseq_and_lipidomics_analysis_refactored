@@ -86,9 +86,9 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Lipid variance | `08_variance_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/variance_analysis/` |
 | In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
-| FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2D and S6D and Table S4 in a fresh run |
-| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S14B and S15A and Table S17 in a fresh run |
-| Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2C, 1J–L, S3A and Tables S3a–b from the published lipidomes |
+| FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2C and S6A and Table S4 in a fresh run |
+| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S15B and S16C and Table S17 in a fresh run |
+| Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2A, 1J–L, S3B and Tables S3a–b from the published lipidomes |
 
 Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) needs external inputs; Xenium (10) downloads its six input files from BioImage Archive S-BIAD3448. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
 
@@ -99,7 +99,7 @@ The saved-panel renderer reproduces the indexed layouts from the released data a
 The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
-outputs include Figure 4A, Figures S18B, S18C and S20A, Table S22 and the
+outputs include Figure 4A, Figures S18B, S18A and S19A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
@@ -108,11 +108,11 @@ Workflow 19's local assay replay links the original RNA-seq, sorted-cell
 lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
-The December phenotype, siRNA and sorting replays produce Figures S17B,
-S16C and S21C and the current Table S19. Figure 4B, the whole-section RNA FISH
+The December phenotype, siRNA and sorting replays produce Figures S14B,
+S17D and S22C and the current Table S19. Figure 4B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
-panels (Figure 4H–J, S21A, S22A–C) and Table S26 are produced by
+panels (Figure 4H–J, S22A, S23A–B, S23E) and Table S26 are produced by
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
 (Figure S13A–B and the knockdown component of Table S15) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)

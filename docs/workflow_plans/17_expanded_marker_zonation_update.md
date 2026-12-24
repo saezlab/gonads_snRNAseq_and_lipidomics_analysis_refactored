@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S18B and S20A, and Table S22 require per-nucleus QC and
+Figure 4A, Figures S18B and S19A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 

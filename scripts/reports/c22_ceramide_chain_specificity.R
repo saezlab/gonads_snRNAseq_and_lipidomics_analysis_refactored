@@ -1,7 +1,7 @@
 ### C22:0 ceramide chain specificity (Figure S10G, S10I-S10K and Figure S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
-# experiment (Figure S17A, Tables S21 and S31) shows that of six applied lipids
+# experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
 # only Cer(d18:1/22:0) remodels the hepatocyte transcriptome and lipidome. On its
 # own that is an isolated in vitro observation. The analyses here supply the
 # missing premise and the controls that make it a claim about sex-biased lipid
@@ -101,7 +101,7 @@ HIGHLIGHT <- "black"
 GREY      <- "grey75"
 
 ## N-acyl chain length, by the same rule as the published chain panels
-## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S14): a
+## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S15): a
 ## sphingolipid is chain-resolved when its inner name splits into exactly two
 ## chains across "_" or "/" and contains "/"; the N-acyl chain is the second,
 ## stripped of ";O"/"(2OH)" suffixes and of an O-/P- prefix. Species given only
@@ -409,7 +409,7 @@ lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_l
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
 resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", by.y = "treatment")
 ## The C24 arm received Cer(d18:1/24:1), not C24:0: see applied_species_uptake.csv
-## and data/metabolomics/lipid_treatment/README.md. Figure S17A and its Table S21
+## and data/metabolomics/lipid_treatment/README.md. Figure S14A and its Table S21
 ## labels call it "C24:0 Cer"; that is wrong and is recorded in docs/corrections/.
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]

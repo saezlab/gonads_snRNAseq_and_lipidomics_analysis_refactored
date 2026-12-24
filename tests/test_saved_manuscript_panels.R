@@ -59,14 +59,14 @@ four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S14A", io, paths)$data
+s12a <- msp_networks("S15A", io, paths)$data
 stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
   sum(s12a$nodes$type == "TF") == 21L, nrow(s12a$edges) == 231L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 
 # Figures 3A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 3B
-# carries the network of S14A with its title and the two connecting arrows, as James's artwork draws it; he asked
+# carries the network of S15A with its title and the two connecting arrows, as James's artwork draws it; he asked
 # on 24 December 2026 to go back to that after a day on the network-only version, so the page is 199 pt wide.
 fig3 <- lapply(c("3A", "3B", "3C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))

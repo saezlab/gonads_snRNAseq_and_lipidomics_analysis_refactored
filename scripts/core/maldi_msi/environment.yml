@@ -7,7 +7,7 @@
 # matplotlib is the pin that matters and it is the one the artwork proves: the
 # committed Figures 4I and 4J carry "Matplotlib pdf backend v3.11.2" in their
 # PDF Info, as do the other two Matplotlib-written panels in the repository,
-# Figure 4B and Figure S19B, and as does scripts/core/gdx_rna_fish's own pin.
+# Figure 4B and Figure S20A, and as does scripts/core/gdx_rna_fish's own pin.
 # Earlier revisions of 4I and 4J were written by 3.10.3; they were re-rendered
 # under 3.11.2 on 24 December 2026 (ca4cd2b), so 3.11.2 is now what reproduces
 # the committed artwork and 3.10.3 would not.

@@ -1,4 +1,4 @@
-# Figures S10A and S10H: the two design schematics of Figure S10, drawn from the repository.
+# Figures S10B and S10H: the two design schematics of Figure S10, drawn from the repository.
 #
 #   Rscript scripts/reports/figure_s10_design_schematics.R                 # to results/figure_panels/FigureS10/
 #   Rscript scripts/reports/figure_s10_design_schematics.R --output=DIR    # to a scratch directory
@@ -10,7 +10,7 @@
 # (James, 23 December 2026). Nothing here is traced from artwork; every group, every n and every arm is
 # read from the cohort rosters below and asserted before it is drawn.
 #
-#   S10A  Pnpla3 knockout liver design, read from data/metabolomics/pnpla3ko/samples.csv
+#   S10B  Pnpla3 knockout liver design, read from data/metabolomics/pnpla3ko/samples.csv
 #   S10H  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment/samples.csv
 #
 # Style and geometry follow FCGL_Fig3.ai, whose two hand-drawn schematics (3D, the hepatocyte flow, and
@@ -21,14 +21,14 @@
 #
 # TWO THINGS THIS SCRIPT DELIBERATELY DOES NOT DRAW
 #
-# 1. No construct diagram in S10A. data/metabolomics/pnpla3ko/README.md: "Nothing in the manuscript may
+# 1. No construct diagram in S10B. data/metabolomics/pnpla3ko/README.md: "Nothing in the manuscript may
 #    state the allele until that is confirmed from the colony records." Age, diet, the knockout allele
 #    and the colony's background strain are all absent from the delivery, and no genotyping result came
 #    with it. So no exons, no loxP sites, no cut sites, no allele name, no background strain - groups
 #    and read-out only, which is what the Figure 3H pattern shows anyway. The group names are the
 #    facility's own, Ctrl and KO, for the same reason.
 #
-# 2. No male knockout cell in S10A. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
+# 2. No male knockout cell in S10B. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
 #    else; a 2 x 2 grid copied from Figure 3H would invent a group that does not exist. The fourth cell
 #    is therefore drawn as an empty dashed box reading "none", and the panel says in words what follows
 #    from it: the genotype contrast is within females and the sex contrast is within controls. That is
@@ -47,7 +47,7 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 
 # The paper's female red and male blue (GONADAL_COLORS and ALLOSOME_COLORS carry the same two values
 # under names that do not fit these cohorts: the Pnpla3 mice are ordinary males and females, not Four
-# Core Genotypes). Red and blue are reserved for the sexes (James, 20 December 2026); S10A's rows are
+# Core Genotypes). Red and blue are reserved for the sexes (James, 20 December 2026); S10B's rows are
 # the sexes, so it earns them, and S10H has one sex only and stays greyscale.
 FEMALE <- "#e54141"
 MALE <- "#4173d8"
@@ -74,7 +74,7 @@ msp_width_pt <- function(label, size, face = "plain") {
 
 ## ---- the rosters, and what must still be true of them ----------------------
 
-# Figure S10A. 21 mice in three groups; there is no male knockout group, so the grid has three cells
+# Figure S10B. 21 mice in three groups; there is no male knockout group, so the grid has three cells
 # and a hole. If a male knockout is ever added, or an n moves, this stops rather than drawing a design
 # the data do not support.
 s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
@@ -84,22 +84,22 @@ s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
   design <- data.frame(group = names(n), sex = sub("-.*", "", names(n)),
     genotype = sub(".*-", "", names(n)), mice = as.integer(n))
   stopifnot(
-    "Figure S10A is drawn for the three delivered Pnpla3 groups" =
+    "Figure S10B is drawn for the three delivered Pnpla3 groups" =
       identical(design$mice, c(7L, 9L, 5L, 0L)),
-    "Figure S10A's missing cell is the male knockout" =
+    "Figure S10B's missing cell is the male knockout" =
       design$mice[design$group == "Male-KO"] == 0L,
-    "Figure S10A is drawn for 21 mice in one batch" =
+    "Figure S10B is drawn for 21 mice in one batch" =
       nrow(d) == 21L && length(unique(d$batch)) == 1L,
-    "Figure S10A's genotype contrast is within females" =
+    "Figure S10B's genotype contrast is within females" =
       setequal(d$sex[d$genotype == "Pnpla3 KO"], "female"),
-    "Figure S10A's sex contrast is within controls" =
+    "Figure S10B's sex contrast is within controls" =
       setequal(d$sex[d$genotype == "control"], c("female", "male")))
   design
 }
 
 # Figure S10H. Seven arms of four wells, vehicle first, from one pooled hepatocyte preparation. The
 # compound of each arm is the delivery roster's own applied_compound, so a relabelled arm fails here
-# rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S17A
+# rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S14A
 # when it received Cer(d18:1/24:1(15Z)) (docs/corrections/2026-12-17_c24_ceramide_arm_mislabelled.md).
 s10h_design <- function(path = "data/metabolomics/lipid_treatment/samples.csv") {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
@@ -127,7 +127,7 @@ s10h_design <- function(path = "data/metabolomics/lipid_treatment/samples.csv") 
 ## ---- icons -----------------------------------------------------------------
 
 # The liver of Figure 6A and Figure 1A, as five outlines in the pixels of the enlarged icon (1200 wide,
-# y downwards). Copied from sdp_shapes in scripts/reports/cf453_study_design_panel.R so that S10A's
+# y downwards). Copied from sdp_shapes in scripts/reports/cf453_study_design_panel.R so that S10B's
 # livers are the paper's liver; that script ends in its own run call and cannot be sourced for them.
 s10_liver_shapes <- list(
   whole = c(22,635, 40,530, 85,420, 165,285, 270,185, 420,130, 545,102, 600,112, 622,126, 655,112, 720,138, 790,205, 838,285,
@@ -206,7 +206,7 @@ s10_dish <- function(x, y, radius) {
     s10_circles(cells$x, cells$y, 2.9, fill = "grey88", colour = "grey35", line = .25))
 }
 
-## ---- Figure S10A: the Pnpla3 knockout design -------------------------------
+## ---- Figure S10B: the Pnpla3 knockout design -------------------------------
 
 s10a_panel <- function(design) {
   mice <- stats::setNames(design$mice, design$group)
@@ -225,12 +225,12 @@ s10a_panel <- function(design) {
   # than run over the arrow, the read-out column or the edge of the page.
   title <- 2 + msp_width_pt("Pnpla3", 9, "bold.italic") + msp_width_pt(" knockout liver", 9, "bold")
   stopifnot(
-    "Figure S10A's title runs past the page" = title < S10_PAGE[3L] - 2,
-    "A Figure S10A cell label is wider than its cell" =
+    "Figure S10B's title runs past the page" = title < S10_PAGE[3L] - 2,
+    "A Figure S10B cell label is wider than its cell" =
       msp_width_pt(paste("n =", drawn$mice), 7) < box[1L] - 4,
-    "Figure S10A's read-out column runs past the page" =
+    "Figure S10B's read-out column runs past the page" =
       151 + max(msp_width_pt(c("lipidomics", "LC-MS/MS", "21 mice, one batch"), 8)) < S10_PAGE[3L] - 2,
-    "A Figure S10A footnote runs past the page" =
+    "A Figure S10B footnote runs past the page" =
       2 + msp_width_pt(c("No male knockout group: the genotype contrast",
         "is within females, the sex contrast within controls."), 7) < S10_PAGE[3L] - 2)
 
@@ -315,7 +315,7 @@ s10_run <- function(args = commandArgs(TRUE)) {
     stop("Usage: figure_s10_design_schematics.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/FigureS10"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
-  panels <- list(FigureS10A = s10a_panel(s10a_design()), FigureS10H = s10h_panel(s10h_design()))
+  panels <- list(FigureS10B = s10a_panel(s10a_design()), FigureS10H = s10h_panel(s10h_design()))
   for (name in names(panels)) {
     panel <- panels[[name]]
     manuscript_panel_graphics(panel$plot, file.path(output, name), panel$width, panel$height, panel$bg)

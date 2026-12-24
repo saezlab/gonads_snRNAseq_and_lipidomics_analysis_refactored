@@ -1,4 +1,4 @@
-# Figure S21C from the executed TFN29 fit and paired metabolite measurements.
+# Figure S22C from the executed TFN29 fit and paired metabolite measurements.
 sorted_qc_facs_reference <- function(path) {
   input <- cohort_csv(path)
   msp_require(input, "external_gene_name", "ens_name")
@@ -119,7 +119,7 @@ sorted_qc_panel <- function(metabolites, paths) {
   palette <- get_color_palette("gonadal")
   # The sexes are named in their colours in the empty space over glutamine; a legend below cost the panel 8 mm.
   sexes <- data.frame(sex = c("Female", "Male"), y = c(4.6, 3.95))
-  stopifnot("A glutamine point reaches the sex names of S21C" = max(pairs$logFC[pairs$feature == "Glutamine"]) < 3)
+  stopifnot("A glutamine point reaches the sex names of S22C" = max(pairs$logFC[pairs$feature == "Glutamine"]) < 3)
   metabolite_plot <- ggplot2::ggplot(pairs, ggplot2::aes(feature, logFC)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
     ggplot2::geom_crossbar(data = effects,
@@ -136,7 +136,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::labs(x = NULL, y = "log2 PC / PP", title = "Zonal metabolites") +
     theme + ggplot2::theme(legend.position = "none", axis.ticks.x = ggplot2::element_blank())
 
-  message("S21C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,
+  message("S22C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,
     " clearly zonated FACS matches.")
   plot <- patchwork::wrap_plots(marker_plot, facs_plot, metabolite_plot, nrow = 1, widths = c(1, 1.32, 1.17)) +
     patchwork::plot_annotation(theme = ggplot2::theme(plot.margin = ggplot2::margin()))  # each plot has its own margin

@@ -78,5 +78,5 @@ above all.
 
 **Status.** Both modes ingested, merged and fitted (21 December 2026):
 `scripts/reports/csb336_lipidomics_fit.R` (renamed from `csb336_positive_mode_fit.R`),
-Figure S16A, and the prespecified directional test in
+Figure S17B, and the prespecified directional test in
 `scripts/reports/csb336_prespecified_readouts.R`.

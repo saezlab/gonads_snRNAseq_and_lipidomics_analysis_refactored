@@ -27,7 +27,7 @@ go wf19_atlas2 results/runs/typeaxis_atlas2_20261221 -- \
     --markers=data/cohorts/fcg/FigS4H_celltype_markers.csv \
     --output=results/runs/typeaxis_atlas2_20261221
 go wf19_phenoS17B2 results/runs/typeaxis_phenoS17B2_20261221 -- \
-  $R $W --cohort=phenotype --input=. --panels=S17B \
+  $R $W --cohort=phenotype --input=. --panels=S14B \
     --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
     --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
     --output=results/runs/typeaxis_phenoS17B2_20261221

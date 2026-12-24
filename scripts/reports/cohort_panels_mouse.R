@@ -1,4 +1,4 @@
-# Published Soares and Surma mouse liver comparison for Figure S2C and Table S3a.
+# Published Soares and Surma mouse liver comparison for Figure S2A and Table S3a.
 suppressPackageStartupMessages(source("scripts/core/published_mouse_lipidomics.R", local = TRUE))
 
 soares_figure5_bars <- function(path) {
@@ -78,7 +78,7 @@ mouse_cohort_panels <- function(input, panels, overrides = character()) {
   fcg <- fcg_lipidome_reference(paths)
   table <- match_mouse_lipidomes(fcg, bars, surma)
   message("Table S3a: ", nrow(table), " rows from the Soares and Surma species- and class-level comparisons.")
-  list(panels = list(S2C = mouse_lipidome_panel(table, bars, surma, fcg)),
+  list(panels = list(S2A = mouse_lipidome_panel(table, bars, surma, fcg)),
     tables = list(TableS3a_published_lipidome_comparison = table),
     provenance = provenance, panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "01_gonadal_sex_and_hepatic_lipid_homeostasis", title = "Published mouse liver lipidome comparisons",

@@ -1,19 +1,19 @@
-# Factor 1 MOON · Figures S14B and S15A and Table S17
+# Factor 1 MOON · Figures S15B and S16C and Table S17
 
 The Results section **Gonadal sex-biased gene-lipid associations in hepatocytes**
 focuses on the selected four-layer Factor 1 network at 0.75/0.75, linked to
-[Figure S14B](../../results/current_panels.md#figs14b). The cutoff and depth
-comparison supports [Methods](#methods-sensitivity-for-s15a-and-table-s17)
-through [Figure S15A](../../results/current_panels.md#figs15a) and
+[Figure S15B](../../results/current_panels.md#figs15b). The cutoff and depth
+comparison supports [Methods](#methods-sensitivity-for-s16c-and-table-s17)
+through [Figure S16C](../../results/current_panels.md#figs16c) and
 [Table S17](../../results/current_panels.md#tables17). This is the repository
-entry for James's `figure_s12.R` (S14B) and `figure_s13.R` (S15A).
+entry for James's `figure_s12.R` (S15B) and `figure_s13.R` (S16C).
 
 ## Upstream handoff
 
 > Since 22 December 2026 the panels and Table S17 show the refit in
 > `results/causal_modelling/factor1_current/`
 > ([below](#the-deduplicated-refit-and-which-fit-a-render-uses)). The edge,
-> node, Jaccard and route numbers in this section, in the first S14B bullet and
+> node, Jaccard and route numbers in this section, in the first S15B bullet and
 > in the Methods sensitivity section describe the earlier 1,254-lipid fits.
 
 The earlier panels used the frozen [expanded TF-to-lipid fits](moon_factor1_tf_to_lipid_expanded_species.md)
@@ -33,11 +33,11 @@ fitting assumptions. The present entry uses only adjacent-level edges to
 extract networks from the existing scores. It performs no new scoring.
 
 [Workflow 03](03_fcg_lipidomic_analysis.md) supplies the signed FCG gonadal
-t-statistics from `TableS1_FCG_lipids_as_run.csv` for the S14B lipid colours.
+t-statistics from `TableS1_FCG_lipids_as_run.csv` for the S15B lipid colours.
 The signed MOON scores supply the gene and TF colours. The workflow checks
 the sign of each displayed lipid's t-statistic against its saved Factor 1 weight.
 
-## S14B · Route and perturbation evidence
+## S15B · Route and perturbation evidence
 
 - Compare the four- and six-layer networks at the saved 0.75/0.75 cutoffs.
   The main path uses Nr2f1 or Nr4a2, Rxra, Pld1 and the three measured PA
@@ -53,11 +53,11 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   one of its edges would mean showing a fitted network that has been edited.
   Cebpa→Pld1 is in the deduplicated fit and is drawn that way; Gata6→Mapk1 is
   not in it. The reason and the record travel with the panel in
-  `FigureS14B_source_audit.csv`. The Cebpb→Pld1 literature extension has no
+  `FigureS15B_source_audit.csv`. The Cebpb→Pld1 literature extension has no
   fitted MOON score or level; it sits one column upstream of Pld1 for layout.
   The audit and raw source files retain the original signed network.
 - Mark the Rxra and Cebpb transcript outcomes as unsupported according to the
-  December draft's Figure S16B description. The drawing uses qualitative
+  December draft's Figure S17C description. The drawing uses qualitative
   annotations. These labels support experimental interpretation of hypotheses.
 - The CSB336 enzyme lipid readouts have arrived and are no longer pending. Each
   enzyme-to-lipid edge carries its own result from
@@ -83,7 +83,7 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   See the addenda to
   [the display-set correction](../corrections/2026-12-22_moon_display_set_and_lpc_duplicate.md).
 
-## Methods sensitivity for S15A and Table S17
+## Methods sensitivity for S16C and Table S17
 
 Replay all 165 valid primary ≥ secondary combinations at each depth and
 compare edge, node, TF and measured-lipid counts to the saved grids.
@@ -106,7 +106,7 @@ which agree for all 330 pairs. Both selected networks retain the route.
 column `route_retained_all_three_PA`. It was called `signed_route_retained`
 until that date; two readers in one night took `FALSE` on the selected rows to
 mean "the route the paper reports is not retained", when it means "not to all
-three PA species". The definition is unchanged. The Figure S15A caption now
+three PA species". The definition is unchanged. The Figure S16C caption now
 says what its dots mark: "Dots mark a signed route to all three PA species."
 
 
@@ -142,9 +142,9 @@ PA(16:0_18:2) scores 0.491 and returns at primary 0.50. That folder's
 cause is the 24 observations no longer mapped, not duplication as such.
 
 Panels from the refit were promoted on 22 December 2026: `results/figure_panels`
-and `results/current` hold its S14B, S15A and Table S17. The manuscript legends
-and Results text (which described the three-PA route), the assembled Figure S14
-and the S14A Cytoscape relayout are tracked in `../TASKS.md` under **moon-rerun**.
+and `results/current` hold its S15B, S16C and Table S17. The manuscript legends
+and Results text (which described the three-PA route), the assembled Figure S15
+and the S15A Cytoscape relayout are tracked in `../TASKS.md` under **moon-rerun**.
 
 ## Execution, provenance and outputs
 
@@ -159,9 +159,9 @@ together with igraph, ggplot2, scales, digest, jsonlite, svglite and ragg.
 Validation re-extracts the grid and verifies the selected networks and diagram
 sources in memory. The render publishes to a fresh destination.
 
-- Section 03's `panels/FigureS14B.pdf` and
-  `panels/FigureS15A.pdf`.
-- `source_data/FigureS14B_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
+- Section 03's `panels/FigureS15B.pdf` and
+  `panels/FigureS16C.pdf`.
+- `source_data/FigureS15B_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
 - `supplementary_tables/TableS17.csv` and `TableS17_node_membership.csv`.
 - `run_manifest.json`, `input_sha256.csv` and `sessionInfo.txt` at the run root.
 

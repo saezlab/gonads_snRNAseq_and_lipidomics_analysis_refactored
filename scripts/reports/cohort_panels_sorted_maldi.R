@@ -1,9 +1,9 @@
-# Figure S21E: lipid by lipid, does the sex x zone interaction measured in
+# Figure S22E: lipid by lipid, does the sex x zone interaction measured in
 # magnetically sorted hepatocytes agree with the one measured by MALDI-MSI?
 #
 # Sorted fractions: every species of both ion modes, TIC-normalised areas, one
 # feature per name (higher pooled-QC mean), per-mouse log2 PC / PP and the
-# female minus male difference, tested as in S21D (pooled t-test, 5 v 5, and the
+# female minus male difference, tested as in S22D (pooled t-test, 5 v 5, and the
 # exact test over the 252 relabellings of sex).
 # MALDI-MSI: the Workflow 24 ion tables (Table S26), FISH zones. Experiment 4
 # (three female and three male cores) carries the interaction test; Experiment 2
@@ -165,7 +165,7 @@ sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
   list(species = species, ions = ions, expt2_ions = m2, summary = summary, zonation = zonation)
 }
 
-# S21E names, placed by hand: ten names of up to half the panel's width sit around seven points in one corner,
+# S22E names, placed by hand: ten names of up to half the panel's width sit around seven points in one corner,
 # and at 7 pt ggrepel leaves two pairs overprinted at any padding. x, y: left end and middle of the name;
 # from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
 SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y
@@ -192,7 +192,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   labelled <- ions[ions$concordant, ]
   labelled$label <- sub(";O2$", "", labelled$species)
   if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
-    stop("The named ions of S21E changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
+    stop("The named ions of S22E changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
   labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
   note <- sprintf("\u03c1 = %.2f, p = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
     formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
@@ -213,7 +213,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "female \u2212 male, log2 PC / PP", second_line = TRUE),
       y = msp_axis_title("MALDI-MSI", "female \u2212 male, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()
-  message(sprintf("S21E: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
+  message(sprintf("S22E: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
     all$n_ions, sum(ions$tier == "primary"), all$spearman_rho, all$spearman_p, all$n_both_same_sign,
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,

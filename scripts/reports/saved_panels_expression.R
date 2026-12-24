@@ -165,7 +165,7 @@ msp_expression_pca <- function(panel, io, paths) {
 
 # Figure 2D keeps the first-submission form James still has in FCGL_Fig2.ai: two-line axis titles with the cohort
 # in bold, ticks every ten and every five with only the ends and nought labelled, and the correlation on a leader
-# down to the fitted line. Its page is the footprint of that artwork. S6A, drawn by the same function, is unchanged.
+# down to the fitted line. Its page is the footprint of that artwork. S6D, drawn by the same function, is unchanged.
 MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
 
 msp_expression_agreement <- function(panel, io, paths) {
@@ -186,7 +186,7 @@ msp_expression_agreement <- function(panel, io, paths) {
   d <- d[stats::complete.cases(d[c("RNA", "reference")]), ]
   cor <- stats::cor.test(d$RNA, d$reference)
   summary <- data.frame(n = nrow(d), r = unname(cor$estimate), p = cor$p.value)
-  # Both axes are held inside the drawn range, as in the artwork of 2D and as S6A already did on x. The
+  # Both axes are held inside the drawn range, as in the artwork of 2D and as S6D already did on x. The
   # correlation above is of the saved t values, before either cap. 23 December 2026: 2D capped x again, so that
   # Cyp2b9, Cyp2b13, Cyp2d9 and Mup20, all beyond 25, are drawn where their labels point.
   d$plot_x <- pmax(-25, pmin(25, d$RNA))
@@ -370,7 +370,7 @@ msp_xenium <- function(panel, io, paths) {
 
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "S4G")) return(msp_expression_pca(panel, io, paths))
-  if (panel %in% c("2D", "S6A")) return(msp_expression_agreement(panel, io, paths))
+  if (panel %in% c("2D", "S6D")) return(msp_expression_agreement(panel, io, paths))
   if (panel %in% c("2F", "4D")) return(msp_xenium(panel, io, paths))
   if (panel == "S5B") return(msp_pathway_heatmap(io, paths))
   if (panel == "S6B") {

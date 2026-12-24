@@ -3,7 +3,7 @@
 Written by `scripts/reports/sorted_rnaseq_nuclei_crossval.R`: are the snRNA-seq zonation and its sex-dependence
 reproduced in whole hepatocytes separated by zone? Whole-cell references: Oskar's TFN29 magnetically sorted
 PC/PP fractions (5 male, 5 female wild-type) and FACS-sorted hepatocytes (Ben-Moshe et al. 2019, `ref_lfc` of
-the Figure S21C table). Nuclei: Table S10 contrasts and the 173 Table S13 genes. Positive = pericentral.
+the Figure S22C table). Nuclei: Table S10 contrasts and the 173 Table S13 genes. Positive = pericentral.
 
 | File | Content |
 | --- | --- |

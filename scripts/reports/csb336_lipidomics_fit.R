@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # CSB336 (Exp4) knockdown lipidomics: lipid outcomes per arm, both ion modes MERGED.
 #
-# Fills the "The lipid outcomes of these knockdowns were XYZ (Figure S16A)" placeholder in
+# Fills the "The lipid outcomes of these knockdowns were XYZ (Figure S17B)" placeholder in
 # the COSMOS paragraph.
 #
 # The two ion modes are merged and deduplicated, NOT fitted separately (James, 21 December

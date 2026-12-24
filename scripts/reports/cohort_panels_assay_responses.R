@@ -1,4 +1,4 @@
-# Figure S16D uses one replicate block per six consecutive April library IDs
+# Figure S17A uses one replicate block per six consecutive April library IDs
 # and the explicit blocks in the CSB336 count header.
 assay_april_blocked_counts <- function(input, sdrf_path = NULL) {
   samples <- colnames(input$counts)
@@ -80,7 +80,7 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
   stopifnot(!anyNA(difference), ncol(difference) == 4L)
   family_points <- data.frame(gene_name = rep(family$gene_name, 4L), replicate_set = rep(levels(sets$block), each = nrow(family)),
     log2FC = as.vector(difference), bar_log2FC = rep(family$logFC, 4L))
-  message("S16D, largest distance of a mean of points from its bar: ", signif(max(abs(rowMeans(difference) - family$logFC)), 3))
+  message("S17A, largest distance of a mean of points from its bar: ", signif(max(abs(rowMeans(difference) - family$logFC)), 3))
 
   labels <- function(x) sub("Pld1 + Pld2", "Pld1/2", x, fixed = TRUE)
   theme <- msp_theme(7.5) + ggplot2::theme(

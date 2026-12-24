@@ -51,7 +51,7 @@ dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 P_DUP <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_CLS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
-                   "knockdown_shared_response/FigureS16D_classifications.csv.gz")
+                   "knockdown_shared_response/FigureS17A_classifications.csv.gz")
 P_MAT <- file.path(OUT, "seed_match_matrix.csv")
 # A run into another --output reads the tracked matrix; --gencode builds a new one there.
 P_MAT_TRACKED <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"

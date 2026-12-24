@@ -1,5 +1,5 @@
 ### Pnpla3 the obvious candidate, the two chain-length enzymes, and Pnpla3 by zone ###
-### (Figure S10B, Figure S10E, Figure S10D)                                        ###
+### (Figure S10A, Figure S10E, Figure S10D)                                        ###
 #
 # Added 20 December 2026. Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
@@ -7,7 +7,7 @@
 # unanswered. Supplementary Figure S10 therefore opens with it (James, 20 December 2026:
 # "consider adding a 4th block, first: Pnpla3 as the most obvious candidate in the field").
 #
-#   S10B  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
+#   S10A  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
 #         by gonadectomy in both sexes, unmoved by testosterone add-back and raised
 #         further by estradiol. Mice are drawn as points (James, 20 December 2026).
 #   S10E  The two chain-length enzymes carry their own gonadal sex bias in vivo:
@@ -36,7 +36,7 @@
 #   TableS3_FCG_sciRNAseq_as_run.csv              gonadal and chromosomal sex, per cell type
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv  gonadectomy and hormone add-back
 #   TableS10_zonation_differential_results.csv    zone, sex, and zone-within-sex contrasts
-# S10B also reads two cohort pseudobulk objects for the per-mouse points; they are too
+# S10A also reads two cohort pseudobulk objects for the per-mouse points; they are too
 # large to track and stay in misc/data, as for the figure scripts:
 #   fcg_sci/fcg_pseudobulks.rds                   43 FCG mice
 #   gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds  38 csb177 mice
@@ -44,7 +44,7 @@
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
 #
-# Writes results/figure_panels/FigureS10/FigureS10B.pdf, FigureS10E.pdf and
+# Writes results/figure_panels/FigureS10/FigureS10A.pdf, FigureS10E.pdf and
 # FigureS10D.pdf, and source tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/.
 
@@ -83,7 +83,7 @@ one <- function(path, key, value) {
   r[[value]]
 }
 
-## ---- S10B: Pnpla3 expression in the mice themselves ------------------------
+## ---- S10A: Pnpla3 expression in the mice themselves ------------------------
 ##
 ## Rewritten 20 December 2026 (James: "i want to show biological replicates as
 ## points, and i dont want to show so many datasets. drop the chromosomal sex and
@@ -303,9 +303,9 @@ p_a <- ggplot(panel, aes(group_label, scaled)) +
 ## Figure 3E's geometry, but narrower and taller than 3E's 44 x 42 mm: the x axis holds
 ## two pairs of boxes in as little width as they need, and the height carries the upright
 ## p values.
-manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS10B"), 50, 58)
+manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS10A"), 50, 58)
 
-cat(sprintf("Figure S10B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
+cat(sprintf("Figure S10A: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
 
 ## ---- S10E: the two chain-length enzymes are themselves sex-biased in vivo ---
@@ -314,7 +314,7 @@ cat(sprintf("Figure S10B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cp
 ## The middle row is the enzyme block - the siRNA design, how deep the knockdowns went
 ## and what each one does to the chain axis - and its premise was only ever in the text:
 ## the enzyme at each end of the N-acyl axis carries the sex bias of the end it makes.
-## This panel puts that premise in the figure, in the same mice as S10B and in the geometry
+## This panel puts that premise in the figure, in the same mice as S10A and in the geometry
 ## of Figure 3E, the knockdown-efficiency panel of the main Cyp figure it is built to echo.
 ##
 ## Red and blue are the sex of the animal, which is what they mean everywhere in this
@@ -322,7 +322,7 @@ cat(sprintf("Figure S10B: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cp
 ## is in S10G and in the legend of S10F.
 ##
 ## Nothing is refitted: the p values are the saved FCG hepatocyte fit (ttop_full_long.csv,
-## the fit behind Table S3), the same source as S10B's gonadal p value.
+## the fit behind Table S3), the same source as S10A's gonadal p value.
 ## One home for these two tables: the in_vitro_validation folder that
 ## docs/manuscript_index.json cites (23 December 2026; the second, identical copy
 ## directly under the section folder was removed).
@@ -335,7 +335,7 @@ enz$facet <- factor(enz$gene, levels = ENZYMES)
 enz$sex <- ifelse(enz$gonad == "Ovaries", "Female", "Male")
 enz$group_label <- factor(ifelse(enz$sex == "Female", "\u2640", "\u2642"),
                           levels = c("\u2640", "\u2642"))
-## Each gene is scaled to its own largest mouse, as S10B and Figure 3E scale each facet.
+## Each gene is scaled to its own largest mouse, as S10A and Figure 3E scale each facet.
 enz$scaled <- stats::ave(enz$cpm, enz$facet, FUN = function(x) x / max(x))
 stopifnot(nrow(enz) == 86L, all(table(enz$facet, enz$group_label) == c(21L, 21L, 22L, 22L)))
 
@@ -379,7 +379,7 @@ p_e <- ggplot(enz, aes(group_label, scaled, fill = sex)) +
              shape = 16, size = 1) +
   geom_path(data = enz_bracket, aes(x, y, group = facet_label), inherit.aes = FALSE,
             linewidth = 0.2) +
-  ## Vertical, as in S10B: upright these p values are wider than the facets they belong to.
+  ## Vertical, as in S10A: upright these p values are wider than the facets they belong to.
   geom_text(data = enz_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
             angle = 90, hjust = 0, family = manuscript_panel_font, size = 7,
             size.unit = "pt") +

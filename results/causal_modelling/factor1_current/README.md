@@ -1,6 +1,6 @@
 # Factor 1 MOON refit on the deduplicated lipid panel
 
-Since 22 December 2026 Figure S14B, Figure S15A and Table S17 show this fit: the
+Since 22 December 2026 Figure S15B, Figure S16C and Table S17 show this fit: the
 TF-to-lipid fit on the 1,069-lipid MOFA model, with the same network, policies and
 cutoffs as the earlier fits in `factor1_tf_to_lipid_expanded_species/`, made on the
 1,254-lipid model ("Published" below).

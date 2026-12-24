@@ -1411,7 +1411,7 @@ producing code. Its n is the n of the cohort it depicts, counted here from the t
   6 mice — 3 female (cores 01, 03, 05) and 3 male (cores 02, 04, 06) — one tissue-microarray core
   per mouse.** 550,497 MALDI pixels in all, of which 477,404 are tissue pixels assigned to a zone by
   Cyp2f2/Cyp2e1 RNA FISH. Source: `data/maldi_msi/expt4/samples.csv`, `expt4/pixels.csv.gz`.
-- **Experiment 2 (the whole sections behind Figures S21A and S22B, S22D–E): 2 mice — 1 female
+- **Experiment 2 (the whole sections behind Figures S22A and S23A, S23C–D): 2 mice — 1 female
   (`slide2_sec3_female`) and 1 male (`slide5_sec2_male`)**, one whole section each. 380,950 MALDI
   pixels, 341,698 tissue pixels zoned by FISH. Source: `data/maldi_msi/expt2/sections.csv`,
   `expt2/pixels.csv.gz`.

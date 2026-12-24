@@ -33,8 +33,8 @@ go wf36 wf35 fig6stab; pr wf35 $RC/task01_knockdown_cross_scoring; pr wf36 $RC/t
 go wf38 wf35b; pr wf38 $RC/task04_target_expression_gate; pr wf35b $RC/task01_knockdown_cross_scoring
 go wf48; pr wf48 $RC/task48_shared_lipid_axis
 TAR=../misc/data/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1.tar
-$RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S21D --sorted-lipids=$TAR --output=$X/rerun_wf19_s21d_$T > $L/s21d_$T.log 2>&1; echo "s21d_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok s21d
-cp $X/rerun_wf19_s21d_$T/04_*/source_data/*.csv $R4/sorted_fractions/source_data/; cp $X/rerun_wf19_s21d_$T/04_*/panels/FigureS21D.pdf results/figure_panels/FigureS21/
+$RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D --sorted-lipids=$TAR --output=$X/rerun_wf19_s21d_$T > $L/s21d_$T.log 2>&1; echo "s21d_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok s21d
+cp $X/rerun_wf19_s21d_$T/04_*/source_data/*.csv $R4/sorted_fractions/source_data/; cp $X/rerun_wf19_s21d_$T/04_*/panels/FigureS22D.pdf results/figure_panels/FigureS22/
 python3 scripts/core/sorted_hepatocytes/tier4_inferred_vs_sorted_zone_association.py $TAR . $X/tier4_$T > $L/tier4_$T.log 2>&1; echo "tier4_$T exit=$? $(date -Is)" >> $L/SUMMARY.txt; ok tier4
 prom $X/tier4_$T $R5/sorted_zone_association
 echo ALLDONE

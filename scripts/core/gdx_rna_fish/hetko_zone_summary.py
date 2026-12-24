@@ -5,8 +5,8 @@ usage: python -I hetko_zone_summary.py <run_dir> <samples.csv>
 reads  <run_dir>/tables/segment_per_slide.csv, segment_tiles.csv, <run_dir>/segment_maps/*.map.npz
 writes tables/segment_tests.csv, segment_tile_summary.csv
        figures/hetko_fish_zone_segment.pdf (three rules, tiles per mouse), hetko_fish_segmentation_overview.jpg
-       panels/FigureS19B.pdf (3 mm field of every section above the % PC and % PP per mouse)
-       source_data/FigureS19B_{points,summary,fields}.csv
+       panels/FigureS20A.pdf (3 mm field of every section above the % PC and % PP per mouse)
+       source_data/FigureS20A_{points,summary,fields}.csv
 
 Tests: two-sided Welch t, one section per mouse. The 3 mm field is chosen by the rule of
 figure_4b_gdx.py: most analysed tissue, ties (within 1%) to the tissue centroid.
@@ -131,7 +131,7 @@ def pick_field(lab):
     return int(b[0] * f + f // 2), int(b[1] * f + f // 2), float(cov.max())
 
 
-# ---------------------------------------------------------------- S19B panel (Figure 4B layout)
+# ---------------------------------------------------------------- S20A panel (Figure 4B layout)
 R = int(round(FIELD_MM * 500 / um)); D = 2 * R + 1; gap = D // 12
 yy, xx = np.mgrid[-R:R + 1, -R:R + 1]; inside = yy ** 2 + xx ** 2 <= R ** 2
 comp = np.zeros((2 * D + 3 * gap, 6 * D + 7 * gap, 3)); fields = []
@@ -147,7 +147,7 @@ for i, g in enumerate(GROUPS):
 pts = d.melt(["sample", "group", "num"], ["pct_pc", "pct_pp"], "zone", "pct_area").replace(
     {"zone": {"pct_pc": "PC", "pct_pp": "PP"}})
 order = [(g, z) for g in GROUPS for z in ("PC", "PP")]
-S = P("source_data", "FigureS19B_")
+S = P("source_data", "FigureS20A_")
 pts.drop(columns="num").to_csv(S + "points.csv", index=False)
 pts.groupby(["group", "zone"]).pct_area.agg(n="size", mean_pct="mean", sd_pct="std").reset_index().to_csv(S + "summary.csv", index=False)
 pd.DataFrame(fields).to_csv(S + "fields.csv", index=False)
@@ -175,4 +175,4 @@ a.plot([x, x + .4, x + .4, x], [1, 1, 3, 3], color="k", lw=.5)
 a.text(x + .7, 2, f"p = {pval['pct_pp']:.2g}", va="center", fontsize=7.5)
 a.set_xlim(min(41, pts.pct_area.min() - 1), max(66, x + 5)); a.set_xlabel("% analysed tissue area")
 a.spines[["top", "right"]].set_visible(False)
-fig.savefig(P("panels", "FigureS19B.pdf"), dpi=600)
+fig.savefig(P("panels", "FigureS20A.pdf"), dpi=600)

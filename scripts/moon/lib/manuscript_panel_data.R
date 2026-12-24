@@ -1,4 +1,4 @@
-# Data and signed-path audits for revised Figures S14B and S15A and Table S17.
+# Data and signed-path audits for revised Figures S15B and S16C and Table S17.
 # Keep calculation IDs in the frozen uncompressed space; translate at display.
 
 moon_ms_threshold <- .75
@@ -194,9 +194,9 @@ moon_ms_grid <- function(replays) {
     if (length(ids)) length(intersect(ids, reference)) / length(union(ids, reference)) else NA_real_
   }, numeric(1L))
   grid$is_jaccard_reference <- grid$layers == 4L & grid$selected
-  grid$displayed_in_S14A <- grid$primary <= 1.25 & grid$secondary <= 1
+  grid$displayed_in_S16C <- grid$primary <= 1.25 & grid$secondary <= 1
   stopifnot(grid$node_jaccard_vs_4_layer_reference[grid$is_jaccard_reference] == 1,
-    all(grid$nodes[!grid$displayed_in_S14A] == 0),
+    all(grid$nodes[!grid$displayed_in_S16C] == 0),
     all(grid$nodes[grid$primary > 1 | grid$secondary > .75] == 0))
   row <- rep(seq_len(nrow(grid)), lengths(membership))
   nodes <- data.frame(grid[row, c("layers", "primary", "secondary")],
@@ -357,7 +357,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
         ifelse(shown$knockdown_specific, " (as predicted, arm-specific)", " (as predicted)"),
         " (not supported)")),
     ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
-      "Pld1 transcript check unsupported (draft Figure S16B)", ""))
+      "Pld1 transcript check unsupported (draft Figure S17C)", ""))
   # "tested" marks an edge CSB336 actually measured, not one whose gene happened to be an arm.
   # On the deduplicated fit that distinction matters: PA(16:1_18:2) has no CSB336 row at all, so
   # drawing its edge as tested would imply a measurement that was never made. The species the Pld1
@@ -377,9 +377,9 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   designs <- data.frame(design = c("Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
     annotation = c(rep(if (is.null(knockdown)) "lipid outcome pending" else
-      "lipid outcome measured (CSB336, Figure S16A)", 2),
-      rep("Pld1 transcript check unsupported (draft Figure S16B)", 2),
+      "lipid outcome measured (CSB336, Figure S17B)", 2),
+      rep("Pld1 transcript check unsupported (draft Figure S17C)", 2),
       if (is.null(knockdown)) "lipid outcome pending" else
-        "lipid outcome measured (CSB336, Figure S16A)"))
+        "lipid outcome measured (CSB336, Figure S17B)"))
   list(edges = shown, raw_paths = raw, source_audit = notes, knockdown_designs = designs)
 }

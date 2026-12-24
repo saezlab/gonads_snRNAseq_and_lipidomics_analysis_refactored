@@ -384,7 +384,7 @@ msp_wrap_species <- function(labels, fits) {
     if (fits[i]) return(labels[i])
     at <- unlist(gregexpr("[_/;(]", labels[i]))
     at <- at[at > 0]
-    stopifnot("A long S14A species name has nowhere to break" = length(at) > 0)
+    stopifnot("A long S15A species name has nowhere to break" = length(at) > 0)
     best <- at[which.min(abs(at - (nchar(labels[i]) - at)))]
     paste(substr(labels[i], 1L, best), substr(labels[i], best + 1L, nchar(labels[i])), sep = "\n")
   }, "")
@@ -423,7 +423,7 @@ msp_place_node_labels <- function(labels, line, page, pad = 1.2 / 72) {
       }
     }
   }
-  stopifnot("An S14A gene name has nowhere free to go" = !anyNA(labels$label_x))
+  stopifnot("An S15A gene name has nowhere free to go" = !anyNA(labels$label_x))
   labels
 }
 
@@ -440,7 +440,7 @@ msp_full_network <- function(io, paths) {
   # deduplicated matrix (98 nodes) has no node outside it, so every node keeps its saved position;
   # the edges are drawn from the released table (22 December 2026).
   stopifnot(!anyNA(loc), !anyDuplicated(edge_key(edges)))
-  message(sprintf("S14A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
+  message(sprintf("S15A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
     nrow(layout$nodes), nrow(edges), sum(edge_key(edges) %in% edge_key(layout$edges))))
   nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
   nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
@@ -476,10 +476,10 @@ msp_full_network <- function(io, paths) {
   # between the grid's top edge and the lowest gene's outline as the page leaves above the topmost
   # gene's outline. The shift is a translation, so every saved TF and enzyme position keeps its
   # place relative to the others and to the edges, and no type or node changes size; only the empty
-  # band goes (24 December 2026, so that Figure S14 reaches the reader on one page).
+  # band goes (24 December 2026, so that Figure S15 reaches the reader on one page).
   clear <- .18 - node_radius[["y"]]
   drop <- (min(nodes$y[!lipids]) - node_radius[["y"]]) - (max(nodes$y[lipids]) + tile_height / 2) - clear
-  stopifnot("The S14A gene cluster already sits on the lipid grid" = drop > 0)
+  stopifnot("The S15A gene cluster already sits on the lipid grid" = drop > 0)
   nodes$y[!lipids] <- nodes$y[!lipids] - drop
   height <- max(nodes$y) + .18
   nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
@@ -501,12 +501,12 @@ msp_full_network <- function(io, paths) {
   lipid_nodes$label <- msp_wrap_species(lipid_nodes$node,
     msp_label_width_in(lipid_nodes$node) <= tile[["width"]] - .02)
   wrapped <- unlist(strsplit(lipid_nodes$label, "\n", fixed = TRUE))
-  stopifnot("An S14A species name is wider than its tile" =
+  stopifnot("An S15A species name is wider than its tile" =
     max(msp_label_width_in(wrapped)) <= tile[["width"]] - .02)
   genes$width <- msp_label_width_in(genes$node, face = "italic")
   genes <- msp_place_node_labels(genes, line, c(width, height))
   moved <- abs(genes$label_x - genes$x) > node_radius[["x"]] | abs(genes$label_y - genes$y) > node_radius[["y"]]
-  message(sprintf("S14A: %d of %d gene names stay on their node; %d are placed clear of a neighbour (%s)",
+  message(sprintf("S15A: %d of %d gene names stay on their node; %d are placed clear of a neighbour (%s)",
     sum(!moved), nrow(genes), sum(moved), paste(genes$node[moved], collapse = ", ")))
   leaders <- transform(genes[moved, ], xend = genes$x[moved], yend = genes$y[moved],
     x = genes$label_x[moved] - sign(genes$label_x[moved] - genes$x[moved]) * genes$width[moved] / 2,
@@ -654,6 +654,6 @@ msp_networks <- function(panel, io, paths) {
   if (panel == "3A") return(msp_mofa_factors(io, paths))
   if (panel == "3B") return(msp_species_network(io, paths))
   if (panel == "3C") return(msp_cyp_subnetwork(io, paths))
-  if (panel == "S14A") return(msp_full_network(io, paths))
+  if (panel == "S15A") return(msp_full_network(io, paths))
   msp_lipid_validation(panel, io, paths)
 }

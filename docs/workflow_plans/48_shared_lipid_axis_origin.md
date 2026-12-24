@@ -9,7 +9,7 @@ zonation networks, and the Mtmr11 network is moved at least as hard by si-Cyp2d9
 biology, three technical explanations have to be excluded, and the "133 of 173"
 figure needs a null it has never had.
 
-Supporting role: Reviewer 2 point 5 and the Figure 5F / S16 knockdown claims. This
+Supporting role: Reviewer 2 point 5 and the Figure 5F / S17 knockdown claims. This
 workflow produces no manuscript panel; it is a revision control, like 35–47.
 
 ## Inputs
@@ -21,7 +21,7 @@ workflow produces no manuscript panel; it is a revision control, like 35–47.
 | `results/current/01_.../lipidomic/tval_full_df.csv` | in vivo FCG lipid t, including Testes vs Ovaries | yes |
 | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | the 11 Silencer Select duplexes | yes |
 | `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv` | per-gene 3'UTR length and seed match, 11 duplexes | yes (derived, Workflow 45) |
-| `results/current/03_.../knockdown_shared_response/FigureS16D_classifications.csv.gz` | per-gene log2FC and BH FDR, five April arms | yes |
+| `results/current/03_.../knockdown_shared_response/FigureS17A_classifications.csv.gz` | per-gene log2FC and BH FDR, five April arms | yes |
 | `results/current/05_.../supplementary_tables/TableS13_selected_zonation_genes.csv` | the 173 zonation genes and their contexts | yes |
 | `results/current/05_.../fcg05/networks/cormat_*_full_SIF.csv` | the four context networks | yes |
 | `results/current/05_.../fcg07/zonation_network_validation_scores.csv` | tracked decoupleR ULM, for the reproduction check | yes |

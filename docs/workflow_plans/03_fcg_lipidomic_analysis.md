@@ -11,16 +11,16 @@ gonadectomy concordance. Figure 1B and S1A reproduce the centred PCA on the
 matched mouse roster. See the [saved-panel replay](saved_manuscript_panels.md).
 
 [Workflow 18](18_fcg_gonad_chromosome.md) fits the formal gonad × chromosome
-test for Figure S2D and Table S4 on the same log2 lipid matrix and mouse
+test for Figure S2C and Table S4 on the same log2 lipid matrix and mouse
 roster. The [Factor 1 replay](moon_factor1_manuscript_panels.md) reads the
-shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S14B.
+shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S15B.
 
 [Workflow 19's GDX mode](19_manuscript_cohort_panels.md#gdx-hormone-replacement)
 uses the released vehicle-only table as a cross-check on the merged eight-arm
 lipid input for Figure S8D and Table S10.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-reads this workflow's saved Testes vs Ovaries effects for Figure S3B. The
+reads this workflow's saved Testes vs Ovaries effects for Figure S3A. The
 male-versus-female comparison in the sorted cohort uses one pooled
 negative-ion lipid profile per mouse. Its fit is the sorted component of Table S3.
 
@@ -28,9 +28,9 @@ Workflow 19 checks its feature-level Testes minus Ovaries fit against this
 workflow's released effects before refitting the 43 shared mice at
 sum-composition resolution. The
 [mouse liver replay](19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison)
-matches the FCG fits to Soares and Surma for S2C and Table S3a. The
+matches the FCG fits to Soares and Surma for S2A and Table S3a. The
 [plasma replay](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-matches FCG to Beyene for Figures 1J–L, S3A and Table S3b.
+matches FCG to Beyene for Figures 1J–L, S3B and Table S3b.
 
 Both `source()` and `Rscript` execute the complete body. There is no CLI parser,
 validate-only, source guard or output-root option; named outputs under

@@ -296,7 +296,7 @@ msp_p_plotmath <- function(p) {
 
 # Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
 # box: ggplot2 clips strip text to the strip's own viewport, which is only as wide as its panel, so a
-# title one character wider than its panel loses that character - S22C and S23C each lost the closing
+# title one character wider than its panel loses that character - S23B and S21C each lost the closing
 # bracket of "Zonation, female (log2 PC / PP)" into the box rule (24 December 2026). A strip with no box
 # has nothing to clip to, and the overhang falls in the gap between panels.
 msp_plain_strips <- function(size = 7, face = "plain") {

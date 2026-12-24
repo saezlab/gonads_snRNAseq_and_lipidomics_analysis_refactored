@@ -1,6 +1,6 @@
 # Pnpla3 knockout liver lipidomics (tissue, April 2025)
 
-Input of Figure S10C (the design is drawn in S10A): the knockout's lipidome against its own
+Input of Figure S10C (the design is drawn in S10B): the knockout's lipidome against its own
 controls, beside the sex difference measured in the same run. The figure's point is a negative one,
 so the panel is drawn only because the positive control in the same experiment — gonadal
 sex — is large.

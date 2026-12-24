@@ -8,7 +8,7 @@
 #      (data/RNA/sorted_hepatocytes/tfn29/). Fitted here with limma-voom, mouse blocked:
 #      PC vs PP overall, within each sex, and female minus male (sex x zone).
 #   2. FACS-sorted hepatocytes by zone (Ben-Moshe et al. 2019; the ref_lfc column of the
-#      tracked Figure S21C table), a higher-purity separation.
+#      tracked Figure S22C table), a higher-purity separation.
 # Nuclei: the FCG snRNA-seq hepatocyte pseudobulk zonation contrasts of Table S10
 # (score-based assignment), and the 173 sex-polarized zonation-biased genes of Table S13.
 #
@@ -59,7 +59,7 @@ sorted <- data.frame(gene_id = rownames(y), gene = gene_name,
   sorted_female_lfc = fe$logFC, sorted_male_lfc = ma$logFC,
   sorted_sexzone_lfc = ix$logFC, sorted_sexzone_t = ix$t, sorted_sexzone_p = ix$P.Value,
   row.names = NULL)
-facs <- read.csv(file.path(r04, "sorted_fractions/source_data/FigS21C_sorted_hepatocyte_rnaseq_zone.csv"))
+facs <- read.csv(file.path(r04, "sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_zone.csv"))
 sorted$facs_lfc <- facs$ref_lfc[match(sorted$gene_id, facs$gene_id)]
 sorted <- sorted[!is.na(sorted$gene) & !duplicated(sorted$gene), ]
 

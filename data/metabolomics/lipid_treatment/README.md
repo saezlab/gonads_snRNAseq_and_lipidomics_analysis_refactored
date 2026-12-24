@@ -2,14 +2,14 @@
 
 Input of [Workflow 07](../../../docs/workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
 `--lipid-treatment-only` (Table S31). The paired RNA-seq of the same experiment is
-Figure S17A and Table S21 (Workflow 19).
+Figure S14A and Table S21 (Workflow 19).
 
 **Design.** Primary hepatocytes were treated with one of six lipids or vehicle (CSB335):
 Cer(d18:1/16:0), Cer(d18:1/18:0), Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), the
 dihydrosphingomyelin SM(d18:0/16:0) and LPS(18:0), against vehicle only (VO). The 28 wells
 are four consecutive sets of the seven conditions, vehicle first (wells 1–7, 8–14, 15–21,
 22–28), so every arm appears once per set. Sample IDs are `NN_CSB335_W`, where `W` is the
-well. **CSB335 is not CSB336**: the CSB336 knockdown lipidomics behind Figure S16A is a
+well. **CSB335 is not CSB336**: the CSB336 knockdown lipidomics behind Figure S17B is a
 separate delivery of 21 December 2026, described in
 [`../enzyme_knockdown/README.md`](../enzyme_knockdown/README.md).
 

@@ -1,4 +1,4 @@
-# All-round primary-hepatocyte knockdown checks for Figure S16C and Table S19.
+# All-round primary-hepatocyte knockdown checks for Figure S17D and Table S19.
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
 
@@ -319,7 +319,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
   points <- dplyr::bind_rows(lapply(results, function(round) round$points))
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
-  list(panels = list(S16C = sirna_efficiency_panel(table, points, roster)),
+  list(panels = list(S17D = sirna_efficiency_panel(table, points, roster)),
     tables = list(TableS19_knockdown_efficiency_all_rounds = table), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",

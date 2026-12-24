@@ -1,4 +1,4 @@
-# Layout and visual encoding for revised Figures S14B and S15A.
+# Layout and visual encoding for revised Figures S15B and S16C.
 
 moon_ms_display_nodes <- function(replays, network, lipids, assert_display_set = TRUE) {
   msp_require(lipids, c("ID", "Testes vs Ovaries_tval"), "ID")
@@ -227,7 +227,7 @@ moon_ms_network_plot <- function(nodes, edges) {
 }
 
 moon_ms_grid_plot <- function(grid) {
-  d <- grid[grid$displayed_in_S14A, ]
+  d <- grid[grid$displayed_in_S16C, ]
   d$primary_label <- factor(d$primary, levels = sort(unique(d$primary)))
   d$secondary_label <- factor(d$secondary, levels = sort(unique(d$secondary)))
   d$depth <- paste(d$layers, "layers")
@@ -253,7 +253,7 @@ moon_ms_grid_plot <- function(grid) {
       ## 21 December type rule: no panel text below 7 pt. NOT yet rendered and
       ## checked - this grid packs a value into every cell of a faceted matrix,
       ## so 5.9 -> 7 is the one change in the pass that could overflow its tiles.
-      ## cosmosR 1.21.2 is not installed, so S15A could not be re-rendered here.
+      ## cosmosR 1.21.2 is not installed, so S16C could not be re-rendered here.
       size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::geom_point(data = all[all$route_retained_all_three_PA, ], ggplot2::aes(colour = text),
       position = ggplot2::position_nudge(x = .33, y = .32), size = .34) +

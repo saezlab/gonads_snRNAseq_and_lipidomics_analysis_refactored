@@ -122,7 +122,7 @@ def read_slot(ref, letter, entry, row):
 def pack_rows(curated, slots):
     """Use the curated grouping while it still matches the letters, otherwise fill rows left to right in letter order."""
     letters = "".join(slot.letter for slot in slots)
-    if curated and sorted("".join(ROWS.get(curated, ()))) == sorted(letters):  # a curated row may hold letters out of order (S21)
+    if curated and sorted("".join(ROWS.get(curated, ()))) == sorted(letters):  # a curated row may hold letters out of order
         by_letter = {slot.letter: slot for slot in slots}
         return [[by_letter[letter] for letter in row] for row in ROWS[curated]]
     usable = PAGE_WIDTH - 2 * MARGIN

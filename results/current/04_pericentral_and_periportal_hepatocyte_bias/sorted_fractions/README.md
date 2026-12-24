@@ -1,21 +1,21 @@
-# Figure S21D source data (sorted hepatocyte fractions)
+# Figure S22D source data (sorted hepatocyte fractions)
 
-Workflow 19 `--cohort=sorted --panels=S21D`, rerun on 12 December 2026 from the
+Workflow 19 `--cohort=sorted --panels=S22D`, rerun on 12 December 2026 from the
 negative-ion export archive `20261106_Lipidomics_Hepatocytes_Exp1.tar`
 (SHA256 `565c08c6…1143574`, kept locally under `fcgl_paper/misc/data/spatial_sorting_metabolomics/`).
 The rerun is byte-identical to the 9 December run behind the promoted
-`results/figure_panels/FigureS21/FigureS21D.*`.
+`results/figure_panels/FigureS22/FigureS22D.*`.
 
-- `FigureS21D_sorted_lipid_zonation_stats.csv`: PI 36:2 and PI 40:6, sex × zone
+- `FigureS22D_sorted_lipid_zonation_stats.csv`: PI 36:2 and PI 40:6, sex × zone
   interaction across 5 female and 5 male mice (pooled t-test and exact
   relabelling p). PI 36:2 p = 0.0022 (exact 0.0079); PI 40:6 p = 0.19.
-- `FigureS21D_sorted_lipid_zonation_points.csv`: per-mouse log2 PC / PP.
-- `FigureS21D_lipid_relative_fits.csv`, `FigureS21D_lipid_samples.csv`: the
+- `FigureS22D_sorted_lipid_zonation_points.csv`: per-mouse log2 PC / PP.
+- `FigureS22D_lipid_relative_fits.csv`, `FigureS22D_lipid_samples.csv`: the
   lipidome-wide relative-abundance fits and the sample table.
-- `FigureS21D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
+- `FigureS22D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
   inferred (Figure 5) vs measured (sorted) zone agreement with permutation
   nulls; 38 of 107 genes agree (35.5%; null 40.2%, p = 0.46).
-- `FigureS21D_sorted_lipidome_zonation.csv`, `FigureS21D_sorted_lipidome_ledger.csv`:
+- `FigureS22D_sorted_lipidome_zonation.csv`, `FigureS22D_sorted_lipidome_ledger.csv`:
   the cleaned two-mode sorted lipidome (764 lipids) with per-sex PC − PP, and
   the fate of every measured feature.
 
@@ -26,27 +26,27 @@ the four earlier tables were unchanged by that rerun. The counts above are those
 Rerun:
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S21D \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --sorted-lipids=PATH/20261106_Lipidomics_Hepatocytes_Exp1.tar --output=results/runs/NEW_DIR
 ```
 
-## Figure S21E: sorted fractions vs MALDI-MSI (added 19 December 2026)
+## Figure S22E: sorted fractions vs MALDI-MSI (added 19 December 2026)
 
-Workflow 19 `--cohort=sorted --panels=S21E`, run 19 December 2026 on the tracked
+Workflow 19 `--cohort=sorted --panels=S22E`, run 19 December 2026 on the tracked
 curated exports and the Workflow 24 tables `TableS26_expt4_ion_statistics.csv`
-and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS21/FigureS21E.pdf`.
+and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS22/FigureS22E.pdf`.
 
-- `FigureS21E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
+- `FigureS22E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
   ion (126; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
   log2 PC / PP, both interaction tests, Experiment 2 sign, `concordant` (both
   p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 4).
   Counts of the 24 December 2026 rerun on the repaired Workflow 49 tables
   (22 December rerun: 125 ions, 797 species; before that: 121 ions, 3 discordant,
   1,049 species).
-- `FigureS21E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
+- `FigureS22E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
   overlap of the two significant sets at p < 0.05 and < 0.1 (primary and all).
-- `FigureS21E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
-- `FigureS21E_sorted_maldi_species.csv`: every sorted species with its interaction
-  statistics (807; the S21D values for PI 36:2 and PI 40:6 are reproduced).
-- `FigureS21E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
+- `FigureS22E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
+- `FigureS22E_sorted_maldi_species.csv`: every sorted species with its interaction
+  statistics (807; the S22D values for PI 36:2 and PI 40:6 are reproduced).
+- `FigureS22E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
 

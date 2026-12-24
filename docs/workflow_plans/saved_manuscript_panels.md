@@ -28,14 +28,14 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | --- | --- | --- |
 | 1B, S1A | 01 and 03. Centred PCA on the 43 lipid-profiled FCG mice shared with the RNA cohort, using all eligible lipid features. | `figure_1.R` (1B, reproduced exactly), `figure_s1.R` |
 | 1C–D, S1B–E | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R` (1C–D, reproduced exactly), `figure_s1.R` |
-| 1E–H, S1F–H, S2A | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R`, `figure_s1.R`, `figure_s2.R` |
+| 1E–H, S1F–H, S2D | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R`, `figure_s1.R`, `figure_s2.R` |
 | S12A–B, S25B | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
-| 2B–D, S4G, S5B, S6A–C | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
+| 2B–D, S4G, S5B, S6B, S6D–E | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
 | 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
-| S14A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
+| S15A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 3F–G, 3J–K, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the prespecified male-periportal result. | `figure_3.R`, `figure_5.R` |
-| 4C, 5A–D, S20C, S19A, S24A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
+| 4C, 5A–D, S19C, S20B, S24A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
 
 ## Display and inference
 
@@ -46,7 +46,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   a test threshold and the source data preserve any cap applied to the display.
 - Xenium 2F uses the existing adjusted p values and an absolute logFC cutoff
   above 0.5. Xenium 4D uses the absolute logFC cutoff on both axes for its
-  descriptive classes. S6C uses the separate FCG sci-RNA-seq contrast.
+  descriptive classes. S6E uses the separate FCG sci-RNA-seq contrast.
 - Figure 3A reconstructs the absolute binary-enrichment t statistic from the
   saved R² and the HDF5 mouse count. For 3F–G, 210 unique matched lipids per
   gene determine the plotted fit and native ULM. The 3J–K source exports keep
@@ -70,7 +70,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   were not in the artwork (Ahr, Hnf4a, Nr1i2, Echdc2, Pon1, St3gal6 and FA(28:5;O)). The script places such nodes
   beside their neighbours, names them in its log and marks them in `Figure3B_nodes.csv`; a row in the table fixes a
   position by hand. Colours, edges and opacities always come from the released tables.
-- Figure S14A takes its node positions from the full Cytoscape graph and its
+- Figure S15A takes its node positions from the full Cytoscape graph and its
   edges from the released table. The session was laid out for the 112-node network
   of the 1,254-lipid matrix; the 98 current nodes and 231 edges are all in it. The render retains the saved TF and enzyme positions, distributes
   lipid labels into rows and uses absolute correlation for edge opacity.
@@ -94,7 +94,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   its x axis at 2, the last break the data reach; Figure 5F spreads the three lipid
   labels that share the lower display cap along the panel margins, and its score box
   prints three significant digits so that it matches the value quoted in the legend.
-  Figures 1C, 2D and S6A keep the hyphen of their published panels: James prefers those
+  Figures 1C, 2D and S6D keep the hyphen of their published panels: James prefers those
   exports and they stay on the shelf unchanged.
 - Since 23 December 2026 the furniture that had been drawn over Figures 4C, 4D, 5A, 5B and
   5D in Illustrator is part of the panels, so that each can be linked at 100% (James):
@@ -115,7 +115,7 @@ The renderer and source accessors can also be sourced for read-only tests.
 
 The renderer uses ggplot2 3.5 or later, ggrepel, ggridges, patchwork, igraph,
 scales, withr, readxl, readr, dplyr, tidyr, svglite, ragg, jsonlite and digest.
-Figure S14A reads XGMML through `xml2`.
+Figure S15A reads XGMML through `xml2`.
 Figure 3A reads HDF5 through R `rhdf5` or Python `h5py`. Set `FCG_PANEL_PYTHON`
 to the interpreter in the MOFA environment when using the Python reader.
 The PDF device uses Quartz on macOS and Cairo on other systems.
@@ -129,6 +129,6 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 The renderer produces Figures 3A–C and 5B whole. Microscopy and design
 drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-rebuilds Figures 1J–L, S3A and Table S3b from the published workbooks.
+rebuilds Figures 1J–L, S3B and Table S3b from the published workbooks.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)
-replays Figure S20B and Table S23 from the 8 December B1 exports.
+replays Figure S19B and Table S23 from the 8 December B1 exports.

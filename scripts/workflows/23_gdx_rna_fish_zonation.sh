@@ -17,7 +17,7 @@
 #                             statistics and figures from its segment_maps/ and tables/
 # Options:
 #   --cohort=gdx|cyp2c38ko    gdx (default): csb177, Figure 4B. cyp2c38ko: csb327 male WT versus
-#                             hetKO (n = 6 per genotype), Figure S19B hetKO arm
+#                             hetKO (n = 6 per genotype), Figure S20A hetKO arm
 #   --scheduler=local|lsf     per-slide segmentation sequentially (default) or one LSF job per slide
 #   --lsf-queue=long --lsf-mem=40G
 #   --python=PATH             Python of the environment in scripts/core/gdx_rna_fish/environment.yml

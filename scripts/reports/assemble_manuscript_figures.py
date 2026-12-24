@@ -29,7 +29,7 @@ ROWS = {
     "S9": ("A", "B", "CD"),
     "S24": ("A", "B"),
     # Reading order (James, 24 Dec 2026); D and E are drawn 122 and 75 mm wide so that they fit side by side.
-    "S21": ("A", "B", "C", "DE"),
+    "S22": ("A", "B", "C", "DE"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm

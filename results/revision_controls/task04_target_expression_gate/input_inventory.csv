@@ -11,7 +11,7 @@
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","global (Figure 3) gene-lipid network",22595687
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv","the sex-polarised zonation-biased genes and their contexts",17432
 "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv","FCG hepatocyte zonal pseudobulk counts, for in vivo CPM",5564594
-"results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS16D_april_knockdown_summary.csv","tracked round-2 and CSB336 off-target burden",730
+"results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS17A_april_knockdown_summary.csv","tracked round-2 and CSB336 off-target burden",730
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv","CSB334 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort",10650506
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv","CSB336 genome-wide limma vs Neg2, for the off-target burden of the enzyme cohort",10203678
 "results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv","Workflow 35 design scores, for reproduction",1507

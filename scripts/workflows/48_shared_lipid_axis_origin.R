@@ -97,7 +97,7 @@ P_FCG   <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidom
 P_DUP   <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_MAT   <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
 P_CLS   <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
-                  "knockdown_shared_response/FigureS16D_classifications.csv.gz")
+                  "knockdown_shared_response/FigureS17A_classifications.csv.gz")
 P_T13   <- paste0("results/current/05_sex_polarised_zonation_gene_lipid_interactions/",
                   "supplementary_tables/TableS13_selected_zonation_genes.csv")
 P_ZDIR  <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
