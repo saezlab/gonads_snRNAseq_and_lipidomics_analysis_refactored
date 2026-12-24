@@ -35,7 +35,7 @@ Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of 
 | Figure S22B | Producer (new panel). Experiment 2 zonation × sex scatter, 373 ions; reproduces 54 / 50 / 55 / 42. |
 | Figure S22C | Producer (new panel). Agreement between the experiments on 283 one-to-one matched, unflagged ions. |
 | [Table S26](../../results/current_panels.md#tables26) | Producer. Ion statistics for both experiments, with MS1 candidate annotations, MS/MS status and the cross-experiment match. |
-| Table SXYZ (MS/MS) | Producer. `msms_identifications_linked.csv`: each fragment with its Experiment 4 ion and matched Experiment 2 ion. |
+| [Table S26](../../results/current_panels.md#tables26) (MS/MS) | Producer. `msms_identifications_linked.csv`: each fragment with its Experiment 4 ion and matched Experiment 2 ion. |
 | Figure S21B | Not produced. S21B is the MS/MS report figure (spectra and mobilograms; no raw export). The positive-ion panel (former S23C) was dropped on 15 December 2026 because zones cannot be assigned by FISH/IF after positive-mode MALDI-MSI. |
 
 ## Statistics

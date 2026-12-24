@@ -231,7 +231,21 @@ msp_lipid_class_strip <- function(io, paths) {
     FIG1D_PAGE_MM[1L] * FIG1D_LINK_SCALE, FIG1D_PAGE_MM[2L] * FIG1D_LINK_SCALE)
 }
 
-msp_lipid_structure <- function(io, paths, class, tiles) {
+# patchwork draws the wrapper's own plot.margin outside each sub-plot's, and the wrapper takes its
+# theme from theme_get() rather than from the plots it holds, so a composed panel pays 5.5 pt of
+# default margin on every edge on top of msp_theme()'s 2 mm. It is blank paper: nothing is drawn in
+# it and no sub-plot reaches into it. msp_no_wrapper_margin() takes it off, which shortens and
+# narrows the page by 11 pt in each dimension with every sub-plot, its type and its data region
+# where they were: ggplot's 5.5 pt is 5.4785 PDF pt, so the pair comes to 10.959 pt against the
+# whole 11 pt a cairo page can lose, and a data region ends up at most 0.04 pt smaller than it was
+# (24 December 2026, so that Figure S1 reaches the reader on one page). Any composed panel carries
+# the same 11 pt; see the list in the commit that added this.
+msp_no_wrapper_margin <- function(plot, keep_mm = 0) {
+  plot + patchwork::plot_annotation(theme = ggplot2::theme(
+    plot.margin = ggplot2::margin(keep_mm, keep_mm, keep_mm, keep_mm, "mm")))
+}
+
+msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
   root <- file.path(paths$lipid, "structural_model")
   all_species <- io$csv(file.path(root, "lipids_with_structure.csv"))
   all_species <- subset(all_species, lipid_class %in% c("SM", "BMP", "PG", "TG"))
@@ -284,7 +298,16 @@ msp_lipid_structure <- function(io, paths, class, tiles) {
       ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, colour = colour))
   }
   p <- patchwork::wrap_plots(draw("chain_length", "Carbons", TRUE), draw("db_position", "Double bonds", FALSE), nrow = 1)
-  msp_panel(p, list(points = d, coefficients = co, model_summary = summary), 91, 43)
+  page <- c(91, 43)
+  if (trim_wrapper) {
+    # S1F, S1G and S1H only: 87 x 39 mm is 246 x 110 pt against the 257 x 121 pt of 91 x 43, exactly
+    # the 11 pt of duplicated wrapper margin, so the two regressions keep the size they are drawn at
+    # and the panel keeps the same 2 mm of clear paper as every other panel in the figure. S2A, which
+    # shares this branch, is left at 91 x 43 so that Figure S2 is unchanged.
+    p <- msp_no_wrapper_margin(p)
+    page <- c(87, 39)
+  }
+  msp_panel(p, list(points = d, coefficients = co, model_summary = summary), page[1L], page[2L])
 }
 
 msp_lipid_chains <- function(io, paths, length_only) {
@@ -436,7 +459,13 @@ msp_sparse_lipid_classes <- function(io, paths) {
   }
   plot <- patchwork::wrap_plots(column_plot(d[d$column == 1L, ]),
     column_plot(d[d$column == 2L, ]), nrow = 1)
-  msp_panel(plot, list(species = d), 140, 42)
+  # The two columns set their own 1 mm margin, so the wrapper's 5.5 pt (above) was not duplicating a
+  # 2 mm margin here but making the page edge 2.94 mm. Keeping 1 mm on the wrapper leaves the panel
+  # the same 2 mm of clear paper as the rest of the figure and gives back 5.33 pt in each dimension.
+  # 138 x 40.4 mm is 391 x 114 pt against the 396 x 119 pt of 140 x 42: 5 pt narrower and shorter, a
+  # third of a point less than the margin returns, so the two columns gain that third of a point
+  # rather than losing any (24 December 2026, so that Figure S1 reaches the reader on one page).
+  msp_panel(msp_no_wrapper_margin(plot, keep_mm = 1), list(species = d), 138, 40.4)
 }
 
 msp_diet_reference <- function(io, paths) {
@@ -473,7 +502,8 @@ msp_diet_reference <- function(io, paths) {
 msp_lipids <- function(panel, io, paths) {
   classes <- stats::setNames(c("SM", "BMP", "PG", "TG", "SM", "BMP", "PG", "TG"),
     c("1E", "1F", "1G", "1H", "S1F", "S1G", "S1H", "S2A"))
-  if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]], startsWith(panel, "1")))
+  if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]], startsWith(panel, "1"),
+    trim_wrapper = panel %in% c("S1F", "S1G", "S1H")))
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
   if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))

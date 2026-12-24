@@ -3653,7 +3653,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_discrepancies.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_inputs.csv"
       ],
-      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) maps all 140 panels and 32 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (127 panels verified from data). It checks its panel and table lists against this index. TableS30_inputs.csv records the SHA-256 of every input; TableS30_discrepancies.csv lists legend or Methods statements to check. XYZ remains where no tracked file gives the number (Xenium mice per core, published-study n, positive-mode MALDI) or where Methods has a strain placeholder."
+      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) maps all 173 panels and 33 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (162 panels verified from data). It checks its panel and table lists against this index. TableS30_inputs.csv records the SHA-256 of every input; TableS30_discrepancies.csv lists legend or Methods statements to check. XYZ remains in 40 cells, standing for six facts no tracked file holds: Xenium mice per core; the Soares et al. n per group, total and exclusions; the published Stat5a/b total; and the Pnpla3 knockout allele and background strain, which the delivery does not record. The marker is deliberate, so the gap is visible in the submitted table rather than hidden in a legend."
     },
     {
       "refs": [
