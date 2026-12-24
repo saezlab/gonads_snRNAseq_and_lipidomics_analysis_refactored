@@ -71,6 +71,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 DOC_ID = "10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs"
@@ -103,18 +104,31 @@ def rclone() -> str:
     sys.exit("rclone not found; expected ~/.local/bin/rclone")
 
 
-def dropbox_png(n: int, cache: Path) -> Path:
-    """Copy FCGL_Fig<n>.png out of Dropbox into cache and return the local path."""
+def dropbox_png(n: int, cache: Path, tries: int = 3) -> Path:
+    """Copy FCGL_Fig<n>.png out of Dropbox into cache and return the local path.
+
+    Dropbox rate-limits a burst of calls and rclone then exits non-zero, so a
+    failure here is usually transient. Retry a little, then say plainly what
+    went wrong rather than dying in a traceback halfway through a run.
+    """
     cache.mkdir(parents=True, exist_ok=True)
     name = PNG_NAME.format(n=n)
-    subprocess.run(
-        [rclone(), "copy", f"{DROPBOX_DIR}/{name}", str(cache)],
-        check=True, capture_output=True, timeout=900,
+    last = ""
+    for attempt in range(tries):
+        if attempt:
+            time.sleep(2 * attempt)
+        done = subprocess.run(
+            [rclone(), "copy", f"{DROPBOX_DIR}/{name}", str(cache)],
+            capture_output=True, text=True, timeout=900,
+        )
+        if done.returncode == 0 and (cache / name).exists():
+            return cache / name
+        last = (done.stderr or done.stdout or "").strip().splitlines()[-1:] or [""]
+        last = last[0]
+    sys.exit(
+        f"could not fetch {name} from Dropbox after {tries} tries: {last}\n"
+        f"  (if this persists, check the file really is at {DROPBOX_DIR}/)"
     )
-    path = cache / name
-    if not path.exists():
-        sys.exit(f"{name} is not in the Dropbox Figures folder")
-    return path
 
 
 def share_link(n: int) -> str:
@@ -579,16 +593,16 @@ def cmd_verify(args) -> int:
             print(f"Figure {n}: FAILED -- no longer locatable beneath its legend")
             ok = False
             continue
+        if was and was["objectId"] == now["objectId"]:
+            # Untouched by this write: no need to go to Dropbox for it at all.
+            print(f"Figure {n}: unchanged ({now['objectId']})")
+            continue
         png = dropbox_png(n, cache)
         width, height = png_size(png)
         digest = sha256(png)
         want = round(now["width"] * height / width, 2)
         got = round(now["height"], 2)
         shape_ok = abs(want - got) <= 0.5
-        changed = not was or was["objectId"] != now["objectId"]
-        if not changed:
-            print(f"Figure {n}: unchanged ({now['objectId']})")
-            continue
         ok = ok and shape_ok
         print(f"Figure {n}: {was['objectId'] if was else '?'} -> {now['objectId']}")
         print(f"            frame {round(now['width'], 4)} x {got} pt; this PNG "

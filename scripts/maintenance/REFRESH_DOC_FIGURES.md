@@ -152,6 +152,12 @@ the call *fail* rather than race. When that happens, re-read the Doc and run
 `plan` again. This happened during the first Figure 1 push and worked exactly as
 intended.
 
+**Dropbox rate-limits bursts.** A run that touches all six figures makes a
+dozen rclone calls in quick succession and Dropbox will sometimes refuse one
+(rclone exits non-zero). `dropbox_png` retries three times with a short backoff
+and then exits with a plain message rather than a traceback. `verify` does not
+go to Dropbox at all for a figure that did not change.
+
 **`read_doc` must be `SUGGESTIONS_INLINE`.** Character indices are only true in
 that view. `PREVIEW_SUGGESTIONS_ACCEPTED` gives different indices and would make
 `--resize` cut the wrong character. The script refuses any other mode.
