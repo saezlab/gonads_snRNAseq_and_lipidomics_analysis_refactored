@@ -245,7 +245,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
 - **3G** (Figure S15F until 18 December 2026). Over the 148 chain-resolved sphingolipids of the FCG lipidome (chain rule as
   `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S14), C22 is the only
-  N-acyl length whose median gonadal t is positive (+4.56, n = 24); every other length with
+  N-acyl length whose median gonadal t is positive (+4.93, n = 23); every other length with
   n >= 3 is female-biased. C22 is also the only applied chain that changed transcription.
 - **S17C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
