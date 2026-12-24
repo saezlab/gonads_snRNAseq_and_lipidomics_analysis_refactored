@@ -6,6 +6,8 @@
 #               pinned in scripts/core/maldi_msi/environment.yml)
 #   S22D-E      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids)
 #   S21A        Experiment 2 FISH and Leiden zone assignments
+#   S21B        On-tissue iPRM-PASEF MS/MS of the four Figure 4 lipids, set from the validation report's own images
+#               (scripts/core/maldi_msi/figure_s21b_msms.py; same Python)
 #   S22A        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction
 #   S22B        Experiment 2 zonation x sex scatter (one section per sex)
 #   S22C        Agreement between the experiments on one-to-one matched ions
@@ -208,6 +210,14 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   status <- system2(python, c("-I", "scripts/core/maldi_msi/figure_4ij_expt4.py",
     shQuote(paths[["expt4/figure4ij_cores.npz"]]), shQuote(output)))
   if (!identical(status, 0L)) stop("scripts/core/maldi_msi/figure_4ij_expt4.py failed", call. = FALSE)
+
+  # Figure S21B: the MS/MS report's images (data/maldi_msi/expt4/msms_report) with the fragment table's m/z as type.
+  report <- list.files(file.path(MALDI_DATA, "expt4/msms_report"), pattern = "\\.png$", full.names = TRUE)
+  stopifnot(length(report) == 13L)
+  status <- system2(python, c("-I", "scripts/core/maldi_msi/figure_s21b_msms.py",
+    shQuote(file.path(MALDI_DATA, "expt4")), shQuote(file.path(output, "panels", "FigureS21B.pdf"))))
+  if (!identical(status, 0L)) stop("scripts/core/maldi_msi/figure_s21b_msms.py failed", call. = FALSE)
+  paths <- c(paths, report)
 
   provenance <- data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1)))
