@@ -6,7 +6,8 @@
 # light and dark red and blue already mean periportal and pericentral. Two liver features follow the mouse data:
 #   size      length scales with the cube root of the mean liver weight, so drawn volume scales with weight
 #   droplets  number scales with the mean macrovesicular steatosis score (0 on SD in both sexes)
-# Droplet positions are random and carry no information. The liver and the instrument are redrawn from the icons in Figure 1A.
+# Droplet positions are random and carry no information. The liver and the instrument are redrawn from the icons in Figure 1A;
+# their outlines moved to scripts/reports/study_design_icons.R on 24 December 2026, when Figures 1A, 2A and 2E came to need them too.
 # The two arrows into the assays were doubled in length on 2026-12-20 (arms -7.4 to -16.4 rather than -7.4 to -11.9);
 # the instrument, the UMAP and their labels moved down by the same 4.5 mm and the panel grew from 70.5 to 75 mm tall,
 # so every other gap and every drawn size is unchanged.
@@ -20,6 +21,7 @@ setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "", grep("^--file=",
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
+source("scripts/reports/study_design_icons.R")   # sdp_shapes, sdp_smooth, sdp_instrument
 
 sdp_droplets_per_point <- 16
 
@@ -43,29 +45,6 @@ sdp_title_mm <- 4
 sdp_title_pt <- 9
 sdp_page_mm <- c(width = 36, height = 75 + sdp_title_mm) * sdp_link_scale
 
-# Outlines in the pixels of the enlarged icon (1200 wide, y downwards).
-sdp_shapes <- list(
-  whole = c(22,635, 40,530, 85,420, 165,285, 270,185, 420,130, 545,102, 600,112, 622,126, 655,112, 720,138, 790,205, 838,285,
-    910,365, 985,480, 1030,570, 1040,620, 1010,675, 920,710, 800,765, 720,778, 620,762, 530,722, 480,660, 435,612, 380,598,
-    270,630, 195,632, 160,595, 132,550, 90,605, 45,672),
-  main = c(195,632, 270,630, 380,580, 450,520, 530,425, 600,290, 625,200, 612,125, 545,102, 420,130, 270,185, 165,285, 125,370,
-    122,470, 145,560),
-  upper = c(655,112, 720,138, 790,205, 838,285, 862,370, 835,455, 775,503, 700,510, 620,478, 570,430, 578,380, 630,310, 662,230,
-    652,160),
-  lower = c(910,365, 985,480, 1030,570, 1040,620, 1010,675, 920,710, 800,765, 720,778, 620,762, 530,722, 480,660, 465,600,
-    490,540, 560,500, 640,508, 720,528, 800,515, 857,462, 880,385, 872,335),
-  tail = c(22,635, 40,530, 85,440, 100,500, 125,548, 90,605, 45,672))
-
-# Closed smooth curve through the points (centripetal parameter keeps the corners tight).
-sdp_smooth <- function(xy, n = 240L) {
-  p <- matrix(xy, ncol = 2L, byrow = TRUE)
-  p <- rbind(p, p[1L, ])
-  t <- c(0, cumsum(sqrt(sqrt(rowSums(diff(p)^2)))))
-  at <- seq(0, max(t), length.out = n)
-  data.frame(x = (stats::spline(t, p[, 1L], method = "periodic", xout = at)$y - 531) / 1020,
-    y = -(stats::spline(t, p[, 2L], method = "periodic", xout = at)$y - 440) / 1020)
-}
-
 sdp_inside <- function(x, y, shape) {
   n <- nrow(shape); j <- c(n, seq_len(n - 1L))
   crosses <- (shape$y > y) != (shape$y[j] > y) & x < (shape$x[j] - shape$x) * (y - shape$y) / (shape$y[j] - shape$y) + shape$x
@@ -85,33 +64,6 @@ sdp_droplets <- function(n, lobes, seed) {
   }
   stopifnot(nrow(kept) == n)
   kept
-}
-
-# LC-MS instrument. Corners in an 820 x 620 box, y downwards.
-sdp_instrument <- function() {
-  shape <- function(fill, ...) list(fill = fill, xy = matrix(c(...), ncol = 2L, byrow = TRUE))
-  box <- function(fill, x0, y0, x1, y1) shape(fill, x0, y0, x1, y0, x1, y1, x0, y1)
-  bottle <- function(x, y) list(box("#DDEFF5", x - 13, y + 16, x + 13, y + 30),
-    shape("#DDEFF5", x - 13, y + 22, x + 13, y + 22, x + 25, y + 42, x + 25, y + 75, x - 25, y + 75, x - 25, y + 42), box("#4F74B8", x - 13, y, x + 13, y + 17))
-  dark <- "#43484B"; line <- "#23272A"; pale <- "#E3E4E8"; body <- "#E7E3E1"
-  c(bottle(93, 52), bottle(145, 46), bottle(197, 58),
-    list(box("#34393C", 48, 122, 235, 168), box("#9A9DA0", 32, 112, 250, 119), box("#9A9DA0", 32, 112, 38, 168), box("#9A9DA0", 162, 112, 168, 168),
-      shape("#9A9DA0", 222, 112, 230, 108, 270, 152, 270, 178, 263, 178, 263, 156),
-      # pump and autosampler stack
-      box("#6A6E71", 28, 550, 232, 590), box("#6A6E71", 244, 552, 310, 592),
-      box(dark, 25, 168, 165, 552), box(pale, 165, 168, 238, 556), box("#4E8DB5", 221, 180, 236, 556), box(pale, 238, 178, 258, 556), box(dark, 258, 178, 318, 556),
-      box(line, 14, 275, 26, 360), box(line, 36, 180, 152, 252), box("#3A3F42", 42, 186, 146, 246), box("#0B0B0B", 42, 312, 144, 382), box("#2E3336", 54, 322, 132, 370),
-      box(line, 25, 263, 238, 267), box(line, 25, 431, 238, 435),
-      # source housing
-      shape("#CFCFD1", 318, 182, 328, 176, 328, 556, 318, 550), box("#D8D4D2", 326, 176, 520, 566), box(dark, 334, 183, 511, 557),
-      box("#D8D4D2", 355, 302, 485, 506), box(dark, 364, 311, 476, 497),
-      shape("#A9ABAE", 402, 430, 442, 428, 442, 486, 420, 486), shape("#26292B", 370, 330, 372, 300, 366, 280, 388, 274, 410, 306, 410, 334),
-      box("#D5D7DA", 412, 312, 445, 336), shape("#B4B6BA", 430, 336, 462, 330, 462, 412, 430, 434), box(pale, 340, 336, 434, 434), box("#8B8E90", 350, 360, 410, 410),
-      box("#34393C", 444, 374, 458, 392),
-      # mass analyser
-      shape("#5E5A57", 368, 562, 520, 576, 760, 584, 738, 612, 368, 596), shape("#CFCAC7", 766, 158, 808, 184, 808, 546, 766, 586),
-      shape(body, 518, 164, 748, 157, 766, 158, 766, 586, 518, 574), shape("#5F87C6", 746, 157, 766, 158, 766, 586, 700, 581, 724, 460, 740, 300),
-      box("#B9C7BE", 530, 257, 736, 263), box("#A9A5A2", 796, 288, 805, 500)))
 }
 
 sdp_groups <- function(path) {

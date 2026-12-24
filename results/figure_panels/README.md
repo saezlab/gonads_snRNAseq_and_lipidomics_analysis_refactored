@@ -16,6 +16,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 
 | Panel | Formats | Workflow |
 | --- | --- | --- |
+| [1A](../current_panels.md#fig1a) | [PDF](Figure1/Figure1A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [1B](../current_panels.md#fig1b) | [PDF](Figure1/Figure1B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [1C](../current_panels.md#fig1c) | [PDF](Figure1/Figure1C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [1D](../current_panels.md#fig1d) | [PDF](Figure1/Figure1D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -26,9 +27,11 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [1I](../current_panels.md#fig1i) | [PDF](Figure1/Figure1I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [1J](../current_panels.md#fig1j) | [PDF](Figure1/Figure1J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [1K](../current_panels.md#fig1k) | [PDF](Figure1/Figure1K.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [2A](../current_panels.md#fig2a) | [PDF](Figure2/Figure2A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2B](../current_panels.md#fig2b) | [PDF](Figure2/Figure2B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2C](../current_panels.md#fig2c) | [PDF](Figure2/Figure2C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2D](../current_panels.md#fig2d) | [PDF](Figure2/Figure2D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2E](../current_panels.md#fig2e) | [PDF](Figure2/Figure2E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2F](../current_panels.md#fig2f) | [PDF](Figure2/Figure2F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2H](../current_panels.md#fig2h) | [PDF](Figure2/Figure2H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2I](../current_panels.md#fig2i) | [PDF](Figure2/Figure2I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

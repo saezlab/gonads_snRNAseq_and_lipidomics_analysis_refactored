@@ -110,10 +110,20 @@
         "01"
       ],
       "title": "Four Core Genotypes design and bulk liver lipidomics",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "03"
-      ]
+      ],
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figures_1a_2a_fcg_design_schematic.R",
+        "scripts/reports/study_design_icons.R",
+        "data/Suppl_Table_1_OverviewData.xlsx",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS5A_per_mouse.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS4F_centres.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/fcg_atlas_nuclei.csv"
+      ],
+      "note": "The Four Core Genotypes design and the two assays it feeds, with the bulk lipidomics arm in black and the sci-RNA-seq arm in the artwork's 33% grey. Drawn by James in Illustrator until 24 December 2026, with the livers, the instrument and the sci-RNA-seq thumbnail placed as bitmaps, when it was redrawn as a script, scripts/reports/figures_1a_2a_fcg_design_schematic.R, which borrows the geometry of his own artwork, so the panel can be a link like the rest of the figure. One script draws Figures 1A and 2A from one layout, because the artwork had let them drift: the livers sat 0.6 pt differently inside their boxes, the instrument was 2.8 pt higher in Figure 2 than in Figure 1, and each grid's two “Chr3” column heads were on baselines 0.097 pt apart. The regularised layout is Figure 1A's. The panel prints no counts, so what is recomputed is the design: the four groups XXO, XXT, XYO and XYT are read from the lipidomics roster of the overview workbook and from the per-mouse sci-RNA-seq atlas export and required to be the same four in both, each named for its own chromosomal and gonadal sex, so the grid cannot label a cell the rosters do not support; the liver colours are each cell's gonadal type through GONADAL_COLORS. The five XYT-WT reference males are not Four Core Genotypes mice and are left out, as they are from the Workflow 03 contrast. The liver and the LC-MS instrument are the outlines Figure 6A already drew, moved to scripts/reports/study_design_icons.R so that one copy serves four panels. The sci-RNA-seq thumbnail is NOT the bitmap scatter: the per-nucleus UMAP coordinates are written by Workflow 00b into a saved run and no tracked file holds them, so the thumbnail is the five FCG cell types drawn as discs at their own UMAP centres with areas in proportion to their share of the 419,906 nuclei, from FigureS4F_centres.csv. Every label is 8 pt and the title 9 pt bold, inside the paper's range, so the panel is drawn at the artwork's own size and the link goes back at 100%; the one exception is the 5.302 pt italic “Sry” superscript of the column and row heads, taken over from the artwork. The page is transparent, because the leader lines to Figure 1B and the connector to Figure 2B start inside it and stay in Illustrator, so the old artwork has to be deleted rather than covered."
     },
     {
       "refs": [
@@ -328,12 +338,22 @@
         "02"
       ],
       "title": "Four Core Genotypes and sci-RNA-seq design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "00",
         "01",
         "02"
-      ]
+      ],
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figures_1a_2a_fcg_design_schematic.R",
+        "scripts/reports/study_design_icons.R",
+        "data/Suppl_Table_1_OverviewData.xlsx",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS5A_per_mouse.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS4F_centres.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/fcg_atlas_nuclei.csv"
+      ],
+      "note": "The Four Core Genotypes design and the two assays it feeds, with the sci-RNA-seq arm in black and the bulk lipidomics arm in the artwork's 33% grey, the reverse of Figure 1A, and without Figure 1A's title. Drawn by James in Illustrator until 24 December 2026, with the livers, the instrument and the sci-RNA-seq thumbnail placed as bitmaps, when it was redrawn as a script, scripts/reports/figures_1a_2a_fcg_design_schematic.R, which borrows the geometry of his own artwork, so the panel can be a link like the rest of the figure. One script draws Figures 1A and 2A from one layout, because the artwork had let them drift: the livers sat 0.6 pt differently inside their boxes, the instrument was 2.8 pt higher in Figure 2 than in Figure 1, and each grid's two “Chr3” column heads were on baselines 0.097 pt apart. The regularised layout is Figure 1A's. The panel prints no counts, so what is recomputed is the design: the four groups XXO, XXT, XYO and XYT are read from the lipidomics roster of the overview workbook and from the per-mouse sci-RNA-seq atlas export and required to be the same four in both, each named for its own chromosomal and gonadal sex, so the grid cannot label a cell the rosters do not support; the liver colours are each cell's gonadal type through GONADAL_COLORS. The five XYT-WT reference males are not Four Core Genotypes mice and are left out, as they are from the Workflow 03 contrast. The liver and the LC-MS instrument are the outlines Figure 6A already drew, moved to scripts/reports/study_design_icons.R so that one copy serves four panels. The sci-RNA-seq thumbnail is NOT the bitmap scatter: the per-nucleus UMAP coordinates are written by Workflow 00b into a saved run and no tracked file holds them, so the thumbnail is the five FCG cell types drawn as discs at their own UMAP centres with areas in proportion to their share of the 419,906 nuclei, from FigureS4F_centres.csv. Every label is 8 pt and the title 9 pt bold, inside the paper's range, so the panel is drawn at the artwork's own size and the link goes back at 100%; the one exception is the 5.302 pt italic “Sry” superscript of the column and row heads, taken over from the artwork. The page is transparent, because the leader lines to Figure 1B and the connector to Figure 2B start inside it and stay in Illustrator, so the old artwork has to be deleted rather than covered."
     },
     {
       "refs": [
@@ -404,10 +424,18 @@
         "02"
       ],
       "title": "Tissue microarray and Xenium assay design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "10"
-      ]
+      ],
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_2e_xenium_design_schematic.R",
+        "scripts/reports/study_design_icons.R",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv",
+        "scripts/workflows/10_xenium_analysis.py"
+      ],
+      "note": "The wild-type livers, the tissue microarray cut from them and the instrument that read it. Hand-made with every icon placed as a bitmap until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_2e_xenium_design_schematic.R, which borrows the geometry of James's artwork so the panel can be a link like the rest of Figure 2. It prints no counts, so what the data settle is what is drawn: one liver per core, coloured by the core's sex, from the Workflow 10 Xist check table (five female and five male, which is what the artwork drew, and the script re-makes the workflow's own check that every female core detects Xist in more hepatocytes than every male one); and ten dots on the slide at the cores' real positions on the microarray grid, read from the X_LINES, Y_LINES and SEX_OF_COLUMN of scripts/workflows/10_xenium_analysis.py rather than typed. The array is two columns of five, the first male, and the slide is drawn landscape, so its rows run across the slide and its columns become the two rows of dots, female above male. Their spacing down the array is uneven (3,500, 3,000, 4,500, 5,000 and 5,000 um between the cutting lines) and the drawing keeps it, where the artwork spaced them evenly; the dots are 2.29 pt rather than the artwork's 2.88 so that the two closest do not touch. The liver outline is the one Figure 6A already drew, from scripts/reports/study_design_icons.R. The glass slide and the 10x Xenium analyser are cartoons and nothing else: no file in this repository says what either looks like, and the analyser is the only icon of the three design schematics with no counterpart elsewhere in the repository. They are written out as corner lists in that same file so that a script can draw them and the panel can be a link rather than embedded artwork, but their shapes carry no information and nothing asserts them. Every label is 8 pt, inside the paper's range, so the panel is drawn at the artwork's own size and the link goes back at 100%."
     },
     {
       "refs": [
@@ -4460,7 +4488,7 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "fbe3747e34d66ca477f147a7130b13148ffccbf95a85c68e6be648e2ab7665b2",
+      "15": "ad879dbb79812af3e8ad5bc7b39b53a5d525e515714e00be4c58cdf18f96edb0",
       "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
