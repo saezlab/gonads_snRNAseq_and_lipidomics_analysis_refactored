@@ -1847,7 +1847,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/gonad_dependent_at_p14/gene_sets.csv",
         "data/cohorts/p14/sex_assignment.csv"
       ],
-      "note": "Adult and P14 estimates for 364 gonad-dependent genes with absolute adult log2 fold change ≥ 1. Five labelled sex-chromosome markers show the expression used for P14 sex assignment."
+      "note": "Adult and P14 estimates for 363 gonad-dependent genes with absolute adult log2 fold change ≥ 1. Five labelled sex-chromosome markers show the expression used for P14 sex assignment."
     },
     {
       "refs": [
@@ -1872,7 +1872,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/gonad_dependent_at_p14/positive_control_sex_chromosome.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_p14_gonad_dependent_sex_bias.csv"
       ],
-      "note": "Ranks the 3,220 matched gonad-dependent genes by absolute adult log2 fold change. Bars report interval exclusion among genes meeting the nominal threshold. Table S9 gives the four band denominators."
+      "note": "Ranks the 3,216 matched gonad-dependent genes by absolute adult log2 fold change. Bars report interval exclusion among genes meeting the nominal threshold. Table S9 gives the four band denominators."
     },
     {
       "refs": [
@@ -3170,7 +3170,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS9_interval_exclusion_by_adult_effect.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/p14/README.md"
       ],
-      "note": "The six-mouse fit exports matched effects and intervals, direction agreement, sex-chromosome markers, adult-reference counts and the four-row interval-exclusion summary used by Figure S8B. Promoted from the 13 December 2026 Workflow 19 run (3,220 genes; 364 at |adult log2FC| ≥ 1; bands 96.4 / 87.3 / 81.9 / 68.5%); inputs are local pseudobulk objects whose SHA-256 are in TableS9_input_sha256.csv."
+      "note": "The six-mouse fit exports matched effects and intervals, direction agreement, sex-chromosome markers, adult-reference counts and the four-row interval-exclusion summary used by Figure S8B. Re-exported on 24 December 2026 under the pinned package set of envs/R_limma_edger.txt (3,216 genes; 363 at |adult log2FC| ≥ 1; bands 96.7 / 87.7 / 81.8 / 68.2%), so that the table holds the fit the panels are drawn from; the 13 December run read 3,220, 364 and 96.4 / 87.3 / 81.9 / 68.5% because it predates the voom adaptive.span pin of d5b2dae9. Inputs are local pseudobulk objects whose SHA-256 are in TableS9_input_sha256.csv and are unchanged."
     },
     {
       "refs": [
@@ -3274,7 +3274,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_fit_audit.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_age_comparison.csv"
       ],
-      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5: 508/855 (59.4%, p = 4.1e-8, ≤50 y) and 484/845 (>50 y), as cited. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2I (845 genes mouse-biased in both runs; 190 agree only in ≤50 y, 169 only in >50 y; p = 0.29). The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
+      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2I (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
     },
     {
       "refs": [

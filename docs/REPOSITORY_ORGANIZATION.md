@@ -133,9 +133,13 @@ hepatocyte zones without sex-biased markers; its run is in
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
 `supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
-(reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14
-are not tracked yet because the cluster limma (3.62.2) differs from the one that rendered
-the panels (3.68.5); see the [Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
+(reading a zip member through a pre-opened connection failed). Tables S9 and S14 are
+tracked as well; both were re-exported on 24 December 2026 so that they hold the fit their
+panels are drawn from. The limma 3.62.2 against 3.68.5 split that had kept them apart is
+gone: since `adaptive.span = FALSE` is pinned at every `voom()` call (d5b2dae9) the two
+versions give the same fits, and the pinned set is in
+[`envs/R_limma_edger.txt`](../envs/R_limma_edger.txt). See the
+[Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
 [SUPPLEMENTARY_TABLE_FILES.md](SUPPLEMENTARY_TABLE_FILES.md) maps each table number to its
 tracked file.
 
