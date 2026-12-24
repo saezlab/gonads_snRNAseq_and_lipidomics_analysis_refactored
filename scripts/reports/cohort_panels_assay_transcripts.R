@@ -326,10 +326,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
     msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
     ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
-    # Plain text with a true minus, as msp_volcano() and Figure 6F set it: a plotmath subscript prints at
-    # 0.7 em (the "2" and "10" of an 8 pt title at 5.6 pt, under the 7 pt floor) and Illustrator opens the
-    # whole expression as loose pieces. The first submission wrote this axis "-log10(p)" in figure_s1.R.
-    ggplot2::labs(x = "log2FC, C22:0 ceramide vs vehicle", y = "\u2212log10(p)") +
+    ggplot2::labs(x = expression(log[2] * "FC, C22:0 ceramide vs vehicle"), y = expression(-log[10] * italic(P))) +
     msp_theme()
   top <- utils::head(c22, 30L)
   gene_labels <- stats::setNames(top$gene_name, top$gene_id)
@@ -341,7 +338,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_tile(colour = "white", linewidth = .25) +
     ggplot2::geom_point(data = dplyr::filter(heat, adj.P.Val < .05), shape = 16, size = .55) +
     ggplot2::scale_fill_gradient2(low = colours[["Down"]], mid = "white", high = colours[["Up"]],
-      limits = c(-2, 2), breaks = c(-2, 0, 2), name = "log2FC",   # plain text, for the reason above
+      limits = c(-2, 2), breaks = c(-2, 0, 2), name = expression(log[2] * "FC"),
       guide = ggplot2::guide_colourbar(display = "rectangles")) +
     ggplot2::scale_y_discrete(labels = function(x) unname(gene_labels[x]), expand = c(0, 0)) +
     ggplot2::scale_x_discrete(expand = c(0, 0)) +
