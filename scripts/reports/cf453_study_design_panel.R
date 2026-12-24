@@ -32,7 +32,16 @@ sdp_droplets_per_point <- 16
 # labels at 7 pt. theme_void() has no plot margin, so the drawing fills the page and scales with it
 # exactly. Set sdp_link_scale to 1 to restore the 36 x 75 mm page.
 sdp_link_scale <- .802
-sdp_page_mm <- c(width = 36, height = 75) * sdp_link_scale
+# The cohort heading. James, 24 December 2026: "please add a label at the top of 6A, analogous to the
+# Four Core Genotypes in 1A, 'Western diet'". FCGL_Fig1.ai sets that one in 9 pt Arial bold, left
+# aligned over its grid, which is what is drawn here. The old drawing left 2.3 mm of design space above
+# the SD and WD row and a 9 pt line needs 9 / sdp_link_scale = 11.2 pt of it, so the page grows by
+# sdp_title_mm at the top rather than the heading being squeezed in. The width, the drawing and every
+# position in it are unchanged, so the panel grows upwards only - but the link still has to be moved up
+# by sdp_title_mm * sdp_link_scale = 3.2 mm (9.1 pt) in Illustrator, or the artwork shifts down.
+sdp_title_mm <- 4
+sdp_title_pt <- 9
+sdp_page_mm <- c(width = 36, height = 75 + sdp_title_mm) * sdp_link_scale
 
 # Outlines in the pixels of the enlarged icon (1200 wide, y downwards).
 sdp_shapes <- list(
@@ -168,11 +177,16 @@ sdp_plot <- function(g, umap) {
     ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-16.4, -7.4, -7.4, -16.4) - drop, linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.5, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
     text(data = data.frame(x = centre, y = -33.2 - drop, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
-  p + ggplot2::geom_point(data = heads, ggplot2::aes(cx - 2.05, top + 1.9, fill = fill), shape = 21, size = 1.3, stroke = .35) +
+  # The cohort heading, in Figure 1A's own setting: 9 pt Arial bold, left aligned on the leftmost ink
+  # of the drawing below it, which is the rotated sex labels. Its baseline sits in the band the page
+  # gained (see sdp_title_mm), so nothing underneath it moves.
+  p + text(data = data.frame(x = left - 2.55, y = top + 4.2 + sdp_title_mm / 2, label = "Western diet"),
+      ggplot2::aes(x, y, label = label), size = sdp_title_pt, hjust = 0, fontface = "bold") +
+    ggplot2::geom_point(data = heads, ggplot2::aes(cx - 2.05, top + 1.9, fill = fill), shape = 21, size = 1.3, stroke = .35) +
     text(data = heads, ggplot2::aes(cx - .35, top + 1.9, label = diet), size = 7, hjust = 0) +
     text(data = rows, ggplot2::aes(left - 1.9, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9 - drop, top + 4.2), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9 - drop, top + 4.2 + sdp_title_mm), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }
 

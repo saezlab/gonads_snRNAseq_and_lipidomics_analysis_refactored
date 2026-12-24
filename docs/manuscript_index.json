@@ -1007,7 +1007,7 @@
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the same two files as Figure S26A; it replaced the hand-drawn icon on 2026-12-20. Hepatocytes carry the panel's own sex colours (female red, male blue) and every other nucleus is grey, including the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7, the far-right island. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort."
+      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the same two files as Figure S26A; it replaced the hand-drawn icon on 2026-12-20. Hepatocytes carry the panel's own sex colours (female red, male blue) and every other nucleus is grey, including the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7, the far-right island. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort. James, 24 December 2026: \"please add a label at the top of 6A, analogous to the Four Core Genotypes in 1A, 'Western diet'\". That heading is now drawn in 9 pt Arial bold, left aligned on the leftmost ink below it, as FCGL_Fig1.ai sets its own; the page grew from 81 x 170 pt to 81 x 179 pt to hold it, so the link has to be moved up by 9.1 pt in Illustrator. Nothing else in the drawing moves."
     },
     {
       "refs": [
@@ -4446,7 +4446,7 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "081971ec45894042b02d624497e6661e441adbc994a8af66ad102f1441cbc693",
+      "15": "fbe3747e34d66ca477f147a7130b13148ffccbf95a85c68e6be648e2ab7665b2",
       "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
