@@ -77,7 +77,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
 
   manifest <- rbind(
     cf6_revised_export("Figure6F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
-    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 118, 56, staged),
+    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 141.2, 56, staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_plot_d(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)

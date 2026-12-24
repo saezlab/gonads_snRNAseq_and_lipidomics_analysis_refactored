@@ -2,12 +2,13 @@
 # Figures 6G, S25C and S25D: do sex differences grow or shrink on Western diet, in which lipid classes, and does body
 # weight explain them?
 #
-# 6G, left. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
+# 6G. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
 #   male-minus-female log2 difference of the FCG male-biased and of the FCG female-biased features, on each diet.
 #   The tested quantity is half the gap between the two, so a shift of all features towards one sex cancels out. The
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
 #   Genes: whole-hepatocyte pseudobulk counts, TMM log2 CPM. Lipids: log2 abundance.
-# 6G, right. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05).
+# Text only. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05);
+#   drawn beside 6G until 24 December 2026.
 # S25D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
 #   least five species in CF453 (scripts/core/lipid_classes.R). All lipids count, not only those with a sex bias in FCG.
 #   BH over the classes shown.
@@ -174,9 +175,9 @@ sbd_points <- function(d, x_SD, x_WD, ...) {
     data.frame(x = x_WD, y = d$WD, low = d$WD_low, high = d$WD_high, diet = "WD", ...))
 }
 
-# Three plots of one form, SD open and WD filled. Left two: mean male-minus-female difference of the features that are
-# male- or female-biased in FCG. Right: how many of all lipids differ between the sexes here, males counted upwards and
-# females downwards, so that all three read as the same comparison. The counts were stacked bars until 24 December 2026.
+# SD open and WD filled: mean male-minus-female difference of the features that are male- or female-biased in FCG. A
+# third plot, the number of lipids that differ between the sexes, was dropped on 24 December 2026 (James): it repeated
+# the lipid plot, as a count that depends on the q cut-off and carries no test. Its numbers are in the text.
 sbd_panel_6g <- function(result) {
   colours <- sbd_sex_colours()
   main <- result$main[result$main$quantity != "half the gap", ]
@@ -185,38 +186,24 @@ sbd_panel_6g <- function(result) {
   tests <- result$main[result$main$quantity == "half the gap", ]
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
   heads <- stats::setNames(paste(format(tests$features, big.mark = ",", trim = TRUE), tolower(tests$set)), tests$set)
-  counts <- result$sex_biased_lipids
-  counts <- data.frame(x = counts$diet, y = ifelse(counts$higher_in == "male", 1, -1) * counts$lipids, low = NA_real_, high = NA_real_,
-    diet = counts$diet, set = sprintf("%d lipids", nrow(result$body_weight)), sex = counts$higher_in)
-  range <- c(-1.05, 1.5); scale <- 330
-  stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2 &&
-    max(abs(counts$y)) < 1.2 * scale)
+  range <- c(-1.05, 1.5)
+  stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
   names <- data.frame(set = tests$set[1L], x = 1.5, y = c(.74, -.9), sex = c("male", "female"), label = c("Male-biased", "Female-biased"))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
-  draw <- function(d) {
-    d$fill <- ifelse(d$diet == "SD", "white", colours[d$sex])
-    ggplot2::ggplot(d, ggplot2::aes(x, y, colour = sex)) +
-      ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
-      ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
-      ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35, na.rm = TRUE) +
-      ggplot2::geom_point(ggplot2::aes(fill = fill), shape = 21, size = 2, stroke = .45) +
-      ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
-      ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
-      msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7, "bold")
-  }
-  left <- draw(points) + ggplot2::facet_wrap(~set, labeller = ggplot2::as_labeller(heads)) +
+  points$fill <- ifelse(points$diet == "SD", "white", colours[points$sex])
+  ggplot2::ggplot(points, ggplot2::aes(x, y, colour = sex)) +
+    ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
+    ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
+    ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35) +
+    ggplot2::geom_point(ggplot2::aes(fill = fill), shape = 21, size = 2, stroke = .45) +
+    ggplot2::facet_wrap(~set, labeller = ggplot2::as_labeller(heads)) +
     text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE) +
     text(data = names, ggplot2::aes(label = label)) +
+    ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "**Male \u2212 female**<br>(log2)")
-  right <- draw(counts) + ggplot2::facet_wrap(~set) +
-    text(ggplot2::aes(label = abs(y), vjust = ifelse(y > 0 & diet == "WD", -.95, 1.95))) +
-    ggplot2::scale_y_continuous(limits = range * scale, breaks = c(-300, -150, 0, 150, 300),
-      labels = function(v) ifelse(v %in% c(-300, 0, 300), abs(v), ""), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "**Sex-biased lipids**<br>(number)")
-  # Both plots keep msp_theme()'s 2 mm margin, so patchwork's own wrapper margin is taken off (24 December 2026).
-  patchwork::wrap_plots(left, right, widths = c(2.05, 1)) +
-    patchwork::plot_annotation(theme = ggplot2::theme(plot.margin = ggplot2::margin()))
+    ggplot2::labs(x = NULL, y = "**Male \u2212 female**<br>(log2)") +
+    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7, "bold")
 }
 
 sbd_panel_s19d <- function(result) {
@@ -280,10 +267,9 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 238 x 130 pt, the size FCGL_Fig6.ai has held this link at since before the 227 x 119 pt version of earlier on
-  # 24 December 2026, so the panel updates in place. The 11 pt that version gave back are used by the plots.
+  # 172 x 130 pt since 24 December 2026; the width of the dropped third plot goes to 6H beside it (400 x 158 pt).
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"),
-    msp_page_mm(238), msp_page_mm(130))
+    msp_page_mm(172), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the

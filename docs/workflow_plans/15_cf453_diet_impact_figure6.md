@@ -212,7 +212,7 @@ passes 170 check groups.
 `scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet, and in which lipid
 classes.
 
-**6G, left.** The gonadal sex-biased features of the FCG cohort (q ≤ 0.05) are measured in CF453: 4,097 hepatocyte genes
+**6G.** The gonadal sex-biased features of the FCG cohort (q ≤ 0.05) are measured in CF453: 4,097 hepatocyte genes
 (TMM log2 CPM of whole-hepatocyte pseudobulks) and 427 lipids, matched by name. The panel shows the mean male-minus-female
 log2 difference of the FCG male-biased and of the FCG female-biased features on each diet. The tested quantity is half the gap
 between them, so a shift of all features towards one sex cancels out. Selecting in another cohort avoids regression to the mean.
@@ -225,7 +225,7 @@ between them, so a shift of all features towards one sex cancels out. Selecting 
 The result holds for genes with FCG |t| > 4 (p = 0.004), for log-normalised expression (p = 0.020) and without
 triglycerides (p = 0.004).
 
-**6G, right.** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
+**Text only (drawn as the right half of 6G until 24 December 2026).** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
 554 on WD (361 higher in males), 258 on both.
 
 **S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 6J. The change is

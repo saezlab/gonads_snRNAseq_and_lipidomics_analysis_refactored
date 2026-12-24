@@ -247,6 +247,10 @@ gls_panel_6i <- function(result) {
 # triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
 # are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
 gls_6j_cap <- 15
+# Half width and height are in the data units of the plot; `up` turns the point upwards.
+gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
+  x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
+  y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
 gls_panel_6j <- function(classes, class_order) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
@@ -263,9 +267,7 @@ gls_panel_6j <- function(classes, class_order) {
   cell <- c(17.3, 21.5); half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
   d$label_x <- d$x + ifelse(d$value == 0, 0, (half + .5) / cell[1L])
   d$mark_x <- d$x - (digits / 2 + .5) / cell[1L]
-  triangle <- function(x, y, up, id, ink) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
-    x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)) / cell[1L],
-    y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)) / cell[2L])
+  triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
   marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
@@ -301,13 +303,14 @@ gls_panel_6j <- function(classes, class_order) {
 
 # Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
 # A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
+# The sign of r is a drawn triangle beside its size, as in 6J, but here up is a positive r and down a negative one.
 gls_panel_6k <- function(shown, width = 205, height = 66) {
   content <- 49.2; step <- 4.15; colours <- gls_colours()
   extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
   gap <- (width - 4 * content - sum(extra)) / 3
   stopifnot(gap >= 1.2)
   lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
-  sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: "−.78" at 7 pt is 4.9 mm wide
+  sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: a triangle and ".78" at 7 pt are 4.9 mm wide
   tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- lefts[[e$context[1L]]]
@@ -325,7 +328,16 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
   stopifnot("A line of Figure 6K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
     all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
-  cells$text <- sub("0.", ".", sub("-", "−", sprintf("%.2f", cells$r), fixed = TRUE), fixed = TRUE)
+  # A cell that rounds to .00 carries the number alone.
+  cells$text <- sub("0.", ".", sprintf("%.2f", abs(cells$r)), fixed = TRUE)
+  cells$ink <- ifelse(abs(cells$r) >= .5, "white", "black")
+  pt <- 25.4 / 72; half <- 1.7 * pt; tall <- 3.3 * pt; digits <- 9.8 * pt; space <- .9 * pt
+  signed <- cells[abs(round(cells$r, 2)) > 0, ]
+  cells$text_x <- cells$x + ifelse(abs(round(cells$r, 2)) > 0, half + space / 2, 0)
+  marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
+  points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
+  stopifnot("A triangle of Figure 6K points against the sign of its r" = all(points_up == (signed$r > 0)),
+    "The triangle and number of Figure 6K are wider than their cell" = 2 * half + space + digits < 5.55)
   titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
   heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
@@ -333,11 +345,13 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   stopifnot("No room for the line key of Figure 6K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
   key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
     label = c("Positive r", "Negative r"))
+  key_marks <- gls_triangle(key$x + 6.2, key$y, c(TRUE, FALSE), 1:2, "black", half, tall)
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
     ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 14.4, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
     ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5.55, height = step - .25) +
-    text(data = cells, ggplot2::aes(x, y, label = text), colour = ifelse(abs(cells$r) >= .5, "white", "black"), size = 7) +
+    text(data = cells, ggplot2::aes(text_x, y, label = text), colour = cells$ink, size = 7) +
+    ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
     text(data = d, ggplot2::aes(left + 14.9, y, label = lipid_label), hjust = 0, size = 7) +
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
@@ -346,7 +360,8 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
     # Line key as in Figure 5D, in the space under the shortest list.
     ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
-    text(data = key, ggplot2::aes(x + 6, y, label = label), hjust = 0, size = 7) +
+    ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
+    text(data = key, ggplot2::aes(x + 7.5, y, label = label), hjust = 0, size = 7) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +
     ggplot2::scale_linetype_manual(values = c(positive = "solid", negative = "22"), guide = "none") +
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()

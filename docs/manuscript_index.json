@@ -1124,7 +1124,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
       ],
-      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (427) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The right-hand plot counts Workflow 15 lipids with a sex difference at q <= 0.05 on each diet, higher in males upwards and higher in females downwards. Only the feature set is gonadal: it is chosen by gonadal sex bias in the FCG cohort. The differences measured on each diet are CF453 male-minus-female (recorded-sex) differences, and CF453 is an F1 hybrid cohort (M. m. castaneus x C57BL/6J), not Four Core Genotypes, so they cannot be attributed to gonads rather than sex chromosomes."
+      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (427) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. sex_biased_lipids.csv counts Workflow 15 lipids with a sex difference at q <= 0.05 on each diet; the text quotes it, and the plot of it was dropped on 24 December 2026. Only the feature set is gonadal: it is chosen by gonadal sex bias in the FCG cohort. The differences measured on each diet are CF453 male-minus-female (recorded-sex) differences, and CF453 is an F1 hybrid cohort (M. m. castaneus x C57BL/6J), not Four Core Genotypes, so they cannot be attributed to gonads rather than sex chromosomes."
     },
     {
       "refs": [
@@ -1147,7 +1147,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below, SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named and at full colour. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named and at full colour. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
       "producer": "6BE_revised"
     },
     {

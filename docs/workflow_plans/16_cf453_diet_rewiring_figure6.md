@@ -406,7 +406,7 @@ The mean stays above chance with rank correlations, log2 CPM, without triglyceri
 **Change.** No block changes between diets more than expected when the diet labels are reassigned (all 3,432 reassignments;
 p = 0.16 to 0.64). With seven mice per group this does not show that nothing changes.
 
-**6K, links.** Stable: uncorrected p <= 0.05 on both diets in the same direction (71 links, 48 expected by chance, p = 0.073).
+**6K, links.** Since 24 December 2026 a tile gives |r| with a drawn triangle for the sign (up, positive). Stable: uncorrected p <= 0.05 on both diets in the same direction (71 links, 48 expected by chance, p = 0.073).
 The excess is in males (pericentral 32 against 16, p = 0.060; periportal 25 against 9, p = 0.041); in females the number is no higher
 than by chance (7 against 10, 7 against 12). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
 single correlation passes BH q <= 0.05.

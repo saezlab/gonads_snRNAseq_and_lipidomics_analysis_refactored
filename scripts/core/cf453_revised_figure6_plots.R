@@ -113,7 +113,6 @@ cf6_revised_plot_c <- function(data) {
   note <- data.frame(column = first - .3, y = 10.5, sex = factor("Female", sexes),
     label = sprintf("Named: %d of %d genes, q \u2264 0.05", nrow(named), nrow(genes)))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
-  strips <- stats::setNames(sprintf("<span style='color:%s'>**%s**</span>", GONADAL_COLORS[c("Ovaries", "Testes")], sexes), sexes)
   ggplot2::ggplot(lines) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
@@ -122,7 +121,8 @@ cf6_revised_plot_c <- function(data) {
     ggplot2::geom_point(data = key, ggplot2::aes(column, y, fill = fill), colour = "black", shape = 21, size = 1.4, stroke = .4) +
     text(data = key, ggplot2::aes(column + .7, y, label = label), hjust = 0) +
     text(data = note, ggplot2::aes(column, y, label = label), hjust = 0) +
-    ggplot2::facet_wrap(~sex, ncol = 1, strip.position = "right", labeller = ggplot2::as_labeller(strips)) +
+    # The rows carry no names (James, 24 December 2026); the legend says females are on top.
+    ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_x_continuous(breaks = named$column, expand = ggplot2::expansion(add = .8),
       labels = sprintf("<span style='color:%s'>*%s*</span>", cf6_revised_colours[named$context], named$gene)) +
@@ -131,8 +131,7 @@ cf6_revised_plot_c <- function(data) {
     ggplot2::labs(x = NULL, y = "**Zonation** bias (t-value)") +
     msp_theme(8) + msp_markdown_titles("y") +
     ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, angle = 90, hjust = 1, vjust = .5),
-      strip.background = ggplot2::element_blank(), strip.clip = "off",
-      strip.text.y.right = ggtext::element_markdown(size = 8, angle = 270),
+      strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
       panel.spacing.y = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
