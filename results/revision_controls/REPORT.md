@@ -427,14 +427,18 @@ left out rather than approximated.
 | File | Shape | Supplies |
 |---|---|---|
 | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | 24 wells | TMM log2 CPM per well; all targeted transcripts forced through the expression filter |
-| `data/metabolomics/enzyme_knockdown/*` | 744 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
+| `data/metabolomics/enzyme_knockdown/*` | 758 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
 
 ### Plan, fixed before results
 
 Four prespecified target-set pairings, taken from the repository's own enzyme
 chain tests, not invented here: Cers6 to C16:0 N-acyl sphingolipids (10 lipids
-in set), Sgms1 to SM (33), Scd1 to 16:1/18:1 chain-resolved glycerolipids (251),
-and the Elovl1 arm (siElovl3) to C22-C26 species (247). **Elovl6 was skipped**:
+in set), Sgms1 to SM (32), Scd1 to 16:1/18:1 chain-resolved glycerolipids (255),
+and the Elovl1 arm (siElovl3) to C22-C26 species (258). The membership rules are
+the repository's and are unchanged; the counts are what those rules select from
+the panel, so they moved with the 24 December repair — 33, 251 and 247 on the
+pre-repair panel, the SM set losing `SM(32:1;O2)`, which that repair merges into
+`SM(18:1;O2/14:0)` as one compound. **Elovl6 was skipped**:
 it has no prespecified lipid set anywhere in the repository or the task brief,
 and inventing one after seeing the data is exactly what the ground rules forbid.
 
