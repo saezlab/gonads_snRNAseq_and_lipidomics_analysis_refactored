@@ -58,7 +58,7 @@ mouse_lipidome_panel <- function(table, bars, surma, fcg) {
   plot <- patchwork::wrap_plots(plot_level("species", "Species level"), plot_level("class", "Class level"), nrow = 1)
   msp_panel(plot, list(points = points, statistics = statistics, soares_bars = bars,
     surma_roster = surma$roster, surma_species_fits = surma$species, surma_class_fits = surma$classes,
-    fcg_roster = fcg$roster, fcg_fit_audit = fcg$audit), 176, 99)
+    fcg_roster = fcg$roster, fcg_fit_audit = fcg$audit), 176, 95)
 }
 
 mouse_cohort_panels <- function(input, panels, overrides = character()) {
