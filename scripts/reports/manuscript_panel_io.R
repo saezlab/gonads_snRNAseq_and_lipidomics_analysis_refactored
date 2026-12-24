@@ -278,15 +278,19 @@ msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
       inherit.aes = FALSE, family = manuscript_panel_font, size = size, size.unit = "pt", vjust = -.35))
 }
 
-# P values as in the first-submission panels: italic p, two significant figures, and
-# "1.1 × 10^-6" rather than "1.1e-06" below 0.001. Returns plotmath; draw with parse = TRUE.
+# P values as in the first-submission panels: italic p, two significant figures, and the whole value
+# on one baseline, at one size. Until 24 December 2026 anything below 0.001 was written
+# "1.1 %*% 10^-6", and R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
+# that put the exponent on the page at 4.9 pt, under the MSP_TEXT_PT floor, and it is a superscript,
+# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 4A
+# prints "p = 1.1e-06" (cohort_panels_fcg.R builds it with the same formatC), and the 18 December
+# style pass replaced Figure 6F's plotmath y title with a plain "-log10(BH q)" for the same reason.
+# So the exponent is written inline here too. Still plotmath, for the italic p; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
   vapply(p, function(x) {
     if (is.na(x)) return('""')
     if (x >= .001) return(sprintf('italic(p) == "%s"', format(signif(x, 2), scientific = FALSE)))
-    e <- floor(log10(x)); m <- signif(x / 10^e, 2)
-    if (m >= 10) { m <- m / 10; e <- e + 1 }
-    sprintf('italic(p) == "%s" %%*%% 10^%d', format(m, nsmall = 1), e)
+    sprintf('italic(p) == "%s"', formatC(x, digits = 2, format = "g"))
   }, "")
 }
 

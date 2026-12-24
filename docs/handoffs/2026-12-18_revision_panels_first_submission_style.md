@@ -65,6 +65,20 @@ python -I scripts/core/gdx_rna_fish/figure_4b_gdx.py results/runs/workflow23_gdx
 - Other remaining differences from the first submission are in the Illustrator layer (wedge artwork and
   panel titles; see the 16 December typography note).
 
+**Note added 24 December 2026: the human caution above and in "Confidence bands above the points"
+no longer holds, and the text is kept only as the record of what was seen in December.** The human
+fit never was run-to-run random: there is no seed, sampling or iterative random start anywhere in it,
+only limma-voom with `duplicateCorrelation`. The whole of the movement was `voom()`'s `adaptive.span`,
+whose default changed from FALSE to TRUE in limma 3.66.0; d5b2dae9 (23 December 2026) pins it to FALSE
+at every call. Measured here on 24 December: `--cohort=human` rendered twice in one checkout gives all
+sixteen output files byte-identical, and against the tracked limma 3.68.5 tables the concordance
+summary, age comparison, donor roster and public ledger are byte-identical while the 332,496 matched
+gene statistics agree to 3.3e-13 (mouse_t exactly). **2K and S9B are therefore unblocked, and so is 2J:
+all three re-render byte-identical to their shelf PDFs**, so they can be regenerated whenever a change
+calls for it, with no risk to their plotted values. They were not regenerated on 24 December because
+nothing about them needed to change. S8A and S8B belong to the `p14` cohort, not the human one; the
+12 December note that their coordinates move slightly is a separate question and is untouched by this.
+
 ## Main-figure panels to replace in Illustrator
 
 `results/figure_panels/`: Figure1/Figure1J.pdf, Figure1/Figure1K.pdf, Figure1/Figure1L.pdf, Figure4/Figure4A.pdf, Figure4/Figure4B.pdf, Figure4/Figure4C.pdf, Figure4/Figure4D.pdf, Figure4/Figure4H.pdf, Figure5/Figure5A.pdf, Figure5/Figure5C.pdf,

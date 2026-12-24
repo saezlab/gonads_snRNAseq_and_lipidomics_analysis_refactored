@@ -58,9 +58,10 @@ binding_overlap_panel <- function(result) {
   s$facet <- factor(s$receptor, levels = c("AR", "ERa"), labels = c("AR", "ERα"))
   s$effect_label <- ifelse(s$set == "all", sprintf("%.1f%%", s$pct), sprintf("%.1f%%\n%.2f×", s$pct, s$fold))
   significant <- s[s$set != "all", ]
-  exponent <- floor(log10(significant$fisher_p))
-  significant$p_label <- sprintf("italic(p) == %.1f %%*%% 10^%d",
-    significant$fisher_p / 10^exponent, exponent)
+  # msp_p_plotmath() rather than a second copy of the same construct here: this one wrote the
+  # exponent as plotmath "10^-51", which R draws at 0.7 em - 4.5 pt against the 6.4 pt these rotated
+  # labels are given - and which Illustrator opens as loose pieces (24 December 2026).
+  significant$p_label <- msp_p_plotmath(significant$fisher_p)
   colors <- get_color_palette("gonadal")
   plot <- ggplot2::ggplot(s, ggplot2::aes(set, pct, fill = set)) +
     ggplot2::geom_hline(data = s[s$set == "all", ], ggplot2::aes(yintercept = pct),

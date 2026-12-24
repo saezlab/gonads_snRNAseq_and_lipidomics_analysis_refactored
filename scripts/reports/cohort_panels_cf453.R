@@ -94,10 +94,14 @@ cf453_phenotype_stats <- function(per_mouse, metrics) {
 cf453_phenotype_metrics <- c(pathology_score = "Pathology score", body_weight = "Body weight (g)",
   liver_weight = "Liver weight (g)")
 
-# Two significant figures throughout (0.0020, not 0.002); below 0.001 as a power of ten (plotmath).
+# Two significant figures throughout (0.0020, not 0.002); below 0.001 in plain exponent notation.
 cf453_p_text <- function(p) {
   if (p >= .001) return(formatC(signif(p, 2), digits = 2, format = "fg", flag = "#"))
-  e <- floor(log10(p)); sprintf("%.1f × 10^%d", p / 10^e, e)
+  # Written out rather than as "9.6 × 10^-4": the caller turned the exponent into a plotmath
+  # superscript, which R draws at 0.7 em - 4.9 pt against this title's 7 pt - and which Illustrator
+  # opens as loose pieces, the same objection the subscript below answers. The first submission
+  # writes these values plainly ("p = 1.01e-06", "p = 1.53e-12"), as msp_p_plotmath() now does.
+  formatC(p, digits = 2, format = "g")
 }
 
 # One phenotype per panel (6B body weight, 6C liver weight, 6E pathology score) in the Figure 3E/3I box
@@ -117,11 +121,10 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
   tests$label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', vapply(tests$p_value, cf453_p_text, character(1))))
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
-  p_int <- strsplit(cf453_p_text(stats$p_diet_sex_interaction), " × 10\\^")[[1]]
-  # No subscript: plotmath subscripts fall apart into separate text objects in Illustrator.
-  title <- if (length(p_int) == 2L) {
-    bquote("Diet" %*% "sex" ~ italic(p) == .(p_int[1]) %*% 10^.(as.integer(p_int[2])))
-  } else bquote("Diet" %*% "sex" ~ italic(p) == .(p_int[1]))
+  # No subscript and no superscript: plotmath sub- and superscripts fall apart into separate text
+  # objects in Illustrator, and an exponent is drawn at 0.7 em, which put 4.9 pt on a 7 pt title
+  # (24 December 2026). cf453_p_text() writes the whole value on one baseline at one size.
+  title <- bquote("Diet" %*% "sex" ~ italic(p) == .(cf453_p_text(stats$p_diet_sex_interaction)))
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
     ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
