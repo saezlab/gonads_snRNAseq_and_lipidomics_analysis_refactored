@@ -323,7 +323,11 @@ def build(check=False, shared=False):
         workflows, registry["paths"]["current_root"], shared_inventory)
     manuscript_text = MANUSCRIPT_SPEC.read_text(encoding="utf-8")
     manuscript = json.loads(manuscript_text)
-    snapshot, source_count = code_snapshot(spec["workflows"], inventory)
+    # The snapshot is recorded in docs/manuscript_index.json, which is tracked, so it
+    # must be reproducible from tracked content alone. Untracked work in progress is
+    # deliberately excluded here: folding it in makes a local build disagree with CI,
+    # which only ever sees what was committed.
+    snapshot, source_count = code_snapshot(spec["workflows"], tracked - git_files("--deleted"))
     snapshot_changed = manuscript.get("code_snapshot") != snapshot
     if check:
         assert not snapshot_changed, (
