@@ -176,14 +176,39 @@ FIG1I_BOXES <- data.frame(top = c(0, 39.9649, 82.1291, 113.594),
   height = c(29.2, 30.835, 20.659, 22.672), ry = c(1.574, 1.852, 1.913, 1.614), rx = 2.836)
 FIG1I_ARROWS <- data.frame(from = c(33.2961, 74.4609, 106.9256), to = c(36.8711, 78.0359, 110.5006))
 
-# label is filled in from the recomputed numbers; baseline and face are the artwork's.
+# label is filled in from the recomputed numbers; face and box are the artwork's. The baselines are
+# NOT taken one by one from the artwork any more. James, 24 December 2026: "in 1I and 2H please make
+# the text within each box formatted/spaced the same way.. the third box has bigger gaps between
+# lines". They were right: the artwork sets box 3 on a 7.2 pt line and box 2 on 5.5123 and 5.6597,
+# against 5.202 everywhere else, so the same two-line run reads looser in one box than another. One
+# rule now sets every gap: 5.892 pt below a bold heading, 5.202 pt between any other two lines, both
+# the dominant measured values in FCGL_Fig1.ai. Each box's block is then re-centred on the midpoint
+# the artwork gave it (FIG1I_BOXES$centre), so the boxes keep their position, height and balance and
+# the page does not change size. Boxes 1 and 4 already followed the rule and come out unmoved; the
+# last line of box 2 rises 0.768 pt and box 3's two lines close up by 2.0 pt around their midpoint.
+FIG1I_GAP_HEAD <- 5.892                                      # bold heading to the line below it
+FIG1I_GAP_LINE <- 5.202                                      # any other line to the line below it
 FIG1I_LINES <- data.frame(
-  baseline = c(7.7985, 13.6905, 18.8925, 24.0945, 48.7633, 54.6553, 60.1676, 65.8273,
-    91.3375, 98.5375, 120.8468, 126.7388, 131.9408),
+  box = c(1L, 1L, 1L, 1L, 2L, 2L, 2L, 2L, 3L, 3L, 4L, 4L, 4L),
   face = c("bold", rep("plain", 3L), "bold", rep("plain", 3L), rep("plain", 2L), "bold", rep("plain", 2L)),
   slot = c("mouse_head", "mouse_cohort", "mouse_mice", "mouse_species", "human_head", "human_source",
     "human_donors", "human_species", "match_first", "match_second", "contrast_head",
     "contrast_sex", "contrast_menopause"), stringsAsFactors = FALSE)
+
+# The midpoint between a box's first and last baseline in FCGL_Fig1.ai, which the regularised block
+# keeps: box 1 (7.7985, 24.0945), box 2 (48.7633, 65.8273), box 3 (91.3375, 98.5375), box 4
+# (120.8468, 131.9408). This is the only thing the per-line artwork baselines are still used for.
+FIG1I_BOXES$centre <- c(15.9465, 57.2953, 94.9375, 126.3938)
+
+# The baselines, in artwork points, from the one spacing rule above.
+fig1i_baselines <- function(lines = FIG1I_LINES, boxes = FIG1I_BOXES) {
+  gap <- ifelse(lines$face == "bold", FIG1I_GAP_HEAD, FIG1I_GAP_LINE)
+  unlist(lapply(split(seq_len(nrow(lines)), lines$box), function(i) {
+    # The gap belongs to the line above, so the first line of a box starts the run at zero.
+    offset <- cumsum(c(0, gap[i][-length(i)]))
+    boxes$centre[lines$box[i[1L]]] - max(offset) / 2 + offset
+  }), use.names = FALSE)
+}
 
 fig1i_labels <- function(numbers) {
   count <- function(x) formatC(x, format = "d", big.mark = ",")
@@ -207,6 +232,7 @@ fig1i_panel <- function(numbers) {
   centre <- left + FIG1I_CENTRE * k
 
   lines <- FIG1I_LINES
+  lines$baseline <- fig1i_baselines(lines)
   lines$label <- unname(fig1i_labels(numbers)[lines$slot])
   lines$width <- vapply(seq_len(nrow(lines)), function(i)
     msp_width_pt(lines$label[i], FIG1I_TEXT_PT, lines$face[i]), numeric(1L))
@@ -218,9 +244,14 @@ fig1i_panel <- function(numbers) {
     "Figure 1I's drawing fits its page" =
       max(FIG1I_BOXES$top + FIG1I_BOXES$height) * k + 2 * FIG1I_MARGIN_PT <= FIG1I_PAGE[4L] &&
       width + 2 * FIG1I_MARGIN_PT <= FIG1I_PAGE[3L],
-    "Figure 1I's text stays on its baselines, inside the boxes" =
-      all(vapply(lines$baseline, function(b) any(b > FIG1I_BOXES$top & b < FIG1I_BOXES$top + FIG1I_BOXES$height),
-        logical(1L))))
+    # Stronger than it was: each line has to sit inside the box it belongs to, with room for the cap
+    # height above the first baseline, so a regularised block that outgrew its box stops here.
+    "Figure 1I's text stays inside its own box" =
+      all(lines$baseline - 4.3 > FIG1I_BOXES$top[lines$box] &
+        lines$baseline < (FIG1I_BOXES$top + FIG1I_BOXES$height)[lines$box]),
+    "Figure 1I's lines are spaced by the panel's two gaps and nothing else" =
+      all(round(diff(lines$baseline)[diff(lines$box) == 0L], 4L) %in%
+        round(c(FIG1I_GAP_HEAD, FIG1I_GAP_LINE), 4L)))
 
   boxes <- do.call(rbind, lapply(seq_len(nrow(FIG1I_BOXES)), function(i) {
     box <- FIG1I_BOXES[i, ]
