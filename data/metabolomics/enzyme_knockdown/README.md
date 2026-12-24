@@ -1,6 +1,6 @@
 # Enzyme-knockdown lipidomics in primary hepatocytes (CSB334)
 
-Input of [Workflow 07](../../../docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
+Input of [Workflow 07](../../../docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s13ab)
 `--enzyme-kd-only` (Figure S13A–B, the knockdown component of Table S15).
 
 **Design.** Hepatocytes from two wild-type female C57BL/6J mice, pooled and plated at
@@ -17,7 +17,7 @@ knockdown. Sample and contrast labels keep the name of the siRNA as ordered (`El
 **Delivery.** `20261111_Lipidomics_Hepatocytes_Exp2.tar` from the lipidomics core
 facility, received 11 December 2026 (271,742,464 bytes, SHA-256
 `4cad591adf57c2583421699c380e82ce532654f4f550f98e7d514e4c8e44ced5`; kept on the
-DO-0012 analysis share under `fcgl_paper/archive_20261209/primary_heps_lipidomics/`). It
+DO-0012 analysis share under `fcgl_paper/misc/data/primary_heps_lipidomics/`). It
 holds one zip per ion mode:
 
 | Zip | Bytes | SHA-256 |
@@ -60,17 +60,21 @@ curated tables match to the byte - so nothing positive-mode was reprocessed and 
 positive-mode result changed when the negative half was ingested. That was checked, not
 assumed.
 
-747 positive-mode and 528 negative-mode features, the same 24 wells and 7 QC injections in
-each. As for CSB334, only the three curated tables per mode are tracked here (TIC- and
-BMIS-normalised and raw); the per-contrast figures in the delivery are not, being derivable.
-CRLF line endings were converted to LF on import.
+757 positive-mode and 538 negative-mode features, the same 24 wells in both, and 9 QC
+injections in positive mode against 7 in negative. As for CSB334, only the three curated
+tables per mode are tracked here (TIC- and BMIS-normalised and raw); the per-contrast figures
+in the delivery are not, being derivable. CRLF line endings were converted to LF on import.
 
-**The two modes are fitted separately and never pooled.** Each acquisition has its own
-internal standards, QC injections and dynamic range, so a lipid named in both carries one
-row per mode. Negative mode is where the acidic phospholipids live - PA, PI, PS, PG - and
-cardiolipin; positive mode carries the neutral lipids, TG and DG above all.
+**The two modes are merged and deduplicated, as for every other lipidomics data set here**
+(James, 21 December 2026; the first fit, earlier that day, kept them apart).
+[Workflow 49](../../../docs/workflow_plans/49_lipid_feature_dedup.md) keeps one row per compound,
+from the ion with the higher pooled-QC mean, and turns the 1,295 delivered features into 847;
+the 48 of excluded classes then leave 799 lipids in the fit. The `ion_mode` column of the
+results names the mode each value came from. Negative mode is where the acidic phospholipids
+live - PA, PI, PS, PG - and cardiolipin; positive mode carries the neutral lipids, TG and DG
+above all.
 
-**Status.** Both modes ingested and fitted (21 December 2026):
+**Status.** Both modes ingested, merged and fitted (21 December 2026):
 `scripts/reports/csb336_lipidomics_fit.R` (renamed from `csb336_positive_mode_fit.R`),
 Figure S16A, and the prespecified directional test in
 `scripts/reports/csb336_prespecified_readouts.R`.
