@@ -453,7 +453,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
         "support/FCGL_Xenium_Panel.csv"
       ],
-      "note": "All_Hepatocytes_Sex from the retained Xenium sex-DE workbook supplies log fold changes and adjusted p values for the gdg panel genes. Workflow 10 rebuilds the sheet from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 2F from that run with --input-root: 79 of the 81 gdg genes have adjusted p < 0.05, and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).",
+      "note": "All_Hepatocytes_Sex from the retained Xenium sex-DE workbook supplies log fold changes and adjusted p values for the gdg panel genes. James, 24 December 2026: \"can 2F please have the same curved threshold lines as B-C volcanos\". The square gate is now msp_volcano()'s curve, in this panel's rotated axes, with the same two constants; its asymptote is the 0.5 fold-change cut-off the panel already used, so it tightens the old rule rather than replacing it, and in this data it changes no call at all - 66 of the 81 genes are significant either way. Workflow 10 rebuilds the sheet from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 2F from that run with --input-root: 79 of the 81 gdg genes have adjusted p < 0.05, and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -4532,7 +4532,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "fe4facfa66dcdeed6dcf49cdc930e236546a3b5cfbe5d7321499dd82b8aa41ee"
+      "saved_manuscript_panels": "11bc2496c5f99de03ca7560b13737953d66e0cb69264cfd3e4434a7f00b6936f"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

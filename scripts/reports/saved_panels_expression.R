@@ -288,7 +288,17 @@ msp_xenium <- function(panel, io, paths) {
   if (panel == "2F") {
     d$plot_effect <- pmax(-5, pmin(5, d$logfoldchanges))
     d$plot_logq <- pmin(200, -log10(pmax(d$pvals_adj, .Machine$double.xmin)))
-    d$group <- ifelse(d$pvals_adj < .05 & abs(d$logfoldchanges) > threshold,
+    # James, 24 December 2026: "can 2F please have the same curved threshold lines as B-C volcanos".
+    # msp_volcano()'s gate, in this panel's own rotated axes: the significance axis runs across and the
+    # fold change up, so the curve is read as x = gate(y) rather than y = gate(x). The function is the
+    # one volcano_nice() uses and 2B and 2C draw, with the same two constants - the 0.05 significance
+    # line and an asymptote at the fold-change cut-off. In msp_volcano that asymptote is a tenth of the
+    # effect axis, which here is 5, so it is 0.5: the same number this panel already used as its
+    # straight cut-off, and the curve is therefore a tightening of the old rule rather than a different
+    # one. Nothing passes now that did not pass before; genes just over 0.5 with a marginal q drop out.
+    gate_p <- -log10(.05)
+    gate <- function(f) abs(gate_p - 1 + abs(f) / (abs(f) - threshold))
+    d$group <- ifelse(abs(d$logfoldchanges) > threshold & d$plot_logq > gate(d$logfoldchanges),
       ifelse(d$logfoldchanges < 0, "Ovaries", "Testes"), "Other")
     examples <- d[d$group != "Other", ]
     examples$label_effect <- numeric(nrow(examples))
@@ -303,13 +313,28 @@ msp_xenium <- function(panel, io, paths) {
     }
     d$labelled <- d$gene %in% examples$gene
     d <- d[order(d$group != "Other"), ]
-    gate <- data.frame(x = rep(c(206, -log10(.05), -log10(.05)), 2L), y = c(-threshold, -threshold, -5.1, threshold, threshold, 5.1),
-      side = rep(c("Ovaries", "Testes"), each = 3L))
+    # The curve is drawn from the fold change at which it crosses x = 206, where the old right-angle
+    # gate began, out to the top and bottom of the frame, so it spans the panel without being cut.
+    # Solving gate(f) = 206 for f: f = k * threshold / (k - 1) with k = 206 - gate_p + 1.
+    gate_start <- local({ k <- 206 - gate_p + 1; k * threshold / (k - 1) })
+    fold <- seq(gate_start, 5.1, length.out = 500L)
+    gate_curve <- data.frame(x = c(gate(rev(fold)), gate(fold)), y = c(-rev(fold), fold),
+      side = rep(c("Ovaries", "Testes"), each = length(fold)))
+    stopifnot(
+      "Figure 2F's gate starts at the right-hand edge the old square gate started at" =
+        abs(max(gate_curve$x) - 206) < .5,
+      "Every gene Figure 2F colours is on the significant side of its own gate" =
+        all(d$plot_logq[d$group != "Other"] > gate(d$logfoldchanges[d$group != "Other"])),
+      "Figure 2F's curved gate admits no gene the straight cut-offs rejected" =
+        all(d$pvals_adj[d$group != "Other"] < .05))
     # Bold: the genes whose Xenium images are shown in Figure 2G.
     examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "Nipal1", "C8a", "Slco1a1"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
-      # Solid outline of the two significant regions, drawn exactly at the cut-offs (|logFC| > 0.5, q < 0.05).
-      ggplot2::geom_path(data = gate, ggplot2::aes(x, y, group = side), inherit.aes = FALSE, colour = "grey20", linewidth = .25) +
+      # The curved gate, in the weight and colour Figures 2B and 2C draw theirs (msp_volcano's
+      # first_submission branch: solid black at 70 per cent, 0.6 pt), so the three volcanoes of
+      # Figure 2 carry one line.
+      ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
+        colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.6)) +
       ggplot2::geom_point(size = 1.1) +
       ggplot2::geom_segment(data = examples, ggplot2::aes(x = 145, y = label_effect, xend = plot_logq, yend = plot_effect), linewidth = .23) +
       ggplot2::geom_text(data = examples, ggplot2::aes(x = 141, y = label_effect, label = gene, fontface = face), size = 7,
