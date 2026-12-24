@@ -39,6 +39,16 @@ csb177_37**. Those three are in no analysis in the paper.
 E-MTAB-17108 currently holds the 22 vehicle mice (sham and gonadectomised). The deposit still to be
 made therefore covers **19 hormone-treated mice**: the 22 hormone-arm animals minus those three.
 
+## The Methods sentences (agreed by James, 24 December 2026; landed as a tracked suggestion)
+> Males housed in groups removed one another's pumps, and six of the 21 males, but no female, were
+> found without a pump at collection. All six were excluded from every comparison involving hormone
+> supplementation, leaving 38 mice (Table S10). Comparisons of sham-operated with gonadectomized
+> vehicle-treated mice retain them, since no hormone was intended for a vehicle animal and the
+> comparison controls for the surgery.
+
+The cohort is 21 males and 23 females. No female lost a pump. The six males are two m_s_v, one
+m_g_v, one m_g_e and two m_g_t: three vehicle and three hormone, which is why the rule splits.
+
 ## The manuscript
 Both rules and the reason are stated in the Methods and nowhere else in the paper (James, 24
 December 2026: "that kind of detail can easily be in the Methods and nowhere else"). Legends,
