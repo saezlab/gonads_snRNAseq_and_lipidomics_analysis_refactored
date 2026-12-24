@@ -1505,7 +1505,7 @@
         "Prespecified Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.",
         "Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11.",
         "--enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels.",
-        "--lipid-treatment-only reuses the CSB334 reader, merge and chain annotation with the CSB335 expected counts, fits each lipid arm against vehicle with the same four-replicate-set block, and looks up each applied species by canonical name. LPS(18:0) is not detected in either ion mode."
+        "--lipid-treatment-only reuses the CSB334 reader, merge and chain annotation with the CSB335 expected counts, fits each lipid arm against vehicle with the same four-replicate-set block, and looks up each applied species by canonical name. LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* and does not rise significantly, so uptake is not confirmed."
       ],
       "evidence": [
         "scripts/workflows/07_validation_experiments.R",

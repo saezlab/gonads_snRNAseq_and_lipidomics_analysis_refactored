@@ -3673,7 +3673,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
-      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 688 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 688 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S17C). The paired RNA is Table S21."
     },
     {
       "refs": [
@@ -4379,7 +4379,7 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "e4398e37fac702781b0e5741801fdc52766edd374d2d290d9bf857855dedca49",
+      "15": "5c868d2424ec8f9ad8f7196b93ad0eb1c3ed0a65a822d9fda1b1aa83319285ef",
       "16": "5e5f656d470d70c0d2c7d0aa401c6cb6f83e226fceb7dffdf6f142d1909b5856",
       "17": "4c90d556e301eea99035207950addbfa85167db2458ecaca9c5da83a1f2ddbdc",
       "18": "fae4c9aa692c4583ee20b3631202596b7df6b8204d86dc69f9a2231a2bf6380c",
@@ -4443,7 +4443,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "1dbdfe4a3e8acae56664bd7814a7f9289e7f5ca707ac83fda98432a5d16eb05b",
+      "scripts/reports": "75b777da2e9ca8d81b375f4886370df96d7cd51d3f4d63a677561805f57c97d7",
       "scripts/runners": "ae758172f0157b83a75a8df0314c26de111ff3678e00d7c79f32217b8d60d7a9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
