@@ -18,7 +18,7 @@
 | Unit of replication | Mouse | None: one section per sex, so effects are descriptive |
 | Analysis notebook | `Cleland_expt4_fish_zones.ipynb`, `Cleland_expt4_leiden_zones.ipynb` | `Cleland_analysis_expt2_recal.ipynb` |
 
-The on-tissue MS/MS identifications (Figure S21B) were acquired on Experiment 4 core 04 (male). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
+The on-tissue MS/MS identifications (Figure S21B) were acquired on Experiment 4 material; the collaborator's report names "Sample 4", which `samples.csv` and Table S30 read as core 04 (male). Its ion images cover two cores, so that reading is not settled; see [On-tissue MS/MS (Figure S21B)](#on-tissue-msms-figure-s21b). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
 
 Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I–J show one Experiment 4 core per sex on shared scales (since 19 December 2026; before that, zoomed crops of the Experiment 2 sections); S22D–E show the whole Experiment 2 sections.
 
@@ -104,6 +104,16 @@ One core per sex from Experiment 4: female core 05 and male core 02, the cores c
 
 Source data: `Figure4IJ_display.csv` gives, per panel, core and row, the display limits and the square cut from the core; the pixels are in `data/maldi_msi/expt4/figure4ij_cores.npz`.
 
+### On-tissue MS/MS (Figure S21B)
+
+Checked 24 December 2026 against the collaborator's report itself (`validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx`), by measuring its figure PNGs on their own axes. Working: `misc/maldiwindow_20261224/`.
+
+- **Table S26's mobility windows are the acquisition's.** The four windows match the isolation rectangles drawn in the report's panel C to 0.0002 V·s/cm² (1.3300–1.3500, 1.3998–1.4199, 1.4409–1.4610, 1.4844–1.5045 measured, against 1.330–1.350, 1.400–1.420, 1.441–1.461, 1.485–1.505 as tabulated). Nothing to correct.
+- **The precursor apex sits about 0.004 below each window's midpoint, and that is a two-run artefact.** In the heat maps the windows were drawn on, the features are centred in their windows to 0.0008. In the targeted run's own mobilogram (`Cleland_expt4_iprmPASEF_extra_mass.d`, report panel A) the apexes are 1.3354, 1.4053, 1.4486 and 1.4909, i.e. 0.0024–0.0047 lower. Like for like (half-maximum midpoint in both), the targeted run reads 0.0014–0.0032 lower than the run the windows were set on; peak tailing covers the rest, the peaks being right-skewed by 0.0002–0.0016. The Methods state the design: a TIMS-on MS1 survey defined the windows in SCiLS Lab, then the same region was acquired by iPRM-PASEF with a 50 µm offset in x and y. The Experiment 4 imaging run of record is a third acquisition and carries no mobility at all (`20260605_VS_Cleland_Expt4_timsOFF_neg.slx`). Whether the two runs were mobility-calibrated separately is a question for the collaborator; the raw `.d` files were not uploaded, so it cannot be settled here.
+- **It costs nothing.** The windows are 0.020 wide and the peaks 0.012–0.014 at half maximum, so the quoted windows still pass 89–93% of each precursor's mobility profile (an apex-centred ±0.010 window would pass 91–96%). The identifications rest on the diagnostic fragments.
+- **The report's ion images use apex-centred windows,** 1/K₀ 1.3382, 1.4064, 1.4492 and 1.4911 ± 0.010, measured in the targeted run. Display only; not a second isolation window, and not the Table S26 values.
+- **The ion images show two tissue-microarray cores and one small square region,** not one core: circles 4.7 and 4.8 mm across (a 6 mm punch holds about 5 mm) and a 1.7 mm square that reads as no signal for all four lipids. Nothing in the repo or the report says what the square is, so nothing describes it. Reading the two circles against the per-core means of `core_zone_means.csv`, the lower core is male and the upper female — every male-over-female pairing of the six cores fits the four lipids' intensity ratios about five times better than any same-sex pairing — but which cores they are is open (04 over 01 fits best; 02/05, 06/01, 06/05 and 02/01 are within 0.03).
+
 ## Commands
 
 ```sh
@@ -142,4 +152,5 @@ The registration in step 2 reproduced the stored FISH zone of all 380,950 pixels
 - Experiment 4 cores cover fewer lobules per mouse than a whole section, and the data were not recalibrated (±10 mDa); ions within 10 mDa of each other are not matched across experiments.
 - The QC flags, tissue masks and zone calls are the collaborator's and are taken as given.
 - The interaction test and the Experiment 4 text-rule categories are additions to the collaborator's analysis; the collaborator should review them.
+- Which cores the on-tissue MS/MS field covered is unresolved: the report says only "Sample 4 from Experiment 4", its ion images show two cores and an undescribed square region, and `samples.csv` and Table S30 both state one male core. Questions are listed in `misc/s21b_20261224/out/collaborator_data_request.txt`.
 - The raw AnnData/OME-TIFF files still need public deposition (MetaboLights; FISH images to the BioImage Archive).
