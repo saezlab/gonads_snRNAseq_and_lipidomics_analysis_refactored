@@ -262,7 +262,15 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     points$condition <- factor(points$condition, levels = treatment_order)
     stats$gene <- factor(stats$gene, levels = gene_order)
     stats$condition <- factor(stats$knockdown, levels = treatment_order)
-    stats$label <- sprintf("%+.2f\n%s", stats$logFC, stats$fdr_label)
+    # The bars carry the two numbers alone; the subtitle below names them. Repeating "FDR" on every
+    # label makes it ~15 mm wide where these bars stand ~11 mm apart, and at the 90 mm this panel
+    # needs in order to share a row with S16A it then collides with its neighbour. Dropping the word
+    # costs nothing - the subtitle already says what the second number is - and keeps each statistic
+    # whole, which breaking "FDR 0.00022" across lines would not. The tests table below still
+    # carries the full fdr_label. sprintf("%+.2f") writes a hyphen-minus; the paper sets a
+    # typographic minus (U+2212), as msp_minus() does on the axes.
+    stats$label <- sprintf("%s\n%s", sub("^-", "\u2212", sprintf("%+.2f", stats$logFC)),
+      trimws(formatC(stats$adj.P.Val, digits = 2L, format = "g")))
     bars <- points |>
       dplyr::group_by(gene, condition) |>
       dplyr::summarise(fraction = mean(fraction), .groups = "drop")
@@ -280,7 +288,10 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),
       axis.text.x = ggplot2::element_text(angle = 35, hjust = 1), plot.subtitle = ggplot2::element_text(size = 7))
-  msp_panel(plot, list(points = points, means = bars, tests = stats), 150, 62)
+  # S15C keeps the 150 mm it has always had; S16B is drawn at 90 mm so that it stands beside S16A
+  # in one row and Figure S16 reaches the reader on a single page. Redrawn at that width, never
+  # scaled down from it.
+  msp_panel(plot, list(points = points, means = bars, tests = stats), if (efficiency) 150 else 90, 62)
 }
 
 assay_lipid_treatment_panel <- function(fit) {
