@@ -226,17 +226,18 @@ sbd_panel_6g <- function(result) {
   tests <- result$main[result$main$set %in% sets & result$main$quantity == "half the gap", ]
   tests$set <- factor(tests$set, sets)
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
-  # Two lines: on one line "4,087 genes, pericentral" is half as wide again as its panel and runs into
-  # the strip beside it (strips are unboxed, so nothing clips it).
-  heads <- stats::setNames(paste(format(tests$features, big.mark = ",", trim = TRUE),
-    c("genes\nPericentral", "genes\nPeriportal", "lipids\nWhole liver")[match(tests$set, sets)]), as.character(tests$set))
+  # The zone first and the count beneath it, in plain type (James, 24 December 2026: "dont bold the
+  # gene/lipid numbers at the top. and put them below the pericentral/periportal/whole liver"). Two lines
+  # because on one line "Pericentral, 4,087 genes" is half as wide again as its panel and runs into the
+  # strip beside it; strips are unboxed, so nothing would clip it.
+  heads <- stats::setNames(sprintf("%s\n%s %s",
+    c("Pericentral", "Periportal", "Whole liver")[match(tests$set, sets)],
+    format(tests$features, big.mark = ",", trim = TRUE),
+    c("genes", "genes", "lipids")[match(tests$set, sets)]), as.character(tests$set))
   range <- c(-1.05, 1.5)
   stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
-  # The colour key is written as two coloured words, in the leftmost panel only; the strips name each panel's
-  # zone and 6H and 6J carry the same four colours, so repeating the words in every panel would only crowd it.
-  names <- data.frame(set = factor(sets[1L], sets), x = 1.5, y = c(.74, -.9), sex = c("male", "female"),
-    label = c("Male-biased", "Female-biased"))
-  names$colour <- colour_of(names$set, names$sex)
+  # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
+  # biased and female biased"). The red and blue are now carried by the legend, as they are in 6H and 6J.
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
@@ -245,12 +246,11 @@ sbd_panel_6g <- function(result) {
     ggplot2::geom_point(ggplot2::aes(fill = fill), shape = 21, size = 2, stroke = .45) +
     ggplot2::facet_wrap(~set, nrow = 1, labeller = ggplot2::as_labeller(heads)) +
     text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
-    text(data = names, ggplot2::aes(label = label)) +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
-    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7, "bold")
+    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7)
 }
 
 sbd_panel_s19d <- function(result) {

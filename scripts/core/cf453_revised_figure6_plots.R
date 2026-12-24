@@ -78,11 +78,16 @@ cf6_revised_plot_b <- function(data) {
     # No in-panel title (the legend names the bulk lipidome); two-line x title. The axis titles of
     # Figure 6 are plain, without the bold keyword of Figures 1-5 (James, 24 December 2026).
     # The y title names what is being tested, so the panel reads as a lipid panel at a glance
-    # (James, 24 December 2026); each point is one whole-liver lipid species.
+    # (James, 24 December 2026); each point is one whole-liver lipid species. It stays on one line
+    # ("why not a single line Y axis title, as is but without the species"), so it needs no markdown
+    # and the plot area keeps the line a second one would have cost it; only the two-line x title does.
+    # "Lipid significance" is plain language for the same quantity (James: "can the complicated
+    # -log10BHq be replaced with something simpler"). The axis is still -log10 of the BH-adjusted q
+    # of the diet x sex interaction, unchanged, and nothing on it is an abundance or an effect size:
+    # the breaks are -log10 values and the dashed line is -log10(0.05). The legend must say so.
     ggplot2::labs(x = "Diet effect<br>male \u2212 female (log2 WD/SD)",
-      y = "Lipid species<br>\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
+      y = "Lipid significance") +  # plain text: plotmath subscripts split apart in Illustrator
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
-      axis.title.y = ggtext::element_markdown(lineheight = 1.05, angle = 90),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
