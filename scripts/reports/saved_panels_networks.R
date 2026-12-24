@@ -383,7 +383,9 @@ msp_full_network <- function(io, paths) {
   nodes$x <- (nodes$cytoscape_x - min(nodes$cytoscape_x)) / units_per_inch + .32
   nodes$y <- (max(nodes$cytoscape_y) - nodes$cytoscape_y) / units_per_inch + .18
   width <- max(nodes$x) + .32
-  height <- max(nodes$y) + .18
+  # The drawn sizes of the two node shapes, so the margin below is measured from their outlines.
+  tile_height <- .123
+  node_radius <- c(x = .103, y = .057)
   # Keep the saved TF and enzyme positions. Space the original lipid cluster
   # into rows so each species can be read in the exported panel.
   lipid_order <- which(lipids)[order(nodes$y[lipids], nodes$x[lipids])]
@@ -394,6 +396,18 @@ msp_full_network <- function(io, paths) {
     nodes$x[ids[order(nodes$x[ids])]] <- seq(.38, width - .38, length.out = n_cols)[seq_along(ids)]
     nodes$y[ids] <- .22 + (row - 1L) * .18
   }
+  # Moving the lipids into rows at the foot of the page empties the paper they came from: the saved
+  # Cytoscape view leaves 1.76 in of blank page between the grid and the lowest gene, a quarter of
+  # the panel's height. Slide the gene cluster down onto the grid, leaving as much clear paper
+  # between the grid's top edge and the lowest gene's outline as the page leaves above the topmost
+  # gene's outline. The shift is a translation, so every saved TF and enzyme position keeps its
+  # place relative to the others and to the edges, and no type or node changes size; only the empty
+  # band goes (24 December 2026, so that Figure S14 reaches the reader on one page).
+  clear <- .18 - node_radius[["y"]]
+  drop <- (min(nodes$y[!lipids]) - node_radius[["y"]]) - (max(nodes$y[lipids]) + tile_height / 2) - clear
+  stopifnot("The S14A gene cluster already sits on the lipid grid" = drop > 0)
+  nodes$y[!lipids] <- nodes$y[!lipids] - drop
+  height <- max(nodes$y) + .18
   nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
   # The supplementary legend encodes strength independently of sign.
   edges$opacity <- scales::rescale(abs(edges$mor), to = c(.24, .70), from = c(0, 1))
@@ -406,9 +420,9 @@ msp_full_network <- function(io, paths) {
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = .077) + ggplot2::scale_alpha_identity() +
-    ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = .62, height = .123,
+    ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = .62, height = tile_height,
       colour = NA_character_, linewidth = .17) +
-    ggplot2::geom_polygon(data = msp_ellipse(genes, .103, .057),
+    ggplot2::geom_polygon(data = msp_ellipse(genes, node_radius[["x"]], node_radius[["y"]]),
       ggplot2::aes(x, y, group = node, fill = fill, colour = border), linewidth = .13) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE) +
