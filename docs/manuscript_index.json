@@ -3274,7 +3274,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_fit_audit.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_age_comparison.csv"
       ],
-      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5: 508/855 (59.4%, p = 4.1e-8, ≤50 y) and 484/845 (>50 y), as cited. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2I (845 genes mouse-biased in both runs; 190 agree only in ≤50 y, 169 only in >50 y; p = 0.29). The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
+      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2I (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
     },
     {
       "refs": [

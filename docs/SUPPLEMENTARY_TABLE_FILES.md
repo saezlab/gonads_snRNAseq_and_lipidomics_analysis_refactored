@@ -49,14 +49,21 @@ Tables S3, S8–S10 and S20–S22 were added on 12 December 2026 from the local
 `figure_source_data/` folder, which the figure scripts (`scripts/figures/`) read from and
 write to; the producing or reading script of each file, its origin path
 and SHA-256 are in [offrepo_data_import_20261212.csv](provenance/offrepo_data_import_20261212.csv).
-They are not Workflow 19 run-folder outputs. A Workflow 19 cluster rerun with limma 3.62.2
-differs slightly from the limma 3.68.5 run behind the canonical panels and the text (see
-[the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026)).
+They are not Workflow 19 run-folder outputs. Workflow 19 reruns no longer depend on the
+installed limma version: since `adaptive.span = FALSE` was pinned at every `voom()` call
+(23 December 2026, d5b2dae9) limma 3.62.2 and 3.68.5 give the same fits (see
+[the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026)
+and [`envs/R_limma_edger.txt`](../envs/R_limma_edger.txt)).
 
 Table S14 is tracked as `02_…/supplementary_tables/TableS14_*.csv` from a Workflow 19
-`--cohort=human` run with limma 3.68.5 (12 December 2026): 508/855 = 59.4% (p = 4.1 × 10⁻⁸,
-≤50 y) and 484/845 (>50 y), as cited, plus `TableS14_age_comparison.csv`, the exact McNemar test between the age groups drawn in Fig. 2I (p = 0.29 over 845 shared genes); panels 2I, 2J, S9A, S9C and S9D are byte-identical
-to the canonical ones and 2K and S9B differ only by anti-aliasing. The other S14-row files
+`--cohort=human` run with limma 3.68.5, re-exported on 24 December 2026 so that the table
+agrees with the panels: 505/855 = 59.1% (p = 1.3 × 10⁻⁷, ≤50 y) and 485/845 (>50 y), plus
+`TableS14_age_comparison.csv`, the exact McNemar test between the age groups drawn in
+Fig. 2I (p = 0.39 over 845 shared genes). The 12 December export of the same table read
+508/855 (p = 4.1 × 10⁻⁸) and 484/845; it was made with the same package set
+(`TableS14_session_info.txt`) but before the `voom()` pin, so it is the code and not the
+limma version that moved. Panels 2I, 2J, 2K and S9A–D are pixel-identical to the canonical
+ones under either version. The other S14-row files
 are the per-gene human limma and mouse–human tables that the figure scripts read (derived
 from public GEO GSE210077); they are not that export and give 465/806 (≤50 y) with the
 Figure 2I rule; see

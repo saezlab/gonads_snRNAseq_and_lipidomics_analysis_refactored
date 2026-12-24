@@ -9,9 +9,11 @@ human preprocessing (Workflow 00e). Imported on 12 December 2026 from the local
 
 These are not the Workflow 19 `--cohort=human` fit behind the canonical
 Figure 2I and Table S14: on these files the Figure 2I rule (|mouse t| > 5.4)
-gives 465/806 (≤50 y) and 454/798 (>50 y), not the cited 508/855. The cited
-values come from Workflow 19 with limma 3.68.5 (505/855 with limma 3.62.2; see
-the Workflow 19 plan), whose Table S14 output is tracked in `../supplementary_tables/TableS14_*.csv`.
+gives 465/806 (≤50 y) and 454/798 (>50 y). The panel's own value is 505/855,
+from Workflow 19; limma 3.68.5 and 3.62.2 both give it, because every `voom()`
+call pins `adaptive.span = FALSE` (d5b2dae9; see the Workflow 19 plan and
+`envs/R_limma_edger.txt`). The Table S14 output is tracked in
+`../supplementary_tables/TableS14_*.csv`.
 
 | File | Figure |
 | --- | --- |
