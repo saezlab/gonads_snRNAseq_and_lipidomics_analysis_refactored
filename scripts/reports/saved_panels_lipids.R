@@ -235,14 +235,24 @@ msp_lipid_structure <- function(io, paths, class, tiles) {
       ggplot2::geom_tile(width = 1, height = .65) +
       ggplot2::scale_fill_gradient2(low = GONADAL_COLORS[["Ovaries"]], high = GONADAL_COLORS[["Testes"]],
         mid = "white", limits = c(-1, 1), name = "log2FC", guide = if (class == "SM")
-          ggplot2::guide_colourbar(display = "rectangles", position = "inside", barheight = grid::unit(13, "mm"),
-            barwidth = grid::unit(2.4, "mm"), theme = ggplot2::theme(legend.title = ggplot2::element_text(size = 6.5),
-              legend.text = ggplot2::element_text(size = 6))) else "none") +
+          # A guide's own theme is not reached by msp_type_rules(), which clamps theme text into
+          # MSP_TEXT_PT: plot_theme() cannot see it, so these two sizes have to honour the floor
+          # themselves. They were 6.5 and 6 pt, the only type in Figure 1 below the 7 pt rule
+          # (James, 24 December 2026: "1E - 7 pt pls"). The bar keeps its printed size: it was
+          # 13 x 2.4 mm on a page placed at 90%, so 11.7 x 2.16 mm on a page placed at 100%.
+          ggplot2::guide_colourbar(display = "rectangles", position = "inside", barheight = grid::unit(11.7, "mm"),
+            barwidth = grid::unit(2.16, "mm"), theme = ggplot2::theme(
+              legend.title = ggplot2::element_text(size = MSP_TEXT_PT[1L]),
+              legend.text = ggplot2::element_text(size = MSP_TEXT_PT[1L]))) else "none") +
       ggplot2::coord_cartesian(xlim = range(all_species$chain_length, na.rm = TRUE) + c(-1, 1),
         ylim = range(all_species$db_position, na.rm = TRUE) + c(-.6, .6), expand = FALSE) +
       ggplot2::labs(title = class, x = "Total carbons", y = "Double bonds") + msp_theme(7.5) +
       ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = .5), legend.position.inside = c(.82, .66))
-    return(msp_panel(p, d, 53, 44))
+    # 53 x 44 mm drawn, placed at 90% in FCGL_Fig1.ai, so nothing printed at the size it was
+    # given: the clamped 7 pt reached the page as 6.3 pt. Drawn at the size it is actually
+    # placed (0.9 x), these four link at 100% and MSP_TEXT_PT means printed points again.
+    # James must set the four links to 100%; the printed area is unchanged.
+    return(msp_panel(p, d, 53 * .9, 44 * .9))
   }
   co <- subset(io$csv(file.path(root, "lipid_only_class_coefficients.csv")), lipid_class == class)
   summary <- subset(io$csv(file.path(root, "lipid_only_class_summaries.csv")), lipid_class == class)
