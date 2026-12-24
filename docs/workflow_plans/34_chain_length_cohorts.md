@@ -49,7 +49,7 @@ Nothing is refitted. All moderated t come from saved limma fits:
   the csb177 fit, 1,129 species, 38 mice in eight groups, seven contrasts, from
   `scripts/figures/figure_s8.R` (Workflow 19).
 - `results/current/01_.../supplementary_tables/TableS5.csv`: the XO-versus-XX
-  fit, 798 species, 14 XO against 10 XX females (Workflow 19 `--cohort=xo`).
+  fit, 799 species, 14 XO against 10 XX females (Workflow 19 `--cohort=xo`).
   No lipid in it reaches BH FDR < 0.05.
 - `data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv`: the group
   roster, for group sizes and the power statement.
