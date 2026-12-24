@@ -315,10 +315,13 @@ msp_panel <- function(plot, data, width, height, bg = "white") {
   list(plot = plot, data = data, width = width, height = height, bg = bg)
 }
 
-msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE) {
+# The repulsion is seeded (706), so a panel's labels land in the same places on every run. padding is
+# ggrepel's box.padding, the clear space it keeps around each label: a caller raises it for a panel whose
+# labels ggrepel settles on top of each other at the default. See Figure S1D in saved_panels_lipids.R.
+msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE, padding = .18) {
   args <- list(data = data, mapping = mapping, family = manuscript_panel_font, size = size / ggplot2::.pt,
     fontface = if (italic) "italic" else "plain", seed = 706, max.overlaps = Inf, max.iter = 6000L,
-    max.time = Inf, box.padding = .18, point.padding = .13, segment.size = .20, min.segment.length = 0,
+    max.time = Inf, box.padding = padding, point.padding = .13, segment.size = .20, min.segment.length = 0,
     show.legend = FALSE)
   if (!is.null(colour)) args$colour <- colour
   do.call(ggrepel::geom_text_repel, args)

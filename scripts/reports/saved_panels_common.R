@@ -94,10 +94,11 @@ msp_format_p <- function(x, digits = 2) formatC(x, digits = digits, format = "g"
 # dashed, larger points on a slightly darker grey, a plain "-log10(p-value)" y title and no legend (the two
 # group names are set beside the x title on the page). It changes nothing for any other panel. placement is the
 # table msp_placed_labels() takes, for a panel whose gene names are set where James set them rather than by
-# repulsion; without it the names are repelled as before.
+# repulsion; without it the names are repelled as before. label_padding is ggrepel's box.padding, raised
+# only by a panel whose repelled names would otherwise collide (Figure S1D); the default changes nothing.
 msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direction = 1,
                         curved = TRUE, labels = 0L, label_ids = NULL, cap = Inf, rotated = FALSE, italic = FALSE,
-                        first_submission = FALSE, placement = NULL) {
+                        first_submission = FALSE, placement = NULL, label_padding = .18) {
   msp_require(data, c("ID", "logFC", probability), "ID")
   data <- data[is.finite(data$logFC) & is.finite(data[[probability]]), ]
   stopifnot(nrow(data) > 0, all(data[[probability]] >= 0 & data[[probability]] <= 1))
@@ -148,7 +149,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   if (any(data$labelled) && is.null(placement)) {
     p <- p + msp_labels(transform(data, display_label = ifelse(labelled, ID, "")),
       ggplot2::aes(plot_effect, plot_logp, label = display_label, colour = display_group), italic = italic,
-      size = if (first_submission) 7.5 else 6.5)
+      size = if (first_submission) 7.5 else 6.5, padding = label_padding)
   } else if (!is.null(placement)) {
     stopifnot(setequal(placement$ID, data$ID[data$labelled]))
     p <- p + msp_placed_labels(transform(data, category = display_group), placement, "ID", "plot_effect", "plot_logp",

@@ -514,8 +514,19 @@ msp_lipids <- function(panel, io, paths) {
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),
+    # 24 December 2026: at ggrepel's default clearance the repulsion settled with SHexCer(34:2;O2) and
+    # PC(20:0_20:3) printed on top of each other - the same baseline to 0.02 pt, overlapping over
+    # 33.59 pt, 74% of the width of the shorter - so neither could be read. It is not edge clipping;
+    # the longer of the two stopped 8.3 pt short of the page. Nor is it the seed: msp_labels() already
+    # seeds the repulsion at 706, and the arrangement is the same under other seeds and at 20,000
+    # iterations, so it is where the forces settle rather than a run that stopped early. Raising the
+    # clearance to .30 separates all seven names on a 215 x 181 pt page that does not change size.
+    # Measured over the rendered page: .18 to .26 still collide, .30 and .34 are clean, and from .34
+    # with more point clearance upwards a name is pushed off the page, so .30 sits in the middle of
+    # the window rather than at its edge. Only this panel passes label_padding, so S1B (which labels
+    # nothing) and S1E (clean as drawn) are untouched.
     S1D = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
-      GONADAL_COLORS, labels = 8L),
+      GONADAL_COLORS, labels = 8L, label_padding = .30),
     S1E = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
       "Lipid log2FC (FCG XYT versus WT XYT)", stats::setNames(unname(GONADAL_COLORS), c("WT XYT", "FCG XYT")), labels = 8L))
   msp_panel(result$plot, result$data, if (panel == "S1B") 53 else 76, if (panel == "S1B") 48 else 64)
