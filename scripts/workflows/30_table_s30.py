@@ -495,10 +495,10 @@ PANELS = [
  ("3", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig3A"),
  ("3", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig3B"),
  ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
- ("3", "D", "Schematic: primary hepatocyte siRNA validation", ["KD_APR_RNA"], "-", "Fig3D"),
- ("3", "E", "Cyp2d9 and Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
- ("3", "F", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3F"),
- ("3", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3G"),
+ ("3", "D", "Design: primary hepatocyte siRNA transfection and lipid treatment", ["KD_APR_RNA", "LIPTREAT"], "5 siRNA + control and 6 lipids + vehicle, 4 wells per arm", "Fig3D"),
+ ("3", "E", "Cyp2c38 knockdown RNA level and C22:0 ceramide loading", ["KD_APR_RNA", "LIPTREAT"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
+ ("3", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3F"),
+ ("3", "G", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig3G"),
  ("3", "H", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig3H"),
  ("3", "I", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig3I"),
  ("3", "J", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig3J"),
@@ -586,8 +586,7 @@ PANELS = [
  ("S10", "G", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "FigS10G"),
  ("S10", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "FigS10H"),
  ("S10", "I", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "FigS10I"),
- ("S10", "J", "Genes changed by each applied N-acyl chain length", ["LIPTREAT"], "-", "FigS10J"),
- ("S10", "K", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10K"),
+ ("S10", "J", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10J"),
  ("S11", "A", "Gonadal sex bias of 89 chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11A"),
  ("S11", "B", "Male GDX effect on the 26 sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "FigS11B"),
  ("S11", "C", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11C"),
@@ -608,6 +607,8 @@ PANELS = [
  ("S14", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS14A"),
  ("S14", "B", "Liver and body weight, hetKO omics mice (Fig 3H-K)", ["KO_PHENO"], S14B_N, "FigS14B"),
  ("S14", "C", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS14C"),
+ ("S14", "D", "Cyp2d9 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "FigS14D"),
+ ("S14", "E", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "FigS14E"),
  ("S18", "C", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS18C"),
  ("S18", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS18B"),
  ("S18", "A", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS18A"),
@@ -649,7 +650,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S25", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A"),
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "H"), ("4", "G"), ("6", "A"),
          ("S10", "B"), ("S10", "H")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))

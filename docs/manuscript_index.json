@@ -16,11 +16,11 @@
     "S7": "ABCDE",
     "S8": "ABCDE",
     "S9": "ABCD",
-    "S10": "ABCDEFGHIJK",
+    "S10": "ABCDEFGHIJ",
     "S11": "ABC",
     "S12": "ABC",
     "S13": "AB",
-    "S14": "ABC",
+    "S14": "ABCDE",
     "S15": "AB",
     "S16": "ABC",
     "S17": "ABCD",
@@ -622,12 +622,19 @@
       "sections": [
         "03"
       ],
-      "title": "Primary hepatocyte siRNA experiment design",
-      "state": "schematic",
+      "title": "Primary hepatocyte perturbation design: siRNA and lipid treatment",
+      "state": "output",
       "workflows": [
-        "07"
+        "19"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3D. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Drawn by James in Illustrator, so there is no panel PDF and no panel_manifest row. Moved from Figure 4D to Figure 3D on 20 December 2026 (James: \"add RNAi cartoon in front of current D\"): Figure 3's enzyme knockdowns are the paper's first siRNA experiment, so the design belongs there and not two figures later. Figure 4 keeps the same experimental format without repeating the schematic, and its letters from E onwards move up one. Relettered one letter up on 20 December 2026, to Fig3E, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3F, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\")."
+      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_3d_design_schematic.R, so the panel can be a link like the rest of Figure 3 (James: \"please try to make 3D and all other handmade cartoon figures\"). It gains the arm he asked for the same day: \"we can add lipid treatment as an arm to D alongside siRNA transfection\". The panel is now a branch -- one hepatocyte isolation, two perturbations, one pair of readouts -- which is what Figure 3 actually does: the April siRNA round behind 3E and 3F, and the CSB335 lipid treatment behind 3E and 3G. It is set on the Figure 1I box grid, the schematic idiom of 24 December, and every number is recomputed on each run and asserted before it is drawn: five siRNA arms against the negative control from Table S20c, six applied lipids against vehicle from the lipid-treatment sample sheet, and four wells per arm, which both rounds have to agree on or the script stops. WHAT THE REDRAW COSTS, plainly: the artwork's five pictograms -- a perfusion unit, a six-well plate, hepatocytes with siRNA duplexes, a mass spectrometer and a sequencer -- are drawn illustrations that no script or data here can produce, so they are dropped rather than approximated. If James wants them, 3D stays hand-made and the lipid arm is an Illustrator edit instead. 170 x 110 pt at artboard x 20, y 214, left-aligned with the new Figure 3E below it; the artwork's cartoon occupied x 30-185, y 234-315, so James must place this link once. The panel letter D stays in Illustrator.",
+      "producer": "07",
+      "assets": [
+        "scripts/reports/figure_3d_design_schematic.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
+        "data/metabolomics/lipid_treatment/samples.csv"
+      ]
     },
     {
       "refs": [
@@ -636,20 +643,24 @@
       "sections": [
         "03"
       ],
-      "title": "Cyp2d9 and Cyp2c38 knockdown RNA expression",
+      "title": "Both perturbations landed: Cyp2c38 knockdown and C22:0 ceramide loading",
       "state": "output",
       "producer": "19",
       "workflows": [
         "07"
       ],
       "assets": [
-        "scripts/reports/cohort_panels_assay_transcripts.R"
+        "scripts/reports/cohort_panels_assay_transcripts.R",
+        "scripts/reports/cohort_panels_lipid_loading.R",
+        "scripts/core/lipid_intake_wf49.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
+        "data/metabolomics/lipid_treatment/samples.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3E. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. The April primary-hepatocyte count matrix supplies four control and four target wells per gene. The panel scales raw counts by each gene's maximum and reports a two-sided Wilcoxon test. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one. Both genes again since 20 December 2026; the panel was Cyp2c38 only between 18 and 20 December, when Cyp2d9 sat in the supplement."
+      "note": "24 December 2026, James: \"then we can get rid of teh Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading.\" The panel now carries one plot for each perturbation Figure 3D describes, side by side under it: left, the Cyp2c38 siRNA knockdown, four control and four target wells of the April primary-hepatocyte count matrix, raw counts scaled by the gene's maximum well, two-sided Wilcoxon; right, the loading of the applied Cer(18:1;O2/22:0), four vehicle and four C22:0-ceramide wells of the CSB335 lipid treatment in parts per million of TIC, with the wells of one replicate set joined so the within-set comparison the model makes is visible, and the blocked limma fold change and FDR printed. Both halves plot every biological replicate as a point. The left half is the single-gene panel of 18 December 2026 (commit d4553ec), 30 x 42 mm, recovered unchanged; the right half is drawn to match it. The Cyp2d9 knockdown, which shared this panel from 20 December, is Figure S14D. One letter covers both plots, as Figure 3A covers three, because James lettered the two panels either side of them and not this one: Figure 3 stays A-K and nothing else reletters. 60 x 42 mm, so James must re-place this link; it was 43.7 x 42 mm."
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig3F"
       ],
       "sections": [
         "03"
@@ -664,17 +675,17 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3G. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
+      "note": "24 December 2026, James: \"pls move G to F, and add the Cer22 data as new G. then we can get rid of teh Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading.\" That restores the arrangement of 18 December 2026 (commit d4553ec, \"Reorganise Figure 3 around the C22 ceramide result\"), which stood until the lipid-figure split and reversal of 20 December put the Cyp2d9 arm back in the main figure. The Cyp2c38 arm takes slot F, the position the Cyp2d9 arm held, and keeps its file name's page size (194 x 220 pt), so the Illustrator link updates in place. The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score. ULM −3.39, nominal p = 8.3e-4 over 210 matched lipids.",
       "producer": "saved_manuscript_panels"
     },
     {
       "refs": [
-        "FigS10J"
+        "Fig3G"
       ],
       "sections": [
         "03"
       ],
-      "title": "The applied N-acyl chain that changed transcription",
+      "title": "The sex-biased N-acyl chain is the bioactive one",
       "state": "output",
       "producer": "07",
       "workflows": [
@@ -684,10 +695,12 @@
         "scripts/reports/c22_ceramide_chain_specificity.R",
         "docs/workflow_plans/07_validation_experiments.md",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/applied_chain_transcriptional_response.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10J. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Formerly Figure S15F, then Figure 3A. On 20 December 2026 Figure 3 was regrouped and this panel was split: its upper half, the FCG sex effect by N-acyl chain length, became the grey reference curve of Figure 3D, and only the lower half survives here - the number of genes changed by each applied chain. Relettered 3H later the same day, when the Pnpla3 knockout lipidome became 3B, and 3I when the siRNA block was added ahead of it. From saved tables; nothing refitted. Redrawn on 20 December 2026 as three horizontal bars on the applied species, at James's request: a continuous 15-27 carbon axis carrying three points, one of them 1,726 against 2 and 0, left most of the panel empty. Nothing plotted changed. Greyscale, with the C22 bar darker; red and blue are reserved for female and male. 46 x 52 mm, tall and narrow from 20 December 2026; the chains stay down the left and the counts along the bottom. Relettered one letter up on 20 December 2026, to Fig3J, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3K, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10I."
+      "note": "24 December 2026, James: \"pls move G to F, and add the Cer22 data as new G. then we can get rid of teh Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading.\" That restores the arrangement of 18 December 2026 (commit d4553ec, \"Reorganise Figure 3 around the C22 ceramide result\"), which stood until the lipid-figure split and reversal of 20 December put the Cyp2d9 arm back in the main figure. Figure 3G is the stacked chain panel of 18 December recovered whole: the FCG sex effect by N-acyl chain length over a 15–27 carbon axis, and under it, on the same axis, the number of genes each applied ceramide changed in primary hepatocytes. C22 is the only chain length whose median gonadal t is positive (+4.93, n = 23 of 138 N-acyl-resolved sphingolipids) and the only applied chain that changed transcription (1,726 genes against 2, 0 and 0). The design is 18 December's; every value is recomputed from the saved tables as they stand after the lipid-table repair of 24 December, which left all of these numbers unchanged. One line is added to the 18 December panel, computed rather than written: the range of delivery across the four arms, which carries inside the panel the control that the C18:0 arm reached 39.8-fold over vehicle, more than C22:0's 23.8-fold, and changed no genes. Drawn 59 x 67 mm scaled 1.162 x, i.e. 194 x 220 pt, so a 100% Illustrator link prints its 7 and 8 pt type at the sizes the clamp promises, as Figures 3F, 3J and 3K were on 24 December. Nothing is refitted. Figure S10J, which held the lower block alone from 20 December, is gone: it is that block."
     },
     {
       "refs": [
@@ -1211,7 +1224,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named in bold and drawn at full colour; the other 25 are named in regular italic and pale. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; every gene is drawn at full strength, and the ten with a direct diet × sex × zone interaction from Workflow 15 are named in bold and carry a black asterisk in the gap between the two panels; the other 25 are named in regular italic. The pale half-strength reds and blues that used to mark the other 25 were dropped on 24 December 2026 (James: \"because we are already using shades of red and blue the transparency is confusing. all 100% opacity please. to distinguish the significance shifts, please put a black significance star along the middle gap between the two y axes\"): with red and blue already spending themselves on sex and their light and dark shades on zone, a third strength of the same hues read as a fourth variable. The asterisk is black, so it cannot be mistaken for any of the four classes, and it is anchored to the foot of the upper panel with vjust rather than to a y value, so it keeps its place in the gap whatever height the panels take; the gap was opened from 1.5 to 2.2 mm to hold it. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
       "producer": "6BE_revised"
     },
     {
@@ -1957,7 +1970,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/restoration_genes.csv"
       ],
-      "note": "The 38-mouse fit uses eight-group limma-voom contrasts and tests 14,959 genes. Three of the seven contrasts \u2014 m_gdx_vs_sham, f_gdx_vs_sham and sham_sex \u2014 compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The gene rule-B fit reads the tracked gdx_cell_types transport, because the three pumpless vehicle males are not in the eight-group object; it tests 13,641 genes, 654 of them sham sex-biased. The two GDX-vs-sham rows read \u22120.863 and +0.353 where they read \u22120.842 and +0.517. The plan records the difference between the local fit and the author-script benchmark."
+      "note": "The 38-mouse fit uses eight-group limma-voom contrasts and tests 14,959 genes. Three of the seven contrasts — m_gdx_vs_sham, f_gdx_vs_sham and sham_sex — compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The gene rule-B fit reads the tracked gdx_cell_types transport, because the three pumpless vehicle males are not in the eight-group object; it tests 13,641 genes, 654 of them sham sex-biased. The two GDX-vs-sham rows read −0.863 and +0.353 where they read −0.842 and +0.517. The plan records the difference between the local fit and the author-script benchmark."
     },
     {
       "refs": [
@@ -1982,7 +1995,7 @@
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_neg.txt",
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_pos.txt"
       ],
-      "note": "The 38-mouse fit uses the verified full-precision MS-DIAL merge. Three of the seven contrasts \u2014 m_gdx_vs_sham, f_gdx_vs_sham and sham_sex \u2014 compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The lipid rule-B fit reads the same Workflow 49 table, three columns wider. The two GDX-vs-sham rows read \u22120.759 and +0.313 where they read \u22120.755 and +0.205. It tests 1,129 lipids after removing internal standards."
+      "note": "The 38-mouse fit uses the verified full-precision MS-DIAL merge. Three of the seven contrasts — m_gdx_vs_sham, f_gdx_vs_sham and sham_sex — compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The lipid rule-B fit reads the same Workflow 49 table, three columns wider. The two GDX-vs-sham rows read −0.759 and +0.313 where they read −0.755 and +0.205. It tests 1,129 lipids after removing internal standards."
     },
     {
       "refs": [
@@ -2228,7 +2241,25 @@
     },
     {
       "refs": [
-        "Fig3F"
+        "FigS14D"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Cyp2d9 knockdown RNA expression",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_assay_transcripts.R"
+      ],
+      "note": "The Cyp2d9 arm of the April primary-hepatocyte siRNA round, four control and four target wells, raw counts scaled by the gene's maximum well and a two-sided Wilcoxon test, drawn exactly as the Cyp2c38 arm of Figure 3E. It was a supplementary panel under these letters between 18 and 20 December 2026 and returns to them on 24 December, when James took Cyp2d9 out of Figure 3E (\"we can get rid of teh Cyp2d9 from E as well\"). The knockdown itself worked; what does not follow is its lipid signature, which is Figure S14E."
+    },
+    {
+      "refs": [
+        "FigS14E"
       ],
       "sections": [
         "03"
@@ -2243,7 +2274,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3F. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. The revised scatter uses Workflow 07’s one-row-per-lipid table and matched-only ULM. Original t statistics determine the trend and score. In the supplement (S13E, then S15E) between 18 and 20 December 2026; back in the Figure 4 middle row since, as panel 4E: relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
+      "note": "24 December 2026, James: \"pls move G to F, and add the Cer22 data as new G. then we can get rid of teh Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading.\" That restores the arrangement of 18 December 2026 (commit d4553ec, \"Reorganise Figure 3 around the C22 ceramide result\"), which stood until the lipid-figure split and reversal of 20 December put the Cyp2d9 arm back in the main figure. This panel is the Cyp2d9 arm and it leaves the main figure: the knockdown is null on its own network set, ULM +0.72 with nominal p = 0.47 on the deduplicated lipid panel, against −3.39 and p = 8.3e-4 for Cyp2c38 beside it. It was in the supplement under these same letters between 18 and 20 December (S12E, then S14E after the renumber) and returns to them. Drawn 59 x 67 mm, the page it had on 18 December: supplementary figures are assembled by script and never placed in Illustrator, so it does not need the 1.162 x frame the Figure 3 scatters take. The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -3268,7 +3299,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/README.md"
       ],
-      "note": "Workflow 19 exports both assays under the same seven contrasts. Three of the seven contrasts \u2014 m_gdx_vs_sham, f_gdx_vs_sham and sham_sex \u2014 compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The November files named TableS10_zonation now belong with Table S24."
+      "note": "Workflow 19 exports both assays under the same seven contrasts. Three of the seven contrasts — m_gdx_vs_sham, f_gdx_vs_sham and sham_sex — compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The November files named TableS10_zonation now belong with Table S24."
     },
     {
       "refs": [
@@ -3842,7 +3873,7 @@
     },
     {
       "refs": [
-        "FigS10K"
+        "FigS10J"
       ],
       "sections": [
         "03"
@@ -3865,7 +3896,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10K. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S17E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis. Relettered one letter up on 20 December 2026, to Fig3K, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3L, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10J."
+      "note": "Final position after the evening of 20 December 2026: Figure S10K. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S17E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis. Relettered one letter up on 20 December 2026, to Fig3K, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3L, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10J. Relettered S10J on 24 December 2026, when the chain-length block it sat beside became Figure 3G and Figure S10 closed at J."
     },
     {
       "refs": [
@@ -3887,7 +3918,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_amplitude.csv",
         "data/RNA/cell_type_counts/gdx_hormone_zonation/counts.csv"
       ],
-      "note": "Paired pericentral/periportal pseudobulks, blocked on mouse: the 38-mouse hormone cohort for the two hormone rows, and, since 24 December 2026, all 22 vehicle mice for the two sham-versus-GDX rows (rule B). Each row's rho is measured against the sham sex axis of its own fit; GDX vs sham reads \u22120.871 in males and +0.409 in females, where the single 38-mouse fit gave \u22120.841 and +0.446. 57 genes carry sex-biased zonation in the shams of the 38-mouse fit and 99 in the 22-mouse vehicle fit; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups. James, 24 December 2026: \"can you pls rotate 5G by 90 degrees to match 5H\". The panel is turned a quarter turn, not restyled: the four arms run left to right, rho is the vertical axis as in 5H, the sex strips move to the top and the \"Towards male\" note becomes a caption in the male blue, as 5H carries its own key. The page goes from 189 x 122 pt to 122 x 155 pt, taking 5H's height, so the link has to be re-placed rather than updated, at 100%."
+      "note": "Paired pericentral/periportal pseudobulks, blocked on mouse: the 38-mouse hormone cohort for the two hormone rows, and, since 24 December 2026, all 22 vehicle mice for the two sham-versus-GDX rows (rule B). Each row's rho is measured against the sham sex axis of its own fit; GDX vs sham reads −0.871 in males and +0.409 in females, where the single 38-mouse fit gave −0.841 and +0.446. 57 genes carry sex-biased zonation in the shams of the 38-mouse fit and 99 in the 22-mouse vehicle fit; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups. James, 24 December 2026: \"can you pls rotate 5G by 90 degrees to match 5H\". The panel is turned a quarter turn, not restyled: the four arms run left to right, rho is the vertical axis as in 5H, the sex strips move to the top and the \"Towards male\" note becomes a caption in the male blue, as 5H carries its own key. The page goes from 189 x 122 pt to 122 x 155 pt, taking 5H's height, so the link has to be re-placed rather than updated, at 100%."
     },
     {
       "refs": [
@@ -4479,7 +4510,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "11fc2d958de8183e77ec20e957fe773eb3d543f734a43214e539ebc36f05a943",
+      "07": "3a08a20cf2afe287cbd2920f74ab6e988420dcc8a7c18a3e98ad0267523f186b",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4492,7 +4523,7 @@
       "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
-      "19": "7cbec010bdd8da4ffa9de907e1ddec03d3a2a151d59ef4314cdd637ebc215357",
+      "19": "1cc5b31a09bd30c9dda431beab3acca9755d015ed875eeaa9bb2789ffeb632d0",
       "23": "5d52f11e10e42a5c81581abdd4c94cb0b869298cf6af5c4a7bb347ea2f4cd3dd",
       "24": "51df670b9fb15c0805252bcfd9c36b7bd8c477d50805581ef4c50f3370b7fb3a",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4500,7 +4531,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "e9ce0b2ca1fd6c4bd9a1b90c8b64480da4c17a483ad986c912c0ef4af44f16c9",
+      "30": "eacfd85226ed160292640d7ff9c6823604651e9504bc7f8158e65acddd62340e",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "d7fe7b6bddbddfcc4687367bd00716045e09fc3948f9bda48411b579756bd9d7",
@@ -4524,7 +4555,7 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "79e10a730b570f56d5eb3d666604d97d8eef75e6bd83109370825b449acdf609",
+      "6BE_revised": "05fa1c61cf2f13ec730914f52b227c7f6fc8ff7e91bf2630197ebc508838401a",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -4532,7 +4563,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "11bc2496c5f99de03ca7560b13737953d66e0cb69264cfd3e4434a7f00b6936f"
+      "saved_manuscript_panels": "3edc4199816a62de305d3ed329aea88ece83a5468e3f8b732e9ce70c029fe0d8"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",

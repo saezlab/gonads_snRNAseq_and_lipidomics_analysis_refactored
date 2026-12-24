@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure S10G, S10I-S10K and Figure S12C) ###
+### C22:0 ceramide chain specificity (Figure 3G, S10G, S10I-S10J and Figure S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -15,10 +15,20 @@
 #        touches the other's range.
 #   S10I Delivery is specific: each applied species rises in its own arm and
 #        essentially nowhere else.
-#   S10J C22 is also the only applied chain that changed transcription.
-#   S10K What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   S10J What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
+#
+# 24 December 2026: the chain-length result returns to the main figures as Figure 3G
+# (James: "pls move G to F, and add the Cer22 data as new G"), and he named the design
+# he wanted: "there should be an older version of Fig3 from a few days ago with the
+# panels I am talking about - you can use that". That is commit d4553ec, 18 December,
+# "Reorganise Figure 3 around the C22 ceramide result", whose Figure 3G is the stacked
+# panel restored below: the FCG sex effect by N-acyl chain length over the chain axis,
+# and under it, on the same axis, the number of genes each applied chain changed. The
+# geometry is recovered from that commit; every value is recomputed from the current
+# saved tables, so the panel carries the post-deduplication numbers and not 18 December's.
+# S10J, which held the lower block alone from 20 December, is gone: it is that block.
 #
 # 20 December 2026, and the day is the whole story. These four panels were Figures
 # S17C-E on the morning of the 20th. During the day the chain-length result was given a
@@ -84,7 +94,8 @@ out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/FigureS10")
 panel_supp <- repo("results/figure_panels/FigureS12")
-for (d in c(panel_main, panel_supp)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+panel_fig3 <- repo("results/figure_panels/Figure3")
+for (d in c(panel_main, panel_supp, panel_fig3)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
@@ -162,10 +173,18 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
 ## belong to the Cyp material of Figure 3, so no panel here shows them. They are kept in every
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
-## This was done knowing what it costs S10I and S10J: those two arms were the delivery controls
-## that carried the "delivery does not explain the response" claim. See the reply of
-## 20 December 2026 and the Task 47 block of TASKS.md.
-FIG3_ARMS <- c("C16-Cer", "C22-Cer", "C24-Cer")
+## This was done knowing what it cost: those two arms were the delivery controls that
+## carried the "delivery does not explain the response" claim. See the reply of 20 December
+## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3G from
+## 24 December, with the 18 December design; the restriction below now applies to S10I only.
+## 24 December 2026: the chain-length panel is a main figure again (Figure 3G), drawn to
+## the 18 December design, and that design plots the whole ceramide chain series. All four
+## ceramide arms are back in the figure, which is what makes the delivery control visible
+## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
+## vehicle, more than C22:0's 23.8-fold, and changed no genes. The three-arm restriction
+## stays where James asked for it, in the loading matrix S10I, which is about the applied
+## ceramides' own abundances and not about the chain axis.
+FIG3_ARMS <- c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer")
 
 applied <- de[!is.na(de$C), ]           # the ceramide arms; SM and LPS are not N-acyl arms
 applied$in_figure <- applied$contrast %in% FIG3_ARMS
@@ -315,9 +334,10 @@ applied_sp <- uptake[uptake$detected %in% TRUE, c("treatment", "applied_species"
 load_m <- ltx_lip[ltx_lip$lipid %in% applied_sp$applied_species[applied_sp$treatment %in% ARMS] &
                     ltx_lip$treatment %in% ARMS,
                   c("lipid", "treatment", "logFC", "adj.P.Val")]
-## James, 20 December 2026: "flip I axes for consistency with J". The treatments are
-## now the rows, in the same order and on the same side as the arms of S10J, and the
-## measured species run along the x axis; nothing else about the panel changed.
+## James, 20 December 2026: "flip I axes for consistency with J". The treatments are the
+## rows, running down the panel in chain order as they run along the chain axis of
+## Figure 3G, and the measured species run along the x axis; nothing else about the
+## panel changed when the chain-length block it was matched to became Figure 3G.
 load_m$arm <- factor(load_m$treatment, levels = rev(ARMS), labels = rev(LABELS))
 sp_order <- applied_sp$applied_species[match(ARMS, applied_sp$treatment)]
 sp_label <- sub("^C", "Cer ", sub(" Cer$", "", LABELS))
@@ -354,7 +374,7 @@ p_3j <- ggplot(load_m, aes(species, arm)) +
                                                theme = theme(legend.key.width = unit(16, "mm"),
                                                              legend.key.height = unit(2.2, "mm")))) +
   scale_size_area(max_size = 6.2, guide = "none") +
-  ## As in S10J, the treatments are the unlabelled rows and the x axis carries the title.
+  ## The treatments are the unlabelled rows and the x axis carries the title.
   labs(x = "Measured species", y = NULL) +
   msp_theme() +
   ## The species labels are set at 45 degrees because the panel is now narrower than it is
@@ -370,38 +390,87 @@ p_3j <- ggplot(load_m, aes(species, arm)) +
 
 manuscript_panel_graphics(p_3j, file.path(panel_main, "FigureS10I"), 46, 62)
 
-## ---- S10J: C22 is the only applied chain that changed transcription --------
+## ---- Figure 3G: the sex-biased chain is the bioactive chain ----------------
 ##
-## The lower half of the old stacked Figure S17C. Its upper half was the FCG chain curve,
-## which is now FigureS12C.
+## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
+## ceramide result"), whose Figure 3G this is: the FCG sex effect by N-acyl chain length
+## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
+## applied chain changed in primary hepatocytes. James asked for that panel back by name
+## on 24 December 2026 ("there should be an older version of Fig3 from a few days ago with
+## the panels I am talking about - you can use that"), so the geometry below is his, not a
+## redesign: the stacked blocks, the shared chain axis, the coloured words instead of a
+## legend box, the C22 flag, the counts printed above their points.
 ##
-## Drawn along a continuous chain-length axis until 20 December 2026, when James asked
-## for a layout with less empty space: three arms on an axis running 15 to 27 carbons
-## left most of the panel blank, and one of the three values is 1,726 against 2 and 0,
-## so the y axis was blank too. Three horizontal bars on the arms themselves use the
-## space, keep the chain order top to bottom, and put each count where it is read. The
-## chain-length axis survives where it is doing work, in S10G and S12C.
+## What is recovered and what is not. The design is recovered; every number is recomputed
+## from the current saved tables. On 18 December this panel read the pre-deduplication
+## lipid table; it now reads the table repaired on 24 December, which restored 61 BMP
+## species. The gene counts it prints are unaffected by that repair (1,726 against 2, 0
+## and 0), and so are the chain curve and C22's median t.
+##
+## One addition to the 18 December panel, and the only one: a single line naming the range
+## of delivery. Between 18 and 20 December the delivery control had a panel of its own
+## (S14D, then dropped); without it, a reader has no way to see inside this panel that the
+## arms that changed nothing were nevertheless loaded, and the C18:0 arm reached 39.8-fold
+## against C22:0's 23.8-fold. One computed line carries that and costs no space. It is the
+## obvious thing to cut if James wants the panel leaner still.
 
 applied <- applied[order(applied$C), ]
-applied$arm <- factor(c("C16-Cer" = "C16:0 Cer", "C22-Cer" = "C22:0 Cer",
-                        "C24-Cer" = "C24:1 Cer")[applied$contrast],
-                      levels = rev(c("C16:0 Cer", "C22:0 Cer", "C24:1 Cer")))
+stopifnot("Figure 3G expects the four ceramide arms" = nrow(applied) == 4L,
+          "A Figure 3G gene count is off the axis" = max(applied$total) < 2200,
+          "A Figure 3G chain curve point is off the axis" =
+            all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
+                chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8))
 
-p_3k <- ggplot(applied, aes(total, arm)) +
-  geom_col(aes(fill = C == 22), width = 0.62, colour = "black", linewidth = 0.2) +
-  geom_text(aes(label = format(total, big.mark = ",")), hjust = -0.2, size = msp_fs,
-            family = manuscript_panel_font) +
-  scale_fill_manual(values = c("TRUE" = "grey25", "FALSE" = "grey80"), guide = "none") +
-  ## The axis runs past the largest bar so that its label, the widest of the three, stays
-  ## inside the panel; only 0 and 2,000 are ticked.
-  scale_x_continuous(limits = c(0, 2500), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
-                     expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Genes changed in vitro", y = NULL) +
+p_top <- ggplot(chain, aes(C, median_t)) +
+  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_line(linewidth = 0.35, colour = "grey45") +
+  geom_point(aes(colour = bias), shape = 16, size = 1.4) +
+  scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
+  annotate("text", x = 22, y = chain$median_t[chain$C == 22], label = "C22", colour = MALE,
+           vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
+  annotate("text", x = 27, y = c(-14.2, -17.4), hjust = 1, size = msp_fs,
+           family = manuscript_panel_font,
+           label = c("male-biased", "female-biased"), colour = c(MALE, FEMALE)) +
+  scale_x_continuous(limits = x_lim, breaks = x_brk) +
+  scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
+                     labels = sparse(c(-15, 0, 5))) +
+  labs(x = NULL, y = "Sex effect in vivo\n(median t)") +
   msp_theme() +
-  theme(axis.text.y = element_text(size = 6.5))
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
+        axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
-## Tall and narrow, with the applied chains still down the left (James, 20 December 2026).
-manuscript_panel_graphics(p_3k, file.path(panel_main, "FigureS10J"), 46, 52)
+## The delivery line, computed rather than written, so it cannot go stale.
+delivery_range <- range(uptake$fold_change[uptake$treatment %in% FIG3_ARMS])
+stopifnot("The delivery line would misreport an arm" = all(is.finite(delivery_range)),
+          "An arm of Figure 3G has no delivery measurement" =
+            sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
+
+p_bot <- ggplot(applied, aes(C, total)) +
+  geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
+  geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
+  geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
+            family = manuscript_panel_font) +
+  annotate("text", x = x_lim[1] + 0.2, y = 1450, hjust = 0, size = msp_fs, colour = "grey35",
+           family = manuscript_panel_font,
+           label = sprintf("delivery %.0f\u2013%.0f\u00d7 in every arm",
+                           delivery_range[1L], delivery_range[2L])) +
+  scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
+  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
+  scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
+                     expand = expansion(mult = c(0, 0))) +
+  labs(x = "N-acyl chain length (carbons)", y = "Genes changed\nin vitro") +
+  msp_theme() +
+  theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
+
+p_3g <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
+
+## 18 December drew this 59 x 67 mm and FCGL_Fig3.ai placed it at 116.2%, so its clamped
+## 7 and 8 pt type reached the page at 8.1 and 9.3 pt, over the MSP_TEXT_PT ceiling and
+## larger than 3E beside it. Figures 3F, 3J and 3K were redrawn 1.162 x larger on
+## 24 December for exactly this reason (saved_panels_networks.R), and this panel takes the
+## same frame, so a 100% link prints what the clamp promises and the printed area is
+## unchanged.
+manuscript_panel_graphics(p_3g, file.path(panel_fig3, "Figure3G"), 59 * 1.162, 67 * 1.162)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
@@ -431,10 +500,10 @@ write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = 
 ## delivery_versus_response.csv and Table S31, and the Results still make the point from
 ## the table. Nothing is lost but the panel.
 
-## ---- S10K: what the C22:0 response is --------------------------------------
+## ---- S10J: what the C22:0 response is --------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure S10K")
+  message("msigdbr/fgsea unavailable: skipping Figure S10J")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -466,7 +535,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     msp_theme() +
     theme(axis.text.y = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10K"), 78, 62)
+  manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10J"), 78, 62)
 }
 
 ## ---- numbers quoted in the manuscript text ---------------------------------

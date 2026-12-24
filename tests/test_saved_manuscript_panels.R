@@ -86,20 +86,22 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("3F", "3G", "3J", "3K", "5F")) {
+for (label in c("3F", "S14E", "3J", "3K", "5F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `3F` = 210L, `3G` = 210L, `3J` = 755L, `3K` = 755L, `5F` = 325L)
-  # 3F is the Cyp2d9 knockdown and 3G the Cyp2c38 knockdown.
-  if (label %in% c("3F", "3G")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2d9", `3G` = "Cyp2c38")[[label]]))
+  n <- switch(label, `3F` = 210L, `S14E` = 210L, `3J` = 755L, `3K` = 755L, `5F` = 325L)
+  # 24 December 2026: Figure 3F is the Cyp2c38 knockdown, which moved into it from 3G, and the Cyp2d9
+  # knockdown is Figure S14E. Figure 3G is now the C22:0 ceramide chain panel and is not drawn here.
+  if (label %in% c("3F", "S14E")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", `S14E` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "5F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
-  # The four Figure 3 scatters are drawn at the 194 x 220 pt they occupy in FCGL_Fig3.ai, so their link is
+  # The three Figure 3 scatters are drawn at the 194 x 220 pt they occupy in FCGL_Fig3.ai, so their link is
   # 100% and their 7 and 8 pt are printed points; shrink them back and the type stops matching 3E and 3I
   # beside them. 5F is drawn at the 178 x 186 pt FCGL_Fig5.ai holds it in, for the same reason: at its
-  # old 167 x 175 pt the link was 106.4% and its 7 and 8 pt printed at 7.45 and 8.51 pt.
+  # old 167 x 175 pt the link was 106.4% and its 7 and 8 pt printed at 7.45 and 8.51 pt. S14E keeps the
+  # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    if (label == "5F") c(178, 186) else c(194, 220)))
+    switch(label, `5F` = c(178, 186), `S14E` = c(167, 189), c(194, 220))))
 }
 zone <- msp_zonation("4C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,

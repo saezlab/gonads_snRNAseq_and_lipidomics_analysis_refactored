@@ -40,9 +40,10 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [3A](../current_panels.md#fig3a) | [PDF](Figure3/Figure3A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [3H](../current_panels.md#fig3h) | [PDF](Figure3/Figure3H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -125,9 +126,9 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S10E](../current_panels.md#figs10e) | [PDF](FigureS10/FigureS10E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10F](../current_panels.md#figs10f) | [PDF](FigureS10/FigureS10F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10G](../current_panels.md#figs10g) | [PDF](FigureS10/FigureS10G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S10H](../current_panels.md#figs10h) | [PDF](FigureS10/FigureS10H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10I](../current_panels.md#figs10i) | [PDF](FigureS10/FigureS10I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10J](../current_panels.md#figs10j) | [PDF](FigureS10/FigureS10J.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
-| [S10K](../current_panels.md#figs10k) | [PDF](FigureS10/FigureS10K.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S11A](../current_panels.md#figs11a) | [PDF](FigureS11/FigureS11A.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
 | [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
 | [S11C](../current_panels.md#figs11c) | [PDF](FigureS11/FigureS11C.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
@@ -139,6 +140,8 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S14A](../current_panels.md#figs14a) | [PDF](FigureS14/FigureS14A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S14B](../current_panels.md#figs14b) | [PDF](FigureS14/FigureS14B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S14C](../current_panels.md#figs14c) | [PDF](FigureS14/FigureS14C.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S14D](../current_panels.md#figs14d) | [PDF](FigureS14/FigureS14D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S14E](../current_panels.md#figs14e) | [PDF](FigureS14/FigureS14E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S15A](../current_panels.md#figs15a) | [PDF](FigureS15/FigureS15A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
 | [S16A](../current_panels.md#figs16a) | [PDF](FigureS16/FigureS16A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

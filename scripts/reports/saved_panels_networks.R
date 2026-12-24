@@ -563,13 +563,17 @@ msp_full_network <- function(io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "3G")) {
-    # Workflow 07 labels the knockdown rows by panel letter: F = Cyp2d9, G = Cyp2c38, and for once the
-    # saved letters and the figure letters agree again. They parted company for six hours on 20 December
-    # 2026, while the lipid split put the Cyp panels on Figure 4; the split was reversed the same evening
-    # and the Cyp2d9 scatter is Figure 3F and the Cyp2c38 scatter Figure 3G once more. The map is kept
-    # because everything below keys off the data letter, whatever the figure does next.
-    letter <- c("3F" = "F", "3G" = "G")[[panel]]
+  if (panel %in% c("3F", "S14E")) {
+    # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
+    # figure's: F = Cyp2d9, G = Cyp2c38. They have parted company from the figure twice. On 24 December
+    # 2026 James moved the Cyp2c38 scatter into Figure 3F and sent the Cyp2d9 scatter to the supplement
+    # ("pls move G to F, and add the Cer22 data as new G"), which is the arrangement of 18 December
+    # (commit d4553ec) restored: the Cyp2d9 knockdown is null on its own network set -- ULM +0.72,
+    # p = 0.47 on the deduplicated lipid panel -- so it earns a supplementary panel and not a main one,
+    # and Figure 3G is now the C22:0 ceramide chain-specificity panel
+    # (scripts/reports/c22_ceramide_chain_specificity.R). The map is kept because everything below keys
+    # off the data letter, whatever the figure does next.
+    letter <- c("3F" = "G", "S14E" = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -647,13 +651,18 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
-  # Main-figure scatters: scores to two significant figures, 67 mm tall to fill the Figure 3 rows.
-  fig3 <- panel %in% c("3F", "3G", "3J", "3K")
+  # Main-figure scatters: 67 mm tall to fill the Figure 3 rows. Figure 3G left this set on
+  # 24 December 2026, when it became the C22:0 ceramide panel.
+  fig3 <- panel %in% c("3F", "3J", "3K")
+  # Scores to two significant figures on the Figure 3 scatters and on the Cyp2d9 scatter that
+  # left Figure 3 for the supplement the same day, so the two Cyp knockdowns stay readable
+  # against each other wherever they are printed.
+  two_sf <- fig3 || panel == "S14E"
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
     ggplot2::geom_point(colour = colour, shape = 16, size = .95) +
-    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf(if (fig3) "%.2g" else "%.3g", score))),
+    ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf(if (two_sf) "%.2g" else "%.3g", score))),
       family = manuscript_panel_font, size = 7, size.unit = "pt", hjust = .5, vjust = 1, linewidth = .16,
       label.padding = grid::unit(1, "mm"), label.r = grid::unit(0, "mm")) +
     ggplot2::scale_x_continuous(breaks = seq(ticks$x[1L], ticks$x[3L], length.out = 5L), labels = msp_sparse_labels(ticks$x)) +
@@ -679,6 +688,10 @@ msp_lipid_validation <- function(panel, io, paths) {
   # 7-9 pt band, but half a point larger than 5E and 5H beside it, which link at 100%. It is now
   # drawn 178 x 186 pt, the frame it already occupies, so a 100% link prints what the clamp
   # promises; James must set this link to 100% too, and the printed area then moves by 0.26 pt.
+  # The Cyp2d9 scatter is a supplementary panel from 24 December 2026. Supplementary figures are
+  # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
+  # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
+  if (panel == "S14E") return(msp_panel(p, tables, 59, 67))
   if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186))
 }
 

@@ -2,6 +2,8 @@
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
+source("scripts/core/lipid_intake_wf49.R", local = TRUE)
+source("scripts/reports/cohort_panels_lipid_loading.R", local = TRUE)
 
 assays_cohort_panels <- function(input, panels, overrides = character()) {
   bulk <- file.path(input, "bulk_rnaseq")
@@ -18,7 +20,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("S10F" = "csb334", "3E" = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
+  required <- list("S10F" = "csb334", "3E" = "april", "S14D" = "april",
+    "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
     S3A = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S7A = c("fcg", "gdx"),
     S16A = "april", S16B = "csb336", S17C = "csb336", S17A = c("april", "csb336"),
     S14A = "csb335", S24C = c("april", "markers"))
@@ -59,9 +62,14 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Both genes again since 20 December 2026. Between 18 and 20 December this panel was Cyp2c38 only
-    # and the Cyp2d9 knockdown was a supplementary panel (S13D, then S15D after the supplement renumber).
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, c("Cyp2d9", "Cyp2c38"))
+    # Cyp2c38 only again from 24 December 2026, and this time with the loading of the applied
+    # C22:0 ceramide beside it (James: "we can get rid of teh Cyp2d9 from E as well, to make space
+    # for a new panel to the right, with Cer22 loading"). The panel was Cyp2c38 only once before,
+    # between 18 and 20 December, when the Cyp2d9 knockdown was a supplementary panel; it is one
+    # again, as Figure S14D. One letter covers both plots because James lettered the panels either
+    # side of them and not this one, so Figure 3 stays A-K.
+    if ("3E" %in% panels) result$panels[["3E"]] <- assay_knockdown_and_loading(counts)
+    if ("S14D" %in% panels) result$panels[["S14D"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S16A" %in% panels) result$panels[["S16A"]] <- assay_april_markers(counts)
     if ("S24C" %in% panels) result$panels[["S24C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
