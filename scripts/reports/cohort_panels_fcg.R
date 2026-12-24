@@ -233,6 +233,10 @@ fcg_variants_panel <- function(per_mouse) {
     ggplot2::geom_text(data = author_note, ggplot2::aes(variant, Inf, label = annotation), inherit.aes = FALSE,
       vjust = 1.12, family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, lineheight = .88) +
     ggplot2::scale_fill_manual(values = get_color_palette("gonadal"), labels = fcg_gonad_labels, name = NULL) +
+    # Axis wrap only, so the exported variant names stay as they are. "Top UMI quartile" is 51.7 pt
+    # wide in a 48.5 pt slot, so the last two x labels overlapped by 3.2 pt (24 December 2026);
+    # breaking after "UMI" keeps the 6 pt tick size and the page size.
+    ggplot2::scale_x_discrete(labels = function(x) sub("Top UMI quartile", "Top UMI\nquartile", x, fixed = TRUE)) +
     ggplot2::scale_y_continuous(sec.axis = ggplot2::sec_axis(~1 - ., name = "Periportal proportion"),
       expand = ggplot2::expansion(mult = c(.05, .32))) +
     ggplot2::labs(x = NULL, y = "Pericentral proportion of assigned nuclei",

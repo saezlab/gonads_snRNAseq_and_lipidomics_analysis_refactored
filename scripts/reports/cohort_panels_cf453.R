@@ -59,7 +59,9 @@ cf453_quality_panel <- function(per_mouse) {
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), size = .9) +
     ggplot2::facet_wrap(~metric, ncol = 4, scales = "free_y") +
     ggplot2::scale_colour_manual(values = colors, guide = "none") +
-    ggplot2::scale_x_discrete(labels = c(female_sd = "F SD", female_wd = "F WD", male_sd = "M SD", male_wd = "M WD")) +
+    # Sex above diet. On one line the four labels left a 1.3 pt gap in a 17.6 pt slot, so the panel
+    # read "F SD F WDM SDM WD" (24 December 2026). Two lines keep the 6.4 pt tick size and the page.
+    ggplot2::scale_x_discrete(labels = c(female_sd = "F\nSD", female_wd = "F\nWD", male_sd = "M\nSD", male_wd = "M\nWD")) +
     ggplot2::scale_y_continuous(labels = scales::label_comma()) +
     ggplot2::labs(x = NULL, y = NULL) + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7.4))
