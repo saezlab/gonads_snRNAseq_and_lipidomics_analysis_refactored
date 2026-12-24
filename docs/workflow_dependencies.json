@@ -3787,7 +3787,7 @@
       ],
       "notes": [
         "Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.",
-        "The letter's 88.9% agreement and rho 0.856 use FCG |log2FC| > 1, not intact-liver |log2FC| > 1 as its text says (85.3%, rho 0.714).",
+        "The 88.9% agreement and rho 0.856 select on the FCG effect above 1 SD, not on intact-liver |log2FC| > 1 (85.3%, rho 0.714): the FCG column is a difference of mean per-gene z-scores, not a log2 fold change, and the text that calls it |log2FC| > 1 is being corrected (24 December 2026).",
         "Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.",
         "Panel-level enzyme enrichment (letter p = 0.109) is computed by Workflow 26 from this workflow's gene table; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
       ],
@@ -8302,7 +8302,7 @@
           ],
           "producer": "02",
           "mode": "all",
-          "role": "Supplies the 20,123-gene universe, the gonadal-sex limma t / logFC / adjusted p, the GENCODE-match flag and the AR and ERalpha site flags, so the head-to-head in R4 runs on an identical universe and rule.",
+          "role": "Supplies the 20,123-gene universe, the gonadal-sex limma t / logFC / adjusted p, the GENCODE-match flag and the AR and ERalpha site flags, so the head-to-head in R4 runs on an identical universe and rule. The logFC column is a difference of per-gene z-scores, in SD, not a log2 fold change.",
           "availability_note": "Tracked."
         },
         {
