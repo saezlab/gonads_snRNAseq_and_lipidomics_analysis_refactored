@@ -7,7 +7,7 @@
 # p = 0.91").
 #
 # The score rebuilds the published hepatocyte zonation score
-# (scripts/workflows/00c_gdx_zonation_preprocessing.R; replay in
+# (scripts/workflows/00b_fcg_zonation_preprocessing.R; replay in
 # scripts/reports/cohort_panels_fcg.R::fcg_reduced_marker_scores):
 #   * candidates = Zonation_Genes.csv Pericentral/Periportal markers (35 present)
 #   * keep markers detected in 5-95% of hepatocyte nuclei
