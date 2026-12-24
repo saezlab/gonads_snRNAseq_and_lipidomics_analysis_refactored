@@ -40,6 +40,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3H](../current_panels.md#fig3h) | [PDF](Figure3/Figure3H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -47,6 +48,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [4G](../current_panels.md#fig4g) | [PDF](Figure4/Figure4G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [4H](../current_panels.md#fig4h) | [PDF](Figure4/Figure4H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [4I](../current_panels.md#fig4i) | [PDF](Figure4/Figure4I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [4J](../current_panels.md#fig4j) | [PDF](Figure4/Figure4J.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |

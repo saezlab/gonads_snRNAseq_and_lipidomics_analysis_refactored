@@ -669,11 +669,17 @@
         "03"
       ],
       "title": "Cyp2c38 heterozygous knockout study design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
         "11"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3H. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one."
+      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_3h_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 3. The CSB327 cohort is 32 mice in four groups, counted from the lipidomics and proteomics deliveries and required to agree mouse for mouse: 8 female +/+, 8 female +/-, 7 male +/+ and 9 male +/-. The artwork printed no n at all, so each cell now carries its own, as the sibling panel Figure S10B does; the livers are 15.6 pt wide rather than 17.68 and sit 3.05 pt higher, which is the room that line takes, and nothing else in the grid moves. The two read-out words are set alike, each 1.663 pt below its own arrow tip, the offset the artwork gives \"lipidomics\"; in the artwork \"proteomics\" sat 4.564 pt below its own tip. Nothing is scaled: every label was already at or above the paper's 7 pt floor, so the 132 x 68 pt link keeps the artwork's own coordinates, its top left going at 41, 477.8 on the artboard, and is placed at 100%. The page is transparent and the two instrument photographs stay in Illustrator, because they are pictures of particular machines with no outline in this repository; they and the panel letter are all that is still manual. Final position after the evening of 20 December 2026: Figure 3H. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_3h_design_schematic.R",
+        "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
+        "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv"
+      ]
     },
     {
       "refs": [
@@ -823,9 +829,17 @@
         "04"
       ],
       "title": "Same-section MALDI-MSI and RNA FISH workflow",
-      "state": "schematic",
-      "workflows": [],
-      "note": "See Figure 4H for historical MALDI source code."
+      "state": "output",
+      "workflows": [
+        "24"
+      ],
+      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_4g_design_schematic.R, which borrows the geometry of his own artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex, and the count is written under the slide; the artwork printed no n. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates, its top left going at 45.2, 490.9 on the artboard, and is placed at 100%. The page is transparent and the two instrument photographs stay in Illustrator, because they are pictures of particular machines with no outline in this repository; they, the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole block G to J rather than this panel, are all that is still manual. See Figure 4H for historical MALDI source code.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_4g_design_schematic.R",
+        "data/maldi_msi/expt4/samples.csv",
+        "data/maldi_msi/expt4/core_zone_means.csv"
+      ]
     },
     {
       "refs": [
