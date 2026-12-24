@@ -24,12 +24,12 @@
 #' 5. Lipid class enrichment analysis
 #' 6. Lipid class enrichment plot (paper figure: jitter + crossbar)
 #' 7. Network analysis (LINEX2)
-#' 7.5. Lipid structural bubble plots (C vs DB by lipid class)
+#' 7.5. (removed 22 December 2026: lipid structural bubble plots, see the note in the code)
 #' 8. Summary statistics
 #'
 #' Key findings:
-#' - 648 of 1,069 lipids (61%) are gonad-dependent (FDR < 0.05; 773 of 1,254 before the 22 Dec 2026
-#'   deduplication)
+#' - 648 of 1,069 lipids (61%) are gonad-dependent (FDR < 0.05; 744 of 1,254 before the 22 Dec 2026
+#'   deduplication; the 773 of 1,254 in the frozen gonade_type_ttop.csv is an older fit)
 #' - NO lipids show sex chromosome effects
 #' - Male-biased: TG, DG, glycerophospholipids (PI, PE, LPE, PA, LPC, PG, PC)
 #' - Female-biased: Sphingolipids (SM, Cer, HexCer)
@@ -71,10 +71,13 @@ source("scripts/visualization/heatmaps.R")
 #                      results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis
 #                      (must be fresh when given)
 #   --lipids=FILE      FCG samples x lipids matrix (default: the tracked cleaned matrix)
-#   --gdx-lipids=FILE  GDX lipids: either the legacy merged export (default) or a
-#                      Workflow 49 table (data/lipidomics/<exp>/<exp>_lipids.csv)
-#   --gdx-log2         log2-transform the GDX intensities before limma. Off by default
-#                      to reproduce the released fit, which used untransformed TIC.
+#   --gdx-lipids=FILE  GDX lipids: a Workflow 49 table
+#                      (default: data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv)
+#                      or the legacy merged export
+#   --gdx-untransformed  do NOT log2-transform the GDX intensities before limma. This
+#                      reproduces the released fit, which ran on untransformed TIC.
+#   --gdx-log2         explicit no-op kept for older run scripts: log2 before limma has
+#                      been the default since 21 December 2026 (see the note below).
 # ------------------------------------------------------------------------------
 .w03_args <- commandArgs(trailingOnly = TRUE)
 .w03_arg <- function(key, default) {
