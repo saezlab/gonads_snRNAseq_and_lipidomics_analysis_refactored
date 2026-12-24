@@ -21,7 +21,7 @@ DATASETS <- list(
 
   # Four Core Genotypes (FCG) - Main Dataset
   # =========================================
-  # This is the primary dataset for the study, containing ~466,986 high-quality nuclei
+  # This is the primary dataset for the study, containing 466,412 high-quality nuclei
   # from 43 FCG livers + 5 wild-type males.
   # Samples are pseudobulked by cell type and mouse ID.
   fcg_main = list(

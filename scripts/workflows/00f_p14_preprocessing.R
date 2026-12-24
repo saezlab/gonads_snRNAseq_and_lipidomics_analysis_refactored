@@ -22,7 +22,7 @@
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its body is unmodified from the version that produced
-# the manuscript results.
+# the manuscript results, apart from the path of the marker list (see below).
 #
 # Original filename: preprocessing_05_p14_snrnaseq.R
 ################################################################################
@@ -64,7 +64,11 @@
 # run after Part 0. Zonation at p14 is a separate question from sex bias, and
 # the published zonation marker panel is validated in adult liver. The last
 # section of this script checks whether that panel is zonal at P14 at all,
-# which is the prerequisite for adding the block.
+# which is the prerequisite for adding the block. It reads the marker list
+# data/RNA/zonation/current/Zonation_Genes.csv, the copy tracked in this
+# repository, so run this script from the repository root. Until 2026-12-24 it
+# read james_misc/gene_lists/Zonation_Genes.csv under DO_ROOT; the two files are
+# byte-identical.
 #
 # An earlier import of the same library (different alignment run, Oct 2025) is
 # in james_misc/erc_synergy_sci/ as csb303a.rds / csb303b.rds. This script uses
@@ -442,7 +446,7 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ---- marker panel (as preprocessing_01/02/03) ------------------------------
 
-mk <- read.csv(file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv"),
+mk <- read.csv("data/RNA/zonation/current/Zonation_Genes.csv",
                stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
 names(mk)[1:2] <- c("gene", "zone")
 mk <- mk[mk$zone %in% c("Pericentral", "Periportal"), ]
