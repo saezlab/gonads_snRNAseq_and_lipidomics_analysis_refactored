@@ -2,7 +2,7 @@
 
 The scripts that render every main and supplementary figure panel of the manuscript,
 and that carry several analyses which exist nowhere else in this repository. Copied
-from the local copies as they stood on 2026-12-04, with three later changes:
+from the local copies as they stood on 2026-12-04, with four later changes:
 
 - 2026-12-08: the dead `source()` path to the old local script folder was replaced.
   Each script now finds its own folder (`FCGL_FIGDIR` environment variable, else
@@ -23,7 +23,13 @@ from the local copies as they stood on 2026-12-04, with three later changes:
   panel changes: `scripts/reports/saved_panels_lipids.R` and
   `scripts/reports/cohort_panels_*.R` are the canonical renderers and already read
   the canonical matrix. `figure_3.R` got the same treatment for the two counts that
-  the deduplication moved, but it does not yet run end to end (see REPORT).
+  the deduplication moved.
+- 2026-12-24: `figure_3.R` runs to the end again (its other ten references dated from
+  before the deduplication), and `figure_6.R` no longer has to be started from the
+  repository root. Every script here ran to the end that day except `figure_s12.R`,
+  which stops at its own check: it draws a frozen network whose lipid LPC(18:0/0:0) was
+  merged into another feature by the deduplication. The published Figures S14B and S15A
+  come from [MOON_MANUSCRIPT](../../docs/workflow_plans/moon_factor1_manuscript_panels.md).
 
 The data folders these scripts named by absolute path (`fcgl_paper/figure_source_data/`,
 the cohort folders) were moved locally on 2026-12-12. The analysis files the scripts read are now tracked
@@ -42,9 +48,9 @@ CF453 annotation panels under their current number, Figure S26, and writes `FigS
 
 ## Why these matter beyond rendering
 
-`results/current_panels.md` marks 26 panels "External handoff" and 27 "Partial trace",
-meaning this repository could not reproduce them from its own code. For most of those,
-the analysis is implemented here. Verified mappings:
+When the scripts were added, `results/current_panels.md` marked 26 panels "External handoff"
+and 27 "Partial trace", meaning this repository could not reproduce them from its own code.
+For most of those, the analysis is implemented here. Verified mappings:
 
 | Analysis previously absent | Script | Panels / tables |
 | --- | --- | --- |
@@ -77,7 +83,9 @@ CSV: two roster sheets are read with `read.csv()`, and the Beyene 2020 and Surma
 workbooks through `fcgl_read_sheet()`, which gives the same data frames as `readxl`
 on the original files. Tables the scripts write (S3a–c, S8, S10a–b, the S7D, S11,
 S22C, P14, hormone-replacement and Figure 6 source tables) are written to their
-tracked copies.
+tracked copies, except Tables S9 and S10b (see below).
+`figure_s10.R` (enzyme panel) writes a copy of Table S15, and `figure_s14.R` (knockdown
+efficiency) Table S20b. Table S3c has no other producer than `figure_s3.R`.
 The TFN29 sorted-hepatocyte counts and the Ben-Moshe 2019 CPM table that
 `figure_s22.R` reads for S22C are tracked in `data/RNA/sorted_hepatocytes/tfn29/` and
 `data/published/ben_moshe_2019/` (released with Oskar's agreement, 12 December 2026).
@@ -89,8 +97,10 @@ Paths not in the map resolve to the local folders (`FCGL_ROOT`, default
   `gdx_sci/hormone_arms/`), produced by Workflows 00B–00F;
 - the panel output folders (`figure_panels/`, `supp_figures/.build/panels/`);
 - the XO lipidomics `.zip` archives read by `figure_s2.R` (Table S5 is tracked);
-- the figure-script copies of Tables S5, S19 and S23, which are written locally because
-  their tracked versions come from Workflows 19 and 07.
+- the figure-script copies of Tables S5, S9, S10b, S19 and S23, which are written locally
+  because their tracked versions come from Workflows 19 and 07. S9 and S10b joined them on
+  24 December 2026: `figure_s8.R` still wrote its older versions over the tracked ones
+  (380 sham-sex lipids on the 1,207-lipid table, now 351 on 1,129).
 
 They are not wired into `PIPELINE.md` and are not a turnkey entry point: the scripts
 that load cohort `.rds` objects need those objects locally (set `FCGL_ROOT`). They are published for transparency of method and
