@@ -111,12 +111,14 @@ Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=
 
 **Intake.** Only the curated `Normalized_TIC` tables are read. The roster in `samples.csv`
 must match both ion-mode headers (class labels and injection order). Negative and positive
-mode are stacked (544 + 626 features, 9 pooled QCs each) and cleaned as the FCG and GDX
-lipid inputs were: internal standards (14) dropped; where one annotation is measured more
-than once the ion with the higher mean QC intensity is kept (212 dropped); names are
-canonicalised with `wp1_canonical_lipid()`; the repository-excluded classes and the
-acyl-sphingolipid ontologies are dropped (54). 890 lipids remain. `feature_ledger.csv`
-records every feature's fate.
+mode are stacked (544 + 626 features, 9 pooled QCs each). Since 22 December 2026 the
+cleaning that was done here is done once, upstream, by Workflow 49: internal standards,
+isotope-labelled features and non-lipids are removed and each annotation is kept once, at
+its most intense QC ion, so `<experiment>_lipids.csv` supplies 798 compounds and
+`<experiment>_feature_ledger.csv` in `data/lipidomics/` records what Workflow 49 dropped.
+`ekd_merge()` then names each lipid through the Workflow 50 crosswalk and drops the
+repository-excluded classes and the acyl-sphingolipid ontologies (54). 744 lipids remain.
+The `feature_ledger.csv` written here records the fate of those 798.
 
 **Model.** limma on log2 TIC, one coefficient per siRNA plus an additive block for the four
 replicate sets (wells 1–6, 7–12, 13–18, 19–24), the design of the paired CSB334 RNA fit.
@@ -166,7 +168,7 @@ with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with 
 1.6 × 10⁻²³ with Scd1.
 
 **Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
-are wells, not animals, and many lipids pass BH in every contrast (404–684 of 890). That
+are wells, not animals, and many lipids pass BH in every contrast (338–567 of 744). That
 includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
 PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a description of this
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for

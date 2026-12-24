@@ -9,7 +9,7 @@
 # negative mode, and taking only the duplicate with the higher QC score in case of
 # duplicates - so we dont double count"). This is the convention the rest of the paper
 # already uses: ekd_merge() in scripts/core/validation_enzyme_kd.R does it for CSB334, and
-# the Methods describe the CSB334 fit over "the 890 lipid species retained after merging
+# the Methods describe the CSB334 fit over "the 744 lipid species retained after merging
 # ion modes as for the in vivo data". This script now calls that same function, so CSB336
 # and CSB334 are merged by identical code rather than by two descriptions of one rule.
 #

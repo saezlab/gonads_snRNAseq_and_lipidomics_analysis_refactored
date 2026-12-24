@@ -695,6 +695,7 @@ if (sys.nframe() == 0L) {
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_standalone_actual.R ANALYSIS_RDS [QA_DIR]\n")
     cat("       Rscript tests/qa_cf453_standalone_actual.R --class-density-only ANALYSIS_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else if (args[1L] == "--class-density-only") {
     stopifnot(length(args) >= 2L)
     qa_cf453_class_density_actual(args[2L],

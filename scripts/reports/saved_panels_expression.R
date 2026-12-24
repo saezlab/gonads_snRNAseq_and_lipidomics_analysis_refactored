@@ -143,6 +143,10 @@ msp_expression_pca <- function(panel, io, paths) {
   volcano <- msp_volcano(msp_rna_effects(io, paths, contrast), "log2FC", colour,
     probability = "P.Value", label_ids = genes, cap = 25, italic = TRUE, first_submission = TRUE,
     placement = msp_pca_labels(chromosome))
+  # The names are set at fixed places. One without a leader has to stay at its point, or it names nothing.
+  named <- merge(volcano$data, msp_pca_labels(chromosome), by = "ID")
+  stopifnot("A gene name without a leader has moved away from its point" = all(named$lead |
+    (abs(named$plot_effect - named$label_x) < 1 & abs(named$plot_logp - named$label_y) < 1.6)))
   volcano$plot <- volcano$plot + ggplot2::theme(plot.margin = ggplot2::margin(),
     axis.text = ggplot2::element_text(size = 7.5), axis.title = ggplot2::element_text(size = 8.44),
     axis.ticks.length = grid::unit(1.13, "bigpts"), panel.background = ggplot2::element_blank(),
@@ -202,7 +206,10 @@ msp_expression_agreement <- function(panel, io, paths) {
       label_y = c(9.877, 8.563, 1.408, -1.396, -8.692, -8.715),
       hjust = c(0, 0, 0, 1, 1, 1),
       lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, 1.939, NA, NA, -9.215))
-    stopifnot(setequal(placement$ID, d$ID[d$labelled]))
+    trend <- stats::coef(stats::lm(plot_y ~ plot_x, data = d))
+    stopifnot(setequal(placement$ID, d$ID[d$labelled]),
+      "The leader of r in Figure 2D misses the fitted line" = abs(trend[[1L]] + trend[[2L]] * 13.82 + 3.37) < .3,
+      "Genes of Figure 2D lie under the r value" = !any(d$plot_x > 15 & d$plot_y > 2.9 & d$plot_y < 5))
     p <- p + msp_placed_labels(transform(d, category = group), placement, "ID", "plot_x", "plot_y",
       GONADAL_COLORS, gap = .25, size = 7.93, face = "italic", line = msp_pt_to_linewidth(.258)) +
       # The correlation sits in the empty upper right, on a leader down to the fitted line.

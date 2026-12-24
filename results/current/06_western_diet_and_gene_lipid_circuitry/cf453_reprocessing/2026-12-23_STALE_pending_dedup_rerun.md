@@ -1,68 +1,58 @@
-# 23 December 2026 — this folder is stale and cannot be regenerated from the repository
+# The lipid tables of this folder are stale (23 December 2026, corrected 24 December)
 
-Every file in `cf453_reprocessing/` was last written on **20 December 2026** (commit `e64194c`).
-It therefore predates the 22 December lipid deduplication (Workflow 49, which took CF453 from
-1,129 to 966 features) and the Workflow 50 crosswalk. Its sibling folders **were** re-run on the
-deduplicated panel on 22 December (commit `5ba65db`), so this folder now disagrees with them.
+**Correction.** The first version of this note said that the folder cannot be regenerated from the repository. That was
+wrong for two of its three sets: the `published` and `rebuilt` tables were made again from tracked files on 24 December.
+Only the `rerun` tables cannot be.
 
-Do not quote numbers from this folder, and do not treat the disagreement below as a result.
+The tables were computed on 16 December 2026 (commit `3264ba7`; the commits of 20 December only moved the folder). They
+predate the class harmonisation of 18 December (`e43ccfc`) and the lipid deduplication of 22 December (`5ba65db`, 1,129 to
+966 lipids). The sibling folders `cf453_rewiring/` and `cf453_direct_diet/` are current.
 
-## What is demonstrably stale
+## What changed
 
-Measured on commit `069a4ec`:
+Re-measured on the current lipids. The tables in this folder still hold the old values.
 
-| Quantity | This folder (20 Dec) | Refreshed sibling (22 Dec) |
-| --- | --- | --- |
-| `tables/class_shift_rebuilt.csv`, `tables/class_shift_rerun.csv` | **120** rows (30 classes x 4 contexts) | `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`: **108** rows (27 classes x 4 contexts) |
-| `female_PP PE-Cer` shift | `class_shift_rebuilt` `new` = **+2.7285** pp<br>`class_shift_rerun` `new` = **+13.8987** pp | `delta_percentage_points` = **+13.4715** pp |
+| `rebuilt` against `published` | This folder | Current lipids |
+| --- | ---: | ---: |
+| Class-shift estimates | 120 | 108 |
+| Correlation of the class shifts | 0.958 | 0.953 |
+| Class shifts in the same direction | 89.2% | 90.7% |
+| `female_PP PE-Cer` in `class_shift_rebuilt.csv` (one lipid, nine genes) | +2.73 points | +13.47 points |
 
-The 120-vs-108 gap is fully accounted for and is **not** itself caused by the deduplication:
+- 120 became 108 through the harmonisation, not the deduplication: `CoQ8`, `CoQ9` and `CoQ10` are one class now (12 rows
+  become 4), and `FAHFA` counts as `FA` (4 rows).
+- The class shifts themselves moved with the deduplication. The new values equal
+  `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`, the source of Figure 6J.
+- **Do not join the `WDSD_####` lipid IDs of these tables to current ones.** The ID is the row number of the lipid table, so
+  every lipid was renumbered. `scripts/reports/cf453_reprocessing_comparison.R` now stops when the numbering differs.
 
-- `CoQ8`, `CoQ9`, `CoQ10` are three separate classes here but one harmonised `CoQ` class in the
-  refreshed table (4 contexts x 3 classes = 12 rows collapse to 4);
-- `FAHFA` is present here and absent there (4 rows);
-- 120 − 12 − 4 + 4 = 108.
+## What still holds
 
-That collapse comes from the 18 December class harmonisation (`e43ccfc`). The **values**, by
-contrast, did move with the deduplication — `female_PP PE-Cer` is the clearest case above, and the
-refreshed row rests on a single lipid (`n_lipids` = 1, `n_genes` = 9), so it is unstable by nature.
+Every other row of `tables/figure6_summary.csv` is unchanged for `published` and `rebuilt`: 35 of 40 selections and 23 of 24
+network pairs shared, 33 of 40 selections retained, 24 of 24 pairs in the same direction. The gene tables do not use the
+lipids: `anchors_all_eligible_published.csv` and `anchors_all_eligible_rebuilt.csv` were reproduced to 1e-15, including the
+"299 of 357" in the text of Figure 6H.
 
-Other tables in this folder rest on the same 20 December vintage, including
-`tables/anchors_all_eligible_rebuilt.csv` (357 selections, 312 genes, 299 retained — the source of
-the "299 of 357" sentence in `README.md`), `tables/figure6_summary.csv` and
-`tables/network_pairs_rebuilt.csv`. They have **not** been re-measured against the deduplicated
-panel, so their agreement with the current Figure 6 is unverified either way.
+## How to refresh it
 
-## Why it cannot be regenerated here
+For each set, into a fresh directory `RUN` (about two minutes; leave out `--input-zonation` for `rebuilt`):
 
-`scripts/reports/cf453_reprocessing_comparison.R` takes one run directory per nucleus label set
-and reads, for each of them:
+```bash
+Rscript scripts/workflows/14_cf453_standalone_figure6.R --models-only --output=RUN/models \
+  --input-zonation=data/RNA/pseudobulk_csv/published_labels_wdsd_zonation/manifest.json
+Rscript scripts/workflows/15_cf453_diet_impact_figure6.R --models-only --parent=RUN/models/models.rds --output=RUN/direct
+Rscript scripts/workflows/16_cf453_diet_rewiring_figure6.R --parent=RUN/models/models.rds \
+  --direct=RUN/direct/diet_analysis.rds --output=RUN/rewiring
+```
 
-- `<run>/models/models.rds`
-- `<run>/direct/diet_analysis.rds`
-- `<run>/rewiring/`
+Copy the three files `Fig6A_*` to `Fig6C_*` from `RUN/rewiring/source_data/` of the `published` run to `published_labels/`, then:
 
-These are the outputs of Workflows 14, 15 and 16 for the `rebuilt` and `rerun` nucleus label sets.
-None of them is in the repository and none is on this machine:
+```bash
+Rscript scripts/reports/cf453_reprocessing_comparison.R --output=FRESH published=RUN_PUBLISHED rebuilt=RUN_REBUILT
+```
 
-- `git ls-files | grep -E 'models\.rds|diet_analysis\.rds'` returns **0** rows;
-- a `find` over the working tree returns no `models.rds` and no `diet_analysis.rds`;
-- a `find` over `$FCGL_ROOT` (`fcgl_paper/misc/data`) returns neither. The nearest artefacts,
-  `misc/data/cf453_standard_pipeline/verify_rebuilt_stopped_0205/` and `verify_rerun_stopped_0205/`,
-  are by their own names stopped runs, not finished ones.
+The `rerun` set needs the 330,391 nuclei that passed the collaborator's later rerun. That list is not in the repository, so
+its tables, and the `rerun` column of `tables/figure6_summary.csv`, stay as they were computed on 16 December.
 
-Regenerating this folder therefore requires re-running Workflows 14/15/16 for **both** label sets
-from the CF453 counts first. That is a cluster job, not a repair, and it was not attempted during
-this audit. Nothing here has been edited or re-derived: a fabricated refresh would be worse than a
-stale one that says so.
-
-## If it is refreshed
-
-The refresh must be done for both label sets at once and the whole folder promoted together,
-because `tables/figure6_summary.csv` reports `published`, `rebuilt` and `rerun` side by side.
-Note also that `scripts/workflows/47_human_fig6_support.R` (revision-control Task 14) reads
-`tables/anchors_all_eligible_rebuilt.csv`, `tables/figure6_summary.csv`,
-`tables/class_shift_rebuilt.csv` and `tables/network_pairs_rebuilt.csv` from here while reading
-other inputs from the already-refreshed `cf453_direct_diet/` and `cf453_rewiring/`. Task 14 is
-consequently running on mixed vintages today; see
-`../../../revision_controls/task14_human_fig6/` and the audit report for 23 December.
+`scripts/workflows/47_human_fig6_support.R` reads four tables from here. Only `class_shift_rebuilt.csv` changes for it, and
+the correlation it feeds (`S3_rho`, 0.3088) does not.

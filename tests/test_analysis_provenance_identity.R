@@ -26,7 +26,28 @@ test_analysis_provenance_identity <- function(){
     bound$verification=="verified_lossless_pseudobulk_CSV_export",
     bound$opened_path==normalizePath(manifest),bound$actual_file_sha256!=actual_sha,
     digest::digest(fixture,file=TRUE,algo="sha256")==actual_sha)
-  cat("Changed same-basename input retains actual-byte provenance; expected-SHA CSV verification remains source-RDS-free.\n")
+  # An input outside the repository keeps its own path and hash, even when its path contains a folder name that
+  # recorded paths are relocated by, and even when the repository holds another file under the same relative name.
+  outside<-file.path(directory,"data","cohorts","fcg","genes_Y.csv")
+  dir.create(dirname(outside),recursive=TRUE)
+  stopifnot(file.exists("data/cohorts/fcg/genes_Y.csv"))
+  alone<-file.path(directory,"results","only_outside.csv")
+  dir.create(dirname(alone))
+  for(file in c(outside,alone)){
+    writeLines("an input that is not in the repository",file)
+    z<-analysis_provenance(file)
+    stopifnot(nrow(z)==1L,z$path==file,z$resolved_path==normalizePath(file),
+      z$sha256==digest::digest(file,file=TRUE,algo="sha256"))
+  }
+  # A copy of a repository file is still recorded under the repository's own path.
+  stopifnot(file.copy("data/cohorts/fcg/genes_Y.csv",outside,overwrite=TRUE),
+    analysis_provenance(outside)$resolved_path==normalizePath("data/cohorts/fcg/genes_Y.csv"))
+  # A path that no longer exists is relocated as before, and a file that is nowhere still stops.
+  gone<-"/no/such/checkout/data/cohorts/fcg/genes_Y.csv"
+  stopifnot(analysis_provenance(gone)$resolved_path==normalizePath("data/cohorts/fcg/genes_Y.csv"),
+    inherits(try(analysis_provenance("/no/such/checkout/data/absent.csv"),silent=TRUE),"try-error"))
+  cat("Changed same-basename input retains actual-byte provenance; expected-SHA CSV verification remains source-RDS-free.\n",
+    "Inputs outside the repository are recorded under their own path and hash.\n",sep="")
   invisible(TRUE)
 }
 test_analysis_provenance_identity()

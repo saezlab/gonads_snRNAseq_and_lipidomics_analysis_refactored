@@ -26,7 +26,15 @@ print(package_audit[, c("package", "available", "version")])
 stopifnot(all(package_audit$available[package_audit$package %in% c("SeuratObject", "Matrix")]))
 source("scripts/support_functions.R")
 source("scripts/core/wdsd_intake.R")
-intake <- wp2_load_inputs(root,input_zonation=analysis_path("historical_wdsd_zonation_rds",root))
+# Both arguments name the RDS objects: since the CSV transports (18 November 2026) the default hepatocyte input is a
+# transport manifest, which readRDS() below cannot open.
+intake <- wp2_load_inputs(root, input_hepatocytes = file.path(root, "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"),
+  input_zonation = analysis_path("historical_wdsd_zonation_rds", root))
+# The two-marker zones belong with the hepatocyte object of October 2026. The rebuild of 16 December 2026 has the same
+# file name and passes the transform checks, but its nuclei were selected again, so its counts need not contain the zones.
+if (digest::digest(intake$input_paths[["hepatocytes"]], file = TRUE, algo = "sha256") !=
+    jsonlite::read_json(analysis_path("published_labels_wdsd_hepatocytes_transport", root))$source$sha256)
+  cat("Note: the local hepatocyte object is not the October 2026 build, so the count-nesting table compares two nucleus selections.\n")
 write_csv(intake$metadata, "mouse_pairing.csv")
 write_csv(intake$layer_inventory, "RNA_layer_inventory.csv")
 write_csv(intake$rna_profile_qc, "RNA_profile_QC.csv")

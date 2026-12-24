@@ -41,7 +41,7 @@ conclusion for the in vitro and XO cohorts changed completely.
 | **Lipid treatment Exp3 (in vitro)** | `data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/{pos,neg}/` | 704 / 408 | **9 / 9** | yes, and `RawData` is also supplied |
 | GDX + hormone replacement, merged export | `data/metabolomics/lipidomics_gdxhr.csv` | 1,210 | **3** | yes, underpowered |
 | GDX, the export behind Figure S8D / Table S10b | `data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_{neg,pos}.txt` | 506 / 904 | **0 / 3** | no |
-| WD cohort | `data/metabolomics/wd/lipidomics_wd.csv` | 1,463 | **0** | cannot be run |
+| WD cohort | `data/metabolomics/wd/lipidomics_wd.csv` | 1,463 | **0** | cannot be run; the file itself was dropped with the CF459 cohort on 22 December 2026 (commit 0a0cdaf), so the row records what was true when the audit ran |
 | Earlier transfection rounds | `data/metabolomics/lipidomics_{expt2,20250319,20250325,20250423}*.csv` | 457–941 | **0** | cannot be run |
 | Sorted metabolomics Exp1 (not lipidomics) | `data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/` | 105 / 95 | 17 / 17 | out of scope (metabolites, not lipids) |
 

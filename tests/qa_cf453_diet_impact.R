@@ -334,6 +334,7 @@ if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_diet_impact.R ANALYSIS_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else {
     qa_cf453_diet_impact(args[1L], if (length(args) >= 2L) args[2L] else
       "tests/outputs/cf453_diet_impact")
