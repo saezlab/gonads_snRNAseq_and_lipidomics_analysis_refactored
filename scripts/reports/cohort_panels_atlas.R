@@ -136,7 +136,7 @@ atlas_marker_panel <- function(markers, expression, d) {
   msp_panel(plot, list(points = as.data.frame(points), markers = top), 148.26, 52)
 }
 
-# S5A: nuclei pooled within each gonadal and chromosomal group, as figure_s6.R draws them.
+# S5A: per-mouse share of each cell type by gonadal and by chromosomal sex; the pooled shares are exported beside it.
 atlas_composition_panel <- function(d) {
   pooled <- rbind(
     data.frame(axis = "Gonadal sex", grp = d$gonadal_type, cell_type = d$cell_type),
@@ -150,14 +150,31 @@ atlas_composition_panel <- function(d) {
   per_mouse <- dplyr::count(d, sample_name, group, gonadal_type, allosome_type, cell_type, name = "n_nuclei")
   per_mouse <- as.data.frame(dplyr::mutate(dplyr::group_by(per_mouse, sample_name),
     proportion = n_nuclei / sum(n_nuclei)))
-  plot <- ggplot2::ggplot(pooled, ggplot2::aes(grp, proportion, fill = cell_type)) +
-    ggplot2::geom_col(width = .72, colour = "black", linewidth = .2) +
-    ggplot2::facet_grid(. ~ axis, scales = "free_x", switch = "x") +
-    ggplot2::scale_fill_manual(values = CELLTYPE_COLORS, name = NULL, drop = FALSE) +
-    ggplot2::scale_x_discrete(labels = labels) +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), expand = c(0, 0)) + ggplot2::coord_cartesian(ylim = c(0, 1)) +
-    ggplot2::labs(x = NULL, y = "Proportion of nuclei") + msp_theme() +
-    ggplot2::theme(strip.placement = "outside", strip.background = ggplot2::element_blank())
+  # One point per mouse, a box per group (James, 24 December 2026: no bar plot without its replicates). Until then the
+  # panel stacked the pooled proportions; those stay in the proportions source table. A cell type absent from a mouse
+  # is drawn as 0 %, not left out.
+  mouse <- unique(per_mouse[c("sample_name", "gonadal_type", "allosome_type")])
+  shown <- merge(mouse, data.frame(cell_type = atlas_cell_types))
+  shown$proportion <- per_mouse$proportion[match(paste(shown$sample_name, shown$cell_type),
+    paste(per_mouse$sample_name, per_mouse$cell_type))]
+  shown$proportion[is.na(shown$proportion)] <- 0
+  shown <- rbind(transform(shown, grp = as.character(gonadal_type)), transform(shown, grp = as.character(allosome_type)))
+  shown$grp <- factor(shown$grp, levels = names(labels))
+  shown$cell_type <- factor(shown$cell_type, levels = atlas_cell_types)
+  gonadal <- get_color_palette("gonadal")
+  colours <- c(gonadal["Ovaries"], gonadal["Testes"], XX = unname(gonadal["Ovaries"]), XY = unname(gonadal["Testes"]))
+  # The two gonadal groups stand apart from the two chromosomal ones.
+  shown$x <- c(1, 2, 3.4, 4.4)[as.integer(shown$grp)]
+  plot <- ggplot2::ggplot(shown, ggplot2::aes(x, 100 * proportion, group = grp)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = grp), width = .7, outlier.shape = NA, linewidth = .2, median.linewidth = .35) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .2, height = 0, seed = 1L), shape = 16, size = .45) +
+    ggplot2::facet_wrap(~cell_type, nrow = 1, scales = "free_y", labeller = ggplot2::as_labeller(function(x) sub(" cells", "\ncells", x))) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = c(1, 2, 3.4, 4.4), labels = c("Gonadal female", "Gonadal male", "XX", "XY"),
+      expand = ggplot2::expansion(add = .55)) +
+    ggplot2::scale_y_continuous(breaks = scales::breaks_pretty(4)) +
+    ggplot2::labs(x = NULL, y = "**% of nuclei** per mouse") + msp_theme() + msp_markdown_titles("y") + msp_plain_strips(7) +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = .5), panel.spacing.x = grid::unit(1, "mm"))
   msp_panel(plot, list(proportions = pooled, per_mouse = per_mouse), 100, 55)
 }
 

@@ -222,12 +222,15 @@ gls_panel_6i <- function(result) {
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
   names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("Female PC", "Female PP", "Male PC", "Male PP")[match(d$block, gls_blocks$label)])
-  # The permutation range is a line, not a bar: each point is one correlation over all gene-lipid pairs of seven mice
-  # a diet, so there is no value per mouse to draw, and a grey bar read as a bar plot without its replicates
-  # (James, 24 December 2026).
+  # The permutation range is a thin pale band under the point, named on the panel. As a thick bar it read as a bar plot
+  # without its replicates, and with end caps as the confidence interval of the point (24 December 2026). There is no
+  # value per mouse to draw: each point is one correlation over all gene-lipid pairs.
+  chance <- data.frame(agreement = .012, y = d$y[d$block == "Female pericentral"] - .5)
   ggplot2::ggplot(d, ggplot2::aes(agreement, y)) +
     ggplot2::geom_vline(xintercept = 0, linewidth = .2, linetype = "dashed") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = null_low, xmax = null_high), orientation = "y", width = .28, linewidth = .35, colour = "grey55") +
+    ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .13, ymax = y + .13), fill = "grey88") +
+    ggplot2::geom_text(data = chance, label = "expected by chance", hjust = 0, colour = "grey45", size = 7, size.unit = "pt",
+      family = manuscript_panel_font) +
     ggplot2::geom_point(ggplot2::aes(colour = colour), size = 2.2, shape = 16) +
     ggplot2::geom_text(ggplot2::aes(x = .215, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() +

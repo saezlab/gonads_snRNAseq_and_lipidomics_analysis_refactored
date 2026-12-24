@@ -70,6 +70,18 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
     dplyr::mutate(gene_name = factor(gene_name, levels = rev(gene_name)),
       target = ifelse(gene_name == "Cyp2c38", "Target", "Paralog"))
 
+  # One point per replicate set: the Cyp2c38 well minus the Neg2 well of the same set (log2 CPM of the fit). The four
+  # sets are transfections of one hepatocyte preparation, not animals. The bar is the fitted, precision-weighted
+  # difference, so the mean of the points must sit on it to within a small tolerance.
+  sets <- april_fit$metadata
+  well <- function(condition) match(levels(sets$block), ifelse(sets$condition == condition, as.character(sets$block), NA))
+  rows <- match(family$gene_id, rownames(april_fit$log2cpm))
+  difference <- april_fit$log2cpm[rows, well("cyp2c38"), drop = FALSE] - april_fit$log2cpm[rows, well("neg2"), drop = FALSE]
+  stopifnot(!anyNA(difference), ncol(difference) == 4L)
+  family_points <- data.frame(gene_name = rep(family$gene_name, 4L), replicate_set = rep(levels(sets$block), each = nrow(family)),
+    log2FC = as.vector(difference), bar_log2FC = rep(family$logFC, 4L))
+  message("S16D, largest distance of a mean of points from its bar: ", signif(max(abs(rowMeans(difference) - family$logFC)), 3))
+
   labels <- function(x) sub("Pld1 + Pld2", "Pld1/2", x, fixed = TRUE)
   theme <- msp_theme(7.5) + ggplot2::theme(
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1),
@@ -98,18 +110,21 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
   family_plot <- ggplot2::ggplot(family, ggplot2::aes(logFC, gene_name)) +
     ggplot2::geom_vline(xintercept = 0, linewidth = .25) +
     ggplot2::geom_col(ggplot2::aes(fill = target), width = .67, colour = "grey30", linewidth = .2) +
-    ggplot2::geom_text(ggplot2::aes(x = ifelse(logFC < 0, .14, -.14),
-      label = sprintf("%.2g", adj.P.Val), hjust = ifelse(logFC < 0, 0, 1)),
-      size = 6.1 / ggplot2::.pt, family = manuscript_panel_font) +
+    ggplot2::geom_point(data = family_points, ggplot2::aes(x = log2FC), shape = 16, size = .8,
+      position = ggplot2::position_jitter(width = 0, height = .16, seed = 1L)) +
+    # The FDR stands in its own column, clear of the points.
+    ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2g", adj.P.Val)), x = max(family_points$log2FC) + .6, hjust = 0,
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
+    ggplot2::scale_x_continuous(breaks = c(-4, -2, 0, 2), expand = ggplot2::expansion(mult = c(.04, .62))) +
     ggplot2::scale_fill_manual(values = c(Target = "#D54D48", Paralog = "grey65"), name = NULL) +
-    ggplot2::labs(title = "Cyp2c38 siRNA", subtitle = "Labels show BH FDR", x = "log2FC versus Neg2", y = NULL) +
+    ggplot2::labs(title = "Cyp2c38 siRNA", subtitle = "Right, BH FDR", x = "log2FC versus Neg2", y = NULL) +
     theme + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 0, hjust = .5),
       axis.text.y = ggplot2::element_text(face = "italic"), plot.subtitle = ggplot2::element_text(size = 6.5))
   plot <- patchwork::wrap_plots(count_plot, heatmap_plot, family_plot, widths = c(1, 1.13, .85), nrow = 1)
   rosters <- dplyr::bind_rows(transform(april_fit$metadata, assay = rounds[1L]),
     transform(csb_fit$metadata, assay = rounds[2L], block_source = "CSB336 count header"))
   april <- assay_april_shared_component(dplyr::filter(classifications, assay == rounds[1L]))
-  msp_panel(plot, list(counts = counts, markers = heatmap, cyp2c_family = family, classifications = classifications,
+  msp_panel(plot, list(counts = counts, markers = heatmap, cyp2c_family = family, cyp2c_points = family_points, classifications = classifications,
     rosters = rosters, april_knockdown_summary = april$summary, april_pairwise_correlation = april$pairwise,
     april_lipid_enzymes = april$enzymes), width = 175, height = 90)
 }

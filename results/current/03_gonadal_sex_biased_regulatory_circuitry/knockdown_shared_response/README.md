@@ -28,6 +28,10 @@ Blocked limma-voom fits each targeting siRNA against the Neg2 control siRNA:
   B4galt5, Cyp2a4, Cyp2a5, Cyp2c29 and Cyp2c37 in each April knockdown.
 - `FigureS16D_counts.csv`, `_markers.csv`, `_cyp2c_family.csv`, `_rosters.csv`:
   the plotted values and the sample rosters.
+- `FigureS16D_cyp2c_points.csv`: the points on the Cyp2c bars, log2 CPM of the
+  Cyp2c38 well minus the Neg2 well of the same replicate set. The four sets are
+  transfections of one hepatocyte preparation. The bar is the blocked limma-voom
+  estimate; the mean of the points is within 0.05 log2 of it for every gene.
 
 The shared component of a gene is its mean log2FC over the five April
 knockdowns (`assay_april_shared_component()` in
