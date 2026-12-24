@@ -12,20 +12,26 @@ regioisomers), while "LPC 18:0" and "LPC 18:0/0:0" co-elute.
 Rule. Two features are one compound when EITHER
   (1) they carry the same annotation (the most resolved name MS-DIAL gives, the text
       after "|") - the rule the earlier, manual curation applied, unchanged; OR
-  (2) they carry the same neutral molecular formula AND co-elute:
+  (2) they carry the same neutral molecular formula, are NOT a known pair of
+      isomeric lipid classes (ISOMERIC_CLASS_PAIRS below), AND co-elute:
   - same ion mode, different adduct: |dRT| <= SAME_MODE_TOL_MIN;
   - different ion modes: |dRT - offset(RT)| <= CROSS_MODE_TOL_MIN, where offset(RT)
     is the dataset's own positive-minus-negative retention-time shift at that point
     of the gradient: the median dRT of all cross-mode same-formula pairs closer than
-    OFFSET_WINDOW_MIN whose negative-mode RT lies within OFFSET_RT_SPAN_MIN. (The
-    shift drifts along the gradient, e.g. 0 to +0.10 min in the Pnpla3 tissue run.)
+    OFFSET_WINDOW_MIN whose negative-mode RT lies within OFFSET_RT_SPAN_MIN, with the
+    isomeric class pairs left out of that median as well. (The shift drifts along the
+    gradient, e.g. 0 to +0.10 min in the Pnpla3 tissue run.)
 
-Calibration (21 Dec 2026, five per-mode experiments pooled): deviations of all
-cross-mode same-formula pairs from the local offset are 1,124 pairs at 0-0.03 min,
-about 40 at 0.05-0.10 and the rest from 0.12 min on; CROSS_MODE_TOL_MIN = 0.05 sits
-in that trough. Co-eluting pairs with DIFFERENT names correlate across samples as
-tightly as pairs carrying the same name in both modes (median r 0.96-0.98 vs
-0.98-0.99), and more tightly than same-formula pairs 0.15 min or more apart.
+Calibration (21 Dec 2026, five per-mode experiments pooled, before the isomeric class
+pairs were excluded): deviations of all cross-mode same-formula pairs from the local
+offset are 1,124 pairs at 0-0.03 min, about 40 at 0.05-0.10 and the rest from 0.12 min
+on; CROSS_MODE_TOL_MIN = 0.05 sits in that trough. Recomputed 24 Dec 2026 over all
+fourteen experiments with the isomeric pairs excluded, the same trough is there: 3,081
+pairs at 0-0.03 min, 100 at 0.03-0.05, 75 at 0.05-0.10 and 396 from 0.12 min on, so
+CROSS_MODE_TOL_MIN is unchanged. Co-eluting pairs with DIFFERENT names correlate across
+samples as tightly as pairs carrying the same name in both modes (median r 0.96-0.98 vs
+0.98-0.99), and more tightly than same-formula pairs 0.15 min or more apart. That
+correlation evidence does NOT separate isomeric classes: see ISOMERIC_CLASS_PAIRS.
 Same mode, different adduct (11 experiments x 2 modes pooled): 1,742 pairs within
 0.01 min, correlations falling from 0.96 to 0.38 by 0.04 min, a trough at 0.04-0.10;
 SAME_MODE_TOL_MIN = 0.05. Under (2) two features of the same mode and adduct are
@@ -94,8 +100,37 @@ def annotation(name):
     return str(name).split("|")[-1].strip()
 
 
+def annotation_class(name):
+    """The lipid class an annotation belongs to: 'BMP' in 'BMP 18:1_22:6'."""
+    return annotation(name).split(" ")[0]
+
+
+# Classes whose members are structural isomers of one another. Two such features share
+# a neutral formula without being one compound, so rule (2) can neither merge them nor
+# learn the cross-mode shift from them (24 Dec 2026).
+#
+# BMP and PG: every BMP has the formula of the PG with the same total acyl composition,
+# and on this column the BMP peak follows the PG by 0.12-0.21 min. Nothing else in the
+# rule separates them. The correlation calibration above cannot either, because BMP is
+# made from PG and the two co-vary: median Spearman +0.78 over the 76 cross-mode BMP/PG
+# pairs within 0.2 min, against +0.85 over 1,978 same-annotation pairs. Worse, near
+# 6 min in the smaller culture runs these pairs are numerous enough to BE the median,
+# so the "shift" learned there was the PG-to-BMP distance itself (+0.15 min in CSB334,
+# where same-annotation pairs give -0.089 min over the whole gradient) and the BMP was
+# then deleted as a duplicate of its PG: 61 BMP species across eight runs, together
+# with eight PI and PS whose sum-composition name sat +0.15 min from its chain-resolved
+# partner. Judge a new isomeric class pair the same way: against the shift that
+# same-annotation cross-mode pairs give, never against correlation alone.
+ISOMERIC_CLASS_PAIRS = ({"BMP", "PG"},)
+
+
+def is_isomeric_class_pair(a, b):
+    return {annotation_class(a["name"]), annotation_class(b["name"])} in ISOMERIC_CLASS_PAIRS
+
+
 def offset_pairs(features):
-    """(negative-mode RT, pos-minus-neg dRT) of cross-mode same-formula pairs."""
+    """(negative-mode RT, pos-minus-neg dRT) of cross-mode same-formula pairs that are
+    not a known isomeric class pair."""
     by = {}
     for f in features:
         by.setdefault(f["formula"], []).append(f)
@@ -105,6 +140,8 @@ def offset_pairs(features):
         neg = [f for f in group if f["mode"] == "neg"]
         for p in pos:
             for n in neg:
+                if is_isomeric_class_pair(p, n):
+                    continue
                 x = p["rt"] - n["rt"]
                 if abs(x) < OFFSET_WINDOW_MIN:
                     d.append((n["rt"], x))
@@ -121,6 +158,8 @@ def same_compound(a, b, pairs):
     if annotation(a["name"]) == annotation(b["name"]):
         return True
     if a["formula"] != b["formula"] or not a["formula"]:
+        return False
+    if is_isomeric_class_pair(a, b):
         return False
     if a["mode"] == b["mode"]:
         if a["adduct"] == b["adduct"]:

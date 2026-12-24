@@ -120,7 +120,7 @@ for exp in exps:
              for i, l in enumerate(lip)]
     for f in feats:
         f["mode"] = D.ion_mode(f["adduct"])
-    led_feats = [dict(formula=l["formula"], mode=l["ion_mode"], rt=float(l["rt_min"]))
+    led_feats = [dict(name=l["metabolite_name"], formula=l["formula"], mode=l["ion_mode"], rt=float(l["rt_min"]))
                  for l in ledger if l["fate"] in ("kept",) or l["fate"].startswith("duplicate")]
     pairs = D.offset_pairs(led_feats)
     by = {}
