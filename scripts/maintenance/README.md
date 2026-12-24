@@ -11,7 +11,8 @@ Run from the repository root. None of these tools stages, commits or pushes.
 | `build_workflow_documentation.py` / `--check` / `--check-shared` | Render the workflow and manuscript indices, validate the code snapshot and canon, or check the shared contract from a sparse checkout |
 | `export_pseudobulk_csv.R` | Export or verify the five declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
 | `build_pseudobulk_input_index.py` | Rebuild the public CSV/JSON input hash index; never includes RDS objects |
-| `refresh_doc_figures.py check / plan / verify` | Push the six main-figure PNGs from Dropbox into the manuscript Google Doc; refuses an aspect-ratio mismatch. See `REFRESH_DOC_FIGURES.md` |
+| `refresh_doc_figures.py check / plan / verify` | Push the six main-figure and twenty-six supplementary PNGs from Dropbox into the manuscript Google Doc (`--figure 3`, `S14`, `all`, `allsupp`, `everything`); refuses an aspect-ratio mismatch. See `REFRESH_DOC_FIGURES.md` |
+| `publish_supp_figure_pngs.py render / check / publish --yes` | Render `full_supp_figures/FigureS<N>.pdf` to the PNGs the Doc uses and report which are stale in Dropbox; uploads only with `--yes` |
 | `repository_paths.py` | Shared Python resolver for original paths in immutable provenance |
 | `replay_manuscript_results.py --scratch results/runs/NAME` | Recompute manuscript workflows into a parallel subsection layout using saved MOFA models and record execution paths and checksums |
 

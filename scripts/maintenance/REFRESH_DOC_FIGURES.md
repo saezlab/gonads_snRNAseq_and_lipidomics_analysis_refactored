@@ -1,10 +1,16 @@
-# Refreshing the main figures in the manuscript Google Doc
+# Refreshing the figures in the manuscript Google Doc
 
-`refresh_doc_figures.py` pushes the six main-figure PNGs from Dropbox into the
-manuscript Google Doc, so James does not have to paste them by hand.
+`refresh_doc_figures.py` pushes the figure PNGs from Dropbox into the
+manuscript Google Doc, so James does not have to paste them by hand — six main
+figures and twenty-six supplementary ones.
 
 It exists to serve one sentence: *"I dropped a revised figure png into that
 folder — push it to the Doc."*
+
+`publish_supp_figure_pngs.py` is the other half, and only the supplementary
+figures have one: it makes those twenty-six PNGs from the repository's own
+assembled PDFs, so nobody exports them by hand either. See
+[The supplementary chain](#the-supplementary-chain) below.
 
 ---
 
@@ -13,13 +19,15 @@ folder — push it to the Doc."*
 | What | Where |
 | --- | --- |
 | Manuscript Doc | `10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs` |
-| PNGs | `dropbox:…/fcgl_firstsubmission/resubmission/Figures/FCGL_Fig<N>.png` |
+| Main PNGs | `dropbox:…/fcgl_firstsubmission/resubmission/Figures/FCGL_Fig<N>.png` |
+| Supplementary PNGs | the same folder's `supp_png/FigureS<N>.png` |
 | Illustrator originals | `FCGL_Fig<N>.ai`, same folder, **read-only — never write** |
-| Record of what was pushed | `docs/doc_main_figure_images.json` |
+| Supplementary sources | `results/figure_panels/full_supp_figures/FigureS<N>.pdf`, in the repo |
+| Record of what was pushed | `docs/doc_main_figure_images.json`, `docs/doc_supp_figure_images.json` |
 | Dropbox access | `~/.local/bin/rclone` — the only route |
 
-The PNGs sit at the **top level** of the `Figures` folder, beside the `.ai`
-files, each exported within seconds of its `.ai` being saved. There is no
+The main PNGs sit at the **top level** of the `Figures` folder, beside the
+`.ai` files, each exported within seconds of its `.ai` being saved. There is no
 `main_png/` subfolder and none should be created. The `panels/` subfolder
 belongs to the Stop hook; do not write there.
 
@@ -42,11 +50,30 @@ python3 scripts/maintenance/refresh_doc_figures.py verify \
     --before BEFORE.json --after AFTER.json --figure 3 --commit-record
 ```
 
-`--figure all` works wherever `--figure N` does. `check` writes nothing, ever.
-Re-running is safe: a figure already holding the current bytes is skipped.
+### Naming figures
+
+`--figure` takes the names the Doc itself uses, anywhere `--figure N` works:
+
+| Value | Means |
+| --- | --- |
+| `3` | main Figure 3 |
+| `S14` | supplementary Figure S14 |
+| `all` | the six main figures — **unchanged**, so every command already in use still means what it did |
+| `allsupp` | S1–S26 |
+| `everything` | all thirty-two |
+| `S4-S9`, `3,S14,S20` | a range or a list |
+
+`check` writes nothing, ever. Re-running is safe: a figure already holding the
+current bytes is skipped.
 
 `check` without `--doc` answers from the record alone and says so plainly
 rather than pretending to have looked.
+
+One `plan --figure allsupp` is one `update_doc` call with up to twenty-six
+requests in it. That is safe even when some of them are `--resize`, because an
+inline image is exactly one character: the delete and the insert cancel out, so
+every later figure's index is still true when its turn comes. `plan` asserts
+that span is 1 and refuses the figure rather than guess if it ever is not.
 
 ---
 
@@ -98,8 +125,17 @@ The authority is the Dropbox PNG, never the Doc.
    alone marks a figure stale.
 
 States: `CURRENT` (the Doc holds exactly these bytes), `STALE` (the PNG changed,
-or the frame is the wrong shape), `UNKNOWN` (never pushed by this tool, or
-somebody replaced the image by hand since), `NOT FOUND`.
+or the frame is the wrong shape), `UNKNOWN` (never pushed by this tool,
+somebody replaced the image by hand since, or the image was inserted from a
+different figure's PNG), `NOT FOUND`.
+
+**An image carries the file it was inserted from**, in `sourceUri`, and that is
+checked against the figure it sits under. On 25 December 2026 the image beneath
+`Figure S19` turned out to have been inserted from `FigureS20.png` — same
+Dropbox share link as Figure S20's own image, different hosted copy. Its frame
+fits S19's artwork to six decimal places, so what is almost certainly wrong is
+the stamp rather than the picture; one `plan --figure S19` settles it either
+way. The check is free and it is the only one that would ever notice.
 
 **Why not compare pixels?** That would be stronger, and it was tried. The Doc's
 images are served from a Google `contentUri` that returns HTTP 403 without a
@@ -121,6 +157,62 @@ local copy of the Doc and pointing the script at its `word/media/` images.
 
 The practical answer is to push it: one `plan --figure N` run records the
 sha256 and `check` is exact again.
+
+---
+
+## The supplementary chain
+
+A main figure has to pass through Illustrator, so a human is in that loop by
+definition. A supplementary figure does not: the repository assembles it.
+
+```
+                   James, in Illustrator          (main only)
+repo panels ──▶ FCGL_FigN.ai ──▶ FCGL_FigN.png ──▶ Doc
+repo panels ──▶ FigureSN.pdf  ──▶ supp_png/FigureSN.png ──▶ Doc
+              assemble_supplementary   publish_supp_figure_pngs   refresh_doc_figures
+```
+
+Both of the supplementary steps used to be done by hand, twenty-six at a time.
+Now:
+
+```sh
+# 1. render what changed and say what Dropbox is missing (writes nothing there)
+python3 scripts/maintenance/publish_supp_figure_pngs.py check
+
+# 2. upload those, and only those
+python3 scripts/maintenance/publish_supp_figure_pngs.py publish --yes
+```
+
+then `refresh_doc_figures.py … --figure allsupp` as above. `publish` without
+`--yes` is a dry run that names every file it would copy. The tool never
+deletes anything in Dropbox, never touches `panels/`, and never writes inside
+the repository: the PNGs are built in `~/.cache/fcgl_supp_png`.
+
+### The export settings are measured, not chosen
+
+The 26 PNGs James exported by hand are one single convention, and it is exactly
+poppler's
+
+```sh
+pdftoppm -png -r 200 -singlefile FigureSN.pdf FigureSN
+```
+
+giving **1700 px wide** (the assembler's 612 pt page at 200 dpi), **8-bit RGB,
+no alpha, no interlace**, `pHYs` 7874 px/m, and the chunks `IHDR pHYs IDAT
+IEND` and nothing else. Height is whatever the page is — these pages grow
+downwards — so it is never fixed.
+
+Measured on 25 December 2026 against all 26 files in Dropbox: re-rendering the
+committed PDFs with that one command reproduced **23 of them byte for byte**,
+sha256 for sha256. The three that did not (S8, S10, S14) differ because the
+*PDF* had been rebuilt since James last exported — which is the staleness the
+tool exists to find. Nothing here was chosen; if a render ever stops matching,
+suspect the renderer, not the convention. The tool records the poppler version
+it used and says so when it changes.
+
+A figure is re-rendered only when its source PDF's sha256 has changed, the same
+shape the panels Stop hook uses. All 26 from cold take about three seconds;
+nothing-to-do takes a third of a second.
 
 ---
 
@@ -148,9 +240,14 @@ the call *fail* rather than race. When that happens, re-read the Doc and run
 `plan` again. This happened during the first Figure 1 push and worked exactly as
 intended.
 
-**Dropbox rate-limits bursts.** A run that touches all six figures makes a
-dozen rclone calls in quick succession and Dropbox will sometimes refuse one
-(rclone exits non-zero). `dropbox_png` retries three times with a short backoff
+**Dropbox rate-limits bursts.** A run that touches every figure would make
+dozens of rclone calls in quick succession and Dropbox will sometimes refuse
+one (rclone exits non-zero). `check` and `plan` therefore **prefetch**: one
+`rclone copy` per folder brings down every PNG the run will look at, which is
+the same comparison rclone would make file by file, minus the per-call
+handshake. All six main figures took 6 calls and about 6 seconds before; they
+take 1 call and 2 seconds now, and all 26 supplementary ones take 4.
+`dropbox_png` retries three times with a short backoff
 and then exits with a plain message rather than a traceback. `verify` does not
 go to Dropbox at all for a figure that did not change.
 
@@ -181,6 +278,21 @@ objectId changes every time anybody replaces it — James included. The script
 locates each figure as "the image-only paragraph above the `Figure N:` legend",
 walking up past blank paragraphs (Figure 6 has one). A remembered id is used
 only to tell whether the Doc still holds what we pushed.
+
+**The two legends are shaped differently.** A main figure's legend runs on from
+its number — `Figure 3: Gonadal sex couples…` — and is matched on that colon. A
+supplementary one is a line of its own, just `Figure S14`, with the lettered
+caption in the paragraphs beneath, and is matched whole. The two patterns
+cannot collide, because the main one needs a digit straight after `Figure`; and
+matching the supplementary legend whole is what keeps `plotted as in Figure
+S1F-H.` in the prose from being mistaken for one.
+
+**A renumbering must not pass silently.** The supplement has been renumbered
+three times. `check` reports any `Figure SN` legend in the Doc outside S1–S26,
+and `publish_supp_figure_pngs.py` reads the figures it works on from the folder
+rather than carrying its own count, so a twenty-seventh figure shows up as work
+to do instead of being skipped. If the supplement does grow, `SUPP_FIGURES` in
+`refresh_doc_figures.py` is the one line to change.
 
 ---
 
@@ -228,6 +340,15 @@ problem.
 Because these are direct edits with no suggestion for James to review, `verify`
 compares the whole body text before and after, character for character, and
 reports anything else that moved.
+
+## Records
+
+`docs/doc_main_figure_images.json` keeps the six main figures, one key per
+line, as it always has. The twenty-six supplementary ones are in
+`docs/doc_supp_figure_images.json` instead, and written **one line per
+figure**: in the main record's spread-out form they would be five hundred lines
+nobody would read. Both are ordinary JSON and both are the live record — the
+table below is only a snapshot for orientation.
 
 ## Object ids as at 24 Dec 2026
 

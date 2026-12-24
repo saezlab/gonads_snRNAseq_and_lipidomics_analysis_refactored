@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Refresh the six main figure images in the manuscript Google Doc from Dropbox.
+"""Refresh the figure images in the manuscript Google Doc from the Dropbox PNGs.
 
 James keeps ``FCGL_Fig1.png`` ... ``FCGL_Fig6.png`` current in the Dropbox
-``.../resubmission/Figures`` folder, exported from the matching ``.ai`` file.
-This tool pushes those PNGs into the manuscript Google Doc so he does not have
-to paste them by hand.
+``.../resubmission/Figures`` folder, exported from the matching ``.ai`` file,
+and ``supp_png/FigureS1.png`` ... ``FigureS26.png`` beneath it, which
+``publish_supp_figure_pngs.py`` renders from the repository's own assembled
+PDFs. This tool pushes those PNGs into the manuscript Google Doc so he does not
+have to paste any of the 32 by hand.
+
+Figures are named the way the Doc names them: ``--figure 3`` for a main figure,
+``--figure S14`` for a supplementary one. ``all`` still means the six main
+figures and nothing else; ``allsupp`` means S1-S26 and ``everything`` means
+both. A list or a range works anywhere one figure does: ``--figure S4-S9``,
+``--figure 3,S14,S20``.
 
 WHAT THIS SCRIPT CAN AND CANNOT DO
 ----------------------------------
@@ -50,6 +58,13 @@ the new one at the corrected height, in the same paragraph at the same index,
 so the picture keeps its proportions. That path touches document indices, so
 it is guarded by the revision id and must be verified afterwards.
 
+The rule is not relaxed for the supplementary figures -- it matters MORE there.
+They are taller and narrower than the main figures, and the repository rebuilds
+them whenever a panel changes, so their height moves without anybody deciding
+it should. Measured 25 December 2026: Figure S14 grew from 1700x1560 to
+1700x2121 px when its panels changed, which is 26.45% off the frame in the Doc.
+A plain swap would have thrown away a quarter of that figure.
+
 SCOPE -- read this before widening anything
 -------------------------------------------
 James authorised direct (non-suggestion) edits for *figure images only*
@@ -82,14 +97,56 @@ DROPBOX_DIR = (
 PNG_NAME = "FCGL_Fig{n}.png"
 FIGURES = (1, 2, 3, 4, 5, 6)
 
+# The supplementary PNGs live in a subfolder of the same Dropbox directory,
+# rendered from the repository by publish_supp_figure_pngs.py. The panels/
+# subfolder beside it belongs to the Stop hook; nothing here touches it.
+SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/supp_png"
+SUPP_PNG_NAME = "FigureS{n}.png"
+SUPP_FIGURES = tuple(range(1, 27))
+
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT / "docs" / "doc_main_figure_images.json"
+# Kept apart from the main record, and written one line per figure: 26 entries
+# in the main record's spread-out form would be 500 lines nobody reads.
+SUPP_RECORD = ROOT / "docs" / "doc_supp_figure_images.json"
 
 # Below this relative difference the frame already matches the artwork and
 # replaceImage crops nothing. Above it, see THE ASPECT-RATIO RULE above.
 RATIO_TOLERANCE = 0.003
 
+# A main figure's legend runs on from its number ("Figure 3: Gonadal sex ...").
+# A supplementary one is a line of its own ("Figure S14") with the lettered
+# caption in the paragraphs below, so it is matched whole. The two cannot
+# collide: the main pattern needs a digit straight after "Figure".
 LEGEND = re.compile(r"^\s*Figure\s*(\d+)\s*:")
+SUPP_LEGEND = re.compile(r"^Figure\s*S\s*(\d+)$")
+# What a figure's PNG is called, as stamped into an image's sourceUri.
+STAMPED = re.compile(r"/((?:FCGL_Fig|FigureS)\d+\.png)(?:[?#]|$)")
+
+
+# --------------------------------------------------------------------------
+# Which figure is which
+#
+# A figure is named by a short id: "3" for a main figure, "S14" for a
+# supplementary one -- the names the Doc itself uses, so what is typed, what is
+# printed and what is recorded are all the same string.
+
+
+def is_supp(fig: str) -> bool:
+    return fig.startswith("S")
+
+
+def png_name(fig: str) -> str:
+    return SUPP_PNG_NAME.format(n=fig[1:]) if is_supp(fig) else PNG_NAME.format(n=fig)
+
+
+def dropbox_dir(fig: str) -> str:
+    return SUPP_DROPBOX_DIR if is_supp(fig) else DROPBOX_DIR
+
+
+def fig_order(fig: str) -> tuple[int, int]:
+    """Main figures first, then supplementary, both in numeric order."""
+    return (1, int(fig[1:])) if is_supp(fig) else (0, int(fig))
 
 
 # --------------------------------------------------------------------------
@@ -104,21 +161,51 @@ def rclone() -> str:
     sys.exit("rclone not found; expected ~/.local/bin/rclone")
 
 
-def dropbox_png(n: int, cache: Path, tries: int = 3) -> Path:
-    """Copy FCGL_Fig<n>.png out of Dropbox into cache and return the local path.
+_PREFETCHED: set[str] = set()
+
+
+def prefetch(figures: list[str], cache: Path) -> None:
+    """Fetch every PNG a run will look at, in one rclone call per folder.
+
+    One call per figure was tolerable for six and is not for thirty-two: each
+    costs about a second of handshake whatever the file size. rclone still
+    compares and transfers exactly what it would have one at a time, so this is
+    the same fetch, batched. A failure here is not fatal: only the names this
+    actually brought down are treated as fresh, and ``dropbox_png`` fetches any
+    other file itself, with its own retries.
+    """
+    cache.mkdir(parents=True, exist_ok=True)
+    folders: dict[str, list[str]] = {}
+    for fig in figures:
+        folders.setdefault(dropbox_dir(fig), []).append(png_name(fig))
+    for folder, names in folders.items():
+        includes = [arg for name in names for arg in ("--include", name)]
+        done = subprocess.run(
+            [rclone(), "copy", folder, str(cache), "--transfers", "8", *includes],
+            capture_output=True, text=True, timeout=1800,
+        )
+        if done.returncode == 0:
+            _PREFETCHED.update(name for name in names if (cache / name).exists())
+
+
+def dropbox_png(fig: str, cache: Path, tries: int = 3) -> Path:
+    """Copy this figure's PNG out of Dropbox into cache, return the local path.
 
     Dropbox rate-limits a burst of calls and rclone then exits non-zero, so a
     failure here is usually transient. Retry a little, then say plainly what
     went wrong rather than dying in a traceback halfway through a run.
     """
     cache.mkdir(parents=True, exist_ok=True)
-    name = PNG_NAME.format(n=n)
+    name = png_name(fig)
+    if name in _PREFETCHED and (cache / name).exists():
+        return cache / name  # brought down by prefetch() in this run
+    folder = dropbox_dir(fig)
     last = ""
     for attempt in range(tries):
         if attempt:
             time.sleep(2 * attempt)
         done = subprocess.run(
-            [rclone(), "copy", f"{DROPBOX_DIR}/{name}", str(cache)],
+            [rclone(), "copy", f"{folder}/{name}", str(cache)],
             capture_output=True, text=True, timeout=900,
         )
         if done.returncode == 0 and (cache / name).exists():
@@ -127,11 +214,11 @@ def dropbox_png(n: int, cache: Path, tries: int = 3) -> Path:
         last = last[0]
     sys.exit(
         f"could not fetch {name} from Dropbox after {tries} tries: {last}\n"
-        f"  (if this persists, check the file really is at {DROPBOX_DIR}/)"
+        f"  (if this persists, check the file really is at {folder}/)"
     )
 
 
-def share_link(n: int) -> str:
+def share_link(fig: str) -> str:
     """Mint (or re-fetch) the Dropbox share link, in the form Google accepts.
 
     Always re-minted rather than read from the record: Dropbox issues a NEW
@@ -139,9 +226,8 @@ def share_link(n: int) -> str:
     would silently invalidate a stored link. Minting is idempotent for a file
     that is merely overwritten, so this costs nothing and removes the trap.
     """
-    name = PNG_NAME.format(n=n)
     out = subprocess.run(
-        [rclone(), "link", f"{DROPBOX_DIR}/{name}"],
+        [rclone(), "link", f"{dropbox_dir(fig)}/{png_name(fig)}"],
         check=True, capture_output=True, text=True, timeout=300,
     ).stdout.strip().splitlines()[-1].strip()
     # Google's insertInlineImage rejects "&dl=0"; it accepts "&raw=1".
@@ -149,7 +235,8 @@ def share_link(n: int) -> str:
 
 
 def png_size(path: Path) -> tuple[int, int]:
-    head = path.open("rb").read(24)
+    with path.open("rb") as handle:
+        head = handle.read(24)
     if head[:8] != b"\x89PNG\r\n\x1a\n":
         sys.exit(f"{path} is not a PNG")
     return struct.unpack(">II", head[16:24])
@@ -229,22 +316,46 @@ def paragraph_text(element: dict) -> str:
     )
 
 
-def locate_main_figures(doc: dict) -> dict[int, dict]:
-    """Map figure number -> its image, by the legend that sits beneath it.
+def legend_figure(element: dict) -> str | None:
+    """The figure id this paragraph is the legend of, or None."""
+    text = paragraph_text(element)
+    match = LEGEND.match(text)
+    if match:
+        return match.group(1) if int(match.group(1)) in FIGURES else None
+    match = SUPP_LEGEND.match(text.strip())
+    if match:
+        return f"S{int(match.group(1))}" if int(match.group(1)) in SUPP_FIGURES else None
+    return None
+
+
+def unnumbered_legends(doc: dict) -> list[str]:
+    """Supplementary legends in the Doc that this tool does not know about.
+
+    The supplement has been renumbered three times. A tool that silently
+    ignored a "Figure S27" would leave the new figure out of every run, so it
+    is reported instead.
+    """
+    out = []
+    for element in body(doc):
+        match = SUPP_LEGEND.match(paragraph_text(element).strip())
+        if match and int(match.group(1)) not in SUPP_FIGURES:
+            out.append(f"S{int(match.group(1))}")
+    return sorted(dict.fromkeys(out), key=lambda s: int(s[1:]))
+
+
+def locate_figures(doc: dict) -> dict[str, dict]:
+    """Map figure id -> its image, by the legend that sits beneath it.
 
     Keyed on document structure, never on a remembered objectId: the id changes
     whenever anybody replaces the image, James included, so trusting it would
     make the tool quietly address the wrong picture.
     """
     content = body(doc)
-    found: dict[int, dict] = {}
+    found: dict[str, dict] = {}
     by_id = {image["objectId"]: image for image in all_images(doc)}
     for i, element in enumerate(content):
-        match = LEGEND.match(paragraph_text(element))
-        if not match:
-            continue
-        number = int(match.group(1))
-        if number not in FIGURES or i == 0:
+        number = legend_figure(element)
+        if number is None or i == 0:
             continue
         # The image sits in its own paragraph above the legend, but not always
         # immediately above it: Figure 6, for one, has a blank paragraph in
@@ -308,28 +419,52 @@ def snapshot_text(doc: dict) -> str:
 # Record
 
 
-def read_record() -> dict:
-    if RECORD.exists():
-        return json.loads(RECORD.read_text())
-    return {"document": DOC_ID, "dropbox": DROPBOX_DIR, "figures": {}}
+def read_record(supp: bool = False) -> dict:
+    path = SUPP_RECORD if supp else RECORD
+    if path.exists():
+        return json.loads(path.read_text())
+    return {
+        "document": DOC_ID,
+        "dropbox": SUPP_DROPBOX_DIR if supp else DROPBOX_DIR,
+        "figures": {},
+    }
 
 
-def write_record(record: dict) -> None:
-    RECORD.parent.mkdir(parents=True, exist_ok=True)
-    RECORD.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+def write_record(record: dict, supp: bool = False) -> None:
+    path = SUPP_RECORD if supp else RECORD
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not supp:
+        path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+        return
+    # Twenty-six figures in the main record's one-key-per-line form would be
+    # five hundred lines, and nobody would ever read it. One line per figure,
+    # in figure order, stays scannable and is still ordinary JSON.
+    figures = record.get("figures", {})
+    keys = sorted(figures, key=fig_order)
+    lines = [
+        "{",
+        f' "document": {json.dumps(record["document"])},',
+        f' "dropbox": {json.dumps(record["dropbox"])},',
+        ' "figures": {',
+    ]
+    for i, key in enumerate(keys):
+        entry = json.dumps(figures[key], sort_keys=True, separators=(", ", ": "))
+        lines.append(f"  {json.dumps(key)}: {entry}" + ("," if i < len(keys) - 1 else ""))
+    lines += [" }", "}"]
+    path.write_text("\n".join(lines) + "\n")
 
 
 # --------------------------------------------------------------------------
 # Staleness
 
 
-def assess(n: int, image: dict | None, png: Path, record: dict) -> dict:
-    """Decide whether the Doc's figure n matches the current Dropbox PNG."""
+def assess(fig: str, image: dict | None, png: Path, record: dict) -> dict:
+    """Decide whether the Doc's figure matches the current Dropbox PNG."""
     width, height = png_size(png)
     digest = sha256(png)
-    kept = record["figures"].get(str(n), {})
+    kept = record["figures"].get(fig, {})
     result = {
-        "figure": n,
+        "figure": fig,
         "png_px": [width, height],
         "png_sha256": digest,
         "png_ratio": width / height,
@@ -337,7 +472,10 @@ def assess(n: int, image: dict | None, png: Path, record: dict) -> dict:
     if image is None:
         result["state"] = "NOT FOUND"
         result["geometry_ok"] = False
-        result["detail"] = "no image-only paragraph directly above the 'Figure N:' legend"
+        result["detail"] = (
+            "no image-only paragraph directly above the "
+            + ("'Figure SN' legend line" if is_supp(fig) else "'Figure N:' legend")
+        )
         return result
 
     result["objectId"] = image["objectId"]
@@ -350,7 +488,21 @@ def assess(n: int, image: dict | None, png: Path, record: dict) -> dict:
 
     pushed_sha = kept.get("png_sha256")
     pushed_oid = kept.get("objectId")
-    if not kept:
+    # An image carries the file it was inserted from. If that names a different
+    # figure's PNG, the Doc is showing the wrong picture however well the frame
+    # fits -- found on 25 Dec 2026, where the image under "Figure S19" had been
+    # inserted from FigureS20.png.
+    stamped = STAMPED.search(image.get("sourceUri") or "")
+    wrong_source = stamped and stamped.group(1) != png_name(fig)
+    if wrong_source:
+        result["state"] = "UNKNOWN"
+        result["detail"] = (
+            f"the Doc's image was inserted from {stamped.group(1)}, not "
+            f"{png_name(fig)}: either the Doc shows the wrong artwork, or only "
+            f"the link it was pushed from was wrong. `plan` re-pushes "
+            f"{png_name(fig)} and settles it"
+        )
+    elif not kept:
         result["state"] = "UNKNOWN"
         result["detail"] = (
             "never pushed by this tool, so what the Doc holds is unrecorded; "
@@ -390,96 +542,176 @@ def assess(n: int, image: dict | None, png: Path, record: dict) -> dict:
 # Commands
 
 
-def chosen(args) -> list[int]:
-    if args.figure in (None, "all"):
-        return list(FIGURES)
-    n = int(args.figure)
-    if n not in FIGURES:
+ALL_MAIN = [str(n) for n in FIGURES]
+ALL_SUPP = [f"S{n}" for n in SUPP_FIGURES]
+FIGURE_WORDS = {
+    None: ALL_MAIN,          # the old default: the six main figures
+    "all": ALL_MAIN,         # unchanged, deliberately -- scripts and habits rely on it
+    "allmain": ALL_MAIN,
+    "allsupp": ALL_SUPP,
+    "everything": ALL_MAIN + ALL_SUPP,
+}
+FIGURE_TOKEN = re.compile(r"^(S?)(\d+)$", re.I)
+
+
+def one_figure(token: str) -> str:
+    match = FIGURE_TOKEN.match(token.strip())
+    if not match:
+        sys.exit(
+            f"--figure: cannot read {token!r}. Use 3, S14, a list (3,S14), a "
+            "range (S4-S9), or one of " + ", ".join(w for w in FIGURE_WORDS if w)
+        )
+    supp, number = match.group(1).upper() == "S", int(match.group(2))
+    if supp and number not in SUPP_FIGURES:
+        sys.exit(f"--figure: there is no Figure S{number} (S1-S{max(SUPP_FIGURES)})")
+    if not supp and number not in FIGURES:
         sys.exit(f"--figure must be one of {FIGURES} or 'all'")
-    return [n]
+    return f"S{number}" if supp else str(number)
+
+
+def chosen(args) -> list[str]:
+    """Figure ids to act on, in document order, from --figure.
+
+    ``all`` still means exactly the six main figures: changing that would
+    silently widen every command anybody has already typed. The supplement has
+    its own word.
+    """
+    if args.figure in FIGURE_WORDS:
+        return list(FIGURE_WORDS[args.figure])
+    wanted: list[str] = []
+    for piece in str(args.figure).split(","):
+        piece = piece.strip()
+        if not piece:
+            continue
+        if "-" in piece.strip("-"):
+            start, _, stop = piece.partition("-")
+            first, last = one_figure(start), one_figure(stop)
+            if is_supp(first) != is_supp(last):
+                sys.exit(f"--figure: {piece!r} crosses from main to supplementary")
+            lo, hi = fig_order(first)[1], fig_order(last)[1]
+            if lo > hi:
+                sys.exit(f"--figure: {piece!r} counts backwards")
+            prefix = "S" if is_supp(first) else ""
+            wanted += [f"{prefix}{n}" for n in range(lo, hi + 1)]
+        else:
+            wanted.append(one_figure(piece))
+    if not wanted:
+        sys.exit("--figure: nothing selected")
+    return sorted(dict.fromkeys(wanted), key=fig_order)
+
+
+def suggest_word(figures: list[str]) -> str:
+    """The shortest --figure value that names exactly these figures."""
+    if len(figures) == 1:
+        return figures[0]
+    for word, members in FIGURE_WORDS.items():
+        if word and sorted(figures, key=fig_order) == members:
+            return word
+    return ",".join(figures)
 
 
 def cmd_check(args) -> int:
-    record = read_record()
+    figures = chosen(args)
+    records = {supp: read_record(supp) for supp in {is_supp(f) for f in figures}}
     doc = load_doc(Path(args.doc)) if args.doc else None
-    located = locate_main_figures(doc) if doc else {}
+    located = locate_figures(doc) if doc else {}
     if doc:
+        main = sum(1 for key in located if not is_supp(key))
         print(f"Doc revision {doc['revisionId'][:28]}...  "
               f"{len(all_images(doc))} inline images, "
-              f"{len(located)} main figures located by legend")
+              f"{main} main figures and {len(located) - main} supplementary "
+              "located by legend")
+        unexpected = unnumbered_legends(doc)
+        if unexpected:
+            print(f"  NOTE: legends outside S1-S{max(SUPP_FIGURES)} in the Doc: "
+                  f"{', '.join(unexpected)}. Renumbering may be half done.")
     else:
         print("No --doc given: answering from the record and Dropbox only. "
               "The Doc itself was NOT consulted.")
     print()
     needs, mismatched = [], []
     cache = Path(args.cache)
-    for n in chosen(args):
-        png = dropbox_png(n, cache)
-        result = assess(n, located.get(n) if doc else None, png, record)
+    prefetch(figures, cache)
+    # Pad the id to the widest in this run, so "S1" and "S26" line up. With the
+    # six main figures the width is 1 and the layout is the one it always was.
+    pad = max(len(fig) for fig in figures)
+    for fig in figures:
+        record = records[is_supp(fig)]
+        label = f"Figure {fig:<{pad}}"
+        png = dropbox_png(fig, cache)
+        result = assess(fig, located.get(fig) if doc else None, png, record)
         if not doc:
-            kept = record["figures"].get(str(n), {})
+            kept = record["figures"].get(fig, {})
             if not kept:
-                print(f"Figure {n}  UNKNOWN    never pushed by this tool")
+                print(f"{label}  UNKNOWN    never pushed by this tool")
             elif kept.get("png_sha256") == result["png_sha256"]:
-                print(f"Figure {n}  UNCHANGED  the Dropbox PNG is the one last pushed "
+                print(f"{label}  UNCHANGED  the Dropbox PNG is the one last pushed "
                       f"({result['png_sha256'][:12]}); the Doc was not consulted")
             else:
-                print(f"Figure {n}  CHANGED    the Dropbox PNG differs from the one last "
+                print(f"{label}  CHANGED    the Dropbox PNG differs from the one last "
                       f"pushed ({kept['png_sha256'][:12]} -> {result['png_sha256'][:12]})")
-                needs.append(n)
+                needs.append(fig)
             continue
-        print(f"Figure {n}  {result['state']:<10} {result['detail']}")
+        print(f"{label}  {result['state']:<10} {result['detail']}")
         if result["state"] in ("STALE", "UNKNOWN"):
-            needs.append(n)
+            needs.append(fig)
         if not result["geometry_ok"] and result["state"] != "NOT FOUND":
-            mismatched.append(n)
+            mismatched.append(fig)
     print()
     if not doc:
         if needs:
-            print(f"The PNG changed for {', '.join('Figure %d' % n for n in needs)}. "
+            print(f"The PNG changed for {', '.join('Figure %s' % f for f in needs)}. "
                   "Re-run with --doc <read_doc output> to confirm against the "
                   "document, then `plan`.")
         else:
             print("Re-run with --doc <read_doc output> to confirm against the document.")
         return 0
     if mismatched:
-        print(f"Aspect-ratio mismatch on {', '.join('Figure %d' % n for n in mismatched)}: "
+        which = (", ".join(mismatched) if len(mismatched) > 8
+                 else ", ".join("Figure %s" % f for f in mismatched))
+        print(f"Aspect-ratio mismatch on {which}: "
               "a plain swap would CROP these. `plan` refuses them unless you "
               "pass --resize, which re-inserts at the correct height instead.")
     if needs:
-        which = str(needs[0]) if len(needs) == 1 else "all"
-        print(f"Needs a refresh: {', '.join('Figure %d' % n for n in needs)}")
+        if len(needs) > 8:  # 26 "Figure Sn"s is a wall, not a list
+            print(f"Needs a refresh ({len(needs)} of {len(figures)}): {', '.join(needs)}")
+        else:
+            print(f"Needs a refresh: {', '.join('Figure %s' % f for f in needs)}")
         print(f"  python3 {Path(__file__).relative_to(ROOT)} plan "
-              f"--figure {which} --doc {args.doc}")
-    else:
+              f"--figure {suggest_word(needs)} --doc {args.doc}")
+    elif figures == ALL_MAIN:
         print("Every main figure in the Doc matches the PNG now in Dropbox.")
+    else:
+        print(f"Every figure checked ({len(figures)}) matches the PNG now in Dropbox.")
     return 0
 
 
 def cmd_plan(args) -> int:
-    record = read_record()
+    figures = chosen(args)
+    records = {supp: read_record(supp) for supp in {is_supp(f) for f in figures}}
     doc = load_doc(Path(args.doc))
-    located = locate_main_figures(doc)
+    located = locate_figures(doc)
     cache = Path(args.cache)
     requests: list[dict] = []
     notes: list[dict] = []
-    refused: list[int] = []
+    refused: list[str] = []
+    prefetch(figures, cache)
 
-    for n in chosen(args):
-        image = located.get(n)
-        png = dropbox_png(n, cache)
-        result = assess(n, image, png, record)
+    for fig in figures:
+        image = located.get(fig)
+        png = dropbox_png(fig, cache)
+        result = assess(fig, image, png, records[is_supp(fig)])
         if image is None:
-            print(f"Figure {n}: REFUSED -- {result['detail']}")
-            refused.append(n)
+            print(f"Figure {fig}: REFUSED -- {result['detail']}")
+            refused.append(fig)
             continue
         if result["state"] == "CURRENT" and not args.force:
-            print(f"Figure {n}: already current, skipping "
+            print(f"Figure {fig}: already current, skipping "
                   f"({result['objectId']}, {result['doc_frame'][1]} pt)")
             continue
 
         if result["geometry_ok"]:
-            link = share_link(n)
+            link = share_link(fig)
             requests.append({"replaceImage": {
                 "imageObjectId": image["objectId"],
                 "uri": link,
@@ -490,7 +722,7 @@ def cmd_plan(args) -> int:
             method = "replaceImage"
         elif not args.resize:
             print(
-                f"Figure {n}: REFUSED -- aspect-ratio mismatch.\n"
+                f"Figure {fig}: REFUSED -- aspect-ratio mismatch.\n"
                 f"            Doc frame {result['doc_frame'][0]} x "
                 f"{result['doc_frame'][1]} pt, ratio {result['doc_ratio']:.5f}\n"
                 f"            PNG {result['png_px'][0]} x {result['png_px'][1]} px,  "
@@ -503,10 +735,21 @@ def cmd_plan(args) -> int:
                 f"            Pass --resize to delete and re-insert at the "
                 f"correct height instead (no crop)."
             )
-            refused.append(n)
+            refused.append(fig)
             continue
         else:
-            link = share_link(n)
+            # Several resizes can share one payload because an inline image is
+            # exactly one character: the delete and the insert cancel out, so
+            # every later figure's index is still true when its turn comes.
+            # Refuse rather than guess if that ever stops holding.
+            span = image["endIndex"] - image["startIndex"]
+            if span != 1:
+                print(f"Figure {fig}: REFUSED -- its image spans {span} characters, "
+                      "not 1; a batched resize would move the indices of every "
+                      "figure after it. Plan this one on its own.")
+                refused.append(fig)
+                continue
+            link = share_link(fig)
             requests.append({"deleteContentRange": {"range": {
                 "startIndex": image["startIndex"], "endIndex": image["endIndex"]}}})
             requests.append({"insertInlineImage": {
@@ -522,10 +765,10 @@ def cmd_plan(args) -> int:
             height = result["correct_height_pt"]
             method = "delete+insert"
 
-        print(f"Figure {n}: {result['state']} -> {how}")
+        print(f"Figure {fig}: {result['state']} -> {how}")
         print(f"            {link}")
         notes.append({
-            "figure": n, "objectId_before": image["objectId"], "url": link,
+            "figure": fig, "objectId_before": image["objectId"], "url": link,
             "png_sha256": result["png_sha256"], "png_px": result["png_px"],
             "width_pt": round(image["width"], 4), "height_pt": height,
             "method": method,
@@ -574,8 +817,8 @@ def cmd_verify(args) -> int:
         print("  (another editor may have been working at the same time; check "
               "that the difference is nowhere near a figure)")
 
-    located_before = locate_main_figures(before)
-    located_after = locate_main_figures(after)
+    located_before = locate_figures(before)
+    located_after = locate_figures(after)
     ids_before = {image["objectId"] for image in all_images(before)}
     ids_after = {image["objectId"] for image in all_images(after)}
     print(f"\ninline images: {len(ids_before)} -> {len(ids_after)}")
@@ -584,14 +827,17 @@ def cmd_verify(args) -> int:
     untouched = sorted(ids_before & ids_after)
     print(f"  untouched: {len(untouched)} of {len(ids_before)}")
 
-    record = read_record()
+    figures = chosen(args)
+    records = {supp: read_record(supp) for supp in {is_supp(f) for f in figures}}
+    touched: set[bool] = set()
     cache = Path(args.cache)
     ok = True
     print()
-    for n in chosen(args):
-        was, now = located_before.get(n), located_after.get(n)
+    for fig in figures:
+        record = records[is_supp(fig)]
+        was, now = located_before.get(fig), located_after.get(fig)
         if now is None:
-            print(f"Figure {n}: FAILED -- no longer locatable beneath its legend")
+            print(f"Figure {fig}: FAILED -- no longer locatable beneath its legend")
             ok = False
             continue
         # replaceImage KEEPS the objectId, so the id alone cannot tell whether
@@ -602,9 +848,9 @@ def cmd_verify(args) -> int:
 
         if was and fingerprint(was) == fingerprint(now):
             # Untouched by this write: no need to go to Dropbox for it at all.
-            print(f"Figure {n}: unchanged ({now['objectId']})")
+            print(f"Figure {fig}: unchanged ({now['objectId']})")
             continue
-        png = dropbox_png(n, cache)
+        png = dropbox_png(fig, cache)
         width, height = png_size(png)
         digest = sha256(png)
         want = round(now["width"] * height / width, 2)
@@ -616,10 +862,10 @@ def cmd_verify(args) -> int:
         shape_ok = abs(off_pct) <= RATIO_TOLERANCE * 100
         ok = ok and shape_ok
         if was and was["objectId"] == now["objectId"]:
-            print(f"Figure {n}: replaced in place, {now['objectId']} "
+            print(f"Figure {fig}: replaced in place, {now['objectId']} "
                   "(replaceImage keeps the id)")
         else:
-            print(f"Figure {n}: {was['objectId'] if was else '?'} -> {now['objectId']}")
+            print(f"Figure {fig}: {was['objectId'] if was else '?'} -> {now['objectId']}")
         print(f"            frame {round(now['width'], 4)} x {got} pt; this PNG "
               f"wants {want} pt ({off_pct:+.3f}%)  "
               f"{'OK' if shape_ok else 'WRONG SHAPE'}")
@@ -630,11 +876,12 @@ def cmd_verify(args) -> int:
                  "   (empty means nothing was cut off)"))
         print(f"            sourceUri {now['sourceUri']}")
         if args.commit_record:
-            record["figures"][str(n)] = {
+            touched.add(is_supp(fig))
+            record["figures"][fig] = {
                 "objectId": now["objectId"],
                 "width_pt": round(now["width"], 4),
                 "height_pt": got,
-                "png": PNG_NAME.format(n=n),
+                "png": png_name(fig),
                 "png_px": [width, height],
                 "png_sha256": digest,
                 "url": now["sourceUri"],
@@ -643,8 +890,11 @@ def cmd_verify(args) -> int:
                 "legend": now.get("legend", ""),
             }
     if args.commit_record:
-        write_record(record)
-        print(f"\nRecorded in {RECORD.relative_to(ROOT)}")
+        for supp in sorted(touched):
+            write_record(records[supp], supp)
+            print(f"\nRecorded in {(SUPP_RECORD if supp else RECORD).relative_to(ROOT)}")
+        if not touched:
+            print("\nNothing changed, so no record was written.")
     print("\nVERIFIED" if ok and text_ok else "\nCHECK THE WARNINGS ABOVE")
     return 0 if (ok and text_ok) else 1
 
@@ -657,16 +907,18 @@ def main() -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     cache_default = str(Path.home() / ".cache" / "fcgl_main_png")
+    figure_help = ("3, S14, a list (3,S14), a range (S4-S9), or one of "
+                   "all (the six main figures), allsupp (S1-S26), everything")
 
     p = sub.add_parser("check", help="report which Doc figures are stale; writes nothing")
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")
-    p.add_argument("--figure", default="all")
+    p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
     p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("plan", help="build the update_doc requests for a refresh")
     p.add_argument("--doc", required=True, help="read_doc JSON, SUGGESTIONS_INLINE")
-    p.add_argument("--figure", default="all")
+    p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--out", default="refresh_requests.json")
     p.add_argument("--cache", default=cache_default)
     p.add_argument("--force", action="store_true",
@@ -679,7 +931,7 @@ def main() -> int:
     p = sub.add_parser("verify", help="confirm the write changed the image and nothing else")
     p.add_argument("--before", required=True)
     p.add_argument("--after", required=True)
-    p.add_argument("--figure", default="all")
+    p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
     p.add_argument("--commit-record", action="store_true",
                    help="store what was pushed, so `check` can be exact next time")

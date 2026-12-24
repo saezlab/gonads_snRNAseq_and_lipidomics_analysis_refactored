@@ -332,6 +332,14 @@ msp_species_network <- function(io, paths) {
   msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
 }
 
+# The yellow of the sphingolipid border in Figure 3C (James, 25 December 2026: "3C: the way you have
+# highlighted the ceramides is subtle. how about a subtle border around the outside of each node.
+# yellow?"). Yellow is free to take this job: Figure 3 is drawn in the gonadal red and blue, grey,
+# black and white and in nothing else, so a yellow band cannot be read as a value on either scale.
+# It is a mid yellow and not a pale one on purpose. Against white paper a light yellow at this weight
+# disappears, which is what went wrong with the first marking.
+MSP_SPHINGOLIPID_BORDER <- "#E0A500"
+
 msp_cyp_subnetwork <- function(io, paths) {
   network <- msp_network_tables(io, paths)
   genes <- c("Cyp2d9", "Cyp2c38", "Cyp2b13", "Cyp2b9")
@@ -358,20 +366,37 @@ msp_cyp_subnetwork <- function(io, paths) {
   # 24 December 2026. The two arms of Figure 3D have to be readable against this panel: the Cyp2c38
   # knockdown is obvious here, the applied ceramide is not (James: "the cyp2c38 arm of D is obvious
   # given fig 3C, but the Cer treatment less so as its not clearly shown in fig 3C"). So the
-  # sphingolipids among the ten lipids drawn here are ringed: a second 0.2 pt outline 1.6 pt inside
-  # the tile, nothing else. The channel is deliberately not colour, which already carries the
-  # Workflow 03 gonadal t on the lipids and the Factor 1 direction on the genes and TFs in 3B and 3C
-  # alike, and no node, edge or coordinate moves. It marks a class, not a chain: three of the ten
-  # lipids here are sphingolipids, which is a minority of the excerpt, and no C22 ceramide edges
-  # Cyp2c38 anywhere in the network -- its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The
-  # C22 chain comes from the FCG mice (Figures 3H and S12C), never from the network.
+  # sphingolipids among the ten lipids drawn here are marked. The marking was a second black outline
+  # inside the tile, which James could not see once the panel was printed (25 December 2026: "3C: the
+  # way you have highlighted the ceramides is subtle. how about a subtle border around the outside of
+  # each node. yellow?"), so it is now a yellow band on the OUTSIDE of the tile: the inner outline
+  # read as part of the tile, a band around it reads as something applied to it. No node, edge or
+  # coordinate moves, and the band is the only thing added. Red and blue stay untouched, because they
+  # carry the Workflow 03 gonadal t on the lipids and the Factor 1 direction on the genes and TFs in
+  # 3B and 3C alike. It marks a class, not a chain: three of the ten lipids here are sphingolipids,
+  # which is a minority of the excerpt, and no C22 ceramide edges Cyp2c38 anywhere in the network --
+  # its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The C22 chain comes from the FCG mice
+  # (Figures 3H and S12C), never from the network.
   sphingo <- grepl("Cer", harmonised_lipid_class(lipid_nodes$node), fixed = TRUE) |
     harmonised_lipid_class(lipid_nodes$node) %in% c("SM", "SPB", "SPBP")
-  # The ring has to be the panel's sphingolipids and all of them, so a changed network cannot leave
-  # one unmarked or ring something that is not one.
-  stopifnot("The ringed nodes are not exactly the sphingolipids of the Figure 3C excerpt" =
+  # The border has to be the panel's sphingolipids and all of them, so a changed network cannot leave
+  # one unmarked or mark something that is not one.
+  stopifnot("The bordered nodes are not exactly the sphingolipids of the Figure 3C excerpt" =
     setequal(lipid_nodes$node[sphingo],
       c("Cer(18:0;O2/24:4)", "HexCer(18:1;O2/18:0)", "SHexCer(34:2;O2)")))
+  # The tile of the artwork, and the depth of the band drawn outside it. The band runs from the tile
+  # edge out to `band` points beyond it, so its path sits band / 2 outside the edge and is stroked
+  # band points wide. Because it is drawn outside, it has to fit in the space the artwork leaves
+  # between the tiles: the rows are 1.69 pt apart at their closest and the columns 1.91 pt, so a 1 pt
+  # band clears them. Assert it, so a layout change that packs the tiles tighter fails here instead
+  # of printing one node's band across its neighbour.
+  tile <- c(width = 62.59, height = 21.56, radius = 1.9)
+  band <- 1
+  neighbours <- subset(expand.grid(marked = which(sphingo), other = seq_len(nrow(lipid_nodes))),
+    marked != other)
+  clear <- pmax(abs(lipid_nodes$x[neighbours$marked] - lipid_nodes$x[neighbours$other]) - tile[["width"]],
+    abs(lipid_nodes$y[neighbours$marked] - lipid_nodes$y[neighbours$other]) - tile[["height"]])
+  stopifnot("A Figure 3C sphingolipid border would reach a neighbouring tile" = min(clear) > band)
   lines <- strsplit(lipid_nodes$label, "\n", fixed = TRUE)
   baseline <- lapply(lengths(lines), function(n) if (n == 1L) 2.13 else c(-2.66, 6.94))
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
@@ -380,20 +405,23 @@ msp_cyp_subnetwork <- function(io, paths) {
     ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
       y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
+    # The sphingolipid band goes in first, under everything: a network edge then crosses it instead of
+    # being cut by it, and the tile drawn afterwards covers any part of the stroke that falls inward.
+    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], tile[["width"]] + band,
+      tile[["height"]] + band, tile[["radius"]] + band / 2), ggplot2::aes(x, y, group = node), fill = NA,
+      colour = MSP_SPHINGOLIPID_BORDER, linewidth = msp_pt_to_linewidth(band)),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),
     ggplot2::geom_polygon(data = msp_ellipse(gene_nodes, 23.52, 10.45), ggplot2::aes(x, y, group = node, fill = fill)),
-    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes, 62.59, 21.56, 1.9),
+    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes, tile[["width"]], tile[["height"]], tile[["radius"]]),
       ggplot2::aes(x, y, group = node, fill = fill), colour = "black", linewidth = msp_pt_to_linewidth(.2)),
-    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], 59.39, 18.36, 1.3),
-      ggplot2::aes(x, y, group = node), fill = NA, colour = "black", linewidth = msp_pt_to_linewidth(.2)),
     msp_text_pt(gene_nodes$x, gene_nodes$y + 2.14, gene_nodes$node, colour = "white", fontface = "italic"),
     msp_text_pt(lipid_names$x, lipid_names$y, lipid_names$label, colour = "white"),
     msp_line_pt(583.39, c(92.69, 133.1), 583.39, c(120.87, 202.01), 1),
     msp_text_pt(587.21, c(106.78, 167.55), c("Genes", "Lipids"), angle = 270),
     msp_gonad_symbol("Testes", 335, 193.66), msp_text_pt(338.19, 195.29, "-biased", 9, hjust = 0),
     msp_gonad_symbol("Ovaries", 528.36, 190.05), msp_text_pt(531.59, 195.29, "-biased", 9, hjust = 0))
-  nodes$sphingolipid_ring <- c(rep(FALSE, length(genes)), sphingo)
+  nodes$sphingolipid_border <- c(rep(FALSE, length(genes)), sphingo)
   msp_artboard_panel(layers, list(nodes = nodes, edges = edges), c(309.7, 61.2, 289, 148))
 }
 
