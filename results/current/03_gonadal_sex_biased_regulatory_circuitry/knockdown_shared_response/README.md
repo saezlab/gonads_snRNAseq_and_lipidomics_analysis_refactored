@@ -16,11 +16,11 @@ Blocked limma-voom fits each targeting siRNA against the Neg2 control siRNA:
   full per-gene result for the five April knockdowns (Cyp2b9, Cyp2c38, Cyp2d9,
   Sult3a1, Mtmr11) and for CSB336.
 - `FigureS16D_april_knockdown_summary.csv`: per April knockdown, the genes
-  tested and the genes at FDR < 0.05 (7,305–10,774 of 16,351), the
+  tested and the genes at FDR < 0.05 (7,304–10,776 of 16,351), the
   correlation with the shared component (r = 0.74–0.88), the median log2FC of
   six interferon genes (+0.92 Cyp2c38 to +1.61 Cyp2b9), the target-specific
   genes (FDR < 0.05 and more than 1 log2 unit from the shared component: Cyp2c38
-  96, Mtmr11 170, Sult3a1 430, Cyp2d9 761, Cyp2b9 799), and the target's own
+  97, Mtmr11 173, Sult3a1 431, Cyp2d9 764, Cyp2b9 803), and the target's own
   log2FC (Cyp2c38 −2.87; the Cyp2b9 siRNA raises Cyp2b9, +0.59).
 - `FigureS16D_april_pairwise_correlation.csv`: log2FC correlation between the
   April knockdowns, mean r = 0.556.
