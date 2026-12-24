@@ -10,7 +10,7 @@ The default readers prefer the verified CSV manifests even when local original o
 
 ## Where to find them
 
-All nine exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
+All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
 
 | Role / folder | Aggregated profiles | Scientific use |
 | --- | --- | --- |
@@ -22,12 +22,11 @@ All nine exports live under `data/RNA/pseudobulk_csv/`. The release registry map
 | `published_labels_wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles with the original labels; read by the historical Workflows 05b, 12 and 13 |
 | `historical_wdsd_zonation` | 56 | Original zone definition, retained for frozen comparison workflows |
 
-The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All nine source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
+The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All seven source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 
 ## Counts-only cell-type exports
 
-Two further exports, added on 12 December 2026 for the enzyme panel
-([Workflow 26](workflow_plans/26_enzyme_panel.md)), carry **only the raw counts
+Four further exports carry **only the raw counts
 layer** of whole-cell-type pseudobulks, so that edgeR filtering, TMM and voom can
 be rerun. They live under `data/RNA/cell_type_counts/` and are written and
 verified by `scripts/maintenance/export_cell_type_counts.R`
@@ -37,6 +36,13 @@ verified by `scripts/maintenance/export_cell_type_counts.R`
 | --- | --- | --- | --- |
 | `fcg_cell_types` | 215 (43 mice × 5 cell types) | `fcg_sci/fcg_pseudobulks.rds` | FCG hepatocyte voom fit and expression across cell types |
 | `gdx_cell_types` | 110 (22 vehicle mice × 5 cell types) | `gdx_sci/gdx_pseudobulks.rds` | Male-gonadectomy voom fit |
+| `gdx_hormone_cell_types` | 190 (38 mice × 5 cell types) | `gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds` | Hormone replacement, whole cell types ([Workflow 33](workflow_plans/33_gdx_hormone_zonation.md), Figures 5G-H, S8E) |
+| `gdx_hormone_zonation` | 76 (38 mice × 2 zones) | `gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds` | Hormone replacement, zone level; the same workflow |
+
+The first two were added on 12 December 2026 for the enzyme panel
+([Workflow 26](workflow_plans/26_enzyme_panel.md)), the last two on 17 December with Workflow 33. The zone-level
+`gdx_hormone_zonation` and the cell-type `gdx_hormone_cell_types` come from different objects and are never
+interchangeable, as `scripts/maintenance/export_cell_type_counts.R:14` says.
 
 Each folder has `counts.csv` (genes × profiles, integers), `profiles.csv` (profile
 metadata in column order) and `manifest.json` (source SHA256, a digest of the
