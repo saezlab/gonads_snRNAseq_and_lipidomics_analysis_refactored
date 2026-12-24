@@ -262,12 +262,20 @@
         "01"
       ],
       "title": "Mouse liver and human plasma lipidome matching design",
-      "state": "schematic",
+      "state": "output",
       "workflows": [
-        "03",
-        "19"
+        "03"
       ],
-      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19. The donor count the schematic prints is 14,546: AusDiab n = 10,339 plus Busselton n = 4,207, the samples of Beyene et al. 2020's sex-versus-lipid model (its Fig. 1/2 legends), as both Google Docs quote it and as data/published/beyene_2020/PROVENANCE.md records it. It is not 14,831, which adds the characterised Busselton participants of the S16 Table (1,976 men + 2,516 women = 4,492) instead of the analysed ones. The panel is hand-made, so the artwork carries the number; FCGL_Fig1.ai printed 14,831 on 24 December 2026."
+      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19. Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_1i_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 1. The mouse counts (43 mice, 1,069 lipid species) come from the Four Core Genotypes lipidome through fcg_lipidome_reference(), which also checks it against the released Workflow 03 contrast; the 563 human species from Beyene et al. 2020's S5 Table; and the 21 classes and 270 sum compositions from the released Table S3b. The donor count is 14,546: AusDiab n = 10,339 plus Busselton n = 4,207, the samples of Beyene et al. 2020's sex-versus-lipid model (its Fig. 1/2 legends), as both Google Docs quote it and as data/published/beyene_2020/PROVENANCE.md records it. It is not 14,831, which adds the characterised Busselton participants of the S16 Table (1,976 men + 2,516 women = 4,492) instead of the analysed ones; FCGL_Fig1.ai printed 14,831 until James corrected it by hand on 24 December 2026. The script reads the two counts from data/published/beyene_2020/cohort_model_n.csv and checks the characterised ones against the S16 Table, so the panel cannot print 14,831 again. Its type was 6 pt in the artwork, under the paper's 7 pt floor; the script draws the whole schematic at 7/6 of the artwork's size, so the link page is 109 x 163 pt rather than 95 x 142 pt and has to be repositioned once.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_1i_design_schematic.R",
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/published/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/published/beyene_2020/journal.pbio.3000870.s035.csv",
+        "data/published/beyene_2020/cohort_model_n.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv"
+      ]
     },
     {
       "refs": [
@@ -4427,12 +4435,12 @@
       "15": "081971ec45894042b02d624497e6661e441adbc994a8af66ad102f1441cbc693",
       "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
-      "18": "545d06045a06f029b600319e9bcd7596e60197f903da5297e32b8f05880ec3af",
-      "19": "3738028bfb01d7868048b8e41385f9e8a69795b410e45bcca5f30b9b54107508",
+      "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
+      "19": "3bc6db158c85df4a1dafd00870e4b4dba82a5a5980e19b4bb2e33a07506cb48c",
       "23": "5d52f11e10e42a5c81581abdd4c94cb0b869298cf6af5c4a7bb347ea2f4cd3dd",
       "24": "51df670b9fb15c0805252bcfd9c36b7bd8c477d50805581ef4c50f3370b7fb3a",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "7abccb6c45a2010100f1a64f9cc2377540fe1c39bc698670219245cd1196a6f7",
+      "26": "26f75881f183f464f4eaf400e21acab981871089bf3627cf1aed3234a1b81f55",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
@@ -4460,15 +4468,15 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "34a4035c7c68e988616c7525ad9b8b7a76b4197dd10d453723a14dc14b4a1b23",
+      "6BE_revised": "79e10a730b570f56d5eb3d666604d97d8eef75e6bd83109370825b449acdf609",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "ea3444f748a30915d7c7b4dbc74da4c279d44dd3b77e42c70e33a43bc98da4be",
+      "MOON_MANUSCRIPT": "0edc1a49752fb3e2c253a7b3615a07ba8ff31c69f79d64a8c4e958e48fa2bea9",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "ad83e59b5760bb4861859af804f4a3fe266542fe9929de19f5f51af2056fc0df"
+      "saved_manuscript_panels": "fe4facfa66dcdeed6dcf49cdc930e236546a3b5cfbe5d7321499dd82b8aa41ee"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4488,7 +4496,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "adc72bd23a378163fcc030ea4dd1fd2a3b097e6e9c2d175466bf3591f079ea6e",
+      "scripts/reports": "d810e8431b68dbf7f57cc118958e63bbc8ab887abc0dfe124547c8006c1f2881",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

@@ -58,19 +58,8 @@ S10_PAGE <- c(0, 0, 226, 155)   # left, top, width, height in points; y runs dow
 S10_BOX_PT <- .3                # box and shaft weight measured in FCGL_Fig3.ai
 S10_HEAD_PT <- 2.9              # arrowhead side, measured in FCGL_Fig3.ai
 
-# Printed width of a label in points, measured on the device that draws the panel, so that the layout
-# below is checked against the real Arial metrics rather than against an estimate. Every assertion that
-# a label still fits its column goes through this, and a longer name then fails the build instead of
-# running over its neighbour in the artwork.
-msp_width_pt <- function(label, size, face = "plain") {
-  file <- tempfile(fileext = ".pdf")
-  grDevices::cairo_pdf(file, width = 4, height = 4, family = manuscript_panel_font, pointsize = size)
-  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
-  graphics::par(mar = c(0, 0, 0, 0),
-    font = c(plain = 1L, bold = 2L, italic = 3L, bold.italic = 4L)[[face]])
-  graphics::plot.new()
-  max(graphics::strwidth(label, units = "inches")) * 72
-}
+# msp_width_pt(), which measures a label against the real Arial metrics, moved to manuscript_panel_io.R
+# on 24 December 2026 when Figure 1I's schematic came to need the same check. It is unchanged.
 
 ## ---- the rosters, and what must still be true of them ----------------------
 
