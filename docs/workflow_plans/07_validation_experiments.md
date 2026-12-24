@@ -76,7 +76,7 @@ remove the 2025-03-19 lipid round outright, and with it the only lipid data for 
 | `<ROOT>/fcg05/fcg05_checkpoint.rds` or explicit `--parent=`, and four adjacent `networks/cormat_*_full_SIF.csv` | Required current reference. | Not read. | Workflow 05 FCG. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | Reused directly for scoring and plots. | Not an input; a new table is fitted/written in the fresh output. | Retained original siRNA result. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | Entry-level prerequisite; the score calculations read the CSV. | Not an input; newly fitted. | Retained original siRNA fit. |
-| `data/metabolomics/lipidomics_20250423transfections.csv` | Not read. | Required original KD measurements. | Curated experimental input. |
+| `data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv` and `data/lipidomics/lipid_crosswalk.csv` | Not read. | Required original KD measurements, read through the Workflow 50 crosswalk. | Workflow 49 + 50. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Not read. | Required permissive global gene-lipid reference. | Workflow04. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Required for structural reference axes. | Required for structural reference axes. | Workflow06 after03. |
 
