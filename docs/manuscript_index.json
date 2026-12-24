@@ -1518,7 +1518,7 @@
       ],
       "sections": [
         "01",
-        "03"
+        "04"
       ],
       "title": "Gonadal bias in sorted-hepatocyte lipidomes",
       "state": "output",
@@ -1926,7 +1926,7 @@
       ],
       "sections": [
         "02",
-        "03"
+        "04"
       ],
       "title": "Human single-nucleus cohort direction agreement and correlations",
       "state": "output",
@@ -1955,7 +1955,7 @@
         "FigS9D"
       ],
       "sections": [
-        "03",
+        "04",
         "02"
       ],
       "title": "Human zonation assignment and zonal direction agreement",
@@ -3957,7 +3957,8 @@
         "FigS10D"
       ],
       "sections": [
-        "03"
+        "03",
+        "01"
       ],
       "title": "Pnpla3 is periportal and its sex difference is concentrated there",
       "state": "output",
@@ -3997,8 +3998,8 @@
       ],
       "sections": [
         "02",
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Raw sci-RNA-seq reference and local pseudobulk preparation. The current score-based zone CSV transports are supplied separately."
     },
@@ -4007,7 +4008,7 @@
         "05"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Paired gonadectomy mode supplies a separate within-mouse RNA comparison. Saved outputs are in the section 04 gdx_zonation folder."
     },
@@ -4019,7 +4020,7 @@
       "sections": [
         "01",
         "03",
-        "04"
+        "05"
       ],
       "role": "Additional lipid structural and knockdown structural-consistency results support interpretation and review."
     },
@@ -4047,8 +4048,8 @@
       ],
       "sections": [
         "02",
-        "03",
-        "04"
+        "04",
+        "05"
       ],
       "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue-image panels are not reproduced from code."
     },
@@ -4079,7 +4080,7 @@
         "15"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "role": "Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts."
     },
@@ -4088,9 +4089,9 @@
         "17"
       ],
       "sections": [
-        "03",
         "04",
-        "05"
+        "05",
+        "06"
       ],
       "role": "Optional batch coordinator and source-table export. The retrospective audit is tied to the November manuscript and old/new comparison."
     },
@@ -4101,8 +4102,8 @@
       "sections": [
         "01",
         "02",
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "Replays FCG nucleus composition, hormone replacement, P14, human snRNA-seq and CF453 QC from their explicit cohort handoffs."
     },
@@ -4117,8 +4118,8 @@
       "sections": [
         "01",
         "02",
-        "03",
-        "05"
+        "04",
+        "06"
       ],
       "role": "HPC producers of the FCG, GDX hormone-replacement, CF453, human and P14 cohort handoffs that Workflow 19 replays, including the FCG all-nucleus exports for S4–S5. Recorded for method transparency; public reruns start from the handoff files."
     },
@@ -4127,7 +4128,7 @@
         "6A_layouts"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "role": "Heatmap and paired-dot alternatives to current Figure 6C. The saved files retain the original Figure 6A label."
     },
@@ -4136,7 +4137,7 @@
         "6BE_manuscript"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "role": "Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use."
     },
@@ -4212,7 +4213,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control: how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1); each knockdown is cross-scored against all 766 global and all 173 sex-polarised zonation gene-lipid sets, the 5 x 5 design matrix takes each column from the nominating network, and the own-gene cell is tested against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its \"131 of 173 networks\" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md."
     },
@@ -4222,7 +4223,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 1 sensitivity: the Workflow 35 own-gene permutation test repeated with the lipid relabelling restricted to within lipid class. The class-preserving null is narrower than the free one, so the reported p values are the conservative ones and all five verdicts stand. No panel or supplementary table of its own; output in results/revision_controls/task01_knockdown_cross_scoring/sensitivity_class_preserving_null.csv."
     },
@@ -4232,7 +4233,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 2: the shared transfection response removed from the LIPID readouts, which Table S20 only ever removed from the transcript side. Measures the shared structure in the round-2 and five-enzyme lipid matrices, residualises each two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and all four prespecified chain tests on each readout under the identical decision rule. No panel or supplementary table of its own; outputs in results/revision_controls/task02_shared_transfection_response with the Task 2 section of results/revision_controls/REPORT.md."
     },
@@ -4251,7 +4252,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 4: the manuscript's culture-expression criterion applied to every knockdown arm rather than only to the one that failed. Recomputes the round-1 concordance scores from the tracked round-1 lipidomics, which the reviewer letter quotes but no tracked file held, and the off-target burden of every arm on one definition across all three transfection rounds. The gate removes five of the seven hits, including both Cyp2c38 arms, and control-well CPM does not predict concordance. No panel or supplementary table of its own; outputs in results/revision_controls/task04_target_expression_gate with the Task 4 section of results/revision_controls/REPORT.md."
     },
@@ -4261,7 +4262,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S15E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
@@ -4271,7 +4272,7 @@
       ],
       "sections": [
         "03",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 5b: a labelled post-hoc extension of Task 5, asking not whether the Figure 3 edges survive stratification but what the network identifies beyond gonadal sex itself. With two gonad groups the between-group structure is exactly rank one in the gene and lipid sex-bias vectors, and on the displayed edges that rank-one axis accounts for an R-squared of 0.954, gives the correct sign on 99.6%, and recovers 9,351 of the 13,360 displayed edges from the two vectors alone. The knocked-down genes had little within-gonad variation to test: 98.4% of Cyp2b9's variance and 87.4% of Cyp2c38's lies between gonads, so their within-sex nulls are uninformative rather than negative, while Scd1, the one arm with within-sex range, is the one whose chain test survives throughout. The independent chromosomal axis adds almost nothing (R-squared 0.717 to 0.726), but 1,419 displayed edges hold |r| >= 0.4 with the same sign in both gonads and are identifiable edge by edge. Also withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks, whose 21,318 weights reproduce exactly from a tracked matrix. No panel or supplementary table of its own."
     },
@@ -4280,8 +4281,8 @@
         "40"
       ],
       "sections": [
-        "03",
-        "04"
+        "04",
+        "05"
       ],
       "role": "Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 6.0e-14 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 187 of 1,069 lipids changing class and Figure 5C proportions correlating at rho = 0.676, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own."
     },
@@ -4291,7 +4292,7 @@
       ],
       "sections": [
         "01",
-        "05"
+        "06"
       ],
       "role": "Revision control, Task 7: internal-standard (EquiSPLASH/SPLASH) renormalisation of the lipidomics, plus a Figure 1D class ULM. Figure 1D itself cannot be tested, because the FCG export carries no internal-standard rows in any tracked file and nothing was substituted. Seven other cohorts do carry standards (103 in all). The prespecified primary arm, one offset per sample per ion mode, fails the class-ULM correlation in 3 of 7 cohorts and is reported as a failure with the threshold unmoved; the cause is the mode split, and the prespecified pooled arm passes in 6 of 7. Every sex contrast survives in both arms (r 0.942-0.999, 95.2-100% sign retention) and both published nulls hold; the cost is power, not direction. In CF453 the diet effect is about 1 log2 larger against the standards, the TIC-denominator confound of a steatosis model. No panel or supplementary table of its own."
     },
@@ -4300,7 +4301,7 @@
         "42"
       ],
       "sections": [
-        "03"
+        "04"
       ],
       "role": "Revision control, Task 8: the MALDI Figure 4H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 4G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own."
     },
@@ -4329,7 +4330,7 @@
       ],
       "sections": [
         "02",
-        "04"
+        "05"
       ],
       "role": "Revision control, Task 11: the gonadal-sex and sex-polarised zonation programmes against sex-biased, GH-responsive liver chromatin, using the Rampersaud et al. reference set of 70,211 mouse liver DNase-hypersensitive sites under the same gene-assignment rule, gene universe and liftOver chain as the Figure S7E steroid-receptor comparison. All seven prespecified primaries survive BH. R1 supported: male-biased genes at male-biased sites OR 2.68, female 5.97, monotone across all ten deciles (rho = 0.226). R2 NOT supported and inverted: 0 of 3 contrasts, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive subsets all below 1, a direction also present in the published resource's own gene assignments. R3 supported: zonation genes at matching-sex chromatin, adjusted OR 2.40. R4 supported: sex-biased DHS fold 2.21 against AR 1.37 and ERalpha 1.30. The AR/ERalpha recomputation reproduces Figure S7E exactly, and the zonation specificity control is not clean (rho = 0.039 for a sex-free zonation axis), both reported rather than reconciled. Contributes two sheets to Table S32."
     },
@@ -4338,7 +4339,7 @@
         "47"
       ],
       "sections": [
-        "05"
+        "06"
       ],
       "role": "Revision control, Task 14: whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. NEGATIVE: 0 of 3 primaries. 202 anchors give Spearman rho 0.127 on log2 fold change and sign concordance 113/202 against 0.4905 in 12,423 background genes; 16 lipid classes give rho 0.174 with 8 signs agreeing; the zonation set is only modestly enriched (p = 0.0253). It is not a power failure, the same data giving 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis. No human claim is made in the manuscript and the result is reported in the reviewer letter. The gene-level Western-diet main effect had to be refitted here, the Figure 6 outputs saving no such table, so that quantity is new rather than a manuscript result. No panel or supplementary table of its own."
     },
