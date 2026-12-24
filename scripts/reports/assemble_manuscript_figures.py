@@ -28,8 +28,8 @@ ROWS = {
     "S1": ("AB", "C", "DE", "FG", "H"),
     "S9": ("A", "B", "CD"),
     "S24": ("A", "B"),
-    # S21E sits beside S21A: B is a full-width panel, and a fifth row would take the page past 297 mm.
-    "S21": ("AE", "B", "C", "D"),
+    # Reading order (James, 24 Dec 2026); D and E are drawn 122 and 75 mm wide so that they fit side by side.
+    "S21": ("A", "B", "C", "DE"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm

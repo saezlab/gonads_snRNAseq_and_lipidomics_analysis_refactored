@@ -174,9 +174,9 @@ PI(16:0_18:2),-.22,.46,.21,.45
 SM(18:1;O2/16:0),.33,.40,.32,.40
 CL(18:1_18:2_18:2_20:3),-.67,.30,-.36,.27
 PE(20:0_22:6),-.73,-.145,NA,NA
-PE(17:0_22:6),.23,-.055,.22,-.06
-PE(16:1_22:6),.23,-.205,.22,-.20
-PE(18:0_22:6),.23,-.275,.22,-.27
+PE(17:0_22:6),.23,-.06,.22,-.065
+PE(16:1_22:6),.23,-.165,.22,-.17
+PE(18:0_22:6),.23,-.25,.22,-.25
 PE(20:1_22:6),-.25,-.315,-.26,-.30
 SM(18:1;O2/22:0),-.65,-.39,-.36,-.36")
 
@@ -194,7 +194,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
     stop("The named ions of S21E changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
   labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
-  note <- sprintf("Spearman \u03c1 = %.2f, p = %s\n%d of %d sorted p < %.1f replicate", all$spearman_rho,
+  note <- sprintf("\u03c1 = %.2f, p = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
     formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_interaction, maldi_interaction)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
@@ -209,7 +209,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::scale_colour_manual(values = c(other = "grey72", discordant = "grey45", concordant = "black"), guide = "none") +
     ggplot2::scale_size_manual(values = c(other = .9, discordant = 1.1, concordant = 1.3), guide = "none") +
     ggplot2::scale_shape_manual(values = c(other = 16, discordant = 1, concordant = 16), guide = "none") +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.18, .05))) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.22, .05))) +
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "female \u2212 male, log2 PC / PP", second_line = TRUE),
       y = msp_axis_title("MALDI-MSI", "female \u2212 male, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()
@@ -218,5 +218,5 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,
     sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
-    sorted_maldi_expt2_ions = result$expt2_ions), 80, 62)
+    sorted_maldi_expt2_ions = result$expt2_ions), 75, 56)
 }

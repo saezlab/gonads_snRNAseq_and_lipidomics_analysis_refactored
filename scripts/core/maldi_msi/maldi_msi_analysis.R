@@ -245,25 +245,29 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 
 # Labels for the four ions shown in 4I-J. In the main figure they sit at fixed positions in a margin left
 # of the data (PI 36:2 to its lower right) with long straight connectors, so each label is unambiguously
-# tied to its point; the supplementary version keeps the compact repelled labels.
+# tied to its point. The supplementary version (S22B) places them the same way, in the space below the
+# data: CerP and SM 40:1;O2 lie on almost the same point, and repelled labels landed on the cloud.
 maldi_scatter_labels <- function(labels, main_figure) {
   labels$label_colour <- ifelse(grepl("only|Not", labels$category), "grey30",
     MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])
-  if (!main_figure) {
-    return(msp_labels(labels, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, label = label),
-      colour = labels$label_colour))
-  }
   spots <- data.frame(label = c("PI 40:6", "CerP 40:1;O2", "SM 40:1;O2", "PI 36:2"),
     text_x = c(-.56, -.56, -.56, .30), text_y = c(-.30, -.78, -1.22, -1.38), hjust = c(1, 1, 1, 0))
+  if (!main_figure) {
+    spots$text_x <- c(-.51, .08, -.31, .13)
+    spots$text_y <- c(-1.07, -3.40, -2.60, -2.60)
+    spots$hjust <- c(1, 0, 1, 0)
+  }
   stopifnot(setequal(spots$label, labels$label))
   labels <- merge(labels, spots, by = "label")
   labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
-  list(
+  layers <- list(
     ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
     ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = "bold", family = manuscript_panel_font, inherit.aes = FALSE),
-    ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off"))  # symmetric, as in 4D (21 Dec)
+      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = if (main_figure) "bold" else "plain", family = manuscript_panel_font,
+      inherit.aes = FALSE))
+  if (!main_figure) return(layers)
+  c(layers, list(ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off")))  # symmetric, as in 4D (21 Dec)
 }
 
 # Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit

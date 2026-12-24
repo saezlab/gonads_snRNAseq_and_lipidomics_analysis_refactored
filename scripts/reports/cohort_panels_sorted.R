@@ -181,11 +181,12 @@ sorted_lipid_zonation_panel <- function(path) {
   message(sprintf("S21D: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
     stats$interaction_exact_p))
   inferred <- sorted_inferred_zone_agreement(path)
-  combined <- patchwork::wrap_plots(plot, sorted_inferred_zone_plot(inferred), widths = c(1.15, 1))
+  combined <- patchwork::wrap_plots(plot, sorted_inferred_zone_plot(inferred), widths = c(1.15, 1)) +
+    patchwork::plot_annotation(theme = ggplot2::theme(plot.margin = ggplot2::margin()))  # each plot has its own margin
   msp_panel(combined, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats,
     inferred_zone_summary = inferred$summary, inferred_zone_per_gene = inferred$per_gene,
     inferred_zone_per_edge = inferred$per_edge, inferred_zone_per_lipid = inferred$per_lipid,
-    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 130, 58)
+    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 122, 56)  # 122 + 75 mm: S21D and S21E share a row
 }
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {
