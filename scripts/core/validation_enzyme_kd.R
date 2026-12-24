@@ -17,7 +17,11 @@ EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeO
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
 EKD_SPHINGOLIPIDS <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 # Fixed by the 11 December 2026 delivery; a different input fails loudly.
-EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 744L, qc = 9L,
+# kept 744 -> 759 on 24 December 2026: the deduplication no longer merges BMP into the PG
+# of the same formula (scripts/core/lipid_feature_dedup.py, ISOMERIC_CLASS_PAIRS), so the
+# Workflow 49 table for CSB334 carries 813 rows instead of 798 and 759 survive the excluded
+# classes instead of 744. The delivery itself is unchanged.
+EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 759L, qc = 9L,
   experiment = "enzyme_kd_csb334_exp2_20261111")
 
 ekd_inputs <- function() {

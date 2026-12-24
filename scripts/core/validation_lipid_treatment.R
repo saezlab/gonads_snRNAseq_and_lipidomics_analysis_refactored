@@ -23,7 +23,10 @@ LTX_NOT_DETECTED <- character(0)
 LTX_TENTATIVE <- "LPS"
 # Fixed by the 21 December 2026 delivery (third export: negative mode re-exported with
 # LPS 18:0*; positive mode byte-identical to the 11 December second export).
-LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 688L, qc = 10L,
+# kept 688 -> 700 on 24 December 2026, for the reason given in validation_enzyme_kd.R:
+# the CSB335 Workflow 49 table carries 722 rows instead of 710 once BMP is no longer
+# merged into the PG of the same formula.
+LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 700L, qc = 10L,
   experiment = "lipid_treatment_csb335_exp3_20261113")
 
 ltx_inputs <- function() {
