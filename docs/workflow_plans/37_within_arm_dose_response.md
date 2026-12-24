@@ -14,7 +14,7 @@ It changes no manuscript panel and no supplementary table.
 
 The test needs RNA and lipids measured in **the same wells**. CSB334 is the only
 round where they are: 24 wells, six arms (Neg2, Cers6, Elovl3, Elovl6, Scd1,
-Sgms1), four wells each, with both salmon gene counts and the 744-lipid panel.
+Sgms1), four wells each, with both salmon gene counts and the 758-lipid panel.
 The March and April rounds ran RNA and lipidomics on different plates, so no
 well-level pairing exists there. Those rounds are left out rather than
 approximated with an arm-level average, which would answer a different question.

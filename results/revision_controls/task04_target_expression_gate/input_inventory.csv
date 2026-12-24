@@ -1,6 +1,6 @@
 "file","used_for","bytes"
-"data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv","round-1 lipidomics, 2025-03-19",146773
-"data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv","round-1 lipidomics, 2025-03-25",190848
+"data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv","round-1 lipidomics, 2025-03-19",150565
+"data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv","round-1 lipidomics, 2025-03-25",195762
 "data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv","round-1 RNA-seq counts, 2025-03-19",2286287
 "data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv","round-1 RNA-seq counts, 2025-03-25",2824749
 "data/RNA/primary_hepatocytes/20250319transfections/metadata.csv","round-1 sample sheet, 2025-03-19",346

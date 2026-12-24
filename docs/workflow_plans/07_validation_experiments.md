@@ -114,25 +114,25 @@ must match both ion-mode headers (class labels and injection order). Negative an
 mode are stacked (544 + 626 features, 9 pooled QCs each). Since 22 December 2026 the
 cleaning that was done here is done once, upstream, by Workflow 49: internal standards,
 isotope-labelled features and non-lipids are removed and each annotation is kept once, at
-its most intense QC ion, so `<experiment>_lipids.csv` supplies 813 compounds and
+its most intense QC ion, so `<experiment>_lipids.csv` supplies 812 compounds and
 `<experiment>_feature_ledger.csv` in `data/lipidomics/` records what Workflow 49 dropped.
 `ekd_merge()` then names each lipid through the Workflow 50 crosswalk and drops the
-repository-excluded classes and the acyl-sphingolipid ontologies (54). 759 lipids remain.
-The `feature_ledger.csv` written here records the fate of those 813.
+repository-excluded classes and the acyl-sphingolipid ontologies (54). 758 lipids remain.
+The `feature_ledger.csv` written here records the fate of those 812.
 
 Those two counts were 798 and 744 until 24 December 2026, when Workflow 49 stopped merging
-BMP into the PG of the same formula (`ISOMERIC_CLASS_PAIRS`). **The results below, and the
-published tables and panels of this workflow, are still the run of 11 December 2026 on the
-pre-repair input: they quote 744 lipids and have not been promoted here.** A fresh
-`--enzyme-kd-only` run on 24 December 2026 gives, for whoever promotes it: 759 lipids in
-every arm; Table S15 3,794 rows instead of 3,720; lipids at BH < 0.05 per arm 349-580 of 759
-(Cers6 474, Elovl3-labelled 474, Elovl6 465, Scd1 580, Sgms1 349) against 338-567 of 744
+BMP into the PG of the same formula (`ISOMERIC_CLASS_PAIRS`). The tables and panels of this
+workflow were re-run and promoted on 24 December 2026; everything below is that run, not the
+run of 11 December 2026 on the pre-repair input. What moved: 758 lipids in every arm instead
+of 744; Table S15 3,790 rows instead of 3,720; lipids at BH < 0.05 per arm 348-579 of 758
+(Cers6 473, Elovl3-labelled 473, Elovl6 464, Scd1 579, Sgms1 348) against 338-567 of 744
 (465, 463, 457, 567, 338); Figure S13A 458 matched lipids instead of 445, Scd1 rho -0.224
 (p = 1.3e-06) and Elovl6 +0.203 (1.2e-05) instead of -0.23 (5.6e-07) and +0.19 (4.6e-05);
 the prespecified tests Cers6 C16:0 -10.72 vs +3.00 (p = 8.8e-07), Sgms1 SM -6.79 vs +0.32
-(1.1e-11) and Scd1 16:1/18:1 p = 3.3e-17. No verdict changes. The workflow's own
-`feature_ledger.csv` goes from 798 rows (744 kept, 54 excluded classes, 8 BMP) to 813
-(759 kept, the same 54, 21 BMP).
+(1.1e-11) and Scd1 16:1/18:1 p = 3.3e-17 instead of 1.7e-16. No verdict changes, and no
+lipid crosses BH 0.05 in the direction that would change one. The workflow's own
+`feature_ledger.csv` goes from 798 rows (744 kept, 54 excluded classes, 8 BMP) to 812
+(758 kept, the same 54, 21 BMP).
 
 **Model.** limma on log2 TIC, one coefficient per siRNA plus an additive block for the four
 replicate sets (wells 1–6, 7–12, 13–18, 19–24), the design of the paired CSB334 RNA fit.
@@ -182,9 +182,10 @@ with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with 
 1.6 × 10⁻²³ with Scd1.
 
 **Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
-are wells, not animals, and many lipids pass BH in every contrast (338–567 of 744). That
+are wells, not animals, and many lipids pass BH in every contrast (348–579 of 758). That
 includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
-PC1 (36% of variance; `sample_pca.csv`). Read the per-lipid BH calls as a description of this
+PC1 (33% of variance; `sample_pca_variance.csv`; the 36% quoted here until
+24 December 2026 did not match that table at any point it can be checked). Read the per-lipid BH calls as a description of this
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for
 gene-specific claims. The facility's own pairwise t-tests in the delivery are per ion mode
 and undeduplicated, and are not used.

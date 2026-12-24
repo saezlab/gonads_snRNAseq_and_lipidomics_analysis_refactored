@@ -3,6 +3,17 @@
 Analyses run to answer the reviewers' robustness questions directly, each with its
 plan and decision rule fixed before any result was printed.
 
+> **Re-run 24 December 2026, for Tasks 2, 3, 4 and 48 only.** Workflow 49 stopped
+> merging BMP into the PG of the same formula
+> ([correction note](../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)), so the
+> CSB334 five-enzyme matrix is 758 lipids instead of 744 and the two March
+> transfection rounds carry 406 lipids each instead of 396. Those four tasks were
+> re-run on the repaired tables and their sections restated; every number in them is
+> that run. No task's verdict changes, and no decision rule was touched. The round-2
+> (23 April) readout `knockdown_t_table.csv`, the FCG lipidome and CF453 are
+> byte-identical, so Tasks 1, 5, 5b, 6, 7, 8, 9, 11, 14 and the siRNA seed control do
+> not move.
+>
 > **Rewritten 23 December 2026.** Every result below is read again from the tables in
 > this directory as they stand after the 22 December lipid re-run (Workflows 49 and 50:
 > one row per lipid, the deduplicated panel) and after `adaptive.span = FALSE` was pinned
@@ -275,7 +286,7 @@ decision rule.
 ### Inputs
 
 Both readouts are tracked and neither is recomputed here: the 554 x 5 round-2
-limma t matrix that Task 1 and Figures 3G/4G use, and the 744 x 5
+limma t matrix that Task 1 and Figures 3G/4G use, and the 758 x 5
 five-enzyme matrix (column `t` of Table S15) that Figure S13A-B uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
@@ -295,13 +306,24 @@ Three checks run before any result is printed, all passed:
 | Matrix | Mean off-diagonal r | PC1 share of variance |
 |---|---|---|
 | Round 2, 554 lipids x 5 knockdowns | 0.454 | 67.7% |
-| Five-enzyme panel, 744 lipids x 5 siRNAs | 0.445 | 55.3% |
+| Five-enzyme panel, 758 lipids x 5 siRNAs | 0.450 | 55.7% |
 
 In the round-2 matrix the strongest pair is Cyp2d9 with Mtmr11 (r = 0.868) —
 two arms designed against *different* networks — and the weakest is Cyp2d9 with
 Sult3a1 (r = -0.113). More than two thirds of the variance in the round-2 lipid
 readout lies on a single direction shared across arms. The reviewer's concern
 is well founded on the descriptive numbers.
+
+**The 24 December 2026 re-run.** The five-enzyme panel became 758 lipids in the
+BMP/PG repair (`docs/corrections/2026-12-24_bmp_merged_into_pg.md`), so this task
+was re-run on it. The round-2 side does not move at all: the 23 April lipidome is
+one of the six the repair leaves byte-identical, and `scores_zonal_long.csv`,
+`scores_global_long.csv`, `scores_5x5_design.csv`, `own_gene_specificity_readouts.csv`
+and `round2_*` are unchanged, so **every verdict in Result (b) is the same table
+it was**. What moved is the enzyme panel's description — mean off-diagonal r
+0.445 to 0.450, PC1 55.3% to 55.7% — and the chain-test p values in Result (c),
+in the same direction and with the same survival calls, the Cers6 and
+negative-control p values not moving at all.
 
 ### Result (b) — which arms survive the correction
 
@@ -346,9 +368,9 @@ median as published.
 | siRNA | Test | Raw p | PC1-residual p | Mean-residual p | Survives |
 |---|---|---|---|---|---|
 | Cers6 | C16:0 N-acyl sphingolipids | 8.8e-7 | 3.2e-6 | 2.4e-6 | yes, both |
-| Scd1 | 16:1/18:1 glycerolipids | 1.7e-16 | 5.8e-10 | 2.9e-13 | yes, both |
-| Sgms1 | SM | 4.3e-12 | 6.3e-18 | 8.4e-18 | yes, both |
-| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.557 | 0.383 | 0.267 | no, as published |
+| Scd1 | 16:1/18:1 glycerolipids | 3.3e-17 | 2.4e-10 | 8.4e-14 | yes, both |
+| Sgms1 | SM | 1.2e-11 | 1.7e-17 | 2.0e-17 | yes, both |
+| Sgms1 | C16:0 N-acyl sphingolipids (negative control) | 0.557 | 0.377 | 0.267 | no, as published |
 
 Every enzyme-to-lipid test the paper makes survives both corrections with the
 direction intact, and the prespecified negative control stays null throughout.
@@ -416,14 +438,18 @@ left out rather than approximated.
 | File | Shape | Supplies |
 |---|---|---|
 | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | 24 wells | TMM log2 CPM per well; all targeted transcripts forced through the expression filter |
-| `data/metabolomics/enzyme_knockdown/*` | 744 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
+| `data/metabolomics/enzyme_knockdown/*` | 758 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
 
 ### Plan, fixed before results
 
 Four prespecified target-set pairings, taken from the repository's own enzyme
 chain tests, not invented here: Cers6 to C16:0 N-acyl sphingolipids (10 lipids
-in set), Sgms1 to SM (33), Scd1 to 16:1/18:1 chain-resolved glycerolipids (251),
-and the Elovl1 arm (siElovl3) to C22-C26 species (247). **Elovl6 was skipped**:
+in set), Sgms1 to SM (32), Scd1 to 16:1/18:1 chain-resolved glycerolipids (255),
+and the Elovl1 arm (siElovl3) to C22-C26 species (258). The membership rules are
+the repository's and are unchanged; the counts are what those rules select from
+the panel, so they moved with the 24 December repair — 33, 251 and 247 on the
+pre-repair panel, the SM set losing `SM(32:1;O2)`, which that repair merges into
+`SM(18:1;O2/14:0)` as one compound. **Elovl6 was skipped**:
 it has no prespecified lipid set anywhere in the repository or the task brief,
 and inventing one after seeing the data is exactly what the ground rules forbid.
 
@@ -458,7 +484,7 @@ knockdown effect itself (log2 CPM):
 
 The per-arm models split cleanly on that fact. The block-adjusted model over all
 8 wells gives a positive, significant slope in every arm (Cers6 1.364,
-p = 3.3e-4; Elovl1 0.116, p = 1.9e-3; Scd1 0.258, p = 3.6e-3; Sgms1 0.422,
+p = 3.3e-4; Elovl1 0.107, p = 1.0e-2; Scd1 0.260, p = 3.8e-3; Sgms1 0.417,
 p = 3.0e-3) — but those 8 wells include the arm's 4 Neg2 controls, so the slope
 is the knockdown-versus-control contrast re-expressed on a CPM axis, **not** a
 dose-response. Restricted to the 4 treated wells, every slope reverses sign and
@@ -467,18 +493,26 @@ none is distinguishable from zero:
 | Arm | Within-arm slope | 95% CI | p |
 |---|---|---|---|
 | Cers6 | -0.504 | -8.91 to 7.90 | 0.82 |
-| Elovl1 (siElovl3) | -0.230 | -1.46 to 1.00 | 0.51 |
-| Scd1 | -0.141 | -0.404 to 0.123 | 0.15 |
-| Sgms1 | -0.059 | -1.055 to 0.937 | 0.82 |
+| Elovl1 (siElovl3) | -0.278 | -1.59 to 1.03 | 0.46 |
+| Scd1 | -0.076 | -0.417 to 0.265 | 0.44 |
+| Sgms1 | -0.048 | -1.102 to 1.005 | 0.86 |
 
 The pooled estimates disagree with each other on the same 16 wells, which is
 itself the finding. The two all-well models both give +0.390 (lme4
-p = 5.7e-7, **singular** random-effect fit; lm p = 4.2e-6), and both are the
-contrast again. Treated wells only gives **-0.093 (95% CI -0.464 to 0.278,
-p = 0.59)**. The meta-analysis of the four within-arm slopes gives -0.139
-(95% CI -0.253 to -0.026, p = 0.016, tau-squared = 0), but each of those
+p = 6.0e-7, **singular** random-effect fit; lm p = 4.3e-6), and both are the
+contrast again. Treated wells only gives **-0.079 (95% CI -0.457 to 0.300,
+p = 0.66)**. The meta-analysis of the four within-arm slopes gives -0.086
+(95% CI -0.229 to 0.058, p = 0.24, tau-squared = 0), and each of those
 slopes rests on 2 residual degrees of freedom, so that interval is far narrower
 than the data support. Neither pooled within-arm number should be quoted.
+
+Those figures are the 24 December 2026 re-run on the repaired CSB334 lipid
+table (758 lipids instead of 744; `docs/corrections/2026-12-24_bmp_merged_into_pg.md`).
+The meta-analysis moved from -0.139 (p = 0.016) to -0.086 (p = 0.24) and the
+treated-well slope from -0.093 (p = 0.59) to -0.079 (p = 0.66). The task was
+already a negative under its own decision rule and remains one; the 0.016 that
+the 20 December run produced, and that this section has always said must not be
+quoted, is no longer there to be misread.
 
 **Under the fixed decision rule this task is a negative: there is no within-arm
 dose-response in any of the four prespecified pairings.** The honest reading is
@@ -491,7 +525,7 @@ not that depth and lipid change are unrelated, but that four wells spanning
 range 0.15 to 0.83, against arm-versus-control differences of 2.0 to 4.7), and
 within treated wells the set score shows no dependence on residual target
 expression in any of the four prespecified enzyme-to-lipid pairings (pooled
-slope -0.09, 95% CI -0.46 to 0.28); the design therefore supports a
+slope -0.08, 95% CI -0.46 to 0.30); the design therefore supports a
 knockdown-versus-control comparison but not a dose-response one."
 
 ### Figures
@@ -566,10 +600,10 @@ lipid edges in either network). Seven are hits.
 | Sensitivity: the manuscript's own 0.1 CPM threshold | 12 | 5 | 0.417 |
 
 **The gate removes five of the seven hits.** Among them are both Cyp2c38 arms —
-the single validation the paper leans on hardest (19 March ULM -4.96,
-p = 1.8e-6 at 0.043 CPM; 23 April -3.39, p = 8.3e-4 at 0.248 CPM) — and both
+the single validation the paper leans on hardest (19 March ULM -5.07,
+p = 1.1e-6 at 0.043 CPM; 23 April -3.39, p = 8.3e-4 at 0.248 CPM) — and both
 Cyp2b9 arms. The one arm the manuscript excludes for non-expression, Sult3a1 on
-25 March at 0.000 CPM, is itself a **hit** (-4.04, p = 7.0e-5). Applied
+25 March at 0.000 CPM, is itself a **hit** (-4.10, p = 5.4e-5). Applied
 symmetrically, the criterion discards the result it was introduced to protect
 and keeps a failure it was introduced to excuse.
 
@@ -664,9 +698,9 @@ tracked lipidomics:
 
 | Gene | Letter | Matched-lipid (here) | Whole-matrix (here) |
 |---|---|---|---|
-| Sult3a1 | -3.45 | -4.042 | -3.955 |
-| Mtmr11 | -2.93 | -3.959 | -3.657 |
-| Cyp2c38 | -2.89 | -4.962 | -4.841 |
+| Sult3a1 | -3.45 | -4.104 | -4.023 |
+| Mtmr11 | -2.93 | -3.966 | -3.723 |
+| Cyp2c38 | -2.89 | -5.068 | -4.957 |
 | Abcb1a | +4.42 | not scorable | not scorable |
 
 All three signs and the ordering agree, but the magnitudes do not, and Abcb1a is
@@ -688,7 +722,7 @@ most abundant hepatocyte transcripts in vivo yet sit below 2 CPM in control
 wells. We therefore do not use culture expression to admit or exclude arms."
 
 **Resting the Cyp2c38 case elsewhere.** "The Cyp2c38 arm reverses its in vivo
-lipid associations in both rounds it was run in (ULM -4.96 and -3.39), with the
+lipid associations in both rounds it was run in (ULM -5.07 and -3.39), with the
 lowest off-target burden of any targeting arm in either round (72 and 97
 target-specific genes); the same direction is seen in the hepatocyte-specific
 knockout and in the matched proteomics, which do not depend on transfection at
@@ -2676,16 +2710,20 @@ block, **0.880** with replicate means removed; within-replicate median 0.793
 (replicate 4 alone 0.416, named rather than hidden).
 
 **Question 3 is non-discriminating, by the rule fixed in advance.** Both Mtmr11
-rounds used duplex s101451, so the round-to-round agreement (r = 0.552, over 287 shared
+rounds used duplex s101451, so the round-to-round agreement (r = 0.541, over 297 shared
 lipids) is reproducibility, not evidence about seeds.
 
 **What the axis actually is.** The 25 March round is the only one carrying duplexes
 against unrelated genes on the same lipid panel, and they produce the same axis:
-mean pairwise r between its seven arms **0.431**, si-Mtmr11 against si-Mindy3
-**0.88**, si-Abcb1a 0.82, si-Kitl 0.72. The saturation signature is theirs too
-(rho against total double bonds: Mindy3 +0.39, Kitl +0.38, Abcb1a +0.37, against
-Mtmr11's +0.48), and the generic axis matches the round-2 shared axis at
-**rho = +0.465**. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
+mean pairwise r between its seven arms **0.430**, si-Mtmr11 against si-Mindy3
+**0.88**, si-Abcb1a 0.80, si-Kitl 0.72. The saturation signature is theirs too
+(rho against total double bonds over 400 lipids: Mindy3 +0.37, Kitl +0.35,
+Abcb1a +0.31, against Mtmr11's +0.47), and the generic axis matches the round-2
+shared axis at **rho = +0.438**. The seventh arm, si-Sult3a1, is the one whose
+saturation correlation crosses 0.05 on the repaired panel: rho +0.096
+(p = 0.058) over 390 lipids became +0.105 (p = 0.035) over 400. It is a
+descriptive correlation, not a decision rule, and it is the weakest of the
+seven either way; it is recorded here because it crossed. si-Cyp2d9 has only 1.9 CPM of target to lose, so its lipid
 response cannot run through Cyp2d9. The axis belongs to **transfection**; si-Mtmr11
 carries the strongest version of it, which is why an Mtmr11-specific component still
 survives Task 2's correction.

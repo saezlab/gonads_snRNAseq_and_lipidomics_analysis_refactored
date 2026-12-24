@@ -37,14 +37,16 @@ curated exports and the Workflow 24 tables `TableS26_expt4_ion_statistics.csv`
 and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS21/FigureS21E.pdf`.
 
 - `FigureS21E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
-  ion (125; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
+  ion (126; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
   log2 PC / PP, both interaction tests, Experiment 2 sign, `concordant` (both
   p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 4).
-  Counts of the 22 December 2026 rerun (before: 121 ions, 3 discordant, 1,049 species).
+  Counts of the 24 December 2026 rerun on the repaired Workflow 49 tables
+  (22 December rerun: 125 ions, 797 species; before that: 121 ions, 3 discordant,
+  1,049 species).
 - `FigureS21E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
   overlap of the two significant sets at p < 0.05 and < 0.1 (primary and all).
 - `FigureS21E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
 - `FigureS21E_sorted_maldi_species.csv`: every sorted species with its interaction
-  statistics (797; the S21D values for PI 36:2 and PI 40:6 are reproduced).
+  statistics (807; the S21D values for PI 36:2 and PI 40:6 are reproduced).
 - `FigureS21E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
 

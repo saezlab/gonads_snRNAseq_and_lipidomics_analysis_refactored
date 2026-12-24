@@ -29,7 +29,13 @@ Both are tracked and neither is recomputed here:
 | Matrix | Shape | Source |
 |---|---|---|
 | Round 2 | 661 lipids x 5 knockdowns | `knockdown_t_table.csv`, the readout Workflow 35 and Figures 3G/4G use |
-| Five-enzyme panel | 744 lipids x 5 siRNAs | `TableS15_enzyme_knockdown_lipid_effects.csv`, column `t`, the readout Figure S13A-B uses |
+| Five-enzyme panel | 758 lipids x 5 siRNAs | `TableS15_enzyme_knockdown_lipid_effects.csv`, column `t`, the readout Figure S13A-B uses |
+
+The five-enzyme panel was 744 lipids when this task was fixed and run
+(19-20 December 2026) and again on 23 December. It became 758 on 24 December,
+when Workflow 49 stopped merging BMP into the PG of the same formula
+(`docs/corrections/2026-12-24_bmp_merged_into_pg.md`). The rules did not change;
+the workflow was re-run on the larger matrix and the results below are that run.
 
 ## (a) How much structure is shared
 

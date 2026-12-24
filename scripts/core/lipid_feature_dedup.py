@@ -17,10 +17,24 @@ Rule. Two features are one compound when EITHER
   - same ion mode, different adduct: |dRT| <= SAME_MODE_TOL_MIN;
   - different ion modes: |dRT - offset(RT)| <= CROSS_MODE_TOL_MIN, where offset(RT)
     is the dataset's own positive-minus-negative retention-time shift at that point
-    of the gradient: the median dRT of all cross-mode same-formula pairs closer than
-    OFFSET_WINDOW_MIN whose negative-mode RT lies within OFFSET_RT_SPAN_MIN, with the
-    isomeric class pairs left out of that median as well. (The shift drifts along the
-    gradient, e.g. 0 to +0.10 min in the Pnpla3 tissue run.)
+    of the gradient: the median dRT of the ANCHORED cross-mode same-formula pairs
+    closer than OFFSET_WINDOW_MIN whose negative-mode RT lies within
+    OFFSET_RT_SPAN_MIN. (The shift drifts along the gradient, e.g. 0 to +0.10 min in
+    the Pnpla3 tissue run.)
+
+Anchoring the shift (24 Dec 2026). A same-formula cross-mode pair is not necessarily
+one compound: isomers of one class, and isomers of two classes, share a formula and
+elute apart, and where such pairs are numerous they set the median themselves, so the
+rule learns the distance between two lipids and then deletes one of them. Two things
+keep that from happening, and both are needed:
+  - a known pair of isomeric classes (ISOMERIC_CLASS_PAIRS) is never an anchor and is
+    never merged;
+  - the anchor set is then narrowed to the pairs within ANCHOR_TOL_MIN of the run's
+    GLOBAL median over cross-mode pairs that carry the SAME annotation, which are
+    certainly one compound. Those same-annotation pairs are too few, and in the
+    5-7.5 min window too contaminated, to give the local shift by themselves, but
+    pooled over the gradient they place it to well inside ANCHOR_TOL_MIN, and that is
+    enough to throw the isomeric pairs out of the local median.
 
 Calibration (21 Dec 2026, five per-mode experiments pooled, before the isomeric class
 pairs were excluded): deviations of all cross-mode same-formula pairs from the local
@@ -58,6 +72,13 @@ SAME_MODE_TOL_MIN = 0.05
 CROSS_MODE_TOL_MIN = 0.05
 OFFSET_WINDOW_MIN = 0.20
 OFFSET_RT_SPAN_MIN = 1.5
+# How far a same-formula pair may sit from the run's global same-annotation median and
+# still anchor the local shift. Chosen (24 Dec 2026) to be wider than any shift drift
+# seen in these fourteen runs and narrower than the distance between isomers: the
+# per-class same-annotation medians of a run span at most 0.055 min (CSB334: PC -0.102
+# to LPE -0.047), while the isomeric pairs that caused the BMP losses sit 0.19 to 0.27
+# min from their run's median. Every count below is identical at 0.08, 0.10 and 0.12.
+ANCHOR_TOL_MIN = 0.10
 
 
 def ion_mode(adduct):
@@ -129,12 +150,15 @@ def is_isomeric_class_pair(a, b):
 
 
 def offset_pairs(features):
-    """(negative-mode RT, pos-minus-neg dRT) of cross-mode same-formula pairs that are
-    not a known isomeric class pair."""
+    """(negative-mode RT, pos-minus-neg dRT) of the cross-mode same-formula pairs that
+    may anchor the shift: not a known isomeric class pair, and within ANCHOR_TOL_MIN of
+    the run's global median over pairs carrying the SAME annotation (which are one
+    compound, so they place the shift even though they are too few to give it locally).
+    With no same-annotation pair at all, every non-isomeric pair anchors, as before."""
     by = {}
     for f in features:
         by.setdefault(f["formula"], []).append(f)
-    d = []
+    d, same_name = [], []
     for group in by.values():
         pos = [f for f in group if f["mode"] == "pos"]
         neg = [f for f in group if f["mode"] == "neg"]
@@ -145,6 +169,11 @@ def offset_pairs(features):
                 x = p["rt"] - n["rt"]
                 if abs(x) < OFFSET_WINDOW_MIN:
                     d.append((n["rt"], x))
+                    if annotation(p["name"]) == annotation(n["name"]):
+                        same_name.append(x)
+    if same_name:
+        m = statistics.median(same_name)
+        d = [(r, x) for r, x in d if abs(x - m) <= ANCHOR_TOL_MIN]
     return d
 
 
