@@ -22,7 +22,7 @@
 # Usage: Rscript scripts/reports/cf453_reprocessing.R --imported=PATH/imported.rds --output=FRESH_DIR
 #          [--nuclei=FILE]   nucleus names, one per line, instead of the QC in step 1
 #          [--compare-only]  step 5 on an existing output
-# Needs about 120 GB of memory and 3 hours. DO_ROOT locates james_misc/gene_lists/Zonation_Genes.csv.
+# Needs about 120 GB of memory and 3 hours. Workflow 00d reads the marker list data/RNA/zonation/current/Zonation_Genes.csv.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 suppressPackageStartupMessages({
@@ -39,7 +39,6 @@ option <- function(name) {
 compare_only <- "--compare-only" %in% args
 output <- analysis_assert_not_approved_output(option("output"))
 imported <- option("imported")
-DO_ROOT <- Sys.getenv("DO_ROOT", "/omics/odcf/analysis/OE0538_projects/DO-0012")
 FCGL_ROOT <- output
 directory <- file.path(output, "wdsd_sci")
 say <- function(...) cat(format(Sys.time(), "%H:%M:%S"), ..., "\n")
@@ -87,7 +86,7 @@ standard_steps <- function(x) {
 if (!compare_only) {
   if (is.null(imported) || !file.exists(imported)) stop("Give --imported=PATH/imported.rds", call. = FALSE)
   if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
-  if (!file.exists(file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv"))) stop("Zonation_Genes.csv not found under DO_ROOT.", call. = FALSE)
+  if (!file.exists("data/RNA/zonation/current/Zonation_Genes.csv")) stop("Zonation_Genes.csv not found. Run this script from the repository root.", call. = FALSE)
   dir.create(directory, recursive = TRUE)
   x <- readRDS(imported)
   nuclei <- if (is.null(option("nuclei"))) select_nuclei(x) else readLines(option("nuclei"))
