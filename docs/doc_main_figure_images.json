@@ -11,24 +11,24 @@
     2475,
     3138
    ],
-   "png_sha256": "9ccb1c88b4c938b2bcd54860d17918dd7cf2e995c12964b2bc8889478f6b6935",
-   "pushed_at": "2026-12-24T21:21:42+01:00",
-   "pushed_revision": "AIABs59zgZwmAT6V3MyA3OFFw1d5kt5IjO-yPvjSm3wvR1mVtF22eXkWupvZPJEMZ7YRFa7AJKzo4Qry9ET-YJiCrI2sWsKRU4Oq2eH8u8ge",
+   "png_sha256": "ed9120ceb1117bcba8522e42d5f6a929d93d6cd6bca213964c5e0f0fc3d3f726",
+   "pushed_at": "2026-12-24T22:35:29+01:00",
+   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
    "url": "https://www.dropbox.com/scl/fi/4ia3w44vwzjbpbab3pmeh/FCGL_Fig1.png?rlkey=xwtnep8f9iy20ej0gkmv5xut5&raw=1",
    "width_pt": 451.2756
   },
   "2": {
-   "height_pt": 567,
+   "height_pt": 572.03,
    "legend": "Figure 2: Gonadal hormones shape sex differences in hepatocyte gene expression",
-   "objectId": "kix.6htofzek31lq",
+   "objectId": "kix.idxut877wmsl",
    "png": "FCGL_Fig2.png",
    "png_px": [
-    2446,
-    3075
+    2459,
+    3117
    ],
-   "png_sha256": "e5f6c85f8abaaabfada4d00653514af17df9aa583fa07331102a4f0c4fe99e5f",
-   "pushed_at": "2026-12-24T21:25:31+01:00",
-   "pushed_revision": "AIABs59eEaKa8cPGLRihZe5-5eENWylc9PYeFG07sI0boKmLuNh06fR3hUrdO7b4EvrJwsajBFfxOswWRqsmOChyr8VzRYddyB0s6-BgoVgV",
+   "png_sha256": "066231a4dd62cce5d6d104014c76b5ffc7b0a836eb77830f59bd17ed153218c5",
+   "pushed_at": "2026-12-24T22:35:29+01:00",
+   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
    "url": "https://www.dropbox.com/scl/fi/absrs0bmo7vs4ate0jckv/FCGL_Fig2.png?rlkey=igh9ykfljwaexrd3q0gkqu1zz&raw=1",
    "width_pt": 451.2756
   },
@@ -42,8 +42,8 @@
     2888
    ],
    "png_sha256": "d2a03648f36eac27f8a7a251f893d7a7064ff8d432b4ea65e4bb8d0dfb9f6698",
-   "pushed_at": "2026-12-24T16:48:07+01:00",
-   "pushed_revision": "AIABs5-agT-fYJFc4o9E5aBhMUsXZlIdnU1inTYaCRcYWtvjuZT3-uEKqbGGD22YXLmSZ-HOKYL5u1U8tAGaWpQif6vXKZ2xJMfJeoYsV1oH",
+   "pushed_at": "2026-12-24T22:35:30+01:00",
+   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
    "url": "https://www.dropbox.com/scl/fi/7fz3kbitv0i3y57g73wzc/FCGL_Fig3.png?rlkey=4pqjdwpwdrrmzmzh7t12a0q8k&raw=1",
    "width_pt": 451.2756
   },
