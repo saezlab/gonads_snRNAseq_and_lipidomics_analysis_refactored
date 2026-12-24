@@ -34,7 +34,7 @@
     "S25": "ABCDE",
     "S26": "ABCDE"
   },
-  "table_count": 33,
+  "table_count": 32,
   "sections": [
     {
       "id": "01",
@@ -3696,30 +3696,6 @@
     },
     {
       "refs": [
-        "TableS33"
-      ],
-      "sections": [
-        "06"
-      ],
-      "title": "Chronic Western diet interactions with gonadal sex and zone, per hepatocyte gene",
-      "state": "output",
-      "producer": "15",
-      "workflows": [
-        "14"
-      ],
-      "assets": [
-        "scripts/reports/cf453_diet_gene_interaction_table.py",
-        "docs/workflow_plans/15_cf453_diet_impact_figure6.md",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_definitions.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_weights.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/primary_contrasts.csv"
-      ],
-      "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2.1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 6H is read from this table's diet_sex_zone column and this BH family, in which case Figure 6H should cite Table S33 as well."
-    },
-    {
-      "refs": [
         "FigS12C"
       ],
       "sections": [
@@ -4403,19 +4379,19 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "6fc4b21219bc3f6107b9973286e03ce217a0b18559a1218a347696c3d415d6bc",
+      "15": "b9525962b8c14a7d47eb18d373f0d74cd47bb6e22cbe7eb1b3ecbbff7c26d992",
       "16": "f11ab8147b55cf904294a8448f1b7e07cdc557fe208678d82a22a7a553bd55d0",
       "17": "4c90d556e301eea99035207950addbfa85167db2458ecaca9c5da83a1f2ddbdc",
-      "18": "3bc8c6bdcace0bb63511249df81545d708c45656934c63f8dce8077df6489f21",
-      "19": "145d9eb8b65a5bea5ecf9beca4c3406f295182b99fb5340957fab3bce30a256c",
+      "18": "d5eea9399bdd5d6ef5ec40cb3b0e3314ebc9f727f4cb1d5262f92b6eafbd022d",
+      "19": "d4c3f2355bbd136bf4b070a8506c8112b95c68f0df42537a969a4f9d59f43f57",
       "23": "4b947665ccaae5bc59a2ea14d79d5f58305a2e2ff1ede42f60a40c4402dcadf7",
       "24": "1049e740d007dbe8f555b88aad88ca43ede38b0b2c5a0a46af20e3e054fa269d",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "2ab6a79c665d3f277302ad2300b209316c64a43deff9c0376e49dbe3f7e441b4",
+      "26": "a0680e0af34776f22c0b4643ef7971b9ad94d87308a373bcf6bb564fd878ff79",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "fcf32de552670c93bad1e137ce58353b62f5c2199fbc526766f7a179b67fe60d",
+      "30": "377c34d4fa68c1894c00353d9c0a3eeabe4d37aa7eeb363934e59489cca44f87",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "226e9f8aef8ab9d40a1e247be2e2f11f275ca37ffc7a732e5d21d9380d7cceab",
@@ -4439,15 +4415,15 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "1ec080d06fda0b7da53bcf0939dad7c446699d00044f7b0317479dbbcb28f8f1",
+      "6BE_revised": "a0911c1d26db13d6693393bcb9c4278b8ea9d9db3275b579b4cdf1cc0832f703",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "e2db022c49ea96db91938abeff4730ae0bede1c51e4e2232a37110abd85a3a1b",
+      "MOON_MANUSCRIPT": "c41b9c89be240ea15b50d5034c1a21d14935b8a8ea0df3b2dfb9e14eb09a759e",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "7f5482b6ee0f08d351d09e3fb8b1e7b8b8a646935a4941c5464140d5d420dff8"
+      "saved_manuscript_panels": "d06fc3ffdba13c8d0d7ceeb527d8f09bf87468aac198a0b504d5ba394aac4dc5"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4467,7 +4443,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "15d93f47e6def35385b12212b2485a51bfaf5fc5b7564f89612e1a756f95d5a6",
+      "scripts/reports": "19ebb7c12900f21df8442cd94d15f42582afed7ba47942307ff72232f7621642",
       "scripts/runners": "ae758172f0157b83a75a8df0314c26de111ff3678e00d7c79f32217b8d60d7a9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
