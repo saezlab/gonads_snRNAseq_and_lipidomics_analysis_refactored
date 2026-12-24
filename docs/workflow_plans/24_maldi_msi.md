@@ -4,7 +4,7 @@
 **Code:** `scripts/core/maldi_msi/` (R analysis; Python scripts that derive the committed inputs once)<br>
 **Purpose:** Test whether lipid zonation differs between female and male livers with MALDI mass spectrometry imaging and same-section Cyp2f2 RNA FISH, and render Figure 4H–J, Figures S21A, S22A–E and S23A–C and Table S26.
 
-**Runtime status:** Executable. It reads only the derived inputs in `data/maldi_msi/` (about 26 MB) and runs in under a minute. Figure 4I–J are drawn by a Python script the workflow calls (`MALDI_PY`, default `python3`, with numpy and matplotlib). The tables were derived once from the analysed AnnData files (see [Deriving the inputs](#deriving-the-inputs)).
+**Runtime status:** Executable. It reads only the derived inputs in `data/maldi_msi/` (about 26 MB) and runs in under a minute. Figure 4I–J are drawn by a Python script the workflow calls (`MALDI_PY`, default `python3`, with numpy and matplotlib); `scripts/core/maldi_msi/environment.yml` pins that environment, and its matplotlib pin is the one the committed 4I and 4J reproduce under. The tables were derived once from the analysed AnnData files (see [Deriving the inputs](#deriving-the-inputs)).
 
 ## Experiments
 

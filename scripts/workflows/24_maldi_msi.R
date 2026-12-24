@@ -2,7 +2,8 @@
 # Workflow 24: MALDI-MSI lipid zonation by sex.
 #   Figure 4H  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts
 #   Figure 4I-J Experiment 4, one core per sex on one shared scale: Cyp2e1/Cyp2f2 RNA FISH and the four Figure 4
-#               lipids (scripts/core/maldi_msi/figure_4ij_expt4.py; Python with numpy and matplotlib, MALDI_PY)
+#               lipids (scripts/core/maldi_msi/figure_4ij_expt4.py; Python with numpy and matplotlib, MALDI_PY,
+#               pinned in scripts/core/maldi_msi/environment.yml)
 #   S22D-E      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids)
 #   S21A        Experiment 2 FISH and Leiden zone assignments
 #   S22A        Experiment 4 per-mouse zonation of the four Figure 4 lipids, sex x zone interaction

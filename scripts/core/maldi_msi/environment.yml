@@ -1,0 +1,37 @@
+# Environment for the Python half of Workflow 24 (MALDI-MSI), in the form of
+# scripts/core/gdx_rna_fish/environment.yml (conda-forge and bioconda).
+# Create with: conda env create -f scripts/core/maldi_msi/environment.yml
+#
+# Workflow 24 reaches this Python through MALDI_PY, which defaults to python3.
+#
+# matplotlib is the pin that matters and it is the one the artwork proves: the
+# committed Figures 4I and 4J carry "Matplotlib pdf backend v3.11.2" in their
+# PDF Info, as do the other two Matplotlib-written panels in the repository,
+# Figure 4B and Figure S19B, and as does scripts/core/gdx_rna_fish's own pin.
+# Earlier revisions of 4I and 4J were written by 3.10.3; they were re-rendered
+# under 3.11.2 on 24 December 2026 (ca4cd2b), so 3.11.2 is now what reproduces
+# the committed artwork and 3.10.3 would not.
+#
+# The rest are the versions of the interpreter Workflow 24 defaults to on the
+# analysis node, and they are the same four that gdx_rna_fish pins. They are not
+# readable back out of the artwork the way matplotlib is: three environments on
+# this machine carry matplotlib 3.11.2 under three different Pythons, so the PDFs
+# fix the drawing library and nothing else.
+#
+# h5py is deliberately left unpinned, as imagecodecs is in gdx_rna_fish. Only the
+# derive_* scripts use it, to cut the small tables under data/maldi_msi out of the
+# analysed AnnData; those tables are committed, no version was recorded when they
+# were made, and none can be recovered from them. Pinning a number here would be
+# inventing one. The figure path - derive_expt4_fig4ij.py's output through
+# figure_4ij_expt4.py - needs only numpy and matplotlib.
+name: fcgl-maldi-msi
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.15.2
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - tifffile=2026.11.26
+  - h5py
+  - matplotlib=3.11.2
