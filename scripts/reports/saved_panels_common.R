@@ -115,7 +115,15 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   data$labelled <- if (is.null(label_ids)) seq_len(nrow(data)) %in% best & highlighted else data$ID %in% label_ids
   data <- data[order(data$display_group != "Other"), ]
   y_limit <- max(threshold, data$plot_logp) * if (first_submission) 1 else 1.16
-  y_title <- if (probability == "P.Value") expression(-log[10](italic(p))) else expression(-log[10](BH~italic(q)))
+  # Plain text with a true minus, as the first submission set it: figure_s1.R gave S1B "-log10(p)" and
+  # the 18 December style pass gave Figure 6F "\u2212log10(BH q)" (cf453_revised_figure6_plots.R). Until
+  # 24 December 2026 this was plotmath, which cost twice over: R draws a plotmath subscript at 0.7 em, so
+  # the "10" of an 8 pt title printed at 5.6 pt, under the paper's 7 pt floor, and it stretches the
+  # delimiters to enclose their content, so the two brackets printed at 10 pt, over the 9 pt ceiling.
+  # Illustrator also opens plotmath as loose pieces rather than one text object. Neither p nor q is set
+  # italic here, because neither 6F nor figure_s1.R italicises it and plain text cannot carry one.
+  y_title <- if (probability == "P.Value") "\u2212log10(p)" else "\u2212log10(BH q)"
+  # 2B, 2C and S4G keep the wording James set beside the artwork; they are linked into FCGL_Fig2.ai.
   if (first_submission) y_title <- if (probability == "P.Value") "-log10(p-value)" else "-log10(BH q-value)"
   p <- ggplot2::ggplot(data, ggplot2::aes(plot_effect, plot_logp))
   if (curved) {
