@@ -255,6 +255,9 @@ sbd_panel_s19c <- function(result) {
     ggplot2::geom_abline(linetype = "dashed", linewidth = .22, colour = "grey55") +
     ggplot2::geom_point(ggplot2::aes(fill = kept), shape = 21, size = 1.3, stroke = .2) +
     ggplot2::scale_fill_manual(values = c("black", "grey80"), name = NULL) +
+    # Typographic minus, as 6G and S25D already set theirs (24 December 2026).
+    ggplot2::scale_x_continuous(labels = scales::label_number(style_negative = "minus")) +
+    ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit)) +
     ggplot2::labs(x = "**Diet × sex effect**<br>(log2)", y = "**Adjusted for body weight**<br>(log2)") +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +

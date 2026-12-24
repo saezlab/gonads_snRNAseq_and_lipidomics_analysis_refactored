@@ -23,6 +23,17 @@ source("scripts/reports/manuscript_panel_io.R")
 
 sdp_droplets_per_point <- 16
 
+# FCGL_Fig6.ai placed this panel at 80.2%, the only panel of the paper not linked at 100%. Every text
+# run in it is 7 pt, so it printed at 5.6 pt - under the 7 pt floor the rest of the paper keeps, and the
+# smallest type in the manuscript. The type system assumes 100% (MSP_TEXT_PT in
+# scripts/reports/manuscript_panel_io.R: "Panels are placed at 100% in Illustrator, so the panel's own
+# point sizes are the printed ones"), so the page is drawn at 80.2% of its old size instead and the type
+# is left at 7 pt. Linked at 100% the panel then prints at exactly the size it does today, with its
+# labels at 7 pt. theme_void() has no plot margin, so the drawing fills the page and scales with it
+# exactly. Set sdp_link_scale to 1 to restore the 36 x 75 mm page.
+sdp_link_scale <- .802
+sdp_page_mm <- c(width = 36, height = 75) * sdp_link_scale
+
 # Outlines in the pixels of the enlarged icon (1200 wide, y downwards).
 sdp_shapes <- list(
   whole = c(22,635, 40,530, 85,420, 165,285, 270,185, 420,130, 545,102, 600,112, 622,126, 655,112, 720,138, 790,205, 838,285,
@@ -111,8 +122,12 @@ sdp_groups <- function(path) {
 sdp_plot <- function(g, umap) {
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
   shade <- function(colour) grDevices::colorRampPalette(c(colour, "black"))(100L)[18L]
-  # Positions in mm: two columns and two rows of boxes.
-  left <- 5.5; box <- 14.6; high <- 12.4; gap <- .8
+  # Positions in mm of the 36 x 75 mm design, drawn at sdp_link_scale of that size (see above), so the
+  # 7 pt labels take 1/sdp_link_scale as much room against the artwork as they did. The header stack
+  # (SD/WD key, diet name, rule, "32 weeks on diet") needs 23 pt of type in it whatever the panel's
+  # size, so the two liver rows give it 1.8 mm: high 12.4 -> 11.5, leaving the rotated Female and Male
+  # labels (24.1 pt long) 1 pt clear at each end of their box.
+  left <- 5.5; box <- 14.6; high <- 11.5; gap <- .8
   g$cx <- left + box / 2 + (g$diet == "WD") * (box + gap)
   g$cy <- high / 2 + (g$sex == "Female") * (high + gap)
   shapes <- lapply(sdp_shapes, sdp_smooth)
@@ -149,21 +164,23 @@ sdp_plot <- function(g, umap) {
     p <- p + ggplot2::geom_polygon(data = at, ggplot2::aes(x, y), fill = part$fill)
   }
   wide <- 13.4; tall <- wide * nrow(umap) / ncol(umap)
-  if (tall > 12.6) { wide <- wide * 12.6 / tall; tall <- 12.6 }
-  p <- p + ggplot2::annotation_raster(umap, centre[2L] - wide / 2, centre[2L] + wide / 2, -23.9 - tall / 2, -23.9 + tall / 2, interpolate = FALSE) +
+  if (tall > 12.0) { wide <- wide * 12.0 / tall; tall <- 12.0 }
+  p <- p + ggplot2::annotation_raster(umap, centre[2L] - wide / 2, centre[2L] + wide / 2, -23.4 - tall / 2, -23.4 + tall / 2, interpolate = FALSE) +
     ggplot2::annotate("segment", x = middle, xend = middle, y = -4, yend = -7.4, linewidth = .3) +
     ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-16.4, -7.4, -7.4, -16.4), linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.5, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
-    text(data = data.frame(x = centre, y = -33.5, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
-  p + text(data = heads, ggplot2::aes(cx, top + 5.7, label = name), size = 7, fontface = "bold", vjust = .5) +
-    ggplot2::geom_point(data = heads, ggplot2::aes(cx - 1.9, top + 1.8, fill = fill), shape = 21, size = 1.3, stroke = .35) +
-    text(data = heads, ggplot2::aes(cx - .6, top + 1.8, label = diet), size = 6.5, hjust = 0) +
+    text(data = data.frame(x = centre, y = -33.2, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
+  # The four header anchors are spaced so that every printed gap between neighbouring pieces of type is
+  # at least 1.7 pt: SD/WD key, diet name, rule, title, top edge.
+  p + text(data = heads, ggplot2::aes(cx, top + 6.62, label = name), size = 7, fontface = "bold", vjust = .5) +
+    ggplot2::geom_point(data = heads, ggplot2::aes(cx - 2.05, top + 1.9, fill = fill), shape = 21, size = 1.3, stroke = .35) +
+    text(data = heads, ggplot2::aes(cx - .35, top + 1.9, label = diet), size = 6.5, hjust = 0) +
     text(data = rows, ggplot2::aes(left - 1.9, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
-    ggplot2::annotate("segment", x = left, xend = left + 2 * box + gap, y = top + 9.2, yend = top + 9.2, linewidth = .25) +
-    text(data = data.frame(x = left + box + gap / 2, y = top + 10.9), ggplot2::aes(x, y, label = "32 weeks on diet"), size = 7) +
+    ggplot2::annotate("segment", x = left, xend = left + 2 * box + gap, y = top + 10.43, yend = top + 10.43, linewidth = .25) +
+    text(data = data.frame(x = left + box + gap / 2, y = top + 12.25), ggplot2::aes(x, y, label = "32 weeks on diet"), size = 7) +
     text(data = data.frame(x = left + box + gap / 2, y = -1.9), ggplot2::aes(x, y, label = "n = 7 mice per group"), size = 6.5) +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9, top + 12.5), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9, top + 14.3), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }
 
@@ -222,7 +239,8 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"), 36, 75)
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"),
+    sdp_page_mm[["width"]], sdp_page_mm[["height"]])
   print(groups)
 }
 sdp_run()

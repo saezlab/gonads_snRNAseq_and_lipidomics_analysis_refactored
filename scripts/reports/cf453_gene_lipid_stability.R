@@ -229,6 +229,9 @@ gls_panel_6i <- function(result) {
     ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = sub(" ", "\n", d$block), limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
+    # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
+    # tick and the labels sit beside it, as Figure 5G sets the same kind of panel (24 December 2026).
+    ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "**Agreement between diets**<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggplot2::element_text(lineheight = .9), axis.ticks.y = ggplot2::element_blank())
 }
@@ -315,6 +318,8 @@ gls_panel_s19e <- function(fcg) {
     ggplot2::scale_fill_manual(values = c(SD = "white", WD = "black"), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
+    # As in 6I: the axis line stops at the last tick and the p labels sit beside it, not over it.
+    ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
 }
