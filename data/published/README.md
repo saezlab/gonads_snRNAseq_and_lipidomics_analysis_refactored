@@ -9,7 +9,7 @@ SHA-256 of the downloaded file). Per-file origin and hashes of the copies are in
 
 | Folder | Source | Licence | Content here | Used for |
 | --- | --- | --- | --- | --- |
-| `beyene_2020/` | Beyene et al. 2020, PLOS Biology | CC BY 4.0 | S30 data CSV as published; S24, S25, S34, S35, S37 workbooks converted cell by cell to CSV (one file per sheet, no header row added) | Figures 1J–L, S3A; Table S3b |
+| `beyene_2020/` | Beyene et al. 2020, PLOS Biology | CC BY 4.0 | S30 data CSV as published; S24, S25, S34, S35, S37 workbooks converted cell by cell to CSV (one file per sheet, no header row added) | Figures 1J–K, S3A; Table S3b |
 | `surma_2021/` | Surma et al. 2021, Scientific Reports | CC BY 4.0 | ESM1–4 workbooks converted cell by cell to CSV (one file per sheet) | Figure S2C; Table S3a |
 | `soares_2017/` | Soares et al. 2017, NMR Biomedicine | publisher copyright | only the digitised Figure 5 values made here (`derived/`) and the record of how they were made; the article PDF and its text are not redistributed | Figure S2C; Table S3a |
 | `E-MTAB-805/` | Li et al. 2012, ArrayExpress E-MTAB-805 | public archive | IDF, SDRF and the AR and ERα peak files | Figure S6E; Table S7 |
