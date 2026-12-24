@@ -388,11 +388,13 @@ msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
 #   zones      one of the two zones alone, or both
 #   labels     names written in the zones (NA for none), centred at the fractions label_at of the length
 #   vein       radii across and along the slice of the dashed arc around the central vein, or NULL
-#   vein_label letters stacked inside that arc, at the 5 pt that fit there
+#   vein_label letters stacked inside that arc, and vein_label_size their type size. The artwork set them at 5 pt,
+#              under the MSP_TEXT_PT floor and unreadable at print size; they are now 7 pt, and the arc of 4A was
+#              scaled by the same 7/5 so the stack keeps exactly the clearance it had (see the stopifnot below).
 msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_side = "right",
                              boundary = c(.53, .41), short = .875, zones = c("PC", "PP"), labels = zones,
                              label_at = c(PC = .27, PP = .75), label_size = 7, label_across = .53,
-                             vein = NULL, vein_label = NULL) {
+                             vein = NULL, vein_label = NULL, vein_label_size = MSP_TEXT_PT[1L]) {
   stopifnot(all(zones %in% c("PC", "PP")), all(c("PC", "PP") %in% names(colours)))
   along <- list(up = c(0, -1), down = c(0, 1), left = c(-1, 0), right = c(1, 0))[[towards]]
   across <- list(left = c(1, 0), right = c(-1, 0), top = c(0, 1), bottom = c(0, -1))[[long_side]]
@@ -428,9 +430,18 @@ msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_
     parts <- c(parts, list(white_text(labels[i], label_at[[zones[i]]] * length, label_across * width, label_size)))
   }
   if (!is.null(vein_label)) {
-    down <- 4 * (seq_along(vein_label) - (length(vein_label) + 1) / 2)
+    # The stack sits inside the quarter ellipse of the arc, centred at .41 of its radius along the slice and .3 of
+    # it across, with the baselines .8 of the type size apart. Arial capitals are .716 of the type size tall and at
+    # most .8 of it wide, so this is where the furthest corner of the stack falls: a larger type size or a smaller
+    # arc fails here instead of printing the letters through the dashed arc and out over the zone.
+    gap <- .8 * vein_label_size
+    stack_along <- .41 * vein[2L] + (gap * (length(vein_label) - 1) + .716 * vein_label_size) / 2
+    stack_across <- .3 * vein[1L] + .4 * vein_label_size * max(nchar(vein_label))
+    stopifnot("The central-vein label is larger than the arc that holds it" =
+      (stack_across / vein[1L])^2 + (stack_along / vein[2L])^2 <= 1)
+    down <- gap * (seq_along(vein_label) - (length(vein_label) + 1) / 2)
     parts <- c(parts, lapply(seq_along(vein_label), function(i)
-      white_text(vein_label[i], .41 * vein[2L], .3 * vein[1L], 5, down[i])))
+      white_text(vein_label[i], .41 * vein[2L], .3 * vein[1L], vein_label_size, down[i])))
   }
   do.call(grid::grobTree, parts)
 }

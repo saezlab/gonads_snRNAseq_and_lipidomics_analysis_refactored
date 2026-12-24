@@ -31,8 +31,13 @@ MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI
 PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
 CAPTION = {"Figure4I": "SEX AND ZONATION BIAS", "Figure4J": "SEX-INVERTED ZONATION BIAS"}
 PAGE_W, PAGE_H = 183, 286      # points
+# Printed type is drawn type: the page is in points and FCGL_Fig4.ai links it at 100%. The gene labels on the FISH
+# tiles were 5 pt and the row labels 6 pt, both under the paper's 7-9 pt floor (MSP_TEXT_PT in
+# scripts/reports/manuscript_panel_io.R); they are now 7 pt, the floor. The caption and the sex symbols stay at
+# 9 pt, the ceiling. Nothing moves: the tiles keep their place from the hard-coded margins below.
+LABEL_PT, CAPTION_PT = 7, 9
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.7, 0.65, 500
-plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 7, "pdf.fonttype": 42})
+plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": LABEL_PT, "pdf.fonttype": 42})
 
 d = np.load(NPZ)
 cores, sexes, names = list(d["cores"]), list(d["sexes"]), list(d["ion_names"])
@@ -67,6 +72,29 @@ def lipid_tile(core, name):
     return grey
 
 
+def check_labels_fit(fig, axes):
+    """The margins and the tile grid above are the artwork's, so the type has to fit inside them.
+
+    A longer lipid name, another m/z or a larger LABEL_PT fails here instead of printing over a tile, off the
+    left edge of the page or through the frame. Measured on the renderer, so it is the real set text.
+    """
+    fig.draw_without_rendering()                    # places the rotated row labels, as saving would
+    renderer = fig.canvas.get_renderer()
+    for ax in axes.flat:
+        tile = ax.get_window_extent()
+        for text in ax.texts:                       # the two gene labels on a FISH tile
+            box = text.get_window_extent(renderer)
+            assert tile.contains(box.x0, box.y0) and tile.contains(box.x1, box.y1), \
+                f"{text.get_text()!r} runs over its tile at {LABEL_PT} pt"
+        if ax.get_ylabel():                         # the rotated row label, in the left margin
+            box = ax.yaxis.label.get_window_extent(renderer)
+            assert box.x0 >= 0 and box.y0 >= tile.y0 and box.y1 <= tile.y1, \
+                f"{ax.get_ylabel()!r} runs off the page or past its row at {LABEL_PT} pt"
+    frame, caption = fig.artists[0].get_window_extent(), fig.texts[0].get_window_extent(renderer)
+    assert frame.contains(caption.x0, caption.y0) and frame.contains(caption.x1, caption.y1), \
+        f"the caption runs through the frame at {CAPTION_PT} pt"
+
+
 def scale_bar(ax, side_px, um_per_px, colour):
     length = BAR_UM / um_per_px
     x1, y = side_px * 0.95, side_px * 0.94
@@ -86,8 +114,8 @@ for panel, lipids in PANELS.items():
                 tile = fish_tile(core, sex)
                 ax.imshow(tile, interpolation="none")
                 scale_bar(ax, tile.shape[0], pixel_um / up, "white")
-                ax.text(0.02, 0.98, "Cyp2e1", color=COLOURS[sex][0], transform=ax.transAxes, va="top", ha="left", fontsize=5, fontstyle="italic")
-                ax.text(0.98, 0.98, "Cyp2f2", color=COLOURS[sex][1], transform=ax.transAxes, va="top", ha="right", fontsize=5, fontstyle="italic")
+                ax.text(0.02, 0.98, "Cyp2e1", color=COLOURS[sex][0], transform=ax.transAxes, va="top", ha="left", fontsize=LABEL_PT, fontstyle="italic")
+                ax.text(0.98, 0.98, "Cyp2f2", color=COLOURS[sex][1], transform=ax.transAxes, va="top", ha="right", fontsize=LABEL_PT, fontstyle="italic")
             else:
                 tile = lipid_tile(core, row)
                 ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")
@@ -98,10 +126,10 @@ for panel, lipids in PANELS.items():
             if i == 0:
                 # sex symbols, as in the rest of Figure 4; a same-colour outline of SYMBOL_STROKE_PT doubles Arial's
                 # 9 pt stroke (about 0.26 pt, measured), so the symbols read at twice their normal line weight
-                ax.set_title(SYMBOL[sex], fontsize=9, color=COLOURS[sex][0],
+                ax.set_title(SYMBOL[sex], fontsize=CAPTION_PT, color=COLOURS[sex][0],
                              path_effects=[patheffects.withStroke(linewidth=SYMBOL_STROKE_PT, foreground=COLOURS[sex][0])])
             if j == 0:
-                ax.set_ylabel("RNA FISH" if row == "FISH" else f"{row}\nm/z {MZ[row]}", fontsize=6)
+                ax.set_ylabel("RNA FISH" if row == "FISH" else f"{row}\nm/z {MZ[row]}", fontsize=LABEL_PT)
             limits = fish_limits if row == "FISH" else None
             log.append(dict(panel=panel, core=core, sex=sex, row=row,
                             display_low="; ".join(f"{k} {v[0]:.6g}" for k, v in limits.items()) if limits else "0",
@@ -114,7 +142,8 @@ for panel, lipids in PANELS.items():
                         bottom=1 - 261.61 / PAGE_H)
     fig.add_artist(plt.Rectangle((0.35 / PAGE_W, 1 - 285.35 / PAGE_H), 182.03 / PAGE_W, 284.89 / PAGE_H, fill=False,
                                  edgecolor="black", linewidth=0.3, joinstyle="miter", transform=fig.transFigure))
-    fig.text(91.37 / PAGE_W, 1 - 276.6 / PAGE_H, CAPTION[panel], fontsize=9, ha="center", va="baseline")
+    fig.text(91.37 / PAGE_W, 1 - 276.6 / PAGE_H, CAPTION[panel], fontsize=CAPTION_PT, ha="center", va="baseline")
+    check_labels_fit(fig, axes)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
     print("wrote", panel)

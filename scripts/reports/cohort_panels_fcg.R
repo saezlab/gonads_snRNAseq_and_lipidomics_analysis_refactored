@@ -120,11 +120,16 @@ fcg_composition_panel <- function(d) {
   row <- c(59.32, 94.71, 130.11, 165.5)
   zone_names <- data.frame(label = c("Periportal", "Pericentral", "Pericentral", "Periportal"),
     colour = unname(rev(colours)), y = c(59.8, 97.48, 134.87, 170.11))
+  # The dashed central-vein arc was 7.61 x 11.2 pt in the artwork, which holds the "C" over "V" only at 5 pt,
+  # under the 7 pt floor of MSP_TEXT_PT and unreadable at print size. Both arc and letters are scaled by 7/5, so
+  # the marker is the same drawing 1.4 times over and the letters keep exactly the clearance they had inside it.
+  # Nothing else moves: the slice, the rows, the brackets and the 188 x 193 pt page are untouched.
+  vein <- 1.4 * c(7.61, 11.2)
   furniture <- list(
     msp_lobule_wedge(63.64, 110, 73.8, 20, msp_wedge_colours("Ovaries"), labels = NA_character_,
-      vein = c(7.61, 11.2), vein_label = c("C", "V")),
+      vein = vein, vein_label = c("C", "V")),
     msp_lobule_wedge(63.64, 114.53, 73.8, 20, msp_wedge_colours("Testes"), towards = "down", boundary = c(.53, .349),
-      labels = NA_character_, vein = c(7.61, 11.2), vein_label = c("C", "V")),
+      labels = NA_character_, vein = vein, vein_label = c("C", "V")),
     msp_page_sex("female", 53.64, 54.66, "white", .72), msp_page_sex("female", 53.64, 93.35, "white", .72),
     msp_page_sex("male", 53.12, 133.13, "white", .72), msp_page_sex("male", 53.12, 169.37, "white", .72))
   furniture <- c(furniture, lapply(seq_along(row), function(i) grid::grobTree(
