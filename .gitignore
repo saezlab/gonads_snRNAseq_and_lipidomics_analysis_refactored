@@ -49,6 +49,7 @@ tests/outputs/**
 tests/logs/**
 Rplots.pdf
 .local/R-library/
+.local/R-library
 __pycache__/
 *.py[cod]
 .pytest_cache/

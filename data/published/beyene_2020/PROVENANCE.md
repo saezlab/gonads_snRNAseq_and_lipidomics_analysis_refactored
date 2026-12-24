@@ -29,6 +29,14 @@ public (available on request to the AusDiab Study Committee).
   Model (Fig. 1/2 legends): linear regression of log10 lipid on sex adjusted for age, BMI, total
   cholesterol, HDL-C and triglycerides; AusDiab n = 10,339, Busselton n = 4,207. AusDiab columns equal
   the S1 Data "Fig 1B-D" values for the 562 shared names (checked in the script).
+
+  **Two Busselton n, 24 December 2026.** The sex-versus-lipid model has n = 4,207 (Fig. 1/2 legends),
+  but s035 (S16 Table), which is in this folder, counts the *characterised* Busselton participants as
+  1,976 men + 2,516 women = 4,492. AusDiab agrees in both (5,110 + 5,229 = 10,339). The number to
+  quote for anything drawn from the sex effects, Figure 1I included, is therefore
+  **10,339 + 4,207 = 14,546 donors**, not 10,339 + 4,492 = 14,831. Both Google Docs say 14,546;
+  `FCGL_Fig1.ai` printed 14,831 on 24 December 2026 and has to be corrected by hand, because panel 1I
+  is one of the hand-made panels.
 - s037 (S1 Data), sheet "Fig 6": association of lipid species with menopause in women (post relative to
   pre), adjusted for age, BMI, smoking and diabetes (no clinical-lipid adjustment); HRT users (n = 981)
   and women unsure of status (n = 192) excluded. Cols 3-7 "Women 25-91 years old" (2,253 post / 2,383

@@ -102,6 +102,14 @@ path from Nr2f1 or Nr4a2 via Rxra and Pld1 to all three PA observations.
 The table retains both James's node-presence flag and the signed path check,
 which agree for all 330 pairs. Both selected networks retain the route.
 
+**24 December 2026, column name.** The signed path check is the Table S17
+column `route_retained_all_three_PA`. It was called `signed_route_retained`
+until that date; two readers in one night took `FALSE` on the selected rows to
+mean "the route the paper reports is not retained", when it means "not to all
+three PA species". The definition is unchanged. The Figure S15A caption now
+says what its dots mark: "Dots mark a signed route to all three PA species."
+
+
 There are 16 route-retaining combinations per depth. Across these
 combinations, excluding the four-layer reference itself, Jaccard ranges
 from 0.137 to 0.989. Four layers at 0.75/0.55 give 0.989, and the

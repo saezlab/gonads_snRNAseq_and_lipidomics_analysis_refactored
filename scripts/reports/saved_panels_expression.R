@@ -67,7 +67,7 @@ msp_pca_furniture <- function(chromosome, colour) {
     if (chromosome) NULL else list(msp_page_text("Density per cell type", 139.15, 75.21, 9, hjust = .5, rot = -90)))
 }
 
-# The gene names of the two volcanoes, where James set them: label_x and label_y are the anchor in log2FC and
+# The gene names of the two volcanoes, where James set them: label_x and label_y are the anchor in SD units and
 # -log10(p), hjust says which end of the name sits there, lead_x and lead_y start the leader somewhere other
 # than beside the name, and lead = FALSE leaves the leader out where the name already touches its point.
 msp_pca_labels <- function(chromosome) {
@@ -140,7 +140,9 @@ msp_expression_pca <- function(panel, io, paths) {
       panel.grid.major.y = ggplot2::element_line(linewidth = msp_pt_to_linewidth(.3)))
   genes <- if (chromosome) c("Xist", "Tsix", "Kdm6a", "Kdm5d", "Uty", "Ddx3y") else
     c("Cyp2b13", "Cyp2b9", "Stambpl1", "Mup20", "Slco1a1", "Cyp2d9")
-  volcano <- msp_volcano(msp_rna_effects(io, paths, contrast), "log2FC", colour,
+  # "Difference (SD)", not "log2FC": the saved column is a difference of mean
+  # per-gene z-scores (see msp_rna_effects in saved_panels_common.R, 24 December 2026).
+  volcano <- msp_volcano(msp_rna_effects(io, paths, contrast), "Difference (SD)", colour,
     probability = "P.Value", label_ids = genes, cap = 25, italic = TRUE, first_submission = TRUE,
     placement = msp_pca_labels(chromosome))
   # The names are set at fixed places. One without a leader has to stay at its point, or it names nothing.
@@ -372,13 +374,13 @@ msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2F", "4D")) return(msp_xenium(panel, io, paths))
   if (panel == "S5B") return(msp_pathway_heatmap(io, paths))
   if (panel == "S6B") {
-    result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Hepatocyte log2FC (XXT vs XXO)",
+    result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",
       stats::setNames(unname(GONADAL_COLORS), c("XXO", "XXT")), probability = "P.Value", cap = 25)
   } else {
     genes <- io$csv(paths$xenium_panel)
     effects <- msp_rna_effects(io, paths, "Testes vs Ovaries")
     effects <- effects[effects$ID %in% genes$Gene[genes$Reason != "cell type marker"], ]
-    result <- msp_volcano(effects, "FCG hepatocyte log2FC", GONADAL_COLORS, probability = "P.Value",
+    result <- msp_volcano(effects, "FCG hepatocyte\ndifference (SD)", GONADAL_COLORS, probability = "P.Value",
       label_ids = c("Slco1a1", "C8a", "Nipal1", "Cyp2b9"), rotated = TRUE, italic = TRUE)
   }
   msp_panel(result$plot, result$data, 60, 53)

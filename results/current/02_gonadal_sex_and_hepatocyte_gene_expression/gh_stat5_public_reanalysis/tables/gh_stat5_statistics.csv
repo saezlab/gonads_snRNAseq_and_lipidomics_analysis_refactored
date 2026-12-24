@@ -17,10 +17,10 @@
 "gh_pulse_or_mantel_haenszel","gh_pulse_enrichment","Mantel-Haenszel over expression deciles (sensitivity)",14364,1.4999450206503,"odds_ratio",1.01499339856077e-11
 "expression_log10_mean_sex_biased","gh_pulse_enrichment","mean log10 FPKM, FCG-significant",3743,0.377844528894087,"log10_fpkm",
 "expression_log10_mean_other","gh_pulse_enrichment","mean log10 FPKM, not FCG-significant",10621,-0.246172923166929,"log10_fpkm",
-"gh_gradient_Q4_observed","gh_gradient","gonadal |log2FC| quintile 4",748,19.3850267379679,"pct_gh_responsive",
-"gh_gradient_Q4_expected","gh_gradient","gonadal |log2FC| quintile 4",748,11.4781032386486,"pct_expected",
-"gh_gradient_Q5_observed","gh_gradient","gonadal |log2FC| quintile 5",749,24.6995994659546,"pct_gh_responsive",
-"gh_gradient_Q5_expected","gh_gradient","gonadal |log2FC| quintile 5",749,11.482578263802,"pct_expected",
+"gh_gradient_Q4_observed","gh_gradient","absolute FCG effect (SD) quintile 4",748,19.3850267379679,"pct_gh_responsive",
+"gh_gradient_Q4_expected","gh_gradient","absolute FCG effect (SD) quintile 4",748,11.4781032386486,"pct_expected",
+"gh_gradient_Q5_observed","gh_gradient","absolute FCG effect (SD) quintile 5",749,24.6995994659546,"pct_gh_responsive",
+"gh_gradient_Q5_expected","gh_gradient","absolute FCG effect (SD) quintile 5",749,11.482578263802,"pct_expected",
 "stat5ca_or_unmatched","stat5ca_feminisation","FCG-significant, STAT5ca FDR < 0.05",452,13.9739049394222,"odds_ratio",4.169582599362e-34
 "stat5ca_or_expression_matched","stat5ca_feminisation","geometric mean of expression-decile odds ratios",449,15.6840715196151,"odds_ratio",
 "stat5ca_or_mantel_haenszel","stat5ca_feminisation","Mantel-Haenszel over expression deciles (sensitivity)",449,15.5636639855469,"odds_ratio",4.56279168664502e-32

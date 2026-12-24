@@ -70,6 +70,13 @@ msp_lipid_effects <- function(io, paths, contrast) {
   result
 }
 
+# 24 December 2026: the column limma calls `logFC` here is NOT a log2 fold change. Workflows 01 and
+# 02 fit limma on the Seurat `scale.data` layer, i.e. each gene z-scored across the 215 pseudobulk
+# profiles, so the coefficient is a difference of mean z-scores and its unit is a standard deviation
+# of that gene across profiles. Checked over all 20,123 genes of the Testes vs Ovaries hepatocyte
+# contrast: max |logFC - (mean z of Testes - mean z of Ovaries)| = 1.8e-15. Direction, t and FDR are
+# unaffected; magnitude is not comparable with a fold change (Cyp2b9 reads -2.92 here against a
+# voom log2FC of -8.30). Panels drawn from this table therefore say "SD units", never "log2FC".
 msp_rna_effects <- function(io, paths, contrast) {
   result <- io$rdata(file.path(paths$rna, "ttop_full_list.RData"), "ttop_full_list")[[contrast]][["Hepatocytes"]]
   msp_require(result, c("logFC", "t_Hepatocytes", "P.Value", "adj.P.Val"), "ID")

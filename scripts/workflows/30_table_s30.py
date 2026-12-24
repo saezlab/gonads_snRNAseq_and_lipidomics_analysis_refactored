@@ -432,22 +432,23 @@ C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict
                   ex="Not applicable (published summary statistics).", conf=D,
                   ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md")
 C["PLASMA"] = dict(ds="Published human plasma lipidomes: AusDiab and Busselton (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
-                   unit="lipid species (matched); participants (published)", n="270 matched species; menopause contrast n = 1,920 women aged 40-60 (HRT excluded); men vs women n XYZ",
-                   total="XYZ participants", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=L, ev="legend + Beyene 2020")
+                   unit="lipid species (matched); participants (published)", n="270 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
+                   total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/published/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/published/beyene_2020/PROVENANCE.md")
 C["PUBMOUSE"] = dict(ds="Published mouse liver lipidomes: Soares et al. 2017 (digitised Fig 5) and Surma et al. 2021 (Suppl. Data 1)", pl="Published lipidomics",
-                     unit="mice (published)", n="Soares XYZ; Surma liver rows female 12, male 11 (both strains/protein diets)", total="XYZ",
-                     ex="XYZ", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
+                     unit="mice (published)", n="Soares XYZ; Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares XYZ; Surma 23",
+                     ex="Soares XYZ; Surma none (all 23 liver samples used)", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
 C["CHIP"] = dict(ds="Published AR and ERalpha liver ChIP-seq (Li et al. 2012; E-MTAB-805, GLITR peaks)", pl="ChIP-seq (public)", unit="ChIP-seq peak sets",
-                 n="XYZ", total="XYZ", ex="XYZ", conf=U, ev="Workflow 19 --cohort=binding inputs")
+                 n="one library per receptor: AR, untreated male; ERalpha, untreated female (number of mice not deposited)", total="2 libraries",
+                  ex="Other libraries of the series not used", conf=D, ev="data/published/E-MTAB-805/E-MTAB-805.sdrf.txt; Workflow 19 --cohort=binding inputs")
 C["BENMOSHE"] = dict(ds="Ben-Moshe et al. 2019 FACS-sorted zonal hepatocytes (reference)", pl="Bulk RNA-seq of 8 FACS gates (public)", unit="mice (published)",
-                     n="5 reference mice (gates 1-4 PC, 5-8 PP)", total="5", ex="XYZ", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
+                     n="5 reference mice (gates 1-4 PC, 5-8 PP)", total="5", ex="None (all 40 samples, 5 mice x 8 gates, used)", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
 
 # Strain as stated in Methods (XYZ where Methods still has a placeholder).
 B6J = "C57BL/6J wild type (Janvier Labs)"
 STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG on C57BL/6J background (JAX 010905); wild-type C57BL/6J males (Janvier Labs)",
-          "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": "C57BL/6J wild type (source XYZ)",
-          "XO": "XYZ", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
-          "KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "FISH_KO": "Cyp2c38em1(IMPC)Bay on C57BL/6N background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
+          "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": B6J,
+          "XO": "XY* line B6J.Cg-Y(IsXPAR;Y)Ei/EiJArnoMmucd (MMRRC 043694-UCD), backcrossed to C57BL/6J (N14+)", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
+          "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
           # The April 2025 delivery records neither allele nor background; XYZ until the colony records are read.
@@ -534,11 +535,11 @@ PANELS = [
  ("S1", "C", "Male and female GDX lipid t vs FCG gonadal t", ["FCG_LIP", "GDX_LIP"], "-", "FigS1C"),
  ("S1", "D", "Lipid DA, XXT vs XXO", ["FCG_LIP_XX"], "-", "FigS1D"),
  ("S1", "E", "Lipid DA, FCG XYT vs wild-type XYT", ["FCG_LIP_WT"], "-", "FigS1E"),
- ("S1", "F", "SM structural regression", ["FCG_LIP"], "n = 59 species", "FigS1F"),
+ ("S1", "F", "SM structural regression", ["FCG_LIP"], "n = 35 species", "FigS1F"),
  ("S1", "G", "BMP structural regression", ["FCG_LIP"], "n = 22 species", "FigS1G"),
  ("S1", "H", "PG structural regression", ["FCG_LIP"], "n = 48 species", "FigS1H"),
- ("S1", "I", "Lipid classes below the Figure 1D display threshold", ["FCG_LIP"], "22 species in 10 classes", "FigS1I"),
- ("S2", "A", "TG structural regression", ["FCG_LIP"], "n = 180 species", "FigS2A"),
+ ("S1", "I", "Lipid classes below the Figure 1D display threshold", ["FCG_LIP"], "21 species in nine classes", "FigS1I"),
+ ("S2", "A", "TG structural regression", ["FCG_LIP"], "n = 164 species", "FigS2A"),
  ("S2", "B", "XO vs XX female lipid t vs FCG chromosomal t", ["XO", "FCG_LIP_CHR"], "n = 14 and 10", "FigS2B"),
  ("S2", "C", "Comparison with published mouse liver lipidomes", ["FCG_LIP", "PUBMOUSE"], "-", "FigS2C"),
  ("S2", "D", "Gonad x chromosome interaction model, lipids", ["FCG_LIP"], "-", "FigS2D"),
@@ -568,7 +569,7 @@ PANELS = [
  ("S8", "A", "P14 hepatocyte sex bias vs adult gonadal effect (364 genes)", ["P14", "FCG_RNA"], "3 male, 3 female", "FigS8A"),
  ("S8", "B", "P14 CI exclusion by adult effect-size band", ["P14", "FCG_RNA"], "as S8A", "FigS8B"),
  ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes)", ["GDX_HR"], "no n in legend; Methods: 38 after excluding 6", "FigS8C"),
- ("S8", "D", "Hormone replacement: lipids (380 sex-biased lipids)", ["GDX_HR"], "as S8C", "FigS8D"),
+ ("S8", "D", "Hormone replacement: lipids (351 sex-biased lipids)", ["GDX_HR"], "as S8C", "FigS8D"),
  ("S8", "E", "Hormone replacement and the gonadal sex-biased regulatory programme (MOFA Factor 1)", ["FCG_RNA", "FCG_LIP", "GDX_HR_PROG"], "-", "FigS8E"),
  ("S9", "A", "Direction agreement in human hepatocytes (repeat of 2I)", ["FCG_RNA", "HUMAN"], "-", "FigS9A"),
  ("S9", "B", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS9B"),
@@ -591,14 +592,14 @@ PANELS = [
  ("S12", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS12B"),
  ("S12", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS12C"),
- ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (495 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
+ ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (445 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
  ("S13", "B", "Per-species lipid response to enzyme KD", ["KD_CSB334"], "as S13A", "FigS13B"),
  ("S14", "A", "Full species-level hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"], "-", "FigS14A"),
  ("S14", "B", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_ALL"], "-", "FigS14B"),
  ("S15", "A", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS15A"),
  ("S15", "B", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS15B"),
  ("S15", "C", "KD efficiency of 5 prespecified designs", ["KD_CSB336"], "-", "FigS15C"),
- ("S16", "A", "Lipidomic KD response scored vs network prediction", ["KD_ALL"], "-", "FigS16A"),
+ ("S16", "A", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (799 lipids)", ["KD_CSB336"], "-", "FigS16A"),
  ("S16", "B", "Transcript checks of prespecified designs", ["KD_CSB336"], "-", "FigS16B"),
  ("S16", "C", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS16C"),
  ("S16", "D", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS16D"),
@@ -618,7 +619,7 @@ PANELS = [
  ("S21", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "one TMA core from one male mouse of the Fig 4H experiment", "FigS21B"),
  ("S21", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS21C"),
  ("S21", "D", "Sorted-fraction lipidomes: sex x zone of Fig 4J lipids and Fig 5C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS21D"),
- ("S21", "E", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (121 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS21E"),
+ ("S21", "E", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (125 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS21E"),
  ("S22", "A", "Per-mouse zonation of the four Fig 4I-J lipids in the Fig 4H cores", ["MALDI4"], "three mice per sex", "FigS22A"),
  ("S22", "B", "As Fig 4H, for the experiment 2 whole sections (373 ions)", ["MALDI2"], "one section per sex; 373 ions", "FigS22B"),
  ("S22", "C", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS22C"),

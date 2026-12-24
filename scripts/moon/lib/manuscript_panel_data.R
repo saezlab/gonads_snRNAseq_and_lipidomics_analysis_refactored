@@ -68,12 +68,16 @@ moon_ms_route <- function(ans) {
   stopifnot(!any(signed_roots) || has_nodes)
   # pa_species_retained counts how many of the three PA species carry the signed route, so a
   # network that keeps part of it is reported as such instead of only as "not retained".
-  # signed_route_retained keeps its all-three definition unchanged.
+  # route_retained_all_three_PA keeps its all-three definition unchanged. It was called
+  # signed_route_retained until 24 December 2026; two readers in one night took FALSE to mean
+  # "the route the paper reports is not retained", when it means "not to all three PA species".
+  # The route the Results describe reaches two of the three; the third, PA(16:0_18:2), scores
+  # 0.491 and enters at a cutoff of 0.50 or looser.
   #
   # A data.frame, not c(): one integer among logicals in a vector coerces every element to
   # numeric, and the flags then fail isTRUE() even when they are true. rbind() over one-row
   # data.frames keeps each column's own type.
-  data.frame(route_nodes_present = has_nodes, signed_route_retained = any(signed_roots),
+  data.frame(route_nodes_present = has_nodes, route_retained_all_three_PA = any(signed_roots),
     nr2f1_route_retained = signed_roots[1L], nr4a2_route_retained = signed_roots[2L],
     pa_species_retained = sum(signed_pa), pld1_to_pa_signed = middle)
 }
@@ -163,10 +167,10 @@ moon_ms_replay_depth <- function(depth, paths, assert_signed_route = TRUE) {
         all(reference_nodes$level == ans$ATT$level[m]), all(reference_nodes$type == ans$ATT$type[m]),
         isTRUE(all.equal(reference_nodes$score, ans$ATT$score[m], tolerance = 1e-12)))
       if (assert_signed_route) {
-        stopifnot(isTRUE(routes[[j]][["signed_route_retained"]]))
+        stopifnot(isTRUE(routes[[j]][["route_retained_all_three_PA"]]))
       } else {
         message(depth, " layers, primary ", primary, ", secondary ", secondary,
-          ": signed route retained = ", routes[[j]][["signed_route_retained"]],
+          ": signed route to all three PA species = ", routes[[j]][["route_retained_all_three_PA"]],
           "; PA species on the signed route = ", routes[[j]][["pa_species_retained"]], " of ",
           length(moon_ms_pa_ids), "; Rxra to Pld1 signed = ", routes[[j]][["pld1_to_pa_signed"]])
       }
