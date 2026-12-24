@@ -67,6 +67,29 @@ FIG3I_HEAD_PT <- 2.99           # arrowhead side, from the head corners in FCGL_
 # artboard's own coordinates inside it, so each number can be compared with the .ai directly.
 FIG3I_PAGE <- c(41, 477.8, 132, 68)
 
+# The two instrument photographs: the mass spectrometer over "lipidomics" and the proteomics instrument under
+# "proteomics" (James, 25 December 2026: "plenty of space in I. you can put the lipidomics instrument above the
+# lipidomics and the proteomics one below", "same size as in D"). The crops in data/artwork/instruments/ were cut
+# from James's own artwork at 1200 dpi with transparency (pdftocairo -png -transp), so they carry no background.
+#
+# SIZE is taken from panel D, which James draws by hand, rather than from the positions these two held in the old
+# Figure 3 artwork. Measured off FCGL_Fig3.ai, D's mass spectrometer is 21.60 x 15.72 pt and its sequencer
+# 15.96 x 16.68 pt; the lipidomics crop was already 21.96 x 16.20, so it is set to D's spectrometer exactly, and
+# the proteomics crop is scaled to D's instrument height at its own aspect ratio. In the old artwork the
+# proteomics instrument ran to y 550.4, four and a half points BELOW this panel's page, which is why it could
+# never simply be copied across: it was drawn free of the link, and reproducing it in place would have forced the
+# page taller and cost James a re-placement.
+FIG3I_D_INSTRUMENT_H <- 16.68   # the height of panel D's instruments, the size James asked these to match
+FIG3I_PICTURE_GAP <- 1.5        # between the picture and the cap or descender of its word
+FIG3I_PICTURES <- local({
+  size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
+    readout = c("lipidomics", "proteomics"), width = c(21.60, 11.31),
+    height = c(15.72, FIG3I_D_INSTRUMENT_H), above = c(TRUE, FALSE), stringsAsFactors = FALSE)
+  stopifnot("A Figure 3I instrument picture is missing from data/artwork/instruments" =
+    all(file.exists(file.path("data/artwork/instruments", size$file))))
+  size
+})
+
 ## ---- the cohort, and what must still be true of it --------------------------
 
 # The CSB327 Cyp2c38 heterozygous knockout cohort. Both read-outs drawn in the panel were run on the same
@@ -134,12 +157,23 @@ fig3h_panel <- function(design) {
   # 0.662 of its width tall, so the height follows from the width.
   liver_height <- .662 * FIG3I_LIVER_WIDTH
   cap <- function(pt) .716 * pt
+  descender <- function(pt) .212 * pt      # Arial's descender, for "lipidomics" and "proteomics"
   band <- c(max(cell$genotype_baseline - cell$top), FIG3I_CELL[["height"]])
   cell$liver_y <- cell$top + mean(band)
 
   label <- FIG3I_ARROWS
   label$baseline <- label$yend + FIG3I_LABEL_DROP
   label$width <- msp_width_pt(label$readout, FIG3I_READOUT_PT)
+
+  # Each picture is centred on its own word and set clear of it, so the two follow the labels rather than holding
+  # coordinates of their own: the spectrometer sits above the cap height of "lipidomics", the proteomics
+  # instrument below the descender of "proteomics".
+  picture <- merge(FIG3I_PICTURES, label[c("readout", "baseline", "width")], by = "readout")
+  picture$x <- FIG3I_LABEL_X + picture$width.y / 2 - picture$width.x / 2
+  picture$width <- picture$width.x
+  picture$y <- ifelse(picture$above,
+    picture$baseline - cap(FIG3I_READOUT_PT) - FIG3I_PICTURE_GAP - picture$height,
+    picture$baseline + descender(FIG3I_READOUT_PT) + FIG3I_PICTURE_GAP)
   title_width <- msp_width_pt("Cyp2c38 ", FIG3I_TITLE_PT, "bold.italic") +
     msp_width_pt("hetKO", FIG3I_TITLE_PT, "bold")
 
@@ -184,8 +218,16 @@ fig3h_panel <- function(design) {
       s10_liver(cell$centre[i], cell$liver_y[i], FIG3I_LIVER_WIDTH, cell$colour[i])), recursive = FALSE),
     list(msp_text_pt(cell$centre, cell$genotype_baseline, cell$genotype, FIG3I_CELL_PT)),
     list(msp_arrow_pt(label$x, label$y, label$xend, label$yend, FIG3I_ARROW_PT, FIG3I_HEAD_PT),
-      msp_text_pt(FIG3I_LABEL_X, label$baseline, label$readout, FIG3I_READOUT_PT, hjust = 0)))
-  # Transparent, so the two instrument photographs of the artwork keep showing through the link.
+      msp_text_pt(FIG3I_LABEL_X, label$baseline, label$readout, FIG3I_READOUT_PT, hjust = 0)),
+    # The two instrument photographs, at the positions they occupy on the artboard. They used to be left to
+    # Illustrator and the page was kept transparent so they showed through the link, which cost James both of
+    # them the moment he deleted the artwork under the panel (25 December 2026: "can you please add the
+    # lipidomics and proteomics cartoons that used to be in panel I"). They are drawings of particular machines
+    # that no script or data here can produce, so they are cropped out of his own artwork rather than redrawn.
+    lapply(seq_len(nrow(picture)), function(i)
+      msp_picture_pt(file.path("data/artwork/instruments", picture$file[i]),
+        picture$x[i], picture$y[i], picture$width[i], picture$height[i])))
+  # Transparent, so that the panel letter and anything else James keeps in Illustrator still shows through.
   msp_artboard_panel(layers, list(groups = design, cells = cell[c("group", "mice", "liver_y")]),
     FIG3I_PAGE, bg = "transparent")
 }

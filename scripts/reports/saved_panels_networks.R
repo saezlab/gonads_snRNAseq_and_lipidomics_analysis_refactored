@@ -43,6 +43,18 @@ msp_line_pt <- function(x, y, xend, yend, pt, ...) {
   ggplot2::annotate("segment", x = x, y = y, xend = xend, yend = yend, linewidth = msp_pt_to_linewidth(pt), ...)
 }
 
+# A picture placed in artboard points, for the stock instrument photographs of the design schematics. These are
+# drawn illustrations of particular machines; no script or data in this repository can produce them, so they are
+# cropped out of James's own artwork at 1200 dpi with transparency and placed here at the position they occupy on
+# the artboard. x and y are the top left corner, as everywhere else in these panels. The page is drawn with
+# scale_y_reverse(), while annotation_raster lays its first row at ymin, so the rows are flipped here to cancel it.
+msp_picture_pt <- function(file, x, y, width, height) {
+  stopifnot("An instrument picture of a design schematic is missing" = file.exists(file))
+  image <- grDevices::as.raster(png::readPNG(file))
+  ggplot2::annotation_raster(image[rev(seq_len(nrow(image))), , drop = FALSE],
+    xmin = x, xmax = x + width, ymin = y, ymax = y + height, interpolate = TRUE)
+}
+
 msp_arrow_pt <- function(x, y, xend, yend, pt, head, colour = "black") {
   d <- data.frame(x, y, xend, yend)
   along <- (d[c("xend", "yend")] - d[c("x", "y")]) / sqrt((d$xend - d$x)^2 + (d$yend - d$y)^2)
