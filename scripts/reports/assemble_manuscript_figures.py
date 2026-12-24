@@ -28,8 +28,8 @@ ROWS = {
     "S1": ("AB", "C", "DE", "FG", "H"),
     "S9": ("A", "B", "CD"),
     "S24": ("A", "B"),
-    # S21E (sorted vs MALDI-MSI, added 19 Dec 2026) sits beside the B placeholder: the page has no fifth row (James).
-    "S21": ("A", "BE", "C", "D"),
+    # S21E sits beside S21A: B is a full-width panel, and a fifth row would take the page past 297 mm.
+    "S21": ("AE", "B", "C", "D"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm

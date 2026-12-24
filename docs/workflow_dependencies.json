@@ -3627,7 +3627,7 @@
         "scripts/workflows/24_maldi_msi.R"
       ],
       "plan": "docs/workflow_plans/24_maldi_msi.md",
-      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22A and Table S26 and one core per sex for Figure 4I-J, Experiment 2 (one section per sex) for Figure S21A, S22B and S22D-E, their agreement for S22C, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S23A-C.",
+      "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S22A and Table S26 and one core per sex for Figure 4I-J, Experiment 2 (one section per sex) for Figure S21A, S22B and S22D-E, their agreement for S22C, the on-tissue MS/MS of the four Figure 4 lipids for S21B, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S23A-C.",
       "status": "Executable; verified run 10 December 2026",
       "inputs": [
         {
@@ -3640,12 +3640,13 @@
             "data/maldi_msi/expt4/scils_annotations_readable.csv",
             "data/maldi_msi/expt4/msms_identifications.csv",
             "data/maldi_msi/expt4/pixels.csv.gz",
-            "data/maldi_msi/expt4/figure4ij_cores.npz"
+            "data/maldi_msi/expt4/figure4ij_cores.npz",
+            "data/maldi_msi/expt4/msms_report/"
           ],
           "producer": "curated",
           "mode": "all",
           "role": "Three female and three male tissue-microarray cores; the notebook tables supply the QC flags and are the reference the statistics are checked against.",
-          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. pixels.csv.gz (per-pixel zones, Leiden cluster and taurocholate) by scripts/core/maldi_msi/derive_expt4_pixels.py. figure4ij_cores.npz (cores 05 and 02 on one square each: Figure 4 lipids, zones and Cyp2e1/Cyp2f2 FISH at 3.75 um) by scripts/core/maldi_msi/derive_expt4_fig4ij.py from the analysed AnnData and the FISH image of record inside James_Expt4_update.tar."
+          "availability_note": "Derived from the analysed AnnData in DO-0012/maldi_msi/Expt4_new/anndatas.zip by scripts/core/maldi_msi/derive_expt4_means.py; raw data to be deposited in MetaboLights. pixels.csv.gz (per-pixel zones, Leiden cluster and taurocholate) by scripts/core/maldi_msi/derive_expt4_pixels.py. figure4ij_cores.npz (cores 05 and 02 on one square each: Figure 4 lipids, zones and Cyp2e1/Cyp2f2 FISH at 3.75 um) by scripts/core/maldi_msi/derive_expt4_fig4ij.py from the analysed AnnData and the FISH image of record inside James_Expt4_update.tar. msms_report/ holds the 13 plot images of the MS/MS validation report, unchanged; no raw export of that acquisition exists."
         },
         {
           "name": "Experiment 2 section x zone means, notebook ion table and per-pixel images",
@@ -3666,7 +3667,7 @@
           "name": "Panels",
           "paths": [
             "<output>/panels/Figure4{H,I,J}.pdf",
-            "<output>/panels/FigureS21A.pdf",
+            "<output>/panels/FigureS21{A,B}.pdf",
             "<output>/panels/FigureS22{A,B,C,D,E}.pdf",
             "<output>/panels/FigureS23{A,B,C}.pdf"
           ],

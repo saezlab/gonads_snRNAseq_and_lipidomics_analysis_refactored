@@ -177,7 +177,7 @@ sorted_lipid_zonation_panel <- function(path) {
     ggplot2::facet_wrap(~lipid, nrow = 1) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
-    ggplot2::labs(x = NULL, y = expression("Sorted hepatocytes" ~ log[2] ~ "PC / PP")) + theme
+    ggplot2::labs(x = NULL, y = "Sorted hepatocytes log2 PC / PP") + theme
   message(sprintf("S21D: %s interaction p = %.3g (exact %.3g)", stats$lipid, stats$interaction_p,
     stats$interaction_exact_p))
   inferred <- sorted_inferred_zone_agreement(path)

@@ -317,7 +317,7 @@ maldi_per_mouse_panel <- function(stats4, samples) {
     ggplot2::facet_wrap(~lipid, nrow = 1) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
-    ggplot2::labs(x = NULL, y = expression("MALDI-MSI per mouse" ~ log[2] ~ "PC / PP")) +
+    ggplot2::labs(x = NULL, y = "MALDI-MSI per mouse log2 PC / PP") +
     msp_theme(7.5) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7.5),
       axis.ticks.x = ggplot2::element_blank(), legend.position = "none")
   list(plot = plot, points = points,
@@ -338,8 +338,8 @@ maldi_agreement_panel <- function(agreement) {
     ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
       size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
-    ggplot2::labs(x = expression("Experiment 2 (one section per sex)," ~ log[2] ~ "FC"),
-      y = expression("Experiment 4 (3 mice per sex)," ~ log[2] ~ "FC")) +
+    ggplot2::labs(x = "Experiment 2 (one section per sex), log2FC",
+      y = "Experiment 4 (3 mice per sex), log2FC") +
     msp_theme(7) + msp_plain_strips(7)
 }
 

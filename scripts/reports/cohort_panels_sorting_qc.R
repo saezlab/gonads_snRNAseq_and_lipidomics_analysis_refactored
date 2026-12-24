@@ -80,7 +80,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::scale_shape_manual(values = c(`TRUE` = 16, `FALSE` = 1), guide = "none") +
     ggplot2::scale_colour_manual(values = zone_colours, guide = "none") +
     ggplot2::scale_x_discrete(labels = c("Pericentral\nmarkers", "Periportal\nmarkers")) +
-    ggplot2::labs(x = NULL, y = expression(log[2] ~ "PC / PP"), title = sprintf("Marker genes (%d)", nrow(markers))) +
+    ggplot2::labs(x = NULL, y = "log2 PC / PP", title = sprintf("Marker genes (%d)", nrow(markers))) +
     theme + ggplot2::theme(axis.ticks.x = ggplot2::element_blank())
 
   facs <- rna[!is.na(rna$ref_lfc), ]
@@ -104,7 +104,7 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::annotate("text", x = -Inf, y = Inf, label = annotation, hjust = -.08, vjust = 1.18, lineheight = 1,
       family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::scale_colour_manual(values = c(other = "grey81", zone_colours), guide = "none") +
-    ggplot2::labs(x = expression("FACS" ~ log[2] ~ "PC / PP"), y = expression("Sorted" ~ log[2] ~ "PC / PP"),
+    ggplot2::labs(x = "FACS log2 PC / PP", y = "Sorted log2 PC / PP",
       title = "FACS benchmark (Ben-Moshe et al.)") + theme
 
   shown <- c("Glutamine", "Cholic acid", "Taurocholic acid")
@@ -128,7 +128,7 @@ sorted_qc_panel <- function(metabolites, paths) {
       family = manuscript_panel_font) +
     ggplot2::scale_x_discrete(labels = c("Glutamine", "Cholic\nacid", "Taurocholic\nacid")) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]]), name = NULL) +
-    ggplot2::labs(x = NULL, y = expression(log[2] ~ "PC / PP"), title = "Zonal metabolites") +
+    ggplot2::labs(x = NULL, y = "log2 PC / PP", title = "Zonal metabolites") +
     theme + ggplot2::theme(legend.position = "bottom", axis.ticks.x = ggplot2::element_blank())
 
   message("S21C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,

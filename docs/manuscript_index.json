@@ -2541,16 +2541,16 @@
         "04"
       ],
       "title": "On-tissue MS/MS identifications",
-      "gap_category": "external_artwork",
-      "next_action": "Obtain the Experiment 4 core 04 report artwork or exported spectra and mobilograms.",
-      "state": "external",
-      "workflows": [
-        "24"
-      ],
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
       "assets": [
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/figure_s21b_msms.py",
+        "data/maldi_msi/expt4/msms_report/README.md",
         "data/maldi_msi/expt4/msms_identifications.csv"
       ],
-      "note": "Workflow 24 links the Experiment 4 core 04 fragment table to both experiments. The table does not contain the full spectra and mobilograms shown in the report."
+      "note": "Workflow 24: precursor mobilograms, fragment-scale MS/MS spectra, isolation windows and precursor ion images of CerP 40:1;O2, SM 40:1;O2, PI 36:2 and PI 40:6 by on-tissue iPRM-PASEF. Two TMA cores of Experiment 4; core identity not recorded. The plots are the validation report's own images, embedded as pixels because no raw export exists; lipid names, ion forms and fragment m/z are set from the fragment table, which the workflow also links to the ions of both experiments (Table S26)."
     },
     {
       "refs": [

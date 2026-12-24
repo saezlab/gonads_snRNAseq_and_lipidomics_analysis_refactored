@@ -165,6 +165,21 @@ sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
   list(species = species, ions = ions, expt2_ions = m2, summary = summary, zonation = zonation)
 }
 
+# S21E names, placed by hand: ten names of up to half the panel's width sit around seven points in one corner,
+# and at 7 pt ggrepel leaves two pairs overprinted at any padding. x, y: left end and middle of the name;
+# from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
+SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y
+PI(18:0_18:2),.30,.535,.42,.565
+PI(16:0_18:2),-.22,.46,.21,.45
+SM(18:1;O2/16:0),.33,.40,.32,.40
+CL(18:1_18:2_18:2_20:3),-.67,.30,-.36,.27
+PE(20:0_22:6),-.73,-.145,NA,NA
+PE(17:0_22:6),.23,-.055,.22,-.06
+PE(16:1_22:6),.23,-.205,.22,-.20
+PE(18:0_22:6),.23,-.275,.22,-.27
+PE(20:1_22:6),-.25,-.315,-.26,-.30
+SM(18:1;O2/22:0),-.65,-.39,-.36,-.36")
+
 sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   result <- sorted_maldi_concordance(path, tables)
   ions <- result$ions
@@ -176,13 +191,19 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   ions <- ions[order(ions$group), ]
   labelled <- ions[ions$concordant, ]
   labelled$label <- sub(";O2$", "", labelled$species)
+  if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
+    stop("The named ions of S21E changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
+  labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
   note <- sprintf("Spearman \u03c1 = %.2f, p = %s\n%d of %d sorted p < %.1f replicate", all$spearman_rho,
     formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_interaction, maldi_interaction)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
     ggplot2::geom_vline(xintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
     ggplot2::geom_point(ggplot2::aes(colour = group, size = group, shape = group), stroke = .35) +
-    msp_labels(labelled, ggplot2::aes(label = label), size = 6) +
+    ggplot2::geom_segment(data = labelled[!is.na(labelled$from_x), ], ggplot2::aes(x = from_x, y = from_y,
+      xend = sorted_interaction, yend = maldi_interaction), linewidth = .2) +
+    ggplot2::geom_text(data = labelled, ggplot2::aes(x = x, y = y, label = label), hjust = 0, size = 7 / ggplot2::.pt,
+      family = manuscript_panel_font) +
     ggplot2::annotate("text", x = Inf, y = -Inf, label = note, hjust = 1.02, vjust = -.3, size = 6 / ggplot2::.pt,
       family = manuscript_panel_font, lineheight = .95) +
     ggplot2::scale_colour_manual(values = c(other = "grey72", discordant = "grey45", concordant = "black"), guide = "none") +
