@@ -17,8 +17,9 @@ This workflow only decides which rows are the same lipid. Two rows are one
 lipid when either
 
 1. they carry the same annotation (the facility's own rule), or
-2. they have the same molecular formula and co-elute, although their names
-   differ:
+2. they have the same molecular formula, are not a pair of isomeric lipid
+   classes (BMP and PG; `ISOMERIC_CLASS_PAIRS` in the rule), and co-elute,
+   although their names differ:
    - in different ion modes: within 0.05 min after the run's own
      positive-minus-negative shift at that retention time;
    - in the same ion mode but as different adducts, for example `[M+Na]+` and
@@ -41,10 +42,19 @@ removed. The rule and its calibration are documented in
 | *Cyp2c38* knockout liver | 1,120 |
 | Standard/Western diet liver (`cf453`) | 1,058 |
 | *Pnpla3* knockout liver | 859 |
-| CSB336, CSB334, CSB335 hepatocytes | 847, 798, 710 |
-| XX versus XO liver | 798 |
-| Sorted hepatocytes | 797 |
-| April and March 2025 transfections | 577, 396 |
+| CSB336, CSB334, CSB335 hepatocytes | 852, 813, 722 |
+| XX versus XO liver | 799 |
+| Sorted hepatocytes | 805 |
+| April and March 2025 transfections | 577, 406 |
+| B6 liver at 38 weeks | 1,503 |
+
+Eight of those counts rose on 24 December 2026, when BMP and PG stopped being
+merged into each other (CSB336 847, CSB334 798, CSB335 710, XX/XO 798, sorted
+797, March 396, B6 1,502 before). BMP and PG are isomers, so they share a
+formula; in the smaller runs those pairs were numerous enough near 6 min to
+set the positive-minus-negative shift themselves, and 61 BMP species were
+deleted as duplicates of their PG. The six runs not listed as changed are
+byte-identical before and after.
 
 In the FCG livers, 82 of the merges in the analysed classes are between
 adducts of one ion mode and the rest are between modes.
@@ -59,7 +69,14 @@ adducts of one ion mode and the rest are between modes.
 ## Checks
 
 - An independent implementation without shared code keeps the same lipids in
-  all 13 experiments.
+  all 13 experiments (checked 22 December 2026, before the isomeric classes
+  were excluded and before `b6_38wk_liver_csb343` made a fourteenth; the
+  exclusion has not been re-checked that way).
 - Tolerances from 0.03 to 0.10 min change the number of lipids by at most
-  about 1.5%.
+  about 1.5% (same date, same caveat).
+- Pooled over all fourteen experiments with the isomeric pairs excluded
+  (24 December 2026), the deviation of a cross-mode same-formula pair from its
+  local shift is under 0.03 min for 3,081 pairs, 0.03-0.05 for 100, 0.05-0.10
+  for 75 and 0.12 min or more for 396, so the 0.05 tolerance still sits in the
+  trough.
 - The workflow stops on an "Others" annotation that has not been reviewed.
