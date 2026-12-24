@@ -132,8 +132,10 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 `CL_EXPECTED` holds the values the reviewer letter and the run README quote:
 the FCG species and status counts (1,069; 798 / 152 / 119), the 146 published
 chains, the csb177 and XO species counts (1,129 and 799), csb177 chain-resolved
-(832), and the four species-level correlations (-0.511, +0.526, +0.419,
-+0.035). A change in any of them stops the workflow with the old and new value,
+(832), and the four species-level correlations (-0.687, +0.526, +0.518,
++0.035; the male-GDX and sham-sex values read -0.511 and +0.419 until 24
+December 2026, when those two contrasts of Table S10b moved to the rule-B fit
+of all 22 vehicle mice). A change in any of them stops the workflow with the old and new value,
 as `GR_EXPECTED` does in Workflow 27. Stage 4 additionally requires that the
 FCG structural coefficients reproduce the saved file to 1e-8, and stage 5 that
 C22 is still the only male-leaning N-acyl length in the FCG cohort.

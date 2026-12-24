@@ -14,6 +14,12 @@
 # never substitute one for the other. `gdx_hormone_zonation` is zone-level
 # (paired pericentral/periportal per mouse), not cell-type level.
 #
+# `gdx_zonation` was added on 24 December 2026: the same zone-level profiles for
+# the 22 VEHICLE mice (original alignment), so that the sham-versus-gonadectomy
+# zonation contrasts of Figure 5G can be fitted under rule B (no mouse excluded
+# for a lost pump; docs/handoffs/2026-12-24_csb177_deposit_scope.md). It is the
+# zone-level sibling of gdx_cell_types, not of gdx_hormone_zonation.
+#
 # Sources are local, untracked Seurat objects; set FCGL_ROOT to the folder
 # holding fcg_sci/ and gdx_sci/ (default: the fcgl_paper misc/data folder).
 #   Rscript scripts/maintenance/export_cell_type_counts.R             # write if missing, then verify
@@ -29,6 +35,7 @@ args <- commandArgs(trailingOnly = TRUE)
 if (any(!args %in% "--validate-only")) stop("Usage: export_cell_type_counts.R [--validate-only]")
 root <- Sys.getenv("FCGL_ROOT", "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data")
 sources <- c(fcg_cell_types = "fcg_sci/fcg_pseudobulks.rds", gdx_cell_types = "gdx_sci/gdx_pseudobulks.rds",
+  gdx_zonation = "gdx_sci/gdx_zonation_pseudobulks_score.rds",
   gdx_hormone_cell_types = "gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds",
   gdx_hormone_zonation = "gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds")
 

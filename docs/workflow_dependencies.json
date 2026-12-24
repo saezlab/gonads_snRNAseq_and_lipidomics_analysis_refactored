@@ -2946,6 +2946,18 @@
           "availability_note": "Supplied in 2_gdx_hormone_replacement. The roster and merged lipids were checked against the workbook and raw MS-DIAL files supplied alongside them."
         },
         {
+          "name": "GDX vehicle hepatocyte count transport",
+          "paths": [
+            "data/RNA/cell_type_counts/gdx_cell_types/counts.csv",
+            "data/RNA/cell_type_counts/gdx_cell_types/profiles.csv",
+            "data/RNA/cell_type_counts/gdx_cell_types/manifest.json"
+          ],
+          "producer": "curated",
+          "mode": "--cohort=gdx",
+          "role": "Raw hepatocyte counts of all 22 vehicle mice. Rule B: the sham-versus-gonadectomy and sham sex contrasts of Tables S10a and Figure S8C are fitted here, because the three pumpless vehicle males are absent from the eight-group object.",
+          "availability_note": "Tracked; exported from gdx_sci/gdx_pseudobulks.rds by scripts/maintenance/export_cell_type_counts.R with an exact round trip."
+        },
+        {
           "name": "Released GDX vehicle-only lipid table",
           "paths": [
             "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
@@ -6280,6 +6292,18 @@
           "availability_note": "Tracked; exported and round-trip verified by scripts/maintenance/export_cell_type_counts.R."
         },
         {
+          "name": "Vehicle-cohort zone pseudobulk counts",
+          "paths": [
+            "data/RNA/cell_type_counts/gdx_zonation/counts.csv",
+            "data/RNA/cell_type_counts/gdx_zonation/profiles.csv",
+            "data/RNA/cell_type_counts/gdx_zonation/manifest.json"
+          ],
+          "producer": "00c",
+          "mode": "all",
+          "role": "Paired pericentral/periportal pseudobulks of the 22 vehicle mice, 44 profiles. Supplies the two rule-B sham-versus-gonadectomy rows of Figure 5G and their sham sex axis.",
+          "availability_note": "Tracked; exported and round-trip verified by scripts/maintenance/export_cell_type_counts.R. The original alignment of the cohort, as gdx_cell_types."
+        },
+        {
           "name": "Hormone-cohort cell-type pseudobulk counts",
           "paths": [
             "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv",
@@ -6349,7 +6373,7 @@
         }
       ],
       "calls": [],
-      "validation": "--validate-only stops unless 14,149 genes, 57 sham sex-biased zonation genes, the male and female restoration rho (-0.841, +0.779, +0.606) and the Figure 5 replication (160 genes, rho 0.686 and 0.594) reproduce; writes nothing. The programme section additionally stops unless the hepatocyte refit still gives 14,959 genes and 902 sham sex-biased genes, and hz_fig5 stops if the Table S27 polarity convention changes.",
+      "validation": "--validate-only stops unless the 38-mouse hormone fit gives 14,149 genes and 57 sham sex-biased zonation genes, the 22-mouse vehicle fit (rule B) gives 12,883 genes, 22 mice and 99 sham sex-biased zonation genes, the male and female restoration rho (-0.871 from the vehicle fit, +0.779 and +0.606 from the hormone fit) and the Figure 5 replication (160 genes, rho 0.686 and 0.594) reproduce; writes nothing. The programme section additionally stops unless the hepatocyte refit still gives 14,959 genes and 902 sham sex-biased genes, and hz_fig5 stops if the Table S27 polarity convention changes.",
       "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts.",
       "commands": [
         {
@@ -6365,7 +6389,7 @@
         "The zone profiles were written by Workflow 00c in December 2026 and read by no analysis until this workflow.",
         "Group sizes are 3-6 mice, so the aggregate correlations carry the result; only one gene reaches FDR < 0.05 in any hormone arm. Do not report per-gene counts from the hormone arms.",
         "Factor 1 induction is equal in both zones (pericentral +0.233, periportal +0.216 for male GDX + T), so the programme result belongs with Figure 3, not Figure 5.",
-        "zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it."
+        "zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it. Since 24 December 2026 those two rows are fitted on all 22 vehicle mice (rule B) and the four hormone rows on 38 (rule A); each row's rho is measured against the sham sex axis of its own fit, and the fit and n_mice columns say which."
       ],
       "evidence": [
         "scripts/workflows/33_gdx_hormone_zonation.R",
@@ -6509,7 +6533,7 @@
         }
       ],
       "calls": [],
-      "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 146 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the three saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.511, +0.526, +0.419, +0.035); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
+      "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 146 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the three saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.687, +0.526, +0.518, +0.035; the first and third moved from -0.511 and +0.419 on 24 December 2026, when those two contrasts of Table S10b moved to the rule-B fit of all 22 vehicle mice); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
       "overwrite": "Writes only under --output, and nothing at all under --validate-only; a full rerun requires a fresh directory.",
       "commands": [
         {

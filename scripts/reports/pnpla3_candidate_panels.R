@@ -36,10 +36,13 @@
 #   TableS3_FCG_sciRNAseq_as_run.csv              gonadal and chromosomal sex, per cell type
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv  gonadectomy and hormone add-back
 #   TableS10_zonation_differential_results.csv    zone, sex, and zone-within-sex contrasts
-# S10A also reads two cohort pseudobulk objects for the per-mouse points; they are too
-# large to track and stay in misc/data, as for the figure scripts:
+# S10A also reads cohort pseudobulks for the per-mouse points. The two objects are too
+# large to track and stay in misc/data, as for the figure scripts; the vehicle counts are
+# the tracked transport:
 #   fcg_sci/fcg_pseudobulks.rds                   43 FCG mice
-#   gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds  38 csb177 mice
+#   gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds  38 csb177 mice (hormone pairs)
+#   data/RNA/cell_type_counts/gdx_cell_types/     22 csb177 vehicle mice (the two
+#                                                 sham-versus-GDX pairs, rule B)
 #
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
@@ -149,6 +152,28 @@ stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
             levels = c("f_g_e", "f_g_t", "f_g_v", "f_s_v", "m_g_e", "m_g_t", "m_g_v", "m_s_v")))),
           c(6L, 6L, 5L, 6L, 3L, 4L, 4L, 4L)))
 
+## Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
+## a sham-versus-gonadectomy comparison is between vehicle animals, for which no hormone
+## was intended, so the three males whose cage-mates pulled out their pumps stay in. The
+## two gonadectomy pairs therefore come from the 22-mouse VEHICLE cohort (6 sham, 5 GDX
+## per sex) and not from the 38-mouse hormone object, which is missing those three. The
+## counts are the tracked gdx_cell_types transport, i.e. the fit every other vehicle-only
+## GDX number in the paper rests on; the testosterone and estradiol pairs, which are
+## hormone comparisons, keep the 38-mouse object.
+source(repo("scripts/core/cell_type_counts.R"))
+veh_src <- local({
+  owd <- setwd(FCGL_REPO); on.exit(setwd(owd), add = TRUE)
+  ctc_read("gdx_cell_types")
+})
+veh_keep <- veh_src$profiles$cell_type == "Hepatocytes"
+veh_counts <- veh_src$counts[, veh_keep, drop = FALSE]
+veh_cpm <- data.frame(gene = GENE, sample = gsub("-", "_", veh_src$profiles$sample_name[veh_keep]),
+                      group = gsub("-", "_", veh_src$profiles$group[veh_keep]), gonad = NA_character_,
+                      cpm = 1e6 * veh_counts[GENE, ] / colSums(veh_counts),
+                      row.names = NULL, stringsAsFactors = FALSE)
+stopifnot(nrow(veh_cpm) == 22L, identical(as.integer(table(factor(veh_cpm$group,
+            levels = c("f_g_v", "f_s_v", "m_g_v", "m_s_v")))), c(5L, 6L, 5L, 6L)))
+
 ## Facets: one per comparison, two boxes each. The gonadectomised male vehicle group
 ## is the reference of three of them and so appears three times; it is labelled the
 ## same way each time.
@@ -182,13 +207,17 @@ pick <- function(cohort, keys, labels, facet, sex) {
 }
 fcg_cpm$key <- fcg_cpm$gonad
 hrt_cpm$key <- hrt_cpm$group
+veh_cpm$key <- veh_cpm$group
 fcg_cpm$cohort <- "FCG"
 hrt_cpm$cohort <- "csb177"
+## The same mice, scored in the earlier alignment of the cohort; it carries its own
+## maximum, so it is a cohort of its own for the max-normalisation below.
+veh_cpm$cohort <- "csb177 vehicle"
 
 points <- rbind(
   transform(pick(fcg_cpm, c("Ovaries", "Testes"), c("\u2640", "\u2642"), FACETS[1], NA), sex = NA),
-  pick(hrt_cpm, c("f_s_v", "f_g_v"), c("Sham", "GDX"), FACETS[2], "Female"),
-  pick(hrt_cpm, c("m_s_v", "m_g_v"), c("Sham", "GDX"), FACETS[3], "Male"),
+  pick(veh_cpm, c("f_s_v", "f_g_v"), c("Sham", "GDX"), FACETS[2], "Female"),
+  pick(veh_cpm, c("m_s_v", "m_g_v"), c("Sham", "GDX"), FACETS[3], "Male"),
   pick(hrt_cpm, c("m_g_v", "m_g_t"), c("GDX", "+T"), FACETS[4], "Male"),
   pick(hrt_cpm, c("m_g_v", "m_g_e"), c("GDX", "+E2"), FACETS[5], "Male"))
 points$sex[is.na(points$sex)] <- ifelse(points$key[is.na(points$sex)] == "Ovaries", "Female", "Male")
@@ -222,14 +251,18 @@ hrt_stat <- function(con, what) {
 tests <- data.frame(
   facet = factor(FACETS, levels = FACETS),
   contrast = c("Testes vs Ovaries", "f_gdx_vs_sham", "m_gdx_vs_sham", "m_testo_vs_veh", "m_e2_vs_veh"),
-  source = c("Table S3 fit (ttop_full_long.csv)", rep("Table S10a", 4L)),
+  source = c("Table S3 fit (ttop_full_long.csv)",
+             sprintf("Table S10a (%s)", c(hrt_stat("f_gdx_vs_sham", "fit"), hrt_stat("m_gdx_vs_sham", "fit"),
+                                          hrt_stat("m_testo_vs_veh", "fit"), hrt_stat("m_e2_vs_veh", "fit")))),
   t = c(fcg_s3$`Testes.vs.Ovaries_tval_Hepatocytes`, hrt_stat("f_gdx_vs_sham", "t"), hrt_stat("m_gdx_vs_sham", "t"),
         hrt_stat("m_testo_vs_veh", "t"), hrt_stat("m_e2_vs_veh", "t")),
   p_value = c(fcg_fit$P.Value, hrt_stat("f_gdx_vs_sham", "P.Value"), hrt_stat("m_gdx_vs_sham", "P.Value"),
               hrt_stat("m_testo_vs_veh", "P.Value"), hrt_stat("m_e2_vs_veh", "P.Value")),
   stringsAsFactors = FALSE)
-tests$label <- ifelse(tests$p_value < 0.001, msp_p_plotmath(tests$p_value),
-                      sprintf('italic(p) == "%s"', formatC(tests$p_value, format = "f", digits = 2)))
+## One formatter, the shared one: a two-decimal fallback printed "p = 0.00" for the
+## rule-B male gonadectomy p of 0.0026 (24 December 2026). msp_p_plotmath() writes two
+## significant figures above 0.001 and plain exponent notation below it, on one baseline.
+tests$label <- msp_p_plotmath(tests$p_value)
 
 ## Both tables keep all five comparisons; `in_figure` marks the two the panel draws.
 points$in_figure <- points$facet %in% c(FACETS[1], FACETS[3])
@@ -305,7 +338,8 @@ p_a <- ggplot(panel, aes(group_label, scaled)) +
 ## p values.
 manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS10A"), 50, 58)
 
-cat(sprintf("Figure S10A: %d FCG mice and %d csb177 mice; p = %s\n", nrow(fcg_cpm), nrow(hrt_cpm),
+cat(sprintf("Figure S10A: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb177 hormone mice; p = %s\n",
+            nrow(fcg_cpm), nrow(veh_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
 
 ## ---- S10E: the two chain-length enzymes are themselves sex-biased in vivo ---

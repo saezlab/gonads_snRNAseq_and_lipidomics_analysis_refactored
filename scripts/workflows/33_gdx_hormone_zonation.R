@@ -44,6 +44,12 @@ suppressPackageStartupMessages(source("scripts/core/enrichment_analysis.R"))  # 
 
 HZ_ROLE <- "gdx_hormone_zonation"
 HZ_HEPS_ROLE <- "gdx_hormone_cell_types"
+# Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
+# a sham-versus-gonadectomy comparison is between VEHICLE animals, for which no
+# hormone was ever intended, so no mouse is excluded for a lost pump. The two
+# vehicle rows of Figure 5G therefore come from the 22 vehicle mice, not from the
+# 38-mouse hormone fit; the hormone rows stay on the 38-mouse fit (rule A).
+HZ_VEHICLE_ROLE <- "gdx_zonation"
 HZ_FIG5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
 HZ_FCG_SEX <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
 HZ_MOFA <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/main_model_RNA_lipid_weight.RData"
@@ -54,6 +60,8 @@ HZ_AMPLITUDE_GENES <- 2000L
 # Group sizes of the eight-group cohort, alphabetical (failed pumps dropped).
 HZ_GROUP_N <- c(f_g_e = 6L, f_g_t = 6L, f_g_v = 5L, f_s_v = 6L,
   m_g_e = 3L, m_g_t = 4L, m_g_v = 4L, m_s_v = 4L)
+# The vehicle cohort under rule B: every vehicle mouse, pump or no pump.
+HZ_VEHICLE_GROUP_N <- c(f_g_v = 5L, f_s_v = 6L, m_g_v = 5L, m_s_v = 6L)
 
 # (pericentral - periportal) in one group.
 hz_zone <- function(g) sprintf("(%s_PC - %s_PP)", g, g)
@@ -67,17 +75,30 @@ HZ_CONTRASTS <- c(
   zon_f_testo  = sprintf("%s - %s", hz_zone("f_g_t"), hz_zone("f_g_v")),
   zon_f_e2     = sprintf("%s - %s", hz_zone("f_g_e"), hz_zone("f_g_v")))
 
+# Rule B: the same sham sex axis and the two gonadectomy contrasts, fitted on all
+# 22 vehicle mice. The reference axis is refitted here too, because a restoration
+# rho is only meaningful when the contrast and the axis it is measured against
+# come from one model.
+HZ_VEHICLE_CONTRASTS <- HZ_CONTRASTS[c("zon_sham_sex", "zon_m_gdx", "zon_f_gdx")]
+# Which fit each Figure 5G / Table S10c row is taken from.
+HZ_VEHICLE_ROWS <- c("zon_m_gdx", "zon_f_gdx")
+
 # Values held so that a change in the fit is noticed. This workflow is new, so
 # these are its own first run (17 December 2026), not values the documents cite.
 # Update them together with the plan and a correction note if the fit changes.
+# rho_m_gdx moved from -0.841 to -0.871 on 24 December 2026, when the two
+# sham-versus-gonadectomy rows moved to the rule-B vehicle fit; the hormone rows
+# are untouched. See docs/corrections/.
 HZ_REGRESSION <- list(
   genes_tested = 14149L, sham_sex_zonation_genes = 57L,
-  rho_m_gdx = -0.841, rho_m_testo = 0.779, rho_f_testo = 0.606,
+  vehicle_genes_tested = 12883L, vehicle_mice = 22L,
+  vehicle_sham_sex_zonation_genes = 99L,
+  rho_m_gdx = -0.871, rho_m_testo = 0.779, rho_f_testo = 0.606,
   # Figure 5 set = Table S13, 173 genes
   fig5_testable = 160L, fig5_sham_sex_rho = 0.686, fig5_m_testo_rho = 0.594)
 
-hz_fit <- function() {
-  src <- ctc_read(HZ_ROLE)
+hz_fit <- function(role = HZ_ROLE, group_n = HZ_GROUP_N) {
+  src <- ctc_read(role)
   p <- src$profiles
   stopifnot(all(c("sample_name", "zonation_type", "group") %in% names(p)),
     identical(sort(unique(p$zonation_type)), c("Pericentral", "Periportal")))
@@ -86,9 +107,9 @@ hz_fit <- function() {
   gz <- factor(paste(grp, zone, sep = "_"))
   mouse <- factor(p$sample_name)
   # Every mouse must contribute exactly one pericentral and one periportal
-  # profile, and the groups must be the documented eight-group roster.
-  stopifnot(nlevels(gz) == 16L, all(table(mouse) == 2L),
-    identical(as.vector(table(grp[zone == "PC"])[names(HZ_GROUP_N)]), as.vector(HZ_GROUP_N)))
+  # profile, and the groups must be the documented roster of this cohort.
+  stopifnot(nlevels(gz) == 2L * length(group_n), all(table(mouse) == 2L),
+    identical(as.vector(table(grp[zone == "PC"])[names(group_n)]), as.vector(group_n)))
 
   y <- edgeR::DGEList(src$counts)
   y <- edgeR::calcNormFactors(y[edgeR::filterByExpr(y, group = gz), , keep.lib.sizes = FALSE])
@@ -120,14 +141,18 @@ hz_contrasts <- function(f, contrasts) {
   list(logFC = grab("logFC"), t = grab("t"), FDR = grab("adj.P.Val"))
 }
 
-# The restoration statistic of Figure S8C-D, applied to zonation.
-hz_restoration <- function(x, reference = "zon_sham_sex") {
+# The restoration statistic of Figure S8C-D, applied to zonation. `fit` and
+# `n_mice` record which model the row came from: rule B (22 vehicle mice) for
+# the two gonadectomy rows, rule A (38 mice) for the four hormone rows. Each row
+# is measured against the sham sex axis of its OWN fit, so no correlation ever
+# crosses two models.
+hz_restoration <- function(x, reference = "zon_sham_sex", fit = NA_character_, n_mice = NA_integer_) {
   sb <- x$FDR[, reference] < HZ_FDR
   s <- sign(x$t[sb, reference])
   do.call(rbind, lapply(setdiff(colnames(x$t), reference), function(k) {
     m <- stats::lm(x$logFC[sb, k] ~ x$logFC[sb, reference])
     ci <- stats::confint(m)[2L, ]
-    data.frame(contrast = k, n_sex_biased = sum(sb),
+    data.frame(contrast = k, fit = fit, n_mice = n_mice, n_sex_biased = sum(sb),
       rho_with_sex = stats::cor(x$t[sb, k], x$t[sb, reference], method = "spearman"),
       pct_towards_male = 100 * mean(sign(x$t[sb, k]) == s),
       slope_logFC = unname(stats::coef(m)[2L]), slope_lo = ci[[1L]], slope_hi = ci[[2L]])
@@ -144,7 +169,9 @@ hz_restoration <- function(x, reference = "zon_sham_sex") {
 HZ_REPLICATE_CONTRASTS <- c(zon_m_gdx = "m_g_v:m_s_v", zon_m_testo = "m_g_t:m_g_v",
   zon_f_gdx = "f_g_v:f_s_v", zon_f_testo = "f_g_t:f_g_v")
 
-hz_replicates <- function(f, x, reference = "zon_sham_sex") {
+hz_replicates <- function(f, x, reference = "zon_sham_sex",
+                          keys = names(HZ_REPLICATE_CONTRASTS), group_n = HZ_GROUP_N,
+                          fit = NA_character_) {
   sb <- x$FDR[, reference] < HZ_FDR
   axis <- x$t[sb, reference]
   mice <- unique(data.frame(mouse = f$mouse, group = f$group))
@@ -153,12 +180,12 @@ hz_replicates <- function(f, x, reference = "zon_sham_sex") {
     stopifnot(length(pc) == 1L, length(pp) == 1L)
     f$E[sb, pc] - f$E[sb, pp]
   }, numeric(sum(sb)))
-  do.call(rbind, lapply(names(HZ_REPLICATE_CONTRASTS), function(k) {
+  do.call(rbind, lapply(keys, function(k) {
     g <- strsplit(HZ_REPLICATE_CONTRASTS[[k]], ":", fixed = TRUE)[[1L]]
     treated <- mice$mouse[mice$group == g[1L]]
     base <- rowMeans(zon[, mice$mouse[mice$group == g[2L]], drop = FALSE])
-    stopifnot(length(treated) == HZ_GROUP_N[[g[1L]]])
-    do.call(rbind, lapply(treated, function(m) data.frame(contrast = k, mouse = m, group = g[1L],
+    stopifnot(length(treated) == group_n[[g[1L]]])
+    do.call(rbind, lapply(treated, function(m) data.frame(contrast = k, fit = fit, mouse = m, group = g[1L],
       comparison_group = g[2L], n_sex_biased = sum(sb),
       rho_with_sex = stats::cor(zon[, m] - base, axis, method = "spearman"))))
   }))
@@ -278,17 +305,24 @@ hz_programme <- function(f) {
     tf_scores = data.frame(tf = rownames(sc), sc, row.names = NULL, check.names = FALSE))
 }
 
-hz_statistics <- function(f, x, rest, amp, fig5) {
+hz_statistics <- function(f, x, rest, amp, fig5, fv) {
   v <- function(id, value, note) data.frame(id = id, value = value, note = note)
   g <- function(k, col) rest[[col]][rest$contrast == k]
   f5 <- function(k, col) fig5$summary[[col]][fig5$summary$contrast == k]
+  hormone <- rest$fit == "hormone_38"
   rbind(
     v("genes_tested", length(f$genes), "after edgeR filterByExpr on the 16 group-by-zone levels"),
     v("profiles", f$n_profiles, "paired pericentral/periportal pseudobulks"),
     v("mice", f$n_mice, "eight groups, failed pumps already excluded"),
     v("duplicate_correlation", f$consensus, "within-mouse consensus correlation"),
-    v("sham_sex_zonation_genes", rest$n_sex_biased[1L], "genes with sex-biased zonation in the shams, FDR < 0.05"),
-    v("rho_m_gdx", g("zon_m_gdx", "rho_with_sex"), "male gonadectomy vs the sham zonation sex axis"),
+    v("vehicle_genes_tested", length(fv$genes), "rule B: after filterByExpr on the 8 vehicle group-by-zone levels"),
+    v("vehicle_mice", fv$n_mice, "rule B: all 22 vehicle mice, no pump exclusion"),
+    v("vehicle_duplicate_correlation", fv$consensus, "within-mouse consensus correlation of the vehicle fit"),
+    v("vehicle_sham_sex_zonation_genes", rest$n_sex_biased[!hormone][1L],
+      "rule B: genes with sex-biased zonation in the 12 shams, FDR < 0.05"),
+    v("sham_sex_zonation_genes", rest$n_sex_biased[hormone][1L],
+      "rule A: genes with sex-biased zonation in the 38-mouse shams, FDR < 0.05"),
+    v("rho_m_gdx", g("zon_m_gdx", "rho_with_sex"), "male gonadectomy vs the sham zonation sex axis (rule B, 22 vehicle mice)"),
     v("pct_male_m_gdx", g("zon_m_gdx", "pct_towards_male"), "per cent of those genes moving towards the male pattern"),
     v("rho_m_testo", g("zon_m_testo", "rho_with_sex"), "male gonadectomy + testosterone"),
     v("pct_male_m_testo", g("zon_m_testo", "pct_towards_male"), "per cent towards male"),
@@ -334,13 +368,23 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
     if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
   }
 
+  # Rule A: the 38-mouse hormone fit, which supplies every hormone contrast.
   f <- hz_fit()
   x <- hz_contrasts(f, HZ_CONTRASTS)
-  rest <- hz_restoration(x)
-  reps <- hz_replicates(f, x)
+  # Rule B: the 22-mouse vehicle fit, which supplies the two sham-versus-GDX rows.
+  fv <- hz_fit(HZ_VEHICLE_ROLE, HZ_VEHICLE_GROUP_N)
+  xv <- hz_contrasts(fv, HZ_VEHICLE_CONTRASTS)
+  rest_a <- hz_restoration(x, fit = "hormone_38", n_mice = f$n_mice)
+  rest <- rbind(hz_restoration(xv, fit = "vehicle_22", n_mice = fv$n_mice),
+    rest_a[!rest_a$contrast %in% HZ_VEHICLE_ROWS, , drop = FALSE])
+  reps <- rbind(
+    hz_replicates(fv, xv, keys = HZ_VEHICLE_ROWS, group_n = HZ_VEHICLE_GROUP_N, fit = "vehicle_22"),
+    hz_replicates(f, x, keys = setdiff(names(HZ_REPLICATE_CONTRASTS), HZ_VEHICLE_ROWS), fit = "hormone_38"))
+  stopifnot(identical(sort(rest$contrast), sort(setdiff(names(HZ_CONTRASTS), "zon_sham_sex"))),
+    !anyDuplicated(rest$contrast))
   amp <- hz_amplitude(f)
   fig5 <- hz_fig5(x)
-  st <- hz_statistics(f, x, rest, amp, fig5)
+  st <- hz_statistics(f, x, rest, amp, fig5, fv)
   print(rest, row.names = FALSE, digits = 3)
   print(fig5$summary, row.names = FALSE, digits = 3)
   check <- hz_check(st)
@@ -349,8 +393,12 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   print(prog$tf, row.names = FALSE, digits = 3)
   if (validate) return(invisible(st))
 
-  long <- do.call(rbind, lapply(colnames(x$t), function(k) data.frame(
-    contrast = k, gene = rownames(x$t), logFC = x$logFC[, k], t = x$t[, k], adj.P.Val = x$FDR[, k])))
+  # Table S10c carries both fits, identified by `fit`: the whole 38-mouse
+  # hormone fit (rule A) and the 22-vehicle-mouse fit (rule B) the two
+  # sham-versus-GDX rows of Figure 5G and their sham sex axis are read from.
+  flat <- function(z, fit) do.call(rbind, lapply(colnames(z$t), function(k) data.frame(
+    fit = fit, contrast = k, gene = rownames(z$t), logFC = z$logFC[, k], t = z$t[, k], adj.P.Val = z$FDR[, k])))
+  long <- rbind(flat(x, "hormone_38"), flat(xv, "vehicle_22"))
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
   staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
@@ -374,6 +422,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
     hz_panels(rest, reps, fig5, prog, file.path(staging, "panels"))
   }
   paths <- c(file.path(CTC_ROOT, HZ_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),
+    file.path(CTC_ROOT, HZ_VEHICLE_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),
     file.path(CTC_ROOT, HZ_HEPS_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),
     HZ_FIG5, HZ_FCG_SEX, HZ_MOFA, HZ_REGULONS)
   utils::write.csv(data.frame(path = paths,

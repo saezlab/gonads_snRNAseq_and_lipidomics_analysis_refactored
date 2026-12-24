@@ -5,6 +5,20 @@ gdx_hormone_contrasts <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g
   m_testo_vs_veh = "m_g_t - m_g_v", m_e2_vs_veh = "m_g_e - m_g_v",
   f_testo_vs_veh = "f_g_t - f_g_v", f_e2_vs_veh = "f_g_e - f_g_v", sham_sex = "m_s_v - f_s_v")
 
+# Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md).
+# A sham-versus-gonadectomy or sham-male-versus-sham-female comparison is between
+# VEHICLE animals. No hormone was intended for a vehicle mouse, so a lost pump is
+# no reason to drop it and the comparison controls for the surgery: these three
+# contrasts are fitted on all 22 vehicle mice. The four hormone contrasts keep
+# rule A, the 38 mice that still had a pump. Every row of Table S10a-b therefore
+# carries `fit` and `n_mice`, and no contrast is ever compared across the two.
+gdx_vehicle_group_sizes <- c(f_g_v = 5L, f_s_v = 6L, m_g_v = 5L, m_s_v = 6L)
+gdx_vehicle_contrast_names <- c("m_gdx_vs_sham", "f_gdx_vs_sham", "sham_sex")
+# The 22-mouse hepatocyte counts: a different, earlier alignment of the same
+# cohort (the one every other vehicle-only GDX number in the paper is fitted on),
+# because the three pumpless vehicle males are not in the eight-group object.
+gdx_vehicle_rna_role <- "gdx_cell_types"
+
 gdx_hormone_roster <- function(meta) {
   msp_require(meta, c("sequencing_name", "group", "pump_status"))
   meta <- meta[!is.na(meta$sequencing_name), ]
@@ -62,18 +76,21 @@ gdx_hormone_lipids <- function(lipids, roster, vehicle_reference) {
 # merged, duplicate and co-eluting same-formula ions folded, internal standards and non-lipids
 # removed; rows keep their Workflow 49 names (the style of Table S5) and harmonised classes.
 GDX_EXPERIMENT <- "gdx_hormone_csb177"
+# `select` picks the mice: rule A by default (the 38 with a pump), or rule B,
+# every mouse of the four vehicle groups, for the sham-versus-GDX contrasts.
 gdx_hormone_lipids_wf49 <- function(roster, path = file.path("data/lipidomics", GDX_EXPERIMENT,
-                                                             paste0(GDX_EXPERIMENT, "_lipids.csv"))) {
+                                                             paste0(GDX_EXPERIMENT, "_lipids.csv")),
+                                    select = function(r) r$included) {
   lipids <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
   msp_require(lipids, c("lipid", "class"), "lipid")
   samples <- grep("^csb177-", names(lipids), value = TRUE)
   stopifnot(all(grepl("^csb177-0*[1-9][0-9]*_[fm]_[gs]_[etv]$", samples)))
   ids <- sub("^csb177-0*([1-9][0-9]*)_.*$", "csb177_\\1", samples)
   group <- sub("^csb177-[0-9]+_", "", samples)
-  selected <- roster[roster$included, ]
+  selected <- roster[select(roster), ]
   i <- match(selected$mouse_id, ids)
   all_ids <- match(ids, roster$mouse_id)
-  stopifnot(!anyDuplicated(ids), !anyNA(i), all(group[i] == selected$group),
+  stopifnot(nrow(selected) > 0L, !anyDuplicated(ids), !anyNA(i), all(group[i] == selected$group),
     all(group[!is.na(all_ids)] == roster$group[all_ids[!is.na(all_ids)]]))
   matrix <- log2(as.matrix(lipids[, samples[i], drop = FALSE]))
   rownames(matrix) <- lipids$lipid
@@ -83,11 +100,13 @@ gdx_hormone_lipids_wf49 <- function(roster, path = file.path("data/lipidomics", 
     source = path, lipids = nrow(matrix), mice = ncol(matrix), samples_in_table = length(samples)))
 }
 
-gdx_hormone_fit <- function(matrix, group, assay) {
-  group <- factor(group, levels = names(gdx_hormone_group_sizes))
+gdx_hormone_fit <- function(matrix, group, assay, sizes = gdx_hormone_group_sizes,
+                            contrasts = gdx_hormone_contrasts, fit_name = NA_character_) {
+  group <- factor(group, levels = names(sizes))
+  stopifnot(!anyNA(group), identical(as.integer(table(group)), unname(sizes)))
   design <- followup_cell_design(group)
-  contrast <- limma::makeContrasts(contrasts = gdx_hormone_contrasts, levels = design)
-  colnames(contrast) <- names(gdx_hormone_contrasts)
+  contrast <- limma::makeContrasts(contrasts = contrasts, levels = design)
+  colnames(contrast) <- names(contrasts)
   lm <- if (assay == "gene") followup_voom(matrix, group, design) else limma::lmFit(matrix, design)
   fit <- limma::eBayes(limma::contrasts.fit(lm, contrast))
   tt <- lapply(colnames(contrast), function(key) followup_fit_table(fit, key, assay))
@@ -98,10 +117,34 @@ gdx_hormone_fit <- function(matrix, group, assay) {
   summary <- dplyr::bind_rows(lapply(tt[names(tt) != "sham_sex"], function(x) {
     stopifnot(identical(x[[assay]], tt[["sham_sex"]][[assay]]))
     z <- x$t[mask]
-    data.frame(n_sex_biased = length(axis), rho_with_sex = stats::cor(z, axis, method = "spearman"),
+    data.frame(fit = fit_name, n_mice = sum(sizes), n_sex_biased = length(axis),
+      rho_with_sex = stats::cor(z, axis, method = "spearman"),
       pct_towards_male = 100 * mean(sign(z) == sign(axis)))
   }), .id = "contrast")
-  list(table = dplyr::bind_rows(tt, .id = "contrast"), summary = summary)
+  table <- dplyr::bind_rows(tt, .id = "contrast")
+  table <- data.frame(contrast = table$contrast, fit = fit_name, n_mice = sum(sizes),
+    table[, setdiff(names(table), "contrast"), drop = FALSE], check.names = FALSE)
+  list(table = table, summary = summary[, c("contrast", setdiff(names(summary), "contrast"))])
+}
+
+# Rule B for the hepatocyte genes. The three pumpless vehicle males are absent
+# from the eight-group object, so the 22-mouse fit is taken from the tracked
+# gdx_cell_types transport (gdx_sci/gdx_pseudobulks.rds, the original alignment)
+# with the identical filterByExpr / TMM / voom / eBayes steps as the 38-mouse
+# fit. It is the same fit that supplies every other vehicle-only GDX number in
+# the paper, so this also brings Table S10a into line with Figures 1C, 2D, 4B
+# and S10B rather than creating a third convention.
+gdx_vehicle_gene_fit <- function(vehicle, role = gdx_vehicle_rna_role) {
+  src <- ctc_read(role)
+  keep <- src$profiles$cell_type == "Hepatocytes"
+  id <- gsub("-", "_", src$profiles$sample_name[keep])
+  group <- gsub("-", "_", src$profiles$group[keep])
+  i <- match(vehicle$mouse_id, id)
+  stopifnot(!anyDuplicated(id), setequal(id, vehicle$mouse_id), !anyNA(i),
+    identical(group[i], vehicle$group))
+  gdx_hormone_fit(src$counts[, keep, drop = FALSE][, i, drop = FALSE], vehicle$group, "gene",
+    sizes = gdx_vehicle_group_sizes, contrasts = gdx_hormone_contrasts[gdx_vehicle_contrast_names],
+    fit_name = "vehicle_22")
 }
 
 gdx_restoration_panel <- function(d, title) {
@@ -120,7 +163,8 @@ gdx_restoration_panel <- function(d, title) {
     ggplot2::scale_colour_manual(values = get_color_palette("gonadal"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-1, 1, .5), limits = c(-1.05, 1.38)) +
     ggplot2::labs(x = "Spearman ρ with sham sex bias", y = NULL,
-      title = sprintf("%s (%s sex-biased)", title, scales::comma(d$n_sex_biased[1L])),
+      title = sprintf("%s (%s sex-biased)", title,
+        paste(scales::comma(sort(unique(d$n_sex_biased), decreasing = TRUE)), collapse = " / ")),
       caption = "Labels show the fraction shifting toward male bias.") +
     msp_theme() + ggplot2::theme(strip.placement = "outside", strip.background = ggplot2::element_blank(),
       plot.caption = ggplot2::element_text(size = 6.4, hjust = 0), plot.caption.position = "plot")
@@ -140,26 +184,47 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   } else cohort_csv(path[["metadata"]])
   roster <- gdx_hormone_roster(metadata)
   included <- roster[roster$included, ]
+  vehicle <- roster[roster$group %in% names(gdx_vehicle_group_sizes), ]
+  stopifnot(identical(as.integer(table(factor(vehicle$group, levels = names(gdx_vehicle_group_sizes)))),
+    unname(gdx_vehicle_group_sizes)))
   out <- list(panels = list(), tables = list(TableS10_mouse_roster = roster), provenance = provenance,
     title = "Hormone replacement after gonadectomy", section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    description = "The 38-mouse hormone replacement series supplies S8C–D and Table S10.")
+    description = paste("The 38-mouse hormone replacement series supplies the hormone contrasts of",
+      "S8C-D and Table S10; the sham-versus-gonadectomy and sham sex contrasts are fitted on all",
+      "22 vehicle mice (rule B)."))
+  # One row per contrast, each from the fit that rule A or rule B puts it in.
+  by_rule <- function(rule_b, rule_a) {
+    rows <- rbind(rule_b[rule_b$contrast %in% gdx_vehicle_contrast_names, , drop = FALSE],
+      rule_a[!rule_a$contrast %in% gdx_vehicle_contrast_names, , drop = FALSE])
+    stopifnot(setequal(rows$contrast, names(gdx_hormone_contrasts)) || !"sham_sex" %in% names(rule_a))
+    rows
+  }
   if ("S8C" %in% panels) {
     x <- followup_hepatocyte_counts(path[["rna"]])
     id <- gsub("-", "_", x$metadata$sample_name)
     i <- match(included$mouse_id, id)
     stopifnot(!anyDuplicated(id), setequal(id, included$mouse_id),
       identical(gsub("-", "_", x$metadata$group[i]), included$group))
-    fit <- gdx_hormone_fit(x$counts[, i, drop = FALSE], included$group, "gene")
-    out$panels[["S8C"]] <- gdx_restoration_panel(fit$summary, "Hepatocyte genes")
-    out$tables[["TableS10a_hormone_replacement_hepatocyte_genes"]] <- fit$table
+    fit <- gdx_hormone_fit(x$counts[, i, drop = FALSE], included$group, "gene", fit_name = "hormone_38")
+    vfit <- gdx_vehicle_gene_fit(vehicle)
+    out$panels[["S8C"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Hepatocyte genes")
+    out$tables[["TableS10a_hormone_replacement_hepatocyte_genes"]] <- by_rule(vfit$table, fit$table)
   }
   if ("S8D" %in% panels) {
     x <- gdx_hormone_lipids_wf49(roster, wf49)
-    fit <- gdx_hormone_fit(x$matrix, included$group, "lipid")
-    fit$table$class <- unname(x$class[fit$table$lipid])
-    out$panels[["S8D"]] <- gdx_restoration_panel(fit$summary, "Lipids")
-    out$tables[["TableS10b_hormone_replacement_lipids"]] <- fit$table
-    out$tables[["TableS10b_input"]] <- x$audit
+    fit <- gdx_hormone_fit(x$matrix, included$group, "lipid", fit_name = "hormone_38")
+    # The lipids of all 22 vehicle mice come from the same acquisition and the
+    # same Workflow 49 table, so rule B needs no second data source here.
+    xv <- gdx_hormone_lipids_wf49(roster, wf49,
+      select = function(r) r$group %in% names(gdx_vehicle_group_sizes))
+    vfit <- gdx_hormone_fit(xv$matrix, vehicle$group, "lipid", sizes = gdx_vehicle_group_sizes,
+      contrasts = gdx_hormone_contrasts[gdx_vehicle_contrast_names], fit_name = "vehicle_22")
+    table <- by_rule(vfit$table, fit$table)
+    table$class <- unname(x$class[table$lipid])
+    out$panels[["S8D"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Lipids")
+    out$tables[["TableS10b_hormone_replacement_lipids"]] <- table
+    out$tables[["TableS10b_input"]] <- rbind(
+      data.frame(fit = "hormone_38", x$audit), data.frame(fit = "vehicle_22", xv$audit))
   }
   out
 }

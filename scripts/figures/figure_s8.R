@@ -507,8 +507,11 @@ ggsave(file.path(panel_dir, "FigS8B_power_by_effect_size.pdf"), pB,
 # Restoration test: over the genes sex-biased in the shams (FDR < 0.05), the
 # Spearman rho between each contrast's t and the sham sex t (positive = moves
 # towards the male pattern) and the % of genes moving towards male.
-# Writes figure_source_data/TableS10a_hormone_replacement_hepatocyte_genes.csv
-# and hormone_arms/restoration_genes.csv (read by the S8C-D panel).
+# Wrote figure_source_data/TableS10a_hormone_replacement_hepatocyte_genes.csv and
+# hormone_arms/restoration_genes.csv until 2026-12-24; it now writes neither and
+# checks the canonical table instead (see the note below).
+# The restoration numbers printed below are the 38-mouse answer throughout, so
+# their two GDX-vs-sham rows are NOT the paper's: those are rule B, 22 mice.
 # NOTE (numbers, computed): 14,959 genes; sham sex FDR < 0.05: 902 (513 male,
 # 389 female); male GDX vs sham 57; female GDX vs sham 1; m T 12, m E2 7, f T 2,
 # f E2 0. Restoration (rho; % towards male): male GDX -0.84, 2%; female GDX
@@ -518,6 +521,65 @@ ggsave(file.path(panel_dir, "FigS8B_power_by_effect_size.pdf"), pB,
 library(Seurat)
 library(edgeR)
 library(limma)
+
+# 2026-12-24: this block and Data 4 below no longer WRITE Tables S10a and S10b.
+# They were a second producer of tables that Workflow 19 also produces, and on
+# 24 December the two stopped agreeing. Three of the seven contrasts -
+# m_gdx_vs_sham, f_gdx_vs_sham and sham_sex - compare vehicle animals only, for
+# which no hormone was ever intended, so they are now fitted on all 22 vehicle
+# mice (rule B; docs/handoffs/2026-12-24_csb177_deposit_scope.md). This block
+# knows only the 38-mouse fit and would write a table contradicting the paper's
+# on those three contrasts.
+#
+# What it does instead: it still runs the 38-mouse fit, and CHECKS the four
+# hormone contrasts it can legitimately speak for against the canonical table,
+# stopping if they have drifted. The duplicate producer has become a test.
+# Nothing here writes; the canonical tables are written only by
+# scripts/reports/cohort_panels_gdx.R through Workflow 19.
+HA_VEHICLE_CONTRASTS <- c("m_gdx_vs_sham", "f_gdx_vs_sham", "sham_sex")
+check_canonical_s10 <- function(fitted, canonical, feature, label, compare = TRUE) {
+  path <- file.path(FCGL_REPO, "results/current/02_gonadal_sex_and_hepatocyte_gene_expression",
+                    "supplementary_tables", canonical)
+  if (!file.exists(path)) stop(sprintf("%s: canonical table missing: %s", label, path), call. = FALSE)
+  want <- read.csv(path, stringsAsFactors = FALSE)
+  if (!"fit" %in% names(want)) {
+    stop(sprintf(paste("%s: %s has no `fit` column, so it predates the rule A / rule B split.",
+                       "Re-run Workflow 19 --cohort=gdx before trusting either table."),
+                 label, canonical), call. = FALSE)
+  }
+  hormone <- setdiff(unique(fitted$contrast), HA_VEHICLE_CONTRASTS)
+  for (k in hormone) {
+    if (!identical(want$fit[want$contrast == k][[1L]], "hormone_38")) {
+      stop(sprintf("%s: the %s contrast of %s is not the 38-mouse fit.", label, k, canonical), call. = FALSE)
+    }
+  }
+  if (!compare) {
+    # The canonical lipid table is built from the Workflow 49 compound list and this
+    # block from the MS-DIAL merge, so the two name their features differently (232
+    # of 1,129 names coincide) and a value check between them is meaningless. What is
+    # checked is that the canonical table exists, is the rule-split one, and keeps its
+    # four hormone contrasts on the 38 mice this fit also used.
+    cat(sprintf("%s: %s is the rule-split table and its %d hormone contrasts are the 38-mouse fit; nothing is written here.\n",
+                label, canonical, length(hormone)))
+    return(invisible(NULL))
+  }
+  shared <- intersect(fitted[[feature]], want[[feature]])
+  if (length(shared) < 0.5 * length(unique(want[[feature]]))) {
+    stop(sprintf("%s: only %d features are shared with %s; the two have diverged.",
+                 label, length(shared), canonical), call. = FALSE)
+  }
+  for (k in hormone) {
+    a <- fitted[fitted$contrast == k, ]; a <- a$t[match(shared, a[[feature]])]
+    b <- want[want$contrast == k, ]; b <- b$t[match(shared, b[[feature]])]
+    if (!isTRUE(all.equal(a, b, tolerance = 1e-6))) {
+      stop(sprintf(paste("%s: the %s contrast of this 38-mouse fit no longer reproduces %s.",
+                         "One of the two has moved; reconcile them before publishing either."),
+                   label, k, canonical), call. = FALSE)
+    }
+  }
+  cat(sprintf("%s: %d hormone contrasts reproduce %s over %d shared features; the %d vehicle-only contrasts are rule B there and are NOT written here.\n",
+              label, length(hormone), canonical, length(shared), length(HA_VEHICLE_CONTRASTS)))
+}
 
 dir_ha <- "fcgl_paper/gdx_sci/hormone_arms"  # old-path key; files resolved by fcgl_path()
 contr_ha <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g_v - f_s_v",
@@ -551,8 +613,11 @@ print(sapply(split(de_ha$adj.P.Val < 0.05, de_ha$contrast), sum))
 t_ha <- sapply(names(contr_ha), function(k) de_ha$t[de_ha$contrast == k])
 fdr_sex_ha <- de_ha$adj.P.Val[de_ha$contrast == "sham_sex"]
 rg_ha <- restore_ha(t_ha, fdr_sex_ha); print(rg_ha, digits = 3)
-write.csv(de_ha, fcgl_path("fcgl_paper/figure_source_data/TableS10a_hormone_replacement_hepatocyte_genes.csv"), row.names = FALSE)
-write.csv(rg_ha, fcgl_path(dir_ha, "restoration_genes.csv"), row.names = FALSE)
+# Both writes retired 2026-12-24; see the note at the head of this block. The two
+# GDX-vs-sham rows of rg_ha are the 38-mouse answer to a rule-B question, so
+# restoration_genes.csv is no longer written from here either: Figure S8C is
+# rendered by Workflow 19 and reads its own fit.
+check_canonical_s10(de_ha, "TableS10a_hormone_replacement_hepatocyte_genes.csv", "gene", "Data 3")
 
 
 ### Fig. S8 - Data 4: hormone replacement, liver lipids (S8D) ###
@@ -564,9 +629,10 @@ write.csv(rg_ha, fcgl_path(dir_ha, "restoration_genes.csv"), row.names = FALSE)
 # mean QC intensity (reproduces the 1,210-feature lipidomics_gdxhr.csv at full
 # precision); failed-pump mice dropped; internal standards removed.
 # limma on log2 values, ~ 0 + group, the same contrasts and restoration test as
-# Data 3. Writes hormone_arms/lipidomics_gdxhr_merged_38mice.csv,
+# Data 3. Writes hormone_arms/lipidomics_gdxhr_merged_38mice.csv. It wrote
 # figure_source_data/TableS10b_hormone_replacement_lipids.csv and
-# hormone_arms/restoration_lipids.csv.
+# hormone_arms/restoration_lipids.csv until 2026-12-24; it now writes neither,
+# for the reason given in Data 3, and checks the canonical table instead.
 # NOTE (numbers, computed): 1,207 lipids; sham sex FDR < 0.05: 380; male GDX vs
 # sham 97; female GDX 0; m T 0, m E2 1, f T 0, f E2 18. Restoration: male GDX
 # -0.76, 2%; female GDX +0.21, 83%; male GDX + T +0.56, 64%; male GDX + E2
@@ -615,8 +681,12 @@ dl_ha <- do.call(rbind, lapply(names(contr_ha), function(k) {
 print(sapply(split(dl_ha$adj.P.Val < 0.05, dl_ha$contrast), sum))
 tl_ha <- sapply(names(contr_ha), function(k) dl_ha$t[dl_ha$contrast == k])
 rl_ha <- restore_ha(tl_ha, dl_ha$adj.P.Val[dl_ha$contrast == "sham_sex"]); print(rl_ha, digits = 3)
-write.csv(dl_ha, fcgl_path("fcgl_paper/figure_source_data/TableS10b_hormone_replacement_lipids.csv"), row.names = FALSE)
-write.csv(rl_ha, fcgl_path(dir_ha, "restoration_lipids.csv"), row.names = FALSE)
+# Retired 2026-12-24, as the two writes of Data 3. Table S10b's three vehicle-only
+# contrasts are fitted on all 22 vehicle mice by Workflow 19; this 38-mouse fit
+# can only check the four hormone contrasts. Note that the canonical table is
+# built from the Workflow 49 compound list, not from this MS-DIAL merge, so the
+# check is on the lipids the two have in common.
+check_canonical_s10(dl_ha, "TableS10b_hormone_replacement_lipids.csv", "lipid", "Data 4", compare = FALSE)
 
 
 ### Fig. S8 - Hormone replacement restores the sex axis (S8C-D) ###
@@ -634,6 +704,15 @@ dir_ha <- "fcgl_paper/gdx_sci/hormone_arms"  # old-path key; files resolved by f
 lab_ha <- c(m_gdx_vs_sham = "GDX vs sham", m_testo_vs_veh = "GDX + T vs GDX", m_e2_vs_veh = "GDX + E2 vs GDX",
             f_gdx_vs_sham = "GDX vs sham", f_testo_vs_veh = "GDX + T vs GDX", f_e2_vs_veh = "GDX + E2 vs GDX")
 panel_ha <- function(file, what, out) {
+  # Retired 2026-12-24 with Data 3 and Data 4 above. This panel reads
+  # restoration_genes.csv / restoration_lipids.csv, which are no longer written,
+  # and whose two GDX-vs-sham rows were the 38-mouse answer to a rule-B question.
+  # Figures S8C and S8D are rendered by scripts/reports/cohort_panels_gdx.R
+  # through Workflow 19, which fits those two rows on all 22 vehicle mice.
+  stop(sprintf(paste("Figure S8%s is no longer drawn here: %s holds the superseded 38-mouse",
+                     "GDX-vs-sham rows. Render it with\n  Rscript scripts/workflows/19_manuscript_cohort_panels.R",
+                     "--cohort=gdx --input=GDX_HANDOFF --output=FRESH_DIR"),
+               if (grepl("genes", file)) "C" else "D", file), call. = FALSE)
   r <- read.csv(fcgl_path(dir_ha, file))
   r$sex <- factor(ifelse(substr(r$contrast, 1, 1) == "m", "Males", "Females"), levels = c("Males", "Females"))
   r$lab <- factor(lab_ha[r$contrast], levels = rev(unique(lab_ha)))
@@ -669,8 +748,11 @@ panel_ha <- function(file, what, out) {
   ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", out),
          plot = p, width = SUPP$half / 25.4, height = 52 / 25.4, units = "in", device = cairo_pdf)
 }
-panel_ha("restoration_genes.csv", "Hepatocyte genes", "FigS8C_hormone_replacement_genes.pdf")
-panel_ha("restoration_lipids.csv", "Lipids", "FigS8D_hormone_replacement_lipids.pdf")
+# Not called since 2026-12-24: panel_ha() now stops with the reason. The calls are
+# left here so the block still reads as the record of how S8C-D used to be drawn.
+#   panel_ha("restoration_genes.csv", "Hepatocyte genes", "FigS8C_hormone_replacement_genes.pdf")
+#   panel_ha("restoration_lipids.csv", "Lipids", "FigS8D_hormone_replacement_lipids.pdf")
+cat("Figures S8C-D are drawn by Workflow 19 (--cohort=gdx), not by this script.\n")
 
 
 ### Fig. S8 - Supplementary table ###

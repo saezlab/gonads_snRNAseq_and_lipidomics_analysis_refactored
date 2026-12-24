@@ -49,6 +49,22 @@ made therefore covers **19 hormone-treated mice**: the 22 hormone-arm animals mi
 The cohort is 21 males and 23 females. No female lost a pump. The six males are two m_s_v, one
 m_g_v, one m_g_e and two m_g_t: three vehicle and three hormone, which is why the rule splits.
 
+## Where the two rules meet in one panel (24 December 2026)
+
+Three places quoted a sham-versus-GDX statistic from the 38-mouse fit, because
+every contrast in the panel came from one model: Figure S10A (*Pnpla3*), the
+`sham_sex` row of Table S10a, and `zon_m_gdx` in Figure 5G. James: "fix it
+please". They now come from a rule-B fit of all 22 vehicle mice, and so do the
+other vehicle-only contrasts beside them (`f_gdx_vs_sham`, `zon_f_gdx`, and the
+same three rows of Table S10b and Figure S8D). The hormone contrasts are
+unchanged, to the byte.
+
+Figures 5G and S8C-D therefore draw rows from two fits. Each row's restoration
+rho is measured against the sham sex axis of **its own** fit, so no correlation
+crosses the two models; `fit` and `n_mice` on every row say which. See
+`docs/corrections/2026-12-24_sham_vs_gdx_quoted_from_the_hormone_fit.md` for the
+old and new values.
+
 ## The manuscript
 Both rules and the reason are stated in the Methods and nowhere else in the paper (James, 24
 December 2026: "that kind of detail can easily be in the Methods and nowhere else"). Legends,

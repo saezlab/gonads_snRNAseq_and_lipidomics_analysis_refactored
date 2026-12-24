@@ -165,7 +165,24 @@ the eight-group csb177 branch of `preprocessing_02_gdx_snrnaseq.R` and Data
 | `lipidomics_gdxhr_merged_38mice.csv` | `--lipids` | S8D source named species table. The original 44-mouse merged export also works with the confirmed roster. |
 
 The six failed-pump exclusions leave group sizes 6, 6, 5, 6, 3, 4, 4 and 4
-in order `f_g_e, f_g_t, f_g_v, f_s_v, m_g_e, m_g_t, m_g_v, m_s_v`. The
+in order `f_g_e, f_g_t, f_g_v, f_s_v, m_g_e, m_g_t, m_g_v, m_s_v`.
+
+**Two fits, one table (24 December 2026).** Three of the seven contrasts —
+`m_gdx_vs_sham`, `f_gdx_vs_sham` and `sham_sex` — compare vehicle animals only.
+No hormone was intended for a vehicle mouse, so rule B keeps all 22 vehicle mice,
+pump or no pump (`docs/handoffs/2026-12-24_csb177_deposit_scope.md`). Those three
+rows of Tables S10a and S10b, and the two `GDX vs sham` rows of S8C–D, are fitted
+on 22 mice; the four hormone contrasts keep rule A's 38. Every row carries `fit`
+(`vehicle_22` or `hormone_38`) and `n_mice`. The lipid rule-B fit reads the same
+Workflow 49 table, three columns wider. The gene rule-B fit cannot: the three
+pumpless vehicle males are absent from `gdx_pseudobulks_8group.rds`, so it reads
+the tracked `data/RNA/cell_type_counts/gdx_cell_types/` transport
+(`gdx_sci/gdx_pseudobulks.rds`, the original alignment) with identical
+`filterByExpr` / TMM / voom / eBayes steps. That is the same fit behind every
+other vehicle-only GDX number in the paper, so Table S10a now agrees with
+Figures 1C, 2D, 4B and S10B instead of holding a third convention. The S8C–D
+restoration ρ of each row is measured against the sham sex axis of its own fit, so
+no correlation crosses the two models; the panel title names both gene counts. The
 workflow aligns exact mouse IDs across metadata and each assay. Hepatocyte
 counts use edgeR `filterByExpr`, TMM, and limma-voom. Lipids use limma on log2
 intensities after excluding internal standards. The seven contrasts are

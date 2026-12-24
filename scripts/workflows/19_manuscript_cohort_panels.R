@@ -6,6 +6,7 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/core/followup_pseudobulk.R")
+source("scripts/core/cell_type_counts.R")   # gdx: the 22-vehicle-mouse rule-B transport
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   panel_sets <- list(fcg = c("4A", "S18B", "S18A", "S19A"), atlas = c("S4A", "S4B", "S4C", "S4D", "S4E", "S4F", "S4H", "S5A"),

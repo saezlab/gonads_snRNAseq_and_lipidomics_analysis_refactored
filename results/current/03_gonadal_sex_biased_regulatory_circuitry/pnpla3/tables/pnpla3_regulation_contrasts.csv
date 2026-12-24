@@ -1,6 +1,6 @@
 "facet","contrast","source","t","p_value","in_figure"
 "Gonadal sex","Testes vs Ovaries","Table S3 fit (ttop_full_long.csv)",-3.64005162003429,0.00074597774388568,TRUE
-"Gonadectomy, female","f_gdx_vs_sham","Table S10a",2.02080682002004,0.0513730437382496,FALSE
-"Gonadectomy, male","m_gdx_vs_sham","Table S10a",2.13840140296172,0.0398846934008619,TRUE
-"Testosterone","m_testo_vs_veh","Table S10a",0.504752308670933,0.617045934549265,FALSE
-"Estradiol","m_e2_vs_veh","Table S10a",2.4050113799647,0.0218657315424808,FALSE
+"Gonadectomy, female","f_gdx_vs_sham","Table S10a (vehicle_22)",2.08820894175901,0.0488832367215354,FALSE
+"Gonadectomy, male","m_gdx_vs_sham","Table S10a (vehicle_22)",3.40039879675202,0.00263795285409551,TRUE
+"Testosterone","m_testo_vs_veh","Table S10a (hormone_38)",0.504752308670929,0.617045934549268,FALSE
+"Estradiol","m_e2_vs_veh","Table S10a (hormone_38)",2.40501137996471,0.0218657315424803,FALSE

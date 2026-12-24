@@ -15,6 +15,7 @@ Run [Workflow 33](../../scripts/workflows/33_gdx_hormone_zonation.R) from the re
 | Input | Content |
 | --- | --- |
 | `data/RNA/cell_type_counts/gdx_hormone_zonation/` | Paired pericentral/periportal pseudobulk counts, 76 profiles from 38 mice |
+| `data/RNA/cell_type_counts/gdx_zonation/` | The same, for the 22 vehicle mice (44 profiles), which supply the two rule-B sham-versus-GDX rows |
 | `data/RNA/cell_type_counts/gdx_hormone_cell_types/` | Whole-cell-type pseudobulk counts of the same mice, 190 profiles; only Hepatocytes are used |
 | `results/current/05_…/supplementary_tables/TableS13_selected_zonation_genes.csv` | The 173 FCG sex-polarised zonation genes of Figure 5 (manuscript Table S27) |
 | `results/current/02_…/pseudobulk/ttop_full_list.RData` | FCG hepatocyte gonadal sex fit, the reference programme |
@@ -49,18 +50,29 @@ for the other.
   TF activity scored against both the FCG gonadal sex TF profile and the Factor 1
   TF weights. Each is repeated on the group contrast taken **within** each zone.
 
-## Results (run 17 December 2026)
+## Results (run 17 December 2026; the two vehicle rows refitted 24 December 2026)
 
-Sex-biased zonation in the shams: **57 genes** at FDR < 0.05.
+Sex-biased zonation in the shams: **57 genes** at FDR < 0.05 in the 38-mouse
+hormone fit, **99 genes** in the 22-mouse vehicle fit.
 
-| Contrast | ρ with sham zonation sex bias | % towards male | Slope (95% CI) |
-| --- | --- | --- | --- |
-| Male GDX vs sham | −0.841 | 1.8 | −0.562 (−0.627, −0.497) |
-| **Male GDX + T** | **+0.779** | **87.7** | +0.317 (0.256, 0.379) |
-| Male GDX + E2 | +0.178 | 57.9 | +0.078 (0.010, 0.145) |
-| Female GDX vs sham | +0.446 | 73.7 | +0.116 (0.072, 0.161) |
-| **Female GDX + T** | **+0.606** | **77.2** | +0.221 (0.150, 0.292) |
-| Female GDX + E2 | +0.024 | 49.1 | +0.041 (−0.010, 0.092) |
+The two sham-versus-gonadectomy rows are fitted on all 22 vehicle mice (rule B:
+no hormone was intended for a vehicle animal, so a lost pump is no reason to drop
+it; `docs/handoffs/2026-12-24_csb177_deposit_scope.md`). The four hormone rows keep
+the 38 mice that still had a pump (rule A). **Each row's ρ is measured against the
+sham sex axis of its own fit**, so no correlation crosses the two models; the
+`fit` and `n_mice` columns of `zonation_restoration.csv` say which is which.
+
+| Contrast | Fit | ρ with sham zonation sex bias | % towards male | Slope (95% CI) |
+| --- | --- | --- | --- | --- |
+| Male GDX vs sham | vehicle, 22 | −0.871 | 4.0 | −0.624 (−0.691, −0.558) |
+| **Male GDX + T** | hormone, 38 | **+0.779** | **87.7** | +0.317 (0.256, 0.379) |
+| Male GDX + E2 | hormone, 38 | +0.178 | 57.9 | +0.078 (0.010, 0.145) |
+| Female GDX vs sham | vehicle, 22 | +0.409 | 72.7 | +0.084 (0.043, 0.124) |
+| **Female GDX + T** | hormone, 38 | **+0.606** | **77.2** | +0.221 (0.150, 0.292) |
+| Female GDX + E2 | hormone, 38 | +0.024 | 49.1 | +0.041 (−0.010, 0.092) |
+
+Under the earlier single-fit version the two vehicle rows read −0.841 (1.8%) and
++0.446 (73.7%) on 57 genes; the hormone rows are byte-identical to that run.
 
 Zonation amplitude is unchanged across all eight groups (SD 1.008–1.202), so
 gonadectomy removes the sex-specific component without flattening zonation. This
@@ -114,6 +126,15 @@ the zonation restoration above.
 - `zon_m_gdx` and `zon_f_gdx` share the sham group with the sham sex axis, so their
   |ρ| is inflated by shared noise. The hormone contrasts share no group with it and
   are the cleaner estimate — worth a Methods sentence if the GDX ρ is quoted.
+- Figure 5G now draws rows from **two fits**. The x axis means the same thing in
+  each (ρ with that fit's own sham zonation sex axis), but the gene set behind it
+  does not: 99 genes for the vehicle rows, 57 for the hormone rows, and the vehicle
+  fit is the earlier alignment of the cohort. If a Methods sentence is wanted it is
+  this one, and it belongs with the rule A / rule B sentences already agreed.
+- `hz_fig5`, `hz_amplitude` and `hz_programme` are hormone questions and stay on
+  the 38-mouse fit entirely, including their `zon_m_gdx` and `zon_f_gdx` rows,
+  which are therefore **not** the Figure 5G numbers. Only Figure 5G and
+  `zonation_restoration.csv` carry the rule-B values.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
   fit changes, update it, this plan and `docs/corrections/` together.
 

@@ -81,7 +81,9 @@ CL_EXPECTED <- list(
   # 24 Dec 2026: xo_species 798 -> 799 with the regenerated TableS5.csv, promoted in the
   # same commit. The BMP/PG repair gives the XX/XO run 799 kept lipids instead of 798.
   csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 799L,
-  rho_m_gdx = -0.511, rho_m_testo = 0.526, rho_sham_sex = 0.419, rho_xo = 0.035)
+  # 24 Dec 2026, rule B: the male-GDX and sham-sex rows of Table S10b are refitted
+  # on all 22 vehicle mice (before: rho -0.511 and 0.419 on 4 vs 4 and 4 vs 6 mice).
+  rho_m_gdx = -0.687, rho_m_testo = 0.526, rho_sham_sex = 0.518, rho_xo = 0.035)
 
 cl_check <- function(label, got, want, tol = 0) {
   ok <- if (tol > 0) abs(got - want) <= tol else identical(as.integer(got), as.integer(want))
@@ -151,14 +153,21 @@ cl_gs <- table(cl_roster$group)
 cl_n <- function(a, b) sprintf("%d vs %d", cl_gs[[a]], cl_gs[[b]])
 # Sign conventions from contr_ha in figure_s8.R, all oriented so that positive
 # is the male / androgen direction where that is meaningful.
-CL_GROUPN <- c(sham_sex = cl_n("m_s_v", "f_s_v"),
-               m_gdx_vs_sham = cl_n("m_g_v", "m_s_v"), f_gdx_vs_sham = cl_n("f_g_v", "f_s_v"),
+# Rule B (24 December 2026): the three vehicle-only contrasts of Table S10b are
+# fitted on all 22 vehicle mice, pump or no pump, so their arm sizes come from
+# the 44-mouse roster and not from the 38-mouse lipidomics sample sheet; the four
+# hormone contrasts keep rule A. See the `fit` column of Table S10b and
+# docs/handoffs/2026-12-24_csb177_deposit_scope.md.
+CL_VEH_N <- c(f_g_v = 5L, f_s_v = 6L, m_g_v = 5L, m_s_v = 6L)
+cl_vn <- function(a, b) sprintf("%d vs %d", CL_VEH_N[[a]], CL_VEH_N[[b]])
+CL_GROUPN <- c(sham_sex = cl_vn("m_s_v", "f_s_v"),
+               m_gdx_vs_sham = cl_vn("m_g_v", "m_s_v"), f_gdx_vs_sham = cl_vn("f_g_v", "f_s_v"),
                m_testo_vs_veh = cl_n("m_g_t", "m_g_v"), f_testo_vs_veh = cl_n("f_g_t", "f_g_v"),
                m_e2_vs_veh = cl_n("m_g_e", "m_g_v"), f_e2_vs_veh = cl_n("f_g_e", "f_g_v"),
                xo_vs_xx = "14 vs 10", fcg_gonadal = "sham-operated FCG, see Table S4")
-CL_NPAIR <- list(m_gdx_vs_sham = c(4, 4), f_gdx_vs_sham = c(5, 6), m_testo_vs_veh = c(4, 4),
+CL_NPAIR <- list(m_gdx_vs_sham = c(5, 6), f_gdx_vs_sham = c(5, 6), m_testo_vs_veh = c(4, 4),
                  m_e2_vs_veh = c(3, 4), f_testo_vs_veh = c(6, 5), f_e2_vs_veh = c(6, 5),
-                 sham_sex = c(4, 6), xo_vs_xx = c(14, 10))
+                 sham_sex = c(6, 6), xo_vs_xx = c(14, 10))
 
 cl_inputs <- list()
 for (k in unique(cl_s10b$contrast)) {

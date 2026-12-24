@@ -30,6 +30,16 @@ from the local copies as they stood on 2026-12-04, with four later changes:
   which stops at its own check: it draws a frozen network whose lipid LPC(18:0/0:0) was
   merged into another feature by the deduplication. The published Figures S14B and S15A
   come from [MOON_MANUSCRIPT](../../docs/workflow_plans/moon_factor1_manuscript_panels.md).
+- 2026-12-24: the three hormone-replacement blocks of `figure_s8.R` (Data 3, Data 4 and
+  the S8C-D panel) were retired. They were a second producer of Tables S10a and S10b,
+  and the two stopped agreeing when the three vehicle-only contrasts moved to the
+  22-mouse rule-B fit (`docs/corrections/2026-12-24_sham_vs_gdx_quoted_from_the_hormone_fit.md`).
+  Data 3 and Data 4 still run the 38-mouse fit but write nothing: each now checks the
+  canonical table instead and stops if the four hormone contrasts it can legitimately
+  speak for have drifted, so the duplicate producer has become a test. `panel_ha()`
+  stops with the reason if it is called. Tables S10a-b and Figures S8C-D come from
+  `scripts/reports/cohort_panels_gdx.R` through Workflow 19. The script still runs to
+  the end: Table S9 and the sheet assembly below are unaffected.
 
 The data folders these scripts named by absolute path (`fcgl_paper/figure_source_data/`,
 the cohort folders) were moved locally on 2026-12-12. The analysis files the scripts read are now tracked
