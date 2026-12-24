@@ -173,10 +173,16 @@ if (!file.exists(s26a_path)) {
     labs(x = "UMAP 1", y = "UMAP 2",
          title = sprintf("CF453 nuclei after filtering (n = %s)",
                          s26_comma(nrow(s26a))),
-         subtitle = sprintf(paste("No integration: the two hepatocyte lobes are sex",
-                                  "(%.1f%% of nuclei),\nand each animal splays along",
-                                  "its own genes-detected axis"),
-                            100 * s26a_sex_share)) +
+         ## Wrapped to the panel's own width by fcgl_wrap rather than broken by
+         ## hand: at 7 pt the hand-broken first line was 31 pt wider than the
+         ## page and the device cut it at "(99.8% of n", losing "uclei),"
+         ## (24 December 2026). axis_mm is the width the blanked y axis still
+         ## takes - here only its rotated title.
+         subtitle = fcgl_wrap(sprintf(paste("No integration: the two hepatocyte lobes",
+                                            "are sex (%.1f%% of nuclei), and each animal",
+                                            "splays along its own genes-detected axis"),
+                                      100 * s26a_sex_share),
+                              SUPP$half, size = FCG$axis_text, axis_mm = 4)) +
     fcgl_theme_supp() +
     theme(axis.text = element_blank(), axis.ticks = element_blank(),
           plot.title = element_text(hjust = 0),
@@ -354,8 +360,12 @@ p_s26d <- ggplot(s26d_tab, aes(cell_type, published, fill = pct)) +
   geom_text(aes(label = s26d_label(n), colour = pct > 55),
             size = pt(FCG$axis_text)) +
   scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white"), guide = "none") +
+  ## The key's title is broken over three lines, not two (24 December 2026):
+  ## "published class" ran to 47.9 pt and was the widest thing in the legend,
+  ## so it, and not the colour bar, set how much width the matrix lost. On three
+  ## lines the legend is 18 pt narrower and every column is 3.6 pt wider.
   scale_fill_gradient(low = "#f2f2f2", high = "#08306b", limits = c(0, 100),
-                      breaks = c(0, 50, 100), name = "% of the\npublished class") +
+                      breaks = c(0, 50, 100), name = "% of the\npublished\nclass") +
   scale_x_discrete(expand = c(0, 0)) +
   scale_y_discrete(expand = c(0, 0), limits = rev(s26_types),
                    labels = function(v) sub(" ", "\n", v)) +
@@ -364,6 +374,14 @@ p_s26d <- ggplot(s26d_tab, aes(cell_type, published, fill = pct)) +
                        s26d_agree, s26_comma(nrow(s26d))),
        subtitle = sprintf("%s further nuclei pass our QC\nand carry no published label",
                           s26_comma(s26d_unmatched))) +
+  ## clip = "off" for the tile values only (24 December 2026). At this panel
+  ## width "1,044", the Cholangiocyte diagonal, is 17.5 pt against a 16.6 pt
+  ## column, so without this the last column's value was cut in half at the
+  ## right-hand edge of the plotting area. The counts are deliberately printed
+  ## exactly, and 7 pt is the floor for panel text, so the half-point of
+  ## overhang is the honest way out: nothing else is drawn near enough to
+  ## collide with it.
+  coord_cartesian(clip = "off") +
   fcgl_theme_supp() +
   theme(axis.line = element_blank(), axis.ticks = element_blank(),
         axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1),
@@ -390,8 +408,10 @@ s26e$removed <- factor(s26e$removed, levels = c("kept", "doublet", "low genes"))
 stopifnot(nrow(s26e) == 59, sum(s26e$n[s26e$removed == "kept"]) == nrow(s26_nuclei))
 
 s26e_n <- tapply(s26e$n, s26e$removed, sum)
-s26e_lab <- sprintf("%s (%d clusters, %s nuclei)", levels(s26e$removed),
+## "cluster", not "clusters", for the one low-gene cluster (24 December 2026).
+s26e_lab <- sprintf("%s (%d cluster%s, %s nuclei)", levels(s26e$removed),
                     as.integer(table(s26e$removed)),
+                    ifelse(as.integer(table(s26e$removed)) == 1L, "", "s"),
                     s26_comma(as.integer(s26e_n)))
 
 p_s26e <- ggplot(s26e, aes(median_genes, lineages, size = n, fill = removed)) +
@@ -406,12 +426,23 @@ p_s26e <- ggplot(s26e, aes(median_genes, lineages, size = n, fill = removed)) +
                   labels = s26_comma, name = "Nuclei") +
   scale_x_continuous(trans = "log10", labels = s26_comma) +
   scale_y_continuous(breaks = 0:2) +
-  guides(fill = guide_legend(order = 1, override.aes = list(size = 2.4)),
-         size = guide_legend(order = 2)) +
+  ## The legend sits under the plot, not beside it (24 December 2026). On the
+  ## right it took 125 of the panel's 197 pt - its longest entry, "kept (51
+  ## clusters, 345,861 nuclei)", is itself wider than half the page - and left
+  ## a plotting area 32 pt wide. Three things broke at that width: the four
+  ## x-axis labels (300 .. 10,000) printed on top of one another, and the x
+  ## title, which ggplot centres on the plotting area rather than the panel,
+  ## overran to the left and was cut to "edian genes per nucleus". Underneath,
+  ## the same legend is no wider than the page and the plot keeps its full width.
+  guides(fill = guide_legend(order = 1, ncol = 1, override.aes = list(size = 2.4)),
+         size = guide_legend(order = 2, nrow = 1)) +
   labs(x = "Median genes per nucleus", y = "Lineage markers detected",
        title = "Cluster filter, all 59 resolution-1 clusters") +
   fcgl_theme_supp() +
-  theme(legend.position = "right",
+  theme(legend.position = "bottom", legend.box = "vertical",
+        legend.box.just = "left", legend.justification = "left",
+        legend.box.spacing = unit(2, "mm"),
+        legend.margin = margin(0, 0, 0, 0),
         legend.spacing.y = unit(1, "mm"),
         plot.title = element_text(hjust = 0))
 
