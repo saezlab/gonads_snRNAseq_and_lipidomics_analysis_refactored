@@ -177,11 +177,14 @@ sirna_efficiency_table <- function(summary, inputs) {
   # Figure S13A-B, Table S15). The siRNA ordered against Elovl3 (not expressed)
   # depletes Elovl1 and is reported as an Elovl1 knockdown
   # (scripts/reports/csb334_elovl_arm_depletion.R). The handoff check skips this
-  # one column for these rows.
+  # one column for these rows and for the CSB336 rows below.
   csb334 <- table$round == "CSB334 (2026-10)"
   table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
-    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S13A\u2013D")
-  reference$lipid_outcome[csb334] <- table$lipid_outcome[csb334]
+    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S13A\u2013B")
+  # So did the CSB336 lipidomics (scripts/reports/csb336_lipidomics_fit.R; Figure S17B).
+  csb336 <- table$round == "CSB336 (2026-11)"
+  table$lipid_outcome[csb336] <- "Fig. S17B"
+  reference$lipid_outcome[csb334 | csb336] <- table$lipid_outcome[csb334 | csb336]
   # The handoff carried the whole-matrix ULM for the three April targets that
   # sit in the global network, left every round-1 arm blank and "not validated",
   # and called the two zonal April targets "not in network". The table now
