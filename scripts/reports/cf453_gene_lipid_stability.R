@@ -221,58 +221,91 @@ gls_panel_6i <- function(result) {
   d <- result$agreement[result$agreement$block != "Mean of the four", ]
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
+  names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("Female PC", "Female PP", "Male PC", "Male PP")[match(d$block, gls_blocks$label)])
+  # The permutation range is a line, not a bar: each point is one correlation over all gene-lipid pairs of seven mice
+  # a diet, so there is no value per mouse to draw, and a grey bar read as a bar plot without its replicates
+  # (James, 24 December 2026).
   ggplot2::ggplot(d, ggplot2::aes(agreement, y)) +
-    ggplot2::geom_vline(xintercept = 0, linewidth = .2, colour = "grey60") +
-    ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .27, ymax = y + .27), fill = "grey86") +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .2, linetype = "dashed") +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = null_low, xmax = null_high), orientation = "y", width = .28, linewidth = .35, colour = "grey55") +
     ggplot2::geom_point(ggplot2::aes(colour = colour), size = 2.2, shape = 16) +
     ggplot2::geom_text(ggplot2::aes(x = .215, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(breaks = d$y, labels = sub(" ", "\n", d$block), limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
     # tick and the labels sit beside it, as Figure 5G sets the same kind of panel (24 December 2026).
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
-    ggplot2::labs(x = "**Agreement between diets**<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
-    ggplot2::theme(axis.text.y = ggplot2::element_text(lineheight = .9), axis.ticks.y = ggplot2::element_blank())
+    ggplot2::labs(x = "**Agreement between diets**<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
+    ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
 }
 
+# The shade is the size of the change, white to black as in Figure 3A, capped at gls_6j_cap; the direction is a drawn
+# triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
+# are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
+gls_6j_cap <- 15
 gls_panel_6j <- function(classes, class_order) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
   n <- d$n_lipids[match(order, d$lipid_class)]
   d$x <- match(d$lipid_class, order); d$y <- 5L - match(d$context, gls_blocks$context)
-  d$shade <- pmin(abs(d$delta_percentage_points), 25)
-  value <- round(d$delta_percentage_points); d$text <- ifelse(value == 0, "0", paste0(ifelse(value > 0, "+", "−"), abs(value)))
+  d$shade <- abs(d$delta_percentage_points)
+  d$value <- round(d$delta_percentage_points)
+  # White or black type, whichever has the higher contrast (WCAG) on the cell's own grey.
+  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_6j_cap, 1)))[1L, ] / 255
+  luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
+  d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
+  # Points of one cell on the 411 x 130 pt page, to draw triangles of a fixed size in data units.
+  cell <- c(17.3, 21.5); half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
+  d$label_x <- d$x + ifelse(d$value == 0, 0, (half + .5) / cell[1L])
+  d$mark_x <- d$x - (digits / 2 + .5) / cell[1L]
+  triangle <- function(x, y, up, id, ink) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
+    x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)) / cell[1L],
+    y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)) / cell[2L])
+  moved <- d[d$value != 0, ]
+  marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
+  points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
+  stopifnot("A triangle of Figure 6J points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
+  key_x <- length(order) + 1.05
+  key <- triangle(rep(key_x, 2L), c(-.35, -.85), c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
+  text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
-    ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "white", linewidth = .3) +
-    ggplot2::geom_text(ggplot2::aes(label = text), colour = ifelse(d$shade >= 12, "white", "#252525"), size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
-    ggplot2::geom_text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1, size = 7, size.unit = "pt", family = manuscript_panel_font) +
-    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 25), breaks = c(0, 10, 20, 25), labels = c("0", "10", "20", "≥ 25"),
-      name = "|WD − SD|\n(% points)") +
-    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = sprintf("%s (%d)", order, n), limits = c(-1, length(order) + .5), expand = c(0, 0), oob = scales::oob_keep) +
-    ggplot2::scale_y_continuous(limits = c(.5, 4.5), expand = c(0, 0), breaks = NULL, oob = scales::oob_keep) +
+    ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "black", linewidth = msp_linewidth(.2)) +
+    text(ggplot2::aes(label_x, label = abs(value)), colour = d$ink) +
+    ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
+    ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
+    text(data = data.frame(x = key_x + .25, y = c(-.35, -.85), label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
+    text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_6j_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
+      labels = c("0", "5", "10", if (max(d$shade) > gls_6j_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = sprintf("%s (%d)", order, n), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
+    ggplot2::coord_cartesian(xlim = c(-1, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(17, "mm"))) +
+    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(15, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
-    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 45, hjust = 1, vjust = 1, size = 6.5),
+    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 45, hjust = 1, vjust = 1, size = 7),
       # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
-      # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 25" into the bar.
-      legend.title = ggplot2::element_text(size = 6.5, margin = ggplot2::margin(b = 2, unit = "mm")),
-      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")),
-      legend.box.spacing = grid::unit(1, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+      # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 15" into the bar.
+      legend.title = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2, unit = "mm")),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")), legend.justification = "top",
+      legend.ticks = ggplot2::element_blank(),  # they are drawn in white across the bar
+     
+      legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
-# Units are millimetres. Each block's content is 48.3 mm wide; the rest of the width is split into three equal gaps.
+# Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
 # A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
 gls_panel_6k <- function(shown, width = 205, height = 66) {
-  content <- 48.3; step <- 4.15; colours <- gls_colours()
+  content <- 49.2; step <- 4.15; colours <- gls_colours()
   extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
   gap <- (width - 4 * content - sum(extra)) / 3
-  stopifnot(gap >= 2)
+  stopifnot(gap >= 1.2)
   lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
-  sd <- 41; wd <- 45.9; tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
+  sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: "−.78" at 7 pt is 4.9 mm wide
+  tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- lefts[[e$context[1L]]]
     e$sd <- e$left + sd + extra[[e$context[1L]]]; e$wd <- e$left + wd + extra[[e$context[1L]]]
@@ -286,22 +319,31 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   d$direction <- ifelse(strong > 0, "positive", "negative")
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
   cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
+  # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
+  stopifnot("A line of Figure 6K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
+    all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
   cells$text <- sub("0.", ".", sub("-", "−", sprintf("%.2f", cells$r), fixed = TRUE), fixed = TRUE)
   titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
   heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
   diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
+  stopifnot("No room for the line key of Figure 6K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
+  key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
+    label = c("Positive r", "Negative r"))
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
-    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 15.2, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
-    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 4.75, height = step - .25) +
-    text(data = cells, ggplot2::aes(x, y, label = text), colour = ifelse(abs(cells$r) >= .5, "white", "#252525"), size = 6.2) +
-    text(data = d, ggplot2::aes(left + 15.7, y, label = lipid_label), hjust = 0, size = ifelse(nchar(d$lipid_label) > 20L, 5.8, 6.5)) +
-    ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = hubs$colour, hjust = 0, fill = "white", fontface = "italic", size = 7, size.unit = "pt",
-      family = manuscript_panel_font, linewidth = .25, label.padding = grid::unit(.7, "mm")) +
+    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 14.4, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
+    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5.55, height = step - .25) +
+    text(data = cells, ggplot2::aes(x, y, label = text), colour = ifelse(abs(cells$r) >= .5, "white", "black"), size = 7) +
+    text(data = d, ggplot2::aes(left + 14.9, y, label = lipid_label), hjust = 0, size = 7) +
+    ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
+      family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
     text(data = heads, ggplot2::aes(left + 1, y, label = label), hjust = 0, size = 7) +
-    text(data = diet, ggplot2::aes(x, y, label = label), size = 6.5) +
+    text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
+    # Line key as in Figure 5D, in the space under the shortest list.
+    ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
+    text(data = key, ggplot2::aes(x + 6, y, label = label), hjust = 0, size = 7) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +
     ggplot2::scale_linetype_manual(values = c(positive = "solid", negative = "22"), guide = "none") +
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()

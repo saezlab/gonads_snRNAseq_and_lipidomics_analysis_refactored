@@ -106,7 +106,8 @@ cf453_p_text <- function(p) {
 
 # One phenotype per panel (6B body weight, 6C liver weight, 6E pathology score) in the Figure 3E/3I box
 # format: Female and Male facets, SD versus WD boxes filled with the sex colour, black points and the
-# within-sex Wilcoxon WD-versus-SD p, with the diet x sex interaction p of lm(y ~ diet * sex) above.
+# within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p of lm(y ~ diet * sex) is not printed (James,
+# 24 December 2026); it stays in the *_stats.csv source table of each panel, as p_diet_sex_interaction.
 cf453_phenotype_panel <- function(per_mouse, metric) {
   stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)
   stats <- stats[stats$metric == metric, ]
@@ -121,17 +122,12 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
   tests$label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', vapply(tests$p_value, cf453_p_text, character(1))))
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
-  # No subscript and no superscript: plotmath sub- and superscripts fall apart into separate text
-  # objects in Illustrator, and an exponent is drawn at 0.7 em, which put 4.9 pt on a 7 pt title
-  # (24 December 2026). cf453_p_text() writes the whole value on one baseline at one size.
-  title <- bquote("Diet" %*% "sex" ~ italic(p) == .(cf453_p_text(stats$p_diet_sex_interaction)))
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
     ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
     msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
     ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
-    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]], title = title) + msp_theme() + msp_box_format(colours) +
-    ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5, margin = ggplot2::margin(b = 1)))
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours)
   msp_panel(plot, list(points = points, stats = stats), 44, 45)
 }
 
@@ -157,5 +153,5 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S25A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
-      "6B, 6C and 6E plot the composite pathology score, body weight and liver weight per mouse with the diet x sex interaction p."))
+      "6B, 6C and 6E plot the composite pathology score, body weight and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
 }

@@ -1006,7 +1006,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (9.6e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
     },
     {
       "refs": [
@@ -1027,7 +1027,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (0.019). One female WD liver weight is missing (n = 6)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (0.019). One female WD liver weight is missing (n = 6)."
     },
     {
       "refs": [
@@ -1081,7 +1081,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p and, above, the diet x sex interaction p of lm(y ~ diet * sex) (6.8e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (6.8e-4)."
     },
     {
       "refs": [
@@ -1124,7 +1124,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
       ],
-      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (427) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The bars count Workflow 15 lipids with a sex difference at q <= 0.05 on each diet. Only the feature set is gonadal: it is chosen by gonadal sex bias in the FCG cohort. The differences measured on each diet are CF453 male-minus-female (recorded-sex) differences, and CF453 is an F1 hybrid cohort (M. m. castaneus x C57BL/6J), not Four Core Genotypes, so they cannot be attributed to gonads rather than sex chromosomes."
+      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes (4,097) and lipids (427) in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. The right-hand plot counts Workflow 15 lipids with a sex difference at q <= 0.05 on each diet, higher in males upwards and higher in females downwards. Only the feature set is gonadal: it is chosen by gonadal sex bias in the FCG cohort. The differences measured on each diet are CF453 male-minus-female (recorded-sex) differences, and CF453 is an F1 hybrid cohort (M. m. castaneus x C57BL/6J), not Four Core Genotypes, so they cannot be attributed to gonads rather than sex chromosomes."
     },
     {
       "refs": [
@@ -1147,7 +1147,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. Arrow direction follows the anchor diet and line style uses direct diet × sex × zone tests from Workflow 15. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below, SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named and at full colour. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
       "producer": "6BE_revised"
     },
     {
@@ -1192,7 +1192,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "The heatmap shows Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only. Every bootstrap interval includes zero.",
+      "note": "The heatmap shows Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only. Every bootstrap interval includes zero. Shading is the size of the change, capped at 15 percentage points (three cells exceed it, largest 20.0); a drawn triangle gives the direction.",
       "producer": "16"
     },
     {

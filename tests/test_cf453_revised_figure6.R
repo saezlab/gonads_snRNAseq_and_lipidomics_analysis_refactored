@@ -27,6 +27,10 @@ stopifnot(nrow(c) == 40L, length(unique(c$gene)) == 35L,
   setequal(c$gene[c$labelled], c("Bmper", "Cyp17a1", "Tafa2", "Dpy19l3", "Sult1e1", "Slc4a10",
     "Clic5", "Meg3", "Cyp3a11", "Osbpl3")),
   all(c$arrow_style[c$threeway_q <= .05] == "solid"), all(c$arrow_style[c$threeway_q > .05] == "dashed"))
+# 6H draws every tracked gene once and names exactly the genes with a direct three-way test.
+tracked <- cf6_revised_genes(c)
+stopifnot(nrow(tracked) == 35L, !anyDuplicated(tracked$column), sum(tracked$labelled) == 10L)
+invisible(ggplot2::ggplotGrob(cf6_revised_plot_c(c)))
 bad <- anchors
 i <- which(bad$anchor_diet == "WD")[1L]
 bad$x_start[i] <- bad$x_SD[i]

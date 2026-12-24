@@ -4,8 +4,8 @@ cf6_revised_colours <- stats::setNames(
   unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), cf6_revised_contexts
 )
 
-# msp_theme() with a 1 mm margin in place of its 2 mm: 6F and 6H are the two densest panels of
-# Figure 6 and need the width. Tick length follows msp_theme (0.8 mm), so the ticks of 6F and 6H
+# msp_theme() with a 1 mm margin in place of its 2 mm: 6F is dense and
+# needs the width. Tick length follows msp_theme (0.8 mm), so the ticks
 # match every other panel of the paper; it was 0.75 mm until 24 December 2026.
 cf6_revised_theme <- function() {
   ggplot2::theme_classic(base_size = 7, base_family = cf6_revised_font) +
@@ -22,14 +22,6 @@ cf6_revised_theme <- function() {
 # Axis break labels with the typographic minus of Figures 1-5 and of 6G, 6I, 6J, S25D and S25E,
 # rather than a hyphen (24 December 2026).
 cf6_revised_minus <- function() scales::label_number(style_negative = "minus")
-
-# The four sex-by-zone classes written as coloured words, as Figure 5H writes the same four. 6H is
-# where Figure 6 first uses the Figure 5A-B colours, and until 24 December 2026 it named them
-# nowhere: a reader had to go to the caption.
-cf6_revised_class_key <- function() {
-  stats::setNames(sprintf("<span style='color:%s'>%s</span>", unname(cf6_revised_colours[cf6_revised_contexts]),
-    c("Female PC", "Female PP", "Male PC", "Male PP")), cf6_revised_contexts)
-}
 
 cf6_revised_plot_b <- function(data) {
   colours <- c(other = "#C8C8C8", female = GONADAL_COLORS[["Ovaries"]], male = GONADAL_COLORS[["Testes"]])
@@ -52,9 +44,9 @@ cf6_revised_plot_b <- function(data) {
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
-    ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .23) +
-    ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "grey38", linewidth = .26) +
-    ggplot2::geom_point(ggplot2::aes(colour = larger_diet_effect), shape = 16, size = .53) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .2) +
+    ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "black", linewidth = .2) +
+    ggplot2::geom_point(ggplot2::aes(colour = larger_diet_effect), shape = 16, size = .8) +
     ggplot2::geom_segment(data = place, ggplot2::aes(x = lead_x, y = lead_y, colour = larger_diet_effect,
       xend = diet_sex_male_minus_female + (lead_x - diet_sex_male_minus_female) * .06,
       yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
@@ -80,103 +72,68 @@ cf6_revised_plot_b <- function(data) {
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
+# Figure 6H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
+# open and Western diet filled. All 35 genes of the 40 selections are drawn; the ones with a direct diet x sex x zone
+# interaction at q <= 0.05 are named and at full strength, the others are pale. Until 24 December 2026 this was two
+# female-against-male scatters of 40 arrows: a gene is selected for having no zonation in the other sex, so every
+# arrow lay on one of the two axes, on top of the others.
+cf6_revised_genes <- function(data) {
+  fields <- c("context", "gene", "x_SD", "x_WD", "y_SD", "y_WD", "threeway_q", "labelled")
+  genes <- unique(data[fields])
+  stopifnot(!anyDuplicated(genes$gene))
+  female <- startsWith(genes$context, "female")
+  own <- ifelse(female, genes$x_SD + genes$x_WD, genes$y_SD + genes$y_WD) / 2
+  genes <- genes[order(match(genes$context, cf6_revised_contexts), own), ]
+  # The four sex-by-zone classes are set one column apart.
+  genes$column <- seq_len(nrow(genes)) + match(genes$context, cf6_revised_contexts) - 1
+  genes
+}
+
 cf6_revised_plot_c <- function(data) {
-  data$anchor_diet <- factor(data$anchor_diet, levels = c("SD", "WD"))
-  data <- data[order(data$labelled), ]
-  endpoints <- rbind(
-    data.frame(data[c("anchor_diet", "context", "arrow_style")], x = data$x_SD, y = data$y_SD, diet = "SD"),
-    data.frame(data[c("anchor_diet", "context", "arrow_style")], x = data$x_WD, y = data$y_WD, diet = "WD")
-  )
-  # Empty labels reserve space around the trajectory so gene names clear nearby arrows.
-  fractions <- seq(0, 1, length.out = 9L)
-  obstacles <- data[rep(seq_len(nrow(data)), each = length(fractions)), ]
-  along <- rep(fractions, nrow(data))
-  labels <- rbind(
-    data.frame(obstacles[c("anchor_diet", "context")], plot_label = "",
-      x = obstacles$x_start + along * (obstacles$x_end - obstacles$x_start),
-      y = obstacles$y_start + along * (obstacles$y_end - obstacles$y_start)),
-    data.frame(data[c("anchor_diet", "context")], plot_label = ifelse(data$labelled, data$gene, ""),
-      x = data$x_end, y = data$y_end)
-  )
-  extent <- max(23, max(abs(c(endpoints$x, endpoints$y))) * 1.10)
-  has_label <- nzchar(labels$plot_label)
-  # Give clustered endpoints room near the origin, with leaders at their original coordinates.
-  nudge_x <- ifelse(has_label & abs(labels$x) < .45 * extent, sign(labels$x) * .16 * extent, 0)
-  y_direction <- ifelse(labels$y >= -.02 * extent, 1, -1)
-  nudge_y <- ifelse(has_label & abs(labels$y) < .45 * extent, y_direction * .09 * extent, 0)
-  cutpoints <- scales::breaks_width(10)
-  # Hand-placed labels for the current selections (text only moves; arrows keep their coordinates).
-  # Any other selection set falls back to the repelled labels below.
-  placed <- utils::read.table(header = TRUE, text = "
-  anchor_diet gene    text_x text_y hjust
-  SD          Bmper     16.4   19.0  0.5
-  SD          Cyp17a1    9.1    6.0  0.5
-  SD          Tafa2    -12.0    3.5  0.5
-  SD          Dpy19l3   -5.0   10.5  1
-  WD          Sult1e1   -9.0   -9.0  0.5
-  WD          Slc4a10    8.0    3.5  0.5
-  WD          Clic5     -3.0   14.0  1
-  WD          Meg3      -4.0  -20.8  1
-  WD          Cyp3a11   -5.5    6.5  1
-  WD          Osbpl3     4.0   -6.5  0
-  ")
-  shown <- data[data$labelled, ]
-  manual <- nrow(shown) > 0L && setequal(paste(shown$anchor_diet, shown$gene), paste(placed$anchor_diet, placed$gene))
-  if (manual) {
-    placed <- placed[match(paste(shown$anchor_diet, shown$gene), paste(placed$anchor_diet, placed$gene)), ]
-    placed$anchor_diet <- factor(placed$anchor_diet, levels = levels(data$anchor_diet))
-    placed$context <- shown$context
-    placed$x <- shown$x_end
-    placed$y <- shown$y_end
-    placed$lead_x <- placed$text_x + ifelse(placed$hjust == 1, .5, ifelse(placed$hjust == 0, -.5, 0))
-    placed$lead_y <- placed$text_y - ifelse(placed$hjust == .5, sign(placed$text_y - placed$y) * 1.3, 0)
-    labels$plot_label <- ""
-  }
-  ggplot2::ggplot(data) +
-    ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey66", linetype = "dashed", linewidth = .22) +
-    ggplot2::geom_segment(ggplot2::aes(x_start, y_start, xend = x_end, yend = y_end,
-      colour = context, linetype = arrow_style, alpha = arrow_style), linewidth = .28,
-      arrow = grid::arrow(length = grid::unit(.9, "mm"), type = "closed")) +
-    ggplot2::geom_point(data = endpoints, ggplot2::aes(x, y, colour = context, shape = diet, alpha = arrow_style),
-      fill = "white", size = .95, stroke = .32) +
-    ggrepel::geom_text_repel(data = labels, ggplot2::aes(x, y, label = plot_label, colour = context),
-      size = 6.5 / ggplot2::.pt, family = cf6_revised_font, fontface = "italic", seed = 1607,
-      nudge_x = nudge_x, nudge_y = nudge_y,
-      point.size = .7, point.padding = grid::unit(.4, "mm"), box.padding = grid::unit(.65, "mm"),
-      segment.size = .22, min.segment.length = 0, max.overlaps = Inf,
-      force = 2, force_pull = .5, max.iter = 5000, max.time = Inf, show.legend = FALSE) +
-    {if (manual) list(
-      ggplot2::geom_segment(data = placed, ggplot2::aes(x, y, xend = lead_x, yend = lead_y, colour = context),
-        linewidth = .22),
-      ggplot2::geom_text(data = placed, ggplot2::aes(text_x, text_y, label = gene, colour = context, hjust = hjust),
-        size = 6.5, size.unit = "pt", family = cf6_revised_font, fontface = "italic", show.legend = FALSE))} +
-    ggplot2::scale_colour_manual(values = cf6_revised_colours, name = NULL, breaks = cf6_revised_contexts,
-      labels = cf6_revised_class_key()) +
-    ggplot2::scale_linetype_manual(values = c(solid = "solid", dashed = "22"),
-      limits = c("solid", "dashed"), labels = c("q \u2264 0.05", "q > 0.05"), name = "Direct test") +
-    ggplot2::scale_shape_manual(values = c(SD = 21, WD = 16), name = NULL) +
-    # Selections without a direct diet x sex x zone change recede so the significant ones carry the panel.
-    ggplot2::scale_alpha_manual(values = c(solid = 1, dashed = .4), guide = "none") +
-    ggplot2::scale_x_continuous(breaks = cutpoints, labels = cf6_revised_minus()) +
-    ggplot2::scale_y_continuous(breaks = cutpoints, labels = cf6_revised_minus()) +
-    ggplot2::coord_fixed(xlim = c(-extent, extent), ylim = c(-extent, extent), expand = FALSE) +
-    ggplot2::facet_wrap(~anchor_diet, nrow = 1, drop = FALSE, labeller = ggplot2::as_labeller(c(
-      SD = "Selected on SD \u2192 WD", WD = "Selected on WD \u2192 SD"
-    ))) +
-    # Axis titles as in Figure 5A, which plots the same two statistics.
-    ggplot2::labs(x = expression(bold("Female") ~ "zonation bias (t-value)"),
-      y = expression(bold("Male") ~ "zonation bias (t-value)")) +
-    ggplot2::guides(linetype = ggplot2::guide_legend(order = 1, override.aes = list(alpha = c(1, .4))),
-      shape = ggplot2::guide_legend(order = 2),
-      # The class key is the four coloured words themselves; its keys are blanked so it reads as the
-      # written key of Figure 5H rather than as a third legend of symbols.
-      colour = ggplot2::guide_legend(order = 3, override.aes = list(linetype = 0, shape = NA, alpha = 0))) +
-    cf6_revised_theme() +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7),
-      legend.position = "right", legend.key.width = grid::unit(3, "mm"), legend.title = ggplot2::element_text(size = 7),
-      legend.key.height = grid::unit(2.5, "mm"), legend.spacing.x = grid::unit(.7, "mm"),
-      legend.text = ggtext::element_markdown(size = 7),
-      legend.margin = ggplot2::margin(0, 0, 0, 0, "mm"), panel.spacing.x = grid::unit(2, "mm"))
+  genes <- cf6_revised_genes(data)
+  sexes <- c("Female", "Male")
+  one <- function(sex, sd, wd) data.frame(genes[c("context", "gene", "labelled", "column")],
+    sex = factor(sex, sexes), SD = genes[[sd]], WD = genes[[wd]])
+  lines <- rbind(one("Female", "x_SD", "x_WD"), one("Male", "y_SD", "y_WD"))
+  # Pale colours are mixed with white rather than made transparent, so a line does not show through an open point.
+  pale <- function(colour) grDevices::rgb(t(255 - (255 - grDevices::col2rgb(colour)) * .38), maxColorValue = 255)
+  full <- unname(cf6_revised_colours[lines$context])
+  lines$colour <- ifelse(lines$labelled, full, pale(full))
+  points <- rbind(data.frame(lines, y = lines$SD, fill = "white"), data.frame(lines, y = lines$WD, fill = lines$colour))
+  lines <- lines[order(lines$labelled), ]
+  limits <- c(-23, 23)
+  stopifnot("A zonation t of Figure 6H is outside its axis" = max(abs(points$y)) < 22.5)
+  named <- genes[genes$labelled, ]
+  middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
+  classes <- data.frame(column = as.numeric(middle), label = c("Female PC", "Female PP", "Male PC", "Male PP"),
+    colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
+  # The key goes where the female axis is empty: male-selected genes have no zonation in females.
+  first <- min(genes$column[startsWith(genes$context, "male")])
+  key <- data.frame(column = first + c(.1, 3.3), y = 17, fill = c("white", "black"), label = c("SD", "WD"), sex = factor("Female", sexes))
+  note <- data.frame(column = first - .3, y = 10.5, sex = factor("Female", sexes),
+    label = sprintf("Named: %d of %d genes, q \u2264 0.05", nrow(named), nrow(genes)))
+  text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
+  strips <- stats::setNames(sprintf("<span style='color:%s'>**%s**</span>", GONADAL_COLORS[c("Ovaries", "Testes")], sexes), sexes)
+  ggplot2::ggplot(lines) +
+    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
+    ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
+    ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
+    text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
+    ggplot2::geom_point(data = key, ggplot2::aes(column, y, fill = fill), colour = "black", shape = 21, size = 1.4, stroke = .4) +
+    text(data = key, ggplot2::aes(column + .7, y, label = label), hjust = 0) +
+    text(data = note, ggplot2::aes(column, y, label = label), hjust = 0) +
+    ggplot2::facet_wrap(~sex, ncol = 1, strip.position = "right", labeller = ggplot2::as_labeller(strips)) +
+    ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
+    ggplot2::scale_x_continuous(breaks = named$column, expand = ggplot2::expansion(add = .8),
+      labels = sprintf("<span style='color:%s'>*%s*</span>", cf6_revised_colours[named$context], named$gene)) +
+    ggplot2::scale_y_continuous(breaks = c(-20, -10, 0, 10, 20), labels = msp_sparse_labels(c(-20, 0, 20)), expand = c(0, 0)) +
+    ggplot2::coord_cartesian(ylim = limits, clip = "off") +
+    ggplot2::labs(x = NULL, y = "**Zonation** bias (t-value)") +
+    msp_theme(8) + msp_markdown_titles("y") +
+    ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, angle = 90, hjust = 1, vjust = .5),
+      strip.background = ggplot2::element_blank(), strip.clip = "off",
+      strip.text.y.right = ggtext::element_markdown(size = 8, angle = 270),
+      panel.spacing.y = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
 cf6_revised_plot_d <- function(data) {
