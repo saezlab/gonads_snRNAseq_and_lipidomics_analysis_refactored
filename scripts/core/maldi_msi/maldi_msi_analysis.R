@@ -523,6 +523,17 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   pixels$y <- pixels$y_pixel - stats::ave(pixels$y_pixel, pixels$core, FUN = min)
   pixels$panel <- factor(maldi_core_label(pixels$core, samples), levels = maldi_core_label(order, samples))
   pixels$sex <- samples$sex[match(pixels$core, samples$core)]
+  # Taurocholate is drawn on the inverted grey scale of Figure 4I-J (white = 0, black = the display
+  # maximum), set there by lipid_tile() in scripts/core/maldi_msi/figure_4ij_expt4.py as
+  # 1 - min(value / limit, 1) shown with matplotlib's linear "gray" map. The limits are unchanged
+  # (0 to each core's 99.5th percentile) and are still recorded as taurocholate_display_max in the
+  # S23A source data. The distribution is steeply right-skewed - the median tissue pixel sits at
+  # 6-14% of its core's display maximum, because the brightest taurocholate lies in the bile ducts
+  # and vessels, which the tissue mask excludes - so on the old inferno map almost the whole tile
+  # read as near-black and the ducts were a few bright specks. Inverting the ramp puts that same
+  # mass of pixels at near-white and leaves the ducts as the only ink on the tile. Lowering the
+  # limit or adding gamma was tried and rejected: it darkens the parenchyma and the ducts stop
+  # standing out against it.
   limit <- stats::ave(pixels[[MALDI_TAUROCHOLATE_COLUMN]], pixels$core, FUN = function(v) stats::quantile(v, .995))
   pixels$taurocholate <- pmin(pixels[[MALDI_TAUROCHOLATE_COLUMN]] / limit, 1)
   base <- list(ggplot2::geom_raster(), ggplot2::coord_fixed(expand = FALSE), ggplot2::scale_y_reverse(),
@@ -533,10 +544,15 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
       panel.spacing = grid::unit(1.2, "mm")))
   tc <- ggplot2::ggplot(transform(pixels, row = "Taurocholate\n(m/z 514.28)"), ggplot2::aes(x, y, fill = taurocholate)) + base +
     ggplot2::facet_grid(row ~ panel) +
-    ggplot2::scale_fill_viridis_c(option = "inferno", limits = c(0, 1), breaks = c(0, 1), labels = c("0", "max"),
-      name = "Taurocholate\n(0 to 99.5th percentile)") +
+    ggplot2::scale_fill_gradientn(colours = grDevices::grey(seq(1, 0, length.out = 256)), limits = c(0, 1),
+      breaks = c(0, 1), labels = c("0", "max"), name = "Taurocholate\n(0 to 99.5th percentile)") +
+    # A hairline frame, because the low end of the ramp is white and would otherwise vanish into the page.
+    # The frame has to come from the theme: guide_colourbar's own frame.colour is deprecated in ggplot2 4
+    # and draws only the top and bottom edges.
     ggplot2::guides(fill = ggplot2::guide_colourbar(barwidth = grid::unit(16, "mm"), barheight = grid::unit(1.8, "mm"),
-      title.position = "top", title.theme = ggplot2::element_text(size = 7, family = manuscript_panel_font)))
+      title.position = "top", title.theme = ggplot2::element_text(size = 7, family = manuscript_panel_font),
+      theme = ggplot2::theme(legend.ticks = ggplot2::element_blank(),
+        legend.frame = ggplot2::element_rect(colour = "black", fill = NA, linewidth = .2 / ggplot2::.pt))))
   zones <- dplyr::bind_rows(
     transform(pixels, row = "Cyp2e1 / Cyp2f2\nFISH zones", zone = pixels$fish_zone),
     transform(pixels, row = "Lipid-only\nLeiden zones", zone = pixels$maldi_zone))

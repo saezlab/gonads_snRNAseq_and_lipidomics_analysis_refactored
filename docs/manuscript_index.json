@@ -2700,7 +2700,7 @@
         "data/maldi_msi/expt4/pixels.csv.gz",
         "scripts/core/maldi_msi/derive_expt4_pixels.py"
       ],
-      "note": "Per core: taurocholate (m/z 514.28, bile ducts), the reported Cyp2e1/Cyp2f2 FISH zones and the notebook's Leiden pass-2 zones of the lipid images, oriented without any FISH signal: in every core the cluster farther from the brightest taurocholate pixels is pericentral. This reproduces the stored Leiden zone of every tissue pixel."
+      "note": "Per core: taurocholate (m/z 514.28, bile ducts), the reported Cyp2e1/Cyp2f2 FISH zones and the notebook's Leiden pass-2 zones of the lipid images, oriented without any FISH signal: in every core the cluster farther from the brightest taurocholate pixels is pericentral. This reproduces the stored Leiden zone of every tissue pixel. The taurocholate image is drawn on the inverted grey scale of Figure 4I-J (white = 0, black = the core's 99.5th percentile), which replaced an inferno map on the same limits on 24 December 2026: the median tissue pixel sits at 6-14% of its core's display maximum, because the brightest taurocholate is in the ducts and vessels the tissue mask excludes, so on inferno the tile read as near-black and the ducts as a few bright specks."
     },
     {
       "refs": [
