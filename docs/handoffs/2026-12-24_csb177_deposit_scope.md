@@ -1,0 +1,43 @@
+# csb177: which mice are analysed, and which are deposited
+
+Settled by James, 24 December 2026.
+
+## The roster
+`data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` holds 44 mice in
+eight arms. `pump_status` is `yes` for 38 and `no` for 6; there is no other failure field. All six
+without a pump are male.
+
+| Group | Roster | In Figure S8C-D | Without a pump |
+|---|---|---|---|
+| f_s_v | 6 | 6 | - |
+| f_g_v | 5 | 5 | - |
+| f_g_e | 6 | 6 | - |
+| f_g_t | 6 | 6 | - |
+| m_s_v | 6 | 4 | csb177_19, csb177_26 |
+| m_g_v | 5 | 4 | csb177_35 |
+| m_g_e | 4 | 3 | csb177_31 |
+| m_g_t | 6 | 4 | csb177_29, csb177_37 |
+| **Total** | **44** | **38** | **6** |
+
+Lipidomics was acquired for all 44 (`data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_samples.csv`,
+44 injections, same per-arm counts). The 38 is an analysis set, not what was measured.
+
+## Two rules, and why they differ
+- **Hormone replacement (Figure S8C-D, Table S10): 38 mice.** A mouse in a hormone arm without a
+  pump received no hormone, so it cannot report on hormone replacement.
+- **Vehicle-only analyses (Figures 1C, 2D, 4B, S1C, S7A, S11B; Tables S2 and S11): all 22 vehicle
+  mice**, csb177_19, csb177_26 and csb177_35 included. No hormone was intended for a vehicle mouse,
+  so a missing pump changes nothing about it. csb177_19, _26 and _35 are in the Figure 4B source
+  data by name.
+
+## Deposit: 41 mice
+All 44 except the three hormone-arm mice that lost their pump: **csb177_29, csb177_31 and
+csb177_37**. Those three are in no analysis in the paper.
+
+E-MTAB-17108 currently holds the 22 vehicle mice (sham and gonadectomised). The deposit still to be
+made therefore covers **19 hormone-treated mice**: the 22 hormone-arm animals minus those three.
+
+## The manuscript
+The Methods say only that 38 mice were analysed. The reason is not given, there and nowhere else in
+the manuscript or the reviewer letter (checked 24 December 2026). Table S30 carries the detail, which
+is where a per-panel n belongs.

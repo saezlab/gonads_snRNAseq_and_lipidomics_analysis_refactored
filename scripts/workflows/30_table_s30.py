@@ -164,7 +164,8 @@ gdx_c = Counter(GL[h.split("_", 1)[1]] for h in gl)
 gdx_ids = {h.split("_")[0].replace("-", "_").replace("_0", "_") for h in gl}
 veh_nopump = [s for s in nopump if nopump_grp.get(s, "").endswith("_v") and s in gdx_ids]
 EX_GDX = ("No mouse excluded. NB: " + (", ".join(f"{s} ({nopump_grp[s]})" for s in veh_nopump) if veh_nopump else "XYZ") +
-          " had no/failed osmotic pump and ARE retained here, although the same mice are excluded from the hormone-replacement analysis (S8C-D).")
+          " are recorded without an osmotic pump and ARE retained here, which is the right treatment for a vehicle mouse: no hormone was intended for it. "
+          "The same mice are outside the hormone-replacement analysis (S8C-D).")
 GO = ["F sham", "F GDX", "M sham", "M GDX"]
 C["GDX_LIP"] = dict(ds="Gonadectomy cohort csb177 (sham vs GDX, vehicle arms only), whole-liver bulk lipidomics",
                     pl="Untargeted LC-MS/MS lipidomics", unit="mice", n=fmt(gdx_c, GO) if gl else "XYZ", total=str(len(gl)) if gl else "XYZ",
@@ -187,11 +188,13 @@ if hr:
     C["GDX_HR"] = dict(ds="Gonadectomy + hormone replacement cohort csb177 (8 arms: sham-vehicle, GDX-vehicle, GDX-estradiol, GDX-testosterone per sex)",
                        pl="sci-RNA-seq (S8C) and bulk LC-MS lipidomics (S8D)", unit="mice",
                        n=fmt(hc, order) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)", total=str(len(used)),
-                       ex="6 of 44 mice excluded for failed hormone/vehicle delivery (no pump): " + ", ".join(f"{s} ({nopump_grp[s]})" for s in nopump),
+                       ex="38 of the 44 mice of the roster; the 6 males recorded without a pump at collection are not in S8C-D ("
+                          + ", ".join(f"{s} ({nopump_grp[s]})" for s in nopump) + "). The 3 vehicle mice among them stay in every vehicle-only analysis, "
+                          "because no hormone was intended for them; the 3 hormone-arm mice are in no analysis and are not deposited.",
                        conf=V, ev="data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv (used_in_S8CD)")
 else:
     C["GDX_HR"] = dict(ds="Gonadectomy + hormone replacement cohort", pl="sci-RNA-seq + lipidomics", unit="mice", n="XYZ", total="38",
-                       ex="6 mice with failed hormone delivery", conf=L, ev="Methods")
+                       ex="38 of 44 mice of the roster", conf=L, ev="Methods")
 # Zone-resolved and whole-hepatocyte profiles of the same arms (Workflow 33), counted from the profile rosters
 for k, role, pl in (("GDX_HR_ZON", "gdx_hormone_zonation", "sci-RNA-seq, paired pericentral/periportal hepatocyte pseudobulk per mouse"),
                     ("GDX_HR_PROG", "gdx_hormone_cell_types", "sci-RNA-seq, hepatocyte pseudobulk per mouse (all hepatocytes and by zone)")):
@@ -711,9 +714,9 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "after exclusion of six mice with failed hormone delivery, 38 mice were analyzed",
+    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "38 mice were analyzed",
          "Vehicle-only analyses use 22 mice incl. " + ", ".join(veh_nopump),
-         "The vehicle mice without a pump are excluded from S8C-D (hormone replacement) but retained in all vehicle-only GDX analyses and Fig 4B. Methods state the exclusion only for the hormone-replacement analysis; one rule should be stated.", "medium")
+         "Resolved 24 Dec 2026: the 38 are the hormone-replacement analysis (S8C-D). The 3 vehicle mice without a pump stay in every vehicle-only analysis and in Fig 4B, since no hormone was intended for them. Deposit: 41 mice, all but the 3 hormone-arm mice without a pump.", "info")
 disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S18C, S18D, S24B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
