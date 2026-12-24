@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Assemble full supplementary figures from the checksummed panels in results/figure_panels.
 
-Each figure is one A4 page that places the vector panel PDFs in manuscript order with
-their printed letters. A figure listed in SPLITS is divided into separate,
+Each figure is one page that places the vector panel PDFs in manuscript order with their
+printed letters. A figure listed in SPLITS is divided into separate,
 consecutively numbered figures (every later figure is renumbered and the parts are
 relettered from A); SPLITS is empty since the manuscript adopted that split. A panel without a repository PDF (a schematic drawn in
 Illustrator, other external artwork, or pending data) becomes a labelled grey placeholder, so the layout shows what still
 has to be added by hand. The pages are layout proofs: publication assembly uses
 the individual panels.
+
+The page follows the six main figures rather than a paper size, so a supplementary figure
+and a main figure reach the reader at the same magnification once both are placed at the
+manuscript's column width (measured 24 December 2026 in FCGL_Fig1.ai ... FCGL_Fig6.ai):
+
+  * the page is as wide as their artboard, 612 pt, with their median 6 mm margin, and
+    grows downwards instead of scaling the panels to fit a fixed height, so every panel
+    is placed at 100% unless one is wider than the text block on its own;
+  * the panel letters are their Arial Bold 12 pt, black, set at the panel's top-left
+    corner with the baseline 1 mm below the panel's top edge;
+  * no figure title is drawn, because the manuscript's legend already carries it.
 """
 
 import argparse
@@ -19,12 +30,12 @@ import os
 from pathlib import Path
 import shutil
 import string
+import subprocess
 import tempfile
 import textwrap
 
 import pypdf
 from pypdf import PdfReader, PdfWriter, Transformation
-import reportlab
 
 # This script was written against pypdf 5.4.0. pypdf 6 and 7 added parsing budgets that abort on a
 # PDF whose content streams are long, a defence against hostile files; our own panels trip
@@ -40,23 +51,32 @@ if hasattr(pypdf, "overwrite_configuration"):
         dictionary_maximum_element_count=10_000_000,
     ))
 
-from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-from assemble_manuscript_figures import (COLUMN_GAP, LABEL_FONT, LABEL_SIZE, LETTER_GUTTER, MARGIN, ROW_GAP,
-                                         ROWS)
+from assemble_manuscript_figures import COLUMN_GAP, ROW_GAP, ROWS
 from index_manuscript_replays import INDEX, ROOT
 
 PANEL_ROOT = ROOT / "results/figure_panels"
 OUTPUT = PANEL_ROOT / "full_supp_figures"
-TITLE_FONT = "FigureTitle"
+# Measured 24 December 2026 from the main figures themselves (their %AI3_Cropmarks artboard,
+# their Illustrator link boxes and the text objects of their panel letters); see the module
+# docstring. The artboard is US Letter wide, so the page width is given in points, not mm.
+PAGE_WIDTH = 612
+MARGIN = 6 * mm
+LETTER_FONT = "PanelLetter"
 TEXT_FONT = "PlaceholderText"
-TITLE_SIZE = 12
-TITLE_SPACE = 9 * mm
+LETTER_SIZE = 12
+# Arial sets capitals at .716 of the type size, as manuscript_panel_io.R records, and the
+# main figures drop the baseline 1 mm below the panel's top edge (median of 27 letters,
+# range -2.1 to +8.8 mm). The rest of the capital stands above the panel, so the first row
+# needs that much headroom under the top margin and every later row takes it out of ROW_GAP.
+LETTER_DROP = 1 * mm
+LETTER_RISE = 0.716 * LETTER_SIZE - LETTER_DROP
 PLACEHOLDER = (80 * mm, 55 * mm)
+FONTS = {}  # filled by register_fonts(): the panel letter face and the placeholder text face
 # Manuscript figure -> letter groups that each become their own supplementary figure.
 # Empty since 18 December 2026, when the manuscript itself split old S6, S10, S15 and S17 (19 -> 24 figures).
 SPLITS = {}
@@ -105,14 +125,14 @@ def pack_rows(curated, slots):
     if curated and sorted("".join(ROWS.get(curated, ()))) == sorted(letters):  # a curated row may hold letters out of order (S21)
         by_letter = {slot.letter: slot for slot in slots}
         return [[by_letter[letter] for letter in row] for row in ROWS[curated]]
-    usable = A4[0] - 2 * MARGIN
+    usable = PAGE_WIDTH - 2 * MARGIN
     rows, current, span = [], [], 0
     for slot in slots:
-        need = LETTER_GUTTER + slot.width + (COLUMN_GAP if current else 0)
+        need = slot.width + (COLUMN_GAP if current else 0)
         if current and span + need > usable:
             rows.append(current)
             current, span = [], 0
-            need = LETTER_GUTTER + slot.width
+            need = slot.width
         current.append(slot)
         span += need
     rows.append(current)
@@ -120,25 +140,34 @@ def pack_rows(curated, slots):
 
 
 def fit_page(rows):
-    """Scale each row to the page width, then the whole figure to the page height."""
-    page_width, page_height = A4
-    available = page_height - 2 * MARGIN - TITLE_SPACE
+    """Scale each row to the text block, keeping every panel at 100% unless its row cannot fit.
+
+    Only the width is fixed. A row packed here never overflows, so it is scaled down only when
+    one panel is wider than the text block on its own, or when a curated grouping in ROWS asks
+    for a row that is; the height follows from the rows, because page_height() lets the page grow.
+    """
+    usable = PAGE_WIDTH - 2 * MARGIN
     sized = []
     for row in rows:
-        gap = len(row) * LETTER_GUTTER + (len(row) - 1) * COLUMN_GAP
-        scale = min(1, (page_width - 2 * MARGIN - gap) / sum(slot.width for slot in row))
+        gap = (len(row) - 1) * COLUMN_GAP
+        scale = min(1, (usable - gap) / sum(slot.width for slot in row))
         sized.append((row, scale, scale * max(slot.height for slot in row)))
-    fit = min(1, (available - (len(sized) - 1) * ROW_GAP) / sum(item[2] for item in sized))
-    return [(row, scale * fit, height * fit) for row, scale, height in sized]
+    return sized
 
 
-def place(sized):
-    top = A4[1] - MARGIN - TITLE_SPACE
+def page_height(sized):
+    """As tall as the rows need: the margins, the headroom for the first row's letter and the gaps."""
+    return (2 * MARGIN + LETTER_RISE + sum(height for _, _, height in sized)
+            + (len(sized) - 1) * ROW_GAP)
+
+
+def place(sized, height_of_page):
+    top = height_of_page - MARGIN - LETTER_RISE
     for row_number, (row, scale, height) in enumerate(sized, 1):
         left = MARGIN
         for column, slot in enumerate(row, 1):
             yield row_number, column, slot, left, top, scale
-            left += LETTER_GUTTER + slot.width * scale + COLUMN_GAP
+            left += slot.width * scale + COLUMN_GAP
         top -= height + ROW_GAP
 
 
@@ -158,23 +187,25 @@ def draw_placeholder(drawing, figure, slot, x, y, scale):
     lines = [label, reason, ""] + textwrap.wrap(slot.entry["title"], 38)
     drawing.setFillGray(0.3)
     size = 8 * min(1, scale)
-    drawing.setFont(TEXT_FONT, size)
+    drawing.setFont(FONTS["text"], size)
     start = y + height / 2 + (len(lines) - 1) * size * 0.65
     for number, line in enumerate(lines):
         drawing.drawCentredString(x + width / 2, start - number * size * 1.3, line)
 
 
 def assemble(figure, curated, slots, directory):
+    sized = fit_page(pack_rows(curated, slots))
+    page = (PAGE_WIDTH, page_height(sized))
     labels_pdf = io.BytesIO()
-    drawing = canvas.Canvas(labels_pdf, pagesize=A4, invariant=1)
-    drawing.setFont(TITLE_FONT, TITLE_SIZE)
-    drawing.drawString(MARGIN, A4[1] - MARGIN - TITLE_SIZE, f"Figure {figure}")
+    # The canvas declares its initial font in every page's resources whether or not a glyph is
+    # set in it, so it starts on the panel letters' face and the page carries no unembedded one.
+    drawing = canvas.Canvas(labels_pdf, pagesize=page, invariant=1, initialFontName=FONTS["letter"],
+                            initialFontSize=LETTER_SIZE)
     writer = PdfWriter()
     writer.add_metadata({"/Title": f"Figure {figure}"})
-    sheet = writer.add_blank_page(*A4)
+    sheet = writer.add_blank_page(*page)
     placements = []
-    for row, column, slot, left, top, scale in place(fit_page(pack_rows(curated, slots))):
-        x = left + LETTER_GUTTER
+    for row, column, slot, x, top, scale in place(sized, page[1]):
         y = top - slot.height * scale
         if slot.page is None:
             draw_placeholder(drawing, figure, slot, x, y, scale)
@@ -183,13 +214,13 @@ def assemble(figure, curated, slots, directory):
             sheet.merge_transformed_page(slot.page, Transformation().translate(-float(box.left), -float(box.bottom))
                                          .scale(scale).translate(x, y))
         drawing.setFillGray(0)
-        drawing.setFont(LABEL_FONT, LABEL_SIZE)
-        drawing.drawString(left, top - LABEL_SIZE, slot.letter)
+        drawing.setFont(FONTS["letter"], LETTER_SIZE)
+        drawing.drawString(x, top - LETTER_DROP, slot.letter)
         placements.append((figure, slot.letter, slot.ref, row, column,
                            "panel" if slot.page is not None else "placeholder", slot.entry.get("state", ""),
                            slot.entry["title"], os.path.relpath(slot.source, OUTPUT) if slot.source else "",
                            slot.sha256 or "", x / mm, y / mm, slot.width * scale / mm, slot.height * scale / mm,
-                           scale))
+                           scale, page[0] / mm, page[1] / mm))
     drawing.showPage()
     drawing.save()
     sheet.merge_page(PdfReader(labels_pdf).pages[0])
@@ -227,24 +258,28 @@ def write_index(staging, layout, placements):
         out = csv.writer(stream, lineterminator="\n")
         out.writerow(("figure", "printed_label", "manuscript_reference", "row", "column", "kind", "index_state",
                       "analysis", "source_from_assembly", "source_sha256", "x_mm", "y_mm", "width_mm", "height_mm",
-                      "scale"))
+                      "scale", "page_width_mm", "page_height_mm"))
         for item in placements:
             out.writerow((*item[:10], *(f"{value:.4f}" for value in item[10:])))
     lines = ["# Full supplementary figures", "",
-             "Layout proofs: each PDF is one A4 page with the vector panels from the folder above, in manuscript",
+             "Layout proofs: each PDF is one page with the vector panels from the folder above, in manuscript",
              "order with their printed letters. Any figure listed in SPLITS (none at present) is split into separate,",
              "renumbered figures; the table maps each assembled figure back to its manuscript panels. Panels that",
              "have no repository PDF are grey placeholders. Publication assembly uses the individual panels; rebuild these pages after",
              "any panel changes with", "", "```sh", "python3 scripts/reports/assemble_supplementary_figures.py",
              "```", "",
+             "Each page is as wide as the main figures' artboard (612 pt) and as tall as its panels need, so a",
+             "supplementary figure placed at the manuscript's column width reaches the reader at the same",
+             "magnification as a main figure. The letters are the main figures' Arial Bold 12 pt. No figure title is",
+             "drawn: the manuscript legend carries it.", "",
              f"[Manuscript index]({quote_rel(INDEX)}) · [Panel placement, scale and source hashes](assembly.csv)", "",
-             "| Figure | Panels | Manuscript panels | Scale |", "| --- | --- | --- | --- |"]
+             "| Figure | Panels | Manuscript panels | Page (mm) | Scale |", "| --- | --- | --- | --- | --- |"]
     for figure, original, group, curated in layout:
         mine = [item for item in placements if item[0] == figure]
         letters = "".join(item[1] for item in mine)
         source = original if curated else original + (f"{group[0]}–{group[-1]}" if len(group) > 1 else group)
         lines.append(f"| [Figure {figure}](Figure{figure}.pdf) | {letters} | {source} | "
-                     f"{min(item[14] for item in mine):.0%} |")
+                     f"{mine[0][15]:.0f} × {mine[0][16]:.0f} | {min(item[14] for item in mine):.0%} |")
     lines.extend(["", "## Placeholders", "", "| Panel | Manuscript panel | Index state | Analysis |",
                   "| --- | --- | --- | --- |"])
     for item in placements:
@@ -257,16 +292,38 @@ def quote_rel(target):
     return os.path.relpath(target, OUTPUT).replace(" ", "%20")
 
 
+def register_fonts():
+    """Register Arial, the typeface the main figures set their panel letters in.
+
+    fontconfig resolves it the way the repository's R panels already do, every one of which
+    is drawn with family = "Arial" (manuscript_panel_io.R). fontconfig answers every request
+    with something, so the family it reports is checked. Without Arial the drawing falls back
+    to the base-14 Helvetica-Bold, which shares Arial's metrics, so the letters keep their
+    size and position; the run says which was used.
+    """
+    chosen = {}
+    for key, style, fallback in (("letter", "Bold", "Helvetica-Bold"), ("text", "Regular", "Helvetica")):
+        name = LETTER_FONT if key == "letter" else TEXT_FONT
+        try:
+            matched = subprocess.run(["fc-match", "-f", "%{family}\t%{file}", f"Arial:style={style}"],
+                                     capture_output=True, text=True, check=True).stdout.split("\t")
+        except (OSError, subprocess.SubprocessError):
+            matched = []
+        if len(matched) == 2 and "Arial" in matched[0].split(","):
+            pdfmetrics.registerFont(TTFont(name, matched[1]))
+            chosen[key] = name
+        else:
+            chosen[key] = fallback
+    return chosen
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.parse_args()
     spec = json.loads((ROOT / "docs/manuscript_index.json").read_text(encoding="utf-8"))
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"] if ref.startswith("Fig")}
     figures = sorted((figure for figure in spec["figures"] if figure.startswith("S")), key=lambda f: int(f[1:]))
-    font_dir = Path(reportlab.__file__).parent / "fonts"
-    pdfmetrics.registerFont(TTFont(LABEL_FONT, str(font_dir / "VeraBd.ttf")))
-    pdfmetrics.registerFont(TTFont(TITLE_FONT, str(font_dir / "VeraBd.ttf")))
-    pdfmetrics.registerFont(TTFont(TEXT_FONT, str(font_dir / "Vera.ttf")))
+    FONTS.update(register_fonts())
     manifest = read_manifest()
     try:
         layout = plan(figures, spec)
@@ -288,7 +345,17 @@ def main():
             staging.rename(OUTPUT)
     except (OSError, ValueError) as error:
         parser.error(str(error))
+    shrunk = {}
+    for item in placements:
+        if item[14] < 1:
+            shrunk[item[0]] = min(item[14], shrunk.get(item[0], 1))
+    shrunk = sorted(shrunk.items(), key=lambda item: int(item[0][1:]))
     print(f"Assembled {len(layout)} supplementary figures from {len(figures)} manuscript figures in {OUTPUT}")
+    face = pdfmetrics.getFont(FONTS["letter"]).face.name
+    face = face.decode("latin1") if isinstance(face, bytes) else face
+    print(f"Panel letters in {face} {LETTER_SIZE} pt on a {PAGE_WIDTH:.0f} pt page; "
+          + ("every panel at 100%" if not shrunk else
+             "below 100%: " + ", ".join(f"{figure} {scale:.0%}" for figure, scale in shrunk)))
 
 
 if __name__ == "__main__":

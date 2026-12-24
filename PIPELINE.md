@@ -563,7 +563,7 @@ paired on the last row.
 
 This report reads the current panels in `results/figure_panels/`, checks each
 PDF against `panel_manifest.csv` and places them in manuscript order, with
-panel letters, on one A4 page per figure in
+panel letters, on one page per figure in
 `results/figure_panels/full_supp_figures/`. Since 18 December 2026 every
 manuscript supplementary figure fits one page (old S6, S10, S15 and S17 were
 split, 19 to 24 figures). A figure listed in `SPLITS` in the script would be
@@ -573,14 +573,20 @@ pending data in `docs/manuscript_index.json`) become labelled grey
 placeholders. `assembly.csv` records each placement, scale and source hash.
 The catalog refresh keeps this folder; rerun the report after panels change.
 
+The page follows the six main figures rather than a paper size, measured from
+`FCGL_Fig1.ai` ... `FCGL_Fig6.ai` on 24 December 2026: it is as wide as their
+artboard (612 pt) with their median 6 mm margin, and it grows downwards instead
+of scaling the panels down to a fixed height, so a supplementary panel and a
+main-figure panel are the same size once both are placed at the manuscript's
+column width. The panel letters are their Arial Bold 12 pt, black, at the
+panel's top-left corner. No figure title is drawn: the legend carries it.
+
 ```sh
 python3 scripts/reports/assemble_supplementary_figures.py
 ```
 
 It needs `pypdf` and `reportlab`, at the versions in
-`envs/python_figure_reports.txt`. The pin on `pypdf` is load-bearing: 7.x stops
-on the first panel merge with `LimitReachedError`, so a current pypdf cannot
-rebuild these pages.
+`envs/python_figure_reports.txt`.
 
 ### Batch reproduction and manuscript audit
 
