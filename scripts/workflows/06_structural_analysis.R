@@ -60,6 +60,7 @@ source("scripts/config/datasets.R")
 source("scripts/support_functions.R")
 source("scripts/core/data_loading.R")
 source("scripts/core/structural_analysis.R")
+source("scripts/core/pdf_output_checks.R")
 
 # --root=DIR (added 21 Dec 2026): read lipidomic/ttop_full_list.RData from, and write
 # lipidomic/structural_model/ into, a Workflow 03 --output tree instead of
@@ -488,8 +489,18 @@ if (nrow(lipid_only_results$coefficients) > 0) {
     breaks <- seq(-3, 3, length.out = 101)
   }
 
-  pdf(file.path(structural_dir, "lipid_only_summary_heatmap.pdf"), width = 8, height = 10)
-  pheatmap(
+  summary_heatmap_path <- file.path(structural_dir, "lipid_only_summary_heatmap.pdf")
+
+  pdf(summary_heatmap_path, width = 8, height = 10)
+  # Qualified deliberately. scripts/visualization/heatmaps.R attaches
+  # ComplexHeatmap and is sourced by Workflows 02, 03 and 04, so in any session
+  # that runs more than one workflow an unqualified pheatmap() here resolves to
+  # ComplexHeatmap's version, which draws only when its return value is printed.
+  # Inside this block that value is discarded, the device receives nothing and
+  # the file closes with /Count 0. That is how this PDF was written empty on
+  # 23 December 2026, and how Workflow 04's variance_explained_pheatmap.pdf was
+  # empty for a year (de63f2d, 05c6a89).
+  pheatmap::pheatmap(
     as.matrix(heatmap_data),
     cluster_rows = FALSE,
     cluster_cols = FALSE,
@@ -504,6 +515,10 @@ if (nrow(lipid_only_results$coefficients) > 0) {
     angle_col = "45"
   )
   dev.off()
+
+  # A device closed with nothing drawn on it still writes a valid PDF, so check
+  # the page is there before the file is reported as saved.
+  assert_pdf_has_page(summary_heatmap_path)
 
   cat("  Saved: lipid_only_summary_heatmap.pdf\n")
 }

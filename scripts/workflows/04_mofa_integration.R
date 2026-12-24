@@ -83,6 +83,7 @@ source("scripts/core/multiomics.R")
 source("scripts/core/enrichment_analysis.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/visualization/heatmaps.R")
+source("scripts/core/pdf_output_checks.R")
 
 cat("\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
@@ -557,6 +558,9 @@ if (!is.null(model)) {
              color = colorRampPalette(c("white", "grey45"))(100),
              fontsize_number = 10)
     dev.off()
+    # This file was a valid PDF with no page from December 2025 to December 2026
+    # (05c6a89). Check the page is there before reporting it saved.
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf\n\n")
 
     # Compute gonadal enrichment using decoupleR
@@ -616,6 +620,7 @@ if (!is.null(model)) {
                        cluster_cols = FALSE,
                        display_numbers = TRUE)
     dev.off()
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/gonadal_enrichment_pheatmap.pdf")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/gonadal_enrichment_pheatmap.pdf\n\n")
 
     # Create ComplexHeatmap combining R² + gonadal enrichment
@@ -684,6 +689,7 @@ if (!is.null(model)) {
         width = 10, height = 8)
     draw(ht, padding = unit(c(4, 4, 4, 4), "cm"))
     dev.off()
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/mofa_variance_explained_with_gonadal_enrichment.pdf")
 
     cat("✓ ComplexHeatmap created successfully!\n")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/mofa_variance_explained_with_gonadal_enrichment.pdf\n\n")

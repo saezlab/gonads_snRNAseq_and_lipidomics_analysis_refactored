@@ -330,8 +330,11 @@ magicPlotMaker <- function(df, outpath = ".", targets = NULL, no_pca_label = FAL
   ##                heatmap              ##
   #########################################
   
-  pheatmap(t_complete_df, show_colnames =  FALSE, filename = paste(outpath,"profil_heatmap.pdf", sep = ""), width = width, height = height)
-  pheatmap(cor(complete_df, method = "spearman"), filename = paste(outpath,"correlation_heatmap.pdf", sep = ""), width = width, height = height)
+  # Qualified deliberately: ComplexHeatmap's pheatmap() ignores filename, width
+  # and height, so an unqualified call writes no file at all when that package
+  # happens to be attached.
+  pheatmap::pheatmap(t_complete_df, show_colnames =  FALSE, filename = paste(outpath,"profil_heatmap.pdf", sep = ""), width = width, height = height)
+  pheatmap::pheatmap(cor(complete_df, method = "spearman"), filename = paste(outpath,"correlation_heatmap.pdf", sep = ""), width = width, height = height)
 }
 
 #'\code{makeContrastsAlt}
