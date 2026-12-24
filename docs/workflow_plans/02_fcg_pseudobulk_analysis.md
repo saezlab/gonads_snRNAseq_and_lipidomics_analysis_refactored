@@ -138,8 +138,26 @@ RNA FDR or both use different denominators.
 
 Each contrast names its groups in `scripts/config/contrasts.R`, first minus the
 rest; `makeContrastsAlt()` matches the names against the design columns, so the
-sign does not depend on sample order. Positive logFC means higher in the first
+sign does not depend on sample order. Positive `logFC` means higher in the first
 group.
+
+**The `logFC` column is not a log2 fold change** (established 24 December 2026).
+The fit runs on the Seurat `scale.data` layer written by
+[Workflow 01](01_data_preparation_qc.md), that is on each gene z-scored across
+the 215 pseudobulk profiles, so the coefficient is a difference of mean z-scores
+and its unit is one standard deviation of that gene across profiles. It keeps
+limma's column name, and the saved tables are unchanged, but every panel, table
+header, legend and sentence drawn from it says "difference (SD)" or "difference
+in standardized expression (SD units)". Checked over all 20,123 genes of
+`Testes vs Ovaries` / `Hepatocytes`: max |`logFC` − (mean z of Testes − mean z of
+Ovaries)| = 1.8 × 10⁻¹⁵. Direction, moderated t and FDR are unaffected and the
+gene calls stand; magnitude is not comparable with a fold change (Cyp2b9 reads
+−2.92 here against a voom log2 fold change of −8.30). The zonal matrix behind
+Tables S24 and S27 is on the same scale. The P14 fits of
+[Workflow 19](19_manuscript_cohort_panels.md) are *not*: they run `followup_voom`
+on counts and their `logFC` is a true log2 fold change, as are every `wx_*`,
+`gh_*` and `ca_*` column of [Workflow 25](25_gh_stat5_public_reanalysis.md) and
+every lipid `logFC` in the repository.
 
 1. `gonadal_type` -> `Testes vs Ovaries` (Testes minus Ovaries)
 2. `allosome_type` -> `XY vs XX` (XY minus XX)

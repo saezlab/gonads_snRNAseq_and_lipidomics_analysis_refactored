@@ -267,7 +267,7 @@
         "03",
         "19"
       ],
-      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19."
+      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19. The donor count the schematic prints is 14,546: AusDiab n = 10,339 plus Busselton n = 4,207, the samples of Beyene et al. 2020's sex-versus-lipid model (its Fig. 1/2 legends), as both Google Docs quote it and as data/published/beyene_2020/PROVENANCE.md records it. It is not 14,831, which adds the characterised Busselton participants of the S16 Table (1,976 men + 2,516 women = 4,492) instead of the analysed ones. The panel is hand-made, so the artwork carries the number; FCGL_Fig1.ai printed 14,831 on 24 December 2026."
     },
     {
       "refs": [
@@ -346,7 +346,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
       ],
       "producer": "saved_manuscript_panels",
-      "note": "Per-cell-type PC1 comes from the released scaled pseudobulks. The paired volcano uses saved hepatocyte effects and nominal p values."
+      "note": "Per-cell-type PC1 comes from the released scaled pseudobulks. The paired volcano uses saved hepatocyte effects and nominal p values. Its x axis is a difference of mean per-gene z-scores, in standard deviations across pseudobulk profiles, not a log2 fold change (Workflow 02 fits limma on the Seurat scale.data layer); the axis reads \"Difference (SD)\"."
     },
     {
       "refs": [
@@ -367,7 +367,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
       ],
       "producer": "saved_manuscript_panels",
-      "note": "Per-cell-type PC1 comes from the released scaled pseudobulks. The paired volcano uses saved hepatocyte effects and nominal p values."
+      "note": "Per-cell-type PC1 comes from the released scaled pseudobulks. The paired volcano uses saved hepatocyte effects and nominal p values. Its x axis is a difference of mean per-gene z-scores, in standard deviations across pseudobulk profiles, not a log2 fold change (Workflow 02 fits limma on the Seurat scale.data layer); the axis reads \"Difference (SD)\"."
     },
     {
       "refs": [
@@ -1711,7 +1711,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
       ],
       "producer": "saved_manuscript_panels",
-      "note": "The display orients the saved contrast as XX-testes minus XX-ovaries and uses nominal p values."
+      "note": "The display orients the saved contrast as XX-testes minus XX-ovaries and uses nominal p values. The effect axis is in standard deviations of per-gene z-scored expression, not log2 fold changes."
     },
     {
       "refs": [
@@ -1729,7 +1729,7 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
       ],
-      "note": "The saved sci-RNA-seq contrast is restricted to non-marker genes in the Xenium panel.",
+      "note": "The saved sci-RNA-seq contrast is restricted to non-marker genes in the Xenium panel. The effect axis is in standard deviations of per-gene z-scored expression, not log2 fold changes.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -1825,7 +1825,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7D.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/source_data/FigureS7E.csv"
       ],
-      "note": "Workflow 25 compares the FCG hepatocyte Testes vs Ovaries contrast (Workflow 02) with the authors' processed GEO tables for hepatocyte Stat5a/b knockout (GSE103885), GH pulse in hypophysectomised male liver (GSE93381, GSE93379) and AAV8 STAT5ca (GSE196015): same axis (rho 0.856, 88.9% agreement, n = 451), attenuation without STAT5 (median 32–59% by selection; gonadal 32–37% against chromosomal 1–6%), GH-pulse enrichment (OR 1.74 expression-matched, 2.56 unmatched) and STAT5ca feminisation (OR 13.97, Fisher p = 4.2e-34). Panels are plain renders."
+      "note": "Workflow 25 compares the FCG hepatocyte Testes vs Ovaries contrast (Workflow 02) with the authors' processed GEO tables for hepatocyte Stat5a/b knockout (GSE103885), GH pulse in hypophysectomised male liver (GSE93381, GSE93379) and AAV8 STAT5ca (GSE196015): same axis (rho 0.856, 88.9% agreement, n = 451 genes at FDR < 0.05 and an FCG effect above 1 SD), attenuation without STAT5 (median 32–59% by selection; gonadal 32–37% against chromosomal 1–6%), GH-pulse enrichment (OR 1.74 expression-matched, 2.56 unmatched) and STAT5ca feminisation (OR 13.97, Fisher p = 4.2e-34). Panels are plain renders. Figure S7B's x axis is the FCG effect in standard deviations of per-gene z-scored expression, not a log2 fold change; its y axis and every public-dataset column are genuine log2 fold changes."
     },
     {
       "refs": [
@@ -2119,7 +2119,7 @@
         "scripts/moon/ancillary/render_factor1_manuscript_panels.R",
         "docs/workflow_plans/moon_factor1_manuscript_panels.md"
       ],
-      "note": "Methods sensitivity. Node Jaccard uses the selected four-layer network at 0.75/0.75 as reference. Dots require the signed route to all three PA species."
+      "note": "Methods sensitivity. Node Jaccard uses the selected four-layer network at 0.75/0.75 as reference. A dot marks a cutoff pair whose network keeps a positive directed path from Nr2f1 or Nr4a2 via Rxra and Pld1 to all three PA species (Table S17 column route_retained_all_three_PA); the two selected pairs carry no dot because PA(16:0_18:2) is missing at 0.75/0.75, not because the route is absent. Grey cells are empty networks."
     },
     {
       "refs": [
@@ -3371,7 +3371,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
       ],
-      "note": "Methods source table for S15A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status. TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
+      "note": "Methods source table for S15A. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status in route_retained_all_three_PA (called signed_route_retained before 24 December 2026; the definition is unchanged, and FALSE means \"not to all three PA species\", not \"route absent\"). TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
     },
     {
       "refs": [
@@ -3692,7 +3692,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/TableS32_gh_stat5_public_reanalysis.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/gh_stat5_statistics.csv"
       ],
-      "note": "Per-gene FCG gonadal log2FC and FDR alongside intact and Stat5a/b-knockout male-female log2FC, GH-pulse responses at 30, 90 and 240 min and STAT5ca log2FC for the 17,920 merged genes; summary statistics are in gh_stat5_statistics.csv."
+      "note": "Per-gene FCG gonadal effect and FDR alongside intact and Stat5a/b-knockout male-female log2FC, GH-pulse responses at 30, 90 and 240 min and STAT5ca log2FC for the 17,920 merged genes; summary statistics are in gh_stat5_statistics.csv. The column keeps limma's name fcg_logFC but is a difference of mean per-gene z-scores, in standard deviations, not a log2 fold change; every wx_*, gh_* and ca_* column is a genuine log2 fold change from the authors' processed GEO tables."
     },
     {
       "refs": [
@@ -4382,16 +4382,16 @@
       "15": "5c868d2424ec8f9ad8f7196b93ad0eb1c3ed0a65a822d9fda1b1aa83319285ef",
       "16": "5e5f656d470d70c0d2c7d0aa401c6cb6f83e226fceb7dffdf6f142d1909b5856",
       "17": "4c90d556e301eea99035207950addbfa85167db2458ecaca9c5da83a1f2ddbdc",
-      "18": "fae4c9aa692c4583ee20b3631202596b7df6b8204d86dc69f9a2231a2bf6380c",
+      "18": "d5eea9399bdd5d6ef5ec40cb3b0e3314ebc9f727f4cb1d5262f92b6eafbd022d",
       "19": "294214ba321f4df7d2128d974998003a12fc52c882bc9ca342614df3b2a5456f",
       "23": "4b947665ccaae5bc59a2ea14d79d5f58305a2e2ff1ede42f60a40c4402dcadf7",
       "24": "a3e74ca3ee81f692b6c2a77f0dd51c81be71b7c4d5a1e84770675b59ec7a4356",
-      "25": "8d9723e8f3d7b888dace3db3a038d94f8318275efd2dc53a884dfb8be37c728b",
+      "25": "e3e99a3ad921149cd727ab24c45d703812fc6240ca008c6a456fe2fe1905a5da",
       "26": "a0680e0af34776f22c0b4643ef7971b9ad94d87308a373bcf6bb564fd878ff79",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "507e9e982a61e9818f03fea007026143b9f5f3dd53f8d5d6865dc32b48c9c1fa",
+      "30": "20a1a12fc51176c4b08efc3dbff4160cafc1c21dd6642965c17636c1ccd3120e",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "226e9f8aef8ab9d40a1e247be2e2f11f275ca37ffc7a732e5d21d9380d7cceab",
@@ -4419,11 +4419,11 @@
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "37992edbec487f529755071f34edf5708ba0d7bbe374cb0ec3b974306df9d207",
+      "MOON_MANUSCRIPT": "c41b9c89be240ea15b50d5034c1a21d14935b8a8ea0df3b2dfb9e14eb09a759e",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "b4b208b8a004bcfd541d51934550c634ba56ae25c12a86ef88ce99931d37c540"
+      "saved_manuscript_panels": "8803dd6a329e24a2fb9e57a2f9fc27363393a0d393b11d5a77923698f44e2272"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4437,7 +4437,7 @@
       "scripts/core": "5fba606750e05452db8c8e9dc5732118c4e05b8c2132a17eeb4fe63b56abb626",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
-      "scripts/figures": "dbea22974dbff6124882adef46bdfb1a1669a477c44384a86ad9aaebde64caf1",
+      "scripts/figures": "28ec63a2cdae7050e56f4de7e2878a29e35a58c3398e19241215fbb2ced0651b",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
       "scripts/maintenance": "9f53ac2782e0ff7721e7a1de624ac1b6185653e44599aadbb966db12674b326e",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",

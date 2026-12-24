@@ -255,13 +255,13 @@ moon_ms_grid_plot <- function(grid) {
       ## so 5.9 -> 7 is the one change in the pass that could overflow its tiles.
       ## cosmosR 1.21.2 is not installed, so S15A could not be re-rendered here.
       size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
-    ggplot2::geom_point(data = all[all$signed_route_retained, ], ggplot2::aes(colour = text),
+    ggplot2::geom_point(data = all[all$route_retained_all_three_PA, ], ggplot2::aes(colour = text),
       position = ggplot2::position_nudge(x = .33, y = .32), size = .34) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::facet_grid(rows = ggplot2::vars(depth), cols = ggplot2::vars(metric), switch = "y") +
     ggplot2::labs(x = "Secondary cutoff", y = "Primary cutoff",
       caption = paste("Jaccard reference is 4 layers at 0.75 / 0.75. Outlines mark the selected cutoffs.",
-        "Dots mark the signed route. Grey cells are empty networks.", sep = "\n")) +
+        "Dots mark a signed route to all three PA species. Grey cells are empty networks.", sep = "\n")) +
     ggplot2::theme_minimal(base_size = 7.3, base_family = manuscript_panel_font) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), strip.placement = "outside",
       panel.spacing.x = grid::unit(1.8, "mm"), panel.spacing.y = grid::unit(1.5, "mm"),
