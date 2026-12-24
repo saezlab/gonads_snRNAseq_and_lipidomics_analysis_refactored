@@ -97,10 +97,12 @@ cf6_revised_plot_c <- function(data) {
   one <- function(sex, sd, wd) data.frame(genes[c("context", "gene", "labelled", "column")],
     sex = factor(sex, sexes), SD = genes[[sd]], WD = genes[[wd]])
   lines <- rbind(one("Female", "x_SD", "x_WD"), one("Male", "y_SD", "y_WD"))
-  # Pale colours are mixed with white rather than made transparent, so a line does not show through an open point.
-  pale <- function(colour) grDevices::rgb(t(255 - (255 - grDevices::col2rgb(colour)) * .38), maxColorValue = 255)
-  full <- unname(cf6_revised_colours[lines$context])
-  lines$colour <- ifelse(lines$labelled, full, pale(full))
+  # Every gene is drawn at full strength (James, 24 December 2026: "because we are already using shades of red
+  # and blue the transparency is confusing. all 100% opacity please"). The panel already spends red and blue on
+  # sex and their light and dark shades on zone, so a third strength of the same hues was read as a fourth
+  # variable rather than as significance. Significance moves to the black stars below, which are achromatic and
+  # therefore cannot be confused with any of the four classes.
+  lines$colour <- unname(cf6_revised_colours[lines$context])
   points <- rbind(data.frame(lines, y = lines$SD, fill = "white"), data.frame(lines, y = lines$WD, fill = lines$colour))
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
@@ -108,14 +110,22 @@ cf6_revised_plot_c <- function(data) {
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
   classes <- data.frame(column = as.numeric(middle), label = c("Female PC", "Female PP", "Male PC", "Male PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
-  # Gene names: italic in the class colour, bold for a direct diet x sex x zone interaction.
+  # Gene names: italic in the class colour, bold for a direct diet x sex x zone interaction. These asterisks are
+  # markdown, not glyphs: one pair is italic and three pairs are bold italic. Nothing of them is printed.
   star <- ifelse(genes$labelled, "***", "*")
+  # The one printed star, black, in the gap between the two panels, over every gene whose direct diet x sex x zone
+  # BH q is 0.05 or less. It is anchored to the foot of the upper panel with vjust, not to a y value, so it keeps
+  # its place in the gap whatever height the two panels end up with. An asterisk's ink sits at the top of its line
+  # box, so vjust = 1 drops the ink just clear of the panel and leaves the baseline below it unused.
+  stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
+  stopifnot("Figure 6H marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
   ggplot2::ggplot(lines) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
     ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
     text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
+    text(data = stars, ggplot2::aes(column, y = limits[1], label = "*"), colour = "black", vjust = 1) +
     # The rows carry no names (James, 24 December 2026); the legend says females are on top.
     ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
@@ -127,7 +137,7 @@ cf6_revised_plot_c <- function(data) {
     msp_theme(8) +
     ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, angle = 90, hjust = 1, vjust = .5),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
-      panel.spacing.y = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
+      panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
 cf6_revised_plot_d <- function(data) {
