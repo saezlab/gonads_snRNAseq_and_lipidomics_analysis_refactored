@@ -1917,7 +1917,7 @@
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_neg.txt",
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_pos.txt"
       ],
-      "note": "The 38-mouse fit uses the verified full-precision MS-DIAL merge. It tests 1,207 lipids after removing internal standards."
+      "note": "The 38-mouse fit uses the verified full-precision MS-DIAL merge. It tests 1,129 lipids after removing internal standards."
     },
     {
       "refs": [
@@ -3094,7 +3094,7 @@
         "scripts/reports/cohort_panels_xo.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv"
       ],
-      "note": "Workflow 19 regenerates the 942 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
+      "note": "Workflow 19 regenerates the 798 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
     },
     {
       "refs": [
@@ -4214,7 +4214,7 @@
         "03",
         "04"
       ],
-      "role": "Revision control: how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1); each knockdown is cross-scored against all 769 global and all 173 sex-polarised zonation gene-lipid sets, the 5 x 5 design matrix takes each column from the nominating network, and the own-gene cell is tested against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its \"133 of 173 networks\" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md."
+      "role": "Revision control: how gene-specific the siRNA lipid responses are. The round-2 round was designed against both the Figure 3 network (Cyp2b9, Cyp2c38, Cyp2d9) and the Figure 5 network (Mtmr11, Sult3a1); each knockdown is cross-scored against all 766 global and all 173 sex-polarised zonation gene-lipid sets, the 5 x 5 design matrix takes each column from the nominating network, and the own-gene cell is tested against a 10,000-draw lipid-label permutation null. Reproduces the manuscript's own cross-scores and its \"131 of 173 networks\" statement. No panel or supplementary table of its own; outputs in results/revision_controls/task01_knockdown_cross_scoring with the Task 1 section of results/revision_controls/REPORT.md."
     },
     {
       "workflows": [
@@ -4350,7 +4350,7 @@
         "03",
         "05"
       ],
-      "role": "Revision control, Task 48: where the shared si-Mtmr11 / si-Cyp2d9 lipid axis comes from, before the conceded non-specificity of the si-Mtmr11 response is framed as convergent biology. A seed artefact and a batch effect are both excluded on prespecified rules. The axis is real and reproducible but belongs to transfection rather than to either gene: in the 25 March round, duplexes against Abcb1a, Kitl and Mindy3 produce the same axis, si-Mindy3 correlating with si-Mtmr11 at r = 0.87. All 173 sex-polarised zonation networks share exactly the same 345 lipids, one distinct membership set, worth an effective 5.8 independent networks, so \"133 of 173\" is far beyond either permutation null yet is not 133 independent findings. The round-2 lipidomics carries no extraction batch, plate position or injection order anywhere in the repository, so the three tests that need those fields are written as NA / NOT RUN rather than approximated. No panel or supplementary table of its own."
+      "role": "Revision control, Task 48: where the shared si-Mtmr11 / si-Cyp2d9 lipid axis comes from, before the conceded non-specificity of the si-Mtmr11 response is framed as convergent biology. A seed artefact and a batch effect are both excluded on prespecified rules. The axis is real and reproducible but belongs to transfection rather than to either gene: in the 25 March round, duplexes against Abcb1a, Kitl and Mindy3 produce the same axis, si-Mtmr11 correlating with those five unrelated arms at a median r of 0.72. All 173 sex-polarised zonation networks share exactly the same 325 lipids, one distinct membership set, worth an effective 5.7 independent networks, so \"131 of 173\" is far beyond either permutation null yet is not 131 independent findings. The round-2 lipidomics carries no extraction batch, plate position or injection order anywhere in the repository, so the three tests that need those fields are written as NA / NOT RUN rather than approximated. No panel or supplementary table of its own."
     }
   ],
   "code_snapshot": {
