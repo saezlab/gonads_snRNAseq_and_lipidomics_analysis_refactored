@@ -1,0 +1,4 @@
+contrast,formula,what_it_is,a_positive_effect_means,genes_tested,genes_at_bh_q_at_most_0.05
+diet_sex,(DS_PC + DS_PP)/2,"diet x sex, averaged over the two zones",the Western-minus-standard diet change is more positive in males than in females,18680,148
+diet_zone,(DZ_female + DZ_male)/2,"diet x zone, averaged over the two sexes",the Western-minus-standard diet change is more positive periportally than pericentrally,18680,332
+diet_sex_zone,DS_PP - DS_PC = DZ_male - DZ_female,diet x sex x zone,the diet x sex interaction is more positive periportally than pericentrally,18680,133

@@ -1033,7 +1033,7 @@ Fit current diet models directly from the expanded-marker zone profiles and live
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S25A](../results/current_panels.md#figs25a), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d), [Figure S25E](../results/current_panels.md#figs25e).
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6B](../results/current_panels.md#fig6b), [Figure 6C](../results/current_panels.md#fig6c), [Figure 6D](../results/current_panels.md#fig6d), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6I](../results/current_panels.md#fig6i), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S25A](../results/current_panels.md#figs25a), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d), [Figure S25E](../results/current_panels.md#figs25e), [Table S33](../results/current_panels.md#tables33).
 
 **Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
 
@@ -1087,7 +1087,7 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 
 **Manuscript sections** — [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S25B](../results/current_panels.md#figs25b), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d).
+**Manuscript references** — [Figure 6A](../results/current_panels.md#fig6a), [Figure 6F](../results/current_panels.md#fig6f), [Figure 6G](../results/current_panels.md#fig6g), [Figure 6H](../results/current_panels.md#fig6h), [Figure 6J](../results/current_panels.md#fig6j), [Figure 6K](../results/current_panels.md#fig6k), [Figure S25B](../results/current_panels.md#figs25b), [Figure S25C](../results/current_panels.md#figs25c), [Figure S25D](../results/current_panels.md#figs25d), [Table S33](../results/current_panels.md#tables33).
 
 **Supporting role** — Model caches and direct factorial tests for the diet section. Their full presentation modes preserve earlier analyses and layouts. See [section 06](../results/current_panels.md#section-06).
 
@@ -1105,6 +1105,7 @@ Extend14 cache with direct diet interactions; optional four-panel presentation
 | Direct model evidence | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/diet_analysis.rds`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/provenance_sha256.csv`<br>`registry:current_root → results/current` | full or --models-only |
 | Four-panel alternative | `<output>/panels/`<br>`<output>/source_data/`<br>`<output>/panel_manifest.csv` | full or saved --plot-only |
 | Figures 6G, S25C and S25D with their tables | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/`<br>`registry:current_root → results/current` | scripts/reports/cf453_sex_bias_by_diet.R, after this workflow |
+| Table S33: the three primary interaction contrasts, per gene | `results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_definitions.csv`<br>`results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_weights.csv`<br>`registry:current_root → results/current` | scripts/reports/cf453_diet_gene_interaction_table.py --output=FRESH_DIR, after this workflow; re-exports tables/overview.csv verbatim and refits nothing |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -1121,7 +1122,7 @@ Rscript scripts/workflows/15_cf453_diet_impact_figure6.R --models-only --parent=
 - Public clone must regenerate ignored14/15 caches.
 - --plot-only ignores parent choice for loading: reads output/diet_analysis.rds.
 
-**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_lipid_response_pathology.R](../scripts/reports/cf453_lipid_response_pathology.R), [scripts/reports/cf453_sex_bias_by_diet.R](../scripts/reports/cf453_sex_bias_by_diet.R), [scripts/reports/cf453_study_design_panel.R](../scripts/reports/cf453_study_design_panel.R).
+**Code checked:** [scripts/core/cf453_diet_impact.R](../scripts/core/cf453_diet_impact.R), [scripts/config/analysis_release.R](../scripts/config/analysis_release.R), [scripts/reports/cf453_diet_gene_interaction_table.py](../scripts/reports/cf453_diet_gene_interaction_table.py), [scripts/reports/cf453_lipid_response_pathology.R](../scripts/reports/cf453_lipid_response_pathology.R), [scripts/reports/cf453_sex_bias_by_diet.R](../scripts/reports/cf453_sex_bias_by_diet.R), [scripts/reports/cf453_study_design_panel.R](../scripts/reports/cf453_study_design_panel.R).
 
 
 ## Workflow 16

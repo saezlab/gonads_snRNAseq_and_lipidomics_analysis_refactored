@@ -2360,6 +2360,18 @@
             "current_root"
           ],
           "mode": "scripts/reports/cf453_sex_bias_by_diet.R, after this workflow"
+        },
+        {
+          "name": "Table S33: the three primary interaction contrasts, per gene",
+          "paths": [
+            "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv",
+            "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_definitions.csv",
+            "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_weights.csv"
+          ],
+          "registry_keys": [
+            "current_root"
+          ],
+          "mode": "scripts/reports/cf453_diet_gene_interaction_table.py --output=FRESH_DIR, after this workflow; re-exports tables/overview.csv verbatim and refits nothing"
         }
       ],
       "calls": [],
@@ -2380,6 +2392,7 @@
       "evidence": [
         "scripts/core/cf453_diet_impact.R",
         "scripts/config/analysis_release.R",
+        "scripts/reports/cf453_diet_gene_interaction_table.py",
         "scripts/reports/cf453_lipid_response_pathology.R",
         "scripts/reports/cf453_sex_bias_by_diet.R",
         "scripts/reports/cf453_study_design_panel.R"
