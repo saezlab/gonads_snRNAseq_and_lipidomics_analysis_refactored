@@ -1438,7 +1438,7 @@
         "scripts/reports/cohort_panels_xo.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
       ],
-      "note": "Workflow 19 refits XO minus XX from the two curated TIC archives and verifies the shared roster of 14 XO and 10 XX. It plots the 698 matched lipids against the saved Workflow 03 XY minus XX contrast."
+      "note": "Workflow 19 refits XO minus XX from the two curated TIC archives and verifies the shared roster of 14 XO and 10 XX. It plots the 609 matched lipids against the saved Workflow 03 XY minus XX contrast."
     },
     {
       "refs": [
@@ -2051,7 +2051,7 @@
         "scripts/reports/csb334_elovl_arm_depletion.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
       ],
-      "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 744 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 445 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
+      "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 758 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 458 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
     },
     {
       "refs": [
@@ -2200,7 +2200,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS16A_source_data.csv",
         "results/figure_panels/FigureS16/FigureS16A.pdf"
       ],
-      "note": "Median log2 change against control and number of lipids at FDR < 0.05 per class and arm, over 799 lipids (scripts/reports/csb336_lipidomics_fit.R). The arms share a large transfection response, so the panel does not show arm-specific effects; csb336_prespecified_readouts.csv holds those tests.",
+      "note": "Median log2 change against control and number of lipids at FDR < 0.05 per class and arm, over 803 lipids (scripts/reports/csb336_lipidomics_fit.R). The arms share a large transfection response, so the panel does not show arm-specific effects; csb336_prespecified_readouts.csv holds those tests.",
       "producer": "07"
     },
     {
@@ -2592,7 +2592,7 @@
         "scripts/reports/cohort_panels_sorted_inferred.R",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21D_inferred_zone_summary.csv"
       ],
-      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 46 of 112 genes agree (41.1%), null 40.2% (95% range 30.4–50.9%), permutation p = 0.93; no gene class departs from its null."
+      "note": "Workflow 19 computes, for each of ten mice, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids and tests the sex × zone interaction (five female, five male; pooled t-test and exact relabelling test). The lipidome-wide relative fits are kept as source tables. Its source tables are published in the section 04 sorted_fractions folder (rerun 12 December 2026, byte-identical). The right-hand part (added 13 December 2026) tests whether Figure 5 partner lipids are measured in their gene's zone in the sorted fractions: 37 of 107 genes agree (34.6%), null 40.2% (95% range 29.9–51.4%), permutation p = 0.371, over 292 of 520 matched Figure 5 lipids; no gene class departs from its null."
     },
     {
       "refs": [
@@ -2611,7 +2611,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS21E_sorted_maldi_summary.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
-      "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 125 unflagged Experiment 4 ions (103 primary): Spearman rho 0.23 (p = 0.009); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.026). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
+      "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 126 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.0076); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.024). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
     },
     {
       "refs": [
@@ -3094,7 +3094,7 @@
         "scripts/reports/cohort_panels_xo.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv"
       ],
-      "note": "Workflow 19 regenerates the 798 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
+      "note": "Workflow 19 regenerates the 799 TIC lipid fits, their BH-adjusted p values, the FCG species matches and the BMIS sensitivity columns. All rows agree with the 8 December reference. A 12 December 2026 rerun is tracked in the section supplementary_tables folder with its input hashes; its panel is byte-identical to the canonical render."
     },
     {
       "refs": [
@@ -3673,7 +3673,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
-      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 688 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S17C). The paired RNA is Table S21."
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 700 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S17C). The paired RNA is Table S21."
     },
     {
       "refs": [
@@ -4370,7 +4370,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "ff13ff67280dd6096a60c4a72129d1a0e9a6c942f06c67719a491e6a89c78428",
-      "07": "43dddf262f43695337e491bc3ad0d4676fbacadb7c52eb30b41f300fe453b6c7",
+      "07": "4013695632326c4536fddabc9ba448f3475869164e82db5c0420c36544afdcea",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4391,11 +4391,11 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "20a1a12fc51176c4b08efc3dbff4160cafc1c21dd6642965c17636c1ccd3120e",
+      "30": "377c34d4fa68c1894c00353d9c0a3eeabe4d37aa7eeb363934e59489cca44f87",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "226e9f8aef8ab9d40a1e247be2e2f11f275ca37ffc7a732e5d21d9380d7cceab",
-      "34": "336cc3d22a082bcb8c10923f87d001a5ff3cacc67671d68eea01ddc4672d849e",
+      "34": "e7b4fea6fe770eefcbe0a27f2b1587f31aa128625dd6c70f66519e0bc637eca5",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
       "36": "628c76967bc5e222cbe1c24b0c38ae00003620c6580c3291369f9e16013311a3",
@@ -4411,7 +4411,7 @@
       "46": "76f6a1c470cc11a5e430fcbec6312e30f8565297a88010e6bac9cc58801b0263",
       "47": "098222f3b00fe7dd283e2a82c3302f262342620422508b1ca023b0ac2db8e7a0",
       "48": "ab3e01d8790766a9da242e6f89e2ca43c085ef833e3cd553f084fa6f3bb9d8f0",
-      "49": "239c750d8f247c7b9e5806074f945068f7516cc6d38656c7df2c2b984e0c21a3",
+      "49": "01a65aa14b551d67ee1ddf3fa4e1cb44b3a34c51425093d233d504dc739315be",
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
@@ -4443,7 +4443,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "9f0415babb86b157b3d71de104c28bfdcaacfbb800a75012bd575c95e57a8178",
+      "scripts/reports": "72db4f4d367a8088a4bce43008e69d5f119ebe1e047ef42797744fa4b501b00b",
       "scripts/runners": "ae758172f0157b83a75a8df0314c26de111ff3678e00d7c79f32217b8d60d7a9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
