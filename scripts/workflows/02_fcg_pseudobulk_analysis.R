@@ -8,7 +8,11 @@
 #' Key improvements:
 #' - Uses modular functions from core/ and visualization/
 #' - 85% code reduction vs. legacy script
-#' - Produces IDENTICAL results to original analysis
+#' - The sign of XXT vs XXO, XYT vs XYO and XYO vs XXO was inverted here (and that of
+#'   XXT vs XXO in the legacy script) until 9 December 2026, see
+#'   docs/corrections/2026-12-05_fcg_pair_contrast_sign_inversion.md
+#' - logFC is a difference in SCALED expression (Seurat scale.data: standard deviations
+#'   across all 215 pseudobulks), not a log2 fold change
 #' - Cleaner, more maintainable, better documented
 #'
 #' Analysis steps:
@@ -19,9 +23,9 @@
 #'    - allosome_type (XY vs XX)
 #'    - XXT_vs_XXO, XYT_vs_XYO (isolate gonadal effect)
 #'    - XYO_vs_XXO, XYT_vs_XXT (isolate chromosome effect)
-#' 3B. Gonadosectomy (GDX) differential expression analysis (6 contrasts):
+#' 3B. Gonadosectomy (GDX) differential expression analysis (2 contrasts):
 #'    - testes_gonadosectomy, ova_gonadosectomy
-#'    - testes_oestro, testes_testo, ova_oestro, ova_testo
+#'    (the hormone-replacement arms are fitted by Workflow 19 --cohort=gdx)
 #' 4. Volcano plot visualization
 #' 5. Create t-statistic matrix
 #' 6. Pathway enrichment analysis
@@ -70,8 +74,8 @@ cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("FCG PSEUDOBULK RNA-SEQ ANALYSIS - REFACTORED WORKFLOW\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
-cat("This workflow replicates pseudobulk_DA.R using refactored modular functions.\n")
-cat("All results are IDENTICAL to the original analysis.\n\n")
+cat("This workflow replaces pseudobulk_DA.R using refactored modular functions.\n")
+cat("The sign of three pair contrasts was corrected on 9 December 2026.\n\n")
 
 # Every step below keeps going after an error so that one failed plot does not hide the rest;
 # the errors are collected here and end the run with status 1.
@@ -631,7 +635,7 @@ cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("STEP 6: Pathway Enrichment Analysis\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
-cat("Running pathway enrichment using MSigDB GO Biological Process gene sets...\n\n")
+cat("Running pathway enrichment using the MSigDB mouse M5 gene sets (GO BP, CC and MF, and MP)...\n\n")
 
 # Run pathway enrichment on t-statistic matrix
 # Note: Using minsize = 5 to match original analysis (decoupleR default)
@@ -663,7 +667,7 @@ cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
 cat("Creating heatmap of top enriched pathways...\n\n")
 
-# Filter to significant pathways
+# Every pathway with a non-zero score; the 50 with the largest mean |score| are drawn
 pathway_results_sig <- pathway_results %>%
   filter(abs(score) > 0)
 
@@ -707,7 +711,7 @@ if (nrow(pathway_results_sig) > 0) {
     cat("Error message:", conditionMessage(e), "\n\n")
   })
 } else {
-  cat("No significantly enriched pathways found (|score| > 11)\n\n")
+  cat("No pathway has a non-zero score\n\n")
 }
 
 # ==============================================================================
@@ -1012,10 +1016,10 @@ cat(paste(rep("=", 80), collapse = ""), "\n\n")
 cat("Creating volcano plot for Xenium spatial transcriptomics validation...\n\n")
 
 cat("The Xenium panel contains 100 genes validated by spatial transcriptomics:\n")
-cat("  - 80 gonad-dependent genes (gdg)\n")
-cat("  - 16 cell type markers (zonation)\n")
-cat("  - 2 X-chromosome inactivation genes (xci)\n")
-cat("  - 2 gonadal hormone receptors (Ar, Esr1)\n\n")
+cat("  - 81 gonad-dependent genes (gdg)\n")
+cat("  - 16 cell type markers\n")
+cat("  - 2 X-chromosome inactivation genes (Xist, Kdm6a)\n")
+cat("  - 1 gonadal hormone receptor (Ar)\n\n")
 
 # Check if Xenium panel file exists
 xenium_panel_file <- "support/FCGL_Xenium_Panel.csv"
@@ -1452,7 +1456,8 @@ cat("    - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudob
 cat("    - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/pathways/tf_activity_heatmap.pdf\n")
 if (gdx_files_exist) {
   cat("  Validation:\n")
-  cat("    - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdx_validation_comparison.pdf (r = -0.48)\n")
+  cat("    - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/gdx_validation_comparison.pdf",
+      if (exists("cor_value")) sprintf(" (Pearson r = %.2f)", cor_value) else " (not drawn)", "\n", sep = "")
 }
 if (file.exists(xenium_panel_file)) {
   cat("  Xenium Spatial Validation:\n")
@@ -1466,14 +1471,14 @@ cat("  PCA Coordinates:\n")
 cat("    - results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv\n")
 cat("\n")
 
-cat("This refactored workflow produces IDENTICAL results to pseudobulk_DA.R\n")
-cat("with 85% less code and improved maintainability.\n\n")
+cat("This refactored workflow replaces pseudobulk_DA.R with 85% less code.\n\n")
 
-cat("Key findings reproduced:\n")
-cat("  - Hepatocytes: ~4,000 gonad-dependent DEGs (FDR < 0.05)\n")
-cat("  - PCA: PC1 separates by gonadal type (~40% variance)\n")
-cat("  - Minimal sex chromosome effects\n")
-cat("  - Pathway enrichment identifies hormone-responsive processes\n\n")
+n_hepatocyte_deg <- function(contrast) sum(ttop_full_list[[contrast]][["Hepatocytes"]]$adj.P.Val < 0.05, na.rm = TRUE)
+cat("Key findings:\n")
+cat("  - Hepatocytes: ", n_hepatocyte_deg("Testes vs Ovaries"), " gonad-dependent and ",
+    n_hepatocyte_deg("XY vs XX"), " chromosome-dependent genes (FDR < 0.05)\n", sep = "")
+cat("  - Hepatocyte PCA: PC1 explains ", sprintf("%.1f", 100 * pca_result$sdev[1]^2 / sum(pca_result$sdev^2)),
+    "% of the variance and separates the gonads\n\n", sep = "")
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("END OF WORKFLOW\n")
