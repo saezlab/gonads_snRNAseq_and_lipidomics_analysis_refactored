@@ -48,9 +48,9 @@ render_factor1_manuscript_panels <- function(args = commandArgs(TRUE)) {
   nodes <- moon_ms_display_nodes(replays, network, lipids, assert_display_set = assert_route)
   metrics <- grid$metrics
   print(metrics[metrics$selected, c("layers", "primary", "secondary", "edges", "nodes", "upstream_tfs",
-    "observed_lipids", "signed_route_retained", "node_jaccard_vs_4_layer_reference")], row.names = FALSE)
+    "observed_lipids", "route_retained_all_three_PA", "node_jaccard_vs_4_layer_reference")], row.names = FALSE)
   message("Verified ", nrow(metrics), " grid pairs and two selected signed networks. ",
-    sum(metrics$signed_route_retained), " grid pairs retain the signed Nr2f1/Nr4a2–Rxra–Pld1–PA route.")
+    sum(metrics$route_retained_all_three_PA), " grid pairs retain the signed Nr2f1/Nr4a2–Rxra–Pld1–PA route to all three PA species.")
   if (validate) return(invisible(NULL))
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)

@@ -78,3 +78,17 @@ tracked in `../TASKS.md` under **moon-rerun**, not here.
 
 The route condition itself was never relaxed and the cutoff was never lowered. PA(16:0_18:2)
 returns at primary 0.50; that is a sensitivity statement in Table S17, not the selected fit.
+
+## Addendum, 24 December 2026: the column was renamed, not redefined
+
+The error message and the code references above name `signed_route_retained`.
+That column is called `route_retained_all_three_PA` from 24 December 2026, in
+Table S17 and in `scripts/moon/lib/manuscript_panel_data.R`, because two readers
+in one night read `FALSE` on the two selected rows as "the MOON route the paper
+reports is not retained". It means "not to all three PA species": the route runs
+Nr2f1/Nr4a2 → Rxra → Pld1 → PA(16:1_18:2) and PA(18:1_18:2), and only
+PA(16:0_18:2) is missing at 0.75/0.75. Nothing above is withdrawn and no
+definition, cutoff or number changed: a re-render gives a Table S17 whose body
+is byte-identical and whose header differs in that one token, Figure S14B is
+pixel-identical, and Figure S15A differs only in its caption line, which now
+reads "Dots mark a signed route to all three PA species."
