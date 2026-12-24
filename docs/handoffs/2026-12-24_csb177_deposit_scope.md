@@ -22,13 +22,15 @@ without a pump are male.
 Lipidomics was acquired for all 44 (`data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_samples.csv`,
 44 injections, same per-arm counts). The 38 is an analysis set, not what was measured.
 
-## Two rules, and why they differ
+## Two rules, and why they differ (James, 24 December 2026)
+Males housed in groups removed one another's osmotic pumps, so a missing pump marks a disturbed
+animal as well as an undelivered hormone.
 - **Hormone replacement (Figure S8C-D, Table S10): 38 mice.** A mouse in a hormone arm without a
   pump received no hormone, so it cannot report on hormone replacement.
 - **Vehicle-only analyses (Figures 1C, 2D, 4B, S1C, S7A, S11B; Tables S2 and S11): all 22 vehicle
   mice**, csb177_19, csb177_26 and csb177_35 included. No hormone was intended for a vehicle mouse,
-  so a missing pump changes nothing about it. csb177_19, _26 and _35 are in the Figure 4B source
-  data by name.
+  so a missing pump changes nothing about it, and the comparison controls for the surgery.
+  csb177_19, _26 and _35 are in the Figure 4B source data by name.
 
 ## Deposit: 41 mice
 All 44 except the three hormone-arm mice that lost their pump: **csb177_29, csb177_31 and
@@ -38,6 +40,6 @@ E-MTAB-17108 currently holds the 22 vehicle mice (sham and gonadectomised). The 
 made therefore covers **19 hormone-treated mice**: the 22 hormone-arm animals minus those three.
 
 ## The manuscript
-The Methods say only that 38 mice were analysed. The reason is not given, there and nowhere else in
-the manuscript or the reviewer letter (checked 24 December 2026). Table S30 carries the detail, which
-is where a per-panel n belongs.
+Both rules and the reason are stated in the Methods and nowhere else in the paper (James, 24
+December 2026: "that kind of detail can easily be in the Methods and nowhere else"). Legends,
+Results and Table S30 carry only the n; Table S30's exclusion cells point to the Methods.

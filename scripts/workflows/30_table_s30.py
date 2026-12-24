@@ -163,9 +163,7 @@ GL = {"f_s_v": "F sham", "f_g_v": "F GDX", "m_s_v": "M sham", "m_g_v": "M GDX"}
 gdx_c = Counter(GL[h.split("_", 1)[1]] for h in gl)
 gdx_ids = {h.split("_")[0].replace("-", "_").replace("_0", "_") for h in gl}
 veh_nopump = [s for s in nopump if nopump_grp.get(s, "").endswith("_v") and s in gdx_ids]
-EX_GDX = ("No mouse excluded. NB: " + (", ".join(f"{s} ({nopump_grp[s]})" for s in veh_nopump) if veh_nopump else "XYZ") +
-          " are recorded without an osmotic pump and ARE retained here, which is the right treatment for a vehicle mouse: no hormone was intended for it. "
-          "The same mice are outside the hormone-replacement analysis (S8C-D).")
+EX_GDX = ("No mouse excluded: no hormone was intended for a vehicle animal, and this comparison controls for the surgery (Methods).")
 GO = ["F sham", "F GDX", "M sham", "M GDX"]
 C["GDX_LIP"] = dict(ds="Gonadectomy cohort csb177 (sham vs GDX, vehicle arms only), whole-liver bulk lipidomics",
                     pl="Untargeted LC-MS/MS lipidomics", unit="mice", n=fmt(gdx_c, GO) if gl else "XYZ", total=str(len(gl)) if gl else "XYZ",
@@ -188,9 +186,7 @@ if hr:
     C["GDX_HR"] = dict(ds="Gonadectomy + hormone replacement cohort csb177 (8 arms: sham-vehicle, GDX-vehicle, GDX-estradiol, GDX-testosterone per sex)",
                        pl="sci-RNA-seq (S8C) and bulk LC-MS lipidomics (S8D)", unit="mice",
                        n=fmt(hc, order) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)", total=str(len(used)),
-                       ex="38 of the 44 mice of the roster; the 6 males recorded without a pump at collection are not in S8C-D ("
-                          + ", ".join(f"{s} ({nopump_grp[s]})" for s in nopump) + "). The 3 vehicle mice among them stay in every vehicle-only analysis, "
-                          "because no hormone was intended for them; the 3 hormone-arm mice are in no analysis and are not deposited.",
+                       ex="Mice without an osmotic pump are excluded from every comparison involving hormone supplementation (Methods).",
                        conf=V, ev="data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv (used_in_S8CD)")
 else:
     C["GDX_HR"] = dict(ds="Gonadectomy + hormone replacement cohort", pl="sci-RNA-seq + lipidomics", unit="mice", n="XYZ", total="38",
@@ -715,8 +711,8 @@ def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
     disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "38 mice were analyzed",
-         "Vehicle-only analyses use 22 mice incl. " + ", ".join(veh_nopump),
-         "Resolved 24 Dec 2026: the 38 are the hormone-replacement analysis (S8C-D). The 3 vehicle mice without a pump stay in every vehicle-only analysis and in Fig 4B, since no hormone was intended for them. Deposit: 41 mice, all but the 3 hormone-arm mice without a pump.", "info")
+         "Vehicle-only analyses use 22 mice",
+         "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S18C, S18D, S24B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
