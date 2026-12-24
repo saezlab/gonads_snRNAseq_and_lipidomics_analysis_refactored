@@ -1,7 +1,7 @@
 # Pnpla3 knockout liver lipidomics (tissue, April 2025)
 
-Input of the Pnpla3 block of Figure 3: the knockout's lipidome against its own controls,
-beside the sex difference measured in the same run. The figure's point is a negative one,
+Input of Figure S10C (the design is drawn in S10A): the knockout's lipidome against its own
+controls, beside the sex difference measured in the same run. The figure's point is a negative one,
 so the panel is drawn only because the positive control in the same experiment — gonadal
 sex — is large.
 
@@ -55,9 +55,13 @@ mouse, with `delivery_class`, `batch` and `injection_order` kept exactly as deli
 the reader can check the header it was built from.
 
 **Reading.** [`scripts/reports/pnpla3_ko_lipidomics.R`](../../../scripts/reports/pnpla3_ko_lipidomics.R)
-cleans both modes by the same rules as the other hepatocyte lipidomics
-(`scripts/core/validation_enzyme_kd.R`: internal standards and isotope-labelled features out,
-one ion per annotation, the repository's excluded classes out) and fits log2 TIC with limma.
-1,206 delivered features become **934 lipids**: 20 internal standards, 204 lower-QC repeat ions,
-41 excluded classes and 7 acyl-sphingolipid ontologies are dropped. Every fate is written out in
-`pnpla3ko_feature_ledger.csv`.
+reads the deduplicated table of [Workflow 49](../../../docs/workflow_plans/49_lipid_feature_dedup.md),
+`data/lipidomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_lipids.csv`, through the same
+function as the other hepatocyte lipidomics (`scripts/core/validation_enzyme_kd.R`), and fits log2
+TIC with limma. Workflow 49 turns the 1,206 delivered features into 859 lipids: 20 internal
+standards, 199 lower-QC ions of the same annotation, 127 co-eluting lower-QC ions of the same
+formula and one unannotated feature are dropped
+(`data/lipidomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_feature_ledger.csv`). The
+repository's excluded classes (41 lipids) and acyl-sphingolipid ontologies (7) then leave **811
+lipids** in the fit; the fate of each of the 859 is in `pnpla3ko_feature_ledger.csv`. (Before the
+deduplication of 22 December 2026 the fit held 934 lipids.)
