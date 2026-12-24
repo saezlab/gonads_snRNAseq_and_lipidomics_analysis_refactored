@@ -3,6 +3,17 @@
 Analyses run to answer the reviewers' robustness questions directly, each with its
 plan and decision rule fixed before any result was printed.
 
+> **Re-run 24 December 2026, for Tasks 2, 3, 4 and 48 only.** Workflow 49 stopped
+> merging BMP into the PG of the same formula
+> ([correction note](../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)), so the
+> CSB334 five-enzyme matrix is 758 lipids instead of 744 and the two March
+> transfection rounds carry 406 lipids each instead of 396. Those four tasks were
+> re-run on the repaired tables and their sections restated; every number in them is
+> that run. No task's verdict changes, and no decision rule was touched. The round-2
+> (23 April) readout `knockdown_t_table.csv`, the FCG lipidome and CF453 are
+> byte-identical, so Tasks 1, 5, 5b, 6, 7, 8, 9, 11, 14 and the siRNA seed control do
+> not move.
+>
 > **Rewritten 23 December 2026.** Every result below is read again from the tables in
 > this directory as they stand after the 22 December lipid re-run (Workflows 49 and 50:
 > one row per lipid, the deduplicated panel) and after `adaptive.span = FALSE` was pinned
@@ -458,7 +469,7 @@ knockdown effect itself (log2 CPM):
 
 The per-arm models split cleanly on that fact. The block-adjusted model over all
 8 wells gives a positive, significant slope in every arm (Cers6 1.364,
-p = 3.3e-4; Elovl1 0.116, p = 1.9e-3; Scd1 0.258, p = 3.6e-3; Sgms1 0.422,
+p = 3.3e-4; Elovl1 0.107, p = 1.0e-2; Scd1 0.260, p = 3.8e-3; Sgms1 0.417,
 p = 3.0e-3) — but those 8 wells include the arm's 4 Neg2 controls, so the slope
 is the knockdown-versus-control contrast re-expressed on a CPM axis, **not** a
 dose-response. Restricted to the 4 treated wells, every slope reverses sign and
@@ -467,18 +478,26 @@ none is distinguishable from zero:
 | Arm | Within-arm slope | 95% CI | p |
 |---|---|---|---|
 | Cers6 | -0.504 | -8.91 to 7.90 | 0.82 |
-| Elovl1 (siElovl3) | -0.230 | -1.46 to 1.00 | 0.51 |
-| Scd1 | -0.141 | -0.404 to 0.123 | 0.15 |
-| Sgms1 | -0.059 | -1.055 to 0.937 | 0.82 |
+| Elovl1 (siElovl3) | -0.278 | -1.59 to 1.03 | 0.46 |
+| Scd1 | -0.076 | -0.417 to 0.265 | 0.44 |
+| Sgms1 | -0.048 | -1.102 to 1.005 | 0.86 |
 
 The pooled estimates disagree with each other on the same 16 wells, which is
 itself the finding. The two all-well models both give +0.390 (lme4
-p = 5.7e-7, **singular** random-effect fit; lm p = 4.2e-6), and both are the
-contrast again. Treated wells only gives **-0.093 (95% CI -0.464 to 0.278,
-p = 0.59)**. The meta-analysis of the four within-arm slopes gives -0.139
-(95% CI -0.253 to -0.026, p = 0.016, tau-squared = 0), but each of those
+p = 6.0e-7, **singular** random-effect fit; lm p = 4.3e-6), and both are the
+contrast again. Treated wells only gives **-0.079 (95% CI -0.457 to 0.300,
+p = 0.66)**. The meta-analysis of the four within-arm slopes gives -0.086
+(95% CI -0.229 to 0.058, p = 0.24, tau-squared = 0), and each of those
 slopes rests on 2 residual degrees of freedom, so that interval is far narrower
 than the data support. Neither pooled within-arm number should be quoted.
+
+Those figures are the 24 December 2026 re-run on the repaired CSB334 lipid
+table (758 lipids instead of 744; `docs/corrections/2026-12-24_bmp_merged_into_pg.md`).
+The meta-analysis moved from -0.139 (p = 0.016) to -0.086 (p = 0.24) and the
+treated-well slope from -0.093 (p = 0.59) to -0.079 (p = 0.66). The task was
+already a negative under its own decision rule and remains one; the 0.016 that
+the 20 December run produced, and that this section has always said must not be
+quoted, is no longer there to be misread.
 
 **Under the fixed decision rule this task is a negative: there is no within-arm
 dose-response in any of the four prespecified pairings.** The honest reading is
@@ -491,7 +510,7 @@ not that depth and lipid change are unrelated, but that four wells spanning
 range 0.15 to 0.83, against arm-versus-control differences of 2.0 to 4.7), and
 within treated wells the set score shows no dependence on residual target
 expression in any of the four prespecified enzyme-to-lipid pairings (pooled
-slope -0.09, 95% CI -0.46 to 0.28); the design therefore supports a
+slope -0.08, 95% CI -0.46 to 0.30); the design therefore supports a
 knockdown-versus-control comparison but not a dose-response one."
 
 ### Figures
@@ -566,10 +585,10 @@ lipid edges in either network). Seven are hits.
 | Sensitivity: the manuscript's own 0.1 CPM threshold | 12 | 5 | 0.417 |
 
 **The gate removes five of the seven hits.** Among them are both Cyp2c38 arms —
-the single validation the paper leans on hardest (19 March ULM -4.96,
-p = 1.8e-6 at 0.043 CPM; 23 April -3.39, p = 8.3e-4 at 0.248 CPM) — and both
+the single validation the paper leans on hardest (19 March ULM -5.07,
+p = 1.1e-6 at 0.043 CPM; 23 April -3.39, p = 8.3e-4 at 0.248 CPM) — and both
 Cyp2b9 arms. The one arm the manuscript excludes for non-expression, Sult3a1 on
-25 March at 0.000 CPM, is itself a **hit** (-4.04, p = 7.0e-5). Applied
+25 March at 0.000 CPM, is itself a **hit** (-4.10, p = 5.4e-5). Applied
 symmetrically, the criterion discards the result it was introduced to protect
 and keeps a failure it was introduced to excuse.
 
@@ -664,9 +683,9 @@ tracked lipidomics:
 
 | Gene | Letter | Matched-lipid (here) | Whole-matrix (here) |
 |---|---|---|---|
-| Sult3a1 | -3.45 | -4.042 | -3.955 |
-| Mtmr11 | -2.93 | -3.959 | -3.657 |
-| Cyp2c38 | -2.89 | -4.962 | -4.841 |
+| Sult3a1 | -3.45 | -4.104 | -4.023 |
+| Mtmr11 | -2.93 | -3.966 | -3.723 |
+| Cyp2c38 | -2.89 | -5.068 | -4.957 |
 | Abcb1a | +4.42 | not scorable | not scorable |
 
 All three signs and the ordering agree, but the magnitudes do not, and Abcb1a is
@@ -688,7 +707,7 @@ most abundant hepatocyte transcripts in vivo yet sit below 2 CPM in control
 wells. We therefore do not use culture expression to admit or exclude arms."
 
 **Resting the Cyp2c38 case elsewhere.** "The Cyp2c38 arm reverses its in vivo
-lipid associations in both rounds it was run in (ULM -4.96 and -3.39), with the
+lipid associations in both rounds it was run in (ULM -5.07 and -3.39), with the
 lowest off-target burden of any targeting arm in either round (72 and 97
 target-specific genes); the same direction is seen in the hepatocyte-specific
 knockout and in the matched proteomics, which do not depend on transfection at

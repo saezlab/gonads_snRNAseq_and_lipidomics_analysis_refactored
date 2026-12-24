@@ -7,27 +7,27 @@
 "Cers6","Cers6","Cers6","C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids","CSB334 14",14,"Cers6",TRUE,3,3.86726739204523,-1.71190458212853,-0.885154523331941
 "Cers6","Cers6","Cers6","C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids","CSB334 19",19,"Neg2",FALSE,4,5.7941583831646,0.988234218660239,1.04173646778743
 "Cers6","Cers6","Cers6","C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids","CSB334 20",20,"Cers6",TRUE,4,3.76204040924963,-1.94599071362877,-0.990381506127548
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 1",1,"Neg2",FALSE,1,6.70870855815113,-0.02504729601523,1.10555832024178
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 3",3,"Elovl3",TRUE,1,4.75202869833924,-0.31427598128956,-0.851121539570098
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 7",7,"Neg2",FALSE,2,6.49439979853813,-0.0315650008935487,0.891249560628787
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 9",9,"Elovl3",TRUE,2,4.54711250026961,-0.24383482774635,-1.05603773763973
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 13",13,"Neg2",FALSE,3,6.52603150955319,-0.111434316214176,0.922881271643849
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 15",15,"Elovl3",TRUE,3,4.57399487648771,-0.338130665514286,-1.02915536142163
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 19",19,"Neg2",FALSE,4,6.6712968184886,-0.0537099671179095,1.06814658057926
-"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 21",21,"Elovl3",TRUE,4,4.55162914344713,-0.25543623860162,-1.05152109446221
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 1",1,"Neg2",FALSE,1,9.50943467599982,0.424065356561648,2.4413051779247
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 5",5,"Scd1",TRUE,1,4.90682304354673,-0.911453286453672,-2.16130645452839
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 7",7,"Neg2",FALSE,2,9.18045216834066,-0.00157674159823193,2.11232267026554
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 11",11,"Scd1",TRUE,2,4.60752637957416,-0.850592172683293,-2.46060311850096
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 13",13,"Neg2",FALSE,3,9.38770690475958,0.218822870209346,2.31957740668446
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 17",17,"Scd1",TRUE,3,4.61221987846784,-0.877519346785586,-2.45590961960728
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 19",19,"Neg2",FALSE,4,9.51936859490225,0.644459827557117,2.45123909682713
-"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 23",23,"Scd1",TRUE,4,4.82150433900991,-0.881659692865528,-2.24662515906521
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 1",1,"Neg2",FALSE,1,5.92451712768491,0.0557444959715474,1.44452926575153
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 6",6,"Sgms1",TRUE,1,3.05744629388634,-1.10435425979729,-1.42254156804704
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 7",7,"Neg2",FALSE,2,5.7574089756486,0.38509528734377,1.27742111371522
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 12",12,"Sgms1",TRUE,2,3.2779389620014,-1.0331513547498,-1.20204889993198
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 13",13,"Neg2",FALSE,3,5.8542431542634,0.242518941902258,1.37425529233002
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 18",18,"Sgms1",TRUE,3,2.67518698590457,-0.85645282803155,-1.80480087602881
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 19",19,"Neg2",FALSE,4,5.79210793478365,0.0656779968478203,1.31212007285027
-"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 24",24,"Sgms1",TRUE,4,3.50105346129416,-0.891191062555915,-0.978934400639216
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 1",1,"Neg2",FALSE,1,6.70870855815113,-0.0143466670175039,1.10555832024178
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 3",3,"Elovl3",TRUE,1,4.75202869833924,-0.304895991457522,-0.851121539570098
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 7",7,"Neg2",FALSE,2,6.49439979853813,-0.0139772851679832,0.891249560628787
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 9",9,"Elovl3",TRUE,2,4.54711250026961,-0.232575406948845,-1.05603773763973
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 13",13,"Neg2",FALSE,3,6.52603150955319,-0.099446026321564,0.922881271643849
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 15",15,"Elovl3",TRUE,3,4.57399487648771,-0.32418976533528,-1.02915536142163
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 19",19,"Neg2",FALSE,4,6.6712968184886,-0.0951445419976074,1.06814658057926
+"Elovl3","Elovl1 (siElovl3)","Elovl1","C22-C26 species vs other chain-resolved species","CSB334 21",21,"Elovl3",TRUE,4,4.55162914344713,-0.225106960441314,-1.05152109446221
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 1",1,"Neg2",FALSE,1,9.50943467599982,0.427462396727468,2.4413051779247
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 5",5,"Scd1",TRUE,1,4.90682304354673,-0.914809406373408,-2.16130645452839
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 7",7,"Neg2",FALSE,2,9.18045216834066,-0.0150316630520531,2.11232267026554
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 11",11,"Scd1",TRUE,2,4.60752637957416,-0.87423049456663,-2.46060311850096
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 13",13,"Neg2",FALSE,3,9.38770690475958,0.212230038428321,2.31957740668446
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 17",17,"Scd1",TRUE,3,4.61221987846784,-0.884617799698871,-2.45590961960728
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 19",19,"Neg2",FALSE,4,9.51936859490225,0.685237775248205,2.45123909682713
+"Scd1","Scd1","Scd1","16:1/18:1 chain-resolved glycerolipids vs other chain-resolved glycerolipids","CSB334 23",23,"Scd1",TRUE,4,4.82150433900991,-0.869243994042998,-2.24662515906521
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 1",1,"Neg2",FALSE,1,5.92451712768491,0.0367410720545697,1.44452926575153
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 6",6,"Sgms1",TRUE,1,3.05744629388634,-1.12191900688572,-1.42254156804704
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 7",7,"Neg2",FALSE,2,5.7574089756486,0.34258844578262,1.27742111371522
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 12",12,"Sgms1",TRUE,2,3.2779389620014,-1.04322829158003,-1.20204889993198
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 13",13,"Neg2",FALSE,3,5.8542431542634,0.19715402080248,1.37425529233002
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 18",18,"Sgms1",TRUE,3,2.67518698590457,-0.865050659317186,-1.80480087602881
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 19",19,"Neg2",FALSE,4,5.79210793478365,0.0939289323673781,1.31212007285027
+"Sgms1","Sgms1","Sgms1","SM vs all other lipids","CSB334 24",24,"Sgms1",TRUE,4,3.50105346129416,-0.890058068069886,-0.978934400639216
