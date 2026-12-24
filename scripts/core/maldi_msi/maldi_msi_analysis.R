@@ -340,7 +340,7 @@ maldi_agreement_panel <- function(agreement) {
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
     ggplot2::labs(x = expression("Experiment 2 (one section per sex)," ~ log[2] ~ "FC"),
       y = expression("Experiment 4 (3 mice per sex)," ~ log[2] ~ "FC")) +
-    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7))
+    msp_theme(7) + msp_plain_strips(7)
 }
 
 # Expt2 images: rows = registered Cyp2f2 FISH and the ions of one Figure 4 panel, columns = female and male section.
@@ -632,5 +632,5 @@ maldi_expt4_zoning_comparison_panel <- function(comparison) {
       size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
     ggplot2::labs(x = "Cyp2e1 / Cyp2f2 FISH zones, log2FC", y = "Lipid-only Leiden zones, log2FC") +
-    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7))
+    msp_theme(7) + msp_plain_strips(7)
 }

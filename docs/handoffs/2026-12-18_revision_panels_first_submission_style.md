@@ -194,3 +194,46 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels
   --april=data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
   --output=results/runs/fold_gene_20261218
 ```
+
+## What the 7 pt floor costs a panel whose shapes were drawn for 4 pt type (24 December 2026)
+
+`MSP_TEXT_PT = c(7, 9)` arrived on 21 December (`ac9074d`) and clamps every panel's type at save
+time. It does not resize anything the type sits in, and two long-standing supplementary defects turned
+out to be that, not a drawing mistake.
+
+**S14A, the 98-node network.** Its node labels were written at 4.15 pt (species) and 3.75 pt (genes) on
+8 December, the sizes the shapes were built around: a .62 x .123 in tile and a .206 x .114 in ellipse.
+The clamp prints them at 7 pt, 69% and 87% larger, so 43 of the 54 species names and 36 of the 44 gene
+names are now wider than the shape they sit in. The names are white, so the overhang is white on white
+paper and simply disappears - `Hnf4a` reads `nf4`, `HexCer(18:0;O2/23:0)` stops at `HexCer(18:0;O2/23`.
+Measured at 7 pt Arial on the panel's own cairo device: the widest species name is 68.9 pt against a
+44.6 pt tile, the widest gene name 28.0 pt against a 14.8 pt ellipse.
+
+The fix keeps the page at 398 x 368 pt, because Figure S14 only just reaches the reader on one page
+(`862c555`), and the height is what is scarce:
+
+- Species names go on two lines, broken after the separator that leaves the halves closest in length -
+  the idiom Figure 3C already uses (`split_labels` in `msp_cyp_subnetwork`). The widest line is then
+  41.6 pt, so every name fits a tile and stays white on its own colour. The tile is .60 x .195 in and the
+  grid is 9 across and 6 down instead of 8 and 7, so six deeper rows occupy the 1.203 in the seven
+  shallow ones did and the grid's top edge, which the gene cluster is dropped onto, does not move.
+- Gene names are black and are moved clear of each other when they collide, with a 0.2 pt leader back to
+  the node (`msp_place_node_labels()`). No ellipse small enough to keep the saved Cytoscape layout can
+  hold a 7 pt gene symbol, so the name has to leave the node; black is legible on the fill and on the
+  paper alike. 30 of the 44 stay on their node, 14 move.
+- `msp_place_labels()` in `saved_panels_common.R` is the paper's general placer and is deliberately not
+  used here: it moves every label at least .15 in off its point and forbids a leader from crossing any
+  point or any other leader, which 44 names among 98 nodes and 231 edges cannot satisfy.
+
+**Figure 3B does not share this.** It draws the same network from the same `msp_network_tables()` call
+but puts no label on any node, so it has no white type to lose; it re-renders byte-identical and its
+199 x 55 pt link is untouched. Figure 3C labels its nodes white-on-fill and escaped because its shapes
+are three to four times larger and its long names were already hand-split.
+
+**S22C and S23C, clipped facet strips.** `msp_theme()` is `theme_classic()`, whose strip is a boxed
+rectangle, and ggplot2 clips strip text to the strip's own viewport - as wide as its panel. "Zonation,
+female (log2 PC / PP)" is a little wider than its panel, so its closing bracket was cut in half by the
+box rule. House style has no boxed strips, so both panels now call `msp_plain_strips()`, which drops the
+box and turns `strip.clip` off with it: with no box there is nothing to clip to, and the overhang falls
+in the gap between panels. Pages stay 481 x 147 pt. The helper's other callers - S16A, 2K and S9B - set
+strip labels far narrower than their panels, and S16A re-renders byte-identical.
