@@ -299,8 +299,8 @@ C["MALDI24"] = dict(C["MALDI4"], ds="MALDI experiments 2 and 4 (ions matched by 
                     total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS22C_summary.csv")
 msms = rd("data/maldi_msi/expt4/msms_identifications.csv", "on-tissue MS/MS identifications (S21B)")
 C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of the four Fig 4I-J lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
-                 unit="mice (one TMA core)", n="male 1 (core 04)", total="1 mouse", ex="Not applicable (identification, not a group comparison).",
-                 ev="data/maldi_msi/expt4/msms_identifications.csv; manuscript_index S21B note (core 04)")
+                 unit="TMA cores", n="two TMA cores of Experiment 4; core identity not recorded", total="2 cores", ex="Not applicable (identification, not a group comparison).",
+                 ev="data/maldi_msi/expt4/msms_identifications.csv; data/maldi_msi/expt4/msms_report/README.md")
 
 # ---------------------------------------------------------------- proteomics
 pr = rd("data/proteomics/metadata.csv", "WT bulk liver TMT proteomics design")
@@ -616,7 +616,7 @@ PANELS = [
  ("S20", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS20B"),
  ("S20", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS20C"),
  ("S21", "A", "Zone assignment (FISH threshold vs MALDI Leiden) of the 4I-J sections", ["MALDI2"], "-", "FigS21A"),
- ("S21", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "one TMA core from one male mouse of the Fig 4H experiment", "FigS21B"),
+ ("S21", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS21B"),
  ("S21", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS21C"),
  ("S21", "D", "Sorted-fraction lipidomes: sex x zone of Fig 4J lipids and Fig 5C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS21D"),
  ("S21", "E", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS21E"),
