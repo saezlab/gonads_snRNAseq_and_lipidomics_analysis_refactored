@@ -304,14 +304,16 @@ gh_analyse <- function(fcg, pub) {
   sig$quintile <- as.integer(cut(abs(sig$fcg_logFC), qe, include.lowest = TRUE, labels = FALSE))
   gradient <- do.call(rbind, lapply(split(sig, sig$quintile), function(d) {
     data.frame(gonadal_effect_quintile = d$quintile[1L], n = nrow(d),
-      abs_log2fc_range = sprintf("%.3f-%.3f", min(abs(d$fcg_logFC)), max(abs(d$fcg_logFC))),
+      # `fcg_logFC` is a difference of mean per-gene z-scores, so this range is in SD, not log2
+      # fold changes (24 December 2026; see gh_analyse above). No other file reads this column.
+      abs_fcg_effect_sd_range = sprintf("%.3f-%.3f", min(abs(d$fcg_logFC)), max(abs(d$fcg_logFC))),
       pct_gh_responsive = 100 * mean(d$gh_any_fdr < GH_FDR),
       pct_expected_expression_matched = 100 * mean(base_rate[as.character(d$expr_decile)]))
   }))
   for (q in 4:5) {
-    add(sprintf("gh_gradient_Q%d_observed", q), "gh_gradient", sprintf("gonadal |log2FC| quintile %d", q),
+    add(sprintf("gh_gradient_Q%d_observed", q), "gh_gradient", sprintf("absolute FCG effect (SD) quintile %d", q),
       gradient$n[q], gradient$pct_gh_responsive[q], "pct_gh_responsive")
-    add(sprintf("gh_gradient_Q%d_expected", q), "gh_gradient", sprintf("gonadal |log2FC| quintile %d", q),
+    add(sprintf("gh_gradient_Q%d_expected", q), "gh_gradient", sprintf("absolute FCG effect (SD) quintile %d", q),
       gradient$n[q], gradient$pct_expected_expression_matched[q], "pct_expected")
   }
 
@@ -430,7 +432,7 @@ gh_panels <- function(res, stem) {
   g <- m[which(m$fcg_sig & abs(m$fcg_logFC) > 1 & is.finite(m$wx_ctrl_l2fc)), ]
   stopifnot(nrow(g) == stat("axis_rho_fcg_abs_logfc_gt1", "n"))
   g$bias <- ifelse(g$fcg_logFC > 0, "Male-biased", "Female-biased")
-  # The named enzymes are circled whether or not they pass |log2FC| > 1 (Cers6 does not).
+  # The named enzymes are circled whether or not the FCG effect exceeds 1 SD (Cers6 does not).
   named <- m[m$gene %in% GH_NAMED, ]
   stopifnot(nrow(named) == length(GH_NAMED))
   pG <- ggplot2::ggplot(g, ggplot2::aes(fcg_logFC, wx_ctrl_l2fc)) +
