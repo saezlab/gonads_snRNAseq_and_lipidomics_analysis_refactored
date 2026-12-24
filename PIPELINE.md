@@ -103,6 +103,18 @@ compatibility exports.
 
 ## Reproducing from a public checkout
 
+### R packages
+
+Everything runs on R 4.4.3. The package versions the published numbers were
+produced with are in [`envs/R_limma_edger.txt`](envs/R_limma_edger.txt), to be
+installed into `.local/R-library`, which every workflow and figure script puts
+in front of the system library. Only `limma`, `edgeR` and `statmod` are pinned,
+because `limma` is the one package whose version has moved a published number:
+3.66.0 changed `voom()`'s `adaptive.span` default. Every `voom()` call in the
+repository now passes `adaptive.span = FALSE`, which is what makes the fits the
+same under limma 3.62.2 and 3.68.5; that argument, not the pin, is the thing to
+keep when adding a fit.
+
 ### Lipid tables first
 
 Every lipid analysis reads the tables under `data/lipidomics/`. They are committed,
