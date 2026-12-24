@@ -50,8 +50,6 @@ drawn: the manuscript legend carries it.
 
 | Panel | Manuscript panel | Index state | Analysis |
 | --- | --- | --- | --- |
-| S10A | S10A | schematic | Pnpla3 knockout mouse design |
-| S10H | S10H | schematic | Schematic of the primary-hepatocyte lipid treatment experiment |
 | S18A | S18A | external | Representative Xenium images of pericentral and periportal markers |
 | S18D | S18D | external | Xenium cell segmentation examples |
 | S21B | S21B | external | On-tissue MS/MS identifications |
