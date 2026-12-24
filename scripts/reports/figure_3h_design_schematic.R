@@ -13,7 +13,11 @@
 #   8 / 8 / 7 / 9 mice   F-Ctrl, F-KO, M-Ctrl, M-KO, counted from the CSB327 delivery rosters of both
 #                        read-outs, which have to agree mouse for mouse before anything is drawn
 #
-# The artwork printed no n at all: it showed four livers labelled +/+ and +/-. The counts are the one
+# The artwork printed no n at all: it showed four livers labelled +/+ and +/-. James, 24 December 2026:
+# "3H: get rid of the n numbers, move the livers down slightly to make space for the genotype symbols
+# which should stay", so the panel is back to the artwork's four labelled livers. The counts are still
+# recomputed and asserted on every run, and are kept in the panel's source data; they are simply not
+# drawn, and the legend is where they belong. What was the one
 # thing the panel was missing and the one thing the repository can supply, so each cell now carries its
 # own n, as the sibling panel Figure S10B does.
 #
@@ -34,8 +38,8 @@
 # through the link. They, and the panel letter, are the only manual parts of Figure 3H.
 #
 # TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported to James on 24 December 2026:
-#   1. The livers are 15.6 pt wide on a centre 3.05 pt higher than the artwork's 17.68 pt livers, which
-#      is the room the new "n = " line in each cell takes. Nothing else in the grid moves.
+#   1. The livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the
+#      genotype label, which puts them 3.32 pt lower than when the n line was drawn. Nothing else moves.
 #   2. "proteomics" sits 1.663 pt below its arrow tip, the offset the artwork gives "lipidomics". In the
 #      artwork it sits 4.564 pt below its own tip, so the two read-out words were not set alike.
 
@@ -107,8 +111,7 @@ FIG3H_COL_X <- c(female = 48.639, male = 76.843)       # left edge of each colum
 FIG3H_ROW_Y <- c(`+/+` = 494.107, `+/-` = 519.101)     # top edge of each row
 FIG3H_CELL <- c(width = 27.109, height = 23.923)
 FIG3H_GENOTYPE_DROP <- 6.493    # cell top to the genotype baseline, measured in FCGL_Fig3.ai
-FIG3H_N_RISE <- 1.630           # cell bottom to the new "n = " baseline
-FIG3H_LIVER_WIDTH <- 15.6       # the artwork's liver is 17.68 pt; see the note at the head of the file
+FIG3H_LIVER_WIDTH <- 17.68      # the artwork's own liver, restored with the n line gone
 
 FIG3H_TITLE <- c(x = 43.058, baseline = 486.588)
 # The two arrows, start and tip, measured in FCGL_Fig3.ai; the read-out word sits FIG3H_LABEL_DROP below
@@ -126,13 +129,11 @@ fig3h_panel <- function(design) {
   cell$top <- FIG3H_ROW_Y[cell$genotype]
   cell$centre <- cell$left + FIG3H_CELL[["width"]] / 2
   cell$genotype_baseline <- cell$top + FIG3H_GENOTYPE_DROP
-  cell$n_baseline <- cell$top + FIG3H_CELL[["height"]] - FIG3H_N_RISE
-  cell$n_label <- paste("n =", cell$mice)
-  # The liver fills what is left between the two baselines, centred in it. s10_liver() draws the icon
+  # The liver fills what is left below the genotype label, centred in it. s10_liver() draws the icon
   # 0.662 of its width tall, so the height follows from the width.
   liver_height <- .662 * FIG3H_LIVER_WIDTH
   cap <- function(pt) .716 * pt
-  band <- c(max(cell$genotype_baseline - cell$top), min(cell$n_baseline - cell$top) - cap(FIG3H_CELL_PT))
+  band <- c(max(cell$genotype_baseline - cell$top), FIG3H_CELL[["height"]])
   cell$liver_y <- cell$top + mean(band)
 
   label <- FIG3H_ARROWS
@@ -147,16 +148,15 @@ fig3h_panel <- function(design) {
   bottom <- FIG3H_PAGE[2L] + FIG3H_PAGE[4L]
   stopifnot(
     "A Figure 3H cell label is wider than its cell" =
-      all(c(msp_width_pt(cell$n_label, FIG3H_CELL_PT), msp_width_pt(cell$genotype, FIG3H_CELL_PT)) + 3 <=
-        FIG3H_CELL[["width"]]),
+      all(msp_width_pt(cell$genotype, FIG3H_CELL_PT) + 3 <= FIG3H_CELL[["width"]]),
     # Mirrors Figure 1I: every line has to sit inside the cell it belongs to, with room for the cap
     # height above its baseline, so a cell that outgrew its box stops here.
     "Figure 3H's text stays inside its own cell" =
-      all(c(cell$genotype_baseline, cell$n_baseline) - cap(FIG3H_CELL_PT) > rep(cell$top, 2L) &
-        c(cell$genotype_baseline, cell$n_baseline) < rep(cell$top + FIG3H_CELL[["height"]], 2L)),
-    "A Figure 3H liver runs into a line of its own cell" =
+      all(cell$genotype_baseline - cap(FIG3H_CELL_PT) > cell$top &
+        cell$genotype_baseline < cell$top + FIG3H_CELL[["height"]]),
+    "A Figure 3H liver runs into the genotype label of its own cell" =
       all(cell$liver_y - liver_height / 2 > cell$genotype_baseline) &&
-      all(cell$liver_y + liver_height / 2 < cell$n_baseline - cap(FIG3H_CELL_PT)),
+      all(cell$liver_y + liver_height / 2 < cell$top + FIG3H_CELL[["height"]]),
     # Mirrors Figure 1I's second assertion: the read-out words are set alike, each the same distance
     # below its own arrow tip, so the looser one of the artwork cannot come back unnoticed.
     "Figure 3H's read-out words are not set alike" =
@@ -181,8 +181,7 @@ fig3h_panel <- function(design) {
         line = FIG3H_RULE_PT)),
     unlist(lapply(seq_len(nrow(cell)), function(i)
       s10_liver(cell$centre[i], cell$liver_y[i], FIG3H_LIVER_WIDTH, cell$colour[i])), recursive = FALSE),
-    list(msp_text_pt(cell$centre, cell$genotype_baseline, cell$genotype, FIG3H_CELL_PT),
-      msp_text_pt(cell$centre, cell$n_baseline, cell$n_label, FIG3H_CELL_PT)),
+    list(msp_text_pt(cell$centre, cell$genotype_baseline, cell$genotype, FIG3H_CELL_PT)),
     list(msp_arrow_pt(label$x, label$y, label$xend, label$yend, FIG3H_ARROW_PT, FIG3H_HEAD_PT),
       msp_text_pt(FIG3H_LABEL_X, label$baseline, label$readout, FIG3H_READOUT_PT, hjust = 0)))
   # Transparent, so the two instrument photographs of the artwork keep showing through the link.
