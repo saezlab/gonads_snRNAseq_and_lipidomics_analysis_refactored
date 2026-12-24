@@ -2051,7 +2051,7 @@
         "scripts/reports/csb334_elovl_arm_depletion.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
       ],
-      "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 890 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 495 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
+      "note": "Workflow 07 --enzyme-kd-only fits the CSB334 knockdown lipidomics (24 wells from one pooled female preparation, four replicate sets; 744 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block of the paired RNA fit. C scores the Cers6, Sgms1, Scd1 and Elovl6 effects against the FCG gonadal t over 445 matched lipids (Spearman); D shows every species by class with the prespecified sets highlighted. Elovl3 is not expressed in these cells and is omitted from the panels. The arm labelled Elovl3 (the siRNA as ordered; Elovl3 is not expressed) depletes Elovl1 to 25% of Neg2 (log2FC −1.98, paired p = 1.4 × 10⁻⁵; scripts/reports/csb334_elovl_arm_depletion.R) and is reported in the manuscript as an Elovl1 knockdown; it is not shown in C–D."
     },
     {
       "refs": [
@@ -3673,7 +3673,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
-      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 835 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 688 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five detected applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is not detected in either ion mode and no lipid changes in that arm (lowest q = 0.46). The paired RNA is Table S21."
     },
     {
       "refs": [
@@ -4366,11 +4366,11 @@
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "b9d2ba15b09b2ea950fb69a77412fe19c8695c18d723ec9ba35ed17af8920011",
       "04": "7f96844ca3ec963c0b6f10326f9fa71997bba0ad25ff4f0fb03509c684f19597",
-      "05": "57a1e72e12a20763ceb8cf7211fa551f80024d37ab1643b27522b1e3699f6deb",
+      "05": "f3ec9f183dc6665ea5a5112446fa6e3cc77b19bf255fbbf40ac6355f09aca9b3",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "ff13ff67280dd6096a60c4a72129d1a0e9a6c942f06c67719a491e6a89c78428",
-      "07": "011b1f6af0e0172ad170ef6dc125b7d77002b6516b84148672d73f06e8c55bd6",
+      "07": "17c13e1eade3b6e641a3925e1f17e9655a7b608fd3bd2e499d9e8ad49a122df7",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4379,10 +4379,10 @@
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "a7bee5d35a437555ff767816e09b03f642530576a3edce33b9533aea45fbc4dc",
-      "16": "9597c447f3263c69fdf3c7b522600ec1e5efbb2414dbbc0fd30bb625a1109ac0",
-      "17": "a06bcc9be3ec3dfbb44d9147b700193f2058cc9becf7ad3de43b48ea70ec0439",
-      "18": "0880176169fe468c995b3763083f0cf266028fbcd7d098f4b0b34497e10aefe4",
+      "15": "e4398e37fac702781b0e5741801fdc52766edd374d2d290d9bf857855dedca49",
+      "16": "5e5f656d470d70c0d2c7d0aa401c6cb6f83e226fceb7dffdf6f142d1909b5856",
+      "17": "4c90d556e301eea99035207950addbfa85167db2458ecaca9c5da83a1f2ddbdc",
+      "18": "fae4c9aa692c4583ee20b3631202596b7df6b8204d86dc69f9a2231a2bf6380c",
       "19": "294214ba321f4df7d2128d974998003a12fc52c882bc9ca342614df3b2a5456f",
       "23": "4b947665ccaae5bc59a2ea14d79d5f58305a2e2ff1ede42f60a40c4402dcadf7",
       "24": "a3e74ca3ee81f692b6c2a77f0dd51c81be71b7c4d5a1e84770675b59ec7a4356",
@@ -4390,7 +4390,7 @@
       "26": "a0680e0af34776f22c0b4643ef7971b9ad94d87308a373bcf6bb564fd878ff79",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
-      "29": "1ad0fec64352b2c8ff9a004b7269de86a80913c03652fc3fc7b89a1587f1619a",
+      "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
       "30": "507e9e982a61e9818f03fea007026143b9f5f3dd53f8d5d6865dc32b48c9c1fa",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
@@ -4398,7 +4398,7 @@
       "34": "4f7a2893b1d20d88bf529a4aebacecc7868abfb61c2c3cd0060adc58625e5ce0",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
-      "36": "d17ae8bd2ce3cae56522ecdc67c8d9789f35481799d20991ec9d7fabb96a225f",
+      "36": "628c76967bc5e222cbe1c24b0c38ae00003620c6580c3291369f9e16013311a3",
       "37": "aa71cbb1c07c231ab8af65f147c56a84689bb5c4f7b74f85ca8ea377505ef5c9",
       "38": "16ec4af30dafb12bf3d0f3491ca56c4262559fa985de8470e965e1f6232ae872",
       "39": "69542077950594586e4f271fa9b4ba0babae4142b7b387eefe7a9d22f57b6449",
@@ -4423,7 +4423,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "98e2fb599c8071a44bb85023dd899300b259a4f8253f1bcd3a072feb729506f4"
+      "saved_manuscript_panels": "b4b208b8a004bcfd541d51934550c634ba56ae25c12a86ef88ce99931d37c540"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4437,17 +4437,17 @@
       "scripts/core": "5fba606750e05452db8c8e9dc5732118c4e05b8c2132a17eeb4fe63b56abb626",
       "scripts/core/maldi_msi": "8eaec5195b32d7f7504c2d18832b36e88dc973db31d4b23087552efb8ad3ec41",
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
-      "scripts/figures": "848ea80f41ba10b52cff70db93eb3c00c79ee9e52e5d497a379145caf5315e20",
+      "scripts/figures": "dbea22974dbff6124882adef46bdfb1a1669a477c44384a86ad9aaebde64caf1",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
       "scripts/maintenance": "ec89a87fdf6616bc0e2b510a86ecc0a3919a26951a3f597d102fcebc87b84555",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "aaef685265a9e47c093c30385570b9a0cca65acc3a76052ad2858526a2cfd5b5",
+      "scripts/reports": "1dbdfe4a3e8acae56664bd7814a7f9289e7f5ca707ac83fda98432a5d16eb05b",
       "scripts/runners": "ae758172f0157b83a75a8df0314c26de111ff3678e00d7c79f32217b8d60d7a9",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "fc5c8d64e27885aff12511be10e31b2c9b03a7bf7a1d8078bc8c1b4b26a40ebe"
+      "tests": "6775800fc304986ec7c17de99db6dd845be3e23b26ada6adcd4629850d0148e5"
     }
   }
 }
