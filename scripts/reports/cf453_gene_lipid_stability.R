@@ -239,7 +239,7 @@ gls_panel_6i <- function(result) {
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
     # tick and the labels sit beside it, as Figure 5G sets the same kind of panel (24 December 2026).
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
-    ggplot2::labs(x = "**Agreement between diets**<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
+    ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
 }
 

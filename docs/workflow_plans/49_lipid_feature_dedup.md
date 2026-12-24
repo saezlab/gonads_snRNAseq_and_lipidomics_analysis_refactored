@@ -44,7 +44,7 @@ removed. The rule and its calibration are documented in
 | Gonadectomy and hormone replacement (`gdx_hormone_csb177`) | 1,129 |
 | *Cyp2c38* knockout liver | 1,120 |
 | Standard/Western diet liver (`cf453`) | 1,058 |
-| *Pnpla3* knockout liver | 859 |
+| *Pnpla3* heterozygous knockout liver | 859 |
 | CSB336, CSB334, CSB335 hepatocytes | 851, 812, 722 |
 | XX versus XO liver | 799 |
 | Sorted hepatocytes | 807 |

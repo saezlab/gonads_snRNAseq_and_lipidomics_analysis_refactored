@@ -191,9 +191,9 @@ DATASETS <- list(
     notes = "Final validation round"
   ),
 
-  # PNPLA3 Knockout Dataset
-  # =======================
-  # Side project examining PNPLA3 knockout effects
+  # PNPLA3 Heterozygous Knockout Dataset
+  # ====================================
+  # Side project examining heterozygous Pnpla3 knockout (hetKO) against control
   pnpla3ko = list(
     rna = list(
       source_rds = "data/RNA/pnpla3ko_sci_pseudobulks.rds",
@@ -204,7 +204,7 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout comparison dataset",
+    description = "PNPLA3 heterozygous knockout versus control dataset",
     notes = "Side project not included in main manuscript"
   ),
 
@@ -218,8 +218,8 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout with zonation analysis",
-    notes = "Zonation-specific analysis for PNPLA3 KO"
+    description = "PNPLA3 heterozygous knockout versus control, with zonation analysis",
+    notes = "Zonation-specific analysis for PNPLA3 hetKO"
   )
 )
 

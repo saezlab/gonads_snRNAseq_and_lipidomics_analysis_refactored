@@ -59,11 +59,21 @@ four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a <- msp_networks("S15A", io, paths)$data
+s12a_panel <- msp_networks("S15A", io, paths)
+s12a <- s12a_panel$data
 stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
   sum(s12a$nodes$type == "TF") == 21L, nrow(s12a$edges) == 231L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
+# James, 24 December 2026: nodes twice as big, none on top of another, TFs with a border and genes without. The
+# ellipses were 14.83 x 8.21 pt. At 368 pt high the panel leaves Figure S15 on one 297 mm sheet above S15B.
+apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
+ellipses <- subset(s12a$nodes, type != "lipid")
+outline <- ifelse(ellipses$type == "TF", .9, 0)
+clear <- with(s12a$nodes, apart(x, width) | apart(y, height))
+stopifnot(all(clear[upper.tri(clear)]), identical(floor(c(s12a_panel$width, s12a_panel$height) / 25.4 * 72), c(510, 368)),
+  all(abs(ellipses$width - outline - 2 * 2 * .103 * 72) < 1e-8), all(abs(ellipses$height - outline - 2 * 2 * .057 * 72) < 1e-8),
+  identical(!is.na(s12a$nodes$border), s12a$nodes$type == "TF"))
 
 # Figures 3A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 3B
 # carries the network of S15A with its title and the two connecting arrows, as James's artwork draws it; he asked
@@ -72,7 +82,6 @@ fig3 <- lapply(c("3A", "3B", "3C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(249, 192), c(199, 55), c(289, 148))))
 network <- fig3[[2L]]$data
-apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
 clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, network$nodes$height)
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)

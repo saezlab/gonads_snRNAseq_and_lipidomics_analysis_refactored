@@ -72,8 +72,12 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   position by hand. Colours, edges and opacities always come from the released tables.
 - Figure S15A takes its node positions from the full Cytoscape graph and its
   edges from the released table. The session was laid out for the 112-node network
-  of the 1,254-lipid matrix; the 98 current nodes and 231 edges are all in it. The render retains the saved TF and enzyme positions, distributes
-  lipid labels into rows and uses absolute correlation for edge opacity.
+  of the 1,254-lipid matrix; the 98 current nodes and 231 edges are all in it. The render starts from the saved TF and
+  enzyme positions, stretched to a 510 x 368 pt page, and moves nodes along fixed rows so that none overlaps another and few
+  edges pass behind a node they do not belong to. Lipids stand in rows, and edge opacity follows the absolute correlation.
+  TF and gene ellipses are 29.7 x 16.4 pt, twice their earlier width and height; TFs have a 0.9 pt black border and genes
+  none. Lipid tiles are 61.1 x 19.9 pt, twice their earlier area, because 54 tiles of twice the width and height leave no
+  room for the TFs and genes on a sheet shared with S15B (James, 24 December 2026).
   The node CSV keeps both the saved and displayed coordinates.
 - Figure 4C validates dual-bias counts from the two saved BH families. Figure
   5A and S24A use the published cutoff of 4.4 and check that it scores within 1% of

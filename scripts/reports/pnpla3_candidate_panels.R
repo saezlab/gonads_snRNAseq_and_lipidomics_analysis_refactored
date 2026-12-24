@@ -26,7 +26,7 @@
 #
 # What this block does NOT claim, deliberately: that Pnpla3 explains the lipid
 # phenotype. It does not. Total TG is not sex-biased at all, TG species track
-# Pnpla3 less well than lipids in general, and both Pnpla3 knockout arms are
+# Pnpla3 less well than lipids in general, and both Pnpla3 heterozygous knockout arms are
 # null - as the Basantani et al. 2011 (J Lipid Res 52:318-29) description of this
 # allele predicts. This block is the regulation result that motivates looking
 # elsewhere, which the rest of Figure S10 then does.

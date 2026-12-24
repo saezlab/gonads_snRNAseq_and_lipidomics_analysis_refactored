@@ -65,8 +65,9 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_width(3), labels = cf6_revised_minus()) +
     ggplot2::coord_cartesian(xlim = c(-1.24 * xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
-    # No in-panel title (the legend names the bulk lipidome); bold-keyword two-line x title as in Figures 1-5.
-    ggplot2::labs(x = "**Diet effect**<br>male \u2212 female (log2 WD/SD)",
+    # No in-panel title (the legend names the bulk lipidome); two-line x title. The axis titles of
+    # Figure 6 are plain, without the bold keyword of Figures 1-5 (James, 24 December 2026).
+    ggplot2::labs(x = "Diet effect<br>male \u2212 female (log2 WD/SD)",
       y = "\u2212log10(BH q)") +  # plain text: plotmath subscripts split apart in Illustrator
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
@@ -74,9 +75,10 @@ cf6_revised_plot_b <- function(data) {
 
 # Figure 6H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
 # open and Western diet filled. All 35 genes of the 40 selections are drawn; the ones with a direct diet x sex x zone
-# interaction at q <= 0.05 are named and at full strength, the others are pale. Until 24 December 2026 this was two
-# female-against-male scatters of 40 arrows: a gene is selected for having no zonation in the other sex, so every
-# arrow lay on one of the two axes, on top of the others.
+# interaction at q <= 0.05 are at full strength with their name in bold, the others are pale (James, 24 December 2026:
+# every gene is named, and what the symbols and the bold type mean is in the legend, not on the panel). Until that day
+# this was two female-against-male scatters of 40 arrows: a gene is selected for having no zonation in the other sex,
+# so every arrow lay on one of the two axes, on top of the others.
 cf6_revised_genes <- function(data) {
   fields <- c("context", "gene", "x_SD", "x_WD", "y_SD", "y_WD", "threeway_q", "labelled")
   genes <- unique(data[fields])
@@ -103,33 +105,26 @@ cf6_revised_plot_c <- function(data) {
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
   stopifnot("A zonation t of Figure 6H is outside its axis" = max(abs(points$y)) < 22.5)
-  named <- genes[genes$labelled, ]
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
   classes <- data.frame(column = as.numeric(middle), label = c("Female PC", "Female PP", "Male PC", "Male PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
-  # The key goes where the female axis is empty: male-selected genes have no zonation in females.
-  first <- min(genes$column[startsWith(genes$context, "male")])
-  key <- data.frame(column = first + c(.1, 3.3), y = 17, fill = c("white", "black"), label = c("SD", "WD"), sex = factor("Female", sexes))
-  note <- data.frame(column = first - .3, y = 10.5, sex = factor("Female", sexes),
-    label = sprintf("Named: %d of %d genes, q \u2264 0.05", nrow(named), nrow(genes)))
+  # Gene names: italic in the class colour, bold for a direct diet x sex x zone interaction.
+  star <- ifelse(genes$labelled, "***", "*")
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
   ggplot2::ggplot(lines) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
     ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
     text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
-    ggplot2::geom_point(data = key, ggplot2::aes(column, y, fill = fill), colour = "black", shape = 21, size = 1.4, stroke = .4) +
-    text(data = key, ggplot2::aes(column + .7, y, label = label), hjust = 0) +
-    text(data = note, ggplot2::aes(column, y, label = label), hjust = 0) +
     # The rows carry no names (James, 24 December 2026); the legend says females are on top.
     ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
-    ggplot2::scale_x_continuous(breaks = named$column, expand = ggplot2::expansion(add = .8),
-      labels = sprintf("<span style='color:%s'>*%s*</span>", cf6_revised_colours[named$context], named$gene)) +
+    ggplot2::scale_x_continuous(breaks = genes$column, expand = ggplot2::expansion(add = .8),
+      labels = sprintf("<span style='color:%s'>%s%s%s</span>", cf6_revised_colours[genes$context], star, genes$gene, star)) +
     ggplot2::scale_y_continuous(breaks = c(-20, -10, 0, 10, 20), labels = msp_sparse_labels(c(-20, 0, 20)), expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = limits, clip = "off") +
-    ggplot2::labs(x = NULL, y = "**Zonation** bias (t-value)") +
-    msp_theme(8) + msp_markdown_titles("y") +
+    ggplot2::labs(x = NULL, y = "Zonation bias (t-value)") +
+    msp_theme(8) +
     ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, angle = 90, hjust = 1, vjust = .5),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
       panel.spacing.y = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))

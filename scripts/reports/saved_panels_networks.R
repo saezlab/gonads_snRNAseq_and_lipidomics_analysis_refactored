@@ -390,41 +390,71 @@ msp_wrap_species <- function(labels, fits) {
   }, "")
 }
 
-# A gene name at the printed 7 pt is two to four times as wide as the 14.8 x 8.2 pt ellipse it names, so
-# the names, not the nodes, are what has to be kept apart. Each label starts centred on its node and, if
-# it would cross one already placed, moves to the nearest free spot on a fixed ladder of offsets: whole
-# label heights up and down first, then quarter inches across, nearest first. Deterministic - the widest
-# label is placed first and ties are broken by name - and in the same spirit as msp_place_new_nodes()
-# above, which places a node the saved layout has no row for. A label that ends up off its own node keeps
-# a hairline leader back to it.
-# Not msp_place_labels() from saved_panels_common.R, which places the six labelled lipids of a scatter
-# panel: it moves every label at least .15 in off its point and forbids a leader from crossing any point
-# or any other leader, which 44 names among 98 nodes and 231 edges cannot satisfy, and which would push
-# 30 names off nodes they currently sit on perfectly well.
-msp_place_node_labels <- function(labels, line, page, pad = 1.2 / 72) {
-  steps <- expand.grid(dy = c(0, 1, -1, 2, -2, 3, -3, 4, -4) * line, dx = c(0, .25, -.25, .5, -.5, .75, -.75))
-  steps <- steps[order(abs(steps$dy) + abs(steps$dx), abs(steps$dy)), ]
-  labels$label_x <- NA_real_
-  labels$label_y <- NA_real_
-  for (i in order(-labels$width, labels$node)) {
-    placed <- !is.na(labels$label_x)
-    for (s in seq_len(nrow(steps))) {
-      x <- labels$x[i] + steps$dx[s]
-      y <- labels$y[i] + steps$dy[s]
-      if (x - labels$width[i] / 2 < 0 || x + labels$width[i] / 2 > page[1L] ||
-        y - line / 2 < 0 || y + line / 2 > page[2L]) next
-      clear <- !any(placed &
-        abs(labels$label_x - x) < (labels$width + labels$width[i]) / 2 + pad &
-        abs(labels$label_y - y) < line + pad, na.rm = TRUE)
-      if (clear) {
-        labels$label_x[i] <- x
-        labels$label_y[i] <- y
-        break
+# Free places for the nodes of one layer of Figure S15A, whose saved positions are closer together than the
+# nodes are wide. The layer has fixed rows (`rows`, their heights on the page). The node with the most
+# neighbours too close to it goes first, and each takes the free place nearest its saved position, at least
+# `gap` from every node placed before it. Nothing is random; ties go by name.
+msp_spread_nodes <- function(nodes, rows, gap, left, right) {
+  close <- abs(outer(nodes$x, nodes$x, `-`)) < outer(nodes$width, nodes$width, `+`) / 2 + gap &
+    abs(outer(nodes$y, nodes$y, `-`)) < outer(nodes$height, nodes$height, `+`) / 2 + gap
+  placed <- integer()
+  for (i in order(-rowSums(close), nodes$node)) {
+    spots <- expand.grid(x = seq(left + nodes$width[i] / 2, right - nodes$width[i] / 2, by = .5), y = rows)
+    free <- rep(TRUE, nrow(spots))
+    for (j in placed) free <- free & (abs(spots$x - nodes$x[j]) >= (nodes$width[i] + nodes$width[j]) / 2 + gap |
+      abs(spots$y - nodes$y[j]) >= (nodes$height[i] + nodes$height[j]) / 2 + gap)
+    stopifnot("A node of Figure S15A has nowhere free to go" = any(free))
+    spots <- spots[free, ]
+    nodes[i, c("x", "y")] <- spots[which.min((spots$x - nodes$x[i])^2 + (spots$y - nodes$y[i])^2), ]
+    placed <- c(placed, i)
+  }
+  nodes
+}
+
+# An edge that runs behind an ellipse it does not belong to reads as an edge of that ellipse. Move the TFs and
+# genes of Figure S15A one at a time, along the rows of their own layer, to the free place that hides the fewest
+# edges; `reach` points from the saved position weigh as much as one hidden edge, so the saved arrangement
+# holds. Every move lowers the total, so this ends, and it has no random part.
+msp_uncover_edges <- function(nodes, start, dest, rows, gap, left, right, reach = 25, sweeps = 20L) {
+  free_nodes <- which(nodes$type != "lipid")
+  home <- nodes[c("x", "y")]
+  # Whether the lines from (x1, y1) to (x2, y2) cross the ellipses centred on (x, y).
+  crosses <- function(x1, y1, x2, y2, x, y, width, height) {
+    ax <- (x1 - x) / (width / 2)
+    ay <- (y1 - y) / (height / 2)
+    dx <- (x2 - x1) / (width / 2)
+    dy <- (y2 - y1) / (height / 2)
+    along <- pmin(pmax(-(ax * dx + ay * dy) / (dx^2 + dy^2), 0), 1)
+    (ax + along * dx)^2 + (ay + along * dy)^2 < 1
+  }
+  for (sweep in seq_len(sweeps)) {
+    moved <- FALSE
+    for (i in free_nodes) {
+      others <- setdiff(free_nodes, i)
+      spots <- expand.grid(x = seq(left + nodes$width[i] / 2, right - nodes$width[i] / 2, by = 3), y = rows[[nodes$type[i]]])
+      spots <- rbind(nodes[i, c("x", "y")], spots[abs(spots$x - home$x[i]) < 3 * reach, ])
+      for (j in others) spots <- spots[abs(spots$x - nodes$x[j]) >= (nodes$width[i] + nodes$width[j]) / 2 + gap - 1e-6 |
+        abs(spots$y - nodes$y[j]) >= (nodes$height[i] + nodes$height[j]) / 2 + gap - 1e-6, ]
+      mine <- start == i | dest == i
+      partner <- ifelse(start == i, dest, start)[mine]
+      behind_others <- expand.grid(partner = partner, other = others)
+      behind_others <- behind_others[behind_others$partner != behind_others$other, ]
+      cost <- vapply(seq_len(nrow(spots)), function(s) {
+        x <- spots$x[s]
+        y <- spots$y[s]
+        sum(crosses(x, y, nodes$x[behind_others$partner], nodes$y[behind_others$partner], nodes$x[behind_others$other],
+          nodes$y[behind_others$other], nodes$width[behind_others$other], nodes$height[behind_others$other])) +
+          sum(crosses(nodes$x[start[!mine]], nodes$y[start[!mine]], nodes$x[dest[!mine]], nodes$y[dest[!mine]], x, y,
+            nodes$width[i], nodes$height[i])) + ((x - home$x[i])^2 + (y - home$y[i])^2) / reach^2
+      }, 0)
+      if (min(cost) < cost[1L] - 1e-6) {
+        nodes[i, c("x", "y")] <- spots[which.min(cost), ]
+        moved <- TRUE
       }
     }
+    if (!moved) break
   }
-  stopifnot("An S15A gene name has nowhere free to go" = !anyNA(labels$label_x))
-  labels
+  nodes
 }
 
 msp_full_network <- function(io, paths) {
@@ -432,12 +462,13 @@ msp_full_network <- function(io, paths) {
   nodes <- network$nodes
   edges <- network$edges
   lipids <- nodes$type == "lipid"
+  tfs <- nodes$type == "TF"
   layout <- io$read(file.path(paths$mofa, "networks/cor_networks_MOFA.cys"),
     msp_cytoscape_full_layout, "full Cytoscape network view")
   loc <- match(nodes$node, layout$nodes$node)
   edge_key <- function(df) paste(pmin(df$node1, df$node2), pmax(df$node1, df$node2), sep = "\t")
   # The session was laid out for the 112-node network of the 1,254-lipid matrix. The network of the
-  # deduplicated matrix (98 nodes) has no node outside it, so every node keeps its saved position;
+  # deduplicated matrix (98 nodes) has no node outside it, so every node starts from its saved position;
   # the edges are drawn from the released table (22 December 2026).
   stopifnot(!anyNA(loc), !anyDuplicated(edge_key(edges)))
   message(sprintf("S15A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
@@ -445,89 +476,90 @@ msp_full_network <- function(io, paths) {
   nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
   nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
   stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
-  # Cytoscape's y-axis increases downwards. Keep a common scale for both axes.
-  units_per_inch <- diff(range(nodes$cytoscape_x)) / 4.9
-  nodes$x <- (nodes$cytoscape_x - min(nodes$cytoscape_x)) / units_per_inch + .32
-  nodes$y <- (max(nodes$cytoscape_y) - nodes$cytoscape_y) / units_per_inch + .18
-  width <- max(nodes$x) + .32
-  # The drawn sizes of the two node shapes, so the margin below is measured from their outlines.
-  # The tile is as deep as two lines of the printed 7 pt type and the grid is 9 species across and 6
-  # down, so the names below can be set on two lines without the grid growing: six rows of .2133 in
-  # occupy the 1.203 in the seven .18 in rows did, and the grid's top edge stays where it was, which
-  # is what the gene cluster is dropped onto further down (24 December 2026).
-  tile <- c(width = .60, height = .195)
-  tile_height <- tile[["height"]]
-  node_radius <- c(x = .103, y = .057)
-  line <- MSP_TEXT_PT[1L] / 72
-  # Keep the saved TF and enzyme positions. Space the original lipid cluster
-  # into rows so each species can be read in the exported panel.
-  lipid_order <- which(lipids)[order(nodes$y[lipids], nodes$x[lipids])]
-  n_cols <- 9L
+  # Everything below is in printed points, y upwards. James, 24 December 2026: nodes twice as big and never on
+  # top of each other, wider and with smaller gaps between the three layers if that needs room, and TFs told
+  # from genes by a border. The page is 180 mm wide and stays 368 pt high, because Figure S15 with S15B under
+  # it is then 839.5 pt, just inside a 297 mm sheet.
+  page <- c(width = 510, height = 368)
+  # The ellipses are twice as wide and twice as high as the 14.83 x 8.21 pt they were, which is enough to hold
+  # the names. The species tiles are twice their former 43.2 x 14.04 pt in area (x sqrt(2) each way): at twice
+  # the width and height, 54 of them take five columns and eleven rows, 309 of the 368 pt, and the four rows of
+  # ellipses that TFs and genes need at least do not fit in the rest.
+  ellipse <- 2 * 2 * 72 * c(width = .103, height = .057)
+  tile <- sqrt(2) * 72 * c(width = .60, height = .195)
+  tf_border <- .9
+  nodes$width <- ifelse(lipids, tile[["width"]], ellipse[["width"]] + ifelse(tfs, tf_border, 0))
+  nodes$height <- ifelse(lipids, tile[["height"]], ellipse[["height"]] + ifelse(tfs, tf_border, 0))
+  # Species in rows, in the order of the saved lipid cluster; a last row that is not full is centred.
+  nodes$x <- nodes$y <- NA_real_
+  n_cols <- 8L
+  tile_gap <- 2.4
+  edge <- 1
+  lipid_order <- which(lipids)[order(-nodes$cytoscape_y[lipids], nodes$cytoscape_x[lipids])]
   lipid_rows <- split(lipid_order, (seq_along(lipid_order) - 1L) %/% n_cols)
-  margin <- tile[["width"]] / 2 + .015
+  pitch <- (page[["width"]] - 2 * edge - tile[["width"]]) / (n_cols - 1L)
   for (row in seq_along(lipid_rows)) {
     ids <- lipid_rows[[row]]
-    nodes$x[ids[order(nodes$x[ids])]] <- seq(margin, width - margin, length.out = n_cols)[seq_along(ids)]
-    nodes$y[ids] <- .1975 + (row - 1L) * .2133
+    ids <- ids[order(nodes$cytoscape_x[ids])]
+    nodes$x[ids] <- page[["width"]] / 2 + (seq_along(ids) - (length(ids) + 1) / 2) * pitch
+    nodes$y[ids] <- edge + tile[["height"]] / 2 + (row - 1L) * (tile[["height"]] + tile_gap)
   }
-  # Moving the lipids into rows at the foot of the page empties the paper they came from: the saved
-  # Cytoscape view leaves 1.76 in of blank page between the grid and the lowest gene, a quarter of
-  # the panel's height. Slide the gene cluster down onto the grid, leaving as much clear paper
-  # between the grid's top edge and the lowest gene's outline as the page leaves above the topmost
-  # gene's outline. The shift is a translation, so every saved TF and enzyme position keeps its
-  # place relative to the others and to the edges, and no type or node changes size; only the empty
-  # band goes (24 December 2026, so that Figure S15 reaches the reader on one page).
-  clear <- .18 - node_radius[["y"]]
-  drop <- (min(nodes$y[!lipids]) - node_radius[["y"]]) - (max(nodes$y[lipids]) + tile_height / 2) - clear
-  stopifnot("The S15A gene cluster already sits on the lipid grid" = drop > 0)
-  nodes$y[!lipids] <- nodes$y[!lipids] - drop
-  height <- max(nodes$y) + .18
-  nodes$border <- ifelse(nodes$type == "TF", "#999999", NA_character_)
-  # The supplementary legend encodes strength independently of sign.
-  edges$opacity <- scales::rescale(abs(edges$mor), to = c(.24, .70), from = c(0, 1))
+  # TFs and genes keep their saved arrangement, stretched to the page and to one band each, and are then moved
+  # only as far as the bigger ellipses need.
+  grid_top <- max(nodes$y[lipids]) + tile[["height"]] / 2
+  node_gap <- 3
+  bands <- list(TF = c(page[["height"]] - 86, page[["height"]] - edge), enzyme = grid_top + c(26, 94))
+  n_rows <- c(TF = 4L, enzyme = 3L)
+  rows <- list()
+  across <- range(nodes$cytoscape_x[!lipids])
+  for (band in names(bands)) {
+    ids <- which(if (band == "TF") tfs else !lipids & !tfs)
+    size <- c(max(nodes$width[ids]), max(nodes$height[ids])) / 2
+    nodes$x[ids] <- scales::rescale(nodes$cytoscape_x[ids], c(edge + size[1L], page[["width"]] - edge - size[1L]), across)
+    # Cytoscape's y-axis increases downwards.
+    nodes$y[ids] <- scales::rescale(-nodes$cytoscape_y[ids], bands[[band]] + c(1, -1) * size[2L])
+    rows[[band]] <- seq(bands[[band]][1L] + size[2L], bands[[band]][2L] - size[2L], length.out = n_rows[[band]])
+    nodes[ids, c("x", "y")] <- msp_spread_nodes(nodes[ids, ], rows[[band]], node_gap, edge, page[["width"]] - edge)[c("x", "y")]
+  }
   start <- match(edges$node1, nodes$node)
   dest <- match(edges$node2, nodes$node)
   stopifnot(!anyNA(start), !anyNA(dest))
+  nodes <- msp_uncover_edges(nodes, start, dest, rows, node_gap, edge, page[["width"]] - edge)
+  apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
+  clear <- apart(nodes$x, nodes$width) | apart(nodes$y, nodes$height)
+  stopifnot("Two nodes of Figure S15A overlap" = all(clear[upper.tri(clear)]),
+    "A node of Figure S15A runs off the page" = all(nodes$x - nodes$width / 2 >= 0 & nodes$y - nodes$height / 2 >= 0 &
+      nodes$x + nodes$width / 2 <= page[["width"]] & nodes$y + nodes$height / 2 <= page[["height"]]))
+  nodes$border <- ifelse(tfs, "black", NA_character_)
+  # The supplementary legend encodes strength independently of sign.
+  edges$opacity <- scales::rescale(abs(edges$mor), to = c(.24, .70), from = c(0, 1))
   edges <- transform(edges, x = nodes$x[start], y = nodes$y[start], xend = nodes$x[dest], yend = nodes$y[dest])
-  lipid_nodes <- subset(nodes, type == "lipid")
-  genes <- subset(nodes, type != "lipid")
-  # Both sets of names were drawn white inside their node at 4.15 and 3.75 pt, the sizes the shapes were
-  # built around in December. Since 21 December msp_type_rules() has printed every panel's type at 7 pt or
-  # more, which left 43 of the 54 species names and 36 of the 44 gene names wider than the shape they sit
-  # in, and the part that hangs over is white on white paper: invisible, so the names read as truncated.
-  # The species name now goes on two lines inside a deeper tile, and so stays white on its own colour; the
-  # gene name is black and placed clear of its neighbours, because no ellipse small enough to keep the
-  # saved layout can hold a 7 pt gene symbol (24 December 2026).
-  lipid_nodes$label <- msp_wrap_species(lipid_nodes$node,
-    msp_label_width_in(lipid_nodes$node) <= tile[["width"]] - .02)
-  wrapped <- unlist(strsplit(lipid_nodes$label, "\n", fixed = TRUE))
+  # Every name is white inside its node. A species name too wide for its tile goes on two lines; a gene or TF
+  # name has to fit the ellipse at the height of its capitals (.716 of the type size in Arial).
+  type <- MSP_TEXT_PT[1L]
+  room <- tile[["width"]] - 3
+  nodes$label <- nodes$node
+  nodes$label[lipids] <- msp_wrap_species(nodes$node[lipids], 72 * msp_label_width_in(nodes$node[lipids]) <= room)
+  inside <- ifelse(tfs, tf_border, 0)[!lipids]
+  chord <- (ellipse[["width"]] - inside) * sqrt(1 - (.716 * type / (ellipse[["height"]] - inside))^2)
   stopifnot("An S15A species name is wider than its tile" =
-    max(msp_label_width_in(wrapped)) <= tile[["width"]] - .02)
-  genes$width <- msp_label_width_in(genes$node, face = "italic")
-  genes <- msp_place_node_labels(genes, line, c(width, height))
-  moved <- abs(genes$label_x - genes$x) > node_radius[["x"]] | abs(genes$label_y - genes$y) > node_radius[["y"]]
-  message(sprintf("S15A: %d of %d gene names stay on their node; %d are placed clear of a neighbour (%s)",
-    sum(!moved), nrow(genes), sum(moved), paste(genes$node[moved], collapse = ", ")))
-  leaders <- transform(genes[moved, ], xend = genes$x[moved], yend = genes$y[moved],
-    x = genes$label_x[moved] - sign(genes$label_x[moved] - genes$x[moved]) * genes$width[moved] / 2,
-    y = genes$label_y[moved])
+      max(72 * msp_label_width_in(unlist(strsplit(nodes$label[lipids], "\n", fixed = TRUE)))) <= room,
+    "An S15A gene or TF name is wider than its ellipse" =
+      all(72 * msp_label_width_in(nodes$node[!lipids], face = "italic") <= chord))
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = .077) + ggplot2::scale_alpha_identity() +
-    ggplot2::geom_tile(data = lipid_nodes, ggplot2::aes(x, y, fill = fill), width = tile[["width"]],
-      height = tile_height, colour = NA_character_, linewidth = .17) +
-    ggplot2::geom_polygon(data = msp_ellipse(genes, node_radius[["x"]], node_radius[["y"]]),
-      ggplot2::aes(x, y, group = node, fill = fill, colour = border), linewidth = .13) +
-    ggplot2::geom_segment(data = leaders, ggplot2::aes(x, y, xend = xend, yend = yend),
-      linewidth = msp_pt_to_linewidth(.2), colour = "grey35") +
-    ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
-    ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE) +
+    ggplot2::geom_tile(data = nodes[lipids, ], ggplot2::aes(x, y, fill = fill), width = tile[["width"]],
+      height = tile[["height"]], colour = NA_character_) +
+    ggplot2::geom_polygon(data = msp_ellipse(nodes[!lipids, ], ellipse[["width"]] / 2, ellipse[["height"]] / 2),
+      ggplot2::aes(x, y, group = node, fill = fill, colour = border), linewidth = msp_linewidth(tf_border)) +
+    ggplot2::scale_colour_identity(na.value = NA) + ggplot2::scale_fill_identity() +
+    ggplot2::coord_fixed(xlim = c(0, page[["width"]]), ylim = c(0, page[["height"]]), expand = FALSE) +
     ggplot2::theme_void(base_family = manuscript_panel_font) +
-    ggplot2::geom_text(data = lipid_nodes, ggplot2::aes(x, y, label = label), size = 4.15, size.unit = "pt",
-      colour = "white", family = manuscript_panel_font, lineheight = 1) +
-    ggplot2::geom_text(data = genes, ggplot2::aes(label_x, label_y, label = node), size = 3.75, size.unit = "pt",
-      colour = "black", family = manuscript_panel_font, fontface = "italic")
-  msp_panel(p, list(nodes = nodes, edges = edges), width * 25.4, height * 25.4)
+    ggplot2::geom_text(data = nodes, ggplot2::aes(x, y, label = label, fontface = ifelse(type == "lipid", "plain", "italic")),
+      size = type, size.unit = "pt", colour = "white", family = manuscript_panel_font, lineheight = 1)
+  nodes$label <- NULL
+  msp_panel(p, list(nodes = nodes, edges = edges), msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
 msp_lipid_validation <- function(panel, io, paths) {

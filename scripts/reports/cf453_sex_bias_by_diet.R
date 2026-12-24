@@ -202,7 +202,7 @@ sbd_panel_6g <- function(result) {
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "**Male \u2212 female**<br>(log2)") +
+    ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
     msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7, "bold")
 }
 

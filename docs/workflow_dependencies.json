@@ -1692,7 +1692,7 @@
         "scripts/workflows/10_xenium_analysis.py"
       ],
       "plan": "docs/workflow_plans/10_xenium_analysis.md",
-      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks.",
+      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures S18C, S18D and S24B.",
       "status": "Executable; verified rerun 9 December 2026",
       "inputs": [
         {
@@ -1740,6 +1740,18 @@
           "producer": "curated",
           "mode": "check",
           "role": "Reference that every rebuilt sheet is compared with; the run stops if any sheet differs."
+        },
+        {
+          "name": "Xenium Explorer exports and their placement",
+          "paths": [
+            "data/Xenium/image_panels/source_images",
+            "data/Xenium/image_panels/panel_data/coarse_registration.json",
+            "data/Xenium/image_panels/panel_data/export_registration.csv",
+            "data/Xenium/image_panels/panel_data/s18d_cells.csv.gz"
+          ],
+          "producer": "curated",
+          "mode": "image panels",
+          "role": "Eight exports of the S-BIAD3448 run, their registered slide fields, and the cell outlines and zonal calls of the two Figure S18D fields."
         }
       ],
       "outputs": [
@@ -1785,11 +1797,21 @@
             "<output>/run_info.json"
           ],
           "mode": "all"
+        },
+        {
+          "name": "Figures S18C, S18D and S24B",
+          "paths": [
+            "results/figure_panels/FigureS18/FigureS18C.pdf",
+            "results/figure_panels/FigureS18/FigureS18D.pdf",
+            "results/figure_panels/FigureS24/FigureS24B.pdf",
+            "data/Xenium/image_panels/panel_data/panel_log.csv"
+          ],
+          "mode": "image panels; --output=DIR writes them elsewhere"
         }
       ],
       "calls": [],
       "validation": "--validate-only checks the six bundle files and their sizes, the repository inputs and the Python packages, and writes nothing. A full run hashes the bundle against the snapshot, stops unless Xist separates the five female from the five male cores and the merged pairs match the annotation, and stops if any rebuilt sheet differs from the retained workbook.",
-      "overwrite": "Refuses a non-empty output directory; writes only inside --output.",
+      "overwrite": "Refuses a non-empty output directory; writes only inside --output. The image-panel script overwrites its three canonical panels and their log unless --output is given.",
       "commands": [
         {
           "command": "python -s scripts/workflows/10_xenium_analysis.py --fetch=XENIUM_DIR",
@@ -1806,17 +1828,26 @@
         {
           "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,4D --output=results/runs/workflow10_panels_DATE",
           "effect": "Draws Figures 2F and 4D from the rebuilt workbooks."
+        },
+        {
+          "command": "python -s scripts/core/xenium/xenium_image_panels.py",
+          "effect": "Draws Figures S18C, S18D and S24B from the Xenium Explorer exports; seconds, same environment, Arial installed."
         }
       ],
       "notes": [
         "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
         "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
-        "The tissue-image panels (Figures 2G, 4E, 4F, S18C, S18D and S24B) are not reproduced from code.",
+        "The tissue-image panels of Figures 2G, 4E and 4F are not reproduced from code.",
+        "Open for James on Figures S18C and S24B: the vein outlines, the inferred colour-scale numbers and the weak male Aox3 bias (data/Xenium/image_panels/README.md).",
         "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
       ],
       "evidence": [
         "scripts/workflows/10_xenium_analysis.py",
         "scripts/core/xenium/environment.yml",
+        "scripts/core/xenium/xenium_image_panels.py",
+        "scripts/core/xenium/xenium_image_panels_prepare.py",
+        "scripts/core/xenium/xenium_image_panels_register.py",
+        "data/Xenium/image_panels/README.md",
         "docs/provenance/xenium_s_biad3448_snapshot.json"
       ]
     },

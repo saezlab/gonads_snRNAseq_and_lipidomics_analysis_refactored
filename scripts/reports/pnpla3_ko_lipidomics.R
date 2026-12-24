@@ -1,26 +1,27 @@
 #!/usr/bin/env Rscript
-### Pnpla3 knockout liver lipidome: the negative result behind Figure S10C ###
+### Pnpla3 heterozygous knockout (hetKO) liver lipidome: the negative result behind Figure S10C ###
 #
 # Added 20 December 2026. Why this script exists: Figure S10 opens with Pnpla3,
 # the candidate the field would reach for first, and the honest second panel is
 # the one that takes it off the table. (The panel was 3B of a main lipid figure that
 # existed for part of 20 December 2026; a knockout-mouse schematic became its A that
 # afternoon, and the whole figure became Supplementary Figure S10 that evening.) The
-# knockout's liver lipidome is
+# heterozygous knockout's liver lipidome is
 # indistinguishable from its controls, while gonadal sex, measured in the same
 # run on the same control animals, moves hundreds of lipids. The panel is a
 # negative result with its own positive control.
 #
-#   S10C  two contrasts from one fit of the same 21 livers: Pnpla3 knockout
+#   S10C  two contrasts from one fit of the same 21 livers: Pnpla3 hetKO
 #         against control (females), and male against female (controls).
 #
-# Design, and its limits. 9 female knockouts, 7 female controls, 5 male controls,
-# one batch, 8 pooled QC injections. There is no male knockout, so the genotype
+# Design, and its limits. 9 female hetKO, 7 female controls, 5 male controls,
+# one batch, 8 pooled QC injections. There is no male hetKO, so the genotype
 # contrast exists only in females. The two contrasts share the female controls;
 # they are therefore taken as two coefficients of one model rather than plotted
 # against each other, which would correlate their errors through the shared group.
-# Age, diet and the knockout allele are not recorded in the delivery
-# (data/metabolomics/pnpla3ko/README.md), so nothing here names the allele.
+# The delivery's label is "KO"; the mice are heterozygous knockouts of the allele
+# B6N.129S6-Pnpla3tm1Eek/J, JAX 020621 (James, 24 December 2026). Age and diet are not
+# recorded in the delivery (data/metabolomics/pnpla3ko/README.md).
 #
 # Cleaning follows the other hepatocyte lipidomics exactly: scripts/core/
 # validation_enzyme_kd.R::ekd_merge reads the deduplicated Workflow 49 table (modes merged,
@@ -73,7 +74,7 @@ y <- merged$y
 
 ## ---- one fit, two coefficients ---------------------------------------------
 ##
-## The knockout contrast is within females and the sex contrast is within controls,
+## The hetKO contrast is within females and the sex contrast is within controls,
 ## so neither borrows the other's group difference; they share only the variance
 ## estimate, which is what makes them comparable on one pair of axes.
 
@@ -86,7 +87,7 @@ contrasts <- limma::makeContrasts(knockout = FemaleKO - FemaleCtrl,
                                   sex = MaleCtrl - FemaleCtrl, levels = design)
 fit <- limma::eBayes(limma::contrasts.fit(fit, contrasts))
 
-CONTRASTS <- c(knockout = "Pnpla3 knockout vs control, females",
+CONTRASTS <- c(knockout = "Pnpla3 hetKO vs control, females",
                sex = "Male vs female, controls")
 effects <- do.call(rbind, lapply(names(CONTRASTS), function(key) {
   t <- limma::topTable(fit, coef = key, number = Inf, sort.by = "none", adjust.method = "BH")
@@ -113,7 +114,7 @@ utils::write.csv(data.frame(path = c(unname(paths), file.path(ROOT, "samples.csv
 
 plot_data <- effects
 plot_data$facet <- factor(plot_data$contrast, levels = c("knockout", "sex"),
-                          labels = c("Pnpla3 knockout\nvs control, females",
+                          labels = c("Pnpla3 hetKO\nvs control, females",
                                      "Male vs female,\ncontrols"))
 plot_data$called <- plot_data$adj.P.Val <= 0.05
 plot_data$y <- -log10(plot_data$adj.P.Val)
@@ -145,12 +146,12 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
 
 manuscript_panel_graphics(p_3c, file.path(PANEL, "FigureS10C"), 52, 78)
 
-cat(sprintf("Pnpla3 KO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
+cat(sprintf("Pnpla3 hetKO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
             paste(sprintf("%s %d", GROUPS, as.integer(table(samples$group))), collapse = ", ")))
-cat(sprintf("BH 5%%: knockout %d of %d; sex %d of %d. Largest |log2FC|: knockout %.2f, sex %.2f.\n",
+cat(sprintf("BH 5%%: hetKO %d of %d; sex %d of %d. Largest |log2FC|: hetKO %.2f, sex %.2f.\n",
             hits[["knockout"]], n_lipid, hits[["sex"]], n_lipid,
             max(abs(effects$logFC[effects$contrast == "knockout"])),
             max(abs(effects$logFC[effects$contrast == "sex"]))))
-cat(sprintf("Smallest knockout q: %.3g (%s).\n",
+cat(sprintf("Smallest hetKO q: %.3g (%s).\n",
             min(effects$adj.P.Val[effects$contrast == "knockout"]),
             effects$lipid[effects$contrast == "knockout"][which.min(effects$adj.P.Val[effects$contrast == "knockout"])]))

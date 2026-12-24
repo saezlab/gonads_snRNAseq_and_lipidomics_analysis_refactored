@@ -312,14 +312,14 @@ pm = rd("results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_v
 kc = Counter(r["group"] for r in pm)
 miss = [r["sample_id"] for r in pm if r["CYP2C38_measured"] != "TRUE"]
 KO = ["F_WT", "F_KO", "M_WT", "M_KO"]
-pk = rd("data/metabolomics/pnpla3ko/samples.csv", "Pnpla3 knockout tissue lipidomics mice")
+pk = rd("data/metabolomics/pnpla3ko/samples.csv", "Pnpla3 hetKO tissue lipidomics mice")
 pkc = Counter(r["group"] for r in pk)
-C["PNPLA3KO"] = dict(ds="Pnpla3 knockout and control liver, April 2025; no male knockout group, so the genotype "
+C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (+/+) liver, April 2025; no male hetKO group, so the genotype "
                         "contrast is within females and the sex contrast within controls",
                      pl="LC-MS/MS lipidomics (liver tissue)", unit="mice",
-                     n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())) + " mice, one batch, 8 pooled QC injections",
+                     n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())).replace("KO", "hetKO") + " mice, one batch, 8 pooled QC injections",
                      total=f"{len(pk)} mice",
-                     ex="Age, diet, body weight, knockout allele and background strain are not recorded in the delivery.",
+                     ex="Age, diet and body weight are not recorded in the delivery.",
                      conf=V, ev="data/metabolomics/pnpla3ko/samples.csv; data/metabolomics/pnpla3ko/README.md")
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
@@ -452,8 +452,8 @@ STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG o
           "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
-          # The April 2025 delivery records neither allele nor background; name them here once the colony records are read.
-          "PNPLA3KO": "Pnpla3 knockout with controls of the same colony; allele and background strain not recorded in the delivery"}
+          # Zygosity and allele from James, 24 December 2026; the April 2025 delivery records neither.
+          "PNPLA3KO": "B6N.129S6-Pnpla3tm1Eek/J (JAX 020621), heterozygous knockout with controls of the same colony"}
 for k, c in C.items():
     c["st"] = STRAIN.get(k) or next(v for p_, v in sorted(STRAIN.items(), key=lambda kv: -len(kv[0])) if k.startswith(p_))
 def join(*keys):
@@ -576,9 +576,9 @@ PANELS = [
  ("S9", "B", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS9B"),
  ("S9", "C", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS9C"),
  ("S9", "D", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS9D"),
- ("S10", "B", "Schematic: Pnpla3 knockout mouse design", ["PNPLA3KO"], "schematic", "FigS10B"),
+ ("S10", "B", "Schematic: Pnpla3 heterozygous knockout mouse design", ["PNPLA3KO"], "schematic", "FigS10B"),
  ("S10", "A", "Pnpla3 hepatocyte expression: gonadal sex, and gonadectomy with hormone add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "FigS10A"),
- ("S10", "C", "Pnpla3 knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female KO, 7 female control, 5 male control", "FigS10C"),
+ ("S10", "C", "Pnpla3 heterozygous knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female hetKO, 7 female control, 5 male control", "FigS10C"),
  ("S10", "D", "Pnpla3 is periportal and its sex difference is concentrated there", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS10D"),
  ("S10", "E", "Cers6 and Elovl1 hepatocyte expression by gonadal sex", ["FCG_RNA"], "21 gonadal female, 22 gonadal male", "FigS10E"),
  ("S10", "F", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "FigS10F"),
@@ -649,7 +649,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "H"), ("4", "G"), ("6", "A"),
-         ("S10", "A"), ("S10", "H")}
+         ("S10", "B"), ("S10", "H")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}

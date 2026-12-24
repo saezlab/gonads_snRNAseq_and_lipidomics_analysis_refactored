@@ -15,12 +15,14 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | [Figure 4D](../../results/current_panels.md#fig4d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
-| Figures 4E–F and S24B | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38, C9 and Aox3. The tissue images are not reproduced. |
-| Figures 2G, S18C and S18D | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
+| Figures [S18C](../../results/current_panels.md#figs18c), [S18D](../../results/current_panels.md#figs18d) and [S24B](../../results/current_panels.md#figs24b) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
+| Figures 4E–F | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. The tissue images are not reproduced. |
+| Figure 2G | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
 | Figure 2E | Schematic of the microarray and assay. |
 
-The tissue-image panels were left out by decision on 9 December 2026: the workflow
-reproduces the tables, the statistics and the plots.
+The tissue images of Figures 2G and 4E–F were left out by decision on 9 December 2026: for them the
+workflow reproduces the tables, the statistics and the plots only. S18C, S18D and S24B were added on
+24 December 2026 from the Xenium Explorer exports.
 
 ## Data
 
@@ -124,6 +126,26 @@ script stops if one does. `--fetch` downloads the six files, resuming partial do
 snapshot. `--validate-only` checks the bundle, the repository inputs and the Python
 packages, and writes nothing.
 
+## Image panels
+
+Figures S18C, S18D and S24B are drawn apart from the main run, from the files in
+[`data/Xenium/image_panels/`](../../data/Xenium/image_panels/README.md):
+
+```bash
+python -s scripts/core/xenium/xenium_image_panels.py                 # results/figure_panels/FigureS18 and FigureS24
+python -s scripts/core/xenium/xenium_image_panels.py --output=DIR
+```
+
+It runs in the same environment, needs Arial, and takes seconds. Pixels come from eight Xenium
+Explorer exports of the S-BIAD3448 run, unchanged except for the inversion of S18C.
+`xenium_image_panels_register.py` and `xenium_image_panels_prepare.py` in the same folder located the
+exports on the slide and extracted the S18D cell outlines; a redraw does not need them. They read
+`cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
+scikit-image and pyarrow.
+
+Open, for James: the S18C vein outlines, the S24B colour-scale numbers and the weak male Aox3 bias. The
+[README](../../data/Xenium/image_panels/README.md#open-james-still-has-to-check) states each.
+
 ## Verification (9 December 2026)
 
 Run with the pinned environment (scipy 1.11.4, Scanpy 1.9.8, pandas 1.5.3) on the six
@@ -160,7 +182,7 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 - The canonical Figure 2F and 4D files were rendered on macOS from the retained workbooks.
   Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
   metrics), so the comparison above is between two renders on the same machine.
-- The tissue-image panels (2G, 4E, 4F, S18C, S18D, S24B) and the collaborator's
+- The tissue-image panels 2G, 4E and 4F and the collaborator's
   cell-type composition plots are not reproduced.
 
 ## Superseded code

@@ -112,6 +112,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S9C](../current_panels.md#figs9c) | [PDF](FigureS9/FigureS9C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S9D](../current_panels.md#figs9d) | [PDF](FigureS9/FigureS9D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10A](../current_panels.md#figs10a) | [PDF](FigureS10/FigureS10A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S10B](../current_panels.md#figs10b) | [PDF](FigureS10/FigureS10B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10C](../current_panels.md#figs10c) | [PDF](FigureS10/FigureS10C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10D](../current_panels.md#figs10d) | [PDF](FigureS10/FigureS10D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10E](../current_panels.md#figs10e) | [PDF](FigureS10/FigureS10E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -142,6 +143,8 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S17D](../current_panels.md#figs17d) | [PDF](FigureS17/FigureS17D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18B](../current_panels.md#figs18b) | [PDF](FigureS18/FigureS18B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S18C](../current_panels.md#figs18c) | [PDF](FigureS18/FigureS18C.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
+| [S18D](../current_panels.md#figs18d) | [PDF](FigureS18/FigureS18D.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
 | [S19A](../current_panels.md#figs19a) | [PDF](FigureS19/FigureS19A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S19B](../current_panels.md#figs19b) | [PDF](FigureS19/FigureS19B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S19C](../current_panels.md#figs19c) | [PDF](FigureS19/FigureS19C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -161,6 +164,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S23D](../current_panels.md#figs23d) | [PDF](FigureS23/FigureS23D.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S23E](../current_panels.md#figs23e) | [PDF](FigureS23/FigureS23E.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S24A](../current_panels.md#figs24a) | [PDF](FigureS24/FigureS24A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S24B](../current_panels.md#figs24b) | [PDF](FigureS24/FigureS24B.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
 | [S24C](../current_panels.md#figs24c) | [PDF](FigureS24/FigureS24C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S25A](../current_panels.md#figs25a) | [PDF](FigureS25/FigureS25A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S25B](../current_panels.md#figs25b) | [PDF](FigureS25/FigureS25B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

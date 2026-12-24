@@ -27,10 +27,17 @@ stopifnot(nrow(c) == 40L, length(unique(c$gene)) == 35L,
   setequal(c$gene[c$labelled], c("Bmper", "Cyp17a1", "Tafa2", "Dpy19l3", "Sult1e1", "Slc4a10",
     "Clic5", "Meg3", "Cyp3a11", "Osbpl3")),
   all(c$arrow_style[c$threeway_q <= .05] == "solid"), all(c$arrow_style[c$threeway_q > .05] == "dashed"))
-# 6H draws every tracked gene once and names exactly the genes with a direct three-way test.
+# 6H draws and names every tracked gene once; bold type marks exactly the genes with a direct three-way q <= 0.05.
 tracked <- cf6_revised_genes(c)
 stopifnot(nrow(tracked) == 35L, !anyDuplicated(tracked$column), sum(tracked$labelled) == 10L)
-invisible(ggplot2::ggplotGrob(cf6_revised_plot_c(c)))
+plot_h <- cf6_revised_plot_c(c)
+invisible(ggplot2::ggplotGrob(plot_h))
+names_h <- plot_h$scales$get_scales("x")$labels
+bold_h <- grepl("***", names_h, fixed = TRUE)
+stopifnot(length(names_h) == 35L, identical(gsub("<[^>]*>|\\*", "", names_h), tracked$gene),
+  identical(bold_h, tracked$labelled), all(tracked$labelled == (tracked$threeway_q <= .05)))
+# No axis title of Figure 6 is bold (James, 24 December 2026).
+stopifnot(!grepl("**", c(plot_h$labels$y, cf6_revised_plot_b(b)$labels$x), fixed = TRUE))
 bad <- anchors
 i <- which(bad$anchor_diet == "WD")[1L]
 bad$x_start[i] <- bad$x_SD[i]

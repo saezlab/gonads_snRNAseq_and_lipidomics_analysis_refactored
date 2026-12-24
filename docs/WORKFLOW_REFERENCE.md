@@ -825,7 +825,7 @@ python3 miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py
 
 **Xenium spatial transcriptomics of wild-type female and male liver — Executable; verified rerun 9 December 2026**
 
-Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks.
+Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures S18C, S18D and S24B.
 
 **Entry:** `scripts/workflows/10_xenium_analysis.py`
 
@@ -837,7 +837,7 @@ Rebuild the Xenium differential-expression workbooks behind Table S25 and Figure
 
 **Validation:** --validate-only checks the six bundle files and their sizes, the repository inputs and the Python packages, and writes nothing. A full run hashes the bundle against the snapshot, stops unless Xist separates the five female from the five male cores and the merged pairs match the annotation, and stops if any rebuilt sheet differs from the retained workbook.
 
-**Writes / overwrite behavior:** Refuses a non-empty output directory; writes only inside --output.
+**Writes / overwrite behavior:** Refuses a non-empty output directory; writes only inside --output. The image-panel script overwrites its three canonical panels and their log unless --output is given.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -845,6 +845,7 @@ Rebuild the Xenium differential-expression workbooks behind Table S25 and Figure
 | Deposit snapshot<br>File list, sizes and SHA-256 of the six files read; run and design metadata. | `docs/provenance/xenium_s_biad3448_snapshot.json` | curated<br>all | Shipped in Git<br> |
 | Panel design and frozen cell-type annotation<br>Reason each panel gene was chosen (gdg, xci, cell-type marker); cell type of each of the 237,377 cells after merging, from the collaborator's manual mapping of Leiden clusters. | `support/FCGL_Xenium_Panel.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv` | curated<br>all | Shipped in Git<br> |
 | Retained collaborator workbooks<br>Reference that every rebuilt sheet is compared with; the run stops if any sheet differs. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_sex_per_celltype_results.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx` | curated<br>check | Shipped in Git<br> |
+| Xenium Explorer exports and their placement<br>Eight exports of the S-BIAD3448 run, their registered slide fields, and the cell outlines and zonal calls of the two Figure S18D fields. | `data/Xenium/image_panels/source_images`<br>`data/Xenium/image_panels/panel_data/coarse_registration.json`<br>`data/Xenium/image_panels/panel_data/export_registration.csv`<br>`data/Xenium/image_panels/panel_data/s18d_cells.csv.gz` | curated<br>image panels | Shipped in Git<br> |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -853,6 +854,7 @@ Rebuild the Xenium differential-expression workbooks behind Table S25 and Figure
 | Published 9 December 2026 Table S13 and statistics | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv` | promoted copy |
 | Contrasts, cells and manuscript statistics | `<output>/xenium_differential_expression.csv.gz`<br>`<output>/xenium_cells.csv.gz`<br>`<output>/xenium_manuscript_statistics.csv` | all |
 | Checks and run record | `<output>/checks/retained_workbooks_vs_rerun.csv`<br>`<output>/checks/sex_by_core_xist.csv`<br>`<output>/run_info.json` | all |
+| Figures S18C, S18D and S24B | `results/figure_panels/FigureS18/FigureS18C.pdf`<br>`results/figure_panels/FigureS18/FigureS18D.pdf`<br>`results/figure_panels/FigureS24/FigureS24B.pdf`<br>`data/Xenium/image_panels/panel_data/panel_log.csv` | image panels; --output=DIR writes them elsewhere |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -880,14 +882,21 @@ Draws Figures 2F and 4D from the rebuilt workbooks.
 Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,4D --output=results/runs/workflow10_panels_DATE
 ```
 
+Draws Figures S18C, S18D and S24B from the Xenium Explorer exports; seconds, same environment, Arial installed.
+
+```sh
+python -s scripts/core/xenium/xenium_image_panels.py
+```
+
 **Important distinctions:**
 
 - The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.
 - The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.
-- The tissue-image panels (Figures 2G, 4E, 4F, S18C, S18D and S24B) are not reproduced from code.
+- The tissue-image panels of Figures 2G, 4E and 4F are not reproduced from code.
+- Open for James on Figures S18C and S24B: the vein outlines, the inferred colour-scale numbers and the weak male Aox3 bias (data/Xenium/image_panels/README.md).
 - Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/.
 
-**Code checked:** [scripts/workflows/10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py), [scripts/core/xenium/environment.yml](../scripts/core/xenium/environment.yml), [docs/provenance/xenium_s_biad3448_snapshot.json](../docs/provenance/xenium_s_biad3448_snapshot.json).
+**Code checked:** [scripts/workflows/10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py), [scripts/core/xenium/environment.yml](../scripts/core/xenium/environment.yml), [scripts/core/xenium/xenium_image_panels.py](../scripts/core/xenium/xenium_image_panels.py), [scripts/core/xenium/xenium_image_panels_prepare.py](../scripts/core/xenium/xenium_image_panels_prepare.py), [scripts/core/xenium/xenium_image_panels_register.py](../scripts/core/xenium/xenium_image_panels_register.py), [data/Xenium/image_panels/README.md](../data/Xenium/image_panels/README.md), [docs/provenance/xenium_s_biad3448_snapshot.json](../docs/provenance/xenium_s_biad3448_snapshot.json).
 
 
 ## Workflow 11

@@ -10,7 +10,7 @@
 # (James, 23 December 2026). Nothing here is traced from artwork; every group, every n and every arm is
 # read from the cohort rosters below and asserted before it is drawn.
 #
-#   S10B  Pnpla3 knockout liver design, read from data/metabolomics/pnpla3ko/samples.csv
+#   S10B  Pnpla3 heterozygous knockout (hetKO) liver design, read from data/metabolomics/pnpla3ko/samples.csv
 #   S10H  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment/samples.csv
 #
 # Style and geometry follow FCGL_Fig3.ai, whose two hand-drawn schematics (3D, the hepatocyte flow, and
@@ -21,14 +21,14 @@
 #
 # TWO THINGS THIS SCRIPT DELIBERATELY DOES NOT DRAW
 #
-# 1. No construct diagram in S10B. data/metabolomics/pnpla3ko/README.md: "Nothing in the manuscript may
-#    state the allele until that is confirmed from the colony records." Age, diet, the knockout allele
-#    and the colony's background strain are all absent from the delivery, and no genotyping result came
-#    with it. So no exons, no loxP sites, no cut sites, no allele name, no background strain - groups
-#    and read-out only, which is what the Figure 3H pattern shows anyway. The group names are the
-#    facility's own, Ctrl and KO, for the same reason.
+# 1. No construct diagram in S10B: no exons, no loxP sites, no cut sites, no allele name - groups and
+#    read-out only, which is what the Figure 3H pattern shows. The mice are heterozygous knockouts
+#    against controls (James, 24 December 2026), of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
+#    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 3H
+#    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
+#    (data/metabolomics/pnpla3ko/README.md).
 #
-# 2. No male knockout cell in S10B. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
+# 2. No male hetKO cell in S10B. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
 #    else; a 2 x 2 grid copied from Figure 3H would invent a group that does not exist. The fourth cell
 #    is therefore drawn as an empty dashed box reading "none", and the panel says in words what follows
 #    from it: the genotype contrast is within females and the sex contrast is within controls. That is
@@ -74,8 +74,8 @@ msp_width_pt <- function(label, size, face = "plain") {
 
 ## ---- the rosters, and what must still be true of them ----------------------
 
-# Figure S10B. 21 mice in three groups; there is no male knockout group, so the grid has three cells
-# and a hole. If a male knockout is ever added, or an n moves, this stops rather than drawing a design
+# Figure S10B. 21 mice in three groups; there is no male hetKO group, so the grid has three cells
+# and a hole. If a male hetKO group is ever added, or an n moves, this stops rather than drawing a design
 # the data do not support.
 s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
@@ -86,7 +86,7 @@ s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
   stopifnot(
     "Figure S10B is drawn for the three delivered Pnpla3 groups" =
       identical(design$mice, c(7L, 9L, 5L, 0L)),
-    "Figure S10B's missing cell is the male knockout" =
+    "Figure S10B's missing cell is the male hetKO" =
       design$mice[design$group == "Male-KO"] == 0L,
     "Figure S10B is drawn for 21 mice in one batch" =
       nrow(d) == 21L && length(unique(d$batch)) == 1L,
@@ -206,7 +206,7 @@ s10_dish <- function(x, y, radius) {
     s10_circles(cells$x, cells$y, 2.9, fill = "grey88", colour = "grey35", line = .25))
 }
 
-## ---- Figure S10B: the Pnpla3 knockout design -------------------------------
+## ---- Figure S10B: the Pnpla3 hetKO design -----------------------------------
 
 s10a_panel <- function(design) {
   mice <- stats::setNames(design$mice, design$group)
@@ -223,7 +223,7 @@ s10a_panel <- function(design) {
 
   # The borrowed geometry has to keep holding: a longer title or a two-digit n must fail here rather
   # than run over the arrow, the read-out column or the edge of the page.
-  title <- 2 + msp_width_pt("Pnpla3", 9, "bold.italic") + msp_width_pt(" knockout liver", 9, "bold")
+  title <- 2 + msp_width_pt("Pnpla3", 9, "bold.italic") + msp_width_pt(" hetKO liver", 9, "bold")
   stopifnot(
     "Figure S10B's title runs past the page" = title < S10_PAGE[3L] - 2,
     "A Figure S10B cell label is wider than its cell" =
@@ -231,18 +231,18 @@ s10a_panel <- function(design) {
     "Figure S10B's read-out column runs past the page" =
       151 + max(msp_width_pt(c("lipidomics", "LC-MS/MS", "21 mice, one batch"), 8)) < S10_PAGE[3L] - 2,
     "A Figure S10B footnote runs past the page" =
-      2 + msp_width_pt(c("No male knockout group: the genotype contrast",
+      2 + msp_width_pt(c("No male hetKO group: the genotype contrast",
         "is within females, the sex contrast within controls."), 7) < S10_PAGE[3L] - 2)
 
   layers <- c(
-    # "Pnpla3 knockout liver", the gene bold-italic as FCGL_Fig3.ai sets "Cyp2c38 hetKO". Two runs on
+    # "Pnpla3 hetKO liver", the gene bold-italic as FCGL_Fig3.ai sets "Cyp2c38 hetKO". Two runs on
     # one baseline rather than plotmath, which Illustrator opens as loose pieces; the seam is measured
     # so the pair reads as one line whatever the gene name is.
     list(msp_text_pt(2, 11, "Pnpla3", 9, hjust = 0, fontface = "bold.italic"),
-      msp_text_pt(2 + msp_width_pt("Pnpla3", 9, "bold.italic"), 11, " knockout liver", 9, hjust = 0,
+      msp_text_pt(2 + msp_width_pt("Pnpla3", 9, "bold.italic"), 11, " hetKO liver", 9, hjust = 0,
         fontface = "bold")),
-    # Columns are the delivery's own genotype labels; no genotyping result came with the data.
-    list(msp_text_pt(col_c, 30, c("Ctrl", "KO"), 7)),
+    # The delivery's Ctrl and KO; its KO mice are heterozygous, so the column says so.
+    list(msp_text_pt(col_c, 30, c("Ctrl", "hetKO"), 7)),
     list(s10_sex_symbol("female", 13, row_c[1L], FEMALE), s10_sex_symbol("male", 13, row_c[2L], MALE)),
     lapply(seq_len(nrow(drawn)), function(i)
       s10_rect(col_x[drawn$column[i]], row_y[drawn$row[i]], box[1L], box[2L])),
@@ -258,7 +258,7 @@ s10a_panel <- function(design) {
       msp_text_pt(151, 74, "lipidomics", 8, hjust = 0),
       msp_text_pt(151, 85, "LC-MS/MS", 7, hjust = 0),
       msp_text_pt(151, 96, "21 mice, one batch", 7, hjust = 0)),
-    list(msp_text_pt(2, 137, "No male knockout group: the genotype contrast", 7, hjust = 0),
+    list(msp_text_pt(2, 137, "No male hetKO group: the genotype contrast", 7, hjust = 0),
       msp_text_pt(2, 147, "is within females, the sex contrast within controls.", 7, hjust = 0)))
   msp_artboard_panel(layers, list(groups = design), S10_PAGE)
 }

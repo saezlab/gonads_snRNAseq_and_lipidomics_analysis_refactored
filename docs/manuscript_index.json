@@ -1147,7 +1147,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named and at full colour. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; the ten genes with a direct diet × sex × zone interaction from Workflow 15 are named in bold and drawn at full colour; the other 25 are named in regular italic and pale. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
       "producer": "6BE_revised"
     },
     {
@@ -2345,13 +2345,16 @@
         "04"
       ],
       "title": "Representative Xenium images of pericentral and periportal markers",
-      "gap_category": "external_artwork",
-      "next_action": "Confirm the selected Cyp2f2 and Cyp2e1 fields, PT/CV outlines and 50 µm scale bars, or obtain the final artwork.",
-      "state": "external",
-      "workflows": [
-        "10"
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_image_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/export_registration.csv",
+        "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "Cyp2e1 and Cyp2f2 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Cyp2e1 in one 340 x 204 µm field of a female core, inverted to black on white; 50 µm scale bars. The vessel outlines are computed from the gap in the transcripts. Open: James still has to check the vein outlines."
     },
     {
       "refs": [
@@ -2401,13 +2404,17 @@
         "04"
       ],
       "title": "Xenium cell segmentation examples",
-      "gap_category": "external_artwork",
-      "next_action": "Obtain the representative periportal and pericentral cell segmentation exports.",
-      "state": "external",
-      "workflows": [
-        "10"
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_image_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/export_registration.csv",
+        "data/Xenium/image_panels/panel_data/s18d_cells.csv.gz",
+        "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "Cell segmentation images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. DAPI with the deposit's cell boundaries in a pericentral and a periportal 240 x 150 µm field of the same female core; pericentral and periportal hepatocytes are coloured from cell_type_annotations.csv."
     },
     {
       "refs": [
@@ -2768,13 +2775,16 @@
         "04"
       ],
       "title": "Xenium images for Aox3 zonation inversion",
-      "gap_category": "external_artwork",
-      "next_action": "Confirm the male and female Aox3 fields and rendering with 200 µm scale bars, or obtain the final artwork.",
-      "state": "external",
-      "workflows": [
-        "10"
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_image_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/export_registration.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
       ],
-      "note": "Aox3 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448. Workflow 10 reports the within-sex portal-versus-central Aox3 log fold changes in xenium_manuscript_statistics.csv."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Aox3 density in one male and one female core, one colour scale per gene, 200 µm scale bars. The within-sex portal-versus-central Aox3 log fold changes (female -1.73, male 0.65) are in xenium_manuscript_statistics.csv. Open: James still has to check the colour-scale numbers, which are inferred from the colour steps, and the weak male Aox3 bias."
     },
     {
       "refs": [
@@ -3654,7 +3664,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_discrepancies.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_inputs.csv"
       ],
-      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) maps all 173 panels and 33 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (162 panels verified from data). It checks its panel and table lists against this index. TableS30_inputs.csv records the SHA-256 of every input; TableS30_discrepancies.csv lists legend or Methods statements to check. XYZ remains in 40 cells, standing for six facts no tracked file holds: Xenium mice per core; the Soares et al. n per group, total and exclusions; the published Stat5a/b total; and the Pnpla3 knockout allele and background strain, which the delivery does not record. The marker is deliberate, so the gap is visible in the submitted table rather than hidden in a legend."
+      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) maps all 173 panels and 33 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (162 panels verified from data). It checks its panel and table lists against this index. TableS30_inputs.csv records the SHA-256 of every input; TableS30_discrepancies.csv lists legend or Methods statements to check. No XYZ placeholder remains in TableS30.csv since 24 December 2026; the Pnpla3 strain and zygosity are James's statement of that day, because the lipidomics delivery records neither."
     },
     {
       "refs": [
@@ -3868,12 +3878,12 @@
       "sections": [
         "03"
       ],
-      "title": "Pnpla3 knockout mouse design",
+      "title": "Pnpla3 heterozygous knockout mouse design",
       "state": "output",
       "workflows": [
         "03"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10B. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3H artwork and recomputes every group and n from data/metabolomics/pnpla3ko/samples.csv, so it now has both. Two things are deliberately absent: the allele and background strain, which the April 2025 delivery does not record and which the manuscript may not state until the colony records are read; and a male knockout group, because none exists (Female-Ctrl 7, Female-KO 9, Male-Ctrl 5), so the genotype contrast is within females and the sex contrast within controls. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10B.",
+      "note": "Final position after the evening of 20 December 2026: Figure S10B. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G\"), so that Figure 3 opens with the design of the heterozygous knockout whose null lipidome is Figure 3C, as Figure 4 opens its knockout block with Figure 4G. Drawn by James in Illustrator and kept outside the pipeline, so until 24 December 2026 there was no panel PDF and no panel_manifest row. Redrawn that day as a script, scripts/reports/figure_s10_design_schematics.R, which borrows the geometry of James's own Figure 3H artwork and recomputes every group and n from data/metabolomics/pnpla3ko/samples.csv, so it now has both. The mice are heterozygous knockouts (hetKO) against controls, allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621 (James, 24 December 2026); the panel names the genotype but not the allele. There is no male hetKO group (delivery labels Female-Ctrl 7, Female-KO 9, Male-Ctrl 5), so the genotype contrast is within females and the sex contrast within controls. Every other panel of Figure 3 moved up one letter on the same day and the figure now runs A-K. Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10B.",
       "producer": "19",
       "assets": [
         "scripts/reports/figure_s10_design_schematics.R",
@@ -3912,7 +3922,7 @@
         "03",
         "01"
       ],
-      "title": "Pnpla3 knockout liver lipidome, against the sex difference in the same run",
+      "title": "Pnpla3 heterozygous knockout liver lipidome, against the sex difference in the same run",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -3925,7 +3935,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/pnpla3ko_lipid_effects.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/pnpla3ko_feature_ledger.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure S10C. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"I want a panel B showing the null lipidomics phenotype\"), from the April 2025 tissue lipidomics of a Pnpla3 knockout colony, imported the same day. Two coefficients of one limma fit on log2 TIC of 934 cleaned lipids from 21 livers: the knockout against its controls, in females, changes nothing (0 lipids at BH 5%, smallest q 0.72, largest |log2FC| 0.77), while sex, in the controls of the same run, moves 402 of the same 934 (largest |log2FC| 5.33). The negative result therefore carries its own positive control. There is no male knockout group, so the genotype contrast exists only in females; the two contrasts share the control females and are shown as two volcanoes rather than plotted against each other. Greyscale, because neither axis is sex. Age, diet, the knockout allele and the background strain are not in the delivery, so no statement about the allele rests on this panel; the matching published null is Basantani et al., J Lipid Res 2011;52:318-29. 52 x 78 mm (portrait from 20 December 2026: the two contrasts are stacked rather than side by side, at James's request; their shared axes are unchanged). Relettered one letter up on 20 December 2026, to Fig3C, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10C."
+      "note": "Final position after the evening of 20 December 2026: Figure S10C. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026 (James: \"I want a panel B showing the null lipidomics phenotype\"), from the April 2025 tissue lipidomics of a Pnpla3 knockout colony (heterozygous knockouts against controls; James, 24 December 2026), imported the same day. Two coefficients of one limma fit on log2 TIC of 811 deduplicated lipids from 21 livers (934 before the deduplication of 21 December): the heterozygous knockout against its controls, in females, changes nothing (0 lipids at BH 5%, smallest q 0.68, largest |log2FC| 2.14), while sex, in the controls of the same run, moves 354 of the same 811 (largest |log2FC| 5.33). The negative result therefore carries its own positive control. There is no male hetKO group, so the genotype contrast exists only in females; the two contrasts share the control females and are shown as two volcanoes rather than plotted against each other. Greyscale, because neither axis is sex. Age and diet are not in the delivery. The allele is B6N.129S6-Pnpla3tm1Eek/J, JAX 020621, the one Basantani et al. described as a homozygous null without a liver phenotype (J Lipid Res 2011;52:318-29); these mice are heterozygous, so that paper supports the null here but does not match it. 52 x 78 mm (portrait from 20 December 2026: the two contrasts are stacked rather than side by side, at James's request; their shared axes are unchanged). Relettered one letter up on 20 December 2026, to Fig3C, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10C."
     },
     {
       "refs": [
@@ -4397,7 +4407,7 @@
       "00d": "0fbdf9a4af10d88b8a17b59de5084c70231245529e116ace5d9d809932e13713",
       "00e": "92e1338fbf3269dd499a05f9666bc7199576b81f70065804e843e91b99d25cda",
       "00f": "a77c59fa5717347c4c823f0183dcdff93d40e5a0cfe2168291cda0e45806a576",
-      "01": "59776074580e6ebfc9af4c4c228104d18c41cd3840f7cf25befa1e9ea51ff4e2",
+      "01": "977c958eef77c73ceb1b8b7e30857dc716b7656458027efb632848116036aaf2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
       "04": "ae06025fcad64b1420a186534ee7cc9c934824b57e6a74abd0f9ae8d49d00d1a",
@@ -4410,12 +4420,12 @@
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "d25bfbf60b2f12b7ad6abef9e43d625bc287eec2b2fcacc4dedd3bdb856042eb",
+      "10": "18cd41daaa78f8aa410150e611357dcd47b911676f0ab7111a0c8cc41b083db1",
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "5047974ce90b640af70b1b03dd9d6b76859a26c438c68700b1e3176d7bf70d41",
-      "16": "95d1ada43290306866003191fbfeaf1fcb41393d165b410296d313c7c8d6774f",
+      "15": "081971ec45894042b02d624497e6661e441adbc994a8af66ad102f1441cbc693",
+      "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "545d06045a06f029b600319e9bcd7596e60197f903da5297e32b8f05880ec3af",
       "19": "48264f41f9e55df3f8910b1b4187367f0b11e08032c5131534cd596de96a6981",
@@ -4426,7 +4436,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "bfcaf1bde7983b6402195f178ea4f265b6c3c57be2e6ab1ecc199b8cc29a693e",
+      "30": "881dc1178ac5d5511e6a817a2fdc95b1772414c62619f4c74315b0c7c7911179",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "65ab83773ea2bcd4e6159627db736382c4b767933d3f4a6997a47a0b1f767b7d",
@@ -4450,7 +4460,7 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "d807095550e1454053ec5b18937a98d295ced896eca6cf2937dd50d141a1ac62",
+      "6BE_revised": "34a4035c7c68e988616c7525ad9b8b7a76b4197dd10d453723a14dc14b4a1b23",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
@@ -4458,7 +4468,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "95750354608371e17c4fd252173d604e45435aa1df265c42e7247bf2f0fe9ac6"
+      "saved_manuscript_panels": "ad83e59b5760bb4861859af804f4a3fe266542fe9929de19f5f51af2056fc0df"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4474,15 +4484,15 @@
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
       "scripts/figures": "afa80e03b5f7ec94c23078dda8fd29f5cc157c1e809014b8a571d702092f9893",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "079ee2b118ed9516f9b9cdc888a1c3540f8abc8b56b1ea94b215f23a7d97c561",
+      "scripts/maintenance": "43fd110488bc959cf03824c371f650fe71c1819cd391dc072d16bfd615131e3b",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "cbbe455a2153067c317e682577df0fdc93c9337be09734024e6aeb3ea2cd74b6",
+      "scripts/reports": "63f87e83edc9f941c5b8dff57a70c0644b94610b97ca458d053fd8eda5a5c7d1",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "5a2ea08f70daf62f8856e723b89d4d364731c00306c43d84a79acae5f2e4a7fc"
+      "tests": "86a4f27a530bed567e892a7382abbeae5170002b48a6c800f207f42e39a29d6c"
     }
   }
 }

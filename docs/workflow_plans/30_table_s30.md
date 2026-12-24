@@ -67,7 +67,7 @@ manuscript is not part of the repository, so nothing from it is written.
 
 ## Caveats
 
-- Xenium: the unit is the TMA core; mice per core are not documented (XYZ). Tests are cell-level.
+- Xenium: the unit is the TMA core, one core per mouse (laboratory notebook entry CSB199). Tests are cell-level.
 - Fig 4I–J are crops of the Experiment 2 sections, unchanged since the first submission apart from the lipid names; S23C–D show the whole sections.
 - Knockdown and lipid-treatment n are wells from one hepatocyte preparation pooled from two mice, so they are technical replicates.
 - The gonadectomy vehicle arms keep the vehicle mice without a pump, which the hormone-replacement analysis excludes (see the discrepancies file).
