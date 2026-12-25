@@ -20,6 +20,11 @@ CANDIDATES = "_candidates/"
 # Lines, frames and headings between the linked panels, one artboard-sized page per main figure
 # (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
 CONNECTORS = "connector_manifest.csv"
+# Where each panel and connector page sits on the artboard of FCGL_Fig1.ai ... FCGL_Fig6.ai, measured
+# from those files on 25 December 2026 and read by scripts/reports/assemble_main_figures.py. Layout,
+# not a panel, so it is not in the panel manifest.
+MAIN_LAYOUT = "main_figure_layout.csv"
+ARTBOARD = (612.0, 792.0)
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -81,6 +86,34 @@ def check_panel_shelf(recorded):
         sorted(linked ^ recorded))
 
 
+def check_main_figure_layout(spec, inventory):
+    """Check the measured main-figure layout: every panel once, on the artboard, at 100%."""
+    ledger = f"{CANON}/{MAIN_LAYOUT}"
+    if ledger not in inventory:
+        return
+    expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
+                if not figure.startswith("S") for letter in letters}
+    expected |= {f"Fig{figure}_connectors" for figure in "1234"}
+    seen = set()
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            reference, path = row["reference"], f"{CANON}/{row['file']}"
+            assert reference in expected and reference not in seen, (
+                "Unknown or repeated reference in the main-figure layout", reference)
+            assert path in inventory and (ROOT / path).is_file(), (
+                "The main-figure layout names a file that is not here", path)
+            assert float(row["scale"]) == 1, (
+                "Every main-figure panel goes in at 100% (James, 25 December 2026); artwork_scale "
+                "records what the .ai does", reference)
+            left, top = float(row["left_pt"]), float(row["top_pt"])
+            right, bottom = left + float(row["width_pt"]), top + float(row["height_pt"])
+            assert 0 <= left and 0 <= top and right <= ARTBOARD[0] + 0.02 and bottom <= ARTBOARD[1] + 0.02, (
+                "The main-figure layout puts something off the artboard", reference)
+            seen.add(reference)
+    assert seen == expected, ("The main-figure layout does not cover every panel",
+                              sorted(expected - seen), sorted(seen - expected))
+
+
 def check_canonical_panels(spec, inventory):
     """Validate the published panel shelf using only its files and the index."""
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
@@ -118,15 +151,18 @@ def check_canonical_panels(spec, inventory):
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
         "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
     check_panel_shelf(recorded)
-    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels,
-    # and neither are candidates: panels offered for a figure the manuscript does not yet carry, which
-    # have no manuscript reference to be indexed against until James takes one up (22 Dec 2026).
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) and assembled
+    # main figures (scripts/reports/assemble_main_figures.py) are not panels, and neither are candidates:
+    # panels offered for a figure the manuscript does not yet carry, which have no manuscript reference
+    # to be indexed against until James takes one up (22 Dec 2026).
     actual = {path for path in inventory if path.startswith(CANON + "/")
               and not path.startswith(CANON + "/full_supp_figures/")
+              and not path.startswith(CANON + "/full_main_figures/")
               and not path.startswith(CANON + "/" + CANDIDATES)}
     extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
-                                 f"{CANON}/{CANDIDATES}README.md"}
+                                 f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
+    check_main_figure_layout(spec, inventory)
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
 
 

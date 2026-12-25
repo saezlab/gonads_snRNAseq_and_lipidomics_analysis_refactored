@@ -10,6 +10,7 @@ These commands do not fit scientific models or regenerate panels. Repository aud
 python3 scripts/maintenance/build_workflow_documentation.py --check
 python3 tests/test_workflow_documentation.py
 python3 tests/test_github_readiness_links.py
+python3 tests/test_main_figure_assembly.py
 Rscript tests/test_approved_output_guard.R
 python3 scripts/maintenance/verify_repository_organization.py
 python3 scripts/maintenance/audit_github_readiness.py --strict
@@ -17,6 +18,8 @@ git diff --check
 ```
 
 The documentation check covers entry-point documentation, declared source/plan paths, registry keys and generated-file consistency. It does not infer every read from code or certify full scientific reproduction. Update `docs/workflow_dependencies.json` and the matching plan together, then run the documentation builder without `--check` to regenerate its four outputs.
+
+The main-figure assembly check reads `results/figure_panels/main_figure_layout.csv`, the geometry measured from `FCGL_Fig1.ai` ... `FCGL_Fig6.ai` on 25 December 2026, and fails when a panel no longer has the page size that measurement was made against, when a rectangle leaves the artboard, or when a panel is placed at anything but 100%. It skips where the layout or the assembled pages are not in the checkout.
 
 Organization verification compares inputs and approved scientific artifacts with preserved hashes. Add `--require-full-archive` when checking the complete local archive; a public clone intentionally lacks some external historical payloads. Strict GitHub readiness checks prospective files, RNA object exclusions, CSV transport completeness/values and size policy. Neither audit stages, commits or pushes.
 

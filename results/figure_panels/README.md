@@ -17,7 +17,11 @@ The lines, frames and heading that run between panels are four artboard-sized pa
 `scripts/reports/figure_connectors.R` ([checksums](connector_manifest.csv)). Each is linked at
 100% with its top left corner on the artboard's, below the panels.
 
-[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)
+`scripts/reports/assemble_main_figures.py` puts the panels, the connector pages and James's
+own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, every panel at
+100%, from the geometry measured in [main_figure_layout.csv](main_figure_layout.csv).
+
+[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md) · [Full main figures](full_main_figures/README.md)
 
 | Panel | Formats | Workflow |
 | --- | --- | --- |

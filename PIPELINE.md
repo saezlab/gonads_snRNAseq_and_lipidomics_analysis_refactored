@@ -588,6 +588,34 @@ python3 scripts/reports/assemble_supplementary_figures.py
 It needs `pypdf` and `reportlab`, at the versions in
 `envs/python_figure_reports.txt`.
 
+### Full main figures
+
+The six main figures are assembled the same way, but they are not free to
+choose a layout: James has already made them in `FCGL_Fig1.ai` ...
+`FCGL_Fig6.ai`, so the report borrows their geometry and redraws the content
+from the repository. Every position, scale and panel letter comes from
+`results/figure_panels/main_figure_layout.csv`, measured from those six files
+on 25 December 2026 -- the `%AI3_Cropmarks` artboard, the Illustrator link
+matrices and the text matrices of the letters. Each page is the artboard, 612 x
+792 pt, and carries the connector page of Figures 1 to 4 underneath, then the
+panels, then the letters in James's own Arial Bold 12 pt positions, which are
+not the supplementary convention. Panels 2G, 3D, 4E, 4F and 6D are still drawn
+by hand in the artwork; their scripts draw them on the artboard region they
+occupy, so the assembled page already carries the repository's version.
+
+Every panel goes in at 100% (James, 25 December 2026: "the key is to have >7pt
+font and sufficient white space between panels"), because scaling at placement
+is what pushes 7 pt type below 7 pt. Where the artwork still scales a link --
+1J 99.71%, 2I 104.17%, 2J 102.42%, 3F 94.86%, 5G 96.42% -- the layout keeps the
+measurement in `artwork_scale` and the README names the slot size each of those
+scripts has to draw at. `assembly.csv` records every placement and source hash.
+Writes `results/figure_panels/full_main_figures/`; the catalog refresh keeps
+the folder, and the panel check in `build_analysis_index.py` reads the layout.
+
+```sh
+python3 scripts/reports/assemble_main_figures.py
+```
+
 ### Batch reproduction and manuscript audit
 
 ```sh
