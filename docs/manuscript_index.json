@@ -2680,9 +2680,11 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_tests.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_by_depth.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_composition_needed.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_glul.csv",
+        "data/cohorts/ploidy_sorted/glul_counts_per_nucleus.csv.gz",
         "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
       ],
-      "note": "Figure 4A counts nuclei, and Goldfarb et al. 2022 raise the more frequent binucleation of female hepatocytes as an alternative reading. That needs 2n nuclei to be the more pericentral ones. In nuclei sorted by DNA content from eight standard-diet F1 livers (four per sex), the pericentral share of the zone-assigned nuclei is 65.1% in 4n and 45.7% in 2n nuclei (+19.4 points, 95% CI +8.7 to +30.2, paired t-test p = 0.0036, higher in all eight animals), and the periportal share the complement. The difference is clear in males (+29.7, p = 0.0018) and smaller in females (+9.2, 95% CI -4.3 to +22.6, p = 0.12). Of all hepatocyte nuclei, the pericentral share is 57.7% against 28.8% (+28.9, p = 1.6e-06), but most of that is assignment: 35.7% of 2n and 11.1% of 4n nuclei have no zone (p = 5.2e-05), and the periportal share does not differ (31.2% against 35.5%, p = 0.30). Female livers would need 21 percentage points more 4n nuclei among the assigned nuclei (14 to 47 over the interval) for ploidy alone to give the 4.1-point female excess of the Four Core Genotypes cohort on that measure. Sorting measures nuclear ploidy, not binucleation. Unsorted nuclei of the same livers are in nuclear_ploidy_tests.csv and not in the panel."
+      "note": "Figure 4A counts nuclei, and Goldfarb et al. 2022 raise the more frequent binucleation of female hepatocytes as an alternative reading. That needs 2n nuclei to be the more pericentral ones. In nuclei sorted by DNA content from eight standard-diet F1 livers (four per sex), the pericentral share of the zone-assigned nuclei is 65.1% in 4n and 45.7% in 2n nuclei (+19.4 points, 95% CI +8.7 to +30.2, paired t-test p = 0.0036; higher in all eight animals, in one by 0.2 points only), and the periportal share the complement. The difference is clear in males (+29.7, p = 0.0018) and smaller in females (+9.2, 95% CI -4.3 to +22.6, p = 0.12). Of all hepatocyte nuclei, the pericentral share is 57.7% against 28.8% (+28.9, p = 1.6e-06), but most of that is assignment: 35.7% of 2n and 11.1% of 4n nuclei have no zone (p = 5.2e-05), and the periportal share does not differ (31.2% against 35.5%, p = 0.30). Female livers would need 21 percentage points more 4n nuclei among the assigned nuclei (14 to 47 over the interval) for ploidy alone to give the 4.1-point female excess of the Four Core Genotypes cohort on that measure. The hepatocytes next to the central vein are an exception: Glul-high nuclei make up 5.6% of 2n and 2.8% of 4n hepatocyte nuclei at equal depth (p = 0.0015). Sorting measures nuclear ploidy, not binucleation. Unsorted nuclei of the same livers are in nuclear_ploidy_tests.csv and not in the panel."
     },
     {
       "refs": [
@@ -4556,7 +4558,7 @@
       "sections": [
         "04"
       ],
-      "role": "Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. Among zone-assigned nuclei, 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points, 95% CI +8.7 to +30.2; +20.5 after depth matching), whereas inflation of the female share by binucleation needs 2n nuclei to be. Of all hepatocyte nuclei the difference is +28.9 points, most of it because 2n nuclei are left unassigned more often. The sort measures nuclear ploidy and not binucleation. Sorting was stopped per sample, so total nuclei per mouse are not comparable, while the 2n:4n proportion within a sample is unbiased at the sorter; whether the sequenced nuclei keep it depends on how the fractions were loaded, which is open. Four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected."
+      "role": "Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. Among zone-assigned nuclei, 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points, 95% CI +8.7 to +30.2; +20.5 after depth matching), whereas inflation of the female share by binucleation needs 2n nuclei to be. Of all hepatocyte nuclei the difference is +28.9 points, most of it because 2n nuclei are left unassigned more often. The sort measures nuclear ploidy and not binucleation. Sorting was stopped per sample, so total nuclei per mouse are not comparable, and eight wells of 2n against four of 4n nuclei were loaded per mouse by design, so the sequenced 2n:4n share is not a result. Four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected."
     }
   ],
   "code_snapshot": {
@@ -4567,7 +4569,7 @@
       "00d": "0fbdf9a4af10d88b8a17b59de5084c70231245529e116ace5d9d809932e13713",
       "00e": "92e1338fbf3269dd499a05f9666bc7199576b81f70065804e843e91b99d25cda",
       "00f": "a77c59fa5717347c4c823f0183dcdff93d40e5a0cfe2168291cda0e45806a576",
-      "00g": "32ceebc30f38399eab287d8f90ce66d6154274d6f2345605e4362e8d16f047b5",
+      "00g": "516990cfee26a3ba456ece58bcb5c5bf5b80242ec453ee5d4786bbd6b0a15853",
       "01": "977c958eef77c73ceb1b8b7e30857dc716b7656458027efb632848116036aaf2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
@@ -4596,8 +4598,8 @@
       "26": "854b0ff12550b98c24b8a8f70ff1a9910080096bc5a8adefcefe8709469754e0",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
-      "29": "0fb777813924a27aad9d76d894650eac205f77e459f0ed3bb0075cc13c19faba",
-      "30": "e73a7105d747441cfe11a3853bd23d759bfe1e27e408846ccc00a523af8de84a",
+      "29": "906e57b5bf7e08a8913c5ebe8f1349b9edd68c314b5ef9d67058a1237f1cef45",
+      "30": "19dbe647db3eaab2574bb9aeabe9af3138436e46b948cdbd48b443bf8e340600",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "6899967bfd3207b8557836f1d587e72f3995bdfaf799075b7dca4ac4d4a1aaeb",

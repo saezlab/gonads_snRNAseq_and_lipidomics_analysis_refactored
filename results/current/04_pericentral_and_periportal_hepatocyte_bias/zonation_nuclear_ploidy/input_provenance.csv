@@ -1,5 +1,6 @@
 "path","sha256"
 "data/cohorts/ploidy_sorted/zonation_score_per_nucleus.csv.gz","79c045ffe4146fb77f588ebe61375edcda104cdcc50efa88e07b685973cc049f"
 "data/cohorts/ploidy_sorted/per_mouse_zonation.csv","fbc6f1bc79f589458cf50612c44e5dc9ee5a41dffed05bf06e709d180a024492"
+"data/cohorts/ploidy_sorted/glul_counts_per_nucleus.csv.gz","719abfec2807a7db3c3d7749eb1219bf83bcbd09a17a760065689e2187382d05"
 "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz","25a3746b6c24b94e8ecac70273e9ac1be676b8057a7776f792f879581d4a3368"
 "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_tests.csv","861039d3f0bc12dec9018f1954c10d2a56bdf5f3245e8995949f89028340032b"

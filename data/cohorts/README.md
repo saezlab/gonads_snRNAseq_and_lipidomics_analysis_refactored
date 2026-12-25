@@ -16,7 +16,7 @@ Workbooks were converted to CSV (`sci_metadata.csv`, `Supplementary_file_1.csv`)
 | `cf453/` | Standard/Western diet | `zonation_score_per_nucleus.csv.gz`, `zonation_score_marker_detection.csv`, `cell_metadata.csv` (per-nucleus QC), `qc_cells_per_sample.csv`, `Mouse_phenotypes.csv`, `Supplementary_file_1.csv` | Figure S25A; diet zonal composition (reviewer letter) |
 | `gdx_hormone_replacement/` | Gonadectomy with testosterone or estradiol replacement (CSB177) | `mice_used.csv` (38 mice), `gdx_hormone_roster_44mice_pump_status.csv`, `lipidomics_samples_used.csv`, curated MS-DIAL TIC exports (`Normalized-TIC_curated_csb177_{pos,neg}.txt`), `lipidomics_gdxhr_90col.csv`, `nuclei_per_mouse_celltype.csv` | Figures S8C–D, Table S10 |
 | `p14/` | Postnatal day 14 | `sex_assignment.csv`, `qc_summary.csv` | Figures S8A–B, Table S9 |
-| `ploidy_sorted/` | 2n and 4n nuclei sorted from eight standard-diet mice of `cf453/` | `zonation_score_per_nucleus.csv.gz` (115,800 hepatocyte nuclei), `per_mouse_zonation.csv` (primary, depth-matched and within-fraction scorings), `zonation_score_marker_detection.csv`, `sex_assignment.csv` | Figure S19E |
+| `ploidy_sorted/` | 2n and 4n nuclei sorted from eight standard-diet mice of `cf453/` | `zonation_score_per_nucleus.csv.gz` (115,800 hepatocyte nuclei), `per_mouse_zonation.csv` (primary, depth-matched and within-fraction scorings), `glul_counts_per_nucleus.csv.gz` (nuclei without a count left out), `zonation_score_marker_detection.csv`, `sex_assignment.csv` | Figure S19E |
 
 `ploidy_sorted/` was added on 25 December 2026 as byte copies of the Workflow 00g
 outputs in `fcgl_paper/ploidy_sci/` (run of the same day, after commit `7ba95b5`).

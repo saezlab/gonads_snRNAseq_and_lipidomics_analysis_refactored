@@ -506,7 +506,7 @@
       "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
       "notes": [
         "Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points of zone-assigned nuclei, 95% CI +8.7 to +30.2, primary score space), whereas inflation by binucleation would need 2n nuclei to be. The difference is clear in males (+29.7) and smaller in females (+9.2, p = 0.12). Of all hepatocyte nuclei it is +28.9, most of it because 2n nuclei are left unassigned more often (35.7% against 11.1%).",
-        "Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). Whether the sequenced nuclei keep it depends on whether each fraction was loaded in full, which is open, so no 2n:4n share is reported.",
+        "Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). The sequenced nuclei do not keep it, because eight wells of 2n and four of 4n nuclei were loaded per mouse by design, so no 2n:4n share is reported.",
         "Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.",
         "Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.",
         "The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion.",
@@ -4234,12 +4234,13 @@
           "name": "Sorted 2n/4n hepatocyte nuclei",
           "paths": [
             "data/cohorts/ploidy_sorted/zonation_score_per_nucleus.csv.gz",
-            "data/cohorts/ploidy_sorted/per_mouse_zonation.csv"
+            "data/cohorts/ploidy_sorted/per_mouse_zonation.csv",
+            "data/cohorts/ploidy_sorted/glul_counts_per_nucleus.csv.gz"
           ],
           "registry_keys": [],
           "producer": "00g",
           "mode": "--nuclear-ploidy",
-          "role": "115,800 hepatocyte nuclei of eight animals with their zonal call, and the per-animal table of the depth-matched and within-fraction scorings.",
+          "role": "115,800 hepatocyte nuclei of eight animals with their zonal call, the per-animal table of the depth-matched and within-fraction scorings, and the Glul counts.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -4292,6 +4293,8 @@
             "<output>/tables/nuclear_ploidy_tests.csv",
             "<output>/tables/nuclear_ploidy_by_depth.csv",
             "<output>/tables/nuclear_ploidy_composition_needed.csv",
+            "<output>/tables/nuclear_ploidy_glul.csv",
+            "<output>/tables/nuclear_ploidy_glul_per_mouse.csv",
             "<output>/panels/FigureS19E.pdf",
             "<output>/input_provenance.csv",
             "<output>/session_info.txt"

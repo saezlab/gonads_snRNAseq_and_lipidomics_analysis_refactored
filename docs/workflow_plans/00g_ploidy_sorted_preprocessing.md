@@ -39,12 +39,26 @@ total (2n + 4n) differs between mice for technical reasons. Within each sample t
 proportion is unbiased at the sorter (James, 25 December 2026). Comparisons therefore use
 shares, the percentage of pericentral and of periportal nuclei, and not absolute numbers.
 
-**Open: do the sequenced nuclei keep the sorter's 2n:4n proportion?** The sample sheets give
-`n_expected_cells` 8000 (2n) and 4000 (4n), so this depends on whether each fraction was
-loaded in full. Doublet removal was also uneven (see Caveats). Until James answers, no 2n:4n
-share is reported. The script instead reports how large a composition difference between the
-sexes *would have to be* to give the published difference, which needs only the
-within-fraction pericentral shares.
+**The sequenced nuclei do not keep the 2n:4n proportion.** Per mouse, eight reverse
+transcription wells were loaded with 2n nuclei and four with 4n nuclei, 10,000 per well
+(`n_expected_cells` 8000 and 4000 in the sample sheets). This was done on purpose, to
+recover similar numbers of 2n and 4n *hepatocyte* nuclei, because the 2n fraction also holds
+the non-parenchymal nuclei. No 2n:4n share is therefore reported. The script reports how
+large a composition difference between the sexes *would have to be* to give the published
+difference, which needs only the within-fraction pericentral shares.
+
+**The fractions are not pure.** All eight animals were sorted on a BD FACSDiscover S8 image
+sorter (James, 25 December 2026), with image parameters, radial moment among them, to
+exclude doublets. By X-chromosome paint FISH on one replicate, doublets of 2n nuclei made up
+about 6% of the 4n fraction; conventional sorting on a FACSAria III, used only in
+pre-experiments, gave about 20%. In the same test about 23% of the image-sorted 2n nuclei
+appeared to have three X signals, against about 5% after conventional sorting. They were of
+intermediate size, and the experimenter considers them possibly 4n nuclei gated wrongly, so
+the purity of the 2n fraction is uncertain. Mixing in either direction makes the two fractions more alike and would
+shrink a 4n-to-2n difference, not create one.
+
+Source for the wet-lab facts: the laboratory report of the experimenter, not in the
+repository.
 
 **These are not the Figure 4A animals.** Eight separate mice (four female, four male by
 the sorting record), not the 43 FCG animals. Supporting evidence about the behaviour of
@@ -190,6 +204,7 @@ Written under `ploidy_sci/`:
 - `ploidy_zonation_pseudobulks_score.rds` — library × zone × sex pseudobulks
 - `ploidy_pseudobulks.rds` — library × cell type × sex pseudobulks
 - `zonation_score_marker_detection.csv`, `zonation_score_per_nucleus.csv.gz`
+- `glul_counts_per_nucleus.csv.gz` — Glul counts of the hepatocyte nuclei that have any
 - `sex_assignment.csv`, `sex_assignment_per_run.csv`, `sex_assignment.pdf`
 - `qc_summary.csv`, `qc_umi_cap_effect.csv`, `doublet_rate_per_sample.csv`,
   `cell_type_by_library.csv`
@@ -208,20 +223,26 @@ runs the import alone; `PLOIDY_STAGE=main` resumes from `imported_uncapped.rds`.
 
 Figure S19E, drawn by Workflow 29 `--nuclear-ploidy`
 ([plan](29_zonation_sex_neutral_markers.md)) from the byte copies of
-`zonation_score_per_nucleus.csv.gz` and `per_mouse_zonation.csv` in
-`data/cohorts/ploidy_sorted/`; copy them again after any rerun. Nothing here reinstates a compartment-size interpretation of the Figure 4A
+`zonation_score_per_nucleus.csv.gz`, `per_mouse_zonation.csv` and
+`glul_counts_per_nucleus.csv.gz` in `data/cohorts/ploidy_sorted/`; copy them again after any
+rerun. The Glul file was added after the run of 25 December 2026, by running its lines on the
+saved `pcppheps_score.rds`. Nothing here reinstates a compartment-size interpretation of the Figure 4A
 proportions — the sex-biased-marker problem is untouched by it, because these are the
 same markers.
 
 ## Caveats
 
 - Registered in `docs/workflow_dependencies.json` and `docs/manuscript_index.json`.
-- An earlier run of the same design (`james_misc/oskar/20250928`, sequencing run 44699) holds
-  16 libraries of eight mice, six of them not in this workflow (mouse1, 6, 7, 16, 17 and 18). It is
-  not used here, and its sample sheet records two kinds of sort ("image" and "conventional")
-  that the sheets of the three runs above do not.
+- An earlier run (`james_misc/oskar/20250928`, sequencing run 44699) holds 16 libraries of
+  eight mice, six of them not in this workflow (mouse1, 6, 7, 16, 17 and 18). It is a
+  pre-experiment and not used here; its sample sheet records "image" and "conventional" sorts.
 - Doublet calls are uneven: 25% and 27% of the 4n nuclei of mouse5 and mouse4 were removed,
-  against 0.4–11% in the other 4n libraries (`doublet_rate_per_sample.csv`).
+  against 0.4–11% in the other 4n libraries (`doublet_rate_per_sample.csv`). This is not the
+  FISH figure above. The calls are transcriptomic, and 90% of these nuclei lie in four
+  hepatocyte clusters that hold little else than one of the two mice, so scDblFinder
+  probably reads a mix of two such clusters as a doublet. The result does not depend on them:
+  with all called doublets kept, the 4n − 2n difference among assigned nuclei is +18.8
+  points (95% CI +7.3 to +30.2, p = 0.006; one-off check, 25 December 2026).
 - Not wired into `PIPELINE.md`; there is no argument parser or validate-only mode.
 - Absolute paths are those of the original analysis environment.
 - Reruns overwrite the named outputs in place.

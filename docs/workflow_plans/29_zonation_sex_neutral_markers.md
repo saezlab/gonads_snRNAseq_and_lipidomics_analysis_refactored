@@ -177,7 +177,7 @@ nuclei, unassigned included (the denominator of Figure 4A), are in the same tabl
   41.8% against 17.0%), and the periportal share does not differ significantly. Quote the assigned
   nuclei first and never the +28.9 without the unassigned share.
 - In each of five UMI strata the assigned pericentral share is higher in 4n nuclei in
-  all eight animals (+8.7 to +32.4 points). Above 1,000 UMIs their periportal share
+  all eight animals (+8.7 to +32.4 points on average). Above 1,000 UMIs their periportal share
   of all nuclei is lower in every animal (−6.2 to −20.9), although the thinned
   comparison gives −4.2 (p = 0.14).
 - The difference is clear in males and smaller in females, where one animal shows
@@ -195,11 +195,18 @@ nuclei, unassigned included (the denominator of Figure 4A), are in the same tabl
   measure (95% CI 1.3 to 7.0). On all hepatocyte nuclei it is 24 points (20 to
   28) for the 6.9-point excess. Both intervals carry the uncertainty of the
   4n − 2n difference only.
+- **The cells next to the central vein are an exception.** Nuclei with high *Glul* (at
+  least two counts at a depth of 1,000 UMIs) make up 5.6% of 2n and 2.8% of 4n
+  hepatocyte nuclei (paired p = 0.0015, higher in 2n in seven of eight animals), and
+  20.7% against 4.8% of the pericentral ones (p = 2.9 × 10⁻⁴, eight of eight). "4n
+  nuclei are the more pericentral" holds for the pericentral zone as a whole, not for
+  this layer. In a one-off check *Nkd1* and *Slc1a2* were also higher in 2n nuclei,
+  *Axin2*, *Lgr5*, *Tbx3*, *Notum* and *Lect2* in 4n nuclei.
 - The sort measures nuclear ploidy, not binucleation; Workflow 44 counts
   binucleated cells. Sorting was stopped per sample, so total nuclei per mouse are
-  not comparable, while the 2n:4n proportion within a sample is unbiased at the
-  sorter (James, 25 December 2026). Whether the sequenced nuclei keep it is open;
-  see the plan of Workflow 00g.
+  not comparable, and the wells per fraction were chosen (eight 2n, four 4n), so the
+  sequenced 2n:4n share means nothing. The purity of the fractions is in the plan of
+  Workflow 00g.
 - Four animals per sex cannot retest Figure 4A; the sex tests are descriptive and
   uncorrected.
 - `scripts/reports/cf453_unsorted_zonation_reference.R` rescored the eight animals
@@ -210,6 +217,7 @@ Outputs, published to
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/`:
 `tables/nuclear_ploidy_per_mouse.csv` (the panel's source data),
 `tables/nuclear_ploidy_tests.csv`, `tables/nuclear_ploidy_by_depth.csv`,
-`tables/nuclear_ploidy_composition_needed.csv`, `panels/FigureS19E.pdf` (canonical
+`tables/nuclear_ploidy_composition_needed.csv`, `tables/nuclear_ploidy_glul.csv` and
+`tables/nuclear_ploidy_glul_per_mouse.csv` (*Glul*-high nuclei), `panels/FigureS19E.pdf` (canonical
 copy `results/figure_panels/FigureS19/FigureS19E.pdf`), `input_provenance.csv` and
 `session_info.txt`.

@@ -75,9 +75,13 @@
 #   Sorting measures nuclear ploidy, not binucleation: a binucleated hepatocyte gives two 2n
 #   nuclei, but so do two mononucleated ones. Sorting was stopped per sample, so the total number
 #   of nuclei (2n + 4n) differs between mice for technical reasons and is not compared; within a
-#   sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). Whether the
-#   sequenced nuclei keep that proportion depends on whether each fraction was loaded in full
-#   (plan of Workflow 00g), so no 2n:4n share is reported here. The unsorted nuclei were scored in
+#   sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). It is not
+#   kept in the sequenced nuclei: 8 wells per mouse were loaded with 2n and 4 with 4n nuclei, by
+#   design (plan of Workflow 00g), so no 2n:4n share is reported here.
+#
+#   One part of the pericentral zone runs the other way. Nuclei with high Glul, the marker of the
+#   hepatocytes next to the central vein, are more frequent among 2n nuclei; they are counted at
+#   equal depth in nuclear_ploidy_glul.csv. The unsorted nuclei were scored in
 #   their own cohort (28 mice), so their fractions are compared between the sexes only, never
 #   with the sorted ones. With four animals per sex, the sex tests are descriptive.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -109,6 +113,9 @@ ZN_PANEL_SCORES <- c(published30 = "Published markers (Figure 4A)",
 # --nuclear-ploidy reads only tracked files.
 ZN_SORTED <- "data/cohorts/ploidy_sorted/zonation_score_per_nucleus.csv.gz"
 ZN_SORTED_SPACES <- "data/cohorts/ploidy_sorted/per_mouse_zonation.csv"
+ZN_SORTED_GLUL <- "data/cohorts/ploidy_sorted/glul_counts_per_nucleus.csv.gz"
+ZN_GLUL_DEPTH <- 1000L      # UMIs every nucleus is brought down to
+ZN_GLUL_HIGH <- 2L          # Glul counts at that depth
 ZN_UNSORTED <- "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
 ZN_CHROMOSOME_TESTS <- file.path("results/current/04_pericentral_and_periportal_hepatocyte_bias",
   "zonation_chromosomal_sex/tables/chromosomal_sex_tests.csv")
@@ -497,6 +504,25 @@ zn_ploidy_by_depth <- function(nuclei) {
   }))
 }
 
+# Glul-high nuclei at equal depth. The chance that a nucleus keeps at least ZN_GLUL_HIGH of its
+# Glul counts when it is brought down to ZN_GLUL_DEPTH UMIs without replacement is hypergeometric,
+# so the share is an exact expectation and needs no random draw. Shallower nuclei are left out.
+zn_ploidy_glul <- function(nuclei) {
+  counts <- utils::read.csv(gzfile(ZN_SORTED_GLUL))
+  stopifnot(!anyDuplicated(counts$cell), all(counts$cell %in% nuclei$X), all(counts$glul > 0))
+  nuclei$glul <- 0L
+  nuclei$glul[match(counts$cell, nuclei$X)] <- counts$glul
+  n <- nuclei[nuclei$nCount_RNA >= ZN_GLUL_DEPTH, ]
+  n$high <- stats::phyper(ZN_GLUL_HIGH - 1L, n$glul, n$nCount_RNA - n$glul, ZN_GLUL_DEPTH, lower.tail = FALSE)
+  pc <- n$zonation_type_score %in% "Pericentral"
+  share <- function(rows) stats::aggregate(list(value = n$high[rows], n = rep(1, sum(rows))),
+    list(mouse = n$mouse[rows], sex = n$sex[rows], fraction = n$ploidy_group[rows]), sum)
+  all <- share(rep(TRUE, nrow(n))); zone <- share(pc)
+  stopifnot(nrow(all) == 16L, identical(all[1:3], zone[1:3]), min(zone$n) >= 100L)
+  data.frame(all[1:3], n_nuclei = all$n, n_pc = zone$n, glul_high_all = all$value / all$n,
+    glul_high_pc = zone$value / zone$n)
+}
+
 # How many points more 4n nuclei the female livers would need for ploidy alone to give the
 # gonadal difference in pericentral share of the Four Core Genotypes cohort (Workflow 29
 # --chromosomal-sex, published score), if the 4n-2n difference measured here held in that cohort.
@@ -579,7 +605,7 @@ run_zonation_nuclear_ploidy <- function(args) {
   args <- setdiff(args, "--nuclear-ploidy")
   validate <- identical(args, "--validate-only")
   if (!validate && !(length(args) == 1L && startsWith(args, "--output="))) stop(usage, call. = FALSE)
-  paths <- c(ZN_SORTED, ZN_SORTED_SPACES, ZN_UNSORTED, ZN_CHROMOSOME_TESTS)
+  paths <- c(ZN_SORTED, ZN_SORTED_SPACES, ZN_SORTED_GLUL, ZN_UNSORTED, ZN_CHROMOSOME_TESTS)
   stopifnot(all(file.exists(paths)))
   source("scripts/config/plotting_themes.R")
   source("scripts/reports/manuscript_panel_io.R")
@@ -598,6 +624,11 @@ run_zonation_nuclear_ploidy <- function(args) {
   tests <- zn_ploidy_tests(sorted, unsorted, spaces)
   depth <- zn_ploidy_by_depth(nuclei)
   needed <- zn_composition_needed(tests)
+  glul <- zn_ploidy_glul(nuclei)
+  glul_tests <- do.call(rbind, lapply(c("glul_high_all", "glul_high_pc"), function(metric)
+    zn_ploidy_paired(glul, metric, "equal_depth")))
+  print(glul_tests[c("metric", "comparison", "mean_1", "mean_2", "difference", "ci_low", "ci_high", "p",
+    "n_animals_group_1_higher")], row.names = FALSE, digits = 3)
   print(tests[tests$test == "paired t-test" & tests$scoring == "primary", c("metric", "comparison", "mean_1", "mean_2", "difference", "ci_low",
     "ci_high", "p", "n_animals_group_1_higher")], row.names = FALSE, digits = 3)
   print(needed, row.names = FALSE, digits = 3)
@@ -617,6 +648,8 @@ run_zonation_nuclear_ploidy <- function(args) {
   w(tests, "nuclear_ploidy_tests.csv")
   w(depth, "nuclear_ploidy_by_depth.csv")
   w(needed, "nuclear_ploidy_composition_needed.csv")
+  w(glul, "nuclear_ploidy_glul_per_mouse.csv")
+  w(glul_tests, "nuclear_ploidy_glul.csv")
   # 50 x 54 mm: fills the row that Figure S19D (148 x 54 mm) leaves open, so the page keeps its height.
   manuscript_panel_graphics(panel, file.path(staging, "panels", "FigureS19E"), 50, 54)
   utils::write.csv(data.frame(path = paths,

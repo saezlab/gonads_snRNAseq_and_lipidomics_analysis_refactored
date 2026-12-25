@@ -57,13 +57,12 @@
 # TOTALS ARE NOT COMPARABLE BETWEEN MICE; THE 2n:4n PROPORTION IS A SEPARATE POINT.
 # Sorting was stopped by hand per sample, so the total number of nuclei (2n + 4n)
 # differs between mice for technical reasons, while within a sample the 2n:4n
-# proportion is unbiased at the sorter (James, 25 December 2026). Comparisons are
-# therefore of shares within a fraction, never of absolute numbers. Whether the
-# SEQUENCED nuclei keep the sorter's proportion is open: n_expected_cells is 8000
-# (2n) and 4000 (4n), so it depends on whether each fraction was loaded in full,
-# and doublet removal took unequal parts of the 4n libraries. Until that is known
-# this script does not report a 2n:4n share; it reports the sensitivity calculation
-# above, which needs only the within-fraction pericentral shares.
+# proportion is unbiased at the sorter (James, 25 December 2026). The sequenced
+# nuclei do not keep it: per mouse, 8 reverse transcription wells were loaded with 2n
+# and 4 with 4n nuclei, 10,000 each, to recover similar numbers of 2n and 4n
+# hepatocyte nuclei (hence n_expected_cells 8000 and 4000). Comparisons are therefore
+# of shares within a fraction, never of absolute numbers, and no 2n:4n share is
+# reported. The sensitivity calculation above needs only the within-fraction shares.
 #
 # THESE ARE NOT THE FIGURE 4A MICE. Eight separate animals (four female, four
 # male by the sorting record), not the 43 FCG animals. This is supporting
@@ -298,7 +297,9 @@ print(table(pl$unintegrated_clusters, pl$ploidy_group))
 # Carries more weight in this cohort than in the others: a physical aggregate of
 # two 2n nuclei has 4n DNA content and is sorted into the 4n gate, so a
 # transcriptomic doublet is a specific and expected contaminant of the 4n
-# fraction. The call is the house one (dbr .02, clusters = Idents) and is not
+# fraction. Image sorting kept such aggregates to about 6% of the 4n fraction by
+# X-chromosome paint FISH (one replicate). Two hepatocyte nuclei look alike in RNA,
+# so this call mostly removes other doublets and does not measure that figure. The call is the house one (dbr .02, clusters = Idents) and is not
 # tuned per fraction; the rate per fraction is reported so it can be judged.
 
 set.seed(123)
@@ -718,6 +719,15 @@ score_metadata_con <- gzfile(file.path(dir_pl, "zonation_score_per_nucleus.csv.g
 write.csv(score_metadata, score_metadata_con)
 close(score_metadata_con)
 
+# Glul marks the hepatocytes next to the central vein. Its counts are kept per nucleus so that
+# Workflow 29 can ask, at equal depth, whether these cells follow the pericentral zone as a
+# whole. Nuclei without a Glul count are left out of the file.
+glul_counts <- counts_mat["Glul", ]
+glul_con <- gzfile(file.path(dir_pl, "glul_counts_per_nucleus.csv.gz"), "w")
+write.csv(data.frame(cell = names(glul_counts), glul = as.integer(glul_counts))[glul_counts > 0, ],
+          glul_con, row.names = FALSE)
+close(glul_con)
+
 saveRDS(heps_score, file.path(dir_pl, new_heps_file))
 
 heps_score_zoned <- subset(
@@ -966,8 +976,8 @@ if (requireNamespace("lme4", quietly = TRUE)) {
 # A pooled pericentral share is p = f * p_4n + (1 - f) * p_2n, where f is the
 # share of hepatocyte nuclei that are 4n. A sex difference produced by
 # composition ALONE is (f_F - f_M) * (p_4n - p_2n). The second factor is
-# measured here; the first is not reported until the loading of the fractions is
-# known (see header), so what is reported is how large it would have to be.
+# measured here; the first cannot be read from libraries loaded at a chosen ratio
+# (see header), so what is reported is how large it would have to be.
 #
 # The calculation is also DIRECTIONAL, which is the sharper test. Goldfarb's
 # mechanism is that female liver has more binucleated hepatocytes, and a
