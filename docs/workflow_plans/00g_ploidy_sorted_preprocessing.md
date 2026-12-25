@@ -34,13 +34,17 @@ contributes one 4n nucleus. The two are not distinguished by this sort, and noth
 this script separates them. The binucleation hypothesis of Goldfarb et al. is tested, if
 at all, by cell-level data (the Xenium segmentation), not here.
 
-**It cannot measure the 2n:4n composition of the liver.** The two fractions were sorted
-and loaded separately, at `n_expected_cells` 8000 (2n) and 4000 (4n), so the ratio of
-recovered nuclei reflects loading and sequencing depth, not tissue composition, and the
-FACS gate percentages are not in the processed data. The script refuses to report a
-composition and instead reports how large a composition difference between the sexes
-*would have to be* to manufacture the published difference — a calculation that needs
-only the within-fraction pericentral shares, which are measured.
+**Total nuclei per mouse are not comparable.** Sorting was stopped per sample, so the
+total (2n + 4n) differs between mice for technical reasons. Within each sample the 2n:4n
+proportion is unbiased at the sorter (James, 25 December 2026). Comparisons therefore use
+shares, the percentage of pericentral and of periportal nuclei, and not absolute numbers.
+
+**Open: do the sequenced nuclei keep the sorter's 2n:4n proportion?** The sample sheets give
+`n_expected_cells` 8000 (2n) and 4000 (4n), so this depends on whether each fraction was
+loaded in full. Doublet removal was also uneven (see Caveats). Until James answers, no 2n:4n
+share is reported. The script instead reports how large a composition difference between the
+sexes *would have to be* to give the published difference, which needs only the
+within-fraction pericentral shares.
 
 **These are not the Figure 4A animals.** Eight separate mice (four female, four male by
 the sorting record), not the 43 FCG animals. Supporting evidence about the behaviour of

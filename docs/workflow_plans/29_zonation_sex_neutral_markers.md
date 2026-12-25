@@ -157,31 +157,53 @@ standard-diet arm in `data/cohorts/cf453/reprocessed/`, and the gonadal estimate
 of the second step. The animal is the replicate: 4n against 2n is a paired
 t-test, female against male a Welch t-test.
 
-| Comparison, pericentral share of all hepatocyte nuclei | Means | Difference (95% CI) | p |
-| --- | --- | --- | --- |
-| 4n against 2n, eight animals | 0.577, 0.288 | +0.289 (+0.243 to +0.336) | 1.6 × 10⁻⁶ |
-| the same, thinned to equal depth | 0.572, 0.282 | +0.291 (+0.244 to +0.337) | 1.6 × 10⁻⁶ |
-| the same, each fraction scored on its own | 0.510, 0.323 | +0.188 (+0.122 to +0.253) | 2.6 × 10⁻⁴ |
-| female against male, 2n nuclei | 0.344, 0.232 | +0.112 (+0.006 to +0.217) | 0.041 (0.062 at equal depth) |
-| female against male, 4n nuclei | 0.589, 0.566 | +0.023 (−0.078 to +0.124) | 0.59 |
-| female against male, unsorted nuclei, same eight animals | 0.428, 0.472 | −0.043 (−0.151 to +0.065) | 0.35 |
-| female against male, unsorted nuclei, all 14 standard-diet mice | 0.452, 0.473 | −0.021 (−0.083 to +0.040) | 0.46 |
+The main measure is the share of the zone-assigned nuclei, where pericentral and
+periportal add up to 100%. The panel draws both. The shares of all hepatocyte
+nuclei, unassigned included (the denominator of Figure 4A), are in the same table.
 
-- 4n nuclei are the more pericentral ones in all eight animals and in each of five
-  UMI strata (+0.202 to +0.357). They are also assigned more often (0.889 against
-  0.643); among assigned nuclei the difference is +0.194 (p = 0.0036). Scored
-  within each fraction the assigned share is no test, because that scoring centres
-  both fractions on the same value.
-- If this difference held in the Four Core Genotypes cohort, female livers would
-  need 24 percentage points more 4n nuclei (20 to 28 over the interval) for ploidy
-  alone to give the 6.9 points of Figure S19D.
+| 4n against 2n, paired within animal | Means (%) | Difference in points (95% CI) | p | Animals higher in 4n |
+| --- | --- | --- | --- | --- |
+| Pericentral, of assigned nuclei | 65.1, 45.7 | +19.4 (+8.7 to +30.2) | 0.0036 | 8 of 8 |
+| the same, females | 66.1, 57.0 | +9.2 (−4.3 to +22.6) | 0.12 | 4 of 4 |
+| the same, males | 64.1, 34.4 | +29.7 (+20.8 to +38.7) | 0.0018 | 4 of 4 |
+| the same, thinned to equal depth | 69.0, 48.5 | +20.5 (+11.0 to +30.0) | 0.0014 | 8 of 8 |
+| Periportal, of assigned nuclei | 34.9, 54.3 | −19.4 (−30.2 to −8.7) | 0.0036 | 0 of 8 |
+| Pericentral, of all hepatocyte nuclei | 57.7, 28.8 | +28.9 (+24.3 to +33.6) | 1.6 × 10⁻⁶ | 8 of 8 |
+| Periportal, of all hepatocyte nuclei | 31.2, 35.5 | −4.3 (−13.3 to +4.8) | 0.30 | 3 of 8 |
+| Unassigned, of all hepatocyte nuclei | 11.1, 35.7 | −24.7 (−31.3 to −18.0) | 5.2 × 10⁻⁵ | 0 of 8 |
+
+- **Most of the +28.9 points over all nuclei is assignment.** 2n nuclei are left
+  without a zone more often than 4n nuclei (35.7% against 11.1%; at equal depth
+  41.8% against 17.0%), and the periportal share does not differ significantly. Quote the assigned
+  nuclei first and never the +28.9 without the unassigned share.
+- In each of five UMI strata the assigned pericentral share is higher in 4n nuclei in
+  all eight animals (+8.7 to +32.4 points). Above 1,000 UMIs their periportal share
+  of all nuclei is lower in every animal (−6.2 to −20.9), although the thinned
+  comparison gives −4.2 (p = 0.14).
+- The difference is clear in males and smaller in females, where one animal shows
+  none (+0.2 points) and the interval includes zero (p = 0.036 at equal depth). The sexes differ in it (−20.6 points,
+  95% CI −33.4 to −7.7, p = 0.009).
+- Among assigned 2n nuclei the female pericentral share is higher (57.0% against
+  34.4%, p = 0.024); in 4n nuclei the sexes do not differ (66.1% against 64.1%,
+  p = 0.69), nor in unsorted nuclei of the same animals (50.3% against 52.8%,
+  p = 0.63) or of all 14 standard-diet mice (51.5% against 53.9%, p = 0.43).
+- Scored within each fraction the assigned share is no test (+6.3 points,
+  p = 0.29), because that scoring centres both fractions on the same value.
+- If the difference held in the Four Core Genotypes cohort, female livers would
+  need 21 percentage points more 4n nuclei among the assigned nuclei (14 to 47
+  over the interval) for ploidy alone to give the 4.1-point female excess on that
+  measure (95% CI 1.3 to 7.0). On all hepatocyte nuclei it is 24 points (20 to
+  28) for the 6.9-point excess. Both intervals carry the uncertainty of the
+  4n − 2n difference only.
 - The sort measures nuclear ploidy, not binucleation; Workflow 44 counts
-  binucleated cells. The fractions were loaded separately, so the 2n:4n
-  composition of the liver cannot be read from them.
-- Four animals per sex cannot retest Figure 4A. The female excess in 2n nuclei is
-  uncorrected and shrinks at equal depth.
+  binucleated cells. Sorting was stopped per sample, so total nuclei per mouse are
+  not comparable, while the 2n:4n proportion within a sample is unbiased at the
+  sorter (James, 25 December 2026). Whether the sequenced nuclei keep it is open;
+  see the plan of Workflow 00g.
+- Four animals per sex cannot retest Figure 4A; the sex tests are descriptive and
+  uncorrected.
 - `scripts/reports/cf453_unsorted_zonation_reference.R` rescored the eight animals
-  alone, on the earlier hepatocyte labels, and gives 0.449 against 0.484
+  alone, on the earlier hepatocyte labels, and gives 0.449 against 0.484 of all nuclei
   (p = 0.45). The table above uses the zonal calls the paper uses for this cohort.
 
 Outputs, published to

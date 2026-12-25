@@ -54,13 +54,16 @@
 # unreliable, alongside the sex-biased-marker problem already reported for
 # Figure 4A; it is not a test of the binucleation hypothesis.
 #
-# THE 2n:4n COMPOSITION OF THE LIVER IS NOT MEASURABLE FROM THESE LIBRARIES.
-# The two fractions were sorted and loaded separately, at n_expected_cells 8000
-# (2n) and 4000 (4n), so the ratio of recovered nuclei reflects loading and
-# sequencing depth, not tissue composition. The FACS gate percentages are not in
-# the processed data. This script therefore refuses to report a 2n:4n
-# composition and instead reports the sensitivity calculation above, which needs
-# only the within-fraction pericentral shares.
+# TOTALS ARE NOT COMPARABLE BETWEEN MICE; THE 2n:4n PROPORTION IS A SEPARATE POINT.
+# Sorting was stopped by hand per sample, so the total number of nuclei (2n + 4n)
+# differs between mice for technical reasons, while within a sample the 2n:4n
+# proportion is unbiased at the sorter (James, 25 December 2026). Comparisons are
+# therefore of shares within a fraction, never of absolute numbers. Whether the
+# SEQUENCED nuclei keep the sorter's proportion is open: n_expected_cells is 8000
+# (2n) and 4000 (4n), so it depends on whether each fraction was loaded in full,
+# and doublet removal took unequal parts of the 4n libraries. Until that is known
+# this script does not report a 2n:4n share; it reports the sensitivity calculation
+# above, which needs only the within-fraction pericentral shares.
 #
 # THESE ARE NOT THE FIGURE 4A MICE. Eight separate animals (four female, four
 # male by the sorting record), not the 43 FCG animals. This is supporting
@@ -963,8 +966,8 @@ if (requireNamespace("lme4", quietly = TRUE)) {
 # A pooled pericentral share is p = f * p_4n + (1 - f) * p_2n, where f is the
 # share of hepatocyte nuclei that are 4n. A sex difference produced by
 # composition ALONE is (f_F - f_M) * (p_4n - p_2n). The second factor is
-# measured here; the first is not measurable from these libraries (see header),
-# so what is reported is how large it would have to be.
+# measured here; the first is not reported until the loading of the fractions is
+# known (see header), so what is reported is how large it would have to be.
 #
 # The calculation is also DIRECTIONAL, which is the sharper test. Goldfarb's
 # mechanism is that female liver has more binucleated hepatocytes, and a

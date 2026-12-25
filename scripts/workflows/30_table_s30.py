@@ -414,17 +414,17 @@ C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liv
                conf=V, ev="results/current/06_*/cf453_models/tables/metadata.csv")
 
 # Eight standard-diet mice of the same cohort whose liver nuclei were also sorted into 2n and 4n (S19E).
-# That mouseN of the sort is cf453-N is James's statement of 25 December 2026.
+# That mouseN of the sort is cf453-N was confirmed by James on 25 December 2026.
 sx = rd("data/cohorts/ploidy_sorted/sex_assignment.csv", "Sorted 2n/4n nuclei: sex assignment per library")
 pp_ = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv", "S19E per-mouse composition")
 ps = Counter(sex for _, sex in {(r["mouse"], r["sex_called"]) for r in sx})
 assert all(r["agrees"] == "TRUE" for r in sx) and {r["mouse"] for r in sx} == {r["mouse"] for r in pp_ if r["fraction"] != "unsorted"}
-nn = {f: sum(int(r["n_nuclei"]) for r in pp_ if r["fraction"] == f and r["sorted_too"] == "TRUE") for f in ("2n", "4n", "unsorted")}
+nn = {f: sum(int(r["n_nuclei"]) for r in pp_ if r["fraction"] == f and r["sorted_too"] == "TRUE") for f in ("2n", "4n")}
 C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose liver nuclei were also sorted by DNA content (2n and 4n)",
-                      pl="sci-RNA-seq of FACS-sorted 2n and 4n nuclei (3 sequencing runs) and of unsorted nuclei; UCell zonation score",
-                      unit="mice (each with a 2n, a 4n and an unsorted profile)", n=f"female {ps['female']}, male {ps['male']}", total=str(sum(ps.values())),
+                      pl="sci-RNA-seq of FACS-sorted 2n and 4n nuclei (3 sequencing runs); UCell zonation score",
+                      unit="mice (each with a 2n and a 4n profile)", n=f"female {ps['female']}, male {ps['male']}", total=str(sum(ps.values())),
                       ex=f"None of the sorted mice excluded; the other {len({r['mouse'] for r in pp_}) - sum(ps.values())} standard-diet mice are not in these runs. "
-                         f"Hepatocyte nuclei: 2n {nn['2n']:,}, 4n {nn['4n']:,}, unsorted {nn['unsorted']:,}; nuclei outside the UMI window, doublets and other cell types removed (Workflow 00g).",
+                         f"Hepatocyte nuclei: 2n {nn['2n']:,}, 4n {nn['4n']:,}; nuclei outside the UMI window, doublets and other cell types removed (Workflow 00g).",
                       conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
 
 # ---------------------------------------------------------------- human and published data
@@ -633,7 +633,7 @@ PANELS = [
  ("S19", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS19B"),
  ("S19", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS19C"),
  ("S19", "D", "Pericentral share against gonadal and chromosomal sex, published and sex-neutral markers", ["FCG_ZON"], "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries, 11 XY-Testes", "FigS19D"),
- ("S19", "E", "Pericentral share of sorted 2n and 4n hepatocyte nuclei, and of unsorted nuclei of the same livers", ["WD_PLOIDY"], "n = 4 mice per sex", "FigS19E"),
+ ("S19", "E", "Pericentral and periportal shares of sorted 2n and 4n hepatocyte nuclei", ["WD_PLOIDY"], "n = 4 mice per sex", "FigS19E"),
  ("S22", "A", "Zone assignment (FISH threshold vs MALDI Leiden) of the 4I-J sections", ["MALDI2"], "-", "FigS22A"),
  ("S22", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS22B"),
  ("S22", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS22C"),

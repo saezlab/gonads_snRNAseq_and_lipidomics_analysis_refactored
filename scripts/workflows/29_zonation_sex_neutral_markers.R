@@ -64,11 +64,20 @@
 #   animals' unsorted nuclei from the standard-diet arm of the chronic Western diet cohort.
 #   Reads only tracked per-nucleus calls; seconds to run.
 #
+#   The main measure, and the one drawn, is the pericentral and the periportal share of the
+#   zone-assigned nuclei, which add up to 100%. Of ALL hepatocyte nuclei, 2n nuclei are left
+#   without a zone far more often than 4n nuclei, and most of the pericentral difference on that
+#   denominator is this difference in assignment; the periportal and unassigned shares are in the
+#   tests table beside it.
+#
 #     Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --output=FRESH_DIR
 #
 #   Sorting measures nuclear ploidy, not binucleation: a binucleated hepatocyte gives two 2n
-#   nuclei, but so do two mononucleated ones. The two fractions were loaded separately, so the
-#   2n:4n composition of the liver cannot be read from them. The unsorted nuclei were scored in
+#   nuclei, but so do two mononucleated ones. Sorting was stopped per sample, so the total number
+#   of nuclei (2n + 4n) differs between mice for technical reasons and is not compared; within a
+#   sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). Whether the
+#   sequenced nuclei keep that proportion depends on whether each fraction was loaded in full
+#   (plan of Workflow 00g), so no 2n:4n share is reported here. The unsorted nuclei were scored in
 #   their own cohort (28 mice), so their fractions are compared between the sexes only, never
 #   with the sorted ones. With four animals per sex, the sex tests are descriptive.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -388,10 +397,18 @@ zn_ploidy_composition <- function(mouse, sex, fraction, call) {
   counts <- stats::aggregate(list(n_nuclei = rep(1L, nrow(keys)), n_pc = call %in% "Pericentral",
     n_pp = call %in% "Periportal"), keys, sum)
   counts$n_assigned <- counts$n_pc + counts$n_pp
-  counts$pc_all <- counts$n_pc / counts$n_nuclei
-  counts$pc_assigned <- counts$n_pc / counts$n_assigned
-  counts$assignable <- counts$n_assigned / counts$n_nuclei
+  counts <- zn_ploidy_shares(counts)
   counts[order(counts$fraction, counts$mouse), ]
+}
+
+# Shares of the assigned nuclei (pc + pp = 1) and of all hepatocyte nuclei (pc + pp + unassigned = 1).
+zn_ploidy_shares <- function(d) {
+  d$pc_assigned <- d$n_pc / d$n_assigned
+  d$pp_assigned <- d$n_pp / d$n_assigned
+  d$pc_all <- d$n_pc / d$n_nuclei
+  d$pp_all <- d$n_pp / d$n_nuclei
+  d$unassigned <- 1 - d$n_assigned / d$n_nuclei
+  d
 }
 
 zn_sorted_nuclei <- function() {
@@ -444,14 +461,24 @@ zn_ploidy_sex <- function(d, label, metric, scoring) {
   zn_test_row(paste("female versus male,", label), metric, scoring, stats::t.test(f, m), "female", "male", f, m)
 }
 
+# Each animal's 4n share minus its 2n share, to ask whether the sexes differ in it.
+zn_ploidy_change <- function(d, metric) {
+  two <- d[d$fraction == "2n", ]; four <- d[d$fraction == "4n", ]
+  four <- four[match(two$mouse, four$mouse), ]
+  stopifnot(nrow(two) == 8L, !anyNA(four$mouse), identical(two$sex, four$sex))
+  two[[metric]] <- four[[metric]] - two[[metric]]
+  two
+}
+
 zn_ploidy_tests <- function(sorted, unsorted, spaces) {
-  metrics <- c("pc_all", "pc_assigned", "assignable")
+  metrics <- c("pc_assigned", "pp_assigned", "pc_all", "pp_all", "unassigned")
   do.call(rbind, lapply(metrics, function(metric) rbind(
     do.call(rbind, lapply(c("primary", "depth_matched", "within_fraction"), function(space) {
       d <- if (space == "primary") sorted else spaces[spaces$score_space == space, ]
       rbind(zn_ploidy_paired(d, metric, space),
         zn_ploidy_sex(d[d$fraction == "2n", ], "2n nuclei", metric, space),
-        zn_ploidy_sex(d[d$fraction == "4n", ], "4n nuclei", metric, space))
+        zn_ploidy_sex(d[d$fraction == "4n", ], "4n nuclei", metric, space),
+        zn_ploidy_sex(zn_ploidy_change(d, metric), "4n minus 2n", metric, space))
     })),
     zn_ploidy_sex(unsorted[unsorted$sorted_too, ], "unsorted nuclei of the sorted animals", metric, "cohort"),
     zn_ploidy_sex(unsorted, "unsorted nuclei, all standard-diet animals", metric, "cohort"))))
@@ -465,78 +492,81 @@ zn_ploidy_by_depth <- function(nuclei) {
     n <- nuclei[nuclei$stratum %in% stratum, ]
     d <- zn_ploidy_composition(n$mouse, n$sex, n$ploidy_group, n$zonation_type_score)
     stopifnot(min(d$n_nuclei) >= 50L)
-    do.call(rbind, lapply(c("pc_all", "pc_assigned"), function(metric)
+    do.call(rbind, lapply(c("pc_assigned", "pc_all", "pp_all", "unassigned"), function(metric)
       cbind(umi = stratum, smallest_library = min(d$n_nuclei), zn_ploidy_paired(d, metric, "primary")[1L, ])))
   }))
 }
 
 # How many points more 4n nuclei the female livers would need for ploidy alone to give the
-# gonadal difference of Figure 4A (Figure S19D, published score), if the 4n-2n difference
-# measured here held in that cohort.
+# gonadal difference in pericentral share of the Four Core Genotypes cohort (Workflow 29
+# --chromosomal-sex, published score), if the 4n-2n difference measured here held in that cohort.
+# One row per measure, each set against the sex difference on the same denominator, so the 4n share
+# meant is that of the assigned nuclei or of all hepatocyte nuclei. The interval carries the
+# uncertainty of the 4n-2n difference only, and is open where that difference could be zero.
 zn_composition_needed <- function(tests) {
   saved <- utils::read.csv(ZN_CHROMOSOME_TESTS)
-  gonad <- saved$estimate[saved$score == "published30" & saved$metric == "pc_all" & saved$term == "gonad"]
-  stopifnot(length(gonad) == 1L, gonad < 0)
-  d <- tests[tests$comparison == "4n versus 2n, all animals" & tests$metric == "pc_all", ]
-  data.frame(scoring = d$scoring, figure_4a_difference = -gonad, difference_4n_2n = d$difference,
-    ci_low_4n_2n = d$ci_low, ci_high_4n_2n = d$ci_high, female_4n_excess_needed = -gonad / d$difference,
-    needed_at_ci_high = -gonad / d$ci_high, needed_at_ci_low = -gonad / d$ci_low)
+  do.call(rbind, lapply(c("pc_assigned", "pc_all"), function(metric) {
+    gonad <- saved[saved$score == "published30" & saved$metric == metric & saved$term == "gonad", ]
+    stopifnot(nrow(gonad) == 1L, gonad$ci_high < 0)
+    d <- tests[tests$comparison == "4n versus 2n, all animals" & tests$metric == metric, ]
+    needed <- function(change) ifelse(change > 0, -gonad$estimate / change, Inf)
+    data.frame(metric = metric, scoring = d$scoring, sex_difference = -gonad$estimate,
+      sex_difference_ci_low = -gonad$ci_high, sex_difference_ci_high = -gonad$ci_low,
+      difference_4n_2n = d$difference, ci_low_4n_2n = d$ci_low, ci_high_4n_2n = d$ci_high,
+      female_4n_excess_needed = needed(d$difference), needed_at_ci_high = needed(d$ci_high),
+      needed_at_ci_low = needed(d$ci_low))
+  }))
 }
 
-# Figure S19E. Left, each animal's 2n and 4n nuclei joined by a line; right, the unsorted nuclei
-# of the same eight livers. Points are animals, bars the means the tests compare.
-zn_ploidy_panel <- function(sorted, unsorted, tests) {
+# Figure S19E. Pericentral and periportal share of the zone-assigned nuclei, each animal's 2n and
+# 4n nuclei joined by a line. Points are animals, bars the means the paired test compares. The two
+# halves mirror each other because the shares add up to 100%, so they carry the same p.
+zn_ploidy_panel <- function(sorted, tests) {
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("female", "male"))
-  facets <- c("Sorted", "Unsorted")
-  unsorted <- unsorted[unsorted$sorted_too, ]
-  columns <- c("mouse", "sex", "pc_all")
-  # The sexes stand side by side within each fraction, and neighbours in value stand apart in the
-  # unsorted columns (two females are at 0.477 and 0.478), so every animal can be seen.
-  spread <- c(-.12, .12)[stats::ave(unsorted$pc_all, unsorted$sex, FUN = rank) %% 2 + 1]
-  d <- rbind(
-    data.frame(sorted[columns], facet = facets[1],
-      x = ifelse(sorted$fraction == "2n", 1, 2) + ifelse(sorted$sex == "female", -.07, .07)),
-    data.frame(unsorted[columns], facet = facets[2], x = ifelse(unsorted$sex == "female", 3, 4) + spread))
-  d$facet <- factor(d$facet, levels = facets)
-  stopifnot(nrow(d) == 24L)
-  means <- stats::aggregate(list(value = d$pc_all), list(facet = d$facet, x = round(d$x)), mean)
-  p <- function(comparison, scoring) {
-    value <- tests$p[tests$comparison == comparison & tests$metric == "pc_all" & tests$scoring == scoring]
+  metrics <- c(pc_assigned = "Pericentral", pp_assigned = "Periportal")
+  # The sexes stand side by side within each fraction, so every animal can be seen.
+  d <- do.call(rbind, lapply(names(metrics), function(metric)
+    data.frame(sorted[c("mouse", "sex")], facet = metrics[[metric]], value = 100 * sorted[[metric]],
+      x = ifelse(sorted$fraction == "2n", 1, 2) + ifelse(sorted$sex == "female", -.07, .07))))
+  d$facet <- factor(d$facet, levels = unname(metrics))
+  means <- stats::aggregate(list(value = d$value), list(facet = d$facet, x = round(d$x)), mean)
+  p <- vapply(names(metrics), function(metric) {
+    value <- tests$p[tests$comparison == "4n versus 2n, all animals" & tests$metric == metric &
+      tests$scoring == "primary"]
     stopifnot(length(value) == 1L)
     value
-  }
-  brackets <- data.frame(facet = factor(facets, levels = facets), y = max(d$pc_all) + .045,
-    x = c(1.5, 3.5), label = c(zn_p_label(p("4n versus 2n, all animals", "primary")),
-      zn_p_label(p("female versus male, unsorted nuclei of the sorted animals", "cohort"))))
-  arms <- data.frame(facet = rep(brackets$facet, each = 4L), x = c(1, 1, 2, 2, 3, 3, 4, 4),
-    y = rep(brackets$y, each = 4L) + rep(c(-.012, 0, 0, -.012), 2L))
-  limits <- data.frame(facet = factor(rep(facets, each = 2L), levels = facets), x = c(.5, 2.5, 2.5, 4.5), pc_all = .5)
-  key <- data.frame(facet = factor(facets[1], levels = facets), label = c("Female", "Male"),
-    y = c(.235, .18), colour = unname(colours[c("female", "male")]))
-  # The corner that holds the colour key is empty, and the axis starts below every point.
-  stopifnot(min(d$pc_all) > .15, max(d$pc_all) < .65,
-    min(d$pc_all[d$facet == facets[1] & d$x > 1.5]) > .3)
-  ggplot2::ggplot(d, ggplot2::aes(x, pc_all)) +
-    ggplot2::geom_hline(yintercept = .5, linetype = "dashed", linewidth = msp_linewidth(.2), colour = "grey60") +
-    ggplot2::geom_line(data = d[d$facet == facets[1], ], ggplot2::aes(group = mouse, colour = sex),
-      linewidth = msp_linewidth(.4)) +
+  }, numeric(1L))
+  stopifnot(nrow(d) == 32L, isTRUE(all.equal(p[[1L]], p[[2L]])))
+  brackets <- data.frame(facet = factor(unname(metrics), levels = unname(metrics)), y = max(d$value) + 5,
+    label = vapply(p, zn_p_label, character(1L)))
+  arms <- data.frame(facet = rep(brackets$facet, each = 4L), x = c(1, 1, 2, 2),
+    y = rep(brackets$y, each = 4L) + c(-1.4, 0, 0, -1.4))
+  key <- data.frame(facet = brackets$facet[1L], label = c("Female", "Male"), y = c(33, 26.5),
+    colour = unname(colours[c("female", "male")]))
+  # The corner that holds the colour key is empty, and every point is inside the axis.
+  stopifnot("A point of Figure S19E is outside its axis" = min(d$value) > 20 && max(d$value) < 80,
+    "A point of Figure S19E is under the colour key" =
+      min(d$value[d$facet == "Pericentral" & d$x > 1.5]) > 45)
+  ggplot2::ggplot(d, ggplot2::aes(x, value)) +
+    ggplot2::geom_hline(yintercept = 50, linetype = "dashed", linewidth = msp_linewidth(.2), colour = "grey60") +
+    ggplot2::geom_line(ggplot2::aes(group = mouse, colour = sex), linewidth = msp_linewidth(.4)) +
     ggplot2::geom_point(ggplot2::aes(colour = sex), size = .9, stroke = 0) +
     ggplot2::geom_segment(data = means, ggplot2::aes(x = x - .25, xend = x + .25, y = value, yend = value),
       inherit.aes = FALSE, linewidth = msp_linewidth(.8), colour = "black") +
     ggplot2::geom_path(data = arms, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE,
       linewidth = msp_linewidth(.5), colour = "black") +
-    ggplot2::geom_text(data = brackets, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+    ggplot2::geom_text(data = brackets, ggplot2::aes(1.5, y, label = label), inherit.aes = FALSE,
       vjust = -.45, size = 7, size.unit = "pt", family = "Arial") +
-    ggplot2::geom_text(data = key, ggplot2::aes(2.4, y, label = label), inherit.aes = FALSE,
+    ggplot2::geom_text(data = key, ggplot2::aes(2.45, y, label = label), inherit.aes = FALSE,
       colour = key$colour, hjust = 1, size = 7, size.unit = "pt", family = "Arial") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::geom_blank(data = limits) +
-    ggplot2::scale_x_continuous(breaks = 1:4, labels = c("2n", "4n", "Female", "Male"),
+    ggplot2::scale_x_continuous(breaks = 1:2, labels = c("2n", "4n"), limits = c(.5, 2.5),
       expand = ggplot2::expansion(mult = 0)) +
-    ggplot2::scale_y_continuous(breaks = seq(.2, .6, .1), expand = ggplot2::expansion(mult = c(.06, .14))) +
-    ggplot2::facet_wrap(~facet, nrow = 1L, scales = "free_x") +
-    ggplot2::labs(x = msp_axis_title("Hepatocyte", "nuclei, 8 livers"),
-      y = msp_axis_title("Pericentral", "fraction of nuclei")) +
+    ggplot2::scale_y_continuous(breaks = seq(20, 80, 20), limits = c(20, NA),
+      expand = ggplot2::expansion(mult = c(0, .14))) +
+    ggplot2::facet_wrap(~facet, nrow = 1L) +
+    ggplot2::labs(x = msp_axis_title("Nuclear ploidy", "(8 livers)"),
+      y = msp_axis_title("Zone-assigned", "nuclei (%)")) +
     msp_theme(8) +
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7, colour = "black"),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7),
@@ -560,6 +590,7 @@ run_zonation_nuclear_ploidy <- function(args) {
   # be the composition counted here from the nuclei.
   spaces <- utils::read.csv(ZN_SORTED_SPACES)
   spaces$fraction <- spaces$ploidy_group
+  spaces <- zn_ploidy_shares(spaces)
   primary <- spaces[spaces$score_space == "primary", ]
   index <- match(paste(sorted$mouse, sorted$fraction), paste(primary$mouse, primary$fraction))
   stopifnot(nrow(sorted) == 16L, !anyNA(index), all.equal(sorted$pc_all, primary$pc_all[index], tolerance = 1e-12),
@@ -567,9 +598,10 @@ run_zonation_nuclear_ploidy <- function(args) {
   tests <- zn_ploidy_tests(sorted, unsorted, spaces)
   depth <- zn_ploidy_by_depth(nuclei)
   needed <- zn_composition_needed(tests)
-  print(tests[tests$metric == "pc_all", c("comparison", "scoring", "mean_1", "mean_2", "difference", "ci_low",
+  print(tests[tests$test == "paired t-test" & tests$scoring == "primary", c("metric", "comparison", "mean_1", "mean_2", "difference", "ci_low",
     "ci_high", "p", "n_animals_group_1_higher")], row.names = FALSE, digits = 3)
-  panel <- zn_ploidy_panel(sorted, unsorted, tests)
+  print(needed, row.names = FALSE, digits = 3)
+  panel <- zn_ploidy_panel(sorted, tests)
   if (validate) {
     message("Inputs present; ", nrow(tests), " tests. Nothing written.")
     return(invisible(TRUE))

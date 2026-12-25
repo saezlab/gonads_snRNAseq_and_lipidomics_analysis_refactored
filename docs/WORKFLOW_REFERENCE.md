@@ -317,7 +317,7 @@ Import the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eig
 
 **Manuscript references** — [Figure S19E](../results/current_panels.md#figs19e).
 
-**Supporting role** — Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. 4n nuclei are the more pericentral ones (4n minus 2n +0.289 of hepatocyte nuclei, 95% CI +0.243 to +0.336; +0.291 after depth matching; +0.188 when each fraction is scored on its own), whereas inflation of the female share by binucleation needs 2n nuclei to be. The sort measures nuclear ploidy and not binucleation, the fractions were loaded separately so the cohort cannot report the 2n:4n composition of the liver, and four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected. See [section 04](../results/current_panels.md#section-04).
+**Supporting role** — Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. Among zone-assigned nuclei, 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points, 95% CI +8.7 to +30.2; +20.5 after depth matching), whereas inflation of the female share by binucleation needs 2n nuclei to be. Of all hepatocyte nuclei the difference is +28.9 points, most of it because 2n nuclei are left unassigned more often. The sort measures nuclear ploidy and not binucleation. Sorting was stopped per sample, so total nuclei per mouse are not comparable, while the 2n:4n proportion within a sample is unbiased at the sorter; whether the sequenced nuclei keep it depends on how the fractions were loaded, which is open. Four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected. See [section 04](../results/current_panels.md#section-04).
 
 **Validation:** PLOIDY_STAGE selects import, main or all; there is no validate-only mode. The sex block stops the run if the expression call disagrees with the sorting record, if Xist fails to separate the sexes tenfold, if chrY fails to separate them threefold in the right direction, or if the two fractions or three runs of one animal disagree.
 
@@ -333,7 +333,8 @@ Import the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eig
 | Sorted-ploidy objects, sex calls, QC and per-fraction zonation | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/{imported_uncapped,imported,filtered,clustered,doubletless,annotated}.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment_per_run.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/cell_type_by_library.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/ploidy_pseudobulks.rds` | all |
 **Important distinctions:**
 
-- Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +0.289 of hepatocyte nuclei, 95% CI +0.243 to +0.336, primary score space), whereas inflation by binucleation would need 2n nuclei to be. Among the sexes, only 2n nuclei show a female excess (+0.112, p = 0.041; p = 0.062 after depth matching); 4n nuclei show none (p = 0.59).
+- Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points of zone-assigned nuclei, 95% CI +8.7 to +30.2, primary score space), whereas inflation by binucleation would need 2n nuclei to be. The difference is clear in males (+29.7) and smaller in females (+9.2, p = 0.12). Of all hepatocyte nuclei it is +28.9, most of it because 2n nuclei are left unassigned more often (35.7% against 11.1%).
+- Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). Whether the sequenced nuclei keep it depends on whether each fraction was loaded in full, which is open, so no 2n:4n share is reported.
 - Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.
 - Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.
 - The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion.
@@ -1906,7 +1907,7 @@ Rescores all nuclei (about 20 min, about 40 GB RAM).
 FCGL_ROOT=/path/to/local/data Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --output=results/runs/workflow29_zonation_sex_neutral_DATE
 ```
 
-Tests the pericentral share against nuclear ploidy and draws Figure S19E; seconds, tracked inputs only.
+Tests the pericentral, periportal and unassigned shares against nuclear ploidy and draws Figure S19E; seconds, tracked inputs only.
 
 ```sh
 Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --output=results/runs/workflow29_nuclear_ploidy_DATE
@@ -1916,7 +1917,7 @@ Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --o
 
 - The rebuilt published score matches the stored per-nucleus score exactly.
 - Sex-neutral markers (6 PC / 13 PP): pericentral fraction 0.428 vs 0.389 of all nuclei, p = 0.32; 0.531 vs 0.520 of assigned nuclei, p = 0.91.
-- Sorted nuclei: 4n nuclei are pericentral more often than 2n nuclei in all eight animals (0.577 against 0.288, paired p = 1.6e-06), the opposite of what a female excess from counting binucleated hepatocytes twice requires.
+- Sorted nuclei: among zone-assigned nuclei, 4n nuclei are pericentral more often than 2n nuclei in all eight animals (65.1% against 45.7%, paired p = 0.0036; clear in males, smaller in females), the opposite of what a female excess from counting binucleated hepatocytes twice requires.
 
 **Code checked:** [scripts/workflows/29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R).
 
