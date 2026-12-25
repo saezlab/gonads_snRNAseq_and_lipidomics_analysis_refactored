@@ -166,6 +166,12 @@ def check_canonical_panels(spec, inventory):
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
 
 
+CODE_ASSET_SUFFIXES = {".r", ".py", ".sh", ".rmd", ".qmd", ".ipynb"}
+# Figure S7A reads data/RNA/fcg_pseudobulks.rds and data/RNA/gdx_pseudobulks.rds, which the RNA
+# transport policy in .gitignore keeps out of the published tree, and writes no table of its own.
+PANELS_WITHOUT_A_DATA_FILE = frozenset({"FigS7A"})
+
+
 def build_manuscript_index(workflows, current_root, inventory=None):
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
 
@@ -240,6 +246,15 @@ def build_manuscript_index(workflows, current_root, inventory=None):
             path = Path(asset)
             assert not path.is_absolute() and ".." not in path.parts and repository_asset(path), (
                 "Unavailable repository artifact", refs, asset
+            )
+        # A figure panel whose only assets are scripts leaves results/current_panels.md with a
+        # row of code and no numbers behind it, and nothing used to notice: on 25 December 2026
+        # nineteen panels were in that state. A panel that genuinely has no repository data file
+        # is named here, with the reason in its own note.
+        if entry["state"] == "output" and any(ref.startswith("Fig") for ref in refs):
+            assert (any(Path(asset).suffix.lower() not in CODE_ASSET_SUFFIXES for asset in assets)
+                    or set(refs) <= PANELS_WITHOUT_A_DATA_FILE), (
+                "Figure panel names no data file", refs
             )
         if producer:
             backlinks[producer].append(entry)
