@@ -27,10 +27,13 @@
 # not saved, so each grid cell is re-extracted here with the repository's guarded
 # extractor (scripts/moon/moon_safe_helpers.R, moon_extract_paths; read-only, no
 # rescoring) from the frozen completed fits; every cell is checked to reproduce
-# the saved edge, node, TF and lipid counts exactly. cosmosR is not installed on
-# this system: its meta_network_cleanup() (de-duplication/self-loop removal) is
-# replaced by an assertion that the layer-consistent extraction graph already has
-# no duplicated pairs or self-loops, which makes the two identical.
+# the saved edge, node, TF and lipid counts exactly. This figure deliberately does
+# not need cosmosR: its meta_network_cleanup() (de-duplication/self-loop removal)
+# is replaced by an assertion that the layer-consistent extraction graph already
+# has no duplicated pairs or self-loops, which makes the two identical. (The
+# comment used to say cosmosR was not installed; since 25 December 2026 it can be,
+# with the recipe in docs/workflow_plans/moon_factor1_manuscript_panels.md. The
+# assertion stays, because it is the stronger statement.)
 # Panels: nodes, retained upstream TFs, observed lipids, and Jaccard index of node
 # membership versus the selected network (4 layers, 0.75/0.75; black outline).
 # Small dot (cell corner): the best-supported route (Nr2f1 or Nr4a2 -> Rxra ->

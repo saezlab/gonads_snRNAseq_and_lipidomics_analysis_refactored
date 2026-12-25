@@ -250,10 +250,15 @@ moon_ms_grid_plot <- function(grid) {
     ggplot2::geom_tile(ggplot2::aes(fill = fill), colour = "white", linewidth = .3) +
     ggplot2::geom_tile(data = all[all$selected, ], fill = NA, colour = "black", linewidth = .42) +
     ggplot2::geom_text(ggplot2::aes(label = label, colour = text),
-      ## 21 December type rule: no panel text below 7 pt. NOT yet rendered and
-      ## checked - this grid packs a value into every cell of a faceted matrix,
-      ## so 5.9 -> 7 is the one change in the pass that could overflow its tiles.
-      ## cosmosR 1.21.2 is not installed, so S16C could not be re-rendered here.
+      ## 21 December type rule: no panel text below 7 pt. This grid packs a value
+      ## into every cell of a faceted matrix, so 5.9 -> 7 was the one change in
+      ## that pass that could overflow its tiles. Rendered and looked at on
+      ## 25 December 2026, with cosmosR 1.21.2 installed: it does, slightly. The
+      ## three-digit node counts in the 0.25 and 0.5 primary rows (108, 151, 136,
+      ## 182) fill their tiles edge to edge and touch the cell borders. Every
+      ## selected cutoff cell, and every cell in the three other metrics, is
+      ## clear. Leave the type size; narrow the tiles or drop the leading digit
+      ## if James wants it clean.
       size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::geom_point(data = all[all$route_retained_all_three_PA, ], ggplot2::aes(colour = text),
       position = ggplot2::position_nudge(x = .33, y = .32), size = .34) +

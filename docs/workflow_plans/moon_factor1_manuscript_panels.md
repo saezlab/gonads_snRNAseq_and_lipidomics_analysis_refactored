@@ -156,6 +156,24 @@ Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --validate-onl
 Use the `cosmosR` 1.21.2 build recorded in the fit manifests (Git commit
 `b2ed195738479c4ad204cace37fd11ae2fd02bb8`) for the guarded extractor,
 together with igraph, ggplot2, scales, digest, jsonlite, svglite and ragg.
+
+`cosmosR` is not on CRAN or in a Bioconductor release at that version; it is
+Bioconductor devel, so install it from the recorded commit into the
+per-checkout library the scripts already put first:
+
+```sh
+mkdir -p .local/R-library
+Rscript -e 'remotes::install_github("saezlab/cosmosR",
+  ref = "b2ed195738479c4ad204cace37fd11ae2fd02bb8",
+  lib = ".local/R-library", upgrade = "never", dependencies = TRUE)'
+```
+
+It pulls CARNIVAL, lpSolve, visNetwork, mirai, nanonext, carrier and lobstr and
+takes a few minutes. Scripts that do not carry the `.local/R-library` preamble
+— `validate_frozen_archives.R` among them — need `R_LIBS=.local/R-library` on
+the command line; note that `R_LIBS_USER` will not do, because `~/.Renviron`
+may already set it.
+
 Validation re-extracts the grid and verifies the selected networks and diagram
 sources in memory. The render publishes to a fresh destination.
 
