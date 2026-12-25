@@ -191,6 +191,11 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
 # Red/blue: nominal p < 0.05 in XO vs XX (higher in XX / XO). Text: Spearman rho
 # over all matched lipids and after centring t within lipid class.
 # Table: figure_source_data/TableS5_XO_vs_XX_lipidomics.csv (all 942 lipids).
+# SUPERSEDED (25 Dec 2026): this section still merges the two facility exports itself, one row per
+# name, so its 942 lipids and every number in the NOTE below are from before the 22 December 2026
+# deduplication (Workflow 49). Figure S2B and Table S5 come from scripts/reports/cohort_panels_xo.R
+# (Workflow 19, --cohort=xo) on 799 lipids, 609 of them matched to FCG. The file written here goes to
+# FCGL_ROOT, not into the repository, and is not the released Table S5.
 # NOTE (numbers, computed): TIC: 0 of 942 at FDR < 0.05 (min FDR 0.45), 99
 # (10.5%) nominal p < 0.05, max |t| 3.21; BMIS: 0 at FDR < 0.05, 62 (6.6%).
 # 698 lipids matched to FCG; Spearman rho 0.418 (p < 1e-15); class-centred
