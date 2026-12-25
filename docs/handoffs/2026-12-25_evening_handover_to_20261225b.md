@@ -4,33 +4,27 @@ Branch `james/revision-20261223`, pushed to `98e63909`. The working tree is clea
 all nine baseline checks pass. Read this file first, then
 `2026-12-25_evening_resume.md` for anything older.
 
-## The one thing to do first
+## The crop is fixed — read this so it is not re-broken
 
-**The Figure 4 and Figure 6 images in the manuscript Doc are cropped, and James has
-asked about it twice.** The cause is settled and it is a tool problem, not a figure
-problem: `refresh_doc_figures.py` pushes with `imageReplaceMethod: "CENTER_CROP"`,
-which cuts the difference out of the edges whenever the PNG's aspect differs from the
-frame already in the document. Only two frames differ:
+James reported three times that Figures 4 and 6 were cropped at the top and bottom.
+It was a document problem, not a figure problem, and it is now closed (`ef2a423a`).
 
-| Figure | frame | the PNG wants | crop per edge |
-|---|---|---|---|
-| 4 | 451.28 × 558.00 pt | 559.2 pt | 0.055% top and bottom |
-| 6 | 451.28 × 584.39 pt | 585.27 pt | 0.075% top and bottom |
+`refresh_doc_figures.py` pushes with `imageReplaceMethod: "CENTER_CROP"`, which fills
+the frame already in the Doc and takes the difference out of the edges whenever the PNG
+is a different shape. Four frames matched their figure and were never cropped. Figure 4's
+frame was 558.00 pt where its PNG (2408 x 2984) wants 559.22; Figure 6's was 584.39 where
+its 2489 x 3228 wants 585.27. That is about three pixels of a 2,984 pixel render, which is
+enough to shave a 12 pt panel letter and take an edge off a thin rectangle.
 
-At a 2,984 px render that is about 3 px, which is enough to shave a 12 pt panel letter
-and to take one edge off a thin rectangle — exactly what James reports ("top (letters)
-and bottom (bottom edge of I+J rectangles) of figure is cropped").
+`replaceImage` cannot resize a frame, so the two images were deleted and re-inserted at
+the height their own proportions ask for, at the same indices and with the same 9 pt
+margins as the other four. All six now report no crop and all six match Dropbox. The new
+object ids (`kix.xaft6ha03l91` for Figure 4, `kix.yof8u7fskp53` for Figure 6) and the
+corrected heights are in `docs/doc_main_figure_images.json`.
 
-`replaceImage` cannot resize a frame, so the fix is to re-insert each image at the
-right height rather than replace it in place. That loses the object id, so do it
-deliberately: note the inline object's position, delete it, `insertInlineImage` with
-`objectSize` set to 451.28 × 559.2 pt (Figure 4) and 451.28 × 585.27 pt (Figure 6), then
-re-run `refresh_doc_figures.py verify` and confirm the crop dictionaries come back
-empty. Figures 3 and 5 are already at zero crop and are the reference for what right
-looks like.
-
-Then fix the tool so this cannot recur: have `plan` refuse to emit a `replaceImage`
-when the aspects differ by more than a pixel, and say what the frame should be.
+**It will come back** if a future figure changes shape and is pushed with `replaceImage`.
+Worth doing: make `plan` refuse to emit a `replaceImage` when the PNG and frame aspects
+differ by more than a pixel, and have it print the height the frame should be instead.
 
 ## Also on Figure 4, from James, not yet started
 
