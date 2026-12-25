@@ -387,11 +387,17 @@ msp_cyp_subnetwork <- function(io, paths) {
   # The tile of the artwork, and the depth of the band drawn outside it. The band runs from the tile
   # edge out to `band` points beyond it, so its path sits band / 2 outside the edge and is stroked
   # band points wide. Because it is drawn outside, it has to fit in the space the artwork leaves
-  # between the tiles: the rows are 1.69 pt apart at their closest and the columns 1.91 pt, so a 1 pt
-  # band clears them. Assert it, so a layout change that packs the tiles tighter fails here instead
-  # of printing one node's band across its neighbour.
+  # between the tiles: the rows are 1.69 pt apart at their closest and the columns 1.91 pt. Assert
+  # it, so a layout change that packs the tiles tighter fails here instead of printing one node's
+  # band across its neighbour. No two marked tiles are neighbours, so the band only ever has to
+  # clear an unmarked one and the whole gap is available to it.
+  # 1.5 pt, not the 1 pt first drawn: James, 25 December 2026, "i like the 3C yellow rings. can you
+  # make them opaque/a bit more obvious?". The band was already fully opaque -- there is no alpha on
+  # it anywhere -- so what read as transparency was a 1 pt line being thinned by anti-aliasing at
+  # the size the panel prints. Half as much ink again fixes that; the colour is unchanged, because
+  # the band is seen against white paper and a brighter yellow would have less contrast, not more.
   tile <- c(width = 62.59, height = 21.56, radius = 1.9)
-  band <- 1
+  band <- 1.5
   neighbours <- subset(expand.grid(marked = which(sphingo), other = seq_len(nrow(lipid_nodes))),
     marked != other)
   clear <- pmax(abs(lipid_nodes$x[neighbours$marked] - lipid_nodes$x[neighbours$other]) - tile[["width"]],
