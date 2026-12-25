@@ -617,10 +617,11 @@ occupy, so the assembled page already carries the repository's version.
 
 Every panel goes in at 100% (James, 25 December 2026: "the key is to have >7pt
 font and sufficient white space between panels"), because scaling at placement
-is what pushes 7 pt type below 7 pt. Where the artwork still scales a link --
-1J 99.71%, 2I 104.17%, 2J 102.42%, 3F 94.86%, 5G 96.42% -- the layout keeps the
-measurement in `artwork_scale` and the README names the slot size each of those
-scripts has to draw at. `assembly.csv` records every placement and source hash.
+is what pushes 7 pt type below 7 pt. The artwork scaled five links (1J, 2I, 2J,
+3F and 5G); their scripts were changed on 25 December 2026 to draw at the slot
+size, so `artwork_scale` is now 1 in every row and the README lists any that
+stops being so. The assembled page is the reference for the figure; the `.ai`
+files are archived. `assembly.csv` records every placement and source hash.
 Writes `results/figure_panels/full_main_figures/`; the catalog refresh keeps
 the folder, and the panel check in `build_analysis_index.py` reads the layout.
 

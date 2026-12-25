@@ -31,8 +31,9 @@ time, and nothing is traced or typed in by eye.
     scripts was changed to draw its page at the slot. artwork_scale is now 1 for all 66 rows, as
     scale always was, so every panel prints the type size its own script sets.
 
-The page is an assembly of the repository's current panels, not a replacement for the Illustrator
-file: James's .ai remains the artwork of record. Rebuild after any panel changes with
+The page is the reference for what a main figure currently is. The six .ai files were archived on
+25 December 2026 (scripts/maintenance/REFRESH_DOC_FIGURES.md): they are the record of the first
+submission's layout and the source of the geometry, nothing more. Rebuild after any panel changes with
 
   python3 scripts/reports/assemble_main_figures.py
 
@@ -214,9 +215,8 @@ def write_index(staging, placements, spec):
         "carrying the connector page of Figures 1 to 4, the current checksummed panels from the folder above,",
         "and James's own panel letters. Every position, scale and letter comes from",
         "[main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.",
-        "", "The artwork remains the file of record: these pages show what the repository's panels make of",
-        "James's layout, so a panel that has drifted shows up here before it reaches Illustrator. Rebuild after",
-        "any panel changes with", "", "```sh", "python3 scripts/reports/assemble_main_figures.py", "```", "",
+        "", "These pages are the reference for the main figures. The `.ai` files were archived on 25 December",
+        "2026 and serve only as the source of the layout. Rebuild after any panel changes with", "", "```sh", "python3 scripts/reports/assemble_main_figures.py", "```", "",
         f"[Manuscript index]({quote_rel(INDEX)}) · [Panel placement, scale and source hashes](assembly.csv)", "",
         "| Figure | Panels | Connector page | Page (pt) |", "| --- | --- | --- | --- |"]
     for figure in FIGURES:
