@@ -3939,7 +3939,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the right; each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. Page 340 x 155 pt: a new link, placed at 100%, replacing the three the row used to hold."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (James, 25 December 2026: \"5g definitely going in right direction. pls move right axis to left\"); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. The colour key sits in the bottom right corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each (James: \"pls make sure text of axis titles isnt too big\", \"pls also move the PC/PP colour key at the bottom to the bottom right corner at the same height as the zonation x axis title\"). Page 340 x 186 pt, 20% taller than the row it replaces (James: \"pls also make G about 20% taller\"), which is the height at which the two plots come out square, 147.2 x 145.5 pt. A new link, placed at 100%, replacing the three the row used to hold; the page is taller than the row, so it has to be repositioned on the artboard rather than dropped in place."
     },
     {
       "refs": [
@@ -4522,7 +4522,7 @@
       "16": "c0f40285de02eba02bf408644f7f6e4ff6434e13fc7564bcb0a73ddc362cb05b",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
-      "19": "fe019c881a2b61eef2661200a60ad88d31d09837172424badcfb92c7c4fd23cb",
+      "19": "9c9593258da6ae4b14103450f4e153023cff9bbd3f907ca10cbc0f6e110eef5f",
       "23": "5d52f11e10e42a5c81581abdd4c94cb0b869298cf6af5c4a7bb347ea2f4cd3dd",
       "24": "51df670b9fb15c0805252bcfd9c36b7bd8c477d50805581ef4c50f3370b7fb3a",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4533,7 +4533,7 @@
       "30": "1eb007a4e1c5afe2c42cd0b4cf25b79f2ea385892cc076e3753e575e26c4b413",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "aca6151f8bbc0f1bbb9eb6d6d77dd98d2bb6ee1e534ea76108eaeae3db3fdafe",
+      "33": "cbe3c9c82340483cefe4058b309306fec5c6dfcac620cac17292e075fdbab979",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
@@ -4562,7 +4562,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "2b3e88a2c9a2568aaa7a0274ccfa265aa9b7e7534b6a63234b08a7205a1cecfd",
-      "saved_manuscript_panels": "5e66b02de23b01407607fb8e73d84b56112f97fb2b26754c138718f7be711415"
+      "saved_manuscript_panels": "59176915e82987527f6ff52227e133d83682ac6a4330be52c383c44bdbe13b49"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4578,11 +4578,11 @@
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
       "scripts/figures": "e05b4d150a9bc7d8a6c5193c17e36dd6f56d91b2ad63dd1548599ad65d9021d3",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "17dee6827f839e01f54fbedb0a830f16616812e44f4cda52e8faf7d95fadcb27",
+      "scripts/maintenance": "eebdbcd4bf330f3b4c0e18c9ef1d7b6150c504402974604284e5196f0c1010cc",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "5510964938f63b6d16d4009380daafb3eb457f9e6694268a6f3b421b68c04e67",
+      "scripts/reports": "911b630be1e478a8796805d8e2764120aef2e9574190d9e803072bea1c89d5c5",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

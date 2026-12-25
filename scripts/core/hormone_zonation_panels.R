@@ -31,10 +31,13 @@
 #
 # The redundancy James saw was that both repeated the FCG axis. The variables are
 # therefore swapped: the FCG sex x zone interaction is now the VERTICAL axis,
-# drawn once, on the RIGHT of the pair, and each plot keeps its own horizontal
+# drawn once, on the LEFT of the pair, and each plot keeps its own horizontal
 # zonation axis, named by the strip beneath it. Both axes increase the usual way;
 # this is the axes exchanged, not the artwork turned, because a literal quarter
-# turn would leave one of them running backwards.
+# turn would leave one of them running backwards. The brief said a right-hand
+# axis, which was James's own first wording; having seen it he asked for the
+# left - "5g definitely going in right direction. pls move right axis to left" -
+# and the left is where every other axis in the paper sits.
 #
 # The two plots share the FCG SCALE, which is honest - it is one per-gene value
 # from the FCG cohort, the same number in both - but they do NOT share a gene
@@ -58,26 +61,58 @@ HZ_CLASS_COLS <- c(
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
 # 5G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
 # 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on 24 December
-# 2026, and is 155 pt tall, from y = 434.622 to y = 589.622. The merged panel keeps that height, so
-# the figure does not grow, and takes a little over half the width; what is left is reported to James
-# rather than filled, because what else belongs in the row is his call.
-HZ_PAGE_5G_PT <- c(width = 340, height = 155)
+# 2026, and was 155 pt tall, from y = 434.622 to y = 589.622. The merged panel takes a little over
+# half the width; what is left is reported to James rather than filled, because what else belongs in
+# the row is his call.
+#
+# The height is no longer the row's. James, 25 December 2026: "pls also make G about 20% taller".
+# 186 pt is exactly 1.2 x 155, and it is also the height at which the two plots come out SQUARE: with
+# the colour key lifted onto the axis title's line (below) each plot is drawn 147.2 pt wide and
+# 145.5 pt tall, which is square to 1%, measured off the render. Square is the right shape here. The
+# vertical axis runs over 30 t-units and the horizontal over 11.6, so on the old 155 pt page one
+# horizontal t-unit was 3.6x the length of one vertical one; now it is 1.5x, and the clouds read as
+# the correlations they are instead of as flat smears. The page therefore GROWS, which the link in
+# FCGL_Fig5.ai does not absorb - James has to reposition it, and he asked for the height knowing
+# that. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
+HZ_PAGE_5G_PT <- c(width = 340, height = 186)
 HZ_ROW_SPAN_PT <- c(left = 14.41, right = 598.92)
+HZ_ROW_TOP_PT <- 434.622   # the bottom row's top edge on the 612 x 792 pt artboard
 stopifnot("Figure 5G is wider than the artboard's art" =
-  HZ_PAGE_5G_PT[["width"]] <= HZ_ROW_SPAN_PT[["right"]] - HZ_ROW_SPAN_PT[["left"]])
+  HZ_PAGE_5G_PT[["width"]] <= HZ_ROW_SPAN_PT[["right"]] - HZ_ROW_SPAN_PT[["left"]],
+  "Figure 5G is taller than the artboard below the bottom row" =
+  HZ_PAGE_5G_PT[["height"]] <= 792 - HZ_ROW_TOP_PT)
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # The corner of each plot reserved for its correlation label, as fractions of the drawn x and y
 # ranges. Measured off the panel, not guessed: see hz_scatter().
 HZ_CORNER <- c(width = 0.30, height = 0.16)
-# Type of 5G (James, 24 December 2026: "the text is too small"). The panels used to draw
-# their in-panel text, row labels and tick labels at 7 pt and their axis titles at 8 pt, the sizes
-# msp_type_rules() clamps them to; with both links set to 100% that is what reaches the reader, and
-# 5G read smaller than it had when FCGL_Fig5.ai placed it at 107.88% (7.55 / 8.63 pt). These two
-# constants raise the whole of both panels one step inside MSP_TEXT_PT's 7-9 pt band, to sizes the
-# paper already uses elsewhere (8 pt appears 58 times and 9 pt 17 times across the six figures).
-# Set them back to c(7, 8) to put the panels back where they were; nothing else has to change.
-HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels
-HZ_TITLE_PT <- 9   # axis titles and the strips of 5G
+# Type of 5G. On 24 December 2026 James said "the text is too small" and both sizes went up a step,
+# to 8 pt for labels and 9 pt for titles. On 25 December, looking at the merged panel: "pls make sure
+# text of axis titles isnt too big." 9 pt is above the first-submission band for an axis title, which
+# is 7-8 pt (docs/handoffs/2026-12-18_revision_panels_first_submission_style.md), so the titles come
+# back to 8 pt, the top of that band, and the labels stay where he put them. 7 pt is the floor for the
+# whole paper (MSP_TEXT_PT) and nothing here goes near it.
+#
+# The y-axis title also stops being a block of text. At 9 pt it needed three lines to clear a 98 pt
+# plot; at 8 pt against the taller page it measures 128.7 pt of a 145.5 pt axis and fits on ONE line,
+# which is what every other axis title in Figure 5 is. That is the larger part of what made it read
+# big: the size came down one step, the block came down from three lines to one.
+HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels, the colour key
+HZ_TITLE_PT <- 8   # axis titles and the strips of 5G
+# Furniture under the data of 5G: the page margins, the x ticks, the GDX / GDX + T strips and the
+# zonation title. Measured off the render of 25 December 2026 as 38.4 pt and rounded UP to 44, which
+# is the conservative direction: it is used only to prove that the rotated y-axis title is shorter
+# than the axis it is rotated against, so a longer wording fails here instead of running off the top.
+HZ_FURNITURE_PT <- 44
+# An upper bound on the width the y axis takes from the left edge of the page - its title, the gap,
+# the "-15" tick labels and the tick marks. Measured off the same render as 30.8 pt and rounded up.
+# Used only by the clearance test between the centred x-axis title and the colour key.
+HZ_YAXIS_PT <- 32
+# How far the colour key is lifted out of its own row to sit on the x-axis title's line (James, 25
+# December 2026: "pls also move the PC/PP colour key at the bottom to the bottom right corner at the
+# same height as the zonation x axis title"). It is the height of the title's row, so the key's top
+# lands on the title's top and, both being set in HZ_TYPE_PT, their baselines agree. Measured off the
+# render: at 3.65 mm the key sat 2.94 pt above the title, so the lift is 2.94 pt less.
+HZ_KEY_RAISE_MM <- 2.61
 # S8E names the group contrasts, which drop the zon_ prefix of the Workflow 33 rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
@@ -112,7 +147,7 @@ hz_side <- function(genes, summary, column, strip) {
   list(points = d[c("gene", "x", "y", "class", "side")], rho = rho, pct = pct, n = nrow(d), side = strip)
 }
 
-# Figure 5G: the two sides side by side, sharing one FCG axis drawn on the right.
+# Figure 5G: the two sides side by side, sharing one FCG axis drawn on the left.
 hz_scatter <- function(sides, breaks, labelled, font) {
   # hz_panels() sources the manuscript panel helpers into its own frame, which this function does not
   # see, so it takes its own copy of msp_theme(), msp_axis_title() and the sparse-label maker.
@@ -132,9 +167,10 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # sign and then checked against that plot's own points, so a future change of sign or of spread
   # fails here instead of printing the correlation over the cloud. HZ_CORNER is the share of each
   # range the label needs, measured off the drawn panel on 25 December 2026: at HZ_TYPE_PT the rho
-  # reads 33.9 pt wide and 8.9 pt tall, the two plots are 137.3 x 98.2 pt, and 10 t-units of the
-  # shared horizontal scale are 119.4 pt, so the label takes 0.27 of the drawn x range and 0.10 of
-  # the y range. 0.30 and 0.16 are reserved, which is the whole label and a little air.
+  # reads 33.9 pt wide and 8.9 pt tall and the two plots are 147.2 x 145.5 pt, so the label takes
+  # 0.23 of the drawn x range and 0.06 of the y range. 0.30 and 0.16 are reserved, which is the whole
+  # label and a good deal of air; they are deliberately not tightened to the taller page, because a
+  # larger reserve only makes the emptiness test stricter.
   labels <- do.call(rbind, lapply(sides, function(z) {
     left <- z$rho > 0
     cx <- if (left) xr[1L] + HZ_CORNER[["width"]] * diff(xr) else xr[2L] - HZ_CORNER[["width"]] * diff(xr)
@@ -149,10 +185,28 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and
   # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
   # written out they are wider than the page, and this is less text besides. One key serves the pair
-  # (James, 25 December 2026: "drop the pc/pp key under H because already under g"), and it sits a
-  # clear gap below the shared axis title so the two do not read as one block.
+  # (James, 25 December 2026: "drop the pc/pp key under H because already under g"), and it sits in
+  # the bottom right corner, on the x-axis title's own line.
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
     c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")), collapse = "\u2003")
+  # The key is lifted onto the x-axis title's line and pushed to the right-hand edge of the page
+  # (James, 25 December 2026). The title stays centred on its axis, so the two meet in the middle if
+  # either grows. The x title is centred over the plotting area, which begins HZ_YAXIS_PT from the
+  # left edge of the page; the key ends at the right edge. They clear each other when the plotting
+  # area is wider than the title plus twice the key, and that is asserted here from the real Arial
+  # widths, so a longer wording of either fails now rather than overprinting in the figure.
+  x_title <- "zonation (t-value)"
+  y_title <- "**FCG** sex \u00d7 zone interaction (t-value)"
+  plain <- function(s) gsub("<[^>]*>|\\*\\*", "", s)
+  wide <- function(s, pt) systemfonts::string_width(plain(s), family = font, size = pt) +
+    # string_width does not count the em spaces of the key, so they are added at their nominal width.
+    pt * lengths(regmatches(s, gregexpr("\u2003", s)))
+  stopifnot("Figure 5G's colour key and its x-axis title would overlap" =
+    HZ_PAGE_5G_PT[["width"]] - HZ_YAXIS_PT >
+      wide(x_title, HZ_TITLE_PT) + 2 * wide(key, HZ_TYPE_PT),
+    # The y-axis title is rotated against the data, whose height is the page less its furniture.
+    "Figure 5G's y-axis title is longer than the axis it is rotated against" =
+    wide(y_title, HZ_TITLE_PT) < HZ_PAGE_5G_PT[["height"]] - HZ_FURNITURE_PT)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
     ggplot2::geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
@@ -164,16 +218,12 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     ggplot2::facet_wrap(ggplot2::vars(side), nrow = 1L, strip.position = "bottom") +
     ggplot2::scale_colour_manual(values = HZ_CLASS_COLS, guide = "none", drop = FALSE) +
     ggplot2::scale_x_continuous(breaks = breaks, labels = msp_sparse_labels(labelled)) +
-    # The shared axis, drawn once on the right of the pair, with its ticks and its numbers.
-    ggplot2::scale_y_continuous(position = "right", limits = yr, breaks = seq(-15, 15, 5),
+    # The shared axis, drawn once on the LEFT of the pair, with its ticks and its numbers, which is
+    # where every other axis of the paper sits.
+    ggplot2::scale_y_continuous(limits = yr, breaks = seq(-15, 15, 5),
       labels = msp_sparse_labels(c(-15, 0, 15))) +
     # Each strip names its own contrast; the word they share is the axis title under both of them.
-    ggplot2::labs(x = "zonation (t-value)",
-      # Three lines, not two: rotated against a 155 pt page the plots are about 100 pt tall, and
-      # "sex x zone interaction (t-value)" is half as long again as that, so on two lines the title
-      # runs off the top of the panel and is cut.
-      y = msp_axis_title("FCG", "sex \u00d7 zone<br>interaction (t-value)", second_line = TRUE),
-      caption = key) +
+    ggplot2::labs(x = x_title, y = y_title, caption = key) +
     msp_theme(size = HZ_TITLE_PT) +
     msp_markdown_titles() +
     ggplot2::theme(axis.text = ggplot2::element_text(size = HZ_TYPE_PT, colour = "black"),
@@ -181,12 +231,17 @@ hz_scatter <- function(sides, breaks, labelled, font) {
       strip.text.x = ggtext::element_markdown(size = HZ_TITLE_PT,
         margin = ggplot2::margin(1.1, 0, 0, 0, "mm")),
       panel.spacing.x = grid::unit(4.2, "mm"),
+      # 0.8 mm, not the 0.4 the stacked pair used: the title's line now carries the colour key too,
+      # and the key sits directly under the "GDX + T" strip, which needs the air more than the title.
       axis.title.x = ggtext::element_markdown(size = HZ_TITLE_PT,
-        margin = ggplot2::margin(0.4, 0, 0, 0, "mm")),
-      axis.title.y.right = ggtext::element_markdown(size = HZ_TITLE_PT, angle = -90,
-        lineheight = 1.05, margin = ggplot2::margin(0, 0, 0, 1.1, "mm")),
-      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0.5,
-        margin = ggplot2::margin(2.2, 0, 0, 0, "mm")),
+        margin = ggplot2::margin(0.8, 0, 0, 0, "mm")),
+      axis.title.y = ggtext::element_markdown(size = HZ_TITLE_PT, angle = 90,
+        margin = ggplot2::margin(0, 1.1, 0, 0, "mm")),
+      # hjust = 1 puts the key at the right-hand edge of the page (plot.caption.position = "plot"),
+      # and the negative top margin lifts it out of its own row onto the x-axis title's line, so the
+      # band the key used to occupy goes to the data instead.
+      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 1,
+        margin = ggplot2::margin(-HZ_KEY_RAISE_MM, 0, 0, 0, "mm")),
       plot.caption.position = "plot", plot.margin = ggplot2::margin(2, 1, 1, 1, "mm"))
 }
 
