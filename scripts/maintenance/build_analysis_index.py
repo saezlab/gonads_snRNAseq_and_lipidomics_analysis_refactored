@@ -17,6 +17,9 @@ CANON = "results/figure_panels"
 SUPERSEDED = "_illustrator_superseded/"
 # Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
 CANDIDATES = "_candidates/"
+# Lines, frames and headings between the linked panels, one artboard-sized page per main figure
+# (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
+CONNECTORS = "connector_manifest.csv"
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -38,6 +41,28 @@ def label(reference):
 
 def workflow_anchor(workflow):
     return f"workflow-{workflow.lower()}"
+
+
+def check_connector_pages(inventory):
+    """Return the recorded connector files after checking their names and checksums."""
+    ledger = f"{CANON}/{CONNECTORS}"
+    if ledger not in inventory:
+        return set()
+    recorded = {ledger}
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            path = f"{CANON}/{row['file']}"
+            assert re.fullmatch(r"Figure([1-6])/Figure\1_connectors[.]pdf", row["file"]), (
+                "Unexpected name of a connector page", row["file"]
+            )
+            assert path in inventory and path not in recorded and (ROOT / path).is_file(), (
+                "Missing or duplicate connector page", path
+            )
+            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == row["sha256"], (
+                "Connector page checksum changed; rerun figure_connectors.R", path
+            )
+            recorded.add(path)
+    return recorded
 
 
 def check_canonical_panels(spec, inventory):
@@ -77,7 +102,7 @@ def check_canonical_panels(spec, inventory):
     actual = {path for path in inventory if path.startswith(CANON + "/")
               and not path.startswith(CANON + "/full_supp_figures/")
               and not path.startswith(CANON + "/" + CANDIDATES)}
-    extra = actual - recorded - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
+    extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
                                  f"{CANON}/{CANDIDATES}README.md"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}

@@ -12,6 +12,11 @@ source block for the same three panels and drew them at other page sizes until 2
 2026, when the saved route took over their layouts; it is kept for reference only, and the
 page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 
+The lines, frames and heading that run between panels are four artboard-sized pages,
+`Figure1/Figure1_connectors.pdf` to `Figure4/Figure4_connectors.pdf`, drawn by
+`scripts/reports/figure_connectors.R` ([checksums](connector_manifest.csv)). Each is linked at
+100% with its top left corner on the artboard's, below the panels.
+
 [Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)
 
 | Panel | Formats | Workflow |

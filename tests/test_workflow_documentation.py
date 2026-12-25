@@ -171,6 +171,16 @@ class ManuscriptIndex(unittest.TestCase):
             self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
+            page = "Figure1/Figure1_connectors.pdf"
+            (root / index.CANON / "Figure1").mkdir()
+            (root / index.CANON / page).write_bytes(b"lines")
+            (root / index.CANON / index.CONNECTORS).write_text(
+                f"file,sha256\n{page},{hashlib.sha256(b'lines').hexdigest()}\n")
+            pages = {f"{index.CANON}/{index.CONNECTORS}", f"{index.CANON}/{page}"}
+            self.assertEqual(index.check_canonical_panels(spec, inventory | pages)["canonical_panel_files"], 1)
+            (root / index.CANON / page).write_bytes(b"other lines")
+            with self.assertRaisesRegex(AssertionError, "Connector page checksum changed"):
+                index.check_canonical_panels(spec, inventory | pages)
             (asset_dir / "FigureS6C.pdf").write_bytes(b"edited")
             with self.assertRaisesRegex(AssertionError, "checksum changed"):
                 index.check_canonical_panels(spec, inventory)
