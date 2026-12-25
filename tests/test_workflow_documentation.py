@@ -168,7 +168,16 @@ class ManuscriptIndex(unittest.TestCase):
                     (root / index.CANON / relative).write_bytes(data)
                     inventory.add(f"{index.CANON}/{relative}")
                     writer.writerow(("FigS6C", fmt, relative, hashlib.sha256(data).hexdigest()))
+            shelf = root / index.CANON / "README.md"
+            row = "| [S6C](../current_panels.md#figs6c) | [PDF](FigureS6/FigureS6C.pdf) | [19](w) |"
+            shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n")
             self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
+            # A row left behind by a panel that has gone must stop the check.
+            shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n"
+                             "| [S6D](../current_panels.md#figs6d) | [PDF](FigureS6/FigureS6D.pdf) | [19](w) |\n")
+            with self.assertRaisesRegex(AssertionError, "panel shelf README disagrees"):
+                index.check_canonical_panels(spec, inventory)
+            shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n")
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
             # A panel deleted with its manifest row must still stop the check.

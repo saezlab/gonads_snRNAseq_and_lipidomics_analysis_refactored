@@ -65,6 +65,22 @@ def check_connector_pages(inventory):
     return recorded
 
 
+def check_panel_shelf(recorded):
+    """The shelf README lists the same panel files as the manifest.
+
+    scripts/reports/refresh_manuscript_catalog.py writes that README, and nothing here
+    re-renders it, so a panel dropped from the manifest could leave its row behind: the row for
+    Figure 5H survived ce013250, which removed the panel, until 25 December 2026.
+    """
+    linked = set()
+    for line in (ROOT / f"{CANON}/README.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ["):
+            linked.update(f"{CANON}/{file}" for file in re.findall(r"\]\(([^)]+[.](?:pdf|svg))\)", line))
+    assert linked == recorded, (
+        "The panel shelf README disagrees with panel_manifest.csv; rerun refresh_manuscript_catalog.py",
+        sorted(linked ^ recorded))
+
+
 def check_canonical_panels(spec, inventory):
     """Validate the published panel shelf using only its files and the index."""
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
@@ -101,6 +117,7 @@ def check_canonical_panels(spec, inventory):
         "An indexed panel has no canonical panel file", sorted(set(stems) - set(panels)))
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
         "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
+    check_panel_shelf(recorded)
     # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels,
     # and neither are candidates: panels offered for a figure the manuscript does not yet carry, which
     # have no manuscript reference to be indexed against until James takes one up (22 Dec 2026).
