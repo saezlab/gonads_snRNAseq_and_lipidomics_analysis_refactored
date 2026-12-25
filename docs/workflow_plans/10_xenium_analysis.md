@@ -76,6 +76,11 @@ workflow reproduces the tables, the statistics and the plots only. S18C, S18D an
    fold change meaning higher in female, with each gene's panel reason and a README sheet
    giving the test and the cell counts. The script stops unless its count of significant
    gdg genes agrees with the statistics file.
+9. **Core-level control.** The tests above take cells as units, so they count many cells of one
+   mouse. As a control, the counts of all hepatocytes of a core are summed, expressed as
+   log2(per 10,000 panel counts + 0.1), and compared between five female and five male cores
+   with a two-sided Welch t-test, Benjamini–Hochberg over the 100 panel genes. One core is one
+   mouse. This is a check; Table S13 and the figures keep the cell-level tests.
 
 ### Sheet signs
 
@@ -107,6 +112,7 @@ All under `--output`, which must be new or empty:
 | `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 4D, 4E–F and S24B |
 | `checks/retained_workbooks_vs_rerun.csv` | Sheet-by-sheet comparison with the retained workbooks |
 | `checks/sex_by_core_xist.csv` | Xist in the hepatocytes of each core |
+| `checks/sex_by_core_level_control.csv` | Female versus male hepatocytes with the core as the replicate, beside the cell-level result, for all 100 panel genes; published copy in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/` |
 | `run_info.json` | Input and annotation SHA-256, run time, peak memory and package versions |
 
 ## Commands
@@ -165,6 +171,10 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 - **Figure 4D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
 - **Within-sex portal versus central log fold changes:** Aox3 female −1.73, male 0.65;
   Cyp2c38 −4.14 and −5.53; C9 1.34 and 1.03.
+- **Core-level control (added 25 December 2026):** with the five cores per sex as replicates, 72 of
+  the 81 gdg genes have adjusted p < 0.05 (79 at cell level), all 79 keep their direction, and 65 of
+  the 66 genes highlighted in Figure 2F stay significant. In 66 of the 81 the two sexes do not overlap
+  at all. That rerun reproduced every other output of the 9 December run.
 - **Plots:** rendering 2F and 4D from the run with `--input-root`, and from the retained
   workbooks on the same machine, gives identical SVGs and identical plotted categories and
   labels. The plotted values differ by at most 0.001, and 40 PNG pixels of 2F differ.

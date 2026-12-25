@@ -29,7 +29,9 @@ public data. It
      retained workbook within the tolerances of compare_workbooks();
   8. writes Table S13: female versus male in all hepatocytes and in each cell type, with
      the panel reason of every gene, so the count of significant gonad-biased genes in
-     the Results can be read from the table.
+     the Results can be read from the table;
+  9. repeats the female-versus-male comparison in all hepatocytes with the tissue core as the
+     replicate (five against five; one core per mouse), as a control on the cell-level tests.
 
 Figures 2F and 4D are then drawn from the rerun by the saved-panel renderer, which reads the
 same workbooks:
@@ -284,6 +286,7 @@ def build_cells(adata, kept: pd.Index, plan: pd.DataFrame, annotation: pd.Series
     if cells.n_obs != len(annotation) or not cells.obs_names.is_unique:
         fail("the merged object does not hold one row per annotated cell")
     cells.obs["merged_counts"] = cells.X.sum(axis=1)
+    cells.layers["counts"] = cells.X.copy()
     assign_cores(cells.obs)
     sc.pp.normalize_total(cells)
     sc.pp.log1p(cells)
@@ -520,6 +523,37 @@ def manuscript_statistics(cells, de: pd.DataFrame, panel: pd.DataFrame, pairs_st
     return pd.DataFrame(rows, columns=["item", "statistic", "value", "note"])
 
 
+def core_level_control(cells, de: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
+    """Female versus male hepatocytes with the core as the replicate.
+
+    Counts are summed over the hepatocytes of each core and expressed as log2(per 10,000 panel counts + 0.1).
+    Two-sided Welch t-test, five female against five male cores; Benjamini-Hochberg over all panel genes.
+    """
+    from scipy.stats import ttest_ind
+    from statsmodels.stats.multitest import multipletests
+    hep = cells.obs["cell_type"].isin(HEPATOCYTES).to_numpy()
+    counts = pd.DataFrame(np.asarray(cells.layers["counts"][hep], dtype=np.float64), columns=cells.var_names)
+    core = cells.obs["core"].to_numpy()[hep]
+    sums = counts.groupby(core).sum()
+    sex = cells.obs.groupby("core", observed=True)["sex"].first().loc[sums.index]
+    level = np.log2(sums.div(sums.sum(axis=1), axis=0) * 1e4 + 0.1)
+    female, male = level[sex == "female"], level[sex == "male"]
+    if len(female) != 5 or len(male) != 5:
+        fail(f"the core-level control needs five cores per sex, not {len(female)} and {len(male)}")
+    cell_level = de.query("analysis == 'sex' and subset == 'all_hepatocytes'").set_index("gene").loc[level.columns]
+    p = ttest_ind(female, male, equal_var=False).pvalue
+    table = pd.DataFrame({
+        "gene": level.columns, "panel_reason": panel.set_index("Gene")["Reason"].reindex(level.columns).to_numpy(),
+        "female_cores": len(female), "male_cores": len(male),
+        "mean_log2_female": female.mean().to_numpy(), "mean_log2_male": male.mean().to_numpy(),
+        "log2FC_female_vs_male_cores": (female.mean() - male.mean()).to_numpy(), "p_cores": p,
+        "adjusted_p_cores": multipletests(p, method="fdr_bh")[1],
+        "no_overlap_between_sexes": ((female.min() > male.max()) | (female.max() < male.min())).to_numpy(),
+        "log2FC_female_vs_male_cells": cell_level["logfc"].to_numpy(), "adjusted_p_cells": cell_level["p_adj"].to_numpy()})
+    table["same_direction"] = np.sign(table["log2FC_female_vs_male_cores"]) == np.sign(table["log2FC_female_vs_male_cells"])
+    return table.sort_values("gene", kind="stable")
+
+
 # ---------------------------------------------------------------- main
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -580,6 +614,12 @@ def main() -> None:
     expected = stats.set_index("statistic")["value"]
     if (n_gdg, n_sig) != (expected["gonad-biased panel genes"], expected["sex-biased in hepatocytes, adjusted p < 0.05"]):
         fail(f"{table_s13}: {n_sig} of {n_gdg} gdg genes significant, which disagrees with the statistics")
+    control = core_level_control(cells, de, panel)
+    control.to_csv(out / "checks" / "sex_by_core_level_control.csv", index=False)
+    gdg = control[control["panel_reason"] == "gdg"]
+    by_cell = gdg["adjusted_p_cells"] < ALPHA
+    print(f"core-level control: {(gdg['adjusted_p_cores'] < ALPHA).sum()} of {len(gdg)} gdg genes have adjusted p < {ALPHA} with the "
+          f"core as the replicate; {gdg.loc[by_cell, 'same_direction'].sum()} of the {by_cell.sum()} cell-level genes keep their direction")
 
     import resource
     import scanpy, anndata, shapely, scipy, statsmodels
