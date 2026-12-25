@@ -589,8 +589,8 @@ PANELS = [
  ("S7", "E", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS7E"),
  ("S8", "A", "P14 hepatocyte sex bias vs adult gonadal effect (363 genes)", ["P14", "FCG_RNA"], "3 male, 3 female", "FigS8A"),
  ("S8", "B", "P14 CI exclusion by adult effect-size band", ["P14", "FCG_RNA"], "as S8A", "FigS8B"),
- ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes)", ["GDX_HR"], "no n in legend; Methods: 38 after excluding 6", "FigS8C"),
- ("S8", "D", "Hormone replacement: lipids (351 sex-biased lipids)", ["GDX_HR"], "as S8C", "FigS8D"),
+ ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes in the 38-mouse hormone fit, 654 in the 22-mouse vehicle fit)", ["GDX_HR"], "38 mice in eight groups, 3-6 per group; the two gonadectomy rows use all 22 vehicle-treated mice", "FigS8C"),
+ ("S8", "D", "Hormone replacement: lipids (351 sham sex-biased lipids in the 38-mouse hormone fit, 314 in the 22-mouse vehicle fit)", ["GDX_HR"], "as S8C", "FigS8D"),
  ("S8", "E", "Hormone replacement and the gonadal sex-biased regulatory programme (MOFA Factor 1)", ["FCG_RNA", "FCG_LIP", "GDX_HR_PROG"], "-", "FigS8E"),
  ("S9", "A", "Direction agreement in human hepatocytes (repeat of 2I)", ["FCG_RNA", "HUMAN"], "-", "FigS9A"),
  ("S9", "B", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS9B"),
@@ -669,9 +669,13 @@ PANELS = [
  ("S26", "E", "Clusters removed before annotation, by both removal rules", ["WD"], "59 clusters at resolution 1", "FigS26E"),
 ]
 
+vehicle = Counter(r["group"] for r in hr if r["group"].endswith("_v"))
+assert sum(vehicle.values()) == 22, vehicle  # the sham-versus-GDX fit of 24 December 2026 (Tables S10a-b, n_mice)
+VEHICLE_22 = "; GDX-versus-sham rows: all 22 vehicle mice, " + fmt(vehicle, ["f_s_v", "f_g_v", "m_s_v", "m_g_v"])
 SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S25", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
+ ("S8", "C"): dict(n_add=VEHICLE_22), ("S8", "D"): dict(n_add=VEHICLE_22),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "I"), ("4", "G"), ("6", "A"),
          ("S10", "B"), ("S10", "H")}
@@ -695,6 +699,8 @@ for fig, pan, what, keys, leg, ref in PANELS:
     for k, v in SPECIAL.get((fig, pan), {}).items():
         if k == "ex_add":
             j["ex"] += v
+        elif k == "n_add":
+            j["n"] += v
         else:
             j[k] = v
     if (fig, pan) in SCHEM:
