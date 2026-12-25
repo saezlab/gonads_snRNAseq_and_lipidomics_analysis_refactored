@@ -61,11 +61,16 @@ sdp_link_scale <- .802
 sdp_title_mm <- 4
 sdp_title_pt <- 7
 # Baseline of the lower heading line above the top of the grid, and baseline to baseline of the two
-# lines, in drawing units (1 unit = 2.25 pt, see sdp_pt_per_unit). 1.5 leaves the lower line's
-# parentheses 2.1 pt clear of the grid - the gap James asked for, against the 1.8 pt the deleted SD
-# and WD had - and 3.5 sets the lines 7.9 pt apart and leaves the upper line the same 2.1 pt below
-# the top of the drawing, so the heading sits centred in the band it has.
-sdp_title_base <- 1.5
+# lines, in drawing units (1 unit = 2.25 pt, see sdp_pt_per_unit). 3.5 sets the lines 7.9 pt apart.
+# The block first sat at 1.5, centred in its band with 2.0 pt of air above it and 2.0 pt below; it was
+# raised by .55 units (1.24 pt) on 25 December 2026 (James: "6a looks good but can you pls slightly
+# move the heading up"), which opens the gap over the boxes to 3.2 pt and leaves .85 pt above the
+# upper line's ascenders inside the drawing. That is the tighter of the two margins, but the drawing
+# is 36 x 79 units in a device of 81 x 179 pt and coord_fixed() fits it at 2.25 pt a unit, so there
+# are 177.75 pt of drawing centred in 179 pt of page: .62 pt of the page lies above the top of the
+# drawing as well, and the ascenders end 1.47 pt from the paper. The stopifnot below holds the
+# heading to the drawing, which is the conservative of the two edges.
+sdp_title_base <- 2.05
 sdp_title_lead <- 3.5
 # The drawn ranges, used both by coord_fixed() and by the heading's own arithmetic below.
 sdp_xlim <- c(1, 37)
