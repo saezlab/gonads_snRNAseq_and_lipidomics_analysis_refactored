@@ -1,63 +1,33 @@
 # Figure 3D: the primary-hepatocyte perturbation design, drawn from the repository.
 #
+#   Rscript scripts/reports/figure_3d_design_schematic.R                 # to results/figure_panels/Figure3/
 #   Rscript scripts/reports/figure_3d_design_schematic.R --output=DIR    # to a scratch directory
 #
-# PARKED, 24 December 2026, pending James's hand-drawn version. He took 3D back: "i will make 3D
-# manually for now so you can see what i want". So this script no longer produces a canonical
-# panel: results/figure_panels/Figure3/Figure3D.pdf is withdrawn, 3D is a hand-made panel in the
-# index again, and --output is required so a run cannot drop an uncatalogued file into the
-# canonical folder. The script is kept, and kept working, because this is a step towards scripting
-# 3D and not a retreat from the linked-panel rule: the reason it was withdrawn is that the
-# artwork's five pictograms -- perfusion unit, six-well plate, hepatocytes with siRNA duplexes,
-# mass spectrometer, sequencer -- are drawn illustrations that no script or data here can make, so
-# the scripted panel could only be a text-and-arrow schematic. When James's version shows what the
-# panel should look like, the geometry below is what it will be rebuilt on, and everything in
-# fig3d_numbers() is still recomputed and asserted from tracked files on every run.
+# HISTORY. The panel was first scripted on 24 December 2026 as boxes of text, and withdrawn the same
+# day because James wanted the pictograms: "i will make 3D manually for now so you can see what i want".
+# His version has been in FCGL_Fig3.ai since the evening of that day. This script draws that version
+# (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
-# James, 24 December 2026, on Figure 3: "we can add lipid treatment as an arm to D alongside siRNA
-# transfection", and on the schematics generally: "please try to make 3D and all other handmade
-# cartoon figures". So 3D stops being an Illustrator cartoon and becomes a panel like any other:
-# derived from scripts and data here, written to results/figure_panels/, linked and never embedded
-# (the hard rule of 23 December 2026). It is drawn in the idiom of Figures 1I and 2H, which went the
-# same way earlier today: boxes of text joined by arrows, every length in absolute page points, every
-# number recomputed and asserted before it is drawn.
+# WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
+# transfection (the April round behind Figures 3E and 3G) and lipid treatment (the CSB335 round behind
+# Figures 3F and 3H), each read out by lipidomics and by RNA-seq.
 #
-# WHAT IS LOST, AND IT IS NOT NOTHING. The artwork's 3D is a pictorial cartoon: a perfusion unit and
-# a six-well plate for the isolation, hepatocytes with siRNA duplexes for the transfection, a mass
-# spectrometer for the lipidomics and a sequencer for the RNA-seq. Those five pictograms are drawn
-# illustrations. No script and no data in this repository can produce them, and tracing them here
-# would be copying the artwork rather than deriving the panel, which is the one thing the hard rule
-# forbids. They are therefore dropped, not approximated, and 3D is rebuilt as a text-and-arrow
-# schematic on the Figure 1I grid. That is a real change to how the panel looks, and it is James's
-# call to take or leave: if he wants the pictograms, 3D stays a hand-made panel and the lipid arm is
-# an Illustrator edit. Everything else in Figure 3 is scripted either way.
-#
-# WHAT THE PANEL NOW SAYS, and why the branch is the honest shape. Figure 3's in vitro work is two
-# perturbations of one preparation, not one: primary hepatocytes are isolated, then either
-# transfected with siRNA (the April round behind Figures 3E and 3F) or treated with an applied lipid
-# (the CSB335 round behind Figures 3E and 3G), and both arms are read out by RNA-seq and by
-# lipidomics. The old 3D showed only the siRNA arm, which is why the lipid treatment had to be
-# explained twice in the text. The branch puts both arms under one isolation step and one readout.
-#
-# THE NUMBERS, all recomputed from tracked files on every run:
-#   5 siRNA against a negative control   the contrasts of TableS20c, the April round
+# THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
+# are still recomputed and asserted on every run, and kept with the plotted data:
+#   5 siRNA against a negative control   the contrasts of Table S20c
 #   6 applied lipids against vehicle     the treatments of data/metabolomics/lipid_treatment/samples.csv
-#   4 wells per arm                      TableS19 for the April siRNA round and the sample sheet for
-#                                        the lipid round, which have to agree or this script stops
+#   4 wells per arm                      Table S19 for the siRNA round and the sample sheet for the lipid
+#                                        round, which have to agree or this script stops
 #
-# GEOMETRY. The artwork's 3D occupies x 30-185 pt and y 234-315 pt on the FCGL_Fig3.ai artboard
-# (measured 24 December 2026 from the text bounding boxes of the PDF-compatible stream). The branch
-# needs more height than the single row of pictograms did, and the schematic is set on the Figure 1I
-# box grid rather than on the cartoon's, so this is not a redraw in the artwork's own coordinates:
-# there are no coordinates to recover for a layout the artwork never had. What is kept is the region.
-# The page is 170 x 110 pt and goes at artboard x 20, y 214, which left-aligns it with the new
-# Figure 3E below it and keeps its right edge at 190 pt, clear of the scatter at 200.5 pt
-# (Figure 3F when this was written, Figure 3G after the split of 24 December 2026).
+# GEOMETRY, measured from FCGL_Fig3.ai (saved 25 December 2026, 10:49). The artwork is a PDF whose page
+# is the artboard, so every coordinate below is an artboard point and can be compared with the .ai.
 #
-# TYPE SIZE. Measurements below are in the artwork's 6 pt units, as Figures 1I and 2H keep theirs, so
-# that they can be compared with the .ai; FIG3D_SCALE lifts the whole drawing to the paper's 7 pt
-# floor (MSP_TEXT_PT is c(7, 9) and msp_type_rules() clamps into it, so a 6 pt layer would reach the
-# page at 7 pt and overrun boxes drawn for 6 pt text). The panel letter D stays in Illustrator.
+# DRAWN AND PLACED. Text, arrows, the two siRNA duplexes and the two applied lipids are vector shapes
+# drawn here. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are illustrations
+# that no script or data here can produce; they are the artwork's own images, lifted out of the .ai with
+# their soft masks at native resolution, and tracked in data/artwork/instruments/. The mass spectrometer
+# is the drawing Figure 3I already uses, and is read from the same file. The panel letter stays in
+# Illustrator.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -66,42 +36,52 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
 
-FIG3D_SCALE <- 7 / 6
-FIG3D_TEXT_PT <- 7
-FIG3D_RULE_PT <- .2              # box rule, the paper's line weight and Figure 1I's
-FIG3D_ARROW_PT <- .8             # arrow shaft, as Figures 1I and 2H draw it
-FIG3D_HEAD_PT <- 2.8             # arrowhead side, likewise
-FIG3D_ARROW_GREY <- "#555555"    # the 33% grey of the other two schematics
-FIG3D_MARGIN_PT <- 2
-FIG3D_ARROW_GAP <- 1.2           # the head stops short of the rule instead of crossing it
+FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
+FIG3D_ARROW_PT <- .3             # arrow shaft
+FIG3D_HEAD_PT <- 2.99            # arrowhead side, as Figure 3I
 
-# Left, top, width and height of the drawing on the FCGL_Fig3.ai artboard, in points. Width and
+# The link's rectangle on the FCGL_Fig3.ai artboard: left, top, width and height in points. Width and
 # height are whole because cairo cuts a page down to whole points.
-FIG3D_PAGE <- c(20, 214, 170, 110)
+FIG3D_PAGE <- c(34, 232, 157, 92)
 
-# The box grid, in the artwork's 6 pt units, from the left edge of the boxes and the top of box 1.
-FIG3D_BOX_WIDTH <- 142                                 # full width; the two arms split it
-FIG3D_GUTTER <- 9
-FIG3D_ARM_WIDTH <- (FIG3D_BOX_WIDTH - FIG3D_GUTTER) / 2
-FIG3D_BOXES <- data.frame(
-  top    = c(0,   32,  32,  76),
-  height = c(14.2, 24,  24, 14.2),
-  left   = c(0,    0, FIG3D_ARM_WIDTH + FIG3D_GUTTER, 0),
-  width  = c(FIG3D_BOX_WIDTH, FIG3D_ARM_WIDTH, FIG3D_ARM_WIDTH, FIG3D_BOX_WIDTH),
-  ry = 1.574, rx = 2.836)
-FIG3D_BOXES$centre <- FIG3D_BOXES$top + FIG3D_BOXES$height / 2 + 1.3   # baseline-block midpoint
-
-# The two spacing values of Figure 1I, which James set as the one rule for every schematic box
-# (24 December 2026): 5.892 pt below a bold heading, 5.202 pt between any other two lines.
-FIG3D_GAP_HEAD <- 5.892
-FIG3D_GAP_LINE <- 5.202
-
-FIG3D_LINES <- data.frame(
-  box  = c(1L, 2L, 2L, 2L, 3L, 3L, 3L, 4L),
-  face = c("bold", "bold", "plain", "plain", "bold", "plain", "plain", "bold"),
-  slot = c("isolation", "sirna_head", "sirna_arms", "sirna_wells",
-           "lipid_head", "lipid_arms", "lipid_wells", "readout"),
+# Text runs by left edge and baseline.
+FIG3D_TEXT <- data.frame(
+  label = c("1\u02da hepatocyte", "isolation", "siRNA", "transfection", "lipid", "treatment",
+    "lipidomics", "RNA-seq"),
+  x = c(35.906, 45.466, 114.130, 104.786, 84.546, 74.762, 154.045, 146.070),
+  baseline = c(250.632, 260.232, 240.720, 250.320, 300.172, 309.772, 279.989, 320.687),
   stringsAsFactors = FALSE)
+
+FIG3D_ARROWS <- data.frame(readout = c(NA, "lipidomics", "RNA-seq"),
+  x = c(75.79, 129.32, 126.57), y = c(274.35, 274.44, 290.42),
+  xend = c(98.38, 151.19, 148.81), yend = c(274.35, 268.82, 297.80), stringsAsFactors = FALSE)
+
+# Pictures by the top left corner and size of the whole image, transparent border included.
+FIG3D_PICTURES <- data.frame(
+  file = c("fig3d_perfusion.png", "fig3d_plate.png", rep("fig3d_hepatocyte.png", 3L),
+    "fig3h_lipidomics.png", "fig3d_sequencer.png"),
+  x = c(34.911, 53.939, 101.709, 109.185, 114.905, 157.702, 154.170),
+  y = c(269.813, 265.180, 269.159, 274.728, 268.833, 252.624, 291.834),
+  width = c(23.034, 18.982, 12.035, 12.035, 12.035, 21.807, 17.024),
+  height = c(17.707, 15.094, 11.796, 11.796, 11.796, 16.087, 17.450), stringsAsFactors = FALSE)
+
+# The siRNA duplex: two strands offset by one overhang and eight base pairs, in the artwork's own icon
+# units, 1/43.2 pt each, y downwards.
+FIG3D_SIRNA_AT <- data.frame(x = c(98.617, 120.075), y = c(256.249, 260.484))
+FIG3D_SIRNA_UNIT <- 20 / 864
+FIG3D_SIRNA_SHAPE <- data.frame(
+  x = c(111, 36, seq(148, 678, length.out = 8L)), y = c(42.5, 155.5, rep(42.5, 8L)),
+  xend = c(829, 754, seq(148, 678, length.out = 8L)), yend = c(42.5, 155.5, rep(155.5, 8L)),
+  weight = c(24, 24, rep(12, 8L)))
+
+# An applied lipid: a head and two tails, one of them kinked, in icon units turned by 45 degrees to the
+# left and to the right.
+FIG3D_LIPID_AT <- data.frame(x = c(95.023, 116.070), y = c(286.715, 288.554), turn = c(-1, 1))
+FIG3D_LIPID_UNIT <- .0135821     # one icon unit along x and along y of the page, that is cos(45) of it
+FIG3D_LIPID_HEAD <- c(x = 144, y = 144, radius = 95)
+FIG3D_LIPID_TAILS <- data.frame(tail = c(1, 1, 2, 2, 2, 2), x = c(103.5, 103.5, 185.5, 185.5, 230.5, 230.5),
+  y = c(215, 522, 215, 350, 397, 522))
+FIG3D_LIPID_WEIGHT <- 23
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
@@ -129,7 +109,7 @@ fig3d_sirna <- function(
   list(arms = length(arms), control = control, wells = as.integer(wells))
 }
 
-# The lipid arm: the CSB335 treatment round behind Figures 3E, 3G and S10G-S10J, counted from its
+# The lipid arm: the CSB335 treatment round behind Figures 3F, 3H and S10G-S10J, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
 fig3d_lipids <- function(path = "data/metabolomics/lipid_treatment/samples.csv") {
@@ -145,132 +125,77 @@ fig3d_lipids <- function(path = "data/metabolomics/lipid_treatment/samples.csv")
 fig3d_numbers <- function() {
   sirna <- fig3d_sirna()
   lipids <- fig3d_lipids()
-  # One number is printed for both arms, so the two rounds have to agree about it. They do, at four
-  # wells each; if either round is ever re-run at a different depth, this stops rather than printing
-  # a well count that is true of only one half of the panel.
+  # The panel draws the two arms alike and the legend gives one well count for both, so the two rounds
+  # have to agree about it. They do, at four wells each.
   stopifnot("The two arms of Figure 3D no longer share a well count" = sirna$wells == lipids$wells)
   list(sirna_arms = sirna$arms, sirna_control = sirna$control, lipid_arms = lipids$arms,
     wells = sirna$wells)
 }
 
-fig3d_labels <- function(numbers) {
-  c(isolation = "1\u00b0 hepatocyte isolation",
-    sirna_head = "siRNA transfection",
-    sirna_arms = sprintf("%d siRNA vs control", numbers$sirna_arms),
-    sirna_wells = sprintf("%d wells per arm", numbers$wells),
-    lipid_head = "Lipid treatment",
-    lipid_arms = sprintf("%d lipids vs vehicle", numbers$lipid_arms),
-    lipid_wells = sprintf("%d wells per arm", numbers$wells),
-    readout = "RNA-seq and lipidomics")
-}
-
 ## ---- the drawing ------------------------------------------------------------
 
-# A rounded rectangle as Illustrator draws one: straight sides and quarter-ellipse corners. The same
-# function as Figures 1I and 2H use, with their corner radii, so the three schematics draw one box.
-fig3d_round_rect <- function(left, top, width, height, rx, ry) {
-  quarter <- seq(0, pi / 2, length.out = 16L)
-  corner <- function(cx, cy, sx, sy, reverse = FALSE) {
-    arc <- data.frame(x = cx + sx * rx * cos(quarter), y = cy + sy * ry * sin(quarter))
-    if (reverse) arc[rev(seq_len(nrow(arc))), ] else arc
-  }
-  right <- left + width
-  bottom <- top + height
-  rbind(corner(left + rx, top + ry, -1, -1),
-    corner(right - rx, top + ry, 1, -1, reverse = TRUE),
-    corner(right - rx, bottom - ry, 1, 1),
-    corner(left + rx, bottom - ry, -1, 1, reverse = TRUE))
+fig3d_sirna_layers <- function(at) {
+  shape <- FIG3D_SIRNA_SHAPE
+  unit <- FIG3D_SIRNA_UNIT
+  lapply(split(shape, shape$weight), function(d)
+    msp_line_pt(at$x + d$x * unit, at$y + d$y * unit, at$x + d$xend * unit, at$y + d$yend * unit,
+      d$weight[1L] * unit, lineend = if (d$weight[1L] > 12) "round" else "butt"))
 }
 
-fig3d_baselines <- function(lines = FIG3D_LINES, boxes = FIG3D_BOXES) {
-  gap <- ifelse(lines$face == "bold", FIG3D_GAP_HEAD, FIG3D_GAP_LINE)
-  unlist(lapply(split(seq_len(nrow(lines)), lines$box), function(i) {
-    offset <- cumsum(c(0, gap[i][-length(i)]))
-    boxes$centre[lines$box[i[1L]]] - max(offset) / 2 + offset
-  }), use.names = FALSE)
+fig3d_lipid_layers <- function(at) {
+  turned <- function(x, y) data.frame(x = at$x + FIG3D_LIPID_UNIT * (x - at$turn * y),
+    y = at$y + FIG3D_LIPID_UNIT * (at$turn * x + y))
+  tails <- cbind(turned(FIG3D_LIPID_TAILS$x, FIG3D_LIPID_TAILS$y), tail = FIG3D_LIPID_TAILS$tail)
+  theta <- seq(0, 2 * pi, length.out = 73L)[-73L]
+  head <- turned(FIG3D_LIPID_HEAD[["x"]] + FIG3D_LIPID_HEAD[["radius"]] * cos(theta),
+    FIG3D_LIPID_HEAD[["y"]] + FIG3D_LIPID_HEAD[["radius"]] * sin(theta))
+  list(ggplot2::geom_path(data = tails, ggplot2::aes(x, y, group = tail), lineend = "round",
+      linejoin = "round", linewidth = msp_linewidth(FIG3D_LIPID_WEIGHT * FIG3D_LIPID_UNIT * sqrt(2))),
+    ggplot2::geom_polygon(data = head, ggplot2::aes(x, y), fill = "black"))
 }
 
 fig3d_panel <- function(numbers) {
-  k <- FIG3D_SCALE
-  left <- FIG3D_PAGE[1L] + FIG3D_MARGIN_PT
-  top <- FIG3D_PAGE[2L] + FIG3D_MARGIN_PT
-  boxes <- FIG3D_BOXES
-  centre_x <- boxes$left + boxes$width / 2
-
-  lines <- FIG3D_LINES
-  lines$baseline <- fig3d_baselines(lines)
-  lines$label <- unname(fig3d_labels(numbers)[lines$slot])
-  lines$width <- vapply(seq_len(nrow(lines)), function(i)
-    msp_width_pt(lines$label[i], FIG3D_TEXT_PT, lines$face[i]), numeric(1L))
-
-  # The drawing has to hold the numbers it is given. A longer arm count or a renamed round fails here
-  # instead of running over a box rule, as it does in Figures 1I and 2H.
+  text <- FIG3D_TEXT
+  text$right <- text$x + vapply(text$label, msp_width_pt, numeric(1L), size = FIG3D_TEXT_PT)
+  picture <- FIG3D_PICTURES
+  picture$path <- file.path("data/artwork/instruments", picture$file)
+  right <- FIG3D_PAGE[1L] + FIG3D_PAGE[3L]
+  bottom <- FIG3D_PAGE[2L] + FIG3D_PAGE[4L]
   stopifnot(
-    "Every line of Figure 3D fits its box with a point and a half of clearance on each side" =
-      all(lines$width + 3 <= boxes$width[lines$box] * k),
-    "Figure 3D's drawing fits its page" =
-      max(boxes$top + boxes$height) * k + 2 * FIG3D_MARGIN_PT <= FIG3D_PAGE[4L] &&
-      FIG3D_BOX_WIDTH * k + 2 * FIG3D_MARGIN_PT <= FIG3D_PAGE[3L],
-    "Figure 3D's text stays inside its own box" =
-      all(lines$baseline - 4.3 > boxes$top[lines$box] &
-        lines$baseline < (boxes$top + boxes$height)[lines$box]),
-    "Figure 3D's lines are spaced by the panel's two gaps and nothing else" =
-      all(round(diff(lines$baseline)[diff(lines$box) == 0L], 4L) %in%
-        round(c(FIG3D_GAP_HEAD, FIG3D_GAP_LINE), 4L)),
-    "The two arms of Figure 3D are the same width" = boxes$width[2L] == boxes$width[3L])
-
-  rects <- do.call(rbind, lapply(seq_len(nrow(boxes)), function(i) {
-    box <- boxes[i, ]
-    cbind(fig3d_round_rect(left + box$left * k, top + box$top * k, box$width * k, box$height * k,
-      box$rx * k, box$ry * k), box = i)
-  }))
-
-  # The branch, drawn with straight lines only: a stem down from the isolation box to a horizontal
-  # bus, two arrows down from the bus into the arms, two stems down from the arms to a second bus,
-  # and one arrow down into the readout box. Orthogonal rather than diagonal, because at this size a
-  # diagonal arrow between two 78 pt boxes reads as a crossing rather than a branch.
-  bus_top <- 23
-  bus_bottom <- 66
-  stem <- function(x, y, yend) msp_line_pt(left + x * k, top + y * k, left + x * k, top + yend * k,
-    FIG3D_ARROW_PT, colour = FIG3D_ARROW_GREY)
-  arrow <- function(x, y, yend) msp_arrow_pt(left + x * k, top + y * k, left + x * k, top + yend * k,
-    FIG3D_ARROW_PT, FIG3D_HEAD_PT, colour = FIG3D_ARROW_GREY)
-  bus <- function(y) msp_line_pt(left + centre_x[2L] * k, top + y * k, left + centre_x[3L] * k,
-    top + y * k, FIG3D_ARROW_PT, colour = FIG3D_ARROW_GREY)
-
-  layers <- list(
-    ggplot2::geom_polygon(data = rects, ggplot2::aes(x, y, group = box), fill = "white",
-      colour = "black", linewidth = msp_pt_to_linewidth(FIG3D_RULE_PT)),
-    stem(centre_x[1L], boxes$top[1L] + boxes$height[1L], bus_top), bus(bus_top),
-    arrow(centre_x[2L], bus_top, boxes$top[2L] - FIG3D_ARROW_GAP),
-    arrow(centre_x[3L], bus_top, boxes$top[3L] - FIG3D_ARROW_GAP),
-    stem(centre_x[2L], boxes$top[2L] + boxes$height[2L], bus_bottom),
-    stem(centre_x[3L], boxes$top[3L] + boxes$height[3L], bus_bottom), bus(bus_bottom),
-    arrow(centre_x[4L], bus_bottom, boxes$top[4L] - FIG3D_ARROW_GAP),
-    msp_text_pt(left + centre_x[lines$box] * k, top + lines$baseline * k, lines$label,
-      FIG3D_TEXT_PT, fontface = lines$face))
-  msp_artboard_panel(layers, list(numbers = as.data.frame(numbers),
-    lines = lines[c("slot", "label", "width")]), FIG3D_PAGE)
+    "A Figure 3D picture is missing from data/artwork/instruments" = all(file.exists(picture$path)),
+    "Figure 3D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
+      all(text$baseline - .716 * FIG3D_TEXT_PT >= FIG3D_PAGE[2L] &
+        text$baseline + .212 * FIG3D_TEXT_PT <= bottom),
+    "A Figure 3D picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
+      picture$y >= FIG3D_PAGE[2L] & picture$x + picture$width <= right & picture$y + picture$height <= bottom),
+    "Figure 3D draws one arrow into the hepatocytes and one to each read-out" =
+      setequal(stats::na.omit(FIG3D_ARROWS$readout), c("lipidomics", "RNA-seq")) && sum(is.na(FIG3D_ARROWS$readout)) == 1L)
+  layers <- c(
+    lapply(seq_len(nrow(picture)), function(i)
+      msp_picture_pt(picture$path[i], picture$x[i], picture$y[i], picture$width[i], picture$height[i])),
+    unlist(lapply(seq_len(nrow(FIG3D_SIRNA_AT)), function(i) fig3d_sirna_layers(FIG3D_SIRNA_AT[i, ])),
+      recursive = FALSE),
+    unlist(lapply(seq_len(nrow(FIG3D_LIPID_AT)), function(i) fig3d_lipid_layers(FIG3D_LIPID_AT[i, ])),
+      recursive = FALSE),
+    msp_arrow_pt(FIG3D_ARROWS$x, FIG3D_ARROWS$y, FIG3D_ARROWS$xend, FIG3D_ARROWS$yend,
+      FIG3D_ARROW_PT, FIG3D_HEAD_PT),
+    list(msp_text_pt(text$x, text$baseline, text$label, FIG3D_TEXT_PT, hjust = 0)))
+  # Transparent, so that nothing beside the panel is covered by its page.
+  msp_artboard_panel(unname(layers), list(numbers = as.data.frame(numbers)), FIG3D_PAGE, bg = "transparent")
 }
 
 ## ---- run --------------------------------------------------------------------
 
 fig3d_run <- function(args = commandArgs(TRUE)) {
-  # --output is required while the panel is parked: 3D is hand-made again, so nothing here may be
-  # written into results/figure_panels/, where every file has to be a catalogued canonical panel.
-  if (length(args) != 1L || !startsWith(args, "--output="))
-    stop("Usage: figure_3d_design_schematic.R --output=DIRECTORY (the panel is parked: see the ",
-      "note at the top of this script)", call. = FALSE)
-  output <- sub("^--output=", "", args)
-  if (startsWith(normalizePath(output, mustWork = FALSE), normalizePath("results/figure_panels", mustWork = FALSE)))
-    stop("Figure 3D is hand-made again; do not write it into results/figure_panels/.", call. = FALSE)
+  if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
+    stop("Usage: figure_3d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- fig3d_numbers()
   panel <- fig3d_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height,
-    panel$bg)
-  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt)", panel$width, panel$height,
-    FIG3D_PAGE[3L], FIG3D_PAGE[4L]))
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+    panel$width, panel$height, FIG3D_PAGE[3L], FIG3D_PAGE[4L], FIG3D_PAGE[1L], FIG3D_PAGE[2L]))
   print(numbers)
   invisible(panel)
 }

@@ -41,6 +41,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [3A](../current_panels.md#fig3a) | [PDF](Figure3/Figure3A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -66,7 +67,6 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [5E](../current_panels.md#fig5e) | [PDF](Figure5/Figure5E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [5F](../current_panels.md#fig5f) | [PDF](Figure5/Figure5F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [5G](../current_panels.md#fig5g) | [PDF](Figure5/Figure5G.pdf) | [33](../../docs/WORKFLOW_REFERENCE.md#workflow-33) |
-| [5H](../current_panels.md#fig5h) | [PDF](Figure5/Figure5H.pdf) | [33](../../docs/WORKFLOW_REFERENCE.md#workflow-33) |
 | [6A](../current_panels.md#fig6a) | [PDF](Figure6/Figure6A.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [6B](../current_panels.md#fig6b) | [PDF](Figure6/Figure6B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6C](../current_panels.md#fig6c) | [PDF](Figure6/Figure6C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
