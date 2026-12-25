@@ -41,8 +41,11 @@ rounds the page to whole pixels.
 
 WHAT IT WILL NOT DO
 -------------------
-* It never touches the main figures. Those are `script_png/`, kept current by the
-  Stop hook from ``results/figure_panels/full_main_figures/``.
+* It never touches the main figures. They sit in the same ``script_png/``
+  folder since 25 December 2026, under names of their own
+  (``FCGL_Fig<N>.png``), and the Stop hook keeps them current from
+  ``results/figure_panels/full_main_figures/``. Nothing here reads or writes a
+  name that is not ``FigureS<N>.png``.
 * It never deletes or renames anything in Dropbox. A file there that the repo
   no longer produces is reported and left alone.
 * It never writes to the ``.ai`` files or to ``results/figure_panels/``; the
@@ -71,7 +74,10 @@ from refresh_doc_figures import (
 )
 
 SUPP_PDF_DIR = ROOT / "results" / "figure_panels" / "full_supp_figures"
-SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/supp_png"
+# script_png, not supp_png: James folded the two folders into one on
+# 25 December 2026, so every PNG the Doc shows is in one place and its
+# name says which figure it is.
+SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 PDF_NAME = "FigureS{n}.pdf"
 PNG_NAME = "FigureS{n}.png"
 
@@ -253,7 +259,7 @@ def render(numbers: list[int], cache: Path, force: bool = False) -> dict[int, Pa
 
 
 def remote_hashes() -> dict[str, str]:
-    """name -> Dropbox content hash for everything in supp_png, in one call."""
+    """name -> Dropbox content hash for everything in script_png, in one call."""
     done = subprocess.run(
         [rclone(), "lsjson", SUPP_DROPBOX_DIR, "--hash", "--files-only"],
         capture_output=True, text=True, timeout=900,
@@ -373,9 +379,9 @@ def cmd_check(args) -> int:
 
 
 def cmd_publish(args) -> int:
-    if not SUPP_DROPBOX_DIR.endswith("/supp_png"):
+    if not SUPP_DROPBOX_DIR.endswith("/script_png"):
         sys.exit(f"refusing to publish to {SUPP_DROPBOX_DIR}: this tool only ever "
-                 "writes to the supp_png folder")
+                 "writes to the script_png folder")
     cache = Path(args.cache)
     available = figures_on_disk()
     numbers = chosen(args, available)

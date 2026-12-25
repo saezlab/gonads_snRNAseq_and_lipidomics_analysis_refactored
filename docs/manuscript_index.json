@@ -4752,7 +4752,7 @@
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
       "scripts/figures": "15583dad1496cbd839d52a8eb8f9d983ed73038c36963b12d5b6c6800784276d",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "6099558b425763da02cc952b1fda6d7a7aad08826ad5409564a54c4f826e081c",
+      "scripts/maintenance": "ffdc6066b5532477a8ea1c5e9fbd457e7e73e4f81b0d5968427f498cffd3fb9a",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
@@ -4760,7 +4760,7 @@
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "bc0660f83427aa3ebbd58558d327a064ed3e9d553d1ccd37adc95c808bc5a2d0"
+      "tests": "d777b64738a48f5bc96d0625deaf658a7f5f64d84081eac7006fcb60a1e2747a"
     }
   }
 }

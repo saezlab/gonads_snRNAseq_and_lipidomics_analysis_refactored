@@ -20,9 +20,9 @@ assembled PDFs, so nobody exports them by hand either. See
 | --- | --- |
 | Manuscript Doc | `10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs` |
 | Main PNGs | `dropbox:…/resubmission/Figures/script_png/FCGL_Fig<N>.png` (default) |
-| James's hand exports | the same folder's `illustrator_png/FCGL_Fig<N>.png` |
-| Supplementary PNGs | the same folder's `supp_png/FigureS<N>.png` |
-| Illustrator originals | `illustrator_ai/FCGL_Fig<N>.ai`, **read-only — never write** |
+| Supplementary PNGs | the same folder's `FigureS<N>.png` |
+| James's hand exports | `graveyard/illustrator_png/FCGL_Fig<N>.png`, archive |
+| Illustrator originals | `graveyard/illustrator_ai/FCGL_Fig<N>.ai`, archive, **read-only — never write** |
 | Main sources | `results/figure_panels/full_main_figures/Figure<N>.pdf`, in the repo |
 | Supplementary sources | `results/figure_panels/full_supp_figures/FigureS<N>.pdf`, in the repo |
 | Record of what was pushed | `docs/doc_main_figure_images.json`, `docs/doc_supp_figure_images.json` |
@@ -38,13 +38,27 @@ the six top-level PNGs, moved the `.ai` files into `illustrator_ai/` and
 retired `panels/` — *"no need to keep [it] in the dropbox, now that we are
 assembling full figures via scripts"*.
 
-So `Figures/` now holds four subfolders and nothing else: `illustrator_ai/`,
-`illustrator_png/`, `script_png/` and `supp_png/`. `--main-source` chooses
-between the two main-figure folders and defaults to **`script_png`**, which the
-Stop hook keeps current from `results/figure_panels/full_main_figures/` via
-`push_main_figures_dropbox.sh`. `illustrator_png/` is James's last hand export,
-kept so the Doc can be put back to it with one command. The top level is no
-longer a source and asking for it is an error.
+Later the same day the supplementary PNGs were folded in with the main ones —
+*"in dropbox, fold all the supp_png figures into script_png folder"* — and the
+Illustrator artwork was archived, James having answered **"archive"** when
+asked whether the six `.ai` files should still be kept in step.
+
+So `Figures/` now holds two subfolders and nothing else:
+
+- **`script_png/`** — all 32 PNGs the Doc shows: `FCGL_Fig1.png` … `FCGL_Fig6.png`
+  from `full_main_figures/`, kept current by the Stop hook via
+  `push_main_figures_dropbox.sh`, and `FigureS1.png` … `FigureS26.png` from
+  `full_supp_figures/`, written by `publish_supp_figure_pngs.py`. The two sets
+  of names cannot collide, and both come out of the repository by script, which
+  is what the folder's name says.
+- **`graveyard/`** — `illustrator_ai/` and `illustrator_png/`, the artwork of
+  the first submission and James's last hand exports from it. Archive: the
+  record of that layout and a source of borrowed geometry, nothing more.
+
+`--main-source` still chooses where a *main* figure is read from and defaults
+to **`script_png`**; `graveyard/illustrator_png` is there only so the Doc can
+be put back to the hand exports with one command. The top level is no longer a
+source and asking for it is an error.
 
 The standing instruction, James, 25 December 2026: *"keeping the figures up to
 date in the google doc is highest priority"*, and it is not to be asked about
@@ -182,13 +196,14 @@ sha256 and `check` is exact again.
 ## The supplementary chain
 
 A main figure has to pass through Illustrator, so a human is in that loop by
-definition. A supplementary figure does not: the repository assembles it.
+definition. Since 25 December 2026 neither kind passes through Illustrator:
+the repository assembles both, and the two chains are the same shape.
 
 ```
-                   James, in Illustrator          (main only)
-repo panels ──▶ FCGL_FigN.ai ──▶ FCGL_FigN.png ──▶ Doc
-repo panels ──▶ FigureSN.pdf  ──▶ supp_png/FigureSN.png ──▶ Doc
-              assemble_supplementary   publish_supp_figure_pngs   refresh_doc_figures
+repo panels ──▶ FigureN.pdf   ──▶ script_png/FCGL_FigN.png ──▶ Doc
+              assemble_main_figures    the Stop hook           refresh_doc_figures
+repo panels ──▶ FigureSN.pdf  ──▶ script_png/FigureSN.png  ──▶ Doc
+              assemble_supplementary   publish_supp_figure_pngs refresh_doc_figures
 ```
 
 Both of the supplementary steps used to be done by hand, twenty-six at a time.

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Refresh the figure images in the manuscript Google Doc from the Dropbox PNGs.
 
-James keeps ``FCGL_Fig1.png`` ... ``FCGL_Fig6.png`` current in the Dropbox
-``.../resubmission/Figures`` folder, exported from the matching ``.ai`` file,
-and ``supp_png/FigureS1.png`` ... ``FigureS26.png`` beneath it, which
-``publish_supp_figure_pngs.py`` renders from the repository's own assembled
-PDFs. This tool pushes those PNGs into the manuscript Google Doc so he does not
-have to paste any of the 32 by hand.
+All 32 PNGs sit together in ``.../resubmission/Figures/script_png``:
+``FCGL_Fig1.png`` ... ``FCGL_Fig6.png``, rendered by the Stop hook from
+``results/figure_panels/full_main_figures/Figure<N>.pdf``, and
+``FigureS1.png`` ... ``FigureS26.png``, rendered by
+``publish_supp_figure_pngs.py`` from ``full_supp_figures/FigureS<N>.pdf``.
+They were in two folders until 25 December 2026, when James asked for the
+supplementary PNGs to be folded in with the main ones: both sets come out of
+the repository by script, so one folder says so. This tool pushes those PNGs
+into the manuscript Google Doc so he does not have to paste any of the 32 by
+hand.
 
 Figures are named the way the Doc names them: ``--figure 3`` for a main figure,
 ``--figure S14`` for a supplementary one. ``all`` still means the six main
@@ -97,12 +101,15 @@ DROPBOX_DIR = (
 PNG_NAME = "FCGL_Fig{n}.png"
 FIGURES = (1, 2, 3, 4, 5, 6)
 
-# The supplementary PNGs live in a subfolder of the same Dropbox directory,
-# rendered from the repository by publish_supp_figure_pngs.py. The panels/
-# subfolder beside it was deleted on 25 December 2026, when whole main figures
-# began to be assembled from the repository and the per-panel copies the .ai
-# files linked stopped being part of any chain.
-SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/supp_png"
+# The supplementary PNGs sit in script_png with the six main ones, rendered
+# from the repository by publish_supp_figure_pngs.py. They had their own
+# supp_png/ folder until 25 December 2026, when James asked for them to be
+# folded in ("in dropbox, fold all the supp_png figures into script_png
+# folder"); the 26 names cannot collide with the six FCGL_Fig<N>.png. The
+# panels/ subfolder was deleted earlier that day, when whole main figures began
+# to be assembled from the repository and the per-panel copies the .ai files
+# linked stopped being part of any chain.
+SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 
 # A main figure can be read from one of three places in that folder, and the
 # choice is the whole question of which authority the Doc follows. "" is the
@@ -114,11 +121,12 @@ SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/supp_png"
 # results/figure_panels/full_main_figures/Figure<N>.pdf, illustrator_png a copy
 # of the hand exports as they stood that day. Nothing here ever writes to
 # Dropbox; this only decides which of the three a push reads.
-# Later the same day James deleted the six top-level PNGs and moved the .ai files to
-# illustrator_ai/, so "" names a folder that no longer holds any main figure. It is kept only so
-# an old command fails with a clear message instead of a missing file, and the default is now
-# script_png: the Doc's source is the repository.
-MAIN_SOURCES = ("script_png", "illustrator_png", "")
+# Later the same day James deleted the six top-level PNGs and moved the .ai files out of the way,
+# so "" names a folder that no longer holds any main figure. It is kept only so an old command
+# fails with a clear message instead of a missing file, and the default is now script_png: the
+# Doc's source is the repository. The hand exports went with the artwork into graveyard/ when the
+# Illustrator chain was archived, and are reachable only to put the Doc back to them.
+MAIN_SOURCES = ("script_png", "graveyard/illustrator_png", "")
 _MAIN_SOURCE = "script_png"
 SUPP_PNG_NAME = "FigureS{n}.png"
 SUPP_FIGURES = tuple(range(1, 27))
@@ -165,7 +173,7 @@ def dropbox_dir(fig: str) -> str:
     if not _MAIN_SOURCE:
         sys.exit("--main-source '' is the top of the Figures folder, which has held no "
                  "FCGL_Fig<N>.png since James emptied it on 25 December 2026. Use "
-                 "script_png (the repository's assembly, the default) or illustrator_png "
+                 "script_png (the repository's assembly, the default) or graveyard/illustrator_png "
                  "(his last hand exports).")
     return f"{DROPBOX_DIR}/{_MAIN_SOURCE}"
 
@@ -205,11 +213,9 @@ def prefetch(figures: list[str], cache: Path) -> None:
     for fig in figures:
         folders.setdefault(dropbox_dir(fig), []).append(png_name(fig))
     for folder, names in folders.items():
-        # Anchored with a leading slash: these six names exist at the top of
-        # the Figures folder and again in each of MAIN_SOURCES, and an
-        # unanchored filter would descend into every subfolder looking for
-        # them, and there are now four of those: illustrator_ai, illustrator_png,
-        # script_png and supp_png.
+        # Anchored with a leading slash: a main figure's six names exist in
+        # script_png and again in graveyard/illustrator_png, and an unanchored
+        # filter would descend into every subfolder looking for them.
         includes = [arg for name in names for arg in ("--include", f"/{name}")]
         done = subprocess.run(
             [rclone(), "copy", folder, str(cache), "--transfers", "8", *includes],
@@ -950,7 +956,7 @@ def main() -> int:
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")
     p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
-    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
+    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: script_png (the default, rendered from the repository's assembled Figure<N>.pdf), graveyard/illustrator_png (James's last hand exports from the .ai) or the top level of the Figures folder, which no longer holds any figure. Ignored for supplementary figures.")
     p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("plan", help="build the update_doc requests for a refresh")
@@ -960,7 +966,7 @@ def main() -> int:
     p.add_argument("--cache", default=cache_default)
     p.add_argument("--force", action="store_true",
                    help="include figures that already look current")
-    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
+    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: script_png (the default, rendered from the repository's assembled Figure<N>.pdf), graveyard/illustrator_png (James's last hand exports from the .ai) or the top level of the Figures folder, which no longer holds any figure. Ignored for supplementary figures.")
     p.add_argument("--resize", action="store_true",
                    help="on an aspect-ratio mismatch, delete and re-insert at "
                         "the correct height instead of refusing (never crops)")
@@ -971,7 +977,7 @@ def main() -> int:
     p.add_argument("--after", required=True)
     p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
-    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
+    p.add_argument("--main-source", default="script_png", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: script_png (the default, rendered from the repository's assembled Figure<N>.pdf), graveyard/illustrator_png (James's last hand exports from the .ai) or the top level of the Figures folder, which no longer holds any figure. Ignored for supplementary figures.")
     p.add_argument("--commit-record", action="store_true",
                    help="store what was pushed, so `check` can be exact next time")
     p.set_defaults(func=cmd_verify)
