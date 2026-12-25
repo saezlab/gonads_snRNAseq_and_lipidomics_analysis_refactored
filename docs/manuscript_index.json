@@ -4668,12 +4668,12 @@
   "code_snapshot": {
     "workflows": {
       "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
-      "00b": "205e3afa7a1bfc3a59a57944796d4e2f9cad7192df24caba76cf26d6c175889b",
-      "00c": "d87e0277d0f4242eb5532b5e0b38e97b3c7baffc47d00b9d3d4327536c5db8c8",
-      "00d": "0fbdf9a4af10d88b8a17b59de5084c70231245529e116ace5d9d809932e13713",
-      "00e": "92e1338fbf3269dd499a05f9666bc7199576b81f70065804e843e91b99d25cda",
-      "00f": "a77c59fa5717347c4c823f0183dcdff93d40e5a0cfe2168291cda0e45806a576",
-      "00g": "516990cfee26a3ba456ece58bcb5c5bf5b80242ec453ee5d4786bbd6b0a15853",
+      "00b": "85ea8766f4f23c33909ddfd67cab6181f4cfa933c94fdca3b48bc164b038aa7f",
+      "00c": "15be3bea9e95ab5cb686ab15d5070faabdb45425de27cea925a3226133ff5b0e",
+      "00d": "001ffa351a831479f90a19deabae2467a2344af3eb96a8ab9cffb04624dd078b",
+      "00e": "81102a09c894210b50fb1dfec2e486e6c16852b572d4c4efcfa77dd6b0d14f9a",
+      "00f": "aed77fcafdc9909b2e5a19af0212701e9d01e6b41f58f79fcef5bdd1a5994bf7",
+      "00g": "4177b42bf9fd9e80e3a653e965f18bc250ee351307b4908902d84ebea6283bac",
       "01": "977c958eef77c73ceb1b8b7e30857dc716b7656458027efb632848116036aaf2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
@@ -4736,7 +4736,7 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "saved_manuscript_panels": "4c5687b6e49f25b9b0810ceeaab8e50275f79495aac31ae291aaeaa58108b3f8"
+      "saved_manuscript_panels": "0aa760c56f7ad916ef8d171b5f7b2858030151ce4ca0d3086240bb454776f110"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4750,7 +4750,7 @@
       "scripts/core": "8d29c1a2b00520ff158bbff4cc58e001abfd6bffa93dec9769af8cf982c13a41",
       "scripts/core/maldi_msi": "6ecb33fd87a5f3748b8c3fb6d3604ecdfa94674a9d96c05fc780bcb72b464174",
       "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
-      "scripts/figures": "c5a186259534362c16e9e0b4833e2ec278b2cb0cabc291f823d9e3bc125788df",
+      "scripts/figures": "15583dad1496cbd839d52a8eb8f9d983ed73038c36963b12d5b6c6800784276d",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
       "scripts/maintenance": "8ec1cc8159c2724f8008d899a49d497067aee0c5d1245becef838109ba1cb54d",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",

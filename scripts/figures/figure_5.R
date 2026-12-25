@@ -850,7 +850,7 @@ p5f <- ggplot(pts5f, aes(x = x, y = y)) +
   scale_y_continuous(breaks = c(-15, -7.5, 0, 7.5, 15), labels = c("−15", "", "0", "", "15")) +
   coord_cartesian(xlim = c(-0.75, 0.75), ylim = c(-18.5, 16), clip = "off") +
   labs(
-    x = paste0(gene5f, " in vivo association<br>(correlation coefficient)"),
+    x = paste0(gene5f, " FCG correlation<br>(Pearson coefficient)"),
     y = paste0(gene5f, " in vitro<br>knockdown effect (t-value)")
   ) +
   fcgl_theme() +

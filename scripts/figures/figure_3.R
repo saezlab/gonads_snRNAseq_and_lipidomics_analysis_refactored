@@ -829,7 +829,7 @@ for (gene in names(fg_panels)) {
     scale_y_continuous(breaks = c(-10, -5, 0, 5, 10), labels = c("−10", "", "0", "", "10")) +
     coord_cartesian(xlim = c(-1, 1), ylim = c(-10.6, 10.6), clip = "off") +
     labs(
-      x = paste0(gene_md, " in vivo association<br>(correlation coefficient)"),
+      x = paste0(gene_md, " FCG correlation<br>(Pearson coefficient)"),
       y = paste0(gene_md, " in vitro<br>knockdown effect (t-value)")
     ) +
     fcgl_theme() +
@@ -1277,7 +1277,7 @@ for (sx in names(jk_panels)) {
     scale_y_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("\u22124", "", "0", "", "4")) +
     coord_cartesian(xlim = c(-1, 1), ylim = c(-4.4, 4.4), clip = "off") +
     labs(
-      x = paste0(gene_md, " in vivo association<br>(correlation coefficient)"),
+      x = paste0(gene_md, " FCG correlation<br>(Pearson coefficient)"),
       y = paste0(gene_md, " in vivo ", tolower(pn$title), "<br>knockout effect (t-value)")
     ) +
     fcgl_theme() +

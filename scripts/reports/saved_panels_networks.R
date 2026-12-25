@@ -752,7 +752,13 @@ msp_lipid_validation <- function(panel, io, paths) {
     ggplot2::scale_x_continuous(breaks = seq(ticks$x[1L], ticks$x[3L], length.out = 5L), labels = msp_sparse_labels(ticks$x)) +
     ggplot2::scale_y_continuous(breaks = seq(ticks$y[1L], ticks$y[3L], length.out = 5L), labels = msp_sparse_labels(ticks$y)) +
     ggplot2::coord_cartesian(xlim = limits[1:2], ylim = limits[3:4], clip = "off") +
-    ggplot2::labs(x = paste0(name, " in vivo association<br>(correlation coefficient)"),
+  # The x axis names the cohort, not the assay: on 3K and 3L the y axis is also an in vivo
+  # measurement (the Cyp2c38 hetKO livers), so "in vivo association" on the x read as if both
+  # axes came from the knockdown mice (James, 25 December 2026: "probably should say FCG
+  # correlation to avoid confusion with Cyp2c38 KO in vivo data"). Every x here is a Pearson r
+  # computed in the FCG cohort - 43 mice pooled, 21 female or 22 male for the sex-specific
+  # references, and the 22 FCG males for 5F's pericentral reference.
+    ggplot2::labs(x = paste0(name, " FCG correlation<br>(Pearson coefficient)"),
       y = paste0(name, " ", y_axis[1L], "<br>", y_axis[2L])) + msp_theme() + msp_markdown_titles()
   tables <- list(points = points, ULM = stats)
   if (length(labels)) {
