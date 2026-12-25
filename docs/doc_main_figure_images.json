@@ -3,20 +3,20 @@
   "dropbox": "dropbox:postdoc/manuscripts/ms_fourcoregenotypesliver/fcgl_firstsubmission/resubmission/Figures",
   "figures": {
     "1": {
-      "height_pt": 567.29,
+      "height_pt": 564.27,
       "legend": "Figure 1: Gonadal hormones shape sex differences in hepatic lipid composition",
-      "objectId": "kix.qn87zinftykw",
+      "objectId": "kix.6sq045myzbnj",
       "png": "FCGL_Fig1.png",
       "png_px": [
-        2474,
-        3106
+        2524,
+        3156
       ],
-      "png_sha256": "58da95a67f0ef6b01e544d32a6a273e12d30d5607ca1bcea40d05615421736cd",
-      "pushed_at": "2026-12-25T21:43:10+01:00",
-      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
+      "png_sha256": "6cbf6ebc47fb984b6b45aa5a6b5d1ba06f7cc6ac1b6258da132d75c96b1a374a",
+      "pushed_at": "2026-12-25T23:37:42+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
-      "width_pt": 451.2756
+      "width_pt": 451.2755
     },
     "2": {
       "height_pt": 568.53,
@@ -24,12 +24,12 @@
       "objectId": "kix.r5t4zathuml8",
       "png": "FCGL_Fig2.png",
       "png_px": [
-        2444,
-        3085
+        2494,
+        3135
       ],
-      "png_sha256": "b0120687f0d9df8d64e8dbbc010751a84c56a9e0eb2adc3927ffba0e7b212ef1",
-      "pushed_at": "2026-12-25T21:43:11+01:00",
-      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
+      "png_sha256": "81735326ca3c99ff895a5ff3bdc0cdb1a426fe2fe1ae343e629d8371637c2a96",
+      "pushed_at": "2026-12-25T23:37:42+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/uwfzwp6p9226dvjuqt98p/FCGL_Fig2.png?rlkey=olww4x9st0mzcdjml6pqxmg3g&raw=1",
       "width_pt": 451.2756
@@ -40,28 +40,28 @@
       "objectId": "kix.j50vq59m9wnq",
       "png": "FCGL_Fig3.png",
       "png_px": [
-        2443,
-        2842
+        2493,
+        2892
       ],
-      "png_sha256": "70f06d168eb32a5115dd6d9d4725ebedb2f1c258377d9bd6575e06ab128638e6",
-      "pushed_at": "2026-12-25T21:17:34+01:00",
-      "pushed_revision": "AIABs5_sOytM0NDH7iBwX91leO1htg4PI1r92FQJL0n1UHSVFDf0fx3H53M-bCyMQxe3ioaW0UmwKYckHPNyhNfqfQqxjmPl0i2dKzYj8OKP",
+      "png_sha256": "8047925fb5576b97a2fb636e0f378077ec6d76232630007e4eef5f7ff3d78ac7",
+      "pushed_at": "2026-12-25T23:37:43+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
     },
     "4": {
-      "height_pt": 559.41,
+      "height_pt": 557.03,
       "legend": "Figure 4: Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
-      "objectId": "kix.6nbj6eka17qo",
+      "objectId": "kix.kd3acunxy2th",
       "png": "FCGL_Fig4.png",
       "png_px": [
-        2408,
-        2984
+        2458,
+        3034
       ],
-      "png_sha256": "b027084d9a59798c9672e7d14b780b5d98964ca55ef85fe54585eedd4f5b2a6f",
-      "pushed_at": "2026-12-25T21:43:12+01:00",
-      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
+      "png_sha256": "14b765dc67d84b6a87f42eb5335aec7740b3c9e413ee353323651bc3192e108f",
+      "pushed_at": "2026-12-25T23:37:44+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 451.2756
@@ -72,28 +72,28 @@
       "objectId": "kix.v2nwnshmxkr3",
       "png": "FCGL_Fig5.png",
       "png_px": [
-        2405,
-        2464
+        2455,
+        2514
       ],
-      "png_sha256": "faace2d1d40ae6bfb468b233d1ecc7bc556f51f641480af846ceddc9fba8d62c",
-      "pushed_at": "2026-12-25T21:43:12+01:00",
-      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
+      "png_sha256": "62f32a1ea98f114777555ca8323e391736d3a9c3cb097c0485ed604e2f263ba0",
+      "pushed_at": "2026-12-25T23:37:44+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2756
     },
     "6": {
-      "height_pt": 585.27,
+      "height_pt": 582.63,
       "legend": "Figure 6: Zonal gene-lipid associations persist as chronic Western diet widens sex differe",
-      "objectId": "kix.yof8u7fskp53",
+      "objectId": "kix.vczaall49vvz",
       "png": "FCGL_Fig6.png",
       "png_px": [
-        2489,
-        3228
+        2539,
+        3278
       ],
-      "png_sha256": "07cde81203d0deac6483614ef557b4ef56ae2dfeb9dafef820c4258b0c31d5cd",
-      "pushed_at": "2026-12-25T22:59:37+01:00",
-      "pushed_revision": "AIABs5-G3ygo2Dbc3h-2mMMc6QQy84dWzBdXGMlWgqVg74TS-jewjdWRcOaBWpMMMgcJAfp9BtsDDkedWq0IRkCgYSHhAgiOSy81S7uyWzk0",
+      "png_sha256": "7a28973db3609cbe7aa914497259cc340e0c8f257f4e100914786676b18800c5",
+      "pushed_at": "2026-12-25T23:37:45+01:00",
+      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2789
