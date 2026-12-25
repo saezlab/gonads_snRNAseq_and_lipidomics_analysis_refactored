@@ -27,3 +27,9 @@ Figure 6D (artwork, assembled by hand) uses all three rows. `scripts/reports/cf4
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
 in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.
+
+**Deposit.** The Figure 6D histology (H&E, Sirius Red and the whole-liver photographs) goes into the data deposit of
+*this* paper, not the companion manuscript's (James, 25 December 2026). It has no accession yet. This repository
+holds only the assembled panel and the tiles cut from it. According to the
+[resume note of 25 December 2026](../../../docs/handoffs/2026-12-25_evening_resume.md), the original 40× slide scans are
+still with the pathology core and have to be obtained from there; no other file here records where they are.
