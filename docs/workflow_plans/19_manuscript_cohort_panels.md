@@ -223,6 +223,8 @@ supplied 38-mouse table. The 19 retained vehicle columns agree with the
 released vehicle-only table to its recorded precision (maximum absolute
 difference `5.0e-8`). The lipid fit tests 1,207 species and reproduces the 380
 sham-sex effects and other contrast-level BH counts in James's script.
+(Superseded, noted 25 December 2026: that is the pre-deduplication 38-mouse fit. Table
+S10b now tests 1,129 species and holds 314 sham-sex effects, from the 22-vehicle-mouse fit.)
 
 The count-based RNA fit tests 14,959 genes. The local edgeR 4.10.7 and limma
 3.68.5 fit gives 901 significant sham-sex effects, 56 male GDX effects and 5
@@ -765,7 +767,7 @@ lipids in mice and plasma lipids in humans.
 
 | Panel | Plotted values |
 | --- | --- |
-| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Shaded rows are the classes whose species lean in a consistent direction across all three (SM and Cer). |
+| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. Tinted rows are the classes that move in at least two of the three columns: Cer, HexCer, SM, TG and PI (`Figure1J_class_tests.csv`). |
 | 1K | Mouse and human sex effects for the 58 matched sphingolipid compositions, one point each, placed by N-acyl carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds more than one. Shaded bands identify mouse C22 and human C24. |
 | S3B | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 

@@ -1993,7 +1993,7 @@ python3 -I scripts/workflows/30_table_s30.py --output=results/runs/workflow30_ta
 
 **FCG lipid matrix rebuilt from the facility export — Executable; verified run 13 December 2026**
 
-Rebuild the 1,254-species FCG liver lipid matrix (data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.
+Rebuild the pre-deduplication 1,254-species FCG liver lipid matrix (superseded since 22 December 2026 by the 1,069-lipid matrix; data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.
 
 **Entry:** `scripts/workflows/31_fcg_lipid_matrix.py`
 

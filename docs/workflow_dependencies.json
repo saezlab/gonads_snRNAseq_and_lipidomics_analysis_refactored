@@ -4539,7 +4539,7 @@
         "scripts/workflows/31_fcg_lipid_matrix.py"
       ],
       "plan": "docs/workflow_plans/31_fcg_lipid_matrix.md",
-      "purpose": "Rebuild the 1,254-species FCG liver lipid matrix (data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.",
+      "purpose": "Rebuild the pre-deduplication 1,254-species FCG liver lipid matrix (superseded since 22 December 2026 by the 1,069-lipid matrix; data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.",
       "status": "Executable; verified run 13 December 2026",
       "inputs": [
         {
