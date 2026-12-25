@@ -232,8 +232,8 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
 
   # The chain labels sit beside the treated end of their own trace. Four traces end within 0.56 of
   # a decade of each other, so the labels are pushed apart to one line of 7 pt type measured on the
-  # page (the axis spans log10(150000/400) decades over 26.9 mm of drawn height) and joined to
-  # their trace only where that push moved them.
+  # page (the 0.04-15% axis spans log10(15/0.04) = 2.57 decades over LOADING_PLOT_HEIGHT_MM =
+  # 36.3 mm of drawn height) and joined to their trace only where that push moved them.
   treated <- means[means$group != "Ctrl", ]
   treated <- treated[match(chain_label, as.character(treated$chain)), ]
   decades <- log10(limits[2L] / limits[1L])
