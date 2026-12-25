@@ -1,6 +1,6 @@
-# Eighteen pre-deduplication files in this folder
+# Seventeen pre-deduplication files in this folder
 
-25 December 2026. **The eighteen files listed below were last written on 20 November
+25 December 2026. **The seventeen files listed below were last written on 20 November
 2026, on the 1,254-feature lipid matrix. They are not current results. Do not read
 them, and do not quote a number from them.** Everything else in this folder was
 re-run on the deduplicated 1,069-feature panel on 22 December 2026 (Workflow 49,
@@ -23,7 +23,7 @@ meantime: it fails if any script under `scripts/` reads one of them.
 | --- | --- | --- |
 | `tval_full_df.csv` | 1,254-feature t matrix; the 1,069-feature fit differs in every value | `../supplementary_tables/TableS1_FCG_lipids_as_run.csv` |
 | `gonade_type_ttop_20.csv` | top-20 slice of the same superseded fit | the same table |
-| `significant_lipids_network.csv` | superseded by the 22 December network, 195 against 5,209 SIF rows | `network/significant_lipids_network_SIF.csv` |
+| `significant_lipids_network.csv` | superseded by the 22 December network, 194 against 5,208 SIF edges | `network/significant_lipids_network_SIF.csv` |
 | `significant_lipids_network_SIF.csv` | the same | `network/significant_lipids_network_SIF.csv` |
 | `significant_lipids_network_ATT.csv` | the same | `network/significant_lipids_network_ATT.csv` |
 | `PCA_sample_coord_lipid.csv` | PCA on 1,254 features; the published variance is now PC1 39.16%, PC2 15.69% against 38.37% / 15.84% | `pca/pca_lipidomic_gonadal_type.pdf`, drawn by `scripts/figures/figure_1.R` |
@@ -39,12 +39,14 @@ meantime: it fails if any script under `scripts/` reads one of them.
 | `top_5pos_5neg_3intermediate_lipids.pdf` | the same | `volcanos/` |
 | `wild_type_validation/FigS1E_XYT_vs_XYT_WT.pdf` | Aurelien's render on 1,254 features | `wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv` (1,069), which `scripts/figures/figure_s1.R` redraws |
 
-## The nineteenth file: `gonade_type_ttop.csv` is deliberately kept
+## The eighteenth file: `gonade_type_ttop.csv` is deliberately kept
 
-`gonade_type_ttop.csv` is from the same 20 November promotion and the same
-1,254-feature fit, and it is **read by live code on purpose**:
+`gonade_type_ttop.csv` is from the same 20 November promotion and the same 1,254
+features, but from an older fit than `tval_full_df.csv` beside it (773 lipids at
+FDR < 0.05 against 744; Testes vs Ovaries t values correlate at 0.992 and differ by up
+to 6.2), and it is **read by live code on purpose**:
 
-* `scripts/pkn/map_lipids.py:241` and `scripts/pkn/write_build_manifest.py:24` declare
+* `scripts/pkn/map_lipids.py` and `scripts/pkn/write_build_manifest.py` declare
   it as the measured-lipid universe of the COSMOS prior-knowledge-network crosswalk,
   which is why `results/causal_modelling/cosmos_mouse_pkn/mapping_features.csv` has
   1,254 feature rows, built 8 September 2026.
