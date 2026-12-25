@@ -264,9 +264,11 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # BH-adjusted whether or not a human panel happens to measure five of them. 25 December 2026, James
   # on 1J's tinting: "should reflect the full dataset, all lipids, from 1D, and not just the subset
   # that is shown". Gating all three columns together let the matched count silence the full-data
-  # statistic; columns 2:3 are gated and column 1 is left alone. No class in today's data is affected
-  # (every class 1J draws has at least lipid_class_min_species matched species), so this changes no
-  # ink now and stops the mouse column from following the subset after a data change.
+  # statistic; columns 2:3 are gated and column 1 is left alone. Two of the fourteen classes drawn are
+  # under the threshold today, LPI and PG with four matched species each, and neither is tinted in any
+  # column with or without the gate: their enrichment q is 0.35 and 0.57 and no sign test on four
+  # species can pass. So this changes no ink now and stops the mouse column from following the subset
+  # after a data change.
   moved[c(table(species$class)) < lipid_class_min_species, 2:3] <- 0L
   class_tests$n_columns_moved <- rowSums(moved != 0)[class_tests$class]
   # Where the matched compositions point the other way from the class they belong to. The mark now comes
