@@ -36,14 +36,51 @@ sdp_droplets_per_point <- 16
 sdp_link_scale <- .802
 # The cohort heading. James, 24 December 2026: "please add a label at the top of 6A, analogous to the
 # Four Core Genotypes in 1A, 'Western diet'". FCGL_Fig1.ai sets that one in 9 pt Arial bold, left
-# aligned over its grid, which is what is drawn here. The old drawing left 2.3 mm of design space above
-# the SD and WD row and a 9 pt line needs 9 / sdp_link_scale = 11.2 pt of it, so the page grows by
-# sdp_title_mm at the top rather than the heading being squeezed in. The width, the drawing and every
-# position in it are unchanged, so the panel grows upwards only - but the link still has to be moved up
-# by sdp_title_mm * sdp_link_scale = 3.2 mm (9.1 pt) in Illustrator, or the artwork shifts down.
+# aligned over its grid. The old drawing left 2.3 mm of design space above the SD and WD row and a
+# 9 pt line needs 9 / sdp_link_scale = 11.2 pt of it, so the page grows by sdp_title_mm at the top
+# rather than the heading being squeezed in. The width, the drawing and every position in it are
+# unchanged, so the panel grows upwards only - but the link still has to be moved up by
+# sdp_title_mm * sdp_link_scale = 3.2 mm (9.1 pt) in Illustrator, or the artwork shifts down.
+#
+# On 25 December 2026 the heading became the whole comparison and the SD and WD column labels went:
+# James, "6A: Write Standard diet (SD) vs. Western Diet (SD), with the Standard and Western in bold"
+# (the second (SD) a slip of the keyboard for (WD), which is what is drawn), and "you can delete the
+# SD and WD already there, and move the new text up a bit to create a gap". The band those labels
+# occupied is what makes room for the second line, so the page is exactly the size it was.
+#
+# The size dropped from 9 pt to 7 pt, because the sentence has to fit the narrowest page in the paper
+# and be centred on the grid, which is not centred on the page (see sdp_plot). Set in one line it
+# measures 169.4 pt at 9 pt and 131.7 pt at 7 pt against a page 81 pt wide, so it is broken after
+# "vs."; its longer line is then 91.0 pt at 9 pt, 80.9 pt at 8 pt, 75.8 pt at 7.5 pt and 70.8 pt at
+# 7 pt, and a line centred on the grid can be no wider than 2 * (37 - 20.5) * 2.25 = 74.2 pt. Only
+# 7 pt clears that, and it clears it by 1.7 pt a side. So Figure 1A's "Four Core Genotypes" and this
+# heading now differ in size as well as in alignment - 1A's is three words at 9 pt flush left over a
+# wider grid, this one a whole sentence at the paper's 7 pt floor centred over the narrowest panel in
+# it - and they are no longer the same type. 7 pt is the panel's body size as well, so the heading is
+# told apart by its two bold words, its position and the gap below it rather than by being larger.
 sdp_title_mm <- 4
-sdp_title_pt <- 9
+sdp_title_pt <- 7
+# Baseline of the lower heading line above the top of the grid, and baseline to baseline of the two
+# lines, in drawing units (1 unit = 2.25 pt, see sdp_pt_per_unit). 1.5 leaves the lower line's
+# parentheses 2.1 pt clear of the grid - the gap James asked for, against the 1.8 pt the deleted SD
+# and WD had - and 3.5 sets the lines 7.9 pt apart and leaves the upper line the same 2.1 pt below
+# the top of the drawing, so the heading sits centred in the band it has.
+sdp_title_base <- 1.5
+sdp_title_lead <- 3.5
+# The drawn ranges, used both by coord_fixed() and by the heading's own arithmetic below.
+sdp_xlim <- c(1, 37)
+sdp_ylim <- c(-40.8, 38.2)
 sdp_page_mm <- c(width = 36, height = 75 + sdp_title_mm) * sdp_link_scale
+
+# Points of page per drawing unit - needed to lay the heading out in real Arial widths, and not the
+# obvious 36 mm / 36 units. Two things stand between the asked-for page and the drawn one. R's PDF
+# devices truncate the page to whole points, so the 28.872 x 63.358 mm asked for here (81.84 x 179.60 pt)
+# is drawn on a device of exactly 81 x 179 pt. coord_fixed() then fits the 36 x 79 units into that at
+# one scale for both axes, the smaller of 81/36 = 2.25 and 179/79 = 2.266, so a unit is 2.25 pt and the
+# drawing is centred in the 1.25 pt of height left over. Measuring the heading against 81.84/36 = 2.273
+# instead would understate every line by 1%, which at this width is more than its whole margin.
+sdp_pt_per_unit <- min(floor(sdp_page_mm[["width"]] / 25.4 * 72) / diff(sdp_xlim),
+                       floor(sdp_page_mm[["height"]] / 25.4 * 72) / diff(sdp_ylim))
 
 sdp_inside <- function(x, y, shape) {
   n <- nrow(shape); j <- c(n, seq_len(n - 1L))
@@ -85,14 +122,20 @@ sdp_plot <- function(g, umap) {
   shade <- function(colour) grDevices::colorRampPalette(c(colour, "black"))(100L)[18L]
   # Positions in mm of the 36 x 75 mm design, drawn at sdp_link_scale of that size (see above), so the
   # 7 pt labels take 1/sdp_link_scale as much room against the artwork as they did. The only labels of
-  # the grid are Female, Male, SD and WD (James, 24 December 2026: less text in the upper half); the diet
-  # names, the 32 weeks and the n are in the legend. The boxes are square in the space this leaves.
+  # the grid are Female and Male (James, 24 December 2026: less text in the upper half; 25 December:
+  # the SD and WD column heads deleted); the two diets are named in the heading, left to right as the
+  # columns stand, and the 32 weeks and the n are in the legend. The boxes are square in the space
+  # this leaves.
   left <- 5.5; box <- 14.6; high <- 14.6; gap <- .8; drop <- 3.9
   g$cx <- left + box / 2 + (g$diet == "WD") * (box + gap)
   g$cy <- high / 2 + (g$sex == "Female") * (high + gap)
   shapes <- lapply(sdp_shapes, sdp_smooth)
   top <- 2 * high + gap
   heads <- unique(g[c("diet", "cx")])
+  # sdp_ylim is written out above so that the heading can be measured against the page before the plot
+  # is built; it has to stay the range the drawing itself asks for.
+  stopifnot("sdp_ylim no longer matches Figure 6A's drawing" =
+    isTRUE(all.equal(sdp_ylim, c(-36.9 - drop, top + 4.2 + sdp_title_mm))))
   p <- ggplot2::ggplot() +
     ggplot2::geom_rect(data = g, ggplot2::aes(xmin = cx - box / 2, xmax = cx + box / 2, ymin = cy - high / 2, ymax = cy + high / 2),
       fill = "white", colour = "black", linewidth = .2)
@@ -128,21 +171,52 @@ sdp_plot <- function(g, umap) {
     ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = c(-16.4, -7.4, -7.4, -16.4) - drop, linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.5, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
     text(data = data.frame(x = centre, y = -33.2 - drop, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
-  # The cohort heading, in Figure 1A's size and weight (9 pt Arial bold) but centred on the grid rather
-  # than left aligned (James, 24 December 2026: "please center the new western diet heading"). Figure 1A
-  # sets its own "Four Core Genotypes" flush left, so the two headings now differ in alignment; they are
-  # the same type. Its baseline sits in the band the page gained (see sdp_title_mm), so nothing
-  # underneath it moves and the page keeps its 81 x 179 pt.
-  # The open and filled circles that used to stand beside SD and WD moved to Figure 6G on 24 December
-  # 2026 ("move the closed/open circle key to 6G where it is needed"), which is where open-for-SD and
-  # filled-for-WD has to be read. The two words stay: they are this grid's column heads, and without
-  # them neither column says which diet it is.
-  p + text(data = data.frame(x = middle, y = top + 4.2 + sdp_title_mm / 2, label = "Western diet"),
-      ggplot2::aes(x, y, label = label), size = sdp_title_pt, hjust = .5, fontface = "bold") +
-    text(data = heads, ggplot2::aes(cx, top + 1.9, label = diet), size = 7, hjust = .5) +
+  # The cohort heading, on two lines in the band the page gained (see sdp_title_mm), so nothing
+  # underneath it moves and the page keeps its 81 x 179 pt. The open and filled circles that used to
+  # stand beside SD and WD moved to Figure 6G on 24 December 2026 ("move the closed/open circle key
+  # to 6G where it is needed"), which is where open-for-SD and filled-for-WD has to be read; the two
+  # words themselves went on 25 December, and the diets are now named in the heading alone, left to
+  # right as the columns stand.
+  #
+  # ggplot2 takes one fontface per layer, so "Standard" and "Western" cannot be emboldened inside a
+  # string. Each line is instead cut into a bold run and a plain run, both measured in Arial at
+  # sdp_title_pt and laid out from the left in absolute page points, with the bold runs in one layer
+  # and the plain runs in another - the absolute placement this panel uses everywhere else.
+  # string_width() is asked at res = 7200 and scaled down because at its default 72 dpi it rounds each
+  # run to a whole point, and the longer line has under two points to spare.
+  #
+  # Both lines are centred on the grid, as the one-word heading was (James, 24 December 2026: "please
+  # center the new western diet heading"). The grid is not centred on the page - it runs from x 5.5 to
+  # 35.5 inside a drawn range of 1 to 37, so its centre is 20.5 against the page's 19 - and that, not
+  # the width of the page, is what fixes the type size: a grid-centred line can only reach the right
+  # edge, 2 * (37 - 20.5) * sdp_pt_per_unit = 74.2 pt. See sdp_title_pt for the measured alternatives.
+  title_runs <- list(list(c("Standard", "bold"), c(" diet (SD) vs.", "plain")),
+                     list(c("Western", "bold"), c(" diet (WD)", "plain")))
+  run_units <- function(label, face)
+    systemfonts::string_width(label, family = manuscript_panel_font, bold = face == "bold",
+      size = sdp_title_pt, res = 7200) * 72 / 7200 / sdp_pt_per_unit
+  title <- do.call(rbind, lapply(seq_along(title_runs), function(i) {
+    label <- vapply(title_runs[[i]], `[`, "", 1L)
+    face <- vapply(title_runs[[i]], `[`, "", 2L)
+    widths <- as.numeric(mapply(run_units, label, face))
+    start <- middle - sum(widths) / 2
+    stopifnot("A line of Figure 6A's heading runs off the page" =
+      start > sdp_xlim[1L], start + sum(widths) < sdp_xlim[2L])
+    data.frame(x = start + c(0, cumsum(widths)[-length(widths)]), label = label, face = face,
+      y = top + sdp_title_base + (length(title_runs) - i) * sdp_title_lead)
+  }))
+  # Arial's ink reaches .73 em above the baseline and .18 em below it, so a wording or a type size that
+  # no longer fits the band above the grid fails here rather than printing over the boxes or off the top.
+  em <- sdp_title_pt / sdp_pt_per_unit
+  stopifnot("Figure 6A's heading overruns the band above its grid" =
+    max(title$y) + .73 * em < sdp_ylim[2L], min(title$y) - .18 * em > top)
+  # vjust = 0 puts the baseline on y, so the runs of a line share one baseline whatever glyphs they hold.
+  title_layer <- function(face) text(data = title[title$face == face, ], ggplot2::aes(x, y, label = label),
+    size = sdp_title_pt, hjust = 0, vjust = 0, fontface = face)
+  p + title_layer("bold") + title_layer("plain") +
     text(data = rows, ggplot2::aes(left - 1.9, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::coord_fixed(xlim = c(1, 37), ylim = c(-36.9 - drop, top + 4.2 + sdp_title_mm), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = sdp_xlim, ylim = sdp_ylim, expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }
 
