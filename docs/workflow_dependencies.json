@@ -6520,7 +6520,6 @@
           "name": "Panels",
           "paths": [
             "<output>/panels/Figure5G.pdf",
-            "<output>/panels/Figure5H.pdf",
             "<output>/panels/FigureS8E.pdf"
           ],
           "mode": "--output (skipped by --no-panels)"
