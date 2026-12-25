@@ -8,7 +8,7 @@
 #' ⚠️ CRITICAL WORKFLOW ⚠️
 #' This is the most innovative analysis in the manuscript. MOFA integrates:
 #' - RNA expression (5 cell types)
-#' - Lipidomics (1,254 lipids)
+#' - Lipidomics (1,069 lipids; 1,254 before the 22 December 2026 deduplication)
 #' To identify coordinated multi-omic variation patterns.
 #'
 #' Key improvements:
@@ -91,7 +91,7 @@ cat("FCG MULTI-OMIC INTEGRATION WITH MOFA - REFACTORED WORKFLOW\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
 cat("⚠️  CRITICAL WORKFLOW - Most innovative analysis in manuscript ⚠️\n\n")
-cat("This workflow integrates RNA (5 cell types) + Lipidomics (1,254 lipids)\n")
+cat("This workflow integrates RNA (5 cell types) + Lipidomics (1,069 lipids)\n")
 cat("to identify coordinated hormone-dependent multi-omic patterns.\n\n")
 
 # ==============================================================================
