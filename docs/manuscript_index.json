@@ -4579,7 +4579,7 @@
         "03",
         "05"
       ],
-      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S15E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
+      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3G and S14E validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
     {
       "workflows": [
@@ -4628,7 +4628,7 @@
         "01",
         "02"
       ],
-      "role": "Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 247 of 886 pairs are BH-significant but the median proportion mediated is 0.155, and 762 of 886 direct effects still exclude zero; the gonadectomy replication gives 0 of 886 in all three contrasts; median |rho*| is 0.448, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own."
+      "role": "Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 239 of 867 pairs are BH-significant but the median proportion mediated is 0.163, and 740 of 867 direct effects still exclude zero; the gonadectomy replication gives 0 of 867 in all three contrasts; median |rho*| is 0.445, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own."
     },
     {
       "workflows": [
