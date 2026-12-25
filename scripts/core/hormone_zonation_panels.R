@@ -206,9 +206,12 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     # The y-axis title is rotated against the data, whose height is the page less its furniture.
     "Figure 5G's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_5G_PT[["height"]] - HZ_FURNITURE_PT)
+  # NO dashed zero lines. James, 25 December 2026: "sorry i meant 5g" - "drop the dashed lines".
+  # This panel is now the exception in the paper: dashed zero references are drawn in 57 panels,
+  # 5A, 5C and 5D among them, and msp_reference_lines_on_top() exists to keep them above dense
+  # points. He has seen 5G with them and without and wants them out, so do not put them back to
+  # make the figure consistent; the two scatters carry their fitted lines and their rho instead.
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
-    ggplot2::geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
       se = TRUE, fill = "grey85") +
     ggplot2::geom_point(ggplot2::aes(colour = class), size = 0.95, shape = 16) +
