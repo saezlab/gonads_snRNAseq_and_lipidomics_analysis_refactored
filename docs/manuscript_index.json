@@ -25,7 +25,7 @@
     "S16": "ABC",
     "S17": "ABCD",
     "S18": "ABCD",
-    "S19": "ABC",
+    "S19": "ABCD",
     "S20": "AB",
     "S21": "ABC",
     "S22": "ABCDE",
@@ -823,7 +823,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/Figure4B_points.csv"
       ],
-      "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. Male GDX versus male sham periportal share 49.7% versus 52.8%, Welch p = 0.051. Replaces the six-core female and male panel formerly rendered by Workflow 19."
+      "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. The panel draws both Welch tests as brackets spanning the rows they compare: female sham versus male sham pericentral share 48.83% versus 47.22%, p = 0.248 (on the PC rows), and male GDX versus male sham periportal share 49.68% versus 52.78%, p = 0.051 (on the PP rows). The two-probe rule makes the two shares complementary, so each p is the same test on either block. Replaces the six-core female and male panel formerly rendered by Workflow 19."
     },
     {
       "refs": [
@@ -862,7 +862,7 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
+      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes. The XENIUM heading is centred on the zero of the zonation axis (James, 25 December 2026); the renderer takes that page position from the panel's own x scale, so it follows the axis if the logFC range changes.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -2636,6 +2636,30 @@
       ],
       "note": "The published PC and PP marker list is joined to saved whole-hepatocyte, within-PC and within-PP sex effects and BH values.",
       "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "FigS19D"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Hepatocyte zone composition against chromosomal as well as gonadal sex",
+      "state": "output",
+      "producer": "29",
+      "workflows": [
+        "18",
+        "29"
+      ],
+      "assets": [
+        "data/cohorts/fcg/sci_metadata.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_cell_means.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_per_mouse.csv"
+      ],
+      "note": "Figure 4A tests the pericentral share against gonadal sex only; this panel adds the chromosomal contrast the Four Core Genotypes design allows, in the house model of Workflow 18 (~ gonad * chromosome, sum contrasts, read out over the four cell means; XXO 10, XYO 11, XXT 11, XYT 11). Of all hepatocyte nuclei under the published score, gonad moves the pericentral share by -6.9 percentage points (testes minus ovaries, 95% CI -9.1 to -4.6, p = 4.4e-07), chromosome by +1.4 (XY minus XX, 95% CI -0.9 to +3.7, p = 0.219) and the interaction by -0.2 (p = 0.940). At 10-11 mice per cell each main effect could have found 3.3 percentage points at 80% power, so the chromosomal null bounds a contribution below about half the gonadal effect rather than excluding one. Every score and normalisation is in chromosomal_sex_tests.csv."
     },
     {
       "refs": [
@@ -4531,7 +4555,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "3c3d2dc9cdbee980c7a02d4cee044ef663694445754e23aa5a44f13e1d43efb2",
+      "07": "078362f888447d2052cc10c36a8ff51517b7ae9165a0fb72d5b4fe05806f86be",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4545,13 +4569,13 @@
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
       "19": "9c9593258da6ae4b14103450f4e153023cff9bbd3f907ca10cbc0f6e110eef5f",
-      "23": "5d52f11e10e42a5c81581abdd4c94cb0b869298cf6af5c4a7bb347ea2f4cd3dd",
+      "23": "a57c9697a355b96118dff7abf5177f97426abcfd7094137d23110d4e241c4b2c",
       "24": "51df670b9fb15c0805252bcfd9c36b7bd8c477d50805581ef4c50f3370b7fb3a",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
       "26": "854b0ff12550b98c24b8a8f70ff1a9910080096bc5a8adefcefe8709469754e0",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
-      "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
+      "29": "b5b6ed252334ab868d5c30381849bbb8a8448863b6587c51611b451a8ff10a4d",
       "30": "1eb007a4e1c5afe2c42cd0b4cf25b79f2ea385892cc076e3753e575e26c4b413",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",

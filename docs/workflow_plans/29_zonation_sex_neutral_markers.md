@@ -75,3 +75,66 @@ set membership), `tables/rescore_summary.csv` (one row per marker set),
 `tables/per_mouse_composition.csv` (counts and fractions per mouse and set),
 `tables/published_score_rebuild_audit.csv`, `input_provenance.csv` and
 `session_info.txt`.
+
+## Second step · chromosomal sex (Figure S19D)
+
+Added 25 December 2026. Figure 4A, Table S22 and the rescoring above all test
+the pericentral share against **gonadal** sex. In a Four Core Genotypes cohort
+the same per-mouse measure can be tested against **chromosomal** sex, and until
+this step no such test was saved anywhere in the repository — the one
+composition measure Figure 4 leads with was tested only against gonad, in a
+paper whose argument is that the two can be separated.
+
+```sh
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --chromosomal-sex --validate-only
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --chromosomal-sex --output=results/runs/workflow29_chromosomal_sex_DATE
+```
+
+The step is light: it reads `tables/per_mouse_composition.csv` and
+`tables/rescore_summary.csv` from the published directory above, plus the
+`allosome_type` column of `data/cohorts/fcg/sci_metadata.csv`, and runs in
+seconds with no local object. All 43 mice join on the sequencing name with no
+conflict between the two gonad columns, and the cells hold XXO 10, XYO 11,
+XXT 11 and XYT 11 (the five XYT-WT mice of the metadata are not scored here).
+**Re-run it after any re-run of the heavy step**, because it consumes that
+step's saved table.
+
+The model is the house Four Core Genotypes design of
+[Workflow 18](18_fcg_gonad_chromosome.md): `~ gonad * chromosome` with sum
+contrasts, read out as contrasts over the four cell means so that neither
+factor is weighted by the other's cell sizes. Workflow 18 fits it with limma
+because it has 20,000 features at once; one composition measure per mouse needs
+no moderation, so the same design is fitted by `lm` and the same five contrasts
+are reported — gonad, chromosome, interaction, gonad within XX and gonad within
+XY — with the two chromosome simple effects added, because chromosome is the
+term in question here. The cell-mean contrasts are asserted against the
+sum-coded fit. Every score and every normalisation is tested (`pc_all`,
+`pp_all`, `pc_assigned`, `assignable`), and each main effect also carries its
+marginal Wilcoxon, which for gonad must reproduce `rescore_summary.csv` exactly;
+the run stops if it does not, so a stale input fails loudly.
+
+Published score, pericentral fraction of all hepatocyte nuclei (the measure
+Figure 4A leads with), in percentage points:
+
+| Term | Effect | 95% CI | p | 80% power at |
+| --- | --- | --- | --- | --- |
+| Gonad (testes − ovaries) | −6.86 | −9.14 to −4.56 | 4.4 × 10⁻⁷ | 3.25 |
+| Chromosome (XY − XX) | +1.41 | −0.88 to +3.70 | 0.219 | 3.25 |
+| Gonad × chromosome | −0.17 | −4.75 to +4.41 | 0.940 | 6.51 |
+
+With 10–11 mice per cell this is a weak null and must be reported as one: the
+design could have found a chromosomal effect of 3.3 percentage points at 80%
+power, so the data bound a chromosomal contribution below about half the
+gonadal effect rather than exclude one. The same null holds under the sex-neutral
+score (+0.58 pp, p = 0.76), on the periportal share and on the assigned-nucleus
+denominator; `tables/chromosomal_sex_tests.csv` carries all of them.
+
+Outputs, published to
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/`:
+`tables/chromosomal_sex_tests.csv` (one row per score, metric and contrast, with
+the estimate, its confidence interval, t, p, the marginal Wilcoxon and the
+effect detectable at 80% power), `tables/chromosomal_sex_cell_means.csv`,
+`tables/chromosomal_sex_per_mouse.csv` (the panel's source data),
+`panels/FigureS19D.pdf` (canonical copy
+`results/figure_panels/FigureS19/FigureS19D.pdf`), `input_provenance.csv` and
+`session_info.txt`.

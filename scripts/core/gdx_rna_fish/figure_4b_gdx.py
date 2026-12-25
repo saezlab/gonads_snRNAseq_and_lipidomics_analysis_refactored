@@ -25,9 +25,14 @@ Dot-plot rows: PC block (female sham, male sham, male GDX), then PP block in the
 same order, so the GDX vs male sham PP comparison sits on adjacent rows.
 Bars are group means, which is what the Welch test compares (the original used
 medians). Open circles = GDX. PC = 100 - PP of the analysed tissue (two-probe
-local-z rule). The p value is the Welch test in segment_tests.csv (GDX vs male
-sham, all animals); the script recomputes it and stops if the two disagree, and
-checks every map's % PP against segment_per_slide.csv.
+local-z rule). Two p values are drawn, each as a bracket spanning exactly the
+two rows it tests, so that neither can be read as the other comparison: female
+sham versus male sham on the PC rows and male sham versus male GDX on the PP
+rows. Both are the Welch tests in segment_tests.csv (subset all, metric pct_pp);
+the script recomputes both and stops if either disagrees, and checks every map's
+% PP against segment_per_slide.csv. Because the two-probe rule makes PC the
+complement of PP, each test gives the same p on either block, so a bracket can
+sit in whichever block has room beside it.
 The heading row is drawn whole: RNA-FISH, the slide with its two coloured
 squares, an arrow, the slide scanner, an arrow and "zones". The slide and the
 scanner are the pictures that used to be added in Illustrator, now read from
@@ -60,11 +65,20 @@ seg = pd.read_csv(seg_csv)
 assert len(seg) == 17 and seg["sample"].is_unique and set(seg.group) == set(GROUPS)
 assert np.allclose(seg.pct_pc + seg.pct_pp, 100)
 tests = pd.read_csv(tests_csv)
-ref = tests.query("subset == 'all' and metric == 'pct_pp' and contrast == 'm_g_v vs m_s_v'")
-assert len(ref) == 1
-p = stats.ttest_ind(seg.loc[seg.group == "m_g_v", "pct_pp"], seg.loc[seg.group == "m_s_v", "pct_pp"],
-                    equal_var=False).pvalue
-assert abs(p - ref.p_welch.iloc[0]) < 1e-6, (p, ref.p_welch.iloc[0])
+
+
+def welch(a, b, contrast):
+    """Welch p for group a against group b, checked against its row of segment_tests.csv."""
+    ref = tests.query(f"subset == 'all' and metric == 'pct_pp' and contrast == '{contrast}'")
+    assert len(ref) == 1, contrast
+    value = stats.ttest_ind(seg.loc[seg.group == a, "pct_pp"], seg.loc[seg.group == b, "pct_pp"],
+                            equal_var=False).pvalue
+    assert abs(value - ref.p_welch.iloc[0]) < 1e-6, (contrast, value, ref.p_welch.iloc[0])
+    return value
+
+
+p = welch("m_g_v", "m_s_v", "m_g_v vs m_s_v")
+p_sex = welch("f_s_v", "m_s_v", "f_s_v vs m_s_v")
 
 meta = pd.read_csv(samples_csv)
 maps = []
@@ -174,10 +188,16 @@ def draw_plot(ax, fs, k=1):
     ax.set_xlabel("% analysed tissue area")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
+    # One bracket per comparison, each spanning only its own pair of rows, at the same x so
+    # that the panel keeps its page: the sex contrast goes on the PC block, which has nothing
+    # to its right, rather than nesting a second bracket further out and widening the page.
     x = pts.pct_area.max() + 0.6
-    ya, yb = YPOS[rows.index(("m_s_v", "PP"))], YPOS[rows.index(("m_g_v", "PP"))]
-    ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5 * k, clip_on=False)
-    ax.text(x + 0.7, (ya + yb) / 2, f"p = {p:.3f}", va="center", ha="left", fontsize=fs, clip_on=False)
+    for group_a, group_b, zone, value in (("f_s_v", "m_s_v", "PC", p_sex),
+                                          ("m_s_v", "m_g_v", "PP", p)):
+        ya, yb = YPOS[rows.index((group_a, zone))], YPOS[rows.index((group_b, zone))]
+        ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5 * k, clip_on=False)
+        ax.text(x + 0.7, (ya + yb) / 2, f"p = {value:.3f}", va="center", ha="left", fontsize=fs,
+                clip_on=False)
     ax.set_xlim(41, 59)
     ax.set_xticks([45, 50, 55])
 
@@ -259,3 +279,4 @@ print(fields.to_string(index=False))
 summ.to_csv(f"{out}_summary.csv", index=False)
 print(summ.to_string(index=False))
 print(f"GDX vs male sham, % PP, Welch p = {p:.4f}")
+print(f"Female sham vs male sham, % PP, Welch p = {p_sex:.4f}")
