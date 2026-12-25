@@ -126,31 +126,37 @@ the zonation restoration above.
 - `zon_m_gdx` and `zon_f_gdx` share the sham group with the sham sex axis, so their
   |ρ| is inflated by shared noise. The hormone contrasts share no group with it and
   are the cleaner estimate — worth a Methods sentence if the GDX ρ is quoted.
-- The bottom row of Figure 5 was rebuilt on 24 December 2026 (James: "i really dont like the bottom
-  row and would like you to put an agent on refining it, ideally adding a third panel... in general it
-  should be about GDX and GDX+GR. We should start simple with the zonation equivalent of 1C and 2D.").
-  It now runs **5G, 5H, 5I**: the GDX scatter, the GDX + T scatter, then the restoration summary that
-  was 5G. Figures 1C and 2D are both "FCG versus male gonadectomy", so the zonation equivalent is the
-  same scatter with the sex x zone interaction on x and MALE GDX versus sham on y; `hz_scatter()` in
-  `scripts/core/hormone_zonation_panels.R` draws 5G and 5H from one body.
-- 5G is the **rule-B vehicle fit** and 5H the **rule-A hormone fit**, so the two scatters carry
-  different gene sets: 153 of the Figure 5 genes are testable in the vehicle fit against 160 in the
-  hormone fit. `hz_fig5()` is therefore run twice, and the per-gene tables stay apart because the two
-  fits do not carry the same contrasts. Nothing is correlated across the two models, but the figure
-  legend has to name both cohorts.
-- "GDX + GR" in James's message is read as gonadal hormone REPLACEMENT in general. The cohort has a
-  testosterone and an estradiol arm and no growth-hormone or glucocorticoid arm, so there is nothing
-  else "GR" could name here; the row draws the testosterone arm, which is the one that restores.
-- Figure 5I now draws arms from **two fits**. The x axis means the same thing in
-  each (ρ with that fit's own sham zonation sex axis), but the gene set behind it
-  does not: 99 genes for the vehicle rows, 57 for the hormone rows, and the vehicle
-  fit is the earlier alignment of the cohort. If a Methods sentence is wanted it is
-  this one, and it belongs with the rule A / rule B sentences already agreed.
+- The bottom row of Figure 5 was rebuilt on 24 December 2026 and merged on 25 December 2026. James
+  first asked for three panels ("ideally adding a third panel... We should start simple with the
+  zonation equivalent of 1C and 2D"), then cut them to one: "delete 5I. think about how to make 5G
+  and 5H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
+  there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
+  panel G". The row is now **Figure 5G alone**: two scatters side by side, the FCG sex x zone
+  interaction as one vertical axis on the right and a zonation axis under each, GDX on the left and
+  GDX + T on the right. `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
+- The restoration summary that was 5G, then 5I, is **no longer a panel**. Its numbers stay in
+  `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
+  whole-hepatocyte and lipid arms in Figures S8C-D.
+- The two sides share the FCG scale, which is one per-gene value from the FCG cohort, but they do
+  **not** share a gene set: 153 of the Figure 5 genes are testable in the rule-B vehicle fit and 160
+  in the rule-A hormone fit. `hz_fig5()` is therefore run twice, the per-gene tables stay apart
+  because the two fits do not carry the same contrasts, nothing is correlated across the two models,
+  and the figure legend has to give both counts.
+- The horizontal range is shared between the two sides so the clouds can be read against each other,
+  and it is taken from the data, never from the outermost tick: three genes lie outside -4..6 and a
+  limit set to the breaks would drop them silently.
+- "GDX + GR" in James's message of 24 December is read as gonadal hormone REPLACEMENT in general.
+  The cohort has a testosterone and an estradiol arm and no growth-hormone or glucocorticoid arm, so
+  there is nothing else "GR" could name here; the panel draws the testosterone arm, which restores.
+- `zonation_restoration.csv` carries arms from **two fits**. The statistic means the same thing in
+  each (ρ with that fit's own sham zonation sex axis), but the gene set behind it does not: 99 genes
+  for the vehicle arms, 57 for the hormone arms. If a Methods sentence is wanted it is this one, and
+  it belongs with the rule A / rule B sentences already agreed.
 - `hz_fig5`, `hz_amplitude` and `hz_programme` are hormone questions and stay on
   the 38-mouse fit entirely, including their `zon_m_gdx` and `zon_f_gdx` rows,
-  which are therefore **not** the Figure 5I numbers. Only Figure 5I and
-  `zonation_restoration.csv` carry the rule-B values; Figure 5G reads its own `hz_fig5()` run on the
-  vehicle fit, published as `fig5_zonation_genes_vehicle.csv`.
+  which are therefore **not** the `zonation_restoration.csv` numbers. Only that table carries the
+  rule-B values; Figure 5G's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
+  published as `fig5_zonation_genes_vehicle.csv`.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
   fit changes, update it, this plan and `docs/corrections/` together.
 
@@ -164,13 +170,13 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 Runs in about 3 minutes. Packages: edgeR, limma, decoupleR, ggplot2, digest.
 `--no-panels` skips the figure output. Outputs under `tables/`:
 `TableS10c_hormone_replacement_zonation.csv`, `zonation_restoration.csv`,
-`zonation_restoration_per_mouse.csv` (Figure 5I's dots, added 21 December 2026: each treated mouse's
+`zonation_restoration_per_mouse.csv` (the dots of the summary panel retired on 25 December 2026, added 21 December 2026: each treated mouse's
 PC − PP voom log-CPM minus the comparison group's mean, Spearman with the sham sex axis t over the same
 sham sex-biased genes; the other ten tables are byte-identical to the 17 December run),
 `zonation_amplitude.csv`, `fig5_zonation_replication.csv` (both fits, each row naming its own),
 `fig5_zonation_genes.csv`, `fig5_zonation_genes_vehicle.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
-plus `panels/Figure5G.pdf`, `panels/Figure5H.pdf`, `panels/Figure5I.pdf`, `panels/FigureS8E.pdf`,
+plus `panels/Figure5G.pdf`, `panels/FigureS8E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
 at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

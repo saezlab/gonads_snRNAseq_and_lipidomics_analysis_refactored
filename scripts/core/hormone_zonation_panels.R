@@ -1,86 +1,75 @@
-# Figures 5G, 5H and 5I and Figure S8E: gonadectomy, hormone replacement,
-# sex-biased liver zonation and the gonadal sex-biased regulatory programme.
+# Figure 5G and Figure S8E: gonadectomy, hormone replacement, sex-biased liver
+# zonation and the gonadal sex-biased regulatory programme.
 # Called by scripts/workflows/33_gdx_hormone_zonation.R; see
 # docs/workflow_plans/33_gdx_hormone_zonation.md.
 #
-# These are main-figure panels. Figure 5 ends at 5F and is the only main figure
-# with free space (James, 17 December 2026), and all three speak to Figure 5's
-# own claim.
-#
-# The bottom row was two panels until 24 December 2026, when James asked for it
-# to be rebuilt: "i really dont like the bottom row ... ideally adding a third
+# Figure 5's bottom row has been three things in two days. It was a restoration
+# summary (5G) and a scatter (5H) until 24 December 2026, when James asked for it
+# to be rebuilt - "i really dont like the bottom row ... ideally adding a third
 # panel ... in general it should be about GDX and GDX+GR. We should start simple
-# with the zonation equivalent of 1C and 2D." Figures 1C and 2D are both titled
-# "FCG versus male gonadectomy": one point per feature, the FCG gonadal sex
-# effect on x and the MALE GONADECTOMY effect on y, with the correlation printed
-# in the empty corner. The row now reads the same way twice over and then
-# summarises, left to right:
+# with the zonation equivalent of 1C and 2D" - and became three panels: the GDX
+# scatter, the GDX + T scatter and the summary. On 25 December 2026 he cut it
+# back again: "delete 5I. think about how to make 5G and 5H less redundant (same
+# X axis....)", "could we rotate the plots and stack them, such that there is a
+# single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put
+# them in one panel G".
 #
-#   5G  the zonation equivalent of 1C and 2D: the 173 sex-polarised zonation
-#       genes of 5A-B, their FCG sex x zone interaction on x and their zonation
-#       in gonadectomised versus sham MALES on y. Removing the testes reverses
-#       the axis, so the cloud falls from upper left to lower right and the
-#       correlation is negative, exactly as it is in 1C and 2D.
-#   5H  the same genes and the same x axis, with testosterone replacement on y
-#       (GDX + T versus GDX). Unchanged since 21 December 2026.
-#   5I  the summary: one arm per contrast, grouped by the sex of the animals,
-#       each arm's Spearman correlation with the sham zonation sex axis, a dot
-#       per mouse (hz_replicates in Workflow 33) and the group rho as the bar
-#       the text cites. This was 5G until 24 December 2026; it keeps its form
-#       and its quarter turn of that morning and is only moved and widened, from
-#       122 to 190 pt, so the three panels fill the width of the artboard and the
-#       four arms stop crowding each other.
+# So the row is now ONE panel, 5G, and the restoration summary is gone from the
+# figure (its numbers stay in zonation_restoration.csv and Table S10c, and the
+# same statistic is drawn for the whole-hepatocyte and lipid arms in S8C-D).
 #
-# 5G and 5H keep the four-class palette of 5A-B and D (ovaries red, testes blue;
-# darker pericentral, lighter periportal).
+# 5G is the zonation equivalent of Figures 1C and 2D, which are both titled "FCG
+# versus male gonadectomy": one point per feature, the FCG gonadal sex effect
+# against the male gonadectomy effect, with the correlation in the empty corner.
+# Here it is drawn twice, because the cohort has a gonadectomy arm and a
+# testosterone arm, and the two plots shared an axis:
 #
-# The two scatters come from DIFFERENT fits, and that is deliberate: since
-# 705b1d5 a sham-versus-gonadectomy contrast is fitted on all 22 vehicle mice
-# (rule B) while a hormone-replacement contrast keeps the 38-mouse cohort
-# (rule A). 5G is therefore the vehicle fit's 153 testable genes and 5H the
-# hormone fit's 160. Neither scatter is scored against the other, and neither is
-# scored against a sex axis that is not its own fit's, so no statistic crosses
-# the two models; the figure legend carries the two cohorts.
+#   left    zonation in gonadectomised versus sham MALES. Removing the testes
+#           reverses the FCG axis, so the cloud falls from upper left to lower
+#           right and rho is negative, exactly as in 1C and 2D.
+#   right   the same genes under testosterone replacement (GDX + T versus GDX).
+#
+# The redundancy James saw was that both repeated the FCG axis. The variables are
+# therefore swapped: the FCG sex x zone interaction is now the VERTICAL axis,
+# drawn once, on the RIGHT of the pair, and each plot keeps its own horizontal
+# zonation axis, named by the strip beneath it. Both axes increase the usual way;
+# this is the axes exchanged, not the artwork turned, because a literal quarter
+# turn would leave one of them running backwards.
+#
+# The two plots share the FCG SCALE, which is honest - it is one per-gene value
+# from the FCG cohort, the same number in both - but they do NOT share a gene
+# set, and nothing in the panel implies they do. Since 705b1d5 a
+# sham-versus-gonadectomy contrast is fitted on all 22 vehicle mice (rule B) and
+# a hormone contrast on the 38-mouse cohort (rule A), so the left plot carries
+# the vehicle fit's 153 testable genes and the right the hormone fit's 160. The
+# two clouds are drawn as separate fields with their own fits and their own rho,
+# no gene is joined across the gutter, and the counts belong to the legend.
+#
+# The horizontal RANGE is shared even though the axes are drawn twice, so that
+# the two clouds can be read against each other; only the contrast they measure
+# differs, which is the point of the pair.
+#
+# The panel keeps the four-class palette of 5A-B and D (ovaries red, testes blue;
+# darker pericentral, lighter periportal), named once in its own colours.
 
 HZ_SEX_COLS <- c(male = "#4173d8", female = "#e54141")  # GONADAL_COLORS
 HZ_CLASS_COLS <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
-# The arms of 5I. They read "GDX vs sham" and "GDX + T vs GDX" until 24 December 2026: turned a
-# quarter turn those two had to be set vertically, and they then took more than half the panel's
-# height, which is most of why the row looked crowded. They are now the arm itself, in the words
-# 5G and 5H use for their own y axes, so the three panels of the row name the same two contrasts
-# the same way and the labels fit on one horizontal line. The comparison each is against is the
-# figure legend's to carry: GDX against sham, GDX + T against GDX.
-HZ_LABELS <- c(zon_m_gdx = "GDX", zon_m_testo = "GDX + T",
-  zon_f_gdx = "GDX", zon_f_testo = "GDX + T")
-# 5G's page, in points, because that is the unit the artwork places it in. It was 62 x 40 mm
-# (175 x 113 pt) for the four rows left after the E2 rows went (21 Dec), and FCGL_Fig5.ai placed it
-# at 107.88%, the largest departure from 100% left in the paper (24 December 2026). The artboard
-# holds it in a 188.797 x 121.909 pt frame, so the 7 pt row labels printed at 7.55 pt and the 8 pt
-# axis title at 8.63 pt - inside MSP_TEXT_PT's 7-9 pt band, but visibly larger than 5E, 5F and 5H
-# around it, which link at 100%. It is now drawn at the size it is placed, so a 100%
-# link prints the sizes the clamp promises; James must set this link to 100%, and until he does it
-# will place 8% large. msp_page_mm() turns these into the millimetres the device takes.
-# 5G turned a quarter turn (James, 24 December 2026). The old page was 189 x 122 pt; the rotated panel
-# is 122 pt wide and takes 5H's own 155 pt height, so the two sit at the same height side by side.
-# That panel is now 5I, and it is widened to 190 pt. The three pages below are what the bottom row of
-# FCGL_Fig5.ai has room for: the art of Figure 5 runs from x = 14.41 pt to x = 598.92 pt on the
-# artboard, 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on
-# 24 December 2026. 155 + 155 + 190 = 500 pt of panel leaves two gutters of 42.25 pt, which is the
-# row filled edge to edge at the gutter the rest of the figure uses.
-# The two scatters are drawn on the 55 x 55 mm page 5H has had since 21 December 2026; the PDF device
-# cuts that to a whole 155 x 155 pt, which is how FCGL_Fig5.ai places it. Given in millimetres rather
-# than through msp_page_mm(155) so that 5H re-renders pixel-identically.
-HZ_SCATTER_MM <- 55
-HZ_PAGE_SCATTER_PT <- c(width = 155, height = 155)
-HZ_PAGE_SUMMARY_PT <- c(width = 190, height = 155)
+# 5G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
+# 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on 24 December
+# 2026, and is 155 pt tall, from y = 434.622 to y = 589.622. The merged panel keeps that height, so
+# the figure does not grow, and takes a little over half the width; what is left is reported to James
+# rather than filled, because what else belongs in the row is his call.
+HZ_PAGE_5G_PT <- c(width = 340, height = 155)
 HZ_ROW_SPAN_PT <- c(left = 14.41, right = 598.92)
-stopifnot("The bottom row of Figure 5 is wider than the artboard's art" =
-  2 * HZ_PAGE_SCATTER_PT[["width"]] + HZ_PAGE_SUMMARY_PT[["width"]] <=
-    HZ_ROW_SPAN_PT[["right"]] - HZ_ROW_SPAN_PT[["left"]])
+stopifnot("Figure 5G is wider than the artboard's art" =
+  HZ_PAGE_5G_PT[["width"]] <= HZ_ROW_SPAN_PT[["right"]] - HZ_ROW_SPAN_PT[["left"]])
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
-# Type of 5G and 5H (James, 24 December 2026: "the text is too small"). Both panels used to draw
+# The corner of each plot reserved for its correlation label, as fractions of the drawn x and y
+# ranges. Measured off the panel, not guessed: see hz_scatter().
+HZ_CORNER <- c(width = 0.30, height = 0.16)
+# Type of 5G (James, 24 December 2026: "the text is too small"). The panels used to draw
 # their in-panel text, row labels and tick labels at 7 pt and their axis titles at 8 pt, the sizes
 # msp_type_rules() clamps them to; with both links set to 100% that is what reaches the reader, and
 # 5G read smaller than it had when FCGL_Fig5.ai placed it at 107.88% (7.55 / 8.63 pt). These two
@@ -88,90 +77,120 @@ HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # paper already uses elsewhere (8 pt appears 58 times and 9 pt 17 times across the six figures).
 # Set them back to c(7, 8) to put the panels back where they were; nothing else has to change.
 HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels
-HZ_TITLE_PT <- 9   # axis titles and the sex headings of 5G
-# S8E names the group contrasts, which drop the zon_ prefix of the 5H rows.
+HZ_TITLE_PT <- 9   # axis titles and the strips of 5G
+# S8E names the group contrasts, which drop the zon_ prefix of the Workflow 33 rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
 
-# The zonation equivalent of Figures 1C and 2D, and the shared body of 5G and 5H. One point per
-# Figure 5 / Table S13 gene: the FCG sex x zone interaction on x, one gonadectomy-cohort zonation
-# contrast on y, the four-class palette of 5A-B named in the caption instead of a legend key, and
-# the Spearman rho with the direction agreement in whichever top corner the cloud leaves empty.
+# One side of Figure 5G: the points, the fit and the statistics of one contrast, prepared for the
+# merged panel. Table S13 polarity is periportal-minus-pericentral, so the interaction is negated
+# and both axes read as pericentral-minus-periportal, male-polarised upwards. Clamping to
+# +/- HZ_CLAMP is cosmetic: the rho printed is recomputed from the unclamped values below.
 #
 #   genes    the per-gene table of hz_fig5(), from the fit this contrast belongs to
-#   summary  that fit's replication table, which supplies the rho and the per cent printed
-#   column   the contrast drawn on y, e.g. "zon_m_gdx" (rule B) or "zon_m_testo" (rule A)
-#   y_bold   the bold keyword of the y axis title, e.g. "GDX"
-#   breaks   the y breaks, and labelled those of them that carry a number
-#   panel    the panel's letter, for the assertion messages
-#
-# Table S13 polarity is periportal-minus-pericentral; negating the interaction makes both axes read
-# as pericentral-minus-periportal, male-polarised to the right. Clamping to +/- HZ_CLAMP is cosmetic:
-# the rho and the direction agreement printed come from the unclamped statistics table.
-hz_scatter <- function(genes, summary, column, y_bold, breaks, labelled, panel, font) {
-  # hz_panels() sources the manuscript panel helpers into its own frame, which this function does not
-  # see, so it takes its own copy of msp_theme(), msp_axis_title() and the sparse-label maker.
-  source("scripts/reports/manuscript_panel_io.R", local = TRUE)
+#   summary  that fit's replication table, which supplies the published rho and per cent
+#   column   the contrast drawn, "zon_m_gdx" (rule B, 22 vehicle mice) or "zon_m_testo" (rule A, 38)
+#   strip    the words under that plot, the bold keyword of a first-submission axis title
+hz_side <- function(genes, summary, column, strip) {
   d <- genes
-  d$fcg <- pmax(pmin(-d$fcg_interaction_t, HZ_CLAMP), -HZ_CLAMP)
-  d$y <- pmax(pmin(d[[column]], HZ_CLAMP), -HZ_CLAMP)
+  d$y <- pmax(pmin(-d$fcg_interaction_t, HZ_CLAMP), -HZ_CLAMP)
+  d$x <- pmax(pmin(d[[column]], HZ_CLAMP), -HZ_CLAMP)
   d$class <- factor(d$fcg_category, levels = names(HZ_CLASS_COLS))
+  d$side <- strip
   s <- summary[summary$contrast == column, ]
   stopifnot(nrow(s) == 1L, s$n_genes == nrow(d))
-  # The values drawn are recomputed here from the per-gene table, so a panel can never print a
-  # statistic its own points do not carry.
+  # The values drawn are recomputed here from the per-gene table, so the panel can never print a
+  # statistic its own points do not carry. The per cent of genes keeping the direction of the FCG
+  # interaction is still computed and still checked, and is still written to
+  # fig5_zonation_replication.csv; it is no longer drawn (James, 25 December 2026: "5g-h get rid of
+  # the same direction text, too crowded") and is reported in the text instead.
   rho <- stats::cor(d[[column]], -d$fcg_interaction_t, method = "spearman")
   pct <- 100 * mean(sign(d[[column]]) == sign(-d$fcg_interaction_t))
   stopifnot(abs(rho - s$rho_with_fcg_interaction) < 1e-9, abs(pct - s$pct_same_direction) < 1e-9)
-  # ggplot takes the panel from the data, so nothing is ever clipped; what has to hold is that the
-  # labelled ticks are inside the cloud, because a label beyond the last point would be a number the
-  # panel does not show. Figure 5H's own y axis is labelled -4, 0 and 2 against data running to
-  # -4.16 and 2.89, so the ticks are inside the range and not the other way round.
-  stopifnot("A labelled tick of this Figure 5 scatter falls outside its own data" =
-    all(labelled >= min(d$y) & labelled <= max(d$y)))
-  # A positive rho leaves the top left corner empty and a negative one the top right, which is where
-  # Figure 1C puts its own r for exactly this reason. The corner is chosen by the sign and then
-  # checked against the points, so a future change of sign or spread fails here instead of printing
-  # the correlation over the cloud.
-  left <- rho > 0
-  corner_x <- if (left) c(-HZ_CLAMP, -HZ_CLAMP + 13) else c(HZ_CLAMP - 13, HZ_CLAMP)
-  corner_y <- max(breaks) - 0.26 * diff(range(breaks))
-  stopifnot("A gene of this Figure 5 scatter lies under its correlation label" =
-    !any(d$fcg > corner_x[1L] & d$fcg < corner_x[2L] & d$y > corner_y))
-  # A typographic minus, as every axis label of the paper carries; the hyphen is not the paper's.
-  lab <- sprintf("\u03c1 = %s\n%.0f%% same direction",
-    sub("^-", "\u2212", sprintf("%.2f", rho)), pct)
+  # Only the drawn columns are kept: the two fits do not carry the same contrasts, so the per-gene
+  # tables have different shapes and the sides could not otherwise be put on one page together.
+  list(points = d[c("gene", "x", "y", "class", "side")], rho = rho, pct = pct, n = nrow(d), side = strip)
+}
+
+# Figure 5G: the two sides side by side, sharing one FCG axis drawn on the right.
+hz_scatter <- function(sides, breaks, labelled, font) {
+  # hz_panels() sources the manuscript panel helpers into its own frame, which this function does not
+  # see, so it takes its own copy of msp_theme(), msp_axis_title() and the sparse-label maker.
+  source("scripts/reports/manuscript_panel_io.R", local = TRUE)
+  order <- vapply(sides, function(z) z$side, "")
+  d <- do.call(rbind, lapply(sides, function(z) z$points))
+  d$side <- factor(d$side, levels = order)
+  # The horizontal range is shared, so the two clouds can be read against each other; only the
+  # contrast differs. The y axis is the FCG interaction, the same number for a gene in both fits.
+  stopifnot("A labelled tick of Figure 5G falls outside its own data" =
+    all(labelled >= min(d$x) & labelled <= max(d$x)))
+  # The horizontal scale is taken from the data of BOTH sides, never from the breaks: a limit set to
+  # the outermost tick would quietly drop the genes beyond it, and three of them lie outside -4..6.
+  xr <- range(d$x); yr <- c(-HZ_CLAMP, HZ_CLAMP)
+  # A positive rho leaves the top left corner of its plot empty and a negative one the top right,
+  # which is where Figure 1C puts its own r for exactly this reason. The corner is chosen by the
+  # sign and then checked against that plot's own points, so a future change of sign or of spread
+  # fails here instead of printing the correlation over the cloud. HZ_CORNER is the share of each
+  # range the label needs, measured off the drawn panel on 25 December 2026: at HZ_TYPE_PT the rho
+  # reads 33.9 pt wide and 8.9 pt tall, the two plots are 137.3 x 98.2 pt, and 10 t-units of the
+  # shared horizontal scale are 119.4 pt, so the label takes 0.27 of the drawn x range and 0.10 of
+  # the y range. 0.30 and 0.16 are reserved, which is the whole label and a little air.
+  labels <- do.call(rbind, lapply(sides, function(z) {
+    left <- z$rho > 0
+    cx <- if (left) xr[1L] + HZ_CORNER[["width"]] * diff(xr) else xr[2L] - HZ_CORNER[["width"]] * diff(xr)
+    cy <- yr[2L] - HZ_CORNER[["height"]] * diff(yr)
+    inside <- if (left) z$points$x < cx else z$points$x > cx
+    stopifnot("A gene of Figure 5G lies under its correlation label" = !any(inside & z$points$y > cy))
+    # A typographic minus, as every axis label of the paper carries; the hyphen is not the paper's.
+    data.frame(side = z$side, x = if (left) xr[1L] else xr[2L], hjust = if (left) 0 else 1,
+      label = sprintf("\u03c1 = %s", sub("^-", "\u2212", sprintf("%.2f", z$rho))))
+  }))
+  labels$side <- factor(labels$side, levels = order)
   # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and
   # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
-  # at HZ_TYPE_PT the written-out names are wider than the 155 pt page, and this is less text besides.
+  # written out they are wider than the page, and this is less text besides. One key serves the pair
+  # (James, 25 December 2026: "drop the pc/pp key under H because already under g"), and it sits a
+  # clear gap below the shared axis title so the two do not read as one block.
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
     c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")), collapse = "\u2003")
-  ggplot2::ggplot(d, ggplot2::aes(fcg, y)) +
+  ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
     ggplot2::geom_vline(xintercept = 0, linewidth = 0.25, linetype = "dashed") +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
       se = TRUE, fill = "grey85") +
     ggplot2::geom_point(ggplot2::aes(colour = class), size = 0.95, shape = 16) +
-    ggplot2::annotate("text", x = if (left) -HZ_CLAMP else HZ_CLAMP, y = Inf, label = lab,
-      hjust = if (left) 0 else 1, vjust = 1.15,
-      family = font, size = HZ_TYPE_PT, size.unit = "pt", lineheight = 1.05) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x = x, y = Inf, label = label, hjust = hjust),
+      vjust = 1.15, inherit.aes = FALSE, family = font, size = HZ_TYPE_PT, size.unit = "pt") +
+    ggplot2::facet_wrap(ggplot2::vars(side), nrow = 1L, strip.position = "bottom") +
     ggplot2::scale_colour_manual(values = HZ_CLASS_COLS, guide = "none", drop = FALSE) +
-    ggplot2::scale_x_continuous(limits = c(-HZ_CLAMP, HZ_CLAMP), breaks = seq(-15, 15, 5),
+    ggplot2::scale_x_continuous(breaks = breaks, labels = msp_sparse_labels(labelled)) +
+    # The shared axis, drawn once on the right of the pair, with its ticks and its numbers.
+    ggplot2::scale_y_continuous(position = "right", limits = yr, breaks = seq(-15, 15, 5),
       labels = msp_sparse_labels(c(-15, 0, 15))) +
-    ggplot2::scale_y_continuous(breaks = breaks, labels = msp_sparse_labels(labelled)) +
-    # Two-line axis titles, the form 5F beside it uses: at 9 pt the one-line titles are wider than
-    # the 155 pt page, and the bold keyword on its own line is the first-submission idiom.
-    ggplot2::labs(x = msp_axis_title("FCG", "sex \u00d7 zone interaction (t-value)", second_line = TRUE),
-      y = msp_axis_title(y_bold, "zonation (t-value)", second_line = TRUE), caption = key) +
+    # Each strip names its own contrast; the word they share is the axis title under both of them.
+    ggplot2::labs(x = "zonation (t-value)",
+      # Three lines, not two: rotated against a 155 pt page the plots are about 100 pt tall, and
+      # "sex x zone interaction (t-value)" is half as long again as that, so on two lines the title
+      # runs off the top of the panel and is cut.
+      y = msp_axis_title("FCG", "sex \u00d7 zone<br>interaction (t-value)", second_line = TRUE),
+      caption = key) +
     msp_theme(size = HZ_TITLE_PT) +
     msp_markdown_titles() +
     ggplot2::theme(axis.text = ggplot2::element_text(size = HZ_TYPE_PT, colour = "black"),
+      strip.background = ggplot2::element_blank(), strip.placement = "outside",
+      strip.text.x = ggtext::element_markdown(size = HZ_TITLE_PT,
+        margin = ggplot2::margin(1.1, 0, 0, 0, "mm")),
+      panel.spacing.x = grid::unit(4.2, "mm"),
+      axis.title.x = ggtext::element_markdown(size = HZ_TITLE_PT,
+        margin = ggplot2::margin(0.4, 0, 0, 0, "mm")),
+      axis.title.y.right = ggtext::element_markdown(size = HZ_TITLE_PT, angle = -90,
+        lineheight = 1.05, margin = ggplot2::margin(0, 0, 0, 1.1, "mm")),
       plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0.5,
-        margin = ggplot2::margin(1, 0, 0, 0)),
-      plot.caption.position = "plot", plot.margin = ggplot2::margin(2, 2, 1, 1, "mm"))
+        margin = ggplot2::margin(2.2, 0, 0, 0, "mm")),
+      plot.caption.position = "plot", plot.margin = ggplot2::margin(2, 1, 1, 1, "mm"))
 }
 
-hz_panels <- function(rest, reps, fig5, fig5v, prog, outdir) {
+hz_panels <- function(fig5, fig5v, prog, outdir) {
   suppressPackageStartupMessages(library(ggplot2))
   # fcgl_theme.R sets FCGL_FIGDIR and then sources fcgl_paths.R in the global
   # environment, so it has to be sourced globally too, as the figure scripts do.
@@ -182,73 +201,22 @@ hz_panels <- function(rest, reps, fig5, fig5v, prog, outdir) {
   save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = msp_reference_lines_on_top(p),
     width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
 
-  # 5G and 5H are main-figure panels, so they follow the first-submission panels of Figure 5 (msp_theme:
-  # 8 pt titles with a bold keyword, 6.4 pt ticks, 7 pt labels, no legend keys). S8E stays in fcgl_theme_supp.
+  # 5G is a main-figure panel, so it follows the first-submission panels of Figure 5 (msp_theme:
+  # titles with a bold keyword, sparse ticks, no legend keys). S8E stays in fcgl_theme_supp.
   source("scripts/reports/manuscript_panel_io.R", local = TRUE)
   font <- manuscript_panel_font
   minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE))
 
-  ## 5G - the zonation equivalent of Figures 1C and 2D: FCG versus male gonadectomy.
-  # The y axis is GDX versus sham in males, from the rule-B vehicle fit (22 mice), which is the fit
-  # every sham-versus-gonadectomy contrast of this paper is taken from since 705b1d5. 153 of the
-  # 173 Figure 5 genes are testable there, against 160 in the 38-mouse hormone fit 5H uses.
-  save(hz_scatter(fig5v$genes, fig5v$summary, "zon_m_gdx", "GDX",
-      breaks = seq(-4, 6, 2), labelled = c(-4, 0, 6), panel = "5G", font = font),
-    "Figure5G.pdf", HZ_SCATTER_MM, HZ_SCATTER_MM)
-
-  ## 5H - the same genes with testosterone replacement on y. Unchanged.
-  save(hz_scatter(fig5$genes, fig5$summary, "zon_m_testo", "GDX + T",
-      breaks = -4:4, labelled = c(-4, 0, 2), panel = "5H", font = font),
-    "Figure5H.pdf", HZ_SCATTER_MM, HZ_SCATTER_MM)
-
-  ## 5I - restoration of the sham zonation sex axis (5G until 24 December 2026)
-  r <- rest[rest$contrast %in% names(HZ_LABELS), ]
-  sex_strip <- c(Males = sprintf("<span style='color:%s'>**Male**</span>", HZ_SEX_COLS[["male"]]),
-    Females = sprintf("<span style='color:%s'>**Female**</span>", HZ_SEX_COLS[["female"]]))
-  r$sex <- factor(ifelse(substr(r$contrast, 5L, 5L) == "m", "Males", "Females"), levels = c("Males", "Females"))
-  r$lab <- factor(HZ_LABELS[r$contrast], levels = rev(unique(HZ_LABELS)))
-  r$dir <- ifelse(r$rho_with_sex > 0, "male", "female")
-  m <- reps[reps$contrast %in% names(HZ_LABELS), ]
-  stopifnot(setequal(m$contrast, r$contrast))
-  m$sex <- r$sex[match(m$contrast, r$contrast)]
-  m$lab <- factor(HZ_LABELS[m$contrast], levels = levels(r$lab))
-  m$dir <- ifelse(m$rho_with_sex > 0, "male", "female")
-  # The "Towards male" heading of the per cent column is set in the male blue, so that it keys the
-  # blue of the dots without a legend; red dots are the other end of the paper's own sex pair.
-  # James, 24 December 2026: "can you pls rotate 5G by 90 degrees to match 5H". The panel is turned a
-  # quarter turn, not restyled: the four arms run left to right in the order they used to run top to
-  # bottom, rho is now the vertical axis as it is in 5H, and the per cent read-out sits above each arm
-  # and the "Towards male" note becoming a caption in the male blue. The sex strips move from the left to
-  # the top, which is where 5H's own key sits, so the two panels are read the same way round.
-  r$lab <- factor(as.character(r$lab), levels = rev(levels(r$lab)))
-  m$lab <- factor(as.character(m$lab), levels = levels(r$lab))
-  g <- ggplot(r, aes(lab, rho_with_sex)) +
-    geom_hline(yintercept = 0, linewidth = 0.25, linetype = "dashed") +
-    geom_point(data = m, aes(colour = dir), size = 1.35, alpha = 0.8, stroke = 0,
-      position = position_jitter(width = 0.12, height = 0, seed = 1)) +
-    geom_errorbar(aes(ymin = rho_with_sex, ymax = rho_with_sex), width = 0.55, linewidth = 0.6, colour = "black") +
-    geom_text(aes(y = 1.06, label = sprintf("%.0f%%", pct_towards_male)), vjust = 0,
-      family = font, size = HZ_TYPE_PT, size.unit = "pt") +
-    facet_grid(. ~ sex, labeller = as_labeller(sex_strip)) +
-    scale_colour_manual(values = HZ_SEX_COLS, guide = "none") +
-    scale_y_continuous(breaks = c(-1, -0.5, 0, 0.5, 1), labels = msp_sparse_labels(c(-1, 0, 1))) +
-    labs(y = msp_axis_title("Zonation", "sex bias restored (\u03c1)", second_line = TRUE), x = NULL,
-      # Rotated, the old "Towards male" heading would sit on the sex strips, so it becomes a caption
-      # set in the male blue, which is how 5H carries its own key and keeps both panels legend-free.
-      caption = sprintf("<span style='color:%s'>Labels, %% of genes towards male</span>",
-        HZ_SEX_COLS[["male"]])) +
-    coord_cartesian(ylim = c(-1, 1), clip = "off") +
-    msp_theme(size = HZ_TITLE_PT) +
-    msp_markdown_titles("y") +
-    theme(axis.ticks.x = element_blank(), axis.line.x = element_blank(),
-      axis.text = element_text(size = HZ_TYPE_PT, colour = "black"),
-      axis.text.x = element_text(size = HZ_TYPE_PT, colour = "black"),
-      strip.text.x = ggtext::element_markdown(size = HZ_TITLE_PT),
-      strip.placement = "outside", strip.background = element_blank(),
-      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0.5, margin = margin(1.5, 0, 0, 0)),
-      plot.caption.position = "plot",
-      panel.spacing.x = unit(2.2, "mm"), plot.margin = margin(3.6, 2, 1, 1, "mm"))
-  save(g, "Figure5I.pdf", msp_page_mm(HZ_PAGE_SUMMARY_PT[["width"]]), msp_page_mm(HZ_PAGE_SUMMARY_PT[["height"]]))
+  ## 5G - the zonation equivalent of Figures 1C and 2D, drawn for both arms of the cohort.
+  # Left, GDX versus sham in males, from the rule-B vehicle fit (22 mice); right, GDX + T versus GDX,
+  # from the rule-A hormone fit (38 mice). 153 of the 173 Figure 5 genes are testable in the vehicle
+  # fit and 160 in the hormone fit, so the two sides are drawn from their own tables and no gene is
+  # carried across the gutter; the counts are the legend's to give.
+  sides <- list(
+    hz_side(fig5v$genes, fig5v$summary, "zon_m_gdx", "**GDX**"),
+    hz_side(fig5$genes, fig5$summary, "zon_m_testo", "**GDX + T**"))
+  save(hz_scatter(sides, breaks = seq(-4, 6, 2), labelled = c(-4, 0, 6), font = font),
+    "Figure5G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
 
   ## S8E - is the Figure 2-3 regulatory programme induced, and is it zonal?
   # One row per contrast, grouped by the sex of the animals. Filled circle, all
@@ -286,5 +254,5 @@ hz_panels <- function(rest, reps, fig5, fig5v, prog, outdir) {
       plot.margin = margin(3, 3, 1, 1, "mm"))
   save(s7e, "FigureS8E.pdf", SUPP$half, 56)
 
-  invisible(c("Figure5G.pdf", "Figure5H.pdf", "Figure5I.pdf", "FigureS8E.pdf"))
+  invisible(c("Figure5G.pdf", "FigureS8E.pdf"))
 }

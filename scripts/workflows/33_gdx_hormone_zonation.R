@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Workflow 33: does gonadal hormone replacement restore the sex-biased liver
-# programmes of this paper? (Manuscript Results sections 3 and 5; Figures 5G,
-# 5H and 5I and Figure S8E.)
+# programmes of this paper? (Manuscript Results sections 3 and 5; Figure 5G and
+# Figure S8E.)
 #
 # The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in
 # eight groups) was profiled with paired pericentral/periportal pseudobulks per
@@ -47,9 +47,9 @@ HZ_HEPS_ROLE <- "gdx_hormone_cell_types"
 # Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
 # a sham-versus-gonadectomy comparison is between VEHICLE animals, for which no
 # hormone was ever intended, so no mouse is excluded for a lost pump. The two
-# vehicle arms of Figure 5I, and the whole of Figure 5G, therefore come from the 22
-# vehicle mice, not from the 38-mouse hormone fit; the hormone arms and Figure 5H
-# stay on the 38-mouse fit (rule A).
+# sham-versus-GDX rows, and with them the left-hand scatter of Figure 5G, therefore
+# come from the 22 vehicle mice, not from the 38-mouse hormone fit; the hormone rows
+# and the right-hand scatter stay on the 38-mouse fit (rule A).
 HZ_VEHICLE_ROLE <- "gdx_zonation"
 HZ_FIG5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
 HZ_FCG_SEX <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
@@ -81,7 +81,7 @@ HZ_CONTRASTS <- c(
 # rho is only meaningful when the contrast and the axis it is measured against
 # come from one model.
 HZ_VEHICLE_CONTRASTS <- HZ_CONTRASTS[c("zon_sham_sex", "zon_m_gdx", "zon_f_gdx")]
-# Which fit each Figure 5I / Table S10c row is taken from.
+# Which fit each zonation_restoration.csv / Table S10c row is taken from.
 HZ_VEHICLE_ROWS <- c("zon_m_gdx", "zon_f_gdx")
 
 # Values held so that a change in the fit is noticed. This workflow is new, so
@@ -162,7 +162,7 @@ hz_restoration <- function(x, reference = "zon_sham_sex", fit = NA_character_, n
   }))
 }
 
-# Figure 5I replicates: the restoration statistic for each mouse of the treated
+# Per-mouse replicates: the restoration statistic for each mouse of the treated
 # group. A mouse's zonation is its own pericentral minus periportal voom
 # log-CPM (both profiles come from the same mouse, so this is paired); its shift
 # is that zonation minus the mean zonation of the comparison group's mice, and
@@ -344,7 +344,7 @@ hz_statistics <- function(f, x, rest, amp, fig5, fv, fig5v) {
     v("fig5_f_testo_rho", f5("zon_f_testo", "rho_with_fcg_interaction"), "imposed by testosterone in gonadectomised females"),
     v("fig5_f_testo_pct", f5("zon_f_testo", "pct_same_direction"), "per cent agreeing in direction"),
     v("fig5_vehicle_testable", f5v("zon_m_gdx", "n_genes"), "rule B: of the Figure 5 genes, those expressed in the vehicle fit"),
-    v("fig5_vehicle_m_gdx_rho", f5v("zon_m_gdx", "rho_with_fcg_interaction"), "Figure 5G: male gonadectomy reverses the FCG zonation axis (rule B)"),
+      v("fig5_vehicle_m_gdx_rho", f5v("zon_m_gdx", "rho_with_fcg_interaction"), "Figure 5G left: male gonadectomy reverses the FCG zonation axis (rule B)"),
     v("fig5_vehicle_m_gdx_pct", f5v("zon_m_gdx", "pct_same_direction"), "per cent still agreeing in direction"))
 }
 
@@ -406,7 +406,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
 
   # Table S10c carries both fits, identified by `fit`: the whole 38-mouse
   # hormone fit (rule A) and the 22-vehicle-mouse fit (rule B) the two
-  # sham-versus-GDX rows of Figure 5I, and the whole of Figure 5G, are read from.
+  # sham-versus-GDX rows, and the left-hand scatter of Figure 5G, are read from.
   flat <- function(z, fit) do.call(rbind, lapply(colnames(z$t), function(k) data.frame(
     fit = fit, contrast = k, gene = rownames(z$t), logFC = z$logFC[, k], t = z$t[, k], adj.P.Val = z$FDR[, k])))
   long <- rbind(flat(x, "hormone_38"), flat(xv, "vehicle_22"))
@@ -433,7 +433,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
   if (panels) {
     dir.create(file.path(staging, "panels"), showWarnings = FALSE)
     source("scripts/core/hormone_zonation_panels.R", local = TRUE)
-    hz_panels(rest, reps, fig5, fig5v, prog, file.path(staging, "panels"))
+    hz_panels(fig5, fig5v, prog, file.path(staging, "panels"))
   }
   paths <- c(file.path(CTC_ROOT, HZ_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),
     file.path(CTC_ROOT, HZ_VEHICLE_ROLE, c("counts.csv", "profiles.csv", "manifest.json")),

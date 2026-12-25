@@ -5,7 +5,7 @@
     "2": "ABCDEFGHIJK",
     "3": "ABCDEFGHIJKL",
     "4": "ABCDEFGHIJ",
-    "5": "ABCDEFGHI",
+    "5": "ABCDEFG",
     "6": "ABCDEFGHIJK",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
@@ -3933,55 +3933,11 @@
       "assets": [
         "docs/workflow_plans/33_gdx_hormone_zonation.md",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_replication.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
-      ],
-      "note": "The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\" (James, 24 December 2026: \"We should start simple with the zonation equivalent of 1C and 2D\"). One point per Figure 5 / Table S13 gene, the FCG sex × zone interaction on x and zonation in gonadectomised versus sham MALES on y. Removing the testes reverses the axis: ρ = −0.54 and only 24% of the genes still move the way the FCG interaction does, so the cloud falls from upper left to lower right as it does in 1C and 2D. The y axis is the rule-B vehicle fit (22 mice), where 153 of the 160 Figure 5 genes of 5H are testable, because every sham-versus-gonadectomy contrast of this paper has been fitted on the vehicle animals since 705b1d5; 5H beside it is the 38-mouse hormone fit. No statistic crosses the two models. t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. Page 155 x 155 pt, 5H's own page: the old 5G link was 122 x 155 pt, so this one has to be re-placed rather than updated, at 100%."
-    },
-    {
-      "refs": [
-        "Fig5H"
-      ],
-      "sections": [
-        "05"
-      ],
-      "title": "Figure 5 sex-polarised zonation genes in the gonadectomy cohort",
-      "state": "output",
-      "producer": "33",
-      "workflows": [
-        "05",
-        "00c"
-      ],
-      "assets": [
-        "docs/workflow_plans/33_gdx_hormone_zonation.md",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_replication.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "160 of the 173 Figure 5 genes are expressed in the independent wild-type cohort. Their sex-polarised zonation reproduces in the shams and is restored by testosterone. t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped."
-    },
-    {
-      "refs": [
-        "Fig5I"
-      ],
-      "sections": [
-        "05"
-      ],
-      "title": "Hormone replacement and sex-biased zonation",
-      "state": "output",
-      "producer": "33",
-      "workflows": [
-        "00c"
-      ],
-      "assets": [
-        "docs/workflow_plans/33_gdx_hormone_zonation.md",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_restoration.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/TableS10c_hormone_replacement_zonation.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/zonation_amplitude.csv",
-        "data/RNA/cell_type_counts/gdx_hormone_zonation/counts.csv"
-      ],
-      "note": "The restoration summary, 5G until 24 December 2026. Paired pericentral/periportal pseudobulks, blocked on mouse: the 38-mouse hormone cohort for the two hormone arms and all 22 vehicle mice for the two sham-versus-GDX arms (rule B). Each arm's rho is measured against the sham sex axis of its own fit; GDX vs sham reads −0.871 in males and +0.409 in females. 57 genes carry sex-biased zonation in the shams of the 38-mouse fit and 99 in the 22-mouse vehicle fit; testosterone restores it in both sexes, estradiol does not. Global zonation amplitude is unchanged across the eight groups. James, 24 December 2026: \"i really dont like the bottom row ... ideally adding a third panel\". The panel keeps the quarter turn and the dot-per-mouse form of that morning and is only moved to the end of the row and widened from 122 to 190 pt; its arms are now labelled \"GDX\" and \"GDX + T\", the words 5G and 5H use for their own y axes, which lets them sit on one horizontal line instead of standing on end over half the panel. Page 190 x 155 pt: a new link, placed at 100%."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the right; each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. Page 340 x 155 pt: a new link, placed at 100%, replacing the three the row used to hold."
     },
     {
       "refs": [
@@ -4572,10 +4528,10 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "7f6b8193ef14f835b32b4d2b680f45bf09e94de1d0123857c3885375d86a95ac",
-      "30": "7c4f60540a8e1ae7d18f1c754835791742d769708a03c9c05b3d0a431faef92b",
+      "30": "1eb007a4e1c5afe2c42cd0b4cf25b79f2ea385892cc076e3753e575e26c4b413",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "d80538e1960e1723fdff03e3ea1246ea2e92de95a9499771828172b555e723e2",
+      "33": "aca6151f8bbc0f1bbb9eb6d6d77dd98d2bb6ee1e534ea76108eaeae3db3fdafe",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "47a37978b0e4f0ec484967b9fcbbb18a2cbf4ea72a9a6c5238010180e5af0e61",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
