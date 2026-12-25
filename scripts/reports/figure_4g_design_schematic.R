@@ -9,14 +9,19 @@
 # written to results/figure_panels/, linked into Illustrator and never embedded (James, 23 December
 # 2026). Nothing below is traced from the artwork except geometry.
 #
-#   6 cores, 3 mice per sex   Experiment 4 of the MALDI-MSI upload, one tissue-microarray core per mouse,
-#                             read from data/maldi_msi/expt4/samples.csv
-#   PP and PC                 the two FISH zones every ion is summarised over, read from the same
-#                             experiment's core_zone_means.csv rather than typed
+#   the six dots         Experiment 4 of the MALDI-MSI upload, one tissue-microarray core per mouse,
+#                        three mice per sex, read from data/maldi_msi/expt4/samples.csv
+#   PP and PC            the two FISH zones every ion is summarised over, read from the same
+#                        experiment's core_zone_means.csv rather than typed
 #
-# The artwork printed no n at all: the slide carried six coloured sections and nothing said what they
-# were. The six dots are now drawn from the roster itself, one per core and coloured by that core's sex,
-# and the count is written under the slide.
+# The six dots are drawn from the roster itself, one per core and coloured by that core's sex, so the
+# drawing cannot show a section the delivery does not have.
+#
+# NO n IS PRINTED. A "6 cores, 3 mice per sex" line was written under the slide on 25 December 2026 and
+# removed the same day at James's word ("you can delete the text at the bottom of 4G"): the artwork
+# printed no n, and the n belongs in the Figure 4G legend, not on the artboard. The roster is still
+# asserted to be six cores, one per mouse, three mice per sex in fig4g_sections() below, so a changed
+# delivery fails here even though nothing in the panel says the number any more.
 #
 # GEOMETRY, measured from FCGL_Fig4.ai (24 December 2026). The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own and every coordinate below is an artboard
@@ -79,7 +84,6 @@ FIG4G_STEPS <- data.frame(label = c("lipids", "RNA"), x = c(88.680, 131.380), ba
   stringsAsFactors = FALSE)
 FIG4G_READOUT_X <- 158.960
 FIG4G_READOUT_Y <- c(514.970, 523.810)
-FIG4G_COUNT <- c(x = 47.211, baseline = 539.000)          # the new line under the slide
 
 # The two machines, each where FCGL_Fig4.ai puts it. The positions are the placement matrices of the
 # artwork's own rasters, converted to the artboard's top-left origin, so every number below can be read
@@ -153,7 +157,6 @@ fig4g_panel <- function(sections) {
     data.frame(core = rows$core, sex = sex, colour = rows$colour,
       x = FIG4G_SECTION_X[[sex]], y = FIG4G_SECTION_Y, stringsAsFactors = FALSE)
   }))
-  count <- sprintf("%d cores, %d mice per sex", nrow(sections), nrow(sections) / 2L)
   readout <- c("PP lipids", "PC lipids")
 
   right <- FIG4G_PAGE[1L] + FIG4G_PAGE[3L]
@@ -174,11 +177,7 @@ fig4g_panel <- function(sections) {
     "Figure 4G's text stays on its page" =
       FIG4G_SLIDE[["left"]] >= FIG4G_PAGE[1L] &&
       FIG4G_READOUT_X + max(msp_width_pt(readout, FIG4G_TEXT_PT)) <= right &&
-      FIG4G_COUNT[["x"]] + msp_width_pt(count, FIG4G_TEXT_PT) <= right &&
-      min(FIG4G_STEPS$baseline) - cap >= FIG4G_PAGE[2L] &&
-      FIG4G_COUNT[["baseline"]] + .212 * FIG4G_TEXT_PT <= bottom,
-    "Figure 4G's count line runs into the slide" =
-      FIG4G_COUNT[["baseline"]] - cap > FIG4G_SLIDE[["top"]] + FIG4G_SLIDE[["height"]],
+      min(FIG4G_STEPS$baseline) - cap >= FIG4G_PAGE[2L],
     # The two machines are the one thing in the panel that cannot be recomputed, so the geometry they are
     # borrowed into is checked instead: each has to stay on the page, to stand between the arrow that ends
     # before it and the arrow that starts after it, and to hang below the word that names it.
@@ -215,7 +214,6 @@ fig4g_panel <- function(sections) {
     # One section per core, coloured by the sex of the mouse it came from.
     lapply(seq_len(nrow(dots)), function(i)
       s10_circles(dots$x[i], dots$y[i], FIG4G_SECTION_R, fill = dots$colour[i], colour = NA, line = 0)),
-    list(msp_text_pt(FIG4G_COUNT[["x"]], FIG4G_COUNT[["baseline"]], count, FIG4G_TEXT_PT, hjust = 0)),
     list(msp_arrow_pt(FIG4G_ARROWS$x, FIG4G_ARROWS$y, FIG4G_ARROWS$xend, FIG4G_ARROWS$yend,
       FIG4G_RULE_PT, FIG4G_HEAD_PT)),
     # The two machines, each at the place FCGL_Fig4.ai gives it. They go in before the words so that a
