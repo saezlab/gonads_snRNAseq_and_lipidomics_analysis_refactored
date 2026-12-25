@@ -19,7 +19,7 @@ Workbooks were converted to CSV (`sci_metadata.csv`, `Supplementary_file_1.csv`)
 | `ploidy_sorted/` | 2n and 4n nuclei sorted from eight standard-diet mice of `cf453/` | `zonation_score_per_nucleus.csv.gz` (115,800 hepatocyte nuclei), `per_mouse_zonation.csv` (primary, depth-matched and within-fraction scorings), `glul_counts_per_nucleus.csv.gz` (nuclei without a count left out), `zonation_score_marker_detection.csv`, `sex_assignment.csv` | Figure S19E |
 
 `ploidy_sorted/` was added on 25 December 2026 as byte copies of the Workflow 00g
-outputs in `fcgl_paper/ploidy_sci/` (run of the same day, after commit `7ba95b5`).
+outputs in `fcgl_paper/misc/data/ploidy_sci/` (run of the same day, after commit `7ba95b5`).
 `mouseN` there is `cf453-N` here (confirmed by James, 25 December 2026); the recorded sexes of
 all eight agree, and the sample sheets of the sort name the same B6 × CAST_EiJ cross.
 

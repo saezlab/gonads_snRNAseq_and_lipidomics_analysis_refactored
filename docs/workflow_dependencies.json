@@ -491,11 +491,11 @@
         {
           "name": "Sorted-ploidy objects, sex calls, QC and per-fraction zonation",
           "paths": [
-            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/{imported_uncapped,imported,filtered,clustered,doubletless,annotated}.rds",
-            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment.csv",
-            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment_per_run.csv",
-            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/cell_type_by_library.csv",
-            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/ploidy_pseudobulks.rds"
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/{imported_uncapped,imported,filtered,clustered,doubletless,annotated}.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/sex_assignment.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/sex_assignment_per_run.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/cell_type_by_library.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/ploidy_pseudobulks.rds"
           ],
           "registry_keys": [],
           "mode": "all"

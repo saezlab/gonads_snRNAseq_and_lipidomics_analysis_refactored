@@ -80,7 +80,7 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 library(scir)

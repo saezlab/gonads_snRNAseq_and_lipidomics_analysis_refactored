@@ -32,7 +32,7 @@ suppressPackageStartupMessages({
 set.seed(123)
 
 cf_file <- "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/xi/cf453_sci/Hep.rds"
-out     <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/cf453_reference"
+out     <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/cf453_reference"
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 
 # The eight sorted animals, by their cf453 number.
