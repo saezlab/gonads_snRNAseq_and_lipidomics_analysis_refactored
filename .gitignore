@@ -195,3 +195,8 @@ scripts/james/
 # Public GEO workbooks for Workflow 25: fetched with --fetch, verified against
 # docs/provenance/gh_stat5_public_tables.csv, never committed.
 /data/RNA/public_gh_stat5/
+
+# refresh_doc_figures.py writes its request list and a .notes.json sidecar beside it
+# (default --out refresh_requests.json). They are per-run artefacts, not state to keep.
+/refresh_requests.json
+/refresh_requests.notes.json

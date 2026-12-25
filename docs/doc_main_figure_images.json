@@ -3,17 +3,17 @@
  "dropbox": "dropbox:postdoc/manuscripts/ms_fourcoregenotypesliver/fcgl_firstsubmission/resubmission/Figures",
  "figures": {
   "1": {
-   "height_pt": 572.16,
+   "height_pt": 574.17,
    "legend": "Figure 1: Gonadal hormones shape sex differences in hepatic lipid composition",
-   "objectId": "kix.j77qr3w9sj11",
+   "objectId": "kix.8wnrf25iwrba",
    "png": "FCGL_Fig1.png",
    "png_px": [
     2475,
-    3138
+    3149
    ],
-   "png_sha256": "ed9120ceb1117bcba8522e42d5f6a929d93d6cd6bca213964c5e0f0fc3d3f726",
-   "pushed_at": "2026-12-24T22:35:29+01:00",
-   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
+   "png_sha256": "aca7c53f375f82abceff0c3c185b95ebff4c9b3c775be7bf3d8d6c333db7bf48",
+   "pushed_at": "2026-12-25T01:22:23+01:00",
+   "pushed_revision": "AIABs5_czZHJgcq4mE1QwBDfIdnLpIeobs14ENNK_FQ5MRDd-tJXLWriXD1Vrns8xNqHJLrbb1N98biqcri3Kkkn73G9BksV2RkDxTeHZrGD",
    "url": "https://www.dropbox.com/scl/fi/4ia3w44vwzjbpbab3pmeh/FCGL_Fig1.png?rlkey=xwtnep8f9iy20ej0gkmv5xut5&raw=1",
    "width_pt": 451.2756
   },
@@ -26,26 +26,26 @@
     2459,
     3117
    ],
-   "png_sha256": "066231a4dd62cce5d6d104014c76b5ffc7b0a836eb77830f59bd17ed153218c5",
-   "pushed_at": "2026-12-24T22:35:29+01:00",
-   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
+   "png_sha256": "95858ebe96b7a1de0835e65b8f75c6bbe008e7215fe19d3d40f3a9ddb5365693",
+   "pushed_at": "2026-12-25T01:22:24+01:00",
+   "pushed_revision": "AIABs5_czZHJgcq4mE1QwBDfIdnLpIeobs14ENNK_FQ5MRDd-tJXLWriXD1Vrns8xNqHJLrbb1N98biqcri3Kkkn73G9BksV2RkDxTeHZrGD",
    "url": "https://www.dropbox.com/scl/fi/absrs0bmo7vs4ate0jckv/FCGL_Fig2.png?rlkey=igh9ykfljwaexrd3q0gkqu1zz&raw=1",
    "width_pt": 451.2756
   },
   "3": {
-   "height_pt": 531,
+   "height_pt": 523.39,
    "legend": "Figure 3: Gonadal sex couples hepatocyte gene expression to lipid content",
-   "objectId": "kix.v9pkn1xpypku",
+   "objectId": "kix.m60muuffrx3b",
    "png": "FCGL_Fig3.png",
    "png_px": [
-    2455,
-    2888
+    2478,
+    2874
    ],
-   "png_sha256": "d2a03648f36eac27f8a7a251f893d7a7064ff8d432b4ea65e4bb8d0dfb9f6698",
-   "pushed_at": "2026-12-24T22:35:30+01:00",
-   "pushed_revision": "AIABs58CxMEggYOdI72gLYuYVkWAH49roOlFL4EHgKtAN7cpPxeM2KTNGOn_26VnpDd_JizW5UgyzEuyqkdBDJWaCShIJbI6LcVOEINR_t15",
+   "png_sha256": "7a1e846616ae89ac460e7fc84fbbfc826f3a252253950155cc573a93352c7cf4",
+   "pushed_at": "2026-12-25T01:43:35+01:00",
+   "pushed_revision": "AIABs5_G6M6xXIichSCbG1Hz-lSM32mE6Bm5ZDaJY7O_5iRkZ58XzCHrn4MmomOI-j-_i91ujyRwKXT6UDZjVkmcdugQg1vGuE06eK6UV_jc",
    "url": "https://www.dropbox.com/scl/fi/7fz3kbitv0i3y57g73wzc/FCGL_Fig3.png?rlkey=4pqjdwpwdrrmzmzh7t12a0q8k&raw=1",
-   "width_pt": 451.2756
+   "width_pt": 451.2755
   },
   "4": {
    "height_pt": 558,
@@ -63,17 +63,17 @@
    "width_pt": 451.2756
   },
   "5": {
-   "height_pt": 440,
+   "height_pt": 462.19,
    "legend": "Figure 5: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
-   "objectId": "kix.570fosifj497",
+   "objectId": "kix.gs02f7lzdr4b",
    "png": "FCGL_Fig5.png",
    "png_px": [
     2440,
-    2379
+    2499
    ],
-   "png_sha256": "293222db1c149bae5db24a92ed28acb30bf091161e248183db6a97092c6eb168",
-   "pushed_at": "2026-12-24T18:03:34+01:00",
-   "pushed_revision": "AIABs5_c4oFj9EkHQOAjPWEMkPOsffMGLVu6_AzMgb1_pf4l7jNDkgFwzUxhfug4QeNaqGlfAdwZuXaKN_v3e9DPPCafzupcn5Zz0W04u2lN",
+   "png_sha256": "1c974b242a4e9b8e3fc984ec1e9ba008bee99f3b50476589029cc8a84a7eda35",
+   "pushed_at": "2026-12-25T01:48:56+01:00",
+   "pushed_revision": "AIABs5_VwFCA-8bkXalo8W7H9oA69F3PiYouA1njpwEFLiDt4zG5uqZx2T_e86jOdUyPoY4dOdpWaP5LJgtAeZKr2i0iLojtJaCffNiU8Zrw",
    "url": "https://www.dropbox.com/scl/fi/yl8h6bfblpslkvblvr9zp/FCGL_Fig5.png?rlkey=mk63cj9f4h9qtgmwf19cesc51&raw=1",
    "width_pt": 451.2756
   },
@@ -86,9 +86,9 @@
     2502,
     3240
    ],
-   "png_sha256": "f30e36f067f0e7447a4b9d18ed1417017da1b0882fd4277b4608b8bf21e55f92",
-   "pushed_at": "2026-12-24T21:15:07+01:00",
-   "pushed_revision": "AIABs5_II-q4eokgywFPoK8bCK6a1oXWAkUOBhmTdvRCa4ZSuyj0W1F_rC8R2zWFBwwPYTWtGIK4_Hddu7bZR1wyVejoNtbAZMLWhpkdhuJT",
+   "png_sha256": "f967439757896bd3e4210b259b2217004b0021099bc774e2f109632b0643cfbf",
+   "pushed_at": "2026-12-25T01:45:34+01:00",
+   "pushed_revision": "AIABs598kDyHTIHlsk38sMgbGfLpgbLIpKKvKWFZ3G2Mq-RKvntGi_8vkDMq2RGMvaMNKEuK-V19ib_5hkhBeifOvQrCAE7YHxHpsC_skcD5",
    "url": "https://www.dropbox.com/scl/fi/xrqbf8rz5p2jiiujp3ptq/FCGL_Fig6.png?rlkey=189ibis5brwdrp9wdp5sghxe4&raw=1",
    "width_pt": 451.2789
   }
