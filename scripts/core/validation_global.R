@@ -25,6 +25,18 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
   }
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   fig3fg_write(panels, output)
+  # The shipped fig3fg_matched/ directory has carried an input_sha256.csv since it was
+  # first promoted, but nothing wrote one, so it drifted from its inputs unnoticed for
+  # three days (25 December 2026 repo check). Written here, from the two paths this
+  # function opened, so a stale ledger cannot survive a re-run again.
+  utils::write.csv(data.frame(
+    role = c("Saved siRNA moderated t-statistics", "Saved hepatocyte gene-lipid correlations"),
+    path = inputs,
+    bytes = file.size(inputs),
+    sha256 = vapply(inputs, digest::digest, character(1L), file = TRUE, algo = "sha256",
+                    USE.NAMES = FALSE)),
+    file.path(output, "input_sha256.csv"), row.names = FALSE, quote = FALSE)
+  invisible(output)
 }
 
 # The 23 April 2025 transfection lipids in the historical wide layout ("Metabolite name", then one
