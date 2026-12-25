@@ -190,7 +190,8 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     do.call(rbind, lapply(c("fish_zone", "maldi_zone"), function(column) {
       tab <- table(ifelse(part$tissue_pixel == 1, part[[column]], "Excluded"))
       data.frame(core = core, sex = samples$sex[samples$core == core], pixel_column = column, zone = names(tab),
-        pixels = as.integer(tab), taurocholate_display_max = unname(stats::quantile(part[[MALDI_TAUROCHOLATE_COLUMN]], .995)),
+        pixels = as.integer(tab), taurocholate_display_max = unname(stats::quantile(part[[MALDI_TAUROCHOLATE_COLUMN]],
+          MALDI_TAUROCHOLATE_DISPLAY_QUANTILE)),
         pixel_input = pixel_input4)
     }))
   }))
