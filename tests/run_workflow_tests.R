@@ -45,18 +45,20 @@ run_workflow <- function(workflow_num, workflow_path, workflow_name) {
   cat("Running workflow...\n")
   start_time <- Sys.time()
 
-  # Capture both errors AND warnings
+  # Collect warnings and let the workflow run on. A warning handler in tryCatch() would leave source() at the first
+  # warning, and the unfinished workflow would count as a success.
+  warnings_seen <- character()
   result <- tryCatch({
     # Suppress verbose output but capture any errors
-    suppressMessages({
+    withCallingHandlers(suppressMessages({
       source(workflow_path, local = new.env(), echo = FALSE, print.eval = FALSE)
+    }), warning = function(w) {
+      warnings_seen <<- c(warnings_seen, conditionMessage(w))
+      invokeRestart("muffleWarning")
     })
-    list(success = TRUE, error = NULL, warning = NULL)
+    list(success = TRUE, error = NULL)
   }, error = function(e) {
-    list(success = FALSE, error = e$message, warning = NULL)
-  }, warning = function(w) {
-    # Continue execution but note warning
-    list(success = TRUE, error = NULL, warning = w$message)
+    list(success = FALSE, error = conditionMessage(e))
   })
 
   end_time <- Sys.time()
@@ -66,8 +68,8 @@ run_workflow <- function(workflow_num, workflow_path, workflow_name) {
 
   if (result$success) {
     cat("✓ Workflow completed successfully\n")
-    if (!is.null(result$warning)) {
-      cat("  ⚠ Note: Warnings were generated (check workflow output)\n")
+    if (length(warnings_seen)) {
+      cat(sprintf("  ⚠ Note: %d warnings, the first: %s\n", length(warnings_seen), warnings_seen[1]))
     }
   } else {
     cat("✗ Workflow FAILED with error:\n")
@@ -93,7 +95,7 @@ results <- list()
 
 results$wf01 <- run_workflow(
   1,
-  "workflows/01_data_preparation_qc.R",
+  "scripts/workflows/01_data_preparation_qc.R",
   "Data Preparation & QC"
 )
 
@@ -112,7 +114,7 @@ if (results$wf01) {
 
 results$wf02 <- run_workflow(
   2,
-  "workflows/02_fcg_pseudobulk_analysis.R",
+  "scripts/workflows/02_fcg_pseudobulk_analysis.R",
   "FCG Pseudobulk RNA-seq Analysis"
 )
 
@@ -185,7 +187,7 @@ if (results$wf02) {
 
 results$wf03 <- run_workflow(
   3,
-  "workflows/03_fcg_lipidomic_analysis.R",
+  "scripts/workflows/03_fcg_lipidomic_analysis.R",
   "FCG Lipidomic Analysis"
 )
 
@@ -247,7 +249,7 @@ if (results$wf03) {
 
 results$wf04 <- run_workflow(
   4,
-  "workflows/04_mofa_integration.R",
+  "scripts/workflows/04_mofa_integration.R",
   "MOFA Multi-Omic Integration"
 )
 
@@ -265,7 +267,7 @@ if (results$wf04) {
 
 results$wf05 <- run_workflow(
   5,
-  "workflows/05_zonation_analysis.R",
+  "scripts/workflows/05_zonation_analysis.R",
   "Zonation-Specific Analysis"
 )
 
@@ -281,7 +283,7 @@ if (results$wf05) {
 
 results$wf06 <- run_workflow(
   6,
-  "workflows/06_structural_analysis.R",
+  "scripts/workflows/06_structural_analysis.R",
   "Lipid Structural Analysis"
 )
 
@@ -329,3 +331,4 @@ if (n_fail == 0) {
 
 cat("\n")
 cat("================================================================================\n\n")
+if (n_fail > 0) stop(n_fail, " of ", n_total, " workflows failed", call. = FALSE)

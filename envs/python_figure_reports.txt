@@ -1,0 +1,27 @@
+# Python packages for the figure-assembly reports.
+#
+#   python -m venv .venv && . .venv/bin/activate
+#   pip install -r envs/python_figure_reports.txt
+#
+# Used by scripts/reports/assemble_supplementary_figures.py and
+# scripts/reports/assemble_manuscript_figures.py.
+#
+# pypdf 6 and 7 added parsing budgets that our own panels trip. Measured on
+# 23 December 2026: with pypdf 7.4.2 the supplementary assembly died in its
+# first merge_transformed_page() with
+#
+#   pypdf.errors.LimitReachedError: Reached maximum number of tokens per stream
+#
+# raised by _check_limits() in pypdf/generic/_data_structures.py. The staging
+# directory is a TemporaryDirectory, so the failed run left the published
+# folder alone. assemble_supplementary_figures.py now raises those budgets at
+# import, through pypdf.overwrite_configuration(), and 6.x and 7.x assemble all
+# 26 pages again; keep that block.
+#
+# The pages committed on 24 December 2026 were built with pypdf 7.4.0, which is
+# what the analysis machine has, and two consecutive builds were byte-identical.
+# Whether 5.4.0 and 7.4.0 write byte-identical files has not been measured, so a
+# rebuild on a different pypdf may well change the bytes without changing the
+# page: compare the rendered pages, not the file hashes.
+pypdf>=5.4.0
+reportlab==5.1.3

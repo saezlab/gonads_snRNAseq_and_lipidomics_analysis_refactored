@@ -23,11 +23,20 @@
 ### Fig. S1 - Lipidomic PCA by chromosomal sex (S1A) ###
 #
 # Same PCA as the 1B section (copied so this section runs on its own): log2 of
-# Lipid_data_file_JPC_cleaned.csv, the 43 mice that also have snRNA-seq,
-# prcomp(center = TRUE, scale. = FALSE) on all 1,254 lipids, as in Aurelien's
+# fcg_liver_csb126_matrix.csv, the 43 mice that also have snRNA-seq,
+# prcomp(center = TRUE, scale. = FALSE) on all 1,069 lipids, as in Aurelien's
 # workflow 03 (step 2, nicePCA; his pca/pca_lipidomic_chromosomal_sex.pdf).
-# PC1 38.37%, PC2 15.84%. Colour = chromosomal sex: red = XX (21 mice:
+# PC1 39.16%, PC2 15.69%. Colour = chromosomal sex: red = XX (21 mice:
 # XXO + XXT), blue = XY (22 mice: XYO + XYT). All 43 mice drawn.
+#
+# 2026-12-23: every lipid-matrix read in this file was repointed from the
+# superseded data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features)
+# to the canonical data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# (1,069 features), the matrix the 22 December deduplication (Workflow 49) made
+# canonical and that every saved result is now fitted on. The two files have the
+# same layout, so only the path changed; every count in this file was
+# re-measured on the new matrix. The PCA previously gave PC1 38.37%,
+# PC2 15.84% on the 1,254 features.
 
 ## ---- locate this script's own directory ------------------------------------
 ## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
@@ -52,7 +61,7 @@ library(ggtext)
 repo_s1a <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lips1a <- as.data.frame(read_csv(file.path(repo_s1a, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lips1a <- as.data.frame(read_csv(file.path(repo_s1a, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lips1a) <- lips1a[["Unnamed: 0"]]
 lips1a <- log2(as.data.frame(t(lips1a[, -1])))
 names(lips1a) <- gsub("-", "_", gsub("-0", "-", names(lips1a)))
@@ -64,12 +73,12 @@ names(metas1a)[1] <- "sample"
 rna_mice_s1a <- unique(gsub("-", "_", read.csv(file.path(repo_s1a, "data/RNA/meta_data_df.csv"))$sample_name))
 lips1a <- lips1a[, colnames(lips1a) %in% rna_mice_s1a & colnames(lips1a) %in% metas1a$sample]
 metas1a <- metas1a[match(colnames(lips1a), metas1a$sample), ]
-stopifnot(ncol(lips1a) == 43, nrow(lips1a) == 1254, all(is.finite(as.matrix(lips1a))))
+stopifnot(ncol(lips1a) == 43, nrow(lips1a) == 1069, all(is.finite(as.matrix(lips1a))))
 
 ## ---- PCA (nicePCA: centred, not scaled) ----
 pcas1a <- prcomp(t(lips1a[complete.cases(lips1a), ]), center = TRUE, scale. = FALSE)
 expls1a <- 100 * pcas1a$sdev^2 / sum(pcas1a$sdev^2)
-stopifnot(round(expls1a[1], 2) == 38.37, round(expls1a[2], 2) == 15.84)
+stopifnot(round(expls1a[1], 2) == 39.16, round(expls1a[2], 2) == 15.69)
 
 ds1a <- data.frame(
   sample = colnames(lips1a),
@@ -113,14 +122,16 @@ ggsave(
 
 ### Fig. S1 - Lipid volcano XY vs XX (S1B) ###
 #
-# limma, chromosomal sex XY vs XX (43 mice, all 1,254 lipids), from Aurelien's
+# limma, chromosomal sex XY vs XX (43 mice, all 1,069 lipids), from Aurelien's
 # ttop_full_list.RData (workflow 03, step 3), element "XY vs XX". Sign checked
 # below on the raw data: logFC correlates positively with mean(XY) - mean(XX)
-# (positive = higher in XY). No lipid reaches FDR < 0.05 (smallest FDR 0.857),
+# (positive = higher in XY). No lipid reaches FDR < 0.05 (smallest FDR 0.739),
 # so, as the legend describes, points are coloured by NOMINAL p < 0.05 (red:
 # higher in XX, blue: higher in XY) and the y axis is -log10(nominal p); dashed
-# line = p 0.05. 34 of 1,254 lipids (2.7%) are nominally significant, fewer
+# line = p 0.05. 33 of 1,069 lipids (3.1%) are nominally significant, fewer
 # than the 5% expected by chance. (Earlier version: y = -log10(FDR), all grey.)
+# On the superseded 1,254-feature matrix this was 34 of 1,254 (2.7%), smallest
+# FDR 0.857; the manuscript's "2.7%" is this number and now reads 3.1%.
 
 library(dplyr)
 library(readr)
@@ -136,10 +147,10 @@ load(file.path(repo_s1b, "results/current/01_gonadal_sex_and_hepatic_lipid_homeo
 tts1b <- env_s1b$ttop_full_list[["XY vs XX"]][["XY vs XX"]]
 rm(env_s1b)
 tts1b <- tts1b[complete.cases(tts1b), ]
-stopifnot(nrow(tts1b) == 1254, sum(tts1b$adj.P.Val < 0.05) == 0)
+stopifnot(nrow(tts1b) == 1069, sum(tts1b$adj.P.Val < 0.05) == 0)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1b <- as.data.frame(read_csv(file.path(repo_s1b, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+raw_s1b <- as.data.frame(read_csv(file.path(repo_s1b, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1b) <- raw_s1b[["Unnamed: 0"]]
 raw_s1b <- log2(as.data.frame(t(raw_s1b[, -1])))
 names(raw_s1b) <- gsub("-", "_", gsub("-0", "-", names(raw_s1b)))
@@ -159,7 +170,7 @@ tts1b <- tts1b[order(tts1b$col != "ns"), ]
 print(table(tts1b$col))
 cat(sprintf("S1B: %d / %d lipids nominal p < 0.05 (%.1f%%); max |t| = %.2f\n",
             sum(tts1b$col != "ns"), nrow(tts1b), 100 * mean(tts1b$col != "ns"), max(abs(tts1b$t))))
-stopifnot(sum(tts1b$col != "ns") == 34)
+stopifnot(sum(tts1b$col != "ns") == 33)
 
 xlim_s1b <- ceiling(max(abs(tts1b$logFC))) # 3
 
@@ -238,7 +249,7 @@ plots_s1c <- lapply(seq_len(nrow(panels_s1c)), function(i) {
   st <- stats_s1c %>% filter(contrast == panels_s1c$contrast[i])
   ct <- cor.test(d$x, d$y)
   stopifnot(
-    nrow(d) == 730, !any(duplicated(d$ID)), st$n_lipids == 730,
+    nrow(d) == 699, !any(duplicated(d$ID)), st$n_lipids == 699,
     abs(ct$estimate - st$r) < 1e-12, abs(ct$p.value / st$p_value - 1) < 1e-6,
     all((d$x > 0) == (d$direction == "Testes"))
   )
@@ -299,7 +310,7 @@ ggsave(
   # 48 mm, not 37.4: two scatters, two-line axis titles and a two-line stats
   # block do not fit in 37 mm without the text landing on the data
   width = SUPP$half / 25.4,
-  height = 48 / 25.4,
+  height = 45 / 25.4,   # 48 -> 45 mm on 20 Dec 2026 to free page room for S1I
   units = "in",
   device = cairo_pdf
 )
@@ -341,10 +352,10 @@ tts1d <- env_s1d$ttop_full_list[["XXT vs XXO"]][["XXT vs XXO"]]
 tto_s1d <- env_s1d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_s1d)
 tts1d <- tts1d[complete.cases(tts1d), ]
-stopifnot(nrow(tts1d) == 1254)
+stopifnot(nrow(tts1d) == 1069)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1d <- as.data.frame(read_csv(file.path(repo_s1d, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+raw_s1d <- as.data.frame(read_csv(file.path(repo_s1d, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1d) <- raw_s1d[["Unnamed: 0"]]
 raw_s1d <- log2(as.data.frame(t(raw_s1d[, -1])))
 names(raw_s1d) <- gsub("-", "_", gsub("-0", "-", names(raw_s1d)))
@@ -527,7 +538,7 @@ cols_s1d <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # then squeezed by that factor. No clearance setting can fix that, which is why
 # this panel kept coming back overlapping after the label count was cut.
 w_s1d <- SUPP$half / 25.4
-h_s1d <- 65 / 25.4
+h_s1d <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
 
 ps1d <- ggplot(tts1d, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +
@@ -584,12 +595,13 @@ ggsave(
 ### Fig. S1 - Lipid volcano FCG XY-Testes vs wild-type males (S1E) ###
 #
 # limma, FCG XYT (11 mice) vs wild-type XY males (XYT-WT, 5 mice), from
-# Aurelien's wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv (1,254
+# Aurelien's wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv (1,069
 # lipids). The script that wrote it is not in his repo; recomputing limma
 # (log2 lipids, all 48 lipidomic mice, ~0 + group with the five groups,
 # contrast XYT - XYT-WT) reproduces the saved t values (max difference 8e-14),
 # and logFC = mean(XYT) - mean(XYT-WT) is checked below on the raw data:
-# positive = higher in FCG XYT. 104 lipids have FDR < 0.05.
+# positive = higher in FCG XYT. 90 lipids have FDR < 0.05 (104 on the
+# superseded 1,254-feature matrix).
 # Plotting follows volcano_nice() on FDR, as for S1D: xlimAbs =
 # ceiling(max|logFC|) = 7, vAss = 0.7, threshold curves
 # y = |-log10(0.05) - 1 + x / (x -/+ vAss)|; points coloured (red: higher in
@@ -610,10 +622,10 @@ repo_s1e <- FCGL_REPO
 tts1e <- read.csv(file.path(repo_s1e, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv"),
                   check.names = FALSE)
 tts1e <- tts1e[complete.cases(tts1e), ]
-stopifnot(nrow(tts1e) == 1254, !any(duplicated(tts1e$ID)), sum(tts1e$adj.P.Val < 0.05) == 104)
+stopifnot(nrow(tts1e) == 1069, !any(duplicated(tts1e$ID)), sum(tts1e$adj.P.Val < 0.05) == 90)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1e <- as.data.frame(read_csv(file.path(repo_s1e, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+raw_s1e <- as.data.frame(read_csv(file.path(repo_s1e, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1e) <- raw_s1e[["Unnamed: 0"]]
 raw_s1e <- log2(as.data.frame(t(raw_s1e[, -1])))
 names(raw_s1e) <- gsub("-", "_", gsub("-0", "-", names(raw_s1e)))
@@ -786,7 +798,7 @@ cols_s1e <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # one definition for place_labels() and ggsave(), as for S1D above
 # (was 3.4 x 3.2 in declared against a 2.74 x 2.58 in save)
 w_s1e <- SUPP$half / 25.4
-h_s1e <- 65 / 25.4
+h_s1e <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
 
 ps1e <- ggplot(tts1e, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +
@@ -878,7 +890,7 @@ emit_struct <- data.frame(class = c('SM', 'BMP', 'PG'),
 panels_s1fi <- data.frame(
   panel = c("F", "G", "H", "I"),
   class = c("SM", "BMP", "PG", "TG"),
-  n = c(59, 22, 48, 180)
+  n = c(35, 22, 48, 164)
 )
 
 focus_s1fi <- str_s1fi %>%
@@ -970,6 +982,21 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
     device = cairo_pdf
   )
 }
+
+
+### Fig. S1I - the lipid classes Figure 1D cannot show ###
+
+# This panel has one producer, and it is not this script: it is
+# scripts/reports/saved_panels_lipids.R::msp_sparse_lipid_classes, rendered by
+# render_saved_manuscript_panels.R into results/figure_panels/FigureS1. Drawing it
+# a second time here would give the supplement a version the repository does not
+# make, so the committed panel is copied into the build tree instead. Re-render it
+# there first if it has changed.
+s1i_src <- file.path(repo_s1d, "results/figure_panels/FigureS1/FigureS1I.pdf")
+stopifnot(file.exists(s1i_src))
+stopifnot(file.copy(s1i_src,
+  fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS1I_sparse_lipid_classes.pdf"),
+  overwrite = TRUE))
 
 
 ### Fig. S1 - Assemble full figure (supp_figures/FigureS1.pdf) ###

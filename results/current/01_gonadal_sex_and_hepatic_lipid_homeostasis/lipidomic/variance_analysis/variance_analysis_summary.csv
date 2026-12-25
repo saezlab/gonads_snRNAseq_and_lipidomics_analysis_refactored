@@ -1,24 +1,24 @@
 Metric,Value
 --- LIPID-LEVEL ANALYSIS ---,
-Total lipids analyzed,1254
+Total lipids analyzed,1069
 Ovaries samples (n),21
 Testes samples (n),22
-Mean CV - Ovaries (%),3.724
-Mean CV - Testes (%),3.423
-Median CV - Ovaries (%),3.005
-Median CV - Testes (%),2.611
-Mean CV difference (Testes - Ovaries),-0.301
-Median CV difference (Testes - Ovaries),-0.246
-Paired Wilcoxon p-value,< 2.2e-16
-Paired t-test p-value,1.361e-08
-Lipids with sig. diff. variance (FDR < 0.05),2
+Mean CV - Ovaries (%),3.823
+Mean CV - Testes (%),3.559
+Median CV - Ovaries (%),3.136
+Median CV - Testes (%),2.721
+Mean CV difference (Testes - Ovaries),-0.264
+Median CV difference (Testes - Ovaries),-0.212
+Paired Wilcoxon p-value,5.574e-15
+Paired t-test p-value,9.412e-06
+Lipids with sig. diff. variance (FDR < 0.05),3
   - More variable in Testes,0
-  - More variable in Ovaries,2
+  - More variable in Ovaries,3
 --- CLASS-LEVEL ANALYSIS ---,
 Total lipid classes analyzed,26
-"Mean CV - Ovaries (class-level, %)",2.324
-"Mean CV - Testes (class-level, %)",2.036
-Paired Wilcoxon p-value (class-level),0.1499
-Paired t-test p-value (class-level),0.04047
+"Mean CV - Ovaries (class-level, %)",2.336
+"Mean CV - Testes (class-level, %)",2.067
+Paired Wilcoxon p-value (class-level),0.3032
+Paired t-test p-value (class-level),0.05199
 Classes with sig. diff. variance (FDR < 0.05),1
-Classes with nominal sig. (p < 0.05),2
+Classes with nominal sig. (p < 0.05),1

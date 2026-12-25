@@ -1,0 +1,4 @@
+"primary","rule","estimate","ci_low","ci_high","secondary_estimate","secondary_ci_low","secondary_ci_high","p_raw","q_bh","interval_condition_met","specificity_condition_met","verdict"
+"P1 transcriptome","sign-concordance CI wholly above 0.5 AND rho CI wholly above 0 AND anchors not below background AND BH q <= 0.05",0.559405940594059,0.488023780250551,0.629018630775533,0.126546460983868,-0.0106063927626632,0.263025408399375,0.105370589968901,0.158055884953352,FALSE,TRUE,"not supported"
+"P2 zonation","cameraPR p <= 0.05 AND BH q <= 0.05",NA,NA,NA,0.0661322048913364,-0.0659242044746944,0.212197967607833,0.0253099152730554,0.0759297458191662,TRUE,NA,"partial"
+"P3 lipidome","rho CI wholly above 0 AND BH q <= 0.05",0.220588235294118,-0.325338226409183,0.652177143226307,0.5,0.246510111490575,0.753489888509425,0.411666430497963,0.411666430497963,FALSE,NA,"not supported"

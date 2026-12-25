@@ -1,4 +1,13 @@
 # Relaxed Factor 1 lipid-to-regulatory-PKN mapping
+
+> **The 1,254-feature universe on this page is the frozen pre-deduplication one.**
+> This audit describes the frozen prior-knowledge crosswalk, which is deliberately
+> held at the 1,254-feature lipid panel of 20 November 2026 so that it stays the
+> fixed comparison for the deduplicated MOON refit in
+> `results/causal_modelling/factor1_current/`. The manuscript's lipid panel has had
+> 1,069 features since the 22 December 2026 deduplication (Workflow 49). Checked
+> 25 December 2026; see `scripts/pkn/map_lipids.py` for why the input is not repointed.
+
 This pre-scoring ledger assigns each Factor 1 lipidomic measurement to all
 supported candidate **chemical source nodes** in the directional exploratory
 PKN. It does not change the PKN, choose a mapping draw, aggregate measurements,

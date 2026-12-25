@@ -1,0 +1,22 @@
+sample_id,mouse_id,sex,genotype,group,delivery_class,batch,injection_order
+Pnpla-11_Male-Ctrl,Pnpla-11,male,control,Male-Ctrl,Male-Ctrl,1,3
+Pnpla-13_Female-Ctrl,Pnpla-13,female,control,Female-Ctrl,Female-Ctrl,1,4
+Pnpla-14_Female-KO,Pnpla-14,female,Pnpla3 KO,Female-KO,Female-KO,1,5
+Pnpla-15_Male-Ctrl,Pnpla-15,male,control,Male-Ctrl,Male-Ctrl,1,6
+Pnpla-16_Male-Ctrl,Pnpla-16,male,control,Male-Ctrl,Male-Ctrl,1,7
+Pnpla-17_Female-KO,Pnpla-17,female,Pnpla3 KO,Female-KO,Female-KO,1,8
+Pnpla-18_Female-KO,Pnpla-18,female,Pnpla3 KO,Female-KO,Female-KO,1,9
+Pnpla-19_Female-KO,Pnpla-19,female,Pnpla3 KO,Female-KO,Female-KO,1,10
+Pnpla-20_Female-Ctrl,Pnpla-20,female,control,Female-Ctrl,Female-Ctrl,1,11
+Pnpla-21_Female-Ctrl,Pnpla-21,female,control,Female-Ctrl,Female-Ctrl,1,12
+Pnpla-22_Female-Ctrl,Pnpla-22,female,control,Female-Ctrl,Female-Ctrl,1,13
+Pnpla-26_Female-KO,Pnpla-26,female,Pnpla3 KO,Female-KO,Female-KO,1,14
+Pnpla-27_Female-Ctrl,Pnpla-27,female,control,Female-Ctrl,Female-Ctrl,1,15
+Pnpla-28_Female-KO,Pnpla-28,female,Pnpla3 KO,Female-KO,Female-KO,1,16
+Pnpla-29_Female-KO,Pnpla-29,female,Pnpla3 KO,Female-KO,Female-KO,1,17
+Pnpla-31_Male-Ctrl,Pnpla-31,male,control,Male-Ctrl,Male-Ctrl,1,18
+Pnpla-34_Male-Ctrl,Pnpla-34,male,control,Male-Ctrl,Male-Ctrl,1,19
+Pnpla-4_Female-Ctrl,Pnpla-4,female,control,Female-Ctrl,Female-Ctrl,1,20
+Pnpla-5_Female-KO,Pnpla-5,female,Pnpla3 KO,Female-KO,Female-KO,1,21
+Pnpla-6_Female-KO,Pnpla-6,female,Pnpla3 KO,Female-KO,Female-KO,1,22
+Pnpla-9_Female-Ctrl,Pnpla-9,female,control,Female-Ctrl,Female-Ctrl,1,23

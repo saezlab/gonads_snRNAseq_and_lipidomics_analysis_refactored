@@ -20,10 +20,18 @@
 #
 # PCA of the FCG liver lipidome, recomputed exactly as in Aurelien's workflow
 # 03_fcg_lipidomic_analysis.R (step 2, nicePCA): log2 of
-# Lipid_data_file_JPC_cleaned.csv, samples restricted to the 43 mice that also
+# fcg_liver_csb126_matrix.csv, samples restricted to the 43 mice that also
 # have snRNA-seq (21 ovaries, 22 testes), prcomp(center = TRUE, scale. = FALSE)
-# on all 1,254 lipids. Explained variance must be PC1 38.37%, PC2 15.84%
-# (as printed in his pca/pca_lipidomic_gonadal_type.pdf).
+# on all 1,069 lipids. Explained variance must be PC1 39.16%, PC2 15.69%.
+#
+# 2026-12-23: the input was repointed from the superseded
+# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# (1,069 features), which the 22 December deduplication (Workflow 49) made the
+# matrix every saved result is now fitted on. The two files have the same
+# layout, so only the path changed; every count below was re-measured on the
+# new matrix. The old explained variance was PC1 38.37%, PC2 15.84% (as printed
+# in Aurelien's pca/pca_lipidomic_gonadal_type.pdf, drawn on the 1,254 features).
 # Red = gonadal female (ovaries), blue = gonadal male (testes).
 # The assembled panel's y range (about -13 to 17) hid 3 of the 43 mice
 # (PC2 = 32.3, -23.2, -24.6); here all 43 are drawn. Set crop_to_assembled to
@@ -48,11 +56,16 @@ library(readxl)
 library(ggplot2)
 library(ggtext)
 
+# ggplot2 linewidth -> stroke width in points. R's lwd unit is 1/96 in and ggplot2
+# passes lwd = linewidth * .pt, so one linewidth unit draws .pt * 0.75 = 2.134 pt.
+# Verified against the cairo_pdf output: linewidth 0.3 emits "0.640187 w".
+pt_lw <- function(pt) pt / (.pt * 0.75)
+
 repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip1b) <- lip1b[["Unnamed: 0"]]
 lip1b <- log2(as.data.frame(t(lip1b[, -1])))
 names(lip1b) <- gsub("-", "_", gsub("-0", "-", names(lip1b)))
@@ -64,12 +77,12 @@ names(meta1b)[1] <- "sample"
 rna_mice_1b <- unique(gsub("-", "_", read.csv(file.path(repo_1b, "data/RNA/meta_data_df.csv"))$sample_name))
 lip1b <- lip1b[, colnames(lip1b) %in% rna_mice_1b & colnames(lip1b) %in% meta1b$sample]
 meta1b <- meta1b[match(colnames(lip1b), meta1b$sample), ]
-stopifnot(ncol(lip1b) == 43, nrow(lip1b) == 1254, all(is.finite(as.matrix(lip1b))))
+stopifnot(ncol(lip1b) == 43, nrow(lip1b) == 1069, all(is.finite(as.matrix(lip1b))))
 
 ## ---- PCA (nicePCA: centred, not scaled) ----
 pca1b <- prcomp(t(lip1b[complete.cases(lip1b), ]), center = TRUE, scale. = FALSE)
 expl1b <- 100 * pca1b$sdev^2 / sum(pca1b$sdev^2)
-stopifnot(round(expl1b[1], 2) == 38.37, round(expl1b[2], 2) == 15.84)
+stopifnot(round(expl1b[1], 2) == 39.16, round(expl1b[2], 2) == 15.69)
 
 d1b <- data.frame(
   sample = colnames(lip1b),
@@ -98,8 +111,8 @@ p1b <- ggplot(d1b, aes(x = pc1, y = pc2, colour = gonad)) +
     plot.title.position = "plot",
     axis.title = element_text(size = 9),
     axis.text = element_text(size = 7, colour = "black"),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black")
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black")
   )
 
 ggsave(
@@ -117,13 +130,22 @@ ggsave(
 # x: FCG gonadal sex bias, limma t for Testes vs Ovaries (43 mice; positive =
 #    male/testes-biased). y: male gonadectomy, limma t for castrated vs intact
 #    males (GDX experiment). Both from Aurelien's saved
-#    fcg_gdx_correlation_source.csv (workflow 03, step 4.5), the 730 lipids
+#    fcg_gdx_correlation_source.csv (workflow 03, step 4.5), the 699 lipids
 #    measured in both experiments. Colour = FCG direction (red: t < 0,
 #    ovaries; blue: t > 0, testes).
 # Pearson r and the regression line + 95% band use the raw t values; r must
-# equal fcg_gdx_correlation_statistics.csv (r = -0.718, n = 730). Points with
+# equal fcg_gdx_correlation_statistics.csv (r = -0.718, n = 699). Points with
 # |x| > 20 are drawn at +/-20, as in the assembled panel.
 # Labelled lipids (three per direction) as in the assembled panel.
+#
+# 2026-12-23: the saved source table was refitted on the deduplicated lipidome
+# (Workflow 49, 22 December), so the matched set fell from 730 to 699 lipids; r
+# is unchanged at -0.718. The y range was widened from the assembled panel's
+# (-8, 7.4) to (-11, 7.4) because the refit moved three points below -8, one of
+# them the labelled TG(16:0_15:2_22:6) (gonadectomy t -4.11 -> -10.35); with the
+# old range that point fell outside the panel and place_labels() could not place
+# its label at all. Widening keeps every one of the 699 points visible, as the
+# 1B section already does for the three mice the assembled panel cropped.
 
 library(dplyr)
 library(ggplot2)
@@ -266,7 +288,7 @@ stats_1c <- read.csv(file.path(dir_1c, "fcg_gdx_correlation_statistics.csv")) %>
   filter(contrast == "testes_gonadosectomy")
 r_1c <- cor(d1c$x, d1c$y)
 stopifnot(
-  nrow(d1c) == 730, !any(duplicated(d1c$ID)), stats_1c$n_lipids == 730,
+  nrow(d1c) == 699, !any(duplicated(d1c$ID)), stats_1c$n_lipids == 699,
   abs(r_1c - stats_1c$r) < 1e-12, round(r_1c, 3) == -0.718,
   all((d1c$x > 0) == (d1c$direction == "Testes"))
 )
@@ -290,21 +312,23 @@ cols_1c <- c(Ovaries = "#e54141", Testes = "#4173d8")
 w1c <- 2.45
 h1c <- 2.65
 
-# r annotation: text above the line at the right edge, short leader to the line
-r_x <- 10.8
-r_y <- predict(fit_1c, data.frame(x = r_x))
-
+# r annotation: 23 December 2026, James, "move the r = -0.718 up to a free white
+# space". The correlation is negative, so the cloud runs from upper left to lower
+# right and the top right corner is empty: 0 of the 699 points sit above y = 4.33
+# at x > 5.12, and the angle preference below keeps the red leaders in the upper
+# left. The value sits there on its own - with one series and one line a leader
+# would only cross the white space the value was moved into.
 p1c <- ggplot(d1c, aes(x = xc, y = y)) +
   geom_point(aes(colour = direction), size = 0.75, shape = 16) +
   geom_ribbon(data = line_1c, aes(x = x, ymin = lwr, ymax = upr), inherit.aes = FALSE, fill = "grey50", alpha = 0.5) +
-  geom_line(data = line_1c, aes(x = x, y = fit), inherit.aes = FALSE, colour = "black", linewidth = 0.35) +
-  annotate("segment", x = r_x, y = r_y, xend = 11.8, yend = -1.3, linewidth = 0.3) +
-  annotate("text", x = 20.5, y = -0.75, hjust = 1, vjust = 0.5, size = 8 / .pt, family = "Arial",
+  # trendline at the axis weight (James, 23 December 2026), was 0.35 linewidth = 0.75 pt
+  geom_line(data = line_1c, aes(x = x, y = fit), inherit.aes = FALSE, colour = "black", linewidth = pt_lw(0.2)) +
+  annotate("text", x = 20.0, y = 7.0, hjust = 1, vjust = 1, size = 8 / .pt, family = "Arial",
            label = sprintf("italic(r)~'= %s'", minus(sprintf("%.3f", r_1c))), parse = TRUE) +
   scale_colour_manual(values = cols_1c, guide = "none") +
   scale_x_continuous(breaks = c(-20, 0, 20), labels = minus) +
   scale_y_continuous(breaks = c(-6, 0, 6), labels = minus) +
-  coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-8, 7.4), expand = FALSE, clip = "off") +
+  coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-11, 7.4), expand = FALSE, clip = "off") +
   labs(
     x = "<b>Four Core Genotypes</b><br>gonadal sex bias (t-value)",
     y = "<b>Gonadectomy</b><br>gonadal sex bias (t-value)"
@@ -314,8 +338,8 @@ p1c <- ggplot(d1c, aes(x = xc, y = y)) +
     axis.title.x = element_markdown(size = 9, family = "Arial", lineheight = 1.2, halign = 0.5),
     axis.title.y = element_markdown(size = 9, family = "Arial", lineheight = 1.2, halign = 0.5),
     axis.text = element_text(size = 7.5, colour = "black"),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black"),
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black"),
     plot.margin = margin(4, 6, 4, 4)
   )
 
@@ -327,8 +351,20 @@ lp1c <- place_labels(
   width = w1c, height = h1c, fontsize = 7.5,
   r_in = 0.008, pad_in = 0.008, seg_pad_in = 0.004,
   seg_pts = data.frame(x = 1e6, y = 1e6),
-  # as in the assembled panel: ovary labels up-right, testis labels down-left
-  angles = lapply(lab1c$direction, function(d) if (d == "Ovaries") seq(0, 110, 5) else seq(180, 290, 5))
+  # Leaders point away from the cloud centre. Ovary points sit at x < 0 and testis
+  # points at x > 0, so the assembled panel's sectors (ovary up-right 0-110, testis
+  # down-left 180-290, kept until 2026-12-23) sent every red leader rightward and
+  # every blue leader leftward, and the two colours reached across each other.
+  # Mirroring the same 110-degree spans outward removes that by construction.
+  # place_labels takes the first feasible angle in the list, so order is preference.
+  # The leading block keeps red leaders in the upper half and blue in the lower half,
+  # which is what stops them reaching across each other; the trailing block is a
+  # fallback so a long label (TG(16:0_15:2_22:6)) still has a position rather than
+  # aborting the script.
+  angles = lapply(lab1c$direction, function(d) {
+    if (d == "Ovaries") c(seq(25, 115, 5), seq(120, 160, 5), seq(0, 20, 5))
+    else c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5))
+  })
 )
 lp1c$direction <- lab1c$direction[match(lp1c$label, lab1c$ID)]
 p1c <- p1c +
@@ -357,7 +393,7 @@ ggsave(
 # The 20 classes are those of the class enrichment (ulm, >= 5 lipids;
 # enrichment/lipid_class_enrichment_gonadal.csv), ordered top to bottom by
 # increasing enrichment score (Cer most female-biased, TG most male-biased).
-# 1,232 of the 1,254 lipids fall in these classes. Vertical jitter is seeded. Class-name typos of the assembled panel fixed
+# 1,048 of the 1,069 lipids fall in these classes. Vertical jitter is seeded. Class-name typos of the assembled panel fixed
 # (LPG = Lysophosphatidylglycerols; Lysophosphatidyl-ethanolamines).
 
 library(dplyr)
@@ -371,13 +407,13 @@ env_1d <- new.env()
 load(file.path(dir_1d, "ttop_full_list.RData"), envir = env_1d)
 tt1d <- env_1d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_1d)
-stopifnot(nrow(tt1d) == 1254, !any(duplicated(tt1d$ID)))
+stopifnot(nrow(tt1d) == 1069, !any(duplicated(tt1d$ID)))
 
 enr_1d <- read.csv(file.path(dir_1d, "enrichment/lipid_class_enrichment_gonadal.csv"))
 class_order_1d <- enr_1d$lipid_class[order(enr_1d$enrichment_score)] # top (female) to bottom (male)
 stopifnot(identical(class_order_1d, c(
-  "Cer", "SM", "HexCer", "ST", "BMP", "LPG", "FA", "CL", "PS", "LPC",
-  "CE", "PC", "PG", "LPI", "PA", "DG", "LPE", "PE", "PI", "TG"
+  "Cer", "HexCer", "SM", "ST", "BMP", "LPG", "FA", "CL", "PS", "LPC",
+  "PC", "CE", "PG", "DG", "LPI", "PA", "LPE", "PE", "PI", "TG"
 )))
 
 d1d <- tt1d %>%
@@ -388,7 +424,7 @@ d1d <- tt1d %>%
     direction = ifelse(t > 0, "Testes", "Ovaries")
   )
 n_1d <- table(d1d$class)
-stopifnot(sum(n_1d) == 1232, all(n_1d >= 5))
+stopifnot(sum(n_1d) == 1048, all(n_1d >= 5))
 
 # y labels: full name + bold abbreviation (line breaks as in the assembled panel)
 names_1d <- c(
@@ -429,16 +465,23 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
     axis.text.y = element_markdown(size = 7.4, colour = "black", family = "Arial", halign = 1, hjust = 1, lineheight = 1.15),
     axis.text.x = element_text(size = 7.5, colour = "black"),
     axis.title.x = element_markdown(size = 9, family = "Arial", halign = 0.5, lineheight = 1.2),
-    axis.line = element_line(linewidth = 0.3),
-    axis.ticks = element_line(linewidth = 0.3, colour = "black"),
+    # 0.2 pt axes, as 1B and 1C (James, 23 December 2026). The dashed zero line
+    # above is data, not furniture, so it keeps its own weight.
+    axis.line = element_line(linewidth = pt_lw(0.2)),
+    axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black"),
     plot.margin = margin(4, 4, 4, 2)
   )
 
+# 2026-12-24: the page is drawn 1.085 x the old 2.35 x 6.85 in. FCGL_Fig1.ai placed the old page
+# (169 x 493 pt) in a 183.362 x 534.892 pt frame, so the link was 108.5% and the 9 pt x axis title
+# printed at 9.765 pt, outside the 7-9 pt band 1B and 1C keep. Drawn at the size it is placed, a
+# 100% link prints the sizes set above. Kept in step with FIG1D_LINK_SCALE in
+# scripts/reports/saved_panels_lipids.R, the canonical renderer.
 ggsave(
   filename = fcgl_path("fcgl_paper/figure_panels/Fig1D_lipid_class_sex_bias.pdf"),
   plot = p1d,
-  width = 2.35,
-  height = 6.85,
+  width = 2.35 * 1.085,
+  height = 6.85 * 1.085,
   units = "in",
   device = cairo_pdf
 )
@@ -477,7 +520,7 @@ stopifnot(
 panels_1eh <- data.frame(
   panel = c("E", "F", "G", "H"),
   class = c("SM", "BMP", "PG", "TG"),
-  n = c(59, 22, 48, 180) # all lipids of the class in the FCG table
+  n = c(35, 22, 48, 164) # all lipids of the class in the FCG table
 )
 
 minus <- function(v) sub("^-", "−", format(v, trim = TRUE))

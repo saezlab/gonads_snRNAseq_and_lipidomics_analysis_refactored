@@ -1,5 +1,17 @@
 # Factor 1 causal modelling with MOON
 
+> **Superseded fit, 22 December 2026.** Every edge, node and TF count on this page
+> describes Aurelien's frozen expanded fit on the 1,254-lipid MOFA model
+> (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
+> 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
+> species. The manuscript no longer shows that fit. Since the Workflow 49
+> deduplication, Figure S15B, Figure S16C and Table S17 show the refit on the
+> 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
+> nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
+> PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
+> primary 0.50. See that folder's README and
+> [moon_factor1_manuscript_panels.md](../../docs/workflow_plans/moon_factor1_manuscript_panels.md).
+
 The [causal analysis map](../../docs/CAUSAL_ANALYSIS_MAP.md) distinguishes current
 analyses from frozen archived inputs and documents the 16 November cleanup.
 Use `ancillary/validate_frozen_archives.R` for saved-artifact checks without fitting.
@@ -29,7 +41,7 @@ renders audited examples. Results are under
 `results/causal_modelling/factor1_tf_to_lipid_expanded_species/`.
 
 The [December manuscript replay](../../docs/workflow_plans/moon_factor1_manuscript_panels.md)
-uses the two completed V2 fits to render Figures S12B and S13A and export
+uses the two completed V2 fits to render Figures S15B and S16C and export
 Table S17. It checks the signed selected paths and all 330 cutoff pairs.
 
 For the lipid→TF extension, read the

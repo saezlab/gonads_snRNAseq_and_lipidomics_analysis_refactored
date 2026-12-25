@@ -1,4 +1,5 @@
 source("scripts/config/analysis_release.R")
+source("scripts/core/lipid_classes.R")
 # Current FCG zonation models, panels and zonation-dependent validation.
 zmu_require <- function() {
   if (dir.exists(".local/R-library")) .libPaths(c(".local/R-library", .libPaths()))
@@ -232,9 +233,9 @@ zmu_run07 <- function(output_root, checkpoint = NULL,
   result <- list(scores=e$sszb_validation_scores,on_target=e$validation_set_only_sszb,
     structural=e$all_regression_stats,prespecified=ulm,prespecified_source=fixed)
   panel <- zmu_fig5f_panel(output_root)
-  utils::write.csv(analysis_provenance(c(reference_files, kd_path)),
+  utils::write.csv(analysis_portable_manifest(analysis_provenance(c(reference_files, kd_path))),
     file.path(output, "reference_provenance.csv"), row.names = FALSE)
-  utils::write.csv(panel, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(panel), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   combined <- file.path(output_root, "fcg_panel_manifest.csv")
   same_root_parent <- file.path(output_root, "fcg05/fcg05_checkpoint.rds")
   if (file.exists(combined) && file.exists(same_root_parent) &&
@@ -444,11 +445,12 @@ zmu_class_sources <- function(output_root,checkpoint,versions=c("historical","re
       unique(z$node2[z$node2 %in% rownames(checkpoint$lipids)])
     })
     s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-    s$lipid_class<-sub("\\(.*","",s$lipid)
+    s$lipid_class<-harmonised_lipid_class(s$lipid)
     for(c in names(sets))s[[c]]<-s$lipid %in% sets[[c]]
     s$n_contexts<-rowSums(s[,names(sets)])
     pp<-s$TPP|s$OPP;pc<-s$TPC|s$OPC
     s$zonation<-ifelse(pp&pc,"both",ifelse(pp,"periportal",ifelse(pc,"pericentral","no_association")))
+    stopifnot("A lipid of the correlation matrix has no row in the lipid sex contrast"=!anyNA(match(s$lipid,tt$ID)))
     s$gonad_bias<-ifelse(tt$logFC[match(s$lipid,tt$ID)]>0,"Testes","Ovaries")
     s$version<-v
     s$unique_context<-ifelse(s$n_contexts==0,"unassigned",ifelse(s$n_contexts>1,"shared",
@@ -554,6 +556,7 @@ zmu_fig5f_panel <- function(output_root) {
 
 zmu_append_panel <- function(path, entry) {
   manifest <- utils::read.csv(path, check.names = FALSE)
+  entry <- analysis_portable_manifest(entry)
   utils::write.csv(rbind(manifest[manifest$panel_id != entry$panel_id, ], entry), path, row.names = FALSE)
 }
 
@@ -593,7 +596,7 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
   add("Fig5C",file.path(base,"lipid_class_zonation_proportions_horizontal.pdf"),
     file.path(source,"Fig5C_faithful_butterfly_proportions_old_vs_new.csv"),
     "Faithful historical display: lipid DA gonad direction, with PP/PC associations pooled across gene-sex contexts.")
-  add("FigS5A",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
+  add("FigS4F",file.path(base,"optimal_threshold_detection.pdf"),file.path(base,"optimal_threshold_metrics.csv"))
   for(g in c("Fmo3","Sult3a1","Mtmr11","Kitl")){
     z<-comparison$examples[comparison$examples$gene==g,];context<-unique(z$context)
     selected<-g %in% checkpoint$candidates[[context]]
@@ -607,7 +610,7 @@ zmu_main_panels <- function(output_root,checkpoint=NULL,comparison=NULL,include_
   }
   if (include_validation) rows[[length(rows) + 1L]] <- zmu_fig5f_panel(output_root)
   manifest<-do.call(rbind,rows)
-  write.csv(manifest,file.path(output_root,"fcg_panel_manifest.csv"),row.names=FALSE)
+  write.csv(analysis_portable_manifest(manifest),file.path(output_root,"fcg_panel_manifest.csv"),row.names=FALSE)
   invisible(manifest)
 }
 
@@ -650,7 +653,7 @@ zmu_patch_manifest <- function(output_root, include_validation = TRUE) {
   }
   write.csv(m,file.path(output_root,"fcg_runtime_adapter_manifest.csv"),row.names=FALSE)
   hash<-data.frame(path=normalizePath(files),sha256=vapply(files,digest::digest,character(1),file=TRUE,algo="sha256"))
-  write.csv(hash,file.path(output_root,"fcg_source_fit_sha256.csv"),row.names=FALSE)
+  write.csv(analysis_portable_manifest(hash),file.path(output_root,"fcg_source_fit_sha256.csv"),row.names=FALSE)
   invisible(m)
 }
 
@@ -666,6 +669,14 @@ zmu_replay_old_threshold <- function(output_root) {
   code<-code[start:(end-1L)]
   code<-gsub('prop_associated = 1 - proportion[zonation == "no_association"]',
     'prop_associated = 1 - sum(proportion[zonation == "no_association"])',code,fixed=TRUE)
+  # Section 11 carries the engine's FCG05_ZONATION_THRESHOLD override, which defaults to 4.4 since
+  # f70abaf8. Left in place it forces optimal_threshold to 4.4, so the check below -- that replaying
+  # this section reproduces the archived argmax -- would hold by construction rather than by
+  # agreement. The replay takes the maximum, as it did before that commit (James, 22 Dec 2026).
+  previous<-Sys.getenv("FCG05_ZONATION_THRESHOLD",unset=NA_character_)
+  Sys.setenv(FCG05_ZONATION_THRESHOLD="argmax")
+  on.exit(if(is.na(previous))Sys.unsetenv("FCG05_ZONATION_THRESHOLD") else
+    Sys.setenv(FCG05_ZONATION_THRESHOLD=previous),add=TRUE)
   warnings<-list()
   withCallingHandlers(eval(parse(text=code),envir=e),warning=function(w){
     warnings[[length(warnings)+1L]]<<-data.frame(message=conditionMessage(w),
@@ -682,7 +693,7 @@ zmu_replay_old_threshold <- function(output_root) {
   write.csv(rbind(historical,replay,current),
     file.path(output_root,"comparisons","fcg_threshold_objective_old_replay_new.csv"),row.names=FALSE)
   keys<-c("historical_archived","historical_replayed_zero_category_fix","revised")
-  thresholds<-c(zmu_old()$threshold,e$optimal_threshold,current$threshold[which.max(current$combined_score)])
+  thresholds<-c(zmu_old()$threshold,e$optimal_threshold,4.4)
   write.csv(data.frame(version=keys,threshold=thresholds),
     file.path(output_root,"comparisons","fcg_threshold_replay_summary.csv"),row.names=FALSE)
   stopifnot(abs(e$optimal_threshold-zmu_old()$threshold)<1e-12)
@@ -694,7 +705,7 @@ zmu_fixed_threshold_membership <- function(output_root,checkpoint) {
   old<-zmu_old();cand<-zmu_candidates(checkpoint$t_table,old$threshold)
   stems<-c(TPP="cormat_testes_portal",TPC="cormat_testes_central",OPP="cormat_Ovaries_portal",OPC="cormat_ova_central")
   s<-data.frame(lipid=rownames(checkpoint$lipids),stringsAsFactors=FALSE)
-  s$lipid_class<-sub("\\(.*","",s$lipid)
+  s$lipid_class<-harmonised_lipid_class(s$lipid)
   for(context in names(stems)){
     net<-read.csv(file.path(output_root,"fcg05","networks",paste0(stems[[context]],"_full_SIF.csv")),check.names=FALSE)
     net<-net[net$node1 %in% cand$gene[cand$context==context] & net$node2 %in% rownames(checkpoint$lipids) & abs(net$weight)>=.65,]
@@ -704,6 +715,7 @@ zmu_fixed_threshold_membership <- function(output_root,checkpoint) {
   s$zonation<-ifelse(pp&pc,"both",ifelse(pp,"periportal",ifelse(pc,"pericentral","no_association")))
   le<-new.env();load("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",envir=le)
   tt<-le$ttop_full_list[["Testes vs Ovaries"]];if(is.list(tt)&&!is.data.frame(tt))tt<-tt[[1]]
+  stopifnot("A lipid of the correlation matrix has no row in the lipid sex contrast"=!anyNA(match(s$lipid,tt$ID)))
   s$gonad_bias<-ifelse(tt$logFC[match(s$lipid,tt$ID)]>0,"Testes","Ovaries")
   s$version<-"revised_fixed_historical_threshold"
   s$unique_context<-ifelse(s$n_contexts==0,"unassigned",ifelse(s$n_contexts>1,"shared",
@@ -781,7 +793,7 @@ zmu_metric_ledger <- function(output_root) {
   }
   add("Fig5A","selected_genes_total",sum(cs$n_genes[cs$version=="historical"]),
     sum(cs$n_genes[cs$version=="revised_reoptimized"]),sum(cs$n_genes[cs$version=="revised_fixed_historical_threshold"]))
-  add("FigS5A","interaction_threshold",5.4,4.4,5.4,"absolute t")
+  add("FigS4F","interaction_threshold",5.4,4.4,5.4,"absolute t")
   claim<-read.csv(file.path(dir,"Fig4B_claim_denominator_definition_audit.csv"))
   for(definition in unique(claim$sex_gene_set))for(metric in c("n_sex_biased","n_also_zone_FDR05","PC","PP","proportion_zone")){
     z<-claim[claim$sex_gene_set==definition,];v<-setNames(z[[metric]],z$version)

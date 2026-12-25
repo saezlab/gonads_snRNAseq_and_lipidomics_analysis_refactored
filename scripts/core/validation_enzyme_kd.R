@@ -1,8 +1,9 @@
 # Workflow 07 --enzyme-kd-only: lipid-structure enzyme knockdowns in primary
-# hepatocytes (CSB334). Figure S11C-D and the knockdown component of Table S15.
+# hepatocytes (CSB334). Figure S13A-B and the knockdown component of Table S15.
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
+source("scripts/core/lipid_classes.R")
 EKD_ROOT <- "data/metabolomics/enzyme_knockdown"
 EKD_DELIVERY <- file.path(EKD_ROOT, "20261111_Lipidomics_Hepatocytes_Exp2")
 EKD_SAMPLES <- file.path(EKD_ROOT, "samples.csv")
@@ -16,13 +17,22 @@ EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeO
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
 EKD_SPHINGOLIPIDS <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 # Fixed by the 11 December 2026 delivery; a different input fails loudly.
-EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 890L, qc = 9L)
+# kept 744 -> 758 on 24 December 2026: the deduplication no longer merges BMP into the PG
+# of the same formula and no longer lets an isomeric pair set the cross-mode shift
+# (scripts/core/lipid_feature_dedup.py, ISOMERIC_CLASS_PAIRS and ANCHOR_TOL_MIN), so the
+# Workflow 49 table for CSB334 carries 812 rows instead of 798 and 758 survive the excluded
+# classes instead of 744. The delivery itself is unchanged.
+EKD_EXPECTED <- list(rows = c(neg = 544L, pos = 626L), kept = 758L, qc = 9L,
+  experiment = "enzyme_kd_csb334_exp2_20261111")
 
 ekd_inputs <- function() {
   modes <- c("neg", "pos")
   tic <- file.path(EKD_DELIVERY, modes, "Normalized_TIC/Normalized-TIC_curated_TIC.txt")
   names(tic) <- modes
-  paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG)
+  e <- EKD_EXPECTED$experiment
+  paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG,
+    lipids = file.path("data/lipidomics", e, paste0(e, "_lipids.csv")),
+    crosswalk = "data/lipidomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing enzyme-knockdown input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }
@@ -45,7 +55,11 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   qc <- columns[class == "QC"]
   measured <- columns[class != "QC"]
   index <- match(samples$sample_id, measured)
-  stopifnot(length(qc) == expected$qc, setequal(measured, samples$sample_id), !anyNA(index),
+  # expected$qc is one number when both modes carry the same QC count, as CSB334 does,
+  # or named by mode when they do not: CSB336 was delivered with 9 QC injections in
+  # positive mode and 7 in negative.
+  qc_expected <- if (length(expected$qc) > 1L) expected$qc[[mode]] else expected$qc
+  stopifnot(length(qc) == qc_expected, setequal(measured, samples$sample_id), !anyNA(index),
     identical(class[class != "QC"][index], samples$delivery_class),
     identical(injection[class != "QC"][index], samples$injection_order),
     nrow(table) == expected$rows[[mode]])
@@ -61,39 +75,48 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   list(ledger = ledger, values = values[, samples$sample_id, drop = FALSE])
 }
 
-#' Merge both ion modes and clean them as the FCG/GDX lipid inputs were cleaned:
-#' drop internal standards and isotope-labelled features; where one annotation is
-#' measured more than once keep the ion with the highest mean QC intensity; drop the
-#' repository-excluded classes and acyl-sphingolipid ontologies; canonical names
-#' must then be unique (a collision would also keep the higher mean QC).
+#' One experiment's lipids, deduplicated and named as everywhere else in the paper
+#' (22 December 2026, task 28/30, option 1). Reads the Workflow 49 table
+#' data/lipidomics/<experiment>/<experiment>_lipids.csv - both ion modes, one row per
+#' compound (same annotation, or same formula co-eluting, incl. the "LPC 18:0" /
+#' "LPC 18:0/0:0" lyso pairs), values from the most intense QC ion; internal standards,
+#' isotope-labelled features and non-lipids already removed, every dropped feature in
+#' <experiment>_feature_ledger.csv - and names each lipid through the Workflow 50
+#' crosswalk (an FCG lipid's name when it is the same peak). The repository-excluded
+#' classes and acyl-sphingolipid ontologies are then dropped, as before.
+#' `expected$experiment` names the Workflow 49 experiment and `expected$kept` pins the
+#' kept count. `paths` is unused here (the callers hash the raw exports for provenance).
 ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
-  parts <- lapply(c("neg", "pos"), function(mode) ekd_read_mode(paths[[mode]], mode, samples, expected))
-  ledger <- do.call(rbind, lapply(parts, `[[`, "ledger"))
-  values <- do.call(rbind, lapply(parts, `[[`, "values"))
-  ledger$canonical_lipid <- wp1_canonical_lipid(ledger$metabolite_name)
-  ledger$lipid_class <- sub("\\(.*$", "", ledger$canonical_lipid)
-  fate <- rep("", nrow(ledger))
-  fate[startsWith(ledger$metabolite_name, "IS") | ledger$ontology == "IS"] <- "internal_standard"
-  fate[fate == "" & grepl("\\([dD][0-9]+\\)|\\b[0-9]+[Cc]\\b", ledger$metabolite_name)] <- "isotope_labelled"
-  first_by_qc <- function(key) {
-    o <- order(key, -ledger$avg_qc)
-    o <- o[fate[o] == ""]
-    o[duplicated(key[o])]
-  }
-  fate[first_by_qc(ledger$metabolite_name)] <- "replicate_ion_lower_QC"
-  fate[fate == "" & ledger$lipid_class %in% EKD_EXCLUDED_CLASSES] <- "excluded_class"
-  fate[fate == "" & ledger$ontology %in% EKD_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
-  fate[first_by_qc(ledger$canonical_lipid)] <- "canonical_collision_lower_QC"
-  fate[fate == ""] <- "kept"
+  exp <- expected$experiment
+  stopifnot(is.character(exp), length(exp) == 1L)
+  source("scripts/core/lipid_crosswalk.R", local = TRUE)
+  lip <- utils::read.csv(file.path("data/lipidomics", exp, paste0(exp, "_lipids.csv")), check.names = FALSE,
+    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  if (!all(samples$sample_id %in% names(lip)))
+    stop(exp, ": samples missing from the Workflow 49 table: ",
+      paste(utils::head(setdiff(samples$sample_id, names(lip)), 3L), collapse = ", "), call. = FALSE)
+  ledger <- data.frame(ion_mode = lip$ion_mode, alignment_id = lip$alignment_id,
+    metabolite_name = lip$metabolite_name, workflow49_lipid = lip$lipid, adduct = lip$adduct,
+    ontology = lip$ontology, average_mz = lip$mz, average_rt_min = lip$rt_min, avg_qc = lip$avg_qc,
+    qc_cv_percent = lip$qc_cv_percent, n_features_merged = lip$n_features_merged,
+    canonical_lipid = lipid_crosswalk_names(exp, lip$lipid), stringsAsFactors = FALSE)
+  # Class from Workflow 49 (its reviewed class for "Others" annotations, e.g. SPB), harmonised
+  ledger$lipid_class <- harmonised_lipid_class(lip$class)
+  fate <- rep("kept", nrow(ledger))
+  fate[ledger$lipid_class %in% EKD_EXCLUDED_CLASSES] <- "excluded_class"
+  fate[fate == "kept" & ledger$ontology %in% EKD_EXCLUDED_ONTOLOGY] <- "excluded_acyl_sphingolipid"
   ledger$fate <- fate
   kept <- fate == "kept"
-  x <- values[kept, , drop = FALSE]
+  x <- as.matrix(lip[kept, samples$sample_id, drop = FALSE])
+  storage.mode(x) <- "double"
   rownames(x) <- ledger$canonical_lipid[kept]
-  stopifnot(sum(kept) == expected$kept, !anyDuplicated(rownames(x)))
+  stopifnot(all(is.finite(x)), all(x > 0), !anyDuplicated(rownames(x)))
+  if (!is.null(expected$kept) && sum(kept) != expected$kept)
+    stop(exp, ": ", sum(kept), " lipids kept, expected ", expected$kept, call. = FALSE)
   list(ledger = ledger, x = x, y = log2(x))
 }
 
-#' Chain annotation with the Figure S11A-B rule (scripts/reports/saved_panels_lipids.R):
+#' Chain annotation with the Figure S12A-B rule (scripts/reports/saved_panels_lipids.R):
 #' chains are split on "_" or "/", empty 0:0 positions and O-/P- prefixes and
 #' modifications removed. A sphingolipid is N-acyl resolved when it has exactly two
 #' chains written base/N-acyl; a glycerolipid is resolved with at least two chains
@@ -110,6 +133,9 @@ ekd_chains <- function(ids) {
     chains = vapply(chains, paste, "", collapse = ";"), n_acyl_chain = n_acyl,
     n_acyl_resolved = resolved_sl, glycerolipid_chains_resolved = resolved_gl,
     carries_16_1_or_18_1 = vapply(chains, function(x) any(x %in% c("16:1", "18:1")), TRUE),
+    # Carbon number of the N-acyl chain, for the Elovl1 product-range test below.
+    # NA wherever the N-acyl chain is not resolved, so it can never widen a set.
+    n_acyl_carbons = suppressWarnings(as.integer(sub(":.*$", "", n_acyl))),
     stringsAsFactors = FALSE)
 }
 
@@ -137,22 +163,38 @@ ekd_fit <- function(y, samples) {
   }))
 }
 
-#' The prespecified chain tests behind the Figure S11 text: two-sided Wilcoxon
+#' The prespecified chain tests behind the Figure S12 text: two-sided Wilcoxon
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
 #' a gene-specific effect can be told apart from a shared transfection response:
 #' the "Elovl3" siRNA, whose named target is not expressed, depletes Elovl1 and is
 #' reported as an Elovl1 knockdown.
+#' Since 20 December 2026 that arm is also tested against its own product range
+#' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
+#' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
+#' own end of the Figure 1K N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
+  # Each spec is: named arm, test name, set, reference, and whether the test of the
+  # NAMED arm was prespecified. The last field is not cosmetic. Every test here was
+  # written down before the lipidomics was looked at EXCEPT the Elovl1 one, which was
+  # added on 20 December 2026, after the fact: the "Elovl3" siRNA turned out to deplete
+  # Elovl1, and nobody had ever tested that arm against the chains Elovl1 actually makes
+  # (it had only been run against Cers6's C16:0 set, where it is null). The direction was
+  # still predicted in advance by the enzyme's known product range, and the C16:0 test of
+  # the same arm is the matching negative control, but it is post hoc and is labelled so.
   specs <- list(
     list("Cers6", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
-      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0"),
-    list("Sgms1", "SM vs all other lipids", function(a) a$lipid_class == "SM", function(a) a$lipid_class != "SM"),
+      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0", TRUE),
+    list("Sgms1", "SM vs all other lipids", function(a) a$lipid_class == "SM", function(a) a$lipid_class != "SM", TRUE),
     list("Sgms1", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
-      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0"),
+      function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0", TRUE),
     list("Scd1", "Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other chain-resolved glycerolipids",
       function(a) a$glycerolipid_chains_resolved & a$carries_16_1_or_18_1,
-      function(a) a$glycerolipid_chains_resolved & !a$carries_16_1_or_18_1))
+      function(a) a$glycerolipid_chains_resolved & !a$carries_16_1_or_18_1, TRUE),
+    # Elovl1 elongates to C22-C26; C24 is where the mouse liver sphingolipids sit.
+    list("Elovl3", "C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
+      function(a) a$n_acyl_resolved & a$n_acyl_carbons >= 24L,
+      function(a) a$n_acyl_resolved & a$n_acyl_carbons < 24L, FALSE))
   do.call(rbind, lapply(specs, function(s) do.call(rbind, lapply(EKD_SIRNA[-1L], function(g) {
     e <- effects[effects$sirna == g, ]
     a <- chains[match(e$lipid, chains$lipid), ]
@@ -160,7 +202,7 @@ ekd_tests <- function(effects, chains) {
     in_ref <- s[[4L]](a) %in% TRUE
     stopifnot(!any(in_set & in_ref), sum(in_set) >= 3L, sum(in_ref) >= 3L)
     do.call(rbind, lapply(c(primary_blocked = "t", sensitivity_unblocked = "t_unblocked"), function(column) {
-      data.frame(sirna = g, test_target = s[[1L]], prespecified = g == s[[1L]], test = s[[2L]],
+      data.frame(sirna = g, test_target = s[[1L]], prespecified = g == s[[1L]] && s[[5L]], test = s[[2L]],
         model = if (column == "t") "primary_blocked" else "sensitivity_unblocked",
         n_set = sum(in_set), n_reference = sum(in_ref),
         median_t_set = stats::median(e[[column]][in_set]), median_t_reference = stats::median(e[[column]][in_ref]),
@@ -170,7 +212,7 @@ ekd_tests <- function(effects, chains) {
   }))))
 }
 
-#' Load the FCG gonadal (testes - ovaries) lipid fit that Figures 1 and S11A-B use.
+#' Load the FCG gonadal (testes - ovaries) lipid fit that Figures 1 and S12A-B use.
 ekd_fcg_reference <- function(path) {
   env <- new.env(parent = emptyenv())
   load(path, envir = env)
@@ -298,8 +340,8 @@ validation_enzyme_kd_run <- function(output, validate_only = FALSE) {
     manuscript_panel_graphics(panel$plot, file.path(output, "panels", name), panel$width, panel$height)
     for (key in names(panel$data)) write(panel$data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
-  save(ekd_panel_c(effects, fcg, scores), "FigureS11C")
-  save(ekd_panel_d(effects, chains), "FigureS11D")
+  save(ekd_panel_c(effects, fcg, scores), "FigureS13A")
+  save(ekd_panel_d(effects, chains), "FigureS13B")
   write(data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1L))), "input_provenance.csv")
   writeLines(capture.output(utils::sessionInfo()), file.path(output, "session_info.txt"))

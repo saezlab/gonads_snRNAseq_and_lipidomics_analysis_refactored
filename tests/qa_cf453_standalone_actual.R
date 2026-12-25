@@ -223,10 +223,13 @@ qa_cf453_standalone_actual <- function(analysis_file,
   zonation_path <- paths[grepl("zonation", names(paths))]
   lipid_path <- paths[grepl("lipid", names(paths))]
   stopifnot(length(zonation_path) == 1L, length(lipid_path) == 1L,
-            requireNamespace("SeuratObject", quietly = TRUE))
-  object <- readRDS(zonation_path)
-  raw_counts <- SeuratObject::LayerData(object, assay = "RNA", layer = "counts")
-  raw_data <- as.matrix(SeuratObject::LayerData(object, assay = "RNA", layer = "data"))
+            requireNamespace("Matrix", quietly = TRUE))
+  # The transport is a CSV directory since November 2026; pb_read() checks its recorded hashes.
+  transport <- new.env(parent = globalenv())
+  sys.source("scripts/core/pseudobulk_csv.R", envir = transport)
+  object <- transport$pb_read(zonation_path)
+  raw_counts <- as.matrix(object$layers$counts)
+  raw_data <- as.matrix(object$layers$data)
   ge <- a$gene_eligibility
   require_columns(ge, c("gene", "detected_profiles", "variable", "keep"), "gene eligibility")
   raw_counts <- raw_counts[ge$gene, pm$profile_id, drop = FALSE]
@@ -247,7 +250,17 @@ qa_cf453_standalone_actual <- function(analysis_file,
   require_columns(ll, c("feature_id", "lipid_class", "keep_primary", "keep_broad", "keep_qc30",
                        "qc_cv_percent"), "lipid ledger")
   stopifnot(nrow(ll) == nrow(raw), identical(ll$feature_id, sprintf("WDSD_%04d", seq_len(nrow(raw)))))
-  qc_columns <- grep("^QC[0-9]+$", names(raw), value = TRUE)
+  # The Workflow 49 table has no QC injections: read them from the export of the ion mode each row was kept from.
+  exports <- lapply(c(neg = "neg", pos = "pos"), function(mode) utils::read.csv(
+    sub("_lipids[.]csv$", paste0("_", mode, ".csv"), lipid_path), check.names = FALSE, stringsAsFactors = FALSE))
+  qc_columns <- grep("^QC[0-9]+$", names(exports$neg), value = TRUE)
+  stopifnot(length(qc_columns) == 7L, all(qc_columns %in% names(exports$pos)), all(raw$ion_mode %in% names(exports)))
+  raw <- cbind(raw, do.call(rbind, lapply(seq_len(nrow(raw)), function(i) {
+    export <- exports[[raw$ion_mode[i]]]
+    export[match(raw$alignment_id[i], export[["Alignment ID"]]), qc_columns]
+  })))
+  row.names(raw) <- NULL
+  stopifnot(!anyNA(raw[, qc_columns]))
   biological <- raw[, m$lipid_sample, drop = FALSE]
   qc <- as.matrix(raw[, qc_columns, drop = FALSE])
   cv <- 100 * apply(qc, 1L, stats::sd) / rowMeans(qc)
@@ -682,6 +695,7 @@ if (sys.nframe() == 0L) {
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_standalone_actual.R ANALYSIS_RDS [QA_DIR]\n")
     cat("       Rscript tests/qa_cf453_standalone_actual.R --class-density-only ANALYSIS_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else if (args[1L] == "--class-density-only") {
     stopifnot(length(args) >= 2L)
     qa_cf453_class_density_actual(args[2L],

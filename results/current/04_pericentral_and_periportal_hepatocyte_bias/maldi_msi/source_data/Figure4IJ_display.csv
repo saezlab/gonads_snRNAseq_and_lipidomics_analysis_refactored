@@ -1,0 +1,13 @@
+panel,core,sex,row,display_low,display_high,display_gamma,channel_brightness,square_origin_row,square_origin_column,square_maldi_pixels,image_pixels,um_per_image_pixel
+Figure4I,05,Female,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,-29,426,400,1600,3.75
+Figure4I,05,Female,CerP 40:1;O2,0,451.752,1,1,-29,426,400,400,15.0
+Figure4I,05,Female,SM 40:1;O2,0,890.696,1,1,-29,426,400,400,15.0
+Figure4I,02,Male,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,377,374,400,1600,3.75
+Figure4I,02,Male,CerP 40:1;O2,0,451.752,1,1,377,374,400,400,15.0
+Figure4I,02,Male,SM 40:1;O2,0,890.696,1,1,377,374,400,400,15.0
+Figure4J,05,Female,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,-29,426,400,1600,3.75
+Figure4J,05,Female,PI 36:2,0,1429.28,1,1,-29,426,400,400,15.0
+Figure4J,05,Female,PI 40:6,0,550.864,1,1,-29,426,400,400,15.0
+Figure4J,02,Male,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,377,374,400,1600,3.75
+Figure4J,02,Male,PI 36:2,0,1429.28,1,1,377,374,400,400,15.0
+Figure4J,02,Male,PI 40:6,0,550.864,1,1,377,374,400,400,15.0

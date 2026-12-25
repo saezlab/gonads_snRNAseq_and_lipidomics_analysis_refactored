@@ -9,7 +9,7 @@ test_cf453_manuscript_panels <- function() {
   e <- cf453_manuscript_figure6e(lipids, edges)
 
   stopifnot(
-    identical(as.integer(table(b$source$category)), c(9L, 2L, 0L, 5L, 1113L)),
+    identical(as.integer(table(b$source$category)), c(9L, 2L, 0L, 5L, 950L)),  # 1113 "other" before the 22 Dec 2026 deduplication
     nrow(e$source) == 24L, all(table(e$source$context) == 6L)
   )
   e_layers <- ggplot2::ggplot_build(e$plot)$data
@@ -35,11 +35,11 @@ test_cf453_manuscript_panels <- function() {
   manifest <- utils::read.csv(file.path(output, "panel_manifest.csv"))
   sources <- unique(manifest$source_table)
   stopifnot(
-    nrow(manifest) == 7L, all(c("PDF", "SVG", "PNG") %in% manifest$format[manifest$panel == "Figure6E"]), all(file.exists(file.path(output, manifest$file))),
+    nrow(manifest) == 3L, all(manifest$format == "PDF"), all(file.exists(file.path(output, manifest$file))),
     identical(unname(tools::md5sum(file.path(output, sources))),
               unname(tools::md5sum(file.path(release, sources))))
   )
-  cat("Figure 6B and 6E source replay, selection and arrow geometry passed.\n")
+  cat("Figure 6F and 6K source replay, selection and arrow geometry passed.\n")
 }
 
 test_cf453_manuscript_panels()

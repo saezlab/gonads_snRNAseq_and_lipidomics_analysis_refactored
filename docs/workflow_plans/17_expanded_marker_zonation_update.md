@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus QC and
+Figure 4A, Figures S18B and S19A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
@@ -191,8 +191,9 @@ replacement notebooks that do not match the supplied cohort.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
   results and WF11 KO remain unchanged. WF12 zonal rebase is conditional on
   inclusion of those comparisons, and must update reference and RNA together;
-  pooled WF12 remains unchanged. WF13 expanded-marker rebase is on hold
-  without equivalent CF459 zone inputs. Figure3 editorial revisions are separate.
+  pooled WF12 remains unchanged. WF13, which was on hold without equivalent
+  CF459 zone inputs, was dropped with that cohort on 22 December 2026.
+  Figure3 editorial revisions are separate.
 
 ### Audit rules
 
@@ -231,7 +232,11 @@ the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 
 Prespecified male-PP Mtmr11 validation replays the archived nativeULM exactly
 on all661 KD lipid targets (zero prediction weights for unmatched targets),
--7.211103/1.5276e-12 -> -6.791136/2.4875e-11. The plotted scatter has345
+-7.211103/1.5276e-12 -> -6.791136/2.4875e-11. (24 December 2026: those are the
+archived values, replayed on the pre-deduplication 661-target matrix; the
+current matrix has 554 targets and these numbers no longer reproduce, as
+docs/corrections/ records. The archived figures are kept, not rewritten.)
+The plotted scatter has345
 matched lipid species and22 reference animals; these are three distinct units.
 Experimental KD t-values remain unchanged. Gene-programme class fractions
 and the historical butterfly's lipid-abundance-sex fractions are both exported

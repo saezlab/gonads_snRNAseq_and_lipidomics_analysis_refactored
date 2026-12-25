@@ -101,7 +101,7 @@ qa_cf453_diet_rewiring <- function(analysis_file,
   lipid <- parent$lipid_matrix
   ledger <- parent$lipid_ledger[match(rownames(lipid), parent$lipid_ledger$feature_id), , drop = FALSE]
   classes <- ledger$lipid_class; class_names <- sort(unique(classes))
-  stopifnot(nrow(lipid) == 1129L, identical(colnames(lipid), md$mouse_id), all(ledger$keep_primary))
+  stopifnot(nrow(lipid) == 966L, identical(colnames(lipid), md$mouse_id), all(ledger$keep_primary))  # 1129 before the 22 Dec 2026 deduplication
   inputs <- function(genes, sex, diet, zone) {
     mice <- md$mouse_id[md$sex == sex & md$diet == diet]
     profiles <- pm$profile_id[match(paste(mice, zone), paste(pm$mouse_id, pm$zone))]
@@ -300,7 +300,13 @@ qa_cf453_diet_rewiring <- function(analysis_file,
   }
   prior <- utils::read.csv(file.path(dirname(a$source_paths[["parent"]]), "provenance_sha256.csv"), stringsAsFactors = FALSE)
   paths <- unname(parent$input_paths)
-  expected <- prior$sha256[match(paths, prior$path)]
+  # Manifests record repo-relative paths since 9c51bc7; the model keeps absolute ones. Compare on
+  # the repo-relative form of both, so either style resolves. The hashes are still compared exactly.
+  repo_relative <- function(p) {
+    p <- normalizePath(p, mustWork = FALSE); root <- paste0(normalizePath("."), "/")
+    ifelse(startsWith(p, root), substring(p, nchar(root) + 1L), p)
+  }
+  expected <- prior$sha256[match(repo_relative(paths), repo_relative(prior$path))]
   actual <- vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")
   stopifnot(!anyNA(expected), identical(unname(expected), unname(actual)),
             all(paths %in% a$source_paths), !any(grepl("CF459|scaled_RNA|results/zonation/|results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/", a$source_paths)))
@@ -428,6 +434,7 @@ if (sys.nframe() == 0L) {
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_diet_rewiring.R REWIRING_RDS [QA_DIR]\n")
     cat("       Rscript tests/qa_cf453_diet_rewiring.R --exports-only REWIRING_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else if (args[1L] == "--exports-only") {
     stopifnot(length(args) >= 2L)
     qa_cf453_rewiring_exports(args[2L], if (length(args) >= 3L) args[3L] else "tests/outputs/cf453_diet_rewiring")

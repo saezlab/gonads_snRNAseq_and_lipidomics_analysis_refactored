@@ -25,6 +25,25 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
   }
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   fig3fg_write(panels, output)
+  # The shipped fig3fg_matched/ directory has carried an input_sha256.csv since it was
+  # first promoted, but nothing wrote one, so it drifted from its inputs unnoticed for
+  # three days (25 December 2026 repo check). Written here, from the two paths this
+  # function opened, so a stale ledger cannot survive a re-run again.
+  utils::write.csv(data.frame(
+    role = c("Saved siRNA moderated t-statistics", "Saved hepatocyte gene-lipid correlations"),
+    path = inputs,
+    bytes = file.size(inputs),
+    sha256 = vapply(inputs, digest::digest, character(1L), file = TRUE, algo = "sha256",
+                    USE.NAMES = FALSE)),
+    file.path(output, "input_sha256.csv"), row.names = FALSE, quote = FALSE)
+  invisible(output)
+}
+
+# The 23 April 2025 transfection lipids in the historical wide layout ("Metabolite name", then one
+# column per sample in the retired file's order), from Workflow 49 + the Workflow 50 crosswalk.
+validation_global_lipids <- function() {
+  source("scripts/core/lipid_crosswalk.R", local = TRUE)
+  lipid_crosswalk_wide("transfections_hepatocytes_20250423")
 }
 
 validation_global_runtime <- function(output) {
@@ -46,6 +65,32 @@ validation_global_runtime <- function(output) {
   at <- grep('^source\\("scripts/support_functions.R"\\)',branch)[1L]
   branch <- append(branch,c('mean_cl_normal <- zmu_mean_cl_normal',
     'available_zonation <- character(0) # Prevent inherited interactive zonation state.'),after=at)
+  # 22 Dec 2026 (task 28/30, option 1): the 23 April transfection lipids come from the
+  # deduplicated Workflow 49 table, named through the Workflow 50 crosswalk, not from the
+  # facility's merged export. Columns keep the historical order (replicate, then condition).
+  at_read <- grep('read_csv("data/metabolomics/lipidomics_20250423transfections.csv",', branch, fixed = TRUE)
+  stopifnot(length(at_read) == 1L, grepl("^lipidomic_raw <- as.data.frame\\($", branch[at_read - 1L]),
+            grepl("show_col_types = FALSE\\)$", branch[at_read + 1L]), branch[at_read + 2L] == ")")
+  branch <- c(branch[seq_len(at_read - 2L)],
+    paste("validation_global_lipids <-", paste(deparse(validation_global_lipids), collapse = "\n")),
+    'lipidomic_raw <- validation_global_lipids()',
+    branch[-seq_len(at_read + 2L)])
+  branch <- sub('cat("  File: data/metabolomics/lipidomics_20250423transfections.csv\\n\\n")',
+    'cat("  File: data/lipidomics/transfections_hepatocytes_20250423 (Workflow 49 + 50 crosswalk)\\n\\n")',
+    branch, fixed = TRUE)
+  stopifnot(!any(grepl("lipidomics_20250423transfections", branch, fixed = TRUE)))
+  # A global-only run never executes sections 8-9, so the two zonation metrics in section 10 describe
+  # nothing it computed. The frozen engine falls back to 0 for both -- `if (exists(...)) ... else 0`,
+  # and with available_zonation injected as character(0) above, to length 0 -- which states a result,
+  # no genes and no edges, where there is in fact an absence of one. The zonal validation reports 2
+  # genes and 216,423 gene-lipid edges from fcg07/ (Figure 5F, Table S29). The rows are therefore
+  # dropped rather than written as zero; see
+  # docs/corrections/2026-12-22_validation_summary_zonal_rows_stale.md (James, 22 Dec 2026).
+  at_summary <- which(branch == "print(summary_stats)")
+  stopifnot(length(at_summary) == 1L)
+  branch <- append(branch,
+    'summary_stats <- summary_stats[!grepl("zonation", summary_stats$Metric, fixed = TRUE), , drop = FALSE]',
+    after = at_summary - 1L)
   branch <- gsub("results/validation",output,branch,fixed=TRUE)
   branch <- gsub("results/mofa/", "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/", branch, fixed=TRUE)
   branch <- gsub("results/lipidomic/", "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/", branch, fixed=TRUE)
@@ -57,7 +102,8 @@ validation_global_runtime <- function(output) {
 validation_global_run <- function(output,validate_only=FALSE) {
   zmu_require()
   required <- c(analysis_path("engine_validation07",mustWork=TRUE),
-    "data/metabolomics/lipidomics_20250423transfections.csv",
+    "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
+    "data/lipidomics/lipid_crosswalk.csv",
     validation_global_network_path,
     "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv")
   if(!all(file.exists(required)))stop("Missing independent validation input: ",paste(required[!file.exists(required)],collapse=", "))

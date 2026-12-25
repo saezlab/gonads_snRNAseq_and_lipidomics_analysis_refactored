@@ -9,8 +9,10 @@ Run from the repository root. None of these tools stages, commits or pushes.
 | `verify_repository_organization.py` | Verify available records and mandatory current inputs; report absent external payloads separately |
 | `build_analysis_index.py` | Render the manuscript index and reverse references from the curated mapping, or invoke the full documentation build |
 | `build_workflow_documentation.py` / `--check` / `--check-shared` | Render the workflow and manuscript indices, validate the code snapshot and canon, or check the shared contract from a sparse checkout |
-| `export_pseudobulk_csv.R` | Export or verify seven declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
+| `export_pseudobulk_csv.R` | Export or verify the five declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
 | `build_pseudobulk_input_index.py` | Rebuild the public CSV/JSON input hash index; never includes RDS objects |
+| `refresh_doc_figures.py check / plan / verify` | Push the six main-figure and twenty-six supplementary PNGs from Dropbox into the manuscript Google Doc (`--figure 3`, `S14`, `all`, `allsupp`, `everything`); refuses an aspect-ratio mismatch. See `REFRESH_DOC_FIGURES.md` |
+| `publish_supp_figure_pngs.py render / check / publish --yes` | Render `full_supp_figures/FigureS<N>.pdf` to the PNGs the Doc uses and report which are stale in Dropbox; uploads only with `--yes` |
 | `repository_paths.py` | Shared Python resolver for original paths in immutable provenance |
 | `replay_manuscript_results.py --scratch results/runs/NAME` | Recompute manuscript workflows into a parallel subsection layout using saved MOFA models and record execution paths and checksums |
 
@@ -34,6 +36,9 @@ the `code_snapshot` field in `docs/manuscript_index.json`. The snapshot hashes
 maintained source files and each workflow's declared code. Review the curated
 index when panel labels, results or handoffs change. The builder verifies
 panel and table coverage, workflow and artifact links, and the canon panel
-checksums. The full builder inventories the local checkout, including CSV
-transport payloads. GitHub uses `--check-shared` and checks the generated
-documentation against its recorded availability labels.
+checksums. Availability labels come from the Git index, including the payloads
+each CSV transport manifest declares, so a declared path Git does not track
+reads as local-only in every checkout and the generated documentation is the
+same in a clean clone as in a working checkout full of local caches. GitHub
+uses `--check-shared` and checks the generated documentation against its
+recorded availability labels.

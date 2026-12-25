@@ -1,0 +1,37 @@
+panel,export,measure,n,value,control
+2G,20260121/female_cyp2b9,Cyp2b9 transcripts of the field on a dot,2887,1.0,0.4839
+2G,20260121/male_cyp2b9,Cyp2b9 transcripts of the field on a dot,26,1.0,0.0
+2G,20260121/female_nipal1,Nipal1 transcripts of the field on a dot,181,1.0,0.0497
+2G,20260121/male_nipal1,Nipal1 transcripts of the field on a dot,3,1.0,0.0
+2G,20260121/female_c8a,C8a transcripts of the field on a dot,662,1.0,0.1269
+2G,20260121/male_c8a,C8a transcripts of the field on a dot,5264,1.0,0.6795
+2G,20260121/female_slco1a1,Slco1a1 transcripts of the field on a dot,2055,1.0,0.3937
+2G,20260121/male_slco1a1,Slco1a1 transcripts of the field on a dot,4407,1.0,0.6165
+4E,20260516/cyp2c38_female,Cyp2c38 transcripts of the field on a dot,1935,1.0,0.1463
+4E,20260516/cyp2c38_male,Cyp2c38 transcripts of the field on a dot,1116,1.0,0.1344
+4F,20260516/c9_female,C9 transcripts of the field on a dot,3552,1.0,0.1413
+4F,20260516/c9_male,C9 transcripts of the field on a dot,11323,1.0,0.3927
+2G,20260121/female_nipal1,CV outline: Glul per 100 um2 within 25 um,1725,25.87,
+2G,20260121/female_nipal1,CV outline: Cyp2e1 per 100 um2 within 25 um,1740,26.1,
+2G,20260121/female_nipal1,CV outline: Cyp2f2 per 100 um2 within 25 um,46,0.69,
+2G,20260121/female_nipal1,CV outline: Krt19 per 100 um2 within 25 um,0,0.0,
+2G,20260121/male_nipal1,CV outline: Glul per 100 um2 within 25 um,1619,27.72,
+2G,20260121/male_nipal1,CV outline: Cyp2e1 per 100 um2 within 25 um,1422,24.35,
+2G,20260121/male_nipal1,CV outline: Cyp2f2 per 100 um2 within 25 um,67,1.15,
+2G,20260121/male_nipal1,CV outline: Krt19 per 100 um2 within 25 um,0,0.0,
+4E,20260516/cyp2c38_female,CV outline: Glul per 100 um2 within 25 um,1211,22.48,
+4E,20260516/cyp2c38_female,CV outline: Cyp2e1 per 100 um2 within 25 um,1256,23.32,
+4E,20260516/cyp2c38_female,CV outline: Cyp2f2 per 100 um2 within 25 um,47,0.87,
+4E,20260516/cyp2c38_female,CV outline: Krt19 per 100 um2 within 25 um,2,0.04,
+4E,20260516/cyp2c38_female,PT outline: Glul per 100 um2 within 25 um,229,3.15,
+4E,20260516/cyp2c38_female,PT outline: Cyp2e1 per 100 um2 within 25 um,539,7.42,
+4E,20260516/cyp2c38_female,PT outline: Cyp2f2 per 100 um2 within 25 um,1910,26.28,
+4E,20260516/cyp2c38_female,PT outline: Krt19 per 100 um2 within 25 um,106,1.46,
+4E,20260516/cyp2c38_male,PT outline: Glul per 100 um2 within 25 um,296,4.85,
+4E,20260516/cyp2c38_male,PT outline: Cyp2e1 per 100 um2 within 25 um,475,7.78,
+4E,20260516/cyp2c38_male,PT outline: Cyp2f2 per 100 um2 within 25 um,1568,25.68,
+4E,20260516/cyp2c38_male,PT outline: Krt19 per 100 um2 within 25 um,129,2.11,
+4E,20260516/cyp2c38_male,CV outline: Glul per 100 um2 within 25 um,1816,28.05,
+4E,20260516/cyp2c38_male,CV outline: Cyp2e1 per 100 um2 within 25 um,1649,25.47,
+4E,20260516/cyp2c38_male,CV outline: Cyp2f2 per 100 um2 within 25 um,70,1.08,
+4E,20260516/cyp2c38_male,CV outline: Krt19 per 100 um2 within 25 um,0,0.0,

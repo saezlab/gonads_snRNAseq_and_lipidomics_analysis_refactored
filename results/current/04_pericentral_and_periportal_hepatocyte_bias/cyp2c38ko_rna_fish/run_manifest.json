@@ -1,0 +1,20 @@
+{
+  "workflow": "23",
+  "cohort": "cyp2c38ko",
+  "created": "2026-12-17T13:11:34+01:00",
+  "repository_commit": "4aea0fdbbcd75ee0d62d87d56800f27e44d504a3",
+  "uncommitted_workflow_code_or_inputs": true,
+  "scheduler": "lsf",
+  "vsi_dir": "/omics/odcf/analysis/OE0538_projects/DO-0012/imaging/dkfz/20261217_cyp2c38ko_fish",
+  "level13_dir": "results/runs/workflow23_hetko_rna_fish_20261217_final/work/level13",
+  "from_segmentation": null,
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "skimage": "0.26.0",
+    "tifffile": "2026.11.26",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  }
+}

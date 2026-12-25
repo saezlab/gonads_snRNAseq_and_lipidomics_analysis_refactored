@@ -9,7 +9,7 @@
 ## Current execution contract (audited 18 November 2026)
 
 The December Figure 1E–H tiles use the saved structural annotations. S1F–H
-and S2A also use the saved class regression coefficients and summaries. See the
+and S2D also use the saved class regression coefficients and summaries. See the
 [saved-panel replay](saved_manuscript_panels.md).
 
 This direct script executes under both `source()` and `Rscript`; there is no CLI
@@ -56,9 +56,9 @@ source("scripts/core/structural_analysis.R")
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` - Parsed lipid structural table; consumed by workflow 07 section 11.
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv`
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv`
-- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv` - Written only if significant chain-length effects exist.
-- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_db_position_effects.csv` - Written only if significant DB effects exist.
-- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv` - Written only if significant `chain_length:db_position` effects exist.
+- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv` - Classes with a significant chain-length effect (p < 0.05); header only if there are none.
+- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_db_position_effects.csv` - Classes with a significant DB effect (p < 0.05); header only if there are none.
+- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv` - Classes with a significant `chain_length:db_position` effect (p < 0.05); header only if there are none.
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_summary_heatmap.pdf`
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_plots/[CLASS]_structural_effects.pdf`
 

@@ -1,0 +1,11 @@
+"matrix","arm_1","arm_2","pearson_r"
+"enzyme_panel","Elovl6","Sgms1",0.645522790984917
+"enzyme_panel","Cers6","Elovl6",0.627044503578008
+"enzyme_panel","Cers6","Sgms1",0.559539707548135
+"enzyme_panel","Elovl3","Sgms1",0.469508073634854
+"enzyme_panel","Scd1","Sgms1",0.434118263512099
+"enzyme_panel","Cers6","Scd1",0.389182142048782
+"enzyme_panel","Cers6","Elovl3",0.384033786335499
+"enzyme_panel","Elovl3","Scd1",0.379473058022822
+"enzyme_panel","Elovl6","Scd1",0.363469775660611
+"enzyme_panel","Elovl3","Elovl6",0.252628092477873

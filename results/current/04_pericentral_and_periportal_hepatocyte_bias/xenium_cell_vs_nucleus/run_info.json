@@ -1,0 +1,24 @@
+{
+  "workflow": "44",
+  "accession": "S-BIAD3448",
+  "inputs_sha256": {
+    "cell_feature_matrix.h5": "aac70dd6d8bc5305923a9765b821e313c466ca737a4d48b760f6fa262dfcfef0",
+    "cells.csv.gz": "34081144f00812477025eabf3b32595f3c3d6176afe3c6bec0eae5c88333abc2",
+    "nucleus_boundaries.csv.gz": "8ec70f1201e41da979c48702f0d5128907e508a6a294e99c473d003a06cadfa9"
+  },
+  "annotation_sha256": "fc939c8888636aff60611f07b99fc1bfc774d95bd4a18ec62611c1c48711280a",
+  "panel_sha256": "666d333b730eca6dda6b20866ebbb2ec26408bb207e12f8d78561c0ec78e1b81",
+  "wf02_ttop_sha256": "047ca01637814ab049cfbfab36f6b18a03f1fa6fa51f3abf512a75472328d845",
+  "wf29_markers_sha256": "fa0f87f19cbbd508b8f0bb5d4ff300ea5a2e45d4f09546a3970f8c26ec001de1",
+  "seconds": 16,
+  "peak_memory_gb": 1.5,
+  "versions": {
+    "python": "3.11.18",
+    "scanpy": "1.9.8",
+    "anndata": "0.10.5.post1",
+    "shapely": "2.0.7",
+    "scipy": "1.11.4",
+    "numpy": "1.26.4",
+    "pandas": "1.5.3"
+  }
+}

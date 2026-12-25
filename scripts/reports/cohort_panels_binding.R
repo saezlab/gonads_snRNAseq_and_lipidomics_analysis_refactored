@@ -1,4 +1,4 @@
-# Figure S7E and Table S7. Replay the published AR and ERα control liver ChIP peaks.
+# Figure S6C and Table S7. Replay the published AR and ERα control liver ChIP peaks.
 binding_peak_ranges <- function(file, chain) {
   bed <- utils::read.delim(gzfile(file), header = FALSE, skip = 1L, stringsAsFactors = FALSE)
   stopifnot(ncol(bed) >= 3L, nrow(bed) > 0L, !anyNA(bed[1:3]), all(bed[[2L]] >= 0), all(bed[[3L]] > bed[[2L]]))
@@ -58,9 +58,10 @@ binding_overlap_panel <- function(result) {
   s$facet <- factor(s$receptor, levels = c("AR", "ERa"), labels = c("AR", "ERα"))
   s$effect_label <- ifelse(s$set == "all", sprintf("%.1f%%", s$pct), sprintf("%.1f%%\n%.2f×", s$pct, s$fold))
   significant <- s[s$set != "all", ]
-  exponent <- floor(log10(significant$fisher_p))
-  significant$p_label <- sprintf("italic(p) == %.1f %%*%% 10^%d",
-    significant$fisher_p / 10^exponent, exponent)
+  # msp_p_plotmath() rather than a second copy of the same construct here: this one wrote the
+  # exponent as plotmath "10^-51", which R draws at 0.7 em - 4.5 pt against the 6.4 pt these rotated
+  # labels are given - and which Illustrator opens as loose pieces (24 December 2026).
+  significant$p_label <- msp_p_plotmath(significant$fisher_p)
   colors <- get_color_palette("gonadal")
   plot <- ggplot2::ggplot(s, ggplot2::aes(set, pct, fill = set)) +
     ggplot2::geom_hline(data = s[s$set == "all", ], ggplot2::aes(yintercept = pct),
@@ -98,7 +99,7 @@ binding_cohort_panels <- function(input, panels, overrides = character()) {
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   comparison <- binding_overlap(paths)
   print(comparison$statistics, row.names = FALSE)
-  list(panels = list(S7E = binding_overlap_panel(comparison)), tables = list(TableS7_AR_ERa_binding_overlap = comparison$table),
+  list(panels = list(S6C = binding_overlap_panel(comparison)), tables = list(TableS7_AR_ERa_binding_overlap = comparison$table),
     section = "02_gonadal_sex_and_hepatocyte_gene_expression", provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     title = "Liver AR and ERα binding-site overlap",

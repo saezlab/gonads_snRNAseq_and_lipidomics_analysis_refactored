@@ -30,6 +30,9 @@ lipids; and from the repo's own intake code, scripts/core/wdsd_intake.R):
      NATau 1, VAE 1).
   7. Canonical names must be unique; a collision keeps the higher Avg QC
      (logged; none expected).
+Since 22 December 2026 steps 3, 4 and 7 are replaced by the Workflow 49 ledger and
+the Workflow 50 crosswalk (see clean()); the rest of the recipe is unchanged.
+
 A QC CV <= 30% flag is added (wdsd_intake.R keep_qc30) but NOT applied, as in
 the primary FCG and WDSD analyses.
 
@@ -46,6 +49,8 @@ TIC = 'Normalized_TIC/Normalized-TIC_curated_TIC.txt'
 EXCLUDED_CLASSES = {'BA', 'DGGA', 'HBMP', 'LPE-N', 'NATau', 'PEtOH', 'PMeOH', 'SL', 'CAR', 'SPB', 'VAE'}
 EXCLUDED_ONTOLOGY = {'ASM', 'Cer_EOS', 'Cer_EODS'}
 FEMALE, MALE = list(range(6, 11)), list(range(1, 6))
+LIPIDOMICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'data', 'lipidomics')
+EXPERIMENT = 'sorted_hepatocytes_exp1_20261106'
 
 
 def canonical(x):  # wp1_canonical_lipid()
@@ -112,20 +117,23 @@ def clean(tar_path):
     L['canonical'] = L['Metabolite name'].map(canonical)
     L['lipid_class'] = L['canonical'].str.replace(r'\(.*$', '', regex=True)
     L['fate'] = ''
-    is_std = L['Metabolite name'].str.startswith('IS') | (L['Ontology'] == 'IS')
-    iso = L['Metabolite name'].str.contains(r'\([dD][0-9]+\)|\b[0-9]+[Cc]\b', regex=True)
-    L.loc[is_std, 'fate'] = 'internal_standard'
-    L.loc[(L.fate == '') & iso, 'fate'] = 'isotope_labelled'
-    # replicate ions: same Metabolite name -> keep higher Avg QC
-    cand = L[L.fate == ''].sort_values(['Metabolite name', 'avg_qc'], ascending=[True, False])
-    dup = cand.duplicated('Metabolite name')
-    L.loc[cand.index[dup], 'fate'] = 'replicate_ion_lower_QC'
-    L.loc[(L.fate == '') & L.lipid_class.isin(EXCLUDED_CLASSES), 'fate'] = 'excluded_class'
-    L.loc[(L.fate == '') & L.Ontology.isin(EXCLUDED_ONTOLOGY), 'fate'] = 'excluded_acyl_sphingolipid'
-    cand = L[L.fate == ''].sort_values(['canonical', 'avg_qc'], ascending=[True, False])
-    dup = cand.duplicated('canonical')
-    L.loc[cand.index[dup], 'fate'] = 'canonical_collision_lower_QC'
-    L.loc[L.fate == '', 'fate'] = 'kept'
+    # 22 Dec 2026: duplicates and names come from Workflow 49 (one row per lipid: same name, or same
+    # formula and retention time) and Workflow 50 (the FCG name when it is the same peak), as for
+    # every other experiment. Steps 3, 4 and 7 of the 5 December recipe matched names only.
+    led = pd.read_csv(os.path.join(LIPIDOMICS, EXPERIMENT, f'{EXPERIMENT}_feature_ledger.csv'), dtype=str)
+    led = led.set_index(['ion_mode', 'alignment_id'])
+    key = pd.MultiIndex.from_arrays([L.ion_mode, L['Alignment ID']])
+    assert led.index.is_unique and set(led.index) == set(key), 'Workflow 49 ledger and export differ'
+    led = led.loc[key]
+    assert (led.metabolite_name.values == L['Metabolite name'].values).all()
+    L['fate'] = led.fate.values
+    kept_row = L.fate == 'kept'
+    cw = pd.read_csv(os.path.join(LIPIDOMICS, 'lipid_crosswalk.csv'), dtype=str)
+    cw = cw[cw.experiment == EXPERIMENT].set_index('lipid').canonical_matrix_name
+    L.loc[kept_row, 'canonical'] = cw.loc[led.reported_as.values[kept_row]].values
+    L['lipid_class'] = L['canonical'].str.replace(r'\(.*$', '', regex=True)
+    L.loc[kept_row & L.lipid_class.isin(EXCLUDED_CLASSES), 'fate'] = 'excluded_class'
+    L.loc[(L.fate == 'kept') & L.Ontology.isin(EXCLUDED_ONTOLOGY), 'fate'] = 'excluded_acyl_sphingolipid'
     L['qc_cv_le_30'] = L.qc_cv_percent <= 30
     kept = L[L.fate == 'kept'].set_index('canonical')
     assert kept.index.is_unique

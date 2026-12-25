@@ -7,12 +7,24 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from repository_paths import ROOT
+from repository_paths import ROOT, panel_formats
 
 
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
+# Current renders of the panels James assembles in Illustrator (moved here on 21 December 2026).
+SUPERSEDED = "_illustrator_superseded/"
+# Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
+CANDIDATES = "_candidates/"
+# Lines, frames and headings between the linked panels, one artboard-sized page per main figure
+# (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
+CONNECTORS = "connector_manifest.csv"
+# Where each panel and connector page sits on the artboard of FCGL_Fig1.ai ... FCGL_Fig6.ai, measured
+# from those files on 25 December 2026 and read by scripts/reports/assemble_main_figures.py. Layout,
+# not a panel, so it is not in the panel manifest.
+MAIN_LAYOUT = "main_figure_layout.csv"
+ARTBOARD = (612.0, 792.0)
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -36,12 +48,77 @@ def workflow_anchor(workflow):
     return f"workflow-{workflow.lower()}"
 
 
+def check_connector_pages(inventory):
+    """Return the recorded connector files after checking their names and checksums."""
+    ledger = f"{CANON}/{CONNECTORS}"
+    if ledger not in inventory:
+        return set()
+    recorded = {ledger}
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            path = f"{CANON}/{row['file']}"
+            assert re.fullmatch(r"Figure([1-6])/Figure\1_connectors[.]pdf", row["file"]), (
+                "Unexpected name of a connector page", row["file"]
+            )
+            assert path in inventory and path not in recorded and (ROOT / path).is_file(), (
+                "Missing or duplicate connector page", path
+            )
+            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == row["sha256"], (
+                "Connector page checksum changed; rerun figure_connectors.R", path
+            )
+            recorded.add(path)
+    return recorded
+
+
+def check_panel_shelf(recorded):
+    """The shelf README lists the same panel files as the manifest.
+
+    scripts/reports/refresh_manuscript_catalog.py writes that README, and nothing here
+    re-renders it, so a panel dropped from the manifest could leave its row behind: the row for
+    Figure 5H survived ce013250, which removed the panel, until 25 December 2026.
+    """
+    linked = set()
+    for line in (ROOT / f"{CANON}/README.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ["):
+            linked.update(f"{CANON}/{file}" for file in re.findall(r"\]\(([^)]+[.](?:pdf|svg))\)", line))
+    assert linked == recorded, (
+        "The panel shelf README disagrees with panel_manifest.csv; rerun refresh_manuscript_catalog.py",
+        sorted(linked ^ recorded))
+
+
+def check_main_figure_layout(spec, inventory):
+    """Check the measured main-figure layout: every panel once, on the artboard, at 100%."""
+    ledger = f"{CANON}/{MAIN_LAYOUT}"
+    if ledger not in inventory:
+        return
+    expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
+                if not figure.startswith("S") for letter in letters}
+    expected |= {f"Fig{figure}_connectors" for figure in "1234"}
+    seen = set()
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            reference, path = row["reference"], f"{CANON}/{row['file']}"
+            assert reference in expected and reference not in seen, (
+                "Unknown or repeated reference in the main-figure layout", reference)
+            assert path in inventory and (ROOT / path).is_file(), (
+                "The main-figure layout names a file that is not here", path)
+            assert float(row["scale"]) == 1, (
+                "Every main-figure panel goes in at 100% (James, 25 December 2026); artwork_scale "
+                "records what the .ai does", reference)
+            left, top = float(row["left_pt"]), float(row["top_pt"])
+            right, bottom = left + float(row["width_pt"]), top + float(row["height_pt"])
+            assert 0 <= left and 0 <= top and right <= ARTBOARD[0] + 0.02 and bottom <= ARTBOARD[1] + 0.02, (
+                "The main-figure layout puts something off the artboard", reference)
+            seen.add(reference)
+    assert seen == expected, ("The main-figure layout does not cover every panel",
+                              sorted(expected - seen), sorted(seen - expected))
+
+
 def check_canonical_panels(spec, inventory):
     """Validate the published panel shelf using only its files and the index."""
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
     stems = {f"Fig{figure}{letter}": f"Figure{figure}/Figure{figure}{letter}"
              for figure, letters in spec["figures"].items() for letter in letters}
-    formats = {"pdf", "png", "svg"}
     ledger = f"{CANON}/panel_manifest.csv"
     recorded = set()
     panels = {}
@@ -51,7 +128,7 @@ def check_canonical_panels(spec, inventory):
             assert ref in stems and entries[ref].get("producer"), (
                 "Canonical panel requires an indexed workflow producer", ref
             )
-            assert fmt in formats and row["file"] == f"{stems[ref]}.{fmt}", (
+            assert fmt in panel_formats(ref) and row["file"].removeprefix(SUPERSEDED) == f"{stems[ref]}.{fmt}", (
                 "Canonical panel path or format disagrees with the manuscript label", row
             )
             path = f"{CANON}/{row['file']}"
@@ -66,11 +143,33 @@ def check_canonical_panels(spec, inventory):
             recorded.add(path)
             panels.setdefault(ref, set()).add(fmt)
     assert panels, "Canonical panel manifest is empty"
-    assert all(available == formats for available in panels.values()), "Canonical panels require PDF, PNG and SVG"
-    actual = {path for path in inventory if path.startswith(CANON + "/")}
-    extra = actual - recorded - {ledger, f"{CANON}/README.md"}
+    # The loop above only checks the rows the manifest still has. Without this, a panel whose PDF and
+    # manifest row are deleted together leaves the shelf silently: the check passed while
+    # canonical_result_panels fell below manuscript_panel_labels (25 December 2026).
+    assert set(panels) == set(stems), (
+        "An indexed panel has no canonical panel file", sorted(set(stems) - set(panels)))
+    assert all(available == panel_formats(ref) for ref, available in panels.items()), (
+        "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
+    check_panel_shelf(recorded)
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) and assembled
+    # main figures (scripts/reports/assemble_main_figures.py) are not panels, and neither are candidates:
+    # panels offered for a figure the manuscript does not yet carry, which have no manuscript reference
+    # to be indexed against until James takes one up (22 Dec 2026).
+    actual = {path for path in inventory if path.startswith(CANON + "/")
+              and not path.startswith(CANON + "/full_supp_figures/")
+              and not path.startswith(CANON + "/full_main_figures/")
+              and not path.startswith(CANON + "/" + CANDIDATES)}
+    extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
+                                 f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
+    check_main_figure_layout(spec, inventory)
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
+
+
+CODE_ASSET_SUFFIXES = {".r", ".py", ".sh", ".rmd", ".qmd", ".ipynb"}
+# Figure S7A reads data/RNA/fcg_pseudobulks.rds and data/RNA/gdx_pseudobulks.rds, which the RNA
+# transport policy in .gitignore keeps out of the published tree, and writes no table of its own.
+PANELS_WITHOUT_A_DATA_FILE = frozenset({"FigS7A"})
 
 
 def build_manuscript_index(workflows, current_root, inventory=None):
@@ -147,6 +246,15 @@ def build_manuscript_index(workflows, current_root, inventory=None):
             path = Path(asset)
             assert not path.is_absolute() and ".." not in path.parts and repository_asset(path), (
                 "Unavailable repository artifact", refs, asset
+            )
+        # A figure panel whose only assets are scripts leaves results/current_panels.md with a
+        # row of code and no numbers behind it, and nothing used to notice: on 25 December 2026
+        # nineteen panels were in that state. A panel that genuinely has no repository data file
+        # is named here, with the reason in its own note.
+        if entry["state"] == "output" and any(ref.startswith("Fig") for ref in refs):
+            assert (any(Path(asset).suffix.lower() not in CODE_ASSET_SUFFIXES for asset in assets)
+                    or set(refs) <= PANELS_WITHOUT_A_DATA_FILE), (
+                "Figure panel names no data file", refs
             )
         if producer:
             backlinks[producer].append(entry)

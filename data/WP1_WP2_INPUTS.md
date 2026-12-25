@@ -15,6 +15,12 @@ performed during import.
 | `metabolomics/fcg/lipidomics_fcg.csv` | Original FCG raw lipid annotation export used to audit strict and broader molecular matching |
 | `../docs/reference_figures/FCGL_Fig3.ai` | Frozen revised Figure 3 selection/provenance; optional for numerical network replay |
 
+Beside these exports, `RawData/*_curated.txt` under `metabolomics/{fcg,wdsd,cyp2c38ko,transfections}/` holds the
+lipidomics facility's curated MS-DIAL peak areas per ion mode, before normalisation, with blanks and pooled QC (added
+25 December 2026). No script reads them; they are the measurements the normalised tables were computed from.
+`metabolomics/transfections/` covers the March 2025 (`20250319_20250325/`) and April 2025 (`20250423/`) hepatocyte
+knockdown rounds. Origins and SHA-256 are in `../docs/provenance/source_data_import_20261225.csv`.
+
 `wp1_wp2_input_migration_manifest.csv` records source and destination paths,
 byte counts and independently verified SHA256 hashes. All six copies total
 30,965,755 bytes. Source paths identify the original archive; workflows read the
@@ -28,8 +34,7 @@ reference inputs. The raw FCG annotation CSV supplements the cleaned feature
 matrix and does not replace it. Only the two WDSD input RDS files receive a
 narrow `.gitignore` exception; the general generated-RDS rule remains intact.
 
-CF459 WD-only inputs are now separately imported for Workflow 13/WP3; see
-[WP3_INPUTS.md](WP3_INPUTS.md). Other datasets outside these work packages
+Other datasets outside these work packages
 remain in their existing archive locations. Collaborator statistical result exports
 are not runtime inputs: WP1 models are refitted from the integrated KO export.
 

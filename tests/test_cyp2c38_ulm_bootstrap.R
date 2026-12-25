@@ -63,6 +63,10 @@ for (contrast in colnames(wp1_contrasts())) {
             all(a$leverage > b$leverage - 1e-12),
             all(a$leverage >= 0 & a$leverage < 1),
             all(b$leverage >= 0 & b$leverage < 1))
+  # HC2: each mouse's residuals, full-model in a and null-model in b, are divided by sqrt(1 - leverage).
+  stopifnot(max(abs(sweep(a$residuals_hc2, 2L, sqrt(1 - a$leverage), "*") -
+                      (y - a$group_coefficients[, meta$group]))) < 1e-10,
+            max(abs(sweep(b$residuals_hc2, 2L, sqrt(1 - b$leverage), "*") - (y - b$null_mean))) < 1e-10)
   # Independently fit a three-dimensional kernel parameterization of the
   # constrained weighted least-squares model and reconstruct four group means.
   Z <- qr.Q(qr(matrix(cvec, ncol = 1L)), complete = TRUE)[, -1L, drop = FALSE]

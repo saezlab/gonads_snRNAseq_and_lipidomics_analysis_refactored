@@ -66,7 +66,7 @@ def main():
         verify("Original 104 historical references via relocation resolver", read(historical), "path", resolve=True)
     registry = json.loads((ROOT / "scripts/config/analysis_release.json").read_text())
     for key in ("current_root", "current_fcg_zonation_transport", "current_gdx_zonation_transport", "current_wdsd_zonation_transport",
-                "wdsd_hepatocytes_transport", "historical_wdsd_zonation_transport", "wd_cell_types_transport", "wd_zonation_transport",
+                "wdsd_hepatocytes_transport", "published_labels_wdsd_zonation_transport", "published_labels_wdsd_hepatocytes_transport", "historical_wdsd_zonation_transport",
                 "engine_fcg05", "engine_validation07"):
         raw = registry["paths"][key]
         ok = not Path(raw).is_absolute() and (ROOT / raw).exists()

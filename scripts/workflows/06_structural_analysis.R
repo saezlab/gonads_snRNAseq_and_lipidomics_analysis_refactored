@@ -60,9 +60,16 @@ source("scripts/config/datasets.R")
 source("scripts/support_functions.R")
 source("scripts/core/data_loading.R")
 source("scripts/core/structural_analysis.R")
+source("scripts/core/pdf_output_checks.R")
+
+# --root=DIR (added 21 Dec 2026): read lipidomic/ttop_full_list.RData from, and write
+# lipidomic/structural_model/ into, a Workflow 03 --output tree instead of
+# results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis.
+.w06_root <- grep("^--root=", commandArgs(trailingOnly = TRUE), value = TRUE)
+R06 <- if (length(.w06_root)) sub("^--root=", "", .w06_root[[1]]) else "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis"
 
 # Define output directory
-structural_dir <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model"
+structural_dir <- paste0(R06, "/lipidomic/structural_model")
 if (!dir.exists(structural_dir)) {
   dir.create(structural_dir, recursive = TRUE)
 }
@@ -81,7 +88,7 @@ cat("This ensures we have ALL lipids, not just those with |logFC| > 1.\n\n")
 
 # Load limma results for lipidomics
 cat("Loading limma results...\n")
-load("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData")
+load(paste0(R06, "/lipidomic/ttop_full_list.RData"))
 
 # Extract gonadal type comparison (Testes vs Ovaries)
 ttop_gonadal <- ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
@@ -120,7 +127,7 @@ write.csv(
   row.names = FALSE
 )
 
-cat("\nSaved: results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv\n")
+cat(paste0("\nSaved: ", R06, "/lipidomic/structural_model/lipids_with_structure.csv\n"))
 
 # Clean up
 rm(ttop_full_list, ttop_gonadal)
@@ -166,36 +173,32 @@ write.csv(
   row.names = FALSE
 )
 
-if (nrow(lipid_only_sig$classes_with_chain_effect) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_chain_effect,
-    file = file.path(structural_dir, "lipid_only_chain_length_effects.csv"),
-    row.names = FALSE
-  )
-}
+# These three are always written, header only when no class passes p < 0.05, so that a
+# file from an earlier run can never be left standing.
+write.csv(
+  lipid_only_sig$classes_with_chain_effect,
+  file = file.path(structural_dir, "lipid_only_chain_length_effects.csv"),
+  row.names = FALSE
+)
 
-if (nrow(lipid_only_sig$classes_with_db_effect) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_db_effect,
-    file = file.path(structural_dir, "lipid_only_db_position_effects.csv"),
-    row.names = FALSE
-  )
-}
+write.csv(
+  lipid_only_sig$classes_with_db_effect,
+  file = file.path(structural_dir, "lipid_only_db_position_effects.csv"),
+  row.names = FALSE
+)
 
-if (nrow(lipid_only_sig$classes_with_interaction) > 0) {
-  write.csv(
-    lipid_only_sig$classes_with_interaction,
-    file = file.path(structural_dir, "lipid_only_interaction_effects.csv"),
-    row.names = FALSE
-  )
-}
+write.csv(
+  lipid_only_sig$classes_with_interaction,
+  file = file.path(structural_dir, "lipid_only_interaction_effects.csv"),
+  row.names = FALSE
+)
 
 cat("\nSaved lipid-only structural analysis results:\n")
 cat("  - lipid_only_class_coefficients.csv\n")
 cat("  - lipid_only_class_summaries.csv\n")
-cat("  - lipid_only_chain_length_effects.csv (if any)\n")
-cat("  - lipid_only_db_position_effects.csv (if any)\n")
-cat("  - lipid_only_interaction_effects.csv (if any)\n")
+cat("  - lipid_only_chain_length_effects.csv (header only if none)\n")
+cat("  - lipid_only_db_position_effects.csv (header only if none)\n")
+cat("  - lipid_only_interaction_effects.csv (header only if none)\n")
 
 #-------------------------------------------------------------------------------
 # 5b. VISUALIZE LIPID-ONLY STRUCTURAL EFFECTS
@@ -439,7 +442,7 @@ for (cls in class_counts$lipid_class) {
   cat("  ", cls_clean, ": n=", nrow(class_data_all), "\n", sep = "")
 }
 
-cat("\n  Saved individual class plots to: results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_plots/\n")
+cat(paste0("\n  Saved individual class plots to: ", R06, "/lipidomic/structural_model/lipid_only_plots/\n"))
 
 #-------------------------------------------------------------------------------
 # 5c. SUMMARY FIGURE FOR LIPID-ONLY ANALYSIS
@@ -482,8 +485,18 @@ if (nrow(lipid_only_results$coefficients) > 0) {
     breaks <- seq(-3, 3, length.out = 101)
   }
 
-  pdf(file.path(structural_dir, "lipid_only_summary_heatmap.pdf"), width = 8, height = 10)
-  pheatmap(
+  summary_heatmap_path <- file.path(structural_dir, "lipid_only_summary_heatmap.pdf")
+
+  pdf(summary_heatmap_path, width = 8, height = 10)
+  # Qualified deliberately. scripts/visualization/heatmaps.R attaches
+  # ComplexHeatmap and is sourced by Workflows 02, 03 and 04, so in any session
+  # that runs more than one workflow an unqualified pheatmap() here resolves to
+  # ComplexHeatmap's version, which draws only when its return value is printed.
+  # Inside this block that value is discarded, the device receives nothing and
+  # the file closes with /Count 0. That is how this PDF was written empty on
+  # 23 December 2026, and how Workflow 04's variance_explained_pheatmap.pdf was
+  # empty for a year (de63f2d, 05c6a89).
+  pheatmap::pheatmap(
     as.matrix(heatmap_data),
     cluster_rows = FALSE,
     cluster_cols = FALSE,
@@ -498,6 +511,10 @@ if (nrow(lipid_only_results$coefficients) > 0) {
     angle_col = "45"
   )
   dev.off()
+
+  # A device closed with nothing drawn on it still writes a valid PDF, so check
+  # the page is there before the file is reported as saved.
+  assert_pdf_has_page(summary_heatmap_path)
 
   cat("  Saved: lipid_only_summary_heatmap.pdf\n")
 }
@@ -516,14 +533,14 @@ cat("LIPID STRUCTURAL ANALYSIS WORKFLOW COMPLETE\n")
 cat(strrep("=", 80), "\n\n")
 
 cat("Output files:\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_chain_length_effects.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_db_position_effects.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_interaction_effects.csv\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_summary_heatmap.pdf\n")
-cat("  - results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_plots/[CLASS]_structural_effects.pdf\n")
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipids_with_structure.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_class_coefficients.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_class_summaries.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_chain_length_effects.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_db_position_effects.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_interaction_effects.csv\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_summary_heatmap.pdf\n"))
+cat(paste0("  - ", R06, "/lipidomic/structural_model/lipid_only_plots/[CLASS]_structural_effects.pdf\n"))
 
 cat("\n")
 cat(strrep("=", 80), "\n\n")

@@ -73,7 +73,7 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 raw_dir  <- file.path(FCGL_ROOT, "human/rahman/raw")
@@ -900,9 +900,9 @@ design <- model.matrix(~ 0 + grp, data = md)
 colnames(design) <- make.names(sub("^grp", "", colnames(design)))
 
 # Two profiles per donor, so donor is a blocking factor.
-v   <- voom(y, design)
+v   <- voom(y, design, adaptive.span = FALSE)
 dc  <- duplicateCorrelation(v, design, block = md$donor_id)
-v   <- voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation)
+v   <- voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation, adaptive.span = FALSE)
 dc  <- duplicateCorrelation(v, design, block = md$donor_id)
 cat("within-donor correlation: ", round(dc$consensus.correlation, 3), "\n", sep = "")
 fit <- lmFit(v, design, block = md$donor_id, correlation = dc$consensus.correlation)

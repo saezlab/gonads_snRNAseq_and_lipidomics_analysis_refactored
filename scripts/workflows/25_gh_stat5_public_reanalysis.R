@@ -215,6 +215,13 @@ gh_mantel_haenszel <- function(row, col, stratum) {
 }
 
 gh_analyse <- function(fcg, pub) {
+  # Units, settled 24 December 2026. `fcg_logFC` keeps limma's column name but is NOT a log2 fold
+  # change: Workflow 02 fits the Seurat `scale.data` layer, so the coefficient is a difference of
+  # mean per-gene z-scores and its unit is a standard deviation across pseudobulk profiles (checked
+  # on all 20,123 genes, max discrepancy 1.8e-15). Every `wx_*`, `gh_*` and `ca_*` column IS a log2
+  # fold change, from the authors' processed GEO tables. Spearman rho and direction agreement are
+  # invariant to the scale, so no statistic here moves; only what the panel and the text may call
+  # the FCG axis. The |fcg_logFC| > 1 selection is therefore a one-SD cut, not a two-fold cut.
   tvo <- dplyr::filter(fcg, .data$contrast == "Testes vs Ovaries")
   tvo <- dplyr::transmute(tvo, gene = .data$gene, fcg_logFC = .data$logFC, fcg_fdr = .data$fdr,
     fcg_sig = .data$fdr < GH_FDR)
@@ -297,14 +304,16 @@ gh_analyse <- function(fcg, pub) {
   sig$quintile <- as.integer(cut(abs(sig$fcg_logFC), qe, include.lowest = TRUE, labels = FALSE))
   gradient <- do.call(rbind, lapply(split(sig, sig$quintile), function(d) {
     data.frame(gonadal_effect_quintile = d$quintile[1L], n = nrow(d),
-      abs_log2fc_range = sprintf("%.3f-%.3f", min(abs(d$fcg_logFC)), max(abs(d$fcg_logFC))),
+      # `fcg_logFC` is a difference of mean per-gene z-scores, so this range is in SD, not log2
+      # fold changes (24 December 2026; see gh_analyse above). No other file reads this column.
+      abs_fcg_effect_sd_range = sprintf("%.3f-%.3f", min(abs(d$fcg_logFC)), max(abs(d$fcg_logFC))),
       pct_gh_responsive = 100 * mean(d$gh_any_fdr < GH_FDR),
       pct_expected_expression_matched = 100 * mean(base_rate[as.character(d$expr_decile)]))
   }))
   for (q in 4:5) {
-    add(sprintf("gh_gradient_Q%d_observed", q), "gh_gradient", sprintf("gonadal |log2FC| quintile %d", q),
+    add(sprintf("gh_gradient_Q%d_observed", q), "gh_gradient", sprintf("absolute FCG effect (SD) quintile %d", q),
       gradient$n[q], gradient$pct_gh_responsive[q], "pct_gh_responsive")
-    add(sprintf("gh_gradient_Q%d_expected", q), "gh_gradient", sprintf("gonadal |log2FC| quintile %d", q),
+    add(sprintf("gh_gradient_Q%d_expected", q), "gh_gradient", sprintf("absolute FCG effect (SD) quintile %d", q),
       gradient$n[q], gradient$pct_expected_expression_matched[q], "pct_expected")
   }
 
@@ -409,7 +418,7 @@ gh_check <- function(res) {
 
 
 # ------------------------------------------------------------------ panels
-# Figure S7G-J and Table S32. Panels read only the analysed tables above.
+# Figure S7B-E and Table S32. Panels read only the analysed tables above.
 GH_NAMED <- c("Elovl3", "Cers6")
 GH_TABLE_S32 <- c("gene", "fcg_logFC", "fcg_fdr", "fcg_sig", "wx_ctrl_l2fc", "wx_ctrl_fdr", "wx_ko_l2fc", "wx_ko_fdr",
   "gh_l2fc30", "gh_fdr30", "gh_l2fc90", "gh_fdr90", "gh_l2fc240", "gh_fdr240", "gh_any_fdr", "ghpolya_any_fdr",
@@ -423,7 +432,7 @@ gh_panels <- function(res, stem) {
   g <- m[which(m$fcg_sig & abs(m$fcg_logFC) > 1 & is.finite(m$wx_ctrl_l2fc)), ]
   stopifnot(nrow(g) == stat("axis_rho_fcg_abs_logfc_gt1", "n"))
   g$bias <- ifelse(g$fcg_logFC > 0, "Male-biased", "Female-biased")
-  # The named enzymes are circled whether or not they pass |log2FC| > 1 (Cers6 does not).
+  # The named enzymes are circled whether or not the FCG effect exceeds 1 SD (Cers6 does not).
   named <- m[m$gene %in% GH_NAMED, ]
   stopifnot(nrow(named) == length(GH_NAMED))
   pG <- ggplot2::ggplot(g, ggplot2::aes(fcg_logFC, wx_ctrl_l2fc)) +
@@ -433,7 +442,10 @@ gh_panels <- function(res, stem) {
     ggplot2::geom_point(data = named, shape = 21, fill = NA, colour = "black", size = 1.6, stroke = .35) +
     msp_labels(named, ggplot2::aes(label = gene), italic = TRUE, colour = "black") +
     ggplot2::scale_colour_manual(values = cols, name = NULL) +
-    ggplot2::labs(x = "FCG hepatocyte gonadal log2FC (testes vs ovaries)", y = "Intact liver log2FC (male vs female)",
+    # x is the FCG pseudobulk coefficient, a difference of mean per-gene z-scores, so its unit is a
+    # standard deviation and not a log2 fold change (24 December 2026; see gh_analyse above). y is a
+    # genuine log2 fold change, from the authors' edgeR table for GSE103885.
+    ggplot2::labs(x = "FCG hepatocyte difference, testes vs ovaries (SD)", y = "Intact liver log2FC (male vs female)",
       subtitle = sprintf("Spearman rho = %.3f, %.1f%% same direction, n = %d", stat("axis_rho_fcg_abs_logfc_gt1"),
         stat("axis_agreement_fcg_abs_logfc_gt1"), nrow(g))) + msp_theme() + ggplot2::theme(legend.position = "top")
   h <- res$specificity
@@ -454,7 +466,7 @@ gh_panels <- function(res, stem) {
     ggplot2::geom_hline(yintercept = stat("gh_pulse_or_expression_matched"), linewidth = .3, linetype = 2, colour = "grey30") +
     ggplot2::geom_col(fill = "grey55", width = .7) + ggplot2::scale_y_log10() +
     ggplot2::labs(x = "Expression decile (intact liver)", y = "Odds ratio, GH-pulse responsive\n(gonadal sex-biased vs other genes)",
-      subtitle = sprintf("Expression-matched OR = %.2f (dashed); unmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
+      subtitle = sprintf("Expression-matched OR = %.2f (dashed)\nUnmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
         stat("gh_pulse_or_unmatched"))) + msp_theme()
   f <- res$feminisation
   fl <- rbind(data.frame(bias = f$fcg_bias, response = "Repressed by STAT5ca", n = f$n_repressed),
@@ -465,12 +477,12 @@ gh_panels <- function(res, stem) {
     ggplot2::labs(x = "FCG hepatocyte gonadal bias", y = "STAT5ca-responsive genes (FDR < 0.05)",
       subtitle = sprintf("Odds ratio = %.2f, Fisher p = %.1e", stat("stat5ca_or_unmatched"), stat("stat5ca_or_unmatched", "p"))) +
     msp_theme() + ggplot2::theme(legend.position = "top")
-  manuscript_panel_graphics(pG, paste0(stem, "FigureS7G"), 90, 85)
-  manuscript_panel_graphics(pH, paste0(stem, "FigureS7H"), 90, 70)
-  manuscript_panel_graphics(pI, paste0(stem, "FigureS7I"), 90, 70)
-  manuscript_panel_graphics(pJ, paste0(stem, "FigureS7J"), 70, 75)
-  list(G = g[, c("gene", "fcg_logFC", "fcg_fdr", "wx_ctrl_l2fc", "wx_ctrl_fdr", "bias")],
-    H = hl, I = d, J = fl)
+  manuscript_panel_graphics(pG, paste0(stem, "FigureS7B"), 90, 85)
+  manuscript_panel_graphics(pH, paste0(stem, "FigureS7C"), 90, 70)
+  manuscript_panel_graphics(pI, paste0(stem, "FigureS7D"), 90, 70)
+  manuscript_panel_graphics(pJ, paste0(stem, "FigureS7E"), 70, 75)
+  list(B = g[, c("gene", "fcg_logFC", "fcg_fdr", "wx_ctrl_l2fc", "wx_ctrl_fdr", "bias")],
+    C = hl, D = d, E = fl)
 }
 
 # --------------------------------------------------------------------- run

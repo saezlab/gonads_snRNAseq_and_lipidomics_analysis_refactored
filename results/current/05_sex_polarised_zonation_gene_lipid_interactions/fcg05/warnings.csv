@@ -20,16 +20,22 @@
 "Zero sample variances detected, have been offset away from zero","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 17 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 21 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 13 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 12 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 17 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 17 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "Removed 20083 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
 "column names ‘t.x’, ‘t.y’ are duplicated in the result","merge.data.frame(t_table, ttop_list[[i]][, c(1, 4)], by = ""ID"",      all = T)"
@@ -40,10 +46,16 @@
 "column names ‘t.x’, ‘t.y’ are duplicated in the result","merge.data.frame(t_table, ttop_list[[i]][, c(1, 4)], by = ""ID"",      all = T)"
 "column names ‘t.x’, ‘t.y’, ‘t.x’, ‘t.y’ are duplicated in the result","merge.data.frame(t_table, ttop_list[[i]][, c(1, 4)], by = ""ID"",      all = T)"
 "column names ‘t.x’, ‘t.y’, ‘t.x’, ‘t.y’ are duplicated in the result","merge.data.frame(t_table, ttop_list[[i]][, c(1, 4)], by = ""ID"",      all = T)"
+"ggrepel: 35 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"
 "for '← Ovaries | Testes →' in 'mbcsToSbcs': <- substituted for ← (U+2190)","grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,      resolveHJust(x$just, x$hjust), resolveVJust(x$just, x$vjust),      x$rot, x$check.overlap)"
 "for '← Ovaries | Testes →' in 'mbcsToSbcs': -> substituted for → (U+2192)","grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,      resolveHJust(x$just, x$hjust), resolveVJust(x$just, x$vjust),      x$rot, x$check.overlap)"
 "for '← Ovaries | Testes →' in 'mbcsToSbcs': <- substituted for ← (U+2190)","grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,      resolveHJust(x$just, x$hjust), resolveVJust(x$just, x$vjust),      x$rot, x$check.overlap)"
 "for '← Ovaries | Testes →' in 'mbcsToSbcs': -> substituted for → (U+2192)","grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,      resolveHJust(x$just, x$hjust), resolveVJust(x$just, x$vjust),      x$rot, x$check.overlap)"
+"the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
+"the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
+"the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
+"the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
+"the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
 "the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
 "the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"
 "the standard deviation is zero","cor(t(rna_data[available_genes, , drop = FALSE]), t(lipid_data),      use = ""pairwise.complete.obs"")"

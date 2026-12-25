@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 4C, 5A–D, S19C, S20A and S23A layouts read the saved
+The December Figure 4C, 5A–D, S19C, S20B and S24A layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -32,7 +32,7 @@ GO, TF and Workflow 03 resources below.
 | --- | --- |
 | `current_fcg_zonation_transport` | Default verified FCG manifest and payloads. The engine reads scaled expression and paired mouse/zone/gonad metadata materialized under the run’s `inputs/fcg/`. |
 | `current_fcg_zonation_csv`, `current_fcg_zonation_metadata` | Shipped compatibility pair for explicit `--input=DIR` use and historical report compatibility. |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Curated whole-liver lipid data, read through `core/data_loading.R::load_lipidomic_data()`. |
+| `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | Curated whole-liver lipid data, read through `core/data_loading.R::load_lipidomic_data()`. |
 | `support/m5.all.v2023.2.Mm.symbols.gmt` | Curated GO-BP sets for fresh pathway ULM. |
 | `support/TF_regulons.RData`, `support/Gonadal_Hormone_Genes.csv` | Curated regulons/custom ESR1/AR target replacement. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | Workflow03 lipid DE, used by the association presentation. |
@@ -45,7 +45,7 @@ lipid DE/enrichment products are being rebuilt. Paired RNA zones remain within
 mouse; the lipid vector is one whole-liver measurement per mouse.
 
 [Workflow 19's FCG mode](19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets)
-links the scored-nucleus handoff and marker QC to 4A, S17B, S18A, S19A
+links the scored-nucleus handoff and marker QC to 4A, S18B, S18A, S19A
 and Table S22. Aggregating the supplied nucleus counts reproduced the
 released FCG count transport for all 86 mouse-by-zone profiles. Workflow 19's
 human mode uses the Workflow 05 paired-zone contrast
@@ -181,7 +181,7 @@ retaining CoQ8, CoQ9 and Uridine-5-diphosphoacetylglucosamine in the full
 
 Panel paths and source tables are listed in `fcg_panel_manifest.csv`; numerical
 keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 4B, Figure
-5A/B-counts/C/D and the S5A threshold panel, with Figure 5F from the validation
+5A/B-counts/C/D and the S4F threshold panel, with Figure 5F from the validation
 branch. It does not regenerate nucleus composition or marker-QC panels.
 The historical Figure 5C butterfly groups by lipid differential-abundance sex
 direction and pooled PP/PC gene association. That calculation is retained and

@@ -27,7 +27,7 @@ for (pkg in c("Matrix", "SeuratObject", "jsonlite", "digest")) {
 check <- function(x, message) if (!isTRUE(x)) stop(message)
 paths <- c(
   FCG_counts = "data/RNA/fcg_pseudobulks.rds",
-  culture_counts = "miscellaneous/older_inputs/legacy_rna/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+  culture_counts = "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
   selected_network = "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/network_ATT.csv",
   Factor1_inputs = "miscellaneous/older_results/causal_modelling/cosmos_factor1_pilot/inputs/factor1_inputs.rds"
 )

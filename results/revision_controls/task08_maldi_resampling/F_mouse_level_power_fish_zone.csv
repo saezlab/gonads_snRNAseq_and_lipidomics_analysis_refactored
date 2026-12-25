@@ -1,0 +1,6 @@
+"contrast","ions","q_below_0.05","q_below_0.10","nominal_p_below_0.05","smallest_q"
+"pericentral_vs_periportal_female",497,37,340,301,0.0428463239776253
+"pericentral_vs_periportal_male",497,212,328,291,0.00832316616693685
+"female_vs_male_pericentral",497,43,127,193,0.0418302781000766
+"female_vs_male_periportal",497,58,168,210,0.0206376649485099
+"interaction",497,177,224,233,0.00266384741082943

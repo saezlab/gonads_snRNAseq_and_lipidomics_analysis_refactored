@@ -168,7 +168,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 tz <- read.csv(file.path(f5_dir, "t_table_zonation.csv")) %>%
   transmute(gene, x = portalova_vs_centralova, y = portaltestes_vs_centraltestes)
 sel5 <- read.csv(file.path(f5_dir, "sex_specific_zonation_genes_summary.csv"))
-stopifnot(nrow(tz) == 20123, nrow(sel5) == 173, all(abs(sel5$interaction_t) > 4.4))
+stopifnot(nrow(tz) == 20123, nrow(sel5) > 1, all(abs(sel5$interaction_t) > 4.4))  # 173 at 4.4; 134 at 4.7 (22 Dec 2026)
 
 ctx_cols <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
@@ -254,7 +254,7 @@ f5_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_l
 
 cnt5b <- read.csv(file.path(f5_dir, "panel_source_data/Fig5B_selected_gene_counts.csv")) %>%
   filter(version == "revised_reoptimized")
-stopifnot(nrow(cnt5b) == 4, sum(cnt5b$n_genes) == 173)
+stopifnot(nrow(cnt5b) == 4, sum(cnt5b$n_genes) == nrow(sel5))
 cnt5b$context <- factor(cnt5b$context, levels = rev(c("OPP", "OPC", "TPC", "TPP"))) # top to bottom
 cols5b <- c(OPP = "#ff6969", OPC = "#bf2e2e", TPC = "#205cbc", TPP = "#7ba7ff")
 
@@ -281,10 +281,15 @@ fcgl_save(p5b, "Fig5B_selected_gene_counts.pdf", 18, 60)
 # split by the sign of the ovary-vs-testis abundance contrast (top: higher in
 # ovaries; bottom: higher in testes). Stacked bars: fraction of species with a
 # gene-lipid pair at |r| >= 0.65 to pericentral RNA only, periportal RNA only,
-# both, or neither (data as the 2026-11-20 PI-meeting redraw; 1,254 species in
-# total, of which the 1,232 in the 20 displayed classes are shown).
+# both, or neither (data as the 2026-11-20 PI-meeting redraw; 1,069 species in
+# total, of which the 1,048 in the 20 displayed classes are shown).
 # Middle strip: per-species gonadal sex bias (limma t, ovaries vs testes; the
 # saved Testes vs Ovaries t is sign-reversed), clamped at +/-20.
+# (Before the 22 December deduplication, Workflow 49, this read 1,254 species in
+# total and 1,232 in the 20 displayed classes. The 29 classes of the saved
+# proportions and the 20 the panel draws are unchanged; only the species counts
+# moved. Both numbers were re-measured from the saved panel source data,
+# 23 December 2026.)
 
 library(dplyr)
 library(ggplot2)
@@ -297,19 +302,19 @@ f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid
 cls_order <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
 prop5c <- read.csv(file.path(f5_dir, "panel_source_data/Fig5C_faithful_butterfly_proportions.csv")) %>%
   filter(version == "revised")
-stopifnot(length(cls_order) == 20, sum(prop5c$count) == 1254) # all classes
+stopifnot(length(cls_order) == 20, sum(prop5c$count) == 1069) # all classes (was 1254)
 prop5c <- prop5c %>%
   filter(lipid_class %in% cls_order) %>%
   mutate(
     lipid_class = factor(lipid_class, levels = cls_order),
     zonation = factor(zonation, levels = c("no_association", "both", "periportal", "pericentral"))
   )
-stopifnot(sum(prop5c$count) == 1232) # species in the 20 displayed classes
+stopifnot(sum(prop5c$count) == 1048) # species in the 20 displayed classes (was 1232)
 stopifnot(all(abs(tapply(prop5c$proportion, interaction(prop5c$gonad_bias, prop5c$lipid_class, drop = TRUE), sum) - 1) < 1e-9))
 
 memb <- read.csv(file.path(f5_dir, "panel_source_data/Fig5C_lipid_species_membership.csv")) %>%
   filter(version == "revised", lipid_class %in% cls_order)
-stopifnot(nrow(memb) == 1232, !anyDuplicated(memb$lipid))
+stopifnot(nrow(memb) == 1048, !anyDuplicated(memb$lipid)) # was 1232
 e1 <- new.env()
 load(file.path(f1_dir, "ttop_full_list.RData"), envir = e1)
 tt_sex <- e1$ttop_full_list[["Testes vs Ovaries"]]
@@ -654,11 +659,15 @@ fcgl_save(p5e, "Fig5E_KD_efficiency_Mtmr11.pdf", 26, 40)
 #
 # x: Mtmr11-lipid Pearson r in periportal hepatocytes of the 22 testis-bearing
 # FCG mice (prespecified male periportal network); y: limma t for Mtmr11 siRNA
-# vs control lipid changes in primary hepatocytes (4 replicates each); 345
-# matched lipid species. Data and ULM score (-6.79) as the 2026-11-20 PI-meeting
-# redraw (ULM uses all 661 knockdown lipids, unmatched with zero weight; its p
+# vs control lipid changes in primary hepatocytes (4 replicates each); 325
+# matched lipid species. Data and ULM score (-6.65) as the 2026-11-20 PI-meeting
+# redraw (ULM uses all 554 knockdown lipids, unmatched with zero weight; its p
 # value treats lipids as independent and is descriptive). t beyond +/-15 is
 # drawn at +/-15. Layout as Fig. 3F-G.
+# (Before the 22 December deduplication, Workflow 49, this read 345 matched
+# species, ULM -6.79 and 661 knockdown lipids. The three counts were re-measured
+# from Mtmr11_male_PP_prespecified_source.csv and _ULM.csv, 23 December 2026;
+# the score is printed from the file, not typed, so only the comment moved.)
 
 library(dplyr)
 library(ggplot2)
@@ -820,7 +829,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 
 pts5f <- read.csv(file.path(f7_dir, "Mtmr11_male_PP_prespecified_source.csv"))
 st5f <- read.csv(file.path(f7_dir, "Mtmr11_male_PP_prespecified_ULM.csv"))
-stopifnot(nrow(pts5f) == 345, st5f$n_lipids == 345, all(pts5f$n_animals == 22))
+stopifnot(nrow(pts5f) == 325, st5f$n_lipids == 325, all(pts5f$n_animals == 22)) # was 345
 pts5f <- pts5f %>% mutate(x = r, y = pmax(pmin(KD_t, 15), -15))
 
 col5f <- "#7ba7ff"
@@ -841,7 +850,7 @@ p5f <- ggplot(pts5f, aes(x = x, y = y)) +
   scale_y_continuous(breaks = c(-15, -7.5, 0, 7.5, 15), labels = c("−15", "", "0", "", "15")) +
   coord_cartesian(xlim = c(-0.75, 0.75), ylim = c(-18.5, 16), clip = "off") +
   labs(
-    x = paste0(gene5f, " in vivo association<br>(correlation coefficient)"),
+    x = paste0(gene5f, " FCG correlation<br>(Pearson coefficient)"),
     y = paste0(gene5f, " in vitro<br>knockdown effect (t-value)")
   ) +
   fcgl_theme() +

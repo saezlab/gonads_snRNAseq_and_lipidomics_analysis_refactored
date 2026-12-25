@@ -61,7 +61,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -221,7 +221,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -329,10 +329,13 @@ for (rnd in names(s7e_rounds)) {
 }
 s7e_eff <- bind_rows(s7e_eff); s7e_pts <- bind_rows(s7e_pts)
 
-# lipid outcome: on-target ULM score, 2025-04-23 round (Table S9)
-s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv")) %>%
-  filter(tolower(source) == condition) %>%
-  transmute(round = "2025-04-23", gene = source, ulm_score = score, ulm_p = p_value)
+# lipid outcome: on-target matched-lipid ULM score, 2025-04-23 round. Taken from
+# Table S19 so that the panel, the table and the matched-lipid scatters report
+# the same statistic as Figures 4F and 4G (the fit restricted to the lipids
+# the in vivo network assigns to the gene, not the whole-matrix fit in Table S9).
+s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv")) %>%
+  filter(!is.na(ulm_score)) %>%
+  transmute(round, gene, ulm_score, ulm_p)
 print(s7e_ulm)
 
 s7e_eff <- s7e_eff %>%
@@ -475,7 +478,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))

@@ -17,10 +17,10 @@
 
 ### Fig. 6 - Direct diet x sex effects on whole-liver lipids (6B) ###
 #
-# 1,129 whole-liver lipid features (CF453): x = male WD-vs-SD log2 change minus
-# the female change; y = -log10 BH q of the interaction (1,129-test family).
-# 267 features pass q <= 0.05 (dashed line): 228 with a larger diet effect in
-# males (blue) and 39 in females (red). The three strongest per direction are
+# 966 whole-liver lipid features (CF453, Workflow 49 table): x = male WD-vs-SD log2 change minus
+# the female change; y = -log10 BH q of the interaction (966-test family).
+# 249 features pass q <= 0.05 (dashed line): 221 with a larger diet effect in
+# males (blue) and 28 in females (red). The three strongest per direction are
 # labelled. Data as the 2026-11-20 PI-meeting redraw.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -81,7 +81,11 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
   ph <- grid::convertHeight(grid::unit(1, "npc"), "in", TRUE)
   gp <- grid::gpar(fontfamily = family, fontsize = fontsize, fontface = fontface)
   tw <- sapply(lab$label, function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in", TRUE))
-  th <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  # One line's height, then the height of each label's own box: a label may carry a line
+  # break, and its box is that many lines tall. A single-line label keeps exactly the
+  # height this function has always used, so no existing placement moves.
+  th1 <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  th <- th1 * (1 + lengths(regmatches(lab$label, gregexpr("\n", lab$label, fixed = TRUE))))
 
   b <- ggplot_build(p)
   xr <- b$layout$panel_params[[1]]$x.range
@@ -122,7 +126,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
         u <- c(cos(ang), sin(ang))
         c0 <- a + d * u
         right <- u[1] >= -1e-9
-        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th / 2, c0[2] + th / 2)
+        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th[k] / 2, c0[2] + th[k] / 2)
         rp <- r + c(-1, 1, -1, 1) * pad_in
         if (rp[1] < 0 || rp[2] > pw || rp[3] < 0 || rp[4] > ph) next
         if (any(rect_pt_dist(rp, P) < r_in)) next
@@ -186,8 +190,8 @@ lip6 <- read.csv(file.path(f6_dir, "cf453_direct_diet/tables/lipid_results.csv")
     grp = case_when(q <= 0.05 & effect > 0 ~ "male", q <= 0.05 & effect < 0 ~ "female", TRUE ~ "ns")
   )
 stopifnot(
-  nrow(lip6) == 1129, !any(duplicated(lip6$lipid)), all(lip6$family == "lipid_interaction"),
-  sum(lip6$grp == "male") == 228, sum(lip6$grp == "female") == 39
+  nrow(lip6) == 966, !any(duplicated(lip6$lipid)), all(lip6$family == "lipid_interaction"),
+  sum(lip6$grp == "male") == 221, sum(lip6$grp == "female") == 28
 )
 cols6b <- c(ns = "#c8c8c8", female = "#e04848", male = "#4a7fd6")
 lip6 <- lip6 %>% mutate(grp = factor(grp, levels = c("ns", "female", "male"))) %>% arrange(grp)
@@ -206,8 +210,12 @@ p6b <- ggplot(lip6, aes(effect, logq)) +
   # wording and wrapping set for the 42 mm panel: the spelled-out counts met in
   # the middle and the x title overran the panel. The sex symbols match 6D, and
   # the legend carries the full sentence.
-  annotate("text", x = -xb, y = 0.05, label = "♀ 39", hjust = 0, vjust = 0, colour = "#e04848", size = pt(FCG$annot_small), family = "Arial") +
-  annotate("text", x = xb, y = 0.05, label = "♂ 228", hjust = 1, vjust = 0, colour = "#4a7fd6", size = pt(FCG$annot_small), family = "Arial") +
+  # 23 December 2026: 39 and 228 were the counts before the 22 December lipid deduplication.
+  # The section's own stopifnot already asserted 28 and 221, so the panel contradicted its
+  # own check. The live panel is Figure 6F from cf453_revised_figure6_plots.R, which carries
+  # the same two numbers; this superseded section is corrected so the two cannot disagree.
+  annotate("text", x = -xb, y = 0.05, label = "♀ 28", hjust = 0, vjust = 0, colour = "#e04848", size = pt(FCG$annot_small), family = "Arial") +
+  annotate("text", x = xb, y = 0.05, label = "♂ 221", hjust = 1, vjust = 0, colour = "#4a7fd6", size = pt(FCG$annot_small), family = "Arial") +
   coord_cartesian(xlim = c(-xb, xb), ylim = c(0, yt), clip = "off") +
   labs(x = "Male − female<br>difference in<br>log<sub>2</sub>(WD / SD)", y = "−log<sub>10</sub>(BH q)") +
   fcgl_theme() +
@@ -220,16 +228,24 @@ hits6b <- lip6 %>% filter(grp != "ns")
 # the two corner counts are drawn by annotate(), which place_labels cannot see;
 # declare them as obstacles so lipid labels do not land on top of them
 corner6b <- data.frame(x = c(-xb * 0.78, xb * 0.78), y = c(0.3, 0.3))
+# A species named with its fatty acyl spelled out is wider than this 42 mm panel: the
+# plotting region is 33.0 mm and SM(38:1;O2(FA 18:0)), one of the three strongest female
+# hits since the 22 December re-run, is 22.7 mm at 6.5 pt, so no position beside its point
+# lies inside the panel and place_labels() stops. Break it before the acyl, exactly as the
+# renderer of the manuscript panel that supersedes this one does for the same species at
+# the same size (scripts/core/cf453_revised_figure6_plots.R, cf6_revised_plot_b). Labels
+# without "(FA" are untouched.
+lab6b$plot_label <- sub("(FA", "\n(FA", lab6b$lipid_label, fixed = TRUE)
 lp6b <- place_labels(
   p6b, rbind(data.frame(x = hits6b$effect, y = hits6b$logq), corner6b),
-  data.frame(x = lab6b$effect, y = lab6b$logq, label = lab6b$lipid_label),
+  data.frame(x = lab6b$effect, y = lab6b$logq, label = lab6b$plot_label),
   width = W6B / 25.4, height = H6B / 25.4, fontsize = FCG$annot_small,
   # clearances are absolute (inches), so they scale with the panel: the old
   # defaults were tuned on a 178 mm canvas and leave no feasible placement here
   r_in = 0.012, pad_in = 0.016, seg_pad_in = 0.006, n_orders = 60, max_cand = 900,
   seg_pts = data.frame(x = 1e6, y = 1e6)
 )
-lp6b$col <- cols6b[as.character(lab6b$grp[match(lp6b$label, lab6b$lipid_label)])]
+lp6b$col <- cols6b[as.character(lab6b$grp[match(lp6b$label, lab6b$plot_label)])]
 p6b <- p6b +
   geom_segment(data = lp6b, aes(x = x, y = y, xend = sx, yend = ly), colour = lp6b$col, linewidth = 0.25) +
   geom_text(data = lp6b, aes(x = lx, y = ly, label = label, hjust = hjust), colour = lp6b$col, size = pt(FCG$annot_small), family = "Arial")
@@ -282,7 +298,11 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
   ph <- grid::convertHeight(grid::unit(1, "npc"), "in", TRUE)
   gp <- grid::gpar(fontfamily = family, fontsize = fontsize, fontface = fontface)
   tw <- sapply(lab$label, function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in", TRUE))
-  th <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  # One line's height, then the height of each label's own box: a label may carry a line
+  # break, and its box is that many lines tall. A single-line label keeps exactly the
+  # height this function has always used, so no existing placement moves.
+  th1 <- grid::convertHeight(grid::grobHeight(grid::textGrob("Hg(", gp = gp)), "in", TRUE)
+  th <- th1 * (1 + lengths(regmatches(lab$label, gregexpr("\n", lab$label, fixed = TRUE))))
 
   b <- ggplot_build(p)
   xr <- b$layout$panel_params[[1]]$x.range
@@ -323,7 +343,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 23.4, family = "
         u <- c(cos(ang), sin(ang))
         c0 <- a + d * u
         right <- u[1] >= -1e-9
-        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th / 2, c0[2] + th / 2)
+        r <- c(if (right) c0[1] else c0[1] - tw[k], if (right) c0[1] + tw[k] else c0[1], c0[2] - th[k] / 2, c0[2] + th[k] / 2)
         rp <- r + c(-1, 1, -1, 1) * pad_in
         if (rp[1] < 0 || rp[2] > pw || rp[3] < 0 || rp[4] > ph) next
         if (any(rect_pt_dist(rp, P) < r_in)) next
@@ -517,11 +537,11 @@ fcgl_save(p6c, "Fig6C_anchor_zonation_shifts.pdf", W6C, H6C, dir = panel_dir)
 #
 # Within each sex and RNA zone, E = fraction of gene-lipid pairs in a lipid
 # class with |r| >= 0.65 minus the fraction in all other classes (same gene
-# union and 1,129 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
-# percentage points; n = lipid species per class. All 120 conditional bootstrap
+# union and 966 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
+# percentage points; n = lipid species per class. All 108 conditional bootstrap
 # intervals include zero. Data as the 2026-11-20 PI-meeting redraw. Shown: the
-# Fig. 1 classes in Fig. 1 order, with FAHFA (15 species) in place of LPG (a
-# single species in CF453, which dominated the colour scale); shading = |change|.
+# Fig. 1 classes in Fig. 1 order with at least 5 species in CF453
+# (scripts/core/lipid_classes.R; FAHFA species are in FA); shading = |change|.
 
 library(dplyr)
 library(ggplot2)
@@ -536,18 +556,16 @@ W6D <- 110; H6D <- 76
 cls6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv"))
 n_cls <- cls6 %>% group_by(lipid_class) %>% summarise(n = first(n_lipids), .groups = "drop")
 stopifnot(
-  nrow(cls6) == 120, nrow(n_cls) == 30, sum(n_cls$n) == 1129,
+  nrow(cls6) == 4 * nrow(n_cls), sum(n_cls$n) == 966,
   all(cls6$bootstrap_low <= 0 & cls6$bootstrap_high >= 0)
 )
-# Display the Fig. 1 lipid classes in Fig. 1 order, with FAHFA in place of LPG
-# (1 species in CF453). Values are unchanged: E is still computed against all
-# 1,129 eligible lipids, so the bootstrap intervals above remain valid.
+# Display the Fig. 1 lipid classes in Fig. 1 order that have at least 5 species
+# in CF453. E is still computed against all 966 eligible lipids.
+source(file.path(FCGL_REPO, "scripts/core/lipid_classes.R"))
 f1_dir <- file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic")
 cls_f1 <- read.csv(file.path(f1_dir, "enrichment/lipid_class_enrichment_gonadal.csv"))$lipid_class
-stopifnot(length(cls_f1) == 20, all(cls_f1 %in% n_cls$lipid_class))
-ord6 <- replace(cls_f1, cls_f1 == "LPG", "FAHFA")
-stopifnot(length(ord6) == 20, all(ord6 %in% n_cls$lipid_class))
-stopifnot(length(ord6) %% 2 == 0) # two equal columns of tiles (10 + 10)
+ord6 <- cls_f1[cls_f1 %in% n_cls$lipid_class[n_cls$n >= lipid_class_min_species]]
+stopifnot(length(ord6) %% 2 == 0) # two equal columns of tiles (9 + 9 since the 22 December deduplication)
 n_half <- length(ord6) / 2
 tile6 <- cls6 %>%
   filter(lipid_class %in% ord6) %>%
@@ -560,7 +578,9 @@ tile6 <- cls6 %>%
     val = round(delta_percentage_points),
     txt = ifelse(val == 0, "0", sub("-", "−", sprintf("%+d", val)))
   )
-# 20 classes split 10 + 10 into two side-by-side columns
+# 18 classes split 9 + 9 into two side-by-side columns. It was 20 (10 + 10) before the
+# 22 December lipid deduplication, which folded FAHFA into FA and left LPI below the
+# five-species minimum; the count is read from the data, not fixed here.
 
 p6d <- ggplot(tile6, aes(x = context, y = row, fill = abs(delta_percentage_points))) +
   geom_tile() + # no cell borders, as in Fig. 3A
@@ -568,7 +588,7 @@ p6d <- ggplot(tile6, aes(x = context, y = row, fill = abs(delta_percentage_point
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey10"), guide = "none") +
   # unidirectional white-to-black scale on the magnitude |WD - SD|; the sign is
   # given by the printed tile values. The cap at 25 keeps the scale readable:
-  # values above 25 are drawn at 25 (currently only FAHFA male PP, -25.4), while
+  # values above 25 are drawn at 25, while
   # the printed labels keep the true values
   scale_fill_gradient(
     low = "white", high = "black",
@@ -600,7 +620,7 @@ fcgl_save(p6d, "Fig6D_lipid_class_association_shifts.pdf", W6D, H6D, dir = panel
 # Layout as Fig. 5D: gene ellipse on top, two rows of three lipid boxes below.
 # Edge colour: black, higher |r| on WD; light grey, lower |r| on WD (line style
 # is not used, because in Fig. 5D dashed means negative r). Exploratory: 0 of
-# 79,030 conditional correlation tests pass BH q <= 0.05. Data as the
+# 67,620 conditional correlation tests pass BH q <= 0.05. Data as the
 # 2026-11-20 PI-meeting redraw.
 
 library(dplyr)
@@ -617,7 +637,7 @@ net6 <- read.csv(file.path(f6_dir, "cf453_rewiring/source_data/Fig6C_network_gai
 edges_all <- read.csv(fcgl_path("fcgl_paper/figure_source_data/cf453_rewiring_edges.csv"))
 stopifnot(
   nrow(net6) == 24, all(table(net6$context) == 6),
-  sum(!is.na(edges_all$p_SD)) + sum(!is.na(edges_all$p_WD)) == 79030,
+  sum(!is.na(edges_all$p_SD)) + sum(!is.na(edges_all$p_WD)) == 67620,
   sum(edges_all$q_SD <= 0.05, na.rm = TRUE) + sum(edges_all$q_WD <= 0.05, na.rm = TRUE) == 0,
   all((net6$plot_direction == "gained") == (abs(net6$r_WD) > abs(net6$r_SD)))
 )
@@ -755,20 +775,19 @@ close(con)
 # functionally validated. Do the validated genes show the same thing?
 #
 # Genes. Only two have an established causal link in the confirmatory n = 4
-# knockdown round (2025-04-23):
-#   Cyp2c38  global-network ULM -4.27, p 3.0e-5, plus the in vivo hetKO (Fig 3H-K)
-#   Mtmr11   prespecified male-PP network ULM -6.79, p 2.5e-11 (Fig 5E-F)
+# knockdown round (2025-04-23). Scores are the matched-lipid ULMs of Table S19
+# (TableS19_knockdown_efficiency_all_rounds.csv), all on the deduplicated lipids:
+#   Cyp2c38  global network -3.39, p 8.3e-4, plus the in vivo hetKO (Fig 3H-K)
+#   Mtmr11   male-PP network -7.19, p 4.5e-12 (Fig 5E-F, which prints -6.65: the
+#            same lipids scored together with the unmatched ones at zero)
 # Cyp2d9 is carried as a NEGATIVE CONTROL: it was knocked down in the same
-# round and showed no concordance (-0.37, p 0.72). Cyp2b9 and Sult3a1 are not
+# round and showed no concordance (0.72, p 0.47). Cyp2b9 and Sult3a1 are not
 # validated and are left out.
 #
-# NOTE on Cyp2b9: its only on-target score, -2.43 (p = 0.015), comes from the
-# EDGE-BASED TableS9_global_knockdown_ULM.csv, NOT from the matched-lipid
-# rebuild of commit 1ae1ecc, which covers only Cyp2d9 and Cyp2c38 (the two
-# Figure 3F-G panels). It is therefore not comparable with the -4.27 and -0.366
-# quoted above for those two, and no matched figure for Cyp2b9 exists in the
-# repository. Its zonation-network score is +2.33 (p = 0.020), the opposite
-# sign. Sult3a1 is +1.77 (p = 0.078): it did not replicate its round-1 result.
+# NOTE on Cyp2b9 and Sult3a1: Table S19 scores both, but neither siRNA lowered
+# its target. Cyp2b9 rose 1.5-fold (-3.46, p 6.6e-4), and Sult3a1 is not
+# expressed in these cells and its score changes sign between the rounds
+# (-4.04 on 25 March, +2.13 on 23 April).
 #
 # Method. Deliberately NOT a reimplementation: this sources the repository's own
 # intake and model code and its own correlation function, so the numbers are

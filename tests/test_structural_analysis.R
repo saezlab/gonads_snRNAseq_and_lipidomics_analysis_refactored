@@ -106,7 +106,23 @@ test1a_pass <- nrow(cor_matrix_new) > 0 && ncol(cor_matrix_new) > 0
 test1b_pass <- !any(is.na(rownames(cor_matrix_new))) && !any(is.na(colnames(cor_matrix_new)))
 test1c_pass <- min(cor_matrix_new, na.rm = TRUE) >= -1 && max(cor_matrix_new, na.rm = TRUE) <= 1
 
-test1_pass <- test1a_pass && test1b_pass && test1c_pass
+# The values themselves: Pearson r over the mice both datasets share, recomputed here for
+# a spread of gene-lipid pairs. The range check above also passes for a rank correlation.
+hepatocyte_columns <- grep("_Hepatocytes", colnames(scaled_RNA), value = TRUE)
+mouse_of_column <- gsub("-", "_", gsub("_(Testes|Ovaries|Hepatocytes)", "", hepatocyte_columns))
+shared_mice <- intersect(mouse_of_column, colnames(lipidomic))
+check_genes <- rownames(cor_matrix_new)[unique(round(seq(1, nrow(cor_matrix_new), length.out = 6)))]
+check_lipids <- colnames(cor_matrix_new)[unique(round(seq(1, ncol(cor_matrix_new), length.out = 6)))]
+expected_r <- sapply(check_lipids, function(lipid) sapply(check_genes, function(gene) {
+  x <- unlist(scaled_RNA[gene, hepatocyte_columns[match(shared_mice, mouse_of_column)]])
+  y <- unlist(lipidomic[lipid, shared_mice])
+  sum((x - mean(x)) * (y - mean(y))) / sqrt(sum((x - mean(x))^2) * sum((y - mean(y))^2))
+}))
+test1d_pass <- length(shared_mice) > 2 &&
+  max(abs(expected_r - cor_matrix_new[check_genes, check_lipids])) < 1e-10
+cat("  Pearson r recomputed for", length(expected_r), "gene-lipid pairs over", length(shared_mice), "mice\n")
+
+test1_pass <- test1a_pass && test1b_pass && test1c_pass && test1d_pass
 
 if (test1_pass) {
   cat("\n  ✓ Test 1 PASSED: Correlation matrix computed correctly\n")
@@ -115,6 +131,7 @@ if (test1_pass) {
   if (!test1a_pass) cat("    - Matrix has zero dimensions\n")
   if (!test1b_pass) cat("    - Matrix has missing row/column names\n")
   if (!test1c_pass) cat("    - Correlation values outside [-1, 1] range\n")
+  if (!test1d_pass) cat("    - Values differ from an independent Pearson correlation\n")
 }
 
 # ==============================================================================
@@ -163,7 +180,7 @@ if (dir.exists("data/metabolomics/for_bubbles_with_names/")) {
 } else {
   cat("\n  ⚠ Test 2 SKIPPED: Structural data directory not found\n")
   cat("    Expected: data/metabolomics/for_bubbles_with_names/\n")
-  test2_pass <- TRUE  # Don't fail if data not available
+  test2_pass <- NA  # skipped, not passed
   lipid_structure <- NULL
 }
 
@@ -216,7 +233,7 @@ if (!is.null(lipid_structure)) {
   }
 } else {
   cat("  ⚠ Test 3 SKIPPED: No lipid structure data available\n")
-  test3_pass <- TRUE
+  test3_pass <- NA
   regression_results <- NULL
 }
 
@@ -267,7 +284,7 @@ if (!is.null(lipid_structure)) {
   }
 } else {
   cat("  ⚠ Test 4 SKIPPED: No lipid structure data available\n")
-  test4_pass <- TRUE
+  test4_pass <- NA
   class_specific_results <- NULL
 }
 
@@ -313,12 +330,12 @@ if (!is.null(regression_results) && nrow(regression_results) > 0) {
       if (!test5c_pass) cat("    - Significant count mismatch\n")
     }
   }, error = function(e) {
-    cat("\n  ⚠ Test 5 SKIPPED: Error in extraction:", conditionMessage(e), "\n")
-    test5_pass <<- TRUE
+    cat("\n  ✗ Test 5 FAILED: error in extraction:", conditionMessage(e), "\n")
+    test5_pass <<- FALSE
   })
 } else {
   cat("  ⚠ Test 5 SKIPPED: No regression results available\n")
-  test5_pass <- TRUE
+  test5_pass <- NA
 }
 
 # ==============================================================================
@@ -378,7 +395,7 @@ if (!is.null(regression_results) && !is.null(lipid_structure) && nrow(regression
   }
 } else {
   cat("  ⚠ Test 6 SKIPPED: No results to save\n")
-  test6_pass <- TRUE
+  test6_pass <- NA
 }
 
 # ==============================================================================
@@ -433,7 +450,7 @@ if (file.exists(original_cor_file)) {
     }
   } else {
     cat("    ⚠ No common genes/lipids for comparison\n")
-    test7_pass <- TRUE  # Can't compare but don't fail
+    test7_pass <- FALSE  # nothing in common with the reference is a failure
   }
 
   if (test7_pass) {
@@ -444,7 +461,7 @@ if (file.exists(original_cor_file)) {
 } else {
   cat("  ⚠ Test 7 SKIPPED: Original results not found for comparison\n")
   cat("    Expected:", original_cor_file, "\n")
-  test7_pass <- TRUE  # Don't fail if original not available
+  test7_pass <- NA  # skipped, not passed
 }
 
 # ==============================================================================
@@ -456,18 +473,20 @@ cat("Summary of Test Results\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 # Core tests (critical functionality)
-core_tests_pass <- test1_pass && test2_pass
+core_tests_pass <- isTRUE(test1_pass) && isTRUE(test2_pass)
 
 # Advanced tests (regression analysis - may need real data testing)
-advanced_tests_pass <- test3_pass && test4_pass && test5_pass && test6_pass && test7_pass
+# A skipped part (NA) does not fail the run, but it is reported as skipped
+advanced_tests_pass <- !any(vapply(list(test3_pass, test4_pass, test5_pass, test6_pass, test7_pass), isFALSE, logical(1L)))
+status <- function(pass) if (is.na(pass)) "⚠ SKIP" else if (pass) "✓ PASS" else "✗ FAIL"
 
-cat("  Test 1 (Correlation computation):        ", ifelse(test1_pass, "✓ PASS", "✗ FAIL"), "\n")
-cat("  Test 2 (Structural data loading):        ", ifelse(test2_pass, "✓ PASS", "✗ FAIL"), "\n")
-cat("  Test 3 (Global regression):               ", ifelse(test3_pass, "✓ PASS", "⚠ SKIP"), "\n")
-cat("  Test 4 (Class-specific regression):       ", ifelse(test4_pass, "✓ PASS", "⚠ SKIP"), "\n")
-cat("  Test 5 (Significant associations):        ", ifelse(test5_pass, "✓ PASS", "⚠ SKIP"), "\n")
-cat("  Test 6 (Result saving):                   ", ifelse(test6_pass, "✓ PASS", "⚠ SKIP"), "\n")
-cat("  Test 7 (Integration with original):       ", ifelse(test7_pass, "✓ PASS", "⚠ SKIP"), "\n")
+cat("  Test 1 (Correlation computation):        ", status(test1_pass), "\n")
+cat("  Test 2 (Structural data loading):        ", status(test2_pass), "\n")
+cat("  Test 3 (Global regression):               ", status(test3_pass), "\n")
+cat("  Test 4 (Class-specific regression):       ", status(test4_pass), "\n")
+cat("  Test 5 (Significant associations):        ", status(test5_pass), "\n")
+cat("  Test 6 (Result saving):                   ", status(test6_pass), "\n")
+cat("  Test 7 (Integration with original):       ", status(test7_pass), "\n")
 
 cat("\n")
 cat("NOTES:\n")
@@ -491,6 +510,7 @@ if (core_tests_pass) {
   cat("\n")
   cat("Core functionality issues detected. Review failures above.\n")
 }
+if (!(core_tests_pass && advanced_tests_pass)) stop("Structural analysis tests failed; see above.")
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("\n")

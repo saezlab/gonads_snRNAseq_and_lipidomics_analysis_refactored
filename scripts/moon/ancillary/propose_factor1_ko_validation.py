@@ -12,8 +12,11 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/maintenance"))
+from repository_paths import resolve_recorded_path  # frozen records keep pre-move paths
 
 
 def read_csv(path):
@@ -171,7 +174,7 @@ def main():
     literature_bytes = sources_file.read_bytes()
     literature = json.loads(literature_bytes)
     sources = {r["id"]: r for r in literature["sources"]}
-    tf_file = ROOT / review["frozen_tf_activity_file"]
+    tf_file = resolve_recorded_path(review["frozen_tf_activity_file"])
     tf_rows = {r["source"]: r for r in read_csv(tf_file)}
     tf_targets = set(review["tf_targets"])
     for gene, evidence in review["tf_evidence_qualifiers"].items():

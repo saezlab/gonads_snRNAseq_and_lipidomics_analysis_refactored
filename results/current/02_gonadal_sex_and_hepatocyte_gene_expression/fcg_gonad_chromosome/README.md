@@ -1,17 +1,11 @@
-# Table S4: FCG gonad × chromosome fits
+# FCG gonad × chromosome
 
-Workflow 18 (`--output`), run on 12 December 2026 and copied here so that Table S4
-is a tracked file. Figures S2D and S7D come from the same fits; their canonical
-renders are in `results/figure_panels/` (the rerun S2D is byte-identical; in S7D
-only the ggrepel leader lines move).
+- Figure S2C: `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2C.pdf` in the run folder, `results/figure_panels/FigureS2/FigureS2C.pdf` in the repository
+- Figure S6A: `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS6A.pdf` in the run folder, `results/figure_panels/FigureS6/FigureS6A.pdf` in the repository
+- [Table S4](supplementary_tables/TableS4.csv), [summary](supplementary_tables/TableS4_summary.csv), [within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv)
+- [Matched mouse roster](samples.csv) and [input file hashes](input_sha256.csv)
 
-- [Table S4](supplementary_tables/TableS4.csv): one row per assay and feature,
-  1,254 lipid species and 20,123 hepatocyte genes, with gonad, chromosome,
-  interaction and the two within-chromosome gonad contrasts (BH within term and assay).
-- [Summary](supplementary_tables/TableS4_summary.csv): the two gene
-  interaction hits at q < 0.05 are Sult5a1 and Zap70; the two lipid chromosome
-  hits are listed there too.
-- [Within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv).
-- [Matched mouse roster](samples.csv), [input hashes](input_sha256.csv), [session](sessionInfo.txt).
-
-See [the Workflow 18 plan](../../../../docs/workflow_plans/18_fcg_gonad_chromosome.md).
+Workflow 18 builds on the input preparation from Workflows 02 and 03. See docs/workflow_plans/18_fcg_gonad_chromosome.md.
+The hepatocyte result reproduces James's unfiltered scaled-expression fit. The 14,245-gene fit described in the draft has no matching supplied inputs or filter specification.
+Per-assay effect units are log2 lipid intensity and scaled expression. BH is applied separately to each term within each assay.
+The concordance table reports Pearson r across the two within-chromosome effects and across their moderated t-statistics.

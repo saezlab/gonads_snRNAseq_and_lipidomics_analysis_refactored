@@ -17,8 +17,9 @@ in `docs/workflow_plans/` and [the MOON guide](../scripts/moon/README.md) first.
 | Exact-mapped lipid → TF hypotheses | `scripts/moon/run_factor1_lipid_to_tf.R` | `factor1_lipid_to_tf/` |
 | Relaxed regulatory lipid → TF sensitivity | `scripts/moon/run_factor1_lipid_to_tf_relaxed.R` | `factor1_lipid_to_tf_relaxed/` |
 | Relaxed threshold/depth exploration | `scripts/moon/ancillary/search_factor1_lipid_to_tf_relaxed_parameters.R` | `factor1_lipid_to_tf_relaxed_parameter_search/` |
-| Chain-compatible TF → lipid sensitivity | `scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R` | `factor1_tf_to_lipid_expanded_species/` |
-| December manuscript routes and cutoff grid | [Factor 1 panel replay](workflow_plans/moon_factor1_manuscript_panels.md) | Fresh `results/runs/` destination for S12B, S13A and Table S17 |
+| **TF → lipid fit the manuscript shows** (Figure S15B, Figure S16C, Table S17) | `scripts/runners/moon_current_20261222.sh` | `factor1_current/` |
+| Chain-compatible TF → lipid sensitivity on the pre-deduplication 1,254-lipid model — **superseded** as a manuscript panel on 22 December 2026, retained as the frozen comparison | `scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R` | `factor1_tf_to_lipid_expanded_species/` |
+| December manuscript routes and cutoff grid | [Factor 1 panel replay](workflow_plans/moon_factor1_manuscript_panels.md) | Fresh `results/runs/` destination for S15B, S16C and Table S17 |
 | Reviewed experimental target proposal | `scripts/moon/ancillary/propose_factor1_ko_validation.py` | `factor1_ko_validation_targets/alternating_prioritization/` |
 
 Active implementation remains in `scripts/moon/{run*,config,lib,ancillary}` and

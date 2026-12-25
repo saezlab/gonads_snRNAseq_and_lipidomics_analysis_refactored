@@ -1,21 +1,57 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-assay_scaled_box <- function(points, tests, colours, axis_title, width, height) {
-  bracket <- data.frame(facet = tests$facet, x = 1, xend = 2, y = 1.08)
-  labels <- transform(tests, x = 1.5, y = 1.12)
+# fold_gene = TRUE (single-gene panels such as 6E; James, 18 Dec 2026): the coloured gene name moves
+# from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
+# `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
+# panel but Figure 3F uses and which leaves this function's geometry exactly as it was. Figure 3F
+# scales to the MINIMUM instead (James, 25 December 2026: "min-normalised instead of
+# max-normalised"), because its perturbation raises the measurement rather than lowering it -
+# dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
+# onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
+# expressed as fractions of `top` rather than of 1.
+# `below` (Figure 3J, James, 25 December 2026: "fig 3j option b ... does it make sense to show 3
+# points at 0, well signposted in the legend") is the animals in which the protein was not
+# quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
+# they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
+# that included them would describe a different set of animals from the p value printed above it.
+# The marker is a shape, never a colour, because red and blue in these panels mean sex.
+assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE,
+                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top, below = NULL) {
+  # A label already written as a bound keeps that form. The alternative for Figure 3F would be its
+  # exact blocked-limma FDR, 1.3e-18, which can only be set in a panel as a plotmath exponent, and
+  # Illustrator opens plotmath as loose pieces - these panels are linked artwork, not images. The
+  # exact FDR is given in the legend, where there is room to say what it is a test of.
+  bound <- grepl("^p <", tests$label)
+  p_label <- ifelse(bound, sprintf('italic(p) < "%s"', sub("^p < ", "", tests$label)),
+    ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
+      sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label))))
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, scaled, fill = facet)) +
-    ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .25) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, seed = 1L), size = .95) +
-    ggplot2::geom_segment(data = bracket, ggplot2::aes(x = x, xend = xend, y = y, yend = y),
-      inherit.aes = FALSE, linewidth = .25) +
-    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label),
-      inherit.aes = FALSE, family = manuscript_panel_font, size = 6.3 / ggplot2::.pt, vjust = 0) +
-    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1) +
-    ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1)) +
-    ggplot2::coord_cartesian(ylim = c(0, 1.24)) +
-    ggplot2::labs(x = NULL, y = axis_title) + msp_theme(7.5) +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "bold"))
-  msp_panel(plot, list(points = points, tests = tests), width, height)
+    ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
+    msp_box_bracket(tests$facet, p_label, y = 1.14 * top, drop = .04 * top,
+      size = if (any(tests$p_value < .001 & !bound)) 6.2 else 7) +
+    ggplot2::scale_y_continuous(breaks = breaks, labels = msp_sparse_labels(range(breaks))) +
+    ggplot2::coord_cartesian(ylim = c(0, 1.3 * top), clip = "off") +
+    ggplot2::labs(x = NULL, y = axis_title) + msp_theme() + msp_box_format(colours, italic)
+  if (!is.null(below) && nrow(below)) {
+    # Spread evenly across the cell rather than jittered: there are only a handful of these and the
+    # reader has to be able to count them, which a random offset cannot promise. Same 1 pt diameter
+    # as the measured points, so the open centre is the only difference - "not detected", not "low".
+    cell <- interaction(below$facet, below$group, drop = TRUE)
+    nudge <- unsplit(lapply(split(seq_len(nrow(below)), cell),
+      function(index) (seq_along(index) - (length(index) + 1) / 2) * .09), cell)
+    plot <- plot + ggplot2::geom_point(data = below, ggplot2::aes(group, scaled), inherit.aes = FALSE,
+      position = ggplot2::position_nudge(x = nudge),
+      shape = 21, fill = "white", colour = "black", size = 1, stroke = .2)
+  }
+  if (fold_gene) {
+    stopifnot(length(colours) == 1L)
+    mark <- if (italic) "***" else "**"
+    plot <- plot + ggplot2::labs(y = sprintf("<span style='color:%s'>%s%s%s</span> %s", colours, mark, names(colours), mark,
+      sub("\n", "<br>", axis_title, fixed = TRUE))) +
+      msp_markdown_titles("y") + ggplot2::theme(strip.text = ggplot2::element_blank())
+  }
+  msp_panel(plot, c(list(points = points, tests = tests),
+    if (!is.null(below) && nrow(below)) list(below_limit_of_detection = below)), width, height)
 }
 
 assay_ko_proteomics_panel <- function(path, stats_path) {
@@ -40,9 +76,28 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   stopifnot(setequal(tests$comparison, unname(comparisons)), all(tests$pvalue > 0 & tests$pvalue <= 1))
   tests <- dplyr::transmute(tests, comparison, facet = factor(sub("_.*", "", comparison), levels = names(comparisons)),
     p_value = pvalue, label = sprintf("p = %.2g", pvalue))
+  # The three animals in which CYP2C38 was not quantified. Until 25 December 2026 the panel simply
+  # left them out, so it drew six of the nine male +/- mice with nothing to say the other three
+  # were the ones in which the protein had disappeared - the strongest observation in the panel.
+  # They are now drawn on the zero line (James: "fig 3j option b"), and nowhere else: the boxes and
+  # the p value stay the six measured male +/- animals the limma contrast was fitted on. Putting
+  # them in the box instead would move the male +/- lower hinge from 0.2198 to 0 and the mean from
+  # 0.2246 to 0.1497, and the picture and the statistic would then describe different animals.
+  # Zero is on the axis already (the scale runs 0 to 1.3), so nothing about the geometry changes.
+  below <- points[!points$measured, , drop = FALSE]
+  below$scaled <- 0
+  stopifnot(
+    "CYP2C38 is not quantified in some number of animals other than three" = nrow(below) == 3L,
+    "An animal without a CYP2C38 measurement is not a male +/-" =
+      all(below$facet == "Male") & all(below$group == levels(points$group)[2L]),
+    "A CYP2C38 animal drawn at zero is also in the boxes" =
+      !any(below$sample %in% points$sample[points$measured]),
+    # The lowest measured animal is 0.1506 of the maximum, so an open marker on the zero line
+    # cannot be mistaken for the bottom of the measured range.
+    "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    "CYP2C38 protein\n(max-normalised)", 44, 42)
+    "CYP2C38 protein\n(max-normalised)", 44, 42, below = below[, c("sample", "facet", "group", "scaled")])
   result$data$sample_qc <- points[, c("sample", "facet", "group", "measured")]
   result
 }
@@ -84,6 +139,8 @@ assay_sorted_fraction_lines <- function(path, mode = "neg", export = "RawData/Ra
   readLines(extracted, warn = FALSE)
 }
 
+SORTED_EXPERIMENT <- "sorted_hepatocytes_exp1_20261106"
+
 assay_sorted_lipid_panel <- function(path, reference) {
   raw <- sub("\r$", "", assay_sorted_fraction_lines(path))
   input <- utils::read.delim(text = raw[-seq_len(4L)], check.names = FALSE, quote = "")
@@ -94,11 +151,25 @@ assay_sorted_lipid_panel <- function(path, reference) {
   zone <- sub("^.*_(P[CP])$", "\\1", samples)
   stopifnot(length(samples) == 20L, length(qc) == 8L, setequal(mouse, 1:10),
     setequal(zone, c("PC", "PP")), all(table(mouse, zone) == 1L))
-  features <- input[!startsWith(input[["Metabolite name"]], "IS"), ]
-  features <- features[order(rowMeans(features[qc]), decreasing = TRUE), ]
-  features <- features[!duplicated(features[["Metabolite name"]]), ]
+  # Which feature is which compound is Workflow 49's decision, not a name match (gap B, 22 December
+  # 2026). Until now the fit ran on 491 features deduplicated by annotation name alone, which kept
+  # co-eluting ions of one compound apart and dropped the lower-QC ion of a shared name without
+  # checking retention time. It now runs on the negative-mode features Workflow 49 kept, named
+  # through the Workflow 50 crosswalk, so the sorted lipidome is read exactly like every other
+  # lipidome in the paper. The archive is still the source of the raw areas: Workflow 49 covers the
+  # TIC normalisation alone, and this panel needs the raw areas.
+  msp_require(input, "Alignment ID")
+  ledger <- utils::read.csv(file.path("data/lipidomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
+    stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
+  ledger <- ledger[ledger$ion_mode == "neg", ]
+  at <- match(as.character(input[["Alignment ID"]]), ledger$alignment_id)
+  stopifnot(!anyNA(at))
+  kept <- ledger$fate[at] == "kept"
+  features <- input[kept, , drop = FALSE]
+  if (!exists("lipid_crosswalk_names", mode = "function")) source("scripts/core/lipid_crosswalk.R")
+  features$lipid_name <- lipid_crosswalk_names(SORTED_EXPERIMENT, ledger$reported_as[at][kept])
   matrix <- log2(as.matrix(features[samples]))
-  rownames(matrix) <- features[["Metabolite name"]]
+  rownames(matrix) <- features$lipid_name
   stopifnot(nrow(matrix) > 0L, all(is.finite(matrix)))
   centred <- sweep(matrix, 2L, apply(matrix, 2L, stats::median))
   pooled <- vapply(1:10, function(id) rowMeans(centred[, mouse == id, drop = FALSE]), numeric(nrow(matrix)))
@@ -107,8 +178,18 @@ assay_sorted_lipid_panel <- function(path, reference) {
   sex <- factor(ifelse(1:10 <= 5L, "male", "female"), levels = c("female", "male"))
   fit <- limma::eBayes(limma::lmFit(pooled, stats::model.matrix(~ sex)))
   effects <- followup_fit_table(fit, "sexmale", "lipid")
-  effects$class <- features$Ontology[match(effects$lipid, features[["Metabolite name"]])]
-  effects$lipid_fcg <- sub("^(\\S+) (.*)$", "\\1(\\2)", sub("^.*\\|", "", effects$lipid))
+  # Carry the feature back to the raw export as well as to the crosswalk: the crosswalk name is
+  # what the paper reads a lipid by, but a reader of Table S3c needs the MS-DIAL annotation and the
+  # alignment ID to find the row in RawData_curated_raw.txt and in the Workflow 49 ledger.
+  rows <- match(effects$lipid, features$lipid_name)
+  stopifnot(!anyNA(rows))
+  effects$class <- features$Ontology[rows]
+  effects$metabolite_name <- features[["Metabolite name"]][rows]
+  effects$alignment_id <- as.character(features[["Alignment ID"]][rows])
+  # The fit is already keyed by the Workflow 50 crosswalk name (22 Dec 2026, task 30 option 1 and
+  # gap B), so the FCG counterpart is a direct name match against the saved FCG matrix. A compound
+  # with no FCG peak stays unmatched. Before: name rewrite, then a per-ion ledger lookup.
+  effects$lipid_fcg <- effects$lipid
   env <- new.env(parent = emptyenv())
   load(reference, envir = env)
   fcg <- env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
@@ -117,7 +198,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   effects$fcg_logFC <- fcg$logFC[matched]
   effects$fcg_t <- fcg$t[matched]
   effects$fcg_adj.P.Val <- fcg$adj.P.Val[matched]
-  points <- effects[!is.na(effects$fcg_t) & !duplicated(effects$lipid_fcg), ]
+  points <- effects[!is.na(effects$fcg_t) & !is.na(effects$lipid_fcg) & !duplicated(effects$lipid_fcg), ]
   significant <- points$fcg_adj.P.Val < .05
   stopifnot(nrow(points) > 1L, any(significant), !anyNA(significant))
   summary <- data.frame(matched_lipids = nrow(points), fcg_bh_lipids = sum(significant),
@@ -144,6 +225,23 @@ assay_sorted_lipid_panel <- function(path, reference) {
   message("Sorted lipids: ", nrow(matrix), " species × ", ncol(matrix), " fractions (",
     paste(utils::head(samples, 4L), collapse = ", "), ")")
   msp_panel(plot, list(points = points, summary = summary, sorted_lipid_effects = effects, roster = roster), 79, 69)
+}
+
+# Table S3c from the Figure S3A fit. The column names and the row order (ascending sorted-hepatocyte
+# p-value) are those the table has carried since it was first tracked, so that a copy already
+# exported by hand differs from this one in its rows and not in how it reads; `logFC` keeps the
+# explicit name it was given there, because the sign of this column is the whole point of the table.
+# `lipid` is now the Workflow 50 crosswalk name, which is also what the FCG match is made on, so
+# `lipid_fcg` repeats it; `metabolite_name` and `alignment_id` are added because the crosswalk name
+# alone no longer identifies the row in the MS-DIAL export.
+sorted_lipid_sex_bias_table <- function(effects) {
+  columns <- c("lipid", "lipid_fcg", "metabolite_name", "alignment_id", "class",
+    "logFC", "t", "P.Value", "adj.P.Val", "fcg_logFC", "fcg_t", "fcg_adj.P.Val")
+  msp_require(effects, columns)
+  table <- effects[order(effects$P.Value), columns]
+  names(table)[names(table) == "logFC"] <- "logFC_male_vs_female"
+  rownames(table) <- NULL
+  table
 }
 
 assay_receptor_panel <- function(path) {

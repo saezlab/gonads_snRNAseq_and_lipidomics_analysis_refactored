@@ -128,14 +128,19 @@ fcgl_supp_dir <- fcgl_path("fcgl_paper/supp_figures/.build/panels")
 # panels a third to a half the width, so they run one step below the main
 # figures. Still well clear of the 5 pt floor, and far above the 1.3-5 pt these
 # printed at when the assembler was shrinking whole figures to fit.
+# Every size here is FCG$axis_text (7 pt). It used to drop to annot_small (6.5)
+# and annot_dense (6) for the denser elements; the 21 December type rule puts the
+# floor for all panel text at 7 pt, so the supplementary theme no longer goes
+# below it. The FCG size list is unchanged - other callers still use the smaller
+# entries where they ask for them explicitly.
 fcgl_theme_supp <- function(grid = FALSE) {
   fcgl_theme(grid = grid) +
     ggplot2::theme(
-      axis.text    = ggplot2::element_text(size = FCG$annot_small, colour = "black"),
+      axis.text    = ggplot2::element_text(size = FCG$axis_text, colour = "black"),
       axis.title   = ggplot2::element_text(size = FCG$axis_text, colour = "black"),
-      legend.text  = ggplot2::element_text(size = FCG$annot_dense),
-      legend.title = ggplot2::element_text(size = FCG$annot_small),
-      strip.text   = ggplot2::element_text(size = FCG$annot_small),
+      legend.text  = ggplot2::element_text(size = FCG$axis_text),
+      legend.title = ggplot2::element_text(size = FCG$axis_text),
+      strip.text   = ggplot2::element_text(size = FCG$axis_text),
       plot.title   = ggplot2::element_text(size = FCG$axis_text, hjust = 0.5)
     )
 }

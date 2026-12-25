@@ -1,8 +1,8 @@
-# XYT-WT mice included in Workflow 08 and the S5C markers
+# XYT-WT mice included in Workflow 08 and the S4H markers
 
 - **Found:** 2026-12-09.
-- **Fixed in:** `d5f8bd9` ("Use only the 43 FCG mice in Workflow 08 and for the S5C markers").
-- **Present on `main`:** Workflow 08 yes, up to and including `38db275`. The S5C
+- **Fixed in:** `d5f8bd9` ("Use only the 43 FCG mice in Workflow 08 and for the S4H markers").
+- **Present on `main`:** Workflow 08 yes, up to and including `38db275`. The S4H
   marker table was computed outside this repository in `figure_s5.R`.
 
 ## What was wrong
@@ -16,7 +16,7 @@ Two primary analyses still used all 48 mice:
 
 - **Workflow 08 (lipid variance)** split all 48 lipid samples by gonad, so the
   five XYT-WT males were counted as gonadal males (testes n = 27 instead of 22).
-- **Figure S5C markers**: `FindAllMarkers` ran on all 466,412 nuclei, including
+- **Figure S4H markers**: `FindAllMarkers` ran on all 466,412 nuclei, including
   the XYT-WT mice.
 
 ## Effect of the fix
@@ -33,14 +33,14 @@ Workflow 08, rerun on the 43 mice:
 
 Both significant lipids are more variable in ovaries, before and after.
 
-S5C: the 43-mouse table selects the same 25 genes (710 candidates, previously
+S4H: the 43-mouse table selects the same 25 genes (710 candidates, previously
 706). Only the order of Nrxn1, Nr1h5 and Bmp5 among the stellate-cell markers
 changes. The other seven atlas panels are byte-identical.
 
 ## Fix and checks
 
 `load_metadata(exclude_wt = TRUE)` in Workflow 08. The run now stops unless it
-has 43 mice (21 ovaries, 22 testes) and no XYT-WT. The S5C markers are
+has 43 mice (21 ovaries, 22 testes) and no XYT-WT. The S4H markers are
 recomputed in `00b_fcg_nucleus_exports.R` with the settings of `figure_s5.R`.
 The executed all-nuclei table is kept as the reference, and `marker_check.csv`
 compares the two. `--check-executed-markers` reproduces the executed table to

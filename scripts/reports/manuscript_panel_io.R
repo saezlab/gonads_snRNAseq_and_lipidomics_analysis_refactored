@@ -10,13 +10,160 @@ manuscript_panel_pdf <- function(filename, width, height, bg) {
   }
 }
 
-manuscript_panel_graphics <- function(plot, stem, width, height) {
-  devices <- list(pdf = manuscript_panel_pdf, svg = svglite::svglite, png = ragg::agg_png)
+# Panels are exported as PDF only. Figure 5D was also written as SVG until 21 December 2026, when James
+# asked for that to stop; the list is kept (empty) for any future SVG panel. Keep it in step with SVG_PANELS
+# in scripts/maintenance/repository_paths.py.
+manuscript_svg_panels <- character(0)
+
+# R devices write each line of a label as its own text object. Join consecutive lines that share a position and
+# style into one <text> with a <tspan> per line, so that Illustrator opens each label as one object.
+manuscript_panel_merge_svg_labels <- function(file) {
+  svg <- readLines(file, encoding = "UTF-8", warn = FALSE)
+  svg <- gsub(" textLength='[^']*' lengthAdjust='[^']*'", "", svg)
+  pattern <- "^<text x='([^']*)' y='([^']*)'([^>]*)>(.*)</text>$"
+  is_text <- grepl(pattern, svg)
+  part <- function(i) ifelse(is_text, sub(pattern, paste0("\\", i), svg), NA)
+  x <- part(1L); y <- suppressWarnings(as.numeric(part(2L))); style <- part(3L); label <- part(4L)
+  size <- suppressWarnings(as.numeric(sub(".*font-size: ([0-9.]+)px.*", "\\1", style)))
+  n <- length(svg)
+  step <- c(NA, diff(y))
+  joined <- c(FALSE, is_text[-1L] & is_text[-n]) & x == c(NA, x[-n]) & style == c(NA, style[-n]) &
+    step > 0 & step < 1.6 * size
+  joined[is.na(joined)] <- FALSE
+  for (group in split(seq_len(n), cumsum(!joined))) {
+    if (length(group) < 2L) next
+    spans <- sprintf("<tspan x='%s' y='%s'>%s</tspan>", x[group], part(2L)[group], label[group])
+    svg[group[1L]] <- sprintf("<text x='%s' y='%s'%s>%s</text>", x[group[1L]], part(2L)[group[1L]],
+      style[group[1L]], paste(spans, collapse = ""))
+  }
+  writeLines(svg[!joined], file, useBytes = TRUE)
+}
+
+# A panel that must keep its dashed reference line under the data, against the rule below. The only
+# one in the paper is Figure 1D, whose zero line separates the two gonadal sexes: the version James
+# approved into FCGL_Fig1.ai draws it under the cloud, so the species nearest zero stay visible.
+# Mark the finished plot with this and msp_reference_lines_on_top() leaves the line where it is;
+# the type and axis rules, and the band rule, still apply. Remove the call to put 1D back under the
+# paper-wide rule - it changes 466 of the panel's 644,000 pixels, all in the zero line.
+msp_reference_lines_under <- function(plot) {
+  attr(plot, "msp_reference_lines") <- "under"
+  plot
+}
+
+# Dashed reference lines (thresholds, zero lines, identity lines drawn with geom_hline, geom_vline or geom_abline)
+# go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
+# lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
+# patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
+msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
+  # Read the marker before the type rules, which rebuild the plot and drop its attributes.
+  under <- identical(attr(plot, "msp_reference_lines"), "under")
+  # The paper-wide type and axis rules ride along, so every producer that calls this gets them.
+  if (type_rules && exists("msp_type_rules", mode = "function")) plot <- msp_type_rules(plot)
+  if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
+    plot$patches$plots <- lapply(plot$patches$plots, msp_reference_lines_on_top, type_rules = FALSE)
+  }
+  if (!ggplot2::is_ggplot(plot) || !length(plot$layers)) return(plot)
+  dashed <- function(layer) {
+    lt <- layer$aes_params$linetype
+    !is.null(lt) && !identical(as.character(lt), "solid") && !identical(as.character(lt), "1") &&
+      !identical(as.character(lt), "blank") && !identical(as.character(lt), "0")
+  }
+  # Confidence bands (geom_smooth with its band, geom_ribbon) go just above the last point layer so that dense
+  # points do not hide them (James, 18 December 2026); labels and segments drawn after the points stay on top.
+  band <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, "GeomRibbon") || (inherits(layer$stat, "StatSmooth") && !isFALSE(layer$stat_params$se)),
+    logical(1))
+  points <- which(vapply(plot$layers, function(layer) inherits(layer$geom, "GeomPoint"), logical(1)))
+  if (any(band) && length(points)) {
+    last <- max(points)
+    order <- seq_along(plot$layers)
+    moved <- which(band & order < last)
+    if (length(moved)) {
+      kept <- setdiff(order, moved)
+      plot$layers <- plot$layers[append(kept, moved, after = which(kept == last))]
+    }
+  }
+  reference <- vapply(plot$layers, function(layer)
+    inherits(layer$geom, c("GeomHline", "GeomVline", "GeomAbline")) && dashed(layer), logical(1))
+  if (any(reference) && !under) plot$layers <- c(plot$layers[!reference], plot$layers[reference])
+  plot
+}
+
+# Paper-wide type and axis rules (James, 21 December 2026, "all plots"): every text element 7-9 pt at the
+# printed size, and axis lines and ticks 0.2 pt. Panels are placed at 100% in Illustrator, so the panel's own
+# point sizes are the printed ones. Applied at save time to every ggplot (and every subplot of a patchwork), so
+# each producer's own theme choices stay as they are inside these bounds:
+#   - theme text: every element that resolves to text is clamped into [7, 9] pt;
+#   - text layers (geom_text, geom_label, annotate("text"), ggrepel, ggtext): their fixed size is clamped
+#     into [7, 9] pt, in the layer's own size unit;
+#   - axis lines and ticks that are drawn become 0.2 pt; blank ones stay blank.
+# Text drawn by grobs outside ggplot (annotation_custom) is not reached; the font audit catches it.
+MSP_TEXT_PT <- c(7, 9)
+MSP_AXIS_PT <- 0.2
+msp_pt_to_linewidth <- function(pt) pt / (ggplot2::.pt * 72.27 / 96)
+
+# Points of stroke per ggplot2 linewidth unit, exactly: ggplot2 passes lwd = linewidth * .pt and R's
+# lwd unit is 1/96 inch, so one linewidth unit draws .pt * 72/96 = 2.1340 pt. Use msp_linewidth()
+# wherever a data line has to carry an exact printed weight - Figure 1C's trendline is set to the
+# axis weight this way, and at 200 dpi the difference from msp_pt_to_linewidth() above is visible
+# along a diagonal. msp_pt_to_linewidth() divides by .pt * 72.27/96 instead, so an axis asked for
+# 0.2 pt is drawn at 0.1993 pt; that is 0.4% thin, invisible at print size, and every panel in
+# results/figure_panels/ was rendered with it, so it is left exactly as it is.
+msp_linewidth <- function(pt) pt / (ggplot2::.pt * 72 / 96)
+
+msp_type_rules <- function(plot) {
+  if (inherits(plot, "patchwork") && length(plot$patches$plots)) {
+    plot$patches$plots <- lapply(plot$patches$plots, msp_type_rules)
+  }
+  if (!ggplot2::is_ggplot(plot)) return(plot)
+  clamp <- function(v) pmin(pmax(v, MSP_TEXT_PT[1L]), MSP_TEXT_PT[2L])
+  th <- ggplot2:::plot_theme(plot)
+  elements <- list()
+  for (name in names(th)) {
+    el <- tryCatch(ggplot2::calc_element(name, th), error = function(e) NULL)
+    if (inherits(el, "element_text") && is.numeric(el$size) && length(el$size) == 1L) {
+      if (el$size < MSP_TEXT_PT[1L] - 1e-9 || el$size > MSP_TEXT_PT[2L] + 1e-9) {
+        el$size <- clamp(el$size)
+        elements[[name]] <- el
+      }
+    } else if (inherits(el, "element_line") && grepl("^axis\\.(line|ticks)\\.[xy]\\.", name)) {
+      el$linewidth <- msp_pt_to_linewidth(MSP_AXIS_PT)
+      elements[[name]] <- el
+    }
+  }
+  if (length(elements)) plot <- plot + do.call(ggplot2::theme, elements)
+  text_geoms <- c("GeomText", "GeomLabel", "GeomTextRepel", "GeomLabelRepel", "GeomRichText", "GeomTextBox")
+  plot$layers <- lapply(plot$layers, function(layer) {
+    if (!inherits(layer$geom, text_geoms)) return(layer)
+    unit_pt <- identical(layer$geom_params$size.unit, "pt")
+    to_pt <- if (unit_pt) 1 else ggplot2::.pt
+    size <- layer$aes_params$size
+    if (is.null(size)) {
+      if ("size" %in% names(layer$mapping)) return(layer)  # mapped sizes are left to the producer
+      size <- layer$geom$default_aes$size
+      if (!is.numeric(size)) return(layer)
+      to_pt <- ggplot2::.pt
+      unit_pt <- FALSE
+    }
+    layer$aes_params$size <- clamp(size * to_pt) / to_pt
+    layer
+  })
+  plot
+}
+
+# bg: page background, white unless the panel says otherwise. Pages from msp_page() are transparent, because they
+# reach over a panel letter or the empty margin of a neighbouring panel.
+manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
+  if (is.null(bg)) bg <- "white"
+  plot <- msp_reference_lines_on_top(plot)
+  devices <- list(pdf = manuscript_panel_pdf)
+  if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
   for (index in seq_along(devices)) {
     ggplot2::ggsave(files[index], plot, width = width, height = height,
-      units = "mm", device = devices[[index]], dpi = 300, bg = "white")
+      units = "mm", device = devices[[index]], bg = bg)
   }
+  if ("svg" %in% names(devices)) manuscript_panel_merge_svg_labels(paste0(stem, ".svg"))
   invisible(files)
 }
 
@@ -37,28 +184,124 @@ msp_axis_title <- function(bold, rest, second_line = FALSE) {
   if (second_line) paste0("**", bold, "**<br>", rest) else bquote(bold(.(bold)) ~ .(rest))
 }
 
-msp_markdown_titles <- function(axes = c("x", "y")) {
-  elements <- list(x = ggtext::element_markdown(lineheight = 1.05),
-    y = ggtext::element_markdown(lineheight = 1.05, angle = 90))
+msp_markdown_titles <- function(axes = c("x", "y"), lineheight = 1.05) {
+  elements <- list(x = ggtext::element_markdown(lineheight = lineheight),
+    y = ggtext::element_markdown(lineheight = lineheight, angle = 90))
   do.call(ggplot2::theme, stats::setNames(elements[axes], paste0("axis.title.", axes)))
 }
 
-# P values as in the first-submission panels: italic p, two significant figures, and
-# "1.1 × 10^-6" rather than "1.1e-06" below 0.001. Returns plotmath; draw with parse = TRUE.
+# Gene name as the coloured, bold-italic keyword of a first-submission axis title ("Cyp2d9 in vitro
+# knockdown effect"). ggtext markdown; the plot also needs msp_markdown_titles().
+msp_gene_markdown <- function(gene, colour) sprintf("<span style='color:%s'>***%s***</span>", colour, gene)
+
+# Axis break labels with a typographic minus (U+2212) in place of the hyphen, as the first
+# submission sets them. Use as labels = msp_minus.
+msp_minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE))
+
+# First-submission axes label only the ends and zero and leave the ticks between them unlabelled.
+# Use as labels = msp_sparse_labels(c(-10, 0, 10)) with breaks that include the unlabelled ticks.
+msp_sparse_labels <- function(labelled) {
+  function(x) ifelse(vapply(x, function(v) any(abs(v - labelled) < 1e-9), TRUE), sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE)), "")
+}
+
+# First-submission corner labels for a sex-by-zonation scatter: the pericentral and periportal ends of the
+# x axis named in each corner, coloured by the sex the half belongs to (ovaries above, testes below).
+msp_zone_corner_labels <- function(size = 7) {
+  corners <- data.frame(label = c("PC", "PP", "PC", "PP"), x = c(-Inf, Inf, -Inf, Inf), y = c(Inf, Inf, -Inf, -Inf),
+    hjust = c(-.45, 1.45, -.45, 1.45), vjust = c(1.5, 1.5, -.7, -.7),
+    colour = unname(GONADAL_COLORS[c("Ovaries", "Ovaries", "Testes", "Testes")]))
+  ggplot2::geom_text(data = corners, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+    colour = corners$colour, hjust = corners$hjust, vjust = corners$vjust, size = size, size.unit = "pt",
+    family = manuscript_panel_font)
+}
+
+# Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
+# column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
+# the text, or at lead_x, lead_y where those are given, and a FALSE in a lead column leaves it out for a label
+# that already sits beside its point (Figure 2B).
+msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain", line = .2) {
+  d <- merge(points, placement, by = key)
+  stopifnot(nrow(d) == nrow(placement))
+  colours <- if (length(colour) == 1L) rep(colour, nrow(d)) else unname(colour[as.character(d$category)])
+  faces <- if ("face" %in% names(d)) d$face else rep(face, nrow(d))
+  beside <- if ("lead_x" %in% names(d)) is.na(d$lead_x) else rep(TRUE, nrow(d))
+  drawn <- if ("lead" %in% names(d)) d$lead else rep(TRUE, nrow(d))
+  leaders <- data.frame(x = d$label_x + ifelse(d$hjust == 1, gap, -gap), y = d$label_y, xend = d[[x]], yend = d[[y]])
+  if (any(!beside)) leaders[!beside, c("x", "y")] <- d[!beside, c("lead_x", "lead_y")]
+  list(
+    if (any(drawn)) ggplot2::geom_segment(data = leaders[drawn, ], ggplot2::aes(x, y, xend = xend, yend = yend),
+      inherit.aes = FALSE, colour = colours[drawn], linewidth = line),
+    ggplot2::annotate("text", x = d$label_x, y = d$label_y, label = d[[key]], hjust = d$hjust, colour = colours,
+      fontface = faces, family = manuscript_panel_font, size = size, size.unit = "pt"))
+}
+
+# Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
+# rotate a lone symbol character on some panels, so it is not set as text.
+msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
+  mm <- function(v) grid::unit(v * size, "mm")
+  strokes <- if (sex == "female") list(x0 = c(0, -.8), y0 = c(-1, -1.9), x1 = c(0, .8), y1 = c(-2.9, -1.9)) else
+    list(x0 = c(.71, 2, 2), y0 = c(.71, 2, 2), x1 = c(2, .9, 2), y1 = c(2, 2, .9))
+  gp <- grid::gpar(col = colour, fill = NA, lwd = .8)
+  ggplot2::annotation_custom(grid::grobTree(grid::circleGrob(x, y, mm(1), gp = gp),
+    grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp)))
+}
+
+# Rectangles with rounded corners (first-submission network boxes), as polygon vertices in data units.
+msp_round_box <- function(nodes, width, height, radius) {
+  theta <- c(seq(0, pi / 2, length.out = 9L), seq(pi / 2, pi, length.out = 9L),
+    seq(pi, 3 * pi / 2, length.out = 9L), seq(3 * pi / 2, 2 * pi, length.out = 9L))
+  cx <- rep(c(1, -1, -1, 1), each = 9L) * (width / 2 - radius)
+  cy <- rep(c(1, 1, -1, -1), each = 9L) * (height / 2 - radius)
+  corners <- nodes[rep(seq_len(nrow(nodes)), each = length(theta)), , drop = FALSE]
+  corners$box <- rep(seq_len(nrow(nodes)), each = length(theta))
+  corners$x <- corners$x + rep(cx + radius * cos(theta), nrow(nodes))
+  corners$y <- corners$y + rep(cy + radius * sin(theta), nrow(nodes))
+  corners
+}
+
+# First-submission box format: group name in colour below the x axis, 0 and 1 the only labelled ticks, thin
+# medians, a bracket with drops and an italic p.
+msp_box_format <- function(colours, italic = FALSE) {
+  mark <- if (italic) "***" else "**"
+  strips <- stats::setNames(sprintf("<span style='color:%s'>%s%s%s</span>", colours, mark, names(colours), mark), names(colours))
+  list(ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)),
+    ggplot2::scale_fill_manual(values = colours, guide = "none"),
+    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
+      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(.5, 0, 0, 0, "mm")),
+      panel.spacing.x = grid::unit(1.5, "mm")))
+}
+
+msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
+  path <- data.frame(facet = rep(facet, each = 4L), x = rep(c(1, 1, 2, 2), length(facet)), y = rep(y + c(-drop, 0, 0, -drop), length(facet)))
+  list(ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE, linewidth = .2),
+    ggplot2::geom_text(data = data.frame(facet = facet, x = 1.5, y = y, label = p_label), ggplot2::aes(x, y, label = label), parse = TRUE,
+      inherit.aes = FALSE, family = manuscript_panel_font, size = size, size.unit = "pt", vjust = -.35))
+}
+
+# P values as in the first-submission panels: italic p, two significant figures, and the whole value
+# on one baseline, at one size. Until 24 December 2026 anything below 0.001 was written
+# "1.1 %*% 10^-6", and R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
+# that put the exponent on the page at 4.9 pt, under the MSP_TEXT_PT floor, and it is a superscript,
+# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 4A
+# prints "p = 1.1e-06" (cohort_panels_fcg.R builds it with the same formatC), and the 18 December
+# style pass replaced Figure 6F's plotmath y title with a plain "-log10(BH q)" for the same reason.
+# So the exponent is written inline here too. Still plotmath, for the italic p; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
   vapply(p, function(x) {
     if (is.na(x)) return('""')
     if (x >= .001) return(sprintf('italic(p) == "%s"', format(signif(x, 2), scientific = FALSE)))
-    e <- floor(log10(x)); m <- signif(x / 10^e, 2)
-    if (m >= 10) { m <- m / 10; e <- e + 1 }
-    sprintf('italic(p) == "%s" %%*%% 10^%d', format(m, nsmall = 1), e)
+    sprintf('italic(p) == "%s"', formatC(x, digits = 2, format = "g"))
   }, "")
 }
 
-# Facet strips as plain centred text, without the theme_classic box.
-msp_plain_strips <- function(size = 7) {
-  ggplot2::theme(strip.background = ggplot2::element_blank(),
-    strip.text = ggplot2::element_text(size = size, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
+# Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
+# box: ggplot2 clips strip text to the strip's own viewport, which is only as wide as its panel, so a
+# title one character wider than its panel loses that character - S23B and S21C each lost the closing
+# bracket of "Zonation, female (log2 PC / PP)" into the box rule (24 December 2026). A strip with no box
+# has nothing to clip to, and the overhang falls in the gap between panels.
+msp_plain_strips <- function(size = 7, face = "plain") {
+  ggplot2::theme(strip.background = ggplot2::element_blank(), strip.clip = "off",
+    strip.text = ggplot2::element_text(size = size, face = face, colour = "black", margin = ggplot2::margin(0, 0, 1, 0, "mm")))
 }
 
 msp_require <- function(data, columns, key = NULL) {
@@ -67,15 +310,33 @@ msp_require <- function(data, columns, key = NULL) {
   invisible(data)
 }
 
-msp_panel <- function(plot, data, width, height) {
-  if (is.data.frame(data)) data <- list(points = data)
-  list(plot = plot, data = data, width = width, height = height)
+# Printed width of a label in points, measured on the device that draws the panel, so that a schematic's
+# layout is checked against the real Arial metrics rather than against an estimate. Every assertion that
+# a label still fits its box goes through this, and a longer name then fails the build instead of running
+# over its neighbour in the artwork. Used by the two design schematics, figure_s10_design_schematics.R
+# and figure_1i_design_schematic.R, which place every element in absolute page points.
+msp_width_pt <- function(label, size, face = "plain") {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = 4, height = 4, family = manuscript_panel_font, pointsize = size)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  graphics::par(mar = c(0, 0, 0, 0),
+    font = c(plain = 1L, bold = 2L, italic = 3L, bold.italic = 4L)[[face]])
+  graphics::plot.new()
+  max(graphics::strwidth(label, units = "inches")) * 72
 }
 
-msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE) {
+msp_panel <- function(plot, data, width, height, bg = "white") {
+  if (is.data.frame(data)) data <- list(points = data)
+  list(plot = plot, data = data, width = width, height = height, bg = bg)
+}
+
+# The repulsion is seeded (706), so a panel's labels land in the same places on every run. padding is
+# ggrepel's box.padding, the clear space it keeps around each label: a caller raises it for a panel whose
+# labels ggrepel settles on top of each other at the default. See Figure S1D in saved_panels_lipids.R.
+msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE, padding = .18) {
   args <- list(data = data, mapping = mapping, family = manuscript_panel_font, size = size / ggplot2::.pt,
     fontface = if (italic) "italic" else "plain", seed = 706, max.overlaps = Inf, max.iter = 6000L,
-    max.time = Inf, box.padding = .18, point.padding = .13, segment.size = .20, min.segment.length = 0,
+    max.time = Inf, box.padding = padding, point.padding = .13, segment.size = .20, min.segment.length = 0,
     show.legend = FALSE)
   if (!is.null(colour)) args$colour <- colour
   do.call(ggrepel::geom_text_repel, args)
@@ -88,3 +349,166 @@ msp_ellipse <- function(nodes, x_radius, y_radius) {
   corners$y <- corners$y + y_radius * rep(sin(theta), nrow(nodes))
   corners
 }
+
+# Furniture around a plot: lobule wedges, headings, brackets and connecting arrows. These were drawn by hand in
+# Illustrator until 23 December 2026, when James asked for every panel to be a link to this repository. They are
+# grid grobs, laid out like the artwork they replace: in points (1/72 inch) from the top left corner of the page,
+# x to the right and y down, as Illustrator shows them. Text drawn here is not reached by msp_type_rules(), so it is
+# given at 7-9 pt; the exceptions, all taken over from the artwork, are the 12 pt headings of 4C and 4D and the 5 pt
+# "CV" inside the veins of 4A.
+msp_x <- function(v) grid::unit(v, "bigpts")
+msp_y <- function(v) grid::unit(1, "npc") - grid::unit(v, "bigpts")
+msp_lwd <- function(pt) pt * 96 / 72  # grid line width for a line of pt points
+
+# x, y: start (hjust = 0), middle (.5) or end (1) of the baseline. rot turns the text about that point,
+# counter-clockwise in degrees; rot = -90 reads downwards with the ascenders to the right (Figure 2C).
+msp_page_text <- function(label, x, y, size = 8, colour = "black", face = "plain", hjust = 0, rot = 0) {
+  grid::textGrob(label, msp_x(x), msp_y(y), hjust = hjust, vjust = 0, rot = rot,
+    gp = grid::gpar(fontsize = size, col = colour, fontface = face, fontfamily = manuscript_panel_font))
+}
+
+msp_page_line <- function(x, y, line = .4, colour = "black") {
+  grid::linesGrob(msp_x(x), msp_y(y), gp = grid::gpar(col = colour, lwd = msp_lwd(line), lineend = "butt", linejoin = "mitre"))
+}
+
+# Square bracket: a vertical line at x between the two values of y, with a short arm at each end (arm < 0: to the left).
+msp_page_bracket <- function(x, y, arm = 2.435, line = .4) {
+  msp_page_line(c(x + arm, x, x, x + arm), rep(y, each = 2L), line)
+}
+
+# Line through the given corners, ending in a filled arrowhead whose tip is the last corner.
+msp_page_arrow <- function(x, y, line = .4, head = 2.76, half = 1.6) {
+  n <- length(x)
+  step <- c(x[n] - x[n - 1L], y[n] - y[n - 1L])
+  step <- step / sqrt(sum(step^2))
+  base <- c(x[n], y[n]) - head * step
+  grid::grobTree(msp_page_line(c(x[-n], base[1L] + .2 * step[1L]), c(y[-n], base[2L] + .2 * step[2L]), line),
+    grid::polygonGrob(msp_x(c(x[n], base[1L] + c(-1, 1) * half * step[2L])),
+      msp_y(c(y[n], base[2L] + c(1, -1) * half * step[1L])), gp = grid::gpar(fill = "black", col = NA)))
+}
+
+# Female or male symbol in strokes, 7.5 pt tall; x, y is the centre of its ring. See msp_sex_symbol() for why it is
+# not set as text; that one is placed inside a plot, this one on the page.
+msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
+  female <- sex == "female"
+  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(line), lineend = "square", linejoin = "mitre")
+  strokes <- if (female) list(x = c(0, 0, -1.9, 1.9), y = c(1.92, 5.5, 3.69, 3.69), id = c(1, 1, 2, 2)) else
+    list(x = c(.79, 2.35, -.08, 2.35, 3.01), y = c(-1.83, -5.3, -4.11, -5.3, -2.67), id = c(1, 1, 2, 2, 2))
+  grid::grobTree(grid::circleGrob(msp_x(x), msp_y(y), grid::unit(if (female) 1.92 else 1.985, "bigpts"), gp = gp),
+    grid::polylineGrob(msp_x(x + strokes$x), msp_y(y + strokes$y), id = strokes$id, gp = gp))
+}
+
+# A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
+# the two shades of one sex (Figures 4A, 4C, 5A and 5D).
+#   x, y       the corner at the central vein, on the long side of the slice
+#   length     along the long side; width: across the slice
+#   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")
+#   towards    where the portal end points: "up", "down", "left" or "right"
+#   long_side  the side with the vein: "left" or "right" of an upright slice, "top" or "bottom" of a lying one
+#   boundary   where the pericentral zone ends on the long and on the short side, and short: where the slice ends on
+#              the short side; both as fractions of the length
+#   zones      one of the two zones alone, or both
+#   labels     names written in the zones (NA for none), centred at the fractions label_at of the length
+#   vein       radii across and along the slice of the dashed arc around the central vein, or NULL
+#   vein_label letters stacked inside that arc, and vein_label_size their type size. The artwork set them at 5 pt,
+#              under the MSP_TEXT_PT floor and unreadable at print size; they are now 7 pt, and the arc of 4A was
+#              scaled by the same 7/5 so the stack keeps exactly the clearance it had (see the stopifnot below).
+msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_side = "right",
+                             boundary = c(.53, .41), short = .875, zones = c("PC", "PP"), labels = zones,
+                             label_at = c(PC = .27, PP = .75), label_size = 7, label_across = .53,
+                             vein = NULL, vein_label = NULL, vein_label_size = MSP_TEXT_PT[1L]) {
+  stopifnot(all(zones %in% c("PC", "PP")), all(c("PC", "PP") %in% names(colours)))
+  along <- list(up = c(0, -1), down = c(0, 1), left = c(-1, 0), right = c(1, 0))[[towards]]
+  across <- list(left = c(1, 0), right = c(-1, 0), top = c(0, 1), bottom = c(0, -1))[[long_side]]
+  stopifnot(sum(along * across) == 0)
+  # Page position of a point given along and across the slice, both measured from the corner x, y.
+  at_x <- function(a, b) msp_x(x + a * along[1L] + b * across[1L])
+  at_y <- function(a, b, down = 0) msp_y(y + a * along[2L] + b * across[2L] + down)
+  # The two curved edges, from the long to the short side, as cubic curves with the control points of the artwork.
+  edge <- function(long, short, cross, drop) {
+    t <- seq(0, 1, length.out = 33L)
+    curve <- function(p) (1 - t)^3 * p[1L] + 3 * (1 - t)^2 * t * p[2L] + 3 * (1 - t) * t^2 * p[3L] + t^3 * p[4L]
+    list(a = length * curve(short + (long - short) * c(1, drop, 0)), b = width * curve(c(0, cross, 1)))
+  }
+  outer <- edge(1, short, c(.406, .734), c(.83, .474))
+  inner <- edge(boundary[1L], boundary[2L], c(.47, .79), c(.865, .482))
+  area <- function(a, b, fill) grid::polygonGrob(at_x(a, b), at_y(a, b), gp = grid::gpar(fill = fill, col = NA))
+  parts <- list()
+  # With both zones the periportal one is drawn as the whole slice, so that no gap shows along the boundary.
+  if ("PP" %in% zones) parts <- c(parts, list(if ("PC" %in% zones)
+    area(c(0, outer$a, 0), c(0, outer$b, width), colours[["PP"]]) else
+    area(c(inner$a, rev(outer$a)), c(inner$b, rev(outer$b)), colours[["PP"]])))
+  if ("PC" %in% zones) parts <- c(parts, list(area(c(0, inner$a, 0), c(0, inner$b, width), colours[["PC"]])))
+  if (!is.null(vein)) {
+    angle <- seq(0, pi / 2, length.out = 33L)
+    parts <- c(parts, list(grid::linesGrob(at_x(vein[2L] * cos(angle), vein[1L] * sin(angle)),
+      at_y(vein[2L] * cos(angle), vein[1L] * sin(angle)),
+      gp = grid::gpar(col = "white", lwd = msp_lwd(1), lty = "22", lineend = "butt"))))
+  }
+  # Capitals are .716 of the type size tall in Arial, so a baseline .358 lower centres them.
+  white_text <- function(label, a, b, size, down = 0) grid::textGrob(label, at_x(a, b), at_y(a, b, down + .358 * size),
+    vjust = 0, gp = grid::gpar(col = "white", fontsize = size, fontfamily = manuscript_panel_font))
+  for (i in seq_along(zones)) if (!is.na(labels[i])) {
+    parts <- c(parts, list(white_text(labels[i], label_at[[zones[i]]] * length, label_across * width, label_size)))
+  }
+  if (!is.null(vein_label)) {
+    # The stack sits inside the quarter ellipse of the arc, centred at .41 of its radius along the slice and .3 of
+    # it across, with the baselines .8 of the type size apart. Arial capitals are .716 of the type size tall and at
+    # most .8 of it wide, so this is where the furthest corner of the stack falls: a larger type size or a smaller
+    # arc fails here instead of printing the letters through the dashed arc and out over the zone.
+    gap <- .8 * vein_label_size
+    stack_along <- .41 * vein[2L] + (gap * (length(vein_label) - 1) + .716 * vein_label_size) / 2
+    stack_across <- .3 * vein[1L] + .4 * vein_label_size * max(nchar(vein_label))
+    stopifnot("The central-vein label is larger than the arc that holds it" =
+      (stack_across / vein[1L])^2 + (stack_along / vein[2L])^2 <= 1)
+    down <- gap * (seq_along(vein_label) - (length(vein_label) + 1) / 2)
+    parts <- c(parts, lapply(seq_along(vein_label), function(i)
+      white_text(vein_label[i], .41 * vein[2L], .3 * vein[1L], vein_label_size, down[i])))
+  }
+  do.call(grid::grobTree, parts)
+}
+
+msp_wedge_colours <- function(gonad) {
+  stats::setNames(unname(ZONATION_GONAD_COLORS[paste0(if (gonad == "Ovaries") "O" else "T", c("PC", "PP"))]), c("PC", "PP"))
+}
+
+# Small correlation-matrix icon on the page: a grid of empty cells, x, y at its top left corner, in points.
+# Named apart from msp_matrix_icon() in saved_panels_networks.R, which places the 3A icon in shares of its
+# plotting area from its centre; that file is sourced after this one, so a shared name would hide this one.
+msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, colour = "black") {
+  across <- x + width * seq(0, 1, length.out = columns + 1L)
+  down <- y + height * seq(0, 1, length.out = rows + 1L)
+  grid::segmentsGrob(msp_x(c(across, rep(x, rows + 1L))), msp_y(c(rep(y, columns + 1L), down)),
+    msp_x(c(across, rep(x + width, rows + 1L))), msp_y(c(rep(y + height, columns + 1L), down)),
+    gp = grid::gpar(col = colour, lwd = msp_lwd(line), lineend = "square"))
+}
+
+# A page of width x height points holding furniture (a list of the grobs above) and, if given, a plot in the region
+# c(left, top, width, height). The plot is drawn exactly as it would be on a page of its own of that size. Without a
+# plot, layers can be added to the page itself: its data units are the same points, y counted down from the top.
+# Several plots are placed by passing a list of plots and the matching list of regions (Figures 2B and 2C put the
+# ridges and the volcano on one page). Save with msp_page_mm() of the same width and height and a transparent
+# background.
+msp_page <- function(width, height, furniture = list(), plot = NULL, region = NULL) {
+  bare <- ggplot2::theme(plot.background = ggplot2::element_blank(), plot.margin = ggplot2::margin())
+  page <- ggplot2::ggplot() + ggplot2::theme_void(base_family = manuscript_panel_font) + bare +
+    ggplot2::scale_x_continuous(limits = c(0, width), expand = c(0, 0)) +
+    ggplot2::scale_y_reverse(limits = c(height, 0), expand = c(0, 0)) +
+    ggplot2::coord_cartesian(clip = "off") + ggplot2::geom_blank(data = data.frame(x = 0, y = 0), ggplot2::aes(x, y)) +
+    ggplot2::annotation_custom(do.call(grid::grobTree, furniture))
+  if (is.null(plot)) return(page)
+  plots <- if (inherits(plot, "ggplot")) list(plot) else plot
+  regions <- if (is.list(region)) region else list(region)
+  stopifnot(length(plots) == length(regions))
+  for (index in seq_along(plots)) {
+    at <- regions[[index]]
+    page <- page + patchwork::inset_element(plots[[index]] + ggplot2::theme(plot.background = ggplot2::element_blank()),
+      left = msp_x(at[1L]), top = msp_y(at[2L]), right = msp_x(at[1L] + at[3L]),
+      bottom = msp_y(at[2L] + at[4L]), align_to = "full", clip = FALSE)
+  }
+  page + patchwork::plot_annotation(theme = bare)
+}
+
+# Points to the millimetres msp_panel() takes. The PDF device cuts a page down to whole points; the hundredth added
+# here keeps rounding in the conversion from costing one.
+msp_page_mm <- function(points) (points + .01) / 72 * 25.4

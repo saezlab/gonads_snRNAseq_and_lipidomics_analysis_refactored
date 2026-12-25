@@ -28,7 +28,7 @@ followup_voom <- function(counts, group, design) {
   y <- edgeR::DGEList(counts)
   keep <- edgeR::filterByExpr(y, group = group)
   y <- edgeR::calcNormFactors(y[keep, , keep.lib.sizes = FALSE], method = "TMM")
-  limma::lmFit(limma::voom(y, design), design)
+  limma::lmFit(limma::voom(y, design, adaptive.span = FALSE), design)
 }
 
 followup_fit_table <- function(fit, term, feature = "gene") {

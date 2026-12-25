@@ -29,6 +29,21 @@ public (available on request to the AusDiab Study Committee).
   Model (Fig. 1/2 legends): linear regression of log10 lipid on sex adjusted for age, BMI, total
   cholesterol, HDL-C and triglycerides; AusDiab n = 10,339, Busselton n = 4,207. AusDiab columns equal
   the S1 Data "Fig 1B-D" values for the 562 shared names (checked in the script).
+
+  **Two Busselton n, 24 December 2026.** The sex-versus-lipid model has n = 4,207 (Fig. 1/2 legends),
+  but s035 (S16 Table), which is in this folder, counts the *characterised* Busselton participants as
+  1,976 men + 2,516 women = 4,492. AusDiab agrees in both (5,110 + 5,229 = 10,339). The number to
+  quote for anything drawn from the sex effects, Figure 1I included, is therefore
+  **10,339 + 4,207 = 14,546 donors**, not 10,339 + 4,492 = 14,831. Both Google Docs say 14,546;
+  `FCGL_Fig1.ai` printed 14,831 until James corrected it by hand the same day. Panel 1I stopped being
+  hand-made that evening: `scripts/reports/figure_1i_design_schematic.R` draws it and takes the two
+  counts from `cohort_model_n.csv` below, so the artwork cannot drift from this folder again.
+- cohort_model_n.csv (written here, not downloaded): the two cohorts' characterised participants and
+  the sample of the sex-versus-lipid model, with the supplement or legend each is taken from. The
+  characterised counts are the S16 Table's own and the schematic checks them against s035 on every
+  run. Busselton's model n of 4,207 is given only in the Fig. 1 and Fig. 2 legends of the paper and
+  cannot be recomputed from any file here; it is recorded as published and checked to be no larger
+  than the 4,492 characterised.
 - s037 (S1 Data), sheet "Fig 6": association of lipid species with menopause in women (post relative to
   pre), adjusted for age, BMI, smoking and diabetes (no clinical-lipid adjustment); HRT users (n = 981)
   and women unsure of status (n = 192) excluded. Cols 3-7 "Women 25-91 years old" (2,253 post / 2,383
@@ -36,8 +51,10 @@ public (available on request to the AusDiab Study Committee).
 - s037 sheets "Fig 1B", "Fig 1C", "Fig 1D": AusDiab sex effects for all 746 species (used only as a check).
 
 Not tabulated in the supplement: per-species sex effects without lipoprotein adjustment (the age + BMI
-model is mentioned in Methods only); sex effects restricted to pre-menopausal ages. s025, s030, s034,
-s035 were downloaded for reference and are not used (s030 lipid betas are on a different scale).
+model is mentioned in Methods only); sex effects restricted to pre-menopausal ages. s025, s030 and s034
+were downloaded for reference and are not used (s030 lipid betas are on a different scale). s035 was
+reference only until 24 December 2026, when Figure 1I's schematic began checking its characterised
+counts.
 
 Used by: /omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/gonads_snRNAseq_and_lipidomics_analysis_refactored/scripts/figures/figure_s1.R, section S1L; output
 figure_source_data/TableS15b_human_plasma_lipidome_comparison.csv.

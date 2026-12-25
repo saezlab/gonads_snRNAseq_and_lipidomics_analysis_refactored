@@ -69,7 +69,7 @@ cat(strrep("-", 80), "\n\n")
 # Load lipidomic data (log2 transformed)
 cat("Loading lipidomic data...\n")
 lipidomic <- load_lipidomic_data(
-  file_path = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+  file_path = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
   log_transform = TRUE,
   verbose = TRUE
 )

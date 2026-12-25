@@ -14,13 +14,26 @@ The rerun is byte-identical to the 9 December run behind the promoted
   lipidome-wide relative-abundance fits and the sample table.
 - `FigureS22D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
   inferred (Figure 5) vs measured (sorted) zone agreement with permutation
-  nulls; 46 of 112 genes agree (41.1%; null 40.2%, p = 0.93).
+  nulls; 37 of 107 genes agree (34.6%; null 40.2%, p = 0.37).
 - `FigureS22D_sorted_lipidome_zonation.csv`, `FigureS22D_sorted_lipidome_ledger.csv`:
-  the cleaned two-mode sorted lipidome (914 lipids) with per-sex PC − PP, and
+  the cleaned two-mode sorted lipidome (774 lipids) with per-sex PC − PP, and
   the fate of every measured feature.
 
 The inferred-zone tables and the two-part panel were added on 13 December 2026;
-the four earlier tables were unchanged by that rerun.
+the four earlier tables were unchanged by that rerun. The counts above are those of the
+24 December 2026 rerun, after the BMP-into-PG repair
+([docs/corrections/2026-12-24_bmp_merged_into_pg.md](../../../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)):
+774 lipids, 671 edges, 37 of 107 genes. The 22 December rerun on Workflow 49/50
+features gave 764 lipids, 650 edges and 38 of 107 genes (35.5%, p = 0.47), and the
+8 December run before any deduplication gave 914 lipids, 46 of 112 genes and p = 0.93.
+The conclusion is the same in all three: inferred and measured zone do not agree
+beyond chance.
+
+A second, older copy of this result sits in
+`results/current/05_sex_polarised_zonation_gene_lipid_interactions/sorted_zone_association/`
+and was re-run on 25 December 2026: every count now agrees with the tables here, and only
+the permutation p values differ, because each script draws its own permutations.
+**These tables are the ones Figure S22D draws and the ones of record**; see that folder's README.
 
 Rerun:
 
@@ -28,3 +41,24 @@ Rerun:
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22D \
   --sorted-lipids=PATH/20261106_Lipidomics_Hepatocytes_Exp1.tar --output=results/runs/NEW_DIR
 ```
+
+## Figure S22E: sorted fractions vs MALDI-MSI (added 19 December 2026)
+
+Workflow 19 `--cohort=sorted --panels=S22E`, run 19 December 2026 on the tracked
+curated exports and the Workflow 24 tables `TableS26_expt4_ion_statistics.csv`
+and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS22/FigureS22E.pdf`.
+
+- `FigureS22E_sorted_maldi_ions.csv`: one row per matched unflagged Experiment 4
+  ion (126; 103 primary [M-H]-): sorted species, m/z error, sorted and MALDI per-sex
+  log2 PC / PP, both interaction tests, Experiment 2 sign, `concordant` (both
+  p < 0.1, same sign; 10 ions) and `discordant` (both p < 0.1, opposite; 4).
+  Counts of the 24 December 2026 rerun on the repaired Workflow 49 tables
+  (22 December rerun: 125 ions, 797 species; before that: 121 ions, 3 discordant,
+  1,049 species).
+- `FigureS22E_sorted_maldi_summary.csv`: Spearman rho, sign agreement and the
+  overlap of the two significant sets at p < 0.05 and < 0.1 (primary and all).
+- `FigureS22E_sorted_maldi_zonation.csv`: per-sex zonation agreement.
+- `FigureS22E_sorted_maldi_species.csv`: every sorted species with its interaction
+  statistics (807; the S22D values for PI 36:2 and PI 40:6 are reproduced).
+- `FigureS22E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
+

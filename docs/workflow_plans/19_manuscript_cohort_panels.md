@@ -7,7 +7,7 @@ Each cohort is independent. Select particular panels with `--panels=CSV` and
 set an input filename explicitly with the corresponding `--KEY=PATH`.
 Use `--validate-only` for the same input and numerical checks in memory or
 `--output=FRESH_DIRECTORY` for a render. The output contains section-organized
-PDF, SVG and 300 dpi PNG panels, plotted source CSVs, supplementary tables,
+PDF panels, plotted source CSVs, supplementary tables,
 input SHA-256 values, and R session information. Sorted-fraction mode renders
 S22C when the executed RNA fit is supplied and exports the S22D lipid source data.
 
@@ -21,9 +21,9 @@ nucleus-level inputs in the local handoff directory.
 
 [S4A–D](../../results/current_panels.md#figs4a),
 [S4E](../../results/current_panels.md#figs4e),
-[S5A](../../results/current_panels.md#figs5a),
-[S5C](../../results/current_panels.md#figs5c) and
-[S6A](../../results/current_panels.md#figs6a) belong to
+[S4F](../../results/current_panels.md#figs4f),
+[S4H](../../results/current_panels.md#figs4h) and
+[S5A](../../results/current_panels.md#figs5a) belong to
 **Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex**.
 `--cohort=atlas` reads compact exports of the annotated FCG object written by
 [`00b_fcg_nucleus_exports.R`](00b_fcg_zonation_preprocessing.md#nucleus-exports-for-workflow-19).
@@ -35,7 +35,7 @@ roster in `data/Suppl_Table_1_OverviewData.xlsx` and `data/RNA/meta_data_df.csv`
 | --- | --- | --- |
 | `fcg_all_nuclei.csv.gz` | `--nuclei` | One row per nucleus: mouse, group, cell type, recorded UMIs and genes, % mitochondrial reads, Xist and summed Y-linked counts, unintegrated UMAP |
 | `genes_Y.csv` | `--genes` | The 18 Y-linked genes summed for S4E (chrY without Sry and Erdr1y) |
-| `FigS5C_celltype_markers.csv` | `--markers` | FindAllMarkers on the annotated cell types of the 43 FCG mice |
+| `FigS4H_celltype_markers.csv` | `--markers` | FindAllMarkers on the annotated cell types of the 43 FCG mice |
 | `fcg_marker_expression_by_mouse.csv.gz` | `--expression` | Per candidate marker, mouse and cell type: nuclei, nuclei with expression and summed expm1 of the normalised data |
 
 The object holds 466,412 nuclei from 48 mice. The 46,506 nuclei of the five
@@ -52,8 +52,8 @@ the 43 FCG mice, the number given in the Results.
 - S4E sums the Xist and Y-linked counts of each mouse. The replay requires the
   XX and XY mice to separate completely: XX mice have at least 21,060 Xist and
   at most 1,203 Y-linked counts, XY mice at most 117 and at least 10,625.
-- S5A draws every nucleus in a fixed random order on the unintegrated UMAP.
-- S5C takes the five markers per cell type with the largest average log2 fold
+- S4F draws every nucleus in a fixed random order on the unintegrated UMAP.
+- S4H takes the five markers per cell type with the largest average log2 fold
   change among those with log2 fold change above 1 and detection in at least half
   of the cell type (710 candidates, 25 genes). The markers are FindAllMarkers on
   the 43 FCG mice with `figure_s5.R`'s settings (at most 10,000 nuclei per cell
@@ -63,7 +63,7 @@ the 43 FCG mice, the number given in the Results.
   nuclei with expression and the fill is `Seurat::DotPlot`'s scaled log mean,
   clipped at ±2.5. The exporter checks its summed values against
   `Seurat::DotPlot` to within 1e-10.
-- S6A pools nuclei within gonadal and within chromosomal sex and also exports
+- S5A pools nuclei within gonadal and within chromosomal sex and also exports
   per-mouse proportions.
 
 `fcg_atlas_immune_proportion.csv` checks the Results statement that gonadal
@@ -71,12 +71,12 @@ females have a 32% higher immune proportion. `figure_s6.R` computed it as the
 ratio of per-mouse medians over all 48 mice, giving 32.2%. Over the 43 FCG mice
 the same statistic is 32.8% (14.2% versus 10.7%; two-sided Wilcoxon p = 8.2e-05,
 21 female and 22 male mice). The mean of per-mouse proportions gives 34.0% and
-pooled nuclei 36.6%. James's scripts also drew S5A, S5C and S6A on all 466,412
+pooled nuclei 36.6%. James's scripts also drew S4F, S4H and S5A on all 466,412
 nuclei. The replay uses the 43 FCG mice for every panel.
 
 ```sh
 Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds \
-  --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
+  --markers=PATH/FigS4H_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
   --output=results/runs/fcg_nucleus_exports_20261209
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
   --input=results/runs/fcg_nucleus_exports_20261209 --output=results/runs/fcg_atlas
@@ -89,7 +89,7 @@ Rendering needs no Seurat and under 1 GB of memory.
 ## FCG nuclei and executed marker sets
 
 [4A](../../results/current_panels.md#fig4a),
-[S17B](../../results/current_panels.md#figs17b),
+[S18B](../../results/current_panels.md#figs18b),
 [S18A](../../results/current_panels.md#figs18a),
 [S19A](../../results/current_panels.md#figs19a) and
 [Table S22](../../results/current_panels.md#tables22) belong to
@@ -109,8 +109,9 @@ scored profiles are checked against the paired mouse roster used by
 
 - 4A divides each zone's count by **all** hepatocyte nuclei from that mouse.
   The exported tests compare gonadal groups per zone with two-sided
-  Wilcoxon rank-sum tests. This is the quantitative component beside the cartoon.
-- S17B verifies the assignment from globally standardised PC and PP UCell scores.
+  Wilcoxon rank-sum tests. The lobule wedges that name the four rows were drawn in
+  Illustrator until 23 December 2026 and are now part of the panel.
+- S18B verifies the assignment from globally standardised PC and PP UCell scores.
   It uses only scorable nuclei for the histogram and separately counts unassigned nuclei.
 - S18A takes the ten most zone-specific detected candidates per pole using
   average linear expression and the declared log ratio. The dot size is
@@ -142,7 +143,7 @@ zonal fits.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
-  --input=FCG_HANDOFF --panels=4A,S17B --output=results/runs/fcg_nuclei
+  --input=FCG_HANDOFF --panels=4A,S18B --output=results/runs/fcg_nuclei
 ```
 
 Omit `--panels` for the additional scored-object panels and Table S22.
@@ -164,7 +165,24 @@ the eight-group csb177 branch of `preprocessing_02_gdx_snrnaseq.R` and Data
 | `lipidomics_gdxhr_merged_38mice.csv` | `--lipids` | S8D source named species table. The original 44-mouse merged export also works with the confirmed roster. |
 
 The six failed-pump exclusions leave group sizes 6, 6, 5, 6, 3, 4, 4 and 4
-in order `f_g_e, f_g_t, f_g_v, f_s_v, m_g_e, m_g_t, m_g_v, m_s_v`. The
+in order `f_g_e, f_g_t, f_g_v, f_s_v, m_g_e, m_g_t, m_g_v, m_s_v`.
+
+**Two fits, one table (24 December 2026).** Three of the seven contrasts —
+`m_gdx_vs_sham`, `f_gdx_vs_sham` and `sham_sex` — compare vehicle animals only.
+No hormone was intended for a vehicle mouse, so rule B keeps all 22 vehicle mice,
+pump or no pump (`docs/handoffs/2026-12-24_csb177_deposit_scope.md`). Those three
+rows of Tables S10a and S10b, and the two `GDX vs sham` rows of S8C–D, are fitted
+on 22 mice; the four hormone contrasts keep rule A's 38. Every row carries `fit`
+(`vehicle_22` or `hormone_38`) and `n_mice`. The lipid rule-B fit reads the same
+Workflow 49 table, three columns wider. The gene rule-B fit cannot: the three
+pumpless vehicle males are absent from `gdx_pseudobulks_8group.rds`, so it reads
+the tracked `data/RNA/cell_type_counts/gdx_cell_types/` transport
+(`gdx_sci/gdx_pseudobulks.rds`, the original alignment) with identical
+`filterByExpr` / TMM / voom / eBayes steps. That is the same fit behind every
+other vehicle-only GDX number in the paper, so Table S10a now agrees with
+Figures 1C, 2D, 4B and S10B instead of holding a third convention. The S8C–D
+restoration ρ of each row is measured against the sham sex axis of its own fit, so
+no correlation crosses the two models; the panel title names both gene counts. The
 workflow aligns exact mouse IDs across metadata and each assay. Hepatocyte
 counts use edgeR `filterByExpr`, TMM, and limma-voom. Lipids use limma on log2
 intensities after excluding internal standards. The seven contrasts are
@@ -174,6 +192,30 @@ feature-level BH family. The panels show descriptive Spearman concordance
 with the sham sex t-axis among its q < 0.05 features and the percentage of
 effects in the same direction as the male pattern.
 
+**The axis is written out (25 December 2026).** Because each ρ is measured against
+the sham sex axis of its *own* fit, and because rule B gives Table S10b its
+`sham_sex` rows from the 22-mouse vehicle fit, the axis the four hormone contrasts
+are measured against — the 38-mouse fit's own `sham_sex` — was computed and thrown
+away. No ρ the manuscript quotes from those four arms could be recomputed from a
+tracked file (`docs/handoffs/2026-12-25_push_revision_20261225.md`, open item 3).
+Two sibling tables close that gap, both from the 38-mouse fit only:
+
+| File | Contents |
+| --- | --- |
+| `TableS10b_restoration_axis.csv` | The `hormone_38` `sham_sex` contrast over all 1,129 lipids, in Table S10b's own columns. 351 lipids at BH 5%, where the rule-B 22-mouse axis of Table S10b selects 314. |
+| `TableS10b_restoration_by_class.csv` | The same restoration test as Figure S8D, per lipid class, for the four hormone contrasts, where the class has at least 10 sex-biased lipids. |
+
+Never pool either with Table S10b's `sham_sex` rows: those are a different fit of
+different mice. The per-class table carries the manuscript's triglyceride figures —
+estradiol in gonadectomised males ρ = 0.681 and testosterone ρ = 0.725 over the 77
+sex-biased triglycerides, against 0.236 and 0.562 over all 1,129 lipids — and
+`gdx_cohort_panels` stops if either moves. Triglycerides are the only class in
+which the male estradiol arm is positive at all; the next highest is Cer at +0.178
+and most are negative, which is what "only through triglycerides" rests on. The
+hepatocyte genes of Table S10a have the same gap and it is still open: the
+eight-group RNA object is an external handoff, so the gene axis behind the
+manuscript's ρ = 0.48 and −0.27 cannot be regenerated from tracked inputs.
+
 The 44-mouse roster matches the source workbook and the fitted 38-mouse CSV.
 Reapplying James's largest mean QC intensity rule to the two MS-DIAL exports
 reproduced the selected mode and the intensities for all 1,210 species in the
@@ -181,6 +223,8 @@ supplied 38-mouse table. The 19 retained vehicle columns agree with the
 released vehicle-only table to its recorded precision (maximum absolute
 difference `5.0e-8`). The lipid fit tests 1,207 species and reproduces the 380
 sham-sex effects and other contrast-level BH counts in James's script.
+(Superseded, noted 25 December 2026: that is the pre-deduplication 38-mouse fit. Table
+S10b now tests 1,129 species and holds 314 sham-sex effects, from the 22-vehicle-mouse fit.)
 
 The count-based RNA fit tests 14,959 genes. The local edgeR 4.10.7 and limma
 3.68.5 fit gives 901 significant sham-sex effects, 56 male GDX effects and 5
@@ -189,29 +233,50 @@ The S8C panel and Table S10a use the local fit. The December S8C legend still
 cites 902. The author-script benchmarks lack a
 matched R session record, so the source of the differences is unresolved.
 
-## CF453 Western-diet QC
+## CF453 Western-diet QC and phenotype
 
-[S24A](../../results/current_panels.md#figs24a) belongs to
+[Figure 6B](../../results/current_panels.md#fig6b) (body weight),
+[6C](../../results/current_panels.md#fig6c) (liver weight),
+[6E](../../results/current_panels.md#fig6e) (composite pathology score) and
+[S25A](../../results/current_panels.md#figs25a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
-`preprocessing_03_wdsd_snrnaseq.R` and `figure_s24.R` supply the nucleus
-handoff and presentation. [Workflow 14](14_cf453_standalone_figure6.md)
+Since 16 December 2026 the nuclei come from `scripts/reports/cf453_reprocessing.R`
+([workflow 00d plan](00d_wdsd_zonation_preprocessing.md)), which replaces the handoff tables. [Workflow 14](14_cf453_standalone_figure6.md)
 supplies the released lipid intake and sex-by-diet metadata for 28 mice.
 
 | Filename under `--input` | Override |
 | --- | --- |
-| `cell_metadata.csv` for all nuclei and scANVI labels | `--cells` |
-| `zonation_score_per_nucleus.csv.gz` for hepatocyte nuclei and the sequencing sample-to-animal map | `--scores` |
-| `qc_cells_per_sample.csv` for the independent nuclei-count cross-check | `--qc` |
-| `Supplementary_file_1.xlsx`, sheet `Mouse_phenotypes` | `--phenotype` |
+| `reprocessed/nuclei.csv.gz` for all nuclei and cell types | `--cells` |
+| `reprocessed/zonation_score_per_nucleus.csv.gz` for hepatocyte nuclei and the sequencing sample-to-animal map | `--scores` |
+| `Mouse_phenotypes.csv` (or `Supplementary_file_1.xlsx`, sheet `Mouse_phenotypes`) | `--phenotype` |
+
+The tracked `data/cohorts/cf453/` holds every input, so the run needs no handoff folder:
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
+  --input=data/cohorts/cf453 --output=results/runs/cf453_fig6
+python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
+```
+
+Figure 6B, 6C and 6E plot body weight, liver weight and the composite pathology
+score per mouse in the Figure 3E/3I format: boxes filled with the gonadal colour,
+one black point per mouse, female and male facets and SD/WD on the x axis. The
+bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex and the panel
+title the diet × sex interaction p of `lm(value ~ diet * sex)`: 9.6 × 10⁻⁴,
+0.019 and 6.8 × 10⁻⁴. p values carry two significant figures. `Figure6{B,C,E}_points.csv`
+and `Figure6{B,C,E}_stats.csv` hold the plotted values, group medians and tests.
+Figure 6A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
+Figure 6D (livers, H&E and Sirius Red per sex and diet) is laid out by
+`scripts/reports/figure_6d_histology_panel.R` from twelve images that the tiles
+script cuts unchanged from `data/cohorts/cf453/histology/cf453_histology_panel.png`;
+`crops.csv` records each box, row and checksum.
 
 The entry checks the one-to-one map from RNA library to CF453 mouse, the
-matching sex/diet labels, the seven mice per group, and the all-nucleus count
-difference against the independent QC export. Body and liver weights, nucleus
-and assignment counts, hepatocyte UMI and feature medians, and lipid intensity
-metrics are displayed per mouse. The handoff contains 293,481 all-nucleus
-records. The maximum relative count difference from the independent QC export
-is 0.48%. One missing liver weight affects the liver-weight and liver/body facets.
-The log₂ intensity facet uses a mathematical subscript in the vector export.
+matching sex/diet labels, the seven mice per group, and that each mouse has the
+same number of hepatocytes in both nucleus tables. Body and liver weights,
+nucleus and assignment counts, hepatocyte UMI and feature medians, and lipid
+intensity metrics are displayed per mouse (345,861 nuclei, 272,037 hepatocytes).
+One missing liver weight affects the liver-weight and liver/body facets.
 
 ## P14 pre-pubertal hepatocytes
 
@@ -260,20 +325,20 @@ direction agreement and zero genes meeting P14 BH q < 0.05 in that set.
 ## Human liver snRNA-seq
 
 [2I–K](../../results/current_panels.md#fig2i),
-[S9](../../results/current_panels.md#figs9a) and
+[S9A–B](../../results/current_panels.md#figs9a) and
 [Table S14](../../results/current_panels.md#tables14) connect to the
-hepatocyte gene-expression section. [S21](../../results/current_panels.md#figs21a)
+hepatocyte gene-expression section. [S9C–D](../../results/current_panels.md#figs9c)
 connects to the zonation section. [Workflow 02](02_fcg_pseudobulk_analysis.md)
 supplies the whole-hepatocyte gonadal and chromosome contrasts for 2J–K and
 S9B. [Workflow 05](05_zonation_analysis.md) provides the paired-zone average
-sex contrast for 2I and S9A, and the zone-specific contrasts for S21B.
+sex contrast for 2I and S9A, and the zone-specific contrasts for S9D.
 The 05 interaction t is reversed on import to report PC sex bias minus PP.
 
 | Filename under `--input` | Override |
 | --- | --- |
 | `human_rahman_zone_pseudobulk.rds` | `--pseudobulk` |
 | `human_rahman_orthologs_resolved.csv` | `--orthologs` |
-| `human_rahman_cells.csv.gz` for S21A | `--cells` |
+| `human_rahman_cells.csv.gz` for S9C | `--cells` |
 | `human_rahman_fitted_donors.csv`, automatically used when present | `--donors` |
 
 The entry reproduces the donor-zone limma-voom design with
@@ -307,22 +372,22 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
 ## Local assay replay
 
-`--cohort=assays` replays twelve panels from James's figure scripts using
-the project-local source files. It exports the panel PDFs, SVGs and PNGs
+`--cohort=assays` replays fifteen panels from James's figure scripts using
+the project-local source files. It exports the panel PDFs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
 
 | Panels | Related workflows | Input and calculation |
 | --- | --- | --- |
 | 3E, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
-| 3I | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
-| S3B | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Remove standards, deduplicate by highest mean QC, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 491-feature fit supply the sorted component of Table S3. |
-| S6C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
-| S7F | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
-| S14A, S23C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S14A shades log10 of the mean raw count plus one. S23C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
-| S14B, S15B | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. S14B displays target knockdown and S15B displays the four cross-target checks. Points are TMM CPM divided by the mean Neg2 CPM for that gene. S14B source data include the full CSB336 component of Table S20. |
-| S15D and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S15D gives hit counts, prespecified response genes and Cyp2c paralogs. It also exports the April shared-component summary (per-knockdown hit counts, correlation with the mean response, interferon medians, target-specific genes more than 1 log2 unit from the mean response, pairwise correlations and the sphingolipid enzymes) and the full per-gene results, published in `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/`. S20a is the CSB334 fit and S20b is the CSB336 fit used for S14B. |
-| S16A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
+| 3J | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
+| S3A | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
+| S5C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
+| S7A | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
+| S16A, S24C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S16A shades log10 of the mean raw count plus one. S24C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
+| S16B, S17C | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. S16B displays target knockdown and S17C displays two cross-target checks, Pld2 after Pld1 and Ptgs2 after Pla2g4a; the other two, Pld1 after Rxra and after Cebpb, are in S17E. Points are TMM CPM divided by the mean Neg2 CPM for that gene. S16B source data include the full CSB336 component of Table S20. |
+| S17A and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S17A gives hit counts, prespecified response genes and Cyp2c paralogs. It also exports the April shared-component summary (per-knockdown hit counts, correlation with the mean response, interferon medians, target-specific genes more than 1 log2 unit from the mean response, pairwise correlations and the sphingolipid enzymes) and the full per-gene results, published in `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/`. S20a is the CSB334 fit and S20b is the CSB336 fit used for S16B. S20c, added 19 December 2026, is the April round itself (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; 16,351 genes each), the fit the manuscript and the reviewer letter cite as Table S20; before that it reached the repository only inside the S17A classifications. |
+| S14A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
 
 The CSB and April fits use rounded length-scaled counts, edgeR filtering and TMM,
 and limma-voom with one condition coefficient per arm and an additive block
@@ -339,10 +404,10 @@ verifies the arm and block for 16 libraries. The Cyp2b9 and Sult3a1 wells use
 the remaining sequencing IDs. The source roster records which verification
 was available for each library.
 
-The S3B replay matched 388 unique lipids to the released FCG fit. Sign
+The S3A replay matched 388 unique lipids to the released FCG fit. Sign
 agreement uses the 258 FCG BH-significant matched lipids as its denominator.
 It clips the FCG t axis at ±20 for display and retains the original values.
-The S7F count-based fit gives 3,283 reversals among 3,938 genes and 924
+The S7A count-based fit gives 3,283 reversals among 3,938 genes and 924
 among 985 in the top quartile. These are the same adult fits used by the
 current S8A–B replay. The earlier author benchmark is recorded in the P14
 section above.
@@ -359,31 +424,47 @@ section above.
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --input=../original_datasets --output=results/runs/local_assay_panels
+S=data/RNA/primary_hepatocytes
+P=data/proteomics/cyp2c38ko/data_analysis_results_V1
+APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --input=../original_datasets --panels=S15D \
-  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/workflow19_sirna_responses_20261208_final
+  --panels=S10F,3E,3F,S14D,3J,5E,S3A,S16A,S16B,S17C,S14A,S24C --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --ko-intensities=$P/Full_dataset_V1.csv --ko-limma=$P/Limma_results_V1.csv \
+  --output=results/runs/local_assay_panels
+
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --panels=S17A --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --output=results/runs/workflow19_sirna_responses
 ```
 
-S15D includes Table S20b and writes S20a when the CSB334 count file is
+S5C and S7A also need the Seurat objects `data/RNA/fcg_pseudobulks.rds` and
+`data/RNA/gdx_pseudobulks.rds`, which are not in the published tree.
+The override paths are the tracked copies; `--input=` with the original delivery
+folder does the same where that folder exists. Both commands were run from a clean
+clone on 25 December 2026 and all thirteen panels match the published ones.
+
+S17A includes Table S20b and writes S20a when the CSB334 count file is
 available. Use the [five-round siRNA replay](#sirna-efficiency-across-five-rounds)
-for S15C and Table S19.
+for S17D and Table S19.
 
 ## Cyp2c38 organ weights
 
 `--cohort=phenotype` reads the tracked organ-collection table and the CSB327
 omics sample key.
-[Figure S16B](../../results/current_panels.md#figs16b) belongs to
+[Figure S14B](../../results/current_panels.md#figs14b) belongs to
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
 proteomics of Figure 3H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
 and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
-both carry label 19 (label 20 is absent); both are male heterozygotes, and row 8
-is taken as label 20. Labels 23, 24 and 27 have opposite genotypes in the organ
+both carry label 19 (label 20 is absent); both are male heterozygotes, and row 4
+is label 20 by the CSB327 sample sheet. Labels 23, 24 and 27 have opposite genotypes in the organ
 table and the key; the key's genotypes are used because the proteomics agrees
 with them (see the
 [organ-weight README](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md)).
@@ -416,7 +497,7 @@ so the core panel was removed. Its renderer remains in Git history at commit
 
 ## siRNA efficiency across five rounds
 
-`--cohort=sirna` replays [Figure S15C](../../results/current_panels.md#figs15c)
+`--cohort=sirna` replays [Figure S17D](../../results/current_panels.md#figs17d)
 and [Table S19](../../results/current_panels.md#tables19) in
 **Gonadal sex-biased gene-lipid associations in hepatocytes**. Its five
 RNA-seq rounds contain 100 libraries. The 19 March and 25 March rounds
@@ -427,7 +508,7 @@ optional public SDRF corroborates the recorded blocks for 16 April libraries.
 
 The replay fits limma-voom with treatment and additive replicate block,
 edgeR expression filtering and TMM. All targeted transcripts are kept during
-filtering. S15C uses a fixed voom LOWESS span of 0.5, which reproduces the
+filtering. S17D uses a fixed voom LOWESS span of 0.5, which reproduces the
 as-run Table S19 with limma 3.68.5. The 19 March luciferase control stays in
 the model. Each reported siRNA is compared with Neg2 and BH adjustment is
 within contrast. The plot divides each treated well's TMM CPM by the mean
@@ -436,18 +517,34 @@ remaining at most 0.5. A mean Neg2 CPM below 0.1 makes the target unassessable.
 Targets with mean control CPM from 0.1 to below 1 receive a low-expression flag.
 
 The replay checks all 27 rows against the supplied Table S19, including both
-genes for the dual Pld1/Pld2 siRNA and the three on-target April ULM values
-from [Workflow 07](07_validation_experiments.md). There are 21 efficient,
+genes for the dual Pld1/Pld2 siRNA. There are 21 efficient,
 two inefficient and four unassessable target rows. The largest absolute
 difference across the fitted log fold change, nominal p and BH q columns
 was below `2.5e-14`. The verified summary is the
 [current Table S19](../../results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv).
 
+Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
+is the **matched-lipid** ULM, the statistic
+[Figure 3F](../../results/current_panels.md#fig3f) and
+[Figure 3G](../../results/current_panels.md#fig3g) plot: the univariate fit
+is restricted to the 210 lipids the in vivo network assigns to the gene, rather
+than run across all 554 measured lipids with a weight of zero outside the set.
+Cyp2b9 −3.46 (p = 0.00066), Cyp2c38 −3.39 (p = 0.00083), Cyp2d9 0.72 (p = 0.47)
+(deduplicated lipids, 22 December 2026).
+The replay recomputes it with `decoupleR::run_ulm` through
+`fig3fg_matched_ulm()` in [scripts/core/validation_fig3fg.R](../../scripts/core/validation_fig3fg.R)
+and stops unless Cyp2c38 and Cyp2d9 come out at the saved
+`Fig3FG_matched_ULM.csv` values. `TableS9_global_knockdown_ULM.csv` keeps the
+whole-matrix scores (−2.43, −4.00, −0.46) and now only supplies the roster of
+genes that carry lipid edges at all; the handoff check skips the three ULM
+columns of those rows for the same reason it skips the CSB334 lipid outcomes.
+
 | Default source | Overrides |
 | --- | --- |
 | Handoff `large_transfer/primary_heps_rnaseq/` under each March or April round, with its symbol count matrix and `metadata.csv` | `--march19`, `--march19-metadata`, `--march25`, `--march25-metadata`, `--april`, `--april-metadata` |
 | Local `../original_datasets/bulk_rnaseq/` CSB334 and CSB336 length-scaled counts | `--csb334`, `--csb336` and optional `--csb334-metadata`, `--csb336-metadata` |
-| Released Workflow 07 `TableS9_global_knockdown_ULM.csv` | `--ulm` |
+| Released Workflow 07 `TableS9_global_knockdown_ULM.csv` (roster of on-target genes that carry lipid edges) | `--ulm` |
+| Released Workflow 07 `knockdown_t_table.csv`, `hepatocyte_gene_lipid_network_full_SIF.csv` and `fig3fg_matched/Fig3FG_matched_ULM.csv` (matched-lipid ULM and its check) | `--knockdown`, `--network`, `--fig3fg` |
 | Handoff `exports/TableS19_knockdown_efficiency_all_rounds.csv` | `--table-s19` |
 | Optional public `E-MTAB-17079.sdrf.txt` | `--april-sdrf` |
 
@@ -463,19 +560,19 @@ Since 12 December 2026 every input is tracked: point the handoff layout at
 the tracked Table S19 (as `exports/`), and pass
 `--csb334=data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv`
 and the matching `--csb336`. The CSB334 lipid outcomes now point to Table S15 and
-Figure S11C–D (the lipidomics arrived after the handoff); the Elovl3-ordered arm
+Figure S13A–B (the lipidomics arrived after the handoff); the Elovl3-ordered arm
 reads "Table S15 (as Elovl1 KD)". The handoff check skips that column for the
 CSB334 rows and still verifies all 27 rows otherwise.
 
 Use `--validate-only` to run the selected calculations in memory. For
-`--panels=S6C,S7F`, the original whole-cell count objects in the checkout
+`--panels=S5C,S7A`, the original whole-cell count objects in the checkout
 supply the RNA inputs. The scaled expression CSVs and zonal count transports
 represent different inputs. The local run preserves the original assay files
 and uses a fresh output directory.
 
 ## Liver AR and ERα binding
 
-`--cohort=binding` replays [Figure S7E](../../results/current_panels.md#figs7e)
+`--cohort=binding` replays [Figure S6C](../../results/current_panels.md#figs6c)
 and [Table S7](../../results/current_panels.md#tables7). It uses the [Workflow
 02](02_fcg_pseudobulk_analysis.md) hepatocyte Testes versus Ovaries contrast
 for all 20,123 tested genes. The [E-MTAB-805 liver binding assay](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-805)
@@ -523,7 +620,7 @@ The sorted inputs are the tracked curated exports in
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
 
-- [S22C](../../results/current_panels.md#figs22d) uses the executed paired
+- [S22C](../../results/current_panels.md#figs22c) uses the executed paired
   TFN29 limma-voom fit supplied by James for ten mice. The marker display
   includes 34 tested PC and PP markers after excluding Cdh1. Twenty-eight
   meet BH q < 0.05 in the expected direction. The optional FACS cross-check
@@ -541,7 +638,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S22C` without the RNA override to export just the
   metabolite source analysis.
-- [S22D](../../results/current_panels.md#figs22e) shows the two Figure 4J
+- [S22D](../../results/current_panels.md#figs22d) shows the two Figure 4J
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -557,9 +654,16 @@ core-facility tar files.
   mouse-level average for sex and PC minus PP within each mouse for the two
   zone contrasts and their interaction. Each ion mode and contrast has its
   own BH family. These are relative abundance estimates.
-- In S22D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are cleaned as for the FCG lipidome (internal standards, labelled and excluded classes removed; one ion per name, highest pooled-QC mean), giving 914 lipids, 580 of them Figure 5 partners and 304 matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 46 of 112 genes agree (41.1%), against a null of 40.2% (95% range 30.4–50.9%; p = 0.93), and no gene class departs from its null (TPC 25/56, TPP 12/29, OPC 3/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table.
+- In S22D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are reduced by [Workflow 49](49_lipid_feature_dedup.md) and named through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, giving 774 lipids; 292 of the 520 Figure 5 partner lipids are matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 37 of 107 genes agree (34.6%), against a null of 40.2% (95% range 29.9–51.4%; p = 0.37), and no gene class departs from its null (TPC 18/52, TPP 11/28, OPC 2/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table. The 22 December rerun, before the 24 December BMP-into-PG repair, gave 764 lipids, 650 edges, 287 matched and 38 of 107 genes (35.5%, p = 0.47). Before 22 December 2026 the two modes were cleaned by annotation name alone (internal standards and excluded classes removed; one ion per name, highest pooled-QC mean), which gave 914 lipids, 304 matched and 46 of 112 genes (41.1%); the conclusion is the same in all three, and none departs from its null.
   The code is `scripts/reports/cohort_panels_sorted_inferred.R` (port of the
-  13 December 2026 python check; values identical).
+  13 December 2026 python check). The python check still exists as
+  `scripts/core/sorted_hepatocytes/tier4_inferred_vs_sorted_zone_association.py`
+  and writes `results/current/05_.../sorted_zone_association/`; re-run on
+  25 December 2026 it returns the same 774 lipids, 292 matched partners,
+  671 edges, 37 of 107 genes and the same four class counts. Only the
+  permutation p-values differ, because the two scripts draw their own
+  permutations: 0.328 against 0.371 at gene level and 0.146 against 0.150 at
+  edge level.
 
 Run S22D with:
 
@@ -572,14 +676,58 @@ The S22D source tables and statistics are published at
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/`
 from a 12 December 2026 rerun, byte-identical to the 9 December run.
 
+S22E (added 19 December 2026, `scripts/reports/cohort_panels_sorted_maldi.R`)
+compares, lipid by lipid, the sex × zone interaction in the sorted fractions
+with MALDI-MSI. Sorted side: every species of both ion modes, TIC-normalised,
+reduced by [Workflow 49](49_lipid_feature_dedup.md) and named through the
+[Workflow 50](50_lipid_crosswalk.md) crosswalk (807 species; before 22 December
+2026 it was one feature per annotation name, higher pooled-QC mean, 947
+species), per-mouse log2 PC / PP, female minus male, tested as in S22D (pooled
+t-test and exact relabelling test). MALDI
+side: the Workflow 24 ion tables (Table S26, FISH zones); Experiment 4 (three
+cores per sex, unflagged ions) carries the interaction test and Experiment 2
+(one section per sex) is a sign check. Matching is by m/z: species with a
+negative-mode [M-H]- ion at their reference m/z (primary); species without one
+(PC, SM, Cer ...) at [M+Cl]-, PC and SM also at [M-CH3]- (tentative); target
+inside the ion's m/z bin widened by 5 ppm; one species per ion (primary first,
+then lower QC CV). Result: 126 Experiment 4 ions (103 primary); Spearman
+rho = 0.24 (p = 0.008) between the two interaction estimates; of the 17 ions
+with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4
+in the opposite one (one-sided Fisher p = 0.024 for the overlap). No sorted
+interaction survives BH over the lipidome (lowest q = 0.157, negative mode, in
+the S22D lipid fits), so the panel argues from cross-platform agreement, not
+from either test alone. The concordant ten are PI(18:0_18:2), PI(16:0_18:2),
+SM(18:1;O2/22:0), SM(18:1;O2/16:0), PE(20:1_22:6), PE(18:0_22:6),
+PE(20:0_22:6), PE(17:0_22:6), PE(16:1_22:6) and CL(18:1_18:2_18:2_20:3).
+
+The Workflow 49 reduction changed the matched set but not the panel's claim.
+The concordant ten are the same ten lipids under their crosswalk names (PI
+36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6,
+PE 38:7, CL 74:8); the discordant set grew from three to four with PI(38:6).
+Before the reduction the figures were 121 ions, rho = 0.24 (p = 0.008), 16
+sorted ions with p < 0.1, 10 concordant and 3 discordant (Fisher p = 0.041).
+The 24 December 2026 BMP-into-PG repair then moved the matched set once more,
+from 125 ions, rho = 0.23 (p = 0.009) and Fisher p = 0.026 to the values above;
+the concordant ten and the discordant four did not change.
+Experiment 2's sign check moved from 66 of 110 ions (binomial p = 0.045) to 67
+of 115 (p = 0.093) over all ions, and is unchanged at 57 of 93 (p = 0.038) on
+the primary tier, which is the tier the panel reports.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22E \
+  --output=results/runs/sorted_maldi_20261219_v2
+```
+
+S22E reads the published Workflow 24 tables (`--maldi-expt4`, `--maldi-expt2`
+override them); rerun it after any Workflow 24 change to Table S26.
+
 S22C belongs in the consolidated verified replay index.
 
 ## Published human plasma lipid comparison
 
 [1J](../../results/current_panels.md#fig1j),
 [1K](../../results/current_panels.md#fig1k),
-[1L](../../results/current_panels.md#fig1l),
-[S3A](../../results/current_panels.md#figs3a) and
+[S3B](../../results/current_panels.md#figs3b) and
 [Table S3b](../../results/current_panels.md#tables3) belong to
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
 `--cohort=plasma` rebuilds James's comparison in `figure_s3.R` and
@@ -606,7 +754,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma \
 ```
 
 The mode reads the cleaned whole-liver lipid CSV, sample overview workbook and
-RNA mouse roster. The Testes minus Ovaries fit on the 1,254 original features
+RNA mouse roster. The Testes minus Ovaries fit on the 1,069 deduplicated features
 checks the orientation against the released Workflow 03 limma result for the
 43 shared mice. The comparison sums abundances per mouse within each
 harmonized class and sum composition, then refits on the log2 scale. Human
@@ -619,28 +767,55 @@ lipids in mice and plasma lipids in humans.
 
 | Panel | Plotted values |
 | --- | --- |
-| 1J | Mouse gonadal effect against the human menopause effect. Points, Spearman correlation and sign agreement use all 270 matches. |
-| 1K | Mouse and human sex effects for 21 matched sphingomyelin compositions averaged into 11 N-acyl carbon bins, assuming d18:1. Shaded bands identify mouse C22 and human C24. |
-| 1L | Back-transformed mean log2 effects over matches within each of 21 classes. The panel also gives each class's matched count and the direction-agreement percentage for each human contrast against mouse. |
-| S3A | Mouse versus human species-level sex and menopause scatterplots, the 11 sphingomyelins with one total double bond, and the same class summaries as 1L. |
+| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. Tinted rows are the classes that move in at least two of the three columns: Cer, HexCer, SM, TG and PI (`Figure1J_class_tests.csv`). |
+| 1K | Mouse and human sex effects for the 58 matched sphingolipid compositions, one point each, placed by N-acyl carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds more than one. Shaded bands identify mouse C22 and human C24. |
+| S3B | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 
-The source CSVs retain James's Spearman p-value methods, asymptotic for 1J and
-AS 89 for S3A's untied ranks. The menopause comparison uses the same
-coefficient and direction agreement in both panels.
+20 December 2026: the mouse-against-human-menopause scatter was dropped from
+Figure 1, the class panel took its letter, and the class panel was redrawn in
+the style of Figure 1D. Figure S3B keeps both scatters and the bar form of the
+class summary, so nothing left the paper. The scatters' source CSVs retain
+James's Spearman p-value methods, AS 89 for S3B's untied ranks.
+
+Figure 1K covers every sphingolipid class in the matched table - Cer, SM,
+HexCer, Hex2Cer, Hex3Cer and GM3 - rather than sphingomyelin alone. They share
+the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
+its own left 21 compositions spread over 11 bins, one to three a bin. Pooling
+does not create the chain-length trend: its sign is the same within each class
+taken alone (Spearman rho of the mouse log2 effect against N-acyl carbons,
+Cer +0.22 over 24, SM +0.27 over 21, HexCer +0.53 over 7). Nor does it move
+the bands - the mouse maximum is still C22 and the human maximum still C24 -
+but mouse C22 now rests on 8 compositions rather than 3 and human C24 on 11
+rather than 2. The chain range runs to C28 because only ceramides are measured
+beyond C25.
+
+Figure 1J shows Figure 1D's classes, read from the Workflow 03 enrichment CSV
+that Figure 1D itself reads, ordered by the mean mouse effect with the most
+female-biased class at the top. Ether species are lumped back into PC, PE, LPC and
+LPE, where `harmonised_lipid_class()` and Figure 1D already count them; the
+Beyene matching splits them out by headgroup. Of the 270 matches, 264 fall in
+14 of Figure 1D's 20 classes. The remaining 6 are in GM3, Hex2Cer and Hex3Cer,
+which are below `lipid_class_min_species` and so absent from Figure 1D; they
+are dropped rather than folded into HexCer, which would make the HexCer row
+mean something Figure 1D's does not. Six of Figure 1D's classes have no human
+match and are not drawn.
 
 The verified replay reproduces all 270 Table S3b rows from James's source and
-matches all 1,254 released mouse log2 effects within `1.3e-14`. Figure 1J
-reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement.
+matches all 1,069 released mouse log2 effects exactly (maximum log2
+difference 0; before the 22 December 2026 deduplication it was 1,254 features
+within `1.3e-14`). Figure S3B
+reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement for the
+menopause comparison.
 The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`
-under section 01, the four sets of graphics and plotted CSVs, and the FCG
-roster and matching audit with S3A. `panel_inputs.csv` links the six input files
+under section 01, a set of graphics and plotted CSVs per panel, and the FCG
+roster and matching audit with S3B. `panel_inputs.csv` links the input files
 to each panel. `input_sha256.csv` records the workbook sources and all input
 hashes. The [mouse liver replay](#published-mouse-liver-lipid-comparison)
 exports Table S3a from its own source files.
 
 ## Published mouse liver lipid comparison
 
-[S2C](../../results/current_panels.md#figs2c) and
+[S2A](../../results/current_panels.md#figs2a) and
 [Table S3a](../../results/current_panels.md#tables3) belong to
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
 `--cohort=mouse` replays James's `figure_s2.R` comparison using the same
@@ -691,13 +866,13 @@ sterols. The FCG comparisons use summed abundances before the log2 fit.
 | Comparison | Matches | Same direction | Pearson r |
 | --- | ---: | ---: | ---: |
 | Soares species | 62 | 47 (76%) | 0.69 |
-| Soares classes | 11 | 4 (36%) | −0.20 |
+| Soares classes | 11 | 4 (36%) | −0.22 |
 | Surma species | 151 | 107 (71%) | 0.51 |
 | Surma classes | 18 | 9 (50%) | −0.47 |
 
 The 242-row replay reproduces James's matching and regression using the
 independently measured Soares bars and the published Surma workbook.
-S2C exports the plotted values and these descriptive statistics with the
+S2A exports the plotted values and these descriptive statistics with the
 Soares calibration, Surma fits and both mouse rosters. The CSV
 `supplementary_tables/TableS3a_published_lipidome_comparison.csv` is written
 under section 01. The input ledger records both publication files and the
@@ -728,12 +903,12 @@ delivered ZIPs; see its README). Rebuilding from them reproduces Table S5 and S2
 The replay reads the curated tables. It removes internal
 standards and selects one feature per full lipid name by highest mean QC
 abundance across the two ion modes. It fits log2 TIC abundance with limma,
-using XX as the reference and testing one BH family of 942 lipids.
+using XX as the reference and testing one BH family of 799 lipids.
 Matching uses the species alias after the MS-DIAL pipe where present.
-Figure S2B plots the 698 distinct FCG matches and highlights nominal
-XO–XX p < 0.05. Spearman ρ is 0.418 overall and 0.244 after centring
-both t statistics within lipid class. None of the 942 tests passes
-BH q < 0.05. Table S5 also preserves James's BMIS sensitivity columns.
+Figure S2B plots the 609 distinct FCG matches and highlights nominal
+XO–XX p < 0.05. Spearman ρ is 0.42 overall and 0.25 after centring
+both t statistics within lipid class. None of the 799 tests passes
+BH q < 0.05 (the smallest is 0.44). Table S5 also preserves James's BMIS sensitivity columns.
 The regenerated table matched the delivered reference within `5.0e-14`
 across the numeric fields. The run records the archive and FCG fit hashes,
 the roster, the selected features and the points behind the panel.
@@ -771,7 +946,7 @@ limma and edgeR, and the human blocking fit uses statmod through limma.
 The CF453 and GDX workbook inputs use readxl. The production replay used
 UCell 2.16.0, edgeR 4.10.7 and limma 3.68.5. The complete FCG mode loads the
 2.5 GiB compressed scored object and holds its sparse RNA layer in memory
-for the marker-removal check. The 4A/S17B subset uses the compact exports.
+for the marker-removal check. The 4A/S18B subset uses the compact exports.
 The assay mode uses limma, edgeR and SeuratObject. The two published lipid
 modes use readxl, readr and limma, and the mouse replay also uses pdfplumber.
 Each mode records the actual R environment in
@@ -796,11 +971,11 @@ cohorts were rerun on the cluster (R 4.4.3, limma 3.62.2, edgeR 4.4.2) to track 
 | Table | Cohort | Rerun vs canonical panel | Tracked? |
 | --- | --- | --- | --- |
 | S5 | `xo` | S2B byte-identical | Yes, `01_…/supplementary_tables/TableS5.csv` |
-| S7 | `binding` | S7E differs only in font substitution | Yes, `02_…/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` |
+| S7 | `binding` | S6C differs only in font substitution | Yes, `02_…/supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` |
 | S23 | `assignment` | S19B byte-identical | Yes, `04_…/supplementary_tables/TableS23_*.csv` |
 | S9 | `p14` | S8A/B coordinates move slightly | No |
 | S10 | `gdx` | S8D identical, S8C bar moves 0.05 px | No |
-| S14 | `human` | With limma 3.68.5: 2I, 2J, S9A, S21A, S21B byte-identical; 2K, S9B anti-aliasing only | Yes, `02_…/supplementary_tables/TableS14_*.csv` (limma 3.68.5 run) |
+| S14 | `human` | With limma 3.68.5: 2I, 2J, S9A, S9C, S9D byte-identical; 2K, S9B anti-aliasing only | Yes, `02_…/supplementary_tables/TableS14_*.csv` (limma 3.68.5 run) |
 
 The canonical panels were rendered with limma 3.68.5. On limma 3.62.2 the human direction
 agreement is 505/855 = 59.1% (p = 1.3 × 10⁻⁷) instead of the cited 508/855 = 59.4%
@@ -811,6 +986,23 @@ ahead of the default one via `R_LIBS`); it gives the cited 508/855 and 484/845. 
 S10 likewise so that they agree with the panels and the text. The S9 values
 match the text either way: Xist −10.06 (FDR 7.0 × 10⁻⁷), interval exclusion 68.2% in the
 bottom half. The largest-effect decile is 96.7%, which the letter rounds down to 96%.
+
+**Note added 24 December 2026: the version split above no longer exists, and the paragraph
+is kept only as the record of what was seen in December.** The whole of the difference was
+`voom()`'s `adaptive.span`, whose default changed from FALSE to TRUE in limma 3.66.0;
+d5b2dae9 (23 December 2026) pins it to FALSE at every call, so limma 3.62.2 and 3.68.5 now
+give the same fits. Measured in one checkout on 24 December 2026, `--cohort=human` under
+3.68.5 and under 3.62.2: panels 2I, 2J, 2K and S9A–D pixel-identical, concordance summary
+and age comparison byte-identical, per-gene statistics equal to 3.3 × 10⁻¹³. Every other
+function that changed between the two versions differs only in arguments this repository
+does not pass. Consequently **505/855 (59.1%, p = 1.3 × 10⁻⁷) and 485/845 are what limma
+3.68.5 gives**, not 508/855 and 484/845; the McNemar test reads p = 0.39, not 0.29; and the
+S9D periportal agreement is 358/663 = 54.0% at p = 0.043, not 53.4% at p = 0.087. Those are
+the values the canonical panels have printed since b4754f3, so no panel needed re-rendering.
+Tables S9 and S14 were re-exported on 24 December 2026 to match; S10 was already within
+2 × 10⁻¹³ of the current fit and was left alone. The pinned package set is in
+[`envs/R_limma_edger.txt`](../../envs/R_limma_edger.txt). The manuscript and reply letter
+still quote the December values and are the coordinator's to change.
 
 `--cohort=xo` previously failed on R builds where `readLines()` cannot read a whole zip
 member from a connection pre-opened with `unz(..., open = "rt")` ("seek not enabled").

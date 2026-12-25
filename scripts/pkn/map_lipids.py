@@ -1,5 +1,19 @@
 """Build a resolution-aware SwissLipids crosswalk; no causal edges are created.
 
+THE MEASURED-LIPID UNIVERSE HERE IS DELIBERATELY PRE-DEDUPLICATION. It is read
+from results/current/01_.../lipidomic/gonade_type_ttop.csv, the frozen
+1,254-feature fit of 20 November 2026, not from the 1,069-feature Workflow 49
+panel that every other lipid result in this repository now uses, which is why
+results/causal_modelling/cosmos_mouse_pkn/mapping_features.csv has 1,254 feature
+rows (built 8 September 2026). This is the control, not an oversight: the frozen
+prior-knowledge network is the fixed point the deduplicated MOON refit is
+compared against. results/causal_modelling/factor1_current/README.md states that
+the refit "reuses the audited lipid-to-node assignments and adds none" and maps
+399 observations against the published fit's 423; rebuilding the crosswalk on
+the deduplicated panel would remove that comparison. Do not repoint this input
+without a decision to retire the frozen fit. Checked 25 December 2026; see
+results/current/01_.../lipidomic/SUPERSEDED_20261120.md.
+
 Run with Python >=3.9 and pygoslin==2.2.5, scipy==1.13.1, numpy==2.0.2:
   python scripts/pkn/map_lipids.py
 The gzip snapshot is downloaded with --download only when missing. The script

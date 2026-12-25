@@ -1,0 +1,433 @@
+# Which sex- and zone-resolved gene-lipid associations are the same on both diets, and which differ?
+#
+# Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
+# lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
+# one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
+# 6K (stable and diet-sensitive links) and S25E (agreement with the FCG cohort).
+#
+# Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
+# the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
+# One reassignment is drawn per sex and used for both of that sex's zones, because they are the same mice.
+# Change: mean squared difference of r between diets against all 3,432 reassignments of the diet label (group means removed).
+# FCG comparison: the Figure 3 network and the Figure 5 genes, with sexes pooled or within one sex as in each figure.
+#
+# Usage: Rscript scripts/reports/cf453_gene_lipid_stability.R --output=FRESH_DIR | --validate-only
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+source("scripts/config/analysis_release.R")
+source("scripts/support_functions.R")
+source("scripts/config/plotting_themes.R")
+source("scripts/reports/manuscript_panel_io.R")
+source("scripts/core/wdsd_intake.R")
+source("scripts/core/pseudobulk_csv.R")
+source("scripts/core/cf453_diet_impact.R")
+source("scripts/core/cf453_revised_figure6.R")
+source("scripts/core/cf453_revised_figure6_plots.R")
+source("scripts/core/lipid_classes.R")
+
+gls_blocks <- data.frame(context = c("female_PC", "female_PP", "male_PC", "male_PP"),
+  male = c(FALSE, FALSE, TRUE, TRUE), zone = c("Pericentral", "Periportal", "Pericentral", "Periportal"),
+  label = c("Female pericentral", "Female periportal", "Male pericentral", "Male periportal"),
+  fcg = c("cormat_ova_central", "cormat_Ovaries_portal", "cormat_testes_central", "cormat_testes_portal"))
+
+gls_paths <- function() c(
+  edges = analysis_current("cf453_rewiring/source_data/cf453_rewiring_edges.csv"),
+  classes = analysis_current("cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv"),
+  network = analysis_current("cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"),
+  class_order = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv",
+  lipids = analysis_current("cf453_direct_diet/tables/lipid_results.csv"),
+  hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
+  figure3_network = "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv",
+  fcg_zonation = analysis_path("current_fcg_zonation_transport"),
+  fcg_lipids = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+  stats::setNames(sprintf("results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/%s_full_SIF.csv",
+    gls_blocks$fcg), paste0("figure5_", gls_blocks$context)))
+
+gls_unit <- function(x) { x <- x - rowMeans(x); x / sqrt(rowSums(x^2)) }
+gls_rank <- function(x) t(apply(x, 1L, rank))
+gls_p <- function(null, observed) (1 + sum(null >= observed)) / (length(null) + 1)
+gls_row <- function(null, observed, ...) data.frame(..., agreement = observed, null_mean = mean(null),
+  null_low = stats::quantile(null, .025, names = FALSE), null_high = stats::quantile(null, .975, names = FALSE),
+  p = gls_p(null, observed))
+
+gls_load <- function(paths) {
+  input <- suppressMessages(wp2_load_inputs())
+  mice <- input$metadata
+  male <- mice$sex == "male"; western <- mice$diet == "WD"
+  stopifnot(nrow(mice) == 28L, all(table(male, western) == 7L))
+  ledger <- input$lipid_ledger
+  lipid <- input$lipid[rownames(input$lipid) %in% ledger$feature_id[ledger$keep_qc30], mice$mouse_id]
+  described <- unique(utils::read.csv(paths[["lipids"]])[c("lipid", "lipid_label", "lipid_class")])
+  described <- described[match(rownames(lipid), described$lipid), ]
+  edges <- utils::read.csv(paths[["edges"]])
+  # 966 = the Workflow 49 CF453 lipids at QC CV <= 30% (1,129 before the 22 Dec 2026 deduplication)
+  stopifnot(nrow(lipid) == 966L, nrow(edges) == 35L * nrow(lipid), setequal(edges$lipid, rownames(lipid)))
+  list(input = input, mice = mice, male = male, western = western, lipid = lipid, described = described, edges = edges)
+}
+
+# Expression and lipids of one block; mice can be left out.
+gls_block <- function(data, b, expression = "data", drop = NULL, lipids = TRUE) {
+  genes <- unique(data$edges$gene[data$edges$context == gls_blocks$context[b]])
+  use <- setdiff(which(data$male == gls_blocks$male[b]), drop)
+  id <- data$mice$mouse_id
+  x <- if (expression == "data") as.matrix(data$input$rna_data[[gls_blocks$zone[b]]])[genes, id] else {
+    counts <- as.matrix(data$input$rna_counts[[gls_blocks$zone[b]]])[, id]
+    edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(counts)), log = TRUE, prior.count = 2)[genes, ]
+  }
+  x <- x[, use]; western <- data$western[use]
+  x <- x[apply(x[, western], 1L, stats::sd) > 0 & apply(x[, !western], 1L, stats::sd) > 0, , drop = FALSE]
+  list(x = x, y = data$lipid[lipids, use], western = western)
+}
+
+gls_agreement <- function(data, draws = 4999L, transform = identity, strong = c(.65, stats::qt(.975, 5) / sqrt(5 + stats::qt(.975, 5)^2), .8), seed = 1L, ...) {
+  set.seed(seed)
+  null <- rows <- counts <- list()
+  # The pericentral and periportal blocks of one sex are the same seven mice carrying the same lipid
+  # profiles, so one reassignment is drawn per sex and used in both of its blocks (25 December 2026).
+  # Drawing them separately would let a mouse take two different places at once, which makes the pooled
+  # null too variable and the pooled p value too small. Enumerating all 5,040 x 5,040 pairings gives
+  # 0.0951 for the 71 stable links and 0.0032 for the mean agreement; these draws reproduce both.
+  shuffles <- list()
+  for (b in seq_len(nrow(gls_blocks))) {
+    v <- gls_block(data, b, ...)
+    unit <- function(m, d) gls_unit(transform(m[, v$western == d]))
+    sd <- tcrossprod(unit(v$x, FALSE), unit(v$y, FALSE))
+    gene <- unit(v$x, TRUE); lipid <- unit(v$y, TRUE)
+    statistic <- function(wd) c(stats::cor(c(sd), c(wd)), vapply(strong, function(t) sum(abs(sd) >= t & abs(wd) >= t & sd * wd > 0), 0))
+    observed <- statistic(tcrossprod(gene, lipid))
+    key <- paste0("sex", gls_blocks$male[b])
+    if (is.null(shuffles[[key]])) shuffles[[key]] <- replicate(draws, sample(ncol(lipid)), simplify = FALSE)
+    stopifnot("A sex's two zones must hold the same mice" = length(shuffles[[key]][[1L]]) == ncol(lipid))
+    n <- vapply(shuffles[[key]], function(p) statistic(tcrossprod(gene, lipid[, p])), numeric(1L + length(strong)))
+    null[[b]] <- n
+    rows[[b]] <- gls_row(n[1L, ], observed[1L], block = gls_blocks$label[b], genes = nrow(v$x), pairs = length(sd))
+    counts[[b]] <- observed[-1L]
+  }
+  blocks <- do.call(rbind, rows); blocks$q <- stats::p.adjust(blocks$p, "BH")
+  overall <- gls_row(Reduce(`+`, lapply(null, function(n) n[1L, ])) / length(null), mean(blocks$agreement), block = "Mean of the four",
+    genes = sum(blocks$genes), pairs = sum(blocks$pairs)); overall$q <- NA_real_
+  link <- function(name, observed, n) data.frame(block = name, threshold = strong, links = observed, by_chance = rowMeans(n),
+    p = vapply(seq_along(strong), function(i) gls_p(n[i, ], observed[i]), 0))
+  links <- rbind(do.call(rbind, Map(function(name, o, n) link(name, o, n[-1L, , drop = FALSE]), gls_blocks$label, counts, null)),
+    link("All", Reduce(`+`, counts), Reduce(`+`, lapply(null, function(n) n[-1L, , drop = FALSE]))))
+  list(agreement = rbind(blocks, overall), links = links)
+}
+
+gls_sensitivity <- function(data) {
+  no_tg <- data$described$lipid_class != "TG"
+  runs <- c(list("log-normalised expression (main)" = list(), "Spearman correlation" = list(transform = gls_rank),
+    "log2 counts per million" = list(expression = "cpm"), "without triglycerides" = list(lipids = no_tg)),
+    stats::setNames(lapply(seq_len(28L), function(i) list(drop = i, draws = 999L)), paste("without", data$mice$mouse_id)))
+  do.call(rbind, lapply(names(runs), function(name) cbind(analysis = name, do.call(gls_agreement, c(list(data), runs[[name]]))$agreement)))
+}
+
+gls_change <- function(data) {
+  relabel <- utils::combn(14L, 7L)
+  rows <- lapply(seq_len(nrow(gls_blocks)), function(b) {
+    v <- gls_block(data, b)
+    for (d in c(TRUE, FALSE)) {
+      v$x[, v$western == d] <- v$x[, v$western == d] - rowMeans(v$x[, v$western == d])
+      v$y[, v$western == d] <- v$y[, v$western == d] - rowMeans(v$y[, v$western == d])
+    }
+    statistic <- function(i) mean((tcrossprod(gls_unit(v$x[, i]), gls_unit(v$y[, i])) -
+      tcrossprod(gls_unit(v$x[, -i]), gls_unit(v$y[, -i])))^2)
+    null <- apply(relabel, 2L, statistic); observed <- statistic(which(v$western))
+    data.frame(block = gls_blocks$label[b], mean_squared_change = observed, expected = mean(null), ratio = observed / mean(null),
+      p = mean(null >= observed - 1e-12), relabellings = ncol(relabel))
+  })
+  out <- do.call(rbind, rows); out$q <- stats::p.adjust(out$p, "BH"); out
+}
+
+# The diet-sensitive links are the saved Workflow 16 examples. Stable links have an uncorrected p <= 0.05 (|r| >= 0.75)
+# on both diets in the same direction. Per block, the gene with the most stable links is shown with up to six of them,
+# strongest first (smaller |r| of the two diets). stable_link_counts gives the number expected by chance.
+gls_links <- function(data, paths) {
+  stable <- list()
+  for (b in seq_len(nrow(gls_blocks))) {
+    v <- gls_block(data, b)
+    r <- function(d) c(tcrossprod(gls_unit(v$x[, v$western == d]), gls_unit(v$y[, v$western == d])))
+    e <- data.frame(context = gls_blocks$context[b], gene = rep(rownames(v$x), nrow(v$y)), lipid = rep(rownames(v$y), each = nrow(v$x)), r_SD = r(FALSE), r_WD = r(TRUE))
+    at <- match(paste(e$context, e$gene, e$lipid), paste(data$edges$context, data$edges$gene, data$edges$lipid))
+    stopifnot(!anyNA(at), max(abs(e$r_SD - data$edges$r_SD[at]), abs(e$r_WD - data$edges$r_WD[at])) < 1e-8)
+    p <- data$edges[at, c("p_SD", "p_WD")]
+    stable[[b]] <- e[p$p_SD <= .05 & p$p_WD <= .05 & e$r_SD * e$r_WD > 0, ]
+  }
+  stable <- do.call(rbind, stable)
+  stable$strength <- pmin(abs(stable$r_SD), abs(stable$r_WD))
+  totals <- as.data.frame(table(context = factor(stable$context, gls_blocks$context)), responseName = "stable")
+  totals$diet_sensitive <- vapply(gls_blocks$context, function(b) sum(data$edges$network_eligible[data$edges$context == b]), 0L)
+  shown <- do.call(rbind, lapply(split(stable, stable$context), function(e) {
+    n <- sort(table(e$gene), decreasing = TRUE); best <- vapply(names(n), function(g) max(e$strength[e$gene == g]), 0)
+    e <- e[e$gene == names(n)[order(-n, -best)][1L], ]; utils::head(e[order(-e$strength, e$lipid), ], 6L)
+  }))
+  sensitive <- utils::read.csv(paths[["network"]]); sensitive <- sensitive[!is.na(sensitive$lipid) & nzchar(sensitive$lipid), ]
+  sensitive <- sensitive[order(sensitive$context, sensitive$display_rank), ]
+  columns <- c("context", "gene", "lipid", "r_SD", "r_WD")
+  out <- rbind(cbind(kind = "stable", shown[columns]), cbind(kind = "sensitive", sensitive[columns]))
+  out$lipid_label <- data$described$lipid_label[match(out$lipid, data$described$lipid)]
+  list(shown = out, totals = totals, stable = stable)
+}
+
+gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
+  set.seed(seed)
+  match_lipid <- function(e) {
+    e$lipid <- data$described$lipid[match(e$fcg_lipid, data$described$lipid_label)]; e[!is.na(e$lipid), ] }
+  expressed <- function(counts) { counts <- as.matrix(counts)[, data$mice$mouse_id]
+    edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(counts)), log = TRUE, prior.count = 2)[rowSums(counts > 0) >= 14L, ] }
+  whole <- as.matrix(pb_read(paths[["hepatocytes"]])$layers$counts); colnames(whole) <- sub("_.*", "", colnames(whole))
+  zones <- lapply(data$input$rna_counts[c("Periportal", "Pericentral")], expressed)
+  measured <- colnames(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))
+  net <- utils::read.csv(paths[["figure3_network"]], check.names = FALSE)
+  net <- net[net$node1 %in% measured, ]
+  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 3 network (192 before the 22 Dec 2026 deduplication)
+  whole <- expressed(whole)
+  figure3 <- match_lipid(data.frame(gene = net$node2, fcg_lipid = net$node1, r = net$mor))
+  figure3 <- figure3[figure3$gene %in% rownames(whole), ]
+
+  # Sex-pooled FCG correlations of the Figure 5 genes in their own zone, with the archived within-sex values replayed.
+  fcg <- pb_read(paths[["fcg_zonation"]]); fx <- as.matrix(fcg$layers$scale.data)
+  fl <- log2(t(as.matrix(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))))
+  plain <- function(x) sub("[-_]0*", "_", x)
+  colnames(fl) <- plain(colnames(fl))
+  profile <- data.frame(mouse = plain(sub("_Peri.*", "", colnames(fx))), zone = sub(".*_(Peri[a-z]+)_.*", "\\1", colnames(fx)),
+    male = grepl("Testes$", colnames(fx)))
+  figure5 <- lapply(seq_len(nrow(gls_blocks)), function(b) {
+    e <- utils::read.csv(paths[[paste0("figure5_", gls_blocks$context[b])]], check.names = FALSE)
+    names(e) <- c("gene", "fcg_lipid", "r_within"); e <- e[e$fcg_lipid %in% rownames(fl), ]
+    i <- which(profile$zone == gls_blocks$zone[b]); m <- match(profile$mouse[i], colnames(fl)); i <- i[!is.na(m)]; m <- m[!is.na(m)]
+    stopifnot(length(i) == 43L)
+    r <- function(k) tcrossprod(gls_unit(fx[unique(e$gene), i[k]]), gls_unit(fl[unique(e$fcg_lipid), m[k]]))[cbind(e$gene, e$fcg_lipid)]
+    stopifnot(max(abs(r(profile$male[i] == gls_blocks$male[b]) - e$r_within)) < 1e-8)
+    e$r <- r(rep(TRUE, 43L)); e <- match_lipid(e); e[e$gene %in% rownames(zones[[gls_blocks$zone[b]]]), ]
+  })
+  test <- function(name, x, e, w, within) {
+    prepared <- lapply(seq_along(x), function(b) list(x = x[[b]][unique(e[[b]]$gene), ], y = data$lipid[unique(e[[b]]$lipid), ],
+      at = cbind(match(e[[b]]$gene, unique(e[[b]]$gene)), match(e[[b]]$lipid, unique(e[[b]]$lipid)))))
+    reference <- unlist(w)
+    do.call(rbind, lapply(c(SD = FALSE, WD = TRUE), function(d) {
+      all <- which(data$western == d)
+      r <- function(order) unlist(lapply(seq_along(prepared), function(b) { p <- prepared[[b]]
+        k <- if (within) which(data$male[all] == gls_blocks$male[b]) else seq_along(all)
+        tcrossprod(gls_unit(p$x[, all[k]]), gls_unit(p$y[, order[k]]))[p$at] }))
+      shuffle <- function() { if (!within) return(sample(all)); o <- all
+        for (s in c(TRUE, FALSE)) o[data$male[all] == s] <- sample(all[data$male[all] == s]); o }
+      observed <- r(all); df <- if (within) 5 else 12
+      q <- stats::p.adjust(2 * stats::pt(-abs(observed * sqrt(df / (1 - observed^2))), df), "BH")
+      cbind(gls_row(replicate(draws, stats::cor(reference, r(shuffle()))), stats::cor(reference, observed), comparison = name,
+        diet = if (d) "WD" else "SD", pairs = length(observed)), same_direction = mean(observed * reference > 0),
+        significant_same = sum(q <= .05 & observed * reference > 0), significant_opposite = sum(q <= .05 & observed * reference < 0))
+    }))
+  }
+  own <- lapply(gls_blocks$zone, function(z) zones[[z]])
+  pooled <- lapply(figure5, function(e) e[abs(e$r) >= .65, ]); within <- lapply(figure5, function(e) e[abs(e$r_within) >= .65, ])
+  rbind(test("Figure 3 network, sexes pooled", list(whole), list(figure3), list(figure3$r), FALSE),
+    test("Figure 5 genes, sexes pooled", own, pooled, lapply(pooled, `[[`, "r"), FALSE),
+    test("Figure 5 links, within one sex", own, within, lapply(within, `[[`, "r_within"), TRUE))
+}
+
+gls_colours <- function() stats::setNames(unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), gls_blocks$context)
+gls_number <- function(x) gsub("-", "−", formatC(x, format = "g", digits = 2, flag = "#"), fixed = TRUE)
+
+gls_panel_6i <- function(result) {
+  d <- result$agreement[result$agreement$block != "Mean of the four", ]
+  d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
+  d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
+  names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("Female PC", "Female PP", "Male PC", "Male PP")[match(d$block, gls_blocks$label)])
+  # The permutation range is a thin pale band under the point, named on the panel. As a thick bar it read as a bar plot
+  # without its replicates, and with end caps as the confidence interval of the point (24 December 2026). There is no
+  # value per mouse to draw: each point is one correlation over all gene-lipid pairs.
+  chance <- data.frame(agreement = .012, y = d$y[d$block == "Female pericentral"] - .5)
+  ggplot2::ggplot(d, ggplot2::aes(agreement, y)) +
+    ggplot2::geom_vline(xintercept = 0, linewidth = .2, linetype = "dashed") +
+    ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .13, ymax = y + .13), fill = "grey88") +
+    ggplot2::geom_text(data = chance, label = "expected by chance", hjust = 0, colour = "grey45", size = 7, size.unit = "pt",
+      family = manuscript_panel_font) +
+    ggplot2::geom_point(ggplot2::aes(colour = colour), size = 2.2, shape = 16) +
+    ggplot2::geom_text(ggplot2::aes(x = .215, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
+    ggplot2::scale_colour_identity() +
+    ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
+    # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
+    # tick and the labels sit beside it, as Figure 5G sets the same kind of panel (24 December 2026).
+    ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
+    ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
+    ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
+}
+
+# The shade is the size of the change, white to black as in Figure 3A, capped at gls_6j_cap; the direction is a drawn
+# triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
+# are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
+gls_6j_cap <- 15
+# Half width and height are in the data units of the plot; `up` turns the point upwards.
+gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
+  x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
+  y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
+gls_panel_6j <- function(classes, class_order) {
+  order <- unique(class_order$lipid_class)
+  order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
+  d <- classes[classes$lipid_class %in% order, ]
+  n <- d$n_lipids[match(order, d$lipid_class)]
+  d$x <- match(d$lipid_class, order); d$y <- 5L - match(d$context, gls_blocks$context)
+  d$shade <- abs(d$delta_percentage_points)
+  d$value <- round(d$delta_percentage_points)
+  # White or black type, whichever has the higher contrast (WCAG) on the cell's own grey.
+  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_6j_cap, 1)))[1L, ] / 255
+  luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
+  d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
+  # Points of one cell on the 411 x 130 pt page, to draw triangles of a fixed size in data units.
+  cell <- c(17.3, 21.5); half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
+  d$label_x <- d$x + ifelse(d$value == 0, 0, (half + .5) / cell[1L])
+  d$mark_x <- d$x - (digits / 2 + .5) / cell[1L]
+  triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
+  moved <- d[d$value != 0, ]
+  marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
+  points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
+  stopifnot("A triangle of Figure 6J points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
+  key_x <- length(order) + 1.05
+  key <- triangle(rep(key_x, 2L), c(-.35, -.85), c(TRUE, FALSE), 1:2, "black")
+  rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
+  text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
+  ggplot2::ggplot(d, ggplot2::aes(x, y)) +
+    ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "black", linewidth = msp_linewidth(.2)) +
+    text(ggplot2::aes(label_x, label = abs(value)), colour = d$ink) +
+    ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
+    ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
+    text(data = data.frame(x = key_x + .25, y = c(-.35, -.85), label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
+    text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_6j_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
+      labels = c("0", "5", "10", if (max(d$shade) > gls_6j_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = sprintf("%s (%d)", order, n), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
+    ggplot2::coord_cartesian(xlim = c(-1, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
+    ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(15, "mm"))) +
+    ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
+    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 45, hjust = 1, vjust = 1, size = 7),
+      # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
+      # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 15" into the bar.
+      legend.title = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2, unit = "mm")),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")), legend.justification = "top",
+      legend.ticks = ggplot2::element_blank(),  # they are drawn in white across the bar
+     
+      legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+}
+
+# Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
+# A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
+# The sign of r is a drawn triangle beside its size, as in 6J, but here up is a positive r and down a negative one.
+gls_panel_6k <- function(shown, width = 205, height = 66) {
+  content <- 49.2; step <- 4.15; colours <- gls_colours()
+  extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
+  gap <- (width - 4 * content - sum(extra)) / 3
+  stopifnot(gap >= 1.2)
+  lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
+  sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: a triangle and ".78" at 7 pt are 4.9 mm wide
+  tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
+  d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
+    e$left <- lefts[[e$context[1L]]]
+    e$sd <- e$left + sd + extra[[e$context[1L]]]; e$wd <- e$left + wd + extra[[e$context[1L]]]
+    top <- tops[[e$kind[1L]]]
+    e$y <- top - (seq_len(nrow(e)) - 1) * step
+    e$hub <- top - 2.5 * step
+    e
+  }))
+  d$colour <- unname(colours[d$context])
+  strong <- ifelse(abs(d$r_SD) > abs(d$r_WD), d$r_SD, d$r_WD)
+  d$direction <- ifelse(strong > 0, "positive", "negative")
+  hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
+  cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
+  # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
+  stopifnot("A line of Figure 6K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
+    all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
+  # A cell that rounds to .00 carries the number alone.
+  cells$text <- sub("0.", ".", sprintf("%.2f", abs(cells$r)), fixed = TRUE)
+  cells$ink <- ifelse(abs(cells$r) >= .5, "white", "black")
+  pt <- 25.4 / 72; half <- 1.7 * pt; tall <- 3.3 * pt; digits <- 9.8 * pt; space <- .9 * pt
+  signed <- cells[abs(round(cells$r, 2)) > 0, ]
+  cells$text_x <- cells$x + ifelse(abs(round(cells$r, 2)) > 0, half + space / 2, 0)
+  marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
+  points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
+  stopifnot("A triangle of Figure 6K points against the sign of its r" = all(points_up == (signed$r > 0)),
+    "The triangle and number of Figure 6K are wider than their cell" = 2 * half + space + digits < 5.55)
+  titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
+  heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
+  heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
+  # The two row headings are written once, over the leftmost block, instead of once per block. All four
+  # blocks of a row sit on one baseline, so the heading governs the row it heads and the other three
+  # copies said nothing the reader could not already see (James, 24 December 2026: less in-panel text and
+  # less crowding). The SD and WD labels below are NOT reduced: each names the position of its own tile
+  # column, so every block needs its own pair.
+  heads$row_label <- ifelse(heads$left == min(heads$left), heads$label, "")
+  diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
+  stopifnot("No room for the line key of Figure 6K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
+  key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
+    label = c("Positive r", "Negative r"))
+  key_marks <- gls_triangle(key$x + 6.2, key$y, c(TRUE, FALSE), 1:2, "black", half, tall)
+  text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
+  ggplot2::ggplot() +
+    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 14.4, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
+    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5.55, height = step - .25) +
+    text(data = cells, ggplot2::aes(text_x, y, label = text), colour = cells$ink, size = 7) +
+    ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
+    text(data = d, ggplot2::aes(left + 14.9, y, label = lipid_label), hjust = 0, size = 7) +
+    ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
+      family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
+    text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
+    text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
+    text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
+    # Line key as in Figure 5D, in the space under the shortest list.
+    ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
+    ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
+    text(data = key, ggplot2::aes(x + 7.5, y, label = label), hjust = 0, size = 7) +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +
+    ggplot2::scale_linetype_manual(values = c(positive = "solid", negative = "22"), guide = "none") +
+    ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()
+}
+
+gls_panel_s19e <- function(fcg) {
+  d <- fcg; name <- unique(d$comparison)
+  d$y <- 3 - match(d$comparison, name) + 1 + ifelse(d$diet == "SD", .18, -.18)
+  d$text <- sprintf("italic(p) == '%s'", gls_number(d$p))
+  ggplot2::ggplot(d, ggplot2::aes(agreement, y)) + ggplot2::geom_vline(xintercept = 0, linewidth = .2, colour = "grey60") +
+    ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .13, ymax = y + .13), fill = "grey86") +
+    ggplot2::geom_point(ggplot2::aes(fill = diet), shape = 21, size = 1.9, stroke = .4) +
+    ggplot2::geom_text(ggplot2::aes(x = 1.12, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
+    ggplot2::scale_fill_manual(values = c(SD = "white", WD = "black"), name = NULL) +
+    ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
+    # As in 6I: the axis line stops at the last tick and the p labels sit beside it, not over it.
+    ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
+    ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
+    ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
+}
+
+gls_run <- function(args = commandArgs(TRUE)) {
+  validate <- identical(args, "--validate-only")
+  if (!validate && (length(args) != 1L || !grepl("^--output=.+$", args))) stop("Usage: --output=FRESH_DIR | --validate-only", call. = FALSE)
+  paths <- gls_paths()
+  stopifnot(all(file.exists(paths)))
+  data <- gls_load(paths)
+  links <- gls_links(data, paths)
+  if (validate) { print(links$totals); return(invisible(TRUE)) }
+  output <- analysis_assert_not_approved_output(sub("^--output=", "", args))
+  if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
+  # 19,999 draws, so the pooled p values and expected counts the manuscript quotes are steady in the
+  # digits it prints; the sensitivity runs below keep the cheaper default.
+  main <- gls_agreement(data, draws = 19999L)
+  tables <- list(agreement_between_diets = main$agreement, stable_link_counts = main$links, agreement_sensitivity = gls_sensitivity(data),
+    change_between_diets = gls_change(data), agreement_with_fcg = gls_fcg(data, paths), network_links = links$shown,
+    stable_links = links$stable, link_totals = links$totals)
+  dir.create(file.path(output, "tables"), recursive = TRUE); dir.create(file.path(output, "panels"))
+  for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
+  for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
+  draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
+  draw(gls_panel_6i(main), "Figure6I", 60, 46)
+  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
+  draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
+  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS25E", 90, 60)
+  # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
+  utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
+    sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
+  message("Wrote Figures 6I, 6J, 6K and S25E with their tables to ", output)
+}
+
+if (sys.nframe() == 0L) gls_run()

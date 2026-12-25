@@ -1,4 +1,4 @@
-# Published mouse liver effects for the FCG lipidome comparison in Figure S2C.
+# Published mouse liver effects for the FCG lipidome comparison in Figure S2A.
 source("scripts/core/fcg_lipidome_reference.R", local = TRUE)
 
 soares_liver_effects <- function(bars, fcg, class_abundances) {

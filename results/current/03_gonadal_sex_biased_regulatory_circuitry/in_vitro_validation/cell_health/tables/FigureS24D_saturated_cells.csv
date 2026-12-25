@@ -1,0 +1,4 @@
+"comparison","experiment","arm","programme","NES","padj"
+"Arm vs own control","CSB335","C22-Cer","ER stress",2.45609874191303,8.23552499038439e-11
+"Arm vs own control","2025-03-19","cyp2b9","Oxidative stress",2.07982451045397,4.43165573359276e-05
+"Control wells vs fresh hepatocytes","CSB334","CSB334 Neg2","ER stress",2.1227365347225,8.02269495968587e-07

@@ -256,22 +256,77 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
   }
   paths <- c(
     original_annotation = file.path(root, "data/metabolomics/fcg/lipidomics_fcg.csv"),
-    new_annotation = file.path(root, "data/metabolomics/wdsd/lipidomics_cf453.csv"),
-    original_network_features = file.path(root, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv")
+    # The ledger comes from Workflow 49 since 22 Dec 2026 (wdsd_intake.R calls lipid_intake_wf49),
+    # so this guard reads the table the ledger is now built from. It was the facility merge
+    # data/metabolomics/wdsd/lipidomics_cf453.csv, 1,239 rows, which a 1,058-row ledger can never
+    # replay. That file is unchanged and is still the recorded export for Workflows 41 and S24.
+    new_annotation = file.path(root, "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv"),
+    new_annotation_neg = file.path(root, "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_neg.csv"),
+    new_annotation_pos = file.path(root, "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_pos.csv"),
+    original_network_features = file.path(root, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   )
   if (any(!file.exists(paths))) stop("Missing lipid overlap input(s): ",
     paste(paths[!file.exists(paths)], collapse = ", "))
   reference <- utils::read.csv(paths[["original_network_features"]], nrows = 0L,
                               check.names = FALSE, stringsAsFactors = FALSE)
-  if (!identical(names(reference)[1L], "Unnamed: 0") || ncol(reference) != 1255L ||
+  if (!identical(names(reference)[1L], "Unnamed: 0") || ncol(reference) != 1070L ||
       anyDuplicated(names(reference)[-1L])) {
-    stop("Expected an original mouse-ID column and 1,254 unique lipid annotations.")
+    stop("Expected a mouse-ID column and 1,069 unique FCG lipid annotations (1,254 before 22 Dec 2026).")
   }
   ledger <- data$lipid_ledger
   original <- utils::read.csv(paths[["original_annotation"]], check.names = FALSE, stringsAsFactors = FALSE)
-  current_new <- utils::read.csv(paths[["new_annotation"]],check.names=FALSE,stringsAsFactors=FALSE)
-  annotation_columns <- intersect(names(current_new),names(ledger))
-  if(nrow(current_new)!=nrow(ledger) || !isTRUE(all.equal(current_new[,annotation_columns,drop=FALSE],ledger[,annotation_columns,drop=FALSE],check.attributes=FALSE))) stop("Saved WDSD annotation ledger does not replay current source annotations.")
+  current_new <- utils::read.csv(paths[["new_annotation"]],check.names=FALSE,stringsAsFactors=FALSE,
+    colClasses=c(alignment_id="character"))
+  # Workflow 49 renames the exported annotation fields, so the ledger is compared to its source
+  # through the same mapping lipid_intake_wf49() applies. Intersecting the two sets of column names
+  # instead, as this guard did while both sides came from one file, would now match only ion_mode,
+  # qc_cv_percent, n_features_merged and the sample columns: every annotation field would drop out
+  # of the check without saying so. The point of the guard is a saved intake (`data=`) that has gone
+  # stale against the current source, which is what it must still be able to catch.
+  ledger_from_source <- c(`Alignment ID`="alignment_id", ion_mode="ion_mode",
+    `Metabolite name`="metabolite_name", `Adduct type`="adduct", Ontology="ontology",
+    `Average Rt(min)`="rt_min", `Average Mz`="mz", Formula="formula",
+    workflow49_lipid="lipid", workflow49_class="class",
+    n_features_merged="n_features_merged", qc_cv_percent="qc_cv_percent")
+  if(!all(ledger_from_source %in% names(current_new)) || !all(names(ledger_from_source) %in% names(ledger)))
+    stop("Workflow 49 CF453 table and the annotation ledger no longer share the recorded field mapping.")
+  replayed <- current_new[,ledger_from_source,drop=FALSE]
+  names(replayed) <- names(ledger_from_source)
+  # wdsd_intake.R recomputes qc_cv_percent at full precision from the seven QC injections, while
+  # Workflow 49 writes its own value at three significant figures ("%.3g" in 49_lipid_feature_dedup.py).
+  # The two agree exactly at that precision on all 1,058 rows, so the comparison is made there rather
+  # than dropped: a recomputation that stopped matching the stored value should still fail this guard.
+  compared <- ledger[,names(ledger_from_source),drop=FALSE]
+  compared$qc_cv_percent <- signif(compared$qc_cv_percent, 3L)
+  if(nrow(current_new)!=nrow(ledger) || !isTRUE(all.equal(compared,replayed,check.attributes=FALSE))) stop("Saved WDSD annotation ledger does not replay current source annotations.")
+  # Workflow 49 does not carry the library identifiers through, and the audit needs them: INCHIKEY and
+  # SMILES decide the library_identifier_only_structure_mismatch category and the same_INCHIKEY
+  # diagnostic. They are read back from the per-mode exports on (ion_mode, Alignment ID) -- the key
+  # lipid_intake_wf49() already uses for Fill % and the QC injections -- so a merged feature takes its
+  # primary feature's identifiers, as it does for those fields. Both are present on all 1,058 rows.
+  identifiers <- do.call(rbind, lapply(c("neg", "pos"), function(mode) {
+    e <- utils::read.csv(paths[[paste0("new_annotation_", mode)]], check.names = FALSE,
+      stringsAsFactors = FALSE, colClasses = c(`Alignment ID` = "character"))
+    if (!all(c("Alignment ID", "INCHIKEY", "SMILES") %in% names(e)))
+      stop("CF453 ", mode, " export is missing Alignment ID, INCHIKEY or SMILES.")
+    data.frame(key = paste(mode, e[["Alignment ID"]]), INCHIKEY = e$INCHIKEY, SMILES = e$SMILES,
+      check.names = FALSE, stringsAsFactors = FALSE)
+  }))
+  if (anyDuplicated(identifiers$key)) stop("CF453 exports repeat an (ion mode, Alignment ID) key.")
+  matched <- match(paste(ledger$ion_mode, ledger[["Alignment ID"]]), identifiers$key)
+  if (anyNA(matched)) stop("Annotation ledger rows without their CF453 export feature.")
+  ledger$INCHIKEY <- identifiers$INCHIKEY[matched]
+  ledger$SMILES <- identifiers$SMILES[matched]
+  # This audit reaches its own verdict on cross-experiment identity, from the raw annotations: that
+  # is what it is for, and its safe/conditional/candidate categories are an independent check on the
+  # crosswalk rather than a restatement of it. Workflow 50's crosswalk reaches its own verdict and
+  # marks 24 CF453 features as experiment-specific with an @experiment tag; 130 of the 1,058 names
+  # differ between the two. The FCG reference side carries untagged canonical names, so a tagged
+  # name can never match it and the audit would report a false absence. canonical_lipid is therefore
+  # the audit's own form -- unique across all 1,058 rows -- and the crosswalk's name is kept beside
+  # it rather than discarded, so the two verdicts can be compared.
+  ledger$workflow50_canonical_lipid <- as.character(ledger$canonical_lipid)
+  ledger$canonical_lipid <- wp1_canonical_lipid(ledger[["Metabolite name"]])
   audit <- wp2_lipid_overlap_audit(names(reference)[-1L], ledger, original)
   audit$input_paths <- vapply(paths, normalizePath, character(1L), mustWork = TRUE)
   audit

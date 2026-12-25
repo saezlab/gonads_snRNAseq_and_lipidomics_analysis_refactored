@@ -1,0 +1,57 @@
+# R packages whose version can move a published number, with the versions the
+# repository is pinned to (24 December 2026). R 4.4.3.
+#
+# Install into the per-checkout library that every workflow and figure script
+# puts in front of the system one, so the system library is left alone:
+#
+#   mkdir -p .local/R-library
+#   R_LIBS=.local/R-library Rscript -e 'BiocManager::install(c("limma", "edgeR"), lib = ".local/R-library")'
+#
+# The scripts begin with
+#   if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+# so whatever is in .local/R-library wins.
+#
+# Why limma is pinned. limma 3.66.0 changed the default of voom()'s
+# `adaptive.span` from FALSE to TRUE, choosing the lowess span from the number
+# of genes instead of using span = 0.5. That moves every voom fit in the
+# repository: with the adaptive span the human cohort's Figure 2I agreement
+# reads 508 of 855 instead of 505, and the Figure S9D periportal p value 0.087
+# instead of 0.043. Since d5b2dae9 (23 December 2026) every voom() call passes
+# `adaptive.span = FALSE`, so the fits no longer depend on which of the two
+# versions is installed. Measured on 24 December 2026: Workflow 19
+# --cohort=human run in one checkout under limma 3.68.5 and under 3.62.2 gives
+# pixel-identical panels, a byte-identical TableS14_concordance_summary.csv and
+# per-gene statistics that agree to 3.3e-13. The pin records the version the
+# results were published from; `adaptive.span = FALSE` at every call is what
+# actually holds the numbers still, so keep it when adding a voom fit.
+#
+# Nothing else that changed in limma between 3.62.2 and 3.68.5 moves a number
+# here. Comparing the two installed namespaces function by function, 24 differ,
+# and apart from voom() every one of them differs only in arguments this
+# repository does not pass (`span` for eBayes/squeezeVar/fitFDistUnequalDF1,
+# `upshot` for treat, `directional` for camera/cameraPR), in error text, or in
+# the topTable confidence-interval fix, which applies only when topTable
+# subsets its output and the single confint call here does not.
+#
+# edgeR supplies filterByExpr and TMM for the same fits; statmod supplies the
+# duplicateCorrelation solver.
+#
+# WHICH VERSION THE SHELF WAS PUBLISHED FROM - both, and that is fine (24
+# December 2026). Six promoted runs record a limma version: five say 3.62.2 and
+# one, results/current/02_*/supplementary_tables/TableS14_session_info.txt, says
+# 3.68.5 (as does 03_*/cyp2c38_in_vivo/package_installation_provenance.csv). No
+# checkout on this host has 3.68.5 installed; .local/R-library is 3.62.2. A
+# single pinned version therefore cannot be read as "what produced the shelf",
+# and an earlier version of this file that gave only 3.68.5 was misleading.
+#
+# It does not move a number, and that has been measured twice: Workflow 19
+# --cohort=human is pixel-identical and byte-identical across the two versions
+# (above), and under 3.62.2 the pinned and unpinned voom fits for the sorted
+# hepatocyte cohort are identical over 12,999 genes (max |logFC| difference 0),
+# both reproducing FigS21C_sorted_hepatocyte_rnaseq_zone.csv to 5.3e-15. What
+# holds the numbers still is `adaptive.span = FALSE` at every voom() call, not
+# the version number. Keep that argument when adding a voom fit; treat the two
+# versions below as the range the shelf is reproducible across.
+limma==3.62.2  # also reproducible under 3.68.5; see above
+edgeR==4.4.2
+statmod==1.5.1

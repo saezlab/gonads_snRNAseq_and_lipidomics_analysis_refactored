@@ -126,7 +126,8 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("−4", "−2", "0", "2", "4")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  labs(title = "Hepatocytes XXT vs XXO", x = "log2 fold change", y = "−log10(p−value)") +
+  # 2026-12-24: SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
+  labs(title = "Hepatocytes XXT vs XXO", x = "Difference, XXT vs XXO (SD)", y = "−log10(p−value)") +
   fcgl_theme_supp() +
   theme(legend.position = "none",
         plot.title = element_text(size = FCG$plot_title, hjust = 0.5),
@@ -197,7 +198,8 @@ p <- ggplot(d, aes(y, logFC)) +
   scale_x_continuous(breaks = seq(0, 40, 10)) +
   scale_y_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("−4", "−2", "0", "2", "4")) +
   coord_cartesian(xlim = c(0, xmax), ylim = c(-xlimAbs, xlimAbs), clip = "off") +
-  labs(x = "−log10(p−value)", y = "logFC") +
+  # 2026-12-24: SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
+  labs(x = "−log10(p−value)", y = "FCG hepatocyte difference (SD)") +
   fcgl_theme_supp() +
   theme(legend.position = "none",
         axis.text = element_text(size = FCG$axis_text, colour = "black"),
@@ -608,7 +610,7 @@ voom_s3f <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----

@@ -1,20 +1,13 @@
-# COSMOS+ manuscript panels: Figure S12B source data and Table S17
+# Factor 1 MOON manuscript panels
 
-`scripts/moon/ancillary/render_factor1_manuscript_panels.R`, run on
-13 December 2026 with cosmosR 1.21.2 at the commit recorded in the fit
-manifests (b2ed195). It re-extracts all 330 valid cutoff pairs (165 at 4 and
-165 at 6 layers) from the saved fits, verifies every saved grid count and both
-selected networks (4 layers: 138 edges, 94 nodes, 8 TFs, 13 lipids; 6 layers:
-177 / 117 / 9 / 13), and writes:
+- [Figure S15B](../../../figure_panels/FigureS15/FigureS15B.pdf) with [displayed nodes](FigureS15B_nodes.csv), [edges](FigureS15B_edges.csv), and [internal signed paths](FigureS15B_fitted_paths.csv).
+- [Figure S16C](../../../figure_panels/FigureS16/FigureS16C.pdf) with [Table S17](../supplementary_tables/TableS17.csv) and [node membership by cutoff](../supplementary_tables/TableS17_node_membership.csv).
+- Replay settings and [input file hashes](input_sha256.csv).
 
-- `../supplementary_tables/TableS17.csv`: every pair with network size, signed
-  Nr2f1/Nr4a2 → Rxra → Pld1 → PA route status (retained in 32 pairs) and node
-  Jaccard against the selected 4-layer network (0.80 for the selected 6-layer
-  network).
-- `../supplementary_tables/TableS17_node_membership.csv`: the nodes of every pair.
-- `FigureS12B_*.csv`: nodes, edges, fitted paths, source audit and knockdown
-  designs of Figure S12B.
-- `input_sha256.csv`: inputs.
-
-The S12B and S13A panels from this run match the canonical panels (S12B SVG
-byte-identical; the PNGs differ only in rendering).
+The expanded Factor 1 TF-to-lipid workflow supplies the frozen fits and selected networks. Workflow 03 supplies lipid colour and Workflow 04 supplies the Factor 1 inputs.
+The extraction uses the same signed, adjacent-level graph at each threshold within a depth. The four-layer network at 0.75/0.75 is the node Jaccard reference.
+A route is retained only when the actual signed edges reach all three measured PA species through their catalyst-reaction IDs. Empty networks have blank Jaccard values.
+S15B draws this fit's whole network: every edge it scores, with the enzyme reaction instances collapsed into the catalyst-to-lipid edges they mediate, and nothing selected by hand. The route set reviewed for the published panel no longer decides what is shown; FigureS15B_edges.csv records, per edge, whether it is in that reviewed set, and the run log lists the reviewed routes this fit does not score.
+Nothing outside the fit is added except one unscored literature extension, Cebpb to Pld1, marked as such. Where the source audit disputes the citation behind an edge the fit scores, the edge is drawn and marked disputed rather than withheld; FigureS15B_source_audit.csv carries the reason.
+The CSB336 lipid readouts and the S17E transcript checks annotate edges, and never add one: the knockdown targets were chosen from an earlier network, so letting an experiment place an edge would be circular. An edge is drawn as measured only where that lipid was measured in that arm, which is why one PA edge is not, and the readouts are reported including where they do not support the edge.
+See docs/workflow_plans/moon_factor1_manuscript_panels.md for the full workflow and manuscript links.

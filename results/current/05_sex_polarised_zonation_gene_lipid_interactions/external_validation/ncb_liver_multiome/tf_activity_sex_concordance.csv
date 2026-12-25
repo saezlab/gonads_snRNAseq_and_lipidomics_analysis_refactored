@@ -1,0 +1,14 @@
+"comparison","n_tf","spearman_rho","spearman_p","n_strong","n_strong_agree","pct_strong_agree","strong_binomial_p"
+"Figure 3 layer: hepatocyte gonadal TF activity (ours) vs their male-vs-female (both zones)",270,0.554355721995882,3.73523676212717e-23,40,39,97.5,7.45785655453804e-11
+"Figure 3 network TF nodes only (21 drawn in Figure 3B and S14A)",14,0.718681318681319,0.00377957996141229,11,10,90.9090909090909,0.01171875
+"Figure 3 layer: Factor 1 TF activity vs their male-vs-female (both zones)",270,0.44790890288085,9.97363688558328e-15,40,39,97.5,7.45785655453804e-11
+"Figure 3 strong TF layer only (|Factor 1 activity| > 2, 51 TFs)",40,0.514446529080675,0.000683697926316667,40,39,97.5,7.45785655453804e-11
+"Figure 5 dataset: gonadal TF activity (both zones) vs theirs",270,0.555075134394467,3.19649975598757e-23,43,42,97.6744186046512,1.00044417195022e-11
+"Figure 5 pericentral: ours vs theirs, zone-matched",270,0.540579584234504,6.86512757190192e-22,38,37,97.3684210526316,2.83762346953155e-10
+"Figure 5 periportal: ours vs theirs, zone-matched",270,0.561225500730844,8.31073070103783e-24,47,45,95.7446808510638,1.60440549734631e-11
+"Figure 5 sex-by-zone interaction of TF activity: ours vs theirs",270,0.32087835376495,6.9933076525594e-08,31,25,80.6451612903226,0.000877910293638708
+"Figure 5 network TFs only: ova_central (36 TF nodes)",30,0.732146829810901,4.2544568328106e-06,6,6,100,0.03125
+"Figure 5 network TFs only: Ovaries_portal (56 TF nodes)",43,0.526125037752945,0.000290510841829218,7,7,100,0.015625
+"Figure 5 network TFs only: testes_central (145 TF nodes)",121,0.49928871426636,5.5629980863792e-09,19,18,94.7368421052632,7.62939453125001e-05
+"Figure 5 network TFs only: testes_portal (81 TF nodes)",63,0.49601574500768,3.56608578204009e-05,11,11,100,0.0009765625
+"Figure 5 network TFs, union of the four sex-zone networks (221 TF nodes)",174,0.536711181981264,2.28048791301127e-14,28,27,96.4285714285714,2.16066837310791e-07

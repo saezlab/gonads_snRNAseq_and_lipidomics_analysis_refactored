@@ -16,6 +16,12 @@ not the code that produces them. It was added on 2026-12-07 so that the handoff 
 published producer. Its body is unmodified from the version that generated the
 manuscript results; only a provenance header was prepended.
 
+One path has changed since then. On 2026-12-24 the marker list was pointed at the copy
+tracked in this repository, `data/RNA/zonation/current/Zonation_Genes.csv`, instead of
+`james_misc/gene_lists/Zonation_Genes.csv` under `DO_ROOT`. The two files are
+byte-identical, so no result changes, but the script now has to be run from the
+repository root.
+
 ## Named outputs
 
 - `pcppheps_score.rds`
@@ -34,13 +40,13 @@ Figures S18A and S19A; the FCG side of Workflows 17 and 19.
 `scripts/workflows/00b_fcg_nucleus_exports.R` (added 2026-12-09) is a second,
 self-contained entry point. It reads the annotated object that Part 0 writes and
 exports the compact tables Workflow 19 `--cohort=atlas` needs for Figures S4A–E,
-S5A, S5C and S6A, so those panels render without Seurat or the 4 GB object.
+S4F, S4H and S5A, so those panels render without Seurat or the 4 GB object.
 Run it from the repository root on a node with about 100 GB of memory; the
 9 December 2026 run peaked at 84 GB and took 43 minutes.
 
 ```sh
 Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds \
-  --markers=PATH/FigS5C_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
+  --markers=PATH/FigS4H_celltype_markers.csv --genes-y=PATH/genes_Y.csv \
   [--check-executed-markers] --output=FRESH_DIRECTORY
 ```
 
@@ -54,17 +60,17 @@ Rscript scripts/workflows/00b_fcg_nucleus_exports.R --object=PATH/annotated.rds 
   unless it equals the executed `genes_Y.csv`;
 - checks that the filtered count matrix never exceeds the recorded totals and
   reports the shortfall in `count_matrix_check.csv`;
-- recomputes the S5C markers on the 43 FCG mice (419,906 nuclei) with
+- recomputes the S4H markers on the 43 FCG mice (419,906 nuclei) with
   `figure_s5.R`'s FindAllMarkers settings: positive markers, Wilcoxon, at most
   10,000 nuclei per cell type, `random.seed = 1`. `figure_s5.R` ran it on all
   466,412 nuclei, the five XYT-WT males included. `marker_check.csv` compares the
   two: the 43-mouse table selects the same 25 genes, and only the order of three
   stellate-cell markers (Nrxn1, Nr1h5, Bmp5) changes. The executed table is
-  copied unchanged as `FigS5C_celltype_markers_executed_all_nuclei.csv`.
+  copied unchanged as `FigS4H_celltype_markers_executed_all_nuclei.csv`.
   `--check-executed-markers` also reruns FindAllMarkers on all nuclei; on
   9 December 2026 that reproduced the executed table to 4e-14;
-- sums the 710 candidate S5C markers per gene, mouse and cell type, and checks
-  the sums against `Seurat::DotPlot` for the 25 genes S5C draws
+- sums the 710 candidate S4H markers per gene, mouse and cell type, and checks
+  the sums against `Seurat::DotPlot` for the 25 genes S4H draws
   (`dotplot_check.csv`, tolerance 1e-10).
 
 The 9 December 2026 run used the archived `annotated.rds` and the executed

@@ -1,0 +1,2 @@
+"check","n_edges_in_network","n_compared","n_animals","agreement_r","median_abs_difference","note"
+"cormat_ova_central recomputed from the tracked zone pseudobulk",12002,12002,21,0.981451132629835,0.0142011656149583,"Exact reproduction is impossible: the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv, which is not a tracked file. The recomputation uses the tracked zone pseudobulk counts over the ovaries-pericentral animals only, which is the design the code describes."

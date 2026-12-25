@@ -12,8 +12,13 @@
 # one script could feed several figures and this file renumbered them in dict
 # order, so resizing a panel silently moved panels between figures.
 import subprocess, glob, os, re, shutil, sys
-P='/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures/.build/panels'
-OUT='/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/supp_figures'
+# fcgl_paper/supp_figures moved under fcgl_paper/misc/data/ on 2026-12-12 (the same move
+# fcgl_paths.R's FCGL_ROOT follows). These two paths kept the pre-move location until
+# 2026-12-20, so every figure_sN.R's trailing call to this script found no panels and
+# silently printed an empty list. FCGL_ROOT overrides the default, as in the R scripts.
+ROOT=os.environ.get('FCGL_ROOT','/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data')
+P=os.path.join(ROOT,'supp_figures/.build/panels')
+OUT=os.path.join(ROOT,'supp_figures')
 PW_MM=6.27*25.4; M=3.0; W=W0=PW_MM-2*M; HMAX=246.2; GAP=4.0; LAB=5.0; LABPT=9    # content width, margin, gap, label space (mm)
 FONT=os.path.expanduser('~/.local/share/fonts/arial/')
 # Panels per figure, in layout order. A string is a panel letter ('A-D' is one
@@ -23,7 +28,7 @@ FONT=os.path.expanduser('~/.local/share/fonts/arial/')
 # S8, old S8-S19 shifted to S9-S20, and the MALDI and human-zonation figures
 # swapped (old S20 -> S22, old S21 stays at S21).
 FIGS={
- 1:['A','B','C','D','E','F','G','H'],
+ 1:['A','B','C','D','E','F','G','H','I'],
  2:['A','B','C','D'],
  3:['A','B'],
  4:['A-D','E'],
@@ -46,7 +51,13 @@ FIGS={
  21:['A','B'],
  22:[('A','Full-section MALDI + Cyp2f2 FISH images'),('B','Targeted MALDI-MS/MS (data pending)'),('C','Positive-mode MALDI (data pending)'),'D',('E','Sorted hepatocytes: lipidomes (data pending)')],
  23:['A',('B','Xenium Aox3 images'),'C'],
- 24:['A','B']}
+ 24:['A','B'],
+ # 1-24 are the pre-16-December numbers this archival chain keeps (see README.md).
+ # 26 is the one figure added later, in the current numbering: figure_s26.R draws the
+ # CF453 annotation panels that the manuscript calls Figure S26. It was written as S25
+ # on 20 December and renamed on 21 December after the index moved it to S26. There is
+ # no 25 here; the current Figure S25 is old S24 above.
+ 26:['A','B','C','D','E']}
 def size(f):
     o=subprocess.run(['pdfinfo',f],capture_output=True,text=True).stdout
     m=re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',o); return float(m[1])*25.4/72,float(m[2])*25.4/72
@@ -151,7 +162,7 @@ if not want:
         if int(re.search(r'FigureS(\d+)',stale)[1]) not in FIGS: os.remove(stale)
 for n,it in FIGS.items():
     if not want or n in want: build(n,it)
-print(f'\n{len(FIGS)} supplementary figures: FigureS1 .. FigureS{max(FIGS)}')
+print(f'\n{len(FIGS)} supplementary figures: ' + ', '.join(f'FigureS{n}' for n in FIGS))
 # Inventory of which panel file sits at which published id. It used to be an
 # old -> new mapping, back when this script renumbered figures; the numbering is
 # now the same everywhere, so it is just a record of what went in.

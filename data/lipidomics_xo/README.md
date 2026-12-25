@@ -19,3 +19,7 @@ The first header row of each table holds the sample class (14 XO, 10 XX, 9 QC).
     Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --output=FRESH_DIRECTORY
 
 An original archive can still be given with `--xo-neg=PATH.zip --xo-pos=PATH.zip`.
+
+`RawData/RawData_curated.txt` of each archive (added 25 December 2026) holds the curated MS-DIAL peak areas before
+normalisation. No script reads them; they are the measurements the two normalised tables were computed from. Origin
+and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.

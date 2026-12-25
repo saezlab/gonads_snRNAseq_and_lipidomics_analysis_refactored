@@ -43,7 +43,9 @@ qa_pooled_actual <- function(out = file.path(analysis_path("historical_wf12"),"f
   if (any(!file.exists(required))) stop("Actual outputs are not ready: ", paste(required[!file.exists(required)], collapse = ", "))
   qa_dir <- file.path(out, "QA")
   dir.create(qa_dir, recursive = TRUE, showWarnings = FALSE)
-  inputs <- wp2_load_inputs()
+  # The inputs of wp2_pooled_run(): the original-label profiles, not the current defaults.
+  inputs <- wp2_load_inputs(input_zonation = analysis_path("historical_wdsd_zonation_transport"),
+    input_hepatocytes = analysis_path("published_labels_wdsd_hepatocytes_transport"))
   original <- wp2_pooled_reference()
   audit <- readRDS(file.path(out, "audit.rds"))
   analyses <- list(strict = readRDS(file.path(out, "pooled_analysis.rds")))
@@ -69,7 +71,7 @@ qa_pooled_actual <- function(out = file.path(analysis_path("historical_wf12"),"f
   stopifnot(nrow(sd_metadata) == 14L, all(table(sd_metadata$sex) == 7L),
             nrow(original$metadata) == 43L,
             identical(as.integer(table(factor(original$metadata$sex, levels = c("female", "male")))), c(21L, 22L)),
-            nrow(original$figure3_edges) == 192L, nrow(original$edges) == 8896L,
+            nrow(original$figure3_edges) == 162L, nrow(original$edges) == 7560L,
             !anyDuplicated(audit$safe_map$reference_lipid), !anyDuplicated(audit$safe_map$feature_id),
             !anyDuplicated(audit$conditional_compatibility_map$reference_lipid),
             !anyDuplicated(audit$conditional_compatibility_map$feature_id))
@@ -140,14 +142,14 @@ qa_pooled_actual <- function(out = file.path(analysis_path("historical_wf12"),"f
       n_SD = ncol(context$rna_SD), n_reference = ncol(context$reference_rna),
       mapping_one_to_one = TRUE, stringsAsFactors = FALSE)
     # Check the complete unthresholded sparse precursor, rather than accepting
-    # a partial or post-selected complement. All 139 genes cross each matched
+    # a partial or post-selected complement. All 140 genes cross each matched
     # species; every matched displayed species retains its original three genes.
-    stopifnot(length(unique(e$gene)) == 139L,
-              nrow(e) == 139L * length(unique(e$feature_id)),
+    stopifnot(length(unique(e$gene)) == 140L,
+              nrow(e) == 140L * length(unique(e$feature_id)),
               sum(e$primary_edge) == 3L * length(unique(e$feature_id)),
               all(as.integer(table(e$feature_id[e$primary_edge])) == 3L))
-    if (name == "strict") stopifnot(nrow(e) == 5004L, sum(e$primary_edge) == 108L,
-                                     length(unique(e$feature_id)) == 36L, length(unique(e$gene[e$primary_edge])) == 15L)
+    if (name == "strict") stopifnot(nrow(e) == 4060L, sum(e$primary_edge) == 87L,
+                                     length(unique(e$feature_id)) == 29L, length(unique(e$gene[e$primary_edge])) == 14L)
     # Scalar lm and cor.test independently validate every primary/complement,
     # predefined gene and centered inference row.
     for (i in seq_len(nrow(fit$inference))) {

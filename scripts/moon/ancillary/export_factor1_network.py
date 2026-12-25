@@ -122,6 +122,23 @@ def path_tree(seed, adjacency, attributes):
     return distance, parents, bottleneck
 
 
+def recorded_directory(path):
+    """Describe an output directory without disclosing where the run happened.
+
+    The graph description is a tracked, publicly released artefact, so it must not
+    carry whoever ran the export: their home directory, user name or machine. A
+    directory inside the repository is recorded relative to the repository root; one
+    outside it is recorded by name only.
+    """
+    root = Path(__file__).resolve().parents[3]
+    # parents[3] is the repository root: scripts/moon/ancillary/<this file>.
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(root).as_posix()
+    except ValueError:
+        return resolved.name
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results/causal_modelling/factor1_tf_to_lipid"))
@@ -216,7 +233,7 @@ def main():
     node_fields = list(dict.fromkeys(["node_id", "label", "pkn_label", "observed_features", "node_type", "reaction_id", "catalysts"] + [key for row in raw_attributes for key in row]))
     write_csv(output / (evidence_stem + "_nodes.csv"), all_nodes, node_fields)
     write_graphml(output / (args.stem + ".graphml"), all_nodes, evidence_rows,
-                  "Factor 1 MOON solution; exact PKN IDs and edge provenance retained. Factor 1 weights (level 0), inferred MOON scores and upstream TF activities are separate node attributes. Scoring result directory: " + str(output) + ". " +
+                  "Factor 1 MOON solution; exact PKN IDs and edge provenance retained. Factor 1 weights (level 0), inferred MOON scores and upstream TF activities are separate node attributes. Scoring result directory: " + recorded_directory(output) + ". " +
                   ("This is the union of <=6-edge catalyst-only routes in the relaxed solution, retaining its fixed scores; no model was refitted." if args.stem == "solution_catalyst_bounded6" else "Extraction: " + args.stem))
 
     reaction_ids = {metadata.get(node, {}).get("reaction_id") for node in endpoints} - {None, ""}

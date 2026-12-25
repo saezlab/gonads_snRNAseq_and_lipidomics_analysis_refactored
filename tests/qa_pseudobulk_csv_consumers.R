@@ -3,7 +3,6 @@ if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library")
 source("scripts/config/analysis_release.R")
 source("scripts/core/pseudobulk_csv.R")
 source("scripts/core/wdsd_intake.R")
-source("scripts/core/wd_intake.R")
 
 qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
   rows<-list()
@@ -15,9 +14,10 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
       stop("CSV smoke forbids opening a source pseudobulk RDS: ",file)
   }))
   on.exit(untrace("readRDS",where=baseenv()),add=TRUE)
-  for(role in c("wdsd_current","wdsd_historical","wd")){
+  # The "wd" role (CF459) was dropped with that cohort on 22 December 2026.
+  for(role in c("wdsd_current","wdsd_historical")){
     x<-switch(role,wdsd_current=wp2_load_inputs(),
-      wdsd_historical=wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")),wd=wd_load_inputs())
+      wdsd_historical=wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")))
     check(paste(role,"all provenance inputs are real files"),all(file.exists(x$input_paths)))
     check(paste(role,"CSV preferred while local RDS exists"),!any(grepl("[.]rds$",x$input_paths,ignore.case=TRUE)))
     if(!is.null(baseline_dir)){
@@ -45,13 +45,20 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
   check("Workflow17 CSV-only validation",isTRUE(zu17_run("--validate-only")))
   a<-readRDS(analysis_current("cf453_models/models.rds"))
   prior<-utils::read.csv(analysis_current("cf453_models/provenance_sha256.csv"))
-  p<-unname(a$input_paths);expected<-prior$sha256[match(p,prior$path)]
+  # models.rds keeps the absolute paths of the checkout that fitted it: relocate before matching.
+  p<-unname(a$input_paths);key<-function(x)analysis_portable_path(analysis_resolve_recorded_path(x))
+  expected<-prior$sha256[match(key(p),key(prior$path))]
   verification<-analysis_verify_inputs(p,expected)
   check("Frozen approved model sources verified without opening RDS",all(verification$verified))
-  check("Frozen raw RDS identities use verified CSV bridges",all(verification$verification[grepl("[.]rds$",p,ignore.case=TRUE)]=="verified_lossless_pseudobulk_CSV_export"))
+  # The current models.rds was fitted from the CSV exports, so it records no RDS: test the bridge on the
+  # source RDS that the zonation transport itself declares, never on a possibly empty selection.
+  source_rds<-jsonlite::read_json(analysis_path("current_fcg_zonation_transport"))$source
+  bridged<-analysis_verify_inputs(source_rds$path,source_rds$sha256)
+  check("Frozen raw RDS identities use verified CSV bridges",nrow(bridged)==1L&&isTRUE(bridged$verified)&&
+    bridged$verification=="verified_lossless_pseudobulk_CSV_export")
   bad<-tryCatch(analysis_verify_inputs(p[1L],paste(rep("0",64L),collapse="")),error=identity)
   check("Changed expected input identity is rejected",inherits(bad,"error"))
-  ledger<-analysis_provenance(p)
+  ledger<-analysis_provenance(source_rds$path)
   check("Original source RDS and opened CSV hashes remain distinct",all(c("recorded_source_RDS_identity","file_bytes")%in%ledger$sha256_scope))
   source("tests/qa_current_zonation_release.R",local=TRUE)
   check("Approved current scientific invariants accept CSV bridges",all(qa_current_zonation_release()$passed))

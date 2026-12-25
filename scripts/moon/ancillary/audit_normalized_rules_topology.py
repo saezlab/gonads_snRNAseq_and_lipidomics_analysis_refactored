@@ -11,8 +11,11 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/maintenance"))
+from repository_paths import resolve_recorded_path  # frozen records keep pre-move paths
 HERE = None
 PKN = None
 INPUTS = None
@@ -93,8 +96,8 @@ def main():
     config = json.loads(analysis_manifest.read_text())["config"]
     if config.get("analysis") != "factor1_lipid_to_tf":
         parser.error("The supplied analysis has the wrong analysis type")
-    PKN = (ROOT / config["pkn_directory"]).resolve()
-    INPUTS = (ROOT / config["input_directory"]).resolve()
+    PKN = resolve_recorded_path(config["pkn_directory"]).resolve()
+    INPUTS = resolve_recorded_path(config["input_directory"]).resolve()
     dependencies = [PKN / name for name in (
         "pkn_lipid_rules.csv", "pkn_lipid_curated.csv", "pkn_lipid_curated_ph73.csv",
         "chemical_node_aliases.csv", "rhea_lipid_identity_classification.tsv",

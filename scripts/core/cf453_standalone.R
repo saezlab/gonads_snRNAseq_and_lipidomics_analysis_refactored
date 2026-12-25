@@ -2,6 +2,8 @@
 source("scripts/config/analysis_release.R")
 cf6_write <- function(x, path) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  # Manifests record inputs portably, never by this machine's absolute layout.
+  if (is.data.frame(x) && exists("analysis_portable_manifest")) x <- analysis_portable_manifest(x)
   utils::write.csv(x, path, row.names = FALSE, na = "")
 }
 

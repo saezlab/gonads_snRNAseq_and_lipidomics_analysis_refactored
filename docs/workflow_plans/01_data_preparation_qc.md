@@ -2,7 +2,7 @@
 
 ## Current execution contract (audited 18 November 2026)
 
-Figures 2B–C and S5B use the released scaled pseudobulks and metadata. The
+Figures 2B–C and S4G use the released scaled pseudobulks and metadata. The
 lipid PCA uses the same mouse roster for matching. See the [saved-panel replay](saved_manuscript_panels.md).
 
 The full entry is a local preparation script: it immediately reads the ignored
@@ -87,7 +87,7 @@ source("scripts/core/pseudobulk_csv.R")
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_biosample.pdf`
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/pseudobulk_per_celltype.pdf`
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/sample_celltype_design.csv`
-- `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/samples_per_group_celltype.csv`
+- `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/experimental_design.csv` (only when the object's metadata carry a `group` column; the current one does not)
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/PCA_all_samples_by_celltype.pdf`
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/PCA_[CellType].pdf`
 

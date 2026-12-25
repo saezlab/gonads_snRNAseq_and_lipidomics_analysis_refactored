@@ -168,7 +168,11 @@ def process(r):
     img = tifffile.imread(os.path.join(CFG["level_dir"], r.file + ".ome.tif"))
     assert abs(img.shape[2] - r.size_x / 2) <= 1, (r.file, img.shape)
     um = r.phys_um * 2 * DS
-    a = np.stack([block_mean(img[c].astype(np.float32), DS) for c in range(2)])
+    # FITC and Cy3 planes: 0 and 1 in the two-channel csb177 scans; given in the acquisition
+    # table for scans that also carry DAPI (csb327)
+    planes = [int(getattr(r, "plane0", 0)), int(getattr(r, "plane1", 1))]
+    assert img.shape[0] == 2 or hasattr(r, "plane0"), (r.file, img.shape, "plane0/plane1 missing")
+    a = np.stack([block_mean(img[c].astype(np.float32), DS) for c in planes])
     del img
     tissue = tissue_mask(a, um)
     pc, an = segment(a, um, tissue)
@@ -194,7 +198,7 @@ def process(r):
     pc_e1, _ = segment(a, um, tissue, "e1")
     pc_f2, _ = segment(a, um, tissue, "f2")
 
-    sid = "csb177_" + re.search(r"CSB177_(\d+)", r.file).group(1)
+    sid = "csb{}_{}".format(*re.search(r"CSB(177|327)_(\d+)", r.file).groups())
     md = CFG["meta"].loc[CFG["meta"].sequencing_name == sid].iloc[0]
     base = dict(file=r.file, sample=sid, group=md.group, pump_status=md.pump_status,
                 scan_date=r.file.split("_")[1])
@@ -260,11 +264,12 @@ def process(r):
 def main():
     import pandas as pd
     if sys.argv[1] == "--gather":
-        pdir, out_dir = sys.argv[2:4]
+        pdir, out_dir = sys.argv[2:4]  # optional 4th argument: number of sections (default 17)
         fs = sorted(os.listdir(pdir))
         s = pd.concat([pd.read_csv(os.path.join(pdir, f)) for f in fs if f.endswith(".slide.csv")])
         t = pd.concat([pd.read_csv(os.path.join(pdir, f)) for f in fs if f.endswith(".tiles.csv")])
-        assert s.file.nunique() == 17 and s["sample"].is_unique, s.file.tolist()
+        n_exp = int(sys.argv[4]) if len(sys.argv) > 4 else 17
+        assert s.file.nunique() == n_exp and s["sample"].is_unique, s.file.tolist()
         s.sort_values(["group", "sample"]).to_csv(os.path.join(out_dir, "segment_per_slide.csv"), index=False)
         t.to_csv(os.path.join(out_dir, "segment_tiles.csv"), index=False)
         return

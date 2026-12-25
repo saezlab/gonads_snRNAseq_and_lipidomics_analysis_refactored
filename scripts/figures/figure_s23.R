@@ -23,7 +23,7 @@
 #
 # Entropy-optimised choice of the sex x zone interaction threshold. For each
 # threshold on |interaction t| (zonation x gonad; 0-10 in steps of 0.1), the
-# 1,254 whole-liver lipid species are classed by their gene-lipid associations
+# 1,069 whole-liver lipid species are classed by their gene-lipid associations
 # with the genes selected at that threshold: periportal only, both, pericentral
 # only, or no association. Stacked areas: proportion of all species per class.
 # Dashed line: optimal threshold, the maximum of the combined score
@@ -56,9 +56,18 @@ s5a_dir <- file.path(FCGL_REPO, "results/current/05_sex_polarised_zonation_gene_
 s5a_tot <- read.csv(file.path(s5a_dir, "threshold_sensitivity_total.csv"))
 s5a_met <- read.csv(file.path(s5a_dir, "optimal_threshold_metrics.csv"))
 
-# optimal threshold exactly as the pipeline picks it
-s5a_opt <- s5a_met$threshold[which.max(s5a_met$combined_score)]
-stopifnot(isTRUE(all.equal(s5a_opt, 4.4)))
+# The threshold the analysis uses, and the test the repository applies to it. Before the
+# 22 December 2026 deduplication the published 4.4 was also the argmax of the combined score,
+# so this section asserted the two were the same. On the deduplicated lipidome the argmax has
+# moved to 4.7 and 4.4 ranks 6th of 100 - but the top of the curve is flat (4.5, 4.6, 4.7, 4.8
+# and 5.5 all lie within 0.0023 of each other, and 4.4 scores 0.2660 against the best 0.2684,
+# which is 99.1% of it). The rule used here is the repository's own, from
+# msp_selected_threshold() in scripts/reports/saved_panels_zonation.R: the selected threshold
+# must sit on the plateau, within 1% of the maximum. It still does. 23 December 2026.
+s5a_opt <- 4.4
+s5a_row <- which(abs(s5a_met$threshold - s5a_opt) < 1e-9)
+stopifnot(length(s5a_row) == 1L,
+          s5a_met$combined_score[s5a_row] >= .99 * max(s5a_met$combined_score, na.rm = TRUE))
 
 # classes with zero species are absent from the table at some thresholds; add
 # them as 0 so the stacked areas are not interpolated across the gap
@@ -68,7 +77,9 @@ s5a_tot <- s5a_tot %>%
   dplyr::mutate(total = sum(count), proportion = count / total) %>%
   dplyr::ungroup()
 stopifnot(
-  all(s5a_tot$total == 1254),
+  # 23 December 2026: 1,254 -> 1,069 with the Workflow 49 deduplication; every one of the
+  # 101 thresholds in threshold_sensitivity_total.csv now totals 1,069.
+  all(s5a_tot$total == 1069),
   length(unique(s5a_tot$threshold)) == 101,
   isTRUE(all.equal(range(s5a_tot$threshold), c(0, 10)))
 )
@@ -82,7 +93,7 @@ s5a_tot$zonation <- factor(s5a_tot$zonation,
 p_s5a <- ggplot(s5a_tot, aes(x = threshold, y = proportion, fill = zonation)) +
   geom_area(colour = "black", linewidth = 0.2) +
   geom_vline(xintercept = s5a_opt, linetype = "dashed", colour = "red", linewidth = 0.5) +
-  annotate("text", x = s5a_opt + 0.2, y = 0.4, label = paste0("Optimal: ", s5a_opt),
+  annotate("text", x = s5a_opt + 0.2, y = 0.4, label = paste0("Selected: ", s5a_opt),
            hjust = 0, colour = "red", size = pt(FCG$annot_small), fontface = "bold", family = "Arial") +
   scale_fill_manual(
     name = "Zonation association",

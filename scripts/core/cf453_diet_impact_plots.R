@@ -1,5 +1,6 @@
 # Four independent panels for the direct CF453 diet-interaction analysis.
 # Sourcing defines functions only. Models, tests and example selection are inputs.
+source("scripts/config/analysis_release.R")  # analysis_portable_manifest()
 
 cfdi_theme <- function(size = 11) {
   ggplot2::theme_classic(base_size = size, base_family = "Helvetica") +
@@ -237,6 +238,6 @@ cfdi_make_panels <- function(a, output) {
   )
   rownames(manifest) <- NULL
   if (nrow(manifest) != 12L || length(unique(manifest$panel)) != 4L) stop("Compact output must have exactly four panel groups.")
-  utils::write.csv(manifest, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(manifest), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   manifest
 }

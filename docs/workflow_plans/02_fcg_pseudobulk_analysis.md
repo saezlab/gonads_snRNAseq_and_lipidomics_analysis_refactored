@@ -8,11 +8,11 @@
 
 The December presentation reads the saved hepatocyte contrasts, GDX and
 proteomics comparisons and pathway scores. It also supplies the whole-hepatocyte
-effects in S19C and S20A. See the [saved-panel replay](saved_manuscript_panels.md).
+effects in S19C and S20B. See the [saved-panel replay](saved_manuscript_panels.md).
 
 [Workflow 18](18_fcg_gonad_chromosome.md) uses the same split scaled-expression
 files and matched hepatocyte metadata for the formal gonad × chromosome test
-in Figure S7D and Table S4.
+in Figure S6A and Table S4.
 
 [Workflow 19](19_manuscript_cohort_panels.md) uses the count-based adult
 FCG/GDX reference for S8A–B and Table S9. It uses the released whole-hepatocyte
@@ -20,11 +20,11 @@ gonad and chromosome t-statistics for Figures 2J–K and S9B. The eight-arm
 replacement analysis for S8C and Table S10 has its own GDX sample handoff.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-uses original FCG count libraries for receptor CPM in S6C and Table S8. The
-raw-count FCG and male GDX fits in S7F are shared with the S8A–B adult reference.
+uses original FCG count libraries for receptor CPM in S5C and Table S8. The
+raw-count FCG and male GDX fits in S7A are shared with the S8A–B adult reference.
 The [binding-site replay](19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
 combines the released hepatocyte contrast with the public liver ChIP peaks for
-Figure S7E and Table S7.
+Figure S6C and Table S7.
 
 The entry runs the complete body under both `source()` and `Rscript`; there is no
 CLI parser, source guard, validate-only mode or output-directory override. Existing
@@ -138,8 +138,26 @@ RNA FDR or both use different denominators.
 
 Each contrast names its groups in `scripts/config/contrasts.R`, first minus the
 rest; `makeContrastsAlt()` matches the names against the design columns, so the
-sign does not depend on sample order. Positive logFC means higher in the first
+sign does not depend on sample order. Positive `logFC` means higher in the first
 group.
+
+**The `logFC` column is not a log2 fold change** (established 24 December 2026).
+The fit runs on the Seurat `scale.data` layer written by
+[Workflow 01](01_data_preparation_qc.md), that is on each gene z-scored across
+the 215 pseudobulk profiles, so the coefficient is a difference of mean z-scores
+and its unit is one standard deviation of that gene across profiles. It keeps
+limma's column name, and the saved tables are unchanged, but every panel, table
+header, legend and sentence drawn from it says "difference (SD)" or "difference
+in standardized expression (SD units)". Checked over all 20,123 genes of
+`Testes vs Ovaries` / `Hepatocytes`: max |`logFC` − (mean z of Testes − mean z of
+Ovaries)| = 1.8 × 10⁻¹⁵. Direction, moderated t and FDR are unaffected and the
+gene calls stand; magnitude is not comparable with a fold change (Cyp2b9 reads
+−2.92 here against a voom log2 fold change of −8.30). The zonal matrix behind
+Tables S24 and S27 is on the same scale. The P14 fits of
+[Workflow 19](19_manuscript_cohort_panels.md) are *not*: they run `followup_voom`
+on counts and their `logFC` is a true log2 fold change, as are every `wx_*`,
+`gh_*` and `ca_*` column of [Workflow 25](25_gh_stat5_public_reanalysis.md) and
+every lipid `logFC` in the repository.
 
 1. `gonadal_type` -> `Testes vs Ovaries` (Testes minus Ovaries)
 2. `allosome_type` -> `XY vs XX` (XY minus XX)

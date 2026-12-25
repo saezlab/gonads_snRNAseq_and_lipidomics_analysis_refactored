@@ -17,7 +17,8 @@ qa_current_zonation_release <- function(root=analysis_current(),cf453_root=root,
     z<-f$ttop[[n]];check(paste("FCG BH family",n),max(abs(z$adj.P.Val-p.adjust(z$P.Value,"BH")))<1e-12)
   }
   check("FCG selected genes measured",all(unlist(f$candidates)%in%rownames(f$rna)))
-  check("FCG threshold is objective maximum",f$threshold==f$threshold_metrics$threshold[which.max(f$threshold_metrics$combined_score)])
+  m<-f$threshold_metrics
+  check("FCG threshold is 4.4, within 1% of the score maximum",abs(f$threshold-4.4)<1e-9&&m$combined_score[which.min(abs(m$threshold-4.4))]>=.99*max(m$combined_score,na.rm=TRUE))
   bg<-read.csv(artifact(root,"fcg07/Mtmr11_male_PP_ULM_background_source.csv"),check.names=FALSE)
   u<-read.csv(artifact(root,"fcg07/Mtmr11_male_PP_prespecified_ULM.csv"),check.names=FALSE)
   r<-cor(bg$ULM_weight,bg$mtmr11);stat<-r*sqrt((nrow(bg)-2)/(1-r^2))

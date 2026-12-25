@@ -8,7 +8,7 @@
 #' ⚠️ CRITICAL WORKFLOW ⚠️
 #' This is the most innovative analysis in the manuscript. MOFA integrates:
 #' - RNA expression (5 cell types)
-#' - Lipidomics (1,254 lipids)
+#' - Lipidomics (1,069 lipids; 1,254 before the 22 December 2026 deduplication)
 #' To identify coordinated multi-omic variation patterns.
 #'
 #' Key improvements:
@@ -83,6 +83,7 @@ source("scripts/core/multiomics.R")
 source("scripts/core/enrichment_analysis.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/visualization/heatmaps.R")
+source("scripts/core/pdf_output_checks.R")
 
 cat("\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
@@ -90,7 +91,7 @@ cat("FCG MULTI-OMIC INTEGRATION WITH MOFA - REFACTORED WORKFLOW\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
 cat("⚠️  CRITICAL WORKFLOW - Most innovative analysis in manuscript ⚠️\n\n")
-cat("This workflow integrates RNA (5 cell types) + Lipidomics (1,254 lipids)\n")
+cat("This workflow integrates RNA (5 cell types) + Lipidomics (1,069 lipids)\n")
 cat("to identify coordinated hormone-dependent multi-omic patterns.\n\n")
 
 # ==============================================================================
@@ -543,7 +544,9 @@ if (!is.null(model)) {
     # Create pheatmap version (simple heatmap)
     cat("Creating pheatmap version...\n")
     pdf("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf", width = 8, height = 6)
-    pheatmap(r2_per_factor,
+    # ComplexHeatmap, attached above, masks pheatmap() with a version that draws only when printed;
+    # unqualified, this call left a PDF without a page.
+    pheatmap::pheatmap(r2_per_factor,
              display_numbers = TRUE,
              angle_col = "315",
              legend_labels = c("0", "10", "20", "30", "40", "Variance\n\n"),
@@ -555,6 +558,9 @@ if (!is.null(model)) {
              color = colorRampPalette(c("white", "grey45"))(100),
              fontsize_number = 10)
     dev.off()
+    # This file was a valid PDF with no page from December 2025 to December 2026
+    # (05c6a89). Check the page is there before reporting it saved.
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/variance_explained_pheatmap.pdf\n\n")
 
     # Compute gonadal enrichment using decoupleR
@@ -614,6 +620,7 @@ if (!is.null(model)) {
                        cluster_cols = FALSE,
                        display_numbers = TRUE)
     dev.off()
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/gonadal_enrichment_pheatmap.pdf")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/gonadal_enrichment_pheatmap.pdf\n\n")
 
     # Create ComplexHeatmap combining R² + gonadal enrichment
@@ -682,6 +689,7 @@ if (!is.null(model)) {
         width = 10, height = 8)
     draw(ht, padding = unit(c(4, 4, 4, 4), "cm"))
     dev.off()
+    assert_pdf_has_page("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/mofa_variance_explained_with_gonadal_enrichment.pdf")
 
     cat("✓ ComplexHeatmap created successfully!\n")
     cat("  Saved: results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/factor_analysis/mofa_variance_explained_with_gonadal_enrichment.pdf\n\n")

@@ -22,7 +22,6 @@
     "historical_cf453_direct": "miscellaneous/older_results/cf453_diet_impact_figure6",
     "historical_cf453_rewiring": "miscellaneous/older_results/cf453_diet_rewiring_figure6",
     "historical_wf12": "miscellaneous/comparisons/wdsd_network_comparison",
-    "historical_wf13": "miscellaneous/comparisons/wd_crosscohort_robustness",
     "engine_fcg05": "scripts/core/engines/05_zonation_analysis_legacy.R",
     "engine_validation07": "scripts/core/engines/07_validation_experiments_legacy.R",
     "pseudobulk_csv_root": "data/RNA/pseudobulk_csv",
@@ -30,9 +29,9 @@
     "current_gdx_zonation_transport": "data/RNA/pseudobulk_csv/current_gdx_zonation/manifest.json",
     "current_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json",
     "wdsd_hepatocytes_transport": "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json",
+    "published_labels_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/published_labels_wdsd_zonation/manifest.json",
+    "published_labels_wdsd_hepatocytes_transport": "data/RNA/pseudobulk_csv/published_labels_wdsd_hepatocytes/manifest.json",
     "historical_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json",
-    "wd_cell_types_transport": "data/RNA/pseudobulk_csv/wd_cell_types/manifest.json",
-    "wd_zonation_transport": "data/RNA/pseudobulk_csv/wd_zonation/manifest.json",
     "legacy_results_root": "results/legacy",
     "archived_zonation_bundle": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116"
   },
@@ -56,10 +55,6 @@
     {
       "from": "results/wdsd_network_comparison",
       "to": "miscellaneous/comparisons/wdsd_network_comparison"
-    },
-    {
-      "from": "results/wd_crosscohort_robustness",
-      "to": "miscellaneous/comparisons/wd_crosscohort_robustness"
     },
     {
       "from": "data/RNA/fcg_zonation_pseudobulks.rds",

@@ -2,6 +2,29 @@
 
 Analysis code and results for the Four Core Genotypes mouse liver study, with independent validation and a standalone sex × diet × liver-zonation analysis.
 
+> ### Why the December 2026 revision branch is so large — read this first
+>
+> `james/revision-20261219` changes more than two thousand files. One defect is
+> responsible for most of it. On 21 December we found that **we had been counting
+> the same lipid more than once, and matching lipids between experiments by
+> name.** The curated exports carry one row per lipid *name*, so a single peak
+> detected as two adducts was two rows: 185 of the 1,254 FCG liver features were
+> duplicates or not lipids, and the matrix is now **1,069** (Western diet: 1,129
+> → **966**). Names are not stable between runs, so every cross-experiment
+> comparison in the paper had been joined on the wrong key.
+>
+> Fixing it meant re-running every analysis that reads a lipid, and everything
+> downstream of one. Two conclusions reversed; most numbers moved a little;
+> several became *stronger*, and one new result (Figure S3C) only became visible
+> once the lipidomes were matched properly.
+>
+> - [What was wrong, with the evidence and the full before/after table](docs/corrections/2026-12-21_duplicate_lipid_features.md)
+> - [Why the branch diverged, and how to check it without reading 333 commits](docs/handoffs/2026-12-23_why_this_branch_diverged.md)
+> - The new rules: [Workflow 49, deduplication within an experiment](docs/workflow_plans/49_lipid_feature_dedup.md) · [Workflow 50, matching between experiments](docs/workflow_plans/50_lipid_crosswalk.md)
+>
+> The data are untouched: peak detection, identification, normalisation and the
+> facility's names are the same files as before.
+
 ## Current analysis
 
 **The expanded-marker zonation analysis approved on 16 November 2026 is the default.** Its verified outputs are in the [manuscript-organized Results tree](results/README.md). Current FCG, gonadectomy and standard/Western-diet pseudobulk inputs are distributed under `data/RNA/pseudobulk_csv/` as numbered CSV parts, each strictly under 50 MB. Seurat/RNA RDS objects stay local and are excluded from Git. See [the CSV input guide](docs/PSEUDOBULK_CSV_INPUTS.md) and [the public input manifest](docs/provenance/current_input_manifest.csv).
@@ -63,9 +86,9 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | Lipid variance | `08_variance_analysis.R` | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/variance_analysis/` |
 | In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
-| FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2D and S7D and Table S4 in a fresh run |
-| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12B and S13A and Table S17 in a fresh run |
-| Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2C, 1J–L, S3A and Tables S3a–b from the published lipidomes |
+| FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S2C and S6A and Table S4 in a fresh run |
+| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S15B and S16C and Table S17 in a fresh run |
+| Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2A, 1J–L, S3B and Tables S3a–b from the published lipidomes |
 
 Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) needs external inputs; Xenium (10) downloads its six input files from BioImage Archive S-BIAD3448. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
 
@@ -73,10 +96,10 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 The saved-panel renderer reproduces the indexed layouts from the released data and model results. For Figure 6, index 6B–D under `6BE_revised` and 6E under `6BE_manuscript`. Both renderers export source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
-The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF, SVG and PNG for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
+The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
-outputs include Figure 4A, Figures S17B, S18A and S19A, Table S22 and the
+outputs include Figure 4A, Figures S18B, S18A and S19A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
@@ -85,13 +108,13 @@ Workflow 19's local assay replay links the original RNA-seq, sorted-cell
 lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
-The December phenotype, siRNA and sorting replays produce Figures S16B,
-S15C and S22C and the current Table S19. Figure 4B, the whole-section RNA FISH
+The December phenotype, siRNA and sorting replays produce Figures S14B,
+S17D and S22C and the current Table S19. Figure 4B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
-panels (Figure 4H–J, S22A, S22E–G) and Table S26 are produced by
+panels (Figure 4H–J, S22A, S23A–B, S23E) and Table S26 are produced by
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
-(Figure S11C–D and the knockdown component of Table S15) is
+(Figure S13A–B and the knockdown component of Table S15) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
 `--enzyme-kd-only`; the lipid-treatment lipidomics (Table S31) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
@@ -99,8 +122,8 @@ panels (Figure 4H–J, S22A, S22E–G) and Table S26 are produced by
 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 [Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
 fetched with `--fetch` and are not shipped. The chain-length enzyme panel
-(Figure S10A–C and the panel part of Table S15) is
-[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports. Workflow 07 supplies the knockdown component of Table S15 for S11C–D.
+(Figure S11A–C and the panel part of Table S15) is
+[Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports. Workflow 07 supplies the knockdown component of Table S15 for S13A–B.
 The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
@@ -111,7 +134,7 @@ The Figure 4A composition rescored without sex-biased zonation markers is
 for each supplementary table.
 [Replay commands and sources](PIPELINE.md#december-phenotype-sirna-and-sorting-replays)
 
-The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 120 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
+The diet cohort is analysed independently of the younger original cohort. Gene–lipid associations and illustrative gain/loss networks remain exploratory: no tested correlation passes the declared BH family, and all 108 class bootstrap intervals include zero. The current panel source tables document the thresholds and the estimates.
 
 ## Optional analyses and historical references
 

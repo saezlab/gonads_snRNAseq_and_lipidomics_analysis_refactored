@@ -1,0 +1,29 @@
+"cohort","comparison","prespecified_primary","contrasts","P1_min_class_ulm_r","P1_pass","P2_min_sign_kept","P2_pass","P3_max_new_opposite","P3_pass","survives"
+"CF453 (Figure 6)","IS_global vs pipeline",TRUE,5,0.886613994623068,FALSE,1,TRUE,0,TRUE,FALSE
+"Cyp2c38 KO (Figure 3)","IS_global vs pipeline",TRUE,4,0.665536818517088,FALSE,0.777777777777778,FALSE,2,FALSE,FALSE
+"Enzyme knockdown Exp2 (in vitro)","IS_global vs pipeline",TRUE,5,0.9410647169264,TRUE,1,TRUE,0,TRUE,TRUE
+"GDX vehicle (3 standards)","IS_global vs pipeline",TRUE,3,0.915330950721055,TRUE,1,TRUE,0,TRUE,TRUE
+"Lipid treatment Exp3 (in vitro)","IS_global vs pipeline",TRUE,6,0.891367451503331,FALSE,1,TRUE,0,TRUE,FALSE
+"Sorted hepatocytes Exp1","IS_global vs pipeline",TRUE,4,0.969790685734017,TRUE,1,TRUE,0,TRUE,TRUE
+"XX vs XO (Figure S2)","IS_global vs pipeline",TRUE,1,0.981811446124713,TRUE,1,TRUE,0,TRUE,TRUE
+"CF453 (Figure 6)","IS_classmatched vs pipeline",FALSE,5,0.66705623008484,FALSE,0.777777777777778,FALSE,0,TRUE,FALSE
+"CF453 (Figure 6)","IS_pooled vs pipeline",FALSE,5,0.978771302702083,TRUE,1,TRUE,0,TRUE,TRUE
+"Cyp2c38 KO (Figure 3)","IS_classmatched vs pipeline",FALSE,4,0.566660500567303,FALSE,1,TRUE,1,FALSE,FALSE
+"Cyp2c38 KO (Figure 3)","IS_pooled vs pipeline",FALSE,4,0.990174401396345,TRUE,1,TRUE,0,TRUE,TRUE
+"Enzyme knockdown Exp2 (in vitro)","facility_BMIS vs pipeline",FALSE,5,0.936106747077741,TRUE,1,TRUE,0,TRUE,TRUE
+"Enzyme knockdown Exp2 (in vitro)","IS_classmatched vs pipeline",FALSE,5,0.938710561841437,TRUE,1,TRUE,0,TRUE,TRUE
+"Enzyme knockdown Exp2 (in vitro)","IS_from_raw vs pipeline",FALSE,5,0.939930211532037,TRUE,1,TRUE,0,TRUE,TRUE
+"Enzyme knockdown Exp2 (in vitro)","IS_pooled vs pipeline",FALSE,5,0.951432909088453,TRUE,1,TRUE,0,TRUE,TRUE
+"GDX vehicle (3 standards)","IS_classmatched vs pipeline",FALSE,3,0.886859432514747,FALSE,1,TRUE,0,TRUE,FALSE
+"GDX vehicle (3 standards)","IS_pooled vs pipeline",FALSE,3,0.900465296524902,TRUE,1,TRUE,1,FALSE,FALSE
+"Lipid treatment Exp3 (in vitro)","facility_BMIS vs pipeline",FALSE,6,0.840484117167528,FALSE,1,TRUE,0,TRUE,FALSE
+"Lipid treatment Exp3 (in vitro)","IS_classmatched vs pipeline",FALSE,6,0.869266571193141,FALSE,0.9,FALSE,0,TRUE,FALSE
+"Lipid treatment Exp3 (in vitro)","IS_from_raw vs pipeline",FALSE,6,0.874702288348941,FALSE,1,TRUE,0,TRUE,FALSE
+"Lipid treatment Exp3 (in vitro)","IS_pooled vs pipeline",FALSE,6,0.900622532938346,TRUE,1,TRUE,0,TRUE,TRUE
+"Sorted hepatocytes Exp1","facility_BMIS vs pipeline",FALSE,4,0.971505335719719,TRUE,1,TRUE,0,TRUE,TRUE
+"Sorted hepatocytes Exp1","IS_classmatched vs pipeline",FALSE,4,0.80840023022683,FALSE,1,TRUE,0,TRUE,FALSE
+"Sorted hepatocytes Exp1","IS_from_raw vs pipeline",FALSE,4,0.972931572581262,TRUE,1,TRUE,0,TRUE,TRUE
+"Sorted hepatocytes Exp1","IS_pooled vs pipeline",FALSE,4,0.980021312377848,TRUE,1,TRUE,0,TRUE,TRUE
+"XX vs XO (Figure S2)","facility_BMIS vs pipeline",FALSE,1,0.988450610383452,TRUE,1,TRUE,0,TRUE,TRUE
+"XX vs XO (Figure S2)","IS_classmatched vs pipeline",FALSE,1,0.886192283931085,FALSE,0.928571428571429,FALSE,0,TRUE,FALSE
+"XX vs XO (Figure S2)","IS_pooled vs pipeline",FALSE,1,0.998563235908323,TRUE,1,TRUE,0,TRUE,TRUE

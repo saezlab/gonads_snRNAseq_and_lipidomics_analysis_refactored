@@ -75,12 +75,12 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
     ggplot2::geom_point(ggplot2::aes(shape = significant), position = jiggle, size = 1.25, stroke = .38) +
     ggrepel::geom_text_repel(ggplot2::aes(label = label), position = jiggle, seed = 1,
-      size = 6.1 / ggplot2::.pt, family = manuscript_panel_font, fontface = "italic", colour = "black",
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, fontface = "italic", colour = "black",
       min.segment.length = 0, segment.size = .2, box.padding = .15, max.overlaps = Inf) +
     ggplot2::scale_shape_manual(values = c(`TRUE` = 16, `FALSE` = 1), guide = "none") +
     ggplot2::scale_colour_manual(values = zone_colours, guide = "none") +
     ggplot2::scale_x_discrete(labels = c("Pericentral\nmarkers", "Periportal\nmarkers")) +
-    ggplot2::labs(x = NULL, y = expression(log[2] ~ "PC / PP"), title = sprintf("Marker genes (%d)", nrow(markers))) +
+    ggplot2::labs(x = NULL, y = "log2 PC / PP", title = sprintf("Marker genes (%d)", nrow(markers))) +
     theme + ggplot2::theme(axis.ticks.x = ggplot2::element_blank())
 
   facs <- rna[!is.na(rna$ref_lfc), ]
@@ -102,9 +102,9 @@ sorted_qc_panel <- function(metabolites, paths) {
     ggplot2::geom_point(size = .38, stroke = 0) +
     ggplot2::geom_abline(slope = benchmark$slope, intercept = 0, linewidth = .36) +
     ggplot2::annotate("text", x = -Inf, y = Inf, label = annotation, hjust = -.08, vjust = 1.18, lineheight = 1,
-      family = manuscript_panel_font, size = 6.6 / ggplot2::.pt) +
+      family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::scale_colour_manual(values = c(other = "grey81", zone_colours), guide = "none") +
-    ggplot2::labs(x = expression("FACS" ~ log[2] ~ "PC / PP"), y = expression("Sorted" ~ log[2] ~ "PC / PP"),
+    ggplot2::labs(x = "FACS log2 PC / PP", y = "Sorted log2 PC / PP",
       title = "FACS benchmark (Ben-Moshe et al.)") + theme
 
   shown <- c("Glutamine", "Cholic acid", "Taurocholic acid")
@@ -117,6 +117,9 @@ sorted_qc_panel <- function(metabolites, paths) {
   effects$label_y <- max(pairs$logFC) + .10 * diff(range(pairs$logFC))
   effects$label <- paste0(effects$n_PC_higher, "/", length(unique(pairs$mouse)))
   palette <- get_color_palette("gonadal")
+  # The sexes are named in their colours in the empty space over glutamine; a legend below cost the panel 8 mm.
+  sexes <- data.frame(sex = c("Female", "Male"), y = c(4.6, 3.95))
+  stopifnot("A glutamine point reaches the sex names of S22C" = max(pairs$logFC[pairs$feature == "Glutamine"]) < 3)
   metabolite_plot <- ggplot2::ggplot(pairs, ggplot2::aes(feature, logFC)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25) +
     ggplot2::geom_crossbar(data = effects,
@@ -124,16 +127,19 @@ sorted_qc_panel <- function(metabolites, paths) {
       width = .53, linewidth = .27) +
     ggplot2::geom_point(ggplot2::aes(colour = sex),
       position = ggplot2::position_jitter(width = .13, height = 0, seed = 1), size = 1.2) +
-    ggplot2::geom_text(data = effects, ggplot2::aes(y = label_y, label = label), size = 6.7 / ggplot2::.pt,
+    ggplot2::geom_text(data = effects, ggplot2::aes(y = label_y, label = label), size = 7 / ggplot2::.pt,
+      family = manuscript_panel_font) +
+    ggplot2::geom_text(data = sexes, ggplot2::aes(x = 1, y = y, label = sex, colour = sex), size = 7 / ggplot2::.pt,
       family = manuscript_panel_font) +
     ggplot2::scale_x_discrete(labels = c("Glutamine", "Cholic\nacid", "Taurocholic\nacid")) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]]), name = NULL) +
-    ggplot2::labs(x = NULL, y = expression(log[2] ~ "PC / PP"), title = "Zonal metabolites") +
-    theme + ggplot2::theme(legend.position = "bottom", axis.ticks.x = ggplot2::element_blank())
+    ggplot2::labs(x = NULL, y = "log2 PC / PP", title = "Zonal metabolites") +
+    theme + ggplot2::theme(legend.position = "none", axis.ticks.x = ggplot2::element_blank())
 
   message("S22C: ", nrow(markers), " zonation markers and ", benchmark$zonated_genes,
     " clearly zonated FACS matches.")
-  plot <- patchwork::wrap_plots(marker_plot, facs_plot, metabolite_plot, nrow = 1, widths = c(1, 1.32, 1.17))
+  plot <- patchwork::wrap_plots(marker_plot, facs_plot, metabolite_plot, nrow = 1, widths = c(1, 1.32, 1.17)) +
+    patchwork::plot_annotation(theme = ggplot2::theme(plot.margin = ggplot2::margin()))  # each plot has its own margin
   msp_panel(plot, c(list(rna_fits = rna, markers = markers, marker_summary = marker_summary,
-    facs_points = facs, facs_summary = benchmark, plotted_metabolites = pairs), metabolites), 174, 65)
+    facs_points = facs, facs_summary = benchmark, plotted_metabolites = pairs), metabolites), 174, 56)
 }

@@ -260,3 +260,4 @@ if (all_tests_pass) {
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("\n")
+if (!all_tests_pass) quit(status = 1, save = "no")

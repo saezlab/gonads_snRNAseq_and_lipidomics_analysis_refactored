@@ -23,7 +23,7 @@
 #
 # Decomposition of lipid gonadal sex bias (lipidomics limma, "Testes vs
 # Ovaries" t, positive = male-biased; results/current/01_.../lipidomic/
-# ttop_full_list.RData, 1,254 species) by the acyl chains each species carries.
+# ttop_full_list.RData, 1,069 species) by the acyl chains each species carries.
 # CHAIN PARSING: chains are read from molecular-species names only, i.e. names
 # that resolve >= 2 chains, separated by "_" (glycero(phospho)lipids, BMP, TG,
 # 4-chain CL) or "/" (sphingolipids: sphingoid base / N-acyl). For sphingolipid
@@ -44,7 +44,8 @@
 # (signed-rank vs 0, BH FDR < 0.05), grey = not significant; right: n species /
 # n classes.
 # Writes figure_source_data/FigS11AB_acyl_chain_sex_bias.csv (all chains/sets).
-# NOTE (numbers, "any position", computed): 863 of 1,254 species chain-resolved
+# NOTE (numbers, "any position", computed; 22 Dec 2026 deduplicated: 798 of 1,069 chain-resolved,
+# 152 single-chain, 119 without; 22:1 n = 26, 9 classes, median t = +8.55). Before: 863 of 1,254 species chain-resolved
 # (170 single-chain and 221 without chain information excluded).
 # 22:1: n = 27, 9 classes, median t = +8.42 (as in the Results); rank-sum vs
 # other chain-resolved species p = 3.7e-7 (Results 2.7e-7; signed-rank vs 0
@@ -73,7 +74,7 @@ e_s5d <- new.env()
 load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5d)
 lip_s5d <- e_s5d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5d)
-stopifnot(nrow(lip_s5d) == 1254, !anyDuplicated(lip_s5d$ID))
+stopifnot(nrow(lip_s5d) == 1069, !anyDuplicated(lip_s5d$ID))  # 1,254 before the 22 Dec 2026 deduplication
 
 ## ---- chain parsing ----
 sl_s5d <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
@@ -219,7 +220,10 @@ e_s5e <- new.env()
 load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5e)
 lip_s5e <- e_s5e$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5e)
-stopifnot(nrow(lip_s5e) == 1254)
+# 23 December 2026: 1,254 was the FCG lipidome before the 22 December deduplication
+# (Workflow 49). ttop_full_list "Testes vs Ovaries" now holds 1,069, so this guard was
+# failing the run rather than catching a change.
+stopifnot(nrow(lip_s5e) == 1069)
 
 sl_s5e <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 lip_s5e$cls <- sub("\\(.*$", "", lip_s5e$ID)

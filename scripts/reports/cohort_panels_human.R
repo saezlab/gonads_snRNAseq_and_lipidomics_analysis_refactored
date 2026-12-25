@@ -1,6 +1,25 @@
-# Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S9, S21, Table S14).
+# Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S8, Table S14).
 human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
 human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
+# The pages of the two main-figure panels, 2I and 2J, are the slots FCGL_Fig2.ai gives them rather
+# than round numbers of millimetres. The artwork placed both links above 100% - 2I at 104.171% and
+# 2J at 102.416% - so a 7 pt label printed at 7.29 and 7.17 pt and a 6.4 pt tick at 6.67 and 6.55 pt,
+# and nothing in either panel was the size this file sets. James, 25 December 2026: "the key is to
+# have >7pt font and sufficient white space between panels", and, asked whether to redraw at slot
+# size or let the artwork scale, "redraw". Each page is therefore drawn at the slot and placed at
+# 100%, which GROWS the page (2I from 121 x 175 to 126 x 182 pt, 2J from 114 x 175 to 117 x 179)
+# while the printed panel stays exactly where and how big it was: the type comes down to the size
+# written here and the drawing area gains the difference, so both panels end with more air, not less.
+# Slots from results/figure_panels/main_figure_layout.csv (rows Fig2I and Fig2J), measured from the
+# artwork on 25 December 2026: 126.0472 x 182.2996 pt and 116.7539 x 179.2275 pt. The PDF device cuts
+# a page down to whole points, so each is rounded to the nearest point.
+HUMAN_SLOT_2I_PT <- c(width = 126.0472, height = 182.2996)
+HUMAN_SLOT_2J_PT <- c(width = 116.7539, height = 179.2275)
+HUMAN_PAGE_2I_PT <- round(HUMAN_SLOT_2I_PT)
+HUMAN_PAGE_2J_PT <- round(HUMAN_SLOT_2J_PT)
+stopifnot("A Figure 2 page has drifted more than half a point from its slot in FCGL_Fig2.ai" =
+  all(abs(c(HUMAN_PAGE_2I_PT - HUMAN_SLOT_2I_PT, HUMAN_PAGE_2J_PT - HUMAN_SLOT_2J_PT)) < .5))
+
 human_compare_contrasts <- c(zonation = "portal_vs_Central", sex_overall = "testes_vs_ova",
   zonation_in_f = "portalova_vs_centralova", zonation_in_m = "portaltestes_vs_centraltestes",
   sex_in_pc = "centraltestes_vs_centralova", sex_in_pp = "portaltestes_vs_portalova",
@@ -82,9 +101,9 @@ human_donor_fit <- function(bundle, roster, run, min_cells = 20L) {
   design <- followup_cell_design(group)
   y <- edgeR::DGEList(counts[, keep, drop = FALSE])
   y <- edgeR::calcNormFactors(y[edgeR::filterByExpr(y, group = group), , keep.lib.sizes = FALSE], method = "TMM")
-  v <- limma::voom(y, design)
+  v <- limma::voom(y, design, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
-  v <- limma::voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation)
+  v <- limma::voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation, adaptive.span = FALSE)
   dc <- limma::duplicateCorrelation(v, design, block = md$donor_id)
   linear <- limma::lmFit(v, design, block = md$donor_id, correlation = dc$consensus.correlation)
   cm <- limma::makeContrasts(sex_overall = (M.PC + M.PP - F.PC - F.PP) / 2,
@@ -199,6 +218,18 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
   if (!zonal && !is.null(age_test)) {
     test <- age_test[age_test$contrast == "sex_overall", ]
     stopifnot(nrow(test) == 1L)
+    # 2I shares the bottom row of Figure 2 with the scripted 2H, which came out larger than the
+    # schematic it replaced, so the row was crowded. 2I was set 5 mm narrower for it; from 25
+    # December 2026 the page is FCGL_Fig2.ai's slot instead (HUMAN_PAGE_2I_PT below), which is
+    # 126 x 182 pt, i.e. 5 pt wider and 7 pt taller than the 43 x 62 mm page it replaces.
+    # The left-hand p label is centred on the first category and the panel clips it: at 121 pt
+    # "p = 1.3e-07" printed 35.5 pt wide at 7 pt and started 1.7 pt inside the y axis (measured
+    # 24 December 2026), so the half-category held 18.6 pt of it. The extra 5 pt of page all go to
+    # the plotting region, which is 2.5 pt more each side of the two categories, so the clearance
+    # is now 19.9 pt. The guard is left at the old 37.2 pt, which is the conservative direction:
+    # a longer wording still fails here rather than being clipped in the figure.
+    stopifnot("A p label of Figure 2I is too wide for its half-category" =
+      max(msp_width_pt(sub("^italic\\(p\\) == \"(.*)\"$", "p = \\1", d$p_label), 7)) < 37.2)
     top <- max(d$conf_high) + .022
     plot <- plot + ggplot2::annotate("segment", x = c(1, 1, 2), xend = c(2, 1, 2), y = top, yend = c(top, top - .006, top - .006),
         linewidth = .3, colour = "black") +
@@ -206,7 +237,11 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
         parse = TRUE, family = manuscript_panel_font, size = 7 / ggplot2::.pt)
     d <- list(points = d, age_difference = test)
   }
-  msp_panel(plot, d, if (zonal) 92 else 48, 62)
+  # S9A, the same plot without the McNemar bracket, keeps 48 x 62 mm, and the zonal S9D 92 x 62 mm:
+  # Figure S9 is assembled by the supplementary packer, which does not scale a panel. Only 2I takes
+  # the main-figure slot.
+  if (zonal || is.null(age_test)) return(msp_panel(plot, d, if (zonal) 92 else 48, 62))
+  msp_panel(plot, d, msp_page_mm(HUMAN_PAGE_2I_PT[["width"]]), msp_page_mm(HUMAN_PAGE_2I_PT[["height"]]))
 }
 
 # by_sex_type = TRUE (Fig. 2J): sex type on x, donor age as fill (the 2I age colours).
@@ -217,17 +252,40 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
   d$comparison <- factor(d$contrast, c("fcg_gonadal", "fcg_chromosomal"), c("Gonadal", "Chromosomal"))
   if (by_sex_type) {
     plot <- ggplot2::ggplot(d, ggplot2::aes(comparison, spearman_rho, fill = age)) +
-      ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
-      ggplot2::geom_col(width = .63, position = ggplot2::position_dodge(.63)) +
+      # Every rho here is positive, so the y scale starts at zero and this zero line
+      # lands exactly on axis.line.x.bottom. Drawn at .26 it printed the x axis at
+      # 0.555 pt against the left spine's 0.199 - 2.8x, and visibly heavier at 300 dpi.
+      # Tie it to the axis constant so the two strokes stay one weight
+      # (James, 23 December 2026, after 1B, 1C and 1D).
+      ggplot2::geom_hline(yintercept = 0, linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)) +
+      ggplot2::geom_col(width = .80, position = ggplot2::position_dodge(.80)) +
       ggplot2::geom_text(ggplot2::aes(label = sprintf("%.2f", spearman_rho),
-        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.63),
+        vjust = ifelse(spearman_rho >= 0, -.45, 1.25)), position = ggplot2::position_dodge(.80),
         family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
-      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = .20)) +
+      # The axis starts at zero; a negative correlation would still get room below it.
+      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(if (any(d$spearman_rho < 0)) .20 else 0, .12))) +
+      # 2J sits between 2I and 2K in the bottom row of Figure 2, which the scripted 2H crowded.
+      # Its width is set by the two sex-type names under the bars, not by the bars, so the page can
+      # only come in if the two categories are pulled together: the default discrete padding of .6
+      # category widths at each end is cut to .5, which still leaves .1 (about 4 pt) between the
+      # outer bar edge and the axis end. The page was 3 mm narrower for it; from 25 December 2026 it
+      # is the artwork's slot, 117 x 179 pt, which is 3 pt wider again, so the names have more room
+      # than when the expansion was cut, not less.
+      ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
       msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
         legend.title = ggplot2::element_text(hjust = .5))
-    return(msp_panel(plot, d, 43.5, 62))
+    # Measured 24 December 2026 at 40.5 mm (114 pt): the two names are centred 37.9 pt apart and
+    # print 22.7 pt ("Gonadal") and 37.3 pt ("Chromosomal") by msp_width_pt at the 6.4 pt tick size,
+    # which leaves 2.9 pt between them on the page. They touch once the two widths sum to about
+    # 64.9 pt, so a renamed category fails here rather than running into its neighbour. The slot
+    # page of 117 pt spreads the two centres a further 1.5 pt apart, so the test is now a little
+    # conservative, which is the right direction for a guard.
+    stopifnot("The Figure 2J sex-type names no longer fit side by side" =
+      sum(vapply(levels(d$comparison), msp_width_pt, numeric(1), 6.4)) < 63.5)
+    return(msp_panel(plot, d, msp_page_mm(HUMAN_PAGE_2J_PT[["width"]]),
+      msp_page_mm(HUMAN_PAGE_2J_PT[["height"]])))
   }
   plot <- ggplot2::ggplot(d, ggplot2::aes(age, spearman_rho, fill = comparison)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .26) +
@@ -269,14 +327,15 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
     ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-value)") else
         msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-value)"),
-      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() + msp_plain_strips()
+      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() +
+      (if (by_age) msp_plain_strips(10, "bold") else msp_plain_strips())
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {
     bar <- human_correlation_plot(summary)
     plot <- patchwork::wrap_plots(plot, bar$plot, widths = c(2.2, 1))
     plot_data$correlations_by_age <- bar$data$points
   }
-  msp_panel(plot, plot_data, if (by_age) 86 else 155, 62)
+  msp_panel(plot, plot_data, if (by_age) 72 else 155, 62)
 }
 
 human_zone_composition <- function(cells, roster) {
@@ -301,10 +360,10 @@ human_zone_composition <- function(cells, roster) {
 }
 
 human_cohort_panels <- function(input, panels, overrides = character()) {
-  need_model <- any(panels != "S21A")
+  need_model <- any(panels != "S9C")
   needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
     orthologs = "human_rahman_orthologs_resolved.csv") else character()
-  if ("S21A" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
+  if ("S9C" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
   donor_export <- "human_rahman_fitted_donors.csv"
   if (file.exists(file.path(input, donor_export))) needed <- c(needed, donors = donor_export)
   paths <- cohort_paths(input, needed, overrides)
@@ -318,14 +377,14 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(), provenance = provenance,
     title = "Human GSE210077 and FCG cross-species comparison",
     section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    panel_sections = list(S21A = "04_pericentral_and_periportal_hepatocyte_bias",
-      S21B = "04_pericentral_and_periportal_hepatocyte_bias"),
+    panel_sections = list(S9C = "04_pericentral_and_periportal_hepatocyte_bias",
+      S9D = "04_pericentral_and_periportal_hepatocyte_bias"),
     description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
-      "The human models use donor-by-zone counts and donor blocking. S21A uses assigned hepatocyte nuclei."))
-  if ("S21A" %in% panels) {
+      "The human models use donor-by-zone counts and donor blocking. S9C uses assigned hepatocyte nuclei."))
+  if ("S9C" %in% panels) {
     cells <- cohort_csv(paths[["cells"]])
     if (check_handoff) human_check_handoff_counts(roster, cells, from_nuclei = TRUE)
-    out$panels[["S21A"]] <- human_zone_composition(cells, roster)
+    out$panels[["S9C"]] <- human_zone_composition(cells, roster)
   }
   if (need_model) {
     input <- readRDS(paths[["pseudobulk"]])
@@ -349,10 +408,10 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
     out$tables <- list(TableS14_matched_gene_statistics = pairs, TableS14_concordance_summary = summary,
       TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
       TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")), TableS14_age_comparison = age_test)
-    for (p in setdiff(panels, "S21A")) out$panels[[p]] <- switch(p,
+    for (p in setdiff(panels, "S9C")) out$panels[[p]] <- switch(p,
       `2I` = human_agreement_plot(summary, age_test = age_test), `2J` = human_correlation_plot(summary, by_sex_type = TRUE),
       `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
-      S9B = human_scatter_plot(pairs, summary, "S9B"), S21B = human_agreement_plot(summary, zonal = TRUE))
+      S9B = human_scatter_plot(pairs, summary, "S9B"), S9D = human_agreement_plot(summary, zonal = TRUE))
   }
   out
 }

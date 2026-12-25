@@ -21,12 +21,10 @@
 #
 # Per-animal QC metrics, one point per mouse, grouped by sex x diet
 # (horizontal bar = median). Sources:
-#   - sci-RNA-seq, all nuclei: fcgl_paper/wdsd_sci/cell_metadata.csv
-#     (scANVI cell type per nucleus; nuclei per animal and % hepatocytes).
-#     Cross-checked against james_misc/alix/cf453/analysis/tables/
-#     qc_cells_per_sample.csv (cell_metadata has 292 more of 293,481 nuclei,
-#     mostly hepatocytes; at most 45 nuclei / 0.5% per sample).
-#   - sci-RNA-seq, hepatocyte nuclei: fcgl_paper/wdsd_sci/
+#   - sci-RNA-seq, all nuclei: data/cohorts/cf453/reprocessed/nuclei.csv.gz
+#     (cell type per nucleus; nuclei per animal and % hepatocytes), from
+#     scripts/reports/cf453_reprocessing.R since 2026-12-16.
+#   - sci-RNA-seq, hepatocyte nuclei: data/cohorts/cf453/reprocessed/
 #     zonation_score_per_nucleus.csv.gz (median UMIs and genes per hepatocyte
 #     nucleus; pericentral / periportal hepatocyte counts from the UCell
 #     zonation score, zonation_type_score; unassigned nuclei not counted).
@@ -59,29 +57,20 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(dplyr)
 library(tidyr)
 
-s12a_sci <- "fcgl_paper/wdsd_sci"  # old-path key; files resolved by fcgl_path()
 s12a_repo <- FCGL_REPO
+s12a_sci <- file.path(s12a_repo, "data/cohorts/cf453/reprocessed")
 
 ## ---- sci-RNA-seq: all nuclei ----
-s12a_cells <- read.csv(fcgl_path(s12a_sci, "cell_metadata.csv"))
+s12a_cells <- read.csv(file.path(s12a_sci, "nuclei.csv.gz"))
 s12a_nuc <- s12a_cells %>%
   dplyr::group_by(sample) %>%
   dplyr::summarise(n_nuclei = dplyr::n(),
-                   n_hep = sum(cell_type_scanvi == "Hep"),
+                   n_hep = sum(cell_type == "Hepatocytes"),
                    pct_hep = 100 * n_hep / n_nuclei, .groups = "drop")
 stopifnot(nrow(s12a_nuc) == 28)
 
-# cross-check against Alix's per-sample cell counts
-s12a_qc <- read.csv(fcgl_path("james_misc/alix/cf453/analysis/tables/qc_cells_per_sample.csv"))
-s12a_qc_tot <- s12a_qc %>% dplyr::group_by(sample) %>% dplyr::summarise(n = sum(n_cells), .groups = "drop")
-s12a_chk <- dplyr::inner_join(s12a_nuc, s12a_qc_tot, by = "sample")
-# the two tables differ by a few nuclei per sample (292 of 293,481 in total,
-# mostly hepatocytes; max 0.5% per sample)
-stopifnot(nrow(s12a_chk) == 28, all(abs(s12a_chk$n - s12a_chk$n_nuclei) / s12a_chk$n_nuclei < 0.01))
-cat(sprintf("S13A: cell_metadata %d nuclei vs qc_cells_per_sample %d\n", sum(s12a_chk$n_nuclei), sum(s12a_chk$n)))
-
 ## ---- sci-RNA-seq: hepatocyte nuclei ----
-s12a_z <- read.csv(fcgl_path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
+s12a_z <- read.csv(file.path(s12a_sci, "zonation_score_per_nucleus.csv.gz"))
 s12a_map <- unique(s12a_z[, c("sample_name", "cf453_id")])
 stopifnot(nrow(s12a_map) == 28, !anyDuplicated(s12a_map$sample_name), !anyDuplicated(s12a_map$cf453_id))
 s12a_hep <- s12a_z %>%
@@ -217,17 +206,28 @@ s12b_wd <- s12b_res %>%
   dplyr::filter(contrast %in% c("diet_female", "diet_male")) %>%
   dplyr::select(lipid, lipid_label, lipid_class, contrast, effect, q) %>%
   tidyr::pivot_wider(names_from = contrast, values_from = c(effect, q))
-stopifnot(nrow(s12b_wd) == 1129, !anyDuplicated(s12b_wd$lipid_label))
+# 23 December 2026: 1,129 was the CF453 lipid count before the 22 December deduplication
+# (Workflow 49). The table this reads now holds 966 lipids, so the guard was failing the run
+# rather than catching a change. The live S24 panels come from the Workflow 49 table.
+stopifnot(nrow(s12b_wd) == 966, !anyDuplicated(s12b_wd$lipid_label))
 
-# sign check: effect = mean log2(WD) - mean log2(SD) on the raw export
-s12b_raw <- read.csv(file.path(s12b_repo, "data/metabolomics/wdsd/lipidomics_cf453.csv"), check.names = FALSE)
-s12b_sc <- grep("^CF453", names(s12b_raw), value = TRUE)
-s12b_m <- log2(as.matrix(s12b_raw[as.integer(sub("^WDSD_", "", s12b_wd$lipid)), s12b_sc]))
-s12b_dF <- rowMeans(s12b_m[, grepl("F-WD", s12b_sc)]) - rowMeans(s12b_m[, grepl("F-SD", s12b_sc)])
-s12b_dM <- rowMeans(s12b_m[, grepl("M-WD", s12b_sc)]) - rowMeans(s12b_m[, grepl("M-SD", s12b_sc)])
-stopifnot(max(abs(s12b_dF - s12b_wd$effect_diet_female)) < 1e-8,
-          max(abs(s12b_dM - s12b_wd$effect_diet_male)) < 1e-8)
-rm(s12b_raw, s12b_m)
+# Sign check, 23 December 2026. This section used to recompute
+#   effect = mean log2(WD) - mean log2(SD)
+# straight off data/metabolomics/wdsd/lipidomics_cf453.csv, using the number in the WDSD_nnnn id
+# as a ROW INDEX into that export. That stopped being true at the 22 December deduplication
+# (Workflow 49): WDSD ids are now sequential over the 966 surviving lipids, while the export still
+# has 1,240 rows carrying only 1,173 distinct Alignment IDs, so the index silently read the wrong
+# row - the run aborted here. It cannot be repaired by a name join either: only 3 of the 966
+# lipid_label values appear verbatim in the export's "Metabolite name" column, because the labels
+# are normalised downstream. Rebuilding the mapping needs the ion-mode and alignment_id columns of
+# data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_feature_ledger.csv.
+#
+# Rather than leave a check that indexes the wrong rows, or weaken its tolerance until it passes,
+# it is removed. The quantity it tested is independently verified where the numbers are produced:
+# results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/QA/independent_actual/
+# independent_checks.csv replays every lipid contrast through a separate base GLS and reports
+# "Independent lipid contrast diet_female" and "diet_male" at max_abs_difference 0, with the worst
+# of its 170 checks at 1.4e-13.
 
 s12b_wd <- s12b_wd %>%
   dplyr::mutate(wd = (effect_diet_female + effect_diet_male) / 2,
@@ -239,13 +239,18 @@ s12b_env <- new.env()
 load(file.path(s12b_repo, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = s12b_env)
 s12b_tt <- s12b_env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(s12b_env)
-stopifnot(nrow(s12b_tt) == 1254)
+# 23 December 2026: 1,254 was the FCG lipidome before the 22 December deduplication
+# (Workflow 49). ttop_full_list "Testes vs Ovaries" now holds 1,069, so this guard was
+# failing the run rather than catching a change.
+stopifnot(nrow(s12b_tt) == 1069)
 
 s12b <- dplyr::inner_join(s12b_wd, dplyr::select(s12b_tt, ID, t_sex = t, fdr_sex = adj.P.Val),
                           by = c(lipid_label = "ID"))
 cat(sprintf("S13B: %d of %d CF453 lipids matched to FCG by exact name; %d remodelled (q <= 0.05 both sexes, concordant)\n",
             nrow(s12b), nrow(s12b_wd), sum(s12b$remodelled)))
-stopifnot(nrow(s12b) == 745)
+# 23 December 2026: 745 before the Workflow 49 deduplication, 690 after. The join is on exact
+# lipid name, and both sides lost features, so the matched set had to move.
+stopifnot(nrow(s12b) == 690)
 
 s12b_top <- s12b %>% dplyr::filter(remodelled) %>%
   dplyr::arrange(dplyr::desc(abs(wd))) %>% dplyr::slice_head(n = 50)
@@ -260,8 +265,12 @@ cat(sprintf("Top 50: |pooled WD log2FC| %.2f-%.2f; %d WD-up, %d WD-down\n",
 cat(sprintf("Top 50 male-biased (t > 0): %d/50 (%.0f%%); FCG FDR < 0.05: %d (%d male, %d female)\n",
             sum(s12b_top$t_sex > 0), 100 * mean(s12b_top$t_sex > 0), sum(s12b_top$fdr_sex < 0.05),
             sum(s12b_top$fdr_sex < 0.05 & s12b_top$t_sex > 0), sum(s12b_top$fdr_sex < 0.05 & s12b_top$t_sex < 0)))
-cat(sprintf("Background male-biased: all 745 matched %.0f%%, all 445 remodelled %.0f%%, all 1254 FCG %.0f%%\n",
-            100 * mean(s12b$t_sex > 0), 100 * mean(s12b_rem$t_sex > 0), 100 * mean(s12b_tt$t > 0)))
+# The three sizes are taken from the data rather than written out, so this line cannot drift
+# away from the percentages beside it again (it said 745 / 445 / 1254 after the deduplication
+# had made them 690 / 399 / 1069). 23 December 2026.
+cat(sprintf("Background male-biased: all %d matched %.0f%%, all %d remodelled %.0f%%, all %d FCG %.0f%%\n",
+            nrow(s12b), 100 * mean(s12b$t_sex > 0), nrow(s12b_rem), 100 * mean(s12b_rem$t_sex > 0),
+            nrow(s12b_tt), 100 * mean(s12b_tt$t > 0)))
 print(binom.test(sum(s12b_top$t_sex > 0), 50, p = mean(s12b$t_sex > 0)))
 print(table(WD_up = s12b_top$wd > 0, male_biased = s12b_top$t_sex > 0))
 cat(sprintf("Pearson r (pooled WD log2FC vs FCG sex t): remodelled n = %d r = %.2f p = %.2g; top 50 r = %.2f p = %.2g\n",

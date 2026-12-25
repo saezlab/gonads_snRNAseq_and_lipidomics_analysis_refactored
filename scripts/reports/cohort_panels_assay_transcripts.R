@@ -30,7 +30,9 @@ assay_april_efficiency <- function(input, genes) {
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
-  assay_scaled_box(points, tests, colours[genes], "Gene expression\n(max-normalised)", 44, 42)
+  single <- length(genes) == 1L
+  assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
+    if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
@@ -83,6 +85,75 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
+# Figure S10F: how deep the two enzyme knockdowns of Figure S10G actually went, in the format
+# of Figure 3E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
+# library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
+# Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
+# expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
+# csb334_elovl_arm_depletion.R). Sample labels elsewhere keep the name as ordered.
+# Colour: red is the female-biased enzyme and blue the male-biased one, which is what red
+# and blue mean throughout this paper. In FCG hepatocytes Cers6 has gonadal t -9.61 and
+# Elovl1 +5.48, both null on chromosomal sex (Table S3), so the colour is each enzyme's own
+# sex bias rather than a label for two genes (James, 20 December 2026: "are cers6 and elovl1
+# sex biased in their expression? if so, you can make them red and blue").
+assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl3")) {
+  counts <- input$counts
+  condition <- input$metadata$condition
+  cpm <- t(t(counts) / colSums(counts)) * 1e6
+  points <- dplyr::bind_rows(lapply(names(genes), function(gene) {
+    row <- which(input$gene == gene)
+    stopifnot(length(row) == 1L)
+    selected <- condition %in% c("Neg2", genes[[gene]])
+    stopifnot(sum(selected) == 8L)
+    values <- as.numeric(cpm[row, selected])
+    data.frame(sample = colnames(counts)[selected], facet = factor(gene, levels = names(genes)),
+      arm = condition[selected],
+      group = factor(ifelse(condition[selected] == "Neg2", "Ctrl", "KD"), levels = c("Ctrl", "KD")),
+      cpm = values, scaled = values / max(values))
+  }))
+  tests <- points |>
+    dplyr::group_by(facet) |>
+    dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
+    dplyr::mutate(label = sprintf("p = %.2f", p_value))
+  colours <- c(Cers6 = unname(GONADAL_COLORS[["Ovaries"]]), Elovl1 = unname(GONADAL_COLORS[["Testes"]]))
+  ## Rotated on 20 December 2026 (James: "please rotate B and F so they are longer than they
+  ## are wide ... with the groups down the left and the gene expression along the bottom"),
+  ## so this panel reads sideways: Ctrl and KD are rows, expression runs along
+  ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
+  ## than through assay_scaled_box() because that helper draws every other dosage panel in the
+  ## paper (3E, S16B, S17C, S17A, S14A, 5E) and none of those was asked to turn.
+  colours <- colours[names(genes)]
+  p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
+    sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
+  strips <- stats::setNames(sprintf("<span style='color:%s'>***%s***</span>", colours, names(colours)),
+    names(colours))
+  points$row <- factor(points$group, levels = rev(levels(points$group)))  # Ctrl on top
+  bracket_x <- 1.12
+  bracket <- data.frame(facet = rep(tests$facet, each = 4L),
+    x = rep(bracket_x + c(-0.05, 0, 0, -0.05), nrow(tests)), y = rep(c(1, 1, 2, 2), nrow(tests)))
+  labels <- data.frame(facet = tests$facet, x = bracket_x + 0.06, y = 1.5, label = p_label)
+  plot <- ggplot2::ggplot(points, ggplot2::aes(scaled, row, fill = facet)) +
+    ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2,
+      orientation = "y") +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0, height = .08, seed = 1L),
+      shape = 16, size = 1) +
+    ggplot2::geom_path(data = bracket, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE,
+      linewidth = .2) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label), inherit.aes = FALSE,
+      parse = TRUE, hjust = 0, family = manuscript_panel_font, size = 7, size.unit = "pt") +
+    ggplot2::scale_x_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
+    ggplot2::coord_cartesian(xlim = c(0, 1.78), clip = "off") +
+    ggplot2::facet_wrap(ggplot2::vars(facet), ncol = 1,
+      labeller = ggplot2::as_labeller(strips)) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::labs(x = "Gene expression\n(max-normalised)", y = NULL) +
+    msp_theme() +
+    ggplot2::theme(strip.background = ggplot2::element_blank(),
+      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(0, 0, 1, 0, "mm")),
+      panel.spacing.y = grid::unit(2, "mm"))
+  msp_panel(plot, list(points = points, tests = tests), 47, 62)
+}
+
 assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
   header <- strsplit(readLines(path, n = 1L, warn = FALSE), "\t", fixed = TRUE)[[1L]]
   input <- utils::read.delim(path, skip = 1L, check.names = FALSE, stringsAsFactors = FALSE)
@@ -107,7 +178,8 @@ assay_csb_counts <- function(path, batch, conditions, metadata_path = NULL) {
     condition = condition, block = factor(block), metadata_crosscheck = !is.null(metadata_path)))
 }
 
-assay_csb_fit <- function(input, control, keep_genes = character(), voom_options = list()) {
+assay_csb_fit <- function(input, control, keep_genes = character(),
+    voom_options = list(adaptive.span = FALSE)) { # limma >= 3.64 defaults to TRUE
   metadata <- input$metadata
   condition <- factor(metadata$condition, levels = unique(metadata$condition))
   labels <- levels(condition)
@@ -132,7 +204,7 @@ assay_csb_fit <- function(input, control, keep_genes = character(), voom_options
     data.frame(contrast = tests[i], control = control, gene_id = rownames(tt), gene_name = input$gene[keep],
       tt[, c("logFC", "AveExpr", "t", "P.Value", "adj.P.Val")], row.names = NULL)
   }))
-  list(table = table, cpm = edgeR::cpm(counts), metadata = metadata, gene = input$gene[keep], control = control)
+  list(table = table, cpm = edgeR::cpm(counts), log2cpm = weighted$E, metadata = metadata, gene = input$gene[keep], control = control)
 }
 
 assay_transcript_points <- function(fit, gene, knockdown) {
@@ -154,7 +226,9 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     data.frame(gene = c("Pld1", "Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       knockdown = c("Pld1", "Pld1 + Pld2", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"))
   } else {
-    data.frame(gene = c("Pld2", "Ptgs2", "Pld1", "Pld1"), knockdown = c("Pld1", "Pla2g4a", "Rxra", "Cebpb"))
+    # Pld1 after Rxra and Cebpb left this panel on 25 December 2026 (James: "s17c trim from c"): Figure S17E
+    # draws the same two contrasts of the same fit, with intervals and with the Pld1 siRNA arms beside them.
+    data.frame(gene = c("Pld2", "Ptgs2"), knockdown = c("Pld1", "Pla2g4a"))
   }
   stats <- dplyr::left_join(pairs, fit$table, by = c(gene = "gene_name", knockdown = "contrast"))
   stopifnot(nrow(stats) == nrow(pairs), !anyNA(stats$adj.P.Val))
@@ -190,7 +264,15 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     points$condition <- factor(points$condition, levels = treatment_order)
     stats$gene <- factor(stats$gene, levels = gene_order)
     stats$condition <- factor(stats$knockdown, levels = treatment_order)
-    stats$label <- sprintf("%+.2f\n%s", stats$logFC, stats$fdr_label)
+    # The bars carry the two numbers alone; the subtitle below names them. Repeating "FDR" on every
+    # label makes it ~15 mm wide where these bars stand ~11 mm apart, and at the width this panel
+    # has in order to share a row with S17B it then collides with its neighbour. Dropping the word
+    # costs nothing - the subtitle already says what the second number is - and keeps each statistic
+    # whole, which breaking "FDR 0.00022" across lines would not. The tests table below still
+    # carries the full fdr_label. sprintf("%+.2f") writes a hyphen-minus; the paper sets a
+    # typographic minus (U+2212), as msp_minus() does on the axes.
+    stats$label <- sprintf("%s\n%s", sub("^-", "\u2212", sprintf("%+.2f", stats$logFC)),
+      trimws(formatC(stats$adj.P.Val, digits = 2L, format = "g")))
     bars <- points |>
       dplyr::group_by(gene, condition) |>
       dplyr::summarise(fraction = mean(fraction), .groups = "drop")
@@ -201,19 +283,22 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
       ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
         family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
       ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
-      ggplot2::labs(x = "siRNA", subtitle = expression("Labels show " * log[2] * "FC and BH FDR versus Neg2"))
+      ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus Neg2")
   }
   plot <- plot + ggplot2::labs(y = "Fraction of Neg2 mean (CPM)") +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, .22))) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),
       axis.text.x = ggplot2::element_text(angle = 35, hjust = 1), plot.subtitle = ggplot2::element_text(size = 7))
-  msp_panel(plot, list(points = points, means = bars, tests = stats), 150, 62)
+  # S16B keeps the 150 mm it has always had; S17C stands beside S17B in one row so that Figure S17
+  # reaches the reader on a single page. It was 90 mm wide with seven bars and is 58 mm with the four
+  # it has kept, which leaves the bars the width they were. Redrawn at that width, never scaled.
+  msp_panel(plot, list(points = points, means = bars, tests = stats), if (efficiency) 150 else 58, 62)
 }
 
 assay_lipid_treatment_panel <- function(fit) {
   treatment_names <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
-    "C24-Cer" = "C24:0 Cer", SM = "SM", LPS = "LPS")
+    "C24-Cer" = "C24:1 Cer", SM = "SM", LPS = "LPS")
   table <- dplyr::mutate(fit$table, treatment = factor(treatment_names[contrast], levels = treatment_names))
   summary <- table |>
     dplyr::group_by(treatment) |>
@@ -243,7 +328,10 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
     msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
     ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
-    ggplot2::labs(x = expression(log[2] * "FC, C22:0 ceramide vs vehicle"), y = expression(-log[10] * italic(P))) +
+    # Plain text with a true minus, as msp_volcano() and Figure 6F set it: a plotmath subscript prints at
+    # 0.7 em (the "2" and "10" of an 8 pt title at 5.6 pt, under the 7 pt floor) and Illustrator opens the
+    # whole expression as loose pieces. The first submission wrote this axis "-log10(p)" in figure_s1.R.
+    ggplot2::labs(x = "log2FC, C22:0 ceramide vs vehicle", y = "\u2212log10(p)") +
     msp_theme()
   top <- utils::head(c22, 30L)
   gene_labels <- stats::setNames(top$gene_name, top$gene_id)
@@ -255,7 +343,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_tile(colour = "white", linewidth = .25) +
     ggplot2::geom_point(data = dplyr::filter(heat, adj.P.Val < .05), shape = 16, size = .55) +
     ggplot2::scale_fill_gradient2(low = colours[["Down"]], mid = "white", high = colours[["Up"]],
-      limits = c(-2, 2), breaks = c(-2, 0, 2), name = expression(log[2] * "FC"),
+      limits = c(-2, 2), breaks = c(-2, 0, 2), name = "log2FC",   # plain text, for the reason above
       guide = ggplot2::guide_colourbar(display = "rectangles")) +
     ggplot2::scale_y_discrete(labels = function(x) unname(gene_labels[x]), expand = c(0, 0)) +
     ggplot2::scale_x_discrete(expand = c(0, 0)) +

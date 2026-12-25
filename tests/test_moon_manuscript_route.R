@@ -9,7 +9,7 @@ nodes <- unique(c(edges$source, edges$target, "Enzyme__another_catalyst"))
 att <- data.frame(source = nodes, type = ifelse(nodes == "Gene__Nr2f1", "upstream_input", "other"))
 
 retained <- moon_ms_route(list(SIF = edges, ATT = att))
-stopifnot(retained[["route_nodes_present"]], retained[["signed_route_retained"]],
+stopifnot(retained[["route_nodes_present"]], retained[["route_retained_all_three_PA"]],
   retained[["nr2f1_route_retained"]], !retained[["nr4a2_route_retained"]])
 
 different_catalyst <- edges
@@ -20,6 +20,6 @@ wrong_direction <- edges
 wrong_direction[2, c("source", "target")] <- wrong_direction[2, c("target", "source")]
 for (modified in list(different_catalyst, wrong_sign, wrong_direction)) {
   lost <- moon_ms_route(list(SIF = modified, ATT = att))
-  stopifnot(lost[["route_nodes_present"]], !lost[["signed_route_retained"]])
+  stopifnot(lost[["route_nodes_present"]], !lost[["route_retained_all_three_PA"]])
 }
 cat("PASS: manuscript route requires a signed, directed path through Pld1 to each PA.\n")

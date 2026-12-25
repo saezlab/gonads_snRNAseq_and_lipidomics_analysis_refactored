@@ -20,7 +20,7 @@
 ### Fig. S16 - Transcriptional response to lipid treatment (S16A) ###
 #
 # Primary hepatocyte lipid treatments, CSB335 (bulk RNA-seq, Oct 2026): vehicle
-# (VO), C16:0, C18:0, C22:0 and C24:0 ceramide, sphingomyelin (SM) and LPS,
+# (VO), C16:0, C18:0, C22:0 and C24:1 ceramide, sphingomyelin (SM) and LPS,
 # 4 replicates each (consecutive blocks of one well per condition). Same
 # limma-voom model as the knockdown panels: ~ 0 + condition + replicate block,
 # filterByExpr + TMM + voom, each treatment vs VO, BH FDR. Writes source data
@@ -29,7 +29,7 @@
 # ceramide. Right: log2FC of the 30 strongest C22:0 ceramide responders
 # (lowest p) in every treatment (dot = FDR < 0.05).
 # Only C22:0 ceramide changes transcription broadly (~1,700 genes); its
-# response is consistent across all four replicate blocks. C16:0, C18:0, C24:0
+# response is consistent across all four replicate blocks. C16:0, C18:0, C24:1
 # ceramide, SM and LPS give at most 2 DE genes; LPS induces no acute-phase or
 # chemokine genes (Saa3, Lcn2, Cxcl1, Socs3 all FDR > 0.9).
 
@@ -66,7 +66,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -105,7 +105,7 @@ write.csv(s7g_fit$tab,
           row.names = FALSE)
 
 s7g_lab <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
-             "C24-Cer" = "C24:0 Cer", "SM" = "SM", "LPS" = "LPS")
+             "C24-Cer" = "C24:1 Cer", "SM" = "SM", "LPS" = "LPS")
 s7g_tab <- s7g_fit$tab %>% mutate(treatment = factor(s7g_lab[contrast], levels = s7g_lab))
 
 s7g_n <- s7g_tab %>% group_by(treatment) %>%

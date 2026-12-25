@@ -3,6 +3,13 @@
 
 Run from the repository root:
     python3 -I scripts/workflows/31_fcg_lipid_matrix.py --output=FRESH_DIRECTORY
+    python3 -I scripts/workflows/31_fcg_lipid_matrix.py --from-dedup --output=FRESH_DIRECTORY
+
+Since 22 December 2026 the FCG analyses read the deduplicated matrix of 1,069
+lipids, data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv. The second
+command builds it from the Workflow 49 table, with the ontology filter and the
+naming described below; --promote writes it to that path. The rest of this text
+describes the first command and the earlier matrix of 1,254 lipids.
 
 Input: data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv, the
 lipidomics facility's curated MS-DIAL export (CSB126). In that export the
@@ -15,7 +22,7 @@ None of those three steps can be rerun here: the per-mode raw alignments were
 not delivered.
 
 This workflow performs the remaining steps that turn the export into the
-1,254-species matrix every FCG lipid analysis reads
+1,254-species matrix every FCG lipid analysis read until 22 December 2026
 (data/metabolomics/Lipid_data_file_JPC_cleaned.csv):
   1. drop 18 MS-DIAL ontologies that are not part of the analysed lipidome
      (acylcarnitines, bile acids, sulfonolipids, sphingoid bases, acylated
@@ -47,6 +54,12 @@ import argparse, csv, hashlib, os, re, sys
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 P = argparse.ArgumentParser()
 P.add_argument("--output", required=True)
+P.add_argument("--from-dedup", action="store_true",
+               help="build the matrix from the Workflow 49 table data/lipidomics/fcg_liver_csb126/"
+                    "fcg_liver_csb126_lipids.csv (one row per compound) instead of the facility's "
+                    "merged export (one row per name); added 21 Dec 2026")
+P.add_argument("--promote", action="store_true",
+               help="with --from-dedup: also write data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
 A = P.parse_args()
 out = os.path.abspath(A.output)
 for bad in ("results/current", "results/figure_panels", "data", "scripts", "docs"):
@@ -88,6 +101,62 @@ def sha(path):
             h.update(b)
     return h.hexdigest()
 
+
+DEDUP = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_lipids.csv"
+if A.from_dedup:
+    # Same steps as below (ontology exclusion, CLASS(chains) naming, the 48 sx42 livers
+    # in the tracked matrix's row order), applied to the deduplicated table.
+    with open(os.path.join(R, DEDUP), newline="") as f:
+        rows = list(csv.DictReader(f))
+    with open(os.path.join(R, TRACKED), encoding="utf-8", newline="") as f:
+        t = list(csv.reader(f))
+    order = [row[0] for row in t[1:]]
+    t_names = t[0][1:]
+    assert sorted(order) == sorted(c for c in rows[0] if c.startswith("sx42-")), "sample sets differ"
+    ledger, kept = [], []
+    for r in rows:
+        ont = r["ontology"]
+        fate = "excluded_ontology" if ont in EXCLUDED_ONTOLOGIES else "kept"
+        name = lipid_name(r["lipid"])
+        ledger.append({"ion_mode": r["ion_mode"], "alignment_id": r["alignment_id"], "lipid_annotation": r["lipid"],
+                       "lipid": name if fate == "kept" else "", "ontology": ont, "adduct": r["adduct"],
+                       "avg_qc": r["avg_qc"], "n_features_merged": r["n_features_merged"], "fate": fate,
+                       "reason": EXCLUDED_ONTOLOGIES.get(ont, "")})
+        if fate == "kept":
+            kept.append((name, [r[s_] for s_ in order]))
+    names = [n for n, _ in kept]
+    assert len(set(names)) == len(names), "two kept features share a name"
+    kept.sort(key=lambda x: t_names.index(x[0]) if x[0] in t_names else len(t_names))
+    names = [n for n, _ in kept]
+    with open(os.path.join(out, "fcg_lipid_matrix_dedup.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["Unnamed: 0"] + names)
+        for j, s_ in enumerate(order):
+            w.writerow([s_] + [v[j] for _, v in kept])
+    with open(os.path.join(out, "fcg_lipid_matrix_dedup_ledger.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(ledger[0]), lineterminator="\n")
+        w.writeheader(); w.writerows(ledger)
+    gone = sorted(set(t_names) - set(names)); new = sorted(set(names) - set(t_names))
+    with open(os.path.join(out, "fcg_lipid_matrix_dedup_vs_tracked.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["lipid", "status"])
+        for n in t_names:
+            w.writerow([n, "kept" if n in set(names) else "removed_as_duplicate"])
+        for n in new:
+            w.writerow([n, "new_name"])
+    summary = [("dedup_table_lipids", len(rows)), ("excluded_ontology", len(rows) - len(kept)),
+               ("matrix_lipids", len(names)), ("tracked_matrix_lipids", len(t_names)),
+               ("tracked_lipids_removed_as_duplicates", len(gone)), ("new_names", len(new)), ("samples", len(order))]
+    with open(os.path.join(out, "fcg_lipid_matrix_dedup_summary.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["measure", "value"]); w.writerows(summary)
+    for k, v in summary:
+        print(f"{k}: {v}")
+    assert not new, ("names not in the tracked matrix", new[:5])
+    if A.promote:
+        dest = os.path.join(R, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+        with open(os.path.join(out, "fcg_lipid_matrix_dedup.csv"), "rb") as a, open(dest, "wb") as b:
+            b.write(a.read())
+        print("promoted", os.path.relpath(dest, R))
+    sys.exit(0)
 
 with open(os.path.join(R, EXPORT), encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))

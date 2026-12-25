@@ -4,8 +4,8 @@ The reviewer letter (Reviewer 1 point 12, Reviewer 2 points 2 and 6) tests
 whether the gonadal hepatocyte programme is relayed by the growth hormone
 (GH) / STAT5 axis, using three public perturbations of that relay that we did
 not generate. The letter promises the code in this repository. The workflow
-produces the new Figure S7G–J (extending the GH-responsive transcription
-factor panel S7F) and Table S32.
+produces the new Figure S7B–E (extending the GH-responsive transcription
+factor panel S7A) and Table S32.
 
 Run [Workflow 25](../../scripts/workflows/25_gh_stat5_public_reanalysis.R)
 from the repository root.
@@ -43,10 +43,10 @@ statistic it then summarises is reported beside one that does not.
 
 | Question | Statistic |
 | --- | --- |
-| Same sex axis? | Spearman ρ and direction agreement of FCG log2FC with intact male-vs-female log2FC, under four gene selections |
+| Same sex axis? | Spearman ρ and direction agreement of the FCG effect (SD, see the unit note below) with intact male-vs-female log2FC, under four gene selections |
 | STAT5 dependence | Median attenuation `1 − |KO log2FC| / |intact log2FC|`, under four selections; regression-to-the-mean control with knockout and intact swapped |
 | GH-pulse enrichment | Fisher odds ratio of GH responsiveness in FCG-significant genes; the same within deciles of intact-liver FPKM |
-| Graded with gonadal effect? | GH-responsive fraction by quintile of FCG |log2FC|, against the expression-matched rate in non-significant genes |
+| Graded with gonadal effect? | GH-responsive fraction by quintile of the absolute FCG effect (SD), against the expression-matched rate in non-significant genes |
 | Feminisation by STAT5ca | Odds that a STAT5ca-responsive gene is repressed if FCG male-biased versus female-biased; raw and within expression deciles |
 | Gonadal versus chromosomal arm | For each of six FCG contrasts, observed attenuation against the attenuation expected from intact effect size alone (all GSE103885 genes, bins 0, 0.1, 0.25, 0.5, 1, 2 on |log2FC|) |
 
@@ -61,7 +61,7 @@ reported as a sensitivity.
 
 | Claim in the letter | Selection | n | Value |
 | --- | --- | ---: | ---: |
-| Same axis, ρ | FCG FDR < 0.05 and FCG |log2FC| > 1 | 451 | 0.856 |
+| Same axis, ρ | FCG FDR < 0.05 and FCG effect > 1 SD | 451 | 0.856 |
 | Same axis, direction agreement | same | 451 | 88.9% |
 | Restricted (not relied on) | FCG and intact FDR < 0.05 | 222 | ρ 0.849; 98.6%; attenuation 57.9% |
 | Attenuation, lower bound | FCG FDR < 0.05 only | 3,743 | 32.3% |
@@ -69,14 +69,14 @@ reported as a sensitivity.
 | Swapped-role control | FCG and knockout FDR < 0.05 | 117 | −20.8% |
 | GH-pulse OR, unmatched | all merged genes | 17,920 | 2.56 (p = 1.8 × 10⁻⁵³) |
 | GH-pulse OR, expression-matched | 10 FPKM deciles | 14,364 | 1.74 (Mantel–Haenszel 1.50, p = 1.0 × 10⁻¹¹) |
-| Gradient, top two quintiles | FCG-significant, by |log2FC| | 748, 749 | 19.4%, 24.7% against 11.5% expected |
+| Gradient, top two quintiles | FCG-significant, by absolute FCG effect (SD) | 748, 749 | 19.4%, 24.7% against 11.5% expected |
 | STAT5ca feminisation OR | FCG-significant, STAT5ca FDR < 0.05 | 452 | 13.97 (p = 4.2 × 10⁻³⁴) |
 | STAT5ca OR, expression-matched | 9 informative deciles | 449 | 15.68 (Mantel–Haenszel 15.56) |
 | GH-pulse library agreement | GSE93381 vs GSE93379 | 24,195 | OR 26.4 |
 
 Gonadal versus chromosomal arm (`gonadal_vs_chromosomal_attenuation.csv`):
 
-| Contrast | Arm | Significant genes | Median |log2FC| | Observed attenuation | Expected from effect size |
+| Contrast | Arm | Significant genes | Median FCG effect, |SD| | Observed attenuation | Expected from effect size |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Testes vs Ovaries | gonadal | 4,103 | 0.43 | 32.3% | −9.9% |
 | XXT vs XXO | gonadal | 2,201 | 0.60 | 34.7% | −4.0% |
@@ -91,10 +91,27 @@ GH pulse and STAT5ca not significant (FDR 0.094 and 0.27).
 
 ## Vulnerabilities and notes for the text
 
-- The letter describes 88.9% as agreement "among genes with |log2FC| > 1 in
+- **24 December 2026, units.** The FCG axis of this workflow is **not** a log2
+  fold change. [Workflow 02](02_fcg_pseudobulk_analysis.md) fits limma on the
+  Seurat `scale.data` layer, so `fcg_logFC` (the column name is limma's and is
+  kept) is a difference of mean per-gene z-scores, in standard deviations across
+  pseudobulk profiles; checked over all 20,123 genes, max discrepancy
+  1.8 × 10⁻¹⁵. Every `wx_*`, `gh_*` and `ca_*` column here **is** a log2 fold
+  change, taken from the authors' processed GEO tables. Spearman ρ, direction
+  agreement, attenuation and every odds ratio are invariant to the FCG scale, so
+  no value in this plan moved; what changed is what the panel and the text call
+  that axis. Figure S7B's x title now reads "FCG hepatocyte difference, testes
+  vs ovaries (SD)" and its y title still reads "Intact liver log2FC". The
+  `fcg_abs_logfc_gt1` selection is a **one-standard-deviation** cut on the FCG
+  effect, not a two-fold cut; the manuscript sentence and the Figure S7B legend
+  that call it "|log2FC| > 1" need the same correction.
+
+- The letter described 88.9% as agreement "among genes with |log2FC| > 1 in
   intact liver". The threshold that gives 88.9% (and ρ = 0.856) is on the FCG
-  log2FC. On intact-liver |log2FC| > 1 the values are 85.3% and ρ = 0.714
-  (n = 402).
+  effect, which is in SD and not in log2 units (see the unit note above). On
+  intact-liver |log2FC| > 1, a genuine two-fold cut, the values are 85.3% and
+  ρ = 0.714 (n = 402). The accepted letter of 24 December 2026 no longer carries
+  this sentence; the manuscript Results and the Figure S7B legend do.
 - The expression-matched GH-pulse odds ratio depends on the estimator: 1.74 as
   an unweighted geometric mean of decile odds ratios, 1.50 by Mantel–Haenszel.
   Both exceed 1 (Mantel–Haenszel p = 1.0 × 10⁻¹¹). The highest-expression
@@ -135,10 +152,10 @@ selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
 `stat5ca_feminisation.csv`, `gonadal_vs_chromosomal_attenuation.csv`,
 `named_enzymes.csv`, `gh_pulse_library_agreement.csv` and
 `TableS32_gh_stat5_public_reanalysis.csv` (Table S32: the per-gene columns of
-the merged table); panels `panels/FigureS7G`–`J` (PDF, PNG, SVG; plain renders
+the merged table); panels `panels/FigureS7B`–`J` (PDF; plain renders
 from the tables above: G same axis with Elovl3 and Cers6 circled, H gonadal
 versus chromosomal attenuation, I GH-pulse enrichment by expression decile,
-J STAT5ca feminisation) with their data in `source_data/FigureS7G.csv`–`J.csv`;
+J STAT5ca feminisation) with their data in `source_data/FigureS7B.csv`–`J.csv`;
 plus `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run,
 with the panels added the same evening (tables byte-identical), is published at
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.

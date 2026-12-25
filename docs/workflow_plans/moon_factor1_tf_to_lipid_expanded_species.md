@@ -1,5 +1,17 @@
 # Factor 1 TF→lipid: chain-compatible expanded PKN sensitivity
 
+> **Superseded fit, 22 December 2026.** Every edge, node and TF count on this page
+> describes Aurelien's frozen expanded fit on the 1,254-lipid MOFA model
+> (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
+> 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
+> species. The manuscript no longer shows that fit. Since the Workflow 49
+> deduplication, Figure S15B, Figure S16C and Table S17 show the refit on the
+> 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
+> nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
+> PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
+> primary 0.50. See that folder's README and
+> [moon_factor1_manuscript_panels.md](moon_factor1_manuscript_panels.md).
+
 This ancillary workflow extends the frozen TF→lipid analysis without replacing
 the manuscript result or its reference assertions. It uses
 `scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R` and
@@ -139,7 +151,7 @@ tests. Preserve this as an exploratory sensitivity alongside the manuscript fit.
 
 ## December manuscript replay
 
-[The Figure S12B and S13A and Table S17 entry](moon_factor1_manuscript_panels.md)
+[The Figure S15B and S16C and Table S17 entry](moon_factor1_manuscript_panels.md)
 reuses the two frozen V2 fits and their selected, labelled networks. It checks
 the selected signed edges and all 330 valid cutoff counts and writes the
 Jaccard and signed-route source data for the manuscript.
@@ -155,3 +167,14 @@ map is `docs/CAUSAL_ANALYSIS_MAP.md`. No numerical settings, graph policy, mappi
 score or fitted result changed. Saved-artifact extraction/reference replay passed
 without fitting or scoring. Full-fit version gates remain unchanged; the installed
 decoupleR 2.9.7 differs from the pinned 2.17.0 and blocks full-fit validation.
+
+## Refit on the deduplicated lipid panel (22 December 2026)
+
+`scripts/runners/moon_current_20261222.sh` repeats the V2, layer-consistent fit at
+4 and 6 layers on the current 1,069-lipid MOFA model. It is a sensitivity
+analysis: the manuscript panels keep the fits above. The result, and why the
+network is smaller, are in
+[factor1_current](../../results/causal_modelling/factor1_current/README.md).
+
+`moon_score()` has a `tie_tolerance` (default 0, off). The refit uses 1e-12, so
+that scores which cancel to zero do not take a sign from rounding.

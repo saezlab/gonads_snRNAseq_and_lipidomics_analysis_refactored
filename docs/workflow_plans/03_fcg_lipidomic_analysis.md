@@ -11,16 +11,16 @@ gonadectomy concordance. Figure 1B and S1A reproduce the centred PCA on the
 matched mouse roster. See the [saved-panel replay](saved_manuscript_panels.md).
 
 [Workflow 18](18_fcg_gonad_chromosome.md) fits the formal gonad × chromosome
-test for Figure S2D and Table S4 on the same log2 lipid matrix and mouse
+test for Figure S2C and Table S4 on the same log2 lipid matrix and mouse
 roster. The [Factor 1 replay](moon_factor1_manuscript_panels.md) reads the
-shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S12B.
+shipped Table S1 gonadal t-statistic to colour the lipid nodes in Figure S15B.
 
 [Workflow 19's GDX mode](19_manuscript_cohort_panels.md#gdx-hormone-replacement)
 uses the released vehicle-only table as a cross-check on the merged eight-arm
 lipid input for Figure S8D and Table S10.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-reads this workflow's saved Testes vs Ovaries effects for Figure S3B. The
+reads this workflow's saved Testes vs Ovaries effects for Figure S3A. The
 male-versus-female comparison in the sorted cohort uses one pooled
 negative-ion lipid profile per mouse. Its fit is the sorted component of Table S3.
 
@@ -28,9 +28,9 @@ Workflow 19 checks its feature-level Testes minus Ovaries fit against this
 workflow's released effects before refitting the 43 shared mice at
 sum-composition resolution. The
 [mouse liver replay](19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison)
-matches the FCG fits to Soares and Surma for S2C and Table S3a. The
+matches the FCG fits to Soares and Surma for S2A and Table S3a. The
 [plasma replay](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-matches FCG to Beyene for Figures 1J–L, S3A and Table S3b.
+matches FCG to Beyene for Figures 1J–L, S3B and Table S3b.
 
 Both `source()` and `Rscript` execute the complete body. There is no CLI parser,
 validate-only, source guard or output-root option; named outputs under
@@ -81,7 +81,7 @@ source("scripts/visualization/heatmaps.R")
 
 ## Input Files
 
-- `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+- `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
 - `data/Suppl_Table_1_OverviewData.xlsx` via `load_metadata()`
 - `data/RNA/meta_data_df.csv` - Used to keep lipid samples shared with RNA.
 - `data/metabolomics/lipidomics_gdxhr.csv` - Optional GDX lipid validation input.
@@ -108,7 +108,6 @@ the matched species separately for each sex.
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_plot.pdf`
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/significant_lipids_network_SIF.csv`
 - `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/significant_lipids_network_ATT.csv`
-- `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/bubbles_DBC/*.pdf`
 
 ## Key Variables
 
@@ -129,8 +128,8 @@ the matched species separately for each sex.
 
 - Lipid class enrichment uses `minsize = 5`.
 - The enrichment plot marks classes with `abs(enrichment) > 1.8`.
-- The loader reads the supplied cleaned lipid matrix, then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
-- The script's header and final printed count differ (`733/1,386` vs `773/1,386`); generated result files should be treated as the quantitative source for exact counts.
+- The loader reads the deduplicated lipid matrix (`data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`), then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
+- The final printed counts are computed from the fit: 648 of 1,069 lipids are gonad-dependent at FDR < 0.05 and none is chromosome-dependent (since the 22 December 2026 deduplication; 744 of 1,254 before). The 773 of 1,254 in the frozen `gonade_type_ttop.csv` is an older fit, not this one before deduplication: it is the PKN feature universe and never a count (see the availability note in `docs/workflow_dependencies.json`).
 
 ## Contrasts and Table S1
 
@@ -145,3 +144,14 @@ lipid in every contrast, one `<contrast>_tval` column each.
 1. WF03's `ttop_full_list.RData` is nested (`contrast -> comparison`) and is handled tolerantly in workflow 05.
 2. LINEX2 outputs are in `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/`; older root-level network CSVs may exist but are not written by the current script.
 3. Bubble plots use `data/metabolomics/for_bubbles/`, while workflow 06 parses lipid names directly from limma results.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`run_lipid_class_enrichment()` now uses it by default. In FCG this only merges CoQ8 and CoQ9 (one species each, below the minimum size), so the saved enrichment is unchanged and was not rerun.

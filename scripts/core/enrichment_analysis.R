@@ -15,6 +15,7 @@ library(dplyr)
 
 # Source support functions for import_gmt
 source("scripts/support_functions.R")
+source("scripts/core/lipid_classes.R")
 
 
 #' Run Pathway Enrichment Analysis
@@ -202,11 +203,9 @@ run_lipid_class_enrichment <- function(stat_matrix,
         ncol(stat_matrix), "comparisons\n")
   }
 
-  # Default class extraction: text before "("
+  # Default class extraction: the shared harmonised class (scripts/core/lipid_classes.R)
   if (is.null(extract_class_function)) {
-    extract_class_function <- function(lipid_name) {
-      gsub("\\(.*", "", lipid_name)
-    }
+    extract_class_function <- harmonised_lipid_class
   }
 
   # Extract lipid classes

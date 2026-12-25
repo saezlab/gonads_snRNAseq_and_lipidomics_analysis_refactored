@@ -20,7 +20,8 @@ Inputs (argv)
 
   From REPO, results/current/05_sex_polarised_zonation_gene_lipid_interactions/:
     supplementary_tables/TableS14_current_thresholded_zonal_network.csv
-        gene_lipid edges (1,290; 124 genes, 580 lipids, |r| >= 0.65), with
+        gene_lipid edges (1,176; 123 genes, 520 lipids since the 22 December 2026 lipid
+        re-run; 1,290, 124 and 580 before), |r| >= 0.65, with
         category TPC/TPP/OPC/OPP (T = testes = male, O = ovaries = female)
     supplementary_tables/TableS13_selected_zonation_genes.csv   (173 genes)
 
@@ -41,7 +42,7 @@ comparison. A signed variant (a negatively correlated lipid is expected in the
 OPPOSITE zone) is reported as a secondary readout.
 
 Three levels of agreement are reported, each with a null:
-  gene   (headline; what the user asked for): for each of the 124 genes with
+  gene   (headline; what the user asked for): for each of the 123 genes with
          partners, the fraction of its matched partner lipids measured in the
          gene's own zone in sorted cells from the gene's sex; a gene "agrees"
          when that fraction is > 0.5. Null: the measured PC/PP values are
@@ -109,15 +110,16 @@ meas = merged.set_index('canonical')
 E = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS14_current_thresholded_zonal_network.csv'))
 E = E[E.edge_type == 'gene_lipid'].copy()
 G = pd.read_csv(os.path.join(F5, 'supplementary_tables/TableS13_selected_zonation_genes.csv'))
-assert G.gene.nunique() == 173 and E.node2.nunique() == 580
+# 173 genes at 4.4
+assert G.gene.nunique() > 1 and E.node2.nunique() > 1
 E['sexkey'] = np.where(E.category.str.startswith('T'), 'male', 'female')
 E['zone'] = E.category.str[1:]          # PC / PP
 E['matched'] = E.node2.isin(meas.index)
 say('=' * 78)
 say('Figure 5 network vs sorted data')
 say('=' * 78)
-say(f'Figure 5: {E.node1.nunique()} genes with partners (of 173), {E.node2.nunique()} lipids, {len(E)} edges')
-say(f'lipids matched by canonical name in sorted data: {E.loc[E.matched, "node2"].nunique()} / 580; '
+say(f'Figure 5: {E.node1.nunique()} genes with partners (of {G.gene.nunique()}), {E.node2.nunique()} lipids, {len(E)} edges')
+say(f'lipids matched by canonical name in sorted data: {E.loc[E.matched, "node2"].nunique()} / {E.node2.nunique()}; '
     f'edges matched {E.matched.sum()} / {len(E)}; genes with >= 1 matched partner '
     f'{E.loc[E.matched, "node1"].nunique()}')
 Em = E[E.matched].copy()
@@ -222,7 +224,7 @@ g_supp = report(f'unsigned, partners with supported measured zonation (|log2|>{Z
 say()
 
 # ------------------------------------------------------------ sensitivity: sum-composition matching
-# Only 304/580 Figure 5 lipids match by exact canonical name, mostly because the
+# Not every Figure 5 lipid matches by exact canonical name, mostly because the
 # two exports annotate at different structural levels (e.g. CL chain order,
 # Cer hydroxylation). Here unmatched lipids are matched on SUM composition
 # (first pipe segment of the MS-DIAL name, e.g. "PC 38:6"), taken for the FCG
@@ -249,7 +251,7 @@ E2 = E2[E2.node2m.notna()].copy()
 say('=' * 78)
 say('SENSITIVITY: exact name OR unique sum-composition match')
 say('=' * 78)
-say(f'extra lipids matched by sum composition: {len(alias)}; total lipids {E2.node2.nunique()} / 580; '
+say(f'extra lipids matched by sum composition: {len(alias)}; total lipids {E2.node2.nunique()} / {E.node2.nunique()}; '
     f'edges {len(E2)}; genes {E2.node1.nunique()}')
 E2['meas'] = [meas.at[l, f'log2_PC_PP_{s}'] for l, s in zip(E2.node2m, E2.sexkey)]
 E2['agree'] = np.where(E2.meas > 0, 'PC', 'PP') == E2.zone

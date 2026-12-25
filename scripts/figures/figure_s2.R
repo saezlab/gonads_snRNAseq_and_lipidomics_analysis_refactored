@@ -75,7 +75,7 @@ emit_struct <- data.frame(class = 'TG', panel = 'A')   # S2A
 panels_s1fi <- data.frame(
   panel = c("F", "G", "H", "I"),
   class = c("SM", "BMP", "PG", "TG"),
-  n = c(59, 22, 48, 180)
+  n = c(35, 22, 48, 164)
 )
 
 focus_s1fi <- str_s1fi %>%
@@ -191,6 +191,11 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
 # Red/blue: nominal p < 0.05 in XO vs XX (higher in XX / XO). Text: Spearman rho
 # over all matched lipids and after centring t within lipid class.
 # Table: figure_source_data/TableS5_XO_vs_XX_lipidomics.csv (all 942 lipids).
+# SUPERSEDED (25 Dec 2026): this section still merges the two facility exports itself, one row per
+# name, so its 942 lipids and every number in the NOTE below are from before the 22 December 2026
+# deduplication (Workflow 49). Figure S2B and Table S5 come from scripts/reports/cohort_panels_xo.R
+# (Workflow 19, --cohort=xo) on 799 lipids, 609 of them matched to FCG. The file written here goes to
+# FCGL_ROOT, not into the repository, and is not the released Table S5.
 # NOTE (numbers, computed): TIC: 0 of 942 at FDR < 0.05 (min FDR 0.45), 99
 # (10.5%) nominal p < 0.05, max |t| 3.21; BMIS: 0 at FDR < 0.05, 62 (6.6%).
 # 698 lipids matched to FCG; Spearman rho 0.418 (p < 1e-15); class-centred
@@ -339,10 +344,18 @@ ggsave(
 #    lm(log2 mol% ~ sex + diet + genetics) (= log2 M/F adjusted for diet and
 #    strain). Species: detected in >= 6 animals of each sex.
 # FCG effect: limma ~0 + gonadal_type, contrast Testes - Ovaries on log2 of
-# Lipid_data_file_JPC_cleaned.csv (as runLimma() in workflow 03; reproduces
+# fcg_liver_csb126_matrix.csv (as runLimma() in workflow 03; reproduces
 # the stored "Testes vs Ovaries" logFC, checked below), applied to abundances
 # summed per sum composition / class within each mouse. Positive = male
 # (Testes), blue; negative = female (Ovaries), red.
+#
+# 2026-12-23: both lipid-matrix reads in this file (S2C here and S2D below) were
+# repointed from the superseded data/metabolomics/Lipid_data_file_JPC_cleaned.csv
+# (1,254 features) to the canonical
+# data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv (1,069 features)
+# that the 22 December deduplication (Workflow 49) made canonical, and that every
+# saved result is now fitted on. Same layout, so only the path changed; the counts
+# in this file were re-measured on the new matrix.
 # Matching rule (sum composition, LIPID MAPS shorthand): sum of chain carbons
 # and double bonds over all acyl/alkyl chains; P-x:y -> O-x:(y+1); ether
 # lipids form their own class ("PC O-", "PE O-"); sphingolipids carry the
@@ -374,7 +387,7 @@ repo_s1j <- FCGL_REPO
 pub_s1j <- "fcgl_paper/figure_source_data/published"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip_s1j <- as.data.frame(read_csv(file.path(repo_s1j, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip_s1j <- as.data.frame(read_csv(file.path(repo_s1j, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1j) <- lip_s1j[["Unnamed: 0"]]
 lip_s1j <- as.data.frame(t(lip_s1j[, -1]))
 names(lip_s1j) <- gsub("-", "_", gsub("-0", "-", names(lip_s1j)))
@@ -383,7 +396,7 @@ names(meta_s1j)[1] <- "sample"
 rna_s1j <- unique(gsub("-", "_", read.csv(file.path(repo_s1j, "data/RNA/meta_data_df.csv"))$sample_name))
 meta_s1j <- meta_s1j %>% filter(sample %in% colnames(lip_s1j), sample %in% rna_s1j)
 raw_s1j <- as.matrix(lip_s1j[, meta_s1j$sample]) # relative abundance (not log)
-stopifnot(all(dim(raw_s1j) == c(1254, 43)), all(raw_s1j > 0))
+stopifnot(all(dim(raw_s1j) == c(1069, 43)), all(raw_s1j > 0))
 gon_s1j <- factor(meta_s1j$gonadal_type, levels = c("Ovaries", "Testes"))
 stopifnot(sum(gon_s1j == "Testes") == 22, sum(gon_s1j == "Ovaries") == 21)
 
@@ -428,7 +441,11 @@ fcg_names_s1j <- data.frame(ID = rownames(raw_s1j)) %>%
     sum_comp = mapply(sum_comp_s1j, sub(" O-", "", cls), body)
   )
 fcg_names_s1j$sum_comp <- sub("^(\\S+) O-", "\\1 O-", fcg_names_s1j$sum_comp)
-stopifnot(fcg_names_s1j$sum_comp[fcg_names_s1j$ID == "PE(P-16:0_20:4)"] %in% c("PE O-36:5", NA),
+# Plasmalogen spot-check: the P- prefix adds one double bond and the feature is
+# reported as an ether (O-) sum composition. The old example, PE(P-16:0_20:4)
+# -> "PE O-36:5", is no longer in the matrix (dropped by the 22 December
+# deduplication, Workflow 49), so an example that survives is used instead.
+stopifnot(fcg_names_s1j$sum_comp[fcg_names_s1j$ID == "PE(P-16:0_18:1)"] %in% c("PE O-34:2", NA),
           fcg_names_s1j$sum_comp[fcg_names_s1j$ID == "SM(18:1;O2/22:1)"] == "SM 40:2;O2")
 
 agg_s1j <- function(m, groups) { # sum rows of m within groups
@@ -630,8 +647,8 @@ ggsave(
 
 ### Fig. S2 - Gonad x chromosome interaction model for lipid species (S2D) ###
 #
-# limma on the workflow 03 lipid matrix (log2 of Lipid_data_file_JPC_cleaned.csv,
-# 1,254 lipids, the 43 FCG mice shared with the snRNA-seq cohort), design
+# limma on the workflow 03 lipid matrix (log2 of fcg_liver_csb126_matrix.csv,
+# 1,069 lipids, the 43 FCG mice shared with the snRNA-seq cohort), design
 # ~ gonad * chromosome with SUM-TO-ZERO coding (contr.sum; Ovaries/XX = +1,
 # Testes/XY = -1), so each main effect is averaged over the levels of the
 # other factor. The coefficients are multiplied by -2 so that t and logFC read
@@ -641,13 +658,15 @@ ggsave(
 # gonad x chromosome interaction t (right). Coloured: nominal p < 0.05 for the
 # y term (red: higher in XX / negative interaction; blue: higher in XY /
 # positive interaction). Dashed lines: |t| at p = 0.05 (moderated t df).
-# NOTE (numbers, computed): in this factorial model 7.4% of lipids (93/1,254)
-# have nominal p < 0.05 for chromosome, max |t| 4.83 (2 lipids at FDR < 0.05:
+# NOTE (numbers, computed): in this factorial model 8.2% of lipids (88/1,069)
+# have nominal p < 0.05 for chromosome, max |t| 4.84 (2 lipids at FDR < 0.05:
 # PI(O-16:0_20:4), PS(16:0_18:2), both higher in XY),
-# vs max |t| 27.4 for gonad; the interaction term has 0.6% (8), max |t| 2.71,
-# min FDR 0.996. The manuscript's "2.7%, max |t| 3.5 vs 26.8" are the
-# separate two-group contrasts XY vs XX and Testes vs Ovaries of workflow 03
-# (ttop_full_list.RData), not this model; both are printed below.
+# vs max |t| 27.4 for gonad; the interaction term has 0.7% (8), max |t| 2.71.
+# (On the superseded 1,254-feature matrix: 7.4%, 93/1,254.)
+# The manuscript's "2.7%, max |t| 3.5 vs 26.8" are the separate two-group
+# contrasts XY vs XX and Testes vs Ovaries of workflow 03 (ttop_full_list.RData),
+# not this model; both are printed below, and on the deduplicated matrix that
+# 2.7% is now 3.1% (max |t| 3.48 vs 26.82).
 
 library(dplyr)
 library(readr)
@@ -660,7 +679,7 @@ library(patchwork)
 repo_s1k <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip_s1k <- as.data.frame(read_csv(file.path(repo_s1k, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip_s1k <- as.data.frame(read_csv(file.path(repo_s1k, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1k) <- lip_s1k[["Unnamed: 0"]]
 lip_s1k <- log2(as.data.frame(t(lip_s1k[, -1])))
 names(lip_s1k) <- gsub("-", "_", gsub("-0", "-", names(lip_s1k)))
@@ -669,7 +688,7 @@ names(meta_s1k)[1] <- "sample"
 rna_s1k <- unique(gsub("-", "_", read.csv(file.path(repo_s1k, "data/RNA/meta_data_df.csv"))$sample_name))
 meta_s1k <- meta_s1k %>% filter(sample %in% colnames(lip_s1k), sample %in% rna_s1k)
 m_s1k <- as.matrix(lip_s1k[, meta_s1k$sample])
-stopifnot(all(dim(m_s1k) == c(1254, 43)), all(is.finite(m_s1k)))
+stopifnot(all(dim(m_s1k) == c(1069, 43)), all(is.finite(m_s1k)))
 print(table(meta_s1k$group))
 
 ## ---- limma: ~ gonad * chromosome, sum-to-zero coding ----
@@ -707,7 +726,7 @@ summ_s1k <- data.frame(
               sum(p.adjust(res_s1k$p_int, "BH") < 0.05))
 )
 print(summ_s1k)
-stopifnot(summ_s1k$n_p05[2] == 93, summ_s1k$n_p05[3] == 8, summ_s1k$n_fdr05[2] == 2)
+stopifnot(summ_s1k$n_p05[2] == 88, summ_s1k$n_p05[3] == 8, summ_s1k$n_fdr05[2] == 2)
 cat("Lowest-FDR chromosome lipids:\n")
 print(head(res_s1k[order(res_s1k$p_chrom), c("ID", "t_chrom", "p_chrom")], 3))
 

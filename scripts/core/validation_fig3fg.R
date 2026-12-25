@@ -1,44 +1,61 @@
 # Figure 3F–G uses matched lipids and the original per-lipid limma statistics.
 fig3fg_genes <- c(F = "Cyp2d9", G = "Cyp2c38")
 
-fig3fg_prepare <- function(t_table, network) {
-  if (!all(c("ID", tolower(fig3fg_genes)) %in% names(t_table)) ||
+fig3fg_check_inputs <- function(t_table, network, genes, label = "Figure 3F\u2013G") {
+  if (!all(c("ID", tolower(genes)) %in% names(t_table)) ||
       anyNA(t_table$ID) || any(!nzchar(t_table$ID)) || anyDuplicated(t_table$ID)) {
-    stop("Figure 3F–G requires unique lipid IDs and both knockdown t-statistic columns.")
+    stop(label, " requires unique lipid IDs and a knockdown t-statistic column per gene.")
   }
   if (!all(c("source", "target", "mor") %in% names(network))) {
-    stop("Figure 3F–G requires network source, target and mor columns.")
+    stop(label, " requires network source, target and mor columns.")
   }
+  invisible(TRUE)
+}
+
+# One gene's matched-lipid ULM: the fit is restricted to the lipids the in vivo
+# network assigns to that gene, which is what Figure 3G (Cyp2c38) and Figure
+# 3F (Cyp2d9) plot. Table S19 reports the same statistic
+# (scripts/reports/cohort_panels_sirna.R).
+fig3fg_matched_ulm <- function(t_table, network, gene, label = gene) {
+  condition <- tolower(gene)
+  edges <- network[which(tolower(network$source) == condition &
+                         grepl("[(]", network$target)), c("source", "target", "mor")]
+  if (anyDuplicated(edges$target)) stop("Multiple reference weights per lipid for ", gene)
+  edge_index <- match(t_table$ID, edges$target)
+  matched <- !is.na(edge_index)
+  lipid <- t_table$ID[matched]
+  r <- edges$mor[edge_index[matched]]
+  knockdown_t <- t_table[[condition]][matched]
+  if (length(lipid) < 3L || !is.numeric(r) || !is.numeric(knockdown_t) ||
+      any(!is.finite(r)) || any(abs(r) > 1) || any(!is.finite(knockdown_t)) ||
+      length(unique(r)) < 2L || length(unique(knockdown_t)) < 2L) {
+    stop(label, " requires at least three matched lipids and finite, varying t and r values.")
+  }
+
+  mat <- matrix(knockdown_t, ncol = 1L, dimnames = list(lipid, condition))
+  ulm <- decoupleR::run_ulm(
+    mat, edges[edge_index[matched], , drop = FALSE],
+    .source = "source", .target = "target", .mor = "mor", minsize = 2L
+  )
+  stopifnot(nrow(ulm) == 1L, is.finite(ulm$score), is.finite(ulm$p_value))
+  list(gene = gene, lipid = lipid, pearson_r = r, knockdown_t = knockdown_t,
+       n_matched_lipids = length(lipid), score = ulm$score, p_value = ulm$p_value)
+}
+
+fig3fg_prepare <- function(t_table, network) {
+  fig3fg_check_inputs(t_table, network, fig3fg_genes)
 
   panels <- lapply(names(fig3fg_genes), function(panel) {
     gene <- fig3fg_genes[[panel]]
-    condition <- tolower(gene)
-    edges <- network[which(tolower(network$source) == condition &
-                           grepl("[(]", network$target)), c("source", "target", "mor")]
-    if (anyDuplicated(edges$target)) stop("Multiple reference weights per lipid for ", gene)
-    edge_index <- match(t_table$ID, edges$target)
-    matched <- !is.na(edge_index)
-    lipid <- t_table$ID[matched]
-    r <- edges$mor[edge_index[matched]]
-    knockdown_t <- t_table[[condition]][matched]
-    if (length(lipid) < 3L || !is.numeric(r) || !is.numeric(knockdown_t) ||
-        any(!is.finite(r)) || any(abs(r) > 1) || any(!is.finite(knockdown_t)) ||
-        length(unique(r)) < 2L || length(unique(knockdown_t)) < 2L) {
-      stop("Figure 3", panel, " requires at least three matched lipids and finite, varying t and r values.")
-    }
-
-    mat <- matrix(knockdown_t, ncol = 1L, dimnames = list(lipid, condition))
-    ulm <- decoupleR::run_ulm(
-      mat, edges[edge_index[matched], , drop = FALSE],
-      .source = "source", .target = "target", .mor = "mor", minsize = 2L
-    )
-    stopifnot(nrow(ulm) == 1L, is.finite(ulm$score), is.finite(ulm$p_value))
+    fit <- fig3fg_matched_ulm(t_table, network, gene, paste0("Figure 3", panel))
+    knockdown_t <- fit$knockdown_t
     display_t <- pmax(-10, pmin(10, knockdown_t))
     list(
-      points = data.frame(panel, gene, lipid, pearson_r = r, knockdown_t, display_t),
-      summary = data.frame(panel, gene, n_matched_lipids = length(lipid),
+      points = data.frame(panel, gene, lipid = fit$lipid, pearson_r = fit$pearson_r,
+                          knockdown_t, display_t),
+      summary = data.frame(panel, gene, n_matched_lipids = fit$n_matched_lipids,
                            n_capped_for_display = sum(display_t != knockdown_t),
-                           ULM_score = ulm$score, nominal_ULM_p = ulm$p_value)
+                           ULM_score = fit$score, nominal_ULM_p = fit$p_value)
     )
   })
   stats::setNames(panels, names(fig3fg_genes))

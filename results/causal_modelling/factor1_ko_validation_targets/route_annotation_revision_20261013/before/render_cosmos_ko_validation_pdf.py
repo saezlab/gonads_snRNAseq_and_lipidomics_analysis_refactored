@@ -18,7 +18,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                               NextPageTemplate, Preformatted)
 
 ROOT = Path(__file__).resolve().parents[2]
-FONTDIR = Path('/Users/dugourd/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype')
+FONTDIR = Path('<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype')
 INK = colors.HexColor('#172C42')
 ACCENT = colors.HexColor('#246C77')
 MUTED = colors.HexColor('#586674')

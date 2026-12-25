@@ -1,16 +1,19 @@
 # MALDI-MSI inputs
 
-Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files are small tables derived from, or copied unchanged from, the MALDI imaging upload of 9 December 2026 (`DO-0012/maldi_msi`, 81 files, 19.9 GB). The raw and analysed AnnData files, the ion OME-TIFFs and the FISH images are not distributed here; they are to be deposited in MetaboLights (MALDI) and the BioImage Archive (FISH).
+Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files are small tables derived from, or copied unchanged from, the MALDI imaging upload of 9 December 2026 (`DO-0012/maldi_msi`, 81 files, 19.9 GB). The raw and analysed AnnData files, the ion OME-TIFFs and the FISH images are not distributed here; they are to be deposited in MetaboLights (MALDI; the manuscript gives accession MTBLS14732) and the BioImage Archive (FISH; no accession yet).
 
 ## Experiment 4 (`expt4/`): 3 female and 3 male mice, one tissue-microarray core each
 
 | File | Content | Origin |
 | --- | --- | --- |
-| `samples.csv` | Core, sex | Cores 01/03/05 female, 02/04/06 male; core 04 also carried the on-tissue MS/MS |
+| `samples.csv` | Core, sex | Cores 01/03/05 female, 02/04/06 male. Which two of them the on-tissue MS/MS covered is not recorded (see [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md#on-tissue-msms-figure-s22b)) |
 | `core_zone_means.csv` | Mean raw intensity of each of 564 ions per core and zone over tissue pixels, for FISH zones (`fish_zone`) and Leiden zones (`maldi_zone`), with pixel counts | `scripts/core/maldi_msi/derive_expt4_means.py` on `anndatas/expt4_analysed_fish_20260803.h5ad` and `..._leiden_20260803.h5ad` inside `Expt4_new/anndatas.zip` |
 | `notebook_results_fish.csv`, `notebook_results_leiden.csv` | The analysis notebooks' ion tables: QC flags (blank ratio, vessel score), Moran's I and the per-sex and per-zone tests | Unchanged copies of `results/fish/expt4_var_results_fish_20260803.csv` and `results/leiden/expt4_var_results_leiden_20260803.csv` |
 | `scils_annotations_readable.csv` | MS1 candidate annotations from SCiLS | `results/scils_annotations_readable.csv`, byte-order mark removed |
-| `msms_identifications.csv` | On-tissue iPRM-PASEF MS/MS: precursor, ion form, mobility window, diagnostic fragments and errors | Transcribed from Table Sx of `validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx` |
+| `pixels.csv.gz` | Every pixel of cores 01-06: coordinates, tissue flag, FISH zone, Leiden pass-2 cluster and Leiden zone, RMS-normalised taurocholate (m/z 514.28) | `scripts/core/maldi_msi/derive_expt4_pixels.py` on both analysed AnnData files inside `Expt4_new/anndatas.zip`; checked against extracted copies (zones and clusters identical, taurocholate within float32 rounding) |
+| `figure4ij_cores.npz` | Figure 4I-J: female core 05 and male core 02, each on a 400 x 400 MALDI-pixel square (6.0 mm): RMS-normalised intensity of the four Figure 4 lipids, core mask, tissue flag, FISH zone, the stored per-pixel FISH values of both cores' tissue by zone (display limits), and Cyp2e1/Cyp2f2 FISH resampled at 3.75 um | `scripts/core/maldi_msi/derive_expt4_fig4ij.py` on the extracted `expt4_analysed_fish_20260803.h5ad` and the FISH image of record (below); stops unless the FISH reproduces the stored `fish_Cyp2e1` and `fish_Cyp2f2` of every pixel (all 550,497 did) |
+| `msms_identifications.csv` | On-tissue iPRM-PASEF MS/MS: precursor, ion form, mobility window, diagnostic fragments and errors | Transcribed from Table Sx of `validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx`; the windows were checked against that report's own isolation-window plots on 24 December 2026 and agree to 0.0002 V·s/cm² ([Workflow 24](../../docs/workflow_plans/24_maldi_msi.md#on-tissue-msms-figure-s22b)) |
+| `msms_report/` | The 13 plot images of the MS/MS validation report that Figure S22B is built from | [Its README](expt4/msms_report/README.md): the images embedded in the same report, unchanged |
 
 ## Experiment 2 (`expt2/`): one whole section per sex
 
@@ -39,7 +42,7 @@ Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files ar
 
 The copied CSV files are stored with LF line endings (the repository normalises text files), so their bytes differ from the CRLF originals hashed above; the content is unchanged.
 
-The Experiment 4 FISH image of record is the copy inside `James_Expt4_update.tar`; the analysed AnnData already holds the per-pixel FISH values and zones derived from it, so the image is not needed to rebuild these tables.
+The Experiment 4 FISH image of record is the copy inside `James_Expt4_update.tar` (`James_Expt4_update/FISH_images/Image_20260612_FISH_postMALDI_15.tif`, 209,198,702 bytes, SHA-256 1748c37efbadce554a4f51da8f782a4494549929262710f0be0c6b56e7d0df2e). It reproduces the per-pixel FISH values stored in the analysed AnnData exactly. The copy in `Expt4_new/FISH_images/` (209,152,850 bytes) is not the same image: its Cyp2f2 channel is about a third as bright, and it does not reproduce the stored values. Only `figure4ij_cores.npz` reads the FISH image; the other tables use the stored per-pixel values and zones.
 
 ## `expt2/derived/` (added 12 December 2026)
 
@@ -49,3 +52,8 @@ sorted-hepatocyte isotope check; same values as `expt2/notebook_results.csv` to
 5 × 10⁻⁷), the labelled-point exports `figure_4.R` writes, and
 `zonation_sex_diff_spatially_variable*.csv`. Origins and SHA-256 are in
 `docs/provenance/offrepo_data_import_20261212.csv`.
+
+## `expt2/affinder/` (added 25 December 2026)
+
+The two affine matrices (napari-affinder) that register the RNA FISH images to the MALDI images of Experiment 2, one
+female and one male section (Figures S22A and S23). Origin and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.

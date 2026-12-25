@@ -35,7 +35,7 @@ if (!nzchar(FCGL_FIGDIR)) {
 source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
 ## ---------------------------------------------------------------------------
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(dplyr)
@@ -172,7 +172,7 @@ immune_counts %>%
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 # decoupleR ulm scores (GO gene sets, MSigDB m5 v2023.2, minsize = 5) on the
 # per-cell-type limma t-values, contrast "Testes vs Ovaries" (positive = higher
@@ -268,7 +268,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS6B_pathway_enrichmen
 # Ghr (506 CPM). Values of 9,068 / 506 / 93 CPM in a letter draft (2026-12-01)
 # are not reproduced by this or any other FCG / GDX pseudobulk object.
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header)
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header)
 
 library(Seurat)
 library(edgeR)

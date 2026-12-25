@@ -55,14 +55,16 @@ limma, statmod, digest, jsonlite, decoupleR and the existing plot dependencies.
 |---|---|
 | `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `data/RNA/meta_data_df.csv` | Original whole-hepatocyte FCG profiles/metadata |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original 1,254-feature lipid matrix |
+| `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | FCG lipid matrix, 1,069 features since the 22 December 2026 deduplication (Workflow 49); 1,254 before it |
 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv`, `data/Suppl_Table_1_OverviewData.xlsx` | Independently checked original FCG groups |
-| `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Historical 828-edge Cyp2c38 universe |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Cyp2c38's slice of the within-sex network: 706 edges since the 22 December 2026 deduplication, 828 before it |
 | `data/proteomics/cyp2c38ko/` (P4562 gene-level maxLFQ matrix, facility metadata, CSB327 sample key, byte manifest) | Phase 4 protein-lipid pairing; see its `README.md` |
 
-Required KO intake: 1,237 primary endogenous features, 1,215 QC-CV<=30%
-features, 32 mice in F_WT/F_KO/M_WT/M_KO counts 8/8/7/9, and 552 strict
-historical matches. Regenerated full-network matching has 856 features.
+Required KO intake: 1,055 primary endogenous features, 1,034 QC-CV<=30%
+features, 32 mice in F_WT/F_KO/M_WT/M_KO counts 8/8/7/9, and 487 strict
+matches to Cyp2c38's network slice. Regenerated full-network matching has 755
+features. Before the 22 December 2026 lipid deduplication (Workflow 49) the
+same four invariants read 1,237, 1,215, 552 and 856.
 FCG reference retains 43 paired mice; XXO/XYO/XXT/XYT counts 10/11/11/11,
 ovarian/testicular counts 21/22. Preserve unique keys, finite positive supplied
 values, strict one-to-one molecular matching, contrast signs and reference replay.
@@ -140,7 +142,7 @@ contrast. A protein detected in only one sex, such as the male-specific Cyp4a12
 proteins, returns NA rather than an imputed contrast; `limma` reports this as
 "Partial NA coefficients for 27 probes", which is expected.
 
-**Models** (`wp1_pairing_fit()`), on all 1,237 primary KO lipids:
+**Models** (`wp1_pairing_fit()`), on all 1,055 primary KO lipids:
 
 - Primary: sex intercepts plus sex-specific slopes on log2 CYP2C38, centred
   within sex. Uses the 29 mice with measured protein, sex precision weights
@@ -157,7 +159,7 @@ proteins, returns NA rather than an imputed contrast; `limma` reports this as
 - Unweighted: the primary model without precision weights.
 
 **Network alignment.** Slope t-values are scored by ULM against the same
-856/552-lipid maps and sex-matched references as the ULM phase. **A positive
+755/487-lipid maps and sex-matched references as the ULM phase. **A positive
 score means alignment.** This is the opposite sign to the KO-minus-WT scores,
 because hetKO lowers CYP2C38. The animal-level null shuffles CYP2C38 among
 mice of the same sex (primary model) or the same sex and genotype
@@ -310,7 +312,7 @@ PDF builders are optional separate commands with their own dependencies.
 
 ## Historical consolidation verification and continuing limitations
 
-[Figure S16B](../../results/current_panels.md#figs16b) uses the complete
+[Figure S14B](../../results/current_panels.md#figs14b) uses the complete
 53-record organ collection database through the [Workflow 19 phenotype replay](19_manuscript_cohort_panels.md#cyp2c38-organ-weights).
 The omics subset and its input weights remain specified above.
 
@@ -337,3 +339,14 @@ upstream normalization provenance, fixed reference selection, correlated lipids,
 and conditional bootstrap/simulation assumptions. Local import resolves external
 paths and fresh validation resolves saved-output dependence; neither resolves
 those scientific limitations.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`wp1_workflow.R` uses it: the 12 FAHFA species become FA and CoQ8/CoQ9 become CoQ. Statistics do not use the class. The saved class columns and `lipid_class_descriptive_summary.csv` keep the old labels until the next run; the manuscript uses only `ulm_followup/`, which has no class.

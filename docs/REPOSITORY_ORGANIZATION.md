@@ -86,7 +86,7 @@ as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are t
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
-and `results/figure_panels/FigureS11/FigureS11{C,D}.*`, are in
+and `results/figure_panels/FigureS13/FigureS13{A,B}.*`, are in
 `docs/provenance/enzyme_knockdown_import_20261211.csv`.
 
 On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
@@ -122,7 +122,7 @@ so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/
 Figure S22D's statistics existed only in the gitignored `results/runs/`, so they are
 now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 `lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
-744) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
+648) kept only as the frozen COSMOS PKN lipid universe; the guide now points to
 `ttop_full_list.RData` for lipid counts.
 
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
@@ -133,9 +133,13 @@ hepatocyte zones without sex-biased markers; its run is in
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section
 `supplementary_tables/` folders, after a fix to `scripts/reports/cohort_panels_xo.R`
-(reading a zip member through a pre-opened connection failed). Tables S9, S10 and S14
-are not tracked yet because the cluster limma (3.62.2) differs from the one that rendered
-the panels (3.68.5); see the [Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
+(reading a zip member through a pre-opened connection failed). Tables S9 and S14 are
+tracked as well; both were re-exported on 24 December 2026 so that they hold the fit their
+panels are drawn from. The limma 3.62.2 against 3.68.5 split that had kept them apart is
+gone: since `adaptive.span = FALSE` is pinned at every `voom()` call (d5b2dae9) the two
+versions give the same fits, and the pinned set is in
+[`envs/R_limma_edger.txt`](../envs/R_limma_edger.txt). See the
+[Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md).
 [SUPPLEMENTARY_TABLE_FILES.md](SUPPLEMENTARY_TABLE_FILES.md) maps each table number to its
 tracked file.
 
@@ -152,7 +156,7 @@ the [script relocation ledger](provenance/script_relocations_20261203.csv) recor
 | --- | --- | --- |
 | `results/zonation/` | `miscellaneous/older_results/zonation_two_marker/` | Original FCG model/networks; frozen old/new and 12/13 references |
 | `results/cf453_{standalone,diet_impact,diet_rewiring}_figure6/` | Same basenames under `miscellaneous/older_results/` | Superseded Figure6 versions; old/new comparison only |
-| `results/wdsd_network_comparison/`, `wd_crosscohort_robustness/` | Same basenames under `miscellaneous/comparisons/` | Original-compartment cross-cohort comparisons, not current Figure6 |
+| `results/wdsd_network_comparison/` | Same basename under `miscellaneous/comparisons/` | Original-compartment cross-cohort comparison, not current Figure6 |
 | Old `data/RNA/*zonation*` and WDSD zonation RDS | `miscellaneous/older_inputs/two_marker_zonation/RNA/` | Historical inputs kept separate from new defaults |
 | `data/RNA/legacy/` | `miscellaneous/older_inputs/legacy_rna/` | Includes culture counts still used by optional KO expression audit |
 | `results/mofa/RNA/old_*/` | `miscellaneous/older_results/mofa/` | Earlier trained-model generations; current unversioned model set stays in place |

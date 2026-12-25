@@ -21,7 +21,7 @@ DATASETS <- list(
 
   # Four Core Genotypes (FCG) - Main Dataset
   # =========================================
-  # This is the primary dataset for the study, containing ~466,986 high-quality nuclei
+  # This is the primary dataset for the study, containing 466,412 high-quality nuclei
   # from 43 FCG livers + 5 wild-type males.
   # Samples are pseudobulked by cell type and mouse ID.
   fcg_main = list(
@@ -35,7 +35,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -59,7 +59,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -83,7 +83,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdx_pseudobulks.rds"
     ),
     lipid = list(
-      file = "data/metabolomics/lipidomics_gdxhr.csv",
+      file = "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -107,7 +107,7 @@ DATASETS <- list(
       source_rds_local = analysis_path("current_fcg_zonation_rds")
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -127,7 +127,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdxhr_heps_zonationsubclustered_pseudobulk_group_20241028.rds"
     ),
     lipid = list(
-      file = "data/metabolomics/lipidomics_gdxhr.csv",
+      file = "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -143,7 +143,7 @@ DATASETS <- list(
 
   validation_expt1 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_gonad_validation.csv",
+      file = "data/metabolomics/lipidomics_gonad_validation.csv",  # absent from the repository; not remapped
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -153,7 +153,7 @@ DATASETS <- list(
 
   validation_expt2 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_expt2.csv",
+      file = "data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: sx42 wells, no Workflow 49 table
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -163,7 +163,7 @@ DATASETS <- list(
 
   validation_20250319 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250319transfections.csv",
+      file = "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -173,7 +173,7 @@ DATASETS <- list(
 
   validation_20250325 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250325transfections.csv",
+      file = "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -183,7 +183,7 @@ DATASETS <- list(
 
   validation_20250423 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250423transfections.csv",
+      file = "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -191,9 +191,9 @@ DATASETS <- list(
     notes = "Final validation round"
   ),
 
-  # PNPLA3 Knockout Dataset
-  # =======================
-  # Side project examining PNPLA3 knockout effects
+  # PNPLA3 Heterozygous Knockout Dataset
+  # ====================================
+  # Side project examining heterozygous Pnpla3 knockout (hetKO) against control
   pnpla3ko = list(
     rna = list(
       source_rds = "data/RNA/pnpla3ko_sci_pseudobulks.rds",
@@ -204,7 +204,7 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout comparison dataset",
+    description = "PNPLA3 heterozygous knockout versus control dataset",
     notes = "Side project not included in main manuscript"
   ),
 
@@ -218,8 +218,8 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout with zonation analysis",
-    notes = "Zonation-specific analysis for PNPLA3 KO"
+    description = "PNPLA3 heterozygous knockout versus control, with zonation analysis",
+    notes = "Zonation-specific analysis for PNPLA3 hetKO"
   )
 )
 

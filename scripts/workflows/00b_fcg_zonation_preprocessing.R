@@ -22,7 +22,7 @@
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its body is unmodified from the version that produced
-# the manuscript results.
+# the manuscript results, apart from the path of the marker list (see below).
 #
 # Original filename: preprocessing_01_fcg_snrnaseq.R
 ################################################################################
@@ -45,7 +45,10 @@
 # The original two-gene Cyp2e1/Cyp2f2 zonation assignment, and the comparison
 # of it with the score-based assignment, have been removed.
 #
-# Also reads the marker list james_misc/gene_lists/Zonation_Genes.csv.
+# Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
+# copy tracked in this repository, so run this script from the repository root.
+# Until 2026-12-24 it read james_misc/gene_lists/Zonation_Genes.csv under
+# DO_ROOT; the two files are byte-identical.
 #
 # From the score-based section on, the script is standalone (loads its own
 # packages).
@@ -62,7 +65,7 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 library(scir)
@@ -284,7 +287,7 @@ if (!"data" %in% Layers(heps_score, assay = "RNA")) {
 
 ## Marker sets ##
 
-zonation_gene_file <- file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv")
+zonation_gene_file <- "data/RNA/zonation/current/Zonation_Genes.csv"
 stopifnot(file.exists(zonation_gene_file))
 zonation_genes <- read.csv(zonation_gene_file, stringsAsFactors = FALSE)
 names(zonation_genes)[1:2] <- c("gene", "zone")

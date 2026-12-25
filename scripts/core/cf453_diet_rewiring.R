@@ -66,7 +66,9 @@ cfdr_analyse <- function(parent=analysis_current("cf453_models/models.rds"),dire
     identical(a$metadata,direct$metadata),identical(a$modeled_rna,direct$modeled_rna))
   if(is.null(provenance_path))provenance_path<-file.path(dirname(parent),"provenance_sha256.csv")
   prior<-utils::read.csv(provenance_path,stringsAsFactors=FALSE)
-  paths<-unname(a$input_paths);expected<-prior$sha256[match(paths,prior$path)]
+  paths<-unname(a$input_paths)
+  # Match on the portable identity; see cf453_diet_impact.R.
+  expected<-prior$sha256[match(analysis_portable_path(paths),analysis_portable_path(prior$path))]
   input_verification<-analysis_verify_inputs(paths,expected)
   out<-cfdr_anchors(a,direct)
   out$input_verification<-input_verification

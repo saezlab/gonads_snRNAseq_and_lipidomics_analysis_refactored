@@ -1,7 +1,7 @@
 "path","resolved_path","sha256","sha256_scope","verification"
 "results/runs/fcg_nucleus_exports_20261209_fcg43/fcg_all_nuclei.csv.gz","results/runs/fcg_nucleus_exports_20261209_fcg43/fcg_all_nuclei.csv.gz","c35a096d82530cdf3cf6df6066ac7ebc2c66535086a458870c0e15374ea75129","file_bytes","direct_file_bytes"
 "results/runs/fcg_nucleus_exports_20261209_fcg43/genes_Y.csv","results/runs/fcg_nucleus_exports_20261209_fcg43/genes_Y.csv","22d82664d93bb33788a4b2e952cae488e5aa63ad5c03fa0501c6fa2eddbd2310","file_bytes","direct_file_bytes"
-"results/runs/fcg_nucleus_exports_20261209_fcg43/FigS5C_celltype_markers.csv","results/runs/fcg_nucleus_exports_20261209_fcg43/FigS5C_celltype_markers.csv","57cfe9f1d5b70fad5970c2a131be06645680b4d8d66ded5be44cee016c15d085","file_bytes","direct_file_bytes"
+"results/runs/fcg_nucleus_exports_20261209_fcg43/FigS4H_celltype_markers.csv","results/runs/fcg_nucleus_exports_20261209_fcg43/FigS4H_celltype_markers.csv","57cfe9f1d5b70fad5970c2a131be06645680b4d8d66ded5be44cee016c15d085","file_bytes","direct_file_bytes"
 "results/runs/fcg_nucleus_exports_20261209_fcg43/fcg_marker_expression_by_mouse.csv.gz","results/runs/fcg_nucleus_exports_20261209_fcg43/fcg_marker_expression_by_mouse.csv.gz","137161701e1ad7d0791dd76d5dfcb97e1e1f3f2e95eb20abcd60b9a55985dd00","file_bytes","direct_file_bytes"
 "data/Suppl_Table_1_OverviewData.xlsx","data/Suppl_Table_1_OverviewData.xlsx","2bc00e9114dc5e329ee63bb61475af5915cb45f8434d551f2a6de82b52fced24","file_bytes","direct_file_bytes"
 "data/RNA/meta_data_df.csv","data/RNA/meta_data_df.csv","c5414b3781f03e1b26ef53b760df06522696aff2026c6136753c86fb2935881f","file_bytes","direct_file_bytes"

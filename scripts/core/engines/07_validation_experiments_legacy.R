@@ -209,7 +209,11 @@ palette2 <- createLinearColors(t_vals[t_vals > 0], withZero = FALSE,
 palette <- c(palette1, palette2)
 
 pdf(file.path(validation_dir, "knockdown_heatmap.pdf"), width = 10, height = 12)
-pheatmap(
+# Qualified deliberately: an unqualified pheatmap() resolves to ComplexHeatmap's
+# version whenever that package is attached, and that version draws only when its
+# return value is printed -- which source() does not do. The device would then be
+# closed with nothing on it, leaving a valid PDF with /Count 0.
+pheatmap::pheatmap(
   t_table[, -1],
   show_rownames = FALSE,
   cluster_cols = TRUE,

@@ -1,12 +1,12 @@
 {
-  "completed_at": "2026-10-06 14:58:42 UTC",
+  "completed_at": "2026-12-22 12:07:58 UTC",
   "seed": 20261006,
   "permutations": 1999,
   "bootstraps": 999,
-  "workers": 3,
-  "primary_features": 1237,
-  "QC30_features": 1215,
-  "shared_reference_features": 552,
+  "workers": 8,
+  "primary_features": 1055,
+  "QC30_features": 1034,
+  "shared_reference_features": 487,
   "reference_mice": 43,
   "reference_bootstrap_strata": {
     "XXO": 10,
@@ -15,17 +15,17 @@
     "XYT": 11
   },
   "checks": {
-    "reference_replay_max_difference": 5.5511e-16,
-    "weighted_unweighted_logFC_max_difference": 2.1316e-14,
+    "reference_replay_max_difference": 4.4797e-14,
+    "weighted_unweighted_logFC_max_difference": 1.7764e-14,
     "pooled_identity_max_difference": 8.8818e-16,
     "interaction_identity_max_difference": 1.7764e-15
   },
   "package_versions": {
-    "limma": "3.68.5",
-    "statmod": "1.5.2",
-    "digest": "0.6.39",
-    "jsonlite": "2.0.0",
-    "decoupleR": "2.17.0"
+    "limma": "3.62.2",
+    "statmod": "1.5.1",
+    "digest": "0.6.37",
+    "jsonlite": "1.9.1",
+    "decoupleR": "2.12.0"
   },
   "primary_model": "log2 supplied intensities; sex precision weights; robust/trend empirical Bayes",
   "normalization_provenance": "Not available; no additional normalization/imputation applied",

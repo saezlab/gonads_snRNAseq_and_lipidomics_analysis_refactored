@@ -1,0 +1,8 @@
+PA(16:0_18:2), Rxra arm: log2FC -0.90 (BH 2.4e-06); versus the other knockdowns -0.55 (BH 6.5e-05).
+PA(18:1_18:2), Rxra arm: log2FC -0.76 (BH 7.3e-05); versus the other knockdowns -0.34 (BH 0.01).
+Pld1 transcript, Rxra arm: log2FC +0.12 (BH 0.2) -- unchanged.
+Pld1 transcript, Pld1 arm -2.82 (BH 4.7e-13) and Pld1+Pld2 arm -2.45 (BH 7.6e-13): the readout can see a change.
+Pld1 transcript, Cebpb arm +0.41 (BH 0.00022) and Pla2g4a arm -0.21 (BH 0.037).
+Rxra transcript, Rxra arm: log2FC -3.27 (BH 3.1e-18); the Rxra regulon scores ULM -8.01 (BH 7.9e-14) over 103 targets, rank 4 of 267 regulons in that arm.
+Arm-specific PA responses at BH < 0.05 across the five arms: 21, of which 6 in the Rxra arm. Only the Rxra arm lowers BOTH drawn species beyond the shared response; the Pla2g4a arm does so for PA(16:0_18:2) alone (-0.26, BH 0.03) but not PA(18:1_18:2) (-0.25, BH 0.059).
+Modelled edge Gene__Rxra -> Gene__Pld1 in FigureS15B_edges.csv: interaction +1, style "unsupported", knockdown_supported FALSE.

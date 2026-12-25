@@ -39,7 +39,8 @@ maldi_inputs <- function(pixels = TRUE) {
   files <- c(
     "expt4/samples.csv", "expt4/core_zone_means.csv", "expt4/notebook_results_fish.csv",
     "expt4/notebook_results_leiden.csv", "expt4/scils_annotations_readable.csv", "expt4/msms_identifications.csv",
-    "expt2/sections.csv", "expt2/section_zone_means.csv", "expt2/notebook_results.csv", if (pixels) "expt2/pixels.csv.gz")
+    "expt2/sections.csv", "expt2/section_zone_means.csv", "expt2/notebook_results.csv",
+    if (pixels) c("expt2/pixels.csv.gz", "expt4/pixels.csv.gz", "expt4/figure4ij_cores.npz"))
   paths <- file.path(MALDI_DATA, files)
   missing <- paths[!file.exists(paths)]
   if (length(missing)) stop("Missing MALDI inputs: ", paste(missing, collapse = ", "), call. = FALSE)
@@ -50,11 +51,16 @@ maldi_mid <- function(table) (as.numeric(table$mz_low) + as.numeric(table$mz_hig
 
 maldi_lfc <- function(a, b) log2((rowMeans(a) + MALDI_EPS) / (rowMeans(b) + MALDI_EPS))
 
+# One p value per ion. A test that cannot be computed (constant values) gets p = 1, the rule of the analysis
+# notebook. A warning counts such ions, so that they cannot pass for tested, non-significant ones.
 maldi_row_p <- function(a, b, test) {
   p <- vapply(seq_len(nrow(a)), function(i) {
-    value <- tryCatch(test(a[i, ], b[i, ])$p.value, error = function(e) NA_real_)
-    if (is.finite(value)) value else 1
+    tryCatch(test(a[i, ], b[i, ])$p.value, error = function(e) NA_real_)
   }, numeric(1))
+  failed <- !is.finite(p)
+  if (any(failed)) warning(sum(failed), " of ", length(p), " ion tests could not be computed; their p value is set to 1",
+    call. = FALSE)
+  p[failed] <- 1
   p
 }
 
@@ -239,25 +245,29 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 
 # Labels for the four ions shown in 4I-J. In the main figure they sit at fixed positions in a margin left
 # of the data (PI 36:2 to its lower right) with long straight connectors, so each label is unambiguously
-# tied to its point; the supplementary version keeps the compact repelled labels.
+# tied to its point. The supplementary version (S23A) places them the same way, in the space below the
+# data: CerP and SM 40:1;O2 lie on almost the same point, and repelled labels landed on the cloud.
 maldi_scatter_labels <- function(labels, main_figure) {
   labels$label_colour <- ifelse(grepl("only|Not", labels$category), "grey30",
     MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])
-  if (!main_figure) {
-    return(msp_labels(labels, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, label = label),
-      colour = labels$label_colour))
-  }
   spots <- data.frame(label = c("PI 40:6", "CerP 40:1;O2", "SM 40:1;O2", "PI 36:2"),
     text_x = c(-.56, -.56, -.56, .30), text_y = c(-.30, -.78, -1.22, -1.38), hjust = c(1, 1, 1, 0))
+  if (!main_figure) {
+    spots$text_x <- c(-.51, .08, -.31, .13)
+    spots$text_y <- c(-1.07, -3.40, -2.60, -2.60)
+    spots$hjust <- c(1, 0, 1, 0)
+  }
   stopifnot(setequal(spots$label, labels$label))
   labels <- merge(labels, spots, by = "label")
   labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
-  list(
+  layers <- list(
     ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
     ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = labels$label_colour, size = 6.5 / ggplot2::.pt, family = manuscript_panel_font, inherit.aes = FALSE),
-    ggplot2::coord_cartesian(xlim = c(-.92, NA), ylim = c(-1.45, NA), clip = "off"))
+      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = if (main_figure) "bold" else "plain", family = manuscript_panel_font,
+      inherit.aes = FALSE))
+  if (!main_figure) return(layers)
+  c(layers, list(ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off")))  # symmetric, as in 4D (21 Dec)
 }
 
 # Formatted like Figure 4D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
@@ -277,9 +287,11 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
     # Axis titles follow Figure 4D and first-submission 4G. The main-figure panel (4H) also drops the
-    # in-panel title, which its legend states, and uses 4D's sparse ticks; S22F keeps its title to tell
+    # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; S23A keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
-    (if (main_figure) ggplot2::scale_y_continuous(breaks = c(-1, 0, 1))) +
+    (if (main_figure) list(
+      ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))),
+      ggplot2::scale_y_continuous(breaks = seq(-1.5, 1.5, .75), labels = msp_sparse_labels(c(-1.5, 0, 1.5))))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
       title = if (!main_figure) title_n) +
     msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
@@ -305,11 +317,11 @@ maldi_per_mouse_panel <- function(stats4, samples) {
       width = .5, linewidth = .27) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
     ggplot2::geom_text(data = labels, ggplot2::aes(x = 1.5, y = y, label = label), inherit.aes = FALSE,
-      size = 6.4 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~lipid, nrow = 1) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .18))) +
     ggplot2::scale_colour_manual(values = c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])) +
-    ggplot2::labs(x = NULL, y = expression("MALDI-MSI per mouse" ~ log[2] ~ "PC / PP")) +
+    ggplot2::labs(x = NULL, y = "MALDI-MSI per mouse log2 PC / PP") +
     msp_theme(7.5) + ggplot2::theme(strip.text = ggplot2::element_text(size = 7.5),
       axis.ticks.x = ggplot2::element_blank(), legend.position = "none")
   list(plot = plot, points = points,
@@ -328,11 +340,11 @@ maldi_agreement_panel <- function(agreement) {
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey45", linewidth = .25) +
     ggplot2::geom_point(size = .6, stroke = 0, alpha = .7) +
     ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
-      size = 6 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
     ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
-    ggplot2::labs(x = expression("Experiment 2 (one section per sex)," ~ log[2] ~ "FC"),
-      y = expression("Experiment 4 (3 mice per sex)," ~ log[2] ~ "FC")) +
-    msp_theme(7) + ggplot2::theme(strip.text = ggplot2::element_text(size = 6.5))
+    ggplot2::labs(x = "Experiment 2 (one section per sex), log2FC",
+      y = "Experiment 4 (3 mice per sex), log2FC") +
+    msp_theme(7) + msp_plain_strips(7)
 }
 
 # Expt2 images: rows = registered Cyp2f2 FISH and the ions of one Figure 4 panel, columns = female and male section.
@@ -353,7 +365,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S22E, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 4H and S23E, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)
@@ -366,7 +378,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
     plot <- ggplot2::ggplot(data, ggplot2::aes(x, y, fill = value)) + ggplot2::geom_raster() +
       ggplot2::coord_fixed(expand = FALSE, clip = "off") + ggplot2::theme_void(base_family = manuscript_panel_font) +
       ggplot2::theme(legend.position = "none", plot.background = ggplot2::element_rect(fill = "black", colour = NA),
-        plot.title = ggplot2::element_text(colour = "white", size = 6.5, hjust = .03, margin = ggplot2::margin(.8, 0, .8, 0, "mm")),
+        plot.title = ggplot2::element_text(colour = "white", size = 7, hjust = .03, margin = ggplot2::margin(.8, 0, .8, 0, "mm")),
         plot.margin = ggplot2::margin(.6, .6, .6, .6, "mm")) +
       ggplot2::labs(title = if (channel == "Cyp2f2") paste(sex, "–", "Cyp2f2 RNA FISH") else
         sprintf("%s (m/z %s)", channel, c("CerP 40:1;O2" = "700.56", "SM 40:1;O2" = "771.64", "PI 36:2" = "861.55",
@@ -398,8 +410,241 @@ maldi_zone_panel <- function(pixels, sections) {
     ggplot2::facet_grid(method ~ sex) + ggplot2::coord_fixed(expand = FALSE) +
     ggplot2::scale_fill_manual(values = colours, name = NULL, breaks = names(colours),
       labels = c(names(colours)[1:4], "Excluded (vessel or edge)")) +
-    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 3, byrow = TRUE)) +
     ggplot2::theme_void(base_family = manuscript_panel_font, base_size = 7) +
     ggplot2::theme(legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"),
+      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = 1, unit = "mm")),
+      legend.margin = ggplot2::margin(1, 0, 1, 0, "mm"),
       strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(1, 1, 1, 1, "mm")))
+}
+
+# ---- Cyp2f2-free zoning check (Experiment 4; Figure S21A-C) ----
+#
+# The reported Experiment 4 zones come from Cyp2e1/Cyp2f2 RNA FISH. Because Cyp2f2 expression is male-biased, the
+# check re-zones every core from the lipid images alone: the Leiden pass-2 clusters of the analysis notebook (computed
+# on all ions, Harmony-integrated across cores) are oriented by their distance from bile ducts, located as the
+# brightest taurocholate pixels (m/z 514.28) of each core. No FISH signal enters the zones or their orientation.
+MALDI_TAUROCHOLATE_COLUMN <- "rms_514.28"
+MALDI_TAUROCHOLATE_TOP_PERCENT <- c(0.5, 1, 2)
+# Display only: the upper limit of the S21A taurocholate grey ramp, as a quantile of each core's pixels. It is
+# not used anywhere in the zoning, whose seed pixels are quantiles of the raw values (MALDI_TAUROCHOLATE_TOP_PERCENT).
+MALDI_TAUROCHOLATE_DISPLAY_QUANTILE <- 0.98
+
+maldi_read_expt4_pixels <- function(path = file.path(MALDI_DATA, "expt4/pixels.csv.gz")) {
+  pixels <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE,
+    colClasses = c(core = "character", leiden_pass2 = "character"))
+  stopifnot(MALDI_TAUROCHOLATE_COLUMN %in% names(pixels), setequal(unique(pixels$core), sprintf("%02d", 1:6)))
+  pixels
+}
+
+# Per core and seed threshold: distance (pixels) of every tissue pixel to the nearest of the brightest taurocholate
+# pixels, and the probability that a cluster-1 pixel lies farther from a bile duct than a cluster-2 pixel (AUC).
+expt4_taurocholate_orientation <- function(pixels, samples) {
+  auc <- function(a, b) {
+    r <- rank(c(a, b))
+    (sum(r[seq_along(a)]) - length(a) * (length(a) + 1) / 2) / (length(a) * as.numeric(length(b)))
+  }
+  dplyr::bind_rows(lapply(samples$core, function(core) {
+    part <- pixels[pixels$core == core, , drop = FALSE]
+    tissue <- part$tissue_pixel == 1
+    signal <- part[[MALDI_TAUROCHOLATE_COLUMN]]
+    xy <- as.matrix(part[c("x_pixel", "y_pixel")])
+    cluster <- part$leiden_pass2[tissue]
+    dplyr::bind_rows(lapply(MALDI_TAUROCHOLATE_TOP_PERCENT, function(top) {
+      seed <- signal >= stats::quantile(signal, 1 - top / 100)
+      distance <- FNN::get.knnx(xy[seed, , drop = FALSE], xy[tissue, , drop = FALSE], k = 1)$nn.dist[, 1]
+      medians <- vapply(c("1", "2", "3", "4"), function(k) stats::median(distance[cluster %in% k]), numeric(1))
+      data.frame(core = core, sex = samples$sex[samples$core == core], top_percent = top, seed_pixels = sum(seed),
+        cluster1_pixels = sum(cluster %in% "1"), cluster2_pixels = sum(cluster %in% "2"),
+        median_distance_cluster1 = medians[["1"]], median_distance_cluster2 = medians[["2"]],
+        median_distance_cluster3 = medians[["3"]], median_distance_cluster4 = medians[["4"]],
+        auc_cluster1_farther = auc(distance[cluster %in% "1"], distance[cluster %in% "2"]))
+    }))
+  }))
+}
+
+# Zones from the orientation: in each core the Leiden cluster farther from bile ducts (AUC > 0.5 at every seed
+# threshold) is pericentral, the other periportal; clusters 3-5 stay unassigned, as in the notebook. Stops unless
+# the result is the notebook's stored Leiden zone for every tissue pixel.
+expt4_leiden_zones <- function(pixels, orientation) {
+  per_core <- dplyr::summarise(dplyr::group_by(orientation, core), c1_farther = all(auc_cluster1_farther > .5),
+    c2_farther = all(auc_cluster1_farther < .5), .groups = "drop")
+  if (any(!(per_core$c1_farther | per_core$c2_farther))) stop("Taurocholate orientation is not consistent across seed thresholds.", call. = FALSE)
+  pc <- ifelse(per_core$c1_farther, "1", "2")[match(pixels$core, per_core$core)]
+  pp <- ifelse(per_core$c1_farther, "2", "1")[match(pixels$core, per_core$core)]
+  zone <- ifelse(pixels$tissue_pixel != 1, "unassigned", ifelse(pixels$leiden_pass2 %in% pc, "pericentral",
+    ifelse(pixels$leiden_pass2 %in% pp, "periportal", "unassigned")))
+  stored <- ifelse(pixels$tissue_pixel == 1, pixels$maldi_zone, "unassigned")
+  if (!identical(zone, stored)) stop(sum(zone != stored), " tissue pixels differ from the stored Leiden zone.", call. = FALSE)
+  zone
+}
+
+expt4_zone_agreement <- function(pixels, samples) {
+  dplyr::bind_rows(lapply(samples$core, function(core) {
+    part <- pixels[pixels$core == core & pixels$tissue_pixel == 1, , drop = FALSE]
+    stopifnot(all(part$fish_zone %in% c("pericentral", "periportal")))
+    both <- part$maldi_zone %in% c("pericentral", "periportal")
+    f <- part$fish_zone[both] == "periportal"; l <- part$maldi_zone[both] == "periportal"
+    observed <- mean(f == l)
+    expected <- mean(f) * mean(l) + (1 - mean(f)) * (1 - mean(l))
+    data.frame(core = core, sex = samples$sex[samples$core == core], tissue_pixels = nrow(part),
+      leiden_unassigned = sum(!both), compared_pixels = sum(both), agreement = observed,
+      cohens_kappa = (observed - expected) / (1 - expected),
+      periportal_fraction_fish = mean(part$fish_zone == "periportal"), periportal_fraction_leiden = mean(l),
+      fish_pericentral_leiden_periportal = sum(!f & l), fish_periportal_leiden_pericentral = sum(f & !l))
+  }))
+}
+
+# FISH- versus Leiden-zone estimates of the same ions (unflagged ions only).
+expt4_zoning_comparison <- function(fish, leiden) {
+  stopifnot(identical(fish$id, leiden$id))
+  keep <- !fish$flagged
+  measures <- c(
+    "Zonation, female (log2 PC / PP)" = "log2fc_pericentral_vs_periportal_female",
+    "Zonation, male (log2 PC / PP)" = "log2fc_pericentral_vs_periportal_male",
+    "Sex, pericentral (log2 F / M)" = "log2fc_female_vs_male_pericentral",
+    "Sex, periportal (log2 F / M)" = "log2fc_female_vs_male_periportal")
+  points <- dplyr::bind_rows(lapply(names(measures), function(label) {
+    data.frame(measure = label, id = fish$id[keep], mz = fish$mz[keep], fish = fish[[measures[[label]]]][keep],
+      leiden = leiden[[measures[[label]]]][keep])
+  }))
+  points$measure <- factor(points$measure, levels = names(measures))
+  summary <- dplyr::bind_rows(lapply(split(points, points$measure), function(part) {
+    data.frame(measure = as.character(part$measure[1]), n_ions = nrow(part), pearson_r = stats::cor(part$fish, part$leiden),
+      same_sign_fraction = mean(sign(part$fish) == sign(part$leiden)))
+  }))
+  categories <- data.frame(id = fish$id[keep], mz = fish$mz[keep], fish_category = fish$category[keep],
+    leiden_category = leiden$category[keep])
+  list(points = points, summary = summary, categories = categories)
+}
+
+maldi_core_label <- function(core, samples) paste(samples$sex[match(core, samples$core)], "mouse", as.integer(core))
+
+maldi_core_order <- function(samples) c(samples$core[samples$sex == "Female"], samples$core[samples$sex == "Male"])
+
+# S21A: per core, taurocholate image (bile ducts), FISH zones and lipid-only Leiden zones.
+maldi_expt4_zone_maps <- function(pixels, samples) {
+  order <- maldi_core_order(samples)
+  pixels <- pixels[pixels$core %in% order, , drop = FALSE]
+  pixels$x <- pixels$x_pixel - stats::ave(pixels$x_pixel, pixels$core, FUN = min)
+  pixels$y <- pixels$y_pixel - stats::ave(pixels$y_pixel, pixels$core, FUN = min)
+  pixels$panel <- factor(maldi_core_label(pixels$core, samples), levels = maldi_core_label(order, samples))
+  pixels$sex <- samples$sex[match(pixels$core, samples$core)]
+  # Taurocholate is drawn on the inverted grey scale of Figure 4I-J (white = 0, black = the display
+  # maximum), set there by lipid_tile() in scripts/core/maldi_msi/figure_4ij_expt4.py as
+  # 1 - min(value / limit, 1) shown with matplotlib's linear "gray" map. The distribution is steeply
+  # right-skewed - the median tissue pixel sits at 6-14% of its core's 99.5th percentile, because the
+  # brightest taurocholate lies in the bile ducts and vessels, which the tissue mask excludes - so on
+  # the old inferno map almost the whole tile read as near-black and the ducts were a few bright
+  # specks. Inverting the ramp puts that same mass of pixels at near-white and leaves the ducts as
+  # the only ink on the tile. The upper limit was the 99.5th percentile until 25 December 2026, when
+  # James read the taurocholate row as "rather weak"; it is now the 98th percentile
+  # (MALDI_TAUROCHOLATE_DISPLAY_QUANTILE), which saturates the duct cores and makes the portal network
+  # legible in all six tiles instead of three. Adding gamma or a square-root ramp was tried again and
+  # rejected for the reason recorded before: it darkens the parenchyma and the ducts stop standing out
+  # against it. This limit is display only and is recorded as taurocholate_display_max in the S21A
+  # source data; the zoning and its seed pixels are unchanged, because the seeds are quantiles of the
+  # raw values. The ions that could replace taurocholate were measured on 25 December 2026 and none
+  # does better as an anatomical landmark: m/z 514.28 has the highest Moran's I of all 564 Experiment 4
+  # ions and of all 373 Experiment 2 ions, and the highest vessel score (0.997).
+  limit <- stats::ave(pixels[[MALDI_TAUROCHOLATE_COLUMN]], pixels$core,
+    FUN = function(v) stats::quantile(v, MALDI_TAUROCHOLATE_DISPLAY_QUANTILE))
+  pixels$taurocholate <- pmin(pixels[[MALDI_TAUROCHOLATE_COLUMN]] / limit, 1)
+  base <- list(ggplot2::geom_raster(), ggplot2::coord_fixed(expand = FALSE), ggplot2::scale_y_reverse(),
+    ggplot2::theme_void(base_family = manuscript_panel_font, base_size = 7),
+    ggplot2::theme(strip.text.x = ggplot2::element_text(size = 7, margin = ggplot2::margin(.5, 0, 1, 0, "mm")),
+      strip.text.y = ggplot2::element_text(size = 7, angle = 90, margin = ggplot2::margin(0, .5, 0, 1, "mm")),
+      legend.position = "bottom", legend.key.size = grid::unit(2.6, "mm"), legend.text = ggplot2::element_text(size = 7),
+      panel.spacing = grid::unit(1.2, "mm")))
+  tc <- ggplot2::ggplot(transform(pixels, row = "Taurocholate\n(m/z 514.28)"), ggplot2::aes(x, y, fill = taurocholate)) + base +
+    ggplot2::facet_grid(row ~ panel) +
+    ggplot2::scale_fill_gradientn(colours = grDevices::grey(seq(1, 0, length.out = 256)), limits = c(0, 1),
+      breaks = c(0, 1), labels = c("0", "max"), name = "Taurocholate\n(0 to 98th percentile)") +
+    # A hairline frame, because the low end of the ramp is white and would otherwise vanish into the page.
+    # The frame has to come from the theme: guide_colourbar's own frame.colour is deprecated in ggplot2 4
+    # and draws only the top and bottom edges.
+    ggplot2::guides(fill = ggplot2::guide_colourbar(barwidth = grid::unit(16, "mm"), barheight = grid::unit(1.8, "mm"),
+      title.position = "top", title.theme = ggplot2::element_text(size = 7, family = manuscript_panel_font),
+      theme = ggplot2::theme(legend.ticks = ggplot2::element_blank(),
+        legend.frame = ggplot2::element_rect(colour = "black", fill = NA, linewidth = .2 / ggplot2::.pt))))
+  zones <- dplyr::bind_rows(
+    transform(pixels, row = "Cyp2e1 / Cyp2f2\nFISH zones", zone = pixels$fish_zone),
+    transform(pixels, row = "Lipid-only\nLeiden zones", zone = pixels$maldi_zone))
+  zones$row <- factor(zones$row, levels = c("Cyp2e1 / Cyp2f2\nFISH zones", "Lipid-only\nLeiden zones"))
+  zones$fill <- ifelse(zones$tissue_pixel != 1, "Excluded",
+    ifelse(zones$zone %in% c("pericentral", "periportal"), paste(zones$sex, zones$zone), "Unassigned cluster"))
+  colours <- c(MALDI_ZONE_SEX_COLOURS[1:4], "Unassigned cluster" = "grey68", Excluded = "grey91")
+  zm <- ggplot2::ggplot(zones, ggplot2::aes(x, y, fill = fill)) + base + ggplot2::facet_grid(row ~ panel) +
+    ggplot2::scale_fill_manual(values = colours, breaks = names(colours), name = NULL,
+      labels = c(names(colours)[1:4], "Leiden cluster 3-5 (unassigned)", "Excluded (vessel, edge)")) +
+    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+    ggplot2::theme(strip.text.x = ggplot2::element_blank())
+  patchwork::wrap_plots(tc, zm, ncol = 1, heights = c(1, 2)) + patchwork::plot_layout(guides = "collect") &
+    ggplot2::theme(legend.position = "bottom", legend.box = "horizontal")
+}
+
+# S21B: bile-duct orientation of the Leiden clusters, and agreement of the two zonings per mouse.
+maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
+  palette <- get_color_palette("gonadal")
+  sex_colours <- c(Female = palette[["Ovaries"]], Male = palette[["Testes"]])
+  order <- maldi_core_order(samples)
+  orientation$mouse <- factor(orientation$core, levels = order, labels = as.integer(order))
+  orientation$seeds <- factor(paste0("Top ", orientation$top_percent, "%"), levels = paste0("Top ", MALDI_TAUROCHOLATE_TOP_PERCENT, "%"))
+  a <- ggplot2::ggplot(orientation, ggplot2::aes(mouse, auc_cluster1_farther, colour = sex, shape = seeds)) +
+    ggplot2::geom_hline(yintercept = .5, linetype = "dashed", colour = "grey45", linewidth = .25) +
+    ggplot2::geom_point(size = 1.4, stroke = .4) +
+    ggplot2::scale_colour_manual(values = sex_colours, guide = "none") +
+    ggplot2::scale_shape_manual(values = c(1, 16, 17), name = "Taurocholate\nseed pixels") +
+    ggplot2::scale_y_continuous(limits = c(.45, .8), breaks = seq(.5, .8, .1)) +
+    ggplot2::labs(x = "Mouse", y = "P(cluster 1 farther from\nbile ducts than cluster 2)") +
+    msp_theme(7) + ggplot2::theme(legend.position = "right", legend.key.size = grid::unit(2.4, "mm"),
+      legend.title = ggplot2::element_text(size = 7), legend.text = ggplot2::element_text(size = 7))
+  long <- dplyr::bind_rows(
+    data.frame(agreement[c("core", "sex")], measure = "Pixel agreement", value = agreement$agreement),
+    data.frame(agreement[c("core", "sex")], measure = "Cohen's kappa", value = agreement$cohens_kappa))
+  long$measure <- factor(long$measure, levels = c("Pixel agreement", "Cohen's kappa"))
+  means <- dplyr::summarise(dplyr::group_by(long, measure, sex), mean = mean(value), .groups = "drop")
+  b <- ggplot2::ggplot(long, ggplot2::aes(sex, value, colour = sex)) +
+    ggplot2::geom_crossbar(data = means, ggplot2::aes(y = mean, ymin = mean, ymax = mean), colour = "black", width = .5, linewidth = .27) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1), size = 1.3) +
+    ggplot2::facet_wrap(~measure, nrow = 1) +
+    ggplot2::scale_colour_manual(values = sex_colours, guide = "none") +
+    ggplot2::scale_y_continuous(limits = c(.4, 1)) +
+    ggplot2::labs(x = NULL, y = "FISH vs Leiden zones") +
+    msp_theme(7) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7))
+  share <- dplyr::bind_rows(
+    data.frame(agreement[c("core", "sex")], method = "FISH", value = agreement$periportal_fraction_fish),
+    data.frame(agreement[c("core", "sex")], method = "Leiden", value = agreement$periportal_fraction_leiden))
+  share$method <- factor(share$method, levels = c("FISH", "Leiden"))
+  c <- ggplot2::ggplot(share, ggplot2::aes(method, value, colour = sex, group = core)) +
+    ggplot2::geom_line(linewidth = .35) + ggplot2::geom_point(size = 1.3) +
+    ggplot2::scale_colour_manual(values = sex_colours, name = NULL) +
+    ggplot2::scale_y_continuous(limits = c(.3, .8), breaks = seq(.3, .8, .1)) +
+    ggplot2::labs(x = "Zones", y = "Periportal fraction\nof zoned tissue") +
+    msp_theme(7) + ggplot2::theme(legend.position = "right", legend.key.size = grid::unit(2.4, "mm"),
+      legend.text = ggplot2::element_text(size = 7))
+  patchwork::wrap_plots(a, b, c, nrow = 1, widths = c(1.1, 1.25, .6))
+}
+
+# S21C: ion effects with FISH zones (x) and lipid-only Leiden zones (y); the four Figure 4 lipids marked.
+maldi_expt4_zoning_comparison_panel <- function(comparison) {
+  summary <- comparison$summary
+  summary$measure <- factor(summary$measure, levels = levels(comparison$points$measure))
+  summary$label <- sprintf("r = %.2f\nsame sign %.0f%%", summary$pearson_r, 100 * summary$same_sign_fraction)
+  marked <- comparison$points[comparison$points$id %in% MALDI_FIG4$expt4_id, , drop = FALSE]
+  marked$lipid <- MALDI_FIG4$lipid[match(marked$id, MALDI_FIG4$expt4_id)]
+  ggplot2::ggplot(comparison$points, ggplot2::aes(fish, leiden)) +
+    ggplot2::geom_hline(yintercept = 0, colour = "grey70", linewidth = .25) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey70", linewidth = .25) +
+    ggplot2::geom_point(size = .6, stroke = 0, alpha = .6, colour = "grey35") +
+    ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey20", linewidth = .25) +
+    ggplot2::geom_point(data = marked, colour = "#e08a00", size = 1.2) +
+    ggrepel::geom_text_repel(data = marked, ggplot2::aes(label = lipid), size = 7 / ggplot2::.pt,
+      family = manuscript_panel_font, colour = "black", min.segment.length = 0, segment.size = .2, seed = 1,
+      box.padding = .25, max.overlaps = Inf) +
+    ggplot2::geom_text(data = summary, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::facet_wrap(~measure, nrow = 1, scales = "free") +
+    ggplot2::labs(x = "Cyp2e1 / Cyp2f2 FISH zones, log2FC", y = "Lipid-only Leiden zones, log2FC") +
+    msp_theme(7) + msp_plain_strips(7)
 }

@@ -102,6 +102,21 @@ analysis_resolve_recorded_path <- function(path,root=".",mustWork=FALSE) {
   vapply(path,resolve_one,character(1L),USE.NAMES=FALSE)
 }
 
+# The file a path names NOW, for provenance that is being written. Relocation above is for records of older checkouts,
+# so an existing absolute path stands as given unless the repository holds the same bytes under its own name. Without
+# this, an input outside the repository whose path contains /data/ or /results/ was looked up inside the repository:
+# the run stopped, or recorded the hash of an unrelated file with the same relative name.
+analysis_opened_path <- function(path,root=".",mustWork=FALSE) {
+  relocated<-analysis_resolve_recorded_path(path,root)
+  if(grepl("^(/|[A-Za-z]:)",path)&&file.exists(path)&&!dir.exists(path)){
+    same<-file.exists(relocated)&&!dir.exists(relocated)&&
+      identical(digest::digest(path,file=TRUE,algo="sha256"),digest::digest(relocated,file=TRUE,algo="sha256"))
+    if(!same)return(path)
+  }
+  if(mustWork&&!file.exists(relocated))stop("Provenance input cannot be found: ",path," -> ",relocated)
+  relocated
+}
+
 # CSV manifests retain the source RDS identity; that hash is never substituted
 # for a CSV file hash. Verify the complete lossless export before using a bridge.
 analysis_pseudobulk_bridge <- function(path,expected_sha256=NULL,root=".") {
@@ -109,7 +124,7 @@ analysis_pseudobulk_bridge <- function(path,expected_sha256=NULL,root=".") {
   # Unbound provenance must describe an existing explicit input's actual bytes.
   # Frozen-cache verification supplies its expected identity and remains CSV-first.
   if(is.null(expected_sha256)){
-    local_file<-analysis_resolve_recorded_path(path,root)
+    local_file<-analysis_opened_path(path,root)
     if(file.exists(local_file)){
       if(dir.exists(local_file))stop("Recorded RDS input is a directory: ",path)
       expected_sha256<-digest::digest(local_file,file=TRUE,algo="sha256")
@@ -174,9 +189,36 @@ analysis_provenance <- function(paths,root=".") {
         sha256=unname(vapply(files,digest::digest,character(1L),file=TRUE,algo="sha256")),
         sha256_scope="file_bytes",verification="direct_file_bytes",stringsAsFactors=FALSE)))
     }
-    actual<-analysis_resolve_recorded_path(p,root,mustWork=TRUE)
+    actual<-analysis_opened_path(p,root,mustWork=TRUE)
     data.frame(path=p,resolved_path=normalizePath(actual),sha256=digest::digest(actual,file=TRUE,algo="sha256"),
       sha256_scope="file_bytes",verification="direct_file_bytes",stringsAsFactors=FALSE)
   })
   unique(do.call(rbind,rows))
+}
+
+# Record a path portably instead of by this machine's absolute location. A manifest column must
+# stay an openable absolute path in memory, because writers re-hash it to prove an input did not
+# change during rendering, so this converts only at the moment a manifest is written:
+# repo-relative inside the repository, otherwise $FCGL_ROOT for anything under fcgl_paper/ --
+# the marker 29_zonation_sex_neutral_markers.R already writes and 00b/00d/00e read from the
+# environment. See docs/corrections/2026-12-22_provenance_paths_absolute.md.
+analysis_portable_path <- function(paths,root=".") {
+  repo<-normalizePath(root,mustWork=FALSE)
+  paper<-normalizePath(file.path(repo,".."),mustWork=FALSE)
+  under<-function(a,b)nzchar(b)&&startsWith(a,paste0(b,"/"))
+  vapply(as.character(paths),function(p){
+    if(is.na(p)||!nzchar(p))return(p)
+    a<-gsub("\\\\","/",normalizePath(p,mustWork=FALSE))
+    if(under(a,repo))return(substring(a,nchar(repo)+2L))
+    if(under(a,paper))return(paste0("$FCGL_ROOT/",substring(a,nchar(paper)+2L)))
+    a
+  },character(1L),USE.NAMES=FALSE)
+}
+
+# Apply analysis_portable_path() to every path-bearing column of a manifest, immediately before
+# it is written. Columns not present are ignored.
+analysis_portable_manifest <- function(x,root=".",columns=c("path","resolved_path","opened_path",
+    "file","generated_file","source_table","input","output")) {
+  for(column in intersect(columns,names(x)))x[[column]]<-analysis_portable_path(x[[column]],root)
+  x
 }
