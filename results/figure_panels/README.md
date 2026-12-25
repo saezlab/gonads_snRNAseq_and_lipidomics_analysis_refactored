@@ -70,6 +70,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [6A](../current_panels.md#fig6a) | [PDF](Figure6/Figure6A.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [6B](../current_panels.md#fig6b) | [PDF](Figure6/Figure6B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6C](../current_panels.md#fig6c) | [PDF](Figure6/Figure6C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [6D](../current_panels.md#fig6d) | [PDF](Figure6/Figure6D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6E](../current_panels.md#fig6e) | [PDF](Figure6/Figure6E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6F](../current_panels.md#fig6f) | [PDF](Figure6/Figure6F.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
 | [6G](../current_panels.md#fig6g) | [PDF](Figure6/Figure6G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |

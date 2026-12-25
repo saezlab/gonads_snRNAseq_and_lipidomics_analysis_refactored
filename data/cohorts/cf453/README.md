@@ -23,7 +23,7 @@ apoptotic hepatocytes, megamitochondria, oval cell proliferation, glycogenated n
 cellular alteration). The composite pathology score is the sum of all seventeen, as `Histopathology_scores.csv`
 records; `Mouse_phenotypes.csv` carries only the five items the figures plot.
 
-Figure 6D (artwork, assembled by hand) uses all three rows. `scripts/reports/cf453_histology_tiles.py` cuts
+Figure 6D uses all three rows; `scripts/reports/figure_6d_histology_panel.R` lays it out. `scripts/reports/cf453_histology_tiles.py` cuts
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
 in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.

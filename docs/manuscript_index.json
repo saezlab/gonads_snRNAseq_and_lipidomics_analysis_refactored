@@ -1143,13 +1143,12 @@
         "06"
       ],
       "title": "Representative livers, H&E and Sirius Red per sex and diet",
-      "gap_category": "external_artwork",
-      "next_action": "Assemble the twelve tracked tiles in Illustrator. Rerun cf453_histology_tiles.py only if the source panel changes.",
-      "state": "external",
+      "state": "output",
       "workflows": [
         "14"
       ],
       "assets": [
+        "scripts/reports/figure_6d_histology_panel.R",
         "scripts/reports/cf453_histology_tiles.py",
         "data/cohorts/cf453/histology/cf453_histology_panel.png",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
@@ -1166,7 +1165,8 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
       ],
-      "note": "Assembled by hand from the twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel; 100 um scale bars burned in. Histopathology scored blind by Tanja Poth (CMCP)."
+      "note": "The twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel, placed by scripts/reports/figure_6d_histology_panel.R since 25 December 2026; until then the same fields were placed by hand. Each tile is checked against its SHA-256 in crops.csv, and the layout is the artwork's: tiles of 58 pt on a 60.54 pt pitch, the whole-liver photographs turned by 180 degrees. The 100 um scale bars are the ones burned into the tiles. The page is transparent, 201 x 254 pt, with its top left corner at 259, 10 on the artboard. The artwork held the whole-liver photographs at a higher resolution than the tracked panel, which gives about 770 pixels per inch at the printed size. Histopathology scored blind by Tanja Poth (CMCP).",
+      "producer": "19"
     },
     {
       "refs": [
@@ -4660,7 +4660,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "2a252629d85f4ab2dc712794ba1e7292d1c5412416190fd7a2a5006db2f2d3e9",
+      "scripts/reports": "e095331a235154022edad41a5ee4b9054ae79b4b95833713671b165f52e5fab0",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

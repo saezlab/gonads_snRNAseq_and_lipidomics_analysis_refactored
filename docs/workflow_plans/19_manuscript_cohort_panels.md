@@ -263,10 +263,11 @@ bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex and the pane
 title the diet × sex interaction p of `lm(value ~ diet * sex)`: 9.6 × 10⁻⁴,
 0.019 and 6.8 × 10⁻⁴. p values carry two significant figures. `Figure6{B,C,E}_points.csv`
 and `Figure6{B,C,E}_stats.csv` hold the plotted values, group medians and tests.
-Figure 6A (design cartoon) and 6D (livers, H&E and Sirius Red per sex and diet)
-are artwork. The tiles script cuts all twelve 6D images unchanged from
-`data/cohorts/cf453/histology/cf453_histology_panel.png`; `crops.csv` records
-each box, row and checksum.
+Figure 6A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
+Figure 6D (livers, H&E and Sirius Red per sex and diet) is laid out by
+`scripts/reports/figure_6d_histology_panel.R` from twelve images that the tiles
+script cuts unchanged from `data/cohorts/cf453/histology/cf453_histology_panel.png`;
+`crops.csv` records each box, row and checksum.
 
 The entry checks the one-to-one map from RNA library to CF453 mouse, the
 matching sex/diet labels, the seven mice per group, and that each mouse has the
