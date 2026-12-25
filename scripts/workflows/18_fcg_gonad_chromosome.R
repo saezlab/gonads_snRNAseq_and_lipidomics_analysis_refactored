@@ -183,7 +183,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
   }
   writeLines(c("# FCG gonad × chromosome", "",
     sprintf("- Figure %s: `%s/panels/Figure%s.pdf` in the run folder, `results/figure_panels/Figure%s/Figure%s.pdf` in the repository",
-      names(panels), panels, names(panels), sub("D$", "", names(panels)), names(panels)),
+      names(panels), panels, names(panels), sub("[A-Z]$", "", names(panels)), names(panels)),
     "- [Table S4](supplementary_tables/TableS4.csv), [summary](supplementary_tables/TableS4_summary.csv), [within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv)",
     "- [Matched mouse roster](samples.csv) and [input file hashes](input_sha256.csv)", "",
     "Workflow 18 builds on the input preparation from Workflows 02 and 03. See docs/workflow_plans/18_fcg_gonad_chromosome.md.",
