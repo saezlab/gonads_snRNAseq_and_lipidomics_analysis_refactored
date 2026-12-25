@@ -20,7 +20,9 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv",
     # Figure 3F reads tracked files only. The sample sheet stands for them in the input ledger:
-    # it is what says which well had which treatment, and the panel is wrong if it changes.
+    # it is what says which well had which treatment, and the panel is wrong if it changes. The
+    # saved uptake table and the saved FCG chain axis the panel also reads are named in its
+    # manuscript-index entry.
     "lipid-treatment-samples" = "data/metabolomics/lipid_treatment/samples.csv")
   paths[names(overrides)] <- unname(overrides)
   required <- list("S10F" = "csb334", "3E" = "april", "3F" = "lipid-treatment-samples",
@@ -82,9 +84,9 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     if ("S17A" %in% panels) april_response <- counts
     rm(counts)
   }
-  # The loading of the applied C22:0 ceramide reads tracked files only -- the Workflow 49 intake,
-  # the sample sheet and the saved uptake table -- so it needs no delivery path and sits outside
-  # the April block.
+  # The loading of the applied ceramides reads tracked files only -- the Workflow 49 intake, the
+  # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
+  # path and sits outside the April block.
   if ("3F" %in% panels) result$panels[["3F"]] <- assay_applied_loading_panel()
   if ("3J" %in% panels) result$panels[["3J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
   if ("S3A" %in% panels) result$panels[["S3A"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
