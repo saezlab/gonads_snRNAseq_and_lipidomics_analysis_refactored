@@ -123,6 +123,45 @@ cell types, the sex call, the pseudobulks and the QC summary.
    vM34, so the gene universe, the gene-type filter and the chrY panel match the other
    cohorts. The mismatch is inherited deliberately; correcting it here alone would break
    commensurability.
+6. **The cell-type assignment rule, though not the marker panels.** 00F z-scores each
+   marker across clusters and calls anything below z = 0.5 "Unassigned". That cut assumes
+   whole-liver composition. In a FACS-sorted hepatocyte prep most clusters are
+   hepatocytes, so the hepatocyte score is pinned near zero by its own ubiquity while the
+   rare types trivially reach z = 4, and the cut then discards the hepatocytes it was
+   meant to find. Run verbatim here it left **nine of eighteen clusters unassigned and
+   kept 47,000 of 143,422 nuclei**; because the clustering is unintegrated and tracks
+   libraries, the loss fell on whole animals, leaving four libraries with 4–74
+   hepatocytes — three of them female. A per-animal proportion over 4 nuclei is not a
+   measurement, and it would have decided the sex comparison.
+
+   Clusters are matched instead on **absolute marker detection**: the fraction of a
+   cluster's nuclei detecting at least one marker of a set, assigned to the set with the
+   highest value provided it clears 0.10 and is at least twice the runner-up. "At least
+   one" rather than a mean over the set, because the panels mix an abundant transcript
+   with a transcription factor (Alb with Hnf4a) and a mean is dominated by snRNA-seq
+   dropout of the TF. All eighteen clusters now resolve, at ratios of 5.2 and above, and
+   **115,800 nuclei are kept**.
+
+### The annotation is checked against the sort
+
+Polyploid nuclei in liver are hepatocytes; non-parenchymal cells stay diploid. So a 4n
+gate must come back nearly pure hepatocyte, and the endothelial, stellate and immune
+nuclei should sit almost entirely in the 2n gates. That is a fact about the FACS and about
+liver biology, independent of the marker panel, so it is a genuine external check rather
+than a restatement — the role the husbandry record plays for the sex call. The script
+asserts it, and the corrected annotation satisfies it:
+
+| | 2n | 4n |
+|---|---|---|
+| Hepatocytes | 62,655 | 53,145 |
+| Endothelial cells | 15,114 | 532 |
+| Stellate cells | 7,596 | 293 |
+| Immune cells | 3,902 | 185 |
+
+Hepatocyte share: **4n 96.1–99.9%, 2n 60.6–88.9%**; 96.3% of non-parenchymal nuclei fall
+in a 2n gate; the smallest hepatocyte population in any library is 3,774 nuclei. A fourth
+assertion puts a floor of 500 on that last number, because 00F's rule did not fail loudly
+here — it failed by quietly producing per-animal proportions from a handful of nuclei.
 
 ### Not a departure, but it bears on the result
 

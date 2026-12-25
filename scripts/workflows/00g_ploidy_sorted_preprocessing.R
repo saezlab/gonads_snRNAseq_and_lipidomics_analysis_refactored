@@ -98,6 +98,15 @@
 # (within-2n, within-4n, depth-matched by binomial thinning) using the thinning
 # routine of 00F. The primary assignment in Part 1 is unchanged.
 #
+# DEVIATION 4 - the cell-type assignment RULE, though not the marker panels.
+# 00F's fixed cross-cluster z-score cut assumes whole-liver composition and
+# discards hepatocytes from a sorted hepatocyte prep, where they are the
+# majority and so score near zero against each other. Clusters are matched on
+# absolute marker detection instead. The first run of this workflow used 00F's
+# rule verbatim and kept 47,000 of 143,422 nuclei, leaving four libraries with
+# fewer than 100 hepatocytes; the full argument is at the annotation block, and
+# the corrected composition is checked against the FACS gate there.
+#
 # NOT a deviation, but recorded because it bears on the result:
 # import_samples_seurat_raw() applies a 500-10000 UMI window by default, and
 # every other cohort takes that default. At a 4n median UMI of up to 6676, that
@@ -320,8 +329,36 @@ saveRDS(pl, file.path(dir_pl, "doubletless.rds"))
 
 ## Broad cell type annotation ##
 #
-# Verbatim from 00F: score each cluster against the same five marker sets after
-# z-scoring each marker across clusters, and take the best match.
+# DEVIATION 4 - the assignment RULE differs from 00F. The marker panels are
+# 00F's, unchanged; what changes is how a cluster is matched to one.
+#
+# 00F z-scores each marker ACROSS CLUSTERS and calls any cluster whose best
+# z-score is below 0.5 "Unassigned". That rule is calibrated on whole liver,
+# where hepatocyte clusters really are the high ones. It does not transfer to a
+# FACS-sorted hepatocyte prep. Here most clusters are hepatocytes, so the
+# hepatocyte z-score is pinned near zero by its own ubiquity while the rare
+# types trivially reach z = 4, and the fixed 0.5 cut then discards the
+# hepatocytes it was meant to find. Run verbatim on this cohort it left NINE of
+# eighteen clusters unassigned and kept only 47,000 of 143,422 nuclei - a third
+# of a sorted hepatocyte preparation - and because the clustering is
+# unintegrated and tracks libraries, the loss fell on whole ANIMALS: four of the
+# sixteen libraries retained fewer than 100 hepatocytes, three of them female.
+# A per-animal mean over 4 to 74 nuclei is not a measurement, so this was not a
+# tolerable amount of noise; it would have decided the sex comparison.
+#
+# The rule below asks instead what fraction of a cluster's nuclei actually
+# detect a marker set. That is a statement about the data rather than about the
+# rest of the panel, so it does not move when the composition of the experiment
+# changes. The z-score table is still computed and printed, because it remains
+# the better diagnostic for the rare, distinctive types.
+#
+# The nine clusters 00F's rule discarded detect hepatocyte markers in 36-83% of
+# their nuclei, against 4-6% in the three genuine non-parenchymal clusters: a
+# ten- to fortyfold separation with no overlap, and their own endothelial,
+# stellate and immune detection at background. They are hepatocytes.
+
+CT_DETECTION_FLOOR <- 0.10  # a winning set must be detected this often at all
+CT_DETECTION_RATIO <- 2     # and this many times more often than the runner-up
 
 avg_pl <- AverageExpression(pl, assays = "RNA", layer = "data",
                             group.by = "unintegrated_clusters")$RNA
@@ -330,21 +367,38 @@ score_pl <- sapply(cell_type_markers, function(g) {
   g <- intersect(g, rownames(z_pl))
   colMeans(z_pl[g, , drop = FALSE], na.rm = TRUE)
 })
+cat("\ncross-cluster z-scores (00F's statistic, kept as a diagnostic):\n")
 print(round(score_pl, 2))
 
-if (!all(rownames(score_pl) %in% levels(pl))) {
-  stripped <- sub("^g", "", rownames(score_pl))
-  stopifnot(setequal(stripped, levels(pl)))
-  rownames(score_pl) <- stripped
-}
+# Fraction of each cluster's nuclei detecting at least one marker of each set.
+# "At least one" rather than the mean over genes, because the panels mix an
+# abundant transcript with a transcription factor (Alb with Hnf4a, Pecam1 with
+# Btnl9) and a mean over the two is dominated by snRNA-seq dropout of the TF.
+counts_ct <- SeuratObject::LayerData(pl, assay = "RNA", layer = "counts")
+cl_vec_ct <- as.character(pl$unintegrated_clusters)
+det_pl <- sapply(cell_type_markers, function(g) {
+  g <- base::intersect(g, rownames(counts_ct))
+  stopifnot("a marker set has no genes in this matrix" = length(g) > 0)
+  any_det <- Matrix::colSums(counts_ct[g, , drop = FALSE] > 0) > 0
+  tapply(as.numeric(any_det), cl_vec_ct, mean)
+})
+cat("\nmarker detection fraction per cluster (the statistic that decides):\n")
+print(round(det_pl, 3))
 
-best_pl <- colnames(score_pl)[max.col(score_pl, ties.method = "first")]
-names(best_pl) <- rownames(score_pl)
-margin_pl <- apply(score_pl, 1, function(r) sort(r, decreasing = TRUE)[1] - sort(r, decreasing = TRUE)[2])
-best_pl[apply(score_pl, 1, max) < 0.5] <- "Unassigned"
+stopifnot(setequal(rownames(det_pl), levels(pl)))
+det_pl <- det_pl[levels(pl), , drop = FALSE]
+
+best_idx_pl <- max.col(det_pl, ties.method = "first")
+best_det_pl <- det_pl[cbind(seq_len(nrow(det_pl)), best_idx_pl)]
+runner_pl   <- apply(det_pl, 1, function(r) sort(r, decreasing = TRUE)[2])
+best_pl     <- colnames(det_pl)[best_idx_pl]
+names(best_pl) <- rownames(det_pl)
+best_pl[best_det_pl < CT_DETECTION_FLOOR |
+        best_det_pl < CT_DETECTION_RATIO * runner_pl] <- "Unassigned"
 print(data.frame(cluster = names(best_pl), cell_type = best_pl,
-                 top_score = round(apply(score_pl, 1, max), 2),
-                 margin = round(margin_pl, 2)))
+                 detection = round(best_det_pl, 3),
+                 runner_up = round(runner_pl, 3),
+                 ratio = round(best_det_pl / pmax(runner_pl, 1e-9), 1)))
 
 new.cluster.ids <- best_pl[levels(pl)]
 names(new.cluster.ids) <- levels(pl)
@@ -363,6 +417,48 @@ print(table(pl$cell_type, pl$sample_name))
 print(table(pl$cell_type, pl$ploidy_group))
 write.csv(as.data.frame.matrix(table(pl$cell_type, pl$sample_name)),
           file.path(dir_pl, "cell_type_by_library.csv"))
+
+# The annotation is checked against the sort, which is independent of it.
+#
+# Polyploid nuclei in liver are hepatocytes: non-parenchymal cells stay diploid.
+# A 4n gate must therefore come back as nearly pure hepatocyte, and every
+# endothelial, stellate and immune nucleus in the experiment should sit in a 2n
+# gate. That is a fact about liver biology and about the FACS, not about the
+# marker panel, so it is a genuine external check on the annotation rather than
+# a restatement of it - the same role the husbandry record plays for the sex
+# call below.
+#
+# The third assertion is the one that matters most. 00F's rule did not fail
+# loudly here; it failed by quietly leaving four libraries with 4 to 74
+# hepatocytes, which still produced a per-animal proportion, and that proportion
+# would have gone into the sex comparison looking like a measurement. A floor on
+# the nuclei behind each per-animal number stops that silently happening again.
+ct_lib <- table(pl$cell_type, pl$sample_name)
+ct_frac <- sweep(ct_lib, 2, colSums(ct_lib), "/")
+is_4n <- grepl("-4n$", colnames(ct_frac))
+hep_frac <- ct_frac["Hepatocytes", ]
+npc_rows <- base::intersect(c("Endothelial cells", "Stellate cells", "Immune cells"),
+                            rownames(ct_frac))
+npc_in_4n <- sum(ct_lib[npc_rows, is_4n]) / sum(ct_lib[npc_rows, ])
+unassigned_frac <- if ("Unassigned" %in% rownames(ct_frac)) ct_frac["Unassigned", ] else 0
+
+cat(sprintf("\nhepatocyte share: 4n %.1f-%.1f%%, 2n %.1f-%.1f%%\n",
+            100 * min(hep_frac[is_4n]), 100 * max(hep_frac[is_4n]),
+            100 * min(hep_frac[!is_4n]), 100 * max(hep_frac[!is_4n])))
+cat(sprintf("non-parenchymal nuclei found in a 2n gate: %.1f%%\n", 100 * (1 - npc_in_4n)))
+cat(sprintf("smallest hepatocyte population in any library: %d nuclei\n",
+            min(ct_lib["Hepatocytes", ])))
+
+stopifnot(
+  "a 4n gate is not overwhelmingly hepatocyte - annotation or sort failed" =
+    all(hep_frac[is_4n] >= 0.90),
+  "non-parenchymal nuclei are not confined to the 2n gate" =
+    (1 - npc_in_4n) >= 0.90,
+  "a cluster was left unassigned - the 00F threshold problem has returned" =
+    all(unassigned_frac <= 0.05),
+  "a library has too few hepatocytes to give a per-animal proportion" =
+    all(ct_lib["Hepatocytes", ] >= 500)
+)
 
 
 ## Sex assignment from Xist and Y-linked gene expression ##
