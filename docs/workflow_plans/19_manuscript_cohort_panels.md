@@ -192,6 +192,30 @@ feature-level BH family. The panels show descriptive Spearman concordance
 with the sham sex t-axis among its q < 0.05 features and the percentage of
 effects in the same direction as the male pattern.
 
+**The axis is written out (25 December 2026).** Because each ρ is measured against
+the sham sex axis of its *own* fit, and because rule B gives Table S10b its
+`sham_sex` rows from the 22-mouse vehicle fit, the axis the four hormone contrasts
+are measured against — the 38-mouse fit's own `sham_sex` — was computed and thrown
+away. No ρ the manuscript quotes from those four arms could be recomputed from a
+tracked file (`docs/handoffs/2026-12-25_push_revision_20261225.md`, open item 3).
+Two sibling tables close that gap, both from the 38-mouse fit only:
+
+| File | Contents |
+| --- | --- |
+| `TableS10b_restoration_axis.csv` | The `hormone_38` `sham_sex` contrast over all 1,129 lipids, in Table S10b's own columns. 351 lipids at BH 5%, where the rule-B 22-mouse axis of Table S10b selects 314. |
+| `TableS10b_restoration_by_class.csv` | The same restoration test as Figure S8D, per lipid class, for the four hormone contrasts, where the class has at least 10 sex-biased lipids. |
+
+Never pool either with Table S10b's `sham_sex` rows: those are a different fit of
+different mice. The per-class table carries the manuscript's triglyceride figures —
+estradiol in gonadectomised males ρ = 0.681 and testosterone ρ = 0.725 over the 77
+sex-biased triglycerides, against 0.236 and 0.562 over all 1,129 lipids — and
+`gdx_cohort_panels` stops if either moves. Triglycerides are the only class in
+which the male estradiol arm is positive at all; the next highest is Cer at +0.178
+and most are negative, which is what "only through triglycerides" rests on. The
+hepatocyte genes of Table S10a have the same gap and it is still open: the
+eight-group RNA object is an external handoff, so the gene axis behind the
+manuscript's ρ = 0.48 and −0.27 cannot be regenerated from tracked inputs.
+
 The 44-mouse roster matches the source workbook and the fitted 38-mouse CSV.
 Reapplying James's largest mean QC intensity rule to the two MS-DIAL exports
 reproduced the selected mode and the intensities for all 1,210 species in the

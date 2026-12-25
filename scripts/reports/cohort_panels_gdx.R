@@ -127,6 +127,40 @@ gdx_hormone_fit <- function(matrix, group, assay, sizes = gdx_hormone_group_size
   list(table = table, summary = summary[, c("contrast", setdiff(names(summary), "contrast"))])
 }
 
+# The same restoration test as `gdx_hormone_fit`, broken down by lipid class.
+# The manuscript reads one row of it: estradiol in gonadectomised males moves
+# the lipidome towards the male state only through triglycerides (rho = 0.681,
+# against 0.725 for testosterone), where over all 1,129 lipids the same arm
+# reaches only 0.236. Until now that number existed nowhere outside the fit.
+# Only the four hormone contrasts appear. The three vehicle-only contrasts are
+# rule B (all 22 vehicle mice) and this is the 38-mouse fit, so their rows here
+# would be the rule-A answer to a rule-B question - exactly the confusion the
+# `fit` column of Table S10b exists to prevent.
+gdx_restoration_by_class <- function(tab, class, min_lipids = 10L) {
+  sham <- tab[tab$contrast == "sham_sex", , drop = FALSE]
+  stopifnot(nrow(sham) > 0L, !anyDuplicated(sham$lipid))
+  mask <- sham$adj.P.Val < .05
+  cl <- unname(class[sham$lipid])
+  stopifnot(!anyNA(cl), sum(mask) >= min_lipids)
+  hormone <- setdiff(unique(tab$contrast), c("sham_sex", gdx_vehicle_contrast_names))
+  rows <- lapply(hormone, function(key) {
+    z <- tab[tab$contrast == key, , drop = FALSE]
+    z <- z$t[match(sham$lipid, z$lipid)]
+    stopifnot(!anyNA(z))
+    kept <- sort(unique(cl[mask]))
+    kept <- kept[vapply(kept, function(cc) sum(mask & cl == cc) >= min_lipids, logical(1L))]
+    dplyr::bind_rows(lapply(kept, function(cc) {
+      i <- mask & cl == cc
+      data.frame(contrast = key, class = cc, fit = sham$fit[[1L]], n_mice = sham$n_mice[[1L]],
+        n_sex_biased = sum(i), rho_with_sex = stats::cor(z[i], sham$t[i], method = "spearman"),
+        pct_towards_male = 100 * mean(sign(z[i]) == sign(sham$t[i])))
+    }))
+  })
+  out <- dplyr::bind_rows(rows)
+  stopifnot(nrow(out) > 0L, all(is.finite(out$rho_with_sex)))
+  out
+}
+
 # Rule B for the hepatocyte genes. The three pumpless vehicle males are absent
 # from the eight-group object, so the 22-mouse fit is taken from the tracked
 # gdx_cell_types transport (gdx_sci/gdx_pseudobulks.rds, the original alignment)
@@ -223,6 +257,29 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
     table$class <- unname(x$class[table$lipid])
     out$panels[["S8D"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Lipids")
     out$tables[["TableS10b_hormone_replacement_lipids"]] <- table
+    # Every restoration rho is measured inside ONE fit: a contrast's t against
+    # that same fit's sham_sex t. Rule B gives Table S10b its sham_sex rows from
+    # the 22-mouse vehicle fit, so the axis the four hormone contrasts are
+    # actually measured against - the 38-mouse fit's own sham_sex - was computed
+    # and thrown away, and no manuscript rho taken from those four arms could be
+    # recomputed from a tracked file (docs/handoffs/2026-12-25_push_revision_20261225.md,
+    # open item 3). It is written out here, under its own name so that it can
+    # never be mistaken for, or pooled with, Table S10b's rule-B sham_sex rows:
+    # the two are different fits of different mice. The 22-mouse axis selects
+    # 314 of the 1,129 lipids at BH 5%, the 38-mouse axis 351.
+    axis <- fit$table[fit$table$contrast == "sham_sex", , drop = FALSE]
+    axis$class <- unname(x$class[axis$lipid])
+    stopifnot(nrow(axis) == nrow(x$matrix), identical(names(axis), names(table)),
+      all(axis$fit == "hormone_38"))
+    out$tables[["TableS10b_restoration_axis"]] <- axis
+    by_class <- gdx_restoration_by_class(fit$table, x$class)
+    # The manuscript sentence this table exists for. A data change that moves
+    # either number must say so here rather than silently contradict the paper.
+    tg <- by_class[by_class$class == "TG", ]
+    tg <- stats::setNames(tg$rho_with_sex, tg$contrast)
+    stopifnot("Figure S8D: the published triglyceride restoration rho has moved" =
+      isTRUE(all.equal(unname(tg[c("m_testo_vs_veh", "m_e2_vs_veh")]), c(0.725, 0.681), tolerance = 1e-3)))
+    out$tables[["TableS10b_restoration_by_class"]] <- by_class
     out$tables[["TableS10b_input"]] <- rbind(
       data.frame(fit = "hormone_38", x$audit), data.frame(fit = "vehicle_22", xv$audit))
   }
