@@ -18,6 +18,8 @@
 #   S10J What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
+#   S10K What it did to the lipidome: 238 of 700 species changed, 224 of them
+#        downwards, and 225 of the 238 outside the ceramide class that was applied.
 #
 # 24 December 2026: the chain-length result returns to the main figures (James: "pls move
 # G to F, and add the Cer22 data as new G"), as Figure 3G that afternoon and as Figure 3H
@@ -99,6 +101,7 @@ panel_supp <- repo("results/figure_panels/FigureS12")
 panel_fig3 <- repo("results/figure_panels/Figure3")
 for (d in c(panel_main, panel_supp, panel_fig3)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
+source(repo("scripts/core/lipid_classes.R"))            # harmonised_lipid_class, lipid_class_min_species
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
 ## One panel here earns them. In S10G the two named arms are the two enzymes that set the
@@ -112,6 +115,9 @@ FEMALE    <- "#e54141"
 MALE      <- "#4173d8"
 HIGHLIGHT <- "black"
 GREY      <- "grey75"
+## S10K draws 238 dots under 1 mm across; grey75 disappears at that size, so its unhighlighted
+## classes take a darker grey that still reads as the quiet half of a black-and-grey key.
+GREY_DOT  <- "grey58"
 
 ## N-acyl chain length, by the same rule as the published chain panels
 ## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S15): a
@@ -545,6 +551,109 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
   manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10J"), 78, 62)
 }
 
+## ---- S10K: what the C22:0 arm did to the lipidome --------------------------
+##
+## Added 25 December 2026. The Results have carried this result as three numbers and no
+## picture: "238 species, of which 224 decreased, most outside the ceramide class". The
+## sentence used to cite Figure S10J, which is the hallmark GSEA of the transcriptional
+## response and draws no lipids at all. This is the panel it wants, and it sits beside
+## S10J because the two are the same arm seen on the two sides: RNA in J, lipids in K.
+##
+## The form follows the claim. All three parts of it are counts, so the panel counts: one
+## dot per changed species, stacked outward from zero, decreased to the left and increased
+## to the right, with the lipid classes as rows. The bar a reader would otherwise be given
+## is drawn as the species that compose it, so there is no mean and no spreadless summary
+## anywhere, and the length of a row can be read off as the number of species it stands for.
+##
+## A volcano was the alternative and is not used. Every changed species but the three applied
+## C22:0 ceramides lies within |log2| <= 1.04, while the applied species itself is at +4.57,
+## so an effect-size axis would spend four fifths of its width on one point and compress the
+## result into the rest; and the part a reviewer will press -- that the response is not
+## confined to the class that was applied -- is read off a class breakdown directly and off a
+## volcano only by counting coloured dots. Table S31 keeps every logFC, t and q.
+##
+## Greyscale. Red and blue are female and male throughout this paper and this panel is not a
+## sex contrast, so the dots are grey, the applied class is black, and the single word naming
+## it is set in that same black -- a coloured word rather than a key box, as elsewhere here.
+##
+## Rows: every class with at least one changed species, and every other class with at least
+## lipid_class_min_species species measured. That last rule adds exactly one row, FA, which
+## has 45 species and changed none; it is the panel's own control that the response is broad
+## without being universal. The five classes it leaves out (CoQ, LPI, LPS, MLCL, ST) hold
+## seven species between them and changed none of them, so no changed species is dropped and
+## the dots still sum to the 238 of lipids_changed_per_treatment.csv.
+
+changed_ref <- read.csv(file.path(ltx_dir, "lipids_changed_per_treatment.csv"))
+changed_ref <- changed_ref[changed_ref$treatment == "C22-Cer", ]
+
+c22_lip <- ltx_lip[ltx_lip$treatment == "C22-Cer", ]
+## The paper's own class vocabulary (scripts/core/lipid_classes.R), the one the Figure 3C
+## network uses, so a class is named here as it is named everywhere else. It differs from
+## Table S31's own lipid_class column only in folding CoQ8 and CoQ9 into CoQ, neither of
+## which is a ceramide; the applied-class split is asserted against that column below.
+c22_lip$class <- harmonised_lipid_class(c22_lip$lipid)
+c22_lip$changed <- c22_lip$adj.P.Val <= 0.05       # the threshold of ltx_summary()
+
+by_class <- do.call(rbind, lapply(split(c22_lip, c22_lip$class), function(z) data.frame(
+  class = z$class[1L], n_tested = nrow(z), n_changed = sum(z$changed),
+  n_down = sum(z$changed & z$logFC < 0), n_up = sum(z$changed & z$logFC > 0),
+  applied_class = z$class[1L] == changed_ref$applied_class)))
+by_class <- by_class[order(-by_class$n_changed, -by_class$n_tested, by_class$class), ]
+write.csv(by_class, file.path(out_tab, "c22_lipidome_response_by_class.csv"), row.names = FALSE)
+
+drawn <- by_class[by_class$n_changed > 0 | by_class$n_tested >= lipid_class_min_species, ]
+
+stopifnot(
+  "Figure S10K draws a different number of changed lipids than lipids_changed_per_treatment.csv" =
+    sum(drawn$n_changed) == changed_ref$n_sig,
+  "Figure S10K draws a different number of decreased lipids than lipids_changed_per_treatment.csv" =
+    sum(drawn$n_down) == changed_ref$n_sig_down,
+  "Figure S10K draws a different number of increased lipids than lipids_changed_per_treatment.csv" =
+    sum(drawn$n_up) == changed_ref$n_sig_up,
+  "Figure S10K puts a different number of changed lipids inside the applied class than lipids_changed_per_treatment.csv" =
+    sum(drawn$n_changed[drawn$applied_class]) == changed_ref$n_sig_applied_class,
+  "Figure S10K puts a different number of changed lipids outside the applied class than lipids_changed_per_treatment.csv" =
+    sum(drawn$n_changed[!drawn$applied_class]) == changed_ref$n_sig_other_classes,
+  "The harmonised lipid classes disagree with Table S31 about which species are the applied class" =
+    identical(c22_lip$applied_class, c22_lip$class == changed_ref$applied_class),
+  "Figure S10K leaves a changed lipid off the panel" = sum(by_class$n_changed) == sum(drawn$n_changed))
+
+## One dot per changed species, at unit spacing outward from zero.
+dots <- do.call(rbind, lapply(seq_len(nrow(drawn)), function(i) {
+  row <- drawn[i, ]
+  rbind(if (row$n_down) data.frame(class = row$class, x = -seq_len(row$n_down), applied = row$applied_class),
+        if (row$n_up)   data.frame(class = row$class, x =  seq_len(row$n_up),   applied = row$applied_class))
+}))
+dots$class <- factor(dots$class, levels = rev(drawn$class))
+
+## The axis is fixed rather than fitted, so that the panel keeps its page size and its link in
+## Illustrator updates in place; these assertions are what makes a future data change fail here
+## instead of drawing dots outside the axis or under the word that names the applied class.
+K_X <- c(-48, 12)
+stopifnot(
+  "A dot column of Figure S10K is longer than its axis" = max(drawn$n_down) <= 46,
+  "An increased dot column of Figure S10K reaches the word naming the applied class" = max(drawn$n_up) <= 4)
+
+p_s10k <- ggplot(dots, aes(x, class)) +
+  geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey35") +
+  geom_point(aes(colour = applied), shape = 16, size = 0.95) +
+  scale_colour_manual(values = c(`FALSE` = GREY_DOT, `TRUE` = HIGHLIGHT), guide = "none") +
+  ## Which side is which, said once, above the zero line.
+  annotate("text", x = c(-1.5, 1.5), y = nrow(drawn) + 1.05, hjust = c(1, 0), size = msp_fs,
+           family = manuscript_panel_font, colour = "grey25",
+           label = c("decreased", "increased")) +
+  ## The key: the word is the colour it explains, beside the row it belongs to.
+  annotate("text", x = drawn$n_up[drawn$applied_class] + 1.8, y = match(changed_ref$applied_class, levels(dots$class)),
+           hjust = 0, size = msp_fs, family = manuscript_panel_font, colour = HIGHLIGHT, label = "applied") +
+  ## A count axis is read by length, so the decades are all labelled; the sign is carried by
+  ## the two words above and not repeated on every break.
+  scale_x_continuous(limits = K_X, breaks = seq(-40, 10, 10), labels = function(v) abs(v)) +
+  scale_y_discrete(drop = FALSE, expand = expansion(add = c(0.6, 1.9))) +
+  labs(x = "Lipid species changed", y = NULL) +
+  msp_theme()
+
+manuscript_panel_graphics(p_s10k, file.path(panel_main, "FigureS10K"), 90, 70)
+
 ## ---- numbers quoted in the manuscript text ---------------------------------
 
 c22r <- subset(rna, contrast == "C22-Cer")
@@ -562,6 +671,12 @@ summary_lines <- c(
   sprintf("CSB335 lipidome: C22:0 ceramide changed %d lipids (%d up, %d down).",
           sum(c22l$adj.P.Val <= 0.05), sum(c22l$adj.P.Val <= 0.05 & c22l$logFC > 0),
           sum(c22l$adj.P.Val <= 0.05 & c22l$logFC < 0)),
+  ## The three numbers Figure S10K draws, in the order the Results give them.
+  sprintf("CSB335 lipidome by class (Figure S10K): %d of %d species changed in %d of %d classes; %d inside the applied %s class and %d outside it. Classes drawn: %s.",
+          sum(by_class$n_changed), sum(by_class$n_tested), sum(by_class$n_changed > 0), nrow(by_class),
+          sum(by_class$n_changed[by_class$applied_class]), changed_ref$applied_class,
+          sum(by_class$n_changed[!by_class$applied_class]),
+          paste(sprintf("%s %d/%d", drawn$class, drawn$n_changed, drawn$n_tested), collapse = ", ")),
   sprintf("Delivery: C18:0 ceramide rose %.1f-fold and C22:0 ceramide %.1f-fold over vehicle.",
           uptake$fold_change[uptake$treatment == "C18-Cer"],
           uptake$fold_change[uptake$treatment == "C22-Cer"]),

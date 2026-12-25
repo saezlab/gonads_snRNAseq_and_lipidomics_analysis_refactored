@@ -587,6 +587,7 @@ PANELS = [
  ("S10", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "FigS10H"),
  ("S10", "I", "Applied ceramide species against each ceramide arm", ["LIPTREAT"], "-", "FigS10I"),
  ("S10", "J", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10J"),
+ ("S10", "K", "Lipid species changed by the C22:0 ceramide, by lipid class", ["LIPTREAT"], "-", "FigS10K"),
  ("S11", "A", "Gonadal sex bias of 89 chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11A"),
  ("S11", "B", "Male GDX effect on the 26 sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "FigS11B"),
  ("S11", "C", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11C"),

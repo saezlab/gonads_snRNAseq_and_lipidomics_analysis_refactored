@@ -235,10 +235,10 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
-mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
-response (Figure S14A).
+mostly downwards and mostly outside the ceramide class (Figure S10K), mirroring its broad
+transcriptional response (Figure S14A).
 
-### Chain specificity of the C22:0 response (Figures 3H, S10G, S10I–J and S12C)
+### Chain specificity of the C22:0 response (Figures 3H, S10G, S10I–K and S12C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
@@ -273,14 +273,25 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 - **S10J.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
+- **S10K** (added 25 December 2026). The lipid side of the same arm, drawn beside S10J: one
+  dot per changed species, stacked outward from zero, decreased left and increased right,
+  with the lipid classes as rows. 238 of the 700 measured species changed, 224 of them
+  downwards, across 18 of the 24 classes; 13 of the 238 are in the ceramide class that was
+  applied and 225 are outside it, and the three ceramides that rose are the applied C22:0
+  species and its two backbone variants. The Results had carried those counts as text alone
+  and cited S10J, which draws no lipids. Per-class counts are in
+  `c22_lipidome_response_by_class.csv`; all five totals are asserted against
+  `lipids_changed_per_treatment.csv` on every run.
 
 **The lipid-response counts in the table above are stale and are not this script's.** They
 are the run of 21 December 2026, before the BMP/PG repair of the CSB334/CSB335 lipid tables
 on 24 December. Counted from `TableS31_lipid_treatment_lipid_effects.csv` as it now stands,
 the arms give C16-Cer 1, C18-Cer 2, **C22-Cer 238 (14 up, 224 down)**, C24-Cer 27 and SM 8,
-against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Nothing a panel draws
-depends on them -- the gene counts, the chain curve and the delivery folds are all
-unchanged -- but the table needs the next `--lipid-treatment-only` run before it is quoted.
+against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10K draws the C22
+arm's counts from the current table and asserts them against
+`lipids_changed_per_treatment.csv`, so the panel and the saved result cannot drift apart;
+the gene counts, the chain curve and the delivery folds are unchanged either way. The table
+above still needs the next `--lipid-treatment-only` run before it is quoted.
 
 **Not supported by these data.** The C22:0 response does not masculinise the hepatocyte
 transcriptome: against the FCG gonadal hepatocyte effect, Spearman rho is +0.06 over all

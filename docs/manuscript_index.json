@@ -16,7 +16,7 @@
     "S7": "ABCDE",
     "S8": "ABCDE",
     "S9": "ABCD",
-    "S10": "ABCDEFGHIJ",
+    "S10": "ABCDEFGHIJK",
     "S11": "ABC",
     "S12": "ABC",
     "S13": "AB",
@@ -3917,6 +3917,28 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
       "note": "Final position after the evening of 20 December 2026: Figure S10K. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Hallmark GSEA of the 1,726 genes the applied C22:0 ceramide changed in primary hepatocytes, from the saved CSB335 fits; nothing refitted. Added 17 December 2026 as Figure S17E, promoted to Figure 3E on 20 December and redrawn in the main-figure style (msp_theme), then relettered 3I and 3J the same day as panels were added ahead of it. Drawn in one grey since 20 December: it was red and blue, which are now reserved for female and male, and the sign is already on the axis. Relettered one letter up on 20 December 2026, to Fig3K, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3L, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure S10J. Relettered S10J on 24 December 2026, when the chain-length block it sat beside returned to the main figures and Figure S10 closed at J. That block is Figure 3H since the split of Figure 3E on the evening of 24 December."
+    },
+    {
+      "refs": [
+        "FigS10K"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "The C22:0 ceramide response across the lipidome, by class",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/c22_ceramide_chain_specificity.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/c22_lipidome_response_by_class.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
+      ],
+      "note": "Added 25 December 2026, to draw a result the paper had been stating without a panel. The Results have said since the lipid-treatment arm was written up that the applied C22:0 ceramide remodelled the lipidome, \"238 species of which 224 decreased, most outside the ceramide class\", and cited Figure S10J for it; S10J is the hallmark GSEA of the transcriptional response and draws no lipids. The sentence now has its own panel, beside S10J, which is the same arm on the RNA side. Nothing is refitted: every dot is one species of the saved limma fit in Table S31, at the adj.P.Val <= 0.05 of ltx_summary(), and the five counts the Results quote are asserted against lipid_treatment/tables/lipids_changed_per_treatment.csv on every run (238 changed, 224 down, 14 up, 13 in the applied class, 225 outside it), so a data change fails loudly instead of printing a figure that disagrees with the text. Form: one dot per changed species, stacked outward from zero, decreased to the left and increased to the right, lipid classes as rows ordered by the number changed. The bar a count would otherwise be is drawn as the species that compose it, so the panel carries no mean and no spreadless summary (James, 24 December 2026, on bars and their points). A volcano was the alternative and was not used: every changed species but the three applied C22:0 ceramides lies within |log2| <= 1.04 while the applied species itself is at +4.57, so an effect-size axis would spend most of its width on one point, and the \"outside the applied class\" claim is read off a class breakdown directly. Table S31 keeps every logFC, t and q. Greyscale: red and blue are female and male in this paper and this is not a sex contrast, so the dots are grey58, the applied ceramide class is black, and the one word naming it is set in the same black, as a coloured word rather than a key box. Rows are every class with at least one changed species and every other class with at least lipid_class_min_species species measured, which adds FA alone (45 species, none changed) as the panel's own control that the response is broad without being universal; the five classes left out hold seven species and changed none, so no changed species is dropped and the dots sum to 238. Classes are named by harmonised_lipid_class(), the vocabulary of the Figure 3C network. 90 x 70 mm, first-submission style (msp_theme, Arial, 8 pt axis title, 7 pt ticks and in-panel labels, 0.2 pt axes). The axis is fixed at -48 to +12 species rather than fitted, so the page size is stable and an Illustrator link would update in place; two assertions keep the data inside it."
     },
     {
       "refs": [

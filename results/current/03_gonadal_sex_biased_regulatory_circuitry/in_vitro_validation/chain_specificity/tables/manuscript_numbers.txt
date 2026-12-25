@@ -1,5 +1,6 @@
 FCG lipidome: 138 N-acyl-resolved sphingolipids; C22 median t = +4.93 (n = 23). Other chain lengths with n >= 3: C16 -7.21 (n = 14), C18 -16.34 (n = 7), C19 -7.50 (n = 3), C20 +0.44 (n = 8), C23 -8.05 (n = 7), C24 -3.92 (n = 43), C25 -8.85 (n = 13), C26 -8.70 (n = 13).
 CSB335 transcriptome: C22:0 ceramide changed 1726 genes (807 up, 919 down); C16 2, C18 0, C24 0, SM 0, LPS 2.
 CSB335 lipidome: C22:0 ceramide changed 238 lipids (14 up, 224 down).
+CSB335 lipidome by class (Figure S10K): 238 of 700 species changed in 18 of 24 classes; 13 inside the applied Cer class and 225 outside it. Classes drawn: PE 46/55, PC 30/78, TG 28/211, PG 27/28, SM 19/31, CL 17/41, Cer 13/39, DG 11/42, PI 10/35, BMP 10/15, PS 7/23, HexCer 6/16, PA 6/10, LPC 3/15, LPE 2/4, CE 1/3, DGCC 1/1, LPG 1/1, FA 0/45.
 Delivery: C18:0 ceramide rose 39.8-fold and C22:0 ceramide 23.8-fold over vehicle.
 CF453 replication, Cer(18:1;O2/22:0): sex_SD effect +1.36, t = 8.54, q = 7.4e-08; sex_WD effect +0.93, t = 5.83, q = 2.4e-05; diet_female effect +0.76, t = 4.80, q = 0.00011; diet_male effect +0.33, t = 2.09, q = 0.062; sex_diet effect -0.43, t = -1.91, q = 0.16.
