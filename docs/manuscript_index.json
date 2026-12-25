@@ -30,7 +30,7 @@
     "S21": "ABC",
     "S22": "ABCDE",
     "S23": "ABCDE",
-    "S24": "ABC",
+    "S24": "ABCD",
     "S25": "ABCDE",
     "S26": "ABCDE"
   },
@@ -2979,6 +2979,35 @@
     },
     {
       "refs": [
+        "FigS24D"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Cell death and stress programmes in every in vitro experiment",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/invitro_cell_health.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
+        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv",
+        "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv",
+        "data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv",
+        "data/RNA/primary_hepatocytes/20250325transfections/merged_counts_matrix_20250325transfections_with_gene_symbols.csv",
+        "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+        "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_health_gene_set_scores.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS24D_points.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_death_marker_genes.csv"
+      ],
+      "note": "Added 25 December 2026, at James's request: \"can you please check all our in vitro experiments for an apoptotic/cell death signature, as an additional key supp panel next to the zonation markers - i often get asked about how happy the heps are in vitro after 2.5 days.\" It sits beside Figure S24C, the zonation-marker dot plot, and copies its encoding - one dot per cell, no axis lines, no ticks - so the two read as a pair. The manuscript already said of one arm, the C22:0 ceramide of CSB335, that it remodels the transcriptome without inducing an apoptotic signature (Figure S10I); this panel asks the same question of all 33 arms of all six primary-hepatocyte experiments. The upper block is each arm against its own control (Neg2 for the siRNA rounds, vehicle for the lipid treatments), replicate set blocked, limma-voom, then fgsea on the moderated t statistic: the scoring Figure S10I already uses, msigdbr Mus musculus hallmark collection H with fgsea, and one Reactome set for necroptosis, which hallmark has no equivalent for. The full 54-set result for every arm is in cell_health_gene_set_scores.csv, so the five programmes drawn are a display choice and not a search. The lower block is the absolute question James is actually asked: the control wells of the three salmon-quantified experiments against freshly isolated, magnetically sorted hepatocytes (TFN29). That contrast is sound in assay and annotation and in nothing else - the four count matrices come off the same nf-core/rnaseq (star_salmon) pipeline and their gene_id and gene_name columns share one MD5 over the same 56,941 rows, but the animals and the batch differ - so it is read as direction and order of magnitude, never as a calibrated effect size, and only the five female TFN29 donors are used because every cultured well is female. The March and April transfection rounds are deliberately not in the lower block: their matrices come from a different annotation build and a different counting route, and a culture-versus-liver fold change across that join would measure the pipeline as much as the biology. A transcriptome is not a viability assay - it cannot count cells that have already lysed, and it measures no caspase activity, membrane integrity or ATP - so the panel claims the programmes and not the cells. Colour: red and blue are female and male in this paper and this is not a sex contrast, so the diverging scale is Okabe-Ito bluish green to orange; it saturates at +-2, as Figure S14A's heatmap saturates its log2 fold changes, and the three cells of 180 beyond it are written out to FigureS24D_saturated_cells.csv. 92 x 138 mm, first-submission style (msp_theme, Arial, 7 pt throughout, 0.2 pt axes, no boxed strips)."
+    },
+    {
+      "refs": [
         "FigS25A"
       ],
       "sections": [
@@ -4586,7 +4615,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "b2116e26cb23b44ac45ca28b46e654af9bc5b7d4bf6a7fe31df7c10748429151",
+      "07": "95fbf0cce357b70f1c6bd6b247aefc3ead973ade9a7a654d9eb56637a8f396fb",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4607,7 +4636,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "906e57b5bf7e08a8913c5ebe8f1349b9edd68c314b5ef9d67058a1237f1cef45",
-      "30": "19dbe647db3eaab2574bb9aeabe9af3138436e46b948cdbd48b443bf8e340600",
+      "30": "0f2f15c673897c0de71ef23b846da674ee23f1a54344353a805fd390ca9a2d4a",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "6899967bfd3207b8557836f1d587e72f3995bdfaf799075b7dca4ac4d4a1aaeb",

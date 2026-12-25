@@ -1519,6 +1519,19 @@
           ],
           "registry_keys": [],
           "mode": "--lipid-treatment-only explicit fresh output. The published copy is the run of 12 December 2026."
+        },
+        {
+          "name": "Cell death and stress scoring of every in vitro arm (Figure S24D)",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_health_gene_set_scores.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS24D_points.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS24D_saturated_cells.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_death_marker_genes.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/manuscript_numbers.txt",
+            "results/figure_panels/FigureS24/FigureS24D.pdf"
+          ],
+          "registry_keys": [],
+          "mode": "scripts/reports/invitro_cell_health.R, fixed output paths"
         }
       ],
       "calls": [],
@@ -1564,6 +1577,10 @@
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment",
           "effect": "Fit the six CSB335 lipid treatments against vehicle and write Table S31, the applied-species uptake table and the per-arm counts."
+        },
+        {
+          "command": "Rscript scripts/reports/invitro_cell_health.R",
+          "effect": "Fit every primary-hepatocyte experiment against its own control and the three salmon-quantified control arms against freshly isolated hepatocytes, score the hallmark and Reactome death and stress sets, and write Figure S24D."
         }
       ],
       "notes": [
@@ -1583,6 +1600,7 @@
         "scripts/core/lipid_classes.R",
         "scripts/core/validation_lipid_treatment.R",
         "scripts/reports/c22_ceramide_chain_specificity.R",
+        "scripts/reports/invitro_cell_health.R",
         "scripts/core/engines/07_validation_experiments_legacy.R"
       ]
     },

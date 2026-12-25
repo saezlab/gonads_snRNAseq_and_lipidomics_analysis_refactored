@@ -650,6 +650,7 @@ PANELS = [
  ("S24", "A", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS24A"),
  ("S24", "B", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS24B"),
  ("S24", "C", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS24C"),
+ ("S24", "D", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS24D"),
  ("S25", "A", "WD cohort QC: weights, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS25A"),
  ("S25", "B", "Baseline FCG sex bias of WD-remodelled lipids", ["WD", "FCG_LIP"], "-", "FigS25B"),
  ("S25", "C", "Diet x sex lipid effects adjusted for body weight", ["WD"], "n = 7 mice per sex and diet", "FigS25C"),

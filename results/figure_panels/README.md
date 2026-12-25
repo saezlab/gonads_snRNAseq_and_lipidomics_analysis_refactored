@@ -191,6 +191,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S24A](../current_panels.md#figs24a) | [PDF](FigureS24/FigureS24A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S24B](../current_panels.md#figs24b) | [PDF](FigureS24/FigureS24B.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
 | [S24C](../current_panels.md#figs24c) | [PDF](FigureS24/FigureS24C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S24D](../current_panels.md#figs24d) | [PDF](FigureS24/FigureS24D.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S25A](../current_panels.md#figs25a) | [PDF](FigureS25/FigureS25A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S25B](../current_panels.md#figs25b) | [PDF](FigureS25/FigureS25B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S25C](../current_panels.md#figs25c) | [PDF](FigureS25/FigureS25C.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
