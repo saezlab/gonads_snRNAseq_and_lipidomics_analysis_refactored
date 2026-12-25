@@ -56,8 +56,18 @@ share 4n 96.1–99.9%, 2n 60.6–88.9%, with 96.3% of non-parenchymal nuclei in 
 | within-fraction | +0.100 (spans 0) | +0.188 (0.122–0.253) |
 | composition needed to fake Fig 4A | 34–82 pp | 23.6–43.6 pp |
 
+**Superseded later on 25 December (`b7df88e`, `8a22466`, `ab3b82d`).** This table counts all
+hepatocyte nuclei, and most of its difference comes from 2n nuclei being left unassigned more
+often. The measure to quote is the pericentral share of the **zone-assigned** nuclei: 65.1% of
+4n against 45.7% of 2n, +19.4 points (CI +8.7 to +30.2, p = 0.0036, eight mice, paired).
+It is clear in males (+29.7, p = 0.0018) and not established in females (+9.2, CI −4.3 to +22.6,
+p = 0.12). Glul-high nuclei go the other way (5.6% of 2n, 2.8% of 4n). Compare only
+percentages within one fraction of one mouse: sorting was stopped by hand per sample, and 2n
+and 4n were loaded 8:4 on purpose, so numbers of nuclei and 2n:4n ratios mean nothing here.
+
 Goldfarb's objection needs 2n to be the more pericentral fraction. It is firmly the less,
-in all three score spaces and in both sexes separately.
+in all three score spaces. (In females alone this holds for all nuclei, not for the
+zone-assigned ones; see above.)
 
 **Correction to the push note's claim that the female excess "holds inside each
 fraction".** It does not. It is confined to 2n (+0.112, CI 0.006–0.217, Welch p 0.041) and
@@ -105,15 +115,14 @@ printed type is the size the script drew.
 - **Re-export Table S3c** (491 → 460 rows, new `metabolite_name` and `alignment_id`
   columns) **and Table S19** (new 20th column `ulm_convention`). Note
   `Resubmission/Supp_Tables/` in Dropbox is **empty** — there is no current export to
-  update. **Format decided 25 December: one CSV per table part** (`TableS3a.csv`,
-  `TableS3b.csv`, …), **not** an xlsx workbook, because Excel silently coerces lipid and
-  gene names into dates. Prefer a byte-for-byte copy of each tracked CSV under its export
-  name over re-writing it through pandas; only the two xlsx-sourced tables, S13 and S25,
-  need real conversion. James drops the files into Dropbox himself. **Built 25 December** in
-  `fcgl_paper/misc/supp_tables_export_20261225/`: 71 CSVs in `tables/`, covering Tables
-  S1–S33 (69 byte-for-byte copies; S13a and S25 converted from xlsx), with the source and
-  SHA-256 of each in `export_manifest.csv`. Any table regenerated after that needs the
-  export re-run (`export_supp_tables.py`).
+  update. **Format decided 25 December, second decision:** a table with
+  one part is a CSV; a table with parts a, b, c is one xlsx workbook with a sheet per part.
+  This replaces the earlier "one CSV per part". Text cells are written as text, so Excel does
+  not turn lipid or gene names into dates. James copies the files into Dropbox. They are
+  in `fcgl_paper/misc/supp_tables_export_20261225/final/` (12 CSV, 21 xlsx, Tables S1–S33).
+  After any table changes, run there: `refresh.py <repo>`, `build_xlsx.py . <table number>`,
+  `assemble_final.py`. `refresh.py` covers the byte-for-byte copies only; S13a and S25
+  come from xlsx sources and need `export_supp_tables.py`.
 - **Figure 6D histology — decision closed 25 December:** James decided that the H&E, Sirius
   Red and whole-liver images go into **this paper's** deposit, not the companion CF453
   manuscript's, although the same images appear there too. Recorded in
@@ -121,3 +130,18 @@ printed type is the size the script drew.
   Only figure crops exist here; the 40× scans are with the pathology core.
 - **Key Resources Table**: Harmony's package and version, the Alzet pump model, the
   Platinum II master mix and **all RRIDs** cannot be established from the repository.
+
+## Decided or done later on 25 December
+
+- **Ploidy** is Figure S19E and Table S30, with text in the manuscript and the letter. All
+  sorting for the comparison was done on the BD FACSDiscover S8; the Aria was used only for
+  pre-experiments. Diana Ordoñez (DKFZ Flow Cytometry Core Facility) is a co-author. The sorted
+  reads will be added to an existing ArrayExpress accession if that is possible, otherwise they
+  get their own; there is no accession yet.
+- **Xenium:** the mice were 12 weeks old. Figures 2G, 4E and 4F are drawn by Workflow 10 from the
+  original exports (`4db20234`). The sex comparison was repeated with the tissue core as the
+  replicate (`cbadd470`).
+- **Figure 3F** is 15% wider (`c5c5416`, page now 98 × 119 pt), so it must be placed again.
+- **Repo check:** the restart described above is replaced by the `repo-check` skill
+  (`~/.claude/skills/repo-check/`; findings James has accepted are in
+  `james_misc/repo_check/KNOWN.md`).
