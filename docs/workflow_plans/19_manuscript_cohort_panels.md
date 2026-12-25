@@ -837,7 +837,7 @@ sterols. The FCG comparisons use summed abundances before the log2 fit.
 | Comparison | Matches | Same direction | Pearson r |
 | --- | ---: | ---: | ---: |
 | Soares species | 62 | 47 (76%) | 0.69 |
-| Soares classes | 11 | 4 (36%) | −0.20 |
+| Soares classes | 11 | 4 (36%) | −0.22 |
 | Surma species | 151 | 107 (71%) | 0.51 |
 | Surma classes | 18 | 9 (50%) | −0.47 |
 

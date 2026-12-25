@@ -40,10 +40,11 @@ LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0
 LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv")
 
-# Figure 3F keeps the 30 x 42 mm page (85 x 119 pt) it has had since 18 December 2026 (commit
-# d4553ec), so the link in FCGL_Fig3.ai updates in place and James has nothing to re-place. Two x
-# positions and four traces need no more width than the box pair they replace.
-LOADING_PAGE_WIDTH_MM <- 30
+# Figure 3F is 34.6 x 42 mm (98 x 119 pt): 15% wider than the 30 mm page it had from 18 December
+# 2026 (James, 25 December 2026: "can you pls make 3F 15% wider"). Only the plot area grew; type,
+# line weights, height and the label margin are unchanged. The page size changed with it, so the
+# link in FCGL_Fig3.ai has to be re-placed once at 100%.
+LOADING_PAGE_WIDTH_MM <- 34.6
 LOADING_PAGE_HEIGHT_MM <- 42
 # Drawn plot height: the page less msp_theme()'s 2 mm top and bottom margins, the x-axis tick
 # labels and their tick. Used only to size the gap between chain labels in data units.
