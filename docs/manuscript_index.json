@@ -2470,7 +2470,7 @@
         "data/Xenium/image_panels/panel_data/export_registration.csv",
         "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Cyp2e1 in one 340 x 204 µm field of a female core, inverted to black on white; 50 µm scale bars. The vessel outlines are computed from the gap in the transcripts. Open: James still has to check the vein outlines."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Cyp2e1 in one 340 x 204 µm field of a female core, inverted to black on white; 50 µm scale bars. The vessel outlines are computed from the gap in the transcripts. The outlines were checked against the transcripts on 24 December 2026 (data/Xenium/image_panels/README.md)."
     },
     {
       "refs": [
@@ -2946,7 +2946,7 @@
         "data/Xenium/image_panels/panel_data/export_registration.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
       ],
-      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Aox3 density in one male and one female core, one colour scale per gene, 200 µm scale bars. The within-sex portal-versus-central Aox3 log fold changes (female -1.73, male 0.65) are in xenium_manuscript_statistics.csv. Open: James still has to check the colour-scale numbers, which are inferred from the colour steps, and the weak male Aox3 bias."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. Cyp2f2 and Aox3 density in one male and one female core, one colour scale per gene, 200 µm scale bars. The within-sex portal-versus-central Aox3 log fold changes (female -1.73, male 0.65) are in xenium_manuscript_statistics.csv. The colour-scale numbers and the male Aox3 bias were checked against the transcripts on 24 December 2026 (data/Xenium/image_panels/README.md)."
     },
     {
       "refs": [
@@ -4238,7 +4238,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue-image panels are not reproduced from code."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The supplementary tissue images (S18C, S18D, S24B) are placed by script; those of Figures 2G, 4E and 4F are not."
     },
     {
       "workflows": [

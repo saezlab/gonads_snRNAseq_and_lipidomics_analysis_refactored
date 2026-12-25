@@ -154,4 +154,4 @@ The registration in step 2 reproduced the stored FISH zone of all 380,950 pixels
 - The QC flags, tissue masks and zone calls are the collaborator's and are taken as given.
 - The interaction test and the Experiment 4 text-rule categories are additions to the collaborator's analysis; the collaborator should review them.
 - Figure S22B rests on images from a report: no raw file, spectrum export or pixel table exists for that acquisition, and the identity of its two cores is not recorded.
-- The raw AnnData/OME-TIFF files still need public deposition (MetaboLights; FISH images to the BioImage Archive).
+- The raw AnnData/OME-TIFF files still need public deposition (MetaboLights, for which the manuscript gives accession MTBLS14732; FISH images to the BioImage Archive, no accession yet).

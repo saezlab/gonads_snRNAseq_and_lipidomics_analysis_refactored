@@ -1,6 +1,6 @@
 # MALDI-MSI inputs
 
-Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files are small tables derived from, or copied unchanged from, the MALDI imaging upload of 9 December 2026 (`DO-0012/maldi_msi`, 81 files, 19.9 GB). The raw and analysed AnnData files, the ion OME-TIFFs and the FISH images are not distributed here; they are to be deposited in MetaboLights (MALDI) and the BioImage Archive (FISH).
+Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files are small tables derived from, or copied unchanged from, the MALDI imaging upload of 9 December 2026 (`DO-0012/maldi_msi`, 81 files, 19.9 GB). The raw and analysed AnnData files, the ion OME-TIFFs and the FISH images are not distributed here; they are to be deposited in MetaboLights (MALDI; the manuscript gives accession MTBLS14732) and the BioImage Archive (FISH; no accession yet).
 
 ## Experiment 4 (`expt4/`): 3 female and 3 male mice, one tissue-microarray core each
 
