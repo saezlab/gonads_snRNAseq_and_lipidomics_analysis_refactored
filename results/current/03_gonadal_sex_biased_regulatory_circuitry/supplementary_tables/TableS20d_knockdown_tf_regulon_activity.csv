@@ -1,0 +1,1336 @@
+"statistic","convention","tf","sirna_arm","regulon_targets","score","p_value","p_adj_BH"
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f1","Cebpb",324,7.57696503288519,3.74631085863413e-14,1.00026499925531e-11
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f3","Cebpb",63,5.5801374063437,2.44541377399678e-08,3.2646273882857e-06
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f4","Cebpb",191,5.36473017966088,8.22888431791475e-08,7.32370704294413e-06
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli2","Cebpb",140,4.07964327611238,4.53410048897068e-05,0.00302651207638793
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfdp1","Cebpb",31,4.00661962464934,6.18950322873724e-05,0.00330519472414568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mta1","Cebpb",52,3.79831491036055,0.000146265101594633,0.00650879702096116
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mybl2","Cebpb",49,3.60344218441465,0.000315059735525022,0.0116334670024837
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai2","Cebpb",47,3.57707498288831,0.000348568299699887,0.0116334670024837
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f2","Cebpb",46,3.50062305994485,0.000465536918547821,0.0138109285835854
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpb","Cebpb",422,-3.44882060337958,0.000564606871341965,0.0150750034648305
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppara","Cebpb",258,-3.40362294572362,0.000666745957199038,0.0161837427792857
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad3","Cebpb",181,3.35122478400093,0.000806561096621392,0.017945984399826
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nanog","Cebpb",57,3.25863697964537,0.00112201104467992,0.0230443806868877
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat7","Cebpb",83,3.23012914266314,0.00124004252631983,0.0236493824662425
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf2","Cebpb",109,3.10802754589262,0.00188697041813118,0.0319406794970124
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist1","Cebpb",77,3.08299273039257,0.00205306750822893,0.0319406794970124
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mbd2","Cebpb",82,3.07344707590204,0.00211985669823559,0.0319406794970124
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fli1","Cebpb",88,3.06876989914316,0.00215330423575364,0.0319406794970124
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf2","Cebpb",70,-2.97543103358099,0.0029304930338262,0.0411811389490314
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax6","Cebpb",171,2.87000412090709,0.00411047447625411,0.0548748342579924
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jdp2","Cebpb",32,2.76621818597016,0.00567808461443007,0.0721927900977538
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rbpj","Cebpb",147,2.69632787038086,0.00701878595942358,0.0851825386893681
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pdx1","Cebpb",83,2.67558489088294,0.00746809909210766,0.0866948894605541
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fos","Cebpb",328,-2.60787422537482,0.00911978231741881,0.0980098149933186
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ezh2","Cebpb",157,2.60573341196718,0.00917694896941185,0.0980098149933186
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb1","Cebpb",62,2.56658746132471,0.0102802071293519,0.105569819366806
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr3c1","Cebpb",274,-2.50821663681981,0.0121448262524722,0.120098837385558
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hr","Cebpb",90,2.4702695371523,0.0135123060936408,0.128849490250075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxm1","Cebpb",97,2.45258303510139,0.014194913500369,0.13069110015857
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mecp2","Cebpb",32,-2.40963728809962,0.0159805020391325,0.137687862909984
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Etv4","Cebpb",64,2.40950644018443,0.0159862312741929,0.137687862909984
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb2","Cebpb",29,2.38052105722476,0.0173007429904416,0.144353074326497
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myb","Cebpb",174,2.30689736229796,0.0210742684577292,0.1705099902489
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lef1","Cebpb",120,2.28303340247168,0.022442500716295,0.176239637977964
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Epas1","Cebpb",89,2.19277995087985,0.0283387325953089,0.210341696345957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Brca1","Cebpb",56,2.18658405748521,0.0287884917760521,0.210341696345957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpg","Cebpb",189,-2.18168469799502,0.0291484747745334,0.210341696345957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpd","Cebpb",90,-2.16728585697791,0.0302289448983621,0.210897233722081
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl1","Cebpb",47,2.15978624482026,0.0308052139144613,0.210897233722081
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpa","Cebpb",218,-2.10666613743084,0.0351633015898928,0.232369911698036
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou2f1","Cebpb",113,2.10072158155646,0.0356822710847171,0.232369911698036
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a1","Cebpb",103,-2.03556721362731,0.0418115928814313,0.265802269031956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfe3","Cebpb",36,-2.0049232401757,0.0449894155209618,0.273018915876986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox9","Cebpb",101,2.00490018243355,0.0449918812681176,0.273018915876986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kdm5b","Cebpb",35,1.98839467903777,0.0467864283667647,0.277599474976137
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb1","Cebpb",417,1.96041080145397,0.0499665092161099,0.28805768892043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc4","Cebpb",43,1.95411182247887,0.0507067841919858,0.28805768892043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo3","Cebpb",189,-1.9052674373694,0.0567646593509044,0.315753417639406
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf2","Cebpb",110,1.85929050958733,0.0630057848787366,0.343317235971891
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Satb1","Cebpb",42,1.83622269684718,0.0663447562341126,0.349135913519084
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kmt2a","Cebpb",69,1.83390004849026,0.0666888823575779,0.349135913519084
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa3","Cebpb",72,1.8191063659961,0.0689153838798915,0.353853990306366
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mafb","Cebpb",44,-1.79215286089375,0.0731288840859022,0.368404000961055
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf4a","Cebpb",276,-1.7741555586307,0.076057959677573,0.374357410458679
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Notch1","Cebpb",65,1.76780062790172,0.0771148223791287,0.374357410458679
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ep300","Cebpb",85,1.75637063123093,0.0790458058052938,0.376879109821669
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rxra","Cebpb",103,-1.73305699281741,0.0831063502479175,0.389287640634982
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hmga1","Cebpb",72,1.71195814805007,0.0869253127416219,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou1f1","Cebpb",51,1.70503024651811,0.0882097511877233,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad1","Cebpb",74,1.69814613388195,0.0895011865891217,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf4","Cebpb",42,-1.6970150700641,0.0897148193987827,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx1","Cebpb",92,-1.68795110876687,0.0914416655087667,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf2","Cebpb",73,1.68516200831244,0.091978382422161,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h2","Cebpb",46,-1.66719766841907,0.0954962455196702,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf6","Cebpb",60,-1.656387601865,0.0976645298858813,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr1","Cebpb",354,1.64722739814819,0.0995325250677328,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rest","Cebpb",78,-1.64331125784093,0.100339773445991,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp3","Cebpb",440,1.64259260015336,0.100488478268768,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf1","Cebpb",75,-1.64184459359391,0.100643442497735,0.389446364447757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Wt1","Cebpb",166,1.62720241926188,0.103715383014127,0.390544131152993
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Erg","Cebpb",69,1.62415276453938,0.104364485692301,0.390544131152993
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rara","Cebpb",173,-1.61971280520245,0.105315271322155,0.390544131152993
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist2","Cebpb",33,1.60066485768126,0.109472493450096,0.400399393851721
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gabpa","Cebpb",43,1.58565213463947,0.112839588295752,0.407137433445482
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf3","Cebpb",45,-1.57432065508975,0.1154346929172,0.410947506785234
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo1","Cebpb",271,-1.53004037117211,0.12602808975377,0.442756578477061
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb17","Cebpb",46,1.51624081823114,0.129479808616124,0.448975440266301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf1","Cebpb",130,-1.50686786734447,0.13186585356567,0.45090818472357
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc1","Cebpb",118,1.495340111855,0.134847004348972,0.45090818472357
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx2","Cebpb",138,1.49241942396182,0.135610522576566,0.45090818472357
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa1","Cebpb",98,1.48792344352355,0.136792370646476,0.45090818472357
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox17","Cebpb",42,-1.48015822826554,0.138852292171487,0.452116609875453
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf5","Cebpb",77,1.45521820946525,0.145630051880829,0.468472576532306
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3b","Cebpb",64,1.40469278426272,0.160133620685961,0.494065650217814
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbpl1","Cebpb",38,-1.40273195236651,0.160717743251234,0.494065650217814
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai1","Cebpb",97,1.40255221581001,0.160771366380103,0.494065650217814
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sfpq","Cebpb",26,1.40182761247646,0.160987683778838,0.494065650217814
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myod1","Cebpb",138,1.38043946894984,0.167472204732801,0.508125893905204
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h3","Cebpb",128,-1.35856558531687,0.174304974333402,0.522914923000205
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id2","Cebpb",63,1.34751828886318,0.177833976841678,0.523879881936945
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ddit3","Cebpb",96,1.34529425598819,0.178550821184502,0.523879881936945
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf4","Cebpb",51,1.33037211971545,0.183416176245397,0.530625697229072
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5b","Cebpb",95,1.32610707098166,0.184824681057317,0.530625697229072
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf7l2","Cebpb",109,1.31225768732993,0.189453536868512,0.535812376677792
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf4","Cebpb",122,1.30695885524653,0.191246973852749,0.535812376677792
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lmo2","Cebpb",26,1.30131882079542,0.193169586912416,0.535812376677792
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rela","Cebpb",545,1.29697953591802,0.194658428980321,0.535812376677792
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf148","Cebpb",28,-1.28922028630587,0.197341645162584,0.537655298555204
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h4","Cebpb",123,-1.27697523899136,0.201631005439732,0.543792711640491
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat5","Cebpb",68,1.25748793361872,0.208596829935491,0.55695353592776
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf1","Cebpb",161,-1.24226413992563,0.214158787811035,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox2","Cebpb",85,1.24116429710162,0.214564715621377,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smarca1","Cebpb",68,1.23137599955626,0.218201818014544,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr2","Cebpb",194,-1.23089422118019,0.218381972865492,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f2","Cebpb",75,1.21992993440973,0.222510858741828,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp7","Cebpb",44,1.21432899061754,0.224641477613361,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb7a","Cebpb",37,1.21219789334617,0.225455971506059,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mycn","Cebpb",133,1.21214219636447,0.225477286834508,0.557429959118645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf12","Cebpb",50,1.19799932576809,0.23093644718974,0.565688361464777
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srf","Cebpb",97,1.19163061781996,0.233425205482482,0.56658663512566
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vsx2","Cebpb",29,1.18243524585865,0.237052024201164,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id3","Cebpb",38,1.1695185371868,0.24221359486501,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppard","Cebpb",99,-1.15884087245599,0.246539734787726,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosb","Cebpb",40,1.15737139484101,0.247139317679633,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hdac1","Cebpb",90,-1.15697355258796,0.247301822610706,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ar","Cebpb",504,1.15361457714709,0.248676832265209,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata1","Cebpb",133,-1.15279969197485,0.249011213111589,0.568256358126446
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax8","Cebpb",35,1.14369268966493,0.252769587991062,0.568816613670398
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crem","Cebpb",88,-1.13687416558968,0.255609283656381,0.568816613670398
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf3","Cebpb",123,1.13678176724578,0.255647916256359,0.568816613670398
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i3","Cebpb",58,-1.1290803663382,0.258882217153484,0.571252495702317
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Spi1","Cebpb",327,-1.12259084364918,0.261629500772323,0.572582595952543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thrb","Cebpb",54,-1.10713169103934,0.268254973449282,0.574510595571078
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rel","Cebpb",122,1.10649398474002,0.268530734919692,0.574510595571078
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad7","Cebpb",64,-1.10090783312515,0.270954661408842,0.574510595571078
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat3","Cebpb",432,1.09673534167363,0.272774931073383,0.574510595571078
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf3","Cebpb",72,1.09560591427311,0.273269084784745,0.574510595571078
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax5","Cebpb",67,-1.08806248981465,0.276585224138086,0.576939490975539
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vdr","Cebpb",153,-1.05365880031975,0.292056343978576,0.599859684884589
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli1","Cebpb",169,1.0526592565195,0.292514359056479,0.599859684884589
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl2","Cebpb",40,1.04874375901681,0.294313178726147,0.599859684884589
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfat5","Cebpb",49,1.03499906757187,0.300686242625853,0.608206263493203
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Arnt","Cebpb",67,1.01925643038717,0.30809788889433,0.618512303269068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Grhl3","Cebpb",28,-0.994152488255562,0.320164873878407,0.637940457653243
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf3","Cebpb",100,-0.98575474868147,0.324269576633959,0.641333162676052
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctcf","Cebpb",131,0.972781064109856,0.330678010157945,0.649198740530672
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata4","Cebpb",132,0.961165406672122,0.336484695787373,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx4","Cebpb",42,-0.954555956085541,0.339817875936319,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad2","Cebpb",103,0.951262057911475,0.341486883081409,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf143","Cebpb",25,0.939708323293693,0.347382517214949,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5a","Cebpb",193,0.936362557631876,0.349101814069988,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx1","Cebpb",204,-0.935561219344767,0.349514400623394,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa10","Cebpb",48,0.933918282870465,0.350361269946021,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f1","Cebpb",61,0.926653362319228,0.354121636381193,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata2","Cebpb",97,-0.924771796203212,0.355099688615242,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rb1","Cebpb",33,-0.923242182153926,0.355896048746154,0.650850993254953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou5f1","Cebpb",87,0.897779655872314,0.369317624166552,0.67080139899639
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2a","Cebpb",112,0.873257032584285,0.382537150390085,0.690117696987519
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2a","Cebpb",318,0.866969571088152,0.385972725444301,0.691642400628378
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bhlhe40","Cebpb",39,0.855616252394025,0.392223916344861,0.698158571093852
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx3","Cebpb",23,0.844688473676818,0.398298438600451,0.701764823627201
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Creb1","Cebpb",452,0.839039292206518,0.401460800552521,0.701764823627201
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad4","Cebpb",133,0.837838556646181,0.402134898932441,0.701764823627201
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfic","Cebpb",74,0.823653627812917,0.410149655658584,0.7111036237717
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Clock","Cebpb",64,0.792108005332264,0.428310387199157,0.735688674929004
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc2","Cebpb",84,0.789486122392823,0.429840574115823,0.735688674929004
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myc","Cebpb",865,0.784243601224182,0.432909726022793,0.736222272917744
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr2","Cebpb",72,-0.775632160284153,0.437978588276776,0.740128373860122
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx5","Cebpb",39,0.76122472208266,0.446534972208676,0.748317646396733
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarb","Cebpb",53,0.758055111613689,0.448430050275196,0.748317646396733
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Taf1","Cebpb",44,0.748242291702768,0.4543259050289,0.753447308339853
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bcl6","Cebpb",89,-0.734989872882198,0.462357297328368,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli3","Cebpb",42,0.72576304619652,0.467995510552236,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ascl1","Cebpb",71,0.720836105862916,0.471021733480733,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat6","Cebpb",116,0.71680703965051,0.473504468845271,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1b","Cebpb",66,-0.714929942806313,0.474663600714609,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hey1","Cebpb",33,0.71451577132457,0.474919566719528,0.759302540803077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncor2","Cebpb",79,0.704608198604745,0.481065172408846,0.76025867418519
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx3","Cebpb",65,0.704371666448455,0.481212419240813,0.76025867418519
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa1","Cebpb",63,0.697212323452433,0.485680869649076,0.762804659978255
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vhl","Cebpb",24,-0.685410727296686,0.493095502362528,0.767877451834535
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-5","Cebpb",71,-0.681366091091097,0.495650524978106,0.767877451834535
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prox1","Cebpb",33,0.675010755639331,0.49967946704469,0.767877451834535
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prdm1","Cebpb",61,-0.673854212099603,0.500414519173068,0.767877451834535
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2c","Cebpb",89,0.655497894473632,0.51215742134978,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1a","Cebpb",134,-0.652742344788615,0.5139325281969,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dbp","Cebpb",31,0.648970191122836,0.516367704896078,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf1","Cebpb",93,0.645170550516574,0.518826660477017,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx2","Cebpb",68,-0.635923017443972,0.524836423943475,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb2","Cebpb",74,0.635805486713468,0.524913033286704,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad5","Cebpb",34,-0.622432247533299,0.53366726241085,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx2","Cebpb",34,0.619189696523138,0.535800921176248,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ssrp1","Cebpb",141,0.612989798898934,0.539892495791239,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbp","Cebpb",171,-0.610966806938938,0.541230929761662,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elk1","Cebpb",57,0.594907347130166,0.551914492884759,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tal1","Cebpb",91,0.591997490430048,0.553861303977356,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfia","Cebpb",56,0.591209232571008,0.554389258425286,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bmal1","Cebpb",55,0.588602384134033,0.55613700877835,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hes1","Cebpb",93,0.584263304750247,0.559052073740829,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b2","Cebpb",115,-0.581049401129482,0.561215999469013,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ahr","Cebpb",185,0.580454056002613,0.561617290647021,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfe2l2","Cebpb",195,0.577653773423338,0.563506674454246,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp63","Cebpb",197,0.57620053287397,0.564488399308522,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets1","Cebpb",219,0.57521512986196,0.565154548304403,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt1","Cebpb",170,0.573640763666049,0.566219629934235,0.775285339448414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jun","Cebpb",649,-0.557886267896615,0.576930480040558,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox10","Cebpb",36,0.552621428065547,0.580531004344889,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Relb","Cebpb",59,0.550848117297194,0.581746103434047,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx15","Cebpb",34,0.545578539458776,0.585363894609839,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfya","Cebpb",85,0.540372728612182,0.588948135452281,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfyb","Cebpb",37,0.539989308686637,0.589212523099587,0.782685291878556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hif1a","Cebpb",450,-0.533547606519795,0.593662570925931,0.784692606124869
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata3","Cebpb",178,-0.524154027249082,0.600179255906672,0.7893983316605
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfcp2","Cebpb",71,0.517175608369744,0.605041299414872,0.791892288940053
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2c","Cebpb",35,0.502073947912034,0.615622967758387,0.800084546904352
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf1","Cebpb",218,0.499700084079106,0.617293695364406,0.800084546904352
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat2","Cebpb",46,0.49317841562591,0.621893838492406,0.802152922113393
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxp3","Cebpb",59,0.487304789104045,0.626049565462335,0.80363093258867
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a2","Cebpb",59,-0.471351102038338,0.637396970247113,0.812534041090501
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxn1","Cebpb",67,-0.469006744152984,0.63907171771163,0.812534041090501
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp73","Cebpb",120,-0.453924145517502,0.649890074352864,0.822372748114762
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr1","Cebpb",603,-0.444887513793181,0.656407546768501,0.826701957486744
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf4","Cebpb",124,-0.439915711356258,0.660004574327812,0.827329677678525
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf2","Cebpb",66,-0.426263207968496,0.669922257932519,0.835837583495245
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mtf1","Cebpb",30,-0.409585641060231,0.682115854344586,0.84373741361894
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pitx2","Cebpb",134,0.408961145802147,0.682574087422064,0.84373741361894
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sirt1","Cebpb",63,0.395393106265966,0.69255848961873,0.852134178470972
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mitf","Cebpb",101,-0.388081733827587,0.697961125731068,0.854842296193555
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarg","Cebpb",40,0.372446024034167,0.70956612071424,0.865087462240649
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Msx2","Cebpb",47,-0.354731289522954,0.722795957636591,0.87637450096321
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rora","Cebpb",88,0.347931368350086,0.727896670671487,0.87637450096321
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hsf1","Cebpb",90,-0.346900587122688,0.728670933385141,0.87637450096321
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-1","Cebpb",58,-0.334387091071852,0.738092213254368,0.883724757573615
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i2","Cebpb",212,-0.32041728313457,0.748656545184666,0.892371864126365
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pbx1","Cebpb",64,0.311216813542043,0.755640181321135,0.892740194482031
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets2","Cebpb",109,0.311200280579622,0.755652748887412,0.892740194482031
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pparg","Cebpb",347,-0.295624429330472,0.767521058819416,0.902767060373498
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp53","Cebpb",941,-0.2847014370952,0.775876869428343,0.908592649725296
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Maf","Cebpb",65,-0.277211729755566,0.781621401627453,0.909574045301271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pgr","Cebpb",131,0.274729100039752,0.783528203817574,0.909574045301271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a1","Cebpb",100,-0.269184048716305,0.787791803788813,0.910564552431225
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa9","Cebpb",38,0.261399112851826,0.793788375270411,0.913540931884482
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Max","Cebpb",46,0.254322948792848,0.799249602099588,0.915878299401674
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Neurod1","Cebpb",70,-0.248692693548402,0.80360194871249,0.916930428659123
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx1","Cebpb",43,-0.243652279102175,0.807503509425289,0.917461434112988
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2c2","Cebpb",59,0.234230941109651,0.814808932652403,0.919617509542528
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata6","Cebpb",82,-0.232323849406992,0.81628969948157,0.919617509542528
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp1","Cebpb",1288,0.20893457193631,0.834502188107324,0.936185227834687
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myog","Cebpb",65,0.198598873802907,0.842579260134093,0.941291474710472
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf6","Cebpb",57,-0.189454210219592,0.849739435798579,0.945335122325919
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Apex1","Cebpb",38,-0.174221708894568,0.861693606047398,0.954656401720561
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a2","Cebpb",61,0.16112157254195,0.871999847046054,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppargc1a","Cebpb",31,0.158384784712265,0.874155761522187,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Junb","Cebpb",99,0.144797761147073,0.884872519886333,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctnnb1","Cebpb",343,-0.144523758897375,0.885088862649713,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b1","Cebpb",57,0.143372232146291,0.885998162094192,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx3-1","Cebpb",84,-0.141753637171695,0.887276534054556,0.959120787824156
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hbp1","Cebpb",47,0.131210349603049,0.895610690813929,0.964226025997254
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf10","Cebpb",31,-0.122047269800084,0.902863237747336,0.967523851075747
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Xbp1","Cebpb",53,-0.114422011427221,0.908904816764811,0.967523851075747
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hhex","Cebpb",29,0.113614548479161,0.909544893707912,0.967523851075747
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f6","Cebpb",36,0.0972230771847648,0.922550557247449,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crebbp","Cebpb",34,0.0938926995697036,0.925195662998455,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gfi1","Cebpb",54,-0.0856056725060737,0.931781045961414,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa2","Cebpb",124,0.0828671355261774,0.933958305871679,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf4","Cebpb",53,-0.0754753793580591,0.939837505298809,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf8","Cebpb",69,-0.0753800536438963,0.939913346864758,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nrf1","Cebpb",85,0.0747121297493699,0.940444765361875,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Onecut1","Cebpb",38,-0.0742313118158008,0.940827333676402,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3a","Cebpb",56,0.0655359635820321,0.947748157458018,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa2","Cebpb",62,0.065190359165726,0.948023316775306,0.969816956241405
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thra","Cebpb",80,-0.0513665430721801,0.959034136928164,0.977336315113816
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jund","Cebpb",99,-0.0412129665137562,0.967126672110582,0.980729008046594
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Yy1","Cebpb",277,0.034071480300745,0.97282060976593,0.980729008046594
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax3","Cebpb",115,0.0333665628552913,0.973382723342125,0.980729008046594
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo4","Cebpb",30,0.0156441181569186,0.987518519469153,0.990024018999201
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf5","Cebpb",28,0.0125035748528389,0.990024018999201,0.990024018999201
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1a","Pla2g4a",134,7.69687359975326,1.48214221722469e-14,3.95731971998992e-12
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myc","Pla2g4a",865,-6.4133640128791,1.46659283206722e-10,1.95790143080974e-08
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf4a","Pla2g4a",276,6.12026204239049,9.57759225158602e-10,8.52405710391156e-08
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa2","Pla2g4a",124,5.14773821213857,2.67020505692616e-07,1.78236187549821e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mycn","Pla2g4a",133,-4.99567975449184,5.9296862673257e-07,2.77788418448696e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Onecut1","Pla2g4a",38,4.98289709069952,6.33458896270819e-07,2.77788418448696e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dbp","Pla2g4a",31,4.95580125747305,7.28284243123921e-07,2.77788418448696e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpg","Pla2g4a",189,4.27622643287825,1.91278501279793e-05,0.000638391998021309
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf4","Pla2g4a",122,4.14396638679457,3.43246468504591e-05,0.00101829785656362
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf2","Pla2g4a",110,4.03008109984289,5.60362834779121e-05,0.00147457351754729
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h4","Pla2g4a",123,3.99157221923294,6.59530056901184e-05,0.00147457351754729
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pparg","Pla2g4a",347,3.99042333932594,6.6272967080777e-05,0.00147457351754729
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1b","Pla2g4a",66,3.82329097237981,0.000132221411350729,0.00271562437158805
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat3","Pla2g4a",432,3.59997275211262,0.000319289711980583,0.00608931093562968
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h3","Pla2g4a",128,3.55701654868777,0.000376261494806081,0.00669745460754824
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf1","Pla2g4a",161,3.52775469476954,0.000420368908258106,0.00701490615655715
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hbp1","Pla2g4a",47,3.49883493661371,0.000468667381335257,0.00736083475391256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfe2l2","Pla2g4a",195,3.41002241639095,0.000651307822711474,0.00966106603688686
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppara","Pla2g4a",258,3.21187105660688,0.00132155287757486,0.018115602094624
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mta1","Pla2g4a",52,3.19284898827886,0.00141171049281878,0.018115602094624
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f1","Pla2g4a",324,-3.19017636864783,0.00142482263665582,0.018115602094624
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rel","Pla2g4a",122,3.14287065321803,0.00167629693339493,0.0203441491462021
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpa","Pla2g4a",218,3.03460225228341,0.00241270780476384,0.0280083906031281
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf2","Pla2g4a",70,-2.94496955075533,0.00323488514976411,0.0352958770012217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elk1","Pla2g4a",57,-2.93663353342663,0.0033230640626533,0.0352958770012217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp3","Pla2g4a",440,2.92615128582307,0.00343705169300287,0.0352958770012217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f4","Pla2g4a",191,-2.88869564838916,0.00387403898790853,0.038309941102651
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf2","Pla2g4a",109,2.78032803539263,0.00543725440489814,0.0518481045038501
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf148","Pla2g4a",28,-2.66547983181644,0.00769619249844162,0.0689063414457142
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo1","Pla2g4a",271,2.6634704695527,0.00774228555569822,0.0689063414457142
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr2","Pla2g4a",72,-2.62674467147779,0.00862947274007416,0.071961330023888
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb1","Pla2g4a",417,2.62587961627794,0.00865142340560207,0.071961330023888
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Brca1","Pla2g4a",56,2.61302446679447,0.00898355462706182,0.071961330023888
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b1","Pla2g4a",57,2.6062316820008,0.00916361505922169,0.071961330023888
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxm1","Pla2g4a",97,2.59560102617584,0.0094518791173488,0.072104334980918
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i3","Pla2g4a",58,2.56019908878154,0.0104710499716369,0.0767103011066571
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx15","Pla2g4a",34,2.55494817762012,0.0106302664454918,0.0767103011066571
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctnnb1","Pla2g4a",343,-2.51912307073729,0.0117751903092754,0.0827362055941196
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5b","Pla2g4a",95,2.48773760222864,0.0128667660384873,0.0860421329642066
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist2","Pla2g4a",33,2.48708986993315,0.0128902071856489,0.0860421329642066
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai2","Pla2g4a",47,2.46857528483779,0.0135764152563262,0.0862652464128807
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fos","Pla2g4a",328,-2.46092673389765,0.0138691873670265,0.0862652464128807
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc2","Pla2g4a",84,2.46031338614279,0.0138929048530107,0.0862652464128807
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f2","Pla2g4a",46,-2.43558986127266,0.014879243169171,0.0902899528674696
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h2","Pla2g4a",46,2.37549699291736,0.0175379839733227,0.104058704908381
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f3","Pla2g4a",63,-2.30047460766504,0.0214351728554303,0.124417198965215
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jdp2","Pla2g4a",32,2.27103057418132,0.023159414617981,0.131565185170233
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf1","Pla2g4a",218,2.18247619835289,0.0290900577996153,0.16181344651036
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf4","Pla2g4a",53,2.10711085111343,0.035124737729562,0.186452763700643
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pitx2","Pla2g4a",134,2.09624177853035,0.0360776698891506,0.186452763700643
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa9","Pla2g4a",38,-2.09561672986857,0.036133134156366,0.186452763700643
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf2","Pla2g4a",73,2.08956629869867,0.036673792680777,0.186452763700643
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f2","Pla2g4a",75,-2.08582857736939,0.0370112227570564,0.186452763700643
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbp","Pla2g4a",171,-2.06137158865035,0.0392850130994151,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp53","Pla2g4a",941,2.04584133980031,0.0407896051194198,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2c","Pla2g4a",89,2.04177360055542,0.0411916708474062,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rxra","Pla2g4a",103,2.03418946665487,0.0419502745942164,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rela","Pla2g4a",545,2.03342607106982,0.0420272842095737,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prox1","Pla2g4a",33,-2.02754386679904,0.0426246897575764,0.192894782462253
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf7l2","Pla2g4a",109,-2.01581774561274,0.043837058016678,0.195074908174217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Xbp1","Pla2g4a",53,1.98901639942505,0.0467177566192552,0.20317814487015
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf1","Pla2g4a",130,1.98459978903526,0.047207434834967,0.20317814487015
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf4","Pla2g4a",42,-1.97772385518277,0.0479783718541601,0.20317814487015
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfyb","Pla2g4a",37,1.97135490745408,0.0487018774220584,0.20317814487015
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa2","Pla2g4a",62,-1.94876798606812,0.0513419915830701,0.21089710388738
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist1","Pla2g4a",77,1.93105184522848,0.0534956990418222,0.21492872056301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosb","Pla2g4a",40,-1.9241699938849,0.0543524144220439,0.21492872056301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp7","Pla2g4a",44,1.92109897410127,0.0547384007426392,0.21492872056301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Notch1","Pla2g4a",65,1.90616626386384,0.0566479713733947,0.219203019662266
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Clock","Pla2g4a",64,1.89766582025393,0.0577595424480366,0.220311397623225
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax8","Pla2g4a",35,1.83571833036714,0.066419359109116,0.249774209607521
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarb","Pla2g4a",53,1.77708878764205,0.0755741478870978,0.275724280936557
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myb","Pla2g4a",174,1.77307386692636,0.0762370122747087,0.275724280936557
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3b","Pla2g4a",64,-1.7719827965145,0.0764179655030157,0.275724280936557
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat2","Pla2g4a",46,1.76429652930066,0.077702675158292,0.27662152356352
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Msx2","Pla2g4a",47,-1.72054556537309,0.0853542024627213,0.299862790230876
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Relb","Pla2g4a",59,1.69450283748835,0.0901907931192521,0.312739503413511
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crebbp","Pla2g4a",34,-1.68504279702584,0.0920013789762178,0.314927797264746
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mtf1","Pla2g4a",30,-1.63565946869938,0.10193212271706,0.343174595017232
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pdx1","Pla2g4a",83,1.62791753505984,0.103563639823471,0.343174595017232
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb7a","Pla2g4a",37,1.62535061062705,0.10410914680298,0.343174595017232
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vsx2","Pla2g4a",29,1.60976517911793,0.10747043796966,0.349429968820843
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx3","Pla2g4a",23,-1.60450411003166,0.108624297423708,0.349429968820843
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myog","Pla2g4a",65,-1.58325326673601,0.113385098098184,0.360402633240657
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppargc1a","Pla2g4a",31,1.54867972103278,0.121480094060154,0.381590413106602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a1","Pla2g4a",100,1.54161736255018,0.123187964629342,0.382455657628306
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox10","Pla2g4a",36,-1.5341768782698,0.12500750086266,0.383643709544024
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax3","Pla2g4a",115,1.49428691014933,0.135121945477704,0.406506291887871
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr1","Pla2g4a",603,-1.49283340813326,0.135502097295957,0.406506291887871
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id3","Pla2g4a",38,-1.47183303202368,0.141087215214652,0.418558738470135
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srf","Pla2g4a",97,-1.46069355653993,0.14412076742333,0.422859834088233
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo3","Pla2g4a",189,1.43993629153137,0.149906557158145,0.429255458075014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxn1","Pla2g4a",67,-1.43603565136589,0.151013313662148,0.429255458075014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf6","Pla2g4a",57,1.42964734366086,0.152839349515257,0.429255458075014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfe3","Pla2g4a",36,-1.42771110418222,0.153396109446172,0.429255458075014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pgr","Pla2g4a",131,1.42444403352203,0.154339041105623,0.429255458075014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets1","Pla2g4a",219,-1.40807231994089,0.159130642377333,0.433442966080951
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Max","Pla2g4a",46,1.40626649474488,0.159665981974184,0.433442966080951
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ddit3","Pla2g4a",96,1.40274179336952,0.160714807647993,0.433442966080951
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2a","Pla2g4a",318,-1.39100476095839,0.164244875719858,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc4","Pla2g4a",43,1.38218416283555,0.166936002091523,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr3c1","Pla2g4a",274,1.37899825151023,0.167916113989167,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b2","Pla2g4a",115,-1.37721597514695,0.168466294117553,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbpl1","Pla2g4a",38,-1.37164993237752,0.170193216328301,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata2","Pla2g4a",97,1.36880220481479,0.171081867747336,0.435036749414656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx2","Pla2g4a",138,1.33796907940018,0.180927055414352,0.453472635092385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata1","Pla2g4a",133,-1.32628610469896,0.184765395835224,0.453472635092385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad5","Pla2g4a",34,-1.32519149118296,0.185128086229892,0.453472635092385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx2","Pla2g4a",68,1.3216720334366,0.186297796311776,0.453472635092385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Junb","Pla2g4a",99,-1.32009430546222,0.186823932060533,0.453472635092385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat7","Pla2g4a",83,1.30031892748977,0.193511914012773,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a2","Pla2g4a",61,1.28955109047829,0.197226700461432,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rest","Pla2g4a",78,-1.28900037355159,0.197418085494459,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2c","Pla2g4a",35,1.2842284207813,0.199082128301222,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hey1","Pla2g4a",33,-1.27466132469725,0.20244913557042,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfcp2","Pla2g4a",71,1.27082381805529,0.203811290258554,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crem","Pla2g4a",88,-1.26618170065975,0.205467948844268,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpb","Pla2g4a",422,1.261938622295,0.206990742170818,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5a","Pla2g4a",193,1.25802646500755,0.208402015047778,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli2","Pla2g4a",140,1.25241517088853,0.210438393501423,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id2","Pla2g4a",63,-1.25123793902904,0.210867440544703,0.465302534094509
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat5","Pla2g4a",68,-1.23993961596664,0.215017370981778,0.470370405044727
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx1","Pla2g4a",92,-1.2323485140302,0.217838484174249,0.470370405044727
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Neurod1","Pla2g4a",70,1.23071457427772,0.218449176874705,0.470370405044727
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a2","Pla2g4a",59,1.2231446637027,0.221294519581386,0.472685093825841
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mecp2","Pla2g4a",32,1.2164225041442,0.223843397675088,0.474334818882924
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf3","Pla2g4a",123,1.20606441116797,0.227811918558657,0.476597681722216
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx2","Pla2g4a",34,1.2017935210548,0.229462748950975,0.476597681722216
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx3-1","Pla2g4a",84,-1.19972256220733,0.230266295663542,0.476597681722216
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i2","Pla2g4a",212,1.1696029798697,0.242179596447187,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo4","Pla2g4a",30,1.16806443555614,0.242799573875698,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vdr","Pla2g4a",153,1.15692573588199,0.247321359133232,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai1","Pla2g4a",97,-1.15570048360101,0.247822330463022,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf3","Pla2g4a",100,1.15393844911382,0.248544021552958,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox9","Pla2g4a",101,-1.14879344740878,0.250659711488081,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2a","Pla2g4a",112,1.14628700611549,0.251694933926962,0.49413637763602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata4","Pla2g4a",132,1.14094514865479,0.253911194667289,0.494848824643549
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jund","Pla2g4a",99,-1.12196019396273,0.261897551273675,0.506714827464284
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfic","Pla2g4a",74,1.11659322499118,0.264186401051891,0.507465964610467
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli1","Pla2g4a",169,1.1102215471871,0.266921591566484,0.509057606773223
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad3","Pla2g4a",181,1.08946939448195,0.27596466733192,0.522571391330656
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf4","Pla2g4a",124,1.08268052208954,0.278967875883082,0.524538189160442
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jun","Pla2g4a",649,-1.0608342964025,0.288782508756916,0.539195313553123
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kdm5b","Pla2g4a",35,1.04310037298352,0.296918830719461,0.546381128323372
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ep300","Pla2g4a",85,-1.04040627374294,0.298168168910131,0.546381128323372
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad7","Pla2g4a",64,-1.03911072289108,0.298770205000795,0.546381128323372
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarg","Pla2g4a",40,0.975144238027056,0.329504641391597,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr2","Pla2g4a",194,0.966540512336593,0.333789564652128,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf1","Pla2g4a",75,0.962036891945904,0.336046776083511,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ar","Pla2g4a",504,0.95854846825407,0.33780190780779,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hif1a","Pla2g4a",450,-0.953063073602199,0.340573665369661,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gfi1","Pla2g4a",54,-0.952999019741437,0.340606117472759,0.598301535297543
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf5","Pla2g4a",77,-0.930040701550226,0.352365166984761,0.614911761993014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ezh2","Pla2g4a",157,-0.925281836029974,0.354834397770186,0.615199897432725
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Epas1","Pla2g4a",89,0.90328367023272,0.366390049475199,0.629023129156674
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl2","Pla2g4a",40,0.901157694854511,0.367519131642102,0.629023129156674
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vhl","Pla2g4a",24,-0.889239293608903,0.373888929536653,0.634007993589397
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfia","Pla2g4a",56,0.886837559797943,0.375180760251404,0.634007993589397
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bmal1","Pla2g4a",55,0.878622678864052,0.379620146442375,0.637475340252291
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf12","Pla2g4a",50,0.868711009909274,0.385019292148784,0.642500943773283
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rb1","Pla2g4a",33,0.863184665195971,0.388049918781031,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfdp1","Pla2g4a",31,-0.856942517362784,0.391490516635669,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf3","Pla2g4a",45,-0.854877754719684,0.392632652699647,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf2","Pla2g4a",66,0.846503260994598,0.397285730206406,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf5","Pla2g4a",28,0.840636493407716,0.400565176615403,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3a","Pla2g4a",56,0.840087557187523,0.400872854817998,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx4","Pla2g4a",42,0.83503934391951,0.403709023783923,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli3","Pla2g4a",42,0.825584516658492,0.409053116825693,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf143","Pla2g4a",25,-0.824362291679822,0.409747007394679,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lmo2","Pla2g4a",26,0.824194488307964,0.409842328579653,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nanog","Pla2g4a",57,0.821141379139647,0.411578957335813,0.642640828120831
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp73","Pla2g4a",120,0.81219030037629,0.416695495980112,0.646847078062151
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa1","Pla2g4a",98,0.791847467557613,0.428462300615475,0.661268406152208
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpd","Pla2g4a",90,0.782302426684883,0.434049365847258,0.666041268282861
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa10","Pla2g4a",48,0.76355833524273,0.445142647064173,0.679160495806481
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata3","Pla2g4a",178,-0.750787109338952,0.452792714518785,0.686907129412021
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb17","Pla2g4a",46,-0.745283371028455,0.456112256465407,0.68803374280375
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb1","Pla2g4a",62,0.739840236455538,0.459408665890587,0.689112998835881
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfya","Pla2g4a",85,0.726293253234407,0.467670490203257,0.697586708850669
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf3","Pla2g4a",72,0.700143187666226,0.483848882664308,0.717709175952057
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad4","Pla2g4a",133,-0.680081654994841,0.49646338773623,0.73200709096986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mybl2","Pla2g4a",49,-0.66999306930099,0.502872652231655,0.73200709096986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad2","Pla2g4a",103,0.665191383683306,0.505938447130731,0.73200709096986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox2","Pla2g4a",85,-0.665142994485038,0.505969392799844,0.73200709096986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mbd2","Pla2g4a",82,0.663226340497615,0.507195924454772,0.73200709096986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Wt1","Pla2g4a",166,-0.655679786910824,0.512040360073831,0.732884150569118
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou2f1","Pla2g4a",113,-0.651475213161527,0.514749879148568,0.732884150569118
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Maf","Pla2g4a",65,0.646007260463517,0.518284660710314,0.732884150569118
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx3","Pla2g4a",65,0.645237683261819,0.51878316276241,0.732884150569118
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa3","Pla2g4a",72,-0.61368199289642,0.539434913267813,0.758048009697401
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fli1","Pla2g4a",88,-0.608416512075062,0.542920591595391,0.758951821759001
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf6","Pla2g4a",60,0.599945021108226,0.548552053783975,0.76283019979334
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou1f1","Pla2g4a",51,0.587813707140136,0.556666303069459,0.77010312393547
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Etv4","Pla2g4a",64,0.574446423203691,0.565674469197029,0.778531357090756
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tal1","Pla2g4a",91,-0.564047799150875,0.572730141796811,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb2","Pla2g4a",29,0.56077979542143,0.57495614380831,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rbpj","Pla2g4a",147,0.554604457676104,0.579173612587061,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx1","Pla2g4a",204,-0.549192582065706,0.582881572898691,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f1","Pla2g4a",61,0.544458775611083,0.586134004808346,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f6","Pla2g4a",36,0.54166955768903,0.588054311584113,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Erg","Pla2g4a",69,0.539535753555938,0.589525343240934,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-1","Pla2g4a",58,0.539158601189548,0.589785526167459,0.779567997458969
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rara","Pla2g4a",173,0.530697933073617,0.595636074465524,0.783422817154162
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata6","Pla2g4a",82,0.514936336309511,0.606605191720561,0.793939147987204
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smarca1","Pla2g4a",68,-0.495118407807018,0.620523884671019,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bcl6","Pla2g4a",89,-0.49204243662041,0.622696635696785,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxp3","Pla2g4a",59,0.491306111079638,0.623217237322668,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hsf1","Pla2g4a",90,0.489366635802277,0.624589398629189,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets2","Pla2g4a",109,0.480201461348631,0.631091238678262,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bhlhe40","Pla2g4a",39,0.478562299027312,0.632257107590716,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pbx1","Pla2g4a",64,0.471038757157854,0.637619994547869,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad1","Pla2g4a",74,-0.469688879440571,0.63858422786566,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Taf1","Pla2g4a",44,0.468874024018789,0.639166584651637,0.801208817380221
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sirt1","Pla2g4a",63,0.460231545068726,0.645356786182911,0.802288656980942
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa1","Pla2g4a",63,0.455921459769435,0.648453140748542,0.802288656980942
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppard","Pla2g4a",99,0.455102027916922,0.64904250901829,0.802288656980942
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nrf1","Pla2g4a",85,0.439422280562203,0.660361995224244,0.812519136980982
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2c2","Pla2g4a",59,-0.421232730653438,0.673591257732792,0.824994797314934
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a1","Pla2g4a",103,-0.412171715053638,0.680219531681584,0.828170631396691
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Yy1","Pla2g4a",277,-0.409215024082097,0.682387786169558,0.828170631396691
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gabpa","Pla2g4a",43,-0.401308693209062,0.688198652865364,0.829310397105558
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat6","Pla2g4a",116,0.399488599540986,0.689538981863048,0.829310397105558
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp1","Pla2g4a",1288,0.364210405478303,0.715706095870153,0.85402509051016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Spi1","Pla2g4a",327,0.363166799479409,0.716485469192044,0.85402509051016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax5","Pla2g4a",67,0.348706884597326,0.727314331103593,0.855433565921498
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx5","Pla2g4a",39,0.346309086945007,0.72911535890133,0.855433565921498
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Grhl3","Pla2g4a",28,0.345611189454067,0.729639843454319,0.855433565921498
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf10","Pla2g4a",31,0.344490146254468,0.730482595618358,0.855433565921498
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf1","Pla2g4a",93,-0.340206881908541,0.733705559947542,0.855455827537091
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou5f1","Pla2g4a",87,-0.334610292149233,0.73792381755334,0.856633301246703
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Creb1","Pla2g4a",452,-0.328484732106668,0.74254982967248,0.85827188105001
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Satb1","Pla2g4a",42,-0.31834454113956,0.750228089261618,0.859213718642386
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox17","Pla2g4a",42,-0.317335061196127,0.750993848641245,0.859213718642386
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf4","Pla2g4a",51,0.314667223523409,0.753018764652878,0.859213718642386
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kmt2a","Pla2g4a",69,0.304330942387951,0.76088004880824,0.862180691943607
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hhex","Pla2g4a",29,0.302759612147099,0.762077315725435,0.862180691943607
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr1","Pla2g4a",354,0.288579648143142,0.772907109514298,0.870421683736547
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb2","Pla2g4a",74,-0.284695392266043,0.775881500858795,0.870421683736547
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hdac1","Pla2g4a",90,-0.256332515780242,0.797697651441979,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc1","Pla2g4a",118,-0.255681563643212,0.798200282254331,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ssrp1","Pla2g4a",141,-0.254910850714538,0.798795494174248,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax6","Pla2g4a",171,0.248851618081419,0.803479011297254,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt1","Pla2g4a",170,-0.246364714796553,0.805403331754341,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mafb","Pla2g4a",44,-0.244543400304656,0.806813380548463,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctcf","Pla2g4a",131,0.242350670986543,0.808511809101334,0.881112869510433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prdm1","Pla2g4a",61,-0.206898517959932,0.8360919577738,0.903835799179399
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ascl1","Pla2g4a",71,-0.206846294639302,0.836132743061092,0.903835799179399
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thrb","Pla2g4a",54,0.195279421282378,0.845176884695401,0.906958740439383
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfat5","Pla2g4a",49,0.194463736421539,0.845815454567065,0.906958740439383
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rora","Pla2g4a",88,-0.154824542575285,0.876961751712262,0.936595150828696
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl1","Pla2g4a",47,-0.14499159516344,0.884719480388972,0.941115941290261
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myod1","Pla2g4a",138,-0.125965326167194,0.899761081136473,0.953318288346977
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Apex1","Pla2g4a",38,-0.105563635963677,0.915930007143606,0.960621803869659
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hmga1","Pla2g4a",72,-0.10178727994174,0.918926900039508,0.960621803869659
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hes1","Pla2g4a",93,-0.101478677374097,0.919171856638657,0.960621803869659
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sfpq","Pla2g4a",26,-0.0991183741501534,0.921045624684018,0.960621803869659
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thra","Pla2g4a",80,0.0873778716294363,0.930372339058485,0.966573597387609
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hr","Pla2g4a",90,-0.0827773448816512,0.934029701923139,0.966612133385574
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx1","Pla2g4a",43,-0.0734762022091845,0.941428172841985,0.970050892799844
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf8","Pla2g4a",69,-0.0694573036902263,0.944626554804388,0.970050892799844
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Arnt","Pla2g4a",67,0.0642633777760185,0.948761380596392,0.970050892799844
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ahr","Pla2g4a",185,-0.0603406439250316,0.951885145743667,0.970050892799844
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lef1","Pla2g4a",120,-0.0483856415294879,0.96140955461617,0.976031753165466
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-5","Pla2g4a",71,-0.0355493767894092,0.97164215325474,0.982683541359908
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncor2","Pla2g4a",79,-0.026196417031767,0.979101026575353,0.98548387064995
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mitf","Pla2g4a",101,-0.0212339820317342,0.983059292644686,0.98548387064995
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp63","Pla2g4a",197,-0.0181945810671825,0.98548387064995,0.98548387064995
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf2","Pld1",70,-5.70340601666854,1.1967928521529e-08,3.19543691524825e-06
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1b","Pld1",66,3.7827100008664,0.000155740253413784,0.0173845272133402
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mta1","Pld1",52,3.72591401446888,0.000195331766442024,0.0173845272133402
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa2","Pld1",124,3.4853795574303,0.000492861288789804,0.0248456640198687
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jdp2","Pld1",32,3.4668811981024,0.000528028033228899,0.0248456640198687
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb1","Pld1",417,3.4518410298178,0.000558329528536376,0.0248456640198687
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat2","Pld1",46,3.35241025065517,0.000803117577833428,0.0301572823279648
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf2","Pld1",109,3.31961607122751,0.000903588983609434,0.0301572823279648
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf4","Pld1",42,-3.21723454660748,0.0012971097073387,0.0351538129220368
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf4","Pld1",122,3.21294556458127,0.00131662220681786,0.0351538129220368
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad3","Pld1",181,2.97644444149008,0.00292083115783173,0.0708965381037338
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5b","Pld1",95,2.85380511323649,0.00432589282473148,0.0938657130236561
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad4","Pld1",133,2.83629330094739,0.00457024070901696,0.0938657130236561
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myc","Pld1",865,-2.79635122416244,0.00517497904251044,0.0986942431678776
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mbd2","Pld1",82,2.74753746623317,0.006011725536995,0.102174034270998
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rel","Pld1",122,2.74152602082268,0.00612278857054668,0.102174034270998
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf2","Pld1",110,2.6990085874005,0.00696252649736381,0.109352622046832
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5a","Pld1",193,2.6660597298715,0.00768293594377596,0.113091976256977
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc2","Pld1",84,2.63423180334937,0.00844155829522901,0.113091976256977
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srf","Pld1",97,2.63303656561921,0.00847130908291964,0.113091976256977
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf1","Pld1",130,-2.61343357951612,0.00897281161038484,0.114082890474893
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfic","Pld1",74,2.51064652638472,0.0120615946350296,0.146383898525132
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rela","Pld1",545,2.48353544177328,0.0130195142275337,0.151139578206587
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dbp","Pld1",31,2.44833490653397,0.0143633334404095,0.159792084524556
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crem","Pld1",88,-2.42965495522998,0.0151250069213214,0.161535073919712
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad2","Pld1",103,2.21785785612658,0.0265796377432524,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Erg","Pld1",69,2.2064807923561,0.0273656400999477,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarg","Pld1",40,2.1902736899984,0.0285199273097576,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad1","Pld1",74,2.18983714039561,0.0285515903078752,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf4a","Pld1",276,2.18319244729677,0.029037281665829,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2c","Pld1",35,2.18041693592472,0.0292422527898044,0.251860693383154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pgr","Pld1",131,2.15163989759752,0.0314418415336105,0.258448023348569
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat3","Pld1",432,2.13885587904515,0.0324636457785102,0.258448023348569
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx15","Pld1",34,2.13117864141485,0.0330908442275438,0.258448023348569
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Onecut1","Pld1",38,2.12170641331799,0.0338789543715352,0.258448023348569
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kdm5b","Pld1",35,2.08167958239184,0.0373888741875992,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fos","Pld1",328,-2.07785712427073,0.0377397015622982,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Brca1","Pld1",56,2.07587306923138,0.0379229008188592,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1a","Pld1",134,2.06901683268804,0.0385618113735383,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli2","Pld1",140,2.06078158991404,0.0393412996148061,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fli1","Pld1",88,2.05149767933047,0.0402360504729658,0.262025011616631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f1","Pld1",324,2.01462005341438,0.0439625110432369,0.279475963060577
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ar","Pld1",504,1.98436320035485,0.0472337872592633,0.29328886507496
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf148","Pld1",28,-1.9718138831452,0.0486494337171932,0.295213609147513
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mycn","Pld1",133,-1.95685519192661,0.0503832532895221,0.295444019179914
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad7","Pld1",64,-1.95247649945022,0.0509004677238803,0.295444019179914
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b1","Pld1",57,1.90374568433221,0.0569626732552438,0.32359646296064
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Relb","Pld1",59,1.88422793031927,0.0595537159903195,0.331267545196152
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hbp1","Pld1",47,1.83403859549298,0.0666683139342216,0.360870387773602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxm1","Pld1",97,1.82793957149523,0.0675787243021727,0.360870387773602
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2c","Pld1",89,1.80669875500957,0.0708295460417956,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax6","Pld1",171,1.79286690943782,0.0730146028157609,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h4","Pld1",123,1.78489383609922,0.0742989954342905,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Maf","Pld1",65,-1.77391898912113,0.0760970897249572,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx1","Pld1",92,-1.76993490526029,0.0767585524818898,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf2","Pld1",73,1.76831337677596,0.0770291076560979,0.367263781146038
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf4","Pld1",51,1.73405624997127,0.0829289079091114,0.388456463363732
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox10","Pld1",36,1.72330768818851,0.0848537664112304,0.389623464282621
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpg","Pld1",189,1.71647213329942,0.0860965707590811,0.389623464282621
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat5","Pld1",68,-1.69655261682284,0.0898022847071656,0.399620166946887
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai2","Pld1",47,1.68769570645433,0.0914907085666233,0.400459330939154
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo1","Pld1",271,1.67236512893736,0.094473462612272,0.406845395443171
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pdx1","Pld1",83,1.66255169212453,0.0964233649771565,0.408651403950806
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai1","Pld1",97,1.60407438692073,0.108718975813313,0.453561977221163
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfdp1","Pld1",31,1.58615908417372,0.112724571656636,0.463037855881873
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myb","Pld1",174,1.57471267612148,0.115344136237795,0.466619460234717
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc1","Pld1",118,1.56674179150325,0.117196418550619,0.4670364739256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Etv4","Pld1",64,1.55908345279666,0.118997992484989,0.467242117551354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Clock","Pld1",64,1.54746925157952,0.121771496166977,0.471202746037432
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rbpj","Pld1",147,1.53532673569368,0.124724947436426,0.475736585221798
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli1","Pld1",169,1.52719601329741,0.126733628241548,0.476589841415399
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crebbp","Pld1",34,-1.49872211811368,0.133967045821365,0.49243622672648
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo3","Pld1",189,1.49614905284009,0.134636121913981,0.49243622672648
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa1","Pld1",98,1.4887231759225,0.136581567682977,0.492801061775066
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx2","Pld1",138,1.48114835401836,0.13858831468879,0.493374400292092
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl1","Pld1",47,1.46717244652878,0.142350380321316,0.500099362444622
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbpl1","Pld1",38,-1.45597549740551,0.145420586497052,0.50425060512614
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppargc1a","Pld1",31,1.42329007076109,0.154673144747214,0.529458072403926
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jun","Pld1",649,-1.4061124715838,0.159711705345341,0.539785130724126
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Satb1","Pld1",42,1.38297500039836,0.166693376767049,0.551887644730994
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf1","Pld1",218,1.3769326639686,0.168553875415145,0.551887644730994
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox2","Pld1",85,1.37389979041924,0.169493583775062,0.551887644730994
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata4","Pld1",132,1.35818405542771,0.174425973670984,0.561105240604248
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa10","Pld1",48,1.33260095676551,0.182683288783837,0.580671882205768
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hmga1","Pld1",72,1.31108821829029,0.189848284178886,0.590310925350907
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sfpq","Pld1",26,1.31023223117749,0.190137601423888,0.590310925350907
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2a","Pld1",112,1.26614389042933,0.20548148245984,0.630615584100887
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax3","Pld1",115,1.25149157434189,0.210774948662412,0.639510355600728
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hey1","Pld1",33,-1.22885685575366,0.219145001295118,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Grhl3","Pld1",28,1.22387145433223,0.221020189644582,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf3","Pld1",45,-1.22358782568757,0.221127217352097,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp53","Pld1",941,1.21042718027389,0.226134330894292,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx2","Pld1",34,1.20010435069695,0.230118008784126,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kmt2a","Pld1",69,1.18533076066295,0.235905710641405,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Notch1","Pld1",65,1.18525380491911,0.23593612604764,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Epas1","Pld1",89,1.18208889869382,0.237189403732882,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bmal1","Pld1",55,1.16525872625654,0.243933044151346,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2a","Pld1",318,1.16175143071635,0.245355166534818,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat7","Pld1",83,1.16110954571289,0.245616063544353,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosb","Pld1",40,-1.15827313605233,0.246771264205916,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mafb","Pld1",44,-1.15794430986912,0.246905432943771,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pitx2","Pld1",134,-1.15524156524504,0.248010152042731,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f1","Pld1",61,1.14911876027313,0.250525567476159,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc4","Pld1",43,1.14785605380987,0.251046529763142,0.644513686988068
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata3","Pld1",178,-1.13432136733916,0.256678125159435,0.647107636060823
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp7","Pld1",44,1.12863950562426,0.259068216427843,0.647107636060823
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rest","Pld1",78,-1.12454114413797,0.260801747969617,0.647107636060823
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a1","Pld1",103,-1.12230398480855,0.261751403350445,0.647107636060823
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf2","Pld1",66,-1.11494780615743,0.264890877044121,0.64886113918147
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp3","Pld1",440,1.10495373746239,0.269197582414242,0.653415950041843
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f3","Pld1",63,1.08981208939684,0.275813655588651,0.663281196769043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf3","Pld1",100,1.0790450846586,0.280585199519318,0.663281196769043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata6","Pld1",82,1.0780623187918,0.281023501100877,0.663281196769043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli3","Pld1",42,1.07320035653879,0.283198713227232,0.663281196769043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Spi1","Pld1",327,-1.05830679830568,0.289932851835213,0.665022905601966
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx5","Pld1",39,1.05298825752802,0.292363549627948,0.665022905601966
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf10","Pld1",31,1.05202123524646,0.292806967902242,0.665022905601966
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpd","Pld1",90,1.04703620116844,0.295099965937607,0.665022905601966
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rb1","Pld1",33,1.04423011652363,0.29639597665406,0.665022905601966
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b2","Pld1",115,-1.03191967722988,0.302126594582321,0.672031909260308
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mitf","Pld1",101,1.02675250071586,0.304553786593623,0.672031909260308
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mybl2","Pld1",49,1.00080986637366,0.316935086633826,0.688265145820869
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lef1","Pld1",120,0.999585346422392,0.317527545494638,0.688265145820869
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vsx2","Pld1",29,0.995223691535958,0.319643738134037,0.688265145820869
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata1","Pld1",133,-0.965984069159504,0.334067922808729,0.713569083119445
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ahr","Pld1",185,0.954532928741084,0.339829525629925,0.720114947168174
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a1","Pld1",100,0.943108307045417,0.345640888180379,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfe3","Pld1",36,-0.936198461550197,0.349186277332293,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf1","Pld1",161,0.935026747096294,0.349789757378389,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr1","Pld1",354,0.925103350523584,0.354927220540304,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx4","Pld1",42,0.923827444664219,0.355591211668297,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata2","Pld1",97,0.921824428761314,0.3566351760606,0.721375697031668
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfat5","Pld1",49,0.872607735411426,0.382891066843195,0.763895400878635
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb7a","Pld1",37,0.871714609644188,0.3833782161713,0.763895400878635
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfya","Pld1",85,-0.854784732193362,0.392684156189629,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf3","Pld1",72,0.853448181617787,0.393424612049854,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbp","Pld1",171,-0.844170102192344,0.398587991499372,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pparg","Pld1",347,0.843301284995585,0.399073581218354,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfyb","Pld1",37,0.835034602298532,0.403711693339805,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h3","Pld1",128,-0.826003781833197,0.408815249704126,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf143","Pld1",25,-0.82411438100934,0.409887838409022,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf4","Pld1",53,0.81927241070991,0.412644190400156,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Arnt","Pld1",67,0.808915390475481,0.418576807453317,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Apex1","Pld1",38,-0.796438929277954,0.425789722500942,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nanog","Pld1",57,0.794274369631249,0.427048445789726,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax8","Pld1",35,0.769167049977685,0.441806412051448,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctnnb1","Pld1",343,0.768218003074072,0.442369925852216,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpa","Pld1",218,0.765570391100413,0.443944165469702,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Msx2","Pld1",47,-0.760812705631539,0.446781054603141,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx2","Pld1",68,0.758510006383597,0.448157792904162,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa1","Pld1",63,0.756436170705483,0.449399758174615,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elk1","Pld1",57,-0.755746979202312,0.449812928501815,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa9","Pld1",38,-0.74502650334982,0.456267518055659,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gabpa","Pld1",43,-0.742240636696547,0.457953320517758,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Taf1","Pld1",44,0.736810190587289,0.46124945419927,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i2","Pld1",212,0.735106751577257,0.462286120519181,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb2","Pld1",29,0.7346115595511,0.462587724576701,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf3","Pld1",123,0.731724301861155,0.46434843590376,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox9","Pld1",101,-0.730380856160091,0.465168967641754,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfcp2","Pld1",71,0.730082266961954,0.465351445385101,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets2","Pld1",109,0.72945287370296,0.46573621874846,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist1","Pld1",77,0.727836680221205,0.466725071971476,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hhex","Pld1",29,0.725093435009552,0.468406165300268,0.767266540706575
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thrb","Pld1",54,-0.719762392218924,0.471682659484357,0.767922378550751
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa2","Pld1",62,-0.707566397266052,0.479225698078488,0.7754743114361
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxp3","Pld1",59,0.698035707813533,0.48516582025419,0.780357072336559
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hes1","Pld1",93,0.678215127216703,0.497645896611755,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Xbp1","Pld1",53,0.677453595381552,0.498128783325082,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myog","Pld1",65,-0.672819131741727,0.501072860228237,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ssrp1","Pld1",141,0.665085107752965,0.506006413602792,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ddit3","Pld1",96,0.663605621670803,0.506953085712697,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpb","Pld1",422,-0.660910744627284,0.508679833369073,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf7l2","Pld1",109,0.649913060265977,0.515758459699347,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vhl","Pld1",24,-0.648807869071225,0.516472628698715,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ascl1","Pld1",71,-0.648644854554138,0.516578011228003,0.788150451416439
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thra","Pld1",80,0.638545847361422,0.523128291437933,0.792744990955169
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i3","Pld1",58,0.634862996004763,0.525527578273651,0.792744990955169
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx3","Pld1",65,0.614224268132824,0.539076571961066,0.808383276749568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfe2l2","Pld1",195,0.601301995808639,0.54764806183223,0.808383276749568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f4","Pld1",191,0.600976808298093,0.547864628721039,0.808383276749568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf5","Pld1",77,0.600031126846337,0.548494669812842,0.808383276749568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-1","Pld1",58,-0.596226859112086,0.551032795387346,0.808383276749568
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myod1","Pld1",138,0.589336334662493,0.555644663009925,0.810694672260383
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp63","Pld1",197,-0.582203116011803,0.560438735484087,0.813245338990496
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarb","Pld1",53,0.573616738279373,0.566235890917414,0.817216123648376
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx1","Pld1",43,0.561934106348489,0.574169417200014,0.821781428070896
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mecp2","Pld1",32,-0.559901952980113,0.575554782956021,0.821781428070896
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt1","Pld1",170,0.521262902172434,0.602191432888296,0.851401885245919
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lmo2","Pld1",26,0.520564824719338,0.602677738994302,0.851401885245919
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr2","Pld1",72,-0.508435661447846,0.611155420466853,0.858834196129736
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf12","Pld1",50,0.496227910644093,0.619740984011459,0.866339490738531
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo4","Pld1",30,0.486781373066866,0.626420474129829,0.871115971836793
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou1f1","Pld1",51,0.469985734678526,0.63837212821874,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf4","Pld1",124,0.468298887962243,0.639577753996641,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3a","Pld1",56,0.461923608535694,0.644142886849388,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist2","Pld1",33,0.457877146976784,0.647047422345513,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f6","Pld1",36,0.448133912204629,0.654063108913869,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pbx1","Pld1",64,0.439992562720521,0.659948913352993,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr3c1","Pld1",274,-0.438734159631224,0.660860571020654,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sirt1","Pld1",63,0.434459813043937,0.66396089964795,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf5","Pld1",28,0.432012701811935,0.665738469605678,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb2","Pld1",74,0.43058601616668,0.666775675503985,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxn1","Pld1",67,0.416524245891587,0.677032464318117,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prdm1","Pld1",61,0.414878358007489,0.678236961914484,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prox1","Pld1",33,-0.41300929889358,0.679605778789042,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf1","Pld1",75,-0.41186106865534,0.680447216671874,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppard","Pld1",99,0.41096203958351,0.681106314617504,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Wt1","Pld1",166,0.410667302890691,0.681322445593738,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctcf","Pld1",131,0.406328738705603,0.684506941795854,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jund","Pld1",99,-0.404668665585584,0.68572692077866,0.871852799275724
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2c2","Pld1",59,0.398818806986519,0.69003246713285,0.873169046087541
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf1","Pld1",93,-0.379261756681685,0.704498932009779,0.887269881351938
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hr","Pld1",90,0.374047903409316,0.708374030552445,0.887961812946022
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb1","Pld1",62,-0.360946095379033,0.718144891159694,0.894518770729499
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mtf1","Pld1",30,-0.358057510873683,0.720305377179185,0.894518770729499
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bhlhe40","Pld1",39,0.349802125873538,0.726492176493852,0.898025051499344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a2","Pld1",61,-0.335248909241699,0.737442077669708,0.905363098650902
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Yy1","Pld1",277,-0.332905511411697,0.739210320246804,0.905363098650902
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-5","Pld1",71,0.308593622669604,0.757635012191282,0.923692001164713
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Creb1","Pld1",452,0.298345630454598,0.765443565646108,0.928970145579595
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx3-1","Pld1",84,0.287797496284528,0.773505780184553,0.932614283648851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nrf1","Pld1",85,0.278588699720429,0.780564374539153,0.932614283648851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad5","Pld1",34,-0.278230506262073,0.780839301790966,0.932614283648851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr1","Pld1",603,0.273296350394887,0.784629230609648,0.932614283648851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id3","Pld1",38,0.271629222265453,0.785910913187234,0.932614283648851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bcl6","Pld1",89,0.266424526073958,0.789915986841497,0.933219329587079
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id2","Pld1",63,0.250243469353913,0.802402541068888,0.943795059318913
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf6","Pld1",57,0.235088251590696,0.81414348663944,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rora","Pld1",88,0.232589218746761,0.816083613274257,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rxra","Pld1",103,0.222984871980998,0.823550355093116,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hif1a","Pld1",450,-0.222668101378018,0.823796899511221,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx3","Pld1",23,0.22043375899682,0.825536393912738,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax5","Pld1",67,0.21465665536046,0.830037973629292,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Neurod1","Pld1",70,0.207858056573309,0.835342657356704,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gfi1","Pld1",54,0.207656980538019,0.835499664589253,0.949269831682258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa3","Pld1",72,-0.198940502205515,0.842312016863822,0.952954697045087
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf8","Pld1",69,0.181839523653583,0.85571115428697,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tal1","Pld1",91,0.179540824317214,0.857515520606825,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hsf1","Pld1",90,0.174417525738845,0.861539725467173,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfia","Pld1",56,0.170964856126686,0.864253734542988,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl2","Pld1",40,0.167068847677752,0.867318157893855,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Max","Pld1",46,0.161074196857875,0.872037159372666,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou5f1","Pld1",87,0.160559961319738,0.872442181312197,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncor2","Pld1",79,0.157058157437848,0.875201154297006,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets1","Pld1",219,0.153902098115891,0.877689026289173,0.956501918445752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf6","Pld1",60,-0.144317080474309,0.885252054502007,0.960822351837544
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox17","Pld1",42,-0.138918718122241,0.889516267912053,0.960960176674714
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smarca1","Pld1",68,0.126345626557334,0.899460055608971,0.960960176674714
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f2","Pld1",75,0.125786087494332,0.899902961923531,0.960960176674714
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ezh2","Pld1",157,-0.122083809760062,0.902834299975414,0.960960176674714
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp73","Pld1",120,0.121401660879079,0.903374548109937,0.960960176674714
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat6","Pld1",116,-0.110701881361769,0.911854253785139,0.966131292700921
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr2","Pld1",194,0.100876595972312,0.919649787274932,0.970539498823743
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3b","Pld1",64,0.073463615278407,0.941438188520439,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f2","Pld1",46,-0.0552395023273577,0.955948403635105,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Junb","Pld1",99,0.0525051478122053,0.958126901631925,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp1","Pld1",1288,0.0498999026941453,0.960202827626403,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou2f1","Pld1",113,0.0472480705101849,0.962316152493333,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a2","Pld1",59,0.0399017576958655,0.968171987519881,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hdac1","Pld1",90,-0.0394485630741338,0.968533293905224,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ep300","Pld1",85,0.0368865446998313,0.970575965266939,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx1","Pld1",204,0.0327432531831609,0.973879772467535,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb17","Pld1",46,0.031843235896551,0.974597495858199,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rara","Pld1",173,0.0189788327780639,0.984858246977073,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vdr","Pld1",153,0.0189056165861196,0.984916653580274,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h2","Pld1",46,-0.016597457666969,0.986757976297192,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppara","Pld1",258,-0.0165119360551827,0.986826202169016,0.986826202169016
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf2","Pld1 + Pld2",70,-6.96262816799989,3.4802866926322e-12,9.29236546932798e-10
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mta1","Pld1 + Pld2",52,4.47796136947846,7.59223281807665e-06,0.00101356308121323
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb1","Pld1 + Pld2",417,3.95686167741787,7.62949283657293e-05,0.00498114246566075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf4","Pld1 + Pld2",122,3.938283030099,8.24426121577114e-05,0.00498114246566075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx15","Pld1 + Pld2",34,3.90308260660204,9.53957138958342e-05,0.00498114246566075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad1","Pld1 + Pld2",74,3.83460525082013,0.000126286844626117,0.00498114246566075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad3","Pld1 + Pld2",181,3.82634948502819,0.00013059175003605,0.00498114246566075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Onecut1","Pld1 + Pld2",38,3.76253334187462,0.000168849224535119,0.00560079836662678
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1b","Pld1 + Pld2",66,3.73450322157746,0.000188790956178431,0.00560079836662678
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crem","Pld1 + Pld2",88,-3.564060293953,0.000366310451377308,0.00978048905177414
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf2","Pld1 + Pld2",109,3.47181860593933,0.00051841959245796,0.0125834573805705
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mbd2","Pld1 + Pld2",82,3.43839817881136,0.000586776093181177,0.0130557680732812
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr1","Pld1 + Pld2",354,3.26826638265979,0.00108455001856395,0.0222749888428133
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa2","Pld1 + Pld2",124,3.23752458833804,0.00120836818852636,0.023045307595467
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxm1","Pld1 + Pld2",97,3.16358314693597,0.00156154690721537,0.0277955349484336
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf1","Pld1 + Pld2",130,-3.12358962282524,0.00179003910323428,0.029871277535222
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc2","Pld1 + Pld2",84,3.08046168830539,0.00207058605655024,0.0325203810058184
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad4","Pld1 + Pld2",133,3.03677025447875,0.00239543417682645,0.0355322736229256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfe2l2","Pld1 + Pld2",195,2.98661247003692,0.00282548571277181,0.0397055097531618
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Erg","Pld1 + Pld2",69,2.9432893785401,0.00325248464328839,0.0415432470502135
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jdp2","Pld1 + Pld2",32,2.94186752572994,0.0032674463972078,0.0415432470502135
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli2","Pld1 + Pld2",140,2.90185984822392,0.00371500987112481,0.0450867107086511
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rela","Pld1 + Pld2",545,2.86543783588416,0.0041701907734518,0.0484104755005057
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad2","Pld1 + Pld2",103,2.83968394169179,0.00452197592143749,0.0500656734185105
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp7","Pld1 + Pld2",44,2.82632594665076,0.00471483730925551,0.0500656734185105
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f1","Pld1 + Pld2",324,2.81558321146546,0.00487530902202724,0.0500656734185105
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf2","Pld1 + Pld2",110,2.7862554564045,0.00533886425360753,0.0527954353967855
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fli1","Pld1 + Pld2",88,2.66878438212666,0.0076209235938069,0.0726709499838015
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dbp","Pld1 + Pld2",31,2.57689824578084,0.0099787142281487,0.0918729896177829
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat2","Pld1 + Pld2",46,2.53006420900439,0.0114144394959929,0.101588511514337
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Epas1","Pld1 + Pld2",89,2.51529913233566,0.0119036376342852,0.102524878979166
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5a","Pld1 + Pld2",193,2.47293941327844,0.0134118229702018,0.111904897907621
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc1","Pld1 + Pld2",118,2.44662692819304,0.0144315426721233,0.116764299801725
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kdm5b","Pld1 + Pld2",35,2.34289071524059,0.0191481475513156,0.150369276358861
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myc","Pld1 + Pld2",865,-2.33097293270361,0.019768134738215,0.150802627860097
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lef1","Pld1 + Pld2",120,2.30255690889991,0.0213175799462519,0.158105384601369
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Relb","Pld1 + Pld2",59,2.28333674771335,0.0224246350836132,0.1618210153331
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pgr","Pld1 + Pld2",131,2.25230146808046,0.0243178067308908,0.168321073785174
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hbp1","Pld1 + Pld2",47,2.24807231205059,0.0245862242607558,0.168321073785174
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo1","Pld1 + Pld2",271,2.21534307795284,0.0267516757427682,0.177615327479264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2c","Pld1 + Pld2",89,2.19131612850398,0.0284444414420514,0.177615327479264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2a","Pld1 + Pld2",318,2.18599769703748,0.0288313722606892,0.177615327479264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp3","Pld1 + Pld2",440,2.1804379186134,0.0292406985623978,0.177615327479264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Brca1","Pld1 + Pld2",56,2.18004328662063,0.0292699416070697,0.177615327479264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx2","Pld1 + Pld2",34,2.15023891525558,0.0315524565530939,0.183196968192848
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ahr","Pld1 + Pld2",185,2.14471618812775,0.0319917627783276,0.183196968192848
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Arnt","Pld1 + Pld2",67,2.13621223346587,0.0326784611860533,0.183196968192848
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5b","Pld1 + Pld2",95,2.13308324452723,0.0329342864166918,0.183196968192848
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist1","Pld1 + Pld2",77,2.09577046789172,0.0361194853345575,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1a","Pld1 + Pld2",134,2.08982668602961,0.0366503836772637,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata4","Pld1 + Pld2",132,2.08720372840409,0.0368867721458407,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat3","Pld1 + Pld2",432,2.08011360255357,0.0375322635929141,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Creb1","Pld1 + Pld2",452,2.07525517905037,0.037980108439087,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Etv4","Pld1 + Pld2",64,2.07218277292032,0.0382656595601314,0.189202427825094
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli1","Pld1 + Pld2",169,2.02476789128601,0.0429091069872563,0.20830421028359
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl2","Pld1 + Pld2",40,2.0097180566236,0.0444791377350049,0.21207017455797
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarg","Pld1 + Pld2",40,1.89573971618756,0.0580139157980817,0.266461881656324
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mafb","Pld1 + Pld2",44,-1.88890749258555,0.0589237418788025,0.266461881656324
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nanog","Pld1 + Pld2",57,1.88758201704952,0.0591016164386158,0.266461881656324
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf12","Pld1 + Pld2",50,1.88182717355227,0.059879074529511,0.266461881656324
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf148","Pld1 + Pld2",28,-1.85255781715335,0.0639656410917655,0.277765216997337
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax6","Pld1 + Pld2",171,1.84288191701835,0.0653662212711547,0.277765216997337
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vhl","Pld1 + Pld2",24,-1.84169259348452,0.0655401073813942,0.277765216997337
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vsx2","Pld1 + Pld2",29,1.80089504975345,0.0717397547827999,0.299289289484493
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf4","Pld1 + Pld2",42,-1.77720705867505,0.0755546928695865,0.310355430710455
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx2","Pld1 + Pld2",138,1.76521963298187,0.0775474609079402,0.313087656651179
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kmt2a","Pld1 + Pld2",69,1.75539004505613,0.0792132819381277,0.313087656651179
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sfpq","Pld1 + Pld2",26,1.75233051616076,0.0797376803456185,0.313087656651179
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2c2","Pld1 + Pld2",59,1.71043590214285,0.0872062362113279,0.330946335615574
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Clock","Pld1 + Pld2",64,1.70920039807865,0.087434781115743,0.330946335615574
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp53","Pld1 + Pld2",941,1.70613206199855,0.0880044562872876,0.330946335615574
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai2","Pld1 + Pld2",47,1.69654951941907,0.0898028707607399,0.333018979071077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h4","Pld1 + Pld2",123,1.67406093072805,0.094139736784726,0.343608758752612
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosb","Pld1 + Pld2",40,-1.66852649929968,0.0952323900662671,0.343608758752612
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax3","Pld1 + Pld2",115,1.6213647948675,0.104960709615364,0.373660126230698
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli3","Pld1 + Pld2",42,1.60373568327982,0.108793646414587,0.382209257798615
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata6","Pld1 + Pld2",82,1.59203686211993,0.111397759817037,0.383899293137957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bmal1","Pld1 + Pld2",55,1.58482701464448,0.113026989188692,0.383899293137957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpd","Pld1 + Pld2",90,1.57730477754691,0.114746767308147,0.383899293137957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist2","Pld1 + Pld2",33,1.57609179028155,0.115026005434594,0.383899293137957
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp63","Pld1 + Pld2",197,-1.55718443973897,0.119448064857722,0.393736213790267
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppargc1a","Pld1 + Pld2",31,1.51975057198624,0.128595018938177,0.406803370417572
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf3","Pld1 + Pld2",100,1.5165695164575,0.129396745465911,0.406803370417572
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rel","Pld1 + Pld2",122,1.51527997787333,0.129722853670716,0.406803370417572
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctnnb1","Pld1 + Pld2",343,1.51100046160113,0.130809664172957,0.406803370417572
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat5","Pld1 + Pld2",68,-1.5101350422711,0.13103029908581,0.406803370417572
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srf","Pld1 + Pld2",97,1.49341676207604,0.135349426603415,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfic","Pld1 + Pld2",74,1.48796089032211,0.136782494375218,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i2","Pld1 + Pld2",212,1.47034964334897,0.141488321884391,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mitf","Pld1 + Pld2",101,1.46421946845911,0.143155213235718,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo3","Pld1 + Pld2",189,1.45852986592386,0.144715751216679,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets1","Pld1 + Pld2",219,1.4544332150794,0.145847424625729,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myb","Pld1 + Pld2",174,1.45370632534222,0.146048929026556,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai1","Pld1 + Pld2",97,1.45282612376101,0.146293218865954,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf6","Pld1 + Pld2",60,-1.44639473850717,0.148087675044917,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf4a","Pld1 + Pld2",276,1.44286194370637,0.149080509997317,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hmga1","Pld1 + Pld2",72,1.43963093349881,0.149992974715535,0.412867260299463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f1","Pld1 + Pld2",61,1.43409201809571,0.151567113997014,0.412943055481661
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ssrp1","Pld1 + Pld2",141,1.41466986897334,0.15718633203152,0.423909023254443
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hhex","Pld1 + Pld2",29,1.40930015794875,0.158767424439866,0.423909023254443
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa1","Pld1 + Pld2",98,1.3941646467307,0.163288801780832,0.424577318222256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Notch1","Pld1 + Pld2",65,1.39067895801892,0.164343691944889,0.424577318222256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx1","Pld1 + Pld2",92,-1.38728940615663,0.16537440319785,0.424577318222256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx1","Pld1 + Pld2",204,1.38659609466529,0.165585826774148,0.424577318222256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crebbp","Pld1 + Pld2",34,-1.38207794875902,0.166968608289651,0.424577318222256
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp1","Pld1 + Pld2",1288,1.37151483661072,0.170235295496085,0.428800225447685
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou1f1","Pld1 + Pld2",51,1.34605977433025,0.178303839083213,0.43843880943327
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbpl1","Pld1 + Pld2",38,-1.34276774740786,0.179367764765712,0.43843880943327
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb17","Pld1 + Pld2",46,1.34209663944935,0.179585233194568,0.43843880943327
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpg","Pld1 + Pld2",189,1.33678007457129,0.181314964893906,0.43843880943327
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bcl6","Pld1 + Pld2",89,1.33385370397736,0.182272314034056,0.43843880943327
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx2","Pld1 + Pld2",68,1.3133052578819,0.189100449629501,0.450801964741757
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfdp1","Pld1 + Pld2",31,1.30562813087095,0.19169932589801,0.452953274466979
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vdr","Pld1 + Pld2",153,1.28603009414661,0.19845266050086,0.464797020646752
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa1","Pld1 + Pld2",63,1.27319125076672,0.202970164399995,0.465755466800645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl1","Pld1 + Pld2",47,1.27197070750442,0.203403495269535,0.465755466800645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppard","Pld1 + Pld2",99,1.26858700861416,0.20460833530684,0.465755466800645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat7","Pld1 + Pld2",83,1.26514433198329,0.205839494690922,0.465755466800645
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rbpj","Pld1 + Pld2",147,1.24573174083972,0.212882599485116,0.477644151785932
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jund","Pld1 + Pld2",99,1.2388218895606,0.215431095092407,0.479334186580607
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Junb","Pld1 + Pld2",99,1.22973479773228,0.218815962483405,0.482841834570819
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ar","Pld1 + Pld2",504,1.20969711708212,0.226414441468672,0.494885767337026
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc4","Pld1 + Pld2",43,1.20147234344396,0.229587237239586,0.494885767337026
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf1","Pld1 + Pld2",218,1.19989611200006,0.230198880398283,0.494885767337026
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2a","Pld1 + Pld2",112,1.19340144482922,0.232731302145983,0.494885767337026
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fos","Pld1 + Pld2",328,-1.19133395209616,0.233541598069158,0.494885767337026
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata2","Pld1 + Pld2",97,1.18131270419938,0.237497487676291,0.498665883689517
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx5","Pld1 + Pld2",39,1.17738498143126,0.239060798173251,0.498665883689517
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hey1","Pld1 + Pld2",33,-1.15639063328151,0.247540060297463,0.50969735539876
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Spi1","Pld1 + Pld2",327,-1.15485789882531,0.24816725169228,0.50969735539876
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf3","Pld1 + Pld2",123,1.14771284649553,0.251105661356322,0.511795508260594
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b2","Pld1 + Pld2",115,-1.13544950685701,0.256205397740501,0.516389697657004
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pparg","Pld1 + Pld2",347,1.13301134522156,0.257227826922777,0.516389697657004
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets2","Pld1 + Pld2",109,1.12119471591152,0.262223163951815,0.521016473867734
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mycn","Pld1 + Pld2",133,-1.11658693484285,0.264189091677866,0.521016473867734
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf7l2","Pld1 + Pld2",109,1.1070433867208,0.268293147017988,0.521016473867734
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myod1","Pld1 + Pld2",138,1.10694629431083,0.268335123947418,0.521016473867734
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf5","Pld1 + Pld2",28,1.10474183649579,0.269289413459728,0.521016473867734
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a1","Pld1 + Pld2",100,1.09175902055557,0.274956792100715,0.526408539577229
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2c","Pld1 + Pld2",35,1.08900968567247,0.27616733091137,0.526408539577229
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfya","Pld1 + Pld2",85,-1.0815751554903,0.279458956050872,0.526408539577229
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lmo2","Pld1 + Pld2",26,1.08044289347793,0.279962594082272,0.526408539577229
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf10","Pld1 + Pld2",31,1.05882272689844,0.289697786421486,0.539284701973204
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rest","Pld1 + Pld2",78,-1.05629611613983,0.290850176345099,0.539284701973204
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf4","Pld1 + Pld2",51,1.04214233306773,0.297362702094589,0.54463115858412
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jun","Pld1 + Pld2",649,-1.03864665023716,0.298986054555573,0.54463115858412
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-1","Pld1 + Pld2",58,-1.0367847467857,0.299853109782268,0.54463115858412
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a2","Pld1 + Pld2",59,1.01931830281507,0.308068524695597,0.555772270903542
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hr","Pld1 + Pld2",90,0.999829374990353,0.317409419383725,0.568430140612764
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf5","Pld1 + Pld2",77,0.995842845549133,0.319342775625148,0.568430140612764
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf4","Pld1 + Pld2",53,0.981170740393948,0.326524574858344,0.577364645610448
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sirt1","Pld1 + Pld2",63,0.974662535979314,0.329743598098362,0.579220662449097
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad5","Pld1 + Pld2",34,0.954511203947378,0.339840516588804,0.590687776279109
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax8","Pld1 + Pld2",35,0.95282099801647,0.340696320400685,0.590687776279109
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hes1","Pld1 + Pld2",93,0.948131632514933,0.343077913505487,0.590979373586871
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo4","Pld1 + Pld2",30,0.938693151639204,0.347903615726423,0.594454555155775
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-5","Pld1 + Pld2",71,0.935495630612754,0.349548184117815,0.594454555155775
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfcp2","Pld1 + Pld2",71,0.901546148383474,0.367312666542502,0.620711911182583
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata1","Pld1 + Pld2",133,-0.880365041382181,0.378675870678731,0.635889669630321
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxn1","Pld1 + Pld2",67,0.870206803932735,0.384201499397081,0.641136252118879
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf1","Pld1 + Pld2",93,0.853816257075769,0.393220612024651,0.648808457400464
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f3","Pld1 + Pld2",63,0.852257803126697,0.394084799370523,0.648808457400464
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf3","Pld1 + Pld2",72,0.846876984542973,0.397077373715493,0.648808457400464
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myog","Pld1 + Pld2",65,-0.844293499542165,0.398519052485678,0.648808457400464
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfat5","Pld1 + Pld2",49,0.831178390974639,0.405886257471917,0.653293745340344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mtf1","Pld1 + Pld2",30,0.82872738249199,0.407272040188339,0.653293745340344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pdx1","Pld1 + Pld2",83,0.820690612845836,0.41183572564532,0.653293745340344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gabpa","Pld1 + Pld2",43,-0.819066712808248,0.412761529253277,0.653293745340344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou2f1","Pld1 + Pld2",113,0.817758896073719,0.413508026076847,0.653293745340344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thrb","Pld1 + Pld2",54,-0.797389760058716,0.42523748566801,0.667872992196227
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Satb1","Pld1 + Pld2",42,0.789259909315013,0.429972745545303,0.670243949083599
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa10","Pld1 + Pld2",48,0.783184892288164,0.433531066271839,0.670243949083599
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hif1a","Pld1 + Pld2",450,0.781913489275141,0.434277914574766,0.670243949083599
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx1","Pld1 + Pld2",43,0.774720647783377,0.438517113129728,0.672896949457687
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf2","Pld1 + Pld2",73,0.747089637998148,0.455021312585443,0.694232516916075
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pitx2","Pld1 + Pld2",134,-0.735464183729278,0.462068489370278,0.700978901487865
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3b","Pld1 + Pld2",64,0.716637102686415,0.473609343008855,0.714427653013358
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b1","Pld1 + Pld2",57,0.700292032743125,0.483755944633164,0.723265164668374
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mybl2","Pld1 + Pld2",49,0.698483825532621,0.484885634740221,0.723265164668374
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbp","Pld1 + Pld2",171,-0.681704462846459,0.495436502783488,0.733247207138519
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox10","Pld1 + Pld2",36,0.67912353188161,0.497070204090157,0.733247207138519
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp73","Pld1 + Pld2",120,0.661670905965553,0.508192446527489,0.745535072652965
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax5","Pld1 + Pld2",67,0.656902678496652,0.511253701185133,0.745927531237325
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thra","Pld1 + Pld2",80,0.644522294726275,0.519246785585713,0.753472237779268
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf1","Pld1 + Pld2",161,0.638835406091638,0.522939889792949,0.753884722670244
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id3","Pld1 + Pld2",38,0.635398867768549,0.525178121410732,0.753884722670244
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpb","Pld1 + Pld2",422,-0.625272139177296,0.531802094460095,0.759311011876178
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3a","Pld1 + Pld2",56,0.619081484518266,0.535872200705747,0.761052540364012
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f6","Pld1 + Pld2",36,0.613773550712444,0.539374402507622,0.761973362272672
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id2","Pld1 + Pld2",63,0.581469198636775,0.560933119245245,0.788258646518318
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfia","Pld1 + Pld2",56,-0.574176609283059,0.565857014458598,0.791014779374061
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad7","Pld1 + Pld2",64,-0.561749484131073,0.574295213176941,0.791461785751354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gfi1","Pld1 + Pld2",54,0.556204945211649,0.578079160356984,0.791461785751354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Max","Pld1 + Pld2",46,0.555735143102196,0.578400321551395,0.791461785751354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prdm1","Pld1 + Pld2",61,-0.554638579663623,0.579150268996748,0.791461785751354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Neurod1","Pld1 + Pld2",70,0.551939450582455,0.580998164821218,0.791461785751354
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfyb","Pld1 + Pld2",37,0.537503171577127,0.590928168953474,0.800902645231358
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpa","Pld1 + Pld2",218,0.502288121250273,0.615472330134145,0.829955111847559
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Wt1","Pld1 + Pld2",166,0.495580052163714,0.620198081355848,0.832125063929705
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ddit3","Pld1 + Pld2",96,0.485874392189424,0.627063412367855,0.837128352404642
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Maf","Pld1 + Pld2",65,-0.481458544475748,0.630197748439449,0.837128352404642
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hsf1","Pld1 + Pld2",90,0.47508774419091,0.634731438191901,0.838976702956622
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox9","Pld1 + Pld2",101,0.461554144889981,0.644407862063289,0.845874682913678
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ezh2","Pld1 + Pld2",157,0.458936814625176,0.646286274585731,0.845874682913678
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat6","Pld1 + Pld2",116,0.447111718318806,0.654800935650215,0.852838291798085
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i3","Pld1 + Pld2",58,0.442603776065637,0.658058815564759,0.852920892018401
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rora","Pld1 + Pld2",88,0.42113931671801,0.673659463424374,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elk1","Pld1 + Pld2",57,0.417344032869754,0.676432833672481,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr2","Pld1 + Pld2",72,-0.41321458978668,0.67945538099793,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarb","Pld1 + Pld2",53,0.409085969575529,0.682482486678482,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a1","Pld1 + Pld2",103,-0.408223781495369,0.683115290599003,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb7a","Pld1 + Pld2",37,0.401719923227382,0.687895955774675,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf1","Pld1 + Pld2",75,-0.400272847780591,0.688961336519028,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx3","Pld1 + Pld2",23,0.400198101723894,0.68901638361098,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pbx1","Pld1 + Pld2",64,0.386518887652815,0.699117968871888,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou5f1","Pld1 + Pld2",87,0.3810649366952,0.703160529395605,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tal1","Pld1 + Pld2",91,0.381025812780892,0.703189559208578,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxp3","Pld1 + Pld2",59,0.380275999486688,0.703746001736997,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mecp2","Pld1 + Pld2",32,0.362364638134835,0.717084730581507,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncor2","Pld1 + Pld2",79,-0.357372001481337,0.720818425476403,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata3","Pld1 + Pld2",178,-0.353703257453085,0.723566314961737,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f2","Pld1 + Pld2",75,0.353377093295216,0.723810785129861,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb2","Pld1 + Pld2",29,0.351266405202035,0.72539349165982,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rara","Pld1 + Pld2",173,-0.346238232862594,0.729168601448027,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h2","Pld1 + Pld2",46,0.342085146988102,0.732291667983812,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Msx2","Pld1 + Pld2",47,-0.339208181057158,0.734457715192417,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h3","Pld1 + Pld2",128,-0.331040646874126,0.740618465591585,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a2","Pld1 + Pld2",61,0.329556689450559,0.741739612353291,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb1","Pld1 + Pld2",62,0.329391053640237,0.741864786163419,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox2","Pld1 + Pld2",85,-0.32892320062179,0.742218387559688,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bhlhe40","Pld1 + Pld2",39,0.327620233309138,0.743203451542523,0.85902736606863
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf2","Pld1 + Pld2",66,0.308119006788675,0.757996111387249,0.872348973018946
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx3-1","Pld1 + Pld2",84,-0.300145388587283,0.764070470931915,0.873810236834782
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa3","Pld1 + Pld2",72,0.290748145436656,0.771248017079036,0.873810236834782
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa9","Pld1 + Pld2",38,-0.286260694642702,0.774682463302781,0.873810236834782
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf143","Pld1 + Pld2",25,-0.285798444574795,0.775036495787402,0.873810236834782
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f2","Pld1 + Pld2",46,0.285024558962132,0.775629311347728,0.873810236834782
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Xbp1","Pld1 + Pld2",53,0.275441985575612,0.782980533150419,0.878385724164546
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr3c1","Pld1 + Pld2",274,-0.260527935024606,0.794460191382536,0.886949027308932
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Apex1","Pld1 + Pld2",38,0.25672448379507,0.797395034913266,0.886949027308932
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr1","Pld1 + Pld2",603,0.252601780238767,0.800579459106564,0.886949027308932
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smarca1","Pld1 + Pld2",68,-0.244844922487049,0.806579900698718,0.88990427060561
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppara","Pld1 + Pld2",258,-0.220887987023038,0.825182695757531,0.900330270993161
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rb1","Pld1 + Pld2",33,0.219965531374938,0.82590103034164,0.900330270993161
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nrf1","Pld1 + Pld2",85,0.219595775280128,0.826189007737675,0.900330270993161
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox17","Pld1 + Pld2",42,-0.214864737868396,0.829875735718498,0.900330270993161
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa2","Pld1 + Pld2",62,0.211000477445047,0.832889801255845,0.900330270993161
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf3","Pld1 + Pld2",45,-0.196198998130599,0.844457103575635,0.907543024718478
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt1","Pld1 + Pld2",170,0.19376781145653,0.846360348894761,0.907543024718478
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Grhl3","Pld1 + Pld2",28,0.182911088082876,0.854870285870424,0.90941156011441
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hdac1","Pld1 + Pld2",90,-0.17660341681692,0.859822324380022,0.90941156011441
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr2","Pld1 + Pld2",194,-0.174979844819657,0.861097862247699,0.90941156011441
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Yy1","Pld1 + Pld2",277,0.174179140279252,0.861727058835003,0.90941156011441
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfe3","Pld1 + Pld2",36,-0.154913671905608,0.876891485770284,0.921771758664039
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f4","Pld1 + Pld2",191,0.150193347010571,0.880614119580792,0.922054784031653
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ep300","Pld1 + Pld2",85,0.138992274298051,0.889458143472563,0.9276770480749
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Taf1","Pld1 + Pld2",44,0.123030242871061,0.902084818638661,0.937185395239387
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rxra","Pld1 + Pld2",103,-0.116704344621061,0.907095929410919,0.937926880490301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf4","Pld1 + Pld2",124,0.113262221213247,0.909824202423176,0.937926880490301
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf6","Pld1 + Pld2",57,-0.0959742245801549,0.923542342133638,0.94840694365262
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ascl1","Pld1 + Pld2",71,0.0636934522160175,0.949215177956918,0.968056328623376
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctcf","Pld1 + Pld2",131,0.0613646894870442,0.951069600926495,0.968056328623376
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb2","Pld1 + Pld2",74,0.0582458164005529,0.953553612089692,0.968056328623376
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx3","Pld1 + Pld2",65,0.0297482589255853,0.976268224639937,0.987362181738119
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prox1","Pld1 + Pld2",33,0.0213992482832394,0.982927461437135,0.990345781900812
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx4","Pld1 + Pld2",42,-0.0156709484672204,0.987497114964179,0.991209510133217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf8","Pld1 + Pld2",69,0.0092640347428223,0.992608600187777,0.992608600187777
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf2","Rxra",70,-10.8026257003661,4.22071583338553e-27,1.12693112751394e-24
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srebf1","Rxra",130,-10.3527477599291,4.9495756562378e-25,6.60768350107746e-23
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1a","Rxra",134,-9.37897521153164,7.60950459467546e-21,6.77245908926116e-19
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rxra","Rxra",103,-8.01454383245102,1.18749575222113e-15,7.92653414607605e-14
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp1","Rxra",1288,-7.4654559308716,8.76311111598268e-14,4.67950133593475e-12
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpb","Rxra",422,-7.26893607973764,3.80439068348469e-13,1.69295385415069e-11
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf4a","Rxra",276,-7.24108496940453,4.67015441554526e-13,1.78133032707226e-11
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h3","Rxra",128,-6.68899000051757,2.32769741908904e-11,7.76869013620967e-10
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppara","Rxra",258,-6.05632334873302,1.42635222182661e-09,4.23151159141893e-08
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfe2l2","Rxra",195,-6.03457698419827,1.63178959708242e-09,4.35687822421005e-08
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jun","Rxra",649,-5.76945506129177,8.11170540989691e-09,1.96893213131134e-07
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fos","Rxra",328,-4.96368436050628,6.99370063983959e-07,1.55609839236431e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfya","Rxra",85,-4.80346789264978,1.574674091593e-06,3.23413832657947e-05
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpa","Rxra",218,-4.46188287760303,8.18413671693408e-06,0.000156083178815814
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxm1","Rxra",97,-4.44666961807154,8.78461768758295e-06,0.000156366194838976
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myc","Rxra",865,-4.3251761140839,1.53407102558124e-05,0.00025599810239387
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thrb","Rxra",54,-4.15974029380118,3.20405776208944e-05,0.000503225542634048
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mtf1","Rxra",30,-4.05977287953306,4.937291047518e-05,0.00073236483871517
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jund","Rxra",99,-4.02932269682214,5.62171596890128e-05,0.000746122069743996
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pparg","Rxra",347,-4.02768610791512,5.66093662243091e-05,0.000746122069743996
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbp","Rxra",171,-4.01920484789561,5.86837582944716e-05,0.000746122069743996
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf1","Rxra",93,-3.87813155788902,0.000105716612141419,0.00124890301731751
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx3","Rxra",65,3.87386568142053,0.000107583405986152,0.00124890301731751
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctnnb1","Rxra",343,-3.83871465307116,0.000124194234156671,0.00138166085499297
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i3","Rxra",58,-3.80180369303506,0.000144222322418822,0.00153403163713452
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr1","Rxra",354,-3.7930801810373,0.000149381357923212,0.00153403163713452
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a2","Rxra",59,-3.75579427192495,0.000173454160949982,0.00171526892494982
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr3c1","Rxra",274,-3.64250323831258,0.000270920900487901,0.00258342430108106
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rara","Rxra",173,-3.61130608252256,0.000305665431211984,0.00277053639276463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr1","Rxra",603,-3.60656588140676,0.000311296223906138,0.00277053639276463
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpg","Rxra",189,-3.5543354481515,0.000380115186372409,0.00327389531488494
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Creb1","Rxra",452,-3.42765402460456,0.000610476018988464,0.00509365928343499
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crebbp","Rxra",34,-3.41274435060865,0.000644842734780136,0.00521736394503928
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo1","Rxra",271,3.35652247324966,0.000791277954511995,0.006178980073642
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mycn","Rxra",133,-3.35005288726102,0.000809978661338839,0.006178980073642
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Onecut1","Rxra",38,-3.32306119854447,0.000892511126861387,0.00661945752422196
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pitx2","Rxra",134,-3.24984655156931,0.0011572492578232,0.00835096086050796
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hif1a","Rxra",450,-3.23406016844328,0.00122311190309909,0.00859397047703834
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf1","Rxra",218,-3.17300160893401,0.00151179866999468,0.0103500062791944
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai2","Rxra",47,3.14767976927371,0.00164898269870289,0.0110069595138418
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1i2","Rxra",212,-3.04881863918463,0.00230148422278423,0.0149877143288631
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf2","Rxra",73,3.03171839955839,0.00243586171598737,0.0154851209087769
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a2","Rxra",61,-2.9904832290999,0.00278994290351325,0.0173235989590241
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hnf1b","Rxra",66,-2.77517465992793,0.00552412322659153,0.0335213841249986
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hes1","Rxra",93,-2.74630647072021,0.00603431958405347,0.0358036295320506
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata6","Rxra",82,-2.67423736520301,0.0074981611887254,0.0435219355954278
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarb","Rxra",53,-2.63435205642506,0.00843857024349709,0.0479382607449728
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp3","Rxra",440,-2.54174634568259,0.0110401192310239,0.0610873957935756
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ar","Rxra",504,-2.53637677458115,0.0112107954827161,0.0610873957935756
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr4a1","Rxra",103,-2.48673825949816,0.0129029476299854,0.0689017403441218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Junb","Rxra",99,-2.40018900239007,0.0163988710077827,0.0858529129230979
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfe3","Rxra",36,-2.38382682661028,0.0171461812063785,0.0878848766908195
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ahr","Rxra",185,-2.37745236438192,0.0174453126015484,0.0878848766908195
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf5","Rxra",77,-2.36154189444709,0.0182119831307181,0.0900481388129952
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2a","Rxra",318,-2.34411950172428,0.0190852007529499,0.0910760930466838
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rel","Rxra",122,2.34378922608828,0.0191021019124131,0.0910760930466838
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cebpd","Rxra",90,-2.30685421713375,0.0210766750756501,0.0987275832490978
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb2","Rxra",74,-2.26915109179605,0.0232734560767816,0.106845065262573
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rora","Rxra",88,-2.26365153262362,0.0236099582415424,0.106845065262573
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata1","Rxra",133,-2.22145058963703,0.0263355144566389,0.117193039332043
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf1","Rxra",161,2.1949460800522,0.0281829283227238,0.123358063314217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa1","Rxra",63,-2.16127253390041,0.0306902640176938,0.131937753938655
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kdm5b","Rxra",35,2.1508930641914,0.0315007665348432,0.131937753938655
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dbp","Rxra",31,-2.14931573289798,0.0316255290339847,0.131937753938655
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf6","Rxra",57,-2.10479507602451,0.0353259490169735,0.145108129038953
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr5a1","Rxra",100,-2.07367459196952,0.0381267818931375,0.154110171518042
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vdr","Rxra",153,-2.06784585366029,0.0386718407929168,0.154110171518042
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb2","Rxra",29,2.01942218268335,0.0434613315507061,0.17064964005939
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt1","Rxra",170,-2.00057106110481,0.0454568522997943,0.175898254551378
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rb1","Rxra",33,1.97778618552645,0.0479713360722108,0.182976381875433
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli2","Rxra",140,1.95379571282207,0.050744175205738,0.18815383293098
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfkb1","Rxra",417,-1.95372738522143,0.0507522603675934,0.18815383293098
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx1","Rxra",92,-1.94792493814279,0.0514428082545376,0.18815383293098
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Jdp2","Rxra",32,1.93002430714731,0.0536228955081671,0.192674557715271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nrf1","Rxra",85,-1.9229050143312,0.0545111295674109,0.192674557715271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl1","Rxra",47,1.91609226497196,0.0553725780130258,0.192674557715271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf3","Rxra",45,-1.9145800613213,0.0555653218879247,0.192674557715271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb17","Rxra",46,-1.89315790890023,0.0583563451935123,0.199758258547023
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rbpj","Rxra",147,1.87656965783467,0.0605967421157495,0.204801647403862
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pgr","Rxra",131,-1.85015502277277,0.0643111098731723,0.214638329201713
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3a","Rxra",56,1.80046957592663,0.0718068581888223,0.236696680696488
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bmal1","Rxra",55,-1.78662714423931,0.0740182150433001,0.241010529470258
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf4","Rxra",122,-1.76460378015684,0.0776509847301046,0.249792926782385
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Notch1","Rxra",65,1.75772315564971,0.0788152784030041,0.250519992066692
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hsf1","Rxra",90,-1.72721080186054,0.0841506572000433,0.264332064381312
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f2","Rxra",46,-1.70806729895076,0.0876448076969627,0.272106554128942
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Brca1","Rxra",56,1.68159743034149,0.0926680087611989,0.27874649921162
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc4","Rxra",43,-1.68104546953189,0.0927751649384441,0.27874649921162
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mta1","Rxra",52,1.6778085489128,0.0934055758224896,0.27874649921162
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx1","Rxra",43,-1.67497882539048,0.0939594941162764,0.27874649921162
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets1","Rxra",219,-1.62362830949553,0.104476437625063,0.306540756548263
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rela","Rxra",545,-1.58808164360899,0.112289221287584,0.325882848736792
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp53","Rxra",941,1.55819846706566,0.119207571351056,0.341635405086518
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxp3","Rxra",59,1.54714275519864,0.121850188728097,0.341635405086518
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smarca1","Rxra",68,-1.54344140066712,0.122745076674449,0.341635405086518
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfat5","Rxra",49,-1.54306980322594,0.12283520182886,0.341635405086518
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp63","Rxra",197,-1.5110166182297,0.130805547852477,0.357229547627166
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-1","Rxra",58,-1.5097915093426,0.131117961301357,0.357229547627166
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Msx2","Rxra",47,-1.50007528769233,0.133616213637519,0.360358879204217
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox17","Rxra",42,-1.48000578738254,0.138892968825273,0.370844226763478
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx4","Rxra",42,-1.45564557401572,0.145511814724523,0.383150384510408
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf4","Rxra",53,1.45201509885857,0.146518586194301,0.383150384510408
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad3","Rxra",181,1.44739646563361,0.147807077170682,0.383150384510408
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mbd2","Rxra",82,1.4395456276777,0.150017123397164,0.385140114875412
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f4","Rxra",191,-1.41985466704053,0.155671040397133,0.395849217009851
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pdx1","Rxra",83,-1.39483823559161,0.163085540395914,0.410790936657633
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Cdx2","Rxra",68,-1.38538229924348,0.165956460264584,0.414115653183589
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Esr2","Rxra",194,-1.32741195504699,0.184392904262307,0.45586023553737
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Thra","Rxra",80,-1.32210248460745,0.186154441141944,0.455992988852284
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc1","Rxra",118,-1.29874207611236,0.194052675629405,0.467489385838196
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa1","Rxra",98,-1.29787785437066,0.194349519955205,0.467489385838196
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata4","Rxra",132,-1.29003361130324,0.197059126593481,0.469774882146959
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f3","Rxra",63,-1.27166400628944,0.203512489578449,0.480865793959697
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hbp1","Rxra",47,1.25229266550502,0.21048301162585,0.488927606534107
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf7l2","Rxra",109,-1.2520077812164,0.210586796821807,0.488927606534107
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat2","Rxra",46,1.23582750126586,0.216542287430618,0.493105968273243
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myb","Rxra",174,-1.23535660995826,0.216717405952709,0.493105968273243
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rest","Rxra",78,-1.23211152908865,0.217926982233119,0.493105968273243
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx1","Rxra",204,-1.22479315652876,0.220672640356836,0.495122646851052
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf2","Rxra",66,-1.20707422075126,0.227422836323529,0.499904006931578
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist2","Rxra",33,-1.20651119396799,0.227639713523409,0.499904006931578
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id2","Rxra",63,-1.20299159603958,0.228998799451375,0.499904006931578
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli1","Rxra",169,-1.19965419390303,0.230292857125783,0.499904006931578
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfap2c","Rxra",35,1.18730655364598,0.23512576292348,0.502787133101218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbpl1","Rxra",38,-1.18664366753841,0.235387234597949,0.502787133101218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata3","Rxra",178,-1.17917795508723,0.238346261257722,0.505067077427077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vsx2","Rxra",29,1.1704227564319,0.241849711495292,0.508455692671205
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bhlhe40","Rxra",39,1.148842859394,0.250639333036346,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Snai1","Rxra",97,1.14223564886859,0.253374544013136,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf3","Rxra",123,-1.14065641711385,0.254031371053319,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfcp2","Rxra",71,1.13708309056428,0.255521945158088,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa2","Rxra",62,-1.1293495690904,0.258768685944119,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h2","Rxra",46,-1.12362260782145,0.26119137014403,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad7","Rxra",64,-1.11948641841567,0.262950833528697,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou2f1","Rxra",113,1.11699370462147,0.264015133834821,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Satb1","Rxra",42,-1.11577636086466,0.26453597476438,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gabpa","Rxra",43,-1.11245649313222,0.265959979619889,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kmt2a","Rxra",69,1.11202258507108,0.266146486871087,0.514935594163625
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myod1","Rxra",138,-1.10751830695598,0.268087885023446,0.514960182023454
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zeb1","Rxra",62,1.09128739277296,0.275164193104727,0.52205358669408
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mafb","Rxra",44,-1.09009002980842,0.27569121993957,0.52205358669408
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gata2","Rxra",97,-1.07387265359156,0.28289725385328,0.530350463304502
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2a","Rxra",112,-1.0713147607452,0.28404537922301,0.530350463304502
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo3","Rxra",189,1.05539404310023,0.291262358838246,0.540048957012582
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf4","Rxra",51,1.02529084205809,0.30524271809386,0.558958889085232
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b1","Rxra",57,1.02443215001709,0.305647931859341,0.558958889085232
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lef1","Rxra",120,-1.01213759997654,0.311488798508039,0.565765368718683
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Clock","Rxra",64,-1.00587669565754,0.314491318253561,0.56735933766014
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosb","Rxra",40,-0.971801845068587,0.331165005696908,0.593429909537412
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sirt1","Rxra",63,-0.953472917530897,0.340366069859561,0.605851604350019
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa9","Rxra",38,-0.946992289851911,0.343658155351582,0.607660446879949
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tfdp1","Rxra",31,0.914065583268245,0.36069726332709,0.633593219133771
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad1","Rxra",74,-0.903208047029468,0.366430174976814,0.639456579861499
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Twist1","Rxra",77,-0.888206896649332,0.374443891614186,0.64515383399538
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Id3","Rxra",38,-0.888051429548921,0.374527506626532,0.64515383399538
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Lmo2","Rxra",26,0.878148407122399,0.379877429184253,0.648539670174737
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox2","Rxra",85,-0.875435763820739,0.38135104201286,0.648539670174737
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Etv4","Rxra",64,0.870400585092461,0.384095631601353,0.649072997706084
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat7","Rxra",83,-0.86283463983449,0.388242359619638,0.650464131620472
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf3","Rxra",100,-0.860021263200693,0.38979123992238,0.650464131620472
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hr","Rxra",90,-0.841381647641823,0.400147745546202,0.663599056278485
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Egr2","Rxra",72,-0.815082076852935,0.415038434582578,0.681375660006218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfia","Rxra",56,-0.8092346070502,0.418393210016265,0.681375660006218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf8","Rxra",69,0.80900914900919,0.41852287730719,0.681375660006218
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hey1","Rxra",33,0.802857874149395,0.422069767991682,0.682985624568358
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad2","Rxra",103,0.792221447580188,0.428244251502823,0.684761507320964
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5b","Rxra",95,0.792131785158915,0.428296523305622,0.684761507320964
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nanog","Rxra",57,0.78729021984993,0.431124589804384,0.685180151653396
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Maf","Rxra",65,-0.770680966254827,0.440908348085394,0.696583011472191
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f1","Rxra",61,0.758919763868052,0.447912630889942,0.70348630851538
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Irf3","Rxra",72,-0.74508647553809,0.456231265692364,0.70998814735025
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Usf2","Rxra",110,-0.743202887949514,0.457370641738738,0.70998814735025
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fli1","Rxra",88,0.734345827900854,0.462749617631521,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx3-1","Rxra",84,-0.730919281319936,0.464840018780537,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr1h4","Rxra",123,-0.725660046453088,0.468058664574944,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ssrp1","Rxra",141,-0.721600466939365,0.47055154146751,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf143","Rxra",25,-0.71592661000664,0.474047951712796,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Runx2","Rxra",138,-0.714127298899573,0.475159719066186,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gfi1","Rxra",54,0.712257535092975,0.476316532633802,0.710483319626956
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ascl1","Rxra",71,-0.707341816001275,0.479365212931629,0.711058399181916
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Spi1","Rxra",327,-0.697179316267692,0.485701522711347,0.713557324880961
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Kat5","Rxra",68,-0.696071650091095,0.486394880630468,0.713557324880961
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Rarg","Rxra",40,-0.687010643317626,0.492086776360452,0.717962673706233
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppard","Rxra",99,-0.671449943903659,0.50194440786908,0.72836498315785
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax3","Rxra",115,-0.638711922349208,0.523020230338325,0.754845413515312
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat3","Rxra",432,-0.63249882750008,0.527070736983217,0.75660154179849
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hmga1","Rxra",72,-0.621338711714428,0.534386349180091,0.760808252120059
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ets2","Rxra",109,-0.616576561318212,0.537523533817283,0.760808252120059
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sfpq","Rxra",26,-0.615021965904176,0.538549661613075,0.760808252120059
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox9","Rxra",101,-0.606305081689688,0.54432147572029,0.764914915880618
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2c2","Rxra",59,-0.586269375020369,0.557703440786562,0.777973223401692
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Arnt","Rxra",67,-0.581587456796004,0.560853443539972,0.777973223401692
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Crem","Rxra",88,0.579359884378091,0.562355176466391,0.777973223401692
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sox10","Rxra",36,0.569272112984575,0.569180120464539,0.783356145175423
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ybx3","Rxra",23,-0.556582845577965,0.57782088496393,0.791170134796766
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Srf","Rxra",97,-0.550323309361224,0.582105937546491,0.792970843494454
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncor2","Rxra",79,-0.537924467108425,0.590637277582248,0.795410185466264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxo4","Rxra",30,0.53456824520233,0.592956469831437,0.795410185466264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prox1","Rxra",33,-0.533533105802783,0.593672605624771,0.795410185466264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Erg","Rxra",69,0.530442852422084,0.595812873008437,0.795410185466264
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf4","Rxra",42,-0.513787180710938,0.607408455105383,0.806856007528046
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr2f2","Rxra",75,0.495432162787979,0.620302445469906,0.819904717527055
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f6","Rxra",36,0.483764861731322,0.628559906283682,0.822319302412954
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Wt1","Rxra",166,-0.48201446116821,0.629802794852613,0.822319302412954
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elf1","Rxra",75,-0.479811171396876,0.631368752788972,0.822319302412954
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx2","Rxra",34,0.474508952758527,0.635144010079815,0.823220634423838
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou1f1","Rxra",51,-0.458813100097753,0.646375118318123,0.833730225077
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat5a","Rxra",193,0.449217923107853,0.653281031429223,0.838586708613474
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax6","Rxra",171,0.443135087054558,0.657674498984992,0.840187039373172
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ep300","Rxra",85,0.423103705576262,0.672225741140945,0.854687013736344
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Stat6","Rxra",116,-0.414055331441888,0.678839579942344,0.859005534808559
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Relb","Rxra",59,-0.385289291351965,0.700028626735083,0.878658885218438
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nkx2-5","Rxra",71,-0.384042319645774,0.700952593825945,0.878658885218438
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mitf","Rxra",101,0.372054433749659,0.709857643565798,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tcf12","Rxra",50,-0.35850393661939,0.719971331331096,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Bcl6","Rxra",89,0.3573057598961,0.72086800860561,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nr0b2","Rxra",115,0.349248278904333,0.726907888352782,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Znf148","Rxra",28,-0.346508660153074,0.728965398760001,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Taf1","Rxra",44,0.345424985206211,0.72977980123122,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax8","Rxra",35,-0.344252287513979,0.730661449506514,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfic","Rxra",74,-0.342413308860692,0.732044732333468,0.884416034086136
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf5","Rxra",28,-0.33761284631796,0.735659743968903,0.884779962340977
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dlx5","Rxra",39,-0.326915094614368,0.743736723099344,0.888191498473313
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ddit3","Rxra",96,0.325047883998686,0.745149421940158,0.888191498473313
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad5","Rxra",34,-0.30768577925104,0.758325767442501,0.899879910698435
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Atf2","Rxra",109,-0.290148269129651,0.771706871240054,0.908003960676091
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Myog","Rxra",65,0.285201941977851,0.775493419996392,0.908003960676091
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Sp7","Rxra",44,0.283843506108879,0.776534279095521,0.908003960676091
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Grhl3","Rxra",28,0.280920979387399,0.778774932564887,0.908003960676091
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxa2","Rxra",124,-0.242721437792944,0.808224559571563,0.931288572558371
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Vhl","Rxra",24,-0.238125372156597,0.811787150184553,0.931288572558371
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Gli3","Rxra",42,0.237089765665863,0.812590430479953,0.931288572558371
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ctcf","Rxra",131,0.236951724846247,0.812697518374908,0.931288572558371
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mecp2","Rxra",32,-0.230205294199969,0.817935426981106,0.933285294888698
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Elk1","Rxra",57,-0.221198984619375,0.824940548697049,0.935810965019541
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Yy1","Rxra",277,-0.218350862652561,0.827158755597796,0.935810965019541
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf10","Rxra",31,0.205946987385848,0.83683515166573,0.942763651876582
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hoxa10","Rxra",48,-0.188575995827802,0.850427731088385,0.954051278153776
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hhex","Rxra",29,-0.179922278910826,0.857216045649446,0.957643030076996
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Max","Rxra",46,-0.170973699729379,0.864246780870823,0.961474543718791
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Fosl2","Rxra",40,-0.162211821159669,0.871141263639181,0.965123308679093
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pou5f1","Rxra",87,-0.150873512733375,0.880077549426205,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tal1","Rxra",91,-0.148094828099743,0.882269946750355,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pax5","Rxra",67,0.144037054077312,0.885473169171422,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Hdac1","Rxra",90,0.133387134499724,0.893889031604918,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mef2c","Rxra",89,-0.132146729244714,0.894870030185079,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ezh2","Rxra",157,0.119961165835423,0.904515537794485,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf4","Rxra",124,0.110444970394161,0.912057986255112,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Smad4","Rxra",133,0.109834670327364,0.912541982286446,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Mybl2","Rxra",49,-0.103969519141692,0.917194945189593,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Foxn1","Rxra",67,-0.103849564338438,0.917290138326041,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ppargc1a","Rxra",31,-0.102596676868977,0.918284469161268,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Xbp1","Rxra",53,0.10163610493663,0.919046895861775,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Ncoa3","Rxra",72,0.0972504347946802,0.922528832355636,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Prdm1","Rxra",61,-0.0958491059958031,0.92364171249554,0.967107204848271
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Apex1","Rxra",38,-0.0885378903839118,0.929450367282163,0.969387687751319
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Zbtb7a","Rxra",37,-0.0638361494008861,0.94910155524056,0.980519393718266
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Dnmt3b","Rxra",64,0.0633629461965039,0.949478347529279,0.980519393718266
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Pbx1","Rxra",64,0.056933734456311,0.954598749575347,0.980519393718266
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tbx15","Rxra",34,-0.0566649079272139,0.95481289275936,0.980519393718266
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfatc2","Rxra",84,0.0477682604207192,0.961901576154911,0.981518607034231
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Nfyb","Rxra",37,0.0462167580375251,0.963138108775163,0.981518607034231
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Epas1","Rxra",89,-0.0293482619517509,0.976587231359169,0.991440269098472
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Klf6","Rxra",60,0.0155445082101602,0.987597985702767,0.994804662150423
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Tp73","Rxra",120,0.0115689854439837,0.990769646831136,0.994804662150423
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","E2f1","Rxra",324,0.0111814852963785,0.991078801992556,0.994804662150423
+"ulm","TF regulon ULM (support/TF_regulons.RData; minsize 20)","Neurod1","Rxra",70,-0.00167424965490008,0.998664165218725,0.998664165218725
