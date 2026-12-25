@@ -1,11 +1,11 @@
 comparison,level,n,n_agree,pct_agree,null_mean_pct,null_lo_pct,null_hi_pct,perm_p
-"unsigned, all matched partners (primary)",gene,107,38,35.5,40.1,29.0,51.4,0.47115288471152883
-"unsigned, all matched partners (primary)",edge,650,288,44.3,47.8,43.5,52.2,0.12378762123787622
-signed (negative r -> opposite zone),gene,107,45,42.1,41.3,29.9,53.3,0.9396060393960604
-signed (negative r -> opposite zone),edge,650,323,49.7,49.1,45.1,53.1,0.7962203779622038
-"unsigned, partners with supported measured zonation (|log2|>0.05, p<0.05)",gene,64,21,32.8,41.9,25.0,59.4,0.34836516348365165
-"unsigned, partners with supported measured zonation (|log2|>0.05, p<0.05)",edge,212,94,44.3,48.0,39.2,57.1,0.45755424457554245
-"unsigned, exact + sum-composition matches",gene,111,41,36.9,40.0,29.7,51.4,0.6304369563043696
-"unsigned, exact + sum-composition matches",edge,689,316,45.9,48.0,43.8,52.2,0.3287671232876712
+"unsigned, all matched partners (primary)",gene,107,37,34.6,40.3,29.9,51.4,0.3280671932806719
+"unsigned, all matched partners (primary)",edge,671,301,44.9,48.0,44.0,52.2,0.1464853514648535
+signed (negative r -> opposite zone),gene,107,45,42.1,41.0,29.9,53.3,0.8794120587941205
+signed (negative r -> opposite zone),edge,671,337,50.2,49.0,45.0,53.1,0.5868413158684131
+"unsigned, partners with supported measured zonation (|log2|>0.05, p<0.05)",gene,64,21,32.8,42.3,26.6,60.9,0.3134686531346865
+"unsigned, partners with supported measured zonation (|log2|>0.05, p<0.05)",edge,225,103,45.8,48.4,40.0,56.9,0.5851414858514149
+"unsigned, exact + sum-composition matches",gene,111,41,36.9,39.8,29.7,50.5,0.6297370262973703
+"unsigned, exact + sum-composition matches",edge,710,329,46.3,48.1,44.1,52.3,0.40135986401359863
 "lipid, male",lipid,158,66,41.8,47.3,,,
-"lipid, female",lipid,77,30,39.0,48.9,,,
+"lipid, female",lipid,78,31,39.7,49.3,,,

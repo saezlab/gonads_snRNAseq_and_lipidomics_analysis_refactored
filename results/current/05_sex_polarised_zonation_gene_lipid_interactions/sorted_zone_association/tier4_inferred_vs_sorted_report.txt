@@ -1,61 +1,61 @@
 ==============================================================================
 Sorted hepatocytes: neg + pos merged and cleaned as for FCG/GDX
 ==============================================================================
-curated rows: {'pos': 662, 'neg': 525}; fates: {'kept': 764, 'duplicate_same_name_lower_QC': 208, 'duplicate_coeluting_lower_QC': 162, 'excluded_class': 33, 'internal_standard': 20}
-lipids kept: 764 (by retained mode {'neg': 438, 'pos': 326})
+curated rows: {'pos': 662, 'neg': 525}; fates: {'kept': 774, 'duplicate_same_name_lower_QC': 209, 'duplicate_coeluting_lower_QC': 151, 'excluded_class': 33, 'internal_standard': 20}
+lipids kept: 774 (by retained mode {'neg': 438, 'pos': 336})
 
 ==============================================================================
 Figure 5 network vs sorted data
 ==============================================================================
 Figure 5: 123 genes with partners (of 173), 520 lipids, 1176 edges
-lipids matched by canonical name in sorted data: 287 / 520; edges matched 650 / 1176; genes with >= 1 matched partner 107
+lipids matched by canonical name in sorted data: 292 / 520; edges matched 671 / 1176; genes with >= 1 matched partner 107
 
 Base rate of PC-enriched lipids in sorted cells (log2 PC/PP > 0):
-  male  : all merged lipids 45.9%; the matched Figure 5 lipids 42.2%
-  female: all merged lipids 44.1%; the matched Figure 5 lipids 47.0%
+  male  : all merged lipids 46.9%; the matched Figure 5 lipids 42.8%
+  female: all merged lipids 44.4%; the matched Figure 5 lipids 46.2%
 
 ==============================================================================
 GENE and EDGE level: inferred zone of the gene vs measured zone of its partner lipids
 ==============================================================================
 [unsigned, all matched partners (primary)]
-  genes agreeing (> 50% of matched partners in the inferred zone): 38 / 107 = 35.5%   (ties at 50%: 11)
-     null mean 40.1% [95% 29.0%-51.4%], two-sided perm p = 0.471
-  edges agreeing: 288 / 650 = 44.3%   null mean 47.8% [43.5%-52.2%], p = 0.124
-    TPC: genes 18/52 = 34.6%; edges 156/368 = 42.4%
-    TPP: genes 12/28 = 42.9%; edges 84/164 = 51.2%
+  genes agreeing (> 50% of matched partners in the inferred zone): 37 / 107 = 34.6%   (ties at 50%: 13)
+     null mean 40.3% [95% 29.9%-51.4%], two-sided perm p = 0.328
+  edges agreeing: 301 / 671 = 44.9%   null mean 48.0% [44.0%-52.2%], p = 0.146
+    TPC: genes 18/52 = 34.6%; edges 167/382 = 43.7%
+    TPP: genes 11/28 = 39.3%; edges 85/170 = 50.0%
     OPC: genes 2/10 = 20.0%; edges 9/33 = 27.3%
-    OPP: genes 6/17 = 35.3%; edges 39/85 = 45.9%
+    OPP: genes 6/17 = 35.3%; edges 40/86 = 46.5%
 
 [signed (negative r -> opposite zone)]
-  genes agreeing (> 50% of matched partners in the inferred zone): 45 / 107 = 42.1%   (ties at 50%: 8)
-     null mean 41.3% [95% 29.9%-53.3%], two-sided perm p = 0.94
-  edges agreeing: 323 / 650 = 49.7%   null mean 49.1% [45.1%-53.1%], p = 0.796
-    TPC: genes 26/52 = 50.0%; edges 190/368 = 51.6%
-    TPP: genes 10/28 = 35.7%; edges 89/164 = 54.3%
+  genes agreeing (> 50% of matched partners in the inferred zone): 45 / 107 = 42.1%   (ties at 50%: 9)
+     null mean 41.0% [95% 29.9%-53.3%], two-sided perm p = 0.879
+  edges agreeing: 337 / 671 = 50.2%   null mean 49.0% [45.0%-53.1%], p = 0.587
+    TPC: genes 26/52 = 50.0%; edges 199/382 = 52.1%
+    TPP: genes 10/28 = 35.7%; edges 93/170 = 54.7%
     OPC: genes 3/10 = 30.0%; edges 8/33 = 24.2%
-    OPP: genes 6/17 = 35.3%; edges 36/85 = 42.4%
+    OPP: genes 6/17 = 35.3%; edges 37/86 = 43.0%
 
 [unsigned, partners with supported measured zonation (|log2|>0.05, p<0.05)]
   genes agreeing (> 50% of matched partners in the inferred zone): 21 / 64 = 32.8%   (ties at 50%: 6)
-     null mean 41.9% [95% 25.0%-59.4%], two-sided perm p = 0.348
-  edges agreeing: 94 / 212 = 44.3%   null mean 48.0% [39.2%-57.1%], p = 0.458
-    TPC: genes 12/37 = 32.4%; edges 53/127 = 41.7%
-    TPP: genes 6/16 = 37.5%; edges 34/68 = 50.0%
+     null mean 42.3% [95% 26.6%-60.9%], two-sided perm p = 0.313
+  edges agreeing: 103 / 225 = 45.8%   null mean 48.4% [40.0%-56.9%], p = 0.585
+    TPC: genes 13/37 = 35.1%; edges 62/136 = 45.6%
+    TPP: genes 5/16 = 31.2%; edges 34/72 = 47.2%
     OPC: genes 1/4 = 25.0%; edges 2/7 = 28.6%
     OPP: genes 2/7 = 28.6%; edges 5/10 = 50.0%
 
 ==============================================================================
 SENSITIVITY: exact name OR unique sum-composition match
 ==============================================================================
-extra lipids matched by sum composition: 17; total lipids 304 / 520; edges 689; genes 111
+extra lipids matched by sum composition: 17; total lipids 309 / 520; edges 710; genes 111
 [unsigned, exact + sum-composition matches]
-  genes agreeing (> 50% of matched partners in the inferred zone): 41 / 111 = 36.9%   (ties at 50%: 15)
-     null mean 40.0% [95% 29.7%-51.4%], two-sided perm p = 0.63
-  edges agreeing: 316 / 689 = 45.9%   null mean 48.0% [43.8%-52.2%], p = 0.329
-    TPC: genes 21/56 = 37.5%; edges 178/397 = 44.8%
-    TPP: genes 12/28 = 42.9%; edges 86/169 = 50.9%
+  genes agreeing (> 50% of matched partners in the inferred zone): 41 / 111 = 36.9%   (ties at 50%: 17)
+     null mean 39.8% [95% 29.7%-50.5%], two-sided perm p = 0.63
+  edges agreeing: 329 / 710 = 46.3%   null mean 48.1% [44.1%-52.3%], p = 0.401
+    TPC: genes 22/56 = 39.3%; edges 189/411 = 46.0%
+    TPP: genes 11/28 = 39.3%; edges 87/175 = 49.7%
     OPC: genes 2/10 = 20.0%; edges 13/37 = 35.1%
-    OPP: genes 6/17 = 35.3%; edges 39/86 = 45.3%
+    OPP: genes 6/17 = 35.3%; edges 40/87 = 46.0%
 
 ==============================================================================
 LIPID level: lipids with an unambiguous inferred zone in a sex
@@ -64,8 +64,8 @@ male  : 66 / 158 = 41.8% agree (expected from the base rate 47.3%); inferred PC 
     inferred PC: measured PC in 38/103 = 36.9%
     inferred PP: measured PP in 28/55 = 50.9%
     supported measured zonation only: 23 / 50 = 46.0%
-female: 30 / 77 = 39.0% agree (expected from the base rate 48.9%); inferred PC 17, PP 60
+female: 31 / 78 = 39.7% agree (expected from the base rate 49.3%); inferred PC 17, PP 61
     inferred PC: measured PC in 5/17 = 29.4%
-    inferred PP: measured PP in 25/60 = 41.7%
+    inferred PP: measured PP in 26/61 = 42.6%
     supported measured zonation only: 5 / 11 = 45.5%
 

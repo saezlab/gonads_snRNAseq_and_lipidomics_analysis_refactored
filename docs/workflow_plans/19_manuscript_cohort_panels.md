@@ -638,7 +638,14 @@ core-facility tar files.
   own BH family. These are relative abundance estimates.
 - In S22D, the right-hand part asks whether the zone a lipid is linked to through its Figure 5 partner gene (Table S14 edges; Table S13 gene classes TPC, TPP, OPC, OPP) matches the zone where it is measured in the sorted fractions. Both ion modes are reduced by [Workflow 49](49_lipid_feature_dedup.md) and named through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, giving 774 lipids; 292 of the 520 Figure 5 partner lipids are matched to a sorted-fraction zone. A gene agrees when most of its matched partners are measured in its zone; the null comes from 10,000 within-sex permutations of the measured values (seed 20261205). 37 of 107 genes agree (34.6%), against a null of 40.2% (95% range 29.9–51.4%; p = 0.37), and no gene class departs from its null (TPC 18/52, TPP 11/28, OPC 2/10, OPP 6/17). Edge-level, signed and supported-only versions are in the summary table. The 22 December rerun, before the 24 December BMP-into-PG repair, gave 764 lipids, 650 edges, 287 matched and 38 of 107 genes (35.5%, p = 0.47). Before 22 December 2026 the two modes were cleaned by annotation name alone (internal standards and excluded classes removed; one ion per name, highest pooled-QC mean), which gave 914 lipids, 304 matched and 46 of 112 genes (41.1%); the conclusion is the same in all three, and none departs from its null.
   The code is `scripts/reports/cohort_panels_sorted_inferred.R` (port of the
-  13 December 2026 python check; values identical).
+  13 December 2026 python check). The python check still exists as
+  `scripts/core/sorted_hepatocytes/tier4_inferred_vs_sorted_zone_association.py`
+  and writes `results/current/05_.../sorted_zone_association/`; re-run on
+  25 December 2026 it returns the same 774 lipids, 292 matched partners,
+  671 edges, 37 of 107 genes and the same four class counts. Only the
+  permutation p-values differ, because the two scripts draw their own
+  permutations: 0.328 against 0.371 at gene level and 0.146 against 0.150 at
+  edge level.
 
 Run S22D with:
 
