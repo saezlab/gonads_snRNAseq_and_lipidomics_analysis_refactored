@@ -5,6 +5,12 @@ Working tree clean, no cluster jobs running, all validators green:
 38 tests OK, `verify_repository_organization.py` passed (992 files, 0 byte mismatches),
 `build_workflow_documentation.py --check` passes.
 
+*Corrected later the same day:* "all validators green" covered only the three checks named
+here. `check_lipid_consumer_uniformity.py` was failing: four figure scripts read a lipidomics
+sample sheet without a row in `docs/provenance/lipid_raw_read_allowlist.csv`. None of them
+reads a raw lipid value, and the rows have been added. The commit count is also as of
+writing; use `git log origin/james/revision-20261223..` for the current list.
+
 ## What changed
 
 Nine of the ten open items from
@@ -71,21 +77,29 @@ the FCG background.
 ## The repo audit was started and stopped
 
 Five agents (`lipids`, `expression`, `networks`, `spatial`, `seam`) were launched and
-stopped minutes later when the session was closed. **No audit findings exist.** The
-scaffolding is kept and a restart costs only the re-cloning:
+stopped minutes later when the session was closed. No agent delivered a report; the only
+findings are four lines the `spatial` agent left in `BOARD.md` (Table S30 out of date, and
+Figure S19D missing from Workflow 30's panel list), not acted on yet. The scaffolding
+is kept and a restart costs only the re-cloning:
 
 `james_misc/scratch/repo_audit_20261225/` — `PROTOCOL.md`, `sections.tsv` (a four-way cut
 by script family, 0 files unassigned), `out/` (11,209 edges, 504 seams, 689 stale
 candidates) and `briefs/` (per-section seam and stale lists). Re-clone into `clones/`
 with `git clone --shared`, **never into /tmp**.
 
-Known targets nobody has explained yet: **four published panels do not sum to 100%** —
-Fig1J 99.7%, Fig2I 104.2%, Fig2J 102.4%, Fig5G 96.4%.
+**Correction: there are no "panels that do not sum to 100%".** An earlier version of this
+note said so of Figures 1J, 2I, 2J and 5G. That was a mistake: the percentages are the
+**placement scale** of the linked panels in the Illustrator files, and say nothing about the
+data. Re-measured on 25 December with `aicheck.py` on fresh copies of the `.ai` files: 1J
+99.71%, 2I 104.17%, 2J 102.42%, 5G 96.42%. What is left is a layout point: at 100% the
+printed type is the size the script drew.
 
 ## For James
 
-- **Reject** the ρ = 0.74 suggestion in the manuscript; **accept** the other 25; **decide**
-  on the one adding Carsten Hopf to the acknowledgements. Verified by diffing the Doc with
+- **Closed 25 December:** James rejected the ρ = 0.74 suggestion in the manuscript; **0.76
+  stands**. He also wants Carsten Hopf acknowledged for his role in the MALDI-MSI platform;
+  the wording is a tracked suggestion in the manuscript Doc. The other 25 suggestions were
+  recommended for acceptance. The ρ was verified by diffing the Doc with
   all suggestions accepted against all rejected — accepting it installs 0.74, and 0.76 is
   canonical (the Figure S3 legend says 368 matched lipids).
 - **Re-export Table S3c** (491 → 460 rows, new `metabolite_name` and `alignment_id`
@@ -95,9 +109,15 @@ Fig1J 99.7%, Fig2I 104.2%, Fig2J 102.4%, Fig5G 96.4%.
   `TableS3b.csv`, …), **not** an xlsx workbook, because Excel silently coerces lipid and
   gene names into dates. Prefer a byte-for-byte copy of each tracked CSV under its export
   name over re-writing it through pandas; only the two xlsx-sourced tables, S13 and S25,
-  need real conversion. James drops the files into Dropbox himself.
-- **Figure 6D histology** has no deposit and no accession. `data/cohorts/cf453/README.md`
-  says the same images appear in the companion CF453 manuscript, so they may belong in that
-  study's deposit. Only figure crops exist here; the 40× scans are with the pathology core.
+  need real conversion. James drops the files into Dropbox himself. **Built 25 December** in
+  `fcgl_paper/misc/supp_tables_export_20261225/`: 71 CSVs in `tables/`, covering Tables
+  S1–S33 (69 byte-for-byte copies; S13a and S25 converted from xlsx), with the source and
+  SHA-256 of each in `export_manifest.csv`. Any table regenerated after that needs the
+  export re-run (`export_supp_tables.py`).
+- **Figure 6D histology — decision closed 25 December:** James decided that the H&E, Sirius
+  Red and whole-liver images go into **this paper's** deposit, not the companion CF453
+  manuscript's, although the same images appear there too. Recorded in
+  `data/cohorts/cf453/README.md`. Still to do: the deposit itself; there is no accession yet.
+  Only figure crops exist here; the 40× scans are with the pathology core.
 - **Key Resources Table**: Harmony's package and version, the Alzet pump model, the
   Platinum II master mix and **all RRIDs** cannot be established from the repository.
