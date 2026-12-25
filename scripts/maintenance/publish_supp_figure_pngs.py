@@ -41,8 +41,8 @@ rounds the page to whole pixels.
 
 WHAT IT WILL NOT DO
 -------------------
-* It never touches ``figures/panels/``. The Stop hook
-  (``autopush_panels_if_changed.sh``) owns that folder; two writers would race.
+* It never touches the main figures. Those are `script_png/`, kept current by the
+  Stop hook from ``results/figure_panels/full_main_figures/``.
 * It never deletes or renames anything in Dropbox. A file there that the repo
   no longer produces is reported and left alone.
 * It never writes to the ``.ai`` files or to ``results/figure_panels/``; the

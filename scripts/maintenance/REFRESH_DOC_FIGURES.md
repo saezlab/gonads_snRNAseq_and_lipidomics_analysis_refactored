@@ -19,17 +19,36 @@ assembled PDFs, so nobody exports them by hand either. See
 | What | Where |
 | --- | --- |
 | Manuscript Doc | `10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs` |
-| Main PNGs | `dropbox:…/fcgl_firstsubmission/resubmission/Figures/FCGL_Fig<N>.png` |
+| Main PNGs | `dropbox:…/resubmission/Figures/script_png/FCGL_Fig<N>.png` (default) |
+| James's hand exports | the same folder's `illustrator_png/FCGL_Fig<N>.png` |
 | Supplementary PNGs | the same folder's `supp_png/FigureS<N>.png` |
-| Illustrator originals | `FCGL_Fig<N>.ai`, same folder, **read-only — never write** |
+| Illustrator originals | `illustrator_ai/FCGL_Fig<N>.ai`, **read-only — never write** |
+| Main sources | `results/figure_panels/full_main_figures/Figure<N>.pdf`, in the repo |
 | Supplementary sources | `results/figure_panels/full_supp_figures/FigureS<N>.pdf`, in the repo |
 | Record of what was pushed | `docs/doc_main_figure_images.json`, `docs/doc_supp_figure_images.json` |
 | Dropbox access | `~/.local/bin/rclone` — the only route |
 
-The main PNGs sit at the **top level** of the `Figures` folder, beside the
-`.ai` files, each exported within seconds of its `.ai` being saved. There is no
-`main_png/` subfolder and none should be created. The `panels/` subfolder
-belongs to the Stop hook; do not write there.
+**The layout changed on 25 December 2026 and the old description is gone.** The
+main PNGs used to sit at the top level of the `Figures` folder beside the `.ai`
+files, each exported from Illustrator by hand. That day the repository began
+assembling whole main figures, and James asked for those in the Doc instead:
+*"pls put your script-generated figures in the manuscript google doc instead of
+mine"*, then *"for now, script_png and illustrator_png please"*. He then deleted
+the six top-level PNGs, moved the `.ai` files into `illustrator_ai/` and
+retired `panels/` — *"no need to keep [it] in the dropbox, now that we are
+assembling full figures via scripts"*.
+
+So `Figures/` now holds four subfolders and nothing else: `illustrator_ai/`,
+`illustrator_png/`, `script_png/` and `supp_png/`. `--main-source` chooses
+between the two main-figure folders and defaults to **`script_png`**, which the
+Stop hook keeps current from `results/figure_panels/full_main_figures/` via
+`push_main_figures_dropbox.sh`. `illustrator_png/` is James's last hand export,
+kept so the Doc can be put back to it with one command. The top level is no
+longer a source and asking for it is an error.
+
+The standing instruction, James, 25 December 2026: *"keeping the figures up to
+date in the google doc is highest priority"*, and it is not to be asked about
+first — check and push.
 
 ## Running it
 
@@ -185,8 +204,7 @@ python3 scripts/maintenance/publish_supp_figure_pngs.py publish --yes
 
 then `refresh_doc_figures.py … --figure allsupp` as above. `publish` without
 `--yes` is a dry run that names every file it would copy. The tool never
-deletes anything in Dropbox, never touches `panels/`, and never writes inside
-the repository: the PNGs are built in `~/.cache/fcgl_supp_png`.
+deletes anything in Dropbox and never writes inside the repository: the PNGs are built in `~/.cache/fcgl_supp_png`.
 
 ### The export settings are measured, not chosen
 
