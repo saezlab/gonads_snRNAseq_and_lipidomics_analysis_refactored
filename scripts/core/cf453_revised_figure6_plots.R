@@ -1,10 +1,18 @@
 # December Figure 6 panel layouts adapted from James's figure_6.R.
 cf6_revised_font <- "Arial"
-# Figure 6F's lipid species labels: 6 pt, down from 6.5 on 24 December 2026 (James: "please make the
-# red/blue lipid labels slightly smaller so they arent so crowded and are nicely contained within the
-# white space between the axes and the cloud of points"). 6 pt is the floor this paper prints; fewer
-# labels, not smaller ones, is the next move. The two sex counts in the corners keep their 6.5 pt.
-cf6_revised_label_pt <- 6
+# Figure 6F's lipid species labels. This asked for 6 pt, and the sex counts below for 6.5, between
+# 24 December 2026 (James: "please make the red/blue lipid labels slightly smaller so they arent so
+# crowded and are nicely contained within the white space between the axes and the cloud of points")
+# and 25 December. Neither size ever reached the page: MSP_TEXT_PT = c(7, 9) in manuscript_panel_io.R
+# clamps every string up to 7 pt at save, so the panel has always printed at 7 pt, and the six
+# hand-placed names were tuned against that printed output, not against 6 pt.
+#
+# The constant is therefore set to what is drawn. Nothing moves: 7 pt clamped is 7 pt. What this
+# fixes is ggrepel, which is given this size for any species NOT in the hand-placed list and would
+# otherwise resolve collisions for 6 pt type that prints at 7. Nothing is repelled today, so the
+# page is unchanged; if the lipid data move, the repelled labels will now be laid out at the size
+# they print. Fewer labels, not smaller ones, remains the next move if 6F crowds again.
+cf6_revised_label_pt <- 7
 cf6_revised_colours <- stats::setNames(
   unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), cf6_revised_contexts
 )
@@ -62,10 +70,10 @@ cf6_revised_plot_b <- function(data) {
       yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
     ggplot2::geom_text(data = place, ggplot2::aes(x, y, label = text, hjust = hjust, colour = larger_diet_effect),
       lineheight = .8, size = cf6_revised_label_pt, size.unit = "pt", family = cf6_revised_font) +
-    ggplot2::annotate("text", x = -1.2 * xlim, y = .07, hjust = 0, vjust = 0, size = 6.5,
+    ggplot2::annotate("text", x = -1.2 * xlim, y = .07, hjust = 0, vjust = 0, size = cf6_revised_label_pt,
       size.unit = "pt", colour = colours[["female"]], family = cf6_revised_font,
       label = paste("\u2640", sum(data$larger_diet_effect == "female"))) +
-    ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = 6.5,
+    ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = cf6_revised_label_pt,
       size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
       label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
