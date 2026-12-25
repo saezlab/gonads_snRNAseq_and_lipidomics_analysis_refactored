@@ -101,6 +101,19 @@ FIGURES = (1, 2, 3, 4, 5, 6)
 # rendered from the repository by publish_supp_figure_pngs.py. The panels/
 # subfolder beside it belongs to the Stop hook; nothing here touches it.
 SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/supp_png"
+
+# A main figure can be read from one of three places in that folder, and the
+# choice is the whole question of which authority the Doc follows. "" is the
+# top level, where James drops the PNG he exported from the .ai by hand, and it
+# stays the default so every command already in use means what it did. The two
+# subfolders were made on 25 December 2026, when James asked for the
+# script-assembled figures in the Doc instead of his own exports and then said
+# to keep both side by side: script_png holds the renders of
+# results/figure_panels/full_main_figures/Figure<N>.pdf, illustrator_png a copy
+# of the hand exports as they stood that day. Nothing here ever writes to
+# Dropbox; this only decides which of the three a push reads.
+MAIN_SOURCES = ("", "script_png", "illustrator_png")
+_MAIN_SOURCE = ""
 SUPP_PNG_NAME = "FigureS{n}.png"
 SUPP_FIGURES = tuple(range(1, 27))
 
@@ -141,7 +154,9 @@ def png_name(fig: str) -> str:
 
 
 def dropbox_dir(fig: str) -> str:
-    return SUPP_DROPBOX_DIR if is_supp(fig) else DROPBOX_DIR
+    if is_supp(fig):
+        return SUPP_DROPBOX_DIR
+    return f"{DROPBOX_DIR}/{_MAIN_SOURCE}" if _MAIN_SOURCE else DROPBOX_DIR
 
 
 def fig_order(fig: str) -> tuple[int, int]:
@@ -179,10 +194,11 @@ def prefetch(figures: list[str], cache: Path) -> None:
     for fig in figures:
         folders.setdefault(dropbox_dir(fig), []).append(png_name(fig))
     for folder, names in folders.items():
-        # Anchored with a leading slash: these six names exist only at the top
-        # of the Figures folder, and an unanchored filter would also descend
-        # into panels/ and supp_png/ looking for them. The Stop hook owns
-        # panels/; this tool should not so much as read through it.
+        # Anchored with a leading slash: these six names exist at the top of
+        # the Figures folder and again in each of MAIN_SOURCES, and an
+        # unanchored filter would descend into every subfolder looking for
+        # them. The Stop hook owns panels/; this tool should not so much as
+        # read through it.
         includes = [arg for name in names for arg in ("--include", f"/{name}")]
         done = subprocess.run(
             [rclone(), "copy", folder, str(cache), "--transfers", "8", *includes],
@@ -888,6 +904,7 @@ def cmd_verify(args) -> int:
                 "png": png_name(fig),
                 "png_px": [width, height],
                 "png_sha256": digest,
+                "source": _MAIN_SOURCE or "(top level)",
                 "url": now["sourceUri"],
                 "pushed_revision": after["revisionId"],
                 "pushed_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -918,6 +935,7 @@ def main() -> int:
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")
     p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
+    p.add_argument("--main-source", default="", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
     p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("plan", help="build the update_doc requests for a refresh")
@@ -927,6 +945,7 @@ def main() -> int:
     p.add_argument("--cache", default=cache_default)
     p.add_argument("--force", action="store_true",
                    help="include figures that already look current")
+    p.add_argument("--main-source", default="", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
     p.add_argument("--resize", action="store_true",
                    help="on an aspect-ratio mismatch, delete and re-insert at "
                         "the correct height instead of refusing (never crops)")
@@ -937,11 +956,19 @@ def main() -> int:
     p.add_argument("--after", required=True)
     p.add_argument("--figure", default="all", help=figure_help)
     p.add_argument("--cache", default=cache_default)
+    p.add_argument("--main-source", default="", choices=MAIN_SOURCES, help="which copy of the main PNGs to read: the top level of the Figures folder (default, James's own export from the .ai), script_png (rendered from the repository's assembled Figure<N>.pdf) or illustrator_png. Ignored for supplementary figures.")
     p.add_argument("--commit-record", action="store_true",
                    help="store what was pushed, so `check` can be exact next time")
     p.set_defaults(func=cmd_verify)
 
     args = parser.parse_args()
+    global _MAIN_SOURCE
+    _MAIN_SOURCE = getattr(args, "main_source", "")
+    # One flat cache keyed by file name, so the three sources would overwrite
+    # each other's FCGL_Fig1.png and a run would silently push the wrong bytes.
+    # A source given without an explicit --cache gets its own directory.
+    if _MAIN_SOURCE and args.cache == cache_default:
+        args.cache = f"{cache_default}_{_MAIN_SOURCE}"
     return args.func(args)
 
 
