@@ -571,6 +571,23 @@ record("Z2 zonation, adjusted", "sex-polarised zonation gene -> sex-biased DHS, 
        exp(coef(fitZ)["zonationTRUE"]), exp(ciZ["zonationTRUE", 1]), exp(ciZ["zonationTRUE", 2]),
        "95% Wald", summary(fitZ)$coefficients["zonationTRUE", 4], sum(uni$zonation),
        "the decisive zonation test: association beyond the gene's own gonadal-sex bias")
+# Z2 also goes into the enrichment table, and so into Table S32. It is the number the
+# manuscript quotes, and until 25 December 2026 Table S32 carried only the unadjusted Z1
+# (4.556), so a reviewer checking the adjusted 2.40 against the supplementary table found
+# nothing. Z2 is a logistic-regression coefficient, not a Fisher test, so the Fisher-only
+# columns (fold enrichment, the two percentages) are left empty rather than filled with a
+# number that would mean something else.
+enr$Z2 <- data.frame(
+  quantity = "Z1 adjusted for the gene's own |gonadal-sex t| and log10 locus width",
+  or = unname(exp(coef(fitZ)["zonationTRUE"])),
+  or_lo = unname(exp(ciZ["zonationTRUE", 1])), or_hi = unname(exp(ciZ["zonationTRUE", 2])),
+  fold = NA_real_, fold_lo = NA_real_, fold_hi = NA_real_,
+  p = summary(fitZ)$coefficients["zonationTRUE", 4], n_set = sum(uni$zonation),
+  n_set_site = sum(uni$zonation & uni$dhs_sexbiased), pct_set = NA_real_, pct_rest = NA_real_,
+  stringsAsFactors = FALSE)
+stopifnot("Z2 no longer agrees with the published adjusted odds ratio of 2.40 (1.65-3.48)" =
+            abs(enr$Z2$or - 2.40) < 0.01 && abs(enr$Z2$or_lo - 1.65) < 0.01 &&
+            abs(enr$Z2$or_hi - 3.48) < 0.01)
 spearman_row("Z3 zonation continuous", "our zone-by-sex interaction t (testes_effect_zonation) vs gene chromatin sex score",
              uni$testes_effect_zonation[withdhs], uni$score_sex[withdhs])
 spearman_row("Z3 zonation continuous", "our zone-by-sex interaction t vs gene GH-pulse score",
