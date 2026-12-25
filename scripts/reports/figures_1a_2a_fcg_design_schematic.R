@@ -25,18 +25,35 @@
 #                        grid cannot name a group that one of the two assays never measured
 #   the two columns      the gonadal types, Ovaries then Testes; the two rows the chromosomal ones
 #   the liver colours    the gonadal type of each cell, through GONADAL_COLORS
-#   the thumbnail        the five cell types of the FCG atlas at their own UMAP centres, each disc's
-#                        area its share of the 419,906 nuclei, from FigureS4F_centres.csv
+#   the thumbnail        the real embedding of the 419,906 FCG nuclei, every nucleus drawn, coloured
+#                        by cell type as Figure S4F colours it, from data/cohorts/fcg/umap_coordinates.csv.gz
 # The five XYT-WT reference males of the lipidomics roster are not Four Core Genotypes mice and are
 # left out here, as they are from the Workflow 03 contrast.
 #
-# THE sci-RNA-SEQ THUMBNAIL, and what it is not. The artwork placed a bitmap of the nucleus UMAP. The
-# per-nucleus coordinates are written by Workflow 00b into a saved run, not into data/ or
-# results/current/, so no tracked file in this repository can redraw that scatter. What is tracked is
-# FigureS4F_centres.csv: the five cell types, where each sits in the embedding and how many nuclei it
-# holds. The thumbnail is therefore five discs at the real cluster centres with areas in the real
-# proportions - the same statement the bitmap made, from data this repository keeps. If the
-# per-nucleus export is ever tracked, this is the one icon to replace with the scatter itself.
+# THE sci-RNA-SEQ THUMBNAIL. The artwork placed a bitmap of the nucleus UMAP, and until 25 December
+# 2026 this script drew five discs at the cluster centres instead, because the per-nucleus coordinates
+# lived only in a Workflow 00b run. James asked three times for the real embedding ("ok i am sick of
+# asking for the umaps"), so the coordinates of the 43 FCG mice were cut out of that run into
+# data/cohorts/fcg/umap_coordinates.csv.gz - cell, mouse, cell type and the two UMAP axes, the columns
+# Figure S4F plots - and the thumbnail is now that scatter, drawn exactly as Figure 6A draws the
+# chronic Western diet embedding: rendered to a raster here from the tracked coordinates rather than
+# read from a stored image, so the panel stays reproducible from data this repository keeps.
+#
+# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S4F labels, not Figure 6A's one class
+# black and the rest grey. Figure 6A is grey because the rest of Figure 6 uses hepatocytes only;
+# Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
+# clusters are far enough apart that colour alone separates them, with no room for a 7 pt label. In
+# Figure 1A, where sci-RNA-seq is the arm that is not the subject, the same colours are paled towards
+# white by sdi_pale(), as the discs were.
+#
+# The render is cropped to the cloud's own extent, so no empty margin is drawn, and the raster keeps
+# the cloud's aspect and is centred in the box the discs occupied. Its rows are NOT reversed: see
+# msp_picture_pt() in saved_panels_networks.R, where reversing them shipped Figure 3I's cartoons
+# upside down. annotation_raster() resolves ymin and ymax through scale_y_reverse() itself. Checked
+# numerically rather than by eye, which is what missed it the first time: the drawn thumbnail matches
+# the embedding and not its mirror or its rotation, and fcg_thumbnail() additionally requires each
+# cell type's median coordinates to equal the ones FigureS4F_centres.csv records, so neither axis can
+# be swapped or flipped on the way in.
 #
 # GEOMETRY, measured from FCGL_Fig1.ai and FCGL_Fig2.ai (24 December 2026). The artwork is a PDF whose
 # page is the artboard, so Illustrator's positions are the page's own. Everything below is in points
@@ -169,30 +186,43 @@ fcg_design <- function(overview = "data/Suppl_Table_1_OverviewData.xlsx",
   design
 }
 
-# The sci-RNA-seq thumbnail. One disc per cell type at its own UMAP centre, with area in proportion to
-# its nuclei, from the tracked FCG atlas export. The radius of the largest is set to FCG_DISC_UNITS of
-# the embedding and the rest follow by the square root of their share, so the picture says what the
-# bitmap said: one large hepatocyte cluster with four smaller ones around it.
-FCG_DISC_UNITS <- 4.6
+# The sci-RNA-seq thumbnail: every one of the 419,906 nuclei of the 43 FCG mice, at its own place in
+# the embedding, from the tracked coordinates. Three things are required of them, and the third is the
+# one that makes the drawing safe: each cell type's median coordinates have to be the ones Figure S4F
+# records in FigureS4F_centres.csv, so the two axes cannot arrive swapped, shifted or flipped.
+FCG_UMAP_CENTRE_TOL <- .01
 
-fcg_thumbnail <- function(path = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
+fcg_thumbnail <- function(path = "data/cohorts/fcg/umap_coordinates.csv.gz",
+                          centres = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                             "fcg_atlas/FigureS4F_centres.csv")),
                           totals = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                             "fcg_atlas/fcg_atlas_nuclei.csv"))) {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
-  msp_require(d, c("cell_type", "umap_1", "umap_2", "n_nuclei"), "cell_type")
+  msp_require(d, c("cell", "sample_name", "cell_type", "umap_1", "umap_2"), "cell")
+  centre <- utils::read.csv(centres, stringsAsFactors = FALSE)
+  msp_require(centre, c("cell_type", "umap_1", "umap_2", "n_nuclei"), "cell_type")
   n <- utils::read.csv(totals, stringsAsFactors = FALSE)
   msp_require(n, c("population", "value"), "population")
   fcg_nuclei <- n$value[grepl("^Nuclei of the ", n$population)]
+  drawn <- centre[order(centre$cell_type), ]
+  here <- stats::aggregate(d[c("umap_1", "umap_2")], list(cell_type = d$cell_type), stats::median)
+  here$n_nuclei <- as.integer(table(d$cell_type)[here$cell_type])
+  here <- here[order(here$cell_type), ]
   stopifnot(
     "The thumbnail draws the five annotated cell types of the FCG atlas" =
       setequal(d$cell_type, names(CELLTYPE_COLORS)),
-    "The cell types of the thumbnail account for every FCG nucleus" =
-      length(fcg_nuclei) == 1L && sum(d$n_nuclei) == fcg_nuclei,
+    "The thumbnail draws every nucleus of the 43 FCG mice" =
+      length(fcg_nuclei) == 1L && nrow(d) == fcg_nuclei && !anyNA(d$umap_1) && !anyNA(d$umap_2),
+    "Each cell type holds the nuclei Figure S4F counts" =
+      identical(here$cell_type, drawn$cell_type) && all(here$n_nuclei == drawn$n_nuclei),
+    # The orientation check, in the data rather than in the drawing: a swapped or negated axis moves
+    # every centre, and no centre may move at all.
+    "Each cell type sits where Figure S4F puts it" =
+      max(abs(here$umap_1 - drawn$umap_1), abs(here$umap_2 - drawn$umap_2)) < FCG_UMAP_CENTRE_TOL,
     "Hepatocytes are the largest cluster of the thumbnail" =
-      which.max(d$n_nuclei) == match("Hepatocytes", d$cell_type))
-  d$radius <- FCG_DISC_UNITS * sqrt(d$n_nuclei / max(d$n_nuclei))
+      which.max(here$n_nuclei) == match("Hepatocytes", here$cell_type))
   d$colour <- unname(CELLTYPE_COLORS[d$cell_type])
+  attr(d, "centres") <- here
   d
 }
 
@@ -210,23 +240,54 @@ fcg_text <- function(x, y, label, size, face = "plain", colour = "black", angle 
 fcg_rect <- function(left, top, width, height) data.frame(
   x = left + c(0, width, width, 0), y = top + c(0, 0, height, height))
 
-fcg_discs <- function(thumbnail, centre_x, centre_y, width, height) {
-  ring <- seq(0, 2 * pi, length.out = 73L)
-  span_x <- range(c(thumbnail$umap_1 - thumbnail$radius, thumbnail$umap_1 + thumbnail$radius))
-  span_y <- range(c(thumbnail$umap_2 - thumbnail$radius, thumbnail$umap_2 + thumbnail$radius))
-  scale <- min(width / diff(span_x), height / diff(span_y))
-  at_x <- centre_x + (thumbnail$umap_1 - mean(span_x)) * scale
-  # The embedding's second axis points up and the page's y points down.
-  at_y <- centre_y - (thumbnail$umap_2 - mean(span_y)) * scale
-  order_by_size <- order(thumbnail$n_nuclei, decreasing = TRUE)
-  lapply(order_by_size, function(i) {
-    disc <- data.frame(x = at_x[i] + thumbnail$radius[i] * scale * cos(ring),
-      y = at_y[i] + thumbnail$radius[i] * scale * sin(ring))
-    ggplot2::geom_polygon(data = disc, ggplot2::aes(x, y), fill = thumbnail$colour[i], alpha = .85)
-  })
+# The embedding, rendered off-screen to a raster, cropped to the cloud's own extent. A vector layer of
+# 419,906 points cannot be opened in Illustrator, which is why Figure 6A rasterises its own UMAP too.
+# FCG_UMAP_PIXELS is the long side: 800 px over the 40 pt the artwork gives the thumbnail is about
+# 1,440 dpi at the printed size. The page behind these panels is transparent, so the raster is drawn on
+# a transparent ground and paints no white square over the artwork underneath.
+FCG_UMAP_PIXELS <- 800L
+# Nucleus size and ink, chosen on the rendered thumbnail at its drawn size against a sweep of both:
+# smaller or more transparent than this and the five clusters read as haze at 14 mm, larger or more
+# opaque and each becomes a solid blob with no structure in it.
+FCG_UMAP_CEX <- .11
+FCG_UMAP_ALPHA <- .7
+
+fcg_umap_raster <- function(thumbnail, pale = FALSE, pixels = FCG_UMAP_PIXELS) {
+  span_x <- range(thumbnail$umap_1)
+  span_y <- range(thumbnail$umap_2)
+  # Half a drawn nucleus of clearance, so the outermost nuclei are whole and the crop is still tight.
+  pad <- .01 * max(diff(span_x), diff(span_y))
+  span_x <- span_x + c(-pad, pad)
+  span_y <- span_y + c(-pad, pad)
+  aspect <- diff(span_x) / diff(span_y)
+  size <- if (aspect >= 1) c(pixels, round(pixels / aspect)) else c(round(pixels * aspect), pixels)
+  colour <- if (pale) vapply(thumbnail$colour, sdi_pale, "") else thumbnail$colour
+  # A fixed random order, so no cell type is painted over the others.
+  order_drawn <- withr::with_seed(1L, sample.int(nrow(thumbnail)))
+  file <- tempfile(fileext = ".png")
+  on.exit(unlink(file), add = TRUE)
+  grDevices::png(file, width = size[1L], height = size[2L], bg = "transparent", type = "cairo")
+  old <- graphics::par(mar = c(0, 0, 0, 0), xaxs = "i", yaxs = "i")
+  graphics::plot(thumbnail$umap_1[order_drawn], thumbnail$umap_2[order_drawn], pch = 16L,
+    cex = FCG_UMAP_CEX, xlim = span_x, ylim = span_y, axes = FALSE, ann = FALSE,
+    col = grDevices::adjustcolor(colour[order_drawn], alpha.f = FCG_UMAP_ALPHA))
+  graphics::par(old)
+  grDevices::dev.off()
+  grDevices::as.raster(png::readPNG(file))
 }
 
-fcg_panel <- function(spec, design, thumbnail) {
+# The raster, fitted into the box the artwork gives the thumbnail and centred in it, keeping the
+# cloud's own aspect. The rows are NOT reversed: annotation_raster() resolves ymin and ymax through
+# scale_y_reverse() and lays the raster's first row along the top of the rectangle either way, so
+# reversing them would turn the embedding upside down, as it did to Figure 3I's cartoons.
+fcg_umap <- function(raster, centre_x, centre_y, width, height) {
+  scale <- min(width / ncol(raster), height / nrow(raster))
+  drawn <- c(ncol(raster), nrow(raster)) * scale
+  ggplot2::annotation_raster(raster, xmin = centre_x - drawn[1L] / 2, xmax = centre_x + drawn[1L] / 2,
+    ymin = centre_y - drawn[2L] / 2, ymax = centre_y + drawn[2L] / 2, interpolate = FALSE)
+}
+
+fcg_panel <- function(spec, design, rasters, centres) {
   left <- spec$origin[1L]
   top <- spec$origin[2L]
   at_x <- function(v) left + v
@@ -296,9 +357,8 @@ fcg_panel <- function(spec, design, thumbnail) {
   assays <- c(
     sdi_icon(sdp_instrument(), at_x(FCG_ARM[["centre"]]), at_y(lipid_row$icon_centre),
       lipid_row$icon_width, colour = ink("lipidomics")),
-    fcg_discs(if (spec$black == "sci_rna_seq") thumbnail
-      else transform(thumbnail, colour = vapply(thumbnail$colour, sdi_pale, "")),
-      at_x(FCG_ARM[["centre"]]), at_y(rna_row$icon_centre), rna_row$icon_width, FCG_THUMBNAIL_HEIGHT),
+    list(fcg_umap(rasters[[if (spec$black == "sci_rna_seq") "full" else "pale"]],
+      at_x(FCG_ARM[["centre"]]), at_y(rna_row$icon_centre), rna_row$icon_width, FCG_THUMBNAIL_HEIGHT)),
     list(fcg_text(at_x(FCG_ARM[["centre"]]), at_y(lipid_row$first_baseline), "bulk", FCG_TEXT_PT,
         colour = colour_of("lipidomics"), hjust = .5),
       fcg_text(at_x(FCG_ARM[["centre"]]), at_y(lipid_row$second_baseline), "lipidomics", FCG_TEXT_PT,
@@ -320,6 +380,11 @@ fcg_panel <- function(spec, design, thumbnail) {
     "The instrument of the lipidomics arm fits beside its label" =
       sdi_icon_height(sdp_instrument(), lipid_row$icon_width) / 2 + lipid_row$icon_centre <=
         FCG_ARM[["bottom_y"]] - FCG_THUMBNAIL_HEIGHT / 2,
+    # The thumbnail is fitted into the box the discs had, so it cannot grow past it; what has to hold
+    # is that the box still clears the "sci-RNA-seq" label above it and the page below it.
+    "The sci-RNA-seq thumbnail clears its label and its page" =
+      rna_row$icon_centre - FCG_THUMBNAIL_HEIGHT / 2 >= rna_row$first_baseline + 2 &&
+      at_y(rna_row$icon_centre + FCG_THUMBNAIL_HEIGHT / 2) <= page[2L] + page[4L] - FCG_MARGIN_PT,
     "Figures 1A and 2A fit their page" =
       left + right <= page[1L] + page[3L] - FCG_MARGIN_PT &&
       at_x(FCG_CHROMOSOMAL[["baseline"]] - FCG_TEXT_PT) >= page[1L] &&
@@ -331,7 +396,9 @@ fcg_panel <- function(spec, design, thumbnail) {
       colour = "black", linewidth = msp_pt_to_linewidth(FCG_RULE_PT))),
     livers, labels, heads, arms, assays,
     list(ggplot2::scale_size_identity()))
-  msp_artboard_panel(layers, list(design = design, thumbnail = thumbnail), page, bg = "transparent")
+  # The panel's record keeps the thumbnail's five centres and counts, not its 419,906 rows; the rows
+  # themselves are the tracked data/cohorts/fcg/umap_coordinates.csv.gz the thumbnail is drawn from.
+  msp_artboard_panel(layers, list(design = design, thumbnail = centres), page, bg = "transparent")
 }
 
 ## ---- run --------------------------------------------------------------------
@@ -342,11 +409,19 @@ fcg_run <- function(args = commandArgs(TRUE)) {
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels"
   design <- fcg_design()
   thumbnail <- fcg_thumbnail()
+  centres <- attr(thumbnail, "centres")
+  # One render of each ink, shared by the two panels: full colour where sci-RNA-seq is the subject
+  # (Figure 2A), paled where it is not (Figure 1A).
+  rasters <- list(full = fcg_umap_raster(thumbnail), pale = fcg_umap_raster(thumbnail, pale = TRUE))
   print(design)
-  print(thumbnail[c("cell_type", "umap_1", "umap_2", "n_nuclei", "radius")])
+  print(centres)
+  message(sprintf("UMAP thumbnail: %s nuclei of %d FCG mice, %d x %d px, cropped to UMAP 1 %.2f to %.2f and UMAP 2 %.2f to %.2f",
+    format(nrow(thumbnail), big.mark = ","), length(unique(thumbnail$sample_name)),
+    ncol(rasters$full), nrow(rasters$full), min(thumbnail$umap_1), max(thumbnail$umap_1),
+    min(thumbnail$umap_2), max(thumbnail$umap_2)))
   for (name in names(FCG_PAGES)) {
     spec <- FCG_PAGES[[name]]
-    panel <- fcg_panel(spec, design, thumbnail)
+    panel <- fcg_panel(spec, design, rasters, centres)
     folder <- file.path(output, spec$figure)
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     manuscript_panel_graphics(panel$plot, file.path(folder, name), panel$width, panel$height, panel$bg)
