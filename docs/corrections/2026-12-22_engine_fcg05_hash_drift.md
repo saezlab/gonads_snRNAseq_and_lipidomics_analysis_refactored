@@ -95,3 +95,19 @@ bundle is not in this checkout. Whoever next runs Workflow 17 with the historica
 should confirm that the replay's argmax still equals the archived argmax. If it does not, the
 symmetric stability term does not reproduce the published threshold on the historical inputs, and
 `d97afe70`'s comment needs revisiting — that is the question this guard was meant to answer.
+
+## Addendum, 25 December 2026: the same drift in `engine_validation07`
+
+This note says `engine_validation07` had not changed. That was true on 22 December. On
+24 December commit `88b38063` ("A figure that fails to draw now stops the run instead of being
+saved empty") edited `scripts/core/engines/07_validation_experiments_legacy.R` and did not update
+the recorded hash, so `tests/test_analysis_release.R` failed again, on the second engine:
+
+| commit | engine hash after it | what it changed |
+| --- | --- | --- |
+| `f45e2a97` | `730420ac...` | the hash recorded in the test |
+| `88b38063` | `a0ea86bc...` | `pheatmap(` became `pheatmap::pheatmap(` in the `knockdown_heatmap.pdf` call, with a four-line comment |
+
+`git diff f45e2a97 HEAD` on the engine is that one call and its comment, 5 lines added and 1
+removed. It decides which package draws one heatmap and touches no computation. The test now
+records `a0ea86bc...`, with the old value kept in its comment.
