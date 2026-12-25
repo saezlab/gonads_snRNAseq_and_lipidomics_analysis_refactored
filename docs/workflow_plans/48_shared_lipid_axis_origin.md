@@ -3,10 +3,10 @@
 ## Why
 
 The revised manuscript concedes that the si-Mtmr11 lipid response is "not specific
-to the Mtmr11 network": the same knockdown shifts 133 of the 173 sex-polarised
+to the Mtmr11 network": the same knockdown shifts 131 of the 173 sex-polarised
 zonation networks, and the Mtmr11 network is moved at least as hard by si-Cyp2d9
-(−7.66 against −6.79, Workflow 35). Before that concession is framed as convergent
-biology, three technical explanations have to be excluded, and the "133 of 173"
+(−7.52 against −6.65, Workflow 35). Before that concession is framed as convergent
+biology, three technical explanations have to be excluded, and the "131 of 173"
 figure needs a null it has never had.
 
 Supporting role: Reviewer 2 point 5 and the Figure 5F / S17 knockdown claims. This
@@ -83,9 +83,9 @@ In `results/revision_controls/task48_shared_lipid_axis/`:
 Seed artefact and batch effect are both excluded. The axis is real and reproducible
 but belongs to **transfection**, not to Mtmr11 or Cyp2d9: in the 25 March round,
 duplexes against Abcb1a, Kitl and Mindy3 produce the same saturation axis, and
-si-Mindy3 correlates with si-Mtmr11 at r = 0.87. The 173 "networks" share one
-345-lipid membership set exactly (one distinct set; effective 5.8 independent
-networks), so 133 of 173 is far beyond any permutation null yet is not 133
+si-Mindy3 correlates with si-Mtmr11 at r = 0.88. The 173 "networks" share one
+325-lipid membership set exactly (one distinct set; effective 5.69 independent
+networks), so 131 of 173 is far beyond any permutation null yet is not 131
 independent findings. Full argument and figures in `SECTION.md`.
 
 ## Dependencies and vulnerabilities
@@ -95,10 +95,34 @@ independent findings. Full argument and figures in `SECTION.md`.
   is checked against the tracked decoupleR scores and the seeds against Workflow 45.
 - **Vulnerable to the lipid name vocabulary.** The in vivo and in vitro tables are
   matched on the canonical name; a change to `wp1_canonical_lipid()` would change
-  the 345 matched lipids. The count is printed, never assumed.
+  the 331 matched lipids. The count is printed, never assumed.
 - **Vulnerable to the round-2 metadata gap.** Should the facility supply the
   injection order for 23 April, the three NOT RUN tests become runnable and the Q2
   answer should be revisited; the replicate block is a proxy for the plate, not for
   within-run drift.
 - The permutation null is a null for the *count* of networks at p < 0.05, not for
   any individual network's score; Workflow 35 holds the per-network null.
+
+## Note, 25 December 2026: the numbers above moved with the lipid deduplication
+
+This plan was written against the 1,254-lipid FCG matrix and kept those figures after
+the 21 December deduplication (1,254 → 1,069) and the re-runs that followed. Every number
+outside the prespecified decision rules, which are untouched, is now read from the tracked
+outputs:
+
+| what | was | is | read from |
+| --- | --- | --- | --- |
+| networks shifted by si-Mtmr11 at p < 0.05 | 133 of 173 | **131 of 173** | `fcg07/zonation_network_validation_scores.csv` (si-Cyp2d9 139, si-Cyp2b9 87, si-Sult3a1 102, si-Cyp2c38 35) |
+| the Mtmr11 network, si-Cyp2d9 against si-Mtmr11 | −7.66 / −6.79 | **−7.52 / −6.65** | the same file, `condition` cyp2d9 and mtmr11 on `source` mtmr11 |
+| shared lipid membership set | 345 | **325** | `task48_shared_lipid_axis/network_ranks_mtmr11.csv`, `n_lipids_in_set` on all 173 rows |
+| effective independent networks | 5.8 | **5.69** | `task48_shared_lipid_axis/all_statistics.csv`, participation ratio of 173 |
+| lipids matched to the in vivo sex axis | 345 | **331** | the same file, "lipids matched to the in vivo gonadal sex axis" |
+| r, si-Mindy3 against si-Mtmr11 | 0.87 | **0.88** (0.8787) | `task48_shared_lipid_axis/round1_arm_correlations.csv` |
+
+The "345" of the Result section and the "345" of the vulnerabilities were two different
+quantities that happened to agree before the dedup: the membership set is 325 and the
+matched set 331. Nothing here changes the answer — the axis still belongs to transfection,
+and the Mtmr11 network is still moved harder by si-Cyp2d9 than by si-Mtmr11.
+
+The manuscript's own concession may still read "133 of 173"; that is a manuscript question
+and is not settled here.
