@@ -1,5 +1,14 @@
 # Direct lipid-to-protein matches in the frozen mapping
 
+> **The 1,254-feature universe on this page is the frozen pre-deduplication one.**
+> This audit describes the frozen prior-knowledge crosswalk, which is deliberately
+> held at the 1,254-feature lipid panel of 20 November 2026 so that it stays the
+> fixed comparison for the deduplicated MOON refit in
+> `results/causal_modelling/factor1_current/`. The manuscript's lipid panel has had
+> 1,069 features since the 22 December 2026 deduplication (Workflow 49). Checked
+> 25 December 2026; see `scripts/pkn/map_lipids.py` for why the input is not repointed.
+
+
 Run `python3 scripts/moon/ancillary/audit_direct_lipid_regulatory_mapping.py --output NEW_EMPTY_DIRECTORY`. This script compares the existing 1,254-feature crosswalk to raw cached BRENDA/STITCH/MRCLinksDB records and the retained regulation export, keeping those collections separate. No mapping, PKN or fit is changed.
 
 **Scope: frozen-crosswalk coverage, not an exhaustive chemical search.** The original abbreviation-based mapper misses some structured SwissLipids entries with empty abbreviations. The companion `lipid_regulatory_resolution_audit` examines specificity/ontology alternatives beyond these frozen candidates. These tables must not be used alone to claim that no prior chemical knowledge exists.

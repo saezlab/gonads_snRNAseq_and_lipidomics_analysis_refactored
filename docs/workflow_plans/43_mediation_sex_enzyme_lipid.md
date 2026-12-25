@@ -25,10 +25,10 @@ cohorts pass; neither needs a proxy, an imputation or a simulated pairing.
 |---|---|---|
 | `results/current/02_.../fcg_gonad_chromosome/samples.csv` | 43 rows | the FCG mouse roster: `mouse_id`, `rna_sample_id`, `lipid_sample_id`, `gonad`, `chromosome`. This is the tracked animal-level linkage between the two assays. |
 | `data/RNA/scaled_RNA_{1,2,3}.csv` | 20,123 genes × samples (split by column) | FCG hepatocyte pseudobulk scaled expression — the **mediator** |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | 48 rows × 1,254 lipids | FCG lipid intensities, one row per mouse (43 FCG + 5 XYT-WT; the 5 WT are not used) — the **outcome** |
+| `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | 48 rows × 1,069 lipids | FCG lipid intensities, one row per mouse (43 FCG + 5 XYT-WT; the 5 WT are not used) — the **outcome**. The Workflow 49 table, replacing the pre-deduplication `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` (1,254 lipids) on 22 December 2026 |
 | `data/RNA/meta_data_df.csv` | per sample × cell type | FCG `gonadal_type`, cross-checked against `samples.csv` |
 | `data/RNA/scaled_RNA_gdxhr_{1,2,3}.csv` | 20,123 genes × samples | GDX hepatocyte pseudobulk scaled expression — the GDX **mediator** |
-| `data/metabolomics/lipidomics_gdxhr.csv` | 1,211 rows; columns 47–68 are the 22 vehicle mice | GDX lipid intensities — the GDX **outcome** |
+| `data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv` | 1,129 rows, named through the Workflow 50 crosswalk; the 22 vehicle mice only | GDX lipid intensities — the GDX **outcome**. The Workflow 49 table, replacing the pre-deduplication facility merge `data/metabolomics/lipidomics_gdxhr.csv` (1,211 rows) on 22 December 2026 |
 | `data/RNA/meta_data_df_gdxhr.csv` | 110 rows | GDX `group` (`f-g-v`, `f-s-v`, `m-g-v`, `m-s-v`) per mouse |
 | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | 97 rows | the **a priori** lipid-metabolic enzyme panel (Figure S11 / Table S15) with its hepatocyte-expression flag |
 | `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 540,796 rows = 766 genes × 706 lipids | the published gene–lipid Pearson *r*; used only to pick which pairs are tested |

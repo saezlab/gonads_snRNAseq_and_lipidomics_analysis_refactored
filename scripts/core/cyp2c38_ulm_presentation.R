@@ -418,7 +418,9 @@ wp1_ulm_followup_report <- function(out) {
     "", "| KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |",
     "| --- | ---: | ---: | ---: | ---: | ---: |", result_table("full"),
     "", paste0("All **1,069 FCG lipid species** were regenerated without MOFA selection or a correlation/significance threshold. There are **", unique(full$n_matched_lipids),
-                " unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,237 curated endogenous KO features."),
+                " unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,055 curated endogenous KO features."),
+    # 25 Dec 2026: 1,237 before the 22 December lipid deduplication (Workflow 49). The live
+    # count is asserted in scripts/core/wp1_workflow.R as sum(ledger$keep_primary) == 1055L.
     "", "## Historical feature-universe sensitivity", "",
     "| KO contrast / FCG reference | Matched lipids | ULM score | ULM p-value | Bootstrap p, KO only | Bootstrap p, KO + reference |",
     "| --- | ---: | ---: | ---: | ---: | ---: |", result_table("fixed828"),

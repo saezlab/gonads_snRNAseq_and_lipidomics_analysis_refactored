@@ -7,7 +7,7 @@ Read `docs/workflow_plans/11_cyp2c38_in_vivo_validation.md` for the specificatio
 
 Each of the 32 CSB327 mice has a P4562 liver proteome and a KO lipidome. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` joins them by tube number. CYP2C38 protein uses the facility's filter and quantile normalisation (8349 of 8999 proteins retained), which reproduces the Figure 3I values. CYP2C38 was not detected in 3 male hetKO mice (csb327-16, csb327-28, csb327-32).
 
-Within each sex, every one of the 1,237 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).
+Within each sex, every one of the 1,055 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).
 
 **Sign:** a positive ULM score means alignment. Lipids that track Cyp2c38 in the FCG reference also rise with CYP2C38 protein here. The KO-minus-WT scores in `ulm_followup/` have the opposite sign, because hetKO lowers CYP2C38.
 
@@ -68,7 +68,7 @@ The primary slope combines the genotype difference with variation within genotyp
 
 ## Agreement with the KO-minus-WT contrast
 
-Correlation across the 1,237 lipids between dose-response slope t and KO-minus-WT t. A negative value is expected, because hetKO lowers CYP2C38.
+Correlation across the 1,055 lipids between dose-response slope t and KO-minus-WT t. A negative value is expected, because hetKO lowers CYP2C38.
 
 | dose-response | KO contrast | Pearson r | Spearman r |
 |---|---|---:|---:|

@@ -132,8 +132,8 @@ found rather than being required to reach the published conclusion first. For
 the deduplicated fit they are reported: the signed route holds for 2 of the 3
 PA species, and the panel shows that rather than asserting it away.
 
-`results/causal_modelling/factor1_current/` is the sensitivity refit on the
-1,069-lipid deduplicated panel, with Aurelien's method and cutoffs unchanged.
+`results/causal_modelling/factor1_current/` is the fit the manuscript shows,
+refit on the 1,069-lipid deduplicated panel, with Aurelien's method and cutoffs unchanged.
 At 0.75/0.75 it gives 16 edges and 16
 nodes at both depths, against 138/94 and 177/117 published, and retains two of
 the three PA species: the signed three-PA route is **not** retained.

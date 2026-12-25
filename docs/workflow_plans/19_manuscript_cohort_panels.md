@@ -665,10 +665,10 @@ cores per sex, unflagged ions) carries the interaction test and Experiment 2
 negative-mode [M-H]- ion at their reference m/z (primary); species without one
 (PC, SM, Cer ...) at [M+Cl]-, PC and SM also at [M-CH3]- (tentative); target
 inside the ion's m/z bin widened by 5 ppm; one species per ion (primary first,
-then lower QC CV). Result: 125 Experiment 4 ions (103 primary); Spearman
-rho = 0.23 (p = 0.009) between the two interaction estimates; of the 17 ions
+then lower QC CV). Result: 126 Experiment 4 ions (103 primary); Spearman
+rho = 0.24 (p = 0.008) between the two interaction estimates; of the 17 ions
 with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4
-in the opposite one (one-sided Fisher p = 0.026 for the overlap). No sorted
+in the opposite one (one-sided Fisher p = 0.024 for the overlap). No sorted
 interaction survives BH over the lipidome (lowest q = 0.157, negative mode, in
 the S22D lipid fits), so the panel argues from cross-platform agreement, not
 from either test alone. The concordant ten are PI(18:0_18:2), PI(16:0_18:2),
@@ -681,6 +681,9 @@ The concordant ten are the same ten lipids under their crosswalk names (PI
 PE 38:7, CL 74:8); the discordant set grew from three to four with PI(38:6).
 Before the reduction the figures were 121 ions, rho = 0.24 (p = 0.008), 16
 sorted ions with p < 0.1, 10 concordant and 3 discordant (Fisher p = 0.041).
+The 24 December 2026 BMP-into-PG repair then moved the matched set once more,
+from 125 ions, rho = 0.23 (p = 0.009) and Fisher p = 0.026 to the values above;
+the concordant ten and the discordant four did not change.
 Experiment 2's sign check moved from 66 of 110 ions (binomial p = 0.045) to 67
 of 115 (p = 0.093) over all ions, and is unchanged at 57 of 93 (p = 0.038) on
 the primary tier, which is the tier the panel reports.

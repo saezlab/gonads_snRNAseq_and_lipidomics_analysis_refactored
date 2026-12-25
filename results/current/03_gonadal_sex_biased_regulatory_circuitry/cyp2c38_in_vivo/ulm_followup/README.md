@@ -16,7 +16,7 @@ The native ULM score is the slope t-statistic from a linear model with an interc
 | Female KO − WT / ovarian FCG | 755 | 0.110 | 0.9122 | 0.9802 | 0.9854 |
 | Male KO − WT / testicular FCG | 755 | -5.124 | 3.81e-07 | 0.5344 | 0.5098 |
 
-All **1,069 FCG lipid species** were regenerated without MOFA selection or a correlation/significance threshold. There are **755 unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,237 curated endogenous KO features.
+All **1,069 FCG lipid species** were regenerated without MOFA selection or a correlation/significance threshold. There are **755 unique strict molecular matches** to the retained KO feature roster. The ovarian and testicular networks use 21 and 22 original paired FCG mice, respectively; pooled coefficients use all 43 mice. The 32-mouse KO cohort contains female WT=8, female KO=8, male WT=7 and male KO=9. The primary model retains 1,055 curated endogenous KO features.
 
 ## Historical feature-universe sensitivity
 
