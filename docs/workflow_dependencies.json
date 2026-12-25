@@ -8845,6 +8845,114 @@
         "scripts/core/lipid_crosswalk.R",
         "scripts/core/lipid_intake_wf49.R"
       ]
+    },
+    {
+      "id": "44",
+      "name": "Xenium hepatocytes counted as cells and as nuclei",
+      "entrypoints": [
+        "scripts/workflows/44_xenium_cell_vs_nucleus.py"
+      ],
+      "plan": "docs/workflow_plans/44_xenium_cell_vs_nucleus.md",
+      "purpose": "Measure how much binucleation inflates a nucleus-based pericentral proportion, by counting the same Xenium hepatocytes as cells (binucleated cells merged) and as nuclei, with the liver core as the replicate. Answers the Goldfarb et al. 2022 binucleation objection. Second step: audit whether the genes the Xenium zonation call rests on are themselves sex-biased.",
+      "status": "Executable; verified run 25 December 2026 (21 s, 2.3 GB)",
+      "inputs": [
+        {
+          "name": "Xenium output files (BioImage Archive S-BIAD3448)",
+          "paths": [
+            "<bundle>/cell_feature_matrix.h5",
+            "<bundle>/cells.csv.gz",
+            "<bundle>/nucleus_boundaries.csv.gz"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all (--bundle)",
+          "role": "Counts, cell centroids and nucleus outlines of the ten-core microarray, five female and five male wild-type livers.",
+          "availability_note": "Public; fetch with scripts/workflows/10_xenium_analysis.py --fetch=DIR, which checks the files against docs/provenance/xenium_s_biad3448_snapshot.json."
+        },
+        {
+          "name": "Workflow 10 geometry, panel and frozen annotation",
+          "paths": [
+            "scripts/workflows/10_xenium_analysis.py",
+            "support/FCGL_Xenium_Panel.csv",
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/cell_type_annotations.csv"
+          ],
+          "registry_keys": [],
+          "producer": "10",
+          "mode": "all",
+          "role": "The touching-nucleus rule, the merge plan, the marker filter and the microarray grid are imported from Workflow 10 so the two cannot drift apart; the annotation gives each cell its type.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 02 hepatocyte sex effects",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+          ],
+          "registry_keys": [],
+          "producer": "02",
+          "mode": "marker audit",
+          "role": "Testes vs Ovaries hepatocyte FDR decides which Xenium zonation markers are sex-biased, the Workflow 29 criterion.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        },
+        {
+          "name": "Workflow 29 zonation marker list",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/marker_sets.csv"
+          ],
+          "registry_keys": [],
+          "producer": "29",
+          "mode": "marker audit",
+          "role": "Which markers are in the published30 snRNA-seq zonation score, so the overlap with the Xenium markers can be named.",
+          "availability_note": "Public tracked/nonignored files with the required software environment."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Statistics, per-core measures and tests",
+          "paths": [
+            "<output>/xenium_cell_vs_nucleus_statistics.csv",
+            "<output>/tables/per_core_measures.csv",
+            "<output>/tables/sex_tests.csv",
+            "<output>/tables/inflation.csv",
+            "<output>/tables/binucleation_by_zone.csv",
+            "<output>/tables/zonation_marker_sex_bias.csv",
+            "<output>/checks/pair_accounting.csv",
+            "<output>/run_info.json"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Published 25 December 2026 run",
+          "paths": [
+            "results/current/04_pericentral_and_periportal_hepatocyte_bias/xenium_cell_vs_nucleus/"
+          ],
+          "mode": "promoted copy (--promote)"
+        }
+      ],
+      "calls": [],
+      "validation": "--validate-only checks the bundle, the repository inputs and the Python packages; writes nothing.",
+      "overwrite": "Refuses an existing non-empty output directory; --promote is the only write under results/current.",
+      "commands": [
+        {
+          "command": "python -s scripts/workflows/44_xenium_cell_vs_nucleus.py --bundle=XENIUM_DIR --validate-only",
+          "effect": "Checks inputs and environment; writes nothing."
+        },
+        {
+          "command": "python -s scripts/workflows/44_xenium_cell_vs_nucleus.py --bundle=XENIUM_DIR --output=results/runs/workflow44_cellvsnucleus_DATE --promote",
+          "effect": "Runs both definitions and publishes the tables (21 s, one core, 2.3 GB)."
+        }
+      ],
+      "notes": [
+        "The replicate unit is the mouse (one liver core per mouse), never the cell: 5 female against 5 male. Treating nuclei as replicates is the flaw the workflow exists to test.",
+        "Cohort: 10 wild-type C57BL/6J mice, NOT the 43 Four Core Genotypes mice of Figure 4A. Never present it as a re-analysis of Figure 4A.",
+        "Headline: counting nuclei instead of cells moves the female-minus-male pericentral share by -0.32 pp (95% CI -0.53 to -0.10) under the published merge and -0.12 pp (-0.48 to +0.25) over all candidate pairs. The sign is negative under every definition, so nucleus counting makes females look less pericentral, not more, and the magnitude is under one point against the 8.2-point Figure 4A gap.",
+        "Goldfarb's second premise fails here: binucleation is periportally enriched, per-core paired Central minus Portal -8.47 pp (CI -10.35 to -6.60) published, -6.15 pp (-7.89 to -4.42) candidate. Binucleation is not established as female-biased (+0.71 pp, CI -0.84 to +2.27).",
+        "5 against 5 gives 80% power at 6.60 pp on the pericentral share, so the cohort cannot test a sex difference of Figure 4A's size. The inflation estimate is unaffected, being a within-core paired comparison of two ways of counting the same objects.",
+        "Marker audit: of the seven hepatocyte zonation genes the Xenium clustering rests on, four (Cyp2e1, Glul, Cyp2f2, Sds) are sex-biased and are by name four of the eleven published30 markers that compromised the Figure 4A score. The only two Central-high genes on the panel are both sex-biased, so a sex-neutral Xenium zonation call is not constructible. The Xenium pericentral share by sex is therefore NOT independent corroboration of zonal composition and must not be cited as such.",
+        "No figure panel, by decision on 25 December 2026."
+      ],
+      "evidence": [
+        "scripts/workflows/44_xenium_cell_vs_nucleus.py"
+      ]
     }
   ]
 }
