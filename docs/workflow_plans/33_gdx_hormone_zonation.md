@@ -146,6 +146,14 @@ the zonation restoration above.
   t-unit 3.6x the length of one vertical one. Two `stopifnot()` tests hold the new geometry: the
   rotated y title must be shorter than the axis it is rotated against, and the centred x-axis title
   and the left-aligned key must clear each other, both measured with `systemfonts::string_width()`.
+- Later the same day the page became the **slot the artwork gives the link, 328 x 179 pt**
+  (`HZ_SLOT_5G_PT`, from `results/figure_panels/main_figure_layout.csv`). `FCGL_Fig5.ai` placed 5G
+  at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt type printed at
+  7.71 pt: the artwork, not this script, was setting the type size. Asked whether to redraw at slot
+  size or let the artwork scale, James said "redraw" ("the key is to have >7pt font and sufficient
+  white space between panels"). The panel now occupies the same region of the artboard at 100%, the
+  type prints at the 8 pt set here, and the two plots come to about 141 x 138 pt, still square to
+  2%. The y title keeps its one line: 128.7 pt against an axis of about 138 pt.
 - The restoration summary that was 5G, then 5I, is **no longer a panel**. Its numbers stay in
   `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
   whole-hepatocyte and lipid arms in Figures S8C-D.

@@ -239,9 +239,9 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   #                 only whether the class moves one way, not how far.
   #
   # Benjamini-Hochberg within each column over the fourteen classes, q <= 0.05, and a class is not
-  # called on fewer than lipid_class_min_species. A cell that passes is tinted on the side the class
-  # moves to; a class marked in two or three columns carries a bold label. Nothing else is added:
-  # the shading is the whole device, so the panel gains no text.
+  # called on fewer than lipid_class_min_species MATCHED species. A cell that passes is tinted on the
+  # side the class moves to; a class marked in two or three columns carries a bold label. Nothing else
+  # is added: the shading is the whole device, so the panel gains no text.
   moved <- matrix(0L, nrow = nlevels(species$class), ncol = length(contrasts),
     dimnames = list(levels(species$class), names(contrasts)))
   ulm <- enrichment[match(rownames(moved), enrichment$lipid_class), ]
@@ -257,7 +257,17 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     class_tests[[paste0("q_sign_", c("sex", "meno")[j - 1L])]] <- unname(q[class_tests$class])
     moved[, j] <- ifelse(q <= .05, sign(share[, j] - .5), 0)
   }
-  moved[c(table(species$class)) < lipid_class_min_species, ] <- 0L
+  # The small-class gate belongs to the two human columns ONLY. Those are sign tests on the matched
+  # species of the class, so a class with four matched measurements has nothing to be tested on. The
+  # mouse column is not that statistic: it is the Workflow 03 class enrichment over EVERY species of
+  # the class in Figure 1D, which is 75 species for DG where 13 are matched, and it is computed and
+  # BH-adjusted whether or not a human panel happens to measure five of them. 25 December 2026, James
+  # on 1J's tinting: "should reflect the full dataset, all lipids, from 1D, and not just the subset
+  # that is shown". Gating all three columns together let the matched count silence the full-data
+  # statistic; columns 2:3 are gated and column 1 is left alone. No class in today's data is affected
+  # (every class 1J draws has at least lipid_class_min_species matched species), so this changes no
+  # ink now and stops the mouse column from following the subset after a data change.
+  moved[c(table(species$class)) < lipid_class_min_species, 2:3] <- 0L
   class_tests$n_columns_moved <- rowSums(moved != 0)[class_tests$class]
   # Where the matched compositions point the other way from the class they belong to. The mark now comes
   # from the enrichment score, so a class is never called on its matched subset alone, but the points a
@@ -336,7 +346,19 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # 23 December 2026, James: "make K a bit wider... and also J ... i want the total width of the row to be the
   # same as the above row, 574.4779 pt wide", from 500.4595 pt. The 74 pt are shared in the ratio of the old
   # widths: 1J goes from 235 to 284 pt and 1K from 121 to 146 pt (the device rounds a page down to whole points).
-  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests), 100.3, 74)
+  #
+  # 25 December 2026: the page is now the SLOT, not a round number of millimetres. FCGL_Fig1.ai placed this
+  # link at 99.714%, so the 284 x 209 pt page printed 283.19 x 208.40 pt and its 7 pt type printed at 6.98 pt.
+  # James: "the key is to have >7pt font and sufficient white space between panels", and he chose to redraw
+  # rather than let the artwork scale. The page is drawn at the slot size instead and placed at 100%, so every
+  # size set in this function is the size that prints. 283 x 208 pt is the slot to the whole point the PDF
+  # device can give; the 0.19 and 0.40 pt left over go into the gap on the right, which was 26.29 pt.
+  slot <- c(width = 283.1878, height = 208.4023)   # main_figure_layout.csv, row Fig1J
+  page <- round(slot)
+  stopifnot("Figure 1J's page is more than half a point from its slot in FCGL_Fig1.ai" =
+    all(abs(page - slot) < .5), page == floor(page))
+  msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
+    msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
 # Figure S3C: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for

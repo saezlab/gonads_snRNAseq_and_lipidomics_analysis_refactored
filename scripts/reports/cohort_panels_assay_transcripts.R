@@ -226,7 +226,9 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     data.frame(gene = c("Pld1", "Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       knockdown = c("Pld1", "Pld1 + Pld2", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"))
   } else {
-    data.frame(gene = c("Pld2", "Ptgs2", "Pld1", "Pld1"), knockdown = c("Pld1", "Pla2g4a", "Rxra", "Cebpb"))
+    # Pld1 after Rxra and Cebpb left this panel on 25 December 2026 (James: "s17c trim from c"): Figure S17E
+    # draws the same two contrasts of the same fit, with intervals and with the Pld1 siRNA arms beside them.
+    data.frame(gene = c("Pld2", "Ptgs2"), knockdown = c("Pld1", "Pla2g4a"))
   }
   stats <- dplyr::left_join(pairs, fit$table, by = c(gene = "gene_name", knockdown = "contrast"))
   stopifnot(nrow(stats) == nrow(pairs), !anyNA(stats$adj.P.Val))
@@ -263,8 +265,8 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     stats$gene <- factor(stats$gene, levels = gene_order)
     stats$condition <- factor(stats$knockdown, levels = treatment_order)
     # The bars carry the two numbers alone; the subtitle below names them. Repeating "FDR" on every
-    # label makes it ~15 mm wide where these bars stand ~11 mm apart, and at the 90 mm this panel
-    # needs in order to share a row with S17B it then collides with its neighbour. Dropping the word
+    # label makes it ~15 mm wide where these bars stand ~11 mm apart, and at the width this panel
+    # has in order to share a row with S17B it then collides with its neighbour. Dropping the word
     # costs nothing - the subtitle already says what the second number is - and keeps each statistic
     # whole, which breaking "FDR 0.00022" across lines would not. The tests table below still
     # carries the full fdr_label. sprintf("%+.2f") writes a hyphen-minus; the paper sets a
@@ -281,17 +283,17 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
       ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
         family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
       ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
-      ggplot2::labs(x = "siRNA", subtitle = expression("Labels show " * log[2] * "FC and BH FDR versus Neg2"))
+      ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus Neg2")
   }
   plot <- plot + ggplot2::labs(y = "Fraction of Neg2 mean (CPM)") +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, .22))) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),
       axis.text.x = ggplot2::element_text(angle = 35, hjust = 1), plot.subtitle = ggplot2::element_text(size = 7))
-  # S16B keeps the 150 mm it has always had; S17C is drawn at 90 mm so that it stands beside S17B
-  # in one row and Figure S17 reaches the reader on a single page. Redrawn at that width, never
-  # scaled down from it.
-  msp_panel(plot, list(points = points, means = bars, tests = stats), if (efficiency) 150 else 90, 62)
+  # S16B keeps the 150 mm it has always had; S17C stands beside S17B in one row so that Figure S17
+  # reaches the reader on a single page. It was 90 mm wide with seven bars and is 58 mm with the four
+  # it has kept, which leaves the bars the width they were. Redrawn at that width, never scaled.
+  msp_panel(plot, list(points = points, means = bars, tests = stats), if (efficiency) 150 else 58, 62)
 }
 
 assay_lipid_treatment_panel <- function(fit) {

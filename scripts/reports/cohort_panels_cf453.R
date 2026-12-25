@@ -127,7 +127,23 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
     msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
     ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
-    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours)
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours) +
+    # 6E sits directly over 6F in the right-hand column, and the two plot rectangles have to agree at
+    # both ends. Their left rules were put on 510.50 pt on 25 December 2026 by widening 6F's own left
+    # margin; the right ends were left 1.586 pt apart, 6E's at 602.109 pt and 6F's at 600.523 pt
+    # (measured off the panel PDFs' content streams and mapped onto the 612 x 792 pt artboard).
+    # 6F cannot take that 1.586 pt: rendered with the margin given back, its PI(17:0_20:3) label
+    # reaches 119.04 pt on a 119 pt page and is cut. 6E can give it instead, because narrowing a plot
+    # only adds white. So the right margin is msp_theme's 2 mm plus 1.5847 pt (= 2.559045 mm), which
+    # puts 6E's right rule on 600.523 pt and makes the two plot rectangles the same width, 90.027 pt.
+    # 6B and 6C are drawn by this same function and move with it: they keep their own right ends
+    # level with each other (233.005 pt) and gain 1.586 pt of air before 6D. Every page stays
+    # 124 x 127 pt, so main_figure_layout.csv is untouched and the Illustrator links update in place.
+    # 6C's left rule stays 1.945 pt right of 6B's and 6E's: its "2.5" tick labels are that much wider
+    # than their "40", and the only ways to close it would either misalign the three axis titles or
+    # leave the three plot rectangles different widths. Equal rectangles win; see the Figure 6 type
+    # and layout report of 25 December 2026.
+    ggplot2::theme(plot.margin = ggplot2::margin(2, 2.559045, 2, 2, "mm"))
   msp_panel(plot, list(points = points, stats = stats), 44, 45)
 }
 

@@ -25,10 +25,11 @@ time, and nothing is traced or typed in by eye.
     places the repository's version of each and the page is complete without them being relinked;
   * every panel is placed at 100%. James, 25 December 2026: "the key is to have >7 pt font and
     sufficient white space between panels" — a link at 94.9% prints 7 pt type at 6.6 pt, so
-    scaling at placement is what breaks that rule. Five links are off 100% in the artwork today
-    (1J 99.71%, 2I 104.17%, 2J 102.42%, 3F 94.86%, 5G 96.42%); the layout table keeps that
-    measurement in artwork_scale and places them at scale, which is 1 for all 66 rows, so the
-    page shows the size each panel's script will have to draw at.
+    scaling at placement is what breaks that rule. Five links were off 100% in the artwork
+    (1J 99.71%, 2I 104.17%, 2J 102.42%, 3F 94.86%, 5G 96.42%); asked whether to redraw them at
+    slot size or let the artwork scale, James said "redraw", and on 25 December each of the five
+    scripts was changed to draw its page at the slot. artwork_scale is now 1 for all 66 rows, as
+    scale always was, so every panel prints the type size its own script sets.
 
 The page is an assembly of the repository's current panels, not a replacement for the Illustrator
 file: James's .ai remains the artwork of record. Rebuild after any panel changes with
@@ -236,11 +237,15 @@ def write_index(staging, placements, spec):
     lines.extend(["", "## Links the artwork does not place at 100%", "",
                   "Placed here at 100%, which is what James asked for on 25 December 2026: the script has to",
                   "draw the panel at the slot size, because scaling at placement shrinks the type below 7 pt.",
-                  "Until each script is changed, the panel on this page is its own size, not the artwork's.", "",
-                  "| Panel | Artwork scale | Panel page (pt) | Slot on the artboard (pt) |", "| --- | --- | --- | --- |"])
-    for item in sorted(off_scale, key=lambda item: item[2]):
-        lines.append(f"| {item[2].removeprefix('Fig')} | {item[11]:.2%} | {item[8]:.1f} × {item[9]:.1f} | "
-                     f"{item[8] * item[11]:.1f} × {item[9] * item[11]:.1f} |")
+                  "Until each script is changed, the panel on this page is its own size, not the artwork's.", ""]
+                 + (["| Panel | Artwork scale | Panel page (pt) | Slot on the artboard (pt) |", "| --- | --- | --- | --- |"]
+                    + [f"| {item[2].removeprefix('Fig')} | {item[11]:.2%} | {item[8]:.1f} × {item[9]:.1f} | "
+                       f"{item[8] * item[11]:.1f} × {item[9] * item[11]:.1f} |"
+                       for item in sorted(off_scale, key=lambda item: item[2])]
+                    if off_scale else
+                    ["None: every link is at 100% since 25 December 2026, when 1J, 2I, 2J, 3F and 5G were redrawn at",
+                     "their slot sizes. A row appearing here again means a panel's script no longer draws it at the size",
+                     "the artwork gives it, and its type will not print at the size the script sets."]))
     lines.extend(["", "## Panels whose rectangles overlap", "",
                   "Crop boxes, not ink: a panel with a white margin can overlap its neighbour's box and still",
                   "print clear of it. Compare the list with the artwork before treating one as a collision.", ""]

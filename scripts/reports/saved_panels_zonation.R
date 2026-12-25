@@ -103,19 +103,23 @@ msp_zone_scatter <- function(panel, io, paths) {
     # pericentral to the left and periportal to the right of zero. The heading is 12 pt bold, like the other headings
     # that name an assay in Figure 4 (XENIUM, MALDI-MS IMAGING); it is the one text here above the 9 pt of the paper.
     grey <- c(PC = "#666666", PP = "#BBBBBB")
-    furniture <- list(msp_page_text("SCI-RNA-SEQ", 99.31, 10.49, 12, face = "bold"),
-      msp_lobule_wedge(29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
-      msp_lobule_wedge(29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
+    # Everything on the page stands 4.98 pt right of where the artwork had it (25 December 2026), so that the ink of
+    # 4C ends where that of 4F below it does, at 590.24 pt of the artboard (measured at 600 dpi; it ended at 585.26).
+    # The drawing moves and the page does not, so main_figure_layout.csv and the panel letter stay as they are.
+    dx <- 4.98
+    furniture <- list(msp_page_text("SCI-RNA-SEQ", dx + 99.31, 10.49, 12, face = "bold"),
+      msp_lobule_wedge(dx + 29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
+      msp_lobule_wedge(dx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
         boundary = c(.53, .35), labels = NA_character_),
-      msp_page_bracket(9.89, c(60.99, 96.55)), msp_page_bracket(9.89, c(113.19, 148.75)),
-      msp_page_sex("female", 4.61, 77.04), msp_page_sex("male", 4.1, 132.63),
-      msp_lobule_wedge(133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
+      msp_page_bracket(dx + 9.89, c(60.99, 96.55)), msp_page_bracket(dx + 9.89, c(113.19, 148.75)),
+      msp_page_sex("female", dx + 4.61, 77.04), msp_page_sex("male", dx + 4.1, 132.63),
+      msp_lobule_wedge(dx + 133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
         labels = NA_character_),
-      msp_lobule_wedge(116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,
+      msp_lobule_wedge(dx + 116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,
         zones = "PP", labels = NA_character_),
-      msp_page_bracket(96.94, c(211.6, 226.42)), msp_page_bracket(178.32, c(211.6, 226.42), arm = -2.435),
-      msp_page_text("PC", 82.95, 221.27), msp_page_text("PP", 180.12, 221.27))
-    return(msp_panel(msp_page(224, 229, furniture, plot, c(26, 18, 198, 192)), tables,
+      msp_page_bracket(dx + 96.94, c(211.6, 226.42)), msp_page_bracket(dx + 178.32, c(211.6, 226.42), arm = -2.435),
+      msp_page_text("PC", dx + 82.95, 221.27), msp_page_text("PP", dx + 180.12, 221.27))
+    return(msp_panel(msp_page(224, 229, furniture, plot, c(dx + 26, 18, 198, 192)), tables,
       msp_page_mm(224), msp_page_mm(229), "transparent"))
   }
   # 5A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from

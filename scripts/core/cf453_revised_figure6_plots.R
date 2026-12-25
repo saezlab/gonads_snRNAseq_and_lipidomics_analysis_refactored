@@ -59,6 +59,17 @@ cf6_revised_plot_b <- function(data) {
     x = c(-1.6, -.42, -.2, 3.3, 6.45, .25), y = c(3.92, 5.2, 6, 6.95, 7.7, 4.75), hjust = c(1, 1, 1, 1, 1, 0),
     lead_x = c(-1.8, -.95, -.3, 1.38, 3.65, 1.78), lead_y = c(3.4, 4.93, 5.73, 6.68, 7.43, 5))
   place$text <- sub("(FA", "\n(FA", place$lipid_label, fixed = TRUE)
+  # These six positions were tuned against the limits this data gives, xlim 6.128 and ylim 8.094,
+  # and the panel has no room left on the right: measured at 1200 dpi on 25 December 2026, the
+  # widest right-hand name, PI(17:0_20:3), ends 0.68 pt short of the 119 pt page. That name is
+  # anchored at data x = .25 with hjust 0, so the share of the plot lying left of it, and with it
+  # the name's left edge, moves right as xlim shrinks; below about xlim 4.6 the name runs off the
+  # page and Illustrator shows it cut, with nothing in the build to say so. The topmost name sits
+  # at y = 7.7 and leaves the panel if ylim falls below it. Fail here instead, so that a change in
+  # the lipid data asks for the six positions to be re-tuned rather than clipping the page.
+  stopifnot(
+    "Figure 6F's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 4.6,
+    "Figure 6F's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +

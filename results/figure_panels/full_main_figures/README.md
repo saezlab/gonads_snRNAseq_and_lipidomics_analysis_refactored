@@ -43,12 +43,9 @@ Placed here at 100%, which is what James asked for on 25 December 2026: the scri
 draw the panel at the slot size, because scaling at placement shrinks the type below 7 pt.
 Until each script is changed, the panel on this page is its own size, not the artwork's.
 
-| Panel | Artwork scale | Panel page (pt) | Slot on the artboard (pt) |
-| --- | --- | --- | --- |
-| 1J | 99.71% | 284.0 × 209.0 | 283.2 × 208.4 |
-| 2I | 104.17% | 121.0 × 175.0 | 126.0 × 182.3 |
-| 2J | 102.42% | 114.0 × 175.0 | 116.8 × 179.2 |
-| 5G | 96.42% | 340.0 × 186.0 | 327.8 × 179.3 |
+None: every link is at 100% since 25 December 2026, when 1J, 2I, 2J, 3F and 5G were redrawn at
+their slot sizes. A row appearing here again means a panel's script no longer draws it at the size
+the artwork gives it, and its type will not print at the size the script sets.
 
 ## Panels whose rectangles overlap
 

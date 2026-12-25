@@ -1,6 +1,25 @@
 # Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S8, Table S14).
 human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
 human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
+# The pages of the two main-figure panels, 2I and 2J, are the slots FCGL_Fig2.ai gives them rather
+# than round numbers of millimetres. The artwork placed both links above 100% - 2I at 104.171% and
+# 2J at 102.416% - so a 7 pt label printed at 7.29 and 7.17 pt and a 6.4 pt tick at 6.67 and 6.55 pt,
+# and nothing in either panel was the size this file sets. James, 25 December 2026: "the key is to
+# have >7pt font and sufficient white space between panels", and, asked whether to redraw at slot
+# size or let the artwork scale, "redraw". Each page is therefore drawn at the slot and placed at
+# 100%, which GROWS the page (2I from 121 x 175 to 126 x 182 pt, 2J from 114 x 175 to 117 x 179)
+# while the printed panel stays exactly where and how big it was: the type comes down to the size
+# written here and the drawing area gains the difference, so both panels end with more air, not less.
+# Slots from results/figure_panels/main_figure_layout.csv (rows Fig2I and Fig2J), measured from the
+# artwork on 25 December 2026: 126.0472 x 182.2996 pt and 116.7539 x 179.2275 pt. The PDF device cuts
+# a page down to whole points, so each is rounded to the nearest point.
+HUMAN_SLOT_2I_PT <- c(width = 126.0472, height = 182.2996)
+HUMAN_SLOT_2J_PT <- c(width = 116.7539, height = 179.2275)
+HUMAN_PAGE_2I_PT <- round(HUMAN_SLOT_2I_PT)
+HUMAN_PAGE_2J_PT <- round(HUMAN_SLOT_2J_PT)
+stopifnot("A Figure 2 page has drifted more than half a point from its slot in FCGL_Fig2.ai" =
+  all(abs(c(HUMAN_PAGE_2I_PT - HUMAN_SLOT_2I_PT, HUMAN_PAGE_2J_PT - HUMAN_SLOT_2J_PT)) < .5))
+
 human_compare_contrasts <- c(zonation = "portal_vs_Central", sex_overall = "testes_vs_ova",
   zonation_in_f = "portalova_vs_centralova", zonation_in_m = "portaltestes_vs_centraltestes",
   sex_in_pc = "centraltestes_vs_centralova", sex_in_pp = "portaltestes_vs_portalova",
@@ -200,10 +219,15 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
     test <- age_test[age_test$contrast == "sex_overall", ]
     stopifnot(nrow(test) == 1L)
     # 2I shares the bottom row of Figure 2 with the scripted 2H, which came out larger than the
-    # schematic it replaced, so the row was crowded. 2I is set 5 mm narrower below; the height is
-    # unchanged so the row still aligns. At 43 mm the left-hand p label, centred on the first
-    # category, starts 1.7 pt inside the y axis, and a longer one would be clipped by the panel:
-    # fail here instead (measured 24 December 2026: "p = 1.3e-07" prints 35.5 pt wide at 7 pt).
+    # schematic it replaced, so the row was crowded. 2I was set 5 mm narrower for it; from 25
+    # December 2026 the page is FCGL_Fig2.ai's slot instead (HUMAN_PAGE_2I_PT below), which is
+    # 126 x 182 pt, i.e. 5 pt wider and 7 pt taller than the 43 x 62 mm page it replaces.
+    # The left-hand p label is centred on the first category and the panel clips it: at 121 pt
+    # "p = 1.3e-07" printed 35.5 pt wide at 7 pt and started 1.7 pt inside the y axis (measured
+    # 24 December 2026), so the half-category held 18.6 pt of it. The extra 5 pt of page all go to
+    # the plotting region, which is 2.5 pt more each side of the two categories, so the clearance
+    # is now 19.9 pt. The guard is left at the old 37.2 pt, which is the conservative direction:
+    # a longer wording still fails here rather than being clipped in the figure.
     stopifnot("A p label of Figure 2I is too wide for its half-category" =
       max(msp_width_pt(sub("^italic\\(p\\) == \"(.*)\"$", "p = \\1", d$p_label), 7)) < 37.2)
     top <- max(d$conf_high) + .022
@@ -213,8 +237,11 @@ human_agreement_plot <- function(summary, zonal = FALSE, age_test = NULL) {
         parse = TRUE, family = manuscript_panel_font, size = 7 / ggplot2::.pt)
     d <- list(points = d, age_difference = test)
   }
-  # S9A, the same plot without the McNemar bracket, keeps 48 mm: Figure S9 has the room.
-  msp_panel(plot, d, if (zonal) 92 else if (is.null(age_test)) 48 else 43, 62)
+  # S9A, the same plot without the McNemar bracket, keeps 48 x 62 mm, and the zonal S9D 92 x 62 mm:
+  # Figure S9 is assembled by the supplementary packer, which does not scale a panel. Only 2I takes
+  # the main-figure slot.
+  if (zonal || is.null(age_test)) return(msp_panel(plot, d, if (zonal) 92 else 48, 62))
+  msp_panel(plot, d, msp_page_mm(HUMAN_PAGE_2I_PT[["width"]]), msp_page_mm(HUMAN_PAGE_2I_PT[["height"]]))
 }
 
 # by_sex_type = TRUE (Fig. 2J): sex type on x, donor age as fill (the 2I age colours).
@@ -241,19 +268,24 @@ human_correlation_plot <- function(summary, by_sex_type = FALSE) {
       # Its width is set by the two sex-type names under the bars, not by the bars, so the page can
       # only come in if the two categories are pulled together: the default discrete padding of .6
       # category widths at each end is cut to .5, which still leaves .1 (about 4 pt) between the
-      # outer bar edge and the axis end. The page is 3 mm narrower for it.
+      # outer bar edge and the axis end. The page was 3 mm narrower for it; from 25 December 2026 it
+      # is the artwork's slot, 117 x 179 pt, which is 3 pt wider again, so the names have more room
+      # than when the expansion was cut, not less.
       ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
       ggplot2::scale_fill_manual(values = stats::setNames(c("black", "grey62"), levels(d$age)), name = "Donor age") +
       ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") +
       msp_theme() + ggplot2::theme(legend.position = "top", legend.title.position = "top",
         legend.title = ggplot2::element_text(hjust = .5))
-    # Measured 24 December 2026 at 40.5 mm: the two names are centred 37.9 pt apart and print
-    # 22.7 pt ("Gonadal") and 37.3 pt ("Chromosomal") by msp_width_pt at the 6.4 pt tick size,
+    # Measured 24 December 2026 at 40.5 mm (114 pt): the two names are centred 37.9 pt apart and
+    # print 22.7 pt ("Gonadal") and 37.3 pt ("Chromosomal") by msp_width_pt at the 6.4 pt tick size,
     # which leaves 2.9 pt between them on the page. They touch once the two widths sum to about
-    # 64.9 pt, so a renamed category fails here rather than running into its neighbour.
+    # 64.9 pt, so a renamed category fails here rather than running into its neighbour. The slot
+    # page of 117 pt spreads the two centres a further 1.5 pt apart, so the test is now a little
+    # conservative, which is the right direction for a guard.
     stopifnot("The Figure 2J sex-type names no longer fit side by side" =
       sum(vapply(levels(d$comparison), msp_width_pt, numeric(1), 6.4)) < 63.5)
-    return(msp_panel(plot, d, 40.5, 62))
+    return(msp_panel(plot, d, msp_page_mm(HUMAN_PAGE_2J_PT[["width"]]),
+      msp_page_mm(HUMAN_PAGE_2J_PT[["height"]])))
   }
   plot <- ggplot2::ggplot(d, ggplot2::aes(age, spearman_rho, fill = comparison)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .26) +

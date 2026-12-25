@@ -74,7 +74,19 @@ HZ_CLASS_COLS <- c(
 # the correlations they are instead of as flat smears. The page therefore GROWS, which the link in
 # FCGL_Fig5.ai does not absorb - James has to reposition it, and he asked for the height knowing
 # that. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
-HZ_PAGE_5G_PT <- c(width = 340, height = 186)
+#
+# 25 December 2026: the page is now FCGL_Fig5.ai's SLOT for this link, not a round number. The
+# artwork placed 5G at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt
+# type set below printed at 7.71 pt - above the 7 pt floor, but not the size this file asks for,
+# and the artwork, not the script, was deciding it. James, asked whether to redraw at the slot or
+# let the artwork scale: "redraw". The page is drawn at the slot and placed at 100%, so the panel
+# occupies exactly the region it occupies today and every size here is the size that prints. The
+# page SHRINKS by 12 x 7 pt for it; the two plots go from 147.2 x 145.5 pt to about 141 x 138 pt
+# and stay square to 2%, and the one-line y-axis title keeps 6 pt of slack (see HZ_FURNITURE_PT).
+HZ_SLOT_5G_PT <- c(width = 327.8168, height = 179.3351)  # main_figure_layout.csv, row Fig5G
+HZ_PAGE_5G_PT <- round(HZ_SLOT_5G_PT)                    # the device cuts a page to whole points
+stopifnot("Figure 5G's page has drifted more than half a point from its slot in FCGL_Fig5.ai" =
+  all(abs(HZ_PAGE_5G_PT - HZ_SLOT_5G_PT) < .5))
 HZ_ROW_SPAN_PT <- c(left = 14.41, right = 598.92)
 HZ_ROW_TOP_PT <- 434.622   # the bottom row's top edge on the 612 x 792 pt artboard
 stopifnot("Figure 5G is wider than the artboard's art" =
@@ -95,7 +107,9 @@ HZ_CORNER <- c(width = 0.30, height = 0.16)
 # The y-axis title also stops being a block of text. At 9 pt it needed three lines to clear a 98 pt
 # plot; at 8 pt against the taller page it measures 128.7 pt of a 145.5 pt axis and fits on ONE line,
 # which is what every other axis title in Figure 5 is. That is the larger part of what made it read
-# big: the size came down one step, the block came down from three lines to one.
+# big: the size came down one step, the block came down from three lines to one. The slot page of
+# 25 December takes the axis to about 138 pt, which still holds the 128.7 pt title on one line; the
+# assertion in hz_scatter() is what enforces it.
 HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels, the colour key
 HZ_TITLE_PT <- 8   # axis titles and the strips of 5G
 # Furniture under the data of 5G: the page margins, the x ticks, the GDX / GDX + T strips and the

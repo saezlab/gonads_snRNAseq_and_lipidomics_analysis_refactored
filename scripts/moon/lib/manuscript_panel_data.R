@@ -357,7 +357,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
         ifelse(shown$knockdown_specific, " (as predicted, arm-specific)", " (as predicted)"),
         " (not supported)")),
     ifelse(shown$source %in% gene(c("Rxra", "Cebpb")),
-      "Pld1 transcript check unsupported (draft Figure S17C)", ""))
+      "Pld1 transcript check unsupported (Figure S17E)", ""))
   # "tested" marks an edge CSB336 actually measured, not one whose gene happened to be an arm.
   # On the deduplicated fit that distinction matters: PA(16:1_18:2) has no CSB336 row at all, so
   # drawing its edge as tested would imply a measurement that was never made. The species the Pld1
@@ -378,7 +378,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
     displayed_targets = c("Gene__Pld1", "Gene__Pld1|Gene__Pld2", "Gene__Rxra", "Gene__Cebpb", "Gene__Pla2g4a"),
     annotation = c(rep(if (is.null(knockdown)) "lipid outcome pending" else
       "lipid outcome measured (CSB336, Figure S17B)", 2),
-      rep("Pld1 transcript check unsupported (draft Figure S17C)", 2),
+      rep("Pld1 transcript check unsupported (Figure S17E)", 2),
       if (is.null(knockdown)) "lipid outcome pending" else
         "lipid outcome measured (CSB336, Figure S17B)"))
   list(edges = shown, raw_paths = raw, source_audit = notes, knockdown_designs = designs)

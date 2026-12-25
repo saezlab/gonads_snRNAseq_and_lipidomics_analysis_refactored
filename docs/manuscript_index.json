@@ -822,7 +822,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_rxra_pa_pld1_panel_points.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "Added 25 December 2026, James: \"the Rxra→Pld1 validated link seems like a cool thing to showcase in fig3 if possible\", then \"yes pls draft a panel\". It went into Figure 3 as panel M that evening and moved here the same evening: \"fig 3 is too big. please move M to the Supp, if its not redundant with whats already there.\" It is not. Figure S17C checks one predicted transcript per prespecified design - Pld2 after Pld1, Ptgs2 after Pla2g4a, Pld1 after Rxra or Cebpb - and this panel expands only the third of those three blocks, adding the two lipids the design was about and the two Pld1 siRNA arms that make the null interpretable.\n\nThe link is not validated, and the panel is drawn so a reader sees that without the legend. The Rxra arm lowers both annotated phosphatidic acids of the modelled route further than any other arm - PA(16:0_18:2) −0.9025, BH 2.41e−06, and PA(18:1_18:2) −0.7606, BH 7.30e−05, both prespecified and both specific against the other arms - while leaving the Pld1 transcript on the zero line (+0.1214, BH 0.200). The two Pld1 siRNA arms in the same 24 wells put that transcript at −2.82 and −2.45, which is the positive control that makes the null interpretable and the reason the Rxra→Pld1 edge of Figure S15B is marked unsupported. Four columns by five arms; the two lipid columns share a scale and the two transcript columns another. Lipids and transcripts come from the same wells, which the script asserts, as it does the 21 arm-specific phosphatidic acid responses at FDR < 0.05. 560 x 84 pt, within the 578 pt text block of a supplementary page, so it is placed at 100%."
+      "note": "Added 25 December 2026, James: \"the Rxra→Pld1 validated link seems like a cool thing to showcase in fig3 if possible\", then \"yes pls draft a panel\". It went into Figure 3 as panel M that evening and moved here the same evening: \"fig 3 is too big. please move M to the Supp, if its not redundant with whats already there.\" It is not: it draws Pld1 after Rxra and after Cebpb, which Figure S17C also drew until James had it trimmed there (\"s17c trim from c\", 25 December 2026), and adds the two lipids the design was about and the two Pld1 siRNA arms that make the null interpretable.\n\nThe link is not validated, and the panel is drawn so a reader sees that without the legend. The Rxra arm lowers both annotated phosphatidic acids of the modelled route further than any other arm - PA(16:0_18:2) −0.9025, BH 2.41e−06, and PA(18:1_18:2) −0.7606, BH 7.30e−05, both prespecified and both specific against the other arms - while leaving the Pld1 transcript on the zero line (+0.1214, BH 0.200). The two Pld1 siRNA arms in the same 24 wells put that transcript at −2.82 and −2.45, which is the positive control that makes the null interpretable and the reason the Rxra→Pld1 edge of Figure S15B is marked unsupported. Four columns by five arms; the two lipid columns share a scale and the two transcript columns another. Lipids and transcripts come from the same wells, which the script asserts, as it does the 21 arm-specific phosphatidic acid responses at FDR < 0.05. 560 x 84 pt, within the 578 pt text block of a supplementary page, so it is placed at 100%."
     },
     {
       "refs": [
@@ -2398,7 +2398,7 @@
       "sections": [
         "03"
       ],
-      "title": "Transcript checks for prespecified knockdown designs",
+      "title": "Transcript checks for the prespecified enzyme knockdown designs",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -2410,7 +2410,7 @@
         "data/RNA/primary_hepatocytes/salmon/coldata_JC_20261113.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "The same CSB336 fit as S16B supplies the four cross-target contrasts and control-normalised expression values."
+      "note": "The same CSB336 fit as S16B supplies the two cross-target contrasts, Pld2 after Pld1 and Ptgs2 after Pla2g4a, and control-normalised expression values. Pld1 after Rxra and after Cebpb is in Figure S17E."
     },
     {
       "refs": [
@@ -4717,7 +4717,7 @@
       "16": "3963c4fde34c1b60ef2391bdac1d19cc821265920fa4f530418898838ec5a715",
       "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
       "18": "5eeb5dd8945495bed12c420b973e1defc27e2b6b1dba5b8e46503ebd3c755132",
-      "19": "67fa2fa2eda5a006cc98e29729da76a3f4fca7e7f9375079429aeb83d06a063b",
+      "19": "c74977c68249ec856c7a0c74efc0895103d945c5e6a2258aadc2a4b417e659eb",
       "23": "a57c9697a355b96118dff7abf5177f97426abcfd7094137d23110d4e241c4b2c",
       "24": "1487e49e8a5fede5711db633ec2da63266cdd8706e627b8a3df103b61c10f5c2",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4728,7 +4728,7 @@
       "30": "2f104cf5758f5a4fc50c64b6b72e736672e6261be8545a0ced90ee2ca4fdefb7",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "6899967bfd3207b8557836f1d587e72f3995bdfaf799075b7dca4ac4d4a1aaeb",
+      "33": "68faf0388e2118d54bdf86d548e389c6f71cae2ae774a230c178e9b8a9a5211f",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "1c989a15a090b94e12057597599665da92e5fa452f158c627a85e36fdca85a0b",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
@@ -4750,15 +4750,15 @@
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "cbfe560d39656b6eada274faf70975b08295e6cf947c9ed613d391977e440d58",
+      "6BE_revised": "6b3957ddcb35febbb2844f0c09b006927ebe714cad44dd204e33c28587429804",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "bf8bab3b964322e2e79cf52f90d3c82464d1f1a0ba785265b5da3c762ec3599b",
+      "MOON_MANUSCRIPT": "bb33afdf4c4e2c613c0daf0fb83093f6027d1710db1d9d51cba5d73417cdb888",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "saved_manuscript_panels": "f5945d6e20e3c481b4a817bef7b120ffd69d627fa518a6be4e492be13887186b"
+      "saved_manuscript_panels": "3e3b9dea399f8c31ae2180d5098014b1f670d69b6710dcfc6b54d918888db89e"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4778,7 +4778,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "c9d7ed5472abff1ee6137b747ae2ed89195c74325f798ec49058bbfbdfc2d6ac",
+      "scripts/reports": "2b621e99488e971fd75f471e4f1d8f05b94258d52650c02e6701f837d945226e",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
