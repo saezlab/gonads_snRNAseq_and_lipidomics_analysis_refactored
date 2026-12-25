@@ -41,6 +41,54 @@ LOCAL = re.compile(
     r"|\.tmp(?:\.|$)"
 )
 ABSOLUTE_LITERAL = re.compile(r"(?:/Users/|/Volumes/|/omics/|/home/)[^\s\"'<>)]*")
+# A personal home directory names the person who ran something. This repository is
+# published, so one is a disclosure rather than untidiness, and the scan below covers
+# the whole candidate tree, not only scripts/ and tests/.
+PERSONAL_HOME_LITERAL = re.compile(r"(?:[A-Za-z]:)?/Users/[A-Za-z0-9._-]+")
+# The files that still hold one, each for a reason that is not a tidy-up. Changing the
+# bytes of the first group would break the byte ledgers that
+# verify_repository_organization.py pins; FCGL_Fig3.ai is binary Illustrator artwork
+# whose embedded link records cannot be rewritten by hand. Reviewed 25 December 2026.
+# Shorten this tuple, never lengthen it: a new entry means a new leak.
+PERSONAL_HOME_EXCEPTIONS = frozenset({
+    "docs/reference_figures/FCGL_Fig3.ai",
+    "miscellaneous/comparisons/wdsd_network_comparison/QA/combined_delivery_manifest.json",
+    "miscellaneous/comparisons/wdsd_network_comparison/followup/input_and_code_SHA256.csv",
+    "miscellaneous/comparisons/wdsd_network_comparison/input_and_code_SHA256.csv",
+    "miscellaneous/older_code/legacy/pseudobulk_DA_WT.R",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/prescore_sensitivity/runs/radius6_depth4_compressed_prescore_rna/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/prescore_sensitivity/runs/radius6_depth8_compressed_prescore_rna/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/topology_sensitivity/runs/radius12_depth8_compressed/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/topology_sensitivity/runs/radius4_depth8_compressed/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/topology_sensitivity/runs/radius5_depth8_compressed/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_compressed_review/topology_sensitivity/runs/radius7_depth8_compressed/run_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_parameter_search/summary/summary_manifest.json",
+    "miscellaneous/older_results/causal_modelling/cosmos_factor1_pilot/inputs/README.md",
+    "miscellaneous/older_results/causal_modelling/factor1_lipid_to_tf_relaxed_regulatory/candidate_audit/dependency_manifest.csv",
+    "miscellaneous/older_results/causal_modelling/factor1_lipid_to_tf_relaxed_regulatory/candidate_audit_score_explanations/dependency_manifest.csv",
+    "miscellaneous/older_results/causal_modelling/factor1_lipid_to_tf_relaxed_regulatory/score_layer_constrained/dependency_manifest.csv",
+    "miscellaneous/older_results/cf453_diet_impact_figure6/panel_manifest.csv",
+    "miscellaneous/older_results/cf453_diet_impact_figure6/provenance_sha256.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/QA/cli_replay/panel_manifest.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/QA/cli_replay/provenance_sha256.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/layout_comparison_20261104/panel_manifest.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/layout_comparison_20261104/provenance_sha256.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/layout_comparison_20261104/retained_original_sha256.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/panel_manifest.csv",
+    "miscellaneous/older_results/cf453_diet_rewiring_figure6/provenance_sha256.csv",
+    "miscellaneous/older_results/cf453_standalone_figure6/QA/fresh_cli/smoke_provenance_sha256.csv",
+    "miscellaneous/older_results/cf453_standalone_figure6/QA/provenance/input_and_audit_script_SHA256.csv",
+    "miscellaneous/older_results/cf453_standalone_figure6/QA/provenance_sha256_at_numerical_export.csv",
+    "miscellaneous/older_results/cf453_standalone_figure6/panel_manifest.csv",
+    "miscellaneous/older_results/cf453_standalone_figure6/provenance_sha256.csv",
+    "miscellaneous/quick_tests/output/wp3_original_cohort_document_update/2026-10-05_Western_diet_and_Cyp2c38_analysis_plan.md",
+    "miscellaneous/quick_tests/output/wp3_original_cohort_document_update/2026-10-14_WP3_WD_crosscohort_robustness.md",
+    "miscellaneous/refactoring/options_MOFA.csv",
+    "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/package_installation_provenance.csv",
+    "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/independent_checks.csv",
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_layouts/bundle_verification.json",
+    "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_layouts/provenance_sha256_at_run.csv",
+})
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\((<[^>]+>|[^\s)]+)(?:\s+[\"'][^\n]*?[\"'])?\)")
 
 
@@ -456,6 +504,21 @@ def main() -> int:
         for line_no, line in enumerate((ROOT/name).read_text(errors="replace").splitlines(), 1):
             for match in ABSOLUTE_LITERAL.finditer(line):
                 absolute.append(dict(file=name, line=line_no, literal=match.group()))
+    personal = []
+    for row in entries:
+        name = row["path"]
+        if name in PERSONAL_HOME_EXCEPTIONS:
+            continue
+        try:
+            text = (ROOT/name).read_text(errors="replace")
+        except OSError:
+            continue
+        for line_no, line in enumerate(text.splitlines(), 1):
+            for match in PERSONAL_HOME_LITERAL.finditer(line):
+                personal.append(dict(file=name, line=line_no, literal=match.group()))
+    stale_exceptions = sorted(
+        name for name in PERSONAL_HOME_EXCEPTIONS
+        if name in candidate and PERSONAL_HOME_LITERAL.search((ROOT/name).read_text(errors="replace")) is None)
     history = {} if args.skip_history else history_sizes()
     checks = [dict(check="No prospective regular Git file exceeds100MiB", passed=not over100),
               dict(check="No local metadata or caches in prospective tree", passed=not local),
@@ -467,6 +530,8 @@ def main() -> int:
               dict(check=f"All {len(TRANSPORT_ROLES)} CSV transports have complete included/hash-verified layers and metadata", passed=transports["complete"]),
               dict(check="All declared active MOON frozen dependencies included with exact hashes", passed=frozen_complete),
               dict(check="All reachable historical blobs below100MiB", passed=not history.get("over_100MiB", [])),
+              dict(check="No personal home-directory literal outside the recorded exceptions", passed=not personal),
+              dict(check="Every recorded personal-path exception still needs to be one", passed=not stale_exceptions),
               dict(check="Git index unchanged by audit", passed=index_before == git("ls-files", "--stage", "-z", binary=True)),
               dict(check="HEAD unchanged by audit", passed=head_before == git("rev-parse", "HEAD").strip())]
     if recovery is not None:
@@ -486,6 +551,8 @@ def main() -> int:
         active_frozen_dependencies=frozen, archive_recovery=recovery, history=history, checks=checks,
         nonshipping_markdown_links=len(links), active_missing_markdown_links=sum(r["active_document"] and r["state"]=="missing" for r in links),
         nonshipping_manifest_references=len(references), machine_specific_source_literals=len(absolute),
+        personal_home_literals=len(personal), personal_home_exceptions=len(PERSONAL_HOME_EXCEPTIONS),
+        stale_personal_home_exceptions=stale_exceptions,
         dependency_files=[p for p in ("DESCRIPTION", "renv.lock", "requirements.txt", "pyproject.toml", "environment.yml") if (ROOT/p).exists()],
         interpretation="Size/cache/input checks are commit gates. Link, manifest and absolute-path ledgers require review; immutable historical provenance and optional private inputs can intentionally be absent from a public clone.")
     output.mkdir(parents=True, exist_ok=True)
@@ -508,6 +575,7 @@ def main() -> int:
     write_csv(output/"nonshipping_markdown_links.csv", links, ["document", "link", "target", "state", "active_document"])
     write_csv(output/"nonshipping_manifest_references.csv", references, ["manifest", "row", "column", "recorded_path", "resolved_path", "state"])
     write_csv(output/"machine_specific_source_literals.csv", absolute, ["file", "line", "literal"])
+    write_csv(output/"personal_home_literals.csv", personal, ["file", "line", "literal"])
     lines = ["# GitHub readiness audit", "", f"Ready for commit review: **{summary['ready_for_review']}**.", "",
              f"Prospective tree: {len(entries):,} files; {summary['candidate_bytes']:,} bytes ({summary['candidate_bytes']/1024**3:.3f} GiB).",
              f"Tracked: {len(tracked):,} paths, {len(present_tracked):,} present; untracked and nonignored: {len(untracked):,}.", "",

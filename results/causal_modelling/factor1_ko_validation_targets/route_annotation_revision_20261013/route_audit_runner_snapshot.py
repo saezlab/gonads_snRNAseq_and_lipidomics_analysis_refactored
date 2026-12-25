@@ -1,6 +1,6 @@
 import csv,json,collections,hashlib,copy
 from pathlib import Path
-ROOT=Path('/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored')
+ROOT=Path('.')
 b=ROOT/'results/causal_modelling/factor1_ko_validation_targets/alternating_prioritization';review=json.load(open(ROOT/'support/cosmos_mouse/factor1_ko_validation_review.json'));pa=json.load(open(b/'path_audit.json'))
 base=ROOT/'results/causal_modelling/factor1_tf_to_lipid_expanded_species';mapping={r['node_id']:r['feature_id']for r in csv.DictReader((base/'inputs/input_mapping.csv').open())};weights={r['feature_id']:float(r['weight'])for r in csv.DictReader((base/'inputs/input_mapping.csv').open())};labels={r['node_id']:r for r in csv.DictReader((base/'inputs/nodes.csv').open())};tf={r['source']:r for r in csv.DictReader((ROOT/review['frozen_tf_activity_file']).open())}
 seed_files={layer:base/('currency_v2_expanded_layers'+('4'if layer=='layers4'else'6')+'_lower_thresholds')/'upstream_input.csv'for layer in ['layers4','layers6']};seeds={layer:{r['source'].removeprefix('Gene__'):float(r['score'])for r in csv.DictReader(fn.open())}for layer,fn in seed_files.items()};assert seeds['layers4']==seeds['layers6'];assert len(seeds['layers4'])==49

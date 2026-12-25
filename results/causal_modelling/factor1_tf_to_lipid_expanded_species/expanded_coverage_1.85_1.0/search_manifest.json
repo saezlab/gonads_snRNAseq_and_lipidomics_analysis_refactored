@@ -1,5 +1,5 @@
 {
-  "fit_reference": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/factor1_tf_to_lipid_expanded_species/expanded_inputs",
+  "fit_reference": "results/causal_modelling/factor1_tf_to_lipid_expanded_species/expanded_inputs",
   "no_rescoring": true,
   "primary": 1.85,
   "secondary": 1,

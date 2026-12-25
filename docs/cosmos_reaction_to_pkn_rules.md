@@ -77,7 +77,7 @@ MOON uses the exported signs as `mor` in recursive `decoupleR::run_ulm()` calls.
 
 The installed function also removes edges **whose source is a supplied downstream observation** before scoring. Observed lipids therefore behave as terminal readouts within this fit; a measured lipid cannot also propagate its value through outgoing substrate-participation edges in that same scoring call.
 
-Verification: installed `cosmosR` version 1.21.2, `body(cosmosR::moon)`; local current source `/Users/dugourd/Documents/cosmosR/R/decoupleRnival.R:35`.
+Verification: installed `cosmosR` version 1.21.2, `body(cosmosR::moon)`; local current source `<home>/Documents/cosmosR/R/decoupleRnival.R:35`.
 
 ## Risks to audit in the expanded rerun
 

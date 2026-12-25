@@ -1681,9 +1681,9 @@
         {
           "name": "Human read/TPM/SOFT files",
           "paths": [
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_gene_reads.txt",
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_gene_tpm_normalized.txt",
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_family.soft.gz"
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_gene_reads.txt",
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_gene_tpm_normalized.txt",
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/bulk/zhou/GSE179250_family.soft.gz"
           ],
           "registry_keys": [],
           "producer": "external",
@@ -1695,7 +1695,7 @@
           "name": "Mouse signature seed and provisioned copy",
           "paths": [
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/hepa_gonad_signature.csv",
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/hepa_gonad_signature.csv"
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/hepa_gonad_signature.csv"
           ],
           "registry_keys": [],
           "producer": "frozen",
@@ -1706,7 +1706,7 @@
         {
           "name": "Full mouse DE table",
           "paths": [
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/male_vs_female_DA_res.csv"
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/data/male_vs_female_DA_res.csv"
           ],
           "registry_keys": [],
           "producer": "external",
@@ -1731,9 +1731,9 @@
         {
           "name": "Analysis output",
           "paths": [
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/adata_processed.h5ad",
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/*.csv",
-            "/home/hd/hd_hd/hd_lx260/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/*.pdf"
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/adata_processed.h5ad",
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/*.csv",
+            "<collaborator home>/sds-hd/sd22b002/projects/sexdifferences_humanliver/results/bulk_manuscript/*.pdf"
           ],
           "registry_keys": [],
           "mode": "external configured output"
