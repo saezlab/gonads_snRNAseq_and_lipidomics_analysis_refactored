@@ -259,22 +259,34 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
 
 ### Local assay panel replay
 
-Workflow 19 also renders 3E, 3I, 5E, S3A, S5C, S7A, S16A–B, S17C, S14A
-and S24C, together with Tables S8 and S21. The S17A run adds the blocked
+Workflow 19 also renders 3E, 3F, 3J, 5E, S3A, S5C, S7A, S10F, S14A, S14D, S16A–B,
+S17C and S24C, together with Tables S8 and S21. The S17A run adds the blocked
 siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
 lists the project-local inputs, overrides and related workflows.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=3E,3I,5E,S3A,S5C,S7A,S16A,S16B,S17C,S14A,S24C \
-  --input=../original_datasets --output=results/runs/workflow19_local_assays_20261208_verified
+S=data/RNA/primary_hepatocytes
+P=data/proteomics/cyp2c38ko/data_analysis_results_V1
+APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=S17A --input=../original_datasets \
-  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/workflow19_sirna_responses_20261208_final
+  --panels=S10F,3E,3F,S14D,3J,5E,S3A,S16A,S16B,S17C,S14A,S24C --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --ko-intensities=$P/Full_dataset_V1.csv --ko-limma=$P/Limma_results_V1.csv \
+  --output=results/runs/local_assay_panels
+
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --panels=S17A --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --output=results/runs/workflow19_sirna_responses
 ```
+
+S5C and S7A also need the Seurat objects `data/RNA/fcg_pseudobulks.rds` and
+`data/RNA/gdx_pseudobulks.rds`, which are not in the published tree.
 
 The [binding-site replay](docs/workflow_plans/19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
 combines public liver ChIP peaks with the FCG hepatocyte contrasts for S6C
@@ -319,7 +331,7 @@ lipidome-wide relative fits as source tables.
 
 ### Published human plasma lipid replay
 
-Workflow 19 rebuilds Table S3b and renders Figure 1J–L and S3B from the
+Workflow 19 rebuilds Table S3b and renders Figure 1J–K and S3B from the
 published Beyene supplements and the 43 FCG mice shared with RNA. The
 [plasma replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
 gives the download commands, contrast columns and matching rules.

@@ -3253,7 +3253,7 @@
             "<assay-input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Limma_results_V1.csv"
           ],
           "producer": "external",
-          "mode": "assays 3I",
+          "mode": "assays 3J",
           "role": "Facility-normalised observed protein levels and nominal p values for the two within-sex KO contrasts.",
           "availability_note": "Use the original P4562 facility exports from the local assay directory."
         },
@@ -3435,7 +3435,7 @@
           "mode": "human"
         },
         {
-          "name": "3E, 3I, 5E, S3A, S5C, S7A, S16A–B, S17C, S17A, S14A, S24C and Tables S8, S20 and S21",
+          "name": "3E, 3F, 3J, 5E, S3A, S5C, S7A, S10F, S14A, S14D, S16A–B, S17A, S17C, S24C and Tables S8, S20 and S21",
           "paths": [
             "<cohort-output>/section/panels/",
             "<cohort-output>/section/source_data/",
@@ -3446,7 +3446,7 @@
           "mode": "assays"
         },
         {
-          "name": "Figure 1J–L and S3B, matched Table S3b, plotted data and input provenance",
+          "name": "Figure 1J–K and S3B, matched Table S3b, plotted data and input provenance",
           "paths": [
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
@@ -3551,7 +3551,7 @@
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma --input=results/runs/beyene_2020 --output=results/runs/beyene_plasma_panels",
-          "effect": "Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J–L and S3B."
+          "effect": "Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J–K and S3B."
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse --input=results/runs/published_mouse_lipidomes_20261208 --output=results/runs/published_mouse_comparison",
@@ -5698,7 +5698,7 @@
       "notes": [
         "Source inputs may be supplied as another results tree with the same section layout using --input-root.",
         "Figure 3A and 5B produce quantitative components. Schematics and the assembled figures have a separate handoff.",
-        "Workflow 19 supplies Figures 1J–L and S3B from the published workbooks and Figure S19B from the executed B1 comparison exports."
+        "Workflow 19 supplies Figures 1J–K and S3B from the published workbooks and Figure S19B from the executed B1 comparison exports."
       ],
       "evidence": [
         "scripts/reports/manuscript_panel_io.R",

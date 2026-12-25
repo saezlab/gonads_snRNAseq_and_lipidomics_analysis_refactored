@@ -370,7 +370,7 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
 ## Local assay replay
 
-`--cohort=assays` replays twelve panels from James's figure scripts using
+`--cohort=assays` replays fifteen panels from James's figure scripts using
 the project-local source files. It exports the panel PDFs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
@@ -378,7 +378,7 @@ The manuscript index determines the output section for each panel and table.
 | Panels | Related workflows | Input and calculation |
 | --- | --- | --- |
 | 3E, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
-| 3I | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
+| 3J | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
 | S3A | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
 | S5C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
 | S7A | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
@@ -422,14 +422,30 @@ section above.
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --input=../original_datasets --output=results/runs/local_assay_panels
+S=data/RNA/primary_hepatocytes
+P=data/proteomics/cyp2c38ko/data_analysis_results_V1
+APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --input=../original_datasets --panels=S17A \
-  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/workflow19_sirna_responses_20261208_final
+  --panels=S10F,3E,3F,S14D,3J,5E,S3A,S16A,S16B,S17C,S14A,S24C --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --ko-intensities=$P/Full_dataset_V1.csv --ko-limma=$P/Limma_results_V1.csv \
+  --output=results/runs/local_assay_panels
+
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
+  --panels=S17A --april=$APRIL \
+  --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
+  --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
+  --output=results/runs/workflow19_sirna_responses
 ```
+
+S5C and S7A also need the Seurat objects `data/RNA/fcg_pseudobulks.rds` and
+`data/RNA/gdx_pseudobulks.rds`, which are not in the published tree.
+The override paths are the tracked copies; `--input=` with the original delivery
+folder does the same where that folder exists. Both commands were run from a clean
+clone on 25 December 2026 and all thirteen panels match the published ones.
 
 S17A includes Table S20b and writes S20a when the CSB334 count file is
 available. Use the [five-round siRNA replay](#sirna-efficiency-across-five-rounds)
