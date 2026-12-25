@@ -127,7 +127,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [S10F](../current_panels.md#figs10f) | [PDF](FigureS10/FigureS10F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10G](../current_panels.md#figs10g) | [PDF](FigureS10/FigureS10G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10H](../current_panels.md#figs10h) | [PDF](FigureS10/FigureS10H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S10I](../current_panels.md#figs10i) | [PDF](FigureS10/FigureS10I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S10I](../current_panels.md#figs10i) | [PDF](FigureS10/FigureS10I.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S10J](../current_panels.md#figs10j) | [PDF](FigureS10/FigureS10J.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S11A](../current_panels.md#figs11a) | [PDF](FigureS11/FigureS11A.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
 | [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |

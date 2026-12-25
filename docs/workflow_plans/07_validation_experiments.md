@@ -235,17 +235,17 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
-mostly downwards and mostly outside the ceramide class (Figure S10K), mirroring its broad
+mostly downwards and mostly outside the ceramide class (Figure S10J), mirroring its broad
 transcriptional response (Figure S14A).
 
-### Chain specificity of the C22:0 response (Figures 3H, S10G, S10I–K and S12C)
+### Chain specificity of the C22:0 response (Figures 3H, S10G, S10I–J and S12C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
 - **3H** (Figure S15F until 18 December 2026; Figure 3G from 18 to 20 December, then split
-  between S10J and S12C; Figure 3G again from 24 December, when James asked for the
+  between S10I (S10J until 25 December 2026) and S12C; Figure 3G again from 24 December, when James asked for the
   18 December panel back; Figure 3H from the evening of 24 December, when Figure 3E was
   split into E and F and every later letter moved up one). Over the 138 N-acyl-resolved
   sphingolipids of the FCG lipidome
@@ -262,24 +262,31 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 - **S12C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **S10I.** The loading is specific: each applied ceramide rises only in its own arm
-  (+2.37, +4.57 and +2.64 log2; q <= 1.1e-4), and off the diagonal no effect exceeds
-  0.26 log2 or reaches significance (q >= 0.19).
+- **No panel** (Figure S10I until 25 December 2026, when James dropped it: "drop"). The
+  loading is specific: each of the four applied ceramides rises only in its own arm
+  (+2.37, +5.31, +4.57 and +2.64 log2; q <= 1.1e-4), and no off-diagonal ceramide effect
+  exceeds 0.26 log2 or reaches significance (q >= 0.19). The applied SM is the one
+  exception in the matrix: it rises in its own arm (+4.56 log2, q = 3.9e-21) and also
+  falls in the C22:0 arm (-0.37 log2, q = 0.0011). Figure 3F now draws the delivery of all
+  four applied ceramides in a main figure and supersedes the panel, and the specificity
+  sentence moves to its legend. The matrix is still computed over every applied species and
+  every arm, written to `applied_species_loading_matrix.csv` and asserted on every run.
 - **No panel.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold
   over vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0. The
   delivery-against-response panel was dropped on 20 December 2026; the numbers are still
   computed and asserted on every run, and stay in `delivery_versus_response.csv` and
   Table S31.
-- **S10J.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+- **S10I** (S10J until 25 December 2026). Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
-- **S10K** (added 25 December 2026). The lipid side of the same arm, drawn beside S10J: one
+- **S10J** (added 25 December 2026 as S10K, relettered the same day). The lipid side of the
+  same arm, drawn beside S10I: one
   dot per changed species, stacked outward from zero, decreased left and increased right,
   with the lipid classes as rows. 238 of the 700 measured species changed, 224 of them
   downwards, across 18 of the 24 classes; 13 of the 238 are in the ceramide class that was
   applied and 225 are outside it, and the three ceramides that rose are the applied C22:0
   species and its two backbone variants. The Results had carried those counts as text alone
-  and cited S10J, which draws no lipids. Per-class counts are in
+  and cited S10I, which draws no lipids. Per-class counts are in
   `c22_lipidome_response_by_class.csv`; all five totals are asserted against
   `lipids_changed_per_treatment.csv` on every run.
 
@@ -287,7 +294,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 are the run of 21 December 2026, before the BMP/PG repair of the CSB334/CSB335 lipid tables
 on 24 December. Counted from `TableS31_lipid_treatment_lipid_effects.csv` as it now stands,
 the arms give C16-Cer 1, C18-Cer 2, **C22-Cer 238 (14 up, 224 down)**, C24-Cer 27 and SM 8,
-against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10K draws the C22
+against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10J draws the C22
 arm's counts from the current table and asserts them against
 `lipids_changed_per_treatment.csv`, so the panel and the saved result cannot drift apart;
 the gene counts, the chain curve and the delivery folds are unchanged either way. The table

@@ -36,8 +36,8 @@
 #
 # Page size. Both panels reserve 80 x 55 mm in assembly.csv. Cairo cuts a PDF page down to whole points,
 # so the drawn page is 226 x 155 pt = 79.74 x 54.68 mm, a quarter of a millimetre inside the reserved
-# box on each axis. Every other panel of Figure S10 lands the same way (S10I is asked for 46 x 62 mm and
-# is 45.86 x 61.74 mm), so nothing has to be repositioned in Illustrator.
+# box on each axis. Every other panel of Figure S10 lands the same way (S10I is asked for 78 x 62 mm and
+# is 77.96 x 61.74 mm), so nothing has to be repositioned in Illustrator.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
