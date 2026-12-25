@@ -384,6 +384,11 @@ rows = [r for r in s19 if r["round"] == "CSB336 (2026-11)"]
 C["KD_CSB336"] = dict(C["KD_ALL"], ds="Primary hepatocyte siRNA, prespecified COSMOS+ designs (Pld1, Pld1+Pld2, Rxra, Cebpb, Pla2g4a), CSB336", pl="Bulk RNA-seq",
                       n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in rows})),
                       total=f"{(len({r['sirna'] for r in rows}) + 1) * int(rows[0]['n_control'])} wells ({len({r['sirna'] for r in rows})} designs + 1 shared control arm)")
+l336 = Counter(r["sirna"] for r in rd("data/metabolomics/enzyme_knockdown/samples_csb336.csv", "CSB336 lipidomics wells"))
+C["KD_CSB336_LIP"] = dict(C["KD_CSB336"], pl="LC-MS/MS lipidomics (primary hepatocytes)",
+                          n=", ".join(sorted({f"{l336['Control']} control / {v} siRNA wells per target" for k, v in l336.items() if k != "Control"})),
+                          total=f"{sum(l336.values())} wells ({len(l336) - 1} designs + 1 shared control arm)",
+                          ev="data/metabolomics/enzyme_knockdown/samples_csb336.csv; Table S19")
 apr_rows = [r for r in s19 if r["round"] == "2025-04-23"]
 C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
                        ds="Primary hepatocyte siRNA, April 2025 round ("
@@ -614,9 +619,10 @@ PANELS = [
  ("S16", "C", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS16C"),
  ("S16", "A", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS16A"),
  ("S16", "B", "KD efficiency of 5 prespecified designs", ["KD_CSB336"], "-", "FigS16B"),
- ("S17", "B", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336"], "-", "FigS17B"),
- ("S17", "C", "Transcript checks of prespecified designs", ["KD_CSB336"], "-", "FigS17C"),
+ ("S17", "B", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS17B"),
+ ("S17", "C", "Transcript checks of the prespecified enzyme designs", ["KD_CSB336"], "-", "FigS17C"),
  ("S17", "D", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS17D"),
+ ("S17", "E", "Rxra knockdown: two phosphatidic acids, and the Rxra and Pld1 transcripts, across the five designs", ["KD_CSB336_LIP", "KD_CSB336"], "24 wells; four replicate sets of six arms", "FigS17E"),
  ("S17", "A", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS17A"),
  ("S14", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS14A"),
  ("S14", "B", "Liver and body weight, hetKO omics mice (Fig 3I-L)", ["KO_PHENO"], S14B_N, "FigS14B"),

@@ -1,6 +1,6 @@
 ### Rxra lowers two phosphatidic acids without touching the Pld1 transcript ###
 #
-# Candidate main-figure panel, drafted 25 December 2026. What it is for.
+# Figure S17E, drafted 25 December 2026 (briefly Figure 3M, moved the same evening). What it is for.
 #
 # The COSMOS network draws the route Rxra -> Pld1 -> PA: Rxra raises the Pld1
 # transcript, phospholipase D1 cuts phosphatidylcholine to phosphatidic acid, and
@@ -60,11 +60,10 @@
 # the one colour the panel uses -- a coloured word, not a key. Red and blue are
 # the paper's animal-sex colours and are not used here.
 #
-# The panel has no letter yet: it is written to results/figure_panels/_candidates/
-# because Figure 3 already runs A-L and where it goes is James's call. When it is
-# taken up it needs an entry in docs/manuscript_index.json, a row in
-# panel_manifest.csv and a row in main_figure_layout.csv; see
-# fcgl_paper/misc/rxra_pa_panel_20261225/REPORT.md for the three rows ready to paste.
+# The default run writes rxra_pa_pld1_specificity.pdf to results/figure_panels/_candidates/,
+# never the published panel. To refresh the panel, copy that PDF to
+# results/figure_panels/FigureS17/FigureS17E.pdf, update its checksum in
+# panel_manifest.csv and rebuild FigureS17.pdf with assemble_supplementary_figures.py.
 #
 # Run from the repository root:
 #   Rscript scripts/reports/rxra_pa_pld1_panel.R [output_dir]

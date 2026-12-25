@@ -22,7 +22,9 @@ export. Adding a pair here is cheap; `export_manifest.csv` lists every tracked
 file the submission export reads, so a new copy is easy to spot.
 """
 
+import csv
 import hashlib
+import json
 import unittest
 from pathlib import Path
 
@@ -67,6 +69,17 @@ class SupplementaryTableCopiesTest(unittest.TestCase):
             "Copy the source over the copy, update its row in "
             "docs/provenance/result_layout_20261120.csv, and record what moved, as "
             "docs/provenance/table_s18_refresh_20261225.md does. " + "; ".join(behind))
+
+    def test_table_s30_lists_exactly_the_indexed_panels(self):
+        # Figure S17E was added to the index on 25 December 2026 and Table S30 was not
+        # regenerated, so its own assertion never ran and the published map lacked the panel.
+        index = json.loads((ROOT / "docs/manuscript_index.json").read_text(encoding="utf-8"))
+        indexed = {(f"Figure {figure}", letter) for figure, letters in index["figures"].items() for letter in letters}
+        with (ROOT / S01 / "supplementary_tables/TableS30.csv").open(encoding="utf-8", newline="") as stream:
+            listed = [(row["Figure"], row["Panel"]) for row in csv.DictReader(stream)
+                      if row["Figure"].startswith("Figure ")]
+        self.assertEqual(len(listed), len(set(listed)), "Table S30 lists a panel twice")
+        self.assertEqual(set(listed), indexed, "Rerun scripts/workflows/30_table_s30.py")
 
 
 if __name__ == "__main__":
