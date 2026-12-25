@@ -523,6 +523,10 @@ cf_check <- function(tables) {
     matched <- matched + sum(!is.na(i))
     worst <- max(worst, max(abs(p$effect[!is.na(i)] - tables[[ct]]$logFC[i[!is.na(i)]])))
   }
+  # Without this, a published table whose lipid names this arm no longer carries gives
+  # max() over an empty vector, so worst stays 0 and the check records a perfect
+  # reproduction over nothing at all.
+  if (!matched) stop("No published CF453 lipid matched this arm; the reproduction check compared nothing.")
   record("CF453 (Figure 6)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
          "all lipids x contrasts", worst, n = matched,
          note = "this script's pipeline arm against cf453_direct_diet/tables/lipid_results.csv")
@@ -553,6 +557,8 @@ ko_check <- function(tables) {
     matched <- matched + sum(!is.na(i))
     worst <- max(worst, max(abs(p$logFC[!is.na(i)] - tables[[ct]]$logFC[i[!is.na(i)]])))
   }
+  # See cf_check: an empty match set would otherwise be recorded as a perfect reproduction.
+  if (!matched) stop("No published Cyp2c38-KO lipid matched this arm; the reproduction check compared nothing.")
   record("Cyp2c38 KO (Figure 3)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
          "all lipids x contrasts", worst, n = matched,
          note = paste("this script's unweighted pipeline arm against the published sex-weighted",
