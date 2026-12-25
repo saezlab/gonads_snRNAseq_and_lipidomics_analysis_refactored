@@ -39,7 +39,7 @@ SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
-CAPTION = {"Figure4I": "SEX AND ZONATION BIAS", "Figure4J": "SEX-INVERTED ZONATION BIAS"}
+CAPTION = {"Figure4I": "SEX AND ZONATION BIAS", "Figure4J": "SEX-DEPENDENT ZONATION BIAS"}   # as in the legend; PI 40:6 is pericentral in females only
 PAGE_W, PAGE_H = 183, 286      # points
 # Printed type is drawn type: the page is in points and FCGL_Fig4.ai links it at 100%. The gene labels on the FISH
 # tiles were 5 pt and the row labels 6 pt, both under the paper's 7-9 pt floor (MSP_TEXT_PT in
