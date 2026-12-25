@@ -414,8 +414,10 @@ msp_cyp_subnetwork <- function(io, paths) {
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
     label = unlist(lines))
   layers <- list(
+    # 0.2 pt, the house weight for a rule, since 25 December 2026: it was 0.3 pt and read heavy beside
+    # the 0.2 pt tile outlines inside it (James, on the same complaint about Figures 4I and 4J, "also 3C").
     ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
-      y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
+      y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.2), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),

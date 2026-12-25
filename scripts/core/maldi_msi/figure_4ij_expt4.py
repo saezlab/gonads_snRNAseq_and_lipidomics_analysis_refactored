@@ -50,7 +50,11 @@ LABEL_PT, CAPTION_PT = 7, 9
 # Until 25 December 2026 it was 0.3 pt, which is 1.25 pixels, so each side was rounded by itself to one pixel or to
 # two: the right side of 4I and the left side of 4J printed twice as thick as the other three. The grid is that of
 # the assembled page, not of this one, so the frame needs the panel's place on it (main_figure_layout.csv).
-PNG_DPI, FRAME_PX = 300, 2
+# One pixel, not two: at two the frame was even but heavy (James, 25 December 2026, "now the borders are too thick.
+# can you go for 0.2 pt?"). One pixel is 0.24 pt, as near 0.2 as this grid allows - 0.2 pt is 0.83 of a pixel and
+# cannot be drawn evenly on all four sides, which is the fault being fixed. It matches the 0.2 pt axis lines of
+# msp_theme to within a fortieth of a point.
+PNG_DPI, FRAME_PX = 300, 1
 FRAME = (0.35, 0.46, 182.38, 285.35)      # left, top, right and bottom of the artwork's frame, in points of this page
 LAYOUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../results/figure_panels/main_figure_layout.csv")
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
