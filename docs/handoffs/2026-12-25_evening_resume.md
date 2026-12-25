@@ -91,7 +91,11 @@ Fig1J 99.7%, Fig2I 104.2%, Fig2J 102.4%, Fig5G 96.4%.
 - **Re-export Table S3c** (491 → 460 rows, new `metabolite_name` and `alignment_id`
   columns) **and Table S19** (new 20th column `ulm_convention`). Note
   `Resubmission/Supp_Tables/` in Dropbox is **empty** — there is no current export to
-  update, so the format is still to be decided.
+  update. **Format decided 25 December: one CSV per table part** (`TableS3a.csv`,
+  `TableS3b.csv`, …), **not** an xlsx workbook, because Excel silently coerces lipid and
+  gene names into dates. Prefer a byte-for-byte copy of each tracked CSV under its export
+  name over re-writing it through pandas; only the two xlsx-sourced tables, S13 and S25,
+  need real conversion. James drops the files into Dropbox himself.
 - **Figure 6D histology** has no deposit and no accession. `data/cohorts/cf453/README.md`
   says the same images appear in the companion CF453 manuscript, so they may belong in that
   study's deposit. Only figure crops exist here; the 40× scans are with the pathology core.
