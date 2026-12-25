@@ -100,7 +100,19 @@ paths occur only inside the frozen engine and are redirected by the zonal adapte
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
 Neg2, Cers6, Elovl3, Elovl6, Scd1 and Sgms1 siRNA, 48 h. 80% of each well was used for
-lipidomics and 20% for the CSB334 RNA-seq of Table S20a / S19. Inputs, delivery hashes
+lipidomics and 20% for the CSB334 RNA-seq of Table S20a / S19.
+
+**Total time in culture, for all six primary-hepatocyte experiments.** The 48 h above is
+the treatment window alone, and reading it as the whole experiment understates how long the
+cells have been out of the liver. The Methods give the full sequence: about 3 h in plating
+medium, then an exchange into William's E and more than 14 h overnight, then the
+perturbation, then harvest 48 h later. That is roughly **65 h, about 2.7 days**, which is
+what James means when he says the hepatocytes have been in culture for 2.5 days -- a figure
+he is often asked about, and the reason Figure S24D exists. Recorded here because this plan
+previously named only the 48 h, so anyone reading it alone would get the shorter number
+(James, 25 December 2026: "i do an overnight step before starting the 48h treatment, hence
+the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
+plating media."). Inputs, delivery hashes
 and the roster are described in
 [`data/metabolomics/enzyme_knockdown/README.md`](../../data/metabolomics/enzyme_knockdown/README.md).
 
