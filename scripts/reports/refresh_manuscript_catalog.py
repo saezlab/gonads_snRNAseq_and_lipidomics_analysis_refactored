@@ -19,8 +19,17 @@ MANUSCRIPT_SPEC = ROOT / "docs/manuscript_index.json"
 WORKFLOW_SPEC = ROOT / "docs/workflow_dependencies.json"
 PANEL_ROOT = ROOT / "results/figure_panels"
 ASSEMBLED_SUPPLEMENT = "full_supp_figures"
+# Rebuilt by their own scripts from the panels here, so they are carried across a refresh rather
+# than regenerated: the supplementary proofs, and the six assembled main figures
+# (scripts/reports/assemble_main_figures.py, 25 December 2026).
+ASSEMBLED = (ASSEMBLED_SUPPLEMENT, "full_main_figures")
 CATALOG = RUNS / "manuscript_catalog.json"
 PANEL_MANIFEST = "panel_manifest.csv"
+# Beside the panels and their manifest: the connector pages of Figures 1 to 4 with their ledger
+# (scripts/reports/figure_connectors.R) and the measured main-figure layout. None is a panel, so
+# none is in panel_manifest.csv, and all are kept when the shelf is rewritten.
+CONNECTOR_MANIFEST = "connector_manifest.csv"
+MAIN_LAYOUT = "main_figure_layout.csv"
 GAP_CATEGORIES = ("missing_computational_results", "external_artwork", "pending_experimental_data")
 
 
@@ -266,6 +275,14 @@ def current_shelf_files(catalog):
             for ref, panel in catalog["panels"].items() for fmt, file in panel["files"].items()}
 
 
+def kept_beside_panels():
+    """The connector pages named in their own ledger: not panels, but part of the shelf."""
+    ledger = PANEL_ROOT / CONNECTOR_MANIFEST
+    if not ledger.is_file():
+        return set()
+    return {Path(row["file"]) for row in read_csv(ledger)}
+
+
 def check_existing_shelf(catalog, files):
     if not PANEL_ROOT.exists() and not PANEL_ROOT.is_symlink():
         return
@@ -278,8 +295,9 @@ def check_existing_shelf(catalog, files):
         raise ValueError(f"Invalid file paths in {manifest}")
     actual = {path.relative_to(PANEL_ROOT) for path in PANEL_ROOT.rglob("*")
               if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"
-              and path.relative_to(PANEL_ROOT).parts[0] != ASSEMBLED_SUPPLEMENT}
-    extra = actual - recorded.keys() - {Path("README.md"), Path(PANEL_MANIFEST)}
+              and path.relative_to(PANEL_ROOT).parts[0] not in ASSEMBLED}
+    extra = (actual - recorded.keys() - kept_beside_panels()
+             - {Path("README.md"), Path(PANEL_MANIFEST), Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT)})
     if extra:
         raise ValueError("The panel folder also contains files outside the manifest: " + ", ".join(map(str, sorted(extra))))
     for path, row in recorded.items():
@@ -306,7 +324,11 @@ def write_shelf(staging, catalog, files):
              "`Figure1/Figure1_connectors.pdf` to `Figure4/Figure4_connectors.pdf`, drawn by",
              "`scripts/reports/figure_connectors.R` ([checksums](connector_manifest.csv)). Each is linked at",
              "100% with its top left corner on the artboard's, below the panels.", "",
-             "[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
+             "`scripts/reports/assemble_main_figures.py` puts the panels, the connector pages and James's",
+             "own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, every panel at",
+             "100%, from the geometry measured in [main_figure_layout.csv](main_figure_layout.csv).", "",
+             "[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)"
+             " · [Full main figures](full_main_figures/README.md)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
     with (staging / PANEL_MANIFEST).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("reference", "format", "file", "sha256"))
@@ -343,9 +365,17 @@ def refresh(catalog):
             try:
                 staged.mkdir()
                 write_shelf(staged, catalog, files)
-                # Assembled supplementary proofs are rebuilt by assemble_supplementary_figures.py; keep them.
-                if (PANEL_ROOT / ASSEMBLED_SUPPLEMENT).is_dir():
-                    shutil.copytree(PANEL_ROOT / ASSEMBLED_SUPPLEMENT, staged / ASSEMBLED_SUPPLEMENT)
+                # Assembled pages are rebuilt by assemble_supplementary_figures.py and
+                # assemble_main_figures.py from the panels; keep them rather than drop them here.
+                for folder in ASSEMBLED:
+                    if (PANEL_ROOT / folder).is_dir():
+                        shutil.copytree(PANEL_ROOT / folder, staged / folder)
+                # The connector pages and their ledger, and the measured main-figure layout, are not
+                # panels and are not rewritten here, so they have to be carried across too.
+                for name in sorted(kept_beside_panels() | {Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT)}):
+                    if (PANEL_ROOT / name).is_file():
+                        (staged / name).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(PANEL_ROOT / name, staged / name)
                 pending.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 if PANEL_ROOT.exists():
                     PANEL_ROOT.rename(previous)

@@ -24,7 +24,7 @@ data/metabolomics/pnpla3ko/samples.csv,Pnpla3 hetKO tissue lipidomics mice,995b6
 data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv,hetKO organ-weight records,0fc6e884a6f29cfbbcdf2d61be3f585db1d1d8013480f2cb2f025619ee9d4eba
 data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv,CSB327 omics sample key (S14B selection),19475138956afb0f324910c93f23a94b0ecfb436dcb4b024fb442d725ce910d8
 data/proteomics/metadata.csv,WT bulk liver TMT proteomics design,7d68175769d827cfc7c40134bf12f0202b92c321caade6b63e00a67fd7f349a1
-docs/manuscript_index.json,panel -> workflow/asset map,abe43a5cde06aa4fe5ad9e512b5c580f22c963b02e374fc35c50cfe79e40c0b1
+docs/manuscript_index.json,panel -> workflow/asset map,d8b58e7fabb625796c62e2f138f744dccd634dfb0f5ebef930bb1dcfd1692bda
 docs/provenance/gh_stat5_public_tables.csv,GH/STAT5 public GEO tables (Workflow 25),65c86ce40e275419245352d9416a626e45c7ac2261553223c5a4fbadf29733df
 results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv,Xenium sex-by-core Xist check (Workflow 10),14ef478dcc83b7ab9e0361b902eb4658d306b36d92473ed8ea490613ae84a607
 results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv,hetKO protein-lipid pairing manifest,73422f5d7ea7996ff9b079aaf042119ca5985d312aa8f44ef44da2e4b143521b
