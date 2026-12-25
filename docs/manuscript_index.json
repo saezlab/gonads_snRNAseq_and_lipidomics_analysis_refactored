@@ -2648,8 +2648,7 @@
       "state": "output",
       "producer": "29",
       "workflows": [
-        "18",
-        "29"
+        "18"
       ],
       "assets": [
         "data/cohorts/fcg/sci_metadata.csv",
