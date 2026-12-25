@@ -146,6 +146,25 @@ cf6_revised_plot_c <- function(data) {
   # box, so vjust = 1 drops the ink just clear of the panel and leaves the baseline below it unused.
   stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
   stopifnot("Figure 6H marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
+  # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the
+  # sex and zone a gene was SELECTED in ("Female PC" ... "Male PP"), so without this the two readings of sex
+  # collide and the panel cannot be decoded from itself: a reader meets "Female PC" over a column and has no
+  # way to know that the upper row is the same genes measured in females and the lower row the same genes
+  # measured in males. The rows were unnamed from 24 December 2026, with the legend carrying it alone;
+  # James reversed that on 25 December once the clash with the column headings was shown to him.
+  # A bare glyph, as in 6J's row labels, not a word: it costs one character of in-panel text per row.
+  # The base sex red and blue of 6F, not one of the four class shades, so it reads as the sex of the
+  # measurement and not as a fifth class; 9 pt as the significance star, because like the star it is the only
+  # thing carrying its variable. The corner is empty ink in both rows, because the leftmost genes are the
+  # strongly pericentral ones and all of their points sit below zero.
+  #
+  # Positioned at -Inf / Inf, not at a data x and y. An infinite position is dropped from the scale's
+  # training, so the glyph lands in the panel corner without widening the x range. Placing it at a real
+  # x (min(column) - .8, the left edge the .8 expansion makes) instead ADDS that value to the scale's
+  # data, so the range grew by 0.8 of a column and every gene in the panel shifted left -- measured at
+  # 600 dpi, 344k pixels moved and the whole panel was compressed, for two glyphs.
+  rows <- data.frame(sex = factor(sexes, sexes), label = c("\u2640", "\u2642"),
+    colour = unname(c(GONADAL_COLORS[["Ovaries"]], GONADAL_COLORS[["Testes"]])))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
   ggplot2::ggplot(lines) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
@@ -156,7 +175,8 @@ cf6_revised_plot_c <- function(data) {
     # significance on its own, so it has to be seen.
     ggplot2::geom_text(data = stars, ggplot2::aes(column, y = limits[1], label = "*"), colour = "black",
       vjust = 1, size = 9, size.unit = "pt", fontface = "bold", family = cf6_revised_font) +
-    # The rows carry no names (James, 24 December 2026); the legend says females are on top.
+    ggplot2::geom_text(data = rows, ggplot2::aes(x = -Inf, y = Inf, label = label, colour = colour),
+      hjust = -.5, vjust = 1.3, size = 9, size.unit = "pt", family = cf6_revised_font) +
     ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_x_continuous(breaks = genes$column, expand = ggplot2::expansion(add = .8),
