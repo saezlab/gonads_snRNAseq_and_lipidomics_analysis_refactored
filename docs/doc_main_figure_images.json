@@ -35,17 +35,17 @@
       "width_pt": 451.2756
     },
     "3": {
-      "height_pt": 524.98,
+      "height_pt": 592.03,
       "legend": "Figure 3: Gonadal sex couples hepatocyte gene expression to lipid content",
-      "objectId": "kix.lrzqpk1bsx91",
+      "objectId": "kix.qfxa3fv0u14f",
       "png": "FCGL_Fig3.png",
       "png_px": [
         2443,
-        2842
+        3205
       ],
-      "png_sha256": "70f06d168eb32a5115dd6d9d4725ebedb2f1c258377d9bd6575e06ab128638e6",
-      "pushed_at": "2026-12-25T20:42:21+01:00",
-      "pushed_revision": "AIABs59hQds5-A2LKzb0xBTRBuEhNhJU8KkntSJg8c2xzDVoABCgtwUV2Zrs63tpO12fyyw4MOm_1adks3CRp9wWMzaD6-pc90h0lQ-XmpGu",
+      "png_sha256": "436115cde10a13b766c8b724f10972c3bb8d1916bd3d5a5b4a292d36999cb7d9",
+      "pushed_at": "2026-12-25T20:58:53+01:00",
+      "pushed_revision": "AIABs59JsShYwRn4neuCGIj_UvIJIlAojomufcP_APxlGF9VkThSkqi0QK-AXtmpKENEZm4jJmdURCeYFgLIafaN95sieGSgavCKPCg6Vorm",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
