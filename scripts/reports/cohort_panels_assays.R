@@ -60,6 +60,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   panel_sections <- stats::setNames(vapply(paste0("Fig", panels), section_for, character(1L)), panels)
   result <- list(panels = list(), tables = list(), provenance = provenance, panel_inputs = panel_inputs,
     panel_sections = panel_sections, table_sections = c(
+      TableS3c_sorted_hepatocyte_lipid_sex_bias = section_for("TableS3"),
       TableS8_hormone_receptor_expression_by_celltype = section_for("TableS8"),
       TableS20a_csb334_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS20b_csb336_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
@@ -89,7 +90,18 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   # path and sits outside the April block.
   if ("3F" %in% panels) result$panels[["3F"]] <- assay_applied_loading_panel()
   if ("3J" %in% panels) result$panels[["3J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
-  if ("S3A" %in% panels) result$panels[["S3A"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
+  if ("S3A" %in% panels) {
+    result$panels[["S3A"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
+    # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to
+    # the FCG lipidome. It used to be written by the S3B block of scripts/figures/figure_s3.R, which
+    # matches by a name rewrite the Workflow 50 crosswalk replaced and ran on the superseded
+    # 1,254-feature FCG matrix; the tracked copy was its 491-row / 388-matched output. The table is
+    # the panel's own data from 25 December 2026, so the table and the published rho cannot drift
+    # apart again. It keeps the old column names and row order and adds two identifier columns;
+    # what a hand-exported copy really has to catch up with is the rows.
+    result$tables$TableS3c_sorted_hepatocyte_lipid_sex_bias <-
+      sorted_lipid_sex_bias_table(result$panels[["S3A"]]$data$sorted_lipid_effects)
+  }
   if ("S5C" %in% panels) {
     receptors <- assay_receptor_panel(paths[["fcg"]])
     result$panels[["S5C"]] <- receptors$panel

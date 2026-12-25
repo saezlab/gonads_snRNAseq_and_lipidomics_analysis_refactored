@@ -141,7 +141,14 @@ assay_sorted_lipid_panel <- function(path, reference) {
   sex <- factor(ifelse(1:10 <= 5L, "male", "female"), levels = c("female", "male"))
   fit <- limma::eBayes(limma::lmFit(pooled, stats::model.matrix(~ sex)))
   effects <- followup_fit_table(fit, "sexmale", "lipid")
-  effects$class <- features$Ontology[match(effects$lipid, features$lipid_name)]
+  # Carry the feature back to the raw export as well as to the crosswalk: the crosswalk name is
+  # what the paper reads a lipid by, but a reader of Table S3c needs the MS-DIAL annotation and the
+  # alignment ID to find the row in RawData_curated_raw.txt and in the Workflow 49 ledger.
+  rows <- match(effects$lipid, features$lipid_name)
+  stopifnot(!anyNA(rows))
+  effects$class <- features$Ontology[rows]
+  effects$metabolite_name <- features[["Metabolite name"]][rows]
+  effects$alignment_id <- as.character(features[["Alignment ID"]][rows])
   # The fit is already keyed by the Workflow 50 crosswalk name (22 Dec 2026, task 30 option 1 and
   # gap B), so the FCG counterpart is a direct name match against the saved FCG matrix. A compound
   # with no FCG peak stays unmatched. Before: name rewrite, then a per-ion ledger lookup.
@@ -181,6 +188,23 @@ assay_sorted_lipid_panel <- function(path, reference) {
   message("Sorted lipids: ", nrow(matrix), " species × ", ncol(matrix), " fractions (",
     paste(utils::head(samples, 4L), collapse = ", "), ")")
   msp_panel(plot, list(points = points, summary = summary, sorted_lipid_effects = effects, roster = roster), 79, 69)
+}
+
+# Table S3c from the Figure S3A fit. The column names and the row order (ascending sorted-hepatocyte
+# p-value) are those the table has carried since it was first tracked, so that a copy already
+# exported by hand differs from this one in its rows and not in how it reads; `logFC` keeps the
+# explicit name it was given there, because the sign of this column is the whole point of the table.
+# `lipid` is now the Workflow 50 crosswalk name, which is also what the FCG match is made on, so
+# `lipid_fcg` repeats it; `metabolite_name` and `alignment_id` are added because the crosswalk name
+# alone no longer identifies the row in the MS-DIAL export.
+sorted_lipid_sex_bias_table <- function(effects) {
+  columns <- c("lipid", "lipid_fcg", "metabolite_name", "alignment_id", "class",
+    "logFC", "t", "P.Value", "adj.P.Val", "fcg_logFC", "fcg_t", "fcg_adj.P.Val")
+  msp_require(effects, columns)
+  table <- effects[order(effects$P.Value), columns]
+  names(table)[names(table) == "logFC"] <- "logFC_male_vs_female"
+  rownames(table) <- NULL
+  table
 }
 
 assay_receptor_panel <- function(path) {

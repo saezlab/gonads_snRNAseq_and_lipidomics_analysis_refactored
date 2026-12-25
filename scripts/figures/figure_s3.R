@@ -360,7 +360,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # beyond +/-20 drawn at +/-20); colour = FCG FDR < 0.05 (blue male-, red
 # female-biased), grey otherwise. Text: Spearman rho and % same direction among
 # FCG-significant lipids.
-# Writes figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv.
+# Writes no table: Table S3c is Workflow 19's, see the note below.
 # NOTE (numbers, computed): 491 sorted lipids, 243 sex-biased at FDR < 0.05;
 # 375 matched to FCG; rho 0.74; of the 252 FCG-significant lipids 87% in the
 # same direction; of the 151 significant in both, 96%; log2FC slope (sorted on
@@ -389,10 +389,12 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 #
 # Two traps this has already sprung, both on 25 December: the superseded
 # per-fraction figure on line 369 is also 0.76, which makes the published
-# overall rho look like a stale per-fraction value when it is not; and
-# TableS3c as committed still has 388 rows, i.e. this section's output from
-# before the deduplication. The table needs regenerating; neither the panel nor
-# the manuscript number depends on it.
+# overall rho look like a stale per-fraction value when it is not; and the
+# tracked TableS3c was still this section's pre-deduplication output, 491 rows
+# of which 388 carried an FCG counterpart. That table is now Workflow 19's, cut
+# from the same fit as the published panel: 460 sorted features (the ones
+# Workflow 49 keeps in negative mode), 368 of them matched. Neither the panel
+# nor any manuscript number ever depended on the stale copy.
 # Classes as Figure 1 (ceramides, hexosylceramides, sphingomyelins, sulfatides
 # and ether PCs female; PI, PE, PC male); exceptions PG (male in sorted cells,
 # flat in FCG) and cardiolipins (weak).
@@ -434,9 +436,14 @@ f_s3b$lipid_fcg <- if ("ID" %in% names(f_s3b)) f_s3b$ID else rownames(f_s3b)
 stopifnot(nrow(f_s3b) == 1069)
 mi_s3b <- match(res_s3b$lipid_fcg, f_s3b$lipid_fcg)
 res_s3b$fcg_logFC <- f_s3b$logFC[mi_s3b]; res_s3b$fcg_t <- f_s3b$t[mi_s3b]; res_s3b$fcg_adj.P.Val <- f_s3b$adj.P.Val[mi_s3b]
-write.csv(res_s3b[order(res_s3b$P.Value), ],
-          fcgl_path("fcgl_paper/figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv"),
-          row.names = FALSE)
+# This section no longer writes Table S3c (25 December 2026). It used to write the tracked
+# TableS3c_sorted_hepatocyte_lipid_sex_bias.csv, so the one supplementary table belonging to the
+# published Figure S3A came from the superseded name-rewrite matching above while the panel came
+# from the crosswalk - and the tracked copy was still the pre-deduplication 491-row / 388-matched
+# output. Workflow 19 (--cohort=assays --panels=S3A) now exports the table from the same fit it
+# draws the panel from; see sorted_lipid_sex_bias_table() in
+# scripts/reports/cohort_panels_assay_reference.R. Leaving the write here would silently overwrite
+# the published table with the legacy matching the next time this script is run.
 j_s3b <- res_s3b[!is.na(res_s3b$fcg_t) & !duplicated(res_s3b$lipid_fcg), ]
 sig_s3b <- j_s3b$fcg_adj.P.Val < 0.05; both_s3b <- sig_s3b & j_s3b$adj.P.Val < 0.05
 rho_s3b <- cor(j_s3b$t, j_s3b$fcg_t, method = "spearman")
