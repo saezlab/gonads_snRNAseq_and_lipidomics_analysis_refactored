@@ -274,6 +274,31 @@ msp_pathway_heatmap <- function(io, paths) {
   msp_panel(p, d, 112, 41)
 }
 
+# Page x, in points, where a value on a plot's x axis falls once the plot is placed in
+# region = c(left, top, width, height) of an msp_page(). Used to hang page furniture on the axis itself
+# instead of on an offset measured off the artwork: the plot is measured as it is drawn - after
+# msp_type_rules(), on a device of the page's own size, so the Arial metrics are the printed ones - and
+# the answer follows the data, so a wider logFC range moves the furniture with the axis. In the gtable the
+# panel is the single null-width column; every other column is a fixed width, so the panel's own width is
+# whatever the region has left over once those are taken off.
+msp_page_x_of_data <- function(plot, region, value, page_width, page_height) {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = msp_page_mm(page_width) / 25.4, height = msp_page_mm(page_height) / 25.4,
+    family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  drawn <- msp_type_rules(plot)
+  g <- ggplot2::ggplotGrob(drawn)
+  panel <- g$layout[g$layout$name == "panel", ]
+  elastic <- which(grid::unitType(g$widths) == "null")
+  stopifnot(nrow(panel) == 1L, panel$l == panel$r, length(elastic) == 1L, elastic == panel$l)
+  fixed <- vapply(seq_along(g$widths), function(i) if (i == elastic) 0 else
+    grid::convertWidth(g$widths[i], "bigpts", valueOnly = TRUE), numeric(1L))
+  inner <- region[3L] - sum(fixed)
+  range <- ggplot2::ggplot_build(drawn)$layout$panel_params[[1L]]$x.range
+  stopifnot(inner > 0, range[2L] > range[1L])
+  region[1L] + sum(fixed[seq_len(panel$l - 1L)]) + inner * (value - range[1L]) / (range[2L] - range[1L])
+}
+
 msp_xenium <- function(panel, io, paths) {
   sex_file <- file.path(dirname(paths$xenium), "Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx")
   sex <- io$sheet(sex_file, "All_Hepatocytes_Sex")
@@ -389,8 +414,26 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   # The heading names the assay, 12 pt bold like SCI-RNA-SEQ over 4C; the plot keeps the 181 x 172 pt of its own page.
-  heading <- msp_page_text("XENIUM", 67.17, 10.51, 12, face = "bold")
-  msp_panel(msp_page(181, 194, list(heading), p, c(0, 22, 181, 172)), d, msp_page_mm(181), msp_page_mm(194), "transparent")
+  # James, 25 December 2026: "in 4D I want XENIUM centred above the x axis 0". The centre comes from the plot's
+  # own x scale rather than from an offset measured off today's artwork, so a change in the logFC range carries
+  # the heading along with the axis instead of leaving it behind. The baseline, size and weight are untouched.
+  page_width <- 181
+  page_height <- 194
+  region <- c(0, 22, 181, 172)
+  centre <- msp_page_x_of_data(p, region, 0, page_width, page_height)
+  # string_width() rounds to whole device pixels, which at the default res = 72 is a whole point; asking at a
+  # hundred times that resolution gives Arial Bold's true advance for XENIUM at 12 pt (46.67 pt, not 47).
+  heading_width <- systemfonts::string_width("XENIUM", family = manuscript_panel_font, size = 12,
+    weight = "bold", res = 7200) / 100
+  heading_hjust <- .5
+  # Where the heading is actually drawn: the anchor less hjust of its own width, out to its full width.
+  edges <- centre - heading_hjust * heading_width + c(0, heading_width)
+  stopifnot(
+    "Figure 4D's XENIUM heading is centred on the zero of its zonation axis" = abs(mean(edges) - centre) < .05,
+    "Figure 4D's XENIUM heading stays on the page" = edges[1L] > 0 && edges[2L] < page_width)
+  heading <- msp_page_text("XENIUM", centre, 10.51, 12, face = "bold", hjust = heading_hjust)
+  msp_panel(msp_page(page_width, page_height, list(heading), p, region), d,
+    msp_page_mm(page_width), msp_page_mm(page_height), "transparent")
 }
 
 msp_expression <- function(panel, io, paths) {
