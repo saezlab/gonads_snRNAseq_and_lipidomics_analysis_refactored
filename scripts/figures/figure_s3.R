@@ -368,6 +368,31 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # On the superseded 1,254-feature FCG matrix these were 388 matched, 258
 # FCG-significant, 156 significant in both, slope 1.01, per fraction 0.76 / 0.71;
 # the sorted-hepatocyte side (491, 243) is unchanged.
+#
+# NOT THE PUBLISHED PANEL (note added 25 December 2026). The manuscript's Figure
+# S3A is drawn by assay_sorted_lipid_panel() in
+# scripts/reports/cohort_panels_assay_reference.R, registered as "S3A" in
+# cohort_panels_assays.R - the canonical renderer, as scripts/figures/README.md
+# says. It prints "Spearman rho = 0.76 - 368 matched lipids / 87% agree in
+# direction among 252 FCG BH-significant lipids", and re-running it on 25
+# December reproduced that string exactly, so the committed
+# results/figure_panels/FigureS3/FigureS3A.pdf is current.
+#
+# The 375 / rho 0.74 above are this section's own numbers and are NOT the
+# published ones. Both sections now read the same 1,069-feature matrix; they
+# differ in how a sorted feature is matched to an FCG one. The canonical
+# renderer matches through the Workflow 49 feature ledger and the Workflow 50
+# crosswalk - "which feature is which compound is Workflow 49's decision, not a
+# name match". This section still does the name rewrite that the crosswalk
+# replaced, which is why it matches seven more lipids and lands on a slightly
+# different rho. The matrix is current here; the matching method is not.
+#
+# Two traps this has already sprung, both on 25 December: the superseded
+# per-fraction figure on line 369 is also 0.76, which makes the published
+# overall rho look like a stale per-fraction value when it is not; and
+# TableS3c as committed still has 388 rows, i.e. this section's output from
+# before the deduplication. The table needs regenerating; neither the panel nor
+# the manuscript number depends on it.
 # Classes as Figure 1 (ceramides, hexosylceramides, sphingomyelins, sulfatides
 # and ether PCs female; PI, PE, PC male); exceptions PG (male in sorted cells,
 # flat in FCG) and cardiolipins (weak).
