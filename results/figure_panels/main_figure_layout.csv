@@ -36,7 +36,6 @@ figure,kind,reference,file,left_pt,top_pt,width_pt,height_pt,scale,artwork_scale
 3,panel,Fig3J,Figure3/Figure3J.pdf,42.5214,575.8486,124.0,119.0,1.0,1.0,J,15.0143,582.7122,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
 3,panel,Fig3K,Figure3/Figure3K.pdf,212.7327,476.0604,194.0,220.0,1.0,1.0,K,217.0583,482.5122,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
 3,panel,Fig3L,Figure3/Figure3L.pdf,411.2853,476.0604,194.0,220.0,1.0,1.0,L,414.2303,482.5122,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
-3,panel,Fig3M,Figure3/Figure3M.pdf,34.0,698.0,560.0,84.0,1.0,1.0,M,14.0183,710.4,Arial Bold,12.0,"the empty band below J-L, measured 2026-12-25; nothing else moves"
 4,connectors,Fig4_connectors,Figure4/Figure4_connectors.pdf,0.0,0.0,612.0,792.0,1.0,1.0,,,,,,"FCGL_Fig4.ai, artboard origin (figure_connectors.R)"
 4,panel,Fig4A,Figure4/Figure4A.pdf,11.103,34.1892,188.0,193.0,1.0,1.0,A,14.6309,19.9814,Arial Bold,12.0,"FCGL_Fig4.ai link, measured 2026-12-25"
 4,panel,Fig4B,Figure4/Figure4B.pdf,219.9732,11.2834,152.0,223.0,1.0,1.0,B,211.2173,20.0013,Arial Bold,12.0,"FCGL_Fig4.ai link, measured 2026-12-25"

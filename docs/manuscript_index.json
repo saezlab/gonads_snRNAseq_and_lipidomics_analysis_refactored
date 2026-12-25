@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJKLM",
+    "3": "ABCDEFGHIJKL",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEFG",
     "6": "ABCDEFGHIJK",
@@ -23,7 +23,7 @@
     "S14": "ABCDE",
     "S15": "AB",
     "S16": "ABC",
-    "S17": "ABCD",
+    "S17": "ABCDE",
     "S18": "ABCD",
     "S19": "ABCDE",
     "S20": "AB",
@@ -804,7 +804,7 @@
     },
     {
       "refs": [
-        "Fig3M"
+        "FigS17E"
       ],
       "sections": [
         "03"
@@ -822,7 +822,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_rxra_pa_pld1_panel_points.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "Added 25 December 2026, James: \"the Rxra→Pld1 validated link seems like a cool thing to showcase in fig3 if possible\", then \"yes pls draft a panel\". The link is not validated, and the panel says so: the Rxra arm lowers both annotated phosphatidic acids of the modelled route further than any other arm - PA(16:0_18:2) −0.9025, BH 2.41e−6, and PA(18:1_18:2) −0.7606, BH 7.30e−5, both prespecified and both specific against the other arms - while leaving the Pld1 transcript on the zero line (+0.1214, BH 0.200). The two Pld1 siRNA arms in the same 24 wells put that transcript at −2.82 and −2.45, which is the positive control that makes the null interpretable, and the Rxra→Pld1 edge of Figure S15B is accordingly marked unsupported. Four columns by five arms; the two lipid columns share a scale and the two transcript columns another. Lipids and transcripts come from the same wells, which the script asserts, as it does the 21 arm-specific phosphatidic acid responses at FDR < 0.05. Drawn at 560 x 84 pt into the empty band below J-L; nothing else on the page moved."
+      "note": "Added 25 December 2026, James: \"the Rxra→Pld1 validated link seems like a cool thing to showcase in fig3 if possible\", then \"yes pls draft a panel\". It went into Figure 3 as panel M that evening and moved here the same evening: \"fig 3 is too big. please move M to the Supp, if its not redundant with whats already there.\" It is not. Figure S17C checks one predicted transcript per prespecified design - Pld2 after Pld1, Ptgs2 after Pla2g4a, Pld1 after Rxra or Cebpb - and this panel expands only the third of those three blocks, adding the two lipids the design was about and the two Pld1 siRNA arms that make the null interpretable.\n\nThe link is not validated, and the panel is drawn so a reader sees that without the legend. The Rxra arm lowers both annotated phosphatidic acids of the modelled route further than any other arm - PA(16:0_18:2) −0.9025, BH 2.41e−06, and PA(18:1_18:2) −0.7606, BH 7.30e−05, both prespecified and both specific against the other arms - while leaving the Pld1 transcript on the zero line (+0.1214, BH 0.200). The two Pld1 siRNA arms in the same 24 wells put that transcript at −2.82 and −2.45, which is the positive control that makes the null interpretable and the reason the Rxra→Pld1 edge of Figure S15B is marked unsupported. Four columns by five arms; the two lipid columns share a scale and the two transcript columns another. Lipids and transcripts come from the same wells, which the script asserts, as it does the 21 arm-specific phosphatidic acid responses at FDR < 0.05. 560 x 84 pt, within the 578 pt text block of a supplementary page, so it is placed at 100%."
     },
     {
       "refs": [

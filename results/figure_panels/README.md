@@ -59,7 +59,6 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3K](../current_panels.md#fig3k) | [PDF](Figure3/Figure3K.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3L](../current_panels.md#fig3l) | [PDF](Figure3/Figure3L.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3M](../current_panels.md#fig3m) | [PDF](Figure3/Figure3M.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -165,6 +164,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S17B](../current_panels.md#figs17b) | [PDF](FigureS17/FigureS17B.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S17C](../current_panels.md#figs17c) | [PDF](FigureS17/FigureS17C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S17D](../current_panels.md#figs17d) | [PDF](FigureS17/FigureS17D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S17E](../current_panels.md#figs17e) | [PDF](FigureS17/FigureS17E.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18B](../current_panels.md#figs18b) | [PDF](FigureS18/FigureS18B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18C](../current_panels.md#figs18c) | [PDF](FigureS18/FigureS18C.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
