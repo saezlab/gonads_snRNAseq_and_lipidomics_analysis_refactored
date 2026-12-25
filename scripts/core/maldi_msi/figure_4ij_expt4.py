@@ -46,6 +46,13 @@ PAGE_W, PAGE_H = 183, 286      # points
 # scripts/reports/manuscript_panel_io.R); they are now 7 pt, the floor. The caption and the sex symbols stay at
 # 9 pt, the ceiling. Nothing moves: the tiles keep their place from the hard-coded margins below.
 LABEL_PT, CAPTION_PT = 7, 9
+# The frame is a whole number of pixels thick and sits on the pixel grid of the 300 dpi PNG the manuscript carries.
+# Until 25 December 2026 it was 0.3 pt, which is 1.25 pixels, so each side was rounded by itself to one pixel or to
+# two: the right side of 4I and the left side of 4J printed twice as thick as the other three. The grid is that of
+# the assembled page, not of this one, so the frame needs the panel's place on it (main_figure_layout.csv).
+PNG_DPI, FRAME_PX = 300, 2
+FRAME = (0.35, 0.46, 182.38, 285.35)      # left, top, right and bottom of the artwork's frame, in points of this page
+LAYOUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../results/figure_panels/main_figure_layout.csv")
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": LABEL_PT, "pdf.fonttype": 42})
 
@@ -80,6 +87,21 @@ def lipid_tile(core, name):
     grey = 1 - np.clip(values / lipid_limits[name], 0, 1)
     grey[~d[f"core_{core}"]] = 1
     return grey
+
+
+def frame_on_pixels(panel):
+    """The artwork's frame, each side moved by under half a pixel so that its stroke covers whole pixels."""
+    with open(LAYOUT, encoding="utf-8", newline="") as f:
+        place, = [r for r in csv.DictReader(f) if r["file"] == f"Figure4/{panel}.pdf"]
+    pixel = 72 / PNG_DPI
+    half = FRAME_PX * pixel / 2
+    sides = []
+    for side, origin in zip(FRAME, (float(place["left_pt"]), float(place["top_pt"])) * 2):
+        sides.append(round((origin + side - half) / pixel) * pixel + half - origin)
+    left, top, right, bottom = sides
+    assert half <= left and half <= top and right <= PAGE_W - half and bottom <= PAGE_H - half, \
+        f"the frame of {panel} runs off its page"
+    return left, top, right, bottom
 
 
 def check_labels_fit(fig, axes):
@@ -156,8 +178,10 @@ for panel, lipids in PANELS.items():
     # The tiles keep the size and the place they had on the former page of 187.2 x 259.2 pt.
     plt.subplots_adjust(wspace=0.04, hspace=0.04, left=27.44 / PAGE_W, right=173.46 / PAGE_W, top=1 - 17.96 / PAGE_H,
                         bottom=1 - 261.61 / PAGE_H)
-    fig.add_artist(plt.Rectangle((0.35 / PAGE_W, 1 - 285.35 / PAGE_H), 182.03 / PAGE_W, 284.89 / PAGE_H, fill=False,
-                                 edgecolor="black", linewidth=0.3, joinstyle="miter", transform=fig.transFigure))
+    left, top, right, bottom = frame_on_pixels(panel)
+    fig.add_artist(plt.Rectangle((left / PAGE_W, 1 - bottom / PAGE_H), (right - left) / PAGE_W, (bottom - top) / PAGE_H,
+                                 fill=False, edgecolor="black", linewidth=FRAME_PX * 72 / PNG_DPI, joinstyle="miter",
+                                 transform=fig.transFigure))
     fig.text(91.37 / PAGE_W, 1 - 276.6 / PAGE_H, CAPTION[panel], fontsize=CAPTION_PT, ha="center", va="baseline")
     check_labels_fit(fig, axes)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
