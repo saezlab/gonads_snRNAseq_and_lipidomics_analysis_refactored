@@ -174,10 +174,10 @@ sides: BMP, CE, Cer, DG, FA, HexCer, LPC, LPE, PA, PC, PE, PI, PS, SM, ST, TG.
 
 | quantity | estimate | 95% CI | p |
 | --- | --- | --- | --- |
-| Spearman ρ across classes, Steatosis − Normal | 0.174 | −0.370 to 0.642 | 0.520 |
+| Spearman ρ across classes, Steatosis − Normal | 0.221 | −0.325 to 0.652 | 0.412 |
 | sign concordance across classes | 0.500 (8 of 16) | 0.247 to 0.753 | 1.000 |
 
-**Not supported** (BH q = 0.520). The scatter
+**Not supported** (BH q = 0.412). The scatter
 ([`panels/Task14B_lipid_classes.pdf`](panels/Task14B_lipid_classes.pdf)) shows
 why the rank test is flat while the biology is not entirely absent: the three
 storage-lipid classes agree well and strongly — CE (mouse +7.22, human +1.10),
@@ -202,20 +202,24 @@ per-species fits:
 | --- | --- | --- | --- | --- |
 | S1 | anchor ρ, within-sex mouse diet vs within-sex human steatosis, women (14 samples) | 0.013 | −0.143 to 0.155 | 0.858 |
 | S1 | the same, men (26 samples) | 0.150 | 0.003 to 0.293 | 0.034 |
-| S1 | class ρ, women | 0.147 | −0.381 to 0.626 | 0.587 |
-| S1 | class ρ, men (14 classes) | 0.125 | −0.456 to 0.576 | 0.670 |
+| S1 | class ρ, women | 0.162 | −0.384 to 0.648 | 0.550 |
+| S1 | class ρ, men (14 classes) | 0.187 | −0.422 to 0.643 | 0.523 |
 | S2 | anchor ρ, mouse diet vs human disease ladder, 59 samples | −0.024 | −0.171 to 0.129 | 0.740 |
 | S2 | sign concordance, the same | 0.493 | 0.421 to 0.564 | 0.888 |
 | S3 | ρ, Figure 6J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
-| S5 | class ρ, NASH − Normal | 0.156 | −0.478 to 0.639 | 0.564 |
+| S5 | class ρ, NASH − Normal | 0.191 | −0.464 to 0.700 | 0.478 |
 | S5 | sign concordance, NASH − Normal | 0.688 (11 of 16) | 0.413 to 0.890 | 0.210 |
-| S5 | class ρ, Cirrhosis − Normal | **−0.691** | −0.868 to −0.358 | 0.003 |
+| S5 | class ρ, Cirrhosis − Normal | **−0.721** | −0.878 to −0.364 | 0.002 |
 
 The cirrhosis contrast is the only secondary with a large, interval-excluding
 estimate, and it points the **wrong way**: the lipid classes the mouse Western
 diet raises are the ones human cirrhotic liver lowers. It is reported because
 the rules say report every result, not because it should be used; it is one of
 ten secondaries and carries no decision.
+
+> The five lipid-class correlations above were recomputed on 25 December 2026, after the
+> 22 December lipid deduplication moved the mouse side from 295 to 248 triglyceride species.
+> The previous values were 0.174, 0.147, 0.125, 0.156 and −0.691. No verdict changes.
 
 ## Post-hoc, declared in plan section 9 (no decision)
 
