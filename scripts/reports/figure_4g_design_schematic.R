@@ -83,8 +83,10 @@ FIG4G_COUNT <- c(x = 47.211, baseline = 539.000)          # the new line under t
 
 # The two machines, each where FCGL_Fig4.ai puts it. The positions are the placement matrices of the
 # artwork's own rasters, converted to the artboard's top-left origin, so every number below can be read
-# straight off the .ai: the MALDI source [16.1293 0 0 28.6165 79.2595 259.8756] and the imager
-# [17.3446 0 0 18.5296 121.6304 264.9135], with y = 792 - (f + d) for the top edge of a 792 pt page.
+# straight off the .ai: the MALDI source [16.1293 -0.0111 0.0197 28.6165 79.2595 259.8756] and the imager
+# [17.3446 0 0 18.5296 121.6304 264.9135], with y = 792 - (f + d) for the top edge of a 792 pt page. The
+# MALDI source's b and c are a rotation of 0.04 degrees, which is James's hand on the artboard rather than
+# anything meant; it is dropped and the picture is set square, which moves no corner by 0.02 pt.
 # These are James's own placements and are kept: each picture sits a little left of the centre of the word
 # over it, the MALDI source by 1.36 pt and the imager by 1.08 pt, and that is his layout, not an error to
 # tidy. Both fall inside the existing 143 x 52 pt page, so the page does not change and the link updates
