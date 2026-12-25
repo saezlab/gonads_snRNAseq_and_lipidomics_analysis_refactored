@@ -238,26 +238,38 @@ manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the li
 mostly downwards and mostly outside the ceramide class, mirroring its broad transcriptional
 response (Figure S14A).
 
-### Chain specificity of the C22:0 response (Figures 3G, S10G, S10I–J and S12C)
+### Chain specificity of the C22:0 response (Figures 3H, S10G, S10I–J and S12C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
-- **3G** (Figure S15F until 18 December 2026; Figure 3G from 18 to 20 December, then split
-  between S10J and S12C, and Figure 3G again from 24 December, when James asked for the
-  18 December panel back). Over the 138 N-acyl-resolved sphingolipids of the FCG lipidome
+- **3H** (Figure S15F until 18 December 2026; Figure 3G from 18 to 20 December, then split
+  between S10J and S12C; Figure 3G again from 24 December, when James asked for the
+  18 December panel back; Figure 3H from the evening of 24 December, when Figure 3E was
+  split into E and F and every later letter moved up one). Over the 138 N-acyl-resolved
+  sphingolipids of the FCG lipidome
   (chain rule as `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S15),
-  C22 is the only N-acyl length whose median gonadal t is positive (+4.93, n = 23); every
-  other length with n >= 3 is female-biased. C22 is also the only applied chain that
+  C22 is the only N-acyl length with a clear male bias (median gonadal t +4.93, n = 23);
+  C20 is marginally positive (+0.44, n = 8) and every other length with n >= 3 is
+  female-biased, as `fcg_sex_effect_by_nacyl_chain.csv` and the panel caption both record.
+  C22 is also the only applied chain that
   changed transcription: 1,726 genes against 2 for C16:0, 0 for C18:0 and 0 for C24:1. The
-  panel prints the range of delivery across the four arms, which is the control that keeps
-  those three zeros from being read as three failed treatments.
-- **S14C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
-  male-biased at t = 8.54 (q = 7.2e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
+  range of delivery across the four arms was printed on the panel from 24 December and cut
+  on 25 December (James: "3g drop the delivery 5-40x in every arm"); the control it carried
+  is now made in the Results from Table S31 alone, and is what keeps those three zeros from
+  being read as three failed treatments.
+- **S12C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+  male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **S10I.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold over
-  vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0.
+- **S10I.** The loading is specific: each applied ceramide rises only in its own arm
+  (+2.37, +4.57 and +2.64 log2; q <= 1.1e-4), and off the diagonal no effect exceeds
+  0.26 log2 or reaches significance (q >= 0.19).
+- **No panel.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold
+  over vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0. The
+  delivery-against-response panel was dropped on 20 December 2026; the numbers are still
+  computed and asserted on every run, and stay in `delivery_versus_response.csv` and
+  Table S31.
 - **S10J.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
