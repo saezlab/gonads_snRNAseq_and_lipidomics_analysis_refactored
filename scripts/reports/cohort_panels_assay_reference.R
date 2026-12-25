@@ -1,14 +1,30 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
 # fold_gene = TRUE (single-gene panels such as 6E; James, 18 Dec 2026): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
-assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE, fold_gene = FALSE) {
-  p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value), sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
+# `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
+# panel but Figure 3F uses and which leaves this function's geometry exactly as it was. Figure 3F
+# scales to the MINIMUM instead (James, 25 December 2026: "min-normalised instead of
+# max-normalised"), because its perturbation raises the measurement rather than lowering it -
+# dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
+# onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
+# expressed as fractions of `top` rather than of 1.
+assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE,
+                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top) {
+  # A label already written as a bound keeps that form. The alternative for Figure 3F would be its
+  # exact blocked-limma FDR, 1.3e-18, which can only be set in a panel as a plotmath exponent, and
+  # Illustrator opens plotmath as loose pieces - these panels are linked artwork, not images. The
+  # exact FDR is given in the legend, where there is room to say what it is a test of.
+  bound <- grepl("^p <", tests$label)
+  p_label <- ifelse(bound, sprintf('italic(p) < "%s"', sub("^p < ", "", tests$label)),
+    ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
+      sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label))))
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, scaled, fill = facet)) +
     ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
-    msp_box_bracket(tests$facet, p_label, y = 1.14, drop = .04, size = if (any(tests$p_value < .001)) 6.2 else 7) +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
-    ggplot2::coord_cartesian(ylim = c(0, 1.3), clip = "off") +
+    msp_box_bracket(tests$facet, p_label, y = 1.14 * top, drop = .04 * top,
+      size = if (any(tests$p_value < .001 & !bound)) 6.2 else 7) +
+    ggplot2::scale_y_continuous(breaks = breaks, labels = msp_sparse_labels(range(breaks))) +
+    ggplot2::coord_cartesian(ylim = c(0, 1.3 * top), clip = "off") +
     ggplot2::labs(x = NULL, y = axis_title) + msp_theme() + msp_box_format(colours, italic)
   if (fold_gene) {
     stopifnot(length(colours) == 1L)

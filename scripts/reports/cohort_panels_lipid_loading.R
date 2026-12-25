@@ -11,21 +11,24 @@
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well) and the saved
 # Workflow 07 uptake table, which supplies the blocked limma fold change and FDR. Nothing is
-# refitted here. Wells of one replicate set are joined by a line, so the within-set comparison
-# the model makes is visible, and every well is a point: this panel has no bar.
+# refitted here, and every well is drawn.
 #
-# Greyscale throughout; red and blue are reserved for female and male.
+# The panel is blue, which in this paper means male: the species it measures, Cer 18:1;O2/22:0, is
+# the male-biased one in the FCG mice (James, 25 December 2026). That is the only colour in it.
 
 # The applied species of each arm, by canonical name, as applied_species_uptake.csv records it.
 # Looked up by name rather than by taking the top mover, so a mislabelled arm fails here instead
 # of being confirmed.
 LOADING_ARMS <- c("C22-Cer" = "Cer 18:1;O2/22:0")
 
-# The two groups are named as the knockdown half beside them names its own, "Ctrl" against the
-# perturbation, so the halves read in parallel and the labels fit a 30 mm panel. Which ceramide was
-# applied is on the y-axis title and in the legend; spelling it out under the axis as well put the
-# two tick labels on top of each other.
-assay_applied_loading <- function(arm = "C22-Cer", label = "Cer", gene_title = "Cer 22:0") {
+# The two groups are named as the knockdown panel beside them names its own, "Ctrl" against the
+# perturbation, so the two read in parallel and the labels fit a 30 mm panel. Bare "Cer" named a
+# lipid CLASS where Figure 3E's "KD" names a MANIPULATION (James, 25 December 2026: "come up with a
+# better Cer group name than Cer... analogous to KD"). "+Cer" names the manipulation - ceramide
+# added - and cannot be read as a class because of the sign. It is four characters, so the two tick
+# labels still fit. Which ceramide was applied is on the y-axis title and in the legend; spelling it
+# out under the axis as well put the two tick labels on top of each other.
+assay_applied_loading <- function(arm = "C22-Cer", label = "+Cer", species = "Cer 22:0") {
   stopifnot(arm %in% names(LOADING_ARMS))
   lipids <- lipid_intake_wf49("lipid_treatment_csb335_exp3_20261113")
   row <- lipids[lipids$workflow49_lipid == LOADING_ARMS[[arm]], , drop = FALSE]
@@ -40,36 +43,52 @@ assay_applied_loading <- function(arm = "C22-Cer", label = "Cer", gene_title = "
   points$value <- as.numeric(row[1L, points$sample_id]) * 1e3
   stopifnot("Expected four vehicle and four treated wells" = nrow(points) == 8L,
     all(table(points$treatment) == 4L), !anyNA(points$value), all(points$value > 0))
-  points$arm <- factor(ifelse(points$treatment == "VO", "Ctrl", label), levels = c("Ctrl", label))
+  points$group <- factor(ifelse(points$treatment == "VO", "Ctrl", label), levels = c("Ctrl", label))
+  points$facet <- factor(species, levels = species)
+  # Min-normalised, not max-normalised (James, 25 December 2026). Figure 3E's perturbation takes its
+  # measurement DOWN, so dividing by the maximum puts the control at 1 and the knockdown below it.
+  # This perturbation takes its measurement UP: dividing by the maximum would put the applied
+  # ceramide at 1 and press all four vehicle wells onto the axis. Dividing by the minimum is the
+  # mirror image - the vehicle wells sit at 1 and the loading is read upwards from them - so the two
+  # panels show the same thing in the same way, each in its own direction.
+  stopifnot("A well of the loading panel is not above zero" = min(points$value) > 0)
+  points$scaled <- points$value / min(points$value)
 
   uptake <- utils::read.csv(file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
     "in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv"))
   stats <- uptake[uptake$treatment == arm, ]
   stopifnot(nrow(stats) == 1L, isTRUE(stats$detected), !isTRUE(stats$tentative))
-  # The panel prints the fold change only. The FDR is 1.3e-18 on four wells of one hepatocyte
-  # preparation; it belongs in the legend, where it can be said what it is a test of, and not
-  # inside a 30 mm panel (James, on in-panel text: less of it).
-  measured <- mean(points$value[points$arm != "Ctrl"]) / mean(points$value[points$arm == "Ctrl"])
-  stopifnot("The printed fold change does not match the fitted one" =
+  # The panel used to print the fold change; from 25 December 2026 it prints the significance
+  # instead (James: "for 3F show a pvalue instead of fold"), which is what Figure 3E prints and is
+  # the reason the two now read as one measurement made twice. The test is not refitted here: it is
+  # the blocked limma FDR that Workflow 07 saved, across the replicate sets, which is the test the
+  # manuscript makes of this comparison. A Wilcoxon on the plotted wells, as Figure 3E runs, cannot
+  # go below p = 0.029 with four against four and would understate it by sixteen orders of
+  # magnitude. It is printed as a bound because the exact value, 1.3e-18, would need a plotmath
+  # exponent in the panel; the legend carries the exact FDR and says what it is a test of.
+  stopifnot("The applied-ceramide FDR is no longer below the bound the panel prints" =
+    stats$adj.P.Val < .001)
+  # The fold change is no longer drawn, but it is still checked against the wells: it is how we know
+  # the saved fit and the plotted data are the same measurement.
+  measured <- mean(points$value[points$group != "Ctrl"]) / mean(points$value[points$group == "Ctrl"])
+  stopifnot("The fitted fold change does not match the plotted wells" =
     abs(measured - stats$fold_change) / stats$fold_change < 0.05)
 
-  means <- stats::aggregate(value ~ arm, points, mean)
-  ymax <- max(points$value) * 1.22
-  plot <- ggplot2::ggplot(points, ggplot2::aes(arm, value)) +
-    ggplot2::geom_line(ggplot2::aes(group = replicate_block), colour = "grey60",
-      linewidth = msp_pt_to_linewidth(0.5)) +
-    ggplot2::geom_errorbar(data = means, ggplot2::aes(ymin = value, ymax = value), width = .45,
-      colour = "black", linewidth = msp_pt_to_linewidth(0.75)) +
-    ggplot2::geom_point(size = 1.4, shape = 21, fill = "white", colour = "black", stroke = .35) +
-    ggplot2::annotate("text", x = 1.5, y = ymax, label = sprintf("%.1f-fold", stats$fold_change),
-      size = 7, size.unit = "pt", family = manuscript_panel_font, vjust = 1) +
-    ggplot2::scale_y_continuous(limits = c(0, ymax), breaks = c(0, 50, 100),
-      labels = msp_sparse_labels(c(0, 100)), expand = ggplot2::expansion(mult = c(0, .02))) +
-    # Markdown rather than plotmath: this panel is placed in Illustrator, which opens a plotmath
-    # title as loose pieces. Figure 3E beside it sets its title the same way.
-    ggplot2::labs(x = NULL, y = msp_axis_title(gene_title, "(thousand ppm of TIC)", second_line = TRUE)) +
-    msp_theme() + msp_markdown_titles("y")
-  list(plot = plot, points = points[c("sample_id", "arm", "replicate_block", "value")], stats = stats)
+  tests <- data.frame(facet = factor(species, levels = species), p_value = stats$adj.P.Val,
+    label = "p < 0.001")
+  # Blue because the species itself is male-biased in the FCG mice (James: "blue to reflect male
+  # bias in the lipid"). It is Figure 3E's own blue, the one that was Cyp2d9's when the two panels
+  # shared a letter, rather than the gonadal palette's, so the pair still looks like one pair.
+  # The top of the data decides the axis: the applied ceramide reaches about 24 times the lowest
+  # vehicle well, so the breaks are fixed at 0, 10 and 20 and asserted to still span it.
+  top <- max(points$scaled)
+  stopifnot("Figure 3F's axis breaks no longer span its data" = top > 20)
+  panel <- assay_scaled_box(points, tests, stats::setNames("#526FB1", species),
+    "abundance\n(min-normalised)", 30, 42, italic = FALSE, fold_gene = TRUE,
+    top = top, breaks = c(0, 10, 20))
+  panel$data$points <- points[c("sample_id", "group", "replicate_block", "value", "scaled")]
+  panel$data$statistics <- stats
+  panel
 }
 
 # Figure 3F. The two perturbations of Figure 3D are each shown to have landed, and from the
@@ -79,7 +98,11 @@ assay_applied_loading <- function(arm = "C22-Cer", label = "Cer", gene_title = "
 # the drawing is unchanged by the split, so F keeps the 30 x 42 mm of the knockdown panel beside
 # it -- the single-gene page of 18 December 2026 (commit d4553ec) -- and the two panels still
 # print at the same size, as a measurement made twice should.
-assay_applied_loading_panel <- function() {
-  loading <- assay_applied_loading()
-  msp_panel(loading$plot, list(points = loading$points, statistics = loading$stats), 30, 42)
-}
+# From 25 December 2026 the drawing is Figure 3E's, not its own: James, "pls can you format F
+# exactly as in E, except blue to reflect male bias in the lipid". It therefore goes through the
+# same assay_scaled_box() the knockdown uses - a box per group with every well on it and a
+# significance bracket over the pair - rather than the paired-well plot it carried for a day. What
+# that costs is the replicate-set lines: the wells are still all drawn and still all in the source
+# data, but which vehicle well pairs with which treated well is no longer visible in the panel.
+# The blocked limma the bracket reports is the model that uses the pairing, and the legend says so.
+assay_applied_loading_panel <- function() assay_applied_loading()
