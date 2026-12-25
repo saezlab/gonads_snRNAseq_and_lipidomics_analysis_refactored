@@ -171,3 +171,37 @@ reproduces exactly, as do the quoted cross-scores.
 | `sessionInfo.txt` | the R environment of the run |
 
 Figures are Arial PDFs in the manuscript panel theme.
+
+## Note, 25 December 2026: every number above is from the 19 December run, before the lipid deduplication
+
+The task 1 outputs were re-run three times after this plan was written — `5ba65dbd`
+(deduplicated panel at the 4.4 threshold), `cefe8b30` (every lipid-affected result end to
+end) and `d5b2dae9` (one voom setting everywhere) — and
+`results/revision_controls/REPORT.md` followed each time. This plan did not. Read the
+current values from `results/revision_controls/task01_knockdown_cross_scoring/` and from
+REPORT.md, not from the sections above. What moved:
+
+| what | in the text above | on the current panel | read from |
+| --- | --- | --- | --- |
+| reproduction check | 865 zonal, max diff 6.0e-14; 3,845 global, 9.8e-15 | 865 zonal, **8.9e-15**; **3,830** global, **8.4e-15** | `reproduction_check.csv` |
+| whole-matrix ULM, Cyp2c38 on its own set | −4.00 | **−3.126** | `scores_5x5_design.csv` |
+| whole-matrix ULM, Cyp2d9 on its own set | −0.46 | **+0.514** — the sign changes | `scores_5x5_design.csv` |
+| matched-lipid ULM, Cyp2c38 | −4.27 | **−3.390** (p = 8.3e-4, 210 lipids) | `fig3fg_matched/Fig3FG_matched_ULM.csv` |
+| matched-lipid ULM, Cyp2d9 | −0.366 | **+0.719** (p = 0.47) — the sign changes | the same file |
+| the 173-set under si-Cyp2d9 against si-Mtmr11 | −7.66 / −6.79 | **−7.52 / −6.65** | `fcg07/zonation_network_validation_scores.csv` |
+| networks shifted by si-Mtmr11 at p < 0.05 | 133 of 173 | **131 of 173** (si-Cyp2d9 139) | the same file |
+| arms passing the gene-specificity rule | Cyp2c38, Mtmr11, Cyp2d9; Cyp2b9 q = 0.119, Sult3a1 q = 0.676 | still three, but **Cyp2b9 passes (q = 7.5e-3) and Cyp2d9 fails (q = 0.074)**; Cyp2c38 q = 4.7e-3, Mtmr11 q = 5.0e-4, Sult3a1 q = 0.968 | `own_gene_specificity.csv` |
+| own residuals | Cyp2c38 −2.42, Mtmr11 −3.11, Cyp2d9 −2.07 | **−1.595, −2.807, −1.061**; Cyp2b9 −1.360, Sult3a1 +1.664 | the same file |
+| the 5 × 5 reading | Cyp2d9 wins its column but not its row | Cyp2d9 now wins **neither**: its own cell is positive. Cyp2c38 is still the only gene dominant in both row and column, and Mtmr11 still wins its row and not its column | `scores_5x5_design.csv`, double-centred block |
+
+The prespecified decision rule is unchanged and was not re-fixed; only the data under it
+moved. Two of its five verdicts swapped, which REPORT.md records in so many words. The
+rule's own preamble cites "Figure 3F Cyp2d9 −0.37 … all stated as negative" as the paper's
+validation claim; on the current panel that score is positive in both ULM conventions, so
+the preamble describes a claim the data no longer support. That is a manuscript question,
+not a plan question, and is left open here.
+
+**The two ULM conventions still must not be mixed.** The matched-lipid fit and the
+whole-matrix fit are different numbers on purpose; the pairs above are given per convention
+and are not to be reconciled. The matched-lipid score of the 173-set under si-Cyp2d9, quoted
+as −8.31 above, is not exported anywhere tracked, so it has not been rechecked.
