@@ -1,6 +1,6 @@
-# Seventeen pre-deduplication files in this folder
+# Eighteen pre-deduplication files in this folder
 
-25 December 2026. **The seventeen files listed below were last written on 20 November
+25 December 2026. **The eighteen files listed below were last written on 20 November
 2026, on the 1,254-feature lipid matrix. They are not current results. Do not read
 them, and do not quote a number from them.** Everything else in this folder was
 re-run on the deduplicated 1,069-feature panel on 22 December 2026 (Workflow 49,
@@ -39,7 +39,7 @@ meantime: it fails if any script under `scripts/` reads one of them.
 | `top_5pos_5neg_3intermediate_lipids.pdf` | the same | `volcanos/` |
 | `wild_type_validation/FigS1E_XYT_vs_XYT_WT.pdf` | Aurelien's render on 1,254 features | `wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv` (1,069), which `scripts/figures/figure_s1.R` redraws |
 
-## The eighteenth file: `gonade_type_ttop.csv` is deliberately kept
+## The nineteenth file: `gonade_type_ttop.csv` is deliberately kept
 
 `gonade_type_ttop.csv` is from the same 20 November promotion and the same
 1,254-feature fit, and it is **read by live code on purpose**:
