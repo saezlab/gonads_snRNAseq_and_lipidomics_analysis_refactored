@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJKL",
+    "3": "ABCDEFGHIJKLM",
     "4": "ABCDEFGHIJ",
     "5": "ABCDEFG",
     "6": "ABCDEFGHIJK",
@@ -801,6 +801,28 @@
       ],
       "note": "Figures 3K and 3L since the evening of 24 December 2026, when James split Figure 3E into E and F and every letter after F moved up one; they were Figures 3J and 3K from 20 December. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one.",
       "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "Fig3M"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "Rxra knockdown phosphatidic acid and Pld1 transcript specificity",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/rxra_pa_pld1_panel.R",
+        "docs/workflow_plans/07_validation_experiments.md",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_rxra_pa_pld1_panel_estimates.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_rxra_pa_pld1_panel_points.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
+      ],
+      "note": "Added 25 December 2026, James: \"the Rxra→Pld1 validated link seems like a cool thing to showcase in fig3 if possible\", then \"yes pls draft a panel\". The link is not validated, and the panel says so: the Rxra arm lowers both annotated phosphatidic acids of the modelled route further than any other arm - PA(16:0_18:2) −0.9025, BH 2.41e−6, and PA(18:1_18:2) −0.7606, BH 7.30e−5, both prespecified and both specific against the other arms - while leaving the Pld1 transcript on the zero line (+0.1214, BH 0.200). The two Pld1 siRNA arms in the same 24 wells put that transcript at −2.82 and −2.45, which is the positive control that makes the null interpretable, and the Rxra→Pld1 edge of Figure S15B is accordingly marked unsupported. Four columns by five arms; the two lipid columns share a scale and the two transcript columns another. Lipids and transcripts come from the same wells, which the script asserts, as it does the 21 arm-specific phosphatidic acid responses at FDR < 0.05. Drawn at 560 x 84 pt into the empty band below J-L; nothing else on the page moved."
     },
     {
       "refs": [
