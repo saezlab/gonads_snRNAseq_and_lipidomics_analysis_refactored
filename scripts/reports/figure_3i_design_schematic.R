@@ -31,12 +31,15 @@
 # is c(7, 9). The schematic is therefore drawn at the artwork's own size, the link page keeps the
 # artwork's coordinates and James places it at 100% without resizing anything.
 #
-# WHAT IS NOT DRAWN, and why. Two stock photographs of mass spectrometers sit beside the read-out words,
-# one above "lipidomics" (x 138.08-160.04, y 477.92-494.12 on the artboard) and one below "proteomics"
-# (x 142.28-156.68, y 529.16-550.40). They are pictures of particular instruments with no outline in this
-# repository, and drawing them with the repository's own LC-MS icon would name the wrong machine, so they
-# are left out and the page is TRANSPARENT: both pictures stay where they are in Illustrator and show
-# through the link. They, and the panel letter, are the only manual parts of Figure 3I.
+# THE INSTRUMENT PICTURES ARE DRAWN HERE. Two instrument photographs sit beside the read-out words, one
+# above "lipidomics" and one below "proteomics". They are pictures of particular machines that no script
+# or data here can produce, and drawing them with the repository's own LC-MS icon would name the wrong
+# machine, so until 25 December 2026 they were left out and the page was kept transparent on the
+# assumption that both would keep showing through the link from Illustrator. They did not: they went the
+# moment the artwork under the link was deleted. Since commit 7a02b17 the script places both itself with
+# msp_picture_pt(), from the crops tracked in data/artwork/instruments/ (see FIG3I_PICTURES below). The
+# page is still transparent, but nothing of the panel depends on that any more, and the panel letter is
+# now the only manual part of Figure 3I.
 #
 # TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported to James on 24 December 2026:
 #   1. The livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the
