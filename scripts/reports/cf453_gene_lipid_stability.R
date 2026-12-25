@@ -341,6 +341,12 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
   heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
+  # The two row headings are written once, over the leftmost block, instead of once per block. All four
+  # blocks of a row sit on one baseline, so the heading governs the row it heads and the other three
+  # copies said nothing the reader could not already see (James, 24 December 2026: less in-panel text and
+  # less crowding). The SD and WD labels below are NOT reduced: each names the position of its own tile
+  # column, so every block needs its own pair.
+  heads$row_label <- ifelse(heads$left == min(heads$left), heads$label, "")
   diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
   stopifnot("No room for the line key of Figure 6K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
   key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
@@ -356,7 +362,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
-    text(data = heads, ggplot2::aes(left + 1, y, label = label), hjust = 0, size = 7) +
+    text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
     # Line key as in Figure 5D, in the space under the shortest list.
     ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
