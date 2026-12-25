@@ -42,6 +42,12 @@ LOADING_PAGE_HEIGHT_MM <- 42
 # Drawn plot height: the page less msp_theme()'s 2 mm top and bottom margins, the x-axis tick
 # labels and their tick. Used only to size the gap between chain labels in data units.
 LOADING_PLOT_HEIGHT_MM <- 36.3
+# Right margin. The four chain labels hang past the end of the x axis rather than sitting inside
+# it, so the margin and not the scale expansion is what keeps them on the page. "C22" is three
+# Arial glyphs at 7 pt - 0.722 em for the cap and 0.556 em for each digit - so 1.834 em = 12.84 pt
+# = 4.53 mm; the margin is that rounded up, which also covers the 0.1 x-units between the label
+# anchor and the end of the axis.
+LOADING_LABEL_MARGIN_MM <- 4.8
 
 # N-acyl carbons of a sphingolipid written as class(backbone/N-acyl), by the rule the published
 # chain panels use (scripts/reports/c22_ceramide_chain_specificity.R::n_acyl_carbons): the second
@@ -174,6 +180,10 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   label_y <- 10^loading_spread(log10(treated$pct), gap)
   stopifnot("A Figure 3F chain label lies outside its axis" =
     all(label_y > limits[1L] & label_y < limits[2L]))
+  # LOADING_LABEL_MARGIN_MM is measured on three Arial glyphs at 7 pt; a longer label would run off
+  # the page instead of merely overhanging the axis, so fail rather than draw it.
+  stopifnot("A Figure 3F chain label is wider than the right margin reserved for it" =
+    all(nchar(chain_label) <= 3L))
   moved <- abs(log10(label_y) - log10(treated$pct)) > .55 * gap
   leaders <- data.frame(chain = treated$chain, y = treated$pct, yend = label_y)[moved, , drop = FALSE]
 
@@ -185,15 +195,20 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
     ggplot2::annotate("text", x = 2.2, y = label_y, label = chain_label, hjust = 0, vjust = .5,
       colour = unname(colours[chain_label]), family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = c(.15, 1))) +
+    # James, 25 Dec 2026: "more space to the left of the Ctrl and less to the right of Cer. Its ok
+    # if the 4x C labels hang over the end of the X axis." The axis therefore stops just past the
+    # treated group instead of carrying the labels inside it, and the room the labels need is taken
+    # out of the right plot margin below, so they overhang the axis line but stay on the page.
+    ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = c(.45, .30))) +
     ggplot2::scale_y_log10(limits = limits, breaks = breaks,
       labels = function(x) format(x, scientific = FALSE, trim = TRUE, drop0trailing = TRUE),
       expand = ggplot2::expansion(mult = 0)) +
     ggplot2::labs(x = NULL, y = msp_axis_title("Cer", "abundance (% of TIC)")) +
     msp_theme() + ggplot2::coord_cartesian(clip = "off") +
     # The page is unchanged, so the width the old box pair spent on its margins is spent here on the
-    # plot instead: 0.8 mm at the sides leaves the two x-axis labels clear of each other.
-    ggplot2::theme(plot.margin = ggplot2::margin(.8, .8, 1, .8, "mm"))
+    # plot instead: 0.8 mm at the left leaves the two x-axis labels clear of each other. The right
+    # margin instead holds the four chain labels, which now hang past the end of the axis.
+    ggplot2::theme(plot.margin = ggplot2::margin(.8, LOADING_LABEL_MARGIN_MM, 1, .8, "mm"))
 
   panel <- msp_panel(plot, list(
     points = points[c("sample_id", "species", "chain", "group", "replicate_block", "pct")],
