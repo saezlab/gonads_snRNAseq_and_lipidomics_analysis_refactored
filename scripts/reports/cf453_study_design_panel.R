@@ -129,7 +129,7 @@ sdp_plot <- function(g, umap) {
   # 7 pt labels take 1/sdp_link_scale as much room against the artwork as they did. The only labels of
   # the grid are Female and Male (James, 24 December 2026: less text in the upper half; 25 December:
   # the SD and WD column heads deleted); the two diets are named in the heading, left to right as the
-  # columns stand, and the 32 weeks and the n are in the legend. The boxes are square in the space
+  # columns stand, and the duration (8 months) and the n are in the legend. The boxes are square in the space
   # this leaves.
   left <- 5.5; box <- 14.6; high <- 14.6; gap <- .8; drop <- 3.9
   g$cx <- left + box / 2 + (g$diet == "WD") * (box + gap)
