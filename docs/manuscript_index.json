@@ -25,7 +25,7 @@
     "S16": "ABC",
     "S17": "ABCD",
     "S18": "ABCD",
-    "S19": "ABCD",
+    "S19": "ABCDE",
     "S20": "AB",
     "S21": "ABC",
     "S22": "ABCDE",
@@ -2663,6 +2663,29 @@
     },
     {
       "refs": [
+        "FigS19E"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Pericentral share of sorted 2n and 4n hepatocyte nuclei, and of unsorted nuclei of the same livers",
+      "state": "output",
+      "producer": "29",
+      "workflows": [
+        "00g"
+      ],
+      "assets": [
+        "data/cohorts/ploidy_sorted/zonation_score_per_nucleus.csv.gz",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_by_depth.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_composition_needed.csv",
+        "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
+      ],
+      "note": "Figure 4A counts nuclei, and Goldfarb et al. 2022 raise the more frequent binucleation of female hepatocytes as an alternative reading. That needs 2n nuclei to be the more pericentral ones. In nuclei sorted by DNA content from eight standard-diet F1 livers (four per sex), 4n nuclei were pericentral more often than 2n nuclei in every animal (0.577 against 0.288 of hepatocyte nuclei, difference +0.289, 95% CI +0.243 to +0.336, paired t-test p = 1.6e-06), and at every sequencing depth (+0.202 to +0.357 over five UMI strata). Female livers would need 24 percentage points more 4n nuclei for ploidy alone to give the 6.9 points of Figure 4A. The sexes did not differ in 4n nuclei (p = 0.59) or in unsorted nuclei of the same livers (0.428 female, 0.472 male, p = 0.35; all 14 standard-diet mice, p = 0.46); in 2n nuclei the female share was higher (0.344 against 0.232, p = 0.041, p = 0.062 after depth matching). Sorting measures nuclear ploidy, not binucleation; the unsorted nuclei were scored within their own cohort, so the two halves share an axis but not a standardisation."
+    },
+    {
+      "refs": [
         "FigS22A"
       ],
       "sections": [
@@ -4533,7 +4556,7 @@
       "sections": [
         "04"
       ],
-      "role": "Revision control: whether Figure 4A's per-nucleus pericentral proportion depends on nuclear ploidy, the second half of the Goldfarb et al. 2022 objection. sci-RNA-seq of FACS-sorted 2n and 4n liver nuclei from eight mice, scored with the same published markers as Figure 4A. The answer is by direction: the 4n fraction is the more pericentral one (delta 4n minus 2n +0.186, 95% CI +0.044 to +0.329 in the primary score space; +0.199, +0.064 to +0.333 depth-matched), whereas inflation by binucleation needs the 2n fraction to be the more pericentral. The female pericentral bias also holds inside each fraction separately (2n +0.247, p = 0.052; 4n +0.133), so ploidy composition does not produce it, and a composition difference of 34 to 82 percentage points between the sexes would be needed to manufacture the published difference. Limits stated rather than reconciled: this sort measures nuclear ploidy and NOT binucleation, the two fractions were loaded separately so the cohort cannot report liver 2n:4n composition at all, these are eight mice and not the 43 of Figure 4A, and four per sex is underpowered for the published effect. Nothing here reinstates a compartment-size reading of the proportions. No panel or supplementary table of its own."
+      "role": "Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. 4n nuclei are the more pericentral ones (4n minus 2n +0.289 of hepatocyte nuclei, 95% CI +0.243 to +0.336; +0.291 after depth matching; +0.188 when each fraction is scored on its own), whereas inflation of the female share by binucleation needs 2n nuclei to be. The sort measures nuclear ploidy and not binucleation, the fractions were loaded separately so the cohort cannot report the 2n:4n composition of the liver, and four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected."
     }
   ],
   "code_snapshot": {
@@ -4544,7 +4567,7 @@
       "00d": "0fbdf9a4af10d88b8a17b59de5084c70231245529e116ace5d9d809932e13713",
       "00e": "92e1338fbf3269dd499a05f9666bc7199576b81f70065804e843e91b99d25cda",
       "00f": "a77c59fa5717347c4c823f0183dcdff93d40e5a0cfe2168291cda0e45806a576",
-      "00g": "a0ffdf79da36fbc86d584f0659ff7e436ba0afbde421d4a01797da89358e0bab",
+      "00g": "4500a142ac6a860ca8411c676725c3d4a80d3c7b6918cd636b01e526def2e5b3",
       "01": "977c958eef77c73ceb1b8b7e30857dc716b7656458027efb632848116036aaf2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
@@ -4573,8 +4596,8 @@
       "26": "854b0ff12550b98c24b8a8f70ff1a9910080096bc5a8adefcefe8709469754e0",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
-      "29": "dc9cf39e0a08479dda0368567335c8edaf3d3dc10e1cd6d8530db40b6e271adc",
-      "30": "dc7ee65fca2363870ef00f43a82a9ada5c8e33457db12c87ea54195feb39c9d3",
+      "29": "dfaff36d5894d257e44acc57bbf86eaa60174e53a7872b78c84446031af1270e",
+      "30": "35d09872ceac1fb923e343906232653fe8fdb464b1d7c366f13fd553271114da",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "6899967bfd3207b8557836f1d587e72f3995bdfaf799075b7dca4ac4d4a1aaeb",
@@ -4627,7 +4650,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "b212fc44117cf4effd03ff827f54e2e1775ac62603c58ef0bd7745b41b843bbc",
       "scripts/pkn": "0947e5b8e55c5939c905b68d7115a2b245ec18b8db1c289c63b5dc27b7a2f7a3",
-      "scripts/reports": "7ab9988771d5d06acf0e25135104b68b2a35eb2fee5f09637a5ea7651cc2cc95",
+      "scripts/reports": "04494a66c1752f8915191a4e4265c4da5d68f9fd0a16182e2acd5cc65fc04b94",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

@@ -202,15 +202,22 @@ runs the import alone; `PLOIDY_STAGE=main` resumes from `imported_uncapped.rds`.
 
 ## Downstream use
 
-Reviewer response only at the time of writing. Nothing in the manuscript depends on this
-workflow, and nothing here reinstates a compartment-size interpretation of the Figure 4A
+Figure S19E, drawn by Workflow 29 `--nuclear-ploidy`
+([plan](29_zonation_sex_neutral_markers.md)) from the byte copies of
+`zonation_score_per_nucleus.csv.gz` and `per_mouse_zonation.csv` in
+`data/cohorts/ploidy_sorted/`; copy them again after any rerun. Nothing here reinstates a compartment-size interpretation of the Figure 4A
 proportions — the sex-biased-marker problem is untouched by it, because these are the
 same markers.
 
 ## Caveats
 
-- Not yet registered in `docs/workflow_dependencies.json` or `docs/manuscript_index.json`;
-  register when and if a figure or table depends on it.
+- Registered in `docs/workflow_dependencies.json` and `docs/manuscript_index.json`.
+- An earlier run of the same design (`james_misc/oskar/20250928`, sequencing run 44699) holds
+  16 libraries of eight mice, six of them not in this workflow (mouse1, 6, 7, 16, 17 and 18). It is
+  not used here, and its sample sheet records two kinds of sort ("image" and "conventional")
+  that the sheets of the three runs above do not.
+- Doublet calls are uneven: 25% and 27% of the 4n nuclei of mouse5 and mouse4 were removed,
+  against 0.4–11% in the other 4n libraries (`doublet_rate_per_sample.csv`).
 - Not wired into `PIPELINE.md`; there is no argument parser or validate-only mode.
 - Absolute paths are those of the original analysis environment.
 - Reruns overwrite the named outputs in place.

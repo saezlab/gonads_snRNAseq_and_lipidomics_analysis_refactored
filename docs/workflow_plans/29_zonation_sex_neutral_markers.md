@@ -138,3 +138,56 @@ effect detectable at 80% power), `tables/chromosomal_sex_cell_means.csv`,
 `panels/FigureS19D.pdf` (canonical copy
 `results/figure_panels/FigureS19/FigureS19D.pdf`), `input_provenance.csv` and
 `session_info.txt`.
+
+## Third step · nuclear ploidy (Figure S19E)
+
+Added 25 December 2026. Figure 4A counts nuclei. Goldfarb et al. 2022 note that
+binucleated hepatocytes are more common in female liver, so counting nuclei could
+inflate the female pericentral share. That needs 2n nuclei to be the more
+pericentral ones. This step tests it in nuclei sorted by DNA content from eight
+standard-diet livers ([Workflow 00g](00g_ploidy_sorted_preprocessing.md)).
+
+```sh
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --validate-only
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --output=results/runs/workflow29_nuclear_ploidy_DATE
+```
+
+It reads the per-nucleus calls in `data/cohorts/ploidy_sorted/`, those of the
+standard-diet arm in `data/cohorts/cf453/reprocessed/`, and the gonadal estimate
+of the second step. The animal is the replicate: 4n against 2n is a paired
+t-test, female against male a Welch t-test.
+
+| Comparison, pericentral share of all hepatocyte nuclei | Means | Difference (95% CI) | p |
+| --- | --- | --- | --- |
+| 4n against 2n, eight animals | 0.577, 0.288 | +0.289 (+0.243 to +0.336) | 1.6 × 10⁻⁶ |
+| the same, thinned to equal depth | 0.572, 0.282 | +0.291 (+0.244 to +0.337) | 1.6 × 10⁻⁶ |
+| the same, each fraction scored on its own | 0.510, 0.323 | +0.188 (+0.122 to +0.253) | 2.6 × 10⁻⁴ |
+| female against male, 2n nuclei | 0.344, 0.232 | +0.112 (+0.006 to +0.217) | 0.041 (0.062 at equal depth) |
+| female against male, 4n nuclei | 0.589, 0.566 | +0.023 (−0.078 to +0.124) | 0.59 |
+| female against male, unsorted nuclei, same eight animals | 0.428, 0.472 | −0.043 (−0.151 to +0.065) | 0.35 |
+| female against male, unsorted nuclei, all 14 standard-diet mice | 0.452, 0.473 | −0.021 (−0.083 to +0.040) | 0.46 |
+
+- 4n nuclei are the more pericentral ones in all eight animals and in each of five
+  UMI strata (+0.202 to +0.357). They are also assigned more often (0.889 against
+  0.643); among assigned nuclei the difference is +0.194 (p = 0.0036). Scored
+  within each fraction the assigned share is no test, because that scoring centres
+  both fractions on the same value.
+- If this difference held in the Four Core Genotypes cohort, female livers would
+  need 24 percentage points more 4n nuclei (20 to 28 over the interval) for ploidy
+  alone to give the 6.9 points of Figure S19D.
+- The sort measures nuclear ploidy, not binucleation; Workflow 44 counts
+  binucleated cells. The fractions were loaded separately, so the 2n:4n
+  composition of the liver cannot be read from them.
+- Four animals per sex cannot retest Figure 4A. The female excess in 2n nuclei is
+  uncorrected and shrinks at equal depth.
+- `scripts/reports/cf453_unsorted_zonation_reference.R` rescored the eight animals
+  alone, on the earlier hepatocyte labels, and gives 0.449 against 0.484
+  (p = 0.45). The table above uses the zonal calls the paper uses for this cohort.
+
+Outputs, published to
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/`:
+`tables/nuclear_ploidy_per_mouse.csv` (the panel's source data),
+`tables/nuclear_ploidy_tests.csv`, `tables/nuclear_ploidy_by_depth.csv`,
+`tables/nuclear_ploidy_composition_needed.csv`, `panels/FigureS19E.pdf` (canonical
+copy `results/figure_panels/FigureS19/FigureS19E.pdf`), `input_provenance.csv` and
+`session_info.txt`.

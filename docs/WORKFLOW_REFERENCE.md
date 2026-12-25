@@ -315,7 +315,9 @@ Import the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eig
 
 **Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
 
-**Supporting role** — Revision control: whether Figure 4A's per-nucleus pericentral proportion depends on nuclear ploidy, the second half of the Goldfarb et al. 2022 objection. sci-RNA-seq of FACS-sorted 2n and 4n liver nuclei from eight mice, scored with the same published markers as Figure 4A. The answer is by direction: the 4n fraction is the more pericentral one (delta 4n minus 2n +0.186, 95% CI +0.044 to +0.329 in the primary score space; +0.199, +0.064 to +0.333 depth-matched), whereas inflation by binucleation needs the 2n fraction to be the more pericentral. The female pericentral bias also holds inside each fraction separately (2n +0.247, p = 0.052; 4n +0.133), so ploidy composition does not produce it, and a composition difference of 34 to 82 percentage points between the sexes would be needed to manufacture the published difference. Limits stated rather than reconciled: this sort measures nuclear ploidy and NOT binucleation, the two fractions were loaded separately so the cohort cannot report liver 2n:4n composition at all, these are eight mice and not the 43 of Figure 4A, and four per sex is underpowered for the published effect. Nothing here reinstates a compartment-size reading of the proportions. No panel or supplementary table of its own. See [section 04](../results/current_panels.md#section-04).
+**Manuscript references** — [Figure S19E](../results/current_panels.md#figs19e).
+
+**Supporting role** — Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. 4n nuclei are the more pericentral ones (4n minus 2n +0.289 of hepatocyte nuclei, 95% CI +0.243 to +0.336; +0.291 after depth matching; +0.188 when each fraction is scored on its own), whereas inflation of the female share by binucleation needs 2n nuclei to be. The sort measures nuclear ploidy and not binucleation, the fractions were loaded separately so the cohort cannot report the 2n:4n composition of the liver, and four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected. See [section 04](../results/current_panels.md#section-04).
 
 **Validation:** PLOIDY_STAGE selects import, main or all; there is no validate-only mode. The sex block stops the run if the expression call disagrees with the sorting record, if Xist fails to separate the sexes tenfold, if chrY fails to separate them threefold in the right direction, or if the two fractions or three runs of one animal disagree.
 
@@ -331,12 +333,13 @@ Import the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eig
 | Sorted-ploidy objects, sex calls, QC and per-fraction zonation | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/{imported_uncapped,imported,filtered,clustered,doubletless,annotated}.rds`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment_per_run.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/cell_type_by_library.csv`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/ploidy_pseudobulks.rds` | all |
 **Important distinctions:**
 
-- Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: the 4n fraction is the more pericentral one (delta 4n minus 2n +0.186, 95% CI +0.044 to +0.329, primary score space), whereas inflation by binucleation would need the 2n fraction to be the more pericentral. The female pericentral bias also holds inside each fraction separately, so ploidy composition does not produce it.
+- Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +0.289 of hepatocyte nuclei, 95% CI +0.243 to +0.336, primary score space), whereas inflation by binucleation would need 2n nuclei to be. Among the sexes, only 2n nuclei show a female excess (+0.112, p = 0.041; p = 0.062 after depth matching); 4n nuclei show none (p = 0.59).
 - Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.
-- Eight mice, four per sex, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.
+- Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.
 - The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion.
+- The per-nucleus calls, the per-animal table, the marker detection and the sex assignment are tracked in data/cohorts/ploidy_sorted/; Workflow 29 --nuclear-ploidy reads them and draws Figure S19E.
 
-**Code checked:** [scripts/workflows/00g_ploidy_sorted_preprocessing.R](../scripts/workflows/00g_ploidy_sorted_preprocessing.R).
+**Code checked:** [scripts/workflows/00g_ploidy_sorted_preprocessing.R](../scripts/workflows/00g_ploidy_sorted_preprocessing.R), [scripts/reports/cf453_unsorted_zonation_reference.R](../scripts/reports/cf453_unsorted_zonation_reference.R).
 
 
 ## Workflow 01
@@ -1867,7 +1870,7 @@ Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-
 
 **Manuscript sections** — [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04)
 
-**Manuscript references** — [Figure 4A](../results/current_panels.md#fig4a), [Figure S19D](../results/current_panels.md#figs19d).
+**Manuscript references** — [Figure 4A](../results/current_panels.md#fig4a), [Figure S19D](../results/current_panels.md#figs19d), [Figure S19E](../results/current_panels.md#figs19e).
 
 **Validation:** --validate-only checks the tracked inputs and reports whether the local object is present; writes nothing.
 
@@ -1878,11 +1881,16 @@ Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-
 | Curated zonation markers<br>35 pericentral/periportal candidate markers. | `data/RNA/zonation/current/Zonation_Genes.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Workflow 02 hepatocyte sex effects<br>Testes vs Ovaries hepatocyte FDR decides which markers are sex-biased. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Scored FCG hepatocyte object<br>280,620 hepatocyte nuclei, 43 mice; count layer and the stored published score. | `$FCGL_ROOT/fcg_sci/pcppheps_score.rds` | 00c<br>--output | Local-only; restore or regenerate<br>Local input (2.7 GB), not in the repository; --validate-only runs without it. |
+| Sorted 2n/4n hepatocyte nuclei<br>115,800 hepatocyte nuclei of eight animals with their zonal call, and the per-animal table of the depth-matched and within-fraction scorings. | `data/cohorts/ploidy_sorted/zonation_score_per_nucleus.csv.gz`<br>`data/cohorts/ploidy_sorted/per_mouse_zonation.csv` | 00g<br>--nuclear-ploidy | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Unsorted hepatocyte nuclei of the chronic Western diet cohort<br>The published zonal calls of the 14 standard-diet mice, eight of which were sorted. | `data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz` | external<br>--nuclear-ploidy | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Factorial test of Figure 4A<br>The gonadal difference that ploidy composition would have to explain. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_tests.csv` | 29<br>--nuclear-ploidy | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
 | Marker sets, rescoring summary and per-mouse composition | `<output>/tables/marker_sets.csv`<br>`<output>/tables/rescore_summary.csv`<br>`<output>/tables/per_mouse_composition.csv`<br>`<output>/tables/published_score_rebuild_audit.csv`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --output |
 | Published 12 December 2026 run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/` | promoted copy |
+| Nuclear ploidy tests and Figure S19E | `<output>/tables/nuclear_ploidy_per_mouse.csv`<br>`<output>/tables/nuclear_ploidy_tests.csv`<br>`<output>/tables/nuclear_ploidy_by_depth.csv`<br>`<output>/tables/nuclear_ploidy_composition_needed.csv`<br>`<output>/panels/FigureS19E.pdf`<br>`<output>/input_provenance.csv`<br>`<output>/session_info.txt` | --nuclear-ploidy --output |
+| Published 25 December 2026 ploidy run | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/` | promoted copy |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -1898,10 +1906,17 @@ Rescores all nuclei (about 20 min, about 40 GB RAM).
 FCGL_ROOT=/path/to/local/data Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --output=results/runs/workflow29_zonation_sex_neutral_DATE
 ```
 
+Tests the pericentral share against nuclear ploidy and draws Figure S19E; seconds, tracked inputs only.
+
+```sh
+Rscript scripts/workflows/29_zonation_sex_neutral_markers.R --nuclear-ploidy --output=results/runs/workflow29_nuclear_ploidy_DATE
+```
+
 **Important distinctions:**
 
 - The rebuilt published score matches the stored per-nucleus score exactly.
 - Sex-neutral markers (6 PC / 13 PP): pericentral fraction 0.428 vs 0.389 of all nuclei, p = 0.32; 0.531 vs 0.520 of assigned nuclei, p = 0.91.
+- Sorted nuclei: 4n nuclei are pericentral more often than 2n nuclei in all eight animals (0.577 against 0.288, paired p = 1.6e-06), the opposite of what a female excess from counting binucleated hepatocytes twice requires.
 
 **Code checked:** [scripts/workflows/29_zonation_sex_neutral_markers.R](../scripts/workflows/29_zonation_sex_neutral_markers.R).
 
