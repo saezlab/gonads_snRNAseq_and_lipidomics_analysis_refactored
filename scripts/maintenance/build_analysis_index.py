@@ -94,6 +94,11 @@ def check_canonical_panels(spec, inventory):
             recorded.add(path)
             panels.setdefault(ref, set()).add(fmt)
     assert panels, "Canonical panel manifest is empty"
+    # The loop above only checks the rows the manifest still has. Without this, a panel whose PDF and
+    # manifest row are deleted together leaves the shelf silently: the check passed while
+    # canonical_result_panels fell below manuscript_panel_labels (25 December 2026).
+    assert set(panels) == set(stems), (
+        "An indexed panel has no canonical panel file", sorted(set(stems) - set(panels)))
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
         "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
     # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) are not panels,

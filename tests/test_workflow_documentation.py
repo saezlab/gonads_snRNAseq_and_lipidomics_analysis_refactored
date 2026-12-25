@@ -171,6 +171,11 @@ class ManuscriptIndex(unittest.TestCase):
             self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
+            # A panel deleted with its manifest row must still stop the check.
+            gone = {"figures": {"S6": "CD"},
+                    "entries": [{"refs": ["FigS6C"], "producer": "19"}, {"refs": ["FigS6D"], "producer": "19"}]}
+            with self.assertRaisesRegex(AssertionError, "no canonical panel file"):
+                index.check_canonical_panels(gone, inventory)
             page = "Figure1/Figure1_connectors.pdf"
             (root / index.CANON / "Figure1").mkdir()
             (root / index.CANON / page).write_bytes(b"lines")
