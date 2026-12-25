@@ -99,10 +99,20 @@ class FigureNames(unittest.TestCase):
     def test_each_figure_knows_its_own_file_and_folder(self):
         self.assertEqual(refresh.png_name("3"), "FCGL_Fig3.png")
         self.assertEqual(refresh.png_name("S14"), "FigureS14.png")
-        self.assertEqual(refresh.dropbox_dir("3"), refresh.DROPBOX_DIR)
+        # A main figure comes from the repository's own assembly by default. James emptied the
+        # top of the Figures folder on 25 December 2026, so DROPBOX_DIR itself is never a source.
+        self.assertEqual(refresh.dropbox_dir("3"), f"{refresh.DROPBOX_DIR}/script_png")
         self.assertTrue(refresh.dropbox_dir("S14").endswith("/supp_png"))
-        # The Stop hook owns panels/; nothing here may address it.
-        self.assertNotIn("panels", refresh.dropbox_dir("S14").rsplit("/", 1)[-1])
+
+    def test_the_main_source_is_switchable_and_the_old_top_level_is_refused(self):
+        for source in ("script_png", "illustrator_png"):
+            with self.subTest(source=source):
+                with mock.patch.object(refresh, "_MAIN_SOURCE", source):
+                    self.assertEqual(refresh.dropbox_dir("3"), f"{refresh.DROPBOX_DIR}/{source}")
+                    # A supplementary figure ignores it entirely.
+                    self.assertTrue(refresh.dropbox_dir("S14").endswith("/supp_png"))
+        with mock.patch.object(refresh, "_MAIN_SOURCE", ""), self.assertRaises(SystemExit):
+            refresh.dropbox_dir("3")
 
 
 class Locating(unittest.TestCase):
