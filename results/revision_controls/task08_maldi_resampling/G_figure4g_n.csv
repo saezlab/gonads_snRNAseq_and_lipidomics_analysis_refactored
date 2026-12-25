@@ -1,5 +1,5 @@
 "quantity","value","source","table_s30_row"
-"Experiment 4: mice (one TMA core each)",6,"data/maldi_msi/expt4/samples.csv","female 3, male 3 mice; 497 unflagged ions || female 1, male 1 (slide2_sec3_female; slide5_sec2_male); 373 ions | 6 mice || 2 mice"
+"Experiment 4: mice (one TMA core each)",6,"data/maldi_msi/expt4/samples.csv","female 3, male 3 mice; 497 unflagged ions | 6 mice"
 "Experiment 4: female mice",3,"data/maldi_msi/expt4/samples.csv",NA
 "Experiment 4: male mice",3,"data/maldi_msi/expt4/samples.csv",NA
 "Experiment 4: TMA cores",6,"data/maldi_msi/expt4/samples.csv",NA
