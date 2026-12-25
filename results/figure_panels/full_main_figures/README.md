@@ -48,7 +48,6 @@ Until each script is changed, the panel on this page is its own size, not the ar
 | 1J | 99.71% | 284.0 × 209.0 | 283.2 × 208.4 |
 | 2I | 104.17% | 121.0 × 175.0 | 126.0 × 182.3 |
 | 2J | 102.42% | 114.0 × 175.0 | 116.8 × 179.2 |
-| 3F | 94.86% | 98.0 × 119.0 | 93.0 × 112.9 |
 | 5G | 96.42% | 340.0 × 186.0 | 327.8 × 179.3 |
 
 ## Panels whose rectangles overlap

@@ -8,8 +8,14 @@
 # dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
 # onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
 # expressed as fractions of `top` rather than of 1.
+# `below` (Figure 3J, James, 25 December 2026: "fig 3j option b ... does it make sense to show 3
+# points at 0, well signposted in the legend") is the animals in which the protein was not
+# quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
+# they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
+# that included them would describe a different set of animals from the p value printed above it.
+# The marker is a shape, never a colour, because red and blue in these panels mean sex.
 assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE,
-                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top) {
+                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top, below = NULL) {
   # A label already written as a bound keeps that form. The alternative for Figure 3F would be its
   # exact blocked-limma FDR, 1.3e-18, which can only be set in a panel as a plotmath exponent, and
   # Illustrator opens plotmath as loose pieces - these panels are linked artwork, not images. The
@@ -26,6 +32,17 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
     ggplot2::scale_y_continuous(breaks = breaks, labels = msp_sparse_labels(range(breaks))) +
     ggplot2::coord_cartesian(ylim = c(0, 1.3 * top), clip = "off") +
     ggplot2::labs(x = NULL, y = axis_title) + msp_theme() + msp_box_format(colours, italic)
+  if (!is.null(below) && nrow(below)) {
+    # Spread evenly across the cell rather than jittered: there are only a handful of these and the
+    # reader has to be able to count them, which a random offset cannot promise. Same 1 pt diameter
+    # as the measured points, so the open centre is the only difference - "not detected", not "low".
+    cell <- interaction(below$facet, below$group, drop = TRUE)
+    nudge <- unsplit(lapply(split(seq_len(nrow(below)), cell),
+      function(index) (seq_along(index) - (length(index) + 1) / 2) * .09), cell)
+    plot <- plot + ggplot2::geom_point(data = below, ggplot2::aes(group, scaled), inherit.aes = FALSE,
+      position = ggplot2::position_nudge(x = nudge),
+      shape = 21, fill = "white", colour = "black", size = 1, stroke = .2)
+  }
   if (fold_gene) {
     stopifnot(length(colours) == 1L)
     mark <- if (italic) "***" else "**"
@@ -33,7 +50,8 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
       sub("\n", "<br>", axis_title, fixed = TRUE))) +
       msp_markdown_titles("y") + ggplot2::theme(strip.text = ggplot2::element_blank())
   }
-  msp_panel(plot, list(points = points, tests = tests), width, height)
+  msp_panel(plot, c(list(points = points, tests = tests),
+    if (!is.null(below) && nrow(below)) list(below_limit_of_detection = below)), width, height)
 }
 
 assay_ko_proteomics_panel <- function(path, stats_path) {
@@ -58,9 +76,28 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   stopifnot(setequal(tests$comparison, unname(comparisons)), all(tests$pvalue > 0 & tests$pvalue <= 1))
   tests <- dplyr::transmute(tests, comparison, facet = factor(sub("_.*", "", comparison), levels = names(comparisons)),
     p_value = pvalue, label = sprintf("p = %.2g", pvalue))
+  # The three animals in which CYP2C38 was not quantified. Until 25 December 2026 the panel simply
+  # left them out, so it drew six of the nine male +/- mice with nothing to say the other three
+  # were the ones in which the protein had disappeared - the strongest observation in the panel.
+  # They are now drawn on the zero line (James: "fig 3j option b"), and nowhere else: the boxes and
+  # the p value stay the six measured male +/- animals the limma contrast was fitted on. Putting
+  # them in the box instead would move the male +/- lower hinge from 0.2198 to 0 and the mean from
+  # 0.2246 to 0.1497, and the picture and the statistic would then describe different animals.
+  # Zero is on the axis already (the scale runs 0 to 1.3), so nothing about the geometry changes.
+  below <- points[!points$measured, , drop = FALSE]
+  below$scaled <- 0
+  stopifnot(
+    "CYP2C38 is not quantified in some number of animals other than three" = nrow(below) == 3L,
+    "An animal without a CYP2C38 measurement is not a male +/-" =
+      all(below$facet == "Male") & all(below$group == levels(points$group)[2L]),
+    "A CYP2C38 animal drawn at zero is also in the boxes" =
+      !any(below$sample %in% points$sample[points$measured]),
+    # The lowest measured animal is 0.1506 of the maximum, so an open marker on the zero line
+    # cannot be mistaken for the bottom of the measured range.
+    "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    "CYP2C38 protein\n(max-normalised)", 44, 42)
+    "CYP2C38 protein\n(max-normalised)", 44, 42, below = below[, c("sample", "facet", "group", "scaled")])
   result$data$sample_qc <- points[, c("sample", "facet", "group", "measured")]
   result
 }

@@ -40,15 +40,31 @@ LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0
 LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv")
 
-# Figure 3F is 34.6 x 42 mm (98 x 119 pt): 15% wider than the 30 mm page it had from 18 December
-# 2026 (James, 25 December 2026: "can you pls make 3F 15% wider"). Only the plot area grew; type,
-# line weights, height and the label margin are unchanged. The page size changed with it, so the
-# link in FCGL_Fig3.ai has to be re-placed once at 100%.
-LOADING_PAGE_WIDTH_MM <- 34.6
-LOADING_PAGE_HEIGHT_MM <- 42
+# Figure 3F is drawn at the size of the slot it occupies, so that it goes in at 100% and its type
+# prints at the size it is set in. FCGL_Fig3.ai scaled this link to 94.8628%
+# (results/figure_panels/main_figure_layout.csv, measured 25 December 2026), which printed 7 pt
+# type at 6.64 pt and broke James's rule of 25 December 2026, "the key is to have >7pt font and
+# sufficient white space between panels". The slot is therefore 98 x 119 pt at 94.8628% =
+# 92.9655 x 112.8867 pt, and the page is that rounded to the nearest point, 93 x 113 pt: cairo_pdf
+# writes a whole number of points, so 0.0345 pt of width and 0.1133 pt of height - a fifth of a
+# printer's dot - is the closest the page can come to the slot. The panel's printed footprint on
+# the artboard is unchanged, 93 pt against the 92.97 pt the scaled link gave it; what changes is
+# what that footprint is spent on. The type is unchanged on the page and so gains 5.4% in print,
+# 6.64 -> 7 pt and 7.59 -> 8 pt, and the plot area gives up the same 5.1% to pay for it. Most of
+# the extra width James asked for this morning ("can you pls make 3F 15% wider") survives: the page
+# is 5.1% narrower than the 34.6 mm it was drawn on and still 9.4% wider than the 30 mm page of
+# 18 December 2026. Type, line weights and the label margin are unchanged.
+LOADING_PAGE_WIDTH_MM <- 32.81   # 93.0047 pt -> a 93 pt page
+LOADING_PAGE_HEIGHT_MM <- 39.87  # 113.0173 pt -> a 113 pt page
+# The page has to stay the slot FCGL_Fig3.ai gives this panel, to the point cairo can write, or the
+# assembled Figure 3 silently drifts away from the artwork.
+stopifnot("Figure 3F's page is no longer the 92.9655 x 112.8867 pt slot it is placed in" =
+  all(abs(floor(c(LOADING_PAGE_WIDTH_MM, LOADING_PAGE_HEIGHT_MM) / 25.4 * 72) -
+    c(98, 119) * 0.948628) < 0.5))
 # Drawn plot height: the page less msp_theme()'s 2 mm top and bottom margins, the x-axis tick
-# labels and their tick. Used only to size the gap between chain labels in data units.
-LOADING_PLOT_HEIGHT_MM <- 36.3
+# labels and their tick. Used only to size the gap between chain labels in data units. The page
+# lost 2.13 mm of height, and all of it comes off the plot: 36.3 - 2.13 = 34.17.
+LOADING_PLOT_HEIGHT_MM <- 34.17
 # Right margin. The four chain labels hang past the end of the x axis rather than sitting inside
 # it, so the margin and not the scale expansion is what keeps them on the page. "C22" is three
 # Arial glyphs at 7 pt - 0.722 em for the cap and 0.556 em for each digit - so 1.834 em = 12.84 pt

@@ -29,7 +29,7 @@ figure,kind,reference,file,left_pt,top_pt,width_pt,height_pt,scale,artwork_scale
 3,panel,Fig3C,Figure3/Figure3C.pdf,311.352,72.4848,289.0,148.0,1.0,1.0,C,317.0903,99.7842,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
 3,panel_not_yet_linked,Fig3D,Figure3/Figure3D.pdf,34.0,232.0,157.0,92.0,1.0,1.0,D,14.0183,244.4082,Arial Bold,12.0,"FCGL_Fig3.ai hand-drawn region via scripts/reports/figure_3d_design_schematic.R FIG3D_PAGE, measured 2026-12-25"
 3,panel,Fig3E,Figure3/Figure3E.pdf,11.5788,352.7726,85.0,119.0,1.0,1.0,E,14.3486,346.7847,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
-3,panel,Fig3F,Figure3/Figure3F.pdf,106.4973,350.8292,98.0,119.0,1.0,0.948628,F,102.6863,346.7802,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
+3,panel,Fig3F,Figure3/Figure3F.pdf,106.4973,350.8292,93.0,113.0,1.0,1.0,F,102.6863,346.7802,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25; redrawn at slot size 2026-12-25 evening: the link was at 94.8628%, which printed the panel's 7 pt type at 6.64 pt, so cohort_panels_lipid_loading.R now draws the 98 x 119 pt page at the 92.9655 x 112.8867 pt slot that scale gave it, rounded to the whole points cairo_pdf writes (93 x 113). Top left is unchanged, so the panel is re-placed at 100% without being moved."
 3,panel,Fig3G,Figure3/Figure3G.pdf,212.7327,238.4962,194.0,220.0,1.0,1.0,G,223.3583,244.4082,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
 3,panel,Fig3H,Figure3/Figure3H.pdf,415.2853,236.4962,194.0,220.0,1.0,1.0,H,414.2303,244.4082,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
 3,panel,Fig3I,Figure3/Figure3I.pdf,45.5214,489.3782,132.0,68.0,1.0,1.0,I,16.6846,490.5142,Arial Bold,12.0,"FCGL_Fig3.ai link, measured 2026-12-25"
