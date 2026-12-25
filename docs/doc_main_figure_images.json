@@ -9,11 +9,11 @@
       "png": "FCGL_Fig1.png",
       "png_px": [
         2474,
-        3110
+        3106
       ],
-      "png_sha256": "d9d5bd42b22d8493e5565964a04e5804811d7a04d46a6b51b6d9f90fae54f5a2",
-      "pushed_at": "2026-12-25T18:03:54+01:00",
-      "pushed_revision": "AIABs58LNdCoWzsWr8TPHtffQSeUHsXiSokuAclgoKMY2_YAy-VLRoCe9srXxbscHf0jrM9mS1dJOicLVcJ_Ptc75a6IAyRMjH3PEZPJUkQF",
+      "png_sha256": "58da95a67f0ef6b01e544d32a6a273e12d30d5607ca1bcea40d05615421736cd",
+      "pushed_at": "2026-12-25T21:43:10+01:00",
+      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2756
@@ -25,11 +25,11 @@
       "png": "FCGL_Fig2.png",
       "png_px": [
         2444,
-        3079
+        3085
       ],
-      "png_sha256": "5d9a1f1222f1db895203cb34466ea449ceca757860bf8ff9b373372691cd14e7",
-      "pushed_at": "2026-12-25T14:29:02+01:00",
-      "pushed_revision": "AIABs5_mWF58VeKSjfs9UFkjOtxGzgGcZVqABF4i9Mm1ZY1VoXaboRKuVr-MhDvjpo8e_2l6YejLNJvzU0NPRHkOYtPzt-0ljUuUNwbBOjBC",
+      "png_sha256": "b0120687f0d9df8d64e8dbbc010751a84c56a9e0eb2adc3927ffba0e7b212ef1",
+      "pushed_at": "2026-12-25T21:43:11+01:00",
+      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/uwfzwp6p9226dvjuqt98p/FCGL_Fig2.png?rlkey=olww4x9st0mzcdjml6pqxmg3g&raw=1",
       "width_pt": 451.2756
@@ -59,31 +59,31 @@
         2408,
         2984
       ],
-      "png_sha256": "d26dfad7bdde48e93c7cdbc11d70ea0f563066063f37016cffa0cfc8ae6c2db8",
-      "pushed_at": "2026-12-25T20:42:21+01:00",
-      "pushed_revision": "AIABs59hQds5-A2LKzb0xBTRBuEhNhJU8KkntSJg8c2xzDVoABCgtwUV2Zrs63tpO12fyyw4MOm_1adks3CRp9wWMzaD6-pc90h0lQ-XmpGu",
+      "png_sha256": "b027084d9a59798c9672e7d14b780b5d98964ca55ef85fe54585eedd4f5b2a6f",
+      "pushed_at": "2026-12-25T21:43:12+01:00",
+      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 451.2756
     },
     "5": {
-      "height_pt": 467.79,
+      "height_pt": 462.35,
       "legend": "Figure 5: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
-      "objectId": "kix.u9jxfb770s4p",
+      "objectId": "kix.v2nwnshmxkr3",
       "png": "FCGL_Fig5.png",
       "png_px": [
         2405,
-        2493
+        2464
       ],
-      "png_sha256": "2ed884662448a22398f5ee92f680619e21693acbdd9780bad2d1955d6ad17489",
-      "pushed_at": "2026-12-25T20:11:37+01:00",
-      "pushed_revision": "AIABs59ulXgEEGYwzfFgJiYVUQ0Xo4N97r243bafw4o6TT0YR6e64uutyASH3E3v5b8HhYnseycw4RXxC3ISau7p6xruKhbEGXTpmzTDwseq",
+      "png_sha256": "faace2d1d40ae6bfb468b233d1ecc7bc556f51f641480af846ceddc9fba8d62c",
+      "pushed_at": "2026-12-25T21:43:12+01:00",
+      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2756
     },
     "6": {
-      "height_pt": 585.2665,
+      "height_pt": 585.27,
       "legend": "Figure 6: Zonal gene-lipid associations persist as chronic Western diet widens sex differe",
       "objectId": "kix.yof8u7fskp53",
       "png": "FCGL_Fig6.png",
@@ -91,9 +91,9 @@
         2489,
         3228
       ],
-      "png_sha256": "35081babe4a61c53fcb2a854560491a0544358f8cb23b79dc26ff34f1c843184",
-      "pushed_at": "2026-12-25T20:11:38+01:00",
-      "pushed_revision": "AIABs59ulXgEEGYwzfFgJiYVUQ0Xo4N97r243bafw4o6TT0YR6e64uutyASH3E3v5b8HhYnseycw4RXxC3ISau7p6xruKhbEGXTpmzTDwseq",
+      "png_sha256": "788369419767b768057fc37738329e174b5006b7c05e2f3a0f9bad1faee49668",
+      "pushed_at": "2026-12-25T21:43:13+01:00",
+      "pushed_revision": "AIABs5-6i6Vz1Z5MlPle1QUgd-xo0zU2ifm_poWoJDRH579lWXrJof50q5rX8ICAwuQH2-TrpT9GCiRUhodjijoWOjDB-xjdiL035JwnZ4Wv",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2789
