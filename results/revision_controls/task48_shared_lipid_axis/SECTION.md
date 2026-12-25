@@ -147,32 +147,38 @@ not. Only the facility can close that.
 `s101451` was used in **both** the 25 March and the 23 April rounds [^11]. Under the
 rule fixed before the result was seen, round-to-round agreement therefore **cannot**
 be evidence against a seed artefact, and is reported as reproducibility only:
-287 lipids in common, Pearson r = 0.552, Spearman rho = 0.487, and 97.7% direction
-agreement (43/44) where \|t\| > 2 in both [^11].
+297 lipids in common, Pearson r = 0.541, Spearman rho = 0.477, and 97.8% direction
+agreement (44/45) where \|t\| > 2 in both [^11].
 
 **The 25 March round is what settles the question.** It carries seven arms, five of
 them duplexes against genes with no relation to each other or to any lipid network
 (Abcb1a, Cyp2a4, Esco2, Kitl, Mindy3). Their lipid responses are not independent [^12]:
 
-- mean pairwise r between the seven arms = **0.431** (range −0.108 to 0.880);
-- si-Mtmr11 against the five unrelated duplexes: **Mindy3 0.88, Abcb1a 0.82,
-  Kitl 0.72, Esco2 0.47, Cyp2a4 0.22**.
+- mean pairwise r between the seven arms = **0.430** (range −0.120 to 0.879);
+- si-Mtmr11 against the five unrelated duplexes: **Mindy3 0.88, Abcb1a 0.80,
+  Kitl 0.72, Esco2 0.46, Cyp2a4 0.23**.
 
 The saturation signature is not Mtmr11's either [^13]:
 
 | 25 March arm | rho, lipid t vs total double bonds | p |
 |---|---|---|
-| **Mtmr11** | **+0.482** | 3.9e-24 |
-| Mindy3 | +0.387 | 2.2e-15 |
-| Kitl | +0.383 | 4.5e-15 |
-| Abcb1a | +0.365 | 9.2e-14 |
-| Sult3a1 | +0.096 | 0.058 |
-| Cyp2a4 | +0.071 | 0.16 |
-| Esco2 | +0.043 | 0.39 |
+| **Mtmr11** | **+0.475** | 7.4e-24 |
+| Mindy3 | +0.373 | 1.1e-14 |
+| Kitl | +0.351 | 5.0e-13 |
+| Abcb1a | +0.311 | 2.0e-10 |
+| Sult3a1 | +0.105 | 0.035 |
+| Cyp2a4 | +0.082 | 0.10 |
+| Esco2 | +0.004 | 0.93 |
+
+This section was left at the panel before the 24 December repair of the 25 March table
+(`c65d342a`) until 25 December. The repair took the round from 390 to 400 lipids with a
+total double-bond count and the overlap with round 2 from 287 to 297. si-Sult3a1 is the one arm whose
+correlation crossed 0.05 with it (+0.096, p = 0.058 before); it is a descriptive
+correlation, not a decision rule, and no verdict here rests on it.
 
 And the two rounds' shared directions are the same direction: the mean response of
 the five unrelated 25 March duplexes correlates with the round-2 si-Mtmr11/si-Cyp2d9
-shared axis at **rho = +0.465** (p < 1e-16, 287 lipids) [^14].
+shared axis at **rho = +0.438** (p < 1e-14, 297 lipids) [^14].
 
 si-Mtmr11 has the **strongest** such signature, which is why an Mtmr11-specific
 component survives correction (Task 2: own-network ULM −6.65 raw, −1.10 after PC1
