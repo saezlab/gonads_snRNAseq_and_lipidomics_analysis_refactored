@@ -2406,7 +2406,7 @@ number quotable in the manuscript rests on a file outside the repository.
 # Task 14 (Workflow 47): human support for Figure 5
 
 Revision control run on 20 December 2026. Plan and decision rule:
-[`docs/workflow_plans/47_human_fig6_support.md`](../../../docs/workflow_plans/47_human_fig6_support.md),
+[`docs/workflow_plans/47_human_fig6_support.md`](../../docs/workflow_plans/47_human_fig6_support.md),
 written after the inventory and before any estimand was computed. Entry:
 `scripts/workflows/47_human_fig6_support.R`. Every number below is read from a
 file in this directory.
@@ -2417,7 +2417,7 @@ file in this directory.
 the three primaries is supported: P1 (transcriptome) not supported, P2
 (zonation) partial, P3 (lipidome) not supported. Overall verdict: *no human
 support for Figure 5*, 0 of 3 primaries supported
-([`decision_rule.csv`](decision_rule.csv)).
+([`decision_rule.csv`](task14_human_fig6/decision_rule.csv)).
 
 Two qualifications matter, and neither rescues the headline. First, the Figure 5
 anchor genes are modestly **more** sign-concordant with the human steatosis axis
@@ -2436,7 +2436,7 @@ decision.
 
 ## Inventory
 
-[`input_inventory.csv`](input_inventory.csv): 42 candidate files, 28 used, 14 not
+[`input_inventory.csv`](task14_human_fig6/input_inventory.csv): 42 candidate files, 28 used, 14 not
 used, none missing. The substantive skips:
 
 - **GSE202379_RAW.tar** (568 MB, 118 per-sample count CSVs). Not used: the
@@ -2455,7 +2455,7 @@ used, none missing. The substantive skips:
   expected; the mwTab files were fetched from `study_textformat_view.php` with an
   explicit `ANALYSIS_ID` instead.
 
-Committed public slice: [`data/public/task14_human_fig6/`](../../../data/public/task14_human_fig6/),
+Committed public slice: [`data/public/task14_human_fig6/`](../../data/public/task14_human_fig6/),
 6 files, largest 2,037,756 bytes, no RDS, all well under the 50,000,000-byte
 limit.
 
@@ -2499,7 +2499,7 @@ Normal is 25 F / 6 M while Cirrhosis is 5 F / 15 M.
 GEO series-matrix attributes and Seurat-object attributes agree completely: 59 of
 59 samples matched on patient plus 10x barcode, **0** disagreements across sex,
 disease status, SAF score, age and patient id
-([`tables/metadata_agreement.csv`](tables/metadata_agreement.csv)). Parsing the
+([`tables/metadata_agreement.csv`](task14_human_fig6/tables/metadata_agreement.csv)). Parsing the
 series matrix by key rather than by row position was necessary, because two
 samples lack a liver-lobe field and the characteristics columns shift.
 
@@ -2523,7 +2523,7 @@ headline.
 ## Primary results
 
 Family: the three primary p values, Benjamini–Hochberg
-([`decision_rule.csv`](decision_rule.csv)).
+([`decision_rule.csv`](task14_human_fig6/decision_rule.csv)).
 
 ### P1 — transcriptome. Not supported.
 
@@ -2547,9 +2547,9 @@ from chance.
 Figure 5H's narrower 18-gene panel subset is likewise null: ρ = 0.162
 (−0.377 to 0.690), concordance 0.556 (10 of 18, CI 0.308 to 0.785).
 
-Panel: [`panels/Task14A_anchor_genes.pdf`](panels/Task14A_anchor_genes.pdf).
+Panel: [`panels/Task14A_anchor_genes.pdf`](task14_human_fig6/panels/Task14A_anchor_genes.pdf).
 Per-gene table:
-[`tables/gene_level_mouse_human_comparison.csv`](tables/gene_level_mouse_human_comparison.csv).
+[`tables/gene_level_mouse_human_comparison.csv`](task14_human_fig6/tables/gene_level_mouse_human_comparison.csv).
 
 ### P2 — zonation. Partial.
 
@@ -2583,7 +2583,7 @@ sides: BMP, CE, Cer, DG, FA, HexCer, LPC, LPE, PA, PC, PE, PI, PS, SM, ST, TG.
 | sign concordance across classes | 0.500 (8 of 16) | 0.247 to 0.753 | 1.000 |
 
 **Not supported** (BH q = 0.412). The scatter
-([`panels/Task14B_lipid_classes.pdf`](panels/Task14B_lipid_classes.pdf)) shows
+([`panels/Task14B_lipid_classes.pdf`](task14_human_fig6/panels/Task14B_lipid_classes.pdf)) shows
 why the rank test is flat while the biology is not entirely absent: the three
 storage-lipid classes agree well and strongly — CE (mouse +7.22, human +1.10),
 TG (+1.07, +1.53), DG (+0.77, +0.96) — as do SM (−0.29, −0.29), PE (−0.91,
@@ -2597,9 +2597,9 @@ there is chemical, not biological. The class was kept because the prespecified
 fact.
 
 Class table:
-[`tables/lipid_class_comparison.csv`](tables/lipid_class_comparison.csv);
+[`tables/lipid_class_comparison.csv`](task14_human_fig6/tables/lipid_class_comparison.csv);
 per-species fits:
-[`tables/human_lipid_species_effects.csv`](tables/human_lipid_species_effects.csv).
+[`tables/human_lipid_species_effects.csv`](task14_human_fig6/tables/human_lipid_species_effects.csv).
 
 ## Secondary results (no decision attached)
 
