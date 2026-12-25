@@ -335,10 +335,14 @@ msp_species_network <- function(io, paths) {
 # The yellow of the sphingolipid border in Figure 3C (James, 25 December 2026: "3C: the way you have
 # highlighted the ceramides is subtle. how about a subtle border around the outside of each node.
 # yellow?"). Yellow is free to take this job: Figure 3 is drawn in the gonadal red and blue, grey,
-# black and white and in nothing else, so a yellow band cannot be read as a value on either scale.
-# It is a mid yellow and not a pale one on purpose. Against white paper a light yellow at this weight
-# disappears, which is what went wrong with the first marking.
-MSP_SPHINGOLIPID_BORDER <- "#E0A500"
+# black and white and in nothing else, so a yellow border cannot be read as a value on either scale.
+# #FFBC00 since later the same evening (James: "please make slightly lighter shade of yellow"), one
+# step up from the #E0A500 drawn first: the same hue (H 44) at the same full saturation, taken to
+# full value. The earlier reasoning against a lighter yellow -- that it loses weight against white
+# paper -- was made when the border was a band sitting OUTSIDE the tile, with white on both sides of
+# it. The border now runs on the tile's own edge, with saturated red or blue inside it, so the
+# brighter yellow gains contrast on the inner side and loses almost none on the outer.
+MSP_SPHINGOLIPID_BORDER <- "#FFBC00"
 
 msp_cyp_subnetwork <- function(io, paths) {
   network <- msp_network_tables(io, paths)
@@ -369,9 +373,13 @@ msp_cyp_subnetwork <- function(io, paths) {
   # sphingolipids among the ten lipids drawn here are marked. The marking was a second black outline
   # inside the tile, which James could not see once the panel was printed (25 December 2026: "3C: the
   # way you have highlighted the ceramides is subtle. how about a subtle border around the outside of
-  # each node. yellow?"), so it is now a yellow band on the OUTSIDE of the tile: the inner outline
-  # read as part of the tile, a band around it reads as something applied to it. No node, edge or
-  # coordinate moves, and the band is the only thing added. Red and blue stay untouched, because they
+  # each node. yellow?"). That became a yellow band outside the tile, in addition to the thin black
+  # outline every tile carries, which James then asked to be rid of: "i want them to replace the thin
+  # black borders, not be instead of... they are still a bit too subtle". So the yellow is now the
+  # OUTLINE of the three marked tiles rather than a ring around them -- the same rounded rectangle the
+  # tile itself is drawn on, stroked yellow and heavily enough to cover the 0.2 pt black beneath it.
+  # A tile with a yellow border reads as one of a kind; a tile with a black border and a yellow
+  # necklace read as two things. No node, edge or coordinate moves. Red and blue stay untouched, because they
   # carry the Workflow 03 gonadal t on the lipids and the Factor 1 direction on the genes and TFs in
   # 3B and 3C alike. It marks a class, not a chain: three of the ten lipids here are sphingolipids,
   # which is a minority of the excerpt, and no C22 ceramide edges Cyp2c38 anywhere in the network --
@@ -384,25 +392,23 @@ msp_cyp_subnetwork <- function(io, paths) {
   stopifnot("The bordered nodes are not exactly the sphingolipids of the Figure 3C excerpt" =
     setequal(lipid_nodes$node[sphingo],
       c("Cer(18:0;O2/24:4)", "HexCer(18:1;O2/18:0)", "SHexCer(34:2;O2)")))
-  # The tile of the artwork, and the depth of the band drawn outside it. The band runs from the tile
-  # edge out to `band` points beyond it, so its path sits band / 2 outside the edge and is stroked
-  # band points wide. Because it is drawn outside, it has to fit in the space the artwork leaves
-  # between the tiles: the rows are 1.69 pt apart at their closest and the columns 1.91 pt. Assert
-  # it, so a layout change that packs the tiles tighter fails here instead of printing one node's
-  # band across its neighbour. No two marked tiles are neighbours, so the band only ever has to
-  # clear an unmarked one and the whole gap is available to it.
-  # 1.5 pt, not the 1 pt first drawn: James, 25 December 2026, "i like the 3C yellow rings. can you
-  # make them opaque/a bit more obvious?". The band was already fully opaque -- there is no alpha on
-  # it anywhere -- so what read as transparency was a 1 pt line being thinned by anti-aliasing at
-  # the size the panel prints. Half as much ink again fixes that; the colour is unchanged, because
-  # the band is seen against white paper and a brighter yellow would have less contrast, not more.
+  # The tile of the artwork, and the weight of the border the marked ones are outlined in. The border
+  # is stroked on the tile's own rounded rectangle, so it is centred on the tile edge and only
+  # border / 2 of it falls outside. 1.4 pt: heavy enough to bury the 0.2 pt black outline underneath
+  # it (0.7 pt of cover a side against 0.1 pt) and to survive anti-aliasing at the size the panel
+  # prints, which is what made the 1 pt band look see-through. Half of it falling inward eats 0.7 pt
+  # off a 21.56 pt tile, nowhere near the white species name.
+  # Half the stroke is what has to fit the space the artwork leaves between tiles -- 1.69 pt between
+  # rows at their closest, 1.91 pt between columns -- so assert on border / 2 and not on the whole
+  # width, as was right when the band sat wholly outside. The assertion stays, so a layout change
+  # that packs the tiles tighter fails here instead of printing one node's border over its neighbour.
   tile <- c(width = 62.59, height = 21.56, radius = 1.9)
-  band <- 1.5
+  border <- 1.4
   neighbours <- subset(expand.grid(marked = which(sphingo), other = seq_len(nrow(lipid_nodes))),
     marked != other)
   clear <- pmax(abs(lipid_nodes$x[neighbours$marked] - lipid_nodes$x[neighbours$other]) - tile[["width"]],
     abs(lipid_nodes$y[neighbours$marked] - lipid_nodes$y[neighbours$other]) - tile[["height"]])
-  stopifnot("A Figure 3C sphingolipid border would reach a neighbouring tile" = min(clear) > band)
+  stopifnot("A Figure 3C sphingolipid border would reach a neighbouring tile" = min(clear) > border / 2)
   lines <- strsplit(lipid_nodes$label, "\n", fixed = TRUE)
   baseline <- lapply(lengths(lines), function(n) if (n == 1L) 2.13 else c(-2.66, 6.94))
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
@@ -411,16 +417,21 @@ msp_cyp_subnetwork <- function(io, paths) {
     ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
       y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.3), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
-    # The sphingolipid band goes in first, under everything: a network edge then crosses it instead of
-    # being cut by it, and the tile drawn afterwards covers any part of the stroke that falls inward.
-    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], tile[["width"]] + band,
-      tile[["height"]] + band, tile[["radius"]] + band / 2), ggplot2::aes(x, y, group = node), fill = NA,
-      colour = MSP_SPHINGOLIPID_BORDER, linewidth = msp_pt_to_linewidth(band)),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),
     ggplot2::geom_polygon(data = msp_ellipse(gene_nodes, 23.52, 10.45), ggplot2::aes(x, y, group = node, fill = fill)),
     ggplot2::geom_polygon(data = msp_round_box(lipid_nodes, tile[["width"]], tile[["height"]], tile[["radius"]]),
       ggplot2::aes(x, y, group = node, fill = fill), colour = "black", linewidth = msp_pt_to_linewidth(.2)),
+    # The sphingolipid border goes in AFTER the tiles, on the tile's own geometry, so it covers the
+    # 0.2 pt black outline those three were given with every other tile: that is what makes it the
+    # tile's border rather than a second ring around it. Drawing it here also settles what looked like
+    # transparency. The band it replaces went in first, under everything, so that the network edges
+    # would cross it rather than be cut by it -- but 0.8 pt black edges running over a yellow line is
+    # precisely what made the yellow look see-through at print size. The tiles already sit above the
+    # edges, so on the tile edge nothing crosses the yellow and there is nothing left to see through.
+    ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], tile[["width"]], tile[["height"]],
+      tile[["radius"]]), ggplot2::aes(x, y, group = node), fill = NA,
+      colour = MSP_SPHINGOLIPID_BORDER, linewidth = msp_pt_to_linewidth(border)),
     msp_text_pt(gene_nodes$x, gene_nodes$y + 2.14, gene_nodes$node, colour = "white", fontface = "italic"),
     msp_text_pt(lipid_names$x, lipid_names$y, lipid_names$label, colour = "white"),
     msp_line_pt(583.39, c(92.69, 133.1), 583.39, c(120.87, 202.01), 1),
