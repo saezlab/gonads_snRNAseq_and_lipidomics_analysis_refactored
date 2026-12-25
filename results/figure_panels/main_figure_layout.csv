@@ -9,7 +9,7 @@ figure,kind,reference,file,left_pt,top_pt,width_pt,height_pt,scale,artwork_scale
 1,panel,Fig1G,Figure1/Figure1G.pdf,461.4869,296.1563,135.0,112.0,1.0,1.0,G,444.997,297.625,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25"
 1,panel,Fig1H,Figure1/Figure1H.pdf,461.4869,430.3525,135.0,112.0,1.0,1.0,H,445.333,431.401,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25"
 1,panel,Fig1I,Figure1/Figure1I.pdf,19.892,584.9603,109.0,163.0,1.0,1.0,I,14.3622,574.4648,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25"
-1,panel,Fig1J,Figure1/Figure1J.pdf,144.4583,564.2578,284.0,209.0,1.0,0.99714,J,137.7822,574.4648,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25"
+1,panel,Fig1J,Figure1/Figure1J.pdf,149.9467,564.2578,284.0,209.0,1.0,0.99714,J,143.2706,574.4648,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25; moved +5.4884 pt right of the artwork on 25 December 2026 (James: 'move 1J a bit to the right'), which equalises its ink gaps to 1I and 1K at 26.2942 pt; the letter moves with it"
 1,panel,Fig1K,Figure1/Figure1K.pdf,452.1269,562.172,146.0,209.0,1.0,1.0,K,445.3302,574.4648,Arial Bold,12.0,"FCGL_Fig1.ai link, measured 2026-12-25"
 2,connectors,Fig2_connectors,Figure2/Figure2_connectors.pdf,0.0,0.0,612.0,792.0,1.0,1.0,,,,,,"FCGL_Fig2.ai, artboard origin (figure_connectors.R)"
 2,panel,Fig2A,Figure2/Figure2A.pdf,22.9919,30.8967,188.0,114.0,1.0,1.0,A,12.5645,21.4717,Arial Bold,12.0,"FCGL_Fig2.ai link, measured 2026-12-25"
