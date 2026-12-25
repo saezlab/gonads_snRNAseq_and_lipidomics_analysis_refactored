@@ -3,7 +3,7 @@
 `ulm_score`, `ulm_p` and `ulm_q` are the **matched-lipid** ULM, and the
 `ulm_convention` column says so on every scored row. `decoupleR::run_ulm()` is run
 over only those lipids the in vivo network assigns to the knocked-down gene, each
-weighted by its in vivo correlation. This is the statistic Figure 3F (Cyp2d9) and
+weighted by its in vivo correlation. This is the statistic Figure S14E (Cyp2d9) and
 Figure 3G (Cyp2c38) plot. It is computed by `fig3fg_matched_ulm()` in
 `scripts/core/validation_fig3fg.R`, and extended to every arm of every lipidomics
 round, each against the network its round was drawn from, by
