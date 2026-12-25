@@ -465,7 +465,11 @@ def write_record(record: dict, supp: bool = False) -> None:
     path = SUPP_RECORD if supp else RECORD
     path.parent.mkdir(parents=True, exist_ok=True)
     if not supp:
-        path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+        # Two spaces and a closing newline, which is how the file is committed.
+        # It used to be written at indent=1 and with no final newline, so every
+        # push rewrote all hundred lines and the real change - one hash, one
+        # object id - was buried in a hundred-line diff (25 December 2026).
+        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
         return
     # Twenty-six figures in the main record's one-key-per-line form would be
     # five hundred lines, and nobody would ever read it. One line per figure,
