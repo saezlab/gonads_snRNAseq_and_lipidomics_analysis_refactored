@@ -31,7 +31,7 @@ cohorts pass; neither needs a proxy, an imputation or a simulated pairing.
 | `data/metabolomics/lipidomics_gdxhr.csv` | 1,211 rows; columns 47–68 are the 22 vehicle mice | GDX lipid intensities — the GDX **outcome** |
 | `data/RNA/meta_data_df_gdxhr.csv` | 110 rows | GDX `group` (`f-g-v`, `f-s-v`, `m-g-v`, `m-s-v`) per mouse |
 | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | 97 rows | the **a priori** lipid-metabolic enzyme panel (Figure S11 / Table S15) with its hepatocyte-expression flag |
-| `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 636,732 rows = 769 genes × 828 lipids | the published gene–lipid Pearson *r*; used only to pick which pairs are tested |
+| `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 540,796 rows = 766 genes × 706 lipids | the published gene–lipid Pearson *r*; used only to pick which pairs are tested |
 
 Linkage facts the script asserts (`stopifnot`) before estimating anything:
 
@@ -49,17 +49,20 @@ If any assertion fails the run stops. **No proxy pairing is permitted.**
 Three filters, in this order:
 
 1. **Mediators.** The 97-enzyme a priori panel, kept if `expressed == True` in
-   hepatocytes **and** present in the published network's 769 genes → **62**
+   hepatocytes **and** present in the published network's 766 genes → **64**
    enzymes. The enzyme list itself is a priori (it predates this analysis and was
    not chosen from any mediation statistic).
-2. **Outcomes.** The network's 828 lipid targets kept if the species is measured
+2. **Outcomes.** The network's 706 lipid targets kept if the species is measured
    in **both** the FCG and the GDX lipid tables, so the two cohorts test the same
-   pairs → **481** lipids.
-3. **Pairs.** Of the 62 × 481 = 29,822 candidates, keep those whose published
+   pairs → **458** lipids.
+3. **Pairs.** Of the 64 × 458 = 29,312 candidates, keep those whose published
    network coefficient is `|r| >= 0.65` — the same threshold the manuscript uses
-   to display an edge → **886** pairs (22 enzymes × 210 lipids).
+   to display an edge → **867** pairs (23 enzymes × 208 lipids).
 
-The same 886 pairs are carried unchanged into every cohort and contrast.
+The same 867 pairs are carried unchanged into every cohort and contrast.
+
+Before the 22 December 2026 lipid deduplication (Workflow 49) these three filters
+read 62 enzymes, 828 → 481 lipids and 886 pairs (22 × 210).
 
 **Declared limitation, stated now.** Filter 3 selects on a correlation computed in
 the FCG animals themselves, so the FCG mediation estimates are post-selection and

@@ -34,10 +34,10 @@
 #    a gap: docs/workflow_plans/07_validation_experiments.md records it as
 #    "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 #    Sult3a1/Mtmr11 when available."
-#    Global (Figure 3): hepatocyte gene-lipid network, 769 genes x 827 lipids.
+#    Global (Figure 3): hepatocyte gene-lipid network, 766 genes x 706 lipids.
 #      Design network for Cyp2b9, Cyp2c38 and Cyp2d9.
 #    Zonal (Figure 5): the 173 sex-polarised zonation-biased genes, each with its
-#      complete 1,251-lipid correlation vector in its own gonad x zone context.
+#      complete 1,067-lipid correlation vector in its own gonad x zone context.
 #      Design network for Mtmr11 and Sult3a1.
 #    Each knockdown is scored against EVERY gene set in BOTH networks, so the
 #    5 x 5 design matrix -- each column taken from that gene's design network --

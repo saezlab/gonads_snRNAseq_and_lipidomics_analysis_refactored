@@ -60,8 +60,8 @@ interpretation contracts"):
 
 | Network | Nominated | Genes in network | Lipids per set | In the knockdown table |
 |---|---|---|---|---|
-| Global, **Figure 3** | Cyp2b9, Cyp2c38, Cyp2d9 | 769 | 828 | 210 |
-| Zonal, **Figure 5**, per gonad × zone context | Mtmr11, Sult3a1 | 173 | 1,251 | 345 |
+| Global, **Figure 3** | Cyp2b9, Cyp2c38, Cyp2d9 | 766 | 706 | 210 |
+| Zonal, **Figure 5**, per gonad × zone context | Mtmr11, Sult3a1 | 173 | 1,067 | 325 |
 
 Every knockdown is scored against every gene set in **both** networks. The
 **design matrix** takes each column from the network that nominated that gene,
@@ -71,7 +71,7 @@ Cyp2b9 also has a zonal set (Ovaries periportal). That arm is reported as
 **off-design** and is excluded from the BH family, because adding an arm the
 experiment was not designed around would change the other genes' q values.
 
-Each of the 173 selected zonal genes carries its complete 1,251-lipid
+Each of the 173 selected zonal genes carries its complete 1,067-lipid
 correlation vector in its own context network (`cormat_<context>_full_SIF.csv`);
 the other nodes in those files are thresholded partners. Context counts come
 from `TableS13_selected_zonation_genes.csv`: Testes pericentral 93, Testes

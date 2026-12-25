@@ -6765,7 +6765,7 @@
           ],
           "producer": "04",
           "mode": "all",
-          "role": "636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9.",
+          "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the 22 December 2026 lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
           "availability_note": "Tracked."
         },
         {
@@ -6778,7 +6778,7 @@
           ],
           "producer": "05",
           "mode": "all",
-          "role": "Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
+          "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the 22 December 2026 lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
           "availability_note": "Tracked."
         },
         {
@@ -6899,7 +6899,7 @@
           ],
           "producer": "04",
           "mode": "all",
-          "role": "636,732 rows = 769 genes x 828 targets (635,963 of them gene-lipid). Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9.",
+          "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the 22 December 2026 lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
           "availability_note": "Tracked."
         },
         {
@@ -6912,7 +6912,7 @@
           ],
           "producer": "05",
           "mode": "all",
-          "role": "Each of the 173 selected genes carries its complete 1,251-lipid correlation vector in its own gonad x zone context. Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
+          "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the 22 December 2026 lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
           "availability_note": "Tracked."
         },
         {
@@ -7406,8 +7406,8 @@
         "scripts/workflows/39_within_sex_gene_lipid_correlations.R"
       ],
       "plan": "docs/workflow_plans/39_within_sex_gene_lipid_correlations.md",
-      "purpose": "Recompute all 636,732 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 3G and 4G validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
-      "status": "Executable; verified run 19 December 2026 (results/revision_controls/task05_within_sex_correlations). Reproduces all 636,732 published coefficients to 1.0e-15. The result is a negative.",
+      "purpose": "Recompute all 540,796 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 3G and 4G validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
+      "status": "Executable; verified run 22 December 2026 on the deduplicated panel (results/revision_controls/task05_within_sex_correlations). Reproduces all 540,796 published coefficients to 1.1e-13. The result is a negative.",
       "inputs": [
         {
           "name": "Global gene-lipid network",
@@ -7416,7 +7416,7 @@
           ],
           "producer": "04",
           "mode": "all",
-          "role": "The edge roster and the published coefficient the recomputation must return. 769 genes x 828 lipid targets.",
+          "role": "The edge roster and the published coefficient the recomputation must return. 766 genes x 706 lipid targets.",
           "availability_note": "Tracked."
         },
         {
@@ -7540,7 +7540,7 @@
         }
       ],
       "calls": [],
-      "validation": "The pooled recomputation must return all 636,732 published coefficients to within 1e-10, and the pooled rescoring must return both tracked matched-lipid ULM scores to within 1e-8; either failing stops the run. The verified run reached 1.0e-15 and 5.3e-15. The ULM itself is not reimplemented: the workflow calls fig3fg_matched_ulm, the function the panels use. Every stratum's summary carries the median |r| that stratum's sample size produces under independence, so a within-sex median is not read as a weakened signal when it is the noise floor.",
+      "validation": "The pooled recomputation must return every published coefficient of the tracked Figure 3 network -- 540,796 of them since the 22 December 2026 deduplication, 636,732 before it -- to within 1e-10, and the pooled rescoring must return both tracked matched-lipid ULM scores to within 1e-8; either failing stops the run. The gate counts the tracked network's own edges rather than a fixed number, so it survives a change in panel size. The verified run reached 1.1e-13 and 4.0e-15. The ULM itself is not reimplemented: the workflow calls fig3fg_matched_ulm, the function the panels use. Every stratum's summary carries the median |r| that stratum's sample size produces under independence, so a within-sex median is not read as a weakened signal when it is the noise floor.",
       "overwrite": "Writes only under --output; existing files in that directory are replaced.",
       "commands": [
         {
@@ -7569,7 +7569,7 @@
       ],
       "plan": "docs/workflow_plans/39b_sex_axis_rank_and_identifiability.md",
       "purpose": "A labelled post-hoc extension of Task 5. Splits every Figure 3 edge exactly into the part a two-group gonadal contrast can produce on its own (rank one in the two per-feature sex-bias vectors) and the within-gonad remainder, measures how much of the published network's topology the axis alone recovers, quantifies how much within-gonad variation each knocked-down gene actually had, and tests whether the FCG design's independent chromosomal axis buys any identifiability. Also withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks.",
-      "status": "Executable; verified run 19 December 2026 (results/revision_controls/task05b_sex_axis_rank). Reproduces all 636,732 published Figure 3 coefficients to 1.0e-15 and all 21,318 published zonal weights to 1.2e-15. Sets no threshold and overturns no earlier verdict.",
+      "status": "Executable; verified run 22 December 2026 on the deduplicated panel (results/revision_controls/task05b_sex_axis_rank). Reproduces all 540,796 published Figure 3 coefficients to 1.1e-13 and all 18,173 published zonal weights to 1.5e-13. Sets no threshold and overturns no earlier verdict.",
       "inputs": [
         {
           "name": "Global gene-lipid network",
@@ -7693,7 +7693,7 @@
         }
       ],
       "calls": [],
-      "validation": "All 636,732 pooled coefficients must return the tracked Figure 3 network to within 1e-10 or the run stops; the verified run reached 1.0e-15. The closed-form axis correlation sign(Dx Dy) sqrt(lambda_x lambda_y) must equal the exact between-group cross-product to within 1e-9, so that r_pooled = r_axis + r_within is an identity rather than an approximation, and the two features' between-group constants must agree. The correction of record is itself a reproduction check: all 21,318 published cormat_ova_central_full weights are recomputed from the tracked zone matrix and returned to 1.17e-15.",
+      "validation": "Every pooled coefficient of the tracked Figure 3 network -- 540,796 of them since the 22 December 2026 deduplication, 636,732 before it -- must return that network to within 1e-10 or the run stops; the gate counts the tracked edges rather than a fixed number, and the verified run reached 1.1e-13. The closed-form axis correlation sign(Dx Dy) sqrt(lambda_x lambda_y) must equal the exact between-group cross-product to within 1e-9, so that r_pooled = r_axis + r_within is an identity rather than an approximation, and the two features' between-group constants must agree. The correction of record is itself a reproduction check: all 18,173 published cormat_ova_central_full weights are recomputed from the tracked zone matrix and returned to 1.5e-13.",
       "overwrite": "Writes only into --output; creates it if absent.",
       "commands": [
         {
@@ -8155,7 +8155,7 @@
       ],
       "plan": "docs/workflow_plans/43_mediation_sex_enzyme_lipid.md",
       "purpose": "Asks formally whether the a priori lipid-metabolic enzymes carry the gonadal-sex effect on the lipidome, or merely accompany it. Fits a linear structural equation model per enzyme-lipid pair in the FCG cohort, where exposure, mediator and outcome are measured in the same animal, bootstraps the indirect effect, derives the Imai sensitivity parameter rho*, and repeats the whole thing out of sample in the gonadectomy cohort.",
-      "status": "Executable; verified run 19 December 2026. Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows.",
+      "status": "Executable; verified run 22 December 2026 on the deduplicated panel (seed 20261219). Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows.",
       "inputs": [
         {
           "name": "FCG per-mouse linkage",
@@ -8295,7 +8295,7 @@
       "commands": [
         {
           "command": "Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --boot=200",
-          "effect": "Fast pass over all 886 pairs and four contrasts; minutes."
+          "effect": "Fast pass over all 867 pairs and four contrasts; minutes."
         },
         {
           "command": "Rscript scripts/workflows/43_mediation_sex_enzyme_lipid.R --output=results/revision_controls/task09_mediation",
@@ -8303,11 +8303,11 @@
         }
       ],
       "notes": [
-        "Roster, fixed before any estimate: 97 a priori enzymes -> 89 expressed -> 62 also in the network; 828 network lipids -> 481 measured in both cohorts; of 29,822 candidate pairs, the 886 at |network r| >= 0.65 (22 enzymes x 210 lipids). The same 886 pairs are tested in every contrast.",
+        "Roster, fixed before any estimate: 97 a priori enzymes -> 89 expressed -> 64 also among the network's 766 genes; 706 network lipid targets -> 458 measured in both cohorts; of 29,312 candidate pairs, the 867 at |network r| >= 0.65 (23 enzymes x 208 lipids). The same 867 pairs are tested in every contrast. Before the 22 December 2026 lipid deduplication the roster read 62 enzymes, 828 network lipids -> 481, and 886 pairs (22 x 210).",
         "Prespecified decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.",
-        "FCG (n = 43): 247 of 886 pairs reach BH q < 0.05, but the median proportion mediated is only 0.155 and 762 of 886 direct effects still exclude zero. D1 = 0.278, not supported.",
-        "GDX replication is null in all three contrasts: 0 of 886 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.177), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 491 of 886 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.",
-        "Sensitivity: rho*, the error correlation at which the indirect effect crosses zero, is cor(e1, e2) in the linear model (Imai, Keele & Yamamoto 2010, Theorem 2). Its median is 0.448 over the FCG-significant pairs and only 105 of 886 pairs reach 0.5, so a moderate unmeasured confounder abolishes the indirect effect. Even the strongest pair in the data, Acot12 -> DG(28:4) with proportion mediated 0.890, has rho* = -0.536.",
+        "FCG (n = 43): 239 of 867 pairs reach BH q < 0.05, but the median proportion mediated is only 0.163 and 740 of 867 direct effects still exclude zero. D1 = 0.275, not supported.",
+        "GDX replication is null in all three contrasts: 0 of 867 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.347), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 481 of 867 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.",
+        "Sensitivity: rho*, the error correlation at which the indirect effect crosses zero, is cor(e1, e2) in the linear model (Imai, Keele & Yamamoto 2010, Theorem 2). Its median is 0.445 over the FCG-significant pairs and only 100 of 867 pairs reach 0.5, so a moderate unmeasured confounder abolishes the indirect effect. Even the largest indirect effect in the data, Elovl3 -> SM(18:1;O2/24:4) with proportion mediated 0.697, has rho* = -0.425.",
         "The claim gate is therefore CLOSED. These enzymes should be described as candidate effectors, not as the channel through which gonadal sex acts on the lipidome.",
         "The mediation package is not installed in this library; the bootstrap and the rho sensitivity are implemented in the script rather than installing anything. The closed-form Frisch-Waugh-Lovell solution was checked against naive per-pair lm() fits on 25 random pairs: a, b, c', the total effect, the ACME and rho* all agree to within 6e-15.",
         "The same conclusion is reached by a different route in revision-control Task 5 (Workflow 39): the gonadal-sex axis dominates and within-pair coupling is weak. The two sections should be written to agree rather than counted as independent evidence."

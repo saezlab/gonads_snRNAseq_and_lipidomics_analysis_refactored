@@ -5,7 +5,7 @@
 Every edge of the Figure 3 network is a Pearson correlation across 43 FCG
 animals whose dominant axis of variation is gonadal sex. A gene high in males
 and a lipid high in males will correlate strongly whether or not they have
-anything to do with each other. This workflow recomputes all 636,732 edges
+anything to do with each other. This workflow recomputes all 540,796 edges
 within each sex and as a partial correlation adjusting for gonadal sex, splits
 each edge's covariance into between-sex and within-sex parts, and rescores the
 Figure 3G and 4G validations against each version of the network.

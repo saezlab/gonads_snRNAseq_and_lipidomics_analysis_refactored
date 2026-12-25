@@ -499,7 +499,7 @@ w(data.frame(check = c("Figure 3 edge coefficients", "Figure 3F / 3G matched-lip
              n_compared = c(nrow(edges), nrow(check)),
              max_abs_difference = c(repro_max, max(abs(check$ULM_score - check$ulm_score)))),
   "reproduction_check.csv")
-# 636,732 rows: written at six significant digits, which is far more than the
+# 540,796 rows: written at six significant digits, which is far more than the
 # analysis uses and keeps the file well inside the repository's size rule. The
 # tracked coefficient is not repeated here; the reproduction check carries it.
 edges_out <- edges[setdiff(names(edges), "r_tracked")]

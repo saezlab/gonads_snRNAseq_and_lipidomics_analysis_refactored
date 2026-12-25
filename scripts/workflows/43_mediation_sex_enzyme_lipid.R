@@ -21,8 +21,8 @@
 #
 # 2. PAIR ROSTER, three filters in order:
 #      (i)   mediators: the 97-enzyme a priori panel, kept if expressed in
-#            hepatocytes and present in the published network's 769 genes;
-#      (ii)  outcomes: the network's 828 lipid targets measured in BOTH the FCG
+#            hepatocytes and present in the published network's 766 genes;
+#      (ii)  outcomes: the network's 706 lipid targets measured in BOTH the FCG
 #            and the GDX lipid tables, so both cohorts test the same pairs;
 #      (iii) pairs: |published network r| >= 0.65, the threshold the manuscript
 #            uses to display an edge.
