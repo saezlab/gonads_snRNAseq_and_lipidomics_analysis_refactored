@@ -4782,7 +4782,7 @@
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "768b8913c2df1889b6cc9e1fec0a28eabaa97c6ce3d8f74bcf846e23654bff5e"
+      "tests": "e3db31199bdb0cbe465e02e946b6cca37c0197045ebb7b40471dfe1a61bcc05e"
     }
   }
 }

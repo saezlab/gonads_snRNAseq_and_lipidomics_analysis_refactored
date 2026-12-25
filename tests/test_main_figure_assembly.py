@@ -113,6 +113,20 @@ class AssembledMainFigureTest(unittest.TestCase):
                     for key in ("left_pt", "top_pt", "width_pt", "height_pt", "scale"):
                         self.assertAlmostEqual(float(record[key]), float(row[key]), delta=TOLERANCE)
 
+    def test_both_assemblies_were_built_from_today_s_panels(self):
+        """A panel promoted without rebuilding its figure leaves an old hash in assembly.csv."""
+        with (PANELS / "panel_manifest.csv").open(encoding="utf-8", newline="") as stream:
+            panels = {row["reference"]: row["sha256"] for row in csv.DictReader(stream)}
+        built = {}
+        for folder, key in (("full_main_figures", "reference"), ("full_supp_figures", "manuscript_reference")):
+            with (PANELS / folder / "assembly.csv").open(encoding="utf-8", newline="") as stream:
+                for row in csv.DictReader(stream):
+                    if row["kind"] != "connectors":
+                        self.assertNotIn(row[key], built)
+                        built[row[key]] = row["source_sha256"]
+        stale = sorted(key for key in set(panels) | set(built) if panels.get(key) != built.get(key))
+        self.assertEqual(stale, [], "Rerun assemble_main_figures.py or assemble_supplementary_figures.py")
+
 
 if __name__ == "__main__":
     unittest.main()
