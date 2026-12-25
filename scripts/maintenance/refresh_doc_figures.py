@@ -179,7 +179,11 @@ def prefetch(figures: list[str], cache: Path) -> None:
     for fig in figures:
         folders.setdefault(dropbox_dir(fig), []).append(png_name(fig))
     for folder, names in folders.items():
-        includes = [arg for name in names for arg in ("--include", name)]
+        # Anchored with a leading slash: these six names exist only at the top
+        # of the Figures folder, and an unanchored filter would also descend
+        # into panels/ and supp_png/ looking for them. The Stop hook owns
+        # panels/; this tool should not so much as read through it.
+        includes = [arg for name in names for arg in ("--include", f"/{name}")]
         done = subprocess.run(
             [rclone(), "copy", folder, str(cache), "--transfers", "8", *includes],
             capture_output=True, text=True, timeout=1800,

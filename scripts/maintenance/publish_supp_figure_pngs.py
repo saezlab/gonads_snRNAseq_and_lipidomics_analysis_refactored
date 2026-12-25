@@ -288,7 +288,9 @@ def local_hashes(cache: Path) -> dict[str, str]:
     return out
 
 
-def compare(numbers: list[int], cache: Path) -> tuple[list[dict], list[str]]:
+def compare(numbers: list[int], available: list[int], cache: Path) -> tuple[list[dict], list[str]]:
+    """Which of `numbers` differ in Dropbox, and what Dropbox holds that
+    `available` -- every figure the repository still builds -- does not."""
     remote = remote_hashes()
     local = local_hashes(cache)
     rows = []
@@ -312,10 +314,11 @@ def compare(numbers: list[int], cache: Path) -> tuple[list[dict], list[str]]:
             "png_px": [width, height], "bytes": png.stat().st_size,
             "local_hash": mine, "remote_hash": theirs,
         })
+    still_built = set(available)
     extra = sorted(
         name for name in remote
         if FIGURE_PNG.match(name)
-        and int(FIGURE_PNG.match(name).group(1)) not in set(figures_on_disk())
+        and int(FIGURE_PNG.match(name).group(1)) not in still_built
     )
     return rows, extra
 
@@ -351,10 +354,11 @@ def cmd_render(args) -> int:
 
 def cmd_check(args) -> int:
     cache = Path(args.cache)
-    numbers = chosen(args, figures_on_disk())
+    available = figures_on_disk()
+    numbers = chosen(args, available)
     render(numbers, cache, force=args.force)
     print()
-    rows, extra = compare(numbers, cache)
+    rows, extra = compare(numbers, available, cache)
     needs = report(rows, extra)
     print()
     if not needs:
@@ -373,10 +377,11 @@ def cmd_publish(args) -> int:
         sys.exit(f"refusing to publish to {SUPP_DROPBOX_DIR}: this tool only ever "
                  "writes to the supp_png folder")
     cache = Path(args.cache)
-    numbers = chosen(args, figures_on_disk())
+    available = figures_on_disk()
+    numbers = chosen(args, available)
     render(numbers, cache, force=args.force)
     print()
-    rows, extra = compare(numbers, cache)
+    rows, extra = compare(numbers, available, cache)
     needs = report(rows, extra)
     print()
     if not needs:
