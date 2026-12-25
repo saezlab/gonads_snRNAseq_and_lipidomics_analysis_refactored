@@ -408,7 +408,7 @@ C["LIPTREAT"] = dict(ds="Primary hepatocytes treated with lipids, CSB335 (vehicl
 wd = rd("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv", "CF453 Western-diet roster")
 wc = Counter(r["group"] for r in wd)
 complete = all(r["hepatocyte_profile"] not in ("", "NA") and r["lipid_sample"] not in ("", "NA") for r in wd)
-C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 8 months", pl="Whole-liver LC-MS lipidomics + liver sci-RNA-seq (PC/PP hepatocyte pseudobulks)",
+C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liver LC-MS lipidomics + liver sci-RNA-seq (PC/PP hepatocyte pseudobulks)",
                unit="mice", n=fmt(wc, ["female-sd", "female-wd", "male-sd", "male-wd"]), total=str(len(wd)),
                ex="None; every mouse has lipid and RNA profiles." if complete else "Some mice lack a lipid or RNA profile (see metadata.csv).",
                conf=V, ev="results/current/06_*/cf453_models/tables/metadata.csv")

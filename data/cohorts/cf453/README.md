@@ -1,13 +1,14 @@
 # CF453 chronic Western diet cohort: per-mouse inputs
 
-F1 hybrid mice (*M. m. castaneus* mothers × C57BL/6J fathers), standard or Western diet for **8 months**,
-n = 7 per sex and diet (28 mice).
+F1 hybrid mice (*M. m. castaneus* mothers × C57BL/6J fathers), standard or Western diet for 32 weeks,
+from 6 to 38 weeks of age, n = 7 per sex and diet (28 mice).
 
-**The duration was 32 weeks here until 25 December 2026, and that was wrong.** James, that day:
-"we did 8" — eight months of diet. The animal protocol `CF453-Protokoll.xlsx` agrees: treatment
-started at 7–8 weeks of age and the schedule runs to necropsy on day 252, which is 36 weeks, so the
-mice were 43–44 weeks old at the end. The repository's 32 weeks and the "38 weeks old" that follows
-from it are both stale wherever they still appear; the protocol and James are the record. The files here feed Workflow 19 `--cohort=cf453` (Figure 6B, 6C and 6E plots and
+**32 weeks is confirmed, and the animal protocol must not be read as contradicting it.** James,
+25 December 2026: "CF453: 6 week old mice were given WD for 32 weeks, for sure". The schedule in
+`CF453-Protokoll.xlsx` runs to a day 252, which is 36 weeks and would make the mice 43–44 weeks
+old; that reading was briefly taken as the record on 25 December and it is wrong. The ages the
+rest of the repository derives — 6 weeks at the start, 38 weeks at necropsy — follow from the
+32 weeks here and are correct. The files here feed Workflow 19 `--cohort=cf453` (Figure 6B, 6C and 6E plots and
 S25A) and the Figure 6D histology tiles.
 
 | File | Content |
