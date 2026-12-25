@@ -22,7 +22,8 @@ S25A) and the Figure 6D histology tiles.
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
 
 Histopathology (H&E and Sirius Red) was scored by Tanja Poth (Center for Model System and Comparative
-Pathology, Institute of Pathology, Heidelberg University Hospital), blind to group, on a panel adapted from
+Pathology, Institute of Pathology, Heidelberg University Hospital), blind to group except for four designated
+standard-diet controls that the scoring sheet names (cf453-1, cf453-2, cf453-15 and cf453-16), on a panel adapted from
 Kleiner et al., *Hepatology* (2005) as modified by Liang et al., *PLOS ONE* (2014). Seventeen items are scored:
 macrovesicular and microvesicular steatosis with their zonal location, hepatocellular hypertrophy, fibrosis,
 lobular and portal inflammation, microgranulomas, large lipogranulomas, necrosis of cell groups, ballooning,
@@ -40,3 +41,7 @@ in the companion CF453 manuscript (Lee, Cleland et al.); if that is published fi
 holds only the assembled panel and the tiles cut from it. According to the
 [resume note of 25 December 2026](../../../docs/handoffs/2026-12-25_evening_resume.md), the original 40× slide scans are
 still with the pathology core and have to be obtained from there; no other file here records where they are.
+
+`histology/cf453_histopath_key.csv` (added 25 December 2026) is the original key from pathology slide number
+(`cmcp_id`) to mouse (`cf453_id`), for Figures 6D and 6E. All 28 pairs equal the `CMCP slide ID` column of
+`Histopathology_scores.csv`. Origin and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.

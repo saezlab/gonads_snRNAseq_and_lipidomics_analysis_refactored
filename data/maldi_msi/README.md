@@ -52,3 +52,8 @@ sorted-hepatocyte isotope check; same values as `expt2/notebook_results.csv` to
 5 × 10⁻⁷), the labelled-point exports `figure_4.R` writes, and
 `zonation_sex_diff_spatially_variable*.csv`. Origins and SHA-256 are in
 `docs/provenance/offrepo_data_import_20261212.csv`.
+
+## `expt2/affinder/` (added 25 December 2026)
+
+The two affine matrices (napari-affinder) that register the RNA FISH images to the MALDI images of Experiment 2, one
+female and one male section (Figures S22A and S23). Origin and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.

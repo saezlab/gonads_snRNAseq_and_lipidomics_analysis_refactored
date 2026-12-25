@@ -243,7 +243,7 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 | C22-Cer | Cer(18:1;O2/22:0) | 23.8 | 1.2 × 10⁻¹⁸ | 1 of 39 | 285 (30 up, 255 down) | 272 |
 | C24-Cer | Cer(18:1;O2/24:1) | 6.2 | 1.1 × 10⁻⁴ | 1 of 39 | 25 | 17 |
 | SM | SM(18:0;O2/16:0) | 23.6 | 1.8 × 10⁻²¹ | 2 of 46 | 10 | 8 |
-| LPS | LPS(18:0*), tentative | 1.26 | 0.66 | 1 of 1 | 0 (lowest q = 0.46) | 0 |
+| LPS | LPS(18:0*), tentative | 1.26 | 0.66 | 1 of 1 | 0 (lowest q = 0.41) | 0 |
 
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,

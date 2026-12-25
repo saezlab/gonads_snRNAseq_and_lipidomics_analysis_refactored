@@ -18,3 +18,7 @@ Donor attributes are only those GEO publishes (sex, ten-year age band, disease
 label). The per-donor pseudobulk object (`human_rahman_zone_pseudobulk.rds`)
 stays local; the limma results computed from it are in
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/`.
+
+`zone_pseudobulk/` (added 25 December 2026) holds the hepatocyte counts summed per donor and zone (70 profiles,
+36,383 genes; Figures 2I–K, S9A–B and S9D, Table S14), converted from `human_rahman_zone_pseudobulk.rds` and read back
+identical. Workflow 19 still reads the `.rds`. Origin and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.
