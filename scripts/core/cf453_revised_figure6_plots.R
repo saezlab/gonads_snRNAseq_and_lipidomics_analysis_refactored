@@ -170,7 +170,17 @@ cf6_revised_plot_c <- function(data) {
       panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
-cf6_revised_plot_d <- function(data) {
+# NOT FIGURE 6J. This is the staged two-block reference view, saved as Heatmap6J_two_blocks.pdf for
+# comparison only; no main figure, no supplementary figure and no Illustrator link reads it.
+#
+# **Figure 6J as published is gls_panel_6j() in scripts/reports/cf453_gene_lipid_stability.R**, at
+# 145 x 46 mm (411 x 130 pt, the size main_figure_layout.csv places). The two differ in what the
+# shading means, so reading the wrong one gives the wrong legend: this view caps the grey ramp at
+# **25** percentage points, the published panel at **15** (three tiles exceed 15, the largest 20.0),
+# which is the cap the Figure 6 legend and results/current_panels.md state. It was renamed from
+# cf6_revised_plot_d on 25 December 2026, because sitting between cf6_revised_plot_b (6F) and
+# cf6_revised_plot_c (6H) in this file, under a letter name, it read as the next panel along.
+cf6_revised_reference_6j <- function(data) {
   data <- subset(data, !is.na(display_order))
   data$row_label <- sprintf("%s (%d)", data$lipid_class, data$n_lipids)
   data$row_label <- factor(data$row_label, levels = rev(unique(data$row_label[order(data$display_order)])))

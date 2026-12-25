@@ -80,7 +80,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
     # 120 x 56 mm (340 x 158 pt) since 24 December 2026, down from 141.2 mm: the 60 pt pays for the third
     # panel 6G gained when its gene plot was drawn once for each zone. The row still holds 572 pt.
     cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 120, 56, staged),
-    cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_plot_d(d), d, c("classes", "class-order"), 118, 70, staged),
+    cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_reference_6j(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
   )
