@@ -140,7 +140,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -1380,7 +1380,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -1629,7 +1629,7 @@
       ],
       "assets": [
         "scripts/workflows/18_fcg_gonad_chromosome.R",
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
       ],
       "note": "Workflow 18 fits the sum-coded model on the 43 RNA-matched mice and renders FigureS2C from the lipid arm of Table S4."
     },
@@ -4752,7 +4752,7 @@
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
       "6BE_revised": "6b3957ddcb35febbb2844f0c09b006927ebe714cad44dd204e33c28587429804",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
-      "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
+      "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
       "MOON_MANUSCRIPT": "bb33afdf4c4e2c613c0daf0fb83093f6027d1710db1d9d51cba5d73417cdb888",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
