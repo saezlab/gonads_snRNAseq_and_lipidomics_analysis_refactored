@@ -1,8 +1,40 @@
-# Handover, 25 December 2026, evening — session fcgl-20261225 to fcgl-20261225b
+# Handover, 25 December 2026, evening — from fcgl-20261225a to the next session
 
 Branch `james/revision-20261223`, pushed to `98e63909`. The working tree is clean and
 all nine baseline checks pass. Read this file first, then
 `2026-12-25_evening_resume.md` for anything older.
+
+## Closed since this note was written
+
+- **Figure 4 and Figure 6 crop** — fixed and confirmed by James, `ef2a423a`. Detail below.
+- **Figure 4I and 4J frame thickness** — fixed, `9eaec9c6`. The frame was 0.3 pt, which is
+  1.25 pixels at 300 dpi, so each side rounded on its own and two sides printed double. Every
+  side is now snapped to the assembled page's pixel grid with a 2 px stroke. **The panels have
+  not been re-rendered** — the script reads the MALDI raw data — so `Figure4I.pdf` and
+  `Figure4J.pdf` still carry the uneven frame and must be rebuilt before the figure is exported.
+- **CF453 diet duration** — corrected to eight months throughout, `c0c66598`. James: "we did 8".
+  The protocol agrees: start at 7–8 weeks of age, necropsy on day 252, so 36 weeks of diet and
+  43–44 weeks of age. The repo's 32 weeks, and the "38 weeks old" derived from it, were both
+  wrong. **Anything computed from 38 weeks is stale**, including today's four-arm comparison,
+  which called CF459 4.6 weeks younger where the protocol makes it 9.9.
+- **A second session (`j083d-22`) was opened and closed** during this work, and the two sessions
+  interfered in the same clone. Its only change, the 4I/4J frame, was adopted and committed here.
+  Nothing of its work is outstanding. **One session at a time on this clone.**
+
+## Still open on Figure 4
+
+Panel C should move right so its right edge lines up with F's. Measured: Fig4C page
+224.000 × 229.000 pt, ink bbox `1 2 214 228`, placed at left 372.0199, so its ink right edge is
+586.02; Fig4F page 168.200 × 166.100, ink bbox `2 0 168 164`, placed at left 422.6, so its ink
+right edge is 590.6. C needs about +4.6 pt. The declared rectangles already overlap the other
+way, so move the ink, not the slot.
+
+## One thing regenerating Table S30 would break
+
+`30_table_s30.py` rewrites Figure 1B's input as `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+where the tracked table names the current `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`.
+The duration fix was applied as a text edit for that reason. Settle which path is right before
+anyone regenerates that table wholesale.
 
 ## The crop is fixed — read this so it is not re-broken
 
@@ -25,15 +57,6 @@ corrected heights are in `docs/doc_main_figure_images.json`.
 **It will come back** if a future figure changes shape and is pushed with `replaceImage`.
 Worth doing: make `plan` refuse to emit a `replaceImage` when the PNG and frame aspects
 differ by more than a pixel, and have it print the height the frame should be instead.
-
-## Also on Figure 4, from James, not yet started
-
-- The I and J rectangles have different stroke thicknesses on different edges.
-- Panel C should move right so its right edge lines up with F's. Measured: Fig4C page
-  224.000 × 229.000 pt with ink bbox `1 2 214 228`, placed at left 372.0199, so its ink
-  right edge is 586.02; Fig4F page 168.200 × 166.100 with ink bbox `2 0 168 164`, placed
-  at left 422.6, so its ink right edge is 590.6. C needs about +4.6 pt. The declared
-  rectangles already overlap the other way, so move the ink, not the slot.
 
 ## What landed today in this session
 
