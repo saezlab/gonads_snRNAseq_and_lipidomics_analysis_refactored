@@ -26,13 +26,23 @@
 # floor (MSP_TEXT_PT is c(7, 9)), so unlike Figures 1I and 2H the schematic is drawn at the artwork's own
 # size, the link page keeps the artwork's coordinates and James places it at 100%.
 #
-# WHAT IS NOT DRAWN, and why. Two stock photographs of instruments sit on the chain, the MALDI source
-# under "lipids" (x 80.32-94.72, y 503.96-531.32 on the artboard) and the imager under "RNA"
-# (x 122.48-139.04, y 510.08-526.28). They are pictures of particular machines with no outline in this
-# repository, and the repository's own LC-MS icon is neither of them, so they are left out and the page
-# is TRANSPARENT: both pictures stay where they are in Illustrator and show through the link. They, the
-# panel letter G and the MALDI-MS IMAGING banner - which is 12 pt and heads the whole block G to J, not
-# this panel - are the only manual parts of Figure 4G.
+# THE TWO INSTRUMENT PICTURES. Two stock drawings of machines sit on the chain, the MALDI source under
+# "lipids" and the imager under "RNA". They used to be left out, on the assumption that they would keep
+# showing through the transparent page from Illustrator, and that is what James saw when he compared the
+# two on 25 December 2026: "the dropbox 4G is incomplete - please finish it using my manual one". The
+# arrows pointed at nothing, because the moment the embedded group under the link is deleted the pictures
+# go with it - exactly how Figure 3I lost its spectrometers the same night. Anything a panel needs has to
+# be inside the panel, so both are drawn here now, at the positions measured off FCGL_Fig4.ai.
+#
+# The page stays TRANSPARENT all the same, so the panel letter G (x 12.16, y 466.56) and the 12 pt
+# MALDI-MS IMAGING banner (x 49.68, y 475.21) - which heads the whole block G to J, not this panel - still
+# show through from Illustrator. Both sit above this page, and they are the only manual parts left.
+#
+# WHAT IS STILL NOT TRACED. James's slide is itself a raster in the artwork (470 x 172 px, rotated 90
+# degrees into place). It is a plain shape, so it is drawn here in vector rather than pasted: a frosted
+# label band over a clear body, the one rule between them and an outline, which prints as the raster does
+# without carrying a picture of a slide around. Only the two machines, which no script or data here can
+# produce, stay pictures.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -70,6 +80,32 @@ FIG4G_STEPS <- data.frame(label = c("lipids", "RNA"), x = c(88.680, 131.380), ba
 FIG4G_READOUT_X <- 158.960
 FIG4G_READOUT_Y <- c(514.970, 523.810)
 FIG4G_COUNT <- c(x = 47.211, baseline = 539.000)          # the new line under the slide
+
+# The two machines, each where FCGL_Fig4.ai puts it. The positions are the placement matrices of the
+# artwork's own rasters, converted to the artboard's top-left origin, so every number below can be read
+# straight off the .ai: the MALDI source [16.1293 0 0 28.6165 79.2595 259.8756] and the imager
+# [17.3446 0 0 18.5296 121.6304 264.9135], with y = 792 - (f + d) for the top edge of a 792 pt page.
+# These are James's own placements and are kept: each picture sits a little left of the centre of the word
+# over it, the MALDI source by 1.36 pt and the imager by 1.08 pt, and that is his layout, not an error to
+# tidy. Both fall inside the existing 143 x 52 pt page, so the page does not change and the link updates
+# in place.
+#
+# The pictures are the artwork's own pixels, not a re-render: the rasters were lifted out of the .ai's
+# PDF image objects with their soft masks, so each is the source at its native resolution (the MALDI
+# source 155 x 275, 692 dpi at the size used; the imager 322 x 344, 1337 dpi) rather than a screenshot of
+# a screenshot. The imager is the slide scanner already tracked for Figure 4B's heading row - the same
+# drawing, to the byte in RGB, and already keyed free of its white background - so it is used from there
+# rather than copied into a second place. The MALDI source appears nowhere else and is new.
+FIG4G_PICTURES <- local({
+  size <- data.frame(
+    step = c("lipids", "RNA"),
+    file = c("data/artwork/instruments/fig4g_maldi_source.png",
+      "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
+    x = c(79.260, 121.630), y = c(503.508, 508.557),
+    width = c(16.129, 17.345), height = c(28.617, 18.530), stringsAsFactors = FALSE)
+  stopifnot("A Figure 4G instrument picture is missing" = all(file.exists(size$file)))
+  size
+})
 
 ## ---- the sections, and what must still be true of them ----------------------
 
@@ -140,7 +176,25 @@ fig4g_panel <- function(sections) {
       min(FIG4G_STEPS$baseline) - cap >= FIG4G_PAGE[2L] &&
       FIG4G_COUNT[["baseline"]] + .212 * FIG4G_TEXT_PT <= bottom,
     "Figure 4G's count line runs into the slide" =
-      FIG4G_COUNT[["baseline"]] - cap > FIG4G_SLIDE[["top"]] + FIG4G_SLIDE[["height"]])
+      FIG4G_COUNT[["baseline"]] - cap > FIG4G_SLIDE[["top"]] + FIG4G_SLIDE[["height"]],
+    # The two machines are the one thing in the panel that cannot be recomputed, so the geometry they are
+    # borrowed into is checked instead: each has to stay on the page, to stand between the arrow that ends
+    # before it and the arrow that starts after it, and to hang below the word that names it.
+    "A Figure 4G instrument picture is not on the step it belongs to" =
+      identical(FIG4G_PICTURES$step, FIG4G_STEPS$label),
+    "A Figure 4G instrument picture runs off its page" =
+      all(FIG4G_PICTURES$x >= FIG4G_PAGE[1L] & FIG4G_PICTURES$x + FIG4G_PICTURES$width <= right &
+        FIG4G_PICTURES$y >= FIG4G_PAGE[2L] & FIG4G_PICTURES$y + FIG4G_PICTURES$height <= bottom),
+    "A Figure 4G instrument picture runs into an arrow" =
+      all(FIG4G_PICTURES$x > FIG4G_ARROWS$xend[-nrow(FIG4G_ARROWS)] &
+        FIG4G_PICTURES$x + FIG4G_PICTURES$width < FIG4G_ARROWS$x[-1L]),
+    "A Figure 4G instrument picture runs into the word over it" =
+      all(FIG4G_PICTURES$y - FIG4G_STEPS$baseline > 0),
+    # A crop replaced by one of another shape would be stretched silently; the drawn box has to keep the
+    # file's own aspect ratio, to a thousandth.
+    "A Figure 4G instrument picture is drawn out of its own shape" =
+      all(abs(FIG4G_PICTURES$width / FIG4G_PICTURES$height - vapply(FIG4G_PICTURES$file,
+        function(f) {px <- dim(png::readPNG(f)); px[2L] / px[1L]}, numeric(1L))) < .001))
 
   slide_bottom <- FIG4G_SLIDE[["top"]] + FIG4G_SLIDE[["height"]]
   slide_right <- FIG4G_SLIDE[["left"]] + FIG4G_SLIDE[["width"]]
@@ -162,10 +216,16 @@ fig4g_panel <- function(sections) {
     list(msp_text_pt(FIG4G_COUNT[["x"]], FIG4G_COUNT[["baseline"]], count, FIG4G_TEXT_PT, hjust = 0)),
     list(msp_arrow_pt(FIG4G_ARROWS$x, FIG4G_ARROWS$y, FIG4G_ARROWS$xend, FIG4G_ARROWS$yend,
       FIG4G_RULE_PT, FIG4G_HEAD_PT)),
+    # The two machines, each at the place FCGL_Fig4.ai gives it. They go in before the words so that a
+    # label always reads over its picture rather than under it.
+    lapply(seq_len(nrow(FIG4G_PICTURES)), function(i)
+      msp_picture_pt(FIG4G_PICTURES$file[i], FIG4G_PICTURES$x[i], FIG4G_PICTURES$y[i],
+        FIG4G_PICTURES$width[i], FIG4G_PICTURES$height[i])),
     # What each instrument measures, over the picture of it; and the two zone read-outs it ends in.
     list(msp_text_pt(FIG4G_STEPS$x, FIG4G_STEPS$baseline, FIG4G_STEPS$label, FIG4G_TEXT_PT),
       msp_text_pt(FIG4G_READOUT_X, FIG4G_READOUT_Y, readout, FIG4G_TEXT_PT, hjust = 0)))
-  # Transparent, so the two instrument photographs of the artwork keep showing through the link.
+  # Transparent, so the panel letter G and the MALDI-MS IMAGING banner, which James keeps in Illustrator
+  # above this page, still show through the link.
   msp_artboard_panel(layers, list(sections = sections, dots = dots[c("core", "sex", "x", "y")]),
     FIG4G_PAGE, bg = "transparent")
 }
