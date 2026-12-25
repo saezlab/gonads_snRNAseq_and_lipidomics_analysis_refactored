@@ -451,6 +451,70 @@
       ]
     },
     {
+      "id": "00g",
+      "name": "FACS-sorted 2n/4n liver nucleus sci-RNA-seq preprocessing",
+      "entrypoints": [
+        "scripts/workflows/00g_ploidy_sorted_preprocessing.R"
+      ],
+      "plan": "docs/workflow_plans/00g_ploidy_sorted_preprocessing.md",
+      "purpose": "Import the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eight mice, merge them, filter, cluster, remove doublets, annotate broad cell types, assign sex from expression, score hepatocyte zonation with the published markers and report the pericentral share by sex within each ploidy fraction.",
+      "status": "optional_external_inactive_reference",
+      "inputs": [
+        {
+          "name": "Sorted 2n/4n alignments, sorting workbook and annotation",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261109_45097_oskar/45097/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261109_45144_oskar/45144/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261109_45178_oskar/45178/alignment",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/oskar/20251103/metadata.xlsx",
+            "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+          ],
+          "registry_keys": [],
+          "producer": "external",
+          "mode": "all",
+          "role": "Raw counts for the three runs, the sorting and husbandry record, and the shared GTF.",
+          "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy."
+        },
+        {
+          "name": "Published zonation marker list",
+          "paths": [
+            "data/RNA/zonation/current/Zonation_Genes.csv"
+          ],
+          "registry_keys": [],
+          "producer": "curated",
+          "mode": "all",
+          "role": "The same published markers Figure 4A uses, so the per-fraction score is the Figure 4A metric.",
+          "availability_note": "Shipped in Git; the script resolves it relative to the repository root, so run from there."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Sorted-ploidy objects, sex calls, QC and per-fraction zonation",
+          "paths": [
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/{imported_uncapped,imported,filtered,clustered,doubletless,annotated}.rds",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/sex_assignment_per_run.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/cell_type_by_library.csv",
+            "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/ploidy_sci/ploidy_pseudobulks.rds"
+          ],
+          "registry_keys": [],
+          "mode": "all"
+        }
+      ],
+      "calls": [],
+      "validation": "PLOIDY_STAGE selects import, main or all; there is no validate-only mode. The sex block stops the run if the expression call disagrees with the sorting record, if Xist fails to separate the sexes tenfold, if chrY fails to separate them threefold in the right direction, or if the two fractions or three runs of one animal disagree.",
+      "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+      "notes": [
+        "Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: the 4n fraction is the more pericentral one (delta 4n minus 2n +0.186, 95% CI +0.044 to +0.329, primary score space), whereas inflation by binucleation would need the 2n fraction to be the more pericentral. The female pericentral bias also holds inside each fraction separately, so ploidy composition does not produce it.",
+        "Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.",
+        "Eight mice, four per sex, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.",
+        "The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion."
+      ],
+      "evidence": [
+        "scripts/workflows/00g_ploidy_sorted_preprocessing.R"
+      ]
+    },
+    {
       "id": "01",
       "name": "Local pseudobulk preparation and QC",
       "entrypoints": [

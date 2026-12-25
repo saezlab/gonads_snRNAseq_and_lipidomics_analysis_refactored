@@ -1,0 +1,177 @@
+# Workflow 00G: FACS-sorted 2n / 4n liver nucleus sci-RNA-seq preprocessing
+
+**Script:** `scripts/workflows/00g_ploidy_sorted_preprocessing.R`
+**Lines:** ~620
+**Purpose:** Imports the three sci-RNA-seq runs of FACS-sorted 2n and 4n liver nuclei from eight mice, merges them, filters, clusters, removes doublets, annotates broad cell types, assigns sex from expression, assigns hepatocyte zonation with the published UCell score and reports the pericentral share by sex within each ploidy fraction.
+
+**Runtime status:** External/HPC reference, not executed by the public pipeline. The
+script expects raw alignment output, the sorting metadata workbook and absolute project
+paths outside this repository. Heavy; submit through LSF. Reads
+`data/RNA/zonation/current/Zonation_Genes.csv`, so run from the repository root.
+
+## Why this workflow exists
+
+Goldfarb et al. 2022 (*Endocrinology* 163(7):bqac059, PMID 35512247) report the same
+direction we do — a higher pericentral share in female liver — and raise in their
+Discussion an alternative explanation that is specific to counting nuclei: binucleated
+hepatocytes are more prevalent in female liver and would inflate female pericentral
+nuclei counts. Figure 4A's measure is a per-nucleus proportion, so the objection applies
+to it.
+
+The revision has already stood down from the compartment-size reading of Figure 4A: the
+proportions depend in part on zonal markers that are themselves sex-biased, rescoring
+with sex-neutral markers keeps the direction but not the significance, and the RNA FISH
+of Figure 4B finds no significant sex difference. This workflow therefore is **not** an
+attempt to rescue that claim. It characterises a second, independent property of the
+same measure — whether the zonation call is ploidy-dependent, and whether the female
+bias survives within nuclei of a single known ploidy.
+
+## What this cohort can and cannot answer
+
+**It does not measure binucleation.** FACS on DNA content sorts *nuclear* ploidy. A
+binucleated hepatocyte contributes two 2n nuclei; a mononuclear polyploid hepatocyte
+contributes one 4n nucleus. The two are not distinguished by this sort, and nothing in
+this script separates them. The binucleation hypothesis of Goldfarb et al. is tested, if
+at all, by cell-level data (the Xenium segmentation), not here.
+
+**It cannot measure the 2n:4n composition of the liver.** The two fractions were sorted
+and loaded separately, at `n_expected_cells` 8000 (2n) and 4000 (4n), so the ratio of
+recovered nuclei reflects loading and sequencing depth, not tissue composition, and the
+FACS gate percentages are not in the processed data. The script refuses to report a
+composition and instead reports how large a composition difference between the sexes
+*would have to be* to manufacture the published difference — a calculation that needs
+only the within-fraction pericentral shares, which are measured.
+
+**These are not the Figure 4A animals.** Eight separate mice (four female, four male by
+the sorting record), not the 43 FCG animals. Supporting evidence about the behaviour of
+the measure; never a re-analysis of Figure 4A.
+
+**It is underpowered for the published effect.** Four animals per sex. From the 43-animal
+cohort the per-animal `pc_all` difference is 6.9 percentage points with a pooled SD of
+0.0369 (Cohen *d* = 1.87), which gives 60% power at *n* = 4 per sex; the smallest
+difference detectable at 80% power is 8.8 points. On `pc_assigned` the published
+difference is 4.2 points (*d* = 0.91) and power at *n* = 4 is 19%. An interval that
+includes zero here is weak evidence of absence, and is reported as such. This mirrors the
+reasoning recorded in 00F, which declines a compartment-proportion comparison at three
+animals per sex for the same reason.
+
+## Design
+
+| | |
+|---|---|
+| Animals | 8 (`mouse2`, `mouse3`, `mouse4`, `mouse5` female; `mouse15`, `mouse19`, `mouse20`, `mouse21` male) |
+| Libraries | 16 — each animal sorted into a `-2n` and a `-4n` fraction |
+| Sequencing runs | 3 (`45097`, `45144`, `45178`), merged as additional nuclei |
+| Design | ploidy paired within animal; sex between animals |
+| Replicate unit | the **animal**, in every test |
+
+The three runs carry the same sixteen libraries but **disjoint p5/p7 PCR index ranges**
+(p5 column 09 / 11 / 10; p7 row H / G / H), so they are three PCR sub-libraries of one
+RT+ligation pool and their nuclei are different nuclei, not the same library resequenced.
+They are merged as additional nuclei and counts are **not** summed per barcode — exactly
+the treatment 00F gives the two P14 batches, and the same barcode-disjointness assertion
+is made before merging.
+
+Sex is not in the samplesheet. A sorting record exists
+(`james_misc/oskar/20251103/metadata.xlsx`, `sex_group`) and is preferred over inference,
+but as in 00F it is kept as `recorded_sex` and the call is made from the data — chrY gene
+counts (all of chrY except `Sry` and `Erdr1y`) against `Xist`, per library, with a
+10-fold separation required on both markers — and then compared with the record. Because
+each animal has two libraries, the call is additionally required to agree across both
+ploidy fractions and across all three runs of the same animal; a disagreement would be a
+sample swap and is refused rather than resolved by majority.
+
+## Zonation rule
+
+Part 1 is `00b_fcg_zonation_preprocessing.R` lines 225–414 with the cohort constants
+changed, so the rule is the current one (release `expanded_markers_20261116`, marker set
+`published30`) and not the retired two-gene `Cyp2e1`/`Cyp2f2` assignment: full PC/PP
+marker panel from `data/RNA/zonation/current/Zonation_Genes.csv`, 5–95% detection filter
+re-derived on this dataset, UCell on the counts layer with `maxRank` re-derived on this
+dataset, `scorable` = at least one kept marker detected at each pole,
+`zonation_score = scale(PC_UCell) − scale(PP_UCell)` standardised over all hepatocytes
+(`scale_on_scorable = FALSE`), Pericentral if the score exceeds zero. The headline metric
+`pc_all` is pericentral nuclei over **all** hepatocyte nuclei of that animal, as in
+Figure 4A.
+
+Part 2 re-runs the identical rule through a factored `assign_zonation()`, which is
+checked against Part 1's own output before use.
+
+## Departures from the 00B–00F pattern
+
+Everything not listed here follows 00F step for step: the 500 UMI floor, the per-dataset
+mean + 3 SD ceiling, `FindNeighbors(dims = 1:20)`, `FindClusters(resolution = 0.03)`,
+`scDblFinder(dbr = .02, clusters = Idents())`, the five-marker-set cluster scoring for
+cell types, the sex call, the pseudobulks and the QC summary.
+
+1. **`sample_name` is a library, not an animal.** Every other cohort has one sample per
+   animal. Here each animal contributes a `-2n` and a `-4n` library, so `mouse` is added
+   as the animal identifier and `ploidy_group` as a sample-level covariate. All tests use
+   `mouse` as the replicate unit and ploidy as a within-animal factor.
+2. **Three runs rather than one or two**, merged by 00F's rule.
+3. **Part 2 is new.** A 4n nucleus carries several times the UMIs of a 2n nucleus, and
+   the zonation call depends on detecting markers, so depth is a candidate confound no
+   other cohort has. Part 2 re-runs the assignment in a within-2n score space, a within-4n
+   score space, and a depth-matched space produced by binomial thinning to the 2n median
+   UMI — using 00F's `thin()` routine verbatim — and tabulates assignability and
+   pericentral rate by UMI decile within each fraction. The Part 1 assignment is
+   unchanged.
+4. **Part 3 is new**: the per-animal composition table, the sex and ploidy tests, and the
+   sensitivity calculation.
+5. **Import annotation.** 00B and 00F pass gencode vM34 although the alignments were made
+   against vM31. This cohort was also aligned against vM31 and is likewise imported with
+   vM34, so the gene universe, the gene-type filter and the chrY panel match the other
+   cohorts. The mismatch is inherited deliberately; correcting it here alone would break
+   commensurability.
+
+### Not a departure, but it bears on the result
+
+`import_samples_seurat_raw()` applies a 500–10000 UMI window by default and every other
+cohort takes that default. At a 4n median UMI of up to 6676 that ceiling removes a large
+and strongly ploidy-dependent share of the 4n fraction — in effect a ploidy filter that
+no cohort in this paper was designed to apply. **The default is kept in the primary
+path**, because changing it would make these numbers incomparable with Figure 4A's. The
+script imports without the ceiling, re-applies it immediately, and reports in
+`ploidy_diagnostics/umi_ceiling_effect_per_sample.csv` what it removes per animal, per
+ploidy and per sex. The assignment is not re-run without it: that would require the
+clustering and cell-type pass to be repeated on a different nucleus set, and the
+diagnostics that bear on the zonation call are the within-fraction, depth-matched and
+UMI-decile ones.
+
+## Named outputs
+
+Written under `ploidy_sci/`:
+
+- `annotated.rds` — all nuclei, with `cell_type`, `sex`, `mouse`, `ploidy_group`, `batch`
+- `pcppheps_score.rds` — hepatocytes with the zonation score and call
+- `ploidy_zonation_pseudobulks_score.rds` — library × zone × sex pseudobulks
+- `ploidy_pseudobulks.rds` — library × cell type × sex pseudobulks
+- `zonation_score_marker_detection.csv`, `zonation_score_per_nucleus.csv.gz`
+- `sex_assignment.csv`, `sex_assignment_per_run.csv`, `sex_assignment.pdf`
+- `qc_summary.csv`, `qc_umi_cap_effect.csv`, `doublet_rate_per_sample.csv`,
+  `cell_type_by_library.csv`
+- `per_mouse_zonation.csv` — the per-animal × ploidy table all tests are run on
+- `test_sex_within_ploidy.csv`, `test_ploidy_paired.csv`, `test_sex_by_ploidy.csv`,
+  `test_lmer_sex_by_ploidy.csv`, `sensitivity_composition_needed.csv`
+- `ploidy_diagnostics/per_nucleus_all_score_spaces.csv.gz`,
+  `ploidy_diagnostics/umi_decile_assignability.csv`,
+  `ploidy_diagnostics/umi_ceiling_effect_per_sample.csv`
+
+Intermediate checkpoints (`imported_uncapped.rds`, `imported.rds`, `filtered.rds`,
+`clustered.rds`, `doubletless.rds`) follow the 00F convention. `PLOIDY_STAGE=import`
+runs the import alone; `PLOIDY_STAGE=main` resumes from `imported_uncapped.rds`.
+
+## Downstream use
+
+Reviewer response only at the time of writing. Nothing in the manuscript depends on this
+workflow, and nothing here reinstates a compartment-size interpretation of the Figure 4A
+proportions — the sex-biased-marker problem is untouched by it, because these are the
+same markers.
+
+## Caveats
+
+- Not yet registered in `docs/workflow_dependencies.json` or `docs/manuscript_index.json`;
+  register when and if a figure or table depends on it.
+- Not wired into `PIPELINE.md`; there is no argument parser or validate-only mode.
+- Absolute paths are those of the original analysis environment.
+- Reruns overwrite the named outputs in place.
