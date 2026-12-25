@@ -8,3 +8,24 @@ released with his agreement (12 December 2026). `scripts/figures/figure_s22.R` f
 PP with voom (mouse blocked) for Figure S22C; the derived table is
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_zone.csv`.
 Provenance: `docs/provenance/offrepo_data_import_20261212.csv`.
+
+## Strain and age
+
+Strain is recorded, age is not. Every Table S30 row that uses this cohort (S3A,
+S22C, S22D, S22E, S24D) gives the strain as **C57BL/6J wild type (Janvier
+Labs)**, and that is the only animal attribute the repository holds for TFN29.
+
+**Age is provisional and must not be published as it stands.** James, 25
+December 2026, asked about it for the Figure S24D culture-versus-fresh
+comparison: "should be in his thesis. B6J 12 weeks old if i remember
+correctly." That is a recollection, not a record. Before 12 weeks goes into the
+Methods, Table S30 or a figure legend, it has to be read out of Oskar's thesis
+or an animal record, and this note replaced with the source.
+
+It matters for Figure S24D. The lower block of that panel compares cultured
+control wells with these freshly isolated hepatocytes, and the cultures are
+9-13-week female C57BL/6J (Janvier Labs). If TFN29 is also 12-week B6J the two
+sides differ in animal and batch but not in strain or age band, which is the
+most favourable reading of that contrast; if it is not, the contrast carries a
+strain or age difference as well, and the panel's "direction and order of
+magnitude, never a calibrated effect size" caveat has to say so.
