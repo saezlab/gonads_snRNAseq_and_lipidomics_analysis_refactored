@@ -138,13 +138,14 @@ the zonation restoration above.
   direction"): the shared FCG axis moved from the **right to the left**, where every other axis of
   the paper sits; the axis titles came down from 9 pt to **8 pt**, the top of the first-submission
   band, and the y title from three lines to **one** (128.7 pt against a 145.5 pt axis); the PC/PP
-  colour key moved to the **bottom right corner, on the x-axis title's own line**, which gave the
-  band it used to occupy back to the data; and the page grew **20% taller, 340 x 186 pt**, which is
-  the height at which the two plots come out square (147.2 x 145.5 pt). Square matters here because
+  colour key moved to the **bottom left corner, on the x-axis title's own line**, which gave the
+  band it used to occupy back to the data (he asked for the right corner, looked at it, and said
+  "pls move colour key to bottom left instead"); and the page grew **20% taller, 340 x 186 pt**,
+  which is the height at which the two plots come out square (147.2 x 145.5 pt). Square matters here because
   the vertical axis spans 30 t-units and the horizontal 11.6, so the 155 pt page drew one horizontal
   t-unit 3.6x the length of one vertical one. Two `stopifnot()` tests hold the new geometry: the
   rotated y title must be shorter than the axis it is rotated against, and the centred x-axis title
-  and the right-aligned key must clear each other, both measured with `systemfonts::string_width()`.
+  and the left-aligned key must clear each other, both measured with `systemfonts::string_width()`.
 - The restoration summary that was 5G, then 5I, is **no longer a panel**. Its numbers stay in
   `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
   whole-hepatocyte and lipid arms in Figures S8C-D.

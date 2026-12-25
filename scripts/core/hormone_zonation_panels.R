@@ -103,15 +103,12 @@ HZ_TITLE_PT <- 8   # axis titles and the strips of 5G
 # is the conservative direction: it is used only to prove that the rotated y-axis title is shorter
 # than the axis it is rotated against, so a longer wording fails here instead of running off the top.
 HZ_FURNITURE_PT <- 44
-# An upper bound on the width the y axis takes from the left edge of the page - its title, the gap,
-# the "-15" tick labels and the tick marks. Measured off the same render as 30.8 pt and rounded up.
-# Used only by the clearance test between the centred x-axis title and the colour key.
-HZ_YAXIS_PT <- 32
 # How far the colour key is lifted out of its own row to sit on the x-axis title's line (James, 25
 # December 2026: "pls also move the PC/PP colour key at the bottom to the bottom right corner at the
-# same height as the zonation x axis title"). It is the height of the title's row, so the key's top
-# lands on the title's top and, both being set in HZ_TYPE_PT, their baselines agree. Measured off the
-# render: at 3.65 mm the key sat 2.94 pt above the title, so the lift is 2.94 pt less.
+# same height as the zonation x axis title", then "pls move colour key to bottom left instead"). It
+# is the height of the title's row, so the key's top lands on the title's top and, both being set in
+# HZ_TYPE_PT, their baselines agree. Measured off the render: at 3.65 mm the key sat 2.94 pt above
+# the title, so the lift is 2.94 pt less. The corner it sits in changes nothing about the lift.
 HZ_KEY_RAISE_MM <- 2.61
 # S8E names the group contrasts, which drop the zon_ prefix of the Workflow 33 rows.
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
@@ -186,14 +183,17 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
   # written out they are wider than the page, and this is less text besides. One key serves the pair
   # (James, 25 December 2026: "drop the pc/pp key under H because already under g"), and it sits in
-  # the bottom right corner, on the x-axis title's own line.
+  # the bottom left corner, on the x-axis title's own line.
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
     c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")), collapse = "\u2003")
-  # The key is lifted onto the x-axis title's line and pushed to the right-hand edge of the page
-  # (James, 25 December 2026). The title stays centred on its axis, so the two meet in the middle if
-  # either grows. The x title is centred over the plotting area, which begins HZ_YAXIS_PT from the
-  # left edge of the page; the key ends at the right edge. They clear each other when the plotting
-  # area is wider than the title plus twice the key, and that is asserted here from the real Arial
+  # The key is lifted onto the x-axis title's line and pushed into the BOTTOM LEFT corner of the page
+  # (James, 25 December 2026: "pls move colour key to bottom left instead", having first asked for
+  # the bottom right). It shares its line with nothing but the title: the y-axis title and the "-15"
+  # tick label stop level with the data, well above this line, so the only thing the key can run into
+  # is the title, which is centred over the plotting area. The key starts at the page's left edge, so
+  # they clear each other whenever the key plus half the title is shorter than half the page - a test
+  # that does not depend on how much room the y axis happens to take, because the plotting area can
+  # only start further right than the page does, never further left. Asserted from the real Arial
   # widths, so a longer wording of either fails now rather than overprinting in the figure.
   x_title <- "zonation (t-value)"
   y_title <- "**FCG** sex \u00d7 zone interaction (t-value)"
@@ -202,8 +202,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     # string_width does not count the em spaces of the key, so they are added at their nominal width.
     pt * lengths(regmatches(s, gregexpr("\u2003", s)))
   stopifnot("Figure 5G's colour key and its x-axis title would overlap" =
-    HZ_PAGE_5G_PT[["width"]] - HZ_YAXIS_PT >
-      wide(x_title, HZ_TITLE_PT) + 2 * wide(key, HZ_TYPE_PT),
+    wide(key, HZ_TYPE_PT) + wide(x_title, HZ_TITLE_PT) / 2 < HZ_PAGE_5G_PT[["width"]] / 2,
     # The y-axis title is rotated against the data, whose height is the page less its furniture.
     "Figure 5G's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_5G_PT[["height"]] - HZ_FURNITURE_PT)
@@ -237,10 +236,10 @@ hz_scatter <- function(sides, breaks, labelled, font) {
         margin = ggplot2::margin(0.8, 0, 0, 0, "mm")),
       axis.title.y = ggtext::element_markdown(size = HZ_TITLE_PT, angle = 90,
         margin = ggplot2::margin(0, 1.1, 0, 0, "mm")),
-      # hjust = 1 puts the key at the right-hand edge of the page (plot.caption.position = "plot"),
+      # hjust = 0 puts the key at the left-hand edge of the page (plot.caption.position = "plot"),
       # and the negative top margin lifts it out of its own row onto the x-axis title's line, so the
       # band the key used to occupy goes to the data instead.
-      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 1,
+      plot.caption = ggtext::element_markdown(size = HZ_TYPE_PT, hjust = 0,
         margin = ggplot2::margin(-HZ_KEY_RAISE_MM, 0, 0, 0, "mm")),
       plot.caption.position = "plot", plot.margin = ggplot2::margin(2, 1, 1, 1, "mm"))
 }
