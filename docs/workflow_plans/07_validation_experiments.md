@@ -457,7 +457,9 @@ measured correlations. Preserving this background exactly reproduces the
 archived Mtmr11 score -7.211103 (`p=1.527607e-12`); the revised reference gives
 -6.791136 (`p=2.487504e-11`). Both references use 22 male animals, not the
 pooled FCG sample size of 43. Matched-only ULM is a different statistic and is
-not substituted for the historical method.
+not substituted for the historical method. (Superseded, noted 25 December 2026: these are
+the pre-deduplication values. `Mtmr11_male_PP_prespecified_ULM.csv` now holds 325 matched
+lipids and a score of -6.646241, `p=7.229567e-11`.)
 
 Comparison tables include native scores/p-values, explicitly labelled
 on-target BH summaries, matched correlation vectors, selected-context

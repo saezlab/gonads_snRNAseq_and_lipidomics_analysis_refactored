@@ -31,8 +31,9 @@ beyond chance.
 
 A second, older copy of this result sits in
 `results/current/05_sex_polarised_zonation_gene_lipid_interactions/sorted_zone_association/`
-and still carries the 22 December numbers. **These tables are the ones Figure S22D
-draws and the ones of record**; see that folder's README.
+and was re-run on 25 December 2026: every count now agrees with the tables here, and only
+the permutation p values differ, because each script draws its own permutations.
+**These tables are the ones Figure S22D draws and the ones of record**; see that folder's README.
 
 Rerun:
 

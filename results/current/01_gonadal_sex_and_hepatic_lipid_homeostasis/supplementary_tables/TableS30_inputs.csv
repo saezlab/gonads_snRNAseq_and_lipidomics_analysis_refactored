@@ -17,6 +17,7 @@ data/maldi_msi/expt2/sections.csv,MALDI experiment 2 sections (one per mouse),a7
 data/maldi_msi/expt4/msms_identifications.csv,on-tissue MS/MS identifications (S22B),946ff70c98e9fdf15c3b1a752e168c8a2cf25264041c97e11a0e29e30149e03a
 data/maldi_msi/expt4/samples.csv,MALDI experiment 4 core -> sex map (one core per mouse),d2b9a80f3e5d0a48c9bc5a13a4ed705cb5cab61c1f9d787d1553cf2512b5c73b
 data/metabolomics/enzyme_knockdown/samples.csv,CSB334 enzyme-knockdown lipidomics wells,2c5ea2afbdeff90a25d7db3b9dd509b5f735678c73eb7cf15c7b996e45902692
+data/metabolomics/enzyme_knockdown/samples_csb336.csv,CSB336 lipidomics wells,309aef461b22d93a3c0ed004499c8cbabf7e84711be8463d0feb15f2327d36a8
 data/metabolomics/lipid_treatment/samples.csv,CSB335 lipid-treatment lipidomics wells,24c1a1b7a3832d501676517422bdf8cb197e3532295a8fea6b96f2e32d8d96e9
 data/metabolomics/lipidomics_20250423transfections.csv,April 2025 siRNA lipidomics wells,1b71f4e27c9197795557beaf04cc61b06d402eeab4cde6e9da64dd88e34fe009
 data/metabolomics/lipidomics_gdxhr.csv,GDX vehicle-only lipidomics sample columns,4f2969389520becfd3a7e05f72bb5bbdbe7f3e9e855a9716021030e7bcd2820b
@@ -24,7 +25,7 @@ data/metabolomics/pnpla3ko/samples.csv,Pnpla3 hetKO tissue lipidomics mice,995b6
 data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv,hetKO organ-weight records,0fc6e884a6f29cfbbcdf2d61be3f585db1d1d8013480f2cb2f025619ee9d4eba
 data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv,CSB327 omics sample key (S14B selection),19475138956afb0f324910c93f23a94b0ecfb436dcb4b024fb442d725ce910d8
 data/proteomics/metadata.csv,WT bulk liver TMT proteomics design,7d68175769d827cfc7c40134bf12f0202b92c321caade6b63e00a67fd7f349a1
-docs/manuscript_index.json,panel -> workflow/asset map,7991c0a7c240a064a31b43b333b493954e2b896209d3f0b2389696032b5ad25c
+docs/manuscript_index.json,panel -> workflow/asset map,d50a6b027414e724d0021fd95b892f365cf7eea2fc2a7a191659397d9e66df0d
 docs/provenance/gh_stat5_public_tables.csv,GH/STAT5 public GEO tables (Workflow 25),65c86ce40e275419245352d9416a626e45c7ac2261553223c5a4fbadf29733df
 results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_xist.csv,Xenium sex-by-core Xist check (Workflow 10),14ef478dcc83b7ab9e0361b902eb4658d306b36d92473ed8ea490613ae84a607
 results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv,hetKO protein-lipid pairing manifest,73422f5d7ea7996ff9b079aaf042119ca5985d312aa8f44ef44da2e4b143521b

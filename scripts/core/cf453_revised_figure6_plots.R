@@ -61,14 +61,16 @@ cf6_revised_plot_b <- function(data) {
   place$text <- sub("(FA", "\n(FA", place$lipid_label, fixed = TRUE)
   # These six positions were tuned against the limits this data gives, xlim 6.128 and ylim 8.094,
   # and the panel has no room left on the right: measured at 1200 dpi on 25 December 2026, the
-  # widest right-hand name, PI(17:0_20:3), ends 0.68 pt short of the 119 pt page. That name is
-  # anchored at data x = .25 with hjust 0, so the share of the plot lying left of it, and with it
-  # the name's left edge, moves right as xlim shrinks; below about xlim 4.6 the name runs off the
-  # page and Illustrator shows it cut, with nothing in the build to say so. The topmost name sits
-  # at y = 7.7 and leaves the panel if ylim falls below it. Fail here instead, so that a change in
-  # the lipid data asks for the six positions to be re-tuned rather than clipping the page.
+  # widest right-hand name, PI(17:0_20:3), ends 0.68 pt short of the 119 pt page. Two names run off the
+  # page as xlim shrinks. PE(18:0_22:1) goes first: it ends at data x = 6.45 (hjust 1), past the axis end,
+  # and the 1.5 mm right margin holds that overhang only while xlim is at least 5.84 (rendered: its box
+  # ends at 116.8 pt today, 118.5 pt at xlim 5.90, 119.2 pt at 5.80 and 122.6 pt at 4.61). PI(17:0_20:3)
+  # starts at x = .25 (hjust 0) and follows below about 4.6. Illustrator would show either one cut, with
+  # nothing in the build to say so. The topmost name sits at y = 7.7 and leaves the panel if ylim falls
+  # below it. Fail here instead, so that a change in the lipid data asks for the six positions to be
+  # re-tuned rather than clipping the page.
   stopifnot(
-    "Figure 6F's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 4.6,
+    "Figure 6F's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 5.85,
     "Figure 6F's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""

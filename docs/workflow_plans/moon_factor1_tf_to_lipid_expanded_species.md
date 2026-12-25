@@ -10,7 +10,7 @@
 > nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
 > PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
 > primary 0.50. See that folder's README and
-> [moon_factor1_manuscript_panels.md](workflow_plans/moon_factor1_manuscript_panels.md).
+> [moon_factor1_manuscript_panels.md](moon_factor1_manuscript_panels.md).
 
 This ancillary workflow extends the frozen TF→lipid analysis without replacing
 the manuscript result or its reference assertions. It uses

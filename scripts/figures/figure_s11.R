@@ -23,7 +23,7 @@
 #
 # Decomposition of lipid gonadal sex bias (lipidomics limma, "Testes vs
 # Ovaries" t, positive = male-biased; results/current/01_.../lipidomic/
-# ttop_full_list.RData, 1,254 species) by the acyl chains each species carries.
+# ttop_full_list.RData, 1,069 species) by the acyl chains each species carries.
 # CHAIN PARSING: chains are read from molecular-species names only, i.e. names
 # that resolve >= 2 chains, separated by "_" (glycero(phospho)lipids, BMP, TG,
 # 4-chain CL) or "/" (sphingolipids: sphingoid base / N-acyl). For sphingolipid

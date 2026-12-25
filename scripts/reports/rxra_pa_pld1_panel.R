@@ -1,6 +1,6 @@
 ### Rxra lowers two phosphatidic acids without touching the Pld1 transcript ###
 #
-# Candidate main-figure panel, drafted 25 December 2026. What it is for.
+# Figure S17E, drafted 25 December 2026. What it is for.
 #
 # The COSMOS network draws the route Rxra -> Pld1 -> PA: Rxra raises the Pld1
 # transcript, phospholipase D1 cuts phosphatidylcholine to phosphatidic acid, and
@@ -60,14 +60,11 @@
 # the one colour the panel uses -- a coloured word, not a key. Red and blue are
 # the paper's animal-sex colours and are not used here.
 #
-# The panel has no letter yet: it is written to results/figure_panels/_candidates/
-# because Figure 3 already runs A-L and where it goes is James's call. When it is
-# taken up it needs an entry in docs/manuscript_index.json, a row in
-# panel_manifest.csv and a row in main_figure_layout.csv; see
-# fcgl_paper/misc/rxra_pa_panel_20261225/REPORT.md for the three rows ready to paste.
+# The panel was Figure 3M for part of 25 December 2026 and has been Figure S17E since that
+# evening (docs/manuscript_index.json). The default output is the committed panel itself.
 #
 # Run from the repository root:
-#   Rscript scripts/reports/rxra_pa_pld1_panel.R [output_dir]
+#   Rscript scripts/reports/rxra_pa_pld1_panel.R [panel_dir] [table_dir]
 
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 suppressPackageStartupMessages({ library(limma); library(ggplot2) })
@@ -79,7 +76,7 @@ source("scripts/reports/cohort_panel_io.R")       # cohort_csv
 source("scripts/reports/cohort_panels_assay_transcripts.R")  # assay_csb_counts, assay_csb_fit
 
 args <- commandArgs(trailingOnly = TRUE)
-panel_dir <- if (length(args)) args[[1L]] else "results/figure_panels/_candidates"
+panel_dir <- if (length(args)) args[[1L]] else "results/figure_panels/FigureS17"
 table_dir <- if (length(args) > 1L) args[[2L]] else
   "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336"
 dir.create(panel_dir, recursive = TRUE, showWarnings = FALSE)
@@ -307,9 +304,7 @@ limits <- data.frame(
   measure = factor(rep(HEADINGS[COLUMNS], each = 2L), levels = HEADINGS[COLUMNS]),
   value = c(rep(LIPID_RANGE, 2L), rep(RNA_RANGE, 2L)),
   arm = factor(LABELS[[ARM_ORDER[1L]]], levels = LABELS[rev(ARM_ORDER)]))
-drawn <- c(points$value, estimates$ci_low, estimates$ci_high)
 stopifnot("A value of the Rxra/PA panel runs outside the axis drawn for it" =
-            all(drawn[points$kind == "lipid" | estimates$kind == "lipid"] > -Inf) &&
             min(c(points$value[points$kind == "lipid"], estimates$ci_low[estimates$kind == "lipid"])) > LIPID_RANGE[1L] &&
             max(c(points$value[points$kind == "lipid"], estimates$ci_high[estimates$kind == "lipid"])) < LIPID_RANGE[2L] &&
             min(c(points$value[points$kind == "transcript"], estimates$ci_low[estimates$kind == "transcript"])) > RNA_RANGE[1L] &&
@@ -341,7 +336,7 @@ plot <- ggplot2::ggplot(estimates, ggplot2::aes(logFC, as.integer(arm))) +
     plot.margin = ggplot2::margin(1, 1.6, 1, 1, "mm"))
 
 PAGE_PT <- c(560, 84)   # whole points, as cairo_pdf writes the page
-stem <- file.path(panel_dir, "rxra_pa_pld1_specificity")
+stem <- file.path(panel_dir, "FigureS17E")
 manuscript_panel_graphics(plot, stem, PAGE_PT[1L] * 25.4 / 72, PAGE_PT[2L] * 25.4 / 72)
 
 ## ---- 5. source data and the numbers the legend quotes ----------------------

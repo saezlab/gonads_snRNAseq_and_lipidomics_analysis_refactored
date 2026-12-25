@@ -1,6 +1,6 @@
-"""No live script may read the eighteen pre-deduplication Workflow 03 outputs.
+"""No live script may read the seventeen pre-deduplication Workflow 03 outputs.
 
-25 December 2026. `results/current/01_.../lipidomic/` holds eighteen files last
+25 December 2026. `results/current/01_.../lipidomic/` holds seventeen files last
 written on 20 November 2026 on the 1,254-feature lipid matrix, beside their
 22 December replacements on the deduplicated 1,069-feature panel. The refactored
 Workflow 03 no longer writes any of them, and they cannot be deleted without
@@ -49,8 +49,9 @@ FROZEN_READERS = {"scripts/pkn/map_lipids.py", "scripts/pkn/write_build_manifest
 
 CODE = {".R", ".r", ".py", ".sh", ".Rmd"}
 # The three top-level network files share their basenames with the current
-# network/ copies, so match the full path and refuse a bare "network/" prefix.
-PATTERNS = {name: re.compile(re.escape(FOLDER + "/" + name)) for name in SUPERSEDED}
+# network/ copies, so the name must follow "lipidomic" directly. That also catches
+# analysis_current("01_.../lipidomic/x.csv") and file.path(..., "lipidomic", "x.csv").
+PATTERNS = {name: re.compile(r"""lipidomic["']?\s*[,/]\s*["']?""" + re.escape(name)) for name in SUPERSEDED}
 
 
 def sources():
@@ -66,6 +67,14 @@ class SupersededLipidomicOutputsTest(unittest.TestCase):
         marker = (ROOT / FOLDER / "SUPERSEDED_20261120.md").read_text(encoding="utf-8")
         for name in SUPERSEDED:
             self.assertIn(Path(name).name, marker, f"{name} is not named in SUPERSEDED_20261120.md")
+
+    def test_the_patterns_catch_every_way_a_path_is_written(self):
+        pattern = PATTERNS["significant_lipids_network.csv"]
+        for text in (f'read.csv("{FOLDER}/significant_lipids_network.csv")',
+                     'analysis_current("01_x/lipidomic/significant_lipids_network.csv")',
+                     'file.path(root, "lipidomic", "significant_lipids_network.csv")'):
+            self.assertTrue(pattern.search(text), text)
+        self.assertFalse(pattern.search(f"{FOLDER}/network/significant_lipids_network.csv"))
 
     def test_no_script_reads_a_superseded_output(self):
         found = []

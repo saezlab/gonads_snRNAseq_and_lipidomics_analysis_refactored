@@ -140,7 +140,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -1243,7 +1243,7 @@
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "The revised renderer plots the Workflow 15 sex_diet log2 effect and BH q, with direction and labels derived from the saved interaction family. The y axis title is the single plain line \"Lipid significance\" (James, 24 December 2026: \"why not a single line Y axis title, as is but without the species\", then \"can the complicated -log10BHq be replaced with something simpler\"). It names lipids, which was the point of changing it, and one line gives the plot area back the width a second would cost. It is NOT an abundance: the axis is still -log10 of the BH-adjusted q of the diet x sex interaction, the breaks are -log10 values and the dashed line is -log10(0.05), so the figure legend has to state the statistic that the axis title no longer spells out. It stays plain, without the bold keyword of Figures 1-5, and plain text rather than plotmath, because Illustrator opens plotmath subscripts as loose pieces; being one line it needs no markdown, and only the two-line x title keeps its element_markdown. The six species labels are 6 pt, down from 6.5, and the three on the left were re-placed so each sits in the white space between the y axis and the point cloud rather than against the axis rule (James, 24 December 2026: \"please make the red/blue lipid labels slightly smaller so they arent so crowded and are nicely contained within the white space between the axes and the cloud of points\"). 6 pt is the floor this paper prints; fewer labels, not smaller ones, is the next move. The labelled six stay the three smallest BH q a side and are not chosen for their length: the long SM(38:1;O2(FA 18:0)) was kept because its nearest shorter neighbour, PC(16:0_20:4), is a weaker result (BH q 0.0019 against 0.0014, effect -0.68 against -1.62 log2), so swapping it would flatter the panel. The page is unchanged at 119 x 130 pt.",
+      "note": "The revised renderer plots the Workflow 15 sex_diet log2 effect and BH q, with direction and labels derived from the saved interaction family. The y axis title is the single plain line \"Lipid significance\" (James, 24 December 2026: \"why not a single line Y axis title, as is but without the species\", then \"can the complicated -log10BHq be replaced with something simpler\"). It names lipids, which was the point of changing it, and one line gives the plot area back the width a second would cost. It is NOT an abundance: the axis is still -log10 of the BH-adjusted q of the diet x sex interaction, the breaks are -log10 values and the dashed line is -log10(0.05), so the figure legend has to state the statistic that the axis title no longer spells out. It stays plain, without the bold keyword of Figures 1-5, and plain text rather than plotmath, because Illustrator opens plotmath subscripts as loose pieces; being one line it needs no markdown, and only the two-line x title keeps its element_markdown. The six species labels print at 7 pt (the 6 pt asked for on 24 December never reached the page, because the panel writer raises all type to 7 pt; the script says 7 since 25 December), and the three on the left were re-placed so each sits in the white space between the y axis and the point cloud rather than against the axis rule (James, 24 December 2026: \"please make the red/blue lipid labels slightly smaller so they arent so crowded and are nicely contained within the white space between the axes and the cloud of points\"). 7 pt is the floor this paper prints; fewer labels, not smaller ones, is the next move. The labelled six stay the three smallest BH q a side and are not chosen for their length: the long SM(38:1;O2(FA 18:0)) was kept because its nearest shorter neighbour, PC(16:0_20:4), is a weaker result (BH q 0.0019 against 0.0014, effect -0.68 against -1.62 log2), so swapping it would flatter the panel. The page is unchanged at 119 x 130 pt.",
       "producer": "6BE_revised"
     },
     {
@@ -1291,7 +1291,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (the rows are not named on the panel), SD open and WD filled; every gene is drawn at full strength, and the ten with a direct diet × sex × zone interaction from Workflow 15 are named in bold and carry a black asterisk in the gap between the two panels; the other 25 are named in regular italic. The pale half-strength reds and blues that used to mark the other 25 were dropped on 24 December 2026 (James: \"because we are already using shades of red and blue the transparency is confusing. all 100% opacity please. to distinguish the significance shifts, please put a black significance star along the middle gap between the two y axes\"): with red and blue already spending themselves on sex and their light and dark shades on zone, a third strength of the same hues read as a fourth variable. The asterisk is black, so it cannot be mistaken for any of the four classes, and it is anchored to the foot of the upper panel with vjust rather than to a y value, so it keeps its place in the gap whatever height the panels take; the gap was opened from 1.5 to 2.2 mm to hold it. The star is 9 pt and bold, not the 7 pt of the class labels (James, 24 December 2026), because it now carries significance on its own; its ink clears both panels inside the 2.2 mm gap. The panel narrowed from 400 x 158 pt to 340 x 158 pt on 24 December 2026, giving 6G beside it the 60 pt its third panel needed; the 35 gene columns stay legible at 7 pt. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (each row carries its sex symbol, 9 pt in the sex colour, in its top left corner since 25 December 2026), SD open and WD filled; every gene is drawn at full strength, and the ten with a direct diet × sex × zone interaction from Workflow 15 are named in bold and carry a black asterisk in the gap between the two panels; the other 25 are named in regular italic. The pale half-strength reds and blues that used to mark the other 25 were dropped on 24 December 2026 (James: \"because we are already using shades of red and blue the transparency is confusing. all 100% opacity please. to distinguish the significance shifts, please put a black significance star along the middle gap between the two y axes\"): with red and blue already spending themselves on sex and their light and dark shades on zone, a third strength of the same hues read as a fourth variable. The asterisk is black, so it cannot be mistaken for any of the four classes, and it is anchored to the foot of the upper panel with vjust rather than to a y value, so it keeps its place in the gap whatever height the panels take; the gap was opened from 1.5 to 2.2 mm to hold it. The star is 9 pt and bold, not the 7 pt of the class labels (James, 24 December 2026), because it now carries significance on its own; its ink clears both panels inside the 2.2 mm gap. The panel narrowed from 400 x 158 pt to 340 x 158 pt on 24 December 2026, giving 6G beside it the 60 pt its third panel needed; the 35 gene columns stay legible at 7 pt. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
       "producer": "6BE_revised"
     },
     {
@@ -1380,7 +1380,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -1629,7 +1629,7 @@
       ],
       "assets": [
         "scripts/workflows/18_fcg_gonad_chromosome.R",
-        "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+        "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
       ],
       "note": "Workflow 18 fits the sum-coded model on the 43 RNA-matched mice and renders FigureS2C from the lipid arm of Table S4."
     },
@@ -2056,8 +2056,7 @@
       ],
       "assets": [
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/restoration_genes.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv"
       ],
       "note": "The 38-mouse fit uses eight-group limma-voom contrasts and tests 14,959 genes. Three of the seven contrasts — m_gdx_vs_sham, f_gdx_vs_sham and sham_sex — compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The gene rule-B fit reads the tracked gdx_cell_types transport, because the three pumpless vehicle males are not in the eight-group object; it tests 13,641 genes, 654 of them sham sex-biased. The two GDX-vs-sham rows read −0.863 and +0.353 where they read −0.842 and +0.517. The plan records the difference between the local fit and the author-script benchmark."
     },
@@ -2079,7 +2078,6 @@
         "data/metabolomics/lipidomics_gdxhr.csv",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/restoration_lipids.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/lipidomics_gdxhr_merged_38mice.csv",
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_neg.txt",
         "data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_pos.txt"
@@ -4136,7 +4134,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (James, 25 December 2026: \"5g definitely going in right direction. pls move right axis to left\"); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (James, 25 December 2026: \"drop the dashed lines\", of 5G); they are not to be restored for consistency with 5A, 5C and 5D. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each (James: \"pls make sure text of axis titles isnt too big\", \"pls also move the PC/PP colour key at the bottom to the bottom right corner at the same height as the zonation x axis title\", then \"pls move colour key to bottom left instead\"). Page 340 x 186 pt, 20% taller than the row it replaces (James: \"pls also make G about 20% taller\"), which is the height at which the two plots come out square, 147.2 x 145.5 pt. A new link, placed at 100%, replacing the three the row used to hold; the page is taller than the row, so it has to be repositioned on the artboard rather than dropped in place."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (James, 25 December 2026: \"5g definitely going in right direction. pls move right axis to left\"); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (James, 25 December 2026: \"drop the dashed lines\", of 5G); they are not to be restored for consistency with 5A, 5C and 5D. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each (James: \"pls make sure text of axis titles isnt too big\", \"pls also move the PC/PP colour key at the bottom to the bottom right corner at the same height as the zonation x axis title\", then \"pls move colour key to bottom left instead\"). Page 328 x 179 pt since the evening of 25 December 2026, the slot the artwork gives the link, so the 8 pt type prints at 8 pt (James: \"redraw\"); the two plots come to about 141 x 138 pt. It was drawn at 340 x 186 pt before that, 20% taller than the row it replaced (James: \"pls also make G about 20% taller\"). A new link, placed at 100%, replacing the three the row used to hold; the page is taller than the row, so it has to be repositioned on the artboard rather than dropped in place."
     },
     {
       "refs": [
@@ -4579,7 +4577,7 @@
         "03",
         "05"
       ],
-      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 636,732 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S15E validations are rescored against each version of the network. On the edges the published network displays, 1.1% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
+      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3G and S14E validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
     {
       "workflows": [
@@ -4628,7 +4626,7 @@
         "01",
         "02"
       ],
-      "role": "Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 247 of 886 pairs are BH-significant but the median proportion mediated is 0.155, and 762 of 886 direct effects still exclude zero; the gonadectomy replication gives 0 of 886 in all three contrasts; median |rho*| is 0.448, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own."
+      "role": "Revision control, Task 9: mediation of gonadal sex through the sex-biased enzymes, 10,000 bootstraps with an Imai rho sensitivity analysis, repeated in the gonadectomy cohort. NEGATIVE, and the claim gate is closed. In FCG (n = 43) 239 of 867 pairs are BH-significant but the median proportion mediated is 0.163, and 740 of 867 direct effects still exclude zero; the gonadectomy replication gives 0 of 867 in all three contrasts; median |rho*| is 0.445, so a moderate confounder abolishes the indirect effect. Independently re-fitted with naive lm() on 25 random pairs, maximum absolute difference 6.0e-15. The enzymes are therefore described as candidate effectors. No panel or supplementary table of its own."
     },
     {
       "workflows": [
@@ -4725,7 +4723,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "906e57b5bf7e08a8913c5ebe8f1349b9edd68c314b5ef9d67058a1237f1cef45",
-      "30": "2f104cf5758f5a4fc50c64b6b72e736672e6261be8545a0ced90ee2ca4fdefb7",
+      "30": "13cadaabba5e118ddf184d581911db2e9913868127c6446e685bfdb2b478080f",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
       "33": "68faf0388e2118d54bdf86d548e389c6f71cae2ae774a230c178e9b8a9a5211f",
@@ -4752,7 +4750,7 @@
       "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
       "6BE_revised": "6b3957ddcb35febbb2844f0c09b006927ebe714cad44dd204e33c28587429804",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
-      "MOON_KO": "06f655617772e69c7d42cc2eccf06b651f5a6fff5006536307b3769998d1ce59",
+      "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
       "MOON_MANUSCRIPT": "bb33afdf4c4e2c613c0daf0fb83093f6027d1710db1d9d51cba5d73417cdb888",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
@@ -4778,11 +4776,11 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "2b621e99488e971fd75f471e4f1d8f05b94258d52650c02e6701f837d945226e",
+      "scripts/reports": "d844e89a0ffe5e836ec0d03f4babdfbe32dd82cc1b0c420acce475d119776a1a",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "d777b64738a48f5bc96d0625deaf658a7f5f64d84081eac7006fcb60a1e2747a"
+      "tests": "cea1d20bee17973970635f18013a18a5e7aa80a62d0c03ebd2458f70ebd98bbd"
     }
   }
 }

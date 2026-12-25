@@ -31,8 +31,13 @@ suppressPackageStartupMessages({
 })
 set.seed(123)
 
-cf_file <- "/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/xi/cf453_sci/Hep.rds"
-out     <- "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/ploidy_sci/cf453_reference"
+# Inputs and outputs follow Workflow 00G: set FCGL_ROOT to write somewhere other than the shared
+# folder, which a plain run overwrites.
+#   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript scripts/reports/cf453_unsorted_zonation_reference.R
+DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
+cf_file <- file.path(DO_ROOT, "james_misc/xi/cf453_sci/Hep.rds")
+out     <- file.path(FCGL_ROOT, "ploidy_sci/cf453_reference")
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 
 # The eight sorted animals, by their cf453 number.

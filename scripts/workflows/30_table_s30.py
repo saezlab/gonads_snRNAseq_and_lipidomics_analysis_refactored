@@ -384,6 +384,11 @@ rows = [r for r in s19 if r["round"] == "CSB336 (2026-11)"]
 C["KD_CSB336"] = dict(C["KD_ALL"], ds="Primary hepatocyte siRNA, prespecified COSMOS+ designs (Pld1, Pld1+Pld2, Rxra, Cebpb, Pla2g4a), CSB336", pl="Bulk RNA-seq",
                       n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in rows})),
                       total=f"{(len({r['sirna'] for r in rows}) + 1) * int(rows[0]['n_control'])} wells ({len({r['sirna'] for r in rows})} designs + 1 shared control arm)")
+l336 = Counter(r["sirna"] for r in rd("data/metabolomics/enzyme_knockdown/samples_csb336.csv", "CSB336 lipidomics wells"))
+C["KD_CSB336_LIP"] = dict(C["KD_CSB336"], pl="LC-MS/MS lipidomics (primary hepatocytes)",
+                          n=", ".join(sorted({f"{l336['Control']} control / {v} siRNA wells per target" for k, v in l336.items() if k != "Control"})),
+                          total=f"{sum(l336.values())} wells ({len(l336) - 1} designs + 1 shared control arm)",
+                          ev="data/metabolomics/enzyme_knockdown/samples_csb336.csv; Table S19")
 apr_rows = [r for r in s19 if r["round"] == "2025-04-23"]
 C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
                        ds="Primary hepatocyte siRNA, April 2025 round ("
@@ -584,8 +589,8 @@ PANELS = [
  ("S7", "E", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS7E"),
  ("S8", "A", "P14 hepatocyte sex bias vs adult gonadal effect (363 genes)", ["P14", "FCG_RNA"], "3 male, 3 female", "FigS8A"),
  ("S8", "B", "P14 CI exclusion by adult effect-size band", ["P14", "FCG_RNA"], "as S8A", "FigS8B"),
- ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes)", ["GDX_HR"], "no n in legend; Methods: 38 after excluding 6", "FigS8C"),
- ("S8", "D", "Hormone replacement: lipids (351 sex-biased lipids)", ["GDX_HR"], "as S8C", "FigS8D"),
+ ("S8", "C", "Hormone replacement: hepatocyte genes (902 sham sex-biased genes in the 38-mouse hormone fit, 654 in the 22-mouse vehicle fit)", ["GDX_HR"], "38 mice in eight groups, 3-6 per group; the two gonadectomy rows use all 22 vehicle-treated mice", "FigS8C"),
+ ("S8", "D", "Hormone replacement: lipids (351 sham sex-biased lipids in the 38-mouse hormone fit, 314 in the 22-mouse vehicle fit)", ["GDX_HR"], "as S8C", "FigS8D"),
  ("S8", "E", "Hormone replacement and the gonadal sex-biased regulatory programme (MOFA Factor 1)", ["FCG_RNA", "FCG_LIP", "GDX_HR_PROG"], "-", "FigS8E"),
  ("S9", "A", "Direction agreement in human hepatocytes (repeat of 2I)", ["FCG_RNA", "HUMAN"], "-", "FigS9A"),
  ("S9", "B", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS9B"),
@@ -614,9 +619,10 @@ PANELS = [
  ("S16", "C", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS16C"),
  ("S16", "A", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS16A"),
  ("S16", "B", "KD efficiency of 5 prespecified designs", ["KD_CSB336"], "-", "FigS16B"),
- ("S17", "B", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336"], "-", "FigS17B"),
- ("S17", "C", "Transcript checks of prespecified designs", ["KD_CSB336"], "-", "FigS17C"),
+ ("S17", "B", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS17B"),
+ ("S17", "C", "Transcript checks of the prespecified enzyme designs", ["KD_CSB336"], "-", "FigS17C"),
  ("S17", "D", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS17D"),
+ ("S17", "E", "Rxra knockdown: two phosphatidic acids, and the Rxra and Pld1 transcripts, across the five designs", ["KD_CSB336_LIP", "KD_CSB336"], "24 wells; four replicate sets of six arms", "FigS17E"),
  ("S17", "A", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS17A"),
  ("S14", "A", "Transcriptional response to lipid treatment", ["LIPTREAT"], "-", "FigS14A"),
  ("S14", "B", "Liver and body weight, hetKO omics mice (Fig 3I-L)", ["KO_PHENO"], S14B_N, "FigS14B"),
@@ -663,9 +669,13 @@ PANELS = [
  ("S26", "E", "Clusters removed before annotation, by both removal rules", ["WD"], "59 clusters at resolution 1", "FigS26E"),
 ]
 
+vehicle = Counter(r["group"] for r in hr if r["group"].endswith("_v"))
+assert sum(vehicle.values()) == 22, vehicle  # the sham-versus-GDX fit of 24 December 2026 (Tables S10a-b, n_mice)
+VEHICLE_22 = "; GDX-versus-sham rows: all 22 vehicle mice, " + fmt(vehicle, ["f_s_v", "f_g_v", "m_s_v", "m_g_v"])
 SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S25", "A"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("6", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
+ ("S8", "C"): dict(n_add=VEHICLE_22), ("S8", "D"): dict(n_add=VEHICLE_22),
 }
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("3", "D"), ("3", "I"), ("4", "G"), ("6", "A"),
          ("S10", "B"), ("S10", "H")}
@@ -689,6 +699,8 @@ for fig, pan, what, keys, leg, ref in PANELS:
     for k, v in SPECIAL.get((fig, pan), {}).items():
         if k == "ex_add":
             j["ex"] += v
+        elif k == "n_add":
+            j["n"] += v
         else:
             j[k] = v
     if (fig, pan) in SCHEM:

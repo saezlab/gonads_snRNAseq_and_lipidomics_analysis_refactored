@@ -5,9 +5,8 @@ carrying the connector page of Figures 1 to 4, the current checksummed panels fr
 and James's own panel letters. Every position, scale and letter comes from
 [main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.
 
-The artwork remains the file of record: these pages show what the repository's panels make of
-James's layout, so a panel that has drifted shows up here before it reaches Illustrator. Rebuild after
-any panel changes with
+These pages are the reference for the main figures. The `.ai` files were archived on 25 December
+2026 and serve only as the source of the layout. Rebuild after any panel changes with
 
 ```sh
 python3 scripts/reports/assemble_main_figures.py
