@@ -33,6 +33,7 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [2D](../current_panels.md#fig2d) | [PDF](Figure2/Figure2D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2E](../current_panels.md#fig2e) | [PDF](Figure2/Figure2E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2F](../current_panels.md#fig2f) | [PDF](Figure2/Figure2F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [2G](../current_panels.md#fig2g) | [PDF](Figure2/Figure2G.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
 | [2H](../current_panels.md#fig2h) | [PDF](Figure2/Figure2H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2I](../current_panels.md#fig2i) | [PDF](Figure2/Figure2I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2J](../current_panels.md#fig2j) | [PDF](Figure2/Figure2J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -52,6 +53,8 @@ page sizes here are the ones `FCGL_Fig1.ai` links at 100%.
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4D](../current_panels.md#fig4d) | [PDF](Figure4/Figure4D.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [4E](../current_panels.md#fig4e) | [PDF](Figure4/Figure4E.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
+| [4F](../current_panels.md#fig4f) | [PDF](Figure4/Figure4F.pdf) | [10](../../docs/WORKFLOW_REFERENCE.md#workflow-10) |
 | [4G](../current_panels.md#fig4g) | [PDF](Figure4/Figure4G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [4H](../current_panels.md#fig4h) | [PDF](Figure4/Figure4H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [4I](../current_panels.md#fig4i) | [PDF](Figure4/Figure4I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |

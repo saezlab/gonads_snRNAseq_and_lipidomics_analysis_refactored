@@ -466,13 +466,17 @@
         "02"
       ],
       "title": "Representative Xenium images of sex-biased genes",
-      "gap_category": "external_artwork",
-      "next_action": "Use the eight matched Xenium fields in revised Figure 2. No new export needed.",
-      "state": "external",
-      "workflows": [
-        "10"
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_log.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_check.csv"
       ],
-      "note": "Tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448."
+      "note": "Workflow 10 draws it from the original Xenium Explorer exports of the S-BIAD3448 run (xenium_main_figure_panels.py, 25 December 2026); it was placed by hand until then. One field of a female and one of a male core for four genes, crops of the exports with their pixels unchanged, at the artwork's coordinates; 50 µm scale bars from the exports' own. Every transcript of the four genes lies on a dot, and both outlines are ringed by Glul and Cyp2e1 (main_figure_check.csv)."
     },
     {
       "refs": [
@@ -875,13 +879,17 @@
         "04"
       ],
       "title": "Xenium tissue images for Cyp2c38 and C9",
-      "gap_category": "external_artwork",
-      "next_action": "Use the matched Cyp2c38 and C9 fields in revised Figure 4 with their existing overlays.",
-      "state": "external",
-      "workflows": [
-        "10"
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_log.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_check.csv"
       ],
-      "note": "Cyp2c38 and C9 tissue images rendered by the collaborator, not reproduced from code (decision of 9 December 2026); the raw images are public at BioImage Archive S-BIAD3448. Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv."
+      "note": "Workflow 10 draws them from the original Xenium Explorer exports of the S-BIAD3448 run (xenium_main_figure_panels.py, 25 December 2026); they were placed by hand until then. One field of a female and one of a male core, inverted to black on white, at the artwork's coordinates; the male field is the export turned by 155.5 degrees. 50 µm scale bars from the exports' own. Every transcript of both genes lies on a dot, and the CV and PT outlines surround central and portal vessels by Glul, Cyp2e1, Cyp2f2 and Krt19 (main_figure_check.csv). Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv."
     },
     {
       "refs": [
@@ -4240,7 +4248,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The supplementary tissue images (S18C, S18D, S24B) are placed by script; those of Figures 2G, 4E and 4F are not."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 4E, 4F, S18C, S18D, S24B) are Xenium Explorer exports placed by script."
     },
     {
       "workflows": [
@@ -4583,7 +4591,7 @@
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "18cd41daaa78f8aa410150e611357dcd47b911676f0ab7111a0c8cc41b083db1",
+      "10": "f7b2a9d425fa17c95664231aa1c22512e5c327c403fe176a9303eb54446ed0ee",
       "11": "a3b45ea4c10a0d57c7a01339145e16eac13c461902f166770e5f2d79712e3caf",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
@@ -4593,7 +4601,7 @@
       "18": "e6810b2f4fc76b9e46990a32f88d3eb8be4c3b65a6f8f3e8335bc778867e0648",
       "19": "17ea950e58c194f0c0598e85dc894194c13c82f2458091b7afdef4cd9760531a",
       "23": "a57c9697a355b96118dff7abf5177f97426abcfd7094137d23110d4e241c4b2c",
-      "24": "f77e487809a20563816b90f262b1f4c8766de244e7d2d1a59f377afbb1c395fd",
+      "24": "c6038ca877c1b1de87379bd94b9c2ad292a75aec3355cfeadbb8e02cc2ab342c",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
       "26": "854b0ff12550b98c24b8a8f70ff1a9910080096bc5a8adefcefe8709469754e0",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",

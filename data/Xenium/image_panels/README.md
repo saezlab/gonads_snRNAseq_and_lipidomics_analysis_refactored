@@ -1,4 +1,6 @@
-# Xenium image panels: Figures S18C, S18D and S24B
+# Xenium image panels: Figures 2G, 4E, 4F, S18C, S18D and S24B
+
+Figures 2G, 4E and 4F have [their own section](#figures-2g-4e-and-4f). The rest of this page is about S18C, S18D and S24B.
 
 Xenium Explorer exports and the small tables that place them. Drawn by
 [`xenium_image_panels.py`](../../../scripts/core/xenium/xenium_image_panels.py) as part of
@@ -30,11 +32,14 @@ Tested on `transcripts.parquet` (quality value 20 or more) and the DAPI focus im
 
 | File | Content |
 | --- | --- |
-| `source_images/*.png` | Eight Xenium Explorer exports, unchanged copies; SHA-256 in `source_images.sha256` |
+| `source_images/*.png` | Twenty Xenium Explorer exports, unchanged copies, eight for S18C, S18D and S24B and twelve for 2G, 4E and 4F; SHA-256 in `source_images.sha256` |
 | `panel_data/coarse_registration.json` | Position of each export on the slide, from `xenium_image_panels_register.py` |
 | `panel_data/export_registration.csv` | Per export: measured scale bar, slide field, match score, sex; from `xenium_image_panels_prepare.py` |
 | `panel_data/s18d_cells.csv.gz` | Cell outlines and zonal calls in the two S18D fields; from the same script |
 | `panel_data/panel_log.csv` | Outline sizes and cells per type in the drawn fields; rewritten by the panel script |
+| `panel_data/main_figure_tiles.csv` | Figures 2G, 4E, 4F: one row per tile with export, gene, sex, core, scale bar, slide position, crop and rotation |
+| `panel_data/main_figure_log.csv` | Figures 2G, 4E, 4F: drawn scale-bar lengths, and each outline's place and area on the slide; rewritten by the script |
+| `panel_data/main_figure_check.csv` | Figures 2G, 4E, 4F: result of `--check` on the transcripts |
 
 A redraw needs only this folder. The two preparation scripts also need `cell_feature_matrix.h5`,
 `cells.csv.gz`, `cell_boundaries.parquet` and `nucleus_boundaries.parquet` of BioImage Archive
@@ -72,3 +77,37 @@ Rerun from this repository, the three panels equal the published files byte for 
 PDF creation date, and `panel_log.csv` is identical. Rerunning the two preparation scripts on the deposit's
 files reproduced `coarse_registration.json` (every value), `export_registration.csv` and
 `s18d_cells.csv.gz` (byte for byte).
+
+## Figures 2G, 4E and 4F
+
+Drawn by [`xenium_main_figure_panels.py`](../../../scripts/core/xenium/xenium_main_figure_panels.py), added
+25 December 2026. They replace images placed by hand in Illustrator; James chose the original exports.
+
+```bash
+python -s scripts/core/xenium/xenium_main_figure_panels.py                              # results/figure_panels/Figure2 and Figure4
+python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet  # needs pyarrow and S-BIAD3448's transcripts
+```
+
+| Panel | Exports | Female tile | Male tile |
+| --- | --- | --- | --- |
+| 2G | `{female,male}_{cyp2b9,nipal1,c8a,slco1a1}.png`, 21 January 2026 | core 6, 163 x 163 um | core 1, 166 x 166 um |
+| 4E | `cyp2c38_{female,male}.png`, 16 May 2026 | core 6, 419 x 203 um | core 1, 398 x 193 um, turned by 155.5 degrees |
+| 4F | `c9_{female,male}.png`, 16 May 2026 | as 4E | as 4E |
+
+- **Source.** Dropbox `postdoc/manuscripts/ms_fourcoregenotypesliver/FCGL_FirstSubmission/Archive/Figures/Fig4-5/`,
+  folders `Xenium_Explorer_Exports/20260121` (2G) and `20260516` (4E, 4F). The SHA-256 in
+  `source_images.sha256` equal those of the Dropbox files.
+- **Fields.** Found by matching the images inside `FCGL_Fig2.ai` and `FCGL_Fig4.ai` of 25 December 2026 with the
+  exports. The 2G tiles equal the export crops pixel for pixel, apart from a mask at the tile edge. The 4E and 4F female tiles are crops. Their male
+  tiles are the exports turned and scaled; the turn was fitted on the dots (0.3 pixel error) and is the same for both genes.
+- **Slide position.** Fitted on the transcripts of the sparse exports, whose dots can be told apart. Exports of one
+  sex and date share one view, so the crowded ones take the fit of their sibling (`registered_on`).
+- **Core and sex.** From the slide position: core 6 is female and core 1 male, by the Xist check of Workflow 10.
+- **Outlines.** CV and PT outlines, labels and tile boxes are the artwork's own, read from the `.ai` files. They were
+  drawn by hand. Within 25 um of every CV outline *Glul* is at 22 to 28 transcripts per 100 um2, against 3 to 5 at
+  the PT outlines; *Cyp2f2* is at 26 at both PT outlines, against about 1 at the CVs; *Krt19* is at 1.5 to 2.1 against 0.
+- **Pixels.** 2G unchanged. 4E and 4F are inverted (255 - value), both sexes and genes alike. The 4E and 4F exports
+  carry a transparency channel that holds the soft edge of each dot, and the script applies it. Leaving it out makes
+  the dots cover almost half as much area again.
+- **Scale bars.** 50 um, from the bar Xenium Explorer burned into each export; it agrees with the slide position to 0.2%.
+- **Check.** All transcripts of the drawn gene in each field (quality value 20 or more) lie on a dot, in all twelve tiles.

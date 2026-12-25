@@ -1759,7 +1759,7 @@
         "scripts/workflows/10_xenium_analysis.py"
       ],
       "plan": "docs/workflow_plans/10_xenium_analysis.md",
-      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures S18C, S18D and S24B.",
+      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 4E, 4F, S18C, S18D and S24B.",
       "status": "Executable; verified rerun 9 December 2026",
       "inputs": [
         {
@@ -1809,6 +1809,16 @@
           "role": "Reference that every rebuilt sheet is compared with; the run stops if any sheet differs."
         },
         {
+          "name": "Xenium Explorer exports of Figures 2G, 4E and 4F and their placement",
+          "paths": [
+            "data/Xenium/image_panels/source_images",
+            "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
+          ],
+          "producer": "curated",
+          "mode": "main-figure image panels",
+          "role": "Twelve original exports of the S-BIAD3448 run, and per tile its gene, sex, core, slide position, crop and rotation."
+        },
+        {
           "name": "Xenium Explorer exports and their placement",
           "paths": [
             "data/Xenium/image_panels/source_images",
@@ -1840,8 +1850,9 @@
           "mode": "all"
         },
         {
-          "name": "Published 9 December 2026 Table S13 and statistics",
+          "name": "Published 9 December 2026 Table S13 and statistics; 25 December 2026 core-level control",
           "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/sex_by_core_level_control.csv",
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx",
             "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
           ],
@@ -1861,6 +1872,7 @@
           "paths": [
             "<output>/checks/retained_workbooks_vs_rerun.csv",
             "<output>/checks/sex_by_core_xist.csv",
+            "<output>/checks/sex_by_core_level_control.csv",
             "<output>/run_info.json"
           ],
           "mode": "all"
@@ -1874,11 +1886,22 @@
             "data/Xenium/image_panels/panel_data/panel_log.csv"
           ],
           "mode": "image panels; --output=DIR writes them elsewhere"
+        },
+        {
+          "name": "Figures 2G, 4E and 4F",
+          "paths": [
+            "results/figure_panels/Figure2/Figure2G.pdf",
+            "results/figure_panels/Figure4/Figure4E.pdf",
+            "results/figure_panels/Figure4/Figure4F.pdf",
+            "data/Xenium/image_panels/panel_data/main_figure_log.csv",
+            "data/Xenium/image_panels/panel_data/main_figure_check.csv"
+          ],
+          "mode": "main-figure image panels; --output=DIR writes the panels and log elsewhere, --check rewrites the check table"
         }
       ],
       "calls": [],
       "validation": "--validate-only checks the six bundle files and their sizes, the repository inputs and the Python packages, and writes nothing. A full run hashes the bundle against the snapshot, stops unless Xist separates the five female from the five male cores and the merged pairs match the annotation, and stops if any rebuilt sheet differs from the retained workbook.",
-      "overwrite": "Refuses a non-empty output directory; writes only inside --output. The image-panel script overwrites its three canonical panels and their log unless --output is given.",
+      "overwrite": "Refuses a non-empty output directory; writes only inside --output. Each of the two image-panel scripts overwrites its three canonical panels and their log unless --output is given.",
       "commands": [
         {
           "command": "python -s scripts/workflows/10_xenium_analysis.py --fetch=XENIUM_DIR",
@@ -1899,12 +1922,20 @@
         {
           "command": "python -s scripts/core/xenium/xenium_image_panels.py",
           "effect": "Draws Figures S18C, S18D and S24B from the Xenium Explorer exports; seconds, same environment, Arial installed."
+        },
+        {
+          "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py",
+          "effect": "Draws Figures 2G, 4E and 4F from the Xenium Explorer exports; seconds, same environment, Arial installed."
+        },
+        {
+          "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet",
+          "effect": "Tests the placement and the vessel outlines of Figures 2G, 4E and 4F on the transcripts of S-BIAD3448; needs pyarrow."
         }
       ],
       "notes": [
         "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
         "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
-        "The tissue-image panels of Figures 2G, 4E and 4F are not reproduced from code.",
+        "Figures 2G, 4E and 4F are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
         "Checked against the transcripts on 24 December 2026: the S18C outlines, the S24B colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
         "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
       ],
@@ -1914,6 +1945,7 @@
         "scripts/core/xenium/xenium_image_panels.py",
         "scripts/core/xenium/xenium_image_panels_prepare.py",
         "scripts/core/xenium/xenium_image_panels_register.py",
+        "scripts/core/xenium/xenium_main_figure_panels.py",
         "data/Xenium/image_panels/README.md",
         "docs/provenance/xenium_s_biad3448_snapshot.json"
       ]

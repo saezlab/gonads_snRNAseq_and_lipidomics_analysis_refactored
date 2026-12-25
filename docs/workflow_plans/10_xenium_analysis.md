@@ -16,13 +16,11 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
 | Figures [S18C](../../results/current_panels.md#figs18c), [S18D](../../results/current_panels.md#figs18d) and [S24B](../../results/current_panels.md#figs24b) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
-| Figures 4E–F | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. The tissue images are not reproduced. |
-| Figure 2G | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
+| Figures [2G](../../results/current_panels.md#fig2g), [4E](../../results/current_panels.md#fig4e) and [4F](../../results/current_panels.md#fig4f) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
 | Figure 2E | Schematic of the microarray and assay. |
 
-The tissue images of Figures 2G and 4E–F were left out by decision on 9 December 2026: for them the
-workflow reproduces the tables, the statistics and the plots only. S18C, S18D and S24B were added on
-24 December 2026 from the Xenium Explorer exports.
+The tissue images were left out by decision on 9 December 2026 and added later from the Xenium
+Explorer exports: S18C, S18D and S24B on 24 December, Figures 2G, 4E and 4F on 25 December 2026.
 
 ## Data
 
@@ -149,6 +147,19 @@ exports on the slide and extracted the S18D cell outlines; a redraw does not nee
 `cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
 scikit-image and pyarrow.
 
+Figures 2G, 4E and 4F come from a second script and twelve further exports in the same folder:
+
+```bash
+python -s scripts/core/xenium/xenium_main_figure_panels.py                              # results/figure_panels/Figure2 and Figure4
+python -s scripts/core/xenium/xenium_main_figure_panels.py --output=DIR
+python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet  # needs pyarrow
+```
+
+Each page is the region the panel occupies on the artboard, drawn in artboard points, so the link goes
+in at 100%. Pixels are never resampled: tiles are crops, and the 4E–F male tile is an image the PDF
+turns by 155.5 degrees. `--check` stops unless over 99% of the transcripts of each drawn gene lie on a
+dot (all did on 25 December 2026), and counts vessel markers around every outline.
+
 Checked against the transcripts on 24 December 2026: the S18C vein outlines, the S24B colour-scale numbers and the male Aox3 bias. The
 [README](../../data/Xenium/image_panels/README.md#checked-against-the-transcripts-24-december-2026) gives the numbers.
 
@@ -192,8 +203,9 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 - The canonical Figure 2F and 4D files were rendered on macOS from the retained workbooks.
   Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
   metrics), so the comparison above is between two renders on the same machine.
-- The tissue-image panels 2G, 4E and 4F and the collaborator's
-  cell-type composition plots are not reproduced.
+- The collaborator's cell-type composition plots are not reproduced.
+- The fields and the vessel outlines of Figures 2G, 4E and 4F were chosen and drawn by hand. The script
+  keeps them; `--check` tests that they lie on the vessels they name.
 
 ## Superseded code
 
