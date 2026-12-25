@@ -18,7 +18,7 @@ workflow produces no manuscript panel; it is a revision control, like 35–47.
 |---|---|---|
 | `results/current/03_.../in_vitro_validation/knockdown_t_table.csv` | round-2 lipid limma t, 554 lipids × 5 arms | yes |
 | `data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv` with `data/lipidomics/lipid_crosswalk.csv` | round-2 per-replicate abundances, 577 lipids × 24 wells, read through the Workflow 50 crosswalk | yes |
-| `results/current/01_.../lipidomic/tval_full_df.csv` | in vivo FCG lipid t, including Testes vs Ovaries | yes |
+| `results/current/01_.../supplementary_tables/TableS1_FCG_lipids_as_run.csv` | in vivo FCG lipid t, including Testes vs Ovaries (repointed 25 December 2026 from the pre-deduplication `lipidomic/tval_full_df.csv`) | yes |
 | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | the 11 Silencer Select duplexes | yes |
 | `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv` | per-gene 3'UTR length and seed match, 11 duplexes | yes (derived, Workflow 45) |
 | `results/current/03_.../knockdown_shared_response/FigureS17A_classifications.csv.gz` | per-gene log2FC and BH FDR, five April arms | yes |
@@ -95,7 +95,7 @@ independent findings. Full argument and figures in `SECTION.md`.
   is checked against the tracked decoupleR scores and the seeds against Workflow 45.
 - **Vulnerable to the lipid name vocabulary.** The in vivo and in vitro tables are
   matched on the canonical name; a change to `wp1_canonical_lipid()` would change
-  the 331 matched lipids. The count is printed, never assumed.
+  the 325 matched lipids. The count is printed, never assumed.
 - **Vulnerable to the round-2 metadata gap.** Should the facility supply the
   injection order for 23 April, the three NOT RUN tests become runnable and the Q2
   answer should be revisited; the replicate block is a proxy for the plate, not for
@@ -116,13 +116,33 @@ outputs:
 | the Mtmr11 network, si-Cyp2d9 against si-Mtmr11 | −7.66 / −6.79 | **−7.52 / −6.65** | the same file, `condition` cyp2d9 and mtmr11 on `source` mtmr11 |
 | shared lipid membership set | 345 | **325** | `task48_shared_lipid_axis/network_ranks_mtmr11.csv`, `n_lipids_in_set` on all 173 rows |
 | effective independent networks | 5.8 | **5.69** | `task48_shared_lipid_axis/all_statistics.csv`, participation ratio of 173 |
-| lipids matched to the in vivo sex axis | 345 | **331** | the same file, "lipids matched to the in vivo gonadal sex axis" |
+| lipids matched to the in vivo sex axis | 345 | **325** | the same file, "lipids matched to the in vivo gonadal sex axis" |
 | r, si-Mindy3 against si-Mtmr11 | 0.87 | **0.88** (0.8787) | `task48_shared_lipid_axis/round1_arm_correlations.csv` |
 
 The "345" of the Result section and the "345" of the vulnerabilities were two different
-quantities that happened to agree before the dedup: the membership set is 325 and the
-matched set 331. Nothing here changes the answer — the axis still belongs to transfection,
-and the Mtmr11 network is still moved harder by si-Cyp2d9 than by si-Mtmr11.
+quantities that happened to agree before the dedup. Both are now 325, but for different
+reasons: the membership set went to 325 with the 22 December re-run, and the matched set
+followed on 25 December, when the workflow's last pre-deduplication input -- the in vivo
+FCG t table, which was still `lipidomic/tval_full_df.csv` at 1,254 features -- was
+repointed to `supplementary_tables/TableS1_FCG_lipids_as_run.csv` at 1,069 and the
+workflow re-run. The matched set fell 331 -> 325; the six names lost are the
+sum-composition PCs Workflow 49 merged, PC(34:3), PC(36:6), PC(37:2), PC(38:1),
+PC(38:2) and PC(42:6). The eight premise statistics moved with it:
+
+| premise statistic | at n = 331 | at n = 325 |
+| --- | --- | --- |
+| Spearman rho, si-cyp2b9 vs in vivo gonadal lipid t | +0.1931, p = 4.21e-4 | **+0.1943, p = 4.38e-4** |
+| Spearman rho, si-cyp2c38 | +0.1903, p = 5.09e-4 | **+0.2008, p = 2.77e-4** |
+| Spearman rho, si-cyp2d9 | +0.0219, p = 0.691 | **+0.0297, p = 0.593** |
+| Spearman rho, si-sult3a1 | +0.0410, p = 0.458 | **+0.0491, p = 0.377** |
+| Spearman rho, si-mtmr11 | +0.0407, p = 0.460 | **+0.0501, p = 0.367** |
+| rho si-Mtmr11 vs si-Cyp2d9, matched lipids | 0.80143 | **0.80099** |
+| the same rho, partialling out the in vivo sex axis | 0.80139 | **0.80086** |
+
+Nothing here changes the answer -- the axis still belongs to transfection, the two arms
+that carry it still do not track the in vivo gonadal axis, partialling that axis out
+still removes none of the sharing, and the Mtmr11 network is still moved harder by
+si-Cyp2d9 than by si-Mtmr11.
 
 The manuscript's own concession may still read "133 of 173"; that is a manuscript question
 and is not settled here.

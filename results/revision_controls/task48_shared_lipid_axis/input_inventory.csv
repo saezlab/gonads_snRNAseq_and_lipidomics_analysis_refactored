@@ -1,7 +1,7 @@
 "file","used_for","bytes"
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","round-2 lipid limma t, lipids x 5 arms",59905
 "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv","round-2 per-replicate lipid abundances, 2025-04-23",358556
-"results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv","in vivo FCG lipid t statistics, including Testes vs Ovaries",156176
+"results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv","in vivo FCG lipid t statistics, including Testes vs Ovaries",140015
 "data/RNA/primary_hepatocytes/sirna_duplexes.csv","the 11 Silencer Select duplex sequences",1522
 "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv","Workflow 45 3'UTR seed-match matrix",1623673
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/FigureS17A_classifications.csv.gz","per-arm gene-level limma classifications (April arms)",8868300

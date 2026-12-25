@@ -93,7 +93,15 @@ P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_
 # facility merge data/metabolomics/lipidomics_20250423transfections.csv
 P_LIP2  <- "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv"
 source("scripts/core/lipid_crosswalk.R")
-P_FCG   <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
+# 25 Dec 2026: repointed from the pre-deduplication
+# results/current/01_.../lipidomic/tval_full_df.csv (1,254 features, last written
+# 20 November 2026) to the Workflow 49 table of record. Same six columns, same
+# layout; the fit is the deduplicated one, so every t value differs and the
+# knockdown overlap falls from 331 to 325 -- the six lost names are the
+# sum-composition PCs that Workflow 49 merged into molecular species:
+# PC(34:3), PC(36:6), PC(37:2), PC(38:1), PC(38:2), PC(42:6).
+P_FCG   <- paste0("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/",
+                  "supplementary_tables/TableS1_FCG_lipids_as_run.csv")
 P_DUP   <- "data/RNA/primary_hepatocytes/sirna_duplexes.csv"
 P_MAT   <- "results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv"
 P_CLS   <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",

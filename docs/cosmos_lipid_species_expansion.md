@@ -1,5 +1,17 @@
 # Expanded measured lipid reaction hypotheses
 
+> **Superseded fit, 22 December 2026.** Every edge, node and TF count on this page
+> describes Aurelien's frozen expanded fit on the 1,254-lipid MOFA model
+> (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
+> 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
+> species. The manuscript no longer shows that fit. Since the Workflow 49
+> deduplication, Figure S15B, Figure S16C and Table S17 show the refit on the
+> 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
+> nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
+> PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
+> primary 0.50. See that folder's README and
+> [moon_factor1_manuscript_panels.md](workflow_plans/moon_factor1_manuscript_panels.md).
+
 Built and audited on 6 October 2026. This separate exploratory extension of the frozen mouse `pkn_lipid_rules` follows the [mouse brain lipid atlas comparison](cosmos_lamanno_pkn_comparison.md). It increases candidate measured reaction-product coverage from **128 to 419 features**, or **431** with explicitly conditional glycan identities. This demonstrates that the previous deficit was partly caused by narrow species-instantiation rules. It does not establish enzyme specificity or agreement with Factor 1 activity signs.
 
 The manuscript PKN, input vectors, selected networks and MOON scores remain unchanged. No new measurement vector or MOON fit was generated.

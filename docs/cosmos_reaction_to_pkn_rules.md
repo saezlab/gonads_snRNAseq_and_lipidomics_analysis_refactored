@@ -1,5 +1,17 @@
 # Verified reaction-to-COSMOS projection rules
 
+> **Superseded fit, 22 December 2026.** Every edge, node and TF count on this page
+> describes Aurelien's frozen expanded fit on the 1,254-lipid MOFA model
+> (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
+> 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
+> species. The manuscript no longer shows that fit. Since the Workflow 49
+> deduplication, Figure S15B, Figure S16C and Table S17 show the refit on the
+> 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
+> nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
+> PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
+> primary 0.50. See that folder's README and
+> [moon_factor1_manuscript_panels.md](workflow_plans/moon_factor1_manuscript_panels.md).
+
 The completed follow-up is documented in
 [`cosmos_factor1_expanded_moon_rerun.md`](cosmos_factor1_expanded_moon_rerun.md).
 An initial Ar/Arnt→Cer topology did use water as an artificial bridge. The

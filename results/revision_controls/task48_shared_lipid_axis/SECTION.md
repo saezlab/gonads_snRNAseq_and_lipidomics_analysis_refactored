@@ -2,10 +2,14 @@
 
 Workflow 48, `scripts/workflows/48_shared_lipid_axis_origin.R`, first run 20 December
 2026 with `--permutations=10000 --seed=20261220` and re-run unchanged on the
-deduplicated lipid panel, last on 23 December 2026 (`d5b2dae`). **Every number below
+deduplicated lipid panel, last on 25 December 2026. **Every number below
 is from that last run**, not from the 20 December one: the 22 December deduplication
 (Workflow 49) took the round-2 transfection panel from 661 to 554 lipids and the
 Table S13 networks from 345 to 325, and almost every estimate here moved with them.
+On 25 December the one remaining pre-deduplication input, the in vivo FCG t table,
+was repointed from `lipidomic/tval_full_df.csv` (1,254 features, written 20 November)
+to `supplementary_tables/TableS1_FCG_lipids_as_run.csv` (1,069), which moved the
+matched set from 331 to 325 and the eight premise statistics that depend on it.
 Each is footnoted to the file in
 `results/revision_controls/task48_shared_lipid_axis/` that holds it; the
 machine-readable list of all 89 statistics is `all_statistics.csv`, one row each
@@ -40,16 +44,16 @@ Three differences worth naming:
 
 - **The sex-axis matching.** The brief matched 317 lipids by class plus chain
   composition. The two tables now share one canonical vocabulary, so this run
-  matched on the name itself and got **331** lipids [^7]. The conclusion the brief
+  matched on the name itself and got **325** lipids [^7]. The conclusion the brief
   drew is the same: neither of the two arms that carry the shared axis tracks the
-  in vivo gonadal axis (si-Mtmr11 rho **+0.041**, p = 0.46; si-Cyp2d9 **+0.022**,
-  p = 0.69) [^7]. Partialling the sex axis out of the Mtmr11/Cyp2d9 rank
-  correlation moves it **0.8014 → 0.8014** — it explains none of the sharing, as
+  in vivo gonadal axis (si-Mtmr11 rho **+0.050**, p = 0.37; si-Cyp2d9 **+0.030**,
+  p = 0.59) [^7]. Partialling the sex axis out of the Mtmr11/Cyp2d9 rank
+  correlation moves it **0.8010 → 0.8009** — it explains none of the sharing, as
   the brief found [^7].
 - **Which of the other arms track the sex axis has changed, and this is a real
   change, not rounding.** On the deduplicated panel si-Cyp2c38 still does
-  (**+0.190**, p = 5.1e-4) and si-Cyp2b9 now does as well (**+0.193**, p = 4.2e-4),
-  while **si-Sult3a1 no longer does** (+0.041, p = 0.46, against +0.138, p = 0.010
+  (**+0.201**, p = 2.8e-4) and si-Cyp2b9 now does as well (**+0.194**, p = 4.4e-4),
+  while **si-Sult3a1 no longer does** (+0.049, p = 0.38, against +0.138, p = 0.010
   before) [^7]. Nothing in this section's verdict rests on the Sult3a1 arm, whose
   target has no reads left in any case, but the earlier sentence that si-Sult3a1
   tracks the gonadal axis does not survive and is withdrawn here.

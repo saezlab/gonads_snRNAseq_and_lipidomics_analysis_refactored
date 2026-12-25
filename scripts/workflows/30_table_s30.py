@@ -607,7 +607,7 @@ PANELS = [
  ("S12", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS12B"),
  ("S12", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS12C"),
- ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (445 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
+ ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (458 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
  ("S13", "B", "Per-species lipid response to enzyme KD", ["KD_CSB334"], "as S13A", "FigS13B"),
  ("S15", "A", "Full species-level hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"], "-", "FigS15A"),
  ("S15", "B", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_ALL"], "-", "FigS15B"),

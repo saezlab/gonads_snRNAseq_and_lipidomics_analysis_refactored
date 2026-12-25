@@ -5821,7 +5821,7 @@
             "results/causal_modelling/factor1_current/"
           ],
           "registry_keys": [],
-          "mode": "scripts/runners/moon_current_20261222.sh; sensitivity only, not a manuscript panel"
+          "mode": "scripts/runners/moon_current_20261222.sh; since 22 December 2026 this is the fit Figure S15B, Figure S16C and Table S17 show, and the renderer's default when MOON_MS_FIT_ROOT is unset. Aurelien's frozen 138/177-edge expanded fit is the superseded one"
         }
       ],
       "calls": [],
@@ -8814,7 +8814,7 @@
         {
           "name": "In vivo gonadal lipid axis",
           "paths": [
-            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/tval_full_df.csv"
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
           ],
           "producer": "03",
           "mode": "all",
