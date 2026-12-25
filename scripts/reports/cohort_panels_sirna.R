@@ -81,6 +81,48 @@ sirna_round_results <- function(input, round, control) {
 # the two zonal April targets "not in network" although they are in one.
 SIRNA_NETWORK_ROUNDS <- c("2025-03-19", "2025-03-25", "2025-04-23")
 
+# What the ulm_score/ulm_p/ulm_q columns are in, written into the table itself so the
+# exported supplementary file is self-explaining, and spelled out at length in the note
+# below, which cohort_publish() writes beside the CSV.
+SIRNA_ULM_CONVENTION <- "matched-lipid"
+
+SIRNA_ULM_CONVENTION_NOTE <- c(
+  "# Table S19: which ULM convention the `ulm_score` column holds",
+  "",
+  "`ulm_score`, `ulm_p` and `ulm_q` are the **matched-lipid** ULM, and the",
+  "`ulm_convention` column says so on every scored row. `decoupleR::run_ulm()` is run",
+  "over only those lipids the in vivo network assigns to the knocked-down gene, each",
+  "weighted by its in vivo correlation. This is the statistic Figure 3F (Cyp2d9) and",
+  "Figure 3G (Cyp2c38) plot. It is computed by `fig3fg_matched_ulm()` in",
+  "`scripts/core/validation_fig3fg.R`, and extended to every arm of every lipidomics",
+  "round, each against the network its round was drawn from, by",
+  "`scripts/core/validation_all_round_concordance.R`.",
+  "",
+  "The repository holds a second, equally live convention, the **whole-matrix** ULM:",
+  "the same fit is run over the entire knockdown lipid matrix, with every lipid the",
+  "network does not match carried at a weight of zero. Figure 5F prints a whole-matrix",
+  "score, and `TableS9_global_knockdown_ULM.csv` (Table S18) holds the whole-matrix",
+  "scores for the April round.",
+  "",
+  "The two conventions give different numbers for the same arm. **Neither is stale.**",
+  "For Mtmr11 in the 2025-04-23 round, against the prespecified male periportal network:",
+  "",
+  "| Convention | Lipids in the fit | Score | p |",
+  "| --- | --- | --- | --- |",
+  "| matched-lipid \u2014 this table | 325 matched lipids | \u22127.19 | 4.5e\u221212 |",
+  "| whole-matrix \u2014 Figure 5F | the same 325, within a 554-lipid background at weight 0 | \u22126.65 | 7.2e\u221211 |",
+  "",
+  "The whole-matrix pair is written by `scripts/core/zonation_update_fcg.R` to",
+  "`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv`.",
+  "",
+  "A third ULM convention exists in the repository for **TF regulon** activity:",
+  "`decoupleR::run_ulm()` over CollecTRI-derived regulons, scoring a gene statistic",
+  "rather than a lipid one (`scripts/reports/rxra_regulon_activity.R`). It never applies",
+  "to this table, and the three must not be conflated.",
+  "",
+  "Rows with no `ulm_score` carry no `ulm_convention`. Their `lipid_outcome` says why:",
+  "\"not in network\", \"too few matched lipids\", \"not validated\" or \"no lipidomics\".")
+
 sirna_matched_ulm <- function(inputs, genes) {
   source("scripts/core/cyp2c38_reference.R", local = TRUE)        # wp1_canonical_lipid
   source("scripts/core/validation_fig3fg.R", local = TRUE)        # fig3fg_matched_ulm
@@ -220,6 +262,21 @@ sirna_efficiency_table <- function(summary, inputs) {
       identical(is.na(table$ulm_q), is.na(table$ulm_p)),
     "No q value in Table S19 is smaller than the p value it adjusts" =
       all(table$ulm_q >= table$ulm_p - 1e-12, na.rm = TRUE))
+
+  # The column said "ulm_score" and nothing said which of the repository's two live
+  # ULM conventions it held, so a reviewer checking Figure 5F's -6.65 against this
+  # table found -7.19 for the same Mtmr11 arm and had no way to see that both are
+  # right. The letter sends reviewers here ("All results are now in the new Table
+  # S19"), so the convention has to travel with the exported table, not only with the
+  # repository. SIRNA_ULM_CONVENTION names it on every scored row; the full statement
+  # of both conventions, with the Mtmr11 pair worked through, is the sibling
+  # TableS19_knockdown_efficiency_all_rounds_README.md written by cohort_publish().
+  # Added after the handoff comparison above for the same reason ulm_q is: the
+  # handoff has no such column, and every other column of every row is still checked.
+  table$ulm_convention <- ifelse(is.na(table$ulm_score), NA_character_, SIRNA_ULM_CONVENTION)
+  stopifnot(
+    "Every scored arm of Table S19 names its ULM convention, and no unscored arm does" =
+      identical(is.na(table$ulm_convention), is.na(table$ulm_score)))
   table
 }
 
@@ -341,7 +398,9 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
   roster <- dplyr::bind_rows(lapply(results, function(round) round$roster))
   message("Verified all ", nrow(table), " Table S19 rows across ", length(rounds), " siRNA rounds against the handoff.")
   list(panels = list(S17D = sirna_efficiency_panel(table, points, roster)),
-    tables = list(TableS19_knockdown_efficiency_all_rounds = table), provenance = provenance,
+    tables = list(TableS19_knockdown_efficiency_all_rounds = table),
+    table_notes = list(TableS19_knockdown_efficiency_all_rounds = SIRNA_ULM_CONVENTION_NOTE),
+    provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
