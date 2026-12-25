@@ -95,8 +95,22 @@ cf6_revised_plot_b <- function(data) {
     # the breaks are -log10 values and the dashed line is -log10(0.05). The legend must say so.
     ggplot2::labs(x = "Diet effect<br>male \u2212 female (log2 WD/SD)",
       y = "Lipid significance") +  # plain text: plotmath subscripts split apart in Illustrator
+    # 6F sits directly under 6E, and until 25 December 2026 the two plot rectangles did not line up:
+    # measured off the panel PDFs at 1200 dpi and mapped onto the artboard, 6E's ran 510.42 to 602.16 pt
+    # and 6F's 504.32 to 600.56, so the left rules stood 6.10 pt apart and the right ends 1.60 pt. The
+    # left step was plain at print size. 6E cannot move: cohort_panels_cf453.R draws 6B, 6C and 6E from
+    # one function, so its margins belong to all three. 6F is therefore the panel that adapts, and it
+    # adapts inside its own page: the left margin takes the whole 6.10 pt, which puts 6F's left rule on
+    # 6E's at 510.42. The page stays 42 x 46 mm (119 x 130 pt) and main_figure_layout.csv is untouched,
+    # so the panel is placed exactly where it was and the Illustrator link updates in place.
+    #   1 mm + 6.10 pt = 3.152 mm (1 mm = 2.834646 pt).
+    # The right margin is deliberately NOT reduced to close the remaining 1.60 pt. Giving that back to
+    # the plot pushes the rightmost x tick label ("6"), which overhangs the axis end by about 2.5 pt,
+    # onto the page edge: measured, the ink then reached the last pixel of the 119 pt page. 1.5 mm is
+    # the air that label needs. So the left rules now agree to within the 0.06 pt the measurement can
+    # resolve, and the right ends keep the 1.60 pt they always had.
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
-      plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
+      plot.margin = ggplot2::margin(1, 1.5, 1, 3.152, "mm"))
 }
 
 # Figure 6H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
