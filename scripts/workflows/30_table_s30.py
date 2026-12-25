@@ -413,6 +413,20 @@ C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liv
                ex="None; every mouse has lipid and RNA profiles." if complete else "Some mice lack a lipid or RNA profile (see metadata.csv).",
                conf=V, ev="results/current/06_*/cf453_models/tables/metadata.csv")
 
+# Eight standard-diet mice of the same cohort whose liver nuclei were also sorted into 2n and 4n (S19E).
+# That mouseN of the sort is cf453-N is James's statement of 25 December 2026.
+sx = rd("data/cohorts/ploidy_sorted/sex_assignment.csv", "Sorted 2n/4n nuclei: sex assignment per library")
+pp_ = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv", "S19E per-mouse composition")
+ps = Counter(sex for _, sex in {(r["mouse"], r["sex_called"]) for r in sx})
+assert all(r["agrees"] == "TRUE" for r in sx) and {r["mouse"] for r in sx} == {r["mouse"] for r in pp_ if r["fraction"] != "unsorted"}
+nn = {f: sum(int(r["n_nuclei"]) for r in pp_ if r["fraction"] == f and r["sorted_too"] == "TRUE") for f in ("2n", "4n", "unsorted")}
+C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose liver nuclei were also sorted by DNA content (2n and 4n)",
+                      pl="sci-RNA-seq of FACS-sorted 2n and 4n nuclei (3 sequencing runs) and of unsorted nuclei; UCell zonation score",
+                      unit="mice (each with a 2n, a 4n and an unsorted profile)", n=f"female {ps['female']}, male {ps['male']}", total=str(sum(ps.values())),
+                      ex=f"None of the sorted mice excluded; the other {len({r['mouse'] for r in pp_}) - sum(ps.values())} standard-diet mice are not in these runs. "
+                         f"Hepatocyte nuclei: 2n {nn['2n']:,}, 4n {nn['4n']:,}, unsorted {nn['unsorted']:,}; nuclei outside the UMI window, doublets and other cell types removed (Workflow 00g).",
+                      conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
+
 # ---------------------------------------------------------------- human and published data
 hd = rd("data/human_gse210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
 led = rd("support/human_gse210077_donors.csv", "GSE210077 public donor ledger")
@@ -497,7 +511,7 @@ PANELS = [
  ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
  ("3", "D", "Design: primary hepatocyte siRNA transfection and lipid treatment", ["KD_APR_RNA", "LIPTREAT"], "5 siRNA + control and 6 lipids + vehicle, 4 wells per arm", "Fig3D"),
  ("3", "E", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
- ("3", "F", "C22:0 ceramide loading in treated hepatocytes", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig3F"),
+ ("3", "F", "Abundance of each applied ceramide in treated hepatocytes", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig3F"),
  ("3", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3G"),
  ("3", "H", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig3H"),
  ("3", "I", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig3I"),
@@ -578,7 +592,7 @@ PANELS = [
  ("S9", "C", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS9C"),
  ("S9", "D", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS9D"),
  ("S10", "B", "Schematic: Pnpla3 heterozygous knockout mouse design", ["PNPLA3KO"], "schematic", "FigS10B"),
- ("S10", "A", "Pnpla3 hepatocyte expression: gonadal sex, and gonadectomy with hormone add-back in males", ["FCG_RNA", "GDX_HR"], "FCG n = 43 mice; hormone cohort n = 38 mice (sham 6 female, 4 male; GDX 5 female, 4 male; GDX + T 4; GDX + E2 3)", "FigS10A"),
+ ("S10", "A", "Pnpla3 hepatocyte expression: gonadal sex, and gonadectomy against sham in males", ["FCG_RNA", "GDX_RNA_M"], "21 gonadal female, 22 gonadal male; 6 sham and 5 gonadectomized males", "FigS10A"),
  ("S10", "C", "Pnpla3 heterozygous knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female hetKO, 7 female control, 5 male control", "FigS10C"),
  ("S10", "D", "Pnpla3 is periportal and its sex difference is concentrated there", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS10D"),
  ("S10", "E", "Cers6 and Elovl1 hepatocyte expression by gonadal sex", ["FCG_RNA"], "21 gonadal female, 22 gonadal male", "FigS10E"),
@@ -618,6 +632,8 @@ PANELS = [
  ("S19", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS19A"),
  ("S19", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS19B"),
  ("S19", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS19C"),
+ ("S19", "D", "Pericentral share against gonadal and chromosomal sex, published and sex-neutral markers", ["FCG_ZON"], "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries, 11 XY-Testes", "FigS19D"),
+ ("S19", "E", "Pericentral share of sorted 2n and 4n hepatocyte nuclei, and of unsorted nuclei of the same livers", ["WD_PLOIDY"], "n = 4 mice per sex", "FigS19E"),
  ("S22", "A", "Zone assignment (FISH threshold vs MALDI Leiden) of the 4I-J sections", ["MALDI2"], "-", "FigS22A"),
  ("S22", "B", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 4I-J lipids", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS22B"),
  ("S22", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS22C"),
@@ -711,7 +727,7 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "38 mice were analyzed",
+    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 4B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
@@ -725,7 +741,7 @@ disc("Fig S17D / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
 disc("Fig 2I-K, S9, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
      "Matches Methods. Figure legends state no donor n.", "low")
 disc("Methods: FCG roster", "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries and 11 XY-Testes", C["FCG_LIP"]["n"], "Matches data.", "info")
-disc("Fig S8C-D / Table S10", "38 mice were analyzed", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
+disc("Fig S8C-D / Table S10", "leaving 38 mice (Table S10)", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
 disc("Fig S25A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
 disc("Fig 1I-K, S3B", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
      "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")

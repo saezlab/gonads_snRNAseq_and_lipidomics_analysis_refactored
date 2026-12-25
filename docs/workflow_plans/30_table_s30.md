@@ -16,7 +16,7 @@ RDS or h5ad object. The promoted copy is in
 
 | File | Content |
 | --- | --- |
-| `TableS30.csv` | One row per panel (173) and per supplementary table (S1–S33): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
+| `TableS30.csv` | One row per panel (176) and per supplementary table (S1–S33): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
 | `TableS30_cohorts.csv` | One row per dataset, with the same fields and the file the count came from |
 | `TableS30_discrepancies.csv` | Legend or Methods statements set against the data, with a severity |
 | `TableS30_inputs.csv` | Every file read, with its SHA-256 |
@@ -44,6 +44,7 @@ datasets it joins.
 | *Cyp2c38* hetKO omics (32) and phenotyping (53) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
 | siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `data/metabolomics/lipidomics_20250423transfections.csv`; `data/metabolomics/enzyme_knockdown/samples.csv`; `data/metabolomics/lipid_treatment/samples.csv` |
 | Western diet CF453 (28) | Workflow 14 `cf453_models/tables/metadata.csv` |
+| Sorted 2n and 4n nuclei (8 of the CF453 standard-diet mice, Figure S19E) | `data/cohorts/ploidy_sorted/sex_assignment.csv`; Workflow 29 `zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv` |
 | Human snRNA-seq (35 donors) | `data/human_gse210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
 | *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
