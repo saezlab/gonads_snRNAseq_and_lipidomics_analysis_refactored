@@ -16,11 +16,17 @@
 # and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against
 # C22:0's 23.8-fold and changed no gene; C22:0 changed 1,726.
 #
+# From the evening of 25 December 2026 the eight wells of each trace are summarised by an error
+# band rather than drawn as eight points (James: "for 3F instead of individual replicates can you
+# pls show error bands behind the traces"), and the y-axis title says in plain words what it
+# measures and that it is a log scale (James: "please change the Y axis of 3F to something
+# understandable - is it log scale? also %? simpler pls").
+#
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well), the saved
 # Workflow 07 uptake table, which supplies the blocked limma fold change and FDR, and the saved
 # chain axis, which supplies each chain's sex bias. Nothing is refitted here, and every well is
-# drawn.
+# still read, summarised into the band and written to the panel's source data.
 
 # The species each arm applies, by the canonical name applied_species_uptake.csv records, so a
 # mislabelled arm fails here instead of being confirmed. The applied sphingomyelin and LPS arms of
@@ -76,7 +82,7 @@ loading_spread <- function(y, gap) {
 }
 
 # Figure 3F. One trace per applied ceramide, from the four vehicle wells to the four wells of that
-# ceramide's own arm, with every well drawn.
+# ceramide's own arm, each trace on a band of its own 95% confidence interval.
 #
 # The y axis is log10 abundance as a percentage of the total ion current. "Abundance" is what James
 # asked for, so the panel plots the measurement rather than a fold change, but it cannot be linear:
@@ -93,6 +99,26 @@ loading_spread <- function(y, gap) {
 # Per cent rather than Figure S14C's ppm of the same delivery: ppm puts "100,000" under the top
 # tick, and at 6.4 pt that one label is 22 pt of an 85 pt page, which leaves the two x-axis labels
 # overlapping. The same numbers as per cent read "0.1", "1" and "10" and cost 7.5 pt.
+#
+# The axis title says the quantity and the scale in plain words, over two lines in the manner of the
+# first submission's Figures 1C and 2D: "Cer abundance / % of lipid signal (log scale)". "TIC" was
+# jargon, and nothing on the panel said the spacing was logarithmic, so the height a trace climbed
+# could not be read. "log scale" rather than "(log10)" because the numbers at the ticks are
+# percentages, not logarithms; only their spacing is logarithmic. "lipid signal" rather than "lipids"
+# because the intake is TIC-normalised intensity, which is that species' share of the measured
+# signal and only approximately its share of the lipid by amount; the figure legend spells that out.
+# The second line is held to the 95 pt it measures at 8 pt Arial (msp_width_pt): the drawn title has
+# about 103 pt of page to run along, so "% of total lipid signal (log scale)" at 112 pt would be cut
+# off at the top of the page, and "% of total lipid signal" without the scale would leave the panel
+# saying nothing about the axis it is drawn on.
+#
+# Plotting the FOLD CHANGE over vehicle instead was tried and rejected (options/I_foldchange_ci95 of
+# the 25 December working set). It is the simpler axis - every trace starts at 1 and its height is
+# the fold change - but it collapses the control end of all four traces onto a single point, so the
+# error bands exist at one end only and the vehicle's own spread disappears; it puts C16 (5.2-fold)
+# and C24 (6.2-fold) on top of each other where abundance separates them cleanly; and it throws away
+# where each ceramide starts, which is how the panel shows C18:0 climbing furthest from the lowest
+# base. Abundance keeps both statements; fold change keeps one.
 #
 # Colour is each chain's own sex bias in the FCG liver lipidome (James, 25 December 2026: "with
 # black axis title and lines blue/red according to sex bias"), in the paper's gonadal palette and
@@ -150,6 +176,35 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   means <- stats::aggregate(pct ~ chain + group, points, mean)
   stopifnot(nrow(means) == 8L)
 
+  # The band behind each trace is the 95% confidence interval of that group's mean, t(3) on the four
+  # wells. Three statistics were drawn at print size before this one was chosen (the working set of
+  # 25 December 2026: A_sem_raw, G_sd_tint, F_ci95_tint).
+  #   * Mean +/- SEM is the conventional mark at n = 4, but these wells agree too well for it to be
+  #     seen: its half-height runs from 0.08 to 0.61 mm on a 36.3 mm axis, and the trace itself is
+  #     0.7 pt = 0.25 mm thick, so four of the eight band ends are thinner than the line that covers
+  #     them. A band nobody can see is not an error band.
+  #   * Mean +/- SD is visible everywhere and never overlaps, but it describes the scatter of four
+  #     wells rather than how well the mean - the quantity the line joins - is pinned down.
+  #   * The 95% CI is 3.18/2 = 1.59 times the SD band here, is visible at every end, and is the mark
+  #     the rest of the paper uses for uncertainty. The feared pile-up does not happen: the only
+  #     contact anywhere is between C16 and C18 at the treated end, whose traces stay 1.8 mm apart.
+  # Computed on the RAW percentage scale, not on log10, so the band is centred exactly on the
+  # arithmetic mean the trace is drawn through. On the log axis that makes it very slightly
+  # asymmetric; the symmetric alternative (geometric mean x/ 10^CI of log10) was computed and sits
+  # within 0.06 mm of this one at every end, which is below print resolution, so coherence with the
+  # drawn line decides it. (Were the line ever moved to the geometric mean, the plotted ratios would
+  # reproduce the saved limma fold changes to 0.01% instead of 1.5%; it is left alone here because
+  # only the replicate marks were asked to change.)
+  band <- do.call(rbind, lapply(split(points, list(points$chain, points$group)), function(well) {
+    n <- nrow(well)
+    half <- stats::qt(.975, n - 1L) * stats::sd(well$pct) / sqrt(n)
+    data.frame(chain = well$chain[1L], group = well$group[1L], n = n, mean = mean(well$pct),
+      ci_low = mean(well$pct) - half, ci_high = mean(well$pct) + half)
+  }))
+  band <- band[order(band$group, band$chain), ]
+  rownames(band) <- NULL
+  stopifnot(nrow(band) == 8L, all(band$n == 4L), all(band$ci_low > 0))
+
   # The fits are not redone here, but the plotted wells are checked against them: it is how we know
   # the saved blocked limma and the drawn traces are the same measurement.
   measured <- vapply(chain_label, function(chain) {
@@ -167,7 +222,13 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   stopifnot("A well of Figure 3F lies outside its axis" =
     all(points$pct > limits[1L] & points$pct < limits[2L]),
     "Figure 3F's axis no longer contains its breaks" =
-      all(breaks > limits[1L] & breaks < limits[2L]))
+      all(breaks > limits[1L] & breaks < limits[2L]),
+    # The band reaches further than the wells it summarises, so it needs a check of its own: its
+    # lowest edge today is C18:0's vehicle interval at 0.048% against the 0.04% floor, 1.2 mm of
+    # clearance. ggplot2 drops a ribbon that leaves the scale limits rather than clipping it, so a
+    # future change to the lipidome has to fail here instead of silently losing a band.
+    "A Figure 3F confidence band lies outside its axis" =
+      all(band$ci_low > limits[1L] & band$ci_high < limits[2L]))
 
   # The chain labels sit beside the treated end of their own trace. Four traces end within 0.56 of
   # a decade of each other, so the labels are pushed apart to one line of 7 pt type measured on the
@@ -187,14 +248,24 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   moved <- abs(log10(label_y) - log10(treated$pct)) > .55 * gap
   leaders <- data.frame(chain = treated$chain, y = treated$pct, yend = label_y)[moved, , drop = FALSE]
 
-  plot <- ggplot2::ggplot(points, ggplot2::aes(group, pct, colour = chain)) +
-    ggplot2::geom_line(data = means, ggplot2::aes(group = chain), linewidth = msp_pt_to_linewidth(.7)) +
-    ggplot2::geom_point(size = .75, shape = 16) +
+  # The bands are laid down before every trace, so no band ever covers another chain's line, and
+  # they are filled with a flat 30% tint of the trace colour rather than with the colour at 30%
+  # alpha. The tint prints the same over the white page, keeps the PDF free of a transparency group
+  # for Illustrator to flatten, and - the reason that matters here - does not darken where the C16
+  # and C18 bands touch at the treated end, which with alpha would read as a third object.
+  tint <- stats::setNames(vapply(colours, function(col)
+    grDevices::rgb(t(255 - (255 - grDevices::col2rgb(col)) * .30), maxColorValue = 255),
+    character(1L)), names(colours))
+  plot <- ggplot2::ggplot(means, ggplot2::aes(group, pct, colour = chain)) +
+    ggplot2::geom_ribbon(data = band, ggplot2::aes(x = group, ymin = ci_low, ymax = ci_high,
+      group = chain, fill = chain), inherit.aes = FALSE, colour = NA) +
+    ggplot2::geom_line(ggplot2::aes(group = chain), linewidth = msp_pt_to_linewidth(.7)) +
     ggplot2::geom_segment(data = leaders, ggplot2::aes(x = 2.04, xend = 2.16, y = y, yend = yend),
       inherit.aes = FALSE, colour = colours[as.character(leaders$chain)], linewidth = msp_pt_to_linewidth(.2)) +
     ggplot2::annotate("text", x = 2.2, y = label_y, label = chain_label, hjust = 0, vjust = .5,
       colour = unname(colours[chain_label]), family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_fill_manual(values = tint, guide = "none") +
     # James, 25 Dec 2026: "more space to the left of the Ctrl and less to the right of Cer. Its ok
     # if the 4x C labels hang over the end of the X axis." The axis therefore stops just past the
     # treated group instead of carrying the labels inside it, and the room the labels need is taken
@@ -203,8 +274,9 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
     ggplot2::scale_y_log10(limits = limits, breaks = breaks,
       labels = function(x) format(x, scientific = FALSE, trim = TRUE, drop0trailing = TRUE),
       expand = ggplot2::expansion(mult = 0)) +
-    ggplot2::labs(x = NULL, y = msp_axis_title("Cer", "abundance (% of TIC)")) +
-    msp_theme() + ggplot2::coord_cartesian(clip = "off") +
+    ggplot2::labs(x = NULL,
+      y = msp_axis_title("Cer abundance", "% of lipid signal (log scale)", second_line = TRUE)) +
+    msp_theme() + msp_markdown_titles("y") + ggplot2::coord_cartesian(clip = "off") +
     # The page is unchanged, so the width the old box pair spent on its margins is spent here on the
     # plot instead: 0.8 mm at the left leaves the two x-axis labels clear of each other. The right
     # margin instead holds the four chain labels, which now hang past the end of the axis.
@@ -212,7 +284,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
 
   panel <- msp_panel(plot, list(
     points = points[c("sample_id", "species", "chain", "group", "replicate_block", "pct")],
-    means = means, statistics = statistics,
+    means = means, bands = band, statistics = statistics,
     chains = data.frame(chain = chain_label, species = unname(arms), n_acyl_carbons = carbons,
       fcg_median_t = chain_axis$median_t_fcg[at], fcg_n_species = chain_axis$n_fcg[at],
       bias = ifelse(male, "Male", "Female"), colour = unname(colours[chain_label]))),
