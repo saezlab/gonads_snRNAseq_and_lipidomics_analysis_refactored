@@ -14,14 +14,25 @@ The rerun is byte-identical to the 9 December run behind the promoted
   lipidome-wide relative-abundance fits and the sample table.
 - `FigureS22D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
   inferred (Figure 5) vs measured (sorted) zone agreement with permutation
-  nulls; 38 of 107 genes agree (35.5%; null 40.2%, p = 0.46).
+  nulls; 37 of 107 genes agree (34.6%; null 40.2%, p = 0.37).
 - `FigureS22D_sorted_lipidome_zonation.csv`, `FigureS22D_sorted_lipidome_ledger.csv`:
-  the cleaned two-mode sorted lipidome (764 lipids) with per-sex PC − PP, and
+  the cleaned two-mode sorted lipidome (774 lipids) with per-sex PC − PP, and
   the fate of every measured feature.
 
 The inferred-zone tables and the two-part panel were added on 13 December 2026;
 the four earlier tables were unchanged by that rerun. The counts above are those of the
-22 December 2026 rerun on Workflow 49/50 features (before: 914 lipids, 46 of 112 genes, p = 0.93).
+24 December 2026 rerun, after the BMP-into-PG repair
+([docs/corrections/2026-12-24_bmp_merged_into_pg.md](../../../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)):
+774 lipids, 671 edges, 37 of 107 genes. The 22 December rerun on Workflow 49/50
+features gave 764 lipids, 650 edges and 38 of 107 genes (35.5%, p = 0.47), and the
+8 December run before any deduplication gave 914 lipids, 46 of 112 genes and p = 0.93.
+The conclusion is the same in all three: inferred and measured zone do not agree
+beyond chance.
+
+A second, older copy of this result sits in
+`results/current/05_sex_polarised_zonation_gene_lipid_interactions/sorted_zone_association/`
+and still carries the 22 December numbers. **These tables are the ones Figure S22D
+draws and the ones of record**; see that folder's README.
 
 Rerun:
 
