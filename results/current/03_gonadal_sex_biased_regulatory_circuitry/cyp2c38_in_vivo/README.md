@@ -72,7 +72,7 @@ For the three main comparisons, invalid permutation draws are 0/0/0 and invalid 
 
 Permutation inference assumes genotype labels are exchangeable within sex. Unavailable litter/batch metadata cannot be controlled. Small cohorts, heterozygous protein reduction, upstream processing uncertainty and dependent lipid species limit interpretation. A null result here neither establishes biological equivalence nor rules out smaller, context-dependent or indirect effects. This in vivo heterozygous experiment is distinct from Workflow 07’s earlier siRNA knockdown in primary hepatocytes. Neither experiment alone identifies direct substrates, metabolic flux or the full impact of complete deletion.
 
-For context, the [existing Workflow 07 siRNA scores](../in_vitro_validation/global_network_validation_scores.csv) contain an on-target Cyp2c38 row with ULM score -3.12588 and p = 1.87e-03. This is also an edge-based descriptive p value. Different interventions and experimental settings mean comparing these p values does not quantify relative validation strength.
+For context, the [existing Workflow 07 siRNA scores](../../current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/global_network_validation_scores.csv) contain an on-target Cyp2c38 row with ULM score -3.12588 and p = 1.87e-03. This is also an edge-based descriptive p value. Different interventions and experimental settings mean comparing these p values does not quantify relative validation strength.
 
 ## Artifacts
 
