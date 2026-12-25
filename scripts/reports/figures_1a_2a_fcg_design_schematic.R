@@ -255,7 +255,8 @@ FCG_UMAP_ALPHA <- .7
 fcg_umap_raster <- function(thumbnail, pale = FALSE, pixels = FCG_UMAP_PIXELS) {
   span_x <- range(thumbnail$umap_1)
   span_y <- range(thumbnail$umap_2)
-  # Half a drawn nucleus of clearance, so the outermost nuclei are whole and the crop is still tight.
+  # A hundredth of the cloud either side - about two drawn nuclei - so that the outermost ones are
+  # whole rather than cut in half by the edge, and the crop is still its own extent and no more.
   pad <- .01 * max(diff(span_x), diff(span_y))
   span_x <- span_x + c(-pad, pad)
   span_y <- span_y + c(-pad, pad)
