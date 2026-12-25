@@ -7,6 +7,7 @@
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
+# One reassignment is drawn per sex and used for both of that sex's zones, because they are the same mice.
 # Change: mean squared difference of r between diets against all 3,432 reassignments of the diet label (group means removed).
 # FCG comparison: the Figure 3 network and the Figure 5 genes, with sexes pooled or within one sex as in each figure.
 #
@@ -80,6 +81,12 @@ gls_block <- function(data, b, expression = "data", drop = NULL, lipids = TRUE) 
 gls_agreement <- function(data, draws = 4999L, transform = identity, strong = c(.65, stats::qt(.975, 5) / sqrt(5 + stats::qt(.975, 5)^2), .8), seed = 1L, ...) {
   set.seed(seed)
   null <- rows <- counts <- list()
+  # The pericentral and periportal blocks of one sex are the same seven mice carrying the same lipid
+  # profiles, so one reassignment is drawn per sex and used in both of its blocks (25 December 2026).
+  # Drawing them separately would let a mouse take two different places at once, which makes the pooled
+  # null too variable and the pooled p value too small. Enumerating all 5,040 x 5,040 pairings gives
+  # 0.0951 for the 71 stable links and 0.0032 for the mean agreement; these draws reproduce both.
+  shuffles <- list()
   for (b in seq_len(nrow(gls_blocks))) {
     v <- gls_block(data, b, ...)
     unit <- function(m, d) gls_unit(transform(m[, v$western == d]))
@@ -87,7 +94,10 @@ gls_agreement <- function(data, draws = 4999L, transform = identity, strong = c(
     gene <- unit(v$x, TRUE); lipid <- unit(v$y, TRUE)
     statistic <- function(wd) c(stats::cor(c(sd), c(wd)), vapply(strong, function(t) sum(abs(sd) >= t & abs(wd) >= t & sd * wd > 0), 0))
     observed <- statistic(tcrossprod(gene, lipid))
-    n <- replicate(draws, statistic(tcrossprod(gene, lipid[, sample(ncol(lipid))])))
+    key <- paste0("sex", gls_blocks$male[b])
+    if (is.null(shuffles[[key]])) shuffles[[key]] <- replicate(draws, sample(ncol(lipid)), simplify = FALSE)
+    stopifnot("A sex's two zones must hold the same mice" = length(shuffles[[key]][[1L]]) == ncol(lipid))
+    n <- vapply(shuffles[[key]], function(p) statistic(tcrossprod(gene, lipid[, p])), numeric(1L + length(strong)))
     null[[b]] <- n
     rows[[b]] <- gls_row(n[1L, ], observed[1L], block = gls_blocks$label[b], genes = nrow(v$x), pairs = length(sd))
     counts[[b]] <- observed[-1L]
@@ -400,7 +410,9 @@ gls_run <- function(args = commandArgs(TRUE)) {
   if (validate) { print(links$totals); return(invisible(TRUE)) }
   output <- analysis_assert_not_approved_output(sub("^--output=", "", args))
   if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
-  main <- gls_agreement(data)
+  # 19,999 draws, so the pooled p values and expected counts the manuscript quotes are steady in the
+  # digits it prints; the sensitivity runs below keep the cheaper default.
+  main <- gls_agreement(data, draws = 19999L)
   tables <- list(agreement_between_diets = main$agreement, stable_link_counts = main$links, agreement_sensitivity = gls_sensitivity(data),
     change_between_diets = gls_change(data), agreement_with_fcg = gls_fcg(data, paths), network_links = links$shown,
     stable_links = links$stable, link_totals = links$totals)
