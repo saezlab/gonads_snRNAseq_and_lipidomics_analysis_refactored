@@ -68,9 +68,10 @@ miscellaneous/** -text !eol
 
 # New frozen inputs, engine copies and provenance must retain their recorded
 # byte-level identities when staged and checked out on another platform.
+data/metabolomics/*/raw/** -text !eol
+data/metabolomics/*/lipidomics_*.csv -text !eol
 data/metabolomics/cyp2c38ko/** -text !eol
 data/metabolomics/fcg/** -text !eol
-data/metabolomics/wd/** -text !eol
 data/metabolomics/wdsd/** -text !eol
 data/metabolomics/transfections/** -text !eol
 data/proteomics/cyp2c38ko/** -text !eol
