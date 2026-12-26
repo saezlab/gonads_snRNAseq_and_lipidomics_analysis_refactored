@@ -679,8 +679,12 @@ sclp_panels <- function(output) {
   ## =====================================================================
   ## G - knockdown effect by lipid class, across the full text width
   ## =====================================================================
-  G <- build_G(S03, arm_colours = eff_colours, bands = FALSE, medians = TRUE, bg_size = .38,
-               fg_size = 1.7, ticks = TRUE, rules = FALSE, width_pt = 577, height_pt = 295)
+  ## One marker size for every point: the background cloud and the marked sets are told apart by
+  ## colour alone, and by the median rules drawn over them. The page is half its former height, so
+  ## the rows are shorter and a single mid-sized marker reads better than the old .38 / 1.7 pair.
+  G_DOT <- 0.9
+  G <- build_G(S03, arm_colours = eff_colours, bands = FALSE, medians = TRUE, bg_size = G_DOT,
+               fg_size = G_DOT, ticks = TRUE, rules = FALSE, width_pt = 577, height_pt = 148)
   save_panel(G$plot, "G", G$width, G$height)
 
   invisible(saved)
