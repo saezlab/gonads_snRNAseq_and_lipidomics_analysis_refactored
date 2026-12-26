@@ -35,67 +35,83 @@
       "width_pt": 451.2756
     },
     "3": {
-      "height_pt": 524.98,
-      "legend": "Figure 3: Gonadal sex couples hepatocyte gene expression to lipid content",
-      "objectId": "kix.j50vq59m9wnq",
+      "height_pt": 587.29,
+      "legend": "Figure 3: Sex-biased chain-length enzymes set the N-acyl composition of hepatic sphingolip",
+      "objectId": "kix.6k5hm6q3l54d",
       "png": "FCGL_Fig3.png",
       "png_px": [
-        2493,
-        2892
+        2432,
+        3165
       ],
-      "png_sha256": "8047925fb5576b97a2fb636e0f378077ec6d76232630007e4eef5f7ff3d78ac7",
-      "pushed_at": "2026-12-25T23:37:43+01:00",
-      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
+      "png_sha256": "1b089ed10bb4b51f3b136f8e7d53a7e06fb34ceb71c3675f89307661a0c5c754",
+      "pushed_at": "2026-12-26T22:18:34+01:00",
+      "pushed_revision": "AIABs5_WbBbcXzKZygNT1SHqMcmLiiy-vY68iaK0m1X-BCsNGhGWttterQuksHIRcCF_AoS8YpUbr5VVgJm0cGuqvq2eKCENb1EXzhoNv_Sd",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
     },
     "4": {
-      "height_pt": 557.03,
-      "legend": "Figure 4: Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
-      "objectId": "kix.kd3acunxy2th",
+      "height_pt": 524.98,
+      "legend": "Figure 4: Gonadal sex couples hepatocyte gene expression to lipid content",
+      "objectId": "kix.j50vq59m9wnq",
       "png": "FCGL_Fig4.png",
+      "png_px": [
+        2493,
+        2892
+      ],
+      "png_sha256": "8047925fb5576b97a2fb636e0f378077ec6d76232630007e4eef5f7ff3d78ac7",
+      "pushed_at": "2026-12-26T22:20:04+01:00",
+      "pushed_revision": "AIABs581wP4a0YRkUeN3y1VbpD9G7mU7_TRyC13DfLpmJCUrvaDF8Iabt3vO249xwTifCJukN1l-xQGJs0q1m8-FmAvbq16H5d6ffEjiND3s",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
+      "width_pt": 451.2755
+    },
+    "5": {
+      "height_pt": 557.03,
+      "legend": "Figure 5: Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
+      "objectId": "kix.kd3acunxy2th",
+      "png": "FCGL_Fig5.png",
       "png_px": [
         2458,
         3034
       ],
       "png_sha256": "14b765dc67d84b6a87f42eb5335aec7740b3c9e413ee353323651bc3192e108f",
-      "pushed_at": "2026-12-25T23:37:44+01:00",
-      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
-      "source": "script_png",
-      "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
-      "width_pt": 451.2756
-    },
-    "5": {
-      "height_pt": 462.35,
-      "legend": "Figure 5: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
-      "objectId": "kix.v2nwnshmxkr3",
-      "png": "FCGL_Fig5.png",
-      "png_px": [
-        2455,
-        2514
-      ],
-      "png_sha256": "62f32a1ea98f114777555ca8323e391736d3a9c3cb097c0485ed604e2f263ba0",
-      "pushed_at": "2026-12-25T23:37:44+01:00",
-      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
+      "pushed_at": "2026-12-26T22:20:05+01:00",
+      "pushed_revision": "AIABs581wP4a0YRkUeN3y1VbpD9G7mU7_TRyC13DfLpmJCUrvaDF8Iabt3vO249xwTifCJukN1l-xQGJs0q1m8-FmAvbq16H5d6ffEjiND3s",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2756
     },
     "6": {
-      "height_pt": 582.63,
-      "legend": "Figure 6: Zonal gene-lipid associations persist as chronic Western diet widens sex differe",
-      "objectId": "kix.vczaall49vvz",
+      "height_pt": 462.35,
+      "legend": "Figure 6: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
+      "objectId": "kix.v2nwnshmxkr3",
       "png": "FCGL_Fig6.png",
+      "png_px": [
+        2455,
+        2514
+      ],
+      "png_sha256": "62f32a1ea98f114777555ca8323e391736d3a9c3cb097c0485ed604e2f263ba0",
+      "pushed_at": "2026-12-26T22:20:06+01:00",
+      "pushed_revision": "AIABs581wP4a0YRkUeN3y1VbpD9G7mU7_TRyC13DfLpmJCUrvaDF8Iabt3vO249xwTifCJukN1l-xQGJs0q1m8-FmAvbq16H5d6ffEjiND3s",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
+      "width_pt": 451.2756
+    },
+    "7": {
+      "height_pt": 582.63,
+      "legend": "Figure 7: Zonal gene-lipid associations persist as chronic Western diet widens sex differe",
+      "objectId": "kix.vczaall49vvz",
+      "png": "FCGL_Fig7.png",
       "png_px": [
         2539,
         3278
       ],
       "png_sha256": "7a28973db3609cbe7aa914497259cc340e0c8f257f4e100914786676b18800c5",
-      "pushed_at": "2026-12-25T23:37:45+01:00",
-      "pushed_revision": "AIABs58w0DFemrMtFIx_LMDcNyX_1SQh_MNr5AOyqeUu1jqO5ZJ0SUgQvgvw64rtW1PS5OxZmzal573F1GTBHq5fclFIG3h_UGAn6wbtOfOp",
+      "pushed_at": "2026-12-26T22:20:06+01:00",
+      "pushed_revision": "AIABs581wP4a0YRkUeN3y1VbpD9G7mU7_TRyC13DfLpmJCUrvaDF8Iabt3vO249xwTifCJukN1l-xQGJs0q1m8-FmAvbq16H5d6ffEjiND3s",
       "source": "script_png",
-      "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
+      "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2789
     }
   }
