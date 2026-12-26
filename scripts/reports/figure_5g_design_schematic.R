@@ -235,7 +235,7 @@ fig4g_panel <- function(sections) {
 fig4g_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_5g_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure5"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   sections <- fig4g_sections()
   panel <- fig4g_panel(sections)

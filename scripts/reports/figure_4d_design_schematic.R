@@ -189,7 +189,7 @@ fig3d_panel <- function(numbers) {
 fig3d_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_4d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- fig3d_numbers()
   panel <- fig3d_panel(numbers)

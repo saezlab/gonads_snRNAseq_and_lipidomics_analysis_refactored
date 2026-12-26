@@ -80,7 +80,7 @@ fig6d_panel <- function(tiles) {
 fig6d_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_7d_histology_panel.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure6"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure7"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   panel <- fig6d_panel(fig6d_tiles())
   manuscript_panel_graphics(panel$plot, file.path(output, "Figure7D"), panel$width, panel$height, panel$bg)

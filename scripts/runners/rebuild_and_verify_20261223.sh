@@ -113,7 +113,7 @@ dest_of() {
     wf47) echo ".=$RC/task14_human_fig6" ;;
     wf19c453) echo "06_western_diet_and_gene_lipid_circuitry/source_data=$R6/cf453_phenotype/source_data" \
                    "06_western_diet_and_gene_lipid_circuitry/panels/FigureS25A.pdf=results/figure_panels/FigureS25" \
-                   "06_western_diet_and_gene_lipid_circuitry/panels=results/figure_panels/Figure6" ;;
+                   "06_western_diet_and_gene_lipid_circuitry/panels=results/figure_panels/Figure7" ;;
     reproc) echo ".=$R6/cf453_reprocessing" ;;
     wf35) echo ".=$RC/task01_knockdown_cross_scoring" ;;
     wf36) echo ".=$RC/task02_shared_transfection_response" ;;
@@ -121,7 +121,7 @@ dest_of() {
     wf48) echo ".=$RC/task48_shared_lipid_axis" ;;
     wf07e) echo ".=$V/enzyme_knockdown" ;;
     fig6stab) echo ".=$R6/cf453_gene_lipid_stability" ;;
-    fig6rev) echo "panels=results/figure_panels/Figure6" ;;   # source_data/ is not promoted
+    fig6rev) echo "panels=results/figure_panels/Figure7" ;;   # source_data/ is not promoted
   esac
 }
 

@@ -240,7 +240,7 @@ fig3h_panel <- function(design) {
 fig3h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_4i_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- fig3h_cohort()
   panel <- fig3h_panel(design)
