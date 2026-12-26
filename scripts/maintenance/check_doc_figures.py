@@ -78,13 +78,20 @@ Three measures, cheap and complementary:
 * **Difference hash**, 16x16 (256 bits). Catches a different figure outright
   and costs nothing. Useless for small edits -- it is a coarse sieve, not the
   test.
-* **Tiled SSIM**, which is the one that decides. Both pictures are rendered
-  to a common 768 px-wide greyscale canvas and cut into 48 px tiles, and SSIM
-  is computed per tile. The reported statistic is the **worst tile**, not the
-  mean. A resampling difference is spread thinly over every tile; a real edit
-  is concentrated in one. Taking the mean would average a genuine change into
-  nothing, which is precisely the failure that would make this tool worth
-  less than no tool at all.
+* **Tiled SSIM**, which is the one that decides. Both pictures are cropped to
+  their ink, rendered to a common 768 px-wide greyscale canvas, softened just
+  enough to absorb the pixel the two crop boxes disagree by, and cut into
+  48 px tiles; SSIM is computed per tile. The reported statistic is the
+  **worst tile**, not the mean. A resampling difference is spread thinly over
+  every tile; a real edit is concentrated in one. Taking the mean would
+  average a genuine change into nothing, which is precisely the failure that
+  would make this tool worth less than no tool at all.
+
+Cropping to the ink is not cosmetic. The repository's figure is a letter page
+with the artwork inside its margins; the picture in the Doc was rendered by the
+export chain cropped to the artwork, at its own resolution. Compared as they
+stand, all seven main figures read as 3-26% the wrong shape with nothing
+whatever changed. See ``artwork()``.
 
 The thresholds below are measured, not chosen; ``calibrate`` reproduces the
 measurement and prints the separation it finds.
@@ -93,6 +100,7 @@ measurement and prints the separation it finds.
 from __future__ import annotations
 
 import argparse
+import functools
 import subprocess
 import sys
 import urllib.error
@@ -100,7 +108,7 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import refresh_doc_figures as refresh  # noqa: E402  (sibling module, same folder)
@@ -124,63 +132,76 @@ RENDER_DPI = 200
 CANVAS_WIDTH = 768
 TILE = 48
 
+# Softening applied on that canvas before SSIM, to absorb the pixel of
+# disagreement between two independently found crop boxes. See grey().
+ALIGNMENT_BLUR = 1.8
+
 # --------------------------------------------------------------------------
 # Thresholds. Every one of them is measured, not chosen to look reasonable, and
 # `calibrate` reproduces the measurement from the live Doc and the repository's
-# own commit history. The numbers below were measured on 26 December 2026.
+# own commit history. The numbers below were measured on 26 December 2026,
+# against the manuscript Doc as it stood that evening.
 #
-# Three populations:
+# Three populations, all from real material:
 #
-#   identical content   the live Doc's images against the repository PDF they
-#                       were pushed from, for the figures independently
-#                       confirmed current (their picture matches the current
-#                       build and no earlier build): n = 21, worst-tile SSIM
-#                       0.8441 at worst, 1.0000 for the eleven figures small
+#   identical content   all 33 of the live Doc's images against the repository
+#                       PDF they came from, for the 28 whose picture matches
+#                       the repository's current build better than any earlier
+#                       build of the same figure. Worst-tile SSIM: 0.7519 at
+#                       worst (Figure 6), 1.0000 for the eleven figures small
 #                       enough that Google did not downscale them at all.
-#   real small edits    the same figure built from two consecutive commits,
-#                       rendered and pixel-different: n = 73 at unchanged
-#                       shape. The two tightest cases are the ones this tool
-#                       exists for -- Figure 3B losing its "(n = ...)" axis
-#                       counts scores -0.0284, and Figure 3D's RNA-seq
-#                       read-out moving 8.584 pt scores 0.1108.
-#   different figures   any two different figures of similar shape: n = 44,
-#                       worst-tile SSIM -0.0670 at best, 101/256 hash bits at
-#                       closest.
+#   real small edits    the two changes this tool was built to catch, compared
+#                       across the same re-encoding the Doc applies: Figure 3B
+#                       losing its "(n = ...)" axis counts scores 0.0289, and
+#                       Figure 3D's RNA-seq read-out moving 8.584 pt scores
+#                       0.2997.
+#   different figures   the five figures the Doc was genuinely showing an
+#                       older, differently shaped build of: -0.5115 to
+#                       -0.1542, and 92 to 116 of 256 hash bits.
 #
-# So identical content never falls below 0.8441 and the quietest edit that
-# matters never rises above 0.1108: the two regimes are 0.73 apart and a
-# threshold in between is not a judgement call.
+# So identical content never fell below 0.7519 and the quietest edit that
+# matters never rose above 0.2997. The regimes are 0.45 apart, which is a gap
+# and not a judgement call -- but it is narrower than it looks, because the two
+# sides are rendered by different tools (see artwork()), and that is where
+# nearly all of the 0.25 the floor gives up has gone.
 
-# Aspect ratio: the frame and the artwork agree to this fraction. The same
-# value refresh_doc_figures.py refuses a swap on, deliberately -- the two tools
-# must not disagree about the same figure.
+# Aspect ratio of the artwork, both sides cropped to their ink. The same
+# tolerance refresh_doc_figures.py refuses a swap on, deliberately -- the two
+# tools must not disagree about the same figure.
 ASPECT_TOLERANCE_PCT = refresh.RATIO_TOLERANCE * 100  # 0.3%
 
-# Worst-tile SSIM. 0.044 below the worst confirmed-current pair measured in the
-# live Doc and 0.69 above the quietest edit that must not be missed. Set toward
-# the identical end of that gap on purpose: a false STALE costs one re-push of
-# a figure that was already right, and a missed edit costs a wrong figure in a
-# submitted manuscript.
-SSIM_MIN_TILE_THRESHOLD = 0.80
+# Worst-tile SSIM. 0.20 below the worst confirmed-current figure in the live
+# Doc and 0.25 above the quietest edit that must not be missed: as near the
+# middle of the measured gap as makes no difference, because neither kind of
+# error is cheap here. A false STALE costs one re-push of a figure that was
+# already right; a missed edit costs a wrong figure in a submitted manuscript.
+SSIM_MIN_TILE_THRESHOLD = 0.55
 
-# What this cannot see, stated plainly. The statistic is computed on a 768 px
-# canvas, so a change touching less than about 0.02% of the page -- a few
-# hundred pixels of antialiasing at 200 dpi -- is indistinguishable from
-# Google's resampling, and so is a very small change spread evenly over the
-# whole figure rather than concentrated in one place (measured: a p-value
-# baseline shift touching 0.165% of Figure S6 scored 0.9024 and would pass).
-# Of the 73 real same-shape edits in the repository's recent history, this
-# threshold catches 68. The five it does not are all changes of that kind.
-DETECTION_LIMIT_NOTE = (
-    "catches 68 of the 73 real same-shape figure edits in the repository's "
-    "recent history; the five it misses each touch under 0.2% of the page"
-)
+# What this cannot see, stated plainly, because a monitor trusted beyond its
+# resolution is worse than no monitor.
+#
+#  * The two sides are rendered by different tools and aligned only to about a
+#    pixel, so the picture is softened before scoring (ALIGNMENT_BLUR). A
+#    change finer than that softening -- a hairline's weight, a label moved a
+#    point or two -- is below the floor. The 8.584 pt move this was calibrated
+#    on is 24 px at 200 dpi and is caught with room to spare; a 2 pt move is
+#    not.
+#  * A very small change spread evenly over the whole figure rather than
+#    concentrated in one place. The worst-tile statistic is what gives this
+#    tool its sensitivity to a local edit, and it is exactly what makes a
+#    diffuse one invisible: measured before the render conventions were
+#    reconciled, a p-value baseline shift touching 0.165% of Figure S6 scored
+#    0.9024 and passed.
+#
+# `calibrate` re-measures all of this and prints the overlap, naming the edits
+# that would be missed, rather than reporting a separation it has not got.
 
 # Difference hash, 256 bits. Only ever used to say "that is a different
-# figure": measured at most 8 bits for identical content and at least 101 for
-# two different figures. A small edit barely moves it, so it never clears a
-# figure on its own and never condemns one on its own.
-DHASH_DIFFERENT_BITS = 32
+# figure": measured at most 19 bits for identical content across the two render
+# conventions, and at least 92 for a figure the Doc was genuinely behind on. A
+# small edit barely moves it, so it never clears a figure on its own and never
+# condemns one on its own.
+DHASH_DIFFERENT_BITS = 48
 
 
 # --------------------------------------------------------------------------
@@ -354,34 +375,80 @@ def fetch_doc_image(image: dict, cache: Path) -> Path:
     return out
 
 
-def grey(path: Path, width: int, height: int) -> np.ndarray:
-    """One picture on the common canvas: greyscale, 0..1, float32."""
+# Anything this dark counts as ink when the white border is trimmed off.
+# Generous on purpose: a faint grey panel background must hold the crop, and
+# the Doc's copy has been resampled, so its outermost ink pixels are lighter
+# than the reference's.
+INK_BELOW = 250
+
+
+@functools.lru_cache(maxsize=128)
+def artwork(path: str) -> np.ndarray:
+    """The picture with its white border removed: greyscale, uint8.
+
+    **Why every comparison starts here.** The two sides are rendered by
+    different tools with different conventions. The repository's assembled
+    figure is a 612 x 792 pt letter page with the artwork sitting inside its
+    margins; the picture in the Doc was rendered by the export chain cropped to
+    the artwork, at its own resolution. Measured 26 December 2026: the
+    repository's Figure 1 page is 1700 x 2200 px, the picture the Doc shows is
+    1638 x 2048 -- 3.5% apart in proportion, and nothing about the figure had
+    changed. Comparing them as they stand measures the margin, not the figure,
+    and calls all seven main figures stale.
+
+    Cropping both to their ink makes the comparison independent of how either
+    side was rendered, which is the whole point of a monitor that does not
+    depend on the chain it monitors. With it, the same seven main figures agree
+    to better than 0.05% and the only disagreements left are real.
+    """
     with Image.open(path) as handle:
-        picture = handle.convert("L").resize((width, height), Image.LANCZOS)
+        picture = np.asarray(handle.convert("L"))
+    ink = picture < INK_BELOW
+    rows = np.where(ink.any(axis=1))[0]
+    columns = np.where(ink.any(axis=0))[0]
+    if not len(rows) or not len(columns):
+        return picture  # a blank page: nothing to crop to
+    return picture[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
+
+
+def grey(path: Path, width: int, height: int) -> np.ndarray:
+    """One picture on the common canvas: greyscale, 0..1, float32, softened.
+
+    The softening is what makes cropping to the ink safe. The two crop boxes
+    are found independently, at different resolutions, on edges Google has
+    already resampled, so they can disagree by a pixel; once both pictures are
+    scaled to the same canvas that becomes a sub-pixel offset, and six-point
+    type shifted half a pixel wrecks per-tile SSIM even though nothing in the
+    figure changed. A Gaussian of 1.8 px on a 768 px canvas absorbs that and
+    leaves everything that matters: measured, it lifts the identical-content
+    floor from 0.52 to 0.75 and moves the quietest edit that must be caught
+    from 0.18 only to 0.30.
+    """
+    picture = Image.fromarray(artwork(str(path))).resize(
+        (width, height), Image.LANCZOS)
+    if ALIGNMENT_BLUR:
+        picture = picture.filter(ImageFilter.GaussianBlur(ALIGNMENT_BLUR))
     return np.asarray(picture, dtype=np.float32) / 255.0
 
 
 def canvas_for(path: Path) -> tuple[int, int]:
-    with Image.open(path) as handle:
-        pixel_width, pixel_height = handle.size
+    pixel_height, pixel_width = artwork(str(path)).shape
     height = max(TILE, int(round(CANVAS_WIDTH * pixel_height / pixel_width)))
     return CANVAS_WIDTH, height
 
 
 def aspect(path: Path) -> float:
-    with Image.open(path) as handle:
-        pixel_width, pixel_height = handle.size
+    pixel_height, pixel_width = artwork(str(path)).shape
     return pixel_width / pixel_height
 
 
 def dhash(path: Path, size: int = 16) -> int:
     """Difference hash: size*size bits of "is this pixel brighter than its right
     neighbour", on an aspect-ignoring thumbnail. Survives any resampling."""
-    with Image.open(path) as handle:
-        small = np.asarray(
-            handle.convert("L").resize((size + 1, size), Image.LANCZOS),
-            dtype=np.int16,
-        )
+    small = np.asarray(
+        Image.fromarray(artwork(str(path))).resize((size + 1, size), Image.LANCZOS),
+        dtype=np.int16,
+    )
     bits = (small[:, 1:] > small[:, :-1]).ravel()
     value = 0
     for bit in bits:
@@ -544,12 +611,12 @@ def cmd_check(args) -> int:
 
 
 # A picture only "looks like" a reference when it is in the identical-content
-# regime: measured, that is at most 8 of 256 hash bits for the same figure and
-# at least 100 for two different ones. Doubled to 16 for headroom, and the
-# shape must agree too. Without this guard the nearest-neighbour search always
-# names something -- the Doc's old Figure S13 came out 100 bits from Figure
+# regime: measured, at most 19 of 256 hash bits for the same figure and at
+# least 92 for two different ones. Rounded up to 32 for headroom, and the shape
+# must agree too. Without this guard the nearest-neighbour search always names
+# something -- the Doc's superseded Figure S13 came out 100 bits from Figure
 # S21, which is not a resemblance, only the least unlike of 33 strangers.
-RESEMBLANCE_BITS = 16
+RESEMBLANCE_BITS = 32
 RESEMBLANCE_ASPECT_PCT = 0.5
 
 

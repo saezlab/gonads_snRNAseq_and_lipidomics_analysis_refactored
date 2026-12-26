@@ -140,19 +140,26 @@ class Identification(unittest.TestCase):
 # register: Google's downscale must not, a dropped label must.
 
 
-def page(width: int = 850, height: int = 1100, label: bool = True,
-         offset: int = 0) -> Image.Image:
+def page(width: int = 1700, height: int = 2200, label: bool = True,
+         offset: int = 0, rows: int = 14) -> Image.Image:
+    """A figure-like page: a letter sheet with the artwork inside its margins.
+
+    The margins matter. The repository's figures are letter pages and the
+    pictures in the Doc are cropped renders of them, so a test on a page with
+    no margin would not exercise the crop at all.
+    """
     picture = Image.new("L", (width, height), 255)
     draw = ImageDraw.Draw(picture)
     rng = np.random.default_rng(7)
-    for i in range(14):  # bars, so the page has real structure to compare
-        top = 200 + i * 55
-        draw.rectangle([120 + offset, top, 120 + offset + int(rng.integers(90, 600)),
-                        top + 34], fill=40)
-    draw.line([120, 180, 120, 980], fill=0, width=2)
+    for i in range(rows):  # bars, so the page has real structure to compare
+        top = 300 + i * 90
+        draw.rectangle([260 + offset, top,
+                        260 + offset + int(rng.integers(180, 1150)), top + 56],
+                       fill=40)
+    draw.line([260, 280, 260, 300 + rows * 90], fill=0, width=3)
     if label:  # the "(n = ...)" axis counts: small, local, and must be seen
-        for i in range(14):
-            draw.text((40, 206 + i * 55), "(n = 12)", fill=0)
+        for i in range(rows):
+            draw.text((90, 310 + i * 90), "(n = 12)", fill=0)
     return picture
 
 
@@ -206,11 +213,25 @@ class Comparison(unittest.TestCase):
         self.assertEqual(state, "STALE", why)
 
     def test_a_rebuilt_taller_figure_is_caught_on_shape_alone(self):
-        reference = self.save("ref.png", page(1700, 2700))
-        shown = self.google("doc.png", page(1700, 2200))
+        # Taller *artwork*, not merely a taller page: the shape that is
+        # compared is the artwork's, so a figure that grew six more rows is
+        # the case this catches, and a bigger sheet around the same figure
+        # rightly is not.
+        reference = self.save("ref.png", page(rows=20))
+        shown = self.google("doc.png", page(rows=14))
         state, why = monitor.verdict(monitor.compare(shown, reference))
         self.assertEqual(state, "STALE", why)
         self.assertIn("shape", why)
+
+    def test_the_same_figure_on_a_bigger_sheet_is_not_stale(self):
+        # The defect this guards against: the repository's figures are letter
+        # pages and the Doc's pictures are cropped renders of them, so
+        # comparing the sheets rather than the artwork called all seven main
+        # figures stale with nothing changed.
+        reference = self.save("ref.png", page(1700, 2700))
+        shown = self.google("doc.png", page(1700, 2200))
+        state, why = monitor.verdict(monitor.compare(shown, reference))
+        self.assertEqual(state, "CURRENT", why)
 
     def test_the_thresholds_separate_the_two_regimes(self):
         # The guard on the calibration itself: whatever the numbers are moved
