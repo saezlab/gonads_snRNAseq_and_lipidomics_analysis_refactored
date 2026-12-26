@@ -1,7 +1,7 @@
 # Gene-lipid associations on each diet (Figures 7I, 7K and S25E)
 
 Written by `scripts/reports/cf453_gene_lipid_stability.R`. Method, results and limits:
-[workflow 16 plan](../../../../docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-6i-6j-6k-and-s25e-16-december-2026).
+[workflow 16 plan](../../../../docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-7i-7j-7k-and-s25e-16-december-2026).
 
 | File | Content |
 | --- | --- |

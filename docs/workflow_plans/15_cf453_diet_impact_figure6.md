@@ -103,7 +103,7 @@ and direct diet x sex FDR highlighting. Labels rank by interaction q/p/ID.
 
 Revised manuscript Figure 7F takes the `sex_diet` effect and BH q directly
 from `tables/lipid_results.csv` and displays them as a volcano plot. The
-[Figure 7F and 7H render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
+[Figure 7F and 7H render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7)
 defines the saved-table handoff.
 
 Figure S25B uses the two within-sex WD-versus-SD estimates and the FCG lipid
