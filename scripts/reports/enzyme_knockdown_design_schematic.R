@@ -67,12 +67,13 @@ EKDS_PICTURES <- data.frame(
 # The two duplexes flank the plate, on its vertical centre: the siRNA going into the wells.
 EKDS_SIRNA_AT <- data.frame(x = c(27.100, 72.500), y = c(103.100, 103.100))
 
-# Down the column, then the split. x, y -> xend, yend, tip at the end.
+# Down the column, then the split. x, y -> xend, yend, tip at the end. The two arms of the split
+# are mirrored about EKDS_MID, so each tip sits the same distance inboard of its own read-out.
 EKDS_ARROWS <- data.frame(
   readout = c(NA, NA, "lipidomics", "RNA-seq"),
   x    = c(EKDS_MID, EKDS_MID, EKDS_MID - 2, EKDS_MID + 2),
   y    = c(54.0, 115.5, 153.0, 153.0),
-  xend = c(EKDS_MID, EKDS_MID, 32.0, 94.584),
+  xend = c(EKDS_MID, EKDS_MID, 32.0, 86.0),
   yend = c(68.0, 129.5, 167.0, 167.0), stringsAsFactors = FALSE)
 
 # The read-out labels, centred under their own picture.
@@ -214,6 +215,15 @@ ekds_panel <- function(numbers) {
     "The knockdown schematic does not draw one arrow to each read-out" =
       setequal(stats::na.omit(EKDS_ARROWS$readout), c("lipidomics", "RNA-seq")),
     "The knockdown schematic does not flow downwards" = all(EKDS_ARROWS$yend > EKDS_ARROWS$y),
+    "The two arms of the knockdown schematic's split are not mirrored about its column" = {
+      split <- EKDS_ARROWS[!is.na(EKDS_ARROWS$readout), ]
+      left <- split[split$readout == "lipidomics", ]
+      rgt <- split[split$readout == "RNA-seq", ]
+      max(abs(c(left$x + rgt$x, left$xend + rgt$xend) - 2 * EKDS_MID)) < 1e-9 &&
+        isTRUE(all.equal(c(left$y, left$yend), c(rgt$y, rgt$yend)))
+    },
+    "A read-out of the knockdown schematic is not mirrored about its column" =
+      abs(sum(EKDS_READOUT$centre) - 2 * EKDS_MID) < 1e-3,
     "The knockdown schematic draws a lipid-treatment branch" =
       !any(grepl("lipid", setdiff(text$label, "lipidomics"), ignore.case = TRUE)))
 
