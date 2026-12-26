@@ -25,9 +25,9 @@ for some RNA FISH only, never for lipidomics or sci-RNA-seq. The allele is
 `B6N.129S6-Pnpla3tm1Eek/J`, [JAX 020621](https://www.jax.org/strain/020621), the deletion described by
 Basantani et al., J Lipid Res 2011;52:318-29.
 The laboratory notebook agrees mouse by mouse: the animal lists of entries CSB245 (batch 1, 9
-mice) and CSB256 (batch 2, 12 mice) cover all 21 mice of `samples.csv`, and give het or −/+ for
+mice) and CSB256 (batch 2, 12 mice) cover all 21 mice of `raw/samples.csv`, and give het or −/+ for
 the nine `Female-KO` mice and wt or +/+ for the twelve controls. File names, sample IDs, the group
-labels and the `genotype` column of `samples.csv` keep the delivery's `KO`; text and figures say
+labels and the `genotype` column of `raw/samples.csv` keep the delivery's `KO`; text and figures say
 hetKO.
 
 **What the delivery does not record.** Zygosity, age, diet, body weight, time of sacrifice, the knockout
@@ -37,15 +37,15 @@ with it. The design above, apart from the zygosity, is read from the facility's 
 mouse ID and the group (`Pnpla-14_Female-KO`). The group labels are the facility's, i.e. the
 genotype as it was submitted; no genotyping result is part of this delivery.
 
-**Files.** `20250424_TissueLipidomics/<mode>/` holds the two curated MS-DIAL tables this
+**Files.** `raw/<mode>/` holds the two curated MS-DIAL tables this
 repository uses, converted from CRLF to LF and otherwise unchanged:
 
 | File | Features | Samples |
 | --- | --- | --- |
-| `pos/Normalized_TIC/Normalized-TIC_curated.txt` | 812 | 21 + 8 QC |
-| `neg/Normalized_TIC/Normalized-TIC_curated.txt` | 394 | 21 + 8 QC |
-| `pos/RawData/RawData_curated.txt` | 812 | 21 + 8 QC |
-| `neg/RawData/RawData_curated.txt` | 394 | 21 + 8 QC |
+| `raw/pos/Normalized_TIC/Normalized-TIC_curated.txt` | 812 | 21 + 8 QC |
+| `raw/neg/Normalized_TIC/Normalized-TIC_curated.txt` | 394 | 21 + 8 QC |
+| `raw/pos/RawData/RawData_curated.txt` | 812 | 21 + 8 QC |
+| `raw/neg/RawData/RawData_curated.txt` | 394 | 21 + 8 QC |
 
 Both modes carry the same 21 samples in the same injection order. The analysis reads
 `Normalized_TIC` only, the normalisation used for every other lipidomics cohort here; the
@@ -61,18 +61,18 @@ stored copies are in
 [`docs/provenance/pnpla3ko_lipidomics_import_20261220.csv`](../../../docs/provenance/pnpla3ko_lipidomics_import_20261220.csv).
 The raw spectra are to be deposited at MetaboLights with the other lipidomics.
 
-**Sample key.** `samples.csv` is derived from the positive-mode header block, one row per
+**Sample key.** `raw/samples.csv` is derived from the positive-mode header block, one row per
 mouse, with `delivery_class`, `batch` and `injection_order` kept exactly as delivered so that
 the reader can check the header it was built from.
 
 **Reading.** [`scripts/reports/pnpla3_ko_lipidomics.R`](../../../scripts/reports/pnpla3_ko_lipidomics.R)
 reads the deduplicated table of [Workflow 49](../../../docs/workflow_plans/49_lipid_feature_dedup.md),
-`data/lipidomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_lipids.csv`, through the same
+`pnpla3ko_liver_20250424_lipids.csv`, through the same
 function as the other hepatocyte lipidomics (`scripts/core/validation_enzyme_kd.R`), and fits log2
 TIC with limma. Workflow 49 turns the 1,206 delivered features into 859 lipids: 20 internal
 standards, 199 lower-QC ions of the same annotation, 127 co-eluting lower-QC ions of the same
 formula and one unannotated feature are dropped
-(`data/lipidomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_feature_ledger.csv`). The
+(`pnpla3ko_liver_20250424_feature_ledger.csv`). The
 repository's excluded classes (41 lipids) and acyl-sphingolipid ontologies (7) then leave **811
 lipids** in the fit; the fate of each of the 859 is in `pnpla3ko_feature_ledger.csv`. (Before the
 deduplication of 22 December 2026 the fit held 934 lipids.)

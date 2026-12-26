@@ -11,7 +11,7 @@ are four consecutive sets of the seven conditions, vehicle first (wells 1–7, 8
 22–28), so every arm appears once per set. Sample IDs are `NN_CSB335_W`, where `W` is the
 well. **CSB335 is not CSB336**: the CSB336 knockdown lipidomics behind Figure S17B is a
 separate delivery of 21 December 2026, described in
-[`../enzyme_knockdown/README.md`](../enzyme_knockdown/README.md).
+[`../enzyme_kd_csb336_exp4_20261119/README.md`](../enzyme_kd_csb336_exp4_20261119/README.md).
 
 **Delivery.** `20261113_Lipidomics_Hepatocytes_Exp3.tar` from the lipidomics core facility,
 **third export**, received 21 December 2026 (166,046,720 bytes, SHA-256
@@ -30,7 +30,7 @@ The second export's negative-mode zip was 74,613,602 bytes (SHA-256
 `7921d7d1a64f54a33927b04e375e05e5e3eafa042e29646e3bb813877851736e`). A positive-mode-only
 first export of 11 December is not used.
 
-Each `20261113_Lipidomics_Hepatocytes_Exp3/<mode>/` folder holds the three curated MS-DIAL
+Each `raw/<mode>/` folder holds the three curated MS-DIAL
 tables from that zip, `RawData/RawData_curated_raw.txt`,
 `Normalized_TIC/Normalized-TIC_curated_TIC.txt` and
 `Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt`, converted from CRLF to LF and otherwise
@@ -43,7 +43,7 @@ used for every other lipidomics cohort in the repository. The rest of the delive
 needed by any workflow; the raw spectra are to be deposited at MetaboLights with the other
 lipidomics.
 
-`samples.csv` lists each sample's well, treatment, the applied compound, the delivery's
+`raw/samples.csv` lists each sample's well, treatment, the applied compound, the delivery's
 class label, its replicate block and its injection order (identical in both modes). The
 workflow checks it against the table headers.
 
