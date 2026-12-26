@@ -216,13 +216,13 @@ sirna_efficiency_table <- function(summary, inputs) {
   stopifnot(nrow(reference) == nrow(table))
   reference <- dplyr::left_join(table[key], reference, by = key, relationship = "one-to-one")[names(table)]
   # CSB334 lipidomics arrived after the handoff (Workflow 07 --enzyme-kd-only;
-  # Figure S13A-B, Table S15). The siRNA ordered against Elovl3 (not expressed)
+  # Figures 3G and S13A, Table S15). The siRNA ordered against Elovl3 (not expressed)
   # depletes Elovl1 and is reported as an Elovl1 knockdown
   # (scripts/reports/csb334_elovl_arm_depletion.R). The handoff check skips this
   # one column for these rows and for the CSB336 rows below.
   csb334 <- table$round == "CSB334 (2026-10)"
   table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
-    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S13A\u2013B")
+    "Table S15 (as Elovl1 KD)", "Table S15; Fig. 3G, S13A")
   # So did the CSB336 lipidomics (scripts/reports/csb336_lipidomics_fit.R; Figure S17B).
   csb336 <- table$round == "CSB336 (2026-11)"
   table$lipid_outcome[csb336] <- "Fig. S17B"
