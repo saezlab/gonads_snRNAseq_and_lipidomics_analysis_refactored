@@ -170,13 +170,21 @@ fits S19's artwork to six decimal places, so what is almost certainly wrong is
 the stamp rather than the picture; one `plan --figure S19` settles it either
 way. The check is free and it is the only one that would ever notice.
 
-**Why not compare pixels?** That would be stronger, and it was tried. The Doc's
-images are served from a Google `contentUri` that returns HTTP 403 without a
-browser session, and the Doc is too large for Drive to export (`File too large
-for export` — about 17 MB against a 10 MB export limit). So the Doc's actual
-image bytes cannot be read with the tools available. Comparing modification
-times was rejected as too weak. The sha256 record is the next best thing and is
-exact from the first push onwards.
+**Why not compare pixels here?** Because this tool's question is "does the Doc
+hold the bytes I pushed", and the sha256 record answers that exactly from the
+first push onwards. Comparing modification times was rejected as too weak.
+
+Pixels *are* compared, by `check_doc_figures.py` — see
+[CHECK_DOC_FIGURES.md](CHECK_DOC_FIGURES.md). It fetches each image from its
+`imageProperties.contentUri`, which is served over plain HTTP without
+credentials while it lasts (minutes), and compares it with the repository's
+assembled PDF rather than with Dropbox. The Doc is still too large for Drive to
+export (`File too large for export` — about 17 MB against a 10 MB limit), and
+that route remains closed; `contentUri` makes it unnecessary.
+
+The two tools answer different questions and are kept apart on purpose: this
+one asks whether the Doc matches Dropbox, the other whether the Doc matches the
+repository. A figure can pass one and fail the other, and which it is matters.
 
 A figure never pushed by this tool reads `UNKNOWN`, which is honest rather than
 reassuring. **As at 24 Dec 2026 there are none: all six were pushed and
