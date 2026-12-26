@@ -349,15 +349,21 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # same as the above row, 574.4779 pt wide", from 500.4595 pt. The 74 pt are shared in the ratio of the old
   # widths: 1J goes from 235 to 284 pt and 1K from 121 to 146 pt (the device rounds a page down to whole points).
   #
-  # 25 December 2026: the page is now the SLOT, not a round number of millimetres. FCGL_Fig1.ai placed this
+  # 25 December 2026: the page is the SLOT, not a round number of millimetres. FCGL_Fig1.ai placed this
   # link at 99.714%, so the 284 x 209 pt page printed 283.19 x 208.40 pt and its 7 pt type printed at 6.98 pt.
-  # James: "the key is to have >7pt font and sufficient white space between panels", and he chose to redraw
-  # rather than let the artwork scale. The page is drawn at the slot size instead and placed at 100%, so every
-  # size set in this function is the size that prints. 283 x 208 pt is the slot to the whole point the PDF
-  # device can give; the 0.19 and 0.40 pt left over go into the gap on the right, which was 26.29 pt.
-  slot <- c(width = 283.1878, height = 208.4023)   # main_figure_layout.csv, row Fig1J
+  # The page is drawn at the slot size instead and placed at 100%, so every size set in this function is
+  # the size that prints, and no placement scale is used to reach a width.
+  #
+  # 26 December 2026: the sphingolipid chain-length panel that stood to the right of 1J moved to the new
+  # Figure 3, so the bottom row of Figure 1 holds only 1I and 1J. The row is re-centred on the 612 pt page
+  # and 1J takes 32 pt of the vacated width, keeping the 21.05 pt box gap to 1I: 109 + 21.05 + 315 pt of
+  # content leaves 83.47 pt of white space on each side. The page is widened here rather than placed at a
+  # scale above 1, so the type stays at the 7-9 pt this function sets. The three facets share the extra
+  # width in their existing ratio; the y axis labels, the row tints and the margins are set in absolute
+  # millimetres and are unaffected.
+  slot <- c(width = 315, height = 208.4023)        # main_figure_layout.csv, row Fig1J
   page <- round(slot)
-  stopifnot("Figure 1J's page is more than half a point from its slot in FCGL_Fig1.ai" =
+  stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
     all(abs(page - slot) < .5), page == floor(page))
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
