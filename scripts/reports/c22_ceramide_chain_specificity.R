@@ -412,7 +412,12 @@ stopifnot("Figure 4H expects the four ceramide arms" = nrow(applied) == 4L,
           "A Figure 4H gene count is off the axis" = max(applied$total) < 2200,
           "A Figure 4H chain curve point is off the axis" =
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
-                chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8))
+                chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8),
+          ## Each gene count is centred on its own chain length. Two carbons of the lower
+          ## block's axis print 20.3 pt wide and the widest count, "1,726", 17.5 pt, so arms
+          ## one carbon apart would overprint each other's labels.
+          "Two Figure 4H arms are too close for their gene counts" =
+            min(diff(applied$C)) >= 2)
 
 p_top <- ggplot(chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
@@ -427,8 +432,10 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
-  labs(x = NULL, y = "Sex effect in vivo\n(median t)") +
-  msp_theme() +
+  ## First-submission axis titles set the defining word in bold; Figure 3F, which draws this
+  ## same reference curve over its own lower block, words its titles the same way.
+  labs(x = NULL, y = "**Sex** effect in vivo<br>(median t)") +
+  msp_theme() + msp_markdown_titles("y") +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
@@ -445,17 +452,25 @@ stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery
           "An arm of Figure 4H has no delivery measurement" =
             sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
 
+## format() pads a numeric vector to a common width, so the three small counts carried four
+## leading spaces each and geom_text centred the padded string: "2", "0" and "0" printed
+## 3.89 pt (two Arial spaces at 7 pt) to the right of their own points, while the widest
+## label, "1,726", sat correctly. trim = TRUE drops the padding and centres every count on
+## its chain length. The zero line of the lower block is the x axis itself, which the panel
+## clips to, so the three zero-count points were drawn as half discs; clip = "off" lets them
+## print whole, centred on the rule, without moving anything.
 p_bot <- ggplot(applied, aes(C, total)) +
   geom_segment(aes(xend = C, y = 0, yend = total), linewidth = 0.35, colour = "grey45") +
   geom_point(aes(colour = C == 22), shape = 16, size = 1.4) +
-  geom_text(aes(label = format(total, big.mark = ",")), vjust = -0.8, size = msp_fs,
-            family = manuscript_panel_font) +
+  geom_text(aes(label = format(total, big.mark = ",", trim = TRUE)), vjust = -0.8,
+            size = msp_fs, family = manuscript_panel_font) +
   scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
   scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
   scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
                      expand = expansion(mult = c(0, 0))) +
-  labs(x = "N-acyl chain length (carbons)", y = "Genes changed\nin vitro") +
-  msp_theme() +
+  coord_cartesian(clip = "off") +
+  labs(x = "N-acyl chain length (carbons)", y = "**Genes** changed<br>in vitro") +
+  msp_theme() + msp_markdown_titles("y") +
   theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
 p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
