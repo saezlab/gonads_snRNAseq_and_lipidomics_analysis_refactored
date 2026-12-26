@@ -1,4 +1,4 @@
-# Figure S22F: the N-acyl chain axis of Figures 4H and S12C inside each zone of the sorted hepatocytes.
+# Figure 6I: the N-acyl chain axis of Figures 4H and S12C inside each zone of the sorted hepatocytes.
 #
 # Profiles: sample-median-centred log2 raw areas of both ion modes, the profiles of the lipidome-wide fits
 # saved with S22D (sorted_lipid_sources), reduced to the chain-resolved sphingolipids
@@ -95,10 +95,10 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     sex = samples$sex[index("PC")], mean_log2_PC = means[set, index("PC")], mean_log2_PP = means[set, index("PP")],
     row.names = NULL)))
 
-  # What Figure S22F and the text say, so that a change in the data stops here.
+  # What Figure 6I and the text say, so that a change in the data stops here.
   at <- function(set) tests[tests$set == set, ]
   median_t <- function(zone, k) axis$median_t[axis$zone == zone & axis$C == k]
-  stopifnot("Figure S22F expects eight chain lengths, 9 C16 and 15 C22 species" =
+  stopifnot("Figure 6I expects eight chain lengths, 9 C16 and 15 C22 species" =
       identical(chain, c(16L, 18L, 20L, 22L, 23L, 24L, 25L, 26L)) && at("C16")$species == 9L && at("C22")$species == 15L,
     "C16 sphingolipids are no longer female-biased in both zones of the sorted hepatocytes" =
       median_t("PC", 16L) < 0 && median_t("PP", 16L) < 0 && at("C16")$sex_PC_male_minus_female < 0 &&
@@ -124,7 +124,7 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   named <- data.frame(C = c(16, 22), label = c("C16", "C22"),
     y = c(min(d$median_t[d$C == 16]) - 1.6, max(d$median_t[d$C == 22]) + 1.5))
   range <- c(-10.5, 9)
-  stopifnot("A value of Figure S22F is outside its axis" = min(d$median_t, named$y) > range[1L] + .5 && max(d$median_t, named$y) < range[2L] - .5)
+  stopifnot("A value of Figure 6I is outside its axis" = min(d$median_t, named$y) > range[1L] + .5 && max(d$median_t, named$y) < range[2L] - .5)
   plot <- ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = zone, colour = unname(line[as.character(zone)])), linewidth = .3) +
@@ -139,7 +139,7 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
       expand = c(0, 0)) +
     ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female** (median t)") +
     msp_theme(7) + msp_markdown_titles(c("x", "y"))
-  message(sprintf("S22F: C16 median t %.2f pericentral, %.2f periportal; C22 %.2f, %.2f",
+  message(sprintf("6I: C16 median t %.2f pericentral, %.2f periportal; C22 %.2f, %.2f",
     d$median_t[d$zone == "PC" & d$C == 16], d$median_t[d$zone == "PP" & d$C == 16],
     d$median_t[d$zone == "PC" & d$C == 22], d$median_t[d$zone == "PP" & d$C == 22]))
   msp_panel(plot, result, 62, 54)

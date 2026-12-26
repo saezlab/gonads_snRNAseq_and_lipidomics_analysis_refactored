@@ -62,8 +62,11 @@ HZ_CLASS_COLS <- c(
 # 5G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
 # 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on 24 December
 # 2026, and was 155 pt tall, from y = 434.622 to y = 589.622. The merged panel takes a little over
-# half the width; what is left is reported to James rather than filled, because what else belongs in
-# the row is his call.
+# half the width; 6H and 6I are stacked in a 175 pt column in what is left, which is why the page
+# below cannot be narrowed to make room for them side by side. The colour key is 116 pt wide and is
+# set from the page's left edge, so it meets the centred x-axis title below about 291 pt of width -
+# the stopifnot() in hz_scatter() is the test - and the two scatters stop being square well before
+# that: at 207 pt they would be 80.7 x 136.9 pt.
 #
 # The height is no longer the row's. James, 25 December 2026: "pls also make G about 20% taller".
 # 186 pt is exactly 1.2 x 155, and it is also the height at which the two plots come out SQUARE: with

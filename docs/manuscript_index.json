@@ -6,7 +6,7 @@
     "3": "ABCDEFG",
     "4": "ABCDEFGHIJKL",
     "5": "ABCDEFGHIJ",
-    "6": "ABCDEFGH",
+    "6": "ABCDEFGHI",
     "7": "ABCDEFGHIJK",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
@@ -29,7 +29,7 @@
     "S19": "ABCDE",
     "S20": "AB",
     "S21": "ABC",
-    "S22": "ABCDEFG",
+    "S22": "ABCDEF",
     "S23": "ABCDE",
     "S24": "ABCD",
     "S25": "ABCDEFG",
@@ -2943,29 +2943,6 @@
       "sections": [
         "04"
       ],
-      "title": "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes",
-      "state": "output",
-      "producer": "19",
-      "workflows": [
-        "07"
-      ],
-      "assets": [
-        "scripts/reports/cohort_panels_sorted_chain.R",
-        "scripts/core/n_acyl_chain.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_axis.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_set_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_axis_vs_fcg.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
-      ],
-      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95)."
-    },
-    {
-      "refs": [
-        "FigS22G"
-      ],
-      "sections": [
-        "04"
-      ],
       "title": "Cers6 by gonadal sex inside each hepatocyte zone",
       "state": "output",
       "producer": "05",
@@ -4326,6 +4303,29 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
       ],
       "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the gene's own hepatocyte gonadal sex bias, which is Figure 3B's colour. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. Added to Figure 6 on 26 December 2026, on the empty band below 6G; no existing panel or letter moves. Page 175 x 155 pt, placed at 100%."
+    },
+    {
+      "refs": [
+        "Fig6I"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_sorted_chain.R",
+        "scripts/core/n_acyl_chain.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_set_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis_vs_fcg.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
+      ],
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95)."
     },
     {
       "refs": [

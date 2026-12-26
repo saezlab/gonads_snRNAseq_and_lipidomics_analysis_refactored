@@ -83,6 +83,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [6F](../current_panels.md#fig6f) | [PDF](Figure6/Figure6F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [6G](../current_panels.md#fig6g) | [PDF](Figure6/Figure6G.pdf) | [33](../../docs/WORKFLOW_REFERENCE.md#workflow-33) |
 | [6H](../current_panels.md#fig6h) | [PDF](Figure6/Figure6H.pdf) | [enzyme_panel_zonation](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_panel_zonation) |
+| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [7A](../current_panels.md#fig7a) | [PDF](Figure7/Figure7A.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [7B](../current_panels.md#fig7b) | [PDF](Figure7/Figure7B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [7C](../current_panels.md#fig7c) | [PDF](Figure7/Figure7C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -186,8 +187,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S22C](../current_panels.md#figs22c) | [PDF](FigureS22/FigureS22C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S22D](../current_panels.md#figs22d) | [PDF](FigureS22/FigureS22D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S22E](../current_panels.md#figs22e) | [PDF](FigureS22/FigureS22E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S22F](../current_panels.md#figs22f) | [PDF](FigureS22/FigureS22F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
-| [S22G](../current_panels.md#figs22g) | [PDF](FigureS22/FigureS22G.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
+| [S22F](../current_panels.md#figs22f) | [PDF](FigureS22/FigureS22F.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
 | [S23A](../current_panels.md#figs23a) | [PDF](FigureS23/FigureS23A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S23B](../current_panels.md#figs23b) | [PDF](FigureS23/FigureS23B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S23C](../current_panels.md#figs23c) | [PDF](FigureS23/FigureS23C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |

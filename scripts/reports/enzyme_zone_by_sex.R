@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figure S22G: Cers6 by gonadal sex inside each hepatocyte zone of the FCG cohort.
+# Figure S22F: Cers6 by gonadal sex inside each hepatocyte zone of the FCG cohort.
 #
 # Points: the scaled expression the Workflow 05 zonation model was fitted to (data/RNA/zonation/current/fcg/), one
 #   pericentral and one periportal profile for each of 43 mice. The unit is one SD of the gene across the 86 profiles.
@@ -31,7 +31,7 @@ ezs_analysis <- function(paths) {
   stopifnot(identical(colnames(scaled), profiles$sample), all(EZS_ENZYMES %in% rownames(scaled)),
     setequal(profiles$zonation_type, c("Pericentral", "Periportal")), setequal(profiles$gonadal_type, c("Ovaries", "Testes")))
   mice <- unique(profiles[c("sample_name", "gonadal_type")])
-  stopifnot("Figure S22G expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
+  stopifnot("Figure S22F expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
     nrow(mice) == 43L && !anyDuplicated(mice$sample_name) && sum(mice$gonadal_type == "Ovaries") == 21L &&
     sum(mice$gonadal_type == "Testes") == 22L && all(table(profiles$sample_name, profiles$zonation_type) == 1L))
   value <- function(gene, zone) {
@@ -61,7 +61,7 @@ ezs_analysis <- function(paths) {
   }
   for (gene in EZS_ENZYMES) stopifnot("Group means of the scaled expression do not reproduce Table S24" =
     max(abs(from_points(gene)[saved$effect[saved$gene == gene]] - saved$difference_sd[saved$gene == gene])) < 1e-8)
-  # What Figure S22G and the text say about Cers6.
+  # What Figure S22F and the text say about Cers6.
   get <- function(effect) saved[saved$gene == "Cers6" & saved$effect == effect, ]
   stopifnot("Cers6 is no longer female-biased in both zones" =
       get("sex_pericentral")$difference_sd < 0 && get("sex_periportal")$difference_sd < 0 &&
@@ -117,11 +117,11 @@ ezs_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/FigureS22G"), 50, 54)
+  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/FigureS22F"), 50, 54)
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure S22G and its tables to ", output)
+  message("Wrote Figure S22F and its tables to ", output)
   invisible(result)
 }
 

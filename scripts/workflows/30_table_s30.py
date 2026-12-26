@@ -555,6 +555,7 @@ PANELS = [
  ("6", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig6F"),
  ("6", "G", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "Fig6G"),
  ("6", "H", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig6H"),
+ ("6", "I", "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6I"),
  ("7", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig7A"),
  ("7", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7B"),
  ("7", "C", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "Fig7C"),
@@ -655,8 +656,7 @@ PANELS = [
  ("S22", "C", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS22C"),
  ("S22", "D", "Sorted-fraction lipidomes: sex x zone of Fig 5J lipids and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS22D"),
  ("S22", "E", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS22E"),
- ("S22", "F", "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "FigS22F"),
- ("S22", "G", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS22G"),
+ ("S22", "F", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS22F"),
  ("S23", "E", "Per-mouse zonation of the four Fig 5I-J lipids in the Fig 5H cores", ["MALDI4"], "three mice per sex", "FigS23E"),
  ("S23", "A", "As Fig 5H, for the experiment 2 whole sections (373 ions)", ["MALDI2"], "one section per sex; 373 ions", "FigS23A"),
  ("S23", "B", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS23B"),
@@ -999,7 +999,7 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S8C", "csb177_lip": "S8D"},
- "SORT": {"tfn29_lip": "S3A S22D S22E S22F", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
+ "SORT": {"tfn29_lip": "S3A 6I S22D S22E", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S13A"},
  "LIPTREAT": {"t335_rna": "4D 4H S10F S10G S14A S24D", "t335_lip": "4D 4F S10F S10H S14C"},
