@@ -2,7 +2,16 @@
 # Workflow 26: chain-length and saturation enzyme panel (Figures 3B, 3C, S11A and the
 # panel component of Table S15).
 #
-# The a priori panel of 97 enzymes (data/RNA/enzyme_panel/) is scored on
+# Two panels can be scored, and `--panel` chooses between them. The default,
+# `original`, is the a priori panel of 97 enzymes that the manuscript reports.
+# `expanded` is the 366-gene lipid-structure panel of
+# data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv, which was defined from
+# Gene Ontology after the results were known and is not a prespecified list; it
+# marks which of its genes were in the original 97 so that either set can be
+# read off. Whichever panel is run, the cited values of the original panel are
+# checked on the original panel alone.
+#
+# The panel (data/RNA/enzyme_panel/) is scored on
 # limma-voom fits of the raw-count cell-type pseudobulks
 # (data/RNA/cell_type_counts/), as in the November 2026 analysis behind the
 # manuscript:
@@ -23,9 +32,17 @@ source("scripts/reports/manuscript_panel_io.R")
 EP_REFERENCE <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel",
   "figure_script_source_data/TableS15_enzyme_panel_figure_s10.csv")
 EP_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+EP_PANEL_EXPANDED <- "data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv"
+EP_PANEL_FILES <- c(original = EP_PANEL, expanded = EP_PANEL_EXPANDED)
 EP_TRACKED <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_list.RData"
 EP_GH <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables/fcg_vs_gh_stat5_genes.csv"
 EP_GROUPS <- c("De novo synthesis", "Elongation cycle", "Desaturation", "Sphingoid base and N-acyl length", "Acyl-CoA pool")
+# The expanded panel adds three groups, for the head-group and backbone enzymes, the storage
+# route and phospholipid reacylation. They are placed last so that the five original groups keep
+# their order on every axis that shows them.
+EP_GROUPS_EXPANDED <- c(EP_GROUPS, "Head group and backbone", "Storage and mobilisation",
+  "Phospholipid remodelling")
+ep_groups_of <- function(panel_id) if (identical(panel_id, "expanded")) EP_GROUPS_EXPANDED else EP_GROUPS
 EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
 EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3", "Acot4")
 EP_FDR <- 0.05
@@ -69,9 +86,23 @@ ep_fits <- function() {
   list(sex = sex, gdx = gdx_tab, cell_types = by_type)
 }
 
-ep_table <- function(fits) {
-  panel <- utils::read.csv(EP_PANEL, stringsAsFactors = FALSE)
-  stopifnot(nrow(panel) == 97L, !anyDuplicated(panel$gene), all(panel$group %in% EP_GROUPS))
+ep_table <- function(fits, panel_id = "original") {
+  stopifnot(panel_id %in% names(EP_PANEL_FILES))
+  panel <- utils::read.csv(EP_PANEL_FILES[[panel_id]], stringsAsFactors = FALSE)
+  groups <- ep_groups_of(panel_id)
+  # The expanded list carries its membership flag rather than the as-run columns of the original,
+  # which are taken from the original list for the 97 genes the two panels share.
+  if (is.null(panel$in_original_97)) panel$in_original_97 <- TRUE
+  if (is.null(panel$expressed)) {
+    as_run <- utils::read.csv(EP_PANEL, stringsAsFactors = FALSE)
+    j <- match(panel$gene, as_run$gene)
+    panel$expressed <- as_run$expressed[j]
+    panel$t <- as_run$t[j]
+    panel$sex_biased <- as_run$sex_biased[j]
+  }
+  stopifnot(nrow(panel) == if (identical(panel_id, "original")) 97L else nrow(panel),
+            sum(panel$in_original_97) == 97L,
+            !anyDuplicated(panel$gene), all(panel$group %in% groups))
   e <- new.env(); load(EP_TRACKED, envir = e)
   tracked <- e$ttop_full_list[["Testes vs Ovaries"]][["Hepatocytes"]]
   s <- fits$sex[match(panel$gene, rownames(fits$sex)), ]
@@ -90,16 +121,28 @@ ep_table <- function(fits) {
   colnames(ct) <- paste0("log2CPM_", gsub(" ", "_", colnames(ct)))
   out <- cbind(out, ct)
   out$highest_cell_type <- ifelse(rowSums(is.finite(ct)) > 0, EP_CELL_TYPES[max.col(replace(ct, !is.finite(ct), -Inf), ties.method = "first")], NA)
-  # The as-run list must agree on membership and calls.
-  stopifnot(identical(expressed, panel$expressed == "True"),
-    identical(biased[expressed], panel$sex_biased[expressed] == "True"))
+  if (!identical(panel_id, "original")) {
+    # Every row carries what admitted its gene, so that the published table is both the panel's
+    # definition and its result. The group is the functional category; `selection` and the two
+    # `go_` columns say which Gene Ontology term admitted a gene that the original panel left out.
+    definition <- intersect(c("in_original_97", "selection", "go_term", "go_term_name",
+      "go_term_genes", "lipid_enzyme_activity", "annotation_release"), names(panel))
+    out <- cbind(out[1:2], panel[definition], out[-(1:2)])
+    out$as_run_t <- NULL
+  }
+  # The as-run list and the tracked handoff cover the original 97 only, so the verification below
+  # runs on those rows whichever panel is being scored; nothing new is checked against them.
+  o <- panel$in_original_97
+  stopifnot(identical(expressed[o], panel$expressed[o] == "True"),
+    identical(biased[o][expressed[o]], panel$sex_biased[o][expressed[o]] == "True"))
   # Compare only after reproducing the precision and direction labels of the handoff.
   ref <- utils::read.csv(EP_REFERENCE, stringsAsFactors = FALSE)
-  stopifnot(!anyDuplicated(ref$gene), setequal(ref$gene, out$gene))
-  ref <- ref[match(out$gene, ref$gene), ]
-  check <- out
-  check$direction <- ifelse(is.na(biased) | !biased, "", paste0(out$direction, "-biased"))
-  check$sex_t_panel_csv <- out$as_run_t
+  original <- out[o, , drop = FALSE]
+  stopifnot(!anyDuplicated(ref$gene), setequal(ref$gene, original$gene))
+  ref <- ref[match(original$gene, ref$gene), ]
+  check <- original
+  check$direction <- ifelse(is.na(biased[o]) | !biased[o], "", paste0(original$direction, "-biased"))
+  check$sex_t_panel_csv <- ifelse(panel$expressed[o] == "True", panel$t[o], NA_real_)
   for (k in c("sex_t", "sex_logFC", "gdx_t", colnames(ct))) check[[k]] <- round(check[[k]], 3L)
   for (k in c("sex_FDR", "gdx_FDR")) check[[k]] <- signif(check[[k]], 3L)
   rownames(check) <- rownames(ref) <- NULL
@@ -109,7 +152,8 @@ ep_table <- function(fits) {
   out
 }
 
-ep_statistics <- function(tab, fits) {
+ep_statistics <- function(tab, fits, panel_id = "original") {
+  groups <- ep_groups_of(panel_id)
   ex <- tab[tab$expressed_hepatocytes, ]
   all_sb <- fits$sex$adj.P.Val < EP_FDR
   in_panel <- rownames(fits$sex) %in% ex$gene
@@ -125,7 +169,7 @@ ep_statistics <- function(tab, fits) {
   add("background_sex_biased", length(all_sb), sum(all_sb))
   add("background_sex_biased_pct", length(all_sb), 100 * mean(all_sb))
   add("panel_vs_background_or_conditional", length(all_sb), unname(ft$estimate), ft$p.value, "fisher.test conditional MLE")
-  for (gr in EP_GROUPS) {
+  for (gr in groups) {
     d <- ex[ex$group == gr, ]
     add(paste0("step_", gsub("[^A-Za-z]+", "_", tolower(gr))), nrow(d), sum(d$sex_biased), note = gr)
   }
@@ -141,13 +185,14 @@ ep_statistics <- function(tab, fits) {
   # Is sex bias concentrated in any one substrate-preference group? Chi-square
   # statistic across the five groups, referred to 100,000 permutations of the
   # sex-bias labels among the expressed enzymes (seed fixed).
-  grp <- factor(ex$group, EP_GROUPS)
+  grp <- factor(ex$group, groups)
   chi <- function(s) unname(suppressWarnings(stats::chisq.test(table(grp, s), correct = FALSE)$statistic))
   obs <- chi(ex$sex_biased)
   set.seed(1)
   perm <- replicate(EP_PERMUTATIONS, chi(sample(ex$sex_biased)))
   add("substrate_group_permutation_chisq", nrow(ex), obs, (1 + sum(perm >= obs - 1e-12)) / (1 + EP_PERMUTATIONS),
-    sprintf("chi-square across the five groups vs %d label permutations", EP_PERMUTATIONS))
+    sprintf("chi-square across the %s groups vs %d label permutations",
+      c("five", "six", "seven", "eight")[length(groups) - 4L], EP_PERMUTATIONS))
   sb <- ex[ex$sex_biased, ]
   r <- stats::cor.test(sb$sex_t, sb$gdx_t)
   add("gdx_reversal_pearson_r", nrow(sb), unname(r$estimate), r$p.value, "voom sex t vs voom male-GDX t")
@@ -156,8 +201,24 @@ ep_statistics <- function(tab, fits) {
   rt <- stats::cor.test(sb$tracked_scaled_t, sb$gdx_t)
   add("gdx_reversal_pearson_r_tracked_sex_t", nrow(sb), unname(rt$estimate), rt$p.value, "sensitivity: Workflow 02 scaled-data sex t")
   add("highest_in_hepatocytes", nrow(ex), sum(ex$highest_cell_type == "Hepatocytes"))
-  add("as_run_t_max_abs_difference", nrow(ex), max(abs(ex$sex_t - ex$as_run_t)))
-  add("as_run_t_median_abs_difference", nrow(ex), stats::median(abs(ex$sex_t - ex$as_run_t)))
+  if (!is.null(ex$in_original_97)) {
+    # The expanded panel is reported as two halves as well as a whole, because only the original
+    # 97 were fixed before the results were known.
+    for (part in c(original = TRUE, added = FALSE)) {
+      d <- ex[ex$in_original_97 == part, ]
+      label <- if (part) "original_97" else "added_genes"
+      add(paste0(label, "_expressed"), sum(tab$in_original_97 == part), nrow(d))
+      add(paste0(label, "_sex_biased"), nrow(d), sum(d$sex_biased))
+      add(paste0(label, "_sex_biased_pct"), nrow(d), 100 * mean(d$sex_biased))
+      f <- stats::fisher.test(table(factor(rownames(fits$sex) %in% d$gene, c(TRUE, FALSE)),
+        factor(all_sb, c(TRUE, FALSE))))
+      add(paste0(label, "_vs_background_or_conditional"), length(all_sb), unname(f$estimate), f$p.value,
+        "fisher.test conditional MLE; this half of the panel vs all other expressed genes")
+    }
+  } else {
+    add("as_run_t_max_abs_difference", nrow(ex), max(abs(ex$sex_t - ex$as_run_t)))
+    add("as_run_t_median_abs_difference", nrow(ex), stats::median(abs(ex$sex_t - ex$as_run_t)))
+  }
   # GH-pulse responsiveness (Workflow 25) of sex-biased versus other expressed panel enzymes.
   if (file.exists(EP_GH)) {
     gh <- utils::read.csv(EP_GH, stringsAsFactors = FALSE)
@@ -202,9 +263,16 @@ ep_check <- function(st, tab) {
 
 enzyme_groups <- c("De novo synthesis" = "De novo\nsynthesis", "Elongation cycle" = "Elongation\ncycle",
   "Desaturation" = "Desaturation", "Sphingoid base and N-acyl length" = "Sphingoid base\n& N-acyl length",
-  "Acyl-CoA pool" = "Acyl-CoA pool")
+  "Acyl-CoA pool" = "Acyl-CoA pool", "Head group and backbone" = "Head group\n& backbone",
+  "Storage and mobilisation" = "Storage &\nmobilisation",
+  "Phospholipid remodelling" = "Phospholipid\nremodelling")
+
+# The axis labels of whichever panel is drawn, in the order of its groups.
+ep_group_labels <- function(points) enzyme_groups[intersect(names(enzyme_groups),
+  if (is.factor(points$group)) levels(points$group) else unique(points$group))]
 
 enzyme_gonadal_panel <- function(points, colours) {
+  enzyme_groups <- ep_group_labels(points)
   levels <- names(enzyme_groups)
   points$group <- factor(points$group, levels = levels)
   counts <- points |>
@@ -251,43 +319,147 @@ enzyme_gdx_panel <- function(points, colours) {
   msp_panel(plot, points, 120, 90)
 }
 
+# Figure S11A: mean expression of every hepatocyte-expressed enzyme of the panel in the five cell
+# types. The page is set on its side with respect to the first submission - a gene is a ROW, not a
+# column, so its name is read horizontally - and the run of genes is broken into columns, because
+# at the 7 pt type floor a legible row needs EP_HEAT_PITCH points and the panel now carries several
+# hundred genes. Nothing here is a fixed number of columns: the count follows the gene count, and
+# the page stops the run rather than letting it overflow.
+EP_HEAT_PITCH <- 7.6     # pt per gene row, the floor a 7 pt name can be read at
+EP_HEAT_TILE <- 10.5     # pt per cell-type column
+EP_HEAT_LABEL <- 38      # pt reserved for a gene name at the left of its row
+EP_HEAT_GAP <- 11        # pt between one column of genes and the next
+EP_HEAT_HEADER <- 2L     # slots a group heading takes, because it is set on two lines
+EP_HEAT_TOP <- 46        # pt for the cell-type names, set at 45 degrees above the first row
+EP_HEAT_BOTTOM <- 34     # pt for the colour bar and the key
+EP_HEAT_RIGHT <- 62      # pt for the overhang of the last column's angled cell-type names
+EP_HEAT_RUN <- 700       # pt of run a column may use, so the page stays a portrait page
+
+# The colour key is written as coloured words rather than a legend box, as Figure 3B writes it.
+ep_key_of_words <- function(labels, colours, gap_pt = 14) paste(
+  sprintf("<span style='color:%s'>**%s**</span>", colours, labels),
+  collapse = sprintf("<span style='font-size:%gpt'> </span>", gap_pt))
+
+# The genes in order, each group headed by its name, dealt into columns. The number of columns is
+# not written down: the shortest column that the groups pack into without exceeding EP_HEAT_COLUMNS
+# columns is searched for, so the page follows the gene count. A group starts a fresh column rather
+# than be broken, unless it is taller than a whole column, and then only it is broken.
+EP_HEAT_COLUMNS <- 5L    # the most columns a 612 pt supplementary page holds at this column width
+
+ep_heatmap_pack <- function(block, rows) {
+  out <- list(); col <- 1L; used <- 0L
+  for (name in names(block)) {
+    members <- block[[name]]
+    while (length(members)) {
+      whole <- EP_HEAT_HEADER + length(members)
+      if (used > 0L && used + whole > rows && whole <= rows) { col <- col + 1L; used <- 0L }
+      take <- min(length(members), rows - used - EP_HEAT_HEADER)
+      if (take < 1L) { col <- col + 1L; used <- 0L; next }
+      out[[length(out) + 1L]] <- data.frame(index = NA_integer_, column = col, slot = used + 1L,
+        header = name, stringsAsFactors = FALSE)
+      out[[length(out) + 1L]] <- data.frame(index = members[seq_len(take)], column = col,
+        slot = used + EP_HEAT_HEADER + seq_len(take), header = NA_character_, stringsAsFactors = FALSE)
+      used <- used + EP_HEAT_HEADER + take
+      members <- members[-seq_len(take)]
+      if (length(members)) { col <- col + 1L; used <- 0L }
+    }
+  }
+  do.call(rbind, out)
+}
+
+ep_heatmap_columns <- function(group, gene) {
+  block <- split(seq_along(gene), group)
+  block <- block[order(match(names(block), levels(group)))]
+  slots <- sum(lengths(block)) + EP_HEAT_HEADER * length(block)
+  rows_max <- floor(EP_HEAT_RUN / EP_HEAT_PITCH)
+  # The fewest columns first, and within that the shortest column that packs into them.
+  for (columns in seq_len(EP_HEAT_COLUMNS)) {
+    start <- max(EP_HEAT_HEADER + 1L, ceiling(slots / columns))
+    if (start > rows_max) next
+    for (rows in start:rows_max) {
+      packed <- ep_heatmap_pack(block, rows)
+      if (max(packed$column) <= columns) return(packed)
+    }
+  }
+  stop(sprintf(paste("Figure S11A cannot hold %d genes in %d columns of %d rows: it needs a second",
+    "supplementary page, which is not a decision this script can take."),
+    length(gene), EP_HEAT_COLUMNS, rows_max), call. = FALSE)
+}
+
 enzyme_expression_panel <- function(points, means, colours) {
+  enzyme_groups <- ep_group_labels(points)
   cell_types <- colnames(means)
   points$group <- factor(points$group, levels = names(enzyme_groups), labels = unname(enzyme_groups))
   points <- points[order(points$group, points$gene), ]
   means <- means[points$gene, , drop = FALSE]
   peak <- data.frame(gene = points$gene, highest_cell_type = cell_types[max.col(means, ties.method = "first")])
-  points$gene <- factor(points$gene, levels = points$gene)
-  values <- cbind(points[c("gene", "group")], as.data.frame(means)) |>
+  layout <- ep_heatmap_columns(points$group, points$gene)
+  genes <- layout[!is.na(layout$index), ]
+  genes <- cbind(points[genes$index, c("gene", "group", "direction")], genes[c("column", "slot")])
+  headers <- layout[is.na(layout$index), c("column", "slot", "header")]
+  # The heading is set on two lines so it fits the column it heads.
+  headers$header <- unname(enzyme_groups[match(headers$header, unname(enzyme_groups))])
+  values <- cbind(genes[c("gene", "group", "column", "slot")],
+    as.data.frame(means[genes$gene, , drop = FALSE])) |>
     tidyr::pivot_longer(dplyr::all_of(cell_types), names_to = "cell_type", values_to = "mean_log2_cpm_plus_one") |>
-    dplyr::mutate(row = match(cell_type, rev(cell_types)))
+    dplyr::mutate(cell_type = factor(cell_type, levels = cell_types))
   colours["not biased"] <- "grey18"
-  strip <- function(groups) {
-    selected <- values[values$group %in% groups, ]
-    genes <- points[points$group %in% groups, ]
-    ggplot2::ggplot(selected, ggplot2::aes(gene, row)) +
-      ggplot2::geom_tile(ggplot2::aes(fill = mean_log2_cpm_plus_one), colour = "white", linewidth = .17) +
-      ggplot2::geom_text(data = genes, ggplot2::aes(x = gene, y = .43, label = gene, colour = direction),
-        inherit.aes = FALSE, hjust = 1, angle = 90, size = 6.4 / ggplot2::.pt,
-        family = manuscript_panel_font, fontface = "italic") +
-      ggplot2::facet_grid(cols = ggplot2::vars(group), scales = "free_x", space = "free_x") +
-      ggplot2::scale_fill_viridis_c(option = "mako", direction = -1,
-        limits = range(values$mean_log2_cpm_plus_one), breaks = seq(0, 12, 3),
-        name = expression("Mean log"[2] * "(CPM + 1)")) +
-      ggplot2::scale_colour_manual(values = colours, guide = "none") +
-      ggplot2::scale_x_discrete(expand = c(0, 0)) +
-      ggplot2::scale_y_continuous(breaks = seq_along(cell_types), labels = rev(cell_types),
-        limits = c(-2.7, length(cell_types) + .5), expand = c(0, 0)) +
-      ggplot2::labs(x = NULL, y = NULL) +
-      msp_theme(8) +
-      ggplot2::theme(axis.text.x = ggplot2::element_blank(), axis.line = ggplot2::element_blank(),
-        axis.ticks = ggplot2::element_blank(), panel.spacing.x = grid::unit(1, "mm"),
-        strip.background = ggplot2::element_blank())
-  }
-  plot <- patchwork::wrap_plots(strip(enzyme_groups[1:4]), strip(enzyme_groups[5]),
-    ncol = 1, guides = "collect") &
-    ggplot2::theme(legend.position = "bottom", legend.key.width = grid::unit(10, "mm"))
-  msp_panel(plot, list(heatmap_values = values, highest_cell_type = peak), 174, 95)
+
+  per_column <- max(c(genes$slot, headers$slot))
+  width_pt <- length(unique(layout$column)) *
+    (EP_HEAT_LABEL + length(cell_types) * EP_HEAT_TILE + EP_HEAT_GAP) + EP_HEAT_RIGHT
+  height_pt <- per_column * EP_HEAT_PITCH + EP_HEAT_TOP + EP_HEAT_BOTTOM
+  longest <- msp_width_pt(as.character(genes$gene), 7, "italic")
+  stopifnot(
+    "Figure S11A's tallest column of genes no longer fits the page" =
+      per_column * EP_HEAT_PITCH <= EP_HEAT_RUN,
+    "A gene name of Figure S11A is wider than the space reserved for it" =
+      longest <= EP_HEAT_LABEL - 4,
+    "A group heading of Figure S11A is wider than the column it heads" =
+      msp_width_pt(unlist(strsplit(headers$header, "\n", fixed = TRUE)), 7, "bold") <=
+        EP_HEAT_LABEL + length(cell_types) * EP_HEAT_TILE,
+    "Figure S11A is wider than the 612 pt supplementary page" = width_pt <= 578,
+    "A gene of Figure S11A was dealt into no column, or into two" =
+      nrow(genes) == nrow(points) && !anyDuplicated(genes$gene))
+
+  key <- data.frame(
+    label = c("Female-biased", "Male-biased", "BH q \u2265 0.05"),
+    colour = unname(colours[c("female-biased", "male-biased", "not biased")]),
+    stringsAsFactors = FALSE)
+  plot <- ggplot2::ggplot(values, ggplot2::aes(as.integer(cell_type), -slot)) +
+    ggplot2::geom_tile(ggplot2::aes(fill = mean_log2_cpm_plus_one), colour = "white", linewidth = .17) +
+    ggplot2::geom_text(data = genes, ggplot2::aes(x = .4, y = -slot, label = gene, colour = direction),
+      inherit.aes = FALSE, hjust = 1, size = 7, size.unit = "pt",
+      family = manuscript_panel_font, fontface = "italic") +
+    ggplot2::geom_text(data = headers,
+      ggplot2::aes(x = .4 - EP_HEAT_LABEL / EP_HEAT_TILE, y = -(slot + (EP_HEAT_HEADER - 1) / 2),
+        label = header),
+      inherit.aes = FALSE, hjust = 0, vjust = .5, size = 7, size.unit = "pt", colour = "black",
+      lineheight = .95, family = manuscript_panel_font, fontface = "bold") +
+    ggplot2::facet_wrap(ggplot2::vars(column), nrow = 1L) +
+    ggplot2::scale_fill_viridis_c(option = "mako", direction = -1,
+      limits = range(values$mean_log2_cpm_plus_one), breaks = seq(0, 12, 3),
+      name = "Mean log2(CPM + 1)") +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_continuous(position = "top", breaks = seq_along(cell_types), labels = cell_types,
+      limits = c(.4 - EP_HEAT_LABEL / EP_HEAT_TILE, length(cell_types) + .5), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(limits = c(-per_column - .5, -.5), expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = NULL, subtitle = ep_key_of_words(key$label, key$colour)) +
+    msp_theme(8) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(size = 6.4, angle = 45, hjust = 0, vjust = 0),
+      axis.text.y = ggplot2::element_blank(), axis.line = ggplot2::element_blank(),
+      axis.ticks = ggplot2::element_blank(), panel.spacing.x = grid::unit(EP_HEAT_GAP, "pt"),
+      strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
+      plot.margin = ggplot2::margin(2, EP_HEAT_RIGHT, 2, 2, "pt"),
+      plot.subtitle = ggtext::element_markdown(size = 7, hjust = 0),
+      legend.position = "bottom", legend.key.width = grid::unit(10, "mm"),
+      legend.title = ggplot2::element_text(size = 7), legend.text = ggplot2::element_text(size = 6.4))
+  long <- values
+  long$row <- match(long$cell_type, cell_types)
+  msp_panel(plot, list(heatmap_values = long, highest_cell_type = peak,
+    column_layout = layout[c("column", "slot", "header")]),
+    msp_page_mm(width_pt), msp_page_mm(height_pt))
 }
 
 ep_panels <- function(tab, fits, stem) {
@@ -306,7 +478,7 @@ ep_panels <- function(tab, fits, stem) {
   background <- data.frame(gene = rownames(fits$sex), sex_t = fits$sex$t, sex_FDR = fits$sex$adj.P.Val,
     in_panel = rownames(fits$sex) %in% ex$gene, bh_hit = fits$sex$adj.P.Val < EP_FDR)
   long <- panels$C$data$heatmap_values
-  long$group <- EP_GROUPS[match(long$group, enzyme_groups)]
+  long$group <- names(enzyme_groups)[match(long$group, enzyme_groups)]
   long$value <- long$mean_log2_cpm_plus_one
   list(A_background = background, A_group_counts = panels$A$data$group_counts,
     C_highest_cell_type = panels$C$data$highest_cell_type,
@@ -316,8 +488,16 @@ ep_panels <- function(tab, fits, stem) {
 }
 
 run_enzyme_panel <- function(args = commandArgs(TRUE)) {
-  usage <- "Rscript scripts/workflows/26_enzyme_panel.R --validate-only | --output=FRESH_DIR"
+  usage <- paste("Rscript scripts/workflows/26_enzyme_panel.R [--panel=original|expanded]",
+    "--validate-only | --output=FRESH_DIR")
   if (identical(args, "--help")) return(cat(usage, "\n"))
+  panel_id <- "original"
+  chosen <- grepl("^--panel=", args)
+  if (any(chosen)) {
+    panel_id <- sub("^--panel=", "", args[chosen][[1L]])
+    if (!panel_id %in% names(EP_PANEL_FILES)) stop(usage, call. = FALSE)
+    args <- args[!chosen]
+  }
   validate <- identical(args, "--validate-only")
   if (!validate && (length(args) != 1L || !grepl("^--output=.+$", args))) stop(usage, call. = FALSE)
   if (!validate) {
@@ -325,12 +505,21 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
   }
   fits <- ep_fits()
-  tab <- ep_table(fits)
-  st <- ep_statistics(tab, fits)
-  print(st, row.names = FALSE)
-  print(tab[tab$gene %in% c(EP_NAMED, "Cers5", "Sgms1", "Ugcg"), c("gene", "sex_t", "sex_FDR", "tracked_scaled_t",
-    "tracked_scaled_FDR", "as_run_t", "gdx_t")], row.names = FALSE, digits = 3)
+  # The published values are checked on the original 97 on every run, whichever panel is scored,
+  # so that a drift in the fits is caught before the expanded panel is read.
+  tab <- ep_table(fits, "original")
+  st <- ep_statistics(tab, fits, "original")
   check <- ep_check(st, tab)
+  if (!identical(panel_id, "original")) {
+    message("The original 97-enzyme panel still reproduces its published values; now scoring the ",
+      "expanded panel, which was defined after the results were known and is not prespecified.")
+    tab <- ep_table(fits, panel_id)
+    st <- ep_statistics(tab, fits, panel_id)
+  }
+  print(st, row.names = FALSE)
+  named <- intersect(c("gene", "sex_t", "sex_FDR", "tracked_scaled_t", "tracked_scaled_FDR",
+    "as_run_t", "gdx_t"), names(tab))
+  print(tab[tab$gene %in% c(EP_NAMED, "Cers5", "Sgms1", "Ugcg"), named], row.names = FALSE, digits = 3)
   if (validate) return(invisible(tab))
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
@@ -342,7 +531,8 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   utils::write.csv(tab, file.path(staging, "tables", "TableS15_enzyme_panel.csv"), row.names = FALSE, na = "")
   utils::write.csv(st, file.path(staging, "tables", "enzyme_panel_statistics.csv"), row.names = FALSE, na = "")
   utils::write.csv(check, file.path(staging, "tables", "enzyme_panel_cited_values.csv"), row.names = FALSE, na = "")
-  paths <- c(EP_PANEL, EP_REFERENCE, EP_TRACKED, EP_GH, unlist(lapply(c("fcg_cell_types", "gdx_cell_types"),
+  paths <- c(unique(c(EP_PANEL_FILES[[panel_id]], EP_PANEL)), EP_REFERENCE, EP_TRACKED, EP_GH,
+    unlist(lapply(c("fcg_cell_types", "gdx_cell_types"),
     function(role) file.path(CTC_ROOT, role, c("counts.csv", "profiles.csv", "manifest.json")))))
   utils::write.csv(data.frame(path = paths, sha256 = vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     file.path(staging, "input_provenance.csv"), row.names = FALSE)

@@ -15,6 +15,7 @@ Run [Workflow 26](../../scripts/workflows/26_enzyme_panel.R) from the repository
 | Input | Content |
 | --- | --- |
 | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | The 97 genes and their five groups, with the as-run t, FDR and calls of the November 2026 analysis kept for comparison |
+| `data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv` | The expanded 366-gene lipid-structure panel in eight groups, read instead when `--panel=expanded` is given ([panel README](../../data/RNA/enzyme_panel/README.md)) |
 | `data/RNA/cell_type_counts/fcg_cell_types/` | Raw counts of the FCG cell-type pseudobulks, 43 mice × 5 cell types ([counts-only exports](../PSEUDOBULK_CSV_INPUTS.md#counts-only-cell-type-exports)) |
 | `data/RNA/cell_type_counts/gdx_cell_types/` | Raw counts of the gonadectomy cell-type pseudobulks, 22 vehicle mice × 5 cell types |
 | `results/current/02_…/pseudobulk/ttop_full_list.RData` | Workflow 02 scaled-expression hepatocyte fit, reported beside the voom fit |
@@ -63,6 +64,47 @@ the manuscript, not on the Workflow 02 scaled-expression fit:
 The voom t-values agree with the as-run panel to within 0.11 (median 0.004);
 membership and every call are identical.
 
+## The expanded panel (`--panel=expanded`)
+
+`--panel=expanded` scores a second, wider list of 366 lipid-structure genes in
+eight groups, built from Gene Ontology by
+[`scripts/maintenance/build_enzyme_panel_expanded.R`](../../scripts/maintenance/build_enzyme_panel_expanded.R)
+and documented in [the panel README](../../data/RNA/enzyme_panel/README.md). Its
+scope is set by Figure 1: a gene qualifies if it could feasibly have contributed
+to the class abundances of Figure 1D or the acyl-chain length and saturation of
+Figure 1E–1H. It was defined in December 2026, after the results of the original
+panel were known, so it is **not a prespecified list** and must not be described
+as one. The 97 are kept unconditionally and keep their published group; the
+`in_original_97` column separates the two halves.
+
+Whichever panel is selected, the run scores the original 97 first and stops
+unless every published value still reproduces, so the expanded run cannot drift
+from the manuscript's numbers unnoticed. The expanded run's Table S15 carries the
+definition columns (`in_original_97`, `selection`, `go_term`, `go_term_name`,
+`go_term_genes`, `lipid_enzyme_activity`, `annotation_release`) after `group`,
+and drops the as-run comparison columns, which exist only for the 97.
+
+| Claim | a priori 97 | expanded 366 | the 269 added |
+| --- | --- | --- | --- |
+| Expressed in hepatocytes | 89 | 324 | 235 |
+| Sex-biased (BH q < 0.05) | 26 (29.2%) | 97 (29.9%) | 71 (30.2%) |
+| vs the 29.0% background, conditional-MLE OR, p | 1.01, p = 1.00 | 1.05, p = 0.710 | 1.06, p = 0.664 |
+
+**Widening the panel does not make it enriched for gonadal sex bias.** Other
+expanded-panel values: sex-biased by group — de novo 2/10, elongation 10/23,
+desaturation 3/12, sphingoid 11/47, acyl-CoA 17/62, head group 36/112, storage
+11/30, remodelling 7/28; substrate-group permutation chi-square p = 0.668;
+gonadectomy reversal r = −0.804 over the 97 sex-biased genes, 81 changing sign,
+GDX FDR < 0.05 for Abcd2, Acnat2 and Elovl3; highest in hepatocytes 148 of 324.
+The one statistic whose significance changes is the GH-pulse test: 19 of 92
+sex-biased versus 25 of 223 other expressed, sample OR 2.06, p = 0.033, against
+OR 2.84, p = 0.109 on the a priori panel.
+
+The expanded run is published at
+`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
+Figures 3B and 3C and the mediation, chromatin and zonation analyses still read
+the a priori panel; only Figure S11A is drawn from the expanded one.
+
 ## Vulnerabilities and notes for the text
 
 - **Two fits are quoted.** The manuscript's calls and Figure 3B use the voom
@@ -85,6 +127,7 @@ membership and every call are identical.
 ```sh
 Rscript scripts/workflows/26_enzyme_panel.R --validate-only
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_DATE
+Rscript scripts/workflows/26_enzyme_panel.R --panel=expanded --output=results/runs/workflow26_expanded_DATE
 ```
 
 `--validate-only` fits both cohorts and stops unless every value above that the
@@ -102,7 +145,13 @@ The original renders there document the December run. The three pages keep
 their original file names: `FigureS11A` is the grouped plot, which labels nine
 genes; `FigureS11B` labels all 26 FCG-selected genes; `FigureS11C` uses one
 scale for the five cell types. Only the last is used for assembly, as the
-committed [Figure S11A](../../results/figure_panels/FigureS11/). Figures 3B
+committed [Figure S11A](../../results/figure_panels/FigureS11/). That page is
+laid out for the number of genes it is given: one row per gene with the name read
+horizontally, cell types angled above each column, and as few columns as will
+hold the list without dropping below the 7 pt type floor. The expanded panel
+fills 569 × 703 pt in five columns; the a priori 97 fill 251 × 467 pt in two.
+The script stops rather than overflow the 612 pt supplementary page or spill
+onto a second one. Figures 3B
 and 3C are redrawn at their main-figure size by
 `scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
 workflow's own fit rather than a stored copy
