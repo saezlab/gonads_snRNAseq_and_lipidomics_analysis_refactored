@@ -17,7 +17,7 @@ data/cohorts/gdx/sci_metadata.csv,csb177 sci-RNA-seq library roster,732300e3c0f5
 data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv,GDX/hormone-replacement 44-mouse roster with pump status,7859a086aab2e5c1c898cd4e7dc1337b5a6de9948e25a04e53ad48f5315345e1
 data/cohorts/p14/sex_assignment.csv,P14 sex assignment,f758a74dde361243daaba960a920c846d1aef39974981d6cca1e1d0404ca54be
 data/cohorts/ploidy_sorted/sex_assignment.csv,Sorted 2n/4n nuclei: sex assignment per library,37b3256dabc0a303bff5019675bc8b72c7396371cdaa36af5f4078de4a94d0e6
-data/published/GSE210077/human_rahman_fitted_donors.csv,human snRNA-seq fitted donors,7dab05967f2d0721fd400ce36a0e56ed9ac443fbae6475f03a6511fa1f9cfa9a
+data/external/GSE210077/human_rahman_fitted_donors.csv,human snRNA-seq fitted donors,7dab05967f2d0721fd400ce36a0e56ed9ac443fbae6475f03a6511fa1f9cfa9a
 data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv,MALDI experiment 2 ion export (373 ions),a05cf52f61e6100990920409e9b083493eb0cd19eca25b1634542fdc1ec29f31
 data/maldi_msi/expt2/sections.csv,MALDI experiment 2 sections (one per mouse),a71019b9207a4c33f93e104e02cb56d1b1fcae09aeca1d492557614a1dce4798
 data/maldi_msi/expt4/msms_identifications.csv,on-tissue MS/MS identifications (S22B),946ff70c98e9fdf15c3b1a752e168c8a2cf25264041c97e11a0e29e30149e03a

@@ -9,7 +9,7 @@
 # and never embedded (James, 23 December 2026). Nothing below is traced or copied from the artwork
 # except geometry; the five numbers are recomputed on every run and asserted before they are drawn.
 # This is why the panel is worth scripting: FCGL_Fig1.ai printed 14,831 donors until 24 December 2026,
-# a number no file in this repository supports (see data/published/beyene_2020/PROVENANCE.md).
+# a number no file in this repository supports (see data/external/beyene_2020/PROVENANCE.md).
 #
 #   43 mice, 1,069 lipid species   the Four Core Genotypes liver lipidome, through
 #                                  fcg_lipidome_reference(), which also checks it against Workflow 03
@@ -72,9 +72,9 @@ fig1i_mouse <- function() {
 }
 
 # Beyene et al. 2020 S5 Table: the lipid species measured in both cohorts. Read from the committed CSV
-# conversion in data/published/, with the same header labels beyene_read_effects() guards on the
+# conversion in data/external/, with the same header labels beyene_read_effects() guards on the
 # workbook, so a re-exported table that moved a column fails here instead of printing a wrong count.
-fig1i_human_species <- function(path = "data/published/beyene_2020/journal.pbio.3000870.s024.csv") {
+fig1i_human_species <- function(path = "data/external/beyene_2020/journal.pbio.3000870.s024.csv") {
   raw <- utils::read.csv(path, header = FALSE, colClasses = "character", check.names = FALSE)
   stopifnot(
     "Beyene S5 Table still has its published column headings" =
@@ -91,8 +91,8 @@ fig1i_human_species <- function(path = "data/published/beyene_2020/journal.pbio.
 # the S16 Table; Busselton's is not (the S16 Table counts 4,492 characterised participants against the
 # model's 4,207), so cohort_model_n.csv carries the published figure and this checks it is the smaller
 # of the two. Adding the characterised counts instead is how 14,831 reached the artwork.
-fig1i_donors <- function(characteristics = "data/published/beyene_2020/journal.pbio.3000870.s035.csv",
-                         cohorts = "data/published/beyene_2020/cohort_model_n.csv") {
+fig1i_donors <- function(characteristics = "data/external/beyene_2020/journal.pbio.3000870.s035.csv",
+                         cohorts = "data/external/beyene_2020/cohort_model_n.csv") {
   s16 <- utils::read.csv(characteristics, header = FALSE, colClasses = "character", check.names = FALSE)
   stopifnot(
     "Beyene S16 Table still has its published column headings" =

@@ -437,7 +437,7 @@ library(rtracklayer)
 library(ggplot2)
 source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
-pub_s3e <- file.path(FCGL_REPO, "data/published")
+pub_s3e <- file.path(FCGL_REPO, "data/external")
 ann_s3e <- file.path(pub_s3e, "annotation")
 flank_s3e <- 10000
 
@@ -772,7 +772,7 @@ ggsave(
 
 library(limma)
 
-dir_lerko <- file.path(FCGL_REPO, "data/published/GSE36514")
+dir_lerko <- file.path(FCGL_REPO, "data/external/GSE36514")
 files_lerko <- c(
   GSE36514_series_matrix.txt.gz = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36514/matrix/GSE36514_series_matrix.txt.gz",
   GPL11533.annot.gz = "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL11nnn/GPL11533/annot/GPL11533.annot.gz"

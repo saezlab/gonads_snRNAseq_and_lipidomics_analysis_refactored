@@ -105,7 +105,7 @@ tracked copies, except Tables S9 and S10b (see below).
 efficiency) Table S20b. Table S3c has no other producer than `figure_s3.R`.
 The TFN29 sorted-hepatocyte counts and the Ben-Moshe 2019 CPM table that
 `figure_s22.R` reads for S22C are tracked in `data/RNA/sorted_hepatocytes/tfn29/` and
-`data/published/ben_moshe_2019/` (released with Oskar's agreement, 12 December 2026).
+`data/external/ben_moshe_2019/` (released with Oskar's agreement, 12 December 2026).
 
 Paths not in the map resolve to the local folders (`FCGL_ROOT`, default
 `DO-0012/fcgl_paper/misc/data`; `FCGL_DO_ROOT`, default `DO-0012`). These remain local:

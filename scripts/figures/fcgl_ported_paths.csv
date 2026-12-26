@@ -44,8 +44,8 @@ fcgl_paper/figure_source_data/FigS20A_wnt_hif2a_sex_t.csv,results/current/04_per
 fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv,results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_metabolomics_sex.csv,copy
 fcgl_paper/figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv,results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_zone.csv,copy
 fcgl_paper/figure_source_data/FigS5C_celltype_markers.csv,data/cohorts/fcg/FigS4H_celltype_markers.csv,copy
-fcgl_paper/figure_source_data/GSE36514/GPL11533.annot.gz,data/published/GSE36514/GPL11533.annot.gz,copy
-fcgl_paper/figure_source_data/GSE36514/GSE36514_series_matrix.txt.gz,data/published/GSE36514/GSE36514_series_matrix.txt.gz,copy
+fcgl_paper/figure_source_data/GSE36514/GPL11533.annot.gz,data/external/GSE36514/GPL11533.annot.gz,copy
+fcgl_paper/figure_source_data/GSE36514/GSE36514_series_matrix.txt.gz,data/external/GSE36514/GSE36514_series_matrix.txt.gz,copy
 fcgl_paper/figure_source_data/GSE36514_LERKO_limma.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/lerko_gse36514/GSE36514_LERKO_limma.csv,copy
 fcgl_paper/figure_source_data/S3D_gonad_x_chromosome_hepatocytes.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/figure_script_source_data/S3D_gonad_x_chromosome_hepatocytes.csv,copy
 fcgl_paper/figure_source_data/Supplementary_file_1.xlsx,data/cohorts/cf453/Supplementary_file_1.csv,converted from xlsx
@@ -63,28 +63,28 @@ fcgl_paper/figure_source_data/TableS7_AR_ERa_binding_overlap.csv,results/current
 fcgl_paper/figure_source_data/TableS8_hormone_receptor_expression_by_celltype.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS8_hormone_receptor_expression_by_celltype.csv,copy
 fcgl_paper/figure_source_data/cf453_rewiring_edges.csv,results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv,copy
 fcgl_paper/figure_source_data/genes_Y.csv,data/cohorts/fcg/genes_Y.csv,copy
-fcgl_paper/figure_source_data/published/E-MTAB-805/E-MTAB-805.idf.txt,data/published/E-MTAB-805/E-MTAB-805.idf.txt,copy
-fcgl_paper/figure_source_data/published/E-MTAB-805/E-MTAB-805.sdrf.txt,data/published/E-MTAB-805/E-MTAB-805.sdrf.txt,copy
-fcgl_paper/figure_source_data/published/E-MTAB-805/PROVENANCE.md,data/published/E-MTAB-805/PROVENANCE.md,copy
-fcgl_paper/figure_source_data/published/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz,data/published/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz,copy
-fcgl_paper/figure_source_data/published/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz,data/published/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz,copy
-fcgl_paper/figure_source_data/published/annotation/PROVENANCE.md,data/published/annotation/PROVENANCE.md,copy
-fcgl_paper/figure_source_data/published/annotation/gencode_vM23_genes_mm10.tsv.gz,data/published/annotation/gencode_vM23_genes_mm10.tsv.gz,copy
-fcgl_paper/figure_source_data/published/annotation/mm9ToMm10.over.chain.gz,data/published/annotation/mm9ToMm10.over.chain.gz,copy
-fcgl_paper/figure_source_data/published/beyene_2020/PROVENANCE.md,data/published/beyene_2020/PROVENANCE.md,copy
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s024.xlsx,data/published/beyene_2020/journal.pbio.3000870.s024.csv,converted from xlsx
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s025.xlsx,data/published/beyene_2020/journal.pbio.3000870.s025.csv,converted from xlsx
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s030.csv,data/published/beyene_2020/journal.pbio.3000870.s030.csv,copy
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s034.xlsx,data/published/beyene_2020/journal.pbio.3000870.s034.csv,converted from xlsx
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s035.xlsx,data/published/beyene_2020/journal.pbio.3000870.s035.csv,converted from xlsx
-fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s037.xlsx,data/published/beyene_2020/journal.pbio.3000870.s037__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
-fcgl_paper/figure_source_data/published/soares_2017/PROVENANCE.md,data/published/soares_2017/PROVENANCE.md,copy
-fcgl_paper/figure_source_data/published/soares_2017/derived/soares2017_fig5_digitised.csv,data/published/soares_2017/derived/soares2017_fig5_digitised.csv,copy
-fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM1_ESM.xlsx,data/published/surma_2021/41598_2021_98702_MOESM1_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
-fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM2_ESM.xlsx,data/published/surma_2021/41598_2021_98702_MOESM2_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
-fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM3_ESM.xlsx,data/published/surma_2021/41598_2021_98702_MOESM3_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
-fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM4_ESM.xlsx,data/published/surma_2021/41598_2021_98702_MOESM4_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
-fcgl_paper/figure_source_data/published/surma_2021/PROVENANCE.md,data/published/surma_2021/PROVENANCE.md,copy
+fcgl_paper/figure_source_data/published/E-MTAB-805/E-MTAB-805.idf.txt,data/external/E-MTAB-805/E-MTAB-805.idf.txt,copy
+fcgl_paper/figure_source_data/published/E-MTAB-805/E-MTAB-805.sdrf.txt,data/external/E-MTAB-805/E-MTAB-805.sdrf.txt,copy
+fcgl_paper/figure_source_data/published/E-MTAB-805/PROVENANCE.md,data/external/E-MTAB-805/PROVENANCE.md,copy
+fcgl_paper/figure_source_data/published/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz,data/external/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz,copy
+fcgl_paper/figure_source_data/published/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz,data/external/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz,copy
+fcgl_paper/figure_source_data/published/annotation/PROVENANCE.md,data/external/annotation/PROVENANCE.md,copy
+fcgl_paper/figure_source_data/published/annotation/gencode_vM23_genes_mm10.tsv.gz,data/external/annotation/gencode_vM23_genes_mm10.tsv.gz,copy
+fcgl_paper/figure_source_data/published/annotation/mm9ToMm10.over.chain.gz,data/external/annotation/mm9ToMm10.over.chain.gz,copy
+fcgl_paper/figure_source_data/published/beyene_2020/PROVENANCE.md,data/external/beyene_2020/PROVENANCE.md,copy
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s024.xlsx,data/external/beyene_2020/journal.pbio.3000870.s024.csv,converted from xlsx
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s025.xlsx,data/external/beyene_2020/journal.pbio.3000870.s025.csv,converted from xlsx
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s030.csv,data/external/beyene_2020/journal.pbio.3000870.s030.csv,copy
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s034.xlsx,data/external/beyene_2020/journal.pbio.3000870.s034.csv,converted from xlsx
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s035.xlsx,data/external/beyene_2020/journal.pbio.3000870.s035.csv,converted from xlsx
+fcgl_paper/figure_source_data/published/beyene_2020/journal.pbio.3000870.s037.xlsx,data/external/beyene_2020/journal.pbio.3000870.s037__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
+fcgl_paper/figure_source_data/published/soares_2017/PROVENANCE.md,data/external/soares_2017/PROVENANCE.md,copy
+fcgl_paper/figure_source_data/published/soares_2017/derived/soares2017_fig5_digitised.csv,data/external/soares_2017/derived/soares2017_fig5_digitised.csv,copy
+fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM1_ESM.xlsx,data/external/surma_2021/41598_2021_98702_MOESM1_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
+fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM2_ESM.xlsx,data/external/surma_2021/41598_2021_98702_MOESM2_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
+fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM3_ESM.xlsx,data/external/surma_2021/41598_2021_98702_MOESM3_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
+fcgl_paper/figure_source_data/published/surma_2021/41598_2021_98702_MOESM4_ESM.xlsx,data/external/surma_2021/41598_2021_98702_MOESM4_ESM__<sheet>.csv,"converted from xlsx, one CSV per sheet (<sheet> = sheet name with spaces as underscores)"
+fcgl_paper/figure_source_data/published/surma_2021/PROVENANCE.md,data/external/surma_2021/PROVENANCE.md,copy
 fcgl_paper/figure_source_data/salmon.merged.gene_counts_length_scaled_csb334.tsv,data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv,copy
 fcgl_paper/figure_source_data/salmon.merged.gene_counts_length_scaled_csb335.tsv,data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv,copy
 fcgl_paper/figure_source_data/salmon.merged.gene_counts_length_scaled_csb336.tsv,data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv,copy
@@ -118,11 +118,11 @@ fcgl_paper/gdx_sci/zonation_assignment_comparison/B3_group_zonation_overlap.csv,
 fcgl_paper/gdx_sci/zonation_assignment_comparison/sessionInfo.txt,results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/gdx/sessionInfo.txt,copy
 fcgl_paper/gdx_sci/zonation_score_marker_detection.csv,data/cohorts/gdx/zonation_score_marker_detection.csv,copy
 fcgl_paper/gdx_sci/zonation_score_per_nucleus.csv.gz,data/cohorts/gdx/zonation_score_per_nucleus.csv.gz,copy
-fcgl_paper/human/rahman/human_rahman_cells.csv.gz,data/published/GSE210077/human_rahman_cells.csv.gz,copy
-fcgl_paper/human/rahman/human_rahman_fitted_donors.csv,data/published/GSE210077/human_rahman_fitted_donors.csv,copy
+fcgl_paper/human/rahman/human_rahman_cells.csv.gz,data/external/GSE210077/human_rahman_cells.csv.gz,copy
+fcgl_paper/human/rahman/human_rahman_fitted_donors.csv,data/external/GSE210077/human_rahman_fitted_donors.csv,copy
 fcgl_paper/human/rahman/human_rahman_limma_all_contrasts_age_gt50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv,copy
 fcgl_paper/human/rahman/human_rahman_limma_all_contrasts_age_le50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv,copy
-fcgl_paper/human/rahman/human_rahman_marker_detection.csv,data/published/GSE210077/human_rahman_marker_detection.csv,copy
+fcgl_paper/human/rahman/human_rahman_marker_detection.csv,data/external/GSE210077/human_rahman_marker_detection.csv,copy
 fcgl_paper/human/rahman/human_rahman_mouse_human_sexbias_age_le50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv,copy
 fcgl_paper/human/rahman/human_rahman_mousehuman_sex_in_pc_age_gt50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_gt50_min20.csv,copy
 fcgl_paper/human/rahman/human_rahman_mousehuman_sex_in_pc_age_le50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_le50_min20.csv,copy
@@ -130,9 +130,9 @@ fcgl_paper/human/rahman/human_rahman_mousehuman_sex_in_pp_age_gt50_min20.csv,res
 fcgl_paper/human/rahman/human_rahman_mousehuman_sex_in_pp_age_le50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_le50_min20.csv,copy
 fcgl_paper/human/rahman/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv,copy
 fcgl_paper/human/rahman/human_rahman_mousehuman_sex_overall_age_le50_min20.csv,results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv,copy
-fcgl_paper/human/rahman/human_rahman_orthologs_resolved.csv,data/published/GSE210077/human_rahman_orthologs_resolved.csv,copy
-fcgl_paper/human/rahman/human_rahman_run_summary.csv,data/published/GSE210077/human_rahman_run_summary.csv,copy
-fcgl_paper/human/rahman/human_rahman_samples.csv,data/published/GSE210077/human_rahman_samples.csv,copy
+fcgl_paper/human/rahman/human_rahman_orthologs_resolved.csv,data/external/GSE210077/human_rahman_orthologs_resolved.csv,copy
+fcgl_paper/human/rahman/human_rahman_run_summary.csv,data/external/GSE210077/human_rahman_run_summary.csv,copy
+fcgl_paper/human/rahman/human_rahman_samples.csv,data/external/GSE210077/human_rahman_samples.csv,copy
 fcgl_paper/maldimsi/expt2_analysed_extra_plot_var_20260518-1.csv,data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv,copy
 fcgl_paper/maldimsi/expt2_analysed_extra_plot_var_20260518-1_top_points_by_quadrant_for_labeling.csv,data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1_top_points_by_quadrant_for_labeling.csv,copy
 fcgl_paper/maldimsi/top_points_by_quadrant_for_labeling.csv,data/maldi_msi/expt2/derived/top_points_by_quadrant_for_labeling.csv,copy
@@ -197,4 +197,4 @@ fcgl_paper/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1_neg
 fcgl_paper/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1_neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt,data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt,already tracked (byte-identical to the member of spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1.tar > 20261106_Lipidomics_Hepatocytes_Exp1_neg.zip)
 fcgl_paper/spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1_neg/Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt,data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/neg/Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt,already tracked (byte-identical to the member of spatial_sorting_metabolomics/20261106_Lipidomics_Hepatocytes_Exp1.tar > 20261106_Lipidomics_Hepatocytes_Exp1_neg.zip)
 oskar/TFN29_RNASEQ/results/results_nextflow/star_salmon/salmon.merged.gene_counts_length_scaled.tsv,data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv,copy
-oskar/TFN27_RNASEQ/data/reference/BenMoshe2019_SuppTable2_cpm.csv,data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv,copy
+oskar/TFN27_RNASEQ/data/reference/BenMoshe2019_SuppTable2_cpm.csv,data/external/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv,copy

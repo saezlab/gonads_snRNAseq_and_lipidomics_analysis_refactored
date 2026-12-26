@@ -6,7 +6,7 @@
 "D5","design","human SAF-graded samples in the primary set",40,NA,NA,NA,40,"40 distinct patients; repeated measures absent"
 "D6","design","human genes retained by filterByExpr",20323,NA,NA,NA,20323,""
 "H1","human","genes with a steatosis slope at BH q <= 0.05",0,NA,NA,NA,20323,"log2 per SAF steatosis grade"
-"O1","orthologues","one-to-one mouse-human orthologue pairs",16515,NA,NA,NA,16515,"babelgene/homologene resolution shipped in data/published/GSE210077"
+"O1","orthologues","one-to-one mouse-human orthologue pairs",16515,NA,NA,NA,16515,"babelgene/homologene resolution shipped in data/external/GSE210077"
 "A1","anchors","Figure 6 anchor selections",357,NA,NA,NA,357,"299 of 357 retained"
 "A2","anchors","unique Figure 6 anchor genes",312,NA,NA,NA,312,""
 "A3","anchors","unique genes drawn in Figure 7H",35,NA,NA,NA,35,""

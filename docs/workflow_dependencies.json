@@ -4438,7 +4438,7 @@
             "data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv",
             "data/cohorts/p14/sex_assignment.csv",
             "data/cohorts/ploidy_sorted/sex_assignment.csv",
-            "data/published/GSE210077/human_rahman_fitted_donors.csv",
+            "data/external/GSE210077/human_rahman_fitted_donors.csv",
             "data/metabolomics/xx_vs_xo_20260619/raw/neg/Normalized_TIC/Normalized-TIC_curated.txt",
             "data/metabolomics/xx_vs_xo_20260619/raw/pos/Normalized_TIC/Normalized-TIC_curated.txt",
             "data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv",
@@ -4754,7 +4754,7 @@
         {
           "name": "human_rahman_fitted_donors.csv",
           "paths": [
-            "data/published/GSE210077/human_rahman_fitted_donors.csv"
+            "data/external/GSE210077/human_rahman_fitted_donors.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -8870,7 +8870,7 @@
         {
           "name": "eLife 91367 Supplementary File 1A DHS reference set",
           "paths": [
-            "data/published/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz"
+            "data/external/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz"
           ],
           "producer": "external",
           "mode": "all",
@@ -8922,8 +8922,8 @@
         {
           "name": "GENCODE vM23 gene models and mm9 to mm10 chain",
           "paths": [
-            "data/published/annotation/gencode_vM23_genes_mm10.tsv.gz",
-            "data/published/annotation/mm9ToMm10.over.chain.gz"
+            "data/external/annotation/gencode_vM23_genes_mm10.tsv.gz",
+            "data/external/annotation/mm9ToMm10.over.chain.gz"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8971,8 +8971,8 @@
         {
           "name": "Public input slice",
           "paths": [
-            "data/published/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz",
-            "data/published/rampersaud_2023/README.md"
+            "data/external/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz",
+            "data/external/rampersaud_2023/README.md"
           ],
           "mode": "--public"
         },
@@ -9018,7 +9018,7 @@
       "evidence": [
         "scripts/workflows/46_waxman_dhs_sex_chromatin.R",
         "docs/workflow_plans/46_waxman_dhs_sex_chromatin.md",
-        "data/published/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz",
+        "data/external/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz",
         "results/revision_controls/task11_waxman_dhs/SECTION.md",
         "results/revision_controls/task11_waxman_dhs/all_statistics.csv",
         "results/revision_controls/task11_waxman_dhs/decision_rule.csv",
@@ -9040,12 +9040,12 @@
       "plan": "docs/workflow_plans/47_human_fig6_support.md",
       "purpose": "Asks whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. Three primaries, each with its decision rule fixed before any estimate: the mouse diet-by-sex anchor genes, the sex-polarised zonation gene set, and the lipid-class direction. The analysis exists to let the manuscript state plainly what human data do and do not support.",
       "status": "Executable; verified run 19 December 2026 and independently recomputed from its own tables. NEGATIVE: 0 of 3 primaries supported. 202 anchors, Spearman rho 0.127 on log2 fold change, sign concordance 113/202 (0.56) against 0.4905 in 12,423 background genes; 16 lipid classes, rho 0.221, 8/16 signs agreeing; the zonation set only modestly enriched (p = 0.0253). Not a power failure: the same data give 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis (minimum q 0.0568 over 20,323 genes). No human claim is made in the manuscript; the result is reported in the reviewer letter.",
-      "overwrite": "Writes only into --output and the two committed slice directories data/published/GSE202379/ and data/published/ST000915/; creates them if absent. Reads the download directory and every repository input read-only.",
+      "overwrite": "Writes only into --output and the two committed slice directories data/external/GSE202379/ and data/external/ST000915/; creates them if absent. Reads the download directory and every repository input read-only.",
       "inputs": [
         {
           "name": "Human liver single-nucleus RNA-seq across the steatotic liver disease spectrum (GSE202379)",
           "paths": [
-            "data/published/GSE202379/"
+            "data/external/GSE202379/"
           ],
           "producer": "external",
           "mode": "all",
@@ -9055,7 +9055,7 @@
         {
           "name": "Human liver lipidomics across the steatotic liver disease spectrum (ST000915)",
           "paths": [
-            "data/published/ST000915/"
+            "data/external/ST000915/"
           ],
           "producer": "external",
           "mode": "all",

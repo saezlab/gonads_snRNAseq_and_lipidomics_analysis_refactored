@@ -436,7 +436,7 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
                       conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
 
 # ---------------------------------------------------------------- human and published data
-hd = rd("data/published/GSE210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
+hd = rd("data/external/GSE210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
 led = rd("support/human_gse210077_donors.csv", "GSE210077 public donor ledger")
 le = Counter(r["sex"] for r in hd if r["fitted_age_le50_min20"] == "TRUE")
 gt = Counter(r["sex"] for r in hd if r["fitted_age_gt50_min20"] == "TRUE")
@@ -446,7 +446,7 @@ C["HUMAN"] = dict(ds="Human liver snRNA-seq, Rahman et al. 2026 (GEO GSE210077)"
                   unit="donors", n=f"age <=50: female {le['female']}, male {le['male']}; age >50: female {gt['female']}, male {gt['male']}",
                   total=str(len(al)),
                   ex=f"{len(led)} GEO records, {len(hd)} metadata-eligible; excluded: " + "; ".join(exd) + ". Donor-zone profiles need >=20 zoned hepatocytes.",
-                  conf=V, ev="data/published/GSE210077/human_rahman_fitted_donors.csv; support/human_gse210077_donors.csv")
+                  conf=V, ev="data/external/GSE210077/human_rahman_fitted_donors.csv; support/human_gse210077_donors.csv")
 gh = rd("docs/provenance/gh_stat5_public_tables.csv", "GH/STAT5 public GEO tables (Workflow 25)")
 C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict.fromkeys(r["accession"] for r in gh)) +
                   " (Hao and Waxman 2021; Connerney et al. 2017; Lau-Corona et al. 2022)",
@@ -457,13 +457,13 @@ C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict
                   ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md; GEO series records GSE93381 and GSE93379 (overall design)")
 C["PLASMA"] = dict(ds="Published human plasma lipidomes: AusDiab and Busselton (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
                    unit="lipid species (matched); participants (published)", n="270 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
-                   total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/published/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/published/beyene_2020/PROVENANCE.md")
+                   total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/external/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/external/beyene_2020/PROVENANCE.md")
 C["PUBMOUSE"] = dict(ds="Published mouse liver lipidomes: Soares et al. 2017 (digitised Fig 5) and Surma et al. 2021 (Suppl. Data 1)", pl="Published lipidomics",
                      unit="mice (published)", n="Soares male 10, female 10 (cohort; no separate n is given for the LC-MS); Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares 20; Surma 23",
-                     ex="Soares no animal exclusion stated; species below 1% of the class signal in both sexes not considered by the authors; Surma none (all 23 liver samples used)", conf=D, ev="data/published/soares_2017/PROVENANCE.md; docs/workflow_plans/19_manuscript_cohort_panels.md")
+                     ex="Soares no animal exclusion stated; species below 1% of the class signal in both sexes not considered by the authors; Surma none (all 23 liver samples used)", conf=D, ev="data/external/soares_2017/PROVENANCE.md; docs/workflow_plans/19_manuscript_cohort_panels.md")
 C["CHIP"] = dict(ds="Published AR and ERalpha liver ChIP-seq (Li et al. 2012; E-MTAB-805, GLITR peaks)", pl="ChIP-seq (public)", unit="ChIP-seq peak sets",
                  n="one library per receptor: AR, untreated male; ERalpha, untreated female (number of mice not deposited)", total="2 libraries",
-                  ex="Other libraries of the series not used", conf=D, ev="data/published/E-MTAB-805/E-MTAB-805.sdrf.txt; Workflow 19 --cohort=binding inputs")
+                  ex="Other libraries of the series not used", conf=D, ev="data/external/E-MTAB-805/E-MTAB-805.sdrf.txt; Workflow 19 --cohort=binding inputs")
 C["BENMOSHE"] = dict(ds="Ben-Moshe et al. 2019 FACS-sorted zonal hepatocytes (reference)", pl="Bulk RNA-seq of 8 FACS gates (public)", unit="mice (published)",
                      n="5 reference mice (gates 1-4 PC, 5-8 PP)", total="5", ex="None (all 40 samples, 5 mice x 8 gates, used)", conf=D, ev="docs/workflow_plans/19_manuscript_cohort_panels.md")
 

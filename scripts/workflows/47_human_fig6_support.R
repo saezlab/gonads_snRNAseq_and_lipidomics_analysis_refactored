@@ -16,8 +16,8 @@
 #
 # Stages
 #   --stage=inventory  write results/revision_controls/task14_human_fig6/input_inventory.csv
-#   --stage=slice      write the committed public slice under data/published/GSE202379/
-#                      and data/published/ST000915/
+#   --stage=slice      write the committed public slice under data/external/GSE202379/
+#                      and data/external/ST000915/
 #   --stage=analysis   run the prespecified analysis from the slice and the repository
 #   --stage=all        (default) all three in order
 #
@@ -34,7 +34,7 @@
 #                      and sessionInfo.txt. Relative paths are taken from the repository
 #                      root. Default, unchanged: results/revision_controls/task14_human_fig6.
 #                      It does NOT move the committed public slice, which stays in
-#                      data/published/GSE202379/ and data/published/ST000915/ because it
+#                      data/external/GSE202379/ and data/external/ST000915/ because it
 #                      is tracked input data rather than a result. Use it to verify a run without overwriting
 #                      the promoted folder.
 #   --stage=prepare    read the GSE202379 Seurat object and flatten it to
@@ -78,9 +78,9 @@ out_rel <- path.expand(arg_value("output", "results/revision_controls/task14_hum
 out_dir <- if (startsWith(out_rel, "/")) out_rel else file.path(repo_root, out_rel)
 tab_dir <- file.path(out_dir, "tables")
 panel_dir <- file.path(out_dir, "panels")
-# One directory per source dataset, as data/published/ is organised by source.
-slice_dir_rna <- file.path(repo_root, "data/published/GSE202379")
-slice_dir_lipid <- file.path(repo_root, "data/published/ST000915")
+# One directory per source dataset, as data/external/ is organised by source.
+slice_dir_rna <- file.path(repo_root, "data/external/GSE202379")
+slice_dir_lipid <- file.path(repo_root, "data/external/ST000915")
 slice_dirs <- c(slice_dir_rna, slice_dir_lipid)
 for (d in c(out_dir, tab_dir, panel_dir, slice_dirs)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 
@@ -249,7 +249,7 @@ inventory_rows <- function() {
       "the zonation programme tested along the human steatosis axis"),
     R("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv",
       "the 20,123-gene background for that selection", "yes", "background for the competitive set test"),
-    R("data/published/GSE210077/human_rahman_orthologs_resolved.csv",
+    R("data/external/GSE210077/human_rahman_orthologs_resolved.csv",
       "mouse-human orthologue resolution (babelgene, one-to-one)", "yes",
       "the repository's existing orthologue mapping; no new mapping source is introduced"),
     R("scripts/core/lipid_classes.R", "the single lipid-class vocabulary", "yes", "class harmonisation on both sides"),
@@ -277,7 +277,7 @@ if (stage == "inventory") quit(status = 0)
 
 # ================================================================ 2. SLICE ===
 # Build the committed public slice. Everything quotable downstream reads from
-# data/published/GSE202379/ and data/published/ST000915/, never from the download
+# data/external/GSE202379/ and data/external/ST000915/, never from the download
 # directory.
 
 parse_mwtab <- function(path) {
@@ -561,12 +561,12 @@ stage_analysis <- function() {
            sum(hum$table$q <= 0.05), n = hum$n_genes, note = "log2 per SAF steatosis grade")
 
   ## ---- 3.3 orthologues ----------------------------------------------------
-  ort <- utils::read.csv(file.path(repo_root, "data/published/GSE210077/human_rahman_orthologs_resolved.csv"))
+  ort <- utils::read.csv(file.path(repo_root, "data/external/GSE210077/human_rahman_orthologs_resolved.csv"))
   o1 <- ort[ort$n_human == 1, c("mouse", "human", "method")]
   o1 <- o1[!(o1$human %in% o1$human[duplicated(o1$human)]), ]
   o1 <- o1[!duplicated(o1$mouse), ]
   add_stat("O1", "orthologues", "one-to-one mouse-human orthologue pairs", nrow(o1), n = nrow(o1),
-           note = "babelgene/homologene resolution shipped in data/published/GSE210077")
+           note = "babelgene/homologene resolution shipped in data/external/GSE210077")
 
   anchors <- utils::read.csv(file.path(repo_root,
     "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv"))

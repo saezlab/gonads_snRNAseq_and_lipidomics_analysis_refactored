@@ -146,7 +146,7 @@ Left empty or unstated in part (a), not filled in:
 | siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `data/metabolomics/lipidomics_20250423transfections.csv`; `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`; `data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv` |
 | Western diet CF453 (28) | Workflow 14 `cf453_models/tables/metadata.csv` |
 | Sorted 2n and 4n nuclei (8 of the CF453 standard-diet mice, Figure S19E) | `data/cohorts/ploidy_sorted/sex_assignment.csv`; Workflow 29 `zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv` |
-| Human snRNA-seq (35 donors) | `data/published/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
+| Human snRNA-seq (35 donors) | `data/external/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
 | *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
 | Enzyme counts in the descriptions of Figures 3B and 3C | rows of Workflow 26 `enzyme_panel/source_data/FigureS11A.csv` and `FigureS11B.csv` |

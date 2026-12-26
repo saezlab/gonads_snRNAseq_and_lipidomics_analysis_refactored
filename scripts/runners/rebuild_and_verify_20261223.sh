@@ -19,7 +19,7 @@
 #   RUNRECORD only session info, a recorded path or a date differs (every re-run moves these)
 #
 # c22, valgenes and wf47 write into the checkout whatever --output says (c22 and valgenes have
-# no such flag; wf47's --output moves its own results but not the tracked data/published slices).
+# no such flag; wf47's --output moves its own results but not the tracked data/external slices).
 # They need a clean working tree: the script keeps what they wrote in the run folder, then
 # restores every tracked file.
 W=$(cd "$(dirname "$0")/../.." && pwd); cd "$W" || exit 1
@@ -71,7 +71,7 @@ run_step() {
     # --prep-dir is where 47 READS the flattened GSE202379 tables, not where it writes;
     # pointing it at the empty run folder stopped stage=slice. The default prep dir is
     # right, and the step stays in-place so the comparison below sees everything it
-    # rewrites, the data/published slices included. (47 now also takes --output=DIR, which
+    # rewrites, the data/external slices included. (47 now also takes --output=DIR, which
     # moves its own results but not that slice.)
     wf47)     $RS scripts/workflows/47_human_fig6_support.R --stage=all ;;
     wf19c453) $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
@@ -129,7 +129,7 @@ dest_of() {
 # valgenes (figure_6.R) has no argument parsing at all and writes its validated-gene tables
 # into results/current/06_*/fig6_validated_genes (its panels go to the local, non-repository
 # panel folder named by FCGL_ROOT, which this comparison therefore does not see), and
-# 47_human_fig6_support.R writes the data/published/GSE202379 and data/published/ST000915 slices into the repository
+# 47_human_fig6_support.R writes the data/external/GSE202379 and data/external/ST000915 slices into the repository
 # whatever --output says. Verifying them still must
 # not promote anything, so git is the safety net: the tree has to be clean, everything the step
 # writes is copied into the run folder, and the checkout is then put back exactly as it was.

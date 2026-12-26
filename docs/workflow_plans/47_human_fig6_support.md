@@ -8,7 +8,7 @@ decision.
 
 Entry: `scripts/workflows/47_human_fig6_support.R`.
 Output root: `results/revision_controls/task14_human_fig6/`.
-Committed public slices: `data/published/GSE202379/` and `data/published/ST000915/`.
+Committed public slices: `data/external/GSE202379/` and `data/external/ST000915/`.
 
 ## 1. Question
 
@@ -134,7 +134,7 @@ sides.
 
 ### 3.5 Orthologues
 
-`data/published/GSE210077/human_rahman_orthologs_resolved.csv`, the repository's
+`data/external/GSE210077/human_rahman_orthologs_resolved.csv`, the repository's
 existing babelgene one-to-one mouse–human resolution. Only rows with a
 one-to-one mapping are used. No new mapping source is introduced. The number of
 Figure 6 anchors that map, and the number that are also measured in GSE202379,

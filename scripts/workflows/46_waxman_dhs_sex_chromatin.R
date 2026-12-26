@@ -16,7 +16,7 @@
 #   Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
 #     [--output=results/revision_controls/task11_waxman_dhs] \
 #     [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
-#     [--public=data/published/rampersaud_2023] \
+#     [--public=data/external/rampersaud_2023] \
 #     [--downloads=~/public_data_downloads/task11_waxman_dhs] \
 #     [--stage=all|inventory] [--flank=10000]
 #
@@ -51,7 +51,7 @@ OUT <- opt("output", OUT_DEFAULT)
 # With another --output, the public slice and the Table S32 sheets go below it too, so that a trial
 # run leaves the tracked files alone. --public and --supptable still override.
 beside <- function(default, name) if (sub("/+$", "", OUT) == OUT_DEFAULT) default else file.path(OUT, name)
-PUB <- opt("public", beside("data/published/rampersaud_2023", "public"))
+PUB <- opt("public", beside("data/external/rampersaud_2023", "public"))
 DL <- path.expand(opt("downloads", "~/public_data_downloads/task11_waxman_dhs"))
 STAGE <- opt("stage", "all")
 # The two supplementary-table sheets this workflow contributes to Table S32, which
@@ -89,8 +89,8 @@ P_S7 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplemen
 P_S13ALL <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv"
 P_S13SEL <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
 P_PANEL <- "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
-P_GENES <- "data/published/annotation/gencode_vM23_genes_mm10.tsv.gz"
-P_CHAIN <- "data/published/annotation/mm9ToMm10.over.chain.gz"
+P_GENES <- "data/external/annotation/gencode_vM23_genes_mm10.tsv.gz"
+P_CHAIN <- "data/external/annotation/mm9ToMm10.over.chain.gz"
 
 need(P_S7, "gene universe (20,123 hepatocyte pseudobulk genes), gonadal-sex limma t and FDR, the GENCODE match flag, and the tracked AR / ERalpha site flags used for the head-to-head", "repository (tracked)")
 need(P_S13ALL, "all-gene zonation t statistics: portal_vs_Central, testes_vs_ova and the zone-by-sex contrasts", "repository (tracked)")

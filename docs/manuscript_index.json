@@ -278,14 +278,14 @@
       "workflows": [
         "03"
       ],
-      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19. Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_1i_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 1. The mouse counts (43 mice, 1,069 lipid species) come from the Four Core Genotypes lipidome through fcg_lipidome_reference(), which also checks it against the released Workflow 03 contrast; the 563 human species from Beyene et al. 2020's S5 Table; and the 21 classes and 270 sum compositions from the released Table S3b. The donor count is 14,546: AusDiab n = 10,339 plus Busselton n = 4,207, the samples of Beyene et al. 2020's sex-versus-lipid model (its Fig. 1/2 legends), as both Google Docs quote it and as data/published/beyene_2020/PROVENANCE.md records it. It is not 14,831, which adds the characterised Busselton participants of the S16 Table (1,976 men + 2,516 women = 4,492) instead of the analysed ones; FCGL_Fig1.ai printed 14,831 until James corrected it by hand on 24 December 2026. The script reads the two counts from data/published/beyene_2020/cohort_model_n.csv and checks the characterised ones against the S16 Table, so the panel cannot print 14,831 again. Its type was 6 pt in the artwork, under the paper's 7 pt floor; the script draws the whole schematic at 7/6 of the artwork's size, so the link page is 109 x 163 pt rather than 95 x 142 pt and has to be repositioned once.",
+      "note": "The design links the Workflow 03 mouse liver contrast to the published plasma effects matched in Workflow 19. Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_1i_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 1. The mouse counts (43 mice, 1,069 lipid species) come from the Four Core Genotypes lipidome through fcg_lipidome_reference(), which also checks it against the released Workflow 03 contrast; the 563 human species from Beyene et al. 2020's S5 Table; and the 21 classes and 270 sum compositions from the released Table S3b. The donor count is 14,546: AusDiab n = 10,339 plus Busselton n = 4,207, the samples of Beyene et al. 2020's sex-versus-lipid model (its Fig. 1/2 legends), as both Google Docs quote it and as data/external/beyene_2020/PROVENANCE.md records it. It is not 14,831, which adds the characterised Busselton participants of the S16 Table (1,976 men + 2,516 women = 4,492) instead of the analysed ones; FCGL_Fig1.ai printed 14,831 until James corrected it by hand on 24 December 2026. The script reads the two counts from data/external/beyene_2020/cohort_model_n.csv and checks the characterised ones against the S16 Table, so the panel cannot print 14,831 again. Its type was 6 pt in the artwork, under the paper's 7 pt floor; the script draws the whole schematic at 7/6 of the artwork's size, so the link page is 109 x 163 pt rather than 95 x 142 pt and has to be repositioned once.",
       "producer": "19",
       "assets": [
         "scripts/reports/figure_1i_design_schematic.R",
         "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s024.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s035.csv",
-        "data/published/beyene_2020/cohort_model_n.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s035.csv",
+        "data/external/beyene_2020/cohort_model_n.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv"
       ]
     },
@@ -307,8 +307,8 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_plasma.R",
-        "data/published/beyene_2020/journal.pbio.3000870.s024.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
         "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv",
@@ -337,8 +337,8 @@
       "assets": [
         "scripts/reports/sphingolipid_chain_length_panels.R",
         "scripts/reports/cohort_panels_plasma.R",
-        "data/published/beyene_2020/journal.pbio.3000870.s024.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
         "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv",
@@ -514,10 +514,10 @@
         "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas/FigureS5A_per_mouse.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/sample_celltype_design.csv",
-        "data/published/GSE210077/human_rahman_cells.csv.gz",
-        "data/published/GSE210077/human_rahman_fitted_donors.csv",
-        "data/published/GSE210077/human_rahman_orthologs_resolved.csv",
-        "data/published/GSE210077/human_rahman_run_summary.csv",
+        "data/external/GSE210077/human_rahman_cells.csv.gz",
+        "data/external/GSE210077/human_rahman_fitted_donors.csv",
+        "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
+        "data/external/GSE210077/human_rahman_run_summary.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_matched_gene_statistics.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/tval_full_df.csv"
       ]
@@ -541,8 +541,8 @@
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "data/published/GSE210077/human_rahman_fitted_donors.csv",
-        "data/published/GSE210077/human_rahman_orthologs_resolved.csv",
+        "data/external/GSE210077/human_rahman_fitted_donors.csv",
+        "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
@@ -1606,8 +1606,8 @@
       "assets": [
         "scripts/reports/cohort_panels_mouse.R",
         "scripts/reports/digitize_soares_figure5.py",
-        "data/published/surma_2021/41598_2021_98702_MOESM1_ESM__Lipidomes.csv",
-        "data/published/soares_2017/derived/soares2017_fig5_digitised.csv",
+        "data/external/surma_2021/41598_2021_98702_MOESM1_ESM__Lipidomes.csv",
+        "data/external/soares_2017/derived/soares2017_fig5_digitised.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3a_published_lipidome_comparison.csv"
       ],
       "note": "Workflow 19 matches the FCG liver effects to Soares Figure 5 vector-derived means and diet- and strain-adjusted effects refitted from Surma Supplementary Data 1."
@@ -1654,8 +1654,8 @@
       "assets": [
         "scripts/reports/cohort_panels_plasma.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s024.csv",
-        "data/published/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
       "note": "Displays the two species-level comparisons, sphingomyelins with one total double bond, and class means and direction agreement from the matched Table S3b."
     },
@@ -1944,9 +1944,9 @@
       "assets": [
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/hepa_gonad_signature.csv",
-        "data/published/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz",
-        "data/published/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz",
-        "data/published/annotation/gencode_vM23_genes_mm10.tsv.gz",
+        "data/external/E-MTAB-805/kkzl_183_3_rd_v_pool_1_glitr.gz",
+        "data/external/E-MTAB-805/kkzl_183_1_rd_v_pool_p5_glitr.gz",
+        "data/external/annotation/gencode_vM23_genes_mm10.tsv.gz",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/figure_script_source_data/TableS7_AR_ERa_binding_overlap_figure_s7.csv"
       ],
       "note": "Wild-type liver ChIP peaks from E-MTAB-805 were lifted to mm10 and intersected with GENCODE M23 gene bodies plus 10 kb flanks. Fisher tests compare sex-biased subsets with the other expression-tested, annotation-matched genes."
@@ -2105,8 +2105,8 @@
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "data/published/GSE210077/human_rahman_fitted_donors.csv",
-        "data/published/GSE210077/human_rahman_orthologs_resolved.csv",
+        "data/external/GSE210077/human_rahman_fitted_donors.csv",
+        "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
@@ -2134,8 +2134,8 @@
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
-        "data/published/GSE210077/human_rahman_cells.csv.gz",
-        "data/published/GSE210077/human_rahman_marker_detection.csv",
+        "data/external/GSE210077/human_rahman_cells.csv.gz",
+        "data/external/GSE210077/human_rahman_marker_detection.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_le50_min20.csv",
@@ -2893,7 +2893,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS22C_sorted_hepatocyte_metabolomics_sex.csv",
         "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/RawData/RawData_curated_raw.txt",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
-        "data/published/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
+        "data/external/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
       ],
       "note": "Workflow 19 replays the 34 marker genes and Ben-Moshe FACS comparison from the executed TFN29 RNA fit. The TFN29 counts and the Ben-Moshe 2019 CPM table behind that fit are tracked (figure_s22.R reads them). The paired metabolite panel uses ten mice and the local negative-ion raw-area archive."
     },
@@ -3704,8 +3704,8 @@
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
-        "data/published/GSE210077/human_rahman_fitted_donors.csv",
-        "data/published/GSE210077/human_rahman_orthologs_resolved.csv",
+        "data/external/GSE210077/human_rahman_fitted_donors.csv",
+        "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",

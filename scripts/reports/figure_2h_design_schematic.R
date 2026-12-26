@@ -107,8 +107,8 @@ fig2h_mouse <- function(nuclei = "data/cohorts/fcg/zonation_score_per_nucleus.cs
 # covers must be exactly the fitted roster, which is where the 35 comes from (36 eligible donors, less
 # Liver-9, which failed nucleus QC). The drawn hepatocyte count is the hepatocyte call itself and not
 # the per-donor zone counts, which come to 119,200: eighteen hepatocyte nuclei have no zone.
-fig2h_human <- function(cells = "data/published/GSE210077/human_rahman_cells.csv.gz",
-                        donors = "data/published/GSE210077/human_rahman_fitted_donors.csv") {
+fig2h_human <- function(cells = "data/external/GSE210077/human_rahman_cells.csv.gz",
+                        donors = "data/external/GSE210077/human_rahman_fitted_donors.csv") {
   d <- utils::read.csv(donors, stringsAsFactors = FALSE)
   msp_require(d, c("gsm", "title", "sex", "n_nuclei_post_qc", "fitted_all_ages_min20"), "gsm")
   fitted <- d[d$fitted_all_ages_min20, ]
@@ -136,10 +136,10 @@ fig2h_human <- function(cells = "data/published/GSE210077/human_rahman_cells.csv
 # a band the fits never used.
 fig2h_match <- function(statistics = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                           "supplementary_tables/TableS14_matched_gene_statistics.csv")),
-                        orthologs = "data/published/GSE210077/human_rahman_orthologs_resolved.csv",
+                        orthologs = "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
                         mouse_t = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                           "pseudobulk/tval_full_df.csv")),
-                        runs = "data/published/GSE210077/human_rahman_run_summary.csv") {
+                        runs = "data/external/GSE210077/human_rahman_run_summary.csv") {
   s <- utils::read.csv(statistics, stringsAsFactors = FALSE)
   msp_require(s, c("run", "mouse", "human", "mouse_t", "human_t", "contrast"), c("run", "mouse", "contrast"))
   o <- utils::read.csv(orthologs, stringsAsFactors = FALSE)

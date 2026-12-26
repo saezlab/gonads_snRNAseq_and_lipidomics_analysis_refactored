@@ -50,7 +50,7 @@ used, none missing. The substantive skips:
   expected; the mwTab files were fetched from `study_textformat_view.php` with an
   explicit `ANALYSIS_ID` instead.
 
-Committed public slices: [`data/published/GSE202379/`](../../../data/published/GSE202379/) and [`data/published/ST000915/`](../../../data/published/ST000915/),
+Committed public slices: [`data/external/GSE202379/`](../../../data/external/GSE202379/) and [`data/external/ST000915/`](../../../data/external/ST000915/),
 6 files, largest 2,037,756 bytes, no RDS, all well under the 50,000,000-byte
 limit.
 
@@ -99,7 +99,7 @@ series matrix by key rather than by row position was necessary, because two
 samples lack a liver-lobe field and the characteristics columns shift.
 
 Orthologues: the repository's existing babelgene/homologene resolution
-(`data/published/GSE210077/human_rahman_orthologs_resolved.csv`) gives 16,515
+(`data/external/GSE210077/human_rahman_orthologs_resolved.csv`) gives 16,515
 one-to-one pairs; 12,625 of those are measured in both cohorts. **202 of the 312**
 Figure 6 anchor genes map and are measured in both, and **18 of the 35** genes
 drawn in Figure 7H.

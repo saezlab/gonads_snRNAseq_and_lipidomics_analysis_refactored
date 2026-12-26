@@ -90,9 +90,9 @@ TARGETS = []
 for pat in ("data/metabolomics/*/raw/**/*.csv", "data/metabolomics/*/raw/**/*.txt",
             "data/metabolomics/*/lipidomics_*.csv", "data/metabolomics/*.csv",
             # The one published human lipid matrix, named by its folder rather than by a
-            # wildcard over data/published/: that folder holds every third-party dataset,
+            # wildcard over data/external/: that folder holds every third-party dataset,
             # so a wildcard would pull unrelated tables into this audit as it grows.
-            "data/metabolomics/for_bubbles*/*.csv", "data/published/ST000915/*lipid*.csv",
+            "data/metabolomics/for_bubbles*/*.csv", "data/external/ST000915/*lipid*.csv",
             "results/current/**/*lipid_effects.csv"):
     TARGETS += sorted(glob.glob(os.path.join(ROOT, pat), recursive=True))
 

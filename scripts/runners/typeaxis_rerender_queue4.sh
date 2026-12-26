@@ -22,9 +22,9 @@ go () {  # name output -- command...
   echo "$n exit=$? $(date -Is) panels=$(find "$out" -name '*.pdf' 2>/dev/null | wc -l)" >> "$summary"
 }
 go wf19_binding results/runs/typeaxis_binding_20261221 -- \
-  $R $W --cohort=binding --input=data/published/E-MTAB-805 \
+  $R $W --cohort=binding --input=data/external/E-MTAB-805 \
     --gtf=$S/published/annotation/gencode.vM23.annotation.gtf.gz \
-    --chain=data/published/annotation/mm9ToMm10.over.chain.gz \
+    --chain=data/external/annotation/mm9ToMm10.over.chain.gz \
     --output=results/runs/typeaxis_binding_20261221
 go wf19_assignment results/runs/typeaxis_assignment_20261221 -- \
   $R $W --cohort=assignment --input=$H/exports \

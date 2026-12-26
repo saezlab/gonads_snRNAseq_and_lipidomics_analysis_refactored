@@ -2,7 +2,7 @@
 
 Revision control, **Task 11**. Script `scripts/workflows/46_waxman_dhs_sex_chromatin.R`,
 outputs `results/revision_controls/task11_waxman_dhs/`, public input slice
-`data/published/rampersaud_2023/`.
+`data/external/rampersaud_2023/`.
 
 Supporting role: it does not own a manuscript panel. It answers a reviewer point
 about mechanism and is intended as a supplementary control beside Figure S7E.
@@ -51,8 +51,8 @@ and — for the files that were not used — why not.
 | `results/current/05_.../supplementary_tables/TableS13_all_gene_t_statistics.csv` | all-gene zonation t statistics: `portal_vs_Central`, `testes_vs_ova`, the four zone-by-sex contrasts and `testes_effect_zonation` |
 | `results/current/05_.../supplementary_tables/TableS13_selected_zonation_genes.csv` | the 173 published sex-polarised zonation genes and their four categories |
 | `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | the a priori lipid-metabolic enzyme panel (secondary, no decision rule) |
-| `data/published/annotation/gencode_vM23_genes_mm10.tsv.gz` | our gene loci (55,335 genes) |
-| `data/published/annotation/mm9ToMm10.over.chain.gz` | the tracked UCSC liftOver chain |
+| `data/external/annotation/gencode_vM23_genes_mm10.tsv.gz` | our gene loci (55,335 genes) |
+| `data/external/annotation/mm9ToMm10.over.chain.gz` | the tracked UCSC liftOver chain |
 
 ### Inventoried but deliberately not used, and why
 
@@ -288,7 +288,7 @@ All in `results/revision_controls/task11_waxman_dhs/`:
 | `sessionInfo.txt` | R and package versions |
 | `SECTION.md` | plan, result and the draft sentence for the reviewer letter |
 
-Plus `data/published/rampersaud_2023/` — the minimal input slice (the sheet 1A
+Plus `data/external/rampersaud_2023/` — the minimal input slice (the sheet 1A
 columns actually read, gzipped CSV, well under 50 MB), so that no number quotable
 in the manuscript rests on a file outside the repository. No RDS is written.
 
@@ -301,7 +301,7 @@ margin, PDF only via `grDevices::cairo_pdf`, plain "log2".
 ```
 Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
   [--output=results/revision_controls/task11_waxman_dhs] \
-  [--public=data/published/rampersaud_2023] \
+  [--public=data/external/rampersaud_2023] \
   [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
   [--downloads=~/public_data_downloads/task11_waxman_dhs] \
   [--stage=all|inventory] [--flank=10000] [--seed=20261219]

@@ -1,9 +1,10 @@
-# Published data sets used by the comparison analyses
+# External data sets used by the comparison analyses
 
-Every third-party input the analyses read, one folder per source: first author and
-year where the source is a journal supplementary file, the accession where it is
-an archive deposit. Each folder keeps its own `PROVENANCE.md` or `README.md`
-(source, download date, SHA-256 of the downloaded file).
+Every input the analyses read that was produced outside this study, one folder
+per source: first author and year where the source is a journal supplementary
+file, the accession where it is an archive deposit, and the resource's own name
+where it is a reference database. Each folder keeps its own `PROVENANCE.md` or
+`README.md` (source, download date, SHA-256 of the downloaded file).
 
 Nothing here is raw third-party bulk: each folder holds the published tables, or
 the minimal derived slice of them, that the analyses actually read, so that no

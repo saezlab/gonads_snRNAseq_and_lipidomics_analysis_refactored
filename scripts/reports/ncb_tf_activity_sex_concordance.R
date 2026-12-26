@@ -249,7 +249,7 @@ per_tf <- per_tf[order(-abs(per_tf$ours_hepatocyte_gonadal)), ]
 write.csv(per_tf, file.path(out_dir, "tf_activity_sex_per_tf.csv"), row.names = FALSE)
 
 # --- 2. the Figure 3 eRegulon test, extended to the Figure 5 zonal TF layers ------------------
-ncb <- read.csv("data/published/sarker_2026/hepatocyte_eregulon_triplets.csv.gz",
+ncb <- read.csv("data/external/sarker_2026/hepatocyte_eregulon_triplets.csv.gz",
                 stringsAsFactors = FALSE)
 universe <- rownames(ours_zon)                       # the 367 TFs we score: the honest background
 ncb_in_universe <- intersect(sort(unique(ncb$TF)), universe)

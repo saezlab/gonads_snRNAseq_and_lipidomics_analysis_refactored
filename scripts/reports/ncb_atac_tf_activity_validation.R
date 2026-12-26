@@ -65,9 +65,9 @@ MIN_SCORE <- "80%"
 MINSIZE <- 20
 STRONG_CUTOFF <- 2
 N_CORES <- max(1L, min(16L, as.integer(Sys.getenv("NCB_CORES", "16"))))
-JASPAR <- "data/published/jaspar/JASPAR2024_CORE_vertebrates_non-redundant_pfms.txt.gz"
-DHS <- "data/published/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz"
-CHAIN <- "data/published/annotation/mm9ToMm10.over.chain.gz"
+JASPAR <- "data/external/jaspar/JASPAR2024_CORE_vertebrates_non-redundant_pfms.txt.gz"
+DHS <- "data/external/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz"
+CHAIN <- "data/external/annotation/mm9ToMm10.over.chain.gz"
 GENOME_FA <- Sys.getenv("NCB_MM10_FASTA", unset = "/omics/odcf/reference_data/legacy/ngs_share/assemblies/mm10/sequence/mm10_UCSC/mm10_1-19_X_Y_M.fa")
 PER_TF <- file.path(out_dir, "tf_activity_sex_per_tf.csv")
 NET_DIR <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks"
@@ -174,7 +174,7 @@ write.csv(motif_counts[order(-motif_counts$n_peaks_with_motif), ],
           file.path(out_dir, "atac_motif_peak_counts.csv"), row.names = FALSE)
 
 # --- (b) their eRegulon regions mapped onto the consensus peaks --------------------------------
-trip <- read.csv("data/published/sarker_2026/hepatocyte_eregulon_triplets.csv.gz",
+trip <- read.csv("data/external/sarker_2026/hepatocyte_eregulon_triplets.csv.gz",
                  stringsAsFactors = FALSE)
 reg_gr <- GRanges(unique(trip$region))
 peaks_gr <- GRanges(seqnames = P$chr, ranges = IRanges(P$start, P$end))
