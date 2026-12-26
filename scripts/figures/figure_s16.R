@@ -1,6 +1,6 @@
 ### Figure S16 panels ###
 #
-# Lipid-treatment transcriptional response and Cyp2c38 hetKO weights.
+# Lipid-treatment gene expression response and Cyp2c38 hetKO weights.
 #
 # Sections in this file:
 #   S16A
@@ -17,7 +17,7 @@
 # to their section and renaming them would have touched far more code.
 
 
-### Fig. S16 - Transcriptional response to lipid treatment (S16A) ###
+### Fig. S16 - Gene expression response to lipid treatment (S16A) ###
 #
 # Primary hepatocyte lipid treatments, CSB335 (bulk RNA-seq, Oct 2026): vehicle
 # (VO), C16:0, C18:0, C22:0 and C24:1 ceramide, sphingomyelin (SM) and LPS,
@@ -28,7 +28,7 @@
 # Left: DE genes per treatment (FDR < 0.05). Middle: volcano for C22:0
 # ceramide. Right: log2FC of the 30 strongest C22:0 ceramide responders
 # (lowest p) in every treatment (dot = FDR < 0.05).
-# Only C22:0 ceramide changes transcription broadly (~1,700 genes); its
+# Only C22:0 ceramide changes gene expression broadly (~1,700 genes); its
 # response is consistent across all four replicate blocks. C16:0, C18:0, C24:1
 # ceramide, SM and LPS give at most 2 DE genes; LPS induces no acute-phase or
 # chemokine genes (Saa3, Lcn2, Cxcl1, Socs3 all FDR > 0.9).

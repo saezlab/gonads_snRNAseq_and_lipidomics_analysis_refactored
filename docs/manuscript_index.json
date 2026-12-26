@@ -3719,7 +3719,7 @@
       "sections": [
         "03"
       ],
-      "title": "Shared and specific siRNA transcriptional responses",
+      "title": "Shared and specific siRNA gene expression responses",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -3764,7 +3764,7 @@
       "sections": [
         "03"
       ],
-      "title": "Transcriptional response to treatment with lipids",
+      "title": "Gene expression response to treatment with lipids",
       "state": "output",
       "producer": "19",
       "workflows": [],

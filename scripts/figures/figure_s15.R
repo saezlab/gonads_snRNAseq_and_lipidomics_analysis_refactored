@@ -1,6 +1,6 @@
 ### Figure S15 panels ###
 #
-# Knockdown transcriptional checks, all-round efficiency, shared vs specific response.
+# Knockdown gene expression checks, all-round efficiency, shared vs specific response.
 #
 # Sections in this file:
 #   S15B
@@ -20,7 +20,7 @@
 # to their section and renaming them would have touched far more code.
 
 
-### Fig. S15 - Transcriptional checks after knockdown (S15B) ###
+### Fig. S15 - Gene expression checks after knockdown (S15B) ###
 #
 # CSB336 (same limma-voom model as S7B: ~ 0 + condition + replicate block,
 # filterByExpr + TMM + voom, vs Neg2, BH FDR). Checks: Pld2 after Pld1
