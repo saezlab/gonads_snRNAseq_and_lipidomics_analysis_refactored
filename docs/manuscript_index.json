@@ -4911,7 +4911,7 @@
       "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
       "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "83ffc39800cbc5729829861b63d856a5134b17e9dd8a30896a5ea944935e4fa7",
+      "26": "7f71be26a41b98be2729d390bc21b8cad0320fdfbd0796955fe231c0a2ba0e62",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "e57747831dfd7d4270f2c3c7b25947f4ae19e05287136bb5725ec584079e6269",
@@ -4949,9 +4949,9 @@
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
       "enzyme_knockdown_design_schematic": "a8372a09912f8a6553b0852c81963eedffb1d3fa4c164a9988b53c5e3fe010a0",
-      "enzyme_panel_zonation": "eb7015e96f8d023cf09ec7c5112d58b7526a54d653cf867c457192039c6fc7d9",
+      "enzyme_panel_zonation": "b17d86115796fca3e2505534fbacedfc6225c48a53eda9e7a46999bb490bee0d",
       "saved_manuscript_panels": "be7ac615027e5d2e832875f735e5a009ba17f60654cb408c8fd8b325593cb279",
-      "sphingolipid_chain_length_panels": "58cff6249e11eac3ef50dabae9e68cb216748cd222c93ac1db0725d8adc5107d"
+      "sphingolipid_chain_length_panels": "fa3248f750858b808cac7c7410729c0956712176faff7c4aa97927df84316e40"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4971,7 +4971,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "636e9e232e0a420d3d05945059274cdae7e1ef1dbfc3776647ce60f8590cc925",
+      "scripts/reports": "e48147be667d90a37531ac2611a3d8ae50985eb1a456959983df66115686243b",
       "scripts/runners": "58894ee298f5dbffcc78849591d23d2de45e222fb5168fdcfb9b968c3c1caaf3",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
