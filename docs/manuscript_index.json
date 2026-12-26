@@ -4885,7 +4885,7 @@
       "16": "001d078fd2084f299d52b30dbd3012c2e8d748cbefaed2e2abe022b768efb7ad",
       "17": "f53e062055639eab971d52753962f3095982c161abca48f8f23baab8987dfe20",
       "18": "42cc93abf221ffd0fc66320d60909ad6a2e2116109f66779547df3e6f01844e2",
-      "19": "f455112bd2cb70d7a80721e2d1097052e156f11357f9c4d4d2d44d5a96a29dc2",
+      "19": "a9dc8bbfff397bf94cee5332dd6c5fe33d97e4e375e4e24efdd81812c30fc312",
       "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
       "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4906,7 +4906,7 @@
       "39": "c352e7b688d32e8b7106d43a4f0259b53cc1e359f41d4aab6e11368db97f8eb0",
       "39b": "bb4c8f068d6690c15cecb17c4513868b173ffc9eb149676d1247628f9be64447",
       "40": "69d54fc1ac42786d5ded30c2fab7389a2a856302a40b4abd143990c3cbadf947",
-      "41": "102a35af8c750e41813ba5c0631dd3f8dddf090249aff44cd0e0f6867c73ec30",
+      "41": "0a7f60280964516e7c3545284c67cf1abbf65a1a171ff0e90851c28eb0a00a36",
       "42": "bb9d5ebece746ec4e1c06a1b37931d768051b9a7549efa08cfcb379cd4ff5a15",
       "43": "3fdd00d5a40c9f67e38704c757e4744292074f8a2f01d0787aec9e39dc49f1d9",
       "44": "9b96d7eaee4570949a8197e037fb4f7a2c11d6fcc27300a82a5856c338e55002",
@@ -4926,9 +4926,9 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "enzyme_knockdown_design_schematic": "89c4bdef8e30f3aa45de2d69f8d2251027eda338c8e86aa18c0033b55459481c",
+      "enzyme_knockdown_design_schematic": "59a6be061b17629f5760958a1c51b282d37ed80f002364cf83ba5958526d3358",
       "saved_manuscript_panels": "951d8f8f8addc92a1d55f34b11319b4d911eacf878bfd7f99dfea3b43d491deb",
-      "sphingolipid_chain_length_panels": "6b3335d1e598fa4504e7e6ad19701f2d65d6934f3a5060a2d59552553baf67bb"
+      "sphingolipid_chain_length_panels": "f3a1e77a9237e92b4f45590191c4a237d4c097b43c7836517da50b9f6ee53626"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4944,15 +4944,15 @@
       "scripts/core/sorted_hepatocytes": "4a89b76e06c96c0ac4e5a47da7326fecd71b963b9de54b2fb736d2b2a79e7ea5",
       "scripts/figures": "412c4d0576174e9f4ac37fe1f4331138bf8313670fcaeb24c74272d15a1b29af",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "2b78e562d30b9f2ee05232ddfe89aa1d07db32deec142c189f3066d57ab80c7f",
+      "scripts/maintenance": "c0eace14aae5f0ae51821de35144a33c37d8ce819731445a1acf8ba1771ebfb6",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "74ce929e87ff53b26fad5f93b80604c9a07eb1f16e55d8ab183c71ced5f60c57",
+      "scripts/reports": "16d70b9f838d59d6d178db2ee451d456934f11287a5e5fbd619debc61c5165d5",
       "scripts/runners": "6ce19776da4782d38856f25b3f381d2818942c00f3f2dfff0190a079be930c30",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "a1465b93ebba6f3ea5fdf34dd97ad07fbf94886cda2937edd6d526e66c0c6ceb"
+      "tests": "bb291a33d0a3197172fde00df17dbde7fe88df5046ded28ef199034875b79be5"
     }
   }
 }
