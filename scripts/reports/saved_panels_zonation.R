@@ -133,9 +133,11 @@ msp_zone_scatter <- function(panel, io, paths) {
 }
 
 # How many genes were selected in each context, and what was done with them: correlation with the lipids, which gives
-# the associations in 5C. Laid out in points of its own page (171 x 154, y down from the top) as James had restyled the
-# panel in Illustrator. The page is transparent and reaches 45 pt over the left margin of 5C, so that the last four
-# arrows can end at its bars; in Illustrator the link has to lie in front of 5C.
+# the associations in 6C. Laid out in points of its own page (171 x 154, y down from the top).
+# The page is transparent and reaches 43.4 pt over the left margin of 6C, so that the last four arrows can end at its
+# bars. 6B therefore has to be DRAWN AFTER 6C: 6C's page is opaque, and panels are merged in the order of the rows of
+# results/figure_panels/main_figure_layout.csv, so the Fig6B row follows the Fig6C row there. The assembly report
+# lists the two crop boxes as overlapping, which is what this overlap is: no ink of 6C is covered.
 msp_zone_counts <- function(io, paths) {
   counts <- subset(io$csv(file.path(paths$zone, "panel_source_data/Fig5B_selected_gene_counts.csv")), version == "revised_reoptimized")
   genes <- io$csv(file.path(paths$zone, "sex_specific_zonation_genes_summary.csv"))
@@ -144,7 +146,7 @@ msp_zone_counts <- function(io, paths) {
     all(counts$n_genes == table(genes$category)[cats[counts$context]]))
   counts$context <- factor(counts$context, levels = names(cats))
   # Axis from 0 to 100 genes; bars in the order of names(cats) from the top. The bars carry no row labels: their
-  # colours are those of 5A, whose wedges name the zones.
+  # colours are those of 6A, whose wedges name the zones.
   zero <- 5
   gene <- .59085
   axis <- 137.7
@@ -152,17 +154,32 @@ msp_zone_counts <- function(io, paths) {
     y = 32.87 + 29.11 * (as.integer(counts$context) - 1))
   stopifnot(max(bars$n_genes) <= 100)
   icon <- c(left = 97.2, width = 17.94, height = 16.73)
-  # The last arrows end at the segments of the first class (TG) in 5C that hold each context's lipids: periportal and
-  # pericentral female above, pericentral and periportal male below.
+  # The last arrows end at the segments of the first class (TG) in 6C that hold each context's lipids: periportal and
+  # pericentral female above, pericentral and periportal male below. They are asserted below to stay inside the
+  # overlap the Fig6B row of main_figure_layout.csv gives this page over 6C.
   link <- data.frame(context = names(cats), bend = c(130.98, NA, 130.98, 123.76), y = c(44.3, 61.9, 120.9, 130.4))
   link <- link[match(bars$context, link$context), ]
+  stopifnot("A Figure 6B arrow has lost its context" =
+    identical(as.character(link$context), as.character(bars$context)))
+  # Where the arrows stop, in this page's own points. The tips have to land beyond 6C's left edge, which is where
+  # 6C's bars are, and inside this page; both edges are read from the figure's own layout, so a future move of
+  # either panel fails here instead of printing four arrows into white space or off the page.
+  tip <- 170
+  layout <- utils::read.csv("results/figure_panels/main_figure_layout.csv", stringsAsFactors = FALSE)
+  slot <- function(reference) layout[layout$reference == reference, ]
+  b <- slot("Fig6B"); cc <- slot("Fig6C")
+  stopifnot("Figure 6B and 6C are no longer a single row of the layout" = nrow(b) == 1L && nrow(cc) == 1L,
+    "Figure 6B is no longer drawn after 6C, so 6C's page would cover its arrows" =
+      which(layout$reference == "Fig6B") > which(layout$reference == "Fig6C"),
+    "A Figure 6B arrow stops short of 6C" = tip > cc$left_pt - b$left_pt,
+    "A Figure 6B arrow runs off its own page" = tip <= b$width_pt)
   arrows <- lapply(seq_len(nrow(bars)), function(i) {
     y <- bars$y[i]
     from <- icon[["left"]] + icon[["width"]] + 1.4
     list(msp_page_arrow(c(bars$end[i] + 2.1, 95), c(y, y)),
       msp_page_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 10, 6),
-      if (is.na(link$bend[i])) msp_page_arrow(c(from, 170), c(y, y)) else
-        msp_page_arrow(c(from, link$bend[i], link$bend[i], 170), c(y, y, link$y[i], link$y[i])))
+      if (is.na(link$bend[i])) msp_page_arrow(c(from, tip), c(y, y)) else
+        msp_page_arrow(c(from, link$bend[i], link$bend[i], tip), c(y, y, link$y[i], link$y[i])))
   })
   ticks <- data.frame(genes = c(0, 50, 100), label = c("0", "", "100"))
   ticks$x <- zero + ticks$genes * gene

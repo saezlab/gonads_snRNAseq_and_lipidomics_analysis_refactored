@@ -225,9 +225,13 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # 5A, 5C and 5D among them, and msp_reference_lines_on_top() exists to keep them above dense
   # points. He has seen 5G with them and without and wants them out, so do not put them back to
   # make the figure consistent; the two scatters carry their fitted lines and their rho instead.
+  # The fitted line is set to the AXIS WEIGHT, 0.2 pt, as Figure 1C's is (James, 23 December 2026);
+  # 6G is the zonation equivalent of 1C and 2D and had been drawing it at 0.747 pt, three and a half
+  # times heavier than the panels it answers to. msp_linewidth() converts an exact printed weight,
+  # which msp_type_rules() does not do for a data line.
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
-    ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black", linewidth = 0.35,
-      se = TRUE, fill = "grey85") +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = "black",
+      linewidth = msp_linewidth(MSP_AXIS_PT), se = TRUE, fill = "grey85") +
     ggplot2::geom_point(ggplot2::aes(colour = class), size = 0.95, shape = 16) +
     ggplot2::geom_text(data = labels, ggplot2::aes(x = x, y = Inf, label = label, hjust = hjust),
       vjust = 1.15, inherit.aes = FALSE, family = font, size = HZ_TYPE_PT, size.unit = "pt") +
