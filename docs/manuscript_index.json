@@ -15,7 +15,7 @@
     "S5": "ABC",
     "S6": "ABCDE",
     "S7": "ABCDE",
-    "S8": "ABCDE",
+    "S8": "ABCDEF",
     "S9": "ABCD",
     "S10": "ABCDEFGH",
     "S11": "A",
@@ -29,7 +29,7 @@
     "S19": "ABCDE",
     "S20": "AB",
     "S21": "ABC",
-    "S22": "ABCDEF",
+    "S22": "ABCDE",
     "S23": "ABCDE",
     "S24": "ABCD",
     "S25": "ABCDEFG",
@@ -2295,7 +2295,7 @@
         "scripts/reports/csb334_elovl_arm_depletion.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
       ],
-      "note": "Drawn by scripts/reports/sphingolipid_chain_length_panels.R at 577 x 295 pt across the text width, from Workflow 07's saved FigureS13B_points.csv and prespecified_chain_tests.csv. One row per siRNA arm, drawn in the gonadal colour of the gene it knocks down, read from the same saved hepatocyte fit that colours Figure 3E's gene names: the siRNA name in the strip is that coloured word, the prespecified set the row tests is named under it in black, and a set marked in a row that is not its own test sits under it in a dark grey. Each row prints its set's rank-sum p from the saved table; class columns are proportional to the number of species they carry, raised to the power 0.55 with a floor, and the jitter seed is fixed so no point moves between runs."
+      "note": "Drawn by scripts/reports/sphingolipid_chain_length_panels.R at 577 x 148 pt across the text width, from Workflow 07's saved FigureS13B_points.csv and prespecified_chain_tests.csv. One row per siRNA arm, drawn in the gonadal colour of the gene it knocks down, read from the same saved hepatocyte fit that colours Figure 3E's gene names: the siRNA name in the strip is that coloured word, the prespecified set the row tests is named under it in black, and a set marked in a row that is not its own test sits under it in a dark grey. Each row prints its set's rank-sum p from the saved table; class columns are proportional to the number of species they carry, raised to the power 0.55 with a floor, and the jitter seed is fixed so no point moves between runs."
     },
     {
       "refs": [
@@ -2935,26 +2935,6 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
       "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 126 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.0076); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.024). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
-    },
-    {
-      "refs": [
-        "FigS22F"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Cers6 by gonadal sex inside each hepatocyte zone",
-      "state": "output",
-      "producer": "05",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/enzyme_zone_by_sex.R",
-        "docs/workflow_plans/05_zonation_analysis.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_contrasts.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
-      ],
-      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13)."
     },
     {
       "refs": [
@@ -4261,7 +4241,7 @@
     },
     {
       "refs": [
-        "Fig6G"
+        "FigS8F"
       ],
       "sections": [
         "05"
@@ -4280,11 +4260,11 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (James, 25 December 2026: \"5g definitely going in right direction. pls move right axis to left\"); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (James, 25 December 2026: \"drop the dashed lines\", of 5G); they are not to be restored for consistency with 5A, 5C and 5D. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each (James: \"pls make sure text of axis titles isnt too big\", \"pls also move the PC/PP colour key at the bottom to the bottom right corner at the same height as the zonation x axis title\", then \"pls move colour key to bottom left instead\"). Page 328 x 179 pt since the evening of 25 December 2026, the slot the artwork gives the link, so the 8 pt type prints at 8 pt (James: \"redraw\"); the two plots come to about 141 x 138 pt. It was drawn at 340 x 186 pt before that, 20% taller than the row it replaced (James: \"pls also make G about 20% taller\"). A new link, placed at 100%, replacing the three the row used to hold; the page is taller than the row, so it has to be repositioned on the artboard rather than dropped in place."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026 (James: \"delete 5I. think about how to make 5G and 5H less redundant (same X axis....)\", \"could we rotate the plots and stack them, such that there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)\", \"and then put them in one panel G\"). The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (James, 25 December 2026: \"5g definitely going in right direction. pls move right axis to left\"); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel (James, 25 December 2026: \"5g-h get rid of the same direction text, too crowded\"). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (James, 25 December 2026: \"drop the dashed lines\", of 5G); they are not to be restored for consistency with 5A, 5C and 5D. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each (James: \"pls make sure text of axis titles isnt too big\", \"pls also move the PC/PP colour key at the bottom to the bottom right corner at the same height as the zonation x axis title\", then \"pls move colour key to bottom left instead\"). Page 328 x 179 pt, placed at 100%, which is narrower than a supplementary row, so the assembler does not scale it; the two plots come to about 141 x 138 pt. It is drawn in the first-submission main-figure style rather than the supplementary theme, because the panels it is read against are."
     },
     {
       "refs": [
-        "Fig6H"
+        "Fig6G"
       ],
       "sections": [
         "05"
@@ -4302,7 +4282,27 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
       ],
-      "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the gene's own hepatocyte gonadal sex bias, which is Figure 3B's colour. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. Added to Figure 6 on 26 December 2026, on the empty band below 6G; no existing panel or letter moves. Page 175 x 155 pt, placed at 100%."
+      "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the four sex-and-zone classes of Figure 6A-B when the enzyme is zonated in one gonadal sex and not the other, and grey otherwise. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6, and Cers6 itself is drawn large and in black, because it is the C16 ceramide synthase the panel beside it and Figure 3 both follow. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. First of the three panels of Figure 6’s bottom row, which is centred on the artboard. Page 175 x 155 pt, placed at 100%, the common height of the row."
+    },
+    {
+      "refs": [
+        "Fig6H"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Cers6 by gonadal sex inside each hepatocyte zone",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/enzyme_zone_by_sex.R",
+        "docs/workflow_plans/05_zonation_analysis.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_contrasts.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
+      ],
+      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13). Centre panel of Figure 6’s bottom row, between the enzyme cloud it names an enzyme of and the sphingolipid chain axis that enzyme sets. Its four box fills are the sex-and-zone colours 6G draws, over named sexes and named zones, so the row needs no separate key. Page 141 x 155 pt, placed at 100%."
     },
     {
       "refs": [
@@ -4325,7 +4325,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis_vs_fcg.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
       ],
-      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95)."
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95). Last of the three panels of Figure 6’s bottom row. Page 175 x 155 pt, placed at 100%."
     },
     {
       "refs": [
@@ -4436,7 +4436,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 3F. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.70 against +3.00 for the rest, p = 9.3e-7) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -8.19 against +4.90, p = 1.8e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are red and blue, and keep the line types they were given when they were black (solid Cers6, dashed Elovl1), so they survive greyscale print. The colour is each enzyme's own sex bias and not a label for two genes: Cers6 is female-biased in FCG hepatocytes (gonadal t -9.61) and Elovl1 male-biased (+5.48), both null on chromosomal sex (Table S3). Relettered twice on 20 December 2026: 3E when the Pnpla3 knockout lipidome became 3B, then 3F when the siRNA schematic and the knockdown-efficiency panel were put in front of it. 62 x 54 mm. Relettered one letter up on 20 December 2026, to Fig3G, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3H, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure 3E. Drawn into Figure 3F by scripts/reports/sphingolipid_chain_length_panels.R at 194 x 220 pt as two stacked panels on one chain axis: the in vivo sex effect above, the knockdown effect below, from the same saved chain-specificity tables."
+      "note": "Final position after the evening of 20 December 2026: Figure 3F. The account below was written while this material was a main Figure 3 on lipids, which James dropped the same evening (\"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"). Panel letters in it are that short-lived figure's, not the paper's. Added 20 December 2026; it answers the question Task 24 left open on 20 December, whether the double dissociation deserved a panel. Median knockdown t by N-acyl chain length, from the saved CSB334 fits; chain lengths with fewer than three measured species are dropped. Cers6 knockdown takes out the short end (C14 -9.3, C16 -10.3; the prespecified test gives C16:0 sphingolipids median t -10.73 against +3.00 for the rest, p = 8.8e-07) and the arm ordered against Elovl3, which depletes Elovl1 to 25% of control, takes out the long end (C24 -9.1, C26 -7.4; C24+ median t -7.80 against +4.90, p = 2.0e-11, post hoc). Neither touches the other end. The other three arms are drawn in light grey without labels so the two highlighted curves are not read as the only ones measured; Elovl6, a sex-neutral C16 elongase, also lowers the short end, which is the expected control result. Every arm is fitted against the negative-control siRNA, so the control is the zero line rather than a sixth curve. The two highlighted arms are red and blue, and keep the line types they were given when they were black (solid Cers6, dashed Elovl1), so they survive greyscale print. The colour is each enzyme's own sex bias and not a label for two genes: Cers6 is female-biased in FCG hepatocytes (gonadal t -9.61) and Elovl1 male-biased (+5.48), both null on chromosomal sex (Table S3). Relettered twice on 20 December 2026: 3E when the Pnpla3 knockout lipidome became 3B, then 3F when the siRNA schematic and the knockdown-efficiency panel were put in front of it. 62 x 54 mm. Relettered one letter up on 20 December 2026, to Fig3G, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved up one more letter on 20 December 2026, to Fig3H, when an in vivo panel of the two chain-length enzymes' own sex bias was added as Figure 3E (James: \"i need a 4th panel for the middle row of fig 3\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure 3E. Drawn into Figure 3F by scripts/reports/sphingolipid_chain_length_panels.R at 194 x 220 pt as two stacked panels on one chain axis: the in vivo sex effect above, the knockdown effect below, from the same saved chain-specificity tables."
     },
     {
       "refs": [
