@@ -3,6 +3,7 @@ source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_maldi.R", local = TRUE)
+source("scripts/reports/cohort_panels_sorted_chain.R", local = TRUE)
 
 # One normalisation of one ion mode of the sorted-fraction export, reduced to the Workflow 49
 # feature set and named through the Workflow 50 crosswalk, as cohort_panels_sorted_inferred.R
@@ -197,12 +198,14 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   render <- "S22C" %in% panels && "sorted-rna" %in% extras
   if (length(extras) && !render) stop("Input overrides for the S22C checks require S22C and --sorted-rna.", call. = FALSE)
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
+  files["fcg-chain-axis"] <- SORTED_CHAIN_FCG_AXIS
   panel_keys <- list(S22C = c(keys[["S22C"]], if (render) c(extras, "zone-markers")), S22D = keys[["S22D"]],
-    S22E = c(keys[["S22D"]], "maldi-expt4", "maldi-expt2"))
+    S22E = c(keys[["S22D"]], "maldi-expt4", "maldi-expt2"), S22F = c(keys[["S22D"]], "fcg-chain-axis"))
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
-  data_keys <- unique(unname(keys[intersect(c(panels, if ("S22E" %in% panels) "S22D"), names(keys))]))
+  data_keys <- unique(unname(keys[intersect(c(panels, if (any(c("S22E", "S22F") %in% panels)) "S22D"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S22E" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
+  if ("S22F" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths[required])
@@ -222,6 +225,9 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     rendered$S22E <- sorted_maldi_panel(paths[[keys[["S22D"]]]],
       c(expt4 = paths[["maldi-expt4"]], expt2 = paths[["maldi-expt2"]]))
   }
+  if ("S22F" %in% panels) {
+    rendered$S22F <- sorted_chain_axis_panel(paths[[keys[["S22D"]]]], paths[["fcg-chain-axis"]])
+  }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
     data.frame(panel = panel, input = inputs, path = unname(paths[inputs]))
@@ -234,5 +240,6 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "S22D (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
       "The S22D source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S22C RNA benchmark uses the executed TFN29 paired contrast.",
-      "S22E compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S22D) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative)."))
+      "S22E compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S22D) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
+      "S22F draws, for each zone, the median male-minus-female limma t of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes), and tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
 }

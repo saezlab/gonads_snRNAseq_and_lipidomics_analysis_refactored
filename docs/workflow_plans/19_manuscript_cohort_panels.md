@@ -718,6 +718,34 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/sorted_maldi_20261219_v2
 ```
 
+S22F (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
+axis of Figures 3H and S12C inside each zone. Profiles are the
+sample-median-centred log2 raw areas of the S22D lipid fits, both ion modes,
+reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
+(83 species, 76 of them in the eight chain lengths carried by at least three
+species). Each species is fitted by limma inside one zone, male against female, five mice per
+sex, and the curve is the median t of the species of a chain length. C16 (9
+species): −6.90 pericentral, −3.06 periportal. C22 (15 species): +6.37 and
++4.42. Each curve follows the FCG curve (Spearman rho 0.86 and 0.95).
+
+The tests take the mouse as the unit: one mean per mouse and zone for each
+chain length. Sex inside a zone is a pooled-variance t-test; zonation inside a
+sex is a paired t-test on log2 PC / PP; the sex × zone interaction is tested
+as in S22D (pooled t-test and the exact test over the 252 relabellings of
+sex). BH runs over the eight chain lengths for each test. C16 is lower in
+males in both zones (−1.21 log2, q = 1.9 × 10−4 pericentral; −0.94,
+q = 1.0 × 10−3 periportal) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
+q = 2.7 × 10−4). No interaction passes BH: for C16 the male-minus-female
+difference in log2 PC / PP is −0.27 (p = 0.023, exact p = 0.040, q = 0.18).
+Every sex effect of S22F is male minus female; the lipid fits saved with S22D
+are female minus male. The analysis was chosen after the main results were
+known.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S22F \
+  --output=results/runs/NEW_DIR
+```
+
 S22E reads the published Workflow 24 tables (`--maldi-expt4`, `--maldi-expt2`
 override them); rerun it after any Workflow 24 change to Table S26.
 

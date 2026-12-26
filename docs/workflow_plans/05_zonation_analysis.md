@@ -205,3 +205,24 @@ numbered05 wrapper. `--postprocess-only --rerun-zonal-validation` is an explicit
 audit refresh against saved models and archived references. It can rewrite
 presentation/audit outputs and must not be confused with read-only validation.
 Runtime adaptations, source/fit hashes, execution logs and warnings are retained.
+
+## Figure S22G: Cers6 by gonadal sex inside each zone
+
+`scripts/reports/enzyme_zone_by_sex.R` reads the scaled expression this workflow's FCG model was
+fitted to (`data/RNA/zonation/current/fcg/`, one pericentral and one periportal profile for each of
+43 mice, 21 with ovaries and 22 with testes) and the saved contrasts of Table S24
+(`TableS10_zonation_differential_results.csv`). Nothing is refitted. The model has one mean for each
+zone x gonad cell, so the difference between two group means of the plotted points is the saved
+estimate; the script checks this on every run. The unit is one SD of the scaled expression.
+
+*Cers6* is lower with testes than with ovaries in both zones: −1.73 SD pericentrally
+(`centraltestes_vs_centralova`, FDR 5.1 × 10−20) and −1.47 SD periportally
+(`portaltestes_vs_portalova`, FDR 1.6 × 10−16). The difference between the two
+(`testes_effect_zonation`, +0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13).
+The same rows are saved for *Sgms1*, *Scd1*, *Elovl6* and *Elovl1* in
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/`.
+
+```sh
+Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
+Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
+```
