@@ -319,21 +319,28 @@ enzyme_gdx_panel <- function(points, colours) {
   msp_panel(plot, points, 120, 90)
 }
 
-# Figure S11A: mean expression of every hepatocyte-expressed enzyme of the panel in the five cell
-# types. The page is set on its side with respect to the first submission - a gene is a ROW, not a
-# column, so its name is read horizontally - and the run of genes is broken into columns, because
-# at the 7 pt type floor a legible row needs EP_HEAT_PITCH points and the panel now carries several
-# hundred genes. Nothing here is a fixed number of columns: the count follows the gene count, and
-# the page stops the run rather than letting it overflow.
+# Figure S11A: mean HEPATOCYTE expression of every hepatocyte-expressed enzyme of the panel. The
+# page is set on its side with respect to the first submission - a gene is a ROW, not a column, so
+# its name is read horizontally - and the run of genes is broken into columns, because at the 7 pt
+# type floor a legible row needs EP_HEAT_PITCH points and the panel now carries several hundred
+# genes. Nothing here is a fixed number of columns: the count follows the gene count, and the page
+# stops the run rather than letting it overflow.
+#
+# The other four liver cell types are not drawn, but the one comparison the manuscript makes across
+# them is kept: a gene whose mean expression is highest in another cell type carries an open mark
+# beside its tile. The cell type itself stays in the source data and in Table S15's
+# highest_cell_type column, so nothing is lost, only moved off the page.
 EP_HEAT_PITCH <- 7.6     # pt per gene row, the floor a 7 pt name can be read at
-EP_HEAT_TILE <- 10.5     # pt per cell-type column
+EP_HEAT_TILE <- 14       # pt for the one hepatocyte tile of a row
+EP_HEAT_MARK <- 9        # pt right of the tile, for the highest-elsewhere mark
 EP_HEAT_LABEL <- 38      # pt reserved for a gene name at the left of its row
 EP_HEAT_GAP <- 11        # pt between one column of genes and the next
 EP_HEAT_HEADER <- 2L     # slots a group heading takes, because it is set on two lines
-EP_HEAT_TOP <- 46        # pt for the cell-type names, set at 45 degrees above the first row
-EP_HEAT_BOTTOM <- 34     # pt for the colour bar and the key
-EP_HEAT_RIGHT <- 62      # pt for the overhang of the last column's angled cell-type names
+EP_HEAT_TOP <- 16        # pt for the key above the first row
+EP_HEAT_BOTTOM <- 34     # pt for the colour bar and its title
+EP_HEAT_RIGHT <- 4       # pt of right margin; nothing overhangs the last column now
 EP_HEAT_RUN <- 700       # pt of run a column may use, so the page stays a portrait page
+EP_HEAT_PAGE <- 578      # pt of usable width on a 612 pt supplementary page
 
 # The colour key is written as coloured words rather than a legend box, as Figure 3B writes it.
 ep_key_of_words <- function(labels, colours, gap_pt = 14) paste(
@@ -341,10 +348,14 @@ ep_key_of_words <- function(labels, colours, gap_pt = 14) paste(
   collapse = sprintf("<span style='font-size:%gpt'> </span>", gap_pt))
 
 # The genes in order, each group headed by its name, dealt into columns. The number of columns is
-# not written down: the shortest column that the groups pack into without exceeding EP_HEAT_COLUMNS
-# columns is searched for, so the page follows the gene count. A group starts a fresh column rather
-# than be broken, unless it is taller than a whole column, and then only it is broken.
-EP_HEAT_COLUMNS <- 5L    # the most columns a 612 pt supplementary page holds at this column width
+# not written down: it follows the gene count and the page width. A group starts a fresh column
+# rather than be broken, unless it is taller than a whole column, and then only it is broken.
+#
+# As many columns as the page holds are used, and then the shortest packing for that many, because
+# the page is as tall as its longest column: more columns means a shorter page, and a short page is
+# what a supplementary figure of several hundred rows needs.
+EP_HEAT_COLUMN_PT <- EP_HEAT_LABEL + EP_HEAT_TILE + EP_HEAT_MARK + EP_HEAT_GAP
+EP_HEAT_COLUMNS <- as.integer(floor((EP_HEAT_PAGE - EP_HEAT_RIGHT) / EP_HEAT_COLUMN_PT))
 
 ep_heatmap_pack <- function(block, rows) {
   out <- list(); col <- 1L; used <- 0L
@@ -372,8 +383,8 @@ ep_heatmap_columns <- function(group, gene) {
   block <- block[order(match(names(block), levels(group)))]
   slots <- sum(lengths(block)) + EP_HEAT_HEADER * length(block)
   rows_max <- floor(EP_HEAT_RUN / EP_HEAT_PITCH)
-  # The fewest columns first, and within that the shortest column that packs into them.
-  for (columns in seq_len(EP_HEAT_COLUMNS)) {
+  # The most columns the page holds first, and within that the shortest column that packs into them.
+  for (columns in rev(seq_len(EP_HEAT_COLUMNS))) {
     start <- max(EP_HEAT_HEADER + 1L, ceiling(slots / columns))
     if (start > rows_max) next
     for (rows in start:rows_max) {
@@ -399,15 +410,19 @@ enzyme_expression_panel <- function(points, means, colours) {
   headers <- layout[is.na(layout$index), c("column", "slot", "header")]
   # The heading is set on two lines so it fits the column it heads.
   headers$header <- unname(enzyme_groups[match(headers$header, unname(enzyme_groups))])
-  values <- cbind(genes[c("gene", "group", "column", "slot")],
+  # Every cell type stays in the exported long table; only hepatocytes are drawn.
+  long <- cbind(genes[c("gene", "group", "column", "slot")],
     as.data.frame(means[genes$gene, , drop = FALSE])) |>
     tidyr::pivot_longer(dplyr::all_of(cell_types), names_to = "cell_type", values_to = "mean_log2_cpm_plus_one") |>
     dplyr::mutate(cell_type = factor(cell_type, levels = cell_types))
+  stopifnot("Figure S11A has no hepatocyte column to draw" = "Hepatocytes" %in% cell_types)
+  values <- as.data.frame(long[long$cell_type == "Hepatocytes", ])
+  values$elsewhere <- peak$highest_cell_type[match(values$gene, peak$gene)] != "Hepatocytes"
   colours["not biased"] <- "grey18"
 
+  mark_x <- 1.5 + .5 * EP_HEAT_MARK / EP_HEAT_TILE
   per_column <- max(c(genes$slot, headers$slot))
-  width_pt <- length(unique(layout$column)) *
-    (EP_HEAT_LABEL + length(cell_types) * EP_HEAT_TILE + EP_HEAT_GAP) + EP_HEAT_RIGHT
+  width_pt <- length(unique(layout$column)) * EP_HEAT_COLUMN_PT + EP_HEAT_RIGHT
   height_pt <- per_column * EP_HEAT_PITCH + EP_HEAT_TOP + EP_HEAT_BOTTOM
   longest <- msp_width_pt(as.character(genes$gene), 7, "italic")
   stopifnot(
@@ -417,17 +432,25 @@ enzyme_expression_panel <- function(points, means, colours) {
       longest <= EP_HEAT_LABEL - 4,
     "A group heading of Figure S11A is wider than the column it heads" =
       msp_width_pt(unlist(strsplit(headers$header, "\n", fixed = TRUE)), 7, "bold") <=
-        EP_HEAT_LABEL + length(cell_types) * EP_HEAT_TILE,
-    "Figure S11A is wider than the 612 pt supplementary page" = width_pt <= 578,
+        EP_HEAT_LABEL + EP_HEAT_TILE + EP_HEAT_MARK + EP_HEAT_GAP,
+    "Figure S11A is wider than the 612 pt supplementary page" = width_pt <= EP_HEAT_PAGE,
     "A gene of Figure S11A was dealt into no column, or into two" =
-      nrow(genes) == nrow(points) && !anyDuplicated(genes$gene))
+      nrow(genes) == nrow(points) && !anyDuplicated(genes$gene),
+    "A gene of Figure S11A is drawn more than once" =
+      nrow(values) == nrow(genes) && !anyDuplicated(values$gene),
+    "A gene of Figure S11A has no highest cell type" = !anyNA(values$elsewhere))
 
   key <- data.frame(
     label = c("Female-biased", "Male-biased", "BH q \u2265 0.05"),
     colour = unname(colours[c("female-biased", "male-biased", "not biased")]),
     stringsAsFactors = FALSE)
-  plot <- ggplot2::ggplot(values, ggplot2::aes(as.integer(cell_type), -slot)) +
+  subtitle <- paste0(ep_key_of_words(key$label, key$colour),
+    sprintf("<span style='font-size:14pt'> </span>\u25cb highest in another liver cell type (%d of %d)",
+      sum(values$elsewhere), nrow(values)))
+  plot <- ggplot2::ggplot(values, ggplot2::aes(1, -slot)) +
     ggplot2::geom_tile(ggplot2::aes(fill = mean_log2_cpm_plus_one), colour = "white", linewidth = .17) +
+    ggplot2::geom_point(data = values[values$elsewhere, ], ggplot2::aes(x = mark_x, y = -slot),
+      inherit.aes = FALSE, shape = 1, size = .85, stroke = .3, colour = "grey26") +
     ggplot2::geom_text(data = genes, ggplot2::aes(x = .4, y = -slot, label = gene, colour = direction),
       inherit.aes = FALSE, hjust = 1, size = 7, size.unit = "pt",
       family = manuscript_panel_font, fontface = "italic") +
@@ -439,23 +462,22 @@ enzyme_expression_panel <- function(points, means, colours) {
     ggplot2::facet_wrap(ggplot2::vars(column), nrow = 1L) +
     ggplot2::scale_fill_viridis_c(option = "mako", direction = -1,
       limits = range(values$mean_log2_cpm_plus_one), breaks = seq(0, 12, 3),
-      name = "Mean log2(CPM + 1)") +
+      name = "Mean hepatocyte log2(CPM + 1)") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_continuous(position = "top", breaks = seq_along(cell_types), labels = cell_types,
-      limits = c(.4 - EP_HEAT_LABEL / EP_HEAT_TILE, length(cell_types) + .5), expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = c(.4 - EP_HEAT_LABEL / EP_HEAT_TILE,
+      1.5 + EP_HEAT_MARK / EP_HEAT_TILE), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = c(-per_column - .5, -.5), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = NULL, subtitle = ep_key_of_words(key$label, key$colour)) +
+    ggplot2::labs(x = NULL, y = NULL, subtitle = subtitle) +
     msp_theme(8) +
     ggplot2::theme(
-      axis.text.x = ggplot2::element_text(size = 6.4, angle = 45, hjust = 0, vjust = 0),
-      axis.text.y = ggplot2::element_blank(), axis.line = ggplot2::element_blank(),
+      axis.text = ggplot2::element_blank(), axis.line = ggplot2::element_blank(),
       axis.ticks = ggplot2::element_blank(), panel.spacing.x = grid::unit(EP_HEAT_GAP, "pt"),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
       plot.margin = ggplot2::margin(2, EP_HEAT_RIGHT, 2, 2, "pt"),
       plot.subtitle = ggtext::element_markdown(size = 7, hjust = 0),
       legend.position = "bottom", legend.key.width = grid::unit(10, "mm"),
       legend.title = ggplot2::element_text(size = 7), legend.text = ggplot2::element_text(size = 6.4))
-  long <- values
+  long <- as.data.frame(long)
   long$row <- match(long$cell_type, cell_types)
   msp_panel(plot, list(heatmap_values = long, highest_cell_type = peak,
     column_layout = layout[c("column", "slot", "header")]),

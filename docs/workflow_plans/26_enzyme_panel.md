@@ -143,15 +143,20 @@ effect, mean expression per cell type, highest cell type),
 published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
 The original renders there document the December run. The three pages keep
 their original file names: `FigureS11A` is the grouped plot, which labels nine
-genes; `FigureS11B` labels all 26 FCG-selected genes; `FigureS11C` uses one
-scale for the five cell types. Only the last is used for assembly, as the
-committed [Figure S11A](../../results/figure_panels/FigureS11/). That page is
-laid out for the number of genes it is given: one row per gene with the name read
-horizontally, cell types angled above each column, and as few columns as will
-hold the list without dropping below the 7 pt type floor. The expanded panel
-fills 569 × 703 pt in five columns; the a priori 97 fill 251 × 467 pt in two.
-The script stops rather than overflow the 612 pt supplementary page or spill
-onto a second one. Figures 3B
+genes; `FigureS11B` labels all 26 FCG-selected genes; `FigureS11C` is the
+expression map. Only the last is used for assembly, as the committed
+[Figure S11A](../../results/figure_panels/FigureS11/). That page draws
+**hepatocyte expression alone**, one tile per gene, and is laid out for the
+number of genes it is given: one row per gene with the name read horizontally,
+and as many columns as the 612 pt supplementary page holds, which makes the
+page as short as it can be. The other four cell types are not drawn, but the
+one comparison the manuscript makes across them is kept — a gene whose mean
+expression is highest in another liver cell type carries an open mark beside
+its tile, and the cell type itself stays in `FigureS11C_highest_cell_type.csv`,
+in the full five-cell-type `FigureS11C.csv` and in Table S15. On the expanded
+panel the page is 508 × 460 pt in seven columns, with 176 of the 324 genes
+marked as highest elsewhere. The script stops rather than drop below the 7 pt
+type floor, overflow the page or spill onto a second one. Figures 3B
 and 3C are redrawn at their main-figure size by
 `scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
 workflow's own fit rather than a stored copy

@@ -51,6 +51,10 @@ EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 EPZ_SOURCE_6G <- "scripts/core/hormone_zonation_panels.R"
 EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
+# The enzyme Figure 3 follows, drawn large and in black so it can be found at a glance in a cloud of
+# several hundred. Black is not one of the four classes and not the ground's grey, so the mark reads
+# as "the gene this figure is about" and nothing else; the ring keeps its own single meaning.
+EPZ_LEAD <- "Cers6"
 
 epz_check_palette <- function() {
   src <- paste(readLines(EPZ_SOURCE_6G, warn = FALSE), collapse = "\n")
@@ -145,6 +149,13 @@ epz_panel <- function(d, square) {
   front <- d[!is.na(d$class), ]
   stopifnot("The grey cloud is not behind the coloured points" =
     nrow(back) + nrow(front) == nrow(d) && !any(!is.na(back$class)) && !anyNA(front$class))
+  # The lead enzyme is drawn over everything, in black. It carries no ring, because the ring means
+  # membership of Figure 6's sex-polarised set and this gene is not in it; if it ever were, the two
+  # marks would have to be told apart and the page redrawn, so that is checked rather than assumed.
+  lead <- d[d$gene == EPZ_LEAD, ]
+  stopifnot("The enzyme Figure 3 follows is not drawn on this page" = nrow(lead) == 1L,
+    "The lead enzyme is now one Figure 6 selects; its black mark and the ring would collide" =
+      !lead$selected)
   # Three names, placed in the empty ground beside their points and joined by a leader, as the first
   # submission places names: the enzyme Figure 3 follows, and the two this page rings. The names are
   # placed by hand, so the page has to be redrawn if Figure 6's selection changes; that is checked
@@ -177,10 +188,12 @@ epz_panel <- function(d, square) {
     ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = 1.25, stroke = 0) +
     ggplot2::geom_point(data = d[d$selected, ], shape = 21, size = 2.1, stroke = .3,
       colour = "black", fill = NA) +
+    ggplot2::geom_point(data = lead, size = 2.3, stroke = 0, colour = "black") +
     # msp_placed_labels() colours each name from a "category" column of the points, so a name carries
     # the colour of its own marker; the unclassified ones are set in black rather than in the ground's
-    # grey, which would be too pale to read.
-    msp_placed_labels(transform(d, category = ifelse(is.na(class), "named", category)), named,
+    # grey, which would be too pale to read. The lead enzyme's name is set bold, as Figure 3 sets it.
+    msp_placed_labels(transform(d, category = ifelse(is.na(class), "named", category),
+      face = ifelse(d$gene == EPZ_LEAD, "bold.italic", "italic")), named,
       "gene", "x", "y", c(colours, named = "black"), gap = .4, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-20, 20, 10), labels = msp_sparse_labels(c(-20, 0, 20))) +
@@ -206,6 +219,9 @@ epz_write <- function(output) {
   message(sprintf("coloured %d of %d: %s; %d grey", sum(classes), nrow(d),
     paste(sprintf("%s %d", names(classes), as.integer(classes)), collapse = ", "),
     sum(is.na(d$class))))
+  lead <- d[d$gene == EPZ_LEAD, ]
+  message(sprintf("%s: ovaries t %.2f, testes t %.2f, interaction t %.2f, class %s", EPZ_LEAD,
+    lead$x, lead$y, lead$interaction_t, ifelse(is.na(lead$class), "none (zonated in both)", lead$class)))
   invisible(file.path(output, "Figure6H.pdf"))
 }
 
