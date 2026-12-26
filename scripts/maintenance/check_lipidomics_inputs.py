@@ -48,6 +48,13 @@ def sha(p):
 REQUIRE_SOURCES = "--require-sources" in sys.argv
 absent_sources = []
 manifest = list(csv.DictReader(open(os.path.join(SRC, "manifest.csv"))))
+# Every source is in the repository, so a source path that escapes the
+# repository is a fault in itself, not merely a file a clone may lack.
+# Without this, repointing a source back outside would pass unnoticed on the one
+# machine that still has the file.
+for m in manifest:
+    if not os.path.abspath(os.path.join(R, m["source"])).startswith(R + os.sep):
+        bad(m["experiment"], f"source is outside the repository: {m['source']}")
 for m in manifest:
     for col, path in (("source_sha256", m["source"]), ("output_sha256", m["output"])):
         p = os.path.join(R, path)

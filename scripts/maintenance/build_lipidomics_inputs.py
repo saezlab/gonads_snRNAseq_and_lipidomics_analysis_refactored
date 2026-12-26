@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Build data/lipidomics/: one folder per lipidomics experiment, one CSV per ion mode.
 
-James, 21 December 2026: "please can you make a nice clean folder in the repo data
-folder with two lipidomics modes per experiment, tic, csv ... so the input can come
-from one place". Normalisation: mTIC for the FCG liver experiment (CSB126), TIC for
-every other experiment (James, same day).
+One folder per experiment with one CSV per ion mode, so that every workflow takes its
+lipidomics input from one place. Normalisation: mTIC for the FCG liver experiment
+(CSB126), TIC for every other experiment.
 
 For each experiment and mode the facility's MS-DIAL curated export (tab-separated,
 four banner rows above the header) is written unchanged in content as
@@ -17,33 +16,33 @@ data/lipidomics/manifest.csv records every source path and SHA-256, the output
 SHA-256, the normalisation, and the feature and column counts.
 
 Run from the repository root:  python3 -I scripts/maintenance/build_lipidomics_inputs.py
-Sources outside the repository (../misc/data/...) are the facility deliveries as
-received; their SHA-256 in the manifest identifies them.
+Every source is in the repository, under data/metabolomics/ (and data/cohorts/ and
+data/lipidomics_xo/): the facility's MS-DIAL export as received, with its SHA-256 in
+the manifest. Nothing is read from outside the repository, so a clone can rebuild
+data/lipidomics/ with no other file.
 """
 import csv, hashlib, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-MISC = os.path.abspath(os.path.join(ROOT, "..", "misc", "data"))
 OUT = os.path.join(ROOT, "data", "lipidomics")
 
 M = "metabolomics"
 EXPERIMENTS = [
     # experiment id, description, normalisation, {mode: source path}
     ("fcg_liver_csb126", "Four Core Genotypes liver, 43 FCG + 5 wild-type males", "mTIC",
-     {m: f"{MISC}/fcg_lipidomics/20230721_LiverTissue/Lipidomics_AllSamples/{m}/Normalized_mTIC/Normalized-mTIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/data/{M}/fcg/20230721_LiverTissue/{m}/Normalized_mTIC/Normalized-mTIC_curated.txt" for m in ("neg", "pos")}),
     ("gdx_hormone_csb177", "Gonadectomy and hormone replacement liver", "TIC",
      {m: f"{ROOT}/data/cohorts/gdx_hormone_replacement/Normalized-TIC_curated_csb177_{m}.txt" for m in ("neg", "pos")}),
     ("cyp2c38ko_liver_20260609", "Cyp2c38 knockout liver", "TIC",
-     {m: f"{MISC}/lipidomics_per_mode_extract_20261221/cyp2c38ko/Lipidomics/20260609_Liver_Cyp2c38KO_Lipidomics_{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/data/{M}/cyp2c38ko/20260609_Liver_Cyp2c38KO_Lipidomics/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("cf453_liver_diet_20260617", "CF453 standard vs Western diet liver", "TIC",
-     {m: f"{MISC}/lipidomics_per_mode_extract_20261221/cf453/{m}/TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/data/{M}/wdsd/20260613_Liver_CF453/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("b6_38wk_liver_csb343", "38-week-old C57BL/6J liver, standard diet, CSB343 (Exp5)", "TIC",
      {m: f"{ROOT}/data/{M}/b6_38wk/20261119_Liver_Lipidomics_Exp5/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("pnpla3ko_liver_20250424", "Pnpla3 heterozygous knockout liver", "TIC",
      {m: f"{ROOT}/data/{M}/pnpla3ko/20250424_TissueLipidomics/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("transfections_hepatocytes_20250423", "Primary hepatocyte siRNA transfections, 23 April 2025", "TIC",
-     {"neg": f"{MISC}/lipidomics_per_mode_extract_20261221/link3/Negative/Normalized_TIC/Normalized-TIC_curated.txt",
-      "pos": f"{MISC}/lipidomics_per_mode_extract_20261221/link3/Positive/Normalized_TIC/Normalized-TIC_curated.txt"}),
+     {m: f"{ROOT}/data/{M}/transfections/20250423/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("enzyme_kd_csb334_exp2_20261111", "Primary hepatocyte enzyme knockdown, CSB334 (Exp2)", "TIC",
      {m: f"{ROOT}/data/{M}/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("lipid_treatment_csb335_exp3_20261113", "Primary hepatocyte lipid treatment, CSB335 (Exp3)", "TIC",
@@ -58,11 +57,11 @@ EXPERIMENTS = [
     # by its sum over every feature of that mode's export (checked 21 Dec 2026: the
     # tracked lipidomics_20250319transfections.csv equals raw/TIC, ratio CV 0.1%).
     ("transfections_hepatocytes_20250319", "Primary hepatocyte siRNA transfections, 19 March 2025", "TIC (computed from raw)",
-     {m: (f"{MISC}/lipidomics_per_mode_extract_20261221/link4/{d} Mode/01Data_curated.txt", "20250321_")
-      for m, d in (("neg", "Negative"), ("pos", "Positive"))}),
+     {m: (f"{ROOT}/data/{M}/transfections/20250319_20250325/{m}/RawData/01Data_curated.txt", "20250321_")
+      for m in ("neg", "pos")}),
     ("transfections_hepatocytes_20250325", "Primary hepatocyte siRNA transfections, 25 March 2025", "TIC (computed from raw)",
-     {m: (f"{MISC}/lipidomics_per_mode_extract_20261221/link4/{d} Mode/01Data_curated.txt", "20250327_")
-      for m, d in (("neg", "Negative"), ("pos", "Positive"))}),
+     {m: (f"{ROOT}/data/{M}/transfections/20250319_20250325/{m}/RawData/01Data_curated.txt", "20250327_")
+      for m in ("neg", "pos")}),
     ("xx_vs_xo_20260619", "XX vs XO liver", "TIC",
      {m: f"{ROOT}/data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
 ]
