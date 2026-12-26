@@ -22,7 +22,7 @@ for (filename in zonation_lipids_files) {
 }
 correlation_table_merged <- as.data.frame(do.call(rbind, correlation_tables))
 
-df <- read.csv("data/metabolomics/TG.csv")
+df <- read.csv("data/metabolomics/for_bubbles/TG.csv")
 df_with_names <- read.csv("data/metabolomics/TG_with_names.csv")
 
 df_with_names <- merge(df_with_names, correlation_table_merged, by.x = "lipid", by.y = "node2")
@@ -105,7 +105,7 @@ p
 
 positive_or_negative <- -1      # <- e.g. 1 or -1
 
-df <- read.csv("data/metabolomics/SM.csv")
+df <- read.csv("data/metabolomics/for_bubbles/SM.csv")
 df_with_names <- read.csv("data/metabolomics/SM_with_names.csv")
 
 df_with_names <- merge(df_with_names, correlation_table_merged, by.x = "lipid", by.y = "node2")

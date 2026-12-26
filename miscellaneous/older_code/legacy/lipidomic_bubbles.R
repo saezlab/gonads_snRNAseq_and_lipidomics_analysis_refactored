@@ -1,5 +1,5 @@
 library(ggplot2)
-df <- read.csv("data/metabolomics/TG.csv")
+df <- read.csv("data/metabolomics/for_bubbles/TG.csv")
 
 df$abs_logFC <- df$X.LogFC.
 
@@ -18,7 +18,7 @@ ggplot(df, aes(x = C, y = DB)) +
   theme_minimal()
 
 
-df <- read.csv("data/metabolomics/SM.csv")
+df <- read.csv("data/metabolomics/for_bubbles/SM.csv")
 
 df$abs_logFC <- df$X.LogFC.
 
