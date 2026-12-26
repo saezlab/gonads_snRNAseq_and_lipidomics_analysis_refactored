@@ -54,10 +54,12 @@ EKDS_STAGE <- data.frame(
   baseline = c(19.0, 28.6, 83.0, 92.6), stringsAsFactors = FALSE)
 
 # Pictures by the top left corner and size, every one at the sibling panel's own aspect ratio.
+# The two read-out pictures are mirrored about EKDS_MID: the sequencer's centre sits 31.096 pt
+# right of the column, as far as the lipidomics picture's centre sits left of it.
 EKDS_PICTURES <- data.frame(
   file = c("fig3d_perfusion.png", "fig3d_plate.png", rep("fig3d_hepatocyte.png", 3L),
     "fig3h_lipidomics.png", "fig3d_sequencer.png"),
-  x = c(47.483, 49.509, 46.400, 53.876, 59.596, 17.000, 73.000),
+  x = c(47.483, 49.509, 46.400, 53.876, 59.596, 17.000, 81.584),
   y = c(33.000, 97.000, 132.326, 137.895, 132.000, 170.000, 169.300),
   width = c(23.034, 18.982, 12.035, 12.035, 12.035, 21.807, 17.024),
   height = c(17.707, 15.094, 11.796, 11.796, 11.796, 16.087, 17.450), stringsAsFactors = FALSE)
@@ -70,12 +72,12 @@ EKDS_ARROWS <- data.frame(
   readout = c(NA, NA, "lipidomics", "RNA-seq"),
   x    = c(EKDS_MID, EKDS_MID, EKDS_MID - 2, EKDS_MID + 2),
   y    = c(54.0, 115.5, 153.0, 153.0),
-  xend = c(EKDS_MID, EKDS_MID, 32.0, 86.0),
+  xend = c(EKDS_MID, EKDS_MID, 32.0, 94.584),
   yend = c(68.0, 129.5, 167.0, 167.0), stringsAsFactors = FALSE)
 
 # The read-out labels, centred under their own picture.
 EKDS_READOUT <- data.frame(
-  label = c("lipidomics", "RNA-seq"), centre = c(27.904, 81.512), baseline = c(198.0, 198.0),
+  label = c("lipidomics", "RNA-seq"), centre = c(27.904, 90.096), baseline = c(198.0, 198.0),
   stringsAsFactors = FALSE)
 
 ## ---- the numbers, and what must still be true of them -----------------------
