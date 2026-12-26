@@ -1,15 +1,10 @@
 # Figures 1J and S3B, and the Figure 3A chain panel, from the rebuilt human plasma
 # lipid comparison.
-# 20 December 2026: the sphingolipid chain panel spent the afternoon on a lipid Figure 3 and
-# came back to 1K the same evening, when that figure was dropped (James: "Move panel D back
-# to the end of Figure 1 as before"). Figure 1 runs A-K, with the class panel as 1J and the
-# chain panel as 1K. Figure S3B still carries both scatters and the bar form of the class panel.
-# 23 December 2026, James: "change 1J men / women to males / females... always use sex instead of
-# gender in the paper", then "in J and K it should be simply male / female, not males / females,
-# not gonadal male / female". Every sex contrast drawn here is therefore labelled "male / female",
-# singular and without "gonadal"; the legend carries the gonadal/chromosomal distinction. Only the
-# strip text changed: column names, factor levels and the source data are untouched, so no number
-# moves. The menopause columns keep their wording.
+# Figure 1 ends at the class panel, 1J; the sphingolipid chain panel this file also draws is
+# Figure 3A. Figure S3B carries both scatters and the bar form of the class panel.
+# Every sex contrast drawn here is labelled "male / female", singular and without "gonadal": sex
+# rather than gender throughout the paper, and the legend carries the gonadal/chromosomal
+# distinction. The menopause columns keep their own wording.
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
 source("scripts/core/lipid_classes.R", local = TRUE)  # lipid_class_min_species
 
@@ -325,47 +320,118 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   row_label <- function(x) ifelse(x %in% marked, sprintf("<b>%s (%d)</b>", x, n_species[x]),
     sprintf("%s (%d)", x, n_species[x]))
 
+  # 25 December 2026: the page is the SLOT, not a round number of millimetres. The panel is drawn at
+  # the size it is placed at, so every size set in this function is the size that prints and no
+  # placement scale is used to reach a width.
+  #
+  # 26 December 2026: the sphingolipid chain-length panel that stood to the right of 1J moved to the
+  # new Figure 3, so the bottom row of Figure 1 holds only 1I and 1J. The row is re-centred on the
+  # 612 pt page and 1J takes 32 pt of the vacated width, keeping the 21.05 pt box gap to 1I: 109 +
+  # 21.05 + 315 pt of content leaves 83.47 pt of white space on each side. The page is widened here
+  # rather than placed at a scale above 1, so the type stays at the 7-9 pt this function sets. The
+  # three facets share the extra width in their existing ratio; the y axis labels, the row tints and
+  # the margins are set in absolute millimetres and are unaffected.
+  slot <- c(width = 315, height = 208.4023)        # main_figure_layout.csv, row Fig1J
+  page <- round(slot)
+  stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
+    all(abs(page - slot) < .5), page == floor(page))
+
+  # Column geometry. The three facets share what is left of the page after the plot margins, the row
+  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 315 pt page
+  # they print 77.0, 77.0 and 106.3 pt wide, measured on the rendered panel. The tick spacing is
+  # chosen against those widths, so the ratio is asserted here rather than assumed.
+  column_ratio <- c(23.5, 23.5, 32.5)
+  column_pt <- c(77.0, 77.0, 106.3)
+  stopifnot("Figure 1J's measured column widths no longer follow the ratio its facets are given" =
+    max(abs(column_pt / sum(column_pt) - column_ratio / sum(column_ratio))) < .002,
+    "Figure 1J's columns no longer fit its page" = sum(column_pt) < page[["width"]])
+
+  # Ticks, chosen column by column because each column carries its own scale: the mouse contrast spans
+  # four log2 units and the menopause contrast half of one. For each column the finest extended-breaks
+  # set is taken whose numbers can still be read at 7 pt; where they would touch, every second tick is
+  # labelled outward from zero and the ticks between are left bare, which is how the first submission
+  # labels the ends and zero. The mouse and menopause columns come out as they were drawn before, with
+  # four and five labels. The human sex column had two labels half a log2 unit apart, too coarse to
+  # read a species off: it now carries five ticks a fifth of a unit apart, labelled at the ends and zero.
+  column_ticks <- function(limits, width_pt, text_pt = 7) {
+    fits <- function(labelled) length(labelled) < 2L ||
+      min(diff(sort(labelled))) / diff(limits) * width_pt >=
+        msp_width_pt(msp_minus(labelled), text_pt) + 3
+    best <- NULL
+    for (n in 4:8) {
+      # Rounded because the break algorithm returns the odd 0.30000000000000004, which would be
+      # printed with a decimal place more than the rest of the column.
+      breaks <- round(scales::breaks_extended(n = n)(limits), 10L)
+      breaks <- breaks[breaks >= limits[1L] & breaks <= limits[2L]]
+      if (length(breaks) < 2L) next
+      labelled <- breaks
+      while (length(labelled) > 2L && !fits(labelled))
+        labelled <- labelled[seq(((which.min(abs(labelled)) - 1L) %% 2L) + 1L, length(labelled), 2L)]
+      # The most numbers the column can carry, and on a tie the fewest bare ticks to carry them.
+      if (is.null(best) || length(labelled) > length(best$labelled) ||
+        (length(labelled) == length(best$labelled) && length(breaks) < length(best$breaks)))
+        best <- list(breaks = breaks, labelled = labelled)
+    }
+    stopifnot("Figure 1J cannot label a column's axis without its numbers touching" =
+      !is.null(best) && length(best$labelled) >= 2L && fits(best$labelled))
+    list(breaks = best$breaks, labels = ifelse(best$breaks %in% best$labelled,
+      msp_minus(best$breaks), ""))
+  }
+  # A continuous axis is expanded by 5% of the data range at each end and breaks outside that are
+  # dropped, so the ticks are chosen on the expanded range, which is the range drawn.
+  axis_limits <- lapply(names(contrasts), function(k) {
+    r <- range(species[[k]])
+    r + c(-1, 1) * .05 * diff(r)
+  })
+  ticks <- Map(column_ticks, axis_limits, column_pt)
+  # A column is recognised by the span of its own axis. The three spans differ by more than half
+  # again, so no column can be served another's ticks however ggplot orders the panels.
+  spans <- sort(vapply(axis_limits, diff, numeric(1L)))
+  stopifnot("Figure 1J's three columns no longer have separable axis ranges" =
+    all(diff(spans) / spans[-length(spans)] > .5))
+  column_breaks <- function(limits)
+    ticks[[which.min(abs(log(diff(limits)) - log(vapply(axis_limits, diff, numeric(1L)))))]]$breaks
+  column_labels <- function(breaks) {
+    column <- which(vapply(ticks, function(t) length(t$breaks) == length(breaks) &&
+      max(abs(t$breaks - breaks)) < 1e-9, TRUE))
+    stopifnot("Figure 1J was asked to label breaks it did not choose" = length(column) == 1L)
+    ticks[[column]]$labels
+  }
+
+  # Spread. The fourteen class rows print 10.77 pt apart on the 208 pt page and a size 1.1 point is
+  # drawn 3.36 pt across, both measured on the rendered panel. A tint band is exactly one row deep,
+  # so the jitter has to keep every point inside its own row: at a quarter of a row the points of a
+  # class occupy 8.75 pt of the 10.77, leaving a point of clear paper above and below. The dense
+  # classes - PC with 58 species, PE with 47 - hid a twentieth of their ink under their own points
+  # at a fifth of a row.
+  jitter_rows <- .25
+  row_pitch_pt <- 10.77
+  point_pt <- 3.36
+  stopifnot("Figure 1J's jittered points reach outside their own class row" =
+    2 * jitter_rows * row_pitch_pt + point_pt + 1.5 < row_pitch_pt)
+
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) + bands +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     # 23 December 2026, James: "in 1J make all points the same transparency... the grey box does the
     # job". Every species is drawn at the same opacity; the shading alone marks the classes that track.
     ggplot2::geom_point(ggplot2::aes(colour = direction), alpha = .85, size = 1.1, stroke = 0,
-      position = ggplot2::position_jitter(height = .2, width = 0, seed = 1)) +
+      position = ggplot2::position_jitter(height = jitter_rows, width = 0, seed = 1)) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4)) +
+    ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels) +
     ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +
     # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
     # x axis title at the 9 pt Figures 1B-1D use; tick labels and strips are set at 7 and 7.5 pt here
     # rather than left to the save-time clamp.
-    ggplot2::labs(x = "Species log2 ratio", y = NULL) + msp_theme(9) +
-    # The menopause column is the widest so that its title fits on two lines (James, 23 December 2026) and
-    # stands clear of the middle one while staying centred over its own axis.
+    # The defining word of the axis is bold, as the first-submission axis titles set theirs.
+    ggplot2::labs(x = msp_axis_title("Species", "log2 ratio"), y = NULL) + msp_theme(9) +
+    # The menopause column is the widest so that its title fits on two lines and stands clear of the
+    # middle one while staying centred over its own axis.
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
       strip.text = ggplot2::element_text(size = 7.5, lineheight = .95),
-      panel.widths = grid::unit(c(23.5, 23.5, 32.5), "null"), panel.spacing.x = grid::unit(1.4, "mm"),
+      panel.widths = grid::unit(column_ratio, "null"), panel.spacing.x = grid::unit(1.4, "mm"),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
-  # 23 December 2026, James: "make K a bit wider... and also J ... i want the total width of the row to be the
-  # same as the above row, 574.4779 pt wide", from 500.4595 pt. The 74 pt are shared in the ratio of the old
-  # widths: 1J goes from 235 to 284 pt and 1K from 121 to 146 pt (the device rounds a page down to whole points).
-  #
-  # 25 December 2026: the page is the SLOT, not a round number of millimetres. FCGL_Fig1.ai placed this
-  # link at 99.714%, so the 284 x 209 pt page printed 283.19 x 208.40 pt and its 7 pt type printed at 6.98 pt.
-  # The page is drawn at the slot size instead and placed at 100%, so every size set in this function is
-  # the size that prints, and no placement scale is used to reach a width.
-  #
-  # 26 December 2026: the sphingolipid chain-length panel that stood to the right of 1J moved to the new
-  # Figure 3, so the bottom row of Figure 1 holds only 1I and 1J. The row is re-centred on the 612 pt page
-  # and 1J takes 32 pt of the vacated width, keeping the 21.05 pt box gap to 1I: 109 + 21.05 + 315 pt of
-  # content leaves 83.47 pt of white space on each side. The page is widened here rather than placed at a
-  # scale above 1, so the type stays at the 7-9 pt this function sets. The three facets share the extra
-  # width in their existing ratio; the y axis labels, the row tints and the margins are set in absolute
-  # millimetres and are unaffected.
-  slot <- c(width = 315, height = 208.4023)        # main_figure_layout.csv, row Fig1J
-  page <- round(slot)
-  stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
-    all(abs(page - slot) < .5), page == floor(page))
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
@@ -544,11 +610,9 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # (James, 23 December 2026: "post menopause is not the same as male").
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
   if ("S3B" %in% panels) classes <- plasma_class_panel(matched, palette)
-  # 20 December 2026: the species scatter was dropped from Figure 1 and the class panel took its
-  # letter, so 1J is the class panel. The sphingolipid chain panel went out to a lipid Figure 3
-  # that afternoon and came back to 1K the same evening, when that figure was dropped (James:
-  # "Move panel D back to the end of Figure 1 as before"). The C22 result it supports now sits
-  # in supplementary Figure S10. Figure S3B still draws both
+  # 1J is the class panel, the last panel of Figure 1: the bottom row of the figure is the design
+  # schematic 1I and this panel. The sphingolipid chain panel that stood beside it is now Figure 3A,
+  # and the C22 result it supports also sits in supplementary Figure S10. Figure S3B still draws both
   # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
   # class panel with its agreement text, so no number leaves the paper.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])

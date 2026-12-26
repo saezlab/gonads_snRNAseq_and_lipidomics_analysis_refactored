@@ -30,10 +30,8 @@
 # a 6 pt layer would reach the page at 7 pt and overrun boxes drawn for 6 pt text ("2) after vs before
 # menopause" is 78.4 pt wide at 6 pt and 91.4 pt at 7 pt, against a 90 pt box). The whole schematic is
 # therefore drawn at FIG1I_SCALE = 7/6: every length, gap and radius keeps its proportion and the panel
-# reads exactly as it was, one size larger. The link page goes from 95 x 142 pt to 109 x 163 pt, so
-# James has to reposition it once; its centre line and the top of its first box are unchanged, at
-# x = 69.49 and y = 591.86 on the artboard, so putting it back is a nudge rather than a redesign.
-# The panel letter I stays in Illustrator, above the page.
+# reads exactly as it was, one size larger. The page is 109 x 163 pt, and its placement, together with
+# the panel letter above it, is set by the Figure 1 row of results/figure_panels/main_figure_layout.csv.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -218,10 +216,13 @@ fig1i_labels <- function(numbers) {
     human_head = "Human plasma", human_source = "Beyene et al. 2020",
     human_donors = paste(count(numbers$human_donors), "donors"),
     human_species = paste(count(numbers$human_lipid_species), "lipid species"),
-    match_first = sprintf("match on %s classes and %s", count(numbers$matched_classes),
-      count(numbers$matched_sum_compositions)),
-    match_second = "sum compositions", contrast_head = "Two comparisons",
-    contrast_sex = "1) males vs females", contrast_menopause = "2) after vs before menopause")
+    # The two lines of box 3 break between the clauses, not inside the second count: "match on 21
+    # classes and" / "270 sum compositions", so neither number is separated from the noun it counts.
+    match_first = sprintf("match on %s classes and", count(numbers$matched_classes)),
+    match_second = sprintf("%s sum compositions", count(numbers$matched_sum_compositions)),
+    contrast_head = "Two comparisons",
+    # Singular, as Figure 1J's column headings write the same two contrasts.
+    contrast_sex = "1) male vs female", contrast_menopause = "2) after vs before menopause")
 }
 
 fig1i_panel <- function(numbers) {
