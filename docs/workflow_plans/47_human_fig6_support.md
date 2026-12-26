@@ -8,7 +8,7 @@ decision.
 
 Entry: `scripts/workflows/47_human_fig6_support.R`.
 Output root: `results/revision_controls/task14_human_fig6/`.
-Committed public slice: `data/public/task14_human_fig6/`.
+Committed public slices: `data/published/GSE202379/` and `data/published/ST000915/`.
 
 ## 1. Question
 

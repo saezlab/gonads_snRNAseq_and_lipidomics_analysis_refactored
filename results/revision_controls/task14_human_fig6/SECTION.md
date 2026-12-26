@@ -50,7 +50,7 @@ used, none missing. The substantive skips:
   expected; the mwTab files were fetched from `study_textformat_view.php` with an
   explicit `ANALYSIS_ID` instead.
 
-Committed public slice: [`data/public/task14_human_fig6/`](../../../data/public/task14_human_fig6/),
+Committed public slices: [`data/published/GSE202379/`](../../../data/published/GSE202379/) and [`data/published/ST000915/`](../../../data/published/ST000915/),
 6 files, largest 2,037,756 bytes, no RDS, all well under the 50,000,000-byte
 limit.
 

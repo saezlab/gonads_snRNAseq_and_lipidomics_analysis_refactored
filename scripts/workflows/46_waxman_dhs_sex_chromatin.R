@@ -16,7 +16,7 @@
 #   Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
 #     [--output=results/revision_controls/task11_waxman_dhs] \
 #     [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
-#     [--public=data/public/task11_waxman_dhs] \
+#     [--public=data/published/rampersaud_2023] \
 #     [--downloads=~/public_data_downloads/task11_waxman_dhs] \
 #     [--stage=all|inventory] [--flank=10000]
 #
@@ -51,7 +51,7 @@ OUT <- opt("output", OUT_DEFAULT)
 # With another --output, the public slice and the Table S32 sheets go below it too, so that a trial
 # run leaves the tracked files alone. --public and --supptable still override.
 beside <- function(default, name) if (sub("/+$", "", OUT) == OUT_DEFAULT) default else file.path(OUT, name)
-PUB <- opt("public", beside("data/public/task11_waxman_dhs", "public"))
+PUB <- opt("public", beside("data/published/rampersaud_2023", "public"))
 DL <- path.expand(opt("downloads", "~/public_data_downloads/task11_waxman_dhs"))
 STAGE <- opt("stage", "all")
 # The two supplementary-table sheets this workflow contributes to Table S32, which
@@ -739,7 +739,7 @@ con <- gzfile(slice_path, "w"); utils::write.csv(dhs_out, con, row.names = FALSE
 sz <- file.info(slice_path)$size
 if (sz >= MAX_PUBLIC_BYTES) stop("public slice too large: ", sz)
 writeLines(c(
-  "# data/public/task11_waxman_dhs",
+  "# Rampersaud et al. 2023 sex-biased mouse liver DNase-hypersensitive sites",
   "",
   "Minimal public-data slice for Workflow 46 (revision control Task 11).",
   "",

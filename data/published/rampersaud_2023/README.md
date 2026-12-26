@@ -1,4 +1,4 @@
-# data/public/task11_waxman_dhs
+# Rampersaud et al. 2023 sex-biased mouse liver DNase-hypersensitive sites
 
 Minimal public-data slice for Workflow 46 (revision control Task 11).
 

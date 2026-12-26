@@ -16,7 +16,8 @@
 #
 # Stages
 #   --stage=inventory  write results/revision_controls/task14_human_fig6/input_inventory.csv
-#   --stage=slice      write the committed public slice under data/public/task14_human_fig6/
+#   --stage=slice      write the committed public slice under data/published/GSE202379/
+#                      and data/published/ST000915/
 #   --stage=analysis   run the prespecified analysis from the slice and the repository
 #   --stage=all        (default) all three in order
 #
@@ -33,8 +34,8 @@
 #                      and sessionInfo.txt. Relative paths are taken from the repository
 #                      root. Default, unchanged: results/revision_controls/task14_human_fig6.
 #                      It does NOT move the committed public slice, which stays in
-#                      data/public/task14_human_fig6/ because it is tracked input data
-#                      rather than a result. Use it to verify a run without overwriting
+#                      data/published/GSE202379/ and data/published/ST000915/ because it
+#                      is tracked input data rather than a result. Use it to verify a run without overwriting
 #                      the promoted folder.
 #   --stage=prepare    read the GSE202379 Seurat object and flatten it to
 #                      per-nucleus metadata, a sample x cell-type pseudobulk and
@@ -77,8 +78,11 @@ out_rel <- path.expand(arg_value("output", "results/revision_controls/task14_hum
 out_dir <- if (startsWith(out_rel, "/")) out_rel else file.path(repo_root, out_rel)
 tab_dir <- file.path(out_dir, "tables")
 panel_dir <- file.path(out_dir, "panels")
-slice_dir <- file.path(repo_root, "data/public/task14_human_fig6")
-for (d in c(out_dir, tab_dir, panel_dir, slice_dir)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+# One directory per source dataset, as data/published/ is organised by source.
+slice_dir_rna <- file.path(repo_root, "data/published/GSE202379")
+slice_dir_lipid <- file.path(repo_root, "data/published/ST000915")
+slice_dirs <- c(slice_dir_rna, slice_dir_lipid)
+for (d in c(out_dir, tab_dir, panel_dir, slice_dirs)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 
 msg <- function(...) {
   cat(format(Sys.time(), "%H:%M:%S"), " ", ..., "\n", sep = "")
@@ -96,7 +100,7 @@ sha256 <- function(path) {
 }
 bytes_of <- function(path) if (file.exists(path)) as.numeric(file.info(path)$size) else NA_real_
 
-# Hard limits for anything written into data/public/.
+# Hard limits for anything written into the committed slice directories.
 SLICE_MAX_BYTES <- 50000000
 
 # ============================================================== 0. PREPARE ===
@@ -273,7 +277,8 @@ if (stage == "inventory") quit(status = 0)
 
 # ================================================================ 2. SLICE ===
 # Build the committed public slice. Everything quotable downstream reads from
-# data/public/task14_human_fig6/, never from the download directory.
+# data/published/GSE202379/ and data/published/ST000915/, never from the download
+# directory.
 
 parse_mwtab <- function(path) {
   ln <- readLines(path, warn = FALSE)
@@ -389,12 +394,12 @@ stage_slice <- function() {
     geo[[gsub("[^a-z]", "_", sub(":.*", "", v))]][j] <- trimws(sub("^[^:]*:", "", v))
   }
   geo$barcode <- sub("^.*-", "", geo$title)
-  utils::write.csv(geo, file.path(slice_dir, "gse202379_geo_series_metadata.csv"), row.names = FALSE)
+  utils::write.csv(geo, file.path(slice_dir_rna, "gse202379_geo_series_metadata.csv"), row.names = FALSE)
 
-  utils::write.csv(smd, file.path(slice_dir, "gse202379_samples.csv"), row.names = FALSE)
-  utils::write.csv(nuc, file.path(slice_dir, "gse202379_nuclei_per_sample_celltype.csv"), row.names = FALSE)
+  utils::write.csv(smd, file.path(slice_dir_rna, "gse202379_samples.csv"), row.names = FALSE)
+  utils::write.csv(nuc, file.path(slice_dir_rna, "gse202379_nuclei_per_sample_celltype.csv"), row.names = FALSE)
   utils::write.csv(data.frame(gene = rownames(hep), hep, check.names = FALSE),
-                   gzfile(file.path(slice_dir, "gse202379_hepatocyte_pseudobulk_counts.csv.gz")),
+                   gzfile(file.path(slice_dir_rna, "gse202379_hepatocyte_pseudobulk_counts.csv.gz")),
                    row.names = FALSE)
 
   # ---- human lipidome ------------------------------------------------------
@@ -408,7 +413,7 @@ stage_slice <- function() {
     data.frame(analysis = p$analysis, units = p$units, lipid = rownames(m), m, check.names = FALSE)
   }))
   long$lipid_class <- human_lipid_class(long$lipid, long$analysis)
-  utils::write.csv(long, file.path(slice_dir, "st000915_lipid_matrix.csv"), row.names = FALSE)
+  utils::write.csv(long, file.path(slice_dir_lipid, "st000915_lipid_matrix.csv"), row.names = FALSE)
 
   lmd <- parsed[[1]]$samples
   for (p in parsed[-1]) {
@@ -416,11 +421,12 @@ stage_slice <- function() {
     stopifnot(identical(lmd$group, o$group), identical(lmd$sex, o$sex))
   }
   lmd <- lmd[match(samples, lmd$sample), ]
-  utils::write.csv(lmd, file.path(slice_dir, "st000915_samples.csv"), row.names = FALSE)
+  utils::write.csv(lmd, file.path(slice_dir_lipid, "st000915_samples.csv"), row.names = FALSE)
 
-  sizes <- file.info(list.files(slice_dir, full.names = TRUE))$size
+  slice_files <- list.files(slice_dirs, full.names = TRUE)
+  sizes <- file.info(slice_files)$size
   stopifnot(all(sizes < SLICE_MAX_BYTES))
-  stopifnot(!any(grepl("\\.rds$", list.files(slice_dir), ignore.case = TRUE)))
+  stopifnot(!any(grepl("\\.rds$", basename(slice_files), ignore.case = TRUE)))
   msg("slice written: ", length(sizes), " files, largest ", max(sizes), " bytes")
   invisible(TRUE)
 }
@@ -503,10 +509,10 @@ stage_analysis <- function() {
            n = sum(keep), note = "refitted here; Workflow 15 saves no gene-level diet main effect")
 
   ## ---- 3.2 human hepatocyte steatosis slope -------------------------------
-  hp <- utils::read.csv(gzfile(file.path(slice_dir, "gse202379_hepatocyte_pseudobulk_counts.csv.gz")),
+  hp <- utils::read.csv(gzfile(file.path(slice_dir_rna, "gse202379_hepatocyte_pseudobulk_counts.csv.gz")),
                         check.names = FALSE)
   hg <- hp$gene; hp$gene <- NULL; hp <- as.matrix(hp); rownames(hp) <- hg
-  hs <- utils::read.csv(file.path(slice_dir, "gse202379_samples.csv"), check.names = FALSE)
+  hs <- utils::read.csv(file.path(slice_dir_rna, "gse202379_samples.csv"), check.names = FALSE)
   hs <- hs[match(colnames(hp), hs$sample), ]
   stopifnot(identical(hs$sample, colnames(hp)))
 
@@ -668,8 +674,8 @@ stage_analysis <- function() {
                    file.path(tab_dir, "zonation_set_test.csv"), row.names = FALSE)
 
   ## ---- 3.6 human lipid species effects ------------------------------------
-  L <- utils::read.csv(file.path(slice_dir, "st000915_lipid_matrix.csv"), check.names = FALSE)
-  LS <- utils::read.csv(file.path(slice_dir, "st000915_samples.csv"), check.names = FALSE)
+  L <- utils::read.csv(file.path(slice_dir_lipid, "st000915_lipid_matrix.csv"), check.names = FALSE)
+  LS <- utils::read.csv(file.path(slice_dir_lipid, "st000915_samples.csv"), check.names = FALSE)
   val_cols <- setdiff(names(L), c("analysis", "units", "lipid", "lipid_class"))
   LS <- LS[match(val_cols, LS$sample), ]
   stopifnot(identical(LS$sample, val_cols))
@@ -836,7 +842,7 @@ stage_analysis <- function() {
   utils::write.csv(jj, file.path(tab_dir, "fig6j_association_vs_human_abundance.csv"), row.names = FALSE)
 
   ## ---- 3.11 S6 metadata agreement ----------------------------------------
-  geo <- utils::read.csv(file.path(slice_dir, "gse202379_geo_series_metadata.csv"))
+  geo <- utils::read.csv(file.path(slice_dir_rna, "gse202379_geo_series_metadata.csv"))
   # The 10x barcode alone is reused across sequencing runs, so the key is the
   # patient together with the barcode.
   hs$match_key <- paste0("P", hs$patient_id, "|", sub("^.*-", "", hs$sample))

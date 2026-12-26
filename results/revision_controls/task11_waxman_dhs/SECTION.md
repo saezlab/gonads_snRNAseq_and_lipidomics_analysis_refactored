@@ -358,5 +358,5 @@ say that the GH-pulse-responsive fraction is what carries it.
 | `Task11_waxman_dhs.pdf` | four panels: head-to-head enrichment, the GH-responsiveness contrasts, the decile relationship, the zonation tests |
 | `sessionInfo.txt` | R and package versions |
 
-Public input slice: `data/public/task11_waxman_dhs/` (3.1 MB gzipped CSV), so no
+Public input slice: `data/published/rampersaud_2023/` (3.1 MB gzipped CSV), so no
 number quotable in the manuscript rests on a file outside the repository.

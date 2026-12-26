@@ -2,7 +2,7 @@
 
 Revision control, **Task 11**. Script `scripts/workflows/46_waxman_dhs_sex_chromatin.R`,
 outputs `results/revision_controls/task11_waxman_dhs/`, public input slice
-`data/public/task11_waxman_dhs/`.
+`data/published/rampersaud_2023/`.
 
 Supporting role: it does not own a manuscript panel. It answers a reviewer point
 about mechanism and is intended as a supplementary control beside Figure S7E.
@@ -288,7 +288,7 @@ All in `results/revision_controls/task11_waxman_dhs/`:
 | `sessionInfo.txt` | R and package versions |
 | `SECTION.md` | plan, result and the draft sentence for the reviewer letter |
 
-Plus `data/public/task11_waxman_dhs/` — the minimal input slice (the sheet 1A
+Plus `data/published/rampersaud_2023/` — the minimal input slice (the sheet 1A
 columns actually read, gzipped CSV, well under 50 MB), so that no number quotable
 in the manuscript rests on a file outside the repository. No RDS is written.
 
@@ -301,7 +301,7 @@ margin, PDF only via `grDevices::cairo_pdf`, plain "log2".
 ```
 Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R \
   [--output=results/revision_controls/task11_waxman_dhs] \
-  [--public=data/public/task11_waxman_dhs] \
+  [--public=data/published/rampersaud_2023] \
   [--supptable=results/current/02_.../gh_stat5_public_reanalysis/tables] \
   [--downloads=~/public_data_downloads/task11_waxman_dhs] \
   [--stage=all|inventory] [--flank=10000] [--seed=20261219]

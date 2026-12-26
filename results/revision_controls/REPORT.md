@@ -2398,7 +2398,7 @@ say that the GH-pulse-responsive fraction is what carries it.
 | `Task11_waxman_dhs.pdf` | four panels: head-to-head enrichment, the GH-responsiveness contrasts, the decile relationship, the zonation tests |
 | `sessionInfo.txt` | R and package versions |
 
-Public input slice: `data/public/task11_waxman_dhs/` (3.1 MB gzipped CSV), so no
+Public input slice: `data/published/rampersaud_2023/` (3.1 MB gzipped CSV), so no
 number quotable in the manuscript rests on a file outside the repository.
 
 ---
@@ -2455,7 +2455,7 @@ used, none missing. The substantive skips:
   expected; the mwTab files were fetched from `study_textformat_view.php` with an
   explicit `ANALYSIS_ID` instead.
 
-Committed public slice: [`data/public/task14_human_fig6/`](../../data/public/task14_human_fig6/),
+Committed public slices: [`data/published/GSE202379/`](../../data/published/GSE202379/) and [`data/published/ST000915/`](../../data/published/ST000915/),
 6 files, largest 2,037,756 bytes, no RDS, all well under the 50,000,000-byte
 limit.
 

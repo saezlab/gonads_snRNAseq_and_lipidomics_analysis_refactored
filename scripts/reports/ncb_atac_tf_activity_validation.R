@@ -66,7 +66,7 @@ MINSIZE <- 20
 STRONG_CUTOFF <- 2
 N_CORES <- max(1L, min(16L, as.integer(Sys.getenv("NCB_CORES", "16"))))
 JASPAR <- "data/external/jaspar/JASPAR2024_CORE_vertebrates_non-redundant_pfms.txt.gz"
-DHS <- "data/public/task11_waxman_dhs/elife91367_supp1A_dhs_reference_slice.csv.gz"
+DHS <- "data/published/rampersaud_2023/elife91367_supp1A_dhs_reference_slice.csv.gz"
 CHAIN <- "data/published/annotation/mm9ToMm10.over.chain.gz"
 GENOME_FA <- Sys.getenv("NCB_MM10_FASTA", unset = "/omics/odcf/reference_data/legacy/ngs_share/assemblies/mm10/sequence/mm10_UCSC/mm10_1-19_X_Y_M.fa")
 PER_TF <- file.path(out_dir, "tf_activity_sex_per_tf.csv")
