@@ -27,7 +27,7 @@
 "premise","Cyp2c38 knockdown log2FC, round 2",-3.39427882090364,"","results/revision_controls/task04_target_expression_gate/arm_table.csv"
 "premise","Cyp2d9 control-well CPM, round 2",1.90763089680983,"Efficient","results/revision_controls/task04_target_expression_gate/arm_table.csv"
 "premise","Cyp2d9 knockdown log2FC, round 2",-1.66193488582379,"","results/revision_controls/task04_target_expression_gate/arm_table.csv"
-"premise","Sult3a1 control-well CPM, round 2",0.0123855586427159,"Not expressed (Neg2 CPM < 0.1)","results/revision_controls/task04_target_expression_gate/arm_table.csv"
+"premise","Sult3a1 control-well CPM, round 2",0.0123855586427159,"Not detectably expressed (Neg2 CPM < 0.1)","results/revision_controls/task04_target_expression_gate/arm_table.csv"
 "premise","Sult3a1 knockdown log2FC, round 2",-Inf,"","results/revision_controls/task04_target_expression_gate/arm_table.csv"
 "premise","Mtmr11 control-well CPM, round 2",98.2800109457515,"Efficient","results/revision_controls/task04_target_expression_gate/arm_table.csv"
 "premise","Mtmr11 knockdown log2FC, round 2",-1.98015167884606,"","results/revision_controls/task04_target_expression_gate/arm_table.csv"

@@ -342,7 +342,7 @@ s7e_eff <- s7e_eff %>%
   left_join(s7e_ulm, by = c("round", "gene")) %>%
   mutate(
     status = case_when(
-      control_cpm < 0.1 ~ "Not expressed (Neg2 CPM < 0.1)",
+      control_cpm < 0.1 ~ "Not detectably expressed (Neg2 CPM < 0.1)",
       adj.P.Val < 0.05 & frac_remaining <= 0.5 ~ "Efficient",
       TRUE ~ "Inefficient (negative)"),
     low_expression = control_cpm < 1,
@@ -371,10 +371,10 @@ s7e_lab <- setNames(s7e_eff$label, as.character(s7e_eff$row_id))
 s7e_pts <- s7e_pts %>% mutate(row_id = factor(paste(round, sirna, gene), levels = levels(s7e_eff$row_id)),
                               round = factor(round, levels = s7e_round_lev)) %>%
   filter(is.finite(frac))
-s7e_bar <- s7e_eff %>% filter(is.finite(frac_remaining), !grepl("^Not expressed", status))
+s7e_bar <- s7e_eff %>% filter(is.finite(frac_remaining), !grepl("^Not detectably expressed", status))
 
 s7e_cols <- c("Efficient" = "#0072B2", "Inefficient (negative)" = "#D55E00",
-              "Not expressed (Neg2 CPM < 0.1)" = "grey65")
+              "Not detectably expressed (Neg2 CPM < 0.1)" = "grey65")
 
 s7e_theme <- fcgl_theme_supp() +
   theme(axis.text = element_text(colour = "black"),
@@ -390,9 +390,9 @@ p_s7e_bar <- ggplot(s7e_eff, aes(y = row_id)) +
   geom_vline(xintercept = 0.5, linetype = "dotted", linewidth = 0.25, colour = "grey40") +
   geom_col(data = s7e_bar, aes(x = frac_remaining, fill = status), width = 0.7, colour = "black", linewidth = 0.2) +
   geom_point(data = s7e_pts, aes(x = frac), size = 0.5, shape = 16) +
-  geom_point(data = filter(s7e_eff, grepl("^Not expressed", status)), aes(x = 0.06, colour = status),
+  geom_point(data = filter(s7e_eff, grepl("^Not detectably expressed", status)), aes(x = 0.06, colour = status),
              shape = 4, size = 1.2, stroke = 0.5) +
-  geom_point(data = filter(s7e_eff, low_expression, !grepl("^Not expressed", status)),
+  geom_point(data = filter(s7e_eff, low_expression, !grepl("^Not detectably expressed", status)),
              aes(x = -0.12), shape = 1, size = 1.2, stroke = 0.4) +
   facet_grid(round ~ ., scales = "free_y", space = "free_y", switch = "y") +
   scale_y_discrete(labels = function(x) unname(s7e_lab[x])) +

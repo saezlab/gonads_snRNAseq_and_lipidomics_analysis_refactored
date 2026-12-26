@@ -197,7 +197,7 @@ sirna_efficiency_table <- function(summary, inputs) {
     dplyr::left_join(matched[c("round", "gene", "ulm_score", "ulm_p", "note")],
       by = c("round", "gene"), relationship = "many-to-one") |>
     dplyr::mutate(status = dplyr::case_when(
-      control_cpm < .1 ~ "Not expressed (Neg2 CPM < 0.1)",
+      control_cpm < .1 ~ "Not detectably expressed (Neg2 CPM < 0.1)",
       adj.P.Val < .05 & frac_remaining <= .5 ~ "Efficient",
       TRUE ~ "Inefficient (negative)"),
       low_expression = control_cpm < 1, excluded_samples = "none",
@@ -282,7 +282,7 @@ sirna_efficiency_table <- function(summary, inputs) {
 
 sirna_efficiency_panel <- function(table, points, roster) {
   rounds <- unique(table$round)
-  unknown <- "Not expressed (Neg2 CPM < 0.1)"
+  unknown <- "Not detectably expressed (Neg2 CPM < 0.1)"
   row_id <- function(data) paste(data$round, data$sirna, data$gene)
   rows <- rev(row_id(table))
   labels <- stats::setNames(lapply(seq_len(nrow(table)), function(i) {
