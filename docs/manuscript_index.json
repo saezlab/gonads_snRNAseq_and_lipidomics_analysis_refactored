@@ -28,10 +28,10 @@
     "S19": "ABCDE",
     "S20": "AB",
     "S21": "ABC",
-    "S22": "ABCDE",
+    "S22": "ABCDEFG",
     "S23": "ABCDE",
     "S24": "ABCD",
-    "S25": "ABCDE",
+    "S25": "ABCDEFG",
     "S26": "ABCDE"
   },
   "table_count": 33,
@@ -2859,6 +2859,49 @@
     },
     {
       "refs": [
+        "FigS22F"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_sorted_chain.R",
+        "scripts/core/n_acyl_chain.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_axis.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_set_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22F_chain_axis_vs_fcg.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
+      ],
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95)."
+    },
+    {
+      "refs": [
+        "FigS22G"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Cers6 by gonadal sex inside each hepatocyte zone",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/enzyme_zone_by_sex.R",
+        "docs/workflow_plans/05_zonation_analysis.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_contrasts.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
+      ],
+      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13)."
+    },
+    {
+      "refs": [
         "FigS23E"
       ],
       "sections": [
@@ -3195,6 +3238,51 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
       ],
       "note": "The Figure 3 network and the Figure 5 genes with the sexes pooled, and the Figure 5 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
+    },
+    {
+      "refs": [
+        "FigS25F"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Sex bias by sphingolipid N-acyl chain length on each diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "07",
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "scripts/core/n_acyl_chain.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/chain_axis.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/chain_lengths.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/chain_axis_vs_fcg.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv"
+      ],
+      "note": "Median limma t (male minus female) of the chain-resolved sphingolipids of each N-acyl chain length on standard and on Western diet; the standard-diet curve is that of Figure S12C, saved by Workflow 07. Stars: diet x sex interaction of the mean of the species per mouse at BH q <= 0.05 over the eight chain lengths (C16, C25, C26; seven mice per sex and diet). C16 (12 species): −0.60 log2 on SD and −0.23 on WD (p = 0.0014, q = 0.011). C22 (18 species): +1.01 and +1.28 (p = 0.11)."
+    },
+    {
+      "refs": [
+        "FigS25G"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Cers6 expression by sex and diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzymes.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzyme_expression.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
+      ],
+      "note": "One point per mouse: the mean of its pericentral and its periportal hepatocyte profile (natural log of normalised expression; seven mice per sex and diet). Contrasts of the Workflow 14 gene model averaged over the two zones: male minus female −0.67 on SD and −0.27 on WD; Western minus standard diet +0.29 in males (p = 0.0010, q = 0.028 over the modelled genes) and −0.11 in females (p = 0.19). The diet x sex contrast is that of Table S33 (p = 0.0013, q = 0.086)."
     },
     {
       "refs": [
@@ -4777,7 +4865,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "bf21e10e2aff1ac61506a2bef7e8f333ddb3ab2a4c3d37e9db5b8554b6764f93",
+      "scripts/reports": "ec059ddacd22fcc44d406a773aaa4bc4b51345697e01f71af80b52f00bd229b1",
       "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

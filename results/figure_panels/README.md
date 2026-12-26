@@ -184,6 +184,8 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S22C](../current_panels.md#figs22c) | [PDF](FigureS22/FigureS22C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S22D](../current_panels.md#figs22d) | [PDF](FigureS22/FigureS22D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S22E](../current_panels.md#figs22e) | [PDF](FigureS22/FigureS22E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S22F](../current_panels.md#figs22f) | [PDF](FigureS22/FigureS22F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S22G](../current_panels.md#figs22g) | [PDF](FigureS22/FigureS22G.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
 | [S23A](../current_panels.md#figs23a) | [PDF](FigureS23/FigureS23A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S23B](../current_panels.md#figs23b) | [PDF](FigureS23/FigureS23B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S23C](../current_panels.md#figs23c) | [PDF](FigureS23/FigureS23C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
@@ -198,6 +200,8 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S25C](../current_panels.md#figs25c) | [PDF](FigureS25/FigureS25C.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S25D](../current_panels.md#figs25d) | [PDF](FigureS25/FigureS25D.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S25E](../current_panels.md#figs25e) | [PDF](FigureS25/FigureS25E.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [S25F](../current_panels.md#figs25f) | [PDF](FigureS25/FigureS25F.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S25G](../current_panels.md#figs25g) | [PDF](FigureS25/FigureS25G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S26A](../current_panels.md#figs26a) | [PDF](FigureS26/FigureS26A.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26B](../current_panels.md#figs26b) | [PDF](FigureS26/FigureS26B.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26C](../current_panels.md#figs26c) | [PDF](FigureS26/FigureS26C.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
