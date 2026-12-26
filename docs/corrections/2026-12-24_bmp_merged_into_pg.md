@@ -110,7 +110,7 @@ it now draws a fifteenth class.
 promoted in the same commit as the regenerated `TableS5.csv`. Workflow 34 itself
 writes only to `results/runs/`, so it promotes nothing; all of its guards pass.
 
-Two things are **not** done:
+One thing is **not** done:
 
 - `results/figure_panels/full_supp_figures/` still assembles the pre-repair S2,
   S3, S13, S16 and S21 panels, and `assembly.csv` still holds their old source
@@ -118,10 +118,10 @@ Two things are **not** done:
   is not installed; the pin's own comment records that pypdf 7.x cannot assemble
   these pages at all. `results/figure_panels/panel_manifest.csv` IS up to date:
   all 155 rows hash to their file. These are layout proofs, not the artwork.
-- The manuscript still says "463 of 744" where the table now gives 473 of 758,
-  along with the other figures above. The Google Docs were not touched.
 (Revision controls Tasks 2 and 48 were outstanding when this note was first
-written. Both have since been re-run and promoted; they are in the table above.)
+written. Both have since been re-run and promoted; they are in the table above.
+The manuscript figures were outstanding too; it now reads "473 of 758", and the
+Google Docs carry the other values in the table.)
 
 ## How the shift is anchored, and why a list of one class is not enough
 

@@ -56,11 +56,16 @@ record <- function(cohort, contrast, comparison, endpoint, scope, estimate,
 # MS-DIAL .txt export: four preamble rows (Class, File type, Injection order, Batch ID), then the header.
 tis_read_txt <- function(path) {
   lines <- readLines(path, warn = FALSE)
-  header <- which(startsWith(lines, "Alignment ID"))[1L]
+  # Some facility exports quote every field, the header and class rows included; others quote
+  # nothing. Detect which convention this file uses and read it on its own terms.
+  header <- which(startsWith(lines, "Alignment ID") | startsWith(lines, "\"Alignment ID"))[1L]
   if (is.na(header)) stop("No Alignment ID header in ", path)
+  quoted <- startsWith(lines[header], "\"")
   class_row <- trimws(strsplit(lines[1L], "\t", fixed = TRUE)[[1L]])
+  if (quoted) class_row <- sub('^"', "", sub('"$', "", class_row))
   table <- utils::read.delim(text = paste(lines[header:length(lines)], collapse = "\n"),
-                             check.names = FALSE, stringsAsFactors = FALSE, quote = "",
+                             check.names = FALSE, stringsAsFactors = FALSE,
+                             quote = if (quoted) "\"" else "",
                              na.strings = character(0), colClasses = "character")
   class_row <- c(class_row, rep("", max(0L, ncol(table) - length(class_row))))[seq_len(ncol(table))]
   list(table = table, class_row = class_row)
