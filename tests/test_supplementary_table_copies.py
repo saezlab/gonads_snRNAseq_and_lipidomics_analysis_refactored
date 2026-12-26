@@ -25,6 +25,7 @@ file the submission export reads, so a new copy is easy to spot.
 import csv
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -80,6 +81,32 @@ class SupplementaryTableCopiesTest(unittest.TestCase):
                       if row["Figure"].startswith("Figure ")]
         self.assertEqual(len(listed), len(set(listed)), "Table S30 lists a panel twice")
         self.assertEqual(set(listed), indexed, "Rerun scripts/workflows/30_table_s30.py")
+
+    def test_table_s30_part_a_places_every_indexed_panel_under_a_dataset_of_one_cohort(self):
+        # Part (a) is cohort -> dataset -> panels. The workflow asserts
+        # this when it runs; the test holds the promoted copy to the index between runs.
+        index = json.loads((ROOT / "docs/manuscript_index.json").read_text(encoding="utf-8"))
+        indexed = {(figure, letter) for figure, letters in index["figures"].items() for letter in letters}
+        with (ROOT / S01 / "supplementary_tables/TableS30_cohort_dataset_panels.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        placed = set()
+        for row in rows:
+            for column, supplementary in (("Main-figure panels", False), ("Supplementary-figure panels", True)):
+                for chunk in filter(None, row[column].split("; ")):
+                    figure, letters = re.fullmatch(r"(S?\d+)([A-Z].*)", chunk).groups()
+                    self.assertEqual(figure.startswith("S"), supplementary, f"{chunk} is in the wrong column")
+                    for run in letters.split(", "):
+                        first, last = run[0], run[-1]
+                        self.assertIn(len(run), (1, 3), f"cannot read the panel run {run!r} of {chunk}")
+                        placed |= {(figure, chr(code)) for code in range(ord(first), ord(last) + 1)}
+            self.assertTrue(row["Main-figure panels"] or row["Supplementary-figure panels"], f"{row['Dataset']} of {row['Cohort']} has no panel")
+        self.assertEqual(placed, indexed, "Rerun scripts/workflows/30_table_s30.py")
+        datasets = [(row["Cohort"], row["Dataset"]) for row in rows]
+        self.assertEqual(len(datasets), len(set(datasets)), "a dataset is listed twice under one cohort")
+        described = {}
+        for row in rows:  # the cohort cells repeat on every dataset row of that cohort, and must agree
+            cells = tuple(row[c] for c in ("Origin", "Strain or source", "Design and groups", "Animals or donors (n)"))
+            self.assertEqual(described.setdefault(row["Cohort"], cells), cells, f"{row['Cohort']} is described in two ways")
 
 
 if __name__ == "__main__":

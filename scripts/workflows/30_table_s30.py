@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Table S30: every main and supplementary panel mapped to its dataset, strain,
-platform, unit of replication, sample numbers and exclusions.
+"""Table S30: the cohorts of the study, the datasets generated from each and the panels
+drawn from each dataset (part a), and every main and supplementary panel mapped to its
+dataset, strain, platform, unit of replication, sample numbers and exclusions (part b).
 
 Run from the repository root:
     python3 -I scripts/workflows/30_table_s30.py --output=FRESH_DIRECTORY [--manuscript=TXT]
@@ -12,8 +13,10 @@ reads RDS/h5ad objects. Standard library only.
 
 Outputs, in a fresh --output directory (the promoted copy lives in
 results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/):
-TableS30.csv (one row per panel and table),
-TableS30_cohorts.csv (one row per dataset, with its counting evidence),
+TableS30_cohort_dataset_panels.csv (part a: one row per dataset, grouped by the cohort
+it came from, with the panels drawn from it),
+TableS30.csv (part b: one row per panel and table),
+TableS30_cohorts.csv (the counting evidence, one row per comparison key),
 TableS30_discrepancies.csv (legend or Methods text against the data) and
 TableS30_inputs.csv (every file read, with its SHA-256).
 
@@ -487,6 +490,11 @@ def join(*keys):
 NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not applicable", total="not applicable", ex="not applicable", conf="not applicable", ev="")
 
 # ---------------------------------------------------------------- panels
+# The enzyme panel of Figure S11 and Table S15 is counted from the Workflow 26 source data,
+# so a longer panel changes the two descriptions below without an edit here.
+EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
+n_enzymes = len(rd(EP + "FigureS11A.csv", "Figure S11A: enzymes of the panel expressed in hepatocytes"))
+n_biased = len(rd(EP + "FigureS11B.csv", "Figure S11B: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
  ("1", "A", "FCG design schematic; lipidomics on all 4 genotypes", ["FCG_LIP"], "n = 43 mice", "Fig1A"),
@@ -514,7 +522,7 @@ PANELS = [
  ("3", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig3A"),
  ("3", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig3B"),
  ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
- ("3", "D", "Design: primary hepatocyte siRNA transfection and lipid treatment", ["KD_APR_RNA", "LIPTREAT"], "5 siRNA + control and 6 lipids + vehicle, 4 wells per arm", "Fig3D"),
+ ("3", "D", "Design: primary hepatocyte siRNA transfection and lipid treatment", ["KD_APR_RNA", "KD_APR_LIP", "LIPTREAT"], "5 siRNA + control and 6 lipids + vehicle, 4 wells per arm", "Fig3D"),
  ("3", "E", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3E"),
  ("3", "F", "Abundance of each applied ceramide in treated hepatocytes", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig3F"),
  ("3", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3G"),
@@ -606,8 +614,8 @@ PANELS = [
  ("S10", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "FigS10H"),
  ("S10", "I", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10I"),
  ("S10", "J", "Lipid species changed by the C22:0 ceramide, by lipid class", ["LIPTREAT"], "-", "FigS10J"),
- ("S11", "A", "Gonadal sex bias of 89 chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11A"),
- ("S11", "B", "Male GDX effect on the 26 sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "FigS11B"),
+ ("S11", "A", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11A"),
+ ("S11", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "FigS11B"),
  ("S11", "C", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11C"),
  ("S12", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS12B"),
@@ -615,7 +623,7 @@ PANELS = [
  ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (458 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
  ("S13", "B", "Per-species lipid response to enzyme KD", ["KD_CSB334"], "as S13A", "FigS13B"),
  ("S15", "A", "Full species-level hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"], "-", "FigS15A"),
- ("S15", "B", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_ALL"], "-", "FigS15B"),
+ ("S15", "B", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_CSB336_LIP", "KD_CSB336"], "-", "FigS15B"),
  ("S16", "C", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS16C"),
  ("S16", "A", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS16A"),
  ("S16", "B", "KD efficiency of 5 prespecified designs", ["KD_CSB336"], "-", "FigS16B"),
@@ -623,7 +631,7 @@ PANELS = [
  ("S17", "C", "Gene expression checks of the prespecified enzyme designs", ["KD_CSB336"], "-", "FigS17C"),
  ("S17", "D", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS17D"),
  ("S17", "E", "Rxra knockdown: two phosphatidic acids, and the Rxra and Pld1 transcripts, across the five designs", ["KD_CSB336_LIP", "KD_CSB336"], "24 wells; four replicate sets of six arms", "FigS17E"),
- ("S17", "A", "Shared vs target-specific transcript responses to KD", ["KD_CSB336"], "-", "FigS17A"),
+ ("S17", "A", "Shared vs target-specific transcript responses to KD", ["KD_APR2504", "KD_CSB336"], "-", "FigS17A"),
  ("S14", "A", "Gene expression response to lipid treatment", ["LIPTREAT"], "-", "FigS14A"),
  ("S14", "B", "Liver and body weight, hetKO omics mice (Fig 3I-L)", ["KO_PHENO"], S14B_N, "FigS14B"),
  ("S14", "C", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS14C"),
@@ -761,6 +769,285 @@ disc("Fig 1I-K, S3B", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 wo
 disc("Fig S14B vs 3I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
      "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
 
+# ---------------------------------------------------------------- cohorts, datasets and panels (part a)
+# One row per dataset, grouped by the cohort it came from. A cohort is one group of animals; in
+# vitro it is the hepatocyte preparation of one experiment, and for published data it is one
+# study. A dataset is one assay run on a cohort: a cohort may carry several datasets, a dataset
+# has exactly one cohort. COHORT, DATASET, KEY_DS and PICK are curated; the checks beside them
+# fail when a comparison key, a lipidomics experiment, an animal or a panel is left without a place.
+def samples(experiment):
+    return rd(f"data/lipidomics/{experiment}/{experiment}_samples.csv", f"Lipidomics sample sheet, {experiment}")
+
+
+def ids(prefix, names):
+    """Animal ids as prefix_N, whatever separator, case and zero padding the sample name uses."""
+    return {f"{prefix}_{int(re.match(rf'(?i){prefix}[-_ ]?(\d+)', n).group(1))}" for n in names}
+
+
+def fractions(names):
+    """(mouse, zone) of sorted-hepatocyte sample names such as 12_M6_PC or M6_PC."""
+    return {re.search(r"(M\d+)_(PC|PP)$", n).groups() for n in names}
+
+
+def arms(counter, expected, wells):
+    assert set(counter) == set(expected.split()) and set(counter.values()) == {wells}, counter
+    return f"{wells} wells per arm"
+
+
+# Every lipidomics experiment of the Workflow 49 intake is one dataset here, or is named as unused.
+LIPIDOMICS = {"fcg_lip": "fcg_liver_csb126", "csb177_lip": "gdx_hormone_csb177", "xo_lip": "xx_vs_xo_20260619",
+              "tfn29_lip": "sorted_hepatocytes_exp1_20261106", "pnpla3_lip": "pnpla3ko_liver_20250424",
+              "csb327_lip": "cyp2c38ko_liver_20260609", "cf453_lip": "cf453_liver_diet_20260617",
+              "m19_lip": "transfections_hepatocytes_20250319", "m25_lip": "transfections_hepatocytes_20250325",
+              "apr_lip": "transfections_hepatocytes_20250423", "k334_lip": "enzyme_kd_csb334_exp2_20261111",
+              "t335_lip": "lipid_treatment_csb335_exp3_20261113", "k336_lip": "enzyme_kd_csb336_exp4_20261119"}
+NO_PANEL = {"b6_38wk_liver_csb343"}  # 38-week-old C57BL/6J livers (CSB343): in the intake, used by no panel or table
+registry = {r["experiment"] for r in rd("data/lipidomics/manifest.csv", "Lipidomics experiment registry (Workflow 49)")}
+assert registry == set(LIPIDOMICS.values()) | NO_PANEL and len(set(LIPIDOMICS.values())) == len(LIPIDOMICS), \
+    f"Lipidomics experiments without a dataset in part (a): {sorted(registry - set(LIPIDOMICS.values()) - NO_PANEL)}"
+LS = {d: samples(e) for d, e in LIPIDOMICS.items()}
+
+# Animals of each cohort, from its roster, and of each dataset, from that dataset's own sample sheet.
+sci_fcg = ids("sx42", (r["sequencing_name"] for r in rd("data/cohorts/fcg/sci_metadata.csv", "FCG sci-RNA-seq library roster")))
+sci_gdx = ids("csb177", (r["sequencing_name"] for r in rd("data/cohorts/gdx/sci_metadata.csv", "csb177 sci-RNA-seq library roster")))
+veh_rna = ids("csb177", (r["sample_name"] for r in grna))
+pump_rna = ids("csb177", (r["sample_name"] for r in rd("data/RNA/cell_type_counts/gdx_hormone_cell_types/profiles.csv", "Hormone-replacement pseudobulk profiles")))
+pheno = rd("data/cohorts/cf453/Mouse_phenotypes.csv", "CF453 body weight, liver weight and histopathology scores")
+no_liver = [r["Group"] for r in pheno if r["Liver absolute weight (g)"] in ("", "NA")]
+with open(track("data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv", "TFN29 sorted-hepatocyte RNA-seq libraries (header)")) as fh:
+    tfn_rna = fh.readline().rstrip("\r\n").split("\t")[2:]
+with open(track("data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+                "TFN29 sorted-hepatocyte metabolomics sample columns (header)"), encoding="utf-8", errors="replace") as fh:
+    tfn_met = [f for f in next(l for l in fh if l.startswith("Alignment ID")).rstrip("\r\n").split("\t") if re.fullmatch(r"\d+_M\d+_P[CP]", f)]
+tfn_lip = [r["sample_id"] for r in LS["tfn29_lip"]]
+kl = {k["lipidomics_sample_id"]: k["csb327_id"] for k in key}
+assert {r["sample_id"] for r in LS["csb327_lip"]} == set(kl), "Cyp2c38 hetKO lipidomics samples differ from the CSB327 key"
+ROSTER = {"fcg": set(grp), "csb177": ids("csb177", (r["sequencing_name"] for r in hr)), "csb327": ids("csb327", (k["csb327_id"] for k in key)),
+          "cf453": ids("cf453", (r["mouse_id"] for r in wd)), "tfn29": {f"tfn29_{m}" for m, _ in fractions(tfn_lip)}}
+MEMBERS = {
+ "fcg_lip": ids("sx42", (r["sample_id"] for r in LS["fcg_lip"])), "fcg_rna": sci_fcg | rna_s,
+ "csb177_lip": ids("csb177", (r["sample_id"] for r in LS["csb177_lip"])), "csb177_rna": sci_gdx | veh_rna | pump_rna,
+ "csb177_fish": ids("csb177", (r["sample"] for r in seg)),
+ "csb327_lip": ids("csb327", (kl[r["sample_id"]] for r in LS["csb327_lip"])), "csb327_prot": ids("csb327", (r["csb327_id"] for r in pm)),
+ "csb327_fish": ids("csb327", (r["sample"] for r in kseg)), "csb327_pheno": ids("csb327", (kbl[l]["csb327_id"] for l in b1_labels)),
+ "cf453_lip": ids("cf453", (r["sample_id"] for r in LS["cf453_lip"])),
+ "cf453_rna": ids("cf453", (r["mouse_id"] for r in wd if r["hepatocyte_profile"] not in ("", "NA"))),
+ "cf453_ploidy": ids("cf453", (r["mouse"].replace("mouse", "cf453-") for r in sx)), "cf453_pheno": ids("cf453", (r["Cf, library index"] for r in pheno)),
+ "tfn29_lip": {f"tfn29_{m}" for m, _ in fractions(tfn_lip)}, "tfn29_met": {f"tfn29_{m}" for m, _ in fractions(tfn_met)},
+ "tfn29_rna": {f"tfn29_{m}" for m, _ in fractions(tfn_rna)},
+}
+assert sum(len(v) for v in ROSTER.values()) == len(set().union(*ROSTER.values())), "An animal id is on two cohort rosters"
+assert MEMBERS["fcg_lip"] == sci_fcg == ROSTER["fcg"] and rna_s == ROSTER["fcg"] - set(fcg["wt"]), "FCG datasets and roster disagree"
+assert MEMBERS["csb177_lip"] == sci_gdx == ROSTER["csb177"] and len(veh_rna) == sum(vehicle.values()) \
+    and pump_rna == ids("csb177", (r["sequencing_name"] for r in used)), "csb177 datasets and roster disagree"
+assert MEMBERS["csb327_lip"] == MEMBERS["csb327_prot"] == MEMBERS["csb327_pheno"] == ROSTER["csb327"], "csb327 datasets and key disagree"
+assert MEMBERS["cf453_lip"] == MEMBERS["cf453_rna"] == MEMBERS["cf453_pheno"] == ROSTER["cf453"], "CF453 datasets and roster disagree"
+assert {r["diet"] for r in wd if ids("cf453", [r["mouse_id"]]) <= MEMBERS["cf453_ploidy"]} == {"SD"}, "A sorted-nuclei mouse is not on standard diet"
+assert fractions(tfn_lip) == fractions(tfn_met) == fractions(tfn_rna) and len(fractions(tfn_lip)) == 2 * (int(nf) + int(nm)), "TFN29 fractions differ between assays"
+assert Counter(r["class"] for r in LS["xo_lip"]) == xo and {r["sample_id"] for r in LS["pnpla3_lip"]} == {r["sample_id"] for r in pk}
+assert len(no_liver) == 1 and no_liver[0] == "Female-WD", no_liver
+
+# In vitro: arms and libraries of each experiment, from its RNA-seq sample sheet and its lipidomics sample sheet.
+PH = "data/RNA/primary_hepatocytes/"
+rna_arm = {rnd: Counter(r.get("target") or r["group"] for r in rd(f"{PH}{rnd}transfections/metadata.csv", f"siRNA round {rnd}: RNA-seq sample sheet"))
+           for rnd in ("20250319", "20250325", "20250423")}
+rna_lib = {rnd: sum(c.values()) for rnd, c in rna_arm.items()}
+for sheet in ("coldata_JC_20261024.csv", "coldata_JC_20261113.csv"):
+    rna_lib.update(Counter(r["submission_batch"] for r in rd(f"{PH}salmon/{sheet}", "CSB334, CSB335 and CSB336: RNA-seq run sample sheets")))
+assert {r["applied_compound"] for r in lt} == {"vehicle only", "Cer(d18:1/16:0)", "Cer(d18:1/18:0)", "Cer(d18:1/22:0)", "Cer(d18:1/24:1(15Z))", "SM(d18:0/16:0)", "LPS(18:0)"}
+assert Counter(r["class"] for r in LS["m19_lip"])["21neg2 (control)"] == 1 and len(LS["m19_lip"]) == rna_lib["20250319"] - 1
+
+MOUSE, PREP, PUB = "This study: mouse cohort", "This study: primary hepatocyte preparation", "Published study"
+FCGN = {"XXO": "XX-Ovaries", "XXT": "XX-Testes", "XYO": "XY-Ovaries", "XYT": "XY-Testes"}
+ARM = {"s_v": "sham", "g_v": "GDX", "g_e": "GDX + estradiol", "g_t": "GDX + testosterone"}
+arm_n = Counter(r["group"] for r in hr)
+assert len(set(wc.values())) == 1, wc
+HEP, HEP_N = C["KD_APR_RNA"]["st"], "2 female mice, 9-13 weeks old, pooled into one preparation"
+WELLS4 = arms(rna_arm["20250423"], "neg2 cyp2b9 cyp2c38 cyp2d9 sult3a1 mtmr11", 4)
+# id -> (origin, cohort, strain or source, design and groups, animals or donors)
+COHORT = {
+ "fcg": (MOUSE, "Four Core Genotypes (FCG) cohort (csb126; sequencing names sx42)", C["FCG_LIP_WT"]["st"],
+         "12 weeks old; " + ", ".join(f"{FCGN[g]} {fcg['cg'][g]}" for g in G4) + f"; {len(fcg['wt'])} wild-type XY males profiled in the same batch",
+         f"{len(grp)} ({fcg['total']} FCG, {len(fcg['wt'])} wild type)"),
+ "csb177": (MOUSE, "Gonadectomy and hormone replacement cohort (csb177)", C["GDX_HR"]["st"],
+            "Sham surgery or gonadectomy (GDX), then vehicle, estradiol or testosterone; "
+            + "; ".join(f"{sex} " + ", ".join(f"{lab} {arm_n[s + '_' + arm]}" for arm, lab in ARM.items()) for s, sex in (("f", "female"), ("m", "male"))),
+            f"{len(hr)} ({len(used)} with an osmotic pump)"),
+ "csb303": (MOUSE, "Pre-pubertal cohort, postnatal day 14 (csb303)", C["P14"]["st"], f"female {pc['female']}, male {pc['male']}", str(len(p14))),
+ "xo": (MOUSE, "XO and XX female cohort (sample names YS-L)", C["XO"]["st"], f"Females with ovaries: XO {xo['XO']}, XX {xo['XX']}", str(sum(xo.values()))),
+ "csb199": (MOUSE, "Wild-type tissue microarray for Xenium (notebook entry CSB199)", C["XEN"]["st"],
+            f"12 weeks old; female {xs['female']}, male {xs['male']}; one 3 mm biopsy per mouse on one slide", str(len(xc))),
+ "p3225": (MOUSE, "Wild-type livers for bulk proteomics (facility project P3225)", C["PROT"]["st"],
+           f"12 weeks old; female {pcn['female']}, male {pcn['male']}", str(len(pr))),
+ "maldi4": (MOUSE, "Wild-type tissue microarray for MALDI imaging (Experiment 4)", C["MALDI4"]["st"],
+            f"female {cs['female']}, male {cs['male']}; one core per mouse", str(len(cores))),
+ "maldi2": (MOUSE, "Wild-type whole liver sections for MALDI imaging (Experiment 2)", C["MALDI2"]["st"],
+            f"female {ss['female']}, male {ss['male']}; one section per mouse", str(len(secs))),
+ "tfn29": (MOUSE, "Wild-type mice for magnetically sorted hepatocytes (TFN29)", C["SORT"]["st"],
+           f"female {nf}, male {nm}; a pericentral-enriched and a periportal-enriched fraction per mouse", str(int(nf) + int(nm))),
+ "pnpla3": (MOUSE, "Pnpla3 heterozygous knockout cohort (notebook animal lists CSB245 and CSB256)", C["PNPLA3KO"]["st"],
+            f"10-11 weeks old; female hetKO {pkc['Female-KO']}, female control {pkc['Female-Ctrl']}, male control {pkc['Male-Ctrl']}", str(len(pk))),
+ "csb327": (MOUSE, "Cyp2c38 heterozygous knockout cohort (csb327)", C["KO"]["st"],
+            "Heterozygous knockout (hetKO) and wild-type (WT) littermates; " + S14B_N, str(len(key))),
+ "cf453": (MOUSE, "Chronic diet cohort (CF453)", C["WD"]["st"],
+           f"Standard or Western diet for 32 weeks; {wc['female-sd']} mice per sex and diet", str(len(wd))),
+ "m19": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-19", HEP, "siRNA against Cyp2b9, Cyp2b13, Cyp2c38 and Cyp2d9; Neg2 and luciferase controls; "
+         + arms(rna_arm["20250319"], "neg2 luc cyp2b9 cyp2b13 cyp2c38 cyp2d9", 2), HEP_N),
+ "m25": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-25", HEP, "siRNA against Sult3a1, Abcb1a, Cyp2a4, Mtmr11, Mindy3, Esco2 and Kitl; Neg2 control; "
+         + arms(rna_arm["20250325"], "neg2 sult3a1 abcb1a cyp2a4 mtmr11 mindy3 esco2 kitl", 2), HEP_N),
+ "apr": (PREP, "Primary hepatocyte preparation, siRNA round 2025-04-23", HEP, "siRNA against Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1 and Mtmr11; Neg2 control; " + WELLS4, HEP_N),
+ "csb334": (PREP, "Primary hepatocyte preparation, enzyme knockdown CSB334", HEP,
+            "siRNA against Cers6, Sgms1, Scd1, Elovl6 and Elovl1 (the siRNA ordered against Elovl3); Neg2 control; "
+            + arms(ekc, "Neg2 Cers6 Elovl3 Elovl6 Scd1 Sgms1", 4), HEP_N),
+ "csb335": (PREP, "Primary hepatocyte preparation, lipid treatment CSB335", HEP,
+            "Vehicle, Cer(d18:1/16:0), Cer(d18:1/18:0), Cer(d18:1/22:0), Cer(d18:1/24:1), SM(d18:0/16:0) or LPS(18:0); "
+            + arms(ltc, "VO C16-Cer C18-Cer C22-Cer C24-Cer SM LPS", 4), HEP_N),
+ "csb336": (PREP, "Primary hepatocyte preparation, knockdown CSB336", HEP, "siRNA against Pld1, Pld1 + Pld2, Rxra, Cebpb and Pla2g4a; control siRNA; "
+            + arms(l336, "Control Pld1 Pld1_Pld2 Rxra Cebpb Pla2g4a", 4), HEP_N),
+ "rahman": (PUB, "Human liver snRNA-seq (Rahman et al. 2026)", C["HUMAN"]["st"],
+            f"Donors aged 50 or younger: female {le['female']}, male {le['male']}; older than 50: female {gt['female']}, male {gt['male']}", str(len(al))),
+ "beyene": (PUB, "Human plasma lipidomes, AusDiab and Busselton (Beyene et al. 2020)", C["PLASMA"]["st"],
+            "Men against women (AusDiab: 5,110 men, 5,229 women); menopause contrast in 1,920 women aged 40-60", "10,339"),
+ "soares": (PUB, "Mouse liver lipidome (Soares et al. 2017)", C["PUBMOUSE"]["st"], "male 10, female 10", "20"),
+ "surma": (PUB, "Mouse liver lipidome (Surma et al. 2021)", C["PUBMOUSE"]["st"], "Liver samples: female 12, male 11; two strains and protein diets", "23"),
+ "li": (PUB, "AR and ERalpha liver ChIP-seq (Li et al. 2012)", C["CHIP"]["st"], "AR in untreated male liver, ERalpha in untreated female liver", ""),
+ "hao": (PUB, "Hepatocyte Stat5a/b knockout liver (Hao and Waxman 2021)", C["GHPUB"]["st"],
+         "Male and female liver, intact and knockout; 5-6 mice per sex and genotype", ""),
+ "connerney": (PUB, "GH pulse in hypophysectomised male liver (Connerney et al. 2017)", C["GHPUB"]["st"],
+               "GH pulse for 30, 90 or 240 min against no pulse", ""),
+ "lau": (PUB, "Constitutively active STAT5b in male liver (Lau-Corona et al. 2022)", C["GHPUB"]["st"], "AAV8-STAT5ca 5, control 4", "9"),
+ "benmoshe": (PUB, "FACS-sorted zonal hepatocytes (Ben-Moshe et al. 2019)", C["BENMOSHE"]["st"],
+              "Reference mice; gates 1-4 pericentral, 5-8 periportal", "5"),
+}
+LIP, SCI, DE = "LC-MS/MS lipidomics", "Liver sci-RNA-seq", "Bulk RNA-seq, authors' differential-expression tables"
+WHOLE, CELLS = "Whole-liver " + LIP, LIP + " of the cells"
+# id -> (cohort, dataset, samples in the dataset)
+DATASET = {
+ "fcg_lip": ("fcg", WHOLE, f"{len(LS['fcg_lip'])} livers; the {len(fcg['wt'])} wild-type males are used only in Figure S1E"),
+ "fcg_rna": ("fcg", SCI, f"{len(rna_s)} FCG mice; the {len(fcg['wt'])} wild-type males were sequenced and are not analysed"),
+ "csb177_lip": ("csb177", WHOLE, f"{len(LS['csb177_lip'])} livers; sham against GDX on the {sum(vehicle.values())} vehicle mice, hormone contrasts on the {len(used)} mice with a pump"),
+ "csb177_rna": ("csb177", SCI, f"{len(veh_rna | pump_rna)} mice; sham against GDX on the {len(veh_rna)} vehicle mice, hormone contrasts on the {len(pump_rna)} mice with a pump"),
+ "csb177_fish": ("csb177", "Whole-section RNA FISH (Cyp2e1, Cyp2f2)", f"{len(seg)} sections, one per mouse: " + C["FISH"]["n"]),
+ "csb303_rna": ("csb303", SCI, f"{len(p14)} mice"),
+ "xo_lip": ("xo", WHOLE, f"{len(LS['xo_lip'])} livers"),
+ "xen": ("csb199", "10x Xenium in situ, 100-gene panel", f"{len(xc)} cores, one per mouse"),
+ "wt_prot": ("p3225", "TMT proteomics", f"{len(pr)} livers"),
+ "maldi4_msi": ("maldi4", "MALDI-MS imaging with same-section RNA FISH", f"{len(cores)} cores, one per mouse"),
+ "maldi4_msms": ("maldi4", "On-tissue MALDI-MS/MS", "2 cores; which two is not recorded"),
+ "maldi2_msi": ("maldi2", "MALDI-MS imaging with same-section RNA FISH", f"{len(secs)} whole sections, one per mouse"),
+ "tfn29_lip": ("tfn29", LIP + " of the sorted fractions", f"{len(tfn_lip)} fractions"),
+ "tfn29_met": ("tfn29", "LC-MS metabolomics of the sorted fractions", f"{len(tfn_met)} fractions"),
+ "tfn29_rna": ("tfn29", "Bulk RNA-seq of the sorted fractions (nf-core/rnaseq, STAR and Salmon)", f"{len(tfn_rna)} libraries"),
+ "pnpla3_lip": ("pnpla3", WHOLE, f"{len(LS['pnpla3_lip'])} livers, one batch"),
+ "csb327_lip": ("csb327", WHOLE, f"{len(LS['csb327_lip'])} livers"),
+ "csb327_prot": ("csb327", "DIA proteomics (facility project P4562)", f"{len(pm)} livers"),
+ "csb327_fish": ("csb327", "Whole-section RNA FISH (Cyp2e1, Cyp2f2)", f"{len(kseg)} sections, one per mouse: " + C["FISH_KO"]["n"]),
+ "csb327_pheno": ("csb327", "Body and liver weight", f"{len(b1)} mice"),
+ "cf453_lip": ("cf453", WHOLE, f"{len(LS['cf453_lip'])} livers"),
+ "cf453_rna": ("cf453", SCI, f"{len(MEMBERS['cf453_rna'])} mice"),
+ "cf453_ploidy": ("cf453", "sci-RNA-seq of sorted 2n and 4n nuclei",
+                  f"{sum(ps.values())} standard-diet mice (female {ps['female']}, male {ps['male']}), a 2n and a 4n library each"),
+ "cf453_pheno": ("cf453", "Body and liver weight, histology and pathology score", f"{len(pheno)} mice; one liver weight missing (female, Western diet)"),
+ "m19_rna": ("m19", "Bulk RNA-seq", f"{rna_lib['20250319']} libraries"),
+ "m19_lip": ("m19", CELLS, f"{len(LS['m19_lip'])} wells; one Neg2 well was lost, luciferase is the control"),
+ "m25_rna": ("m25", "Bulk RNA-seq", f"{rna_lib['20250325']} libraries"),
+ "m25_lip": ("m25", CELLS, f"{len(LS['m25_lip'])} wells"),
+ "apr_rna": ("apr", "Bulk RNA-seq (STAR/HTSeq)", f"{rna_lib['20250423']} libraries"),
+ "apr_lip": ("apr", CELLS, f"{len(LS['apr_lip'])} wells"),
+ "k334_rna": ("csb334", "Bulk RNA-seq (nf-core/rnaseq, Salmon)", f"{rna_lib['CSB334']} libraries, from the wells of the lipidomics"),
+ "k334_lip": ("csb334", CELLS, f"{len(LS['k334_lip'])} wells"),
+ "t335_rna": ("csb335", "Bulk RNA-seq (nf-core/rnaseq, Salmon)", f"{rna_lib['CSB335']} libraries"),
+ "t335_lip": ("csb335", CELLS, f"{len(LS['t335_lip'])} wells"),
+ "k336_rna": ("csb336", "Bulk RNA-seq (nf-core/rnaseq, Salmon)", f"{rna_lib['CSB336']} libraries"),
+ "k336_lip": ("csb336", CELLS, f"{len(LS['k336_lip'])} wells"),
+ "pub_human": ("rahman", "snRNA-seq, hepatocyte pseudobulk per donor and zone", f"{len(al)} donors"),
+ "pub_plasma": ("beyene", "Plasma lipidomics, published summary statistics", "270 lipid species matched to mouse liver"),
+ "pub_soares": ("soares", "Liver lipidomics, digitised from the published Figure 5", "20 mice"),
+ "pub_surma": ("surma", "Liver lipidomics, published Supplementary Data 1", "23 livers"),
+ "pub_chip": ("li", "ChIP-seq peak sets", "2 libraries, one per receptor"),
+ "pub_hao": ("hao", DE, "2 pooled libraries per group, 2-3 livers per library"),
+ "pub_connerney": ("connerney", DE, "2 pooled libraries per condition (8 RNA samples pooled into 2, as the GEO record words it)"),
+ "pub_lau": ("lau", DE, "9 libraries, one per mouse"),
+ "pub_benmoshe": ("benmoshe", "Bulk RNA-seq of FACS gates", "40 samples, 8 gates per mouse"),
+}
+KD_RNA, KD_LIP = ["m19_rna", "m25_rna", "apr_rna", "k334_rna", "k336_rna"], ["m19_lip", "m25_lip", "apr_lip"]
+# Comparison key -> the dataset(s) it draws on. A key that names several datasets either uses all of
+# them in every panel (MALDI24, PUBMOUSE) or is split panel by panel in PICK.
+KEY_DS = {
+ "FCG_LIP": ["fcg_lip"], "FCG_LIP_CHR": ["fcg_lip"], "FCG_LIP_XX": ["fcg_lip"], "FCG_LIP_WT": ["fcg_lip"],
+ "FCG_RNA": ["fcg_rna"], "FCG_RNA_CHR": ["fcg_rna"], "FCG_RNA_XX": ["fcg_rna"], "FCG_ZON": ["fcg_rna"],
+ "GDX_LIP": ["csb177_lip"], "GDX_LIP_M": ["csb177_lip"], "GDX_RNA": ["csb177_rna"], "GDX_RNA_M": ["csb177_rna"],
+ "GDX_HR": ["csb177_rna", "csb177_lip"], "GDX_HR_ZON": ["csb177_rna"], "GDX_HR_PROG": ["csb177_rna"],
+ "FISH": ["csb177_fish"], "FISH_KO": ["csb327_fish"], "P14": ["csb303_rna"], "XO": ["xo_lip"],
+ "SORT": ["tfn29_lip", "tfn29_met", "tfn29_rna"], "XEN": ["xen"], "PROT": ["wt_prot"],
+ "MALDI4": ["maldi4_msi"], "MALDI2": ["maldi2_msi"], "MALDI24": ["maldi4_msi", "maldi2_msi"], "MSMS": ["maldi4_msms"],
+ "PNPLA3KO": ["pnpla3_lip"], "KO": ["csb327_lip", "csb327_prot"], "KO_PHENO": ["csb327_pheno"],
+ "KD_APR_RNA": ["apr_rna"], "KD_MTMR11": ["apr_rna"], "KD_APR2504": ["apr_rna"], "KD_APR_LIP": ["apr_lip"], "KD_MTMR11_LIP": ["apr_lip"],
+ "KD_ALL": KD_RNA + KD_LIP, "KD_CSB336": ["k336_rna"], "KD_CSB336_LIP": ["k336_lip"], "KD_CSB334": ["k334_rna", "k334_lip"],
+ "LIPTREAT": ["t335_rna", "t335_lip"], "WD": ["cf453_lip", "cf453_rna", "cf453_pheno"], "WD_PLOIDY": ["cf453_ploidy"],
+ "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
+ "GHPUB": ["pub_hao", "pub_connerney", "pub_lau"], "BENMOSHE": ["pub_benmoshe"],
+}
+# Which panels use which dataset of a key that covers several. Figure S17D shows knockdown efficiency for
+# all five siRNA rounds and a lipid score for the three rounds of 2025; for CSB334 and CSB336 it only
+# points to the panels that show their lipids.
+PICK = {
+ "GDX_HR": {"csb177_rna": "S8C", "csb177_lip": "S8D"},
+ "SORT": {"tfn29_lip": "S3A S22D S22E", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
+ "KO": {"csb327_lip": "3I 3K 3L", "csb327_prot": "3I 3J"},
+ "KD_CSB334": {"k334_rna": "S10F", "k334_lip": "S10G S13A S13B"},
+ "LIPTREAT": {"t335_rna": "3D 3H S10H S10I S14A S24D", "t335_lip": "3D 3F S10H S10J S14C"},
+ "WD": {"cf453_lip": "6A 6F 6G 6I 6J 6K S12C S25A S25B S25C S25D S25E",
+        "cf453_rna": "6A 6G 6H 6I 6J 6K S25A S25E S26A S26B S26C S26D S26E",
+        "cf453_pheno": "6A 6B 6C 6D 6E S25A S25C"},
+ "KD_ALL": {**{d: "S17D S24D" for d in KD_RNA}, **{d: "S17D" for d in KD_LIP}},
+ "GHPUB": {"pub_hao": "S7B S7C", "pub_connerney": "S7D", "pub_lau": "S7E"},
+}
+assert set(KEY_DS) == set(C), f"Comparison keys without a dataset: {sorted(set(C) - set(KEY_DS))}; unknown keys: {sorted(set(KEY_DS) - set(C))}"
+assert {d for ds in KEY_DS.values() for d in ds} == set(DATASET), "A dataset is named by no comparison key, or a key names an unknown dataset"
+assert {v[0] for v in DATASET.values()} == set(COHORT), "A dataset names an unknown cohort, or a cohort has no dataset"
+assert all(MEMBERS[d] <= ROSTER[DATASET[d][0]] for d in MEMBERS), "A dataset holds an animal that is not on its cohort's roster"
+for k, ds in KEY_DS.items():  # the strain of every comparison is the strain of the cohort its datasets came from
+    assert all(COHORT[DATASET[d][0]][2].startswith(C[k]["st"]) for d in ds), f"Strain of {k} differs from its cohort's"
+by_ds = {d: set() for d in DATASET}
+for fig, pan, _, keys, _, _ in PANELS:
+    for k in keys:
+        used_here = [d for d in KEY_DS[k] if k not in PICK or fig + pan in PICK[k][d].split()]
+        assert used_here, f"Figure {fig}{pan} uses {k}, and PICK places it under none of that key's datasets"
+        for d in used_here:
+            by_ds[d].add((fig, pan))
+for k, pick in PICK.items():
+    listed, using = {p for ps in pick.values() for p in ps.split()}, {f + p for f, p, _, keys, _, _ in PANELS if k in keys}
+    assert set(pick) == set(KEY_DS[k]) and listed == using, f"PICK[{k}] is out of step with the panels: {sorted(listed ^ using)}"
+assert set().union(*by_ds.values()) == {(f, p) for f, p, *_ in PANELS}, "A panel sits under no dataset"
+assert all(by_ds.values()), f"Datasets without a panel: {[d for d, v in by_ds.items() if not v]}"
+
+
+def panel_list(panels, supplementary):
+    """Panels in figure order, letters of one figure run together: 1A-K; 3A-C, G, H (with an en dash)."""
+    figs = {}
+    for f, p in panels:
+        if f.startswith("S") == supplementary:
+            figs.setdefault(f, []).append(p)
+    out = []
+    for f in sorted(figs, key=lambda f: int(f.lstrip("S"))):
+        L, runs, i = sorted(figs[f]), [], 0
+        while i < len(L):
+            j = i
+            while j + 1 < len(L) and ord(L[j + 1]) == ord(L[j]) + 1:
+                j += 1
+            runs.append(L[i] if j == i else f"{L[i]}, {L[j]}" if j == i + 1 else f"{L[i]}\u2013{L[j]}")
+            i = j + 1
+        out.append(f + ", ".join(runs))
+    return "; ".join(out)
+
+
+HEAD_A = ["Origin", "Cohort", "Strain or source", "Design and groups", "Animals or donors (n)", "Dataset", "Samples in the dataset",
+          "Main-figure panels", "Supplementary-figure panels"]
+cohort_order = list(COHORT)
+rows_a = [list(COHORT[c]) + [name, n, panel_list(by_ds[d], False), panel_list(by_ds[d], True)]
+          for d, (c, name, n) in sorted(DATASET.items(), key=lambda kv: cohort_order.index(kv[1][0]))]
+
 # ---------------------------------------------------------------- write
 os.makedirs(a.out, exist_ok=True)
 def write(name, head, data):
@@ -768,10 +1055,16 @@ def write(name, head, data):
         w = csv.writer(fh, lineterminator="\n"); w.writerow(head); w.writerows(data)
 write("TableS30.csv", HEAD, rows)
 write("TableS30_discrepancies.csv", ["Panel(s)", "Legend/Methods text", "Data value", "Issue", "Severity"], DISC)
-write("TableS30_cohorts.csv", ["Key", "Dataset", "Strain", "Platform", "Unit", "n per group", "Total", "Exclusions", "Confidence", "Evidence"],
-      [[k, v["ds"], v["st"], v["pl"], v["unit"], v["n"], v["total"], v["ex"], v["conf"], v["ev"]] for k, v in C.items()])
+write("TableS30_cohort_dataset_panels.csv", HEAD_A, rows_a)
+part_a = lambda k, i, src: "; ".join(dict.fromkeys(src[d][i] for d in KEY_DS[k]))
+write("TableS30_cohorts.csv", ["Key", "Dataset", "Strain", "Platform", "Unit", "n per group", "Total", "Exclusions", "Confidence", "Evidence",
+                               "Cohort in part (a)", "Dataset in part (a)"],
+      [[k, v["ds"], v["st"], v["pl"], v["unit"], v["n"], v["total"], v["ex"], v["conf"], v["ev"],
+        part_a(k, 1, {d: COHORT[DATASET[d][0]] for d in DATASET}), part_a(k, 1, DATASET)] for k, v in C.items()])
 write("TableS30_inputs.csv", ["path", "used_for", "sha256"], sorted(set(INPUTS)))
 pr_ = [r for r in rows if r[0].startswith("Figure")]
+print(f"part (a): {len(COHORT)} cohorts ({', '.join(f'{n} {o}' for o, n in Counter(v[0] for v in COHORT.values()).items())}), "
+      f"{len(DATASET)} datasets, {len(set().union(*by_ds.values()))} panels placed, {len(ROSTER)} rosters checked against {len(MEMBERS)} datasets")
 print(f"panel rows {len(pr_)}, table rows {len(rows) - len(pr_)}; confidence {dict(Counter(r[11] for r in pr_))}; discrepancies {len(DISC)}")
 print("panel rows with XYZ in n/total:", sum(1 for r in pr_ if "XYZ" in r[7] or "XYZ" in r[8]))
 if a.manuscript:
