@@ -31,17 +31,20 @@
 # The fit is limma on log2 TIC, one coefficient per group, BH within each contrast.
 #
 # Run from the repository root:
-#   Rscript scripts/reports/pnpla3_ko_lipidomics.R
+#   Rscript scripts/reports/pnpla3_ko_lipidomics.R [--output=FRESH_DIR]
 #
 # Writes results/figure_panels/FigureS10/FigureS10C.pdf and, to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/,
 # pnpla3ko_lipid_effects.csv (every lipid, both contrasts), pnpla3ko_feature_ledger.csv
-# and pnpla3ko_input_provenance.csv.
+# and pnpla3ko_input_provenance.csv. With --output=FRESH_DIR the same files go to
+# FRESH_DIR/tables and FRESH_DIR/panels instead, for a run that is to be compared with
+# the published tables rather than replace them.
 
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 suppressPackageStartupMessages(library(ggplot2))
 
 stopifnot(file.exists("scripts/core/validation_enzyme_kd.R"))
+source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/core/cyp2c38_reference.R")
@@ -51,8 +54,19 @@ msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 
 ROOT <- "data/metabolomics/pnpla3ko"
 DELIVERY <- file.path(ROOT, "20250424_TissueLipidomics")
-OUT_TAB <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables"
-PANEL <- "results/figure_panels/FigureS10"
+# With no argument the script writes the promoted copies where they live. --output=DIR sends the
+# same files to a fresh directory instead, so the run can be repeated and compared against the
+# published tables without writing into results/current.
+OUT_RUN <- local({
+  hit <- grep("^--output=", commandArgs(TRUE), value = TRUE)
+  if (!length(hit)) return(NULL)
+  if (length(hit) > 1L) stop("Duplicate --output", call. = FALSE)
+  out <- analysis_assert_not_approved_output(sub("^--output=", "", hit))
+  if (file.exists(out)) stop("Choose a fresh output directory: ", out, call. = FALSE)
+  out
+})
+OUT_TAB <- if (is.null(OUT_RUN)) "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables" else file.path(OUT_RUN, "tables")
+PANEL <- if (is.null(OUT_RUN)) "results/figure_panels/FigureS10" else file.path(OUT_RUN, "panels")
 GROUPS <- c("Female-Ctrl", "Female-KO", "Male-Ctrl")
 # Fixed by the 24 April 2025 delivery; a different input fails loudly.
 EXPECTED <- list(rows = c(neg = 394L, pos = 812L), kept = 811L, qc = 8L,
