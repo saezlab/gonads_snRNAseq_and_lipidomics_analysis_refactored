@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S18B and S19A, and Table S22 require per-nucleus QC and
+Figure 5A, Figures S18B and S19A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
@@ -176,17 +176,17 @@ replacement notebooks that do not match the supplied cohort.
 
 ### Panel and manuscript tracing
 
-- Figure4A and S4B/C are explicitly deferred to James by the user during this
+- Figure5A and S4B/C are explicitly deferred to James by the user during this
   run. Do not generate these panels or infer nuclei/denominators from expression.
   The report must assign James the nucleus counts/proportions/composition tests
   and their linked manuscript replacements; this does not block the pseudobulk work.
-- Figure4B: both axes are zonation-model contrasts; verify signs against legend.
-- Figure5A/B: refit/selection/threshold/counts and schematic labels.
-- Figure5C/D: class association rates and representative network coefficients.
-- Figure5F: refreshed male-PP correlation versus unchanged KD lipid effects;
-  verify actual sex-specific n and ULM/Pearson statistics. Figure5E unchanged.
+- Figure5B: both axes are zonation-model contrasts; verify signs against legend.
+- Figure6A/B: refit/selection/threshold/counts and schematic labels.
+- Figure6C/D: class association rates and representative network coefficients.
+- Figure6F: refreshed male-PP correlation versus unchanged KD lipid effects;
+  verify actual sex-specific n and ULM/Pearson statistics. Figure6E unchanged.
 - S5A and TablesS10/S13/S14/S15 are recomputed where their source is available.
-- Figure6A/B/C and both6A alternatives are regenerated from the revised
+- Figure7A/B/C and both6A alternatives are regenerated from the revised
   CF453 cache. Panel letters remain current export labels before manual assembly.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
   results and WF11 KO remain unchanged. WF12 zonal rebase is conditional on
@@ -226,7 +226,7 @@ also reproduces the archived5.4 optimum. Updated reoptimization selects4.4,
 giving173 genes (93TPC/39TPP/17OPC/24OPP), versus78 originally and82 when
 the updated data retain the historical5.4 cutoff. Associated species are580
 of1254 (46.3%), versus442 originally and452 at the fixed historical cutoff.
-Figure4B's actual FDR definition reproduces the archived4276/2783 baseline;
+Figure5B's actual FDR definition reproduces the archived4276/2783 baseline;
 the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 1362PP). Do not substitute the unrelated whole-hepatocyte WF02 denominator.
 
@@ -259,7 +259,7 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-The November draft deferred Figure 4A and Figures S4B–C composition statements
+The November draft deferred Figure 5A and Figures S4B–C composition statements
 to James, along with the executed retained-marker lists for Methods.
 
 The original production entry validated setup without writing. That approved

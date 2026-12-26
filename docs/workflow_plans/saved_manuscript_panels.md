@@ -47,25 +47,25 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 - Xenium 2F uses the existing adjusted p values and an absolute logFC cutoff
   above 0.5. Xenium 4D uses the absolute logFC cutoff on both axes for its
   descriptive classes. S6E uses the separate FCG sci-RNA-seq contrast.
-- Figure 3A reconstructs the absolute binary-enrichment t statistic from the
+- Figure 4A reconstructs the absolute binary-enrichment t statistic from the
   saved R² and the HDF5 mouse count. For 3F–G, 210 unique matched lipids per
   gene determine the plotted fit and native ULM. The 3J–K source exports keep
   the animal-level KO bootstrap p value alongside the nominal ULM p value.
-  Figure 5F uses the saved ULM against the full 554-lipid KD background and
+  Figure 6F uses the saved ULM against the full 554-lipid KD background and
   displays 325 matched lipid points. The Mtmr11 reference is the male PP network.
-- Figures 3A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
+- Figures 4A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
   100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. The links sit
   at (16, 17.5), (326.3, 6.2) and (309.7, 61.2) pt and measure 249 x 192, 199 x 55 and 289 x 148 pt. The 3C page
   covers the panel letter C, so its link lies behind the letters. The panel letters and the line from 3A to 3B are
   drawn in Illustrator.
 - The 3B page draws its own furniture, on white: the title FULL SPECIES-LEVEL NETWORK (Arial 9 pt, centred on
-  x 477.56, baselines 20.59 and 31.39), the end of the 0.4 pt arrow from Figure 3A, and the 0.4 pt line on to the
-  Figure 3C frame, (418.86, 39.68) to (524.83, 39.68) and down to y 61.42. New nodes are kept clear of the arrow. The
+  x 477.56, baselines 20.59 and 31.39), the end of the 0.4 pt arrow from Figure 4A, and the 0.4 pt line on to the
+  Figure 4C frame, (418.86, 39.68) to (524.83, 39.68) and down to y 61.42. New nodes are kept clear of the arrow. The
   3C frame is a six-point polygon: its top edge is at y 61.42 on the right and steps down to 74.15 over the left half,
-  up to x 451.3, where the network of Figure 3B ends. James asked for a bare 3B page, 90 pt wide, and a straight 3C
+  up to x 451.3, where the network of Figure 4B ends. James asked for a bare 3B page, 90 pt wide, and a straight 3C
   frame on 23 December 2026 (acf330c) and went back to this version on 24 December (d743a59), so FCGL_Fig3.ai must not
   hold a second copy of the title, the arrow or the line.
-- The node positions of Figure 3B were read off the artwork, because no saved Cytoscape session holds that view.
+- The node positions of Figure 4B were read off the artwork, because no saved Cytoscape session holds that view.
   `support/Fig3B_network_layout.csv` gives the node centres in the same points. Seven nodes of the current network
   were not in the artwork (Ahr, Hnf4a, Nr1i2, Echdc2, Pon1, St3gal6 and FA(28:5;O)). The script places such nodes
   beside their neighbours, names them in its log and marks them in `Figure3B_nodes.csv`; a row in the table fixes a
@@ -79,11 +79,11 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   none. Lipid tiles are 61.1 x 19.9 pt, twice their earlier area, because 54 tiles of twice the width and height leave no
   room for the TFs and genes on a sheet shared with S15B (James, 24 December 2026).
   The node CSV keeps both the saved and displayed coordinates.
-- Figure 4C validates dual-bias counts from the two saved BH families. Figure
+- Figure 5C validates dual-bias counts from the two saved BH families. Figure
   5A and S24A use the published cutoff of 4.4 and check that it scores within 1% of
-  the maximum in the saved threshold table. Figure 5C assigns lipid sex-bias
+  the maximum in the saved threshold table. Figure 6C assigns lipid sex-bias
   groups by the sign of the lipid effect. Its PC/PP summaries use pooled
-  association membership. Figure 5D line style encodes the sign of Pearson r.
+  association membership. Figure 6D line style encodes the sign of Pearson r.
 - Figure S12A derives rank-sum and signed-rank summaries from the saved
   lipid t statistics, with BH correction within each chain-position set. S12B
   uses the N-acyl species and their saved lipid BH values. The current C16
@@ -93,14 +93,14 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   2026, so that S19 fits one page; the names are in `FigureS25B_matched.csv`). These summaries are conditional and descriptive.
 
 - Typography aligned with the first submission on 16 December 2026, with no change to
-  any plotted value: Figure 4D regains the four PC/PP corner labels (pericentral left,
+  any plotted value: Figure 5D regains the four PC/PP corner labels (pericentral left,
   periportal right, ovary red above and testis blue below the sex threshold) and labels
-  its x axis at 2, the last break the data reach; Figure 5F spreads the three lipid
+  its x axis at 2, the last break the data reach; Figure 6F spreads the three lipid
   labels that share the lower display cap along the panel margins, and its score box
   prints three significant digits so that it matches the value quoted in the legend.
   Figures 1C, 2D and S6D keep the hyphen of their published panels: James prefers those
   exports and they stay on the shelf unchanged.
-- Since 23 December 2026 the furniture that had been drawn over Figures 4C, 4D, 5A, 5B and
+- Since 23 December 2026 the furniture that had been drawn over Figures 5C, 5D, 6A, 6B and
   5D in Illustrator is part of the panels, so that each can be linked at 100% (James):
   the lobule wedges, sex symbols, brackets and headings, and the arrows and correlation-matrix
   icons that lead from 5B to 5C. `msp_page()` in `manuscript_panel_io.R` lays them out in
@@ -110,7 +110,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 
 ## Exports and prerequisites
 
-Each panel has a PDF and one or more plotted CSVs. (Figure 5D also had an SVG until
+Each panel has a PDF and one or more plotted CSVs. (Figure 6D also had an SVG until
 21 December 2026, when James asked for it to stop.)
 The run writes `panel_manifest.csv`, `panel_sources.csv`, `panel_inputs.csv`,
 `input_sha256.csv` and R session information. It rechecks the inputs after
@@ -120,7 +120,7 @@ The renderer and source accessors can also be sourced for read-only tests.
 The renderer uses ggplot2 3.5 or later, ggrepel, ggridges, patchwork, igraph,
 scales, withr, readxl, readr, dplyr, tidyr, svglite, ragg, jsonlite and digest.
 Figure S15A reads XGMML through `xml2`.
-Figure 3A reads HDF5 through R `rhdf5` or Python `h5py`. Set `FCG_PANEL_PYTHON`
+Figure 4A reads HDF5 through R `rhdf5` or Python `h5py`. Set `FCG_PANEL_PYTHON`
 to the interpreter in the MOFA environment when using the Python reader.
 The PDF device uses Quartz on macOS and Cairo on other systems.
 
@@ -131,7 +131,7 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 ## Pending source files
 
-The renderer produces Figures 3A–C and 5B whole. Microscopy and design
+The renderer produces Figures 4A–C and 5B whole. Microscopy and design
 drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
 rebuilds Figures 1J–L, S3B and Table S3b from the published workbooks.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)

@@ -502,7 +502,7 @@ record("ULM probe", "-", "shifted vs unshifted", "class_ulm_max_abs_score_change
        max(abs(u0$score - u1$score[match(u0$source, u1$source)])), n = nrow(u0),
        note = "run_ulm carries an intercept, so a shift common to every lipid leaves the scores unchanged")
 
-# ---- 4. CF453 / WDSD (Figure 6).
+# ---- 4. CF453 / WDSD (Figure 7).
 cf <- tis_cohort_csv("data/metabolomics/wdsd/lipidomics_cf453.csv", "^CF453-[0-9]+_[FM]-(SD|WD)$")
 cf_group <- paste(ifelse(grepl("_F-", cf$samples), "female", "male"),
                   tolower(sub("^.*-", "", cf$samples)), sep = "_")
@@ -527,16 +527,16 @@ cf_check <- function(tables) {
   # max() over an empty vector, so worst stays 0 and the check records a perfect
   # reproduction over nothing at all.
   if (!matched) stop("No published CF453 lipid matched this arm; the reproduction check compared nothing.")
-  record("CF453 (Figure 6)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
+  record("CF453 (Figure 7)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
          "all lipids x contrasts", worst, n = matched,
          note = "this script's pipeline arm against cf453_direct_diet/tables/lipid_results.csv")
   say("  reproduction of the published CF453 lipid model over ", matched,
       " lipid x contrast values: max |logFC difference| = ", signif(worst, 3))
 }
-tis_run_cohort("CF453 (Figure 6)", cf, cf_group, cf_contrasts, trend = FALSE, robust = FALSE,
+tis_run_cohort("CF453 (Figure 7)", cf, cf_group, cf_contrasts, trend = FALSE, robust = FALSE,
                feature_filter = cf$feature_qc_cv <= 30, reproduction = cf_check)
 
-# ---- 5. Cyp2c38 KO in vivo (Figure 3).
+# ---- 5. Cyp2c38 KO in vivo (Figure 4).
 ko <- tis_cohort_csv("data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv", "^Cyp-[0-9]+_[FM]-(Ctrl|KO)$")
 ko_group <- paste(ifelse(grepl("_F-", ko$samples), "F", "M"),
                   ifelse(grepl("-KO$", ko$samples), "KO", "WT"), sep = "_")
@@ -559,14 +559,14 @@ ko_check <- function(tables) {
   }
   # See cf_check: an empty match set would otherwise be recorded as a perfect reproduction.
   if (!matched) stop("No published Cyp2c38-KO lipid matched this arm; the reproduction check compared nothing.")
-  record("Cyp2c38 KO (Figure 3)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
+  record("Cyp2c38 KO (Figure 4)", "-", "pipeline vs published", "reproduction_max_abs_logfc_difference",
          "all lipids x contrasts", worst, n = matched,
          note = paste("this script's unweighted pipeline arm against the published sex-weighted",
                       "differential_primary_all.csv; any difference is the array weights, not the matrix"))
   say("  comparison with the published Cyp2c38 KO table over ", matched,
       " lipid x contrast values: max |logFC difference| = ", signif(worst, 3))
 }
-ko_tables <- tis_run_cohort("Cyp2c38 KO (Figure 3)", ko, ko_group, ko_contrasts, reproduction = ko_check)
+ko_tables <- tis_run_cohort("Cyp2c38 KO (Figure 4)", ko, ko_group, ko_contrasts, reproduction = ko_check)
 
 # The published statistic for this cohort is not a lipid-class ULM but the signed Cyp2c38 network ULM
 # (signed_ULM_descriptive_scores.csv). Re-run exactly that under both normalisations.
@@ -594,15 +594,15 @@ for (i in seq_len(nrow(ko_specs))) {
   }, numeric(1))
   p <- ko_published[ko_published$condition == ko_specs$contrast[i] &
                       ko_published$reference_set == ko_specs$set[i], "score"]
-  record("Cyp2c38 KO (Figure 3)", label, "pipeline vs published", "signed_network_ulm_score", "pipeline",
+  record("Cyp2c38 KO (Figure 4)", label, "pipeline vs published", "signed_network_ulm_score", "pipeline",
          score[["pipeline"]], n = sum(!is.na(match(ko_ledger$reference_lipid,
                                                    rownames(ko_tables$pipeline[[ko_specs$contrast[i]]])))),
          note = paste0("published value ", signif(p, 6),
                        "; the published fit adds limma array weights, which change t but not logFC"))
   for (arm in setdiff(ko_arms, "pipeline")) {
-    record("Cyp2c38 KO (Figure 3)", label, paste(arm, "vs pipeline"), "signed_network_ulm_score", arm,
+    record("Cyp2c38 KO (Figure 4)", label, paste(arm, "vs pipeline"), "signed_network_ulm_score", arm,
            score[[arm]], note = paste0("pipeline value ", signif(score[["pipeline"]], 6)))
-    record("Cyp2c38 KO (Figure 3)", label, paste(arm, "vs pipeline"), "signed_network_ulm_sign_kept",
+    record("Cyp2c38 KO (Figure 4)", label, paste(arm, "vs pipeline"), "signed_network_ulm_sign_kept",
            "network", as.numeric(sign(score[["pipeline"]]) == sign(score[[arm]])),
            note = "the published in vivo concordance statistic keeps its sign")
   }

@@ -2,7 +2,7 @@
 
 Workflow 19 (`--cohort=phenotype`, [cohort_panels_phenotype.R](../../../../scripts/reports/cohort_panels_phenotype.R))
 plots body weight, liver weight and liver weight as a percentage of body weight
-for the 32 mice whose liver went to the lipidomics and proteomics of Figure 3H-K:
+for the 32 mice whose liver went to the lipidomics and proteomics of Figure 4H-K:
 8 wild-type and 8 hetKO females, 7 wild-type and 9 hetKO males. Within each sex
 the genotypes are compared by two-sided Wilcoxon rank-sum tests (nominal p).
 

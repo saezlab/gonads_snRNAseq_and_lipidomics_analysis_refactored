@@ -1,4 +1,4 @@
-# Figure 6A: study design of the chronic Western diet cohort (diet-by-sex grid and the two assays).
+# Figure 7A: study design of the chronic Western diet cohort (diet-by-sex grid and the two assays).
 #
 #   Rscript scripts/reports/cf453_study_design_panel.R --output=FRESH_DIRECTORY
 #
@@ -139,7 +139,7 @@ sdp_plot <- function(g, umap) {
   heads <- unique(g[c("diet", "cx")])
   # sdp_ylim is written out above so that the heading can be measured against the page before the plot
   # is built; it has to stay the range the drawing itself asks for.
-  stopifnot("sdp_ylim no longer matches Figure 6A's drawing" =
+  stopifnot("sdp_ylim no longer matches Figure 7A's drawing" =
     isTRUE(all.equal(sdp_ylim, c(-36.9 - drop, top + 4.2 + sdp_title_mm))))
   p <- ggplot2::ggplot() +
     ggplot2::geom_rect(data = g, ggplot2::aes(xmin = cx - box / 2, xmax = cx + box / 2, ymin = cy - high / 2, ymax = cy + high / 2),
@@ -205,7 +205,7 @@ sdp_plot <- function(g, umap) {
     face <- vapply(title_runs[[i]], `[`, "", 2L)
     widths <- as.numeric(mapply(run_units, label, face))
     start <- middle - sum(widths) / 2
-    stopifnot("A line of Figure 6A's heading runs off the page" =
+    stopifnot("A line of Figure 7A's heading runs off the page" =
       start > sdp_xlim[1L], start + sum(widths) < sdp_xlim[2L])
     data.frame(x = start + c(0, cumsum(widths)[-length(widths)]), label = label, face = face,
       y = top + sdp_title_base + (length(title_runs) - i) * sdp_title_lead)
@@ -213,7 +213,7 @@ sdp_plot <- function(g, umap) {
   # Arial's ink reaches .73 em above the baseline and .18 em below it, so a wording or a type size that
   # no longer fits the band above the grid fails here rather than printing over the boxes or off the top.
   em <- sdp_title_pt / sdp_pt_per_unit
-  stopifnot("Figure 6A's heading overruns the band above its grid" =
+  stopifnot("Figure 7A's heading overruns the band above its grid" =
     max(title$y) + .73 * em < sdp_ylim[2L], min(title$y) - .18 * em > top)
   # vjust = 0 puts the baseline on y, so the runs of a line share one baseline whatever glyphs they hold.
   title_layer <- function(face) text(data = title[title$face == face, ], ggplot2::aes(x, y, label = label),
@@ -280,7 +280,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"),
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure7A"),
     sdp_page_mm[["width"]], sdp_page_mm[["height"]])
   print(groups)
 }

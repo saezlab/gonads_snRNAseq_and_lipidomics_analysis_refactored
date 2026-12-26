@@ -131,7 +131,7 @@ def pick_field(lab):
     return int(b[0] * f + f // 2), int(b[1] * f + f // 2), float(cov.max())
 
 
-# ---------------------------------------------------------------- S20A panel (Figure 4B layout)
+# ---------------------------------------------------------------- S20A panel (Figure 5B layout)
 R = int(round(FIELD_MM * 500 / um)); D = 2 * R + 1; gap = D // 12
 yy, xx = np.mgrid[-R:R + 1, -R:R + 1]; inside = yy ** 2 + xx ** 2 <= R ** 2
 comp = np.zeros((2 * D + 3 * gap, 6 * D + 7 * gap, 3)); fields = []

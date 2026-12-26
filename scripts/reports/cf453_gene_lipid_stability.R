@@ -2,7 +2,7 @@
 #
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
-# one diet. Draws Figure 6I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
+# one diet. Draws Figure 7I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
 # 6K (stable and diet-sensitive links) and S25E (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
@@ -247,13 +247,13 @@ gls_panel_6i <- function(result) {
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
-    # tick and the labels sit beside it, as Figure 5G sets the same kind of panel (24 December 2026).
+    # tick and the labels sit beside it, as Figure 6G sets the same kind of panel (24 December 2026).
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
 }
 
-# The shade is the size of the change, white to black as in Figure 3A, capped at gls_6j_cap; the direction is a drawn
+# The shade is the size of the change, white to black as in Figure 4A, capped at gls_6j_cap; the direction is a drawn
 # triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
 # are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
 gls_6j_cap <- 15
@@ -281,7 +281,7 @@ gls_panel_6j <- function(classes, class_order) {
   moved <- d[d$value != 0, ]
   marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 6J points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
+  stopifnot("A triangle of Figure 7J points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
   key_x <- length(order) + 1.05
   key <- triangle(rep(key_x, 2L), c(-.35, -.85), c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
@@ -336,7 +336,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
   cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
   # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
-  stopifnot("A line of Figure 6K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
+  stopifnot("A line of Figure 7K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
     all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
   # A cell that rounds to .00 carries the number alone.
   cells$text <- sub("0.", ".", sprintf("%.2f", abs(cells$r)), fixed = TRUE)
@@ -346,8 +346,8 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   cells$text_x <- cells$x + ifelse(abs(round(cells$r, 2)) > 0, half + space / 2, 0)
   marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 6K points against the sign of its r" = all(points_up == (signed$r > 0)),
-    "The triangle and number of Figure 6K are wider than their cell" = 2 * half + space + digits < 5.55)
+  stopifnot("A triangle of Figure 7K points against the sign of its r" = all(points_up == (signed$r > 0)),
+    "The triangle and number of Figure 7K are wider than their cell" = 2 * half + space + digits < 5.55)
   titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
   heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
@@ -358,7 +358,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   # column, so every block needs its own pair.
   heads$row_label <- ifelse(heads$left == min(heads$left), heads$label, "")
   diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
-  stopifnot("No room for the line key of Figure 6K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
+  stopifnot("No room for the line key of Figure 7K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
   key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
     label = c("Positive r", "Negative r"))
   key_marks <- gls_triangle(key$x + 6.2, key$y, c(TRUE, FALSE), 1:2, "black", half, tall)
@@ -374,7 +374,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
     text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
     text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
-    # Line key as in Figure 5D, in the space under the shortest list.
+    # Line key as in Figure 6D, in the space under the shortest list.
     ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
     ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
     text(data = key, ggplot2::aes(x + 7.5, y, label = label), hjust = 0, size = 7) +
@@ -420,14 +420,14 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  draw(gls_panel_6i(main), "Figure6I", 60, 46)
-  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure6J", 145, 46)
-  draw(gls_panel_6k(links$shown), "Figure6K", 205, 66)
+  draw(gls_panel_6i(main), "Figure7I", 60, 46)
+  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure7J", 145, 46)
+  draw(gls_panel_6k(links$shown), "Figure7K", 205, 66)
   draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS25E", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 6I, 6J, 6K and S25E with their tables to ", output)
+  message("Wrote Figures 7I, 7J, 7K and S25E with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

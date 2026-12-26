@@ -1,4 +1,4 @@
-# Figure S22F: the N-acyl chain axis of Figures 3H and S12C inside each zone of the sorted hepatocytes.
+# Figure S22F: the N-acyl chain axis of Figures 4H and S12C inside each zone of the sorted hepatocytes.
 #
 # Profiles: sample-median-centred log2 raw areas of both ion modes, the profiles of the lipidome-wide fits
 # saved with S22D (sorted_lipid_sources), reduced to the chain-resolved sphingolipids
@@ -12,7 +12,7 @@
 # t-test on the per-mouse log2 PC / PP. The sex x zone interaction compares the male and the female log2
 # PC / PP by a pooled-variance t-test and by the exact test over all 252 relabellings of sex, as in S22D.
 # BH over the chain lengths, separately for each of these tests.
-# Sign: every sex effect here is male minus female, the direction of Figures 3H and S12C. The
+# Sign: every sex effect here is male minus female, the direction of Figures 4H and S12C. The
 # lipidome-wide fits saved with S22D are female minus male.
 source("scripts/core/n_acyl_chain.R", local = TRUE)
 

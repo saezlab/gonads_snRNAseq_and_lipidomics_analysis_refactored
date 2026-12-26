@@ -86,7 +86,7 @@ assay_april_markers <- function(input, zone_markers = NULL) {
 }
 
 # Figure S10F: how deep the two enzyme knockdowns of Figure S10G actually went, in the format
-# of Figure 3E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
+# of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
 # expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
@@ -328,7 +328,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
     msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
     ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
-    # Plain text with a true minus, as msp_volcano() and Figure 6F set it: a plotmath subscript prints at
+    # Plain text with a true minus, as msp_volcano() and Figure 7F set it: a plotmath subscript prints at
     # 0.7 em (the "2" and "10" of an 8 pt title at 5.6 pt, under the 7 pt floor) and Illustrator opens the
     # whole expression as loose pieces. The first submission wrote this axis "-log10(p)" in figure_s1.R.
     ggplot2::labs(x = "log2FC, C22:0 ceramide vs vehicle", y = "\u2212log10(p)") +

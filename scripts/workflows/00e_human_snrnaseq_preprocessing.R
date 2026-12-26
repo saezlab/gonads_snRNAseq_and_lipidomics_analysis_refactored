@@ -1119,9 +1119,9 @@ if (nrow(p5) > 0) {
 # liver so that a sex difference in cell composition cannot masquerade as a
 # difference in hepatocyte state.
 #
-#   LEVEL A (Figure 3)  one score per donor over all hepatocytes; male vs female
-#   LEVEL B (Figure 4)  one score per donor x zone; male vs female WITHIN a zone
-#   LEVEL C (Figure 5)  the within-donor zone difference (PP - PC); male vs female
+#   LEVEL A (Figure 4)  one score per donor over all hepatocytes; male vs female
+#   LEVEL B (Figure 5)  one score per donor x zone; male vs female WITHIN a zone
+#   LEVEL C (Figure 6)  the within-donor zone difference (PP - PC); male vs female
 #
 # Level C is the one worth watching. The per-gene interaction contrast tends to
 # carry no signal at all, because moderation plus donor blocking shrink it below
@@ -1181,13 +1181,13 @@ if (!is.null(s10)) for (cn in c("sex_in_pc", "sex_in_pp", "zonation", "interacti
 })
 if (!is.finite(.chk) || .chk > 1e-8) stop("ULM does not match lm(): ", .chk)
 
-## ---- LEVEL A: all hepatocytes (Figure 3) ------------------------------------
+## ---- LEVEL A: all hepatocytes (Figure 4) ------------------------------------
 for (nm in names(SIGS)) dmeta[[nm]] <- ulm_score(lcpm_donor, SIGS[[nm]])
 lvlA <- do.call(rbind, lapply(names(SIGS), function(nm)
   cbind(level = "A all hepatocytes", signature = nm, n_genes = length(SIGS[[nm]]),
         group_test(dmeta[[nm]][dmeta$sex == "female"], dmeta[[nm]][dmeta$sex == "male"]))))
 
-## ---- LEVEL B: within each zone (Figure 4) -----------------------------------
+## ---- LEVEL B: within each zone (Figure 5) -----------------------------------
 zs <- data.frame(donor_id = md$donor_id, sex = md$sex, zn = md$zn, stringsAsFactors = FALSE)
 for (nm in names(SIGS)) zs[[nm]] <- ulm_score(lcpm_zone, SIGS[[nm]])
 # the sex_in_pc / sex_in_pp signatures are scored in their OWN zone only
@@ -1200,7 +1200,7 @@ lvlB <- do.call(rbind, lapply(c("PC", "PP"), function(z) {
           group_test(zs[[nm]][k & zs$sex == "female"], zs[[nm]][k & zs$sex == "male"]))))
 }))
 
-## ---- LEVEL C: the within-donor zone difference (Figure 5) -------------------
+## ---- LEVEL C: the within-donor zone difference (Figure 6) -------------------
 both <- names(which(table(zs$donor_id) == 2))
 lvlC <- NULL
 if (length(both) >= 6) {

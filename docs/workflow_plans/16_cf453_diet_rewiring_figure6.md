@@ -48,9 +48,9 @@ edits. Preserve approved manifests/results; do not refresh them to hide that dri
 
 Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with a fresh `--output=PATH`; add `--full-edges=PATH` to verify against the complete ledger and draw the network reference. The renderer adapts the
-Figure 6B–E sections (now 6F, 6H, 6J and 6K) of James's `figure_6.R` (source SHA256
+Figure 7B–E sections (now 6F, 6H, 6J and 6K) of James's `figure_6.R` (source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces 6F and 6H, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (liver images and histology) is artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
+saved tables and produces 6F and 6H, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 7A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (liver images and histology) is artwork; 6B, 6C and 6E come from [Workflow 19](19_manuscript_cohort_panels.md).
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |
@@ -78,11 +78,11 @@ and legacy trees are protected. See the replay examples in
 `Rscript tests/test_cf453_revised_figure6.R` with an optional full current edge
 ledger path to check the saved estimates and reject inconsistent inputs.
 
-## Trajectory view of Figure 6K and November A4 layouts
+## Trajectory view of Figure 7K and November A4 layouts
 
-The correlation-by-diet view was the manuscript Figure 6K until 16 December and is now exported as `Trajectories6K`.
+The correlation-by-diet view was the manuscript Figure 7K until 16 December and is now exported as `Trajectories6K`.
 Index 6F and 6H under `6BE_revised`, and 6I, 6J and 6K under workflow 16. Use fresh runs of both renderers. Older network runs
-claim Figure6E and predate the 15 December relettering. The 6K ledger
+claim Figure7E and predate the 15 December relettering. The 6K ledger
 retains the input basename and adds the path required for replay validation.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
@@ -94,7 +94,7 @@ the two paths from its own 15/16 stages. Rendering uses ggplot2 ≥ 3.5, scales,
 ragg, digest and ggrepel for labels on alternate selections.
 
 The November 6B layout uses female and male moderated WD-minus-SD t statistics with
-asinh(t/2) display axes. The fixed Figure 5A display rule requires absolute
+asinh(t/2) display axes. The fixed Figure 6A display rule requires absolute
 diet-by-sex t above 4.4 and absolute t below 1 in the opposing sex. The
 published categories contain 9 female decreases, 2 female increases and
 5 male increases among 966 eligible lipids. The low-t band is descriptive.
@@ -139,7 +139,7 @@ panel. Track the same genes in the other diet regardless of its significance.
 ## Three panel groups
 
 A: two scatter facets, SD-selected SD->WD and WD-selected WD->SD, each with
-up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure5A.
+up to20 selected genes (underfilled bins retain all eligibility gates). Female PP-PC t is x, male PP-PC t is y, matching Figure6A.
 Open endpoints are SD; filled endpoints WD. Arrow starts in selection diet.
 Colour encodes anchor sex/zone. Solid arrows have direct three-way diet x
 sex x zone q<=.05 from Workflow 15's genes x three direct contrasts family;
@@ -367,7 +367,7 @@ diet and 13 of 20 made on Western diet are retained). The eight-gene
 "concordance 0.54/0.58 (Cyp2c38 0.62/0.64)" sentence, which had no code or
 definition and did not reproduce, was removed. The counts are computed by
 [`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
-from the tracked Figure 6H source data (`Fig6A_anchor_gene_shifts.csv`) and published in
+from the tracked Figure 7H source data (`Fig6A_anchor_gene_shifts.csv`) and published in
 `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
@@ -381,7 +381,7 @@ and bundle check of the November run were removed with the results they describe
 **All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 299 of 357 selections (84%,
 312 genes, 178 on SD and 179 on WD) are retained; with the original labels it was 294 of 362 (81%). `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
 Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`. The same script
-compares Figure 6I–K between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).
+compares Figure 7I–K between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).
 
 ## Figures 6I, 6J, 6K and S25E (16 December 2026)
 
@@ -427,7 +427,7 @@ See the Workflow 14 plan. The independent QA replays pass (`qa_cf453_diet_impact
 `qa_cf453_diet_rewiring.R` 678). `--exports-only` was not rerun: it needs a `QA/cli_replay` copy that the 16 December release
 did not keep either, so `QA/independent_actual/independent_export_checks.csv` is still the 16 December file.
 The class summary has 108 rows (27 classes x 4 contexts) instead of 120. Every class other than FA and CoQ has identical estimates.
-FA (70 species) in Figure 6J: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
+FA (70 species) in Figure 7J: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
 -1, -8, +18 and -24. CoQ (3 species) is computed but not shown. All 108 bootstrap ranges include zero. LPI (3 species) is no
 longer shown in 6J. Edges, gains, losses, networks and 6K are unchanged; two 6K/6C edges now carry class FA instead of FAHFA.
 

@@ -76,14 +76,14 @@ SAMPLE = [
 
 
 class FigureNames(unittest.TestCase):
-    def test_all_still_means_the_six_main_figures(self):
+    def test_all_still_means_the_seven_main_figures(self):
         # Widening "all" would silently change every command already in use.
-        self.assertEqual(refresh.chosen(mock.Mock(figure="all")), ["1", "2", "3", "4", "5", "6"])
-        self.assertEqual(refresh.chosen(mock.Mock(figure=None)), ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(refresh.chosen(mock.Mock(figure="all")), ["1", "2", "3", "4", "5", "6", "7"])
+        self.assertEqual(refresh.chosen(mock.Mock(figure=None)), ["1", "2", "3", "4", "5", "6", "7"])
 
     def test_supplement_has_its_own_words(self):
         self.assertEqual(len(refresh.chosen(mock.Mock(figure="allsupp"))), 26)
-        self.assertEqual(len(refresh.chosen(mock.Mock(figure="everything"))), 32)
+        self.assertEqual(len(refresh.chosen(mock.Mock(figure="everything"))), 33)
 
     def test_lists_ranges_and_case(self):
         self.assertEqual(refresh.chosen(mock.Mock(figure="S4-S9")),
@@ -92,7 +92,7 @@ class FigureNames(unittest.TestCase):
         self.assertEqual(refresh.chosen(mock.Mock(figure="S20,3,S20")), ["3", "S20"])
 
     def test_nonsense_is_refused(self):
-        for bad in ("S99", "0", "7", "fig3", "S9-S4", "3-S9"):
+        for bad in ("S99", "0", "8", "fig3", "S9-S4", "3-S9"):
             with self.subTest(bad=bad), self.assertRaises(SystemExit):
                 refresh.chosen(mock.Mock(figure=bad))
 
@@ -258,7 +258,7 @@ class TheSupplementaryExport(unittest.TestCase):
         self.assertTrue(publish.SUPP_DROPBOX_DIR.endswith("/script_png"))
         self.assertNotIn("/panels", publish.SUPP_DROPBOX_DIR)
         self.assertNotIn("graveyard", publish.SUPP_DROPBOX_DIR)
-        # The six main figures live in that folder too now, so the names are what keeps them
+        # The seven main figures live in that folder too now, so the names are what keeps them
         # apart: nothing here reads or writes anything but FigureS<N>.png.
         self.assertIsNone(publish.FIGURE_PNG.match("FCGL_Fig3.png"))
         self.assertEqual(publish.PNG_NAME.format(n=14), "FigureS14.png")

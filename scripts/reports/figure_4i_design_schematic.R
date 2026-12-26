@@ -1,7 +1,7 @@
-# Figure 3I: the Cyp2c38 heterozygous knockout study design, drawn from the repository.
+# Figure 4I: the Cyp2c38 heterozygous knockout study design, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_3i_design_schematic.R                 # to results/figure_panels/Figure3/
-#   Rscript scripts/reports/figure_3i_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/figure_4i_design_schematic.R                 # to results/figure_panels/Figure4/
+#   Rscript scripts/reports/figure_4i_design_schematic.R --output=DIR    # to a scratch directory
 #
 # This panel was one of the last hand-made panels of Figure 3. It is a two-by-two design grid of livers with the
 # two read-outs beside it, and a schematic made of boxes, text, arrows and the paper's own liver icon is
@@ -15,7 +15,7 @@
 #
 # The artwork printed no n at all: it showed four livers labelled +/+ and +/-. James, 24 December 2026:
 # "3H: get rid of the n numbers, move the livers down slightly to make space for the genotype symbols
-# [the panel was Figure 3H when he wrote that; it is 3I since the split of Figure 3E on 24 December]
+# [the panel was Figure 4H when he wrote that; it is 3I since the split of Figure 4E on 24 December]
 # which should stay", so the panel is back to the artwork's four labelled livers. The counts are still
 # recomputed and asserted on every run, and are kept in the panel's source data; they are simply not
 # drawn, and the legend is where they belong. What was the one
@@ -39,7 +39,7 @@
 # moment the artwork under the link was deleted. Since commit 7a02b17 the script places both itself with
 # msp_picture_pt(), from the crops tracked in data/artwork/instruments/ (see FIG3I_PICTURES below). The
 # page is still transparent, but nothing of the panel depends on that any more, and the panel letter is
-# now the only manual part of Figure 3I.
+# now the only manual part of Figure 4I.
 #
 # TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported to James on 24 December 2026:
 #   1. The livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the
@@ -88,7 +88,7 @@ FIG3I_PICTURES <- local({
   size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
     readout = c("lipidomics", "proteomics"), width = c(21.60, 11.31),
     height = c(15.72, FIG3I_D_INSTRUMENT_H), above = c(TRUE, FALSE), stringsAsFactors = FALSE)
-  stopifnot("A Figure 3I instrument picture is missing from data/artwork/instruments" =
+  stopifnot("A Figure 4I instrument picture is missing from data/artwork/instruments" =
     all(file.exists(file.path("data/artwork/instruments", size$file))))
   size
 })
@@ -115,13 +115,13 @@ fig3h_cohort <- function(lipidomics = paste0("data/lipidomics/cyp2c38ko_liver_20
     by.x = "sample_id", by.y = "lipidomics_sample_id", suffixes = c("_lipid", "_protein"))
   n <- table(lip$class)
   stopifnot(
-    "Figure 3I is drawn for the four delivered Cyp2c38 groups" =
+    "Figure 4I is drawn for the four delivered Cyp2c38 groups" =
       !anyNA(lip$class) && !anyNA(pro$class) && all(n > 0L),
-    "Figure 3I's lipidomics and proteomics deliveries are the same 32 mice" =
+    "Figure 4I's lipidomics and proteomics deliveries are the same 32 mice" =
       nrow(lip) == 32L && nrow(pro) == 32L && nrow(paired) == 32L,
-    "Every Figure 3I mouse is in the same group in both deliveries" =
+    "Every Figure 4I mouse is in the same group in both deliveries" =
       identical(as.character(paired$class_lipid), as.character(paired$class_protein)),
-    "Figure 3I's controls and heterozygotes are both present in both sexes" =
+    "Figure 4I's controls and heterozygotes are both present in both sexes" =
       all(table(lip$class) >= 5L))
   design <- data.frame(group = groups, sex = c("female", "female", "male", "male"),
     genotype = c("+/+", "+/-", "+/+", "+/-"), mice = as.integer(n[groups]),
@@ -185,21 +185,21 @@ fig3h_panel <- function(design) {
   right <- FIG3I_PAGE[1L] + FIG3I_PAGE[3L]
   bottom <- FIG3I_PAGE[2L] + FIG3I_PAGE[4L]
   stopifnot(
-    "A Figure 3I cell label is wider than its cell" =
+    "A Figure 4I cell label is wider than its cell" =
       all(msp_width_pt(cell$genotype, FIG3I_CELL_PT) + 3 <= FIG3I_CELL[["width"]]),
     # Mirrors Figure 1I: every line has to sit inside the cell it belongs to, with room for the cap
     # height above its baseline, so a cell that outgrew its box stops here.
-    "Figure 3I's text stays inside its own cell" =
+    "Figure 4I's text stays inside its own cell" =
       all(cell$genotype_baseline - cap(FIG3I_CELL_PT) > cell$top &
         cell$genotype_baseline < cell$top + FIG3I_CELL[["height"]]),
-    "A Figure 3I liver runs into the genotype label of its own cell" =
+    "A Figure 4I liver runs into the genotype label of its own cell" =
       all(cell$liver_y - liver_height / 2 > cell$genotype_baseline) &&
       all(cell$liver_y + liver_height / 2 < cell$top + FIG3I_CELL[["height"]]),
     # Mirrors Figure 1I's second assertion: the read-out words are set alike, each the same distance
     # below its own arrow tip, so the looser one of the artwork cannot come back unnoticed.
-    "Figure 3I's read-out words are not set alike" =
+    "Figure 4I's read-out words are not set alike" =
       length(unique(round(label$baseline - label$yend, 4L))) == 1L,
-    "Figure 3I's drawing runs past its page" =
+    "Figure 4I's drawing runs past its page" =
       FIG3I_TITLE[["x"]] >= FIG3I_PAGE[1L] &&
       FIG3I_TITLE[["x"]] + title_width <= right && max(label$x + label$width) <= right &&
       max(FIG3I_LABEL_X + label$width) <= right &&
@@ -239,13 +239,13 @@ fig3h_panel <- function(design) {
 
 fig3h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_3i_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: figure_4i_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- fig3h_cohort()
   panel <- fig3h_panel(design)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3I"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure3I  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4I"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure4I  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
     panel$width, panel$height, FIG3I_PAGE[3L], FIG3I_PAGE[4L], FIG3I_PAGE[1L], FIG3I_PAGE[2L]))
   print(design)
   invisible(panel)

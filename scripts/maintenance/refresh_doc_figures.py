@@ -99,7 +99,7 @@ DROPBOX_DIR = (
     "fcgl_firstsubmission/resubmission/Figures"
 )
 PNG_NAME = "FCGL_Fig{n}.png"
-FIGURES = (1, 2, 3, 4, 5, 6)
+FIGURES = (1, 2, 3, 4, 5, 6, 7)
 
 # The supplementary PNGs sit in script_png with the six main ones, rendered
 # from the repository by publish_supp_figure_pngs.py. They had their own
@@ -586,7 +586,7 @@ def assess(fig: str, image: dict | None, png: Path, record: dict) -> dict:
 ALL_MAIN = [str(n) for n in FIGURES]
 ALL_SUPP = [f"S{n}" for n in SUPP_FIGURES]
 FIGURE_WORDS = {
-    None: ALL_MAIN,          # the old default: the six main figures
+    None: ALL_MAIN,          # the old default: the seven main figures
     "all": ALL_MAIN,         # unchanged, deliberately -- scripts and habits rely on it
     "allmain": ALL_MAIN,
     "allsupp": ALL_SUPP,
@@ -613,7 +613,7 @@ def one_figure(token: str) -> str:
 def chosen(args) -> list[str]:
     """Figure ids to act on, in document order, from --figure.
 
-    ``all`` still means exactly the six main figures: changing that would
+    ``all`` still means exactly the seven main figures: changing that would
     silently widen every command anybody has already typed. The supplement has
     its own word.
     """
@@ -674,7 +674,7 @@ def cmd_check(args) -> int:
     cache = Path(args.cache)
     prefetch(figures, cache)
     # Pad the id to the widest in this run, so "S1" and "S26" line up. With the
-    # six main figures the width is 1 and the layout is the one it always was.
+    # seven main figures the width is 1 and the layout is the one it always was.
     pad = max(len(fig) for fig in figures)
     for fig in figures:
         record = records[is_supp(fig)]
@@ -950,7 +950,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     cache_default = str(Path.home() / ".cache" / "fcgl_main_png")
     figure_help = ("3, S14, a list (3,S14), a range (S4-S9), or one of "
-                   "all (the six main figures), allsupp (S1-S26), everything")
+                   "all (the seven main figures), allsupp (S1-S26), everything")
 
     p = sub.add_parser("check", help="report which Doc figures are stale; writes nothing")
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")

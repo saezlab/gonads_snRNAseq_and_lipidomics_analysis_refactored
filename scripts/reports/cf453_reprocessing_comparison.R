@@ -82,14 +82,14 @@ for (name in names(runs)) {
   utils::write.csv(shift, file.path(output, paste0("class_shift_", name, ".csv")), row.names = FALSE)
   finite <- is.finite(shift$new) & is.finite(shift$published)
 
-  # Correlations in the new run for the published Figure 6K pairs, whether or not they are selected again.
+  # Correlations in the new run for the published Figure 7K pairs, whether or not they are selected again.
   # Correlations exist only for genes among the new run's 40 selections.
   edge_file <- file.path(run, c("rewiring/tables/edges.csv", "rewiring/source_data/cf453_rewiring_edges.csv"))
   edges <- read(edge_file[file.exists(edge_file)][1L])
   # WDSD_#### is the row number of the lipid table, so an ID names the same lipid only within one lipid intake.
   same_id <- match(p_pair$lipid, edges$lipid)
   if (anyNA(same_id) || !identical(p_pair$lipid_label, edges$lipid_label[same_id])) {
-    stop("The published Figure 6K pairs and run '", name, "' number their lipids differently. Rebuild published_labels/ on the current ",
+    stop("The published Figure 7K pairs and run '", name, "' number their lipids differently. Rebuild published_labels/ on the current ",
       "lipid table: Workflows 14 to 16 with --input-zonation=data/RNA/pseudobulk_csv/published_labels_wdsd_zonation/manifest.json", call. = FALSE)
   }
   at <- match(pair(p_pair), pair(edges))
@@ -97,7 +97,7 @@ for (name in names(runs)) {
     new_SD = edges$r_SD[at], new_WD = edges$r_WD[at], selected_again = pair(p_pair) %in% pair(network))
   utils::write.csv(pairs, file.path(output, paste0("network_pairs_", name, ".csv")), row.names = FALSE, na = "")
 
-  # The published Figure 6K pairs with the new correlations, in the format cf453_manuscript_panels.R --edges reads.
+  # The published Figure 7K pairs with the new correlations, in the format cf453_manuscript_panels.R --edges reads.
   panel_input <- read(published_root, "Fig6C_network_gain_loss.csv")
   chosen <- panel_input$row_type == "selected_edge"
   if (!anyNA(at)) {

@@ -1,4 +1,4 @@
-# Small read-only numerical/export QA for the two Figure 6A layout candidates.
+# Small read-only numerical/export QA for the two Figure 7A layout candidates.
 # Run: Rscript tests/qa_cf453_figure6a_layouts.R OUTPUT_DIR [ANALYSIS_RDS]
 # No statistical model, selection workflow, correlation or resampling is rerun.
 
@@ -8,7 +8,7 @@ qa_cf453_figure6a_layouts <- function(output,
   a <- readRDS(analysis_file); anchors <- a$anchors
   checks <- list()
   record <- function(label, difference = 0, detail = "") {
-    if (!is.finite(difference) || difference > 1e-10) stop("Independent Figure6A layout QA failed: ", label, "; difference=", difference)
+    if (!is.finite(difference) || difference > 1e-10) stop("Independent Figure7A layout QA failed: ", label, "; difference=", difference)
     checks[[length(checks) + 1L]] <<- data.frame(check = label,
       max_abs_difference = difference, detail = detail, stringsAsFactors = FALSE)
   }
@@ -175,7 +175,7 @@ qa_cf453_figure6a_layouts <- function(output,
   utils::write.csv(summary, file.path(qa_dir, "independent_checks.csv"), row.names = FALSE)
   saveRDS(list(checks = summary, colour_limits = colour_limits, dot_axis_limits = x_domains[[1L]],
     raw_effect_range = effect_range, session = utils::sessionInfo()), file.path(qa_dir, "independent_qa.rds"))
-  cat("Independent Figure6A layout QA passed:", nrow(summary), "check groups.\n")
+  cat("Independent Figure7A layout QA passed:", nrow(summary), "check groups.\n")
   invisible(summary)
 }
 

@@ -4,7 +4,7 @@
 # GEO GSE328206).
 #   A     Figure 3 layer: our hepatocyte gonadal transcription-factor activity (testes versus
 #         ovaries) against the same inference run on that cohort's own male-versus-female
-#         contrast. Factors drawn in Figure 3B and S14A are marked.
+#         contrast. Factors drawn in Figure 4B and S14A are marked.
 #   B, C  Figure 5 zonal layers, zone by zone, with the transcription factors that are nodes of
 #         that zone's networks marked.
 #   D     The ATAC half of the same libraries, which no one had used: sex-differential

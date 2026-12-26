@@ -52,18 +52,18 @@ class PromotionTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         shelf = root / "results/figure_panels"
-        (shelf / "Figure6").mkdir(parents=True)
-        self.path = shelf / "Figure6/Figure6E.pdf"
+        (shelf / "Figure7").mkdir(parents=True)
+        self.path = shelf / "Figure7/Figure7E.pdf"
         self.path.write_bytes(b"reviewed")
         self.digest = hashlib.sha256(b"reviewed").hexdigest()
         (shelf / "panel_manifest.csv").write_text(
-            "reference,format,file,sha256\nFig6E,pdf,Figure6/Figure6E.pdf," + self.digest + "\n")
+            "reference,format,file,sha256\nFig7E,pdf,Figure7/Figure7E.pdf," + self.digest + "\n")
         mock = patch.multiple(catalog, ROOT=root, PANEL_ROOT=shelf)
         mock.start()
         self.addCleanup(mock.stop)
         self.panels = {ref: {"files": {"pdf": {"sha256": "candidate",
                        "path": f"results/figure_panels/{folder}/Figure{ref[3:]}.pdf"}}}
-                       for ref, folder in [("Fig6E", "Figure6"), ("FigS11A", "FigureS11")]}
+                       for ref, folder in [("Fig7E", "Figure7"), ("FigS11A", "FigureS11")]}
 
     def check(self):
         catalog.retain_reviewed_artwork(self.panels, {"FigS11A"})
@@ -72,14 +72,14 @@ class PromotionTest(unittest.TestCase):
 
     def test_only_selected_graphics_change(self):
         self.check()
-        retained = self.panels["Fig6E"]["files"]["pdf"]
+        retained = self.panels["Fig7E"]["files"]["pdf"]
         self.assertEqual(retained["sha256"], self.digest)
         self.assertEqual(retained["replay_sha256"], "candidate")
         self.assertTrue(retained["retained"])
         self.assertEqual(self.panels["FigS11A"]["files"]["pdf"]["sha256"], "candidate")
 
     def test_rejects_unselected_addition_and_unknown_selection(self):
-        for refs in ({"Fig6E"}, {"Fig99Z"}, set()):
+        for refs in ({"Fig7E"}, {"Fig99Z"}, set()):
             with self.assertRaises(ValueError):
                 catalog.retain_reviewed_artwork(self.panels, refs)
 
@@ -89,7 +89,7 @@ class PromotionTest(unittest.TestCase):
             self.check()
 
     def test_rejects_incomplete_replay(self):
-        self.panels["Fig6E"]["files"] = {}
+        self.panels["Fig7E"]["files"] = {}
         with self.assertRaisesRegex(ValueError, "missing an existing"):
             self.check()
 

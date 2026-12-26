@@ -41,7 +41,7 @@ used, none missing. The substantive skips:
 - **ST000915 study download archive** (29 MB). Not used: it contains bulk liver
   RNA-seq counts for the same NAFLD cohort, not the lipidomics. The transcriptome
   arm of this task is prespecified on GSE202379 and was not substituted.
-- **Figure 6K's 24 gene–lipid pairs**. Not testable in human and skipped, not
+- **Figure 7K's 24 gene–lipid pairs**. Not testable in human and skipped, not
   proxied: GSE202379 and ST000915 are different cohorts, so no human sample
   carries both a transcriptome and a lipidome.
 - **`cf453_direct_diet/tables/overview.csv`**. Not used as the mouse direction —
@@ -67,7 +67,7 @@ limit.
    refit behaves: 16,024 genes retained, **1,131** at BH q ≤ 0.05 for the diet
    main effect, with Scd1 (+3.24 log2) among the strongest — a textbook Western
    diet response. This is a new fit on tracked repository data, not a proxy.
-2. **Figure 6J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` gives
+2. **Figure 7J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` gives
    the diet shift in gene–lipid **association enrichment** per class, and every
    bootstrap interval there already includes zero. A human liver lipidome gives
    abundance. The primary lipid comparison therefore uses the mouse per-lipid
@@ -102,7 +102,7 @@ Orthologues: the repository's existing babelgene/homologene resolution
 (`data/human_gse210077/human_rahman_orthologs_resolved.csv`) gives 16,515
 one-to-one pairs; 12,625 of those are measured in both cohorts. **202 of the 312**
 Figure 6 anchor genes map and are measured in both, and **18 of the 35** genes
-drawn in Figure 6H.
+drawn in Figure 7H.
 
 ## Power warning
 
@@ -139,7 +139,7 @@ that passes — anchors beat background by 0.069 (CI excludes 0) — so the anch
 set is not arbitrary, but the absolute level of agreement is indistinguishable
 from chance.
 
-Figure 6H's narrower 18-gene panel subset is likewise null: ρ = 0.162
+Figure 7H's narrower 18-gene panel subset is likewise null: ρ = 0.162
 (−0.377 to 0.690), concordance 0.556 (10 of 18, CI 0.308 to 0.785).
 
 Panel: [`panels/Task14A_anchor_genes.pdf`](panels/Task14A_anchor_genes.pdf).
@@ -206,7 +206,7 @@ per-species fits:
 | S1 | class ρ, men (14 classes) | 0.187 | −0.422 to 0.643 | 0.523 |
 | S2 | anchor ρ, mouse diet vs human disease ladder, 59 samples | −0.024 | −0.171 to 0.129 | 0.740 |
 | S2 | sign concordance, the same | 0.493 | 0.421 to 0.564 | 0.888 |
-| S3 | ρ, Figure 6J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
+| S3 | ρ, Figure 7J association-enrichment shift vs human class abundance shift | 0.309 | −0.219 to 0.664 | 0.244 |
 | S5 | class ρ, NASH − Normal | 0.191 | −0.464 to 0.700 | 0.478 |
 | S5 | sign concordance, NASH − Normal | 0.688 (11 of 16) | 0.413 to 0.890 | 0.210 |
 | S5 | class ρ, Cirrhosis − Normal | **−0.721** | −0.878 to −0.364 | 0.002 |
@@ -243,12 +243,12 @@ one-to-one orthologue level, essentially orthogonal.
 
 ## What could not be checked, and why
 
-- **Zonation in human.** Figure 6H is about sex-polarised **zonation** shifting
+- **Zonation in human.** Figure 7H is about sex-polarised **zonation** shifting
   with diet. GSE202379 carries no zone annotation, and reconstructing one would
   have been a new analysis with its own assumptions, so the human test is on
   whole hepatocytes and asks only whether the anchor genes move at all. The
   zonation *programme* is tested as a gene set (P2), not as a zonation contrast.
-- **Gene–lipid circuitry.** Figure 6I, 6J and 6K are about gene–lipid
+- **Gene–lipid circuitry.** Figure 7I, 7J and 7K are about gene–lipid
   associations. No human sample in either dataset carries both layers, so none of
   the three can be reproduced. Skipped, not proxied.
 - **Sex × steatosis interaction.** Underpowered by design (see the power
@@ -260,11 +260,11 @@ one-to-one orthologue level, essentially orthogonal.
 ## Disagreements with the manuscript and the repository
 
 - The Figure 6 counts reproduce exactly: 357 anchor selections, 312 unique genes,
-  **299 of 357** retained, 35 genes drawn in Figure 6H. These match
+  **299 of 357** retained, 35 genes drawn in Figure 7H. These match
   `figure6_summary.csv` and the memory of the published figure.
 - No disagreement with any saved mouse number was found. The one thing this
   control contradicts is not a number but a framing: **the task brief assumed a
-  saved gene-level Western-diet effect and an abundance-based Figure 6J, and
+  saved gene-level Western-diet effect and an abundance-based Figure 7J, and
   neither exists.** Both were handled as described above rather than
   substituted.
 - The mouse diet refit here is new and is not part of the manuscript. It should
@@ -277,6 +277,6 @@ one-to-one orthologue level, essentially orthogonal.
 `input_inventory.csv`, `sessionInfo.txt`,
 `tables/` (mouse diet effects, human steatosis effects, human disease-ladder
 effects, gene-level comparison, zonation set test, human lipid species effects,
-lipid class comparison for all three contrasts, Figure 6J comparison, metadata
+lipid class comparison for all three contrasts, Figure 7J comparison, metadata
 agreement) and `panels/` (two PDFs, `fcgl_theme_supp()`, Arial, plain "log2"). Everything
 listed here is committed on the revision branch.

@@ -8,7 +8,7 @@
 "3_selection","fraction of the 173 published kept, neutral20_filtered",0.982658959537572,"177 genes selected"
 "3_selection","fraction of the 173 published kept, neutral20_all",0.982658959537572,"176 genes selected"
 "4_lipids","lipids whose zonation assignment is unchanged",0.825070159027128,"882 of 1069"
-"4_lipids","Spearman rho of Figure 5C proportions, published vs adjusted",0.675847041541899,"116 class x bias x zonation cells; Pearson r = 0.680"
+"4_lipids","Spearman rho of Figure 6C proportions, published vs adjusted",0.675847041541899,"116 class x bias x zonation cells; Pearson r = 0.680"
 "5_continuous","difference in median continuous zonation score, ovaries minus testes",0.23057028690445,"KS D = 0.0476, p = 1.64e-117 over 238303 nuclei"
 "5_continuous","implied cut point, ovaries minus testes",4.21153371094537e-05,"ovaries -0.0000, testes -0.0000"
 "5_continuous","SKIPPED: per-gene sex-by-position spline",NA,"needs per-nucleus expression; the tracked pseudobulk transport declares individual_nuclei: false, so the part is skipped rather than approximated"

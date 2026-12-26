@@ -1,6 +1,6 @@
 # December Figure 6 panel layouts adapted from James's figure_6.R.
 cf6_revised_font <- "Arial"
-# Figure 6F's lipid species labels. This asked for 6 pt, and the sex counts below for 6.5, between
+# Figure 7F's lipid species labels. This asked for 6 pt, and the sex counts below for 6.5, between
 # 24 December 2026 (James: "please make the red/blue lipid labels slightly smaller so they arent so
 # crowded and are nicely contained within the white space between the axes and the cloud of points")
 # and 25 December. Neither size ever reached the page: MSP_TEXT_PT = c(7, 9) in manuscript_panel_io.R
@@ -70,8 +70,8 @@ cf6_revised_plot_b <- function(data) {
   # below it. Fail here instead, so that a change in the lipid data asks for the six positions to be
   # re-tuned rather than clipping the page.
   stopifnot(
-    "Figure 6F's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 5.85,
-    "Figure 6F's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
+    "Figure 7F's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 5.85,
+    "Figure 7F's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
@@ -126,7 +126,7 @@ cf6_revised_plot_b <- function(data) {
       plot.margin = ggplot2::margin(1, 1.5, 1, 3.152, "mm"))
 }
 
-# Figure 6H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
+# Figure 7H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
 # open and Western diet filled. All 35 genes of the 40 selections are drawn at full strength; the ones with a direct
 # diet x sex x zone interaction at q <= 0.05 have their name in bold and carry a black star in the gap between the two
 # panels (James, 24 December 2026:
@@ -160,7 +160,7 @@ cf6_revised_plot_c <- function(data) {
   points <- rbind(data.frame(lines, y = lines$SD, fill = "white"), data.frame(lines, y = lines$WD, fill = lines$colour))
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
-  stopifnot("A zonation t of Figure 6H is outside its axis" = max(abs(points$y)) < 22.5)
+  stopifnot("A zonation t of Figure 7H is outside its axis" = max(abs(points$y)) < 22.5)
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
   classes <- data.frame(column = as.numeric(middle), label = c("Female PC", "Female PP", "Male PC", "Male PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
@@ -172,7 +172,7 @@ cf6_revised_plot_c <- function(data) {
   # its place in the gap whatever height the two panels end up with. An asterisk's ink sits at the top of its line
   # box, so vjust = 1 drops the ink just clear of the panel and leaves the baseline below it unused.
   stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
-  stopifnot("Figure 6H marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
+  stopifnot("Figure 7H marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
   # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the
   # sex and zone a gene was SELECTED in ("Female PC" ... "Male PP"), so without this the two readings of sex
   # collide and the panel cannot be decoded from itself: a reader meets "Female PC" over a column and has no
@@ -217,10 +217,10 @@ cf6_revised_plot_c <- function(data) {
       panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
-# NOT FIGURE 6J. This is the staged two-block reference view, saved as Heatmap6J_two_blocks.pdf for
+# NOT FIGURE 7J. This is the staged two-block reference view, saved as Heatmap6J_two_blocks.pdf for
 # comparison only; no main figure, no supplementary figure and no Illustrator link reads it.
 #
-# **Figure 6J as published is gls_panel_6j() in scripts/reports/cf453_gene_lipid_stability.R**, at
+# **Figure 7J as published is gls_panel_6j() in scripts/reports/cf453_gene_lipid_stability.R**, at
 # 145 x 46 mm (411 x 130 pt, the size main_figure_layout.csv places). The two differ in what the
 # shading means, so reading the wrong one gives the wrong legend: this view caps the grey ramp at
 # **25** percentage points, the published panel at **15** (three tiles exceed 15, the largest 20.0),

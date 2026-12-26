@@ -1,6 +1,6 @@
-# Xenium image panels: Figures 2G, 4E, 4F, S18C, S18D and S24B
+# Xenium image panels: Figures 2G, 5E, 5F, S18C, S18D and S24B
 
-Figures 2G, 4E and 4F have [their own section](#figures-2g-4e-and-4f). The rest of this page is about S18C, S18D and S24B.
+Figures 2G, 5E and 5F have [their own section](#figures-2g-5e-and-5f). The rest of this page is about S18C, S18D and S24B.
 
 Xenium Explorer exports and the small tables that place them. Drawn by
 [`xenium_image_panels.py`](../../../scripts/core/xenium/xenium_image_panels.py) as part of
@@ -37,9 +37,9 @@ Tested on `transcripts.parquet` (quality value 20 or more) and the DAPI focus im
 | `panel_data/export_registration.csv` | Per export: measured scale bar, slide field, match score, sex; from `xenium_image_panels_prepare.py` |
 | `panel_data/s18d_cells.csv.gz` | Cell outlines and zonal calls in the two S18D fields; from the same script |
 | `panel_data/panel_log.csv` | Outline sizes and cells per type in the drawn fields; rewritten by the panel script |
-| `panel_data/main_figure_tiles.csv` | Figures 2G, 4E, 4F: one row per tile with export, gene, sex, core, scale bar, slide position, crop and rotation |
-| `panel_data/main_figure_log.csv` | Figures 2G, 4E, 4F: drawn scale-bar lengths, and each outline's place and area on the slide; rewritten by the script |
-| `panel_data/main_figure_check.csv` | Figures 2G, 4E, 4F: result of `--check` on the transcripts |
+| `panel_data/main_figure_tiles.csv` | Figures 2G, 5E, 5F: one row per tile with export, gene, sex, core, scale bar, slide position, crop and rotation |
+| `panel_data/main_figure_log.csv` | Figures 2G, 5E, 5F: drawn scale-bar lengths, and each outline's place and area on the slide; rewritten by the script |
+| `panel_data/main_figure_check.csv` | Figures 2G, 5E, 5F: result of `--check` on the transcripts |
 
 A redraw needs only this folder. The two preparation scripts also need `cell_feature_matrix.h5`,
 `cells.csv.gz`, `cell_boundaries.parquet` and `nucleus_boundaries.parquet` of BioImage Archive
@@ -78,7 +78,7 @@ PDF creation date, and `panel_log.csv` is identical. Rerunning the two preparati
 files reproduced `coarse_registration.json` (every value), `export_registration.csv` and
 `s18d_cells.csv.gz` (byte for byte).
 
-## Figures 2G, 4E and 4F
+## Figures 2G, 5E and 5F
 
 Drawn by [`xenium_main_figure_panels.py`](../../../scripts/core/xenium/xenium_main_figure_panels.py), added
 25 December 2026. They replace images placed by hand in Illustrator; James chose the original exports.

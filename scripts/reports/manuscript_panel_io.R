@@ -282,9 +282,9 @@ msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
 # on one baseline, at one size. Until 24 December 2026 anything below 0.001 was written
 # "1.1 %*% 10^-6", and R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
 # that put the exponent on the page at 4.9 pt, under the MSP_TEXT_PT floor, and it is a superscript,
-# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 4A
+# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 5A
 # prints "p = 1.1e-06" (cohort_panels_fcg.R builds it with the same formatC), and the 18 December
-# style pass replaced Figure 6F's plotmath y title with a plain "-log10(BH q)" for the same reason.
+# style pass replaced Figure 7F's plotmath y title with a plain "-log10(BH q)" for the same reason.
 # So the exponent is written inline here too. Still plotmath, for the italic p; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
   vapply(p, function(x) {
@@ -399,7 +399,7 @@ msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
 }
 
 # A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
-# the two shades of one sex (Figures 4A, 4C, 5A and 5D).
+# the two shades of one sex (Figures 5A, 5C, 6A and 6D).
 #   x, y       the corner at the central vein, on the long side of the slice
 #   length     along the long side; width: across the slice
 #   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")

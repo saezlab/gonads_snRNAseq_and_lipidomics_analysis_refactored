@@ -1,9 +1,9 @@
 # The study-design icons of the paper: the mouse liver, the LC-MS instrument and the Xenium analyser.
 #
-# These outlines were written for Figure 6A (scripts/reports/cf453_study_design_panel.R, 20 December
+# These outlines were written for Figure 7A (scripts/reports/cf453_study_design_panel.R, 20 December
 # 2026), which redrew the liver and the instrument of Figure 1A from the bitmap icons James had placed
 # there. On 24 December 2026 Figures 1A, 2A and 2E stopped being hand-made panels, so the same two
-# icons are now wanted in three scripts and they live here, defined once. Figure 6A keeps its own
+# icons are now wanted in three scripts and they live here, defined once. Figure 7A keeps its own
 # droplets and its own layout; only the shapes and the instrument moved.
 #
 # Two kinds of thing are in this file, and the difference matters for the paper's rule that a panel is
@@ -14,7 +14,7 @@
 #   * what the panels do with them - how many livers, what colour, where they sit - comes from the
 #     rosters, and is asserted in the panel scripts.
 #
-# sdp_* names are Figure 6A's own and are kept so that it reads unchanged; sdi_* are the page helpers
+# sdp_* names are Figure 7A's own and are kept so that it reads unchanged; sdi_* are the page helpers
 # the artboard panels use, which place an icon in absolute points with y running DOWN the page, as
 # msp_artboard_panel() does.
 

@@ -10,7 +10,7 @@
 # WHICH ULM CONVENTION. The repository has two live ULM conventions for the *knockdown
 # lipid* scores -- matched-lipid (scripts/core/validation_fig3fg.R) and whole-matrix
 # (scripts/core/zonation_update_fcg.R, scripts/core/validation_global.R) -- which give
-# different numbers and neither of which is stale (Figure 5F's -6.65 against Table S19's
+# different numbers and neither of which is stale (Figure 6F's -6.65 against Table S19's
 # -7.19). NEITHER applies here. A TF regulon score is a third thing: decoupleR::run_ulm()
 # over support/TF_regulons.RData (CollecTRI-derived, 1,043 TFs, mor +/-1), minsize 20,
 # scoring a GENE statistic vector, not a lipid one. The three must not be conflated, and

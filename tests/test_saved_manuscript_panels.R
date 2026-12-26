@@ -55,7 +55,7 @@ stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b
   all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
 
 two_f <- msp_expression("2F", io, paths)$data$points
-four_d <- msp_expression("4D", io, paths)$data$points
+four_d <- msp_expression("5D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
@@ -75,10 +75,10 @@ stopifnot(all(clear[upper.tri(clear)]), identical(floor(c(s12a_panel$width, s12a
   all(abs(ellipses$width - outline - 2 * 2 * .103 * 72) < 1e-8), all(abs(ellipses$height - outline - 2 * 2 * .057 * 72) < 1e-8),
   identical(!is.na(s12a$nodes$border), s12a$nodes$type == "TF"))
 
-# Figures 3A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 3B
+# Figures 4A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 4B
 # carries the network of S15A with its title and the two connecting arrows, as James's artwork draws it; he asked
 # on 24 December 2026 to go back to that after a day on the network-only version, so the page is 199 pt wide.
-fig3 <- lapply(c("3A", "3B", "3C"), msp_networks, io = io, paths = paths)
+fig3 <- lapply(c("4A", "4B", "4C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(249, 192), c(199, 55), c(289, 148))))
 network <- fig3[[2L]]$data
@@ -86,30 +86,30 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("3G", "S14E", "3K", "3L", "5F")) {
+for (label in c("4G", "S14E", "4K", "4L", "6F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `3G` = 210L, `S14E` = 210L, `3K` = 755L, `3L` = 755L, `5F` = 325L)
-  # 24 December 2026: Figure 3G is the Cyp2c38 knockdown scatter, which reached that letter in two
+  n <- switch(label, `4G` = 210L, `S14E` = 210L, `4K` = 755L, `4L` = 755L, `6F` = 325L)
+  # 24 December 2026: Figure 4G is the Cyp2c38 knockdown scatter, which reached that letter in two
   # steps the same day -- from 3G to 3F when the Cyp2d9 arm left the figure, and on to 3G again when
-  # James split Figure 3E into E and F and everything after it moved up one. The Cyp2d9 scatter is
-  # Figure S14E, and the C22:0 ceramide chain panel is Figure 3H, which is not drawn here.
-  if (label %in% c("3G", "S14E")) stopifnot(all(validation$points$gene == c(`3G` = "Cyp2c38", `S14E` = "Cyp2d9")[[label]]))
+  # James split Figure 4E into E and F and everything after it moved up one. The Cyp2d9 scatter is
+  # Figure S14E, and the C22:0 ceramide chain panel is Figure 4H, which is not drawn here.
+  if (label %in% c("4G", "S14E")) stopifnot(all(validation$points$gene == c(`4G` = "Cyp2c38", `S14E` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
-  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
+  if (label == "6F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
   # The three Figure 3 scatters are drawn at the 194 x 220 pt they occupy in FCGL_Fig3.ai, so their link is
   # 100% and their 7 and 8 pt are printed points; shrink them back and the type stops matching 3E and 3J
   # beside them. 5F is drawn at the 178 x 186 pt FCGL_Fig5.ai holds it in, for the same reason: at its
   # old 167 x 175 pt the link was 106.4% and its 7 and 8 pt printed at 7.45 and 8.51 pt. S14E keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `5F` = c(178, 186), `S14E` = c(167, 189), c(194, 220))))
+    switch(label, `6F` = c(178, 186), `S14E` = c(167, 189), c(194, 220))))
 }
-zone <- msp_zonation("4C", io, paths)$data$counts
+zone <- msp_zonation("5C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
-  sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
-  nrow(msp_zonation("5C", io, paths)$data$species) == 1048L,
-  nrow(msp_zonation("5D", io, paths)$data$pairs) == 24L,
+  sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
+  nrow(msp_zonation("6C", io, paths)$data$species) == 1048L,
+  nrow(msp_zonation("6D", io, paths)$data$pairs) == 24L,
   msp_zonation("S24A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only; Figure 5D lost its SVG on 21 December 2026.
@@ -119,8 +119,8 @@ local({
   on.exit(unlink(folder, recursive = TRUE), add = TRUE)
   plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
     ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
-  for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
-  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5F.pdf")))
+  for (name in c("Figure6D", "Figure6F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
+  stopifnot(setequal(list.files(folder), c("Figure6D.pdf", "Figure6F.pdf")))
 })
 
 args <- commandArgs(TRUE)

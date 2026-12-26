@@ -8,8 +8,8 @@ from 6 to 38 weeks of age, n = 7 per sex and diet (28 mice).
 `CF453-Protokoll.xlsx` runs to a day 252, which is 36 weeks and would make the mice 43–44 weeks
 old; that reading was briefly taken as the record on 25 December and it is wrong. The ages the
 rest of the repository derives — 6 weeks at the start, 38 weeks at necropsy — follow from the
-32 weeks here and are correct. The files here feed Workflow 19 `--cohort=cf453` (Figure 6B, 6C and 6E plots and
-S25A) and the Figure 6D histology tiles.
+32 weeks here and are correct. The files here feed Workflow 19 `--cohort=cf453` (Figure 7B, 7C and 7E plots and
+S25A) and the Figure 7D histology tiles.
 
 | File | Content |
 | --- | --- |
@@ -31,17 +31,17 @@ apoptotic hepatocytes, megamitochondria, oval cell proliferation, glycogenated n
 cellular alteration). The composite pathology score is the sum of all seventeen, as `Histopathology_scores.csv`
 records; `Mouse_phenotypes.csv` carries only the five items the figures plot.
 
-Figure 6D uses all three rows; `scripts/reports/figure_6d_histology_panel.R` lays it out. `scripts/reports/cf453_histology_tiles.py` cuts
+Figure 7D uses all three rows; `scripts/reports/figure_7d_histology_panel.R` lays it out. `scripts/reports/cf453_histology_tiles.py` cuts
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
 in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.
 
-**Deposit.** The Figure 6D histology (H&E, Sirius Red and the whole-liver photographs) goes into the data deposit of
+**Deposit.** The Figure 7D histology (H&E, Sirius Red and the whole-liver photographs) goes into the data deposit of
 *this* paper, not the companion manuscript's (James, 25 December 2026). It has no accession yet. This repository
 holds only the assembled panel and the tiles cut from it. According to the
 [resume note of 25 December 2026](../../../docs/handoffs/2026-12-25_evening_resume.md), the original 40× slide scans are
 still with the pathology core and have to be obtained from there; no other file here records where they are.
 
 `histology/cf453_histopath_key.csv` (added 25 December 2026) is the original key from pathology slide number
-(`cmcp_id`) to mouse (`cf453_id`), for Figures 6D and 6E. All 28 pairs equal the `CMCP slide ID` column of
+(`cmcp_id`) to mouse (`cf453_id`), for Figures 7D and 7E. All 28 pairs equal the `CMCP slide ID` column of
 `Histopathology_scores.csv`. Origin and SHA-256 are in `docs/provenance/source_data_import_20261225.csv`.

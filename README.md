@@ -99,7 +99,7 @@ The saved-panel renderer reproduces the indexed layouts from the released data a
 The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
-outputs include Figure 4A, Figures S18B, S18A and S19A, Table S22 and the
+outputs include Figure 5A, Figures S18B, S18A and S19A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
@@ -109,10 +109,10 @@ lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
 The December phenotype, siRNA and sorting replays produce Figures S14B,
-S17D and S22C and the current Table S19. Figure 4B, the whole-section RNA FISH
+S17D and S22C and the current Table S19. Figure 5B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
-panels (Figure 4H–J, S22A, S23A–B, S23E) and Table S26 are produced by
+panels (Figure 5H–J, S22A, S23A–B, S23E) and Table S26 are produced by
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
 (Figure S13A–B and the knockdown component of Table S15) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
@@ -128,7 +128,7 @@ The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
 genes is [Workflow 28](docs/workflow_plans/28_zonation_sex_permutation.md).
-The Figure 4A composition rescored without sex-biased zonation markers is
+The Figure 5A composition rescored without sex-biased zonation markers is
 [Workflow 29](docs/workflow_plans/29_zonation_sex_neutral_markers.md).
 [Supplementary table files](docs/SUPPLEMENTARY_TABLE_FILES.md) lists the tracked file
 for each supplementary table.

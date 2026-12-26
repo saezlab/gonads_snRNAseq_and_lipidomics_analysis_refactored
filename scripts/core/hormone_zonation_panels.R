@@ -1,4 +1,4 @@
-# Figure 5G and Figure S8E: gonadectomy, hormone replacement, sex-biased liver
+# Figure 6G and Figure S8E: gonadectomy, hormone replacement, sex-biased liver
 # zonation and the gonadal sex-biased regulatory programme.
 # Called by scripts/workflows/33_gdx_hormone_zonation.R; see
 # docs/workflow_plans/33_gdx_hormone_zonation.md.
@@ -83,15 +83,15 @@ HZ_CLASS_COLS <- c(
 # occupies exactly the region it occupies today and every size here is the size that prints. The
 # page SHRINKS by 12 x 7 pt for it; the two plots go from 147.2 x 145.5 pt to about 141 x 138 pt
 # and stay square to 2%, and the one-line y-axis title keeps 6 pt of slack (see HZ_FURNITURE_PT).
-HZ_SLOT_5G_PT <- c(width = 327.8168, height = 179.3351)  # main_figure_layout.csv, row Fig5G
+HZ_SLOT_5G_PT <- c(width = 327.8168, height = 179.3351)  # main_figure_layout.csv, row Fig6G
 HZ_PAGE_5G_PT <- round(HZ_SLOT_5G_PT)                    # the device cuts a page to whole points
-stopifnot("Figure 5G's page has drifted more than half a point from its slot in FCGL_Fig5.ai" =
+stopifnot("Figure 6G's page has drifted more than half a point from its slot in FCGL_Fig5.ai" =
   all(abs(HZ_PAGE_5G_PT - HZ_SLOT_5G_PT) < .5))
 HZ_ROW_SPAN_PT <- c(left = 14.41, right = 598.92)
 HZ_ROW_TOP_PT <- 434.622   # the bottom row's top edge on the 612 x 792 pt artboard
-stopifnot("Figure 5G is wider than the artboard's art" =
+stopifnot("Figure 6G is wider than the artboard's art" =
   HZ_PAGE_5G_PT[["width"]] <= HZ_ROW_SPAN_PT[["right"]] - HZ_ROW_SPAN_PT[["left"]],
-  "Figure 5G is taller than the artboard below the bottom row" =
+  "Figure 6G is taller than the artboard below the bottom row" =
   HZ_PAGE_5G_PT[["height"]] <= 792 - HZ_ROW_TOP_PT)
 HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # The corner of each plot reserved for its correlation label, as fractions of the drawn x and y
@@ -128,7 +128,7 @@ HZ_KEY_RAISE_MM <- 2.61
 HZ_LABELS2 <- c(m_gdx = "GDX vs sham", m_testo = "GDX + T vs GDX", m_e2 = "GDX + E2 vs GDX",
   f_gdx = "GDX vs sham", f_testo = "GDX + T vs GDX", f_e2 = "GDX + E2 vs GDX")
 
-# One side of Figure 5G: the points, the fit and the statistics of one contrast, prepared for the
+# One side of Figure 6G: the points, the fit and the statistics of one contrast, prepared for the
 # merged panel. Table S13 polarity is periportal-minus-pericentral, so the interaction is negated
 # and both axes read as pericentral-minus-periportal, male-polarised upwards. Clamping to
 # +/- HZ_CLAMP is cosmetic: the rho printed is recomputed from the unclamped values below.
@@ -158,7 +158,7 @@ hz_side <- function(genes, summary, column, strip) {
   list(points = d[c("gene", "x", "y", "class", "side")], rho = rho, pct = pct, n = nrow(d), side = strip)
 }
 
-# Figure 5G: the two sides side by side, sharing one FCG axis drawn on the left.
+# Figure 6G: the two sides side by side, sharing one FCG axis drawn on the left.
 hz_scatter <- function(sides, breaks, labelled, font) {
   # hz_panels() sources the manuscript panel helpers into its own frame, which this function does not
   # see, so it takes its own copy of msp_theme(), msp_axis_title() and the sparse-label maker.
@@ -168,7 +168,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   d$side <- factor(d$side, levels = order)
   # The horizontal range is shared, so the two clouds can be read against each other; only the
   # contrast differs. The y axis is the FCG interaction, the same number for a gene in both fits.
-  stopifnot("A labelled tick of Figure 5G falls outside its own data" =
+  stopifnot("A labelled tick of Figure 6G falls outside its own data" =
     all(labelled >= min(d$x) & labelled <= max(d$x)))
   # The horizontal scale is taken from the data of BOTH sides, never from the breaks: a limit set to
   # the outermost tick would quietly drop the genes beyond it, and three of them lie outside -4..6.
@@ -187,7 +187,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     cx <- if (left) xr[1L] + HZ_CORNER[["width"]] * diff(xr) else xr[2L] - HZ_CORNER[["width"]] * diff(xr)
     cy <- yr[2L] - HZ_CORNER[["height"]] * diff(yr)
     inside <- if (left) z$points$x < cx else z$points$x > cx
-    stopifnot("A gene of Figure 5G lies under its correlation label" = !any(inside & z$points$y > cy))
+    stopifnot("A gene of Figure 6G lies under its correlation label" = !any(inside & z$points$y > cy))
     # A typographic minus, as every axis label of the paper carries; the hyphen is not the paper's.
     data.frame(side = z$side, x = if (left) xr[1L] else xr[2L], hjust = if (left) 0 else 1,
       label = sprintf("\u03c1 = %s", sub("^-", "\u2212", sprintf("%.2f", z$rho))))
@@ -215,10 +215,10 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   wide <- function(s, pt) systemfonts::string_width(plain(s), family = font, size = pt) +
     # string_width does not count the em spaces of the key, so they are added at their nominal width.
     pt * lengths(regmatches(s, gregexpr("\u2003", s)))
-  stopifnot("Figure 5G's colour key and its x-axis title would overlap" =
+  stopifnot("Figure 6G's colour key and its x-axis title would overlap" =
     wide(key, HZ_TYPE_PT) + wide(x_title, HZ_TITLE_PT) / 2 < HZ_PAGE_5G_PT[["width"]] / 2,
     # The y-axis title is rotated against the data, whose height is the page less its furniture.
-    "Figure 5G's y-axis title is longer than the axis it is rotated against" =
+    "Figure 6G's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_5G_PT[["height"]] - HZ_FURNITURE_PT)
   # NO dashed zero lines. James, 25 December 2026: "sorry i meant 5g" - "drop the dashed lines".
   # This panel is now the exception in the paper: dashed zero references are drawn in 57 panels,
@@ -287,7 +287,7 @@ hz_panels <- function(fig5, fig5v, prog, outdir) {
     hz_side(fig5v$genes, fig5v$summary, "zon_m_gdx", "**GDX**"),
     hz_side(fig5$genes, fig5$summary, "zon_m_testo", "**GDX + T**"))
   save(hz_scatter(sides, breaks = seq(-4, 6, 2), labelled = c(-4, 0, 6), font = font),
-    "Figure5G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
+    "Figure6G.pdf", msp_page_mm(HZ_PAGE_5G_PT[["width"]]), msp_page_mm(HZ_PAGE_5G_PT[["height"]]))
 
   ## S8E - is the Figure 2-3 regulatory programme induced, and is it zonal?
   # One row per contrast, grouped by the sex of the animals. Filled circle, all
@@ -325,5 +325,5 @@ hz_panels <- function(fig5, fig5v, prog, outdir) {
       plot.margin = margin(3, 3, 1, 1, "mm"))
   save(s7e, "FigureS8E.pdf", SUPP$half, 56)
 
-  invisible(c("Figure5G.pdf", "FigureS8E.pdf"))
+  invisible(c("Figure6G.pdf", "FigureS8E.pdf"))
 }

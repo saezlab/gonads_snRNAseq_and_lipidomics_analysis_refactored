@@ -42,7 +42,7 @@ papered over.
    (`data/RNA/pseudobulk_csv/wdsd_hepatocytes/`, 28 mice), which is the same
    measurement layer as the human hepatocyte pseudobulk. This is a new fit on
    tracked repository data, not a proxy for a missing file.
-2. **Figure 6J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` /
+2. **Figure 7J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` /
    `Fig6B_lipid_class_shift.csv` give the diet shift in *gene–lipid association
    enrichment* per class (`delta_E`), and every bootstrap interval there includes
    zero. A human liver lipidome gives abundance. The two are different
@@ -51,7 +51,7 @@ papered over.
    (contrasts `diet_female`, `diet_male`), and the 6J quantity is carried only as
    a labelled secondary.
 
-Also skipped, with reason: **Figure 6K's 24 gene–lipid pairs cannot be tested in
+Also skipped, with reason: **Figure 7K's 24 gene–lipid pairs cannot be tested in
 human at all**, because the human transcriptome (GSE202379) and the human
 lipidome (ST000915) come from different cohorts, so no human sample carries both
 layers. No proxy is used.
@@ -145,7 +145,7 @@ are reported.
 - **Anchor set**: the unique mouse genes in
   `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv` (357 selections,
   312 unique genes, 299 of 357 selections retained).
-- **Panel anchor set** (secondary): the genes drawn in Figure 6H,
+- **Panel anchor set** (secondary): the genes drawn in Figure 7H,
   `cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv` (40 selections,
   35 genes).
 - **Zonation set**: the 173 sex-polarised zonation genes in
@@ -230,11 +230,11 @@ decision.
    with cirrhosis 3, end stage 4) over all 59 samples. Six patients contribute
    three lobes each, so this fit uses `limma::duplicateCorrelation` blocked on
    patient and the estimated consensus correlation is reported.
-3. **S3 — Figure 6J.** Spearman correlation between the 6J per-class
+3. **S3 — Figure 7J.** Spearman correlation between the 6J per-class
    association-enrichment shift (`delta_E`, averaged over the four sex × zone
    contexts) and the human per-class abundance shift, labelled throughout as a
    comparison of two different estimands.
-4. **S4 — panel anchors.** P1 restricted to the 35 genes drawn in Figure 6H.
+4. **S4 — panel anchors.** P1 restricted to the 35 genes drawn in Figure 7H.
 5. **S5 — NASH ordering.** P3 with NASH − Normal in place of Steatosis − Normal.
 6. **S6 — metadata agreement.** The GEO series matrix attributes against the
    Seurat object attributes, sample by sample; any disagreement is reported, not

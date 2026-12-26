@@ -88,7 +88,7 @@ Rendering needs no Seurat and under 1 GB of memory.
 
 ## FCG nuclei and executed marker sets
 
-[4A](../../results/current_panels.md#fig4a),
+[5A](../../results/current_panels.md#fig5a),
 [S18B](../../results/current_panels.md#figs18b),
 [S18A](../../results/current_panels.md#figs18a),
 [S19A](../../results/current_panels.md#figs19a) and
@@ -235,9 +235,9 @@ matched R session record, so the source of the differences is unresolved.
 
 ## CF453 Western-diet QC and phenotype
 
-[Figure 6B](../../results/current_panels.md#fig6b) (body weight),
-[6C](../../results/current_panels.md#fig6c) (liver weight),
-[6E](../../results/current_panels.md#fig6e) (composite pathology score) and
+[Figure 7B](../../results/current_panels.md#fig7b) (body weight),
+[7C](../../results/current_panels.md#fig7c) (liver weight),
+[7E](../../results/current_panels.md#fig7e) (composite pathology score) and
 [S25A](../../results/current_panels.md#figs25a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
 Since 16 December 2026 the nuclei come from `scripts/reports/cf453_reprocessing.R`
@@ -258,16 +258,16 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
 python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
 ```
 
-Figure 6B, 6C and 6E plot body weight, liver weight and the composite pathology
-score per mouse in the Figure 3E/3I format: boxes filled with the gonadal colour,
+Figure 7B, 7C and 7E plot body weight, liver weight and the composite pathology
+score per mouse in the Figure 4E/4I format: boxes filled with the gonadal colour,
 one black point per mouse, female and male facets and SD/WD on the x axis. The
 bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex and the panel
 title the diet × sex interaction p of `lm(value ~ diet * sex)`: 9.6 × 10⁻⁴,
 0.019 and 6.8 × 10⁻⁴. p values carry two significant figures. `Figure6{B,C,E}_points.csv`
 and `Figure6{B,C,E}_stats.csv` hold the plotted values, group medians and tests.
-Figure 6A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
-Figure 6D (livers, H&E and Sirius Red per sex and diet) is laid out by
-`scripts/reports/figure_6d_histology_panel.R` from twelve images that the tiles
+Figure 7A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
+Figure 7D (livers, H&E and Sirius Red per sex and diet) is laid out by
+`scripts/reports/figure_7d_histology_panel.R` from twelve images that the tiles
 script cuts unchanged from `data/cohorts/cf453/histology/cf453_histology_panel.png`;
 `crops.csv` records each box, row and checksum.
 
@@ -461,7 +461,7 @@ omics sample key.
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
-proteomics of Figure 3H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
+proteomics of Figure 4H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
 and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
 both carry label 19 (label 20 is absent); both are male heterozygotes, and row 4
 is label 20 by the CSB327 sample sheet. Labels 23, 24 and 27 have opposite genotypes in the organ
@@ -490,7 +490,7 @@ The replay exports the input hash, plotted records and tests.
 
 Until 9 December 2026 this cohort also rendered a Figure 4B from six
 Cyp2e1/Cyp2f2 RNA FISH tissue cores, three per sex (`section2_zonation_long.csv`,
-`--fish-areas`). The revised Figure 4B is the whole-section segmentation of
+`--fish-areas`). The revised Figure 5B is the whole-section segmentation of
 17 sham-operated and gonadectomised livers in [Workflow 23](23_gdx_rna_fish_zonation.md),
 so the core panel was removed. Its renderer remains in Git history at commit
 `38db275` (`scripts/reports/cohort_panels_phenotype.R`).
@@ -525,8 +525,8 @@ was below `2.5e-14`. The verified summary is the
 
 Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
 is the **matched-lipid** ULM, the statistic
-[Figure 3F](../../results/current_panels.md#fig3f) and
-[Figure 3G](../../results/current_panels.md#fig3g) plot: the univariate fit
+[Figure 4F](../../results/current_panels.md#fig4f) and
+[Figure 4G](../../results/current_panels.md#fig4g) plot: the univariate fit
 is restricted to the 210 lipids the in vivo network assigns to the gene, rather
 than run across all 554 measured lipids with a weight of zero outside the set.
 Cyp2b9 −3.46 (p = 0.00066), Cyp2c38 −3.39 (p = 0.00083), Cyp2d9 0.72 (p = 0.47)
@@ -638,7 +638,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S22C` without the RNA override to export just the
   metabolite source analysis.
-- [S22D](../../results/current_panels.md#figs22d) shows the two Figure 4J
+- [S22D](../../results/current_panels.md#figs22d) shows the two Figure 5J
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -719,7 +719,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 S22F (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
-axis of Figures 3H and S12C inside each zone. Profiles are the
+axis of Figures 4H and S12C inside each zone. Profiles are the
 sample-median-centred log2 raw areas of the S22D lipid fits, both ion modes,
 reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
 (83 species, 76 of them in the eight chain lengths carried by at least three

@@ -22,7 +22,7 @@ Re-measured on the current lipids. The tables in this folder still hold the old 
 - 120 became 108 through the harmonisation, not the deduplication: `CoQ8`, `CoQ9` and `CoQ10` are one class now (12 rows
   become 4), and `FAHFA` counts as `FA` (4 rows).
 - The class shifts themselves moved with the deduplication. The new values equal
-  `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`, the source of Figure 6J.
+  `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`, the source of Figure 7J.
 - **Do not join the `WDSD_####` lipid IDs of these tables to current ones.** The ID is the row number of the lipid table, so
   every lipid was renumbered. `scripts/reports/cf453_reprocessing_comparison.R` now stops when the numbering differs.
 
@@ -31,7 +31,7 @@ Re-measured on the current lipids. The tables in this folder still hold the old 
 Every other row of `tables/figure6_summary.csv` is unchanged for `published` and `rebuilt`: 35 of 40 selections and 23 of 24
 network pairs shared, 33 of 40 selections retained, 24 of 24 pairs in the same direction. The gene tables do not use the
 lipids: `anchors_all_eligible_published.csv` and `anchors_all_eligible_rebuilt.csv` were reproduced to 1e-15, including the
-"299 of 357" in the text of Figure 6H.
+"299 of 357" in the text of Figure 7H.
 
 ## How to refresh it
 

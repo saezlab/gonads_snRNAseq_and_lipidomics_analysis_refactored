@@ -276,7 +276,7 @@ write.csv(tests[, c("facet", "contrast", "source", "t", "p_value", "in_figure")]
 ##
 ## James, 20 December 2026: "i want B to show just gonadal male vs gonadal female, male
 ## sham vs gdx and be formatted as in 4D". Two of the five comparisons are drawn, in the
-## geometry of Figure 3E: two boxes per facet with the groups on the x axis, the p value
+## geometry of Figure 4E: two boxes per facet with the groups on the x axis, the p value
 ## bracketed above them, and the facet named under the axis. This supersedes the portrait
 ## layout of an hour earlier ("rotate B ... groups down the left"), which held all five.
 ## The other three comparisons are not lost: they stay in both source tables, flagged
@@ -289,7 +289,7 @@ tests$in_figure <- tests$facet %in% SHOWN
 panel <- points[points$in_figure, , drop = FALSE]
 panel$facet <- factor(PANEL_STRIPS[match(as.character(panel$facet), SHOWN)], levels = PANEL_STRIPS)
 panel$group_label <- droplevels(panel$group_label)
-## As in Figure 3E, each facet is scaled to its own largest mouse rather than to its cohort:
+## As in Figure 4E, each facet is scaled to its own largest mouse rather than to its cohort:
 ## with one comparison per cohort the two are the same thing for gonadal sex, and for the
 ## gonadectomy pair it is the eight males of that comparison.
 panel$scaled <- stats::ave(panel$cpm, panel$facet, FUN = function(x) x / max(x))
@@ -333,7 +333,7 @@ p_a <- ggplot(panel, aes(group_label, scaled)) +
         strip.text = element_text(size = 7, margin = margin(0.5, 0, 0, 0, "mm")),
         panel.spacing.x = unit(1.5, "mm"))
 
-## Figure 3E's geometry, but narrower and taller than 3E's 44 x 42 mm: the x axis holds
+## Figure 4E's geometry, but narrower and taller than 3E's 44 x 42 mm: the x axis holds
 ## two pairs of boxes in as little width as they need, and the height carries the upright
 ## p values.
 manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS10A"), 50, 58)
@@ -349,7 +349,7 @@ cat(sprintf("Figure S10A: %d FCG mice, %d csb177 vehicle mice (rule B) and %d cs
 ## and what each one does to the chain axis - and its premise was only ever in the text:
 ## the enzyme at each end of the N-acyl axis carries the sex bias of the end it makes.
 ## This panel puts that premise in the figure, in the same mice as S10A and in the geometry
-## of Figure 3E, the knockdown-efficiency panel of the main Cyp figure it is built to echo.
+## of Figure 4E, the knockdown-efficiency panel of the main Cyp figure it is built to echo.
 ##
 ## Red and blue are the sex of the animal, which is what they mean everywhere in this
 ## paper; the gene name above each pair is coloured by that gene's own direction, as it
@@ -369,7 +369,7 @@ enz$facet <- factor(enz$gene, levels = ENZYMES)
 enz$sex <- ifelse(enz$gonad == "Ovaries", "Female", "Male")
 enz$group_label <- factor(ifelse(enz$sex == "Female", "\u2640", "\u2642"),
                           levels = c("\u2640", "\u2642"))
-## Each gene is scaled to its own largest mouse, as S10A and Figure 3E scale each facet.
+## Each gene is scaled to its own largest mouse, as S10A and Figure 4E scale each facet.
 enz$scaled <- stats::ave(enz$cpm, enz$facet, FUN = function(x) x / max(x))
 stopifnot(nrow(enz) == 86L, all(table(enz$facet, enz$group_label) == c(21L, 21L, 22L, 22L)))
 

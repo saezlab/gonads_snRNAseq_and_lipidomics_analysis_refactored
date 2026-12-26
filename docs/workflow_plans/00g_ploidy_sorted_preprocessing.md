@@ -15,13 +15,13 @@ Goldfarb et al. 2022 (*Endocrinology* 163(7):bqac059, PMID 35512247) report the 
 direction we do — a higher pericentral share in female liver — and raise in their
 Discussion an alternative explanation that is specific to counting nuclei: binucleated
 hepatocytes are more prevalent in female liver and would inflate female pericentral
-nuclei counts. Figure 4A's measure is a per-nucleus proportion, so the objection applies
+nuclei counts. Figure 5A's measure is a per-nucleus proportion, so the objection applies
 to it.
 
-The revision has already stood down from the compartment-size reading of Figure 4A: the
+The revision has already stood down from the compartment-size reading of Figure 5A: the
 proportions depend in part on zonal markers that are themselves sex-biased, rescoring
 with sex-neutral markers keeps the direction but not the significance, and the RNA FISH
-of Figure 4B finds no significant sex difference. This workflow therefore is **not** an
+of Figure 5B finds no significant sex difference. This workflow therefore is **not** an
 attempt to rescue that claim. It characterises a second, independent property of the
 same measure — whether the zonation call is ploidy-dependent, and whether the female
 bias survives within nuclei of a single known ploidy.
@@ -60,9 +60,9 @@ shrink a 4n-to-2n difference, not create one.
 Source for the wet-lab facts: the laboratory report of the experimenter, not in the
 repository.
 
-**These are not the Figure 4A animals.** Eight separate mice (four female, four male by
+**These are not the Figure 5A animals.** Eight separate mice (four female, four male by
 the sorting record), not the 43 FCG animals. Supporting evidence about the behaviour of
-the measure; never a re-analysis of Figure 4A.
+the measure; never a re-analysis of Figure 5A.
 
 **It is underpowered for the published effect.** Four animals per sex. From the 43-animal
 cohort the per-animal `pc_all` difference is 6.9 percentage points with a pooled SD of
@@ -110,7 +110,7 @@ dataset, `scorable` = at least one kept marker detected at each pole,
 `zonation_score = scale(PC_UCell) − scale(PP_UCell)` standardised over all hepatocytes
 (`scale_on_scorable = FALSE`), Pericentral if the score exceeds zero. The headline metric
 `pc_all` is pericentral nuclei over **all** hepatocyte nuclei of that animal, as in
-Figure 4A.
+Figure 5A.
 
 Part 2 re-runs the identical rule through a factored `assign_zonation()`, which is
 checked against Part 1's own output before use.
@@ -187,7 +187,7 @@ here — it failed by quietly producing per-animal proportions from a handful of
 cohort takes that default. At a 4n median UMI of up to 6676 that ceiling removes a large
 and strongly ploidy-dependent share of the 4n fraction — in effect a ploidy filter that
 no cohort in this paper was designed to apply. **The default is kept in the primary
-path**, because changing it would make these numbers incomparable with Figure 4A's. The
+path**, because changing it would make these numbers incomparable with Figure 5A's. The
 script imports without the ceiling, re-applies it immediately, and reports in
 `ploidy_diagnostics/umi_ceiling_effect_per_sample.csv` what it removes per animal, per
 ploidy and per sex. The assignment is not re-run without it: that would require the
@@ -226,7 +226,7 @@ Figure S19E, drawn by Workflow 29 `--nuclear-ploidy`
 `zonation_score_per_nucleus.csv.gz`, `per_mouse_zonation.csv` and
 `glul_counts_per_nucleus.csv.gz` in `data/cohorts/ploidy_sorted/`; copy them again after any
 rerun. The Glul file was added after the run of 25 December 2026, by running its lines on the
-saved `pcppheps_score.rds`. Nothing here reinstates a compartment-size interpretation of the Figure 4A
+saved `pcppheps_score.rds`. Nothing here reinstates a compartment-size interpretation of the Figure 5A
 proportions — the sex-biased-marker problem is untouched by it, because these are the
 same markers.
 

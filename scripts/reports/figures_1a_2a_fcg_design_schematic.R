@@ -35,12 +35,12 @@
 # lived only in a Workflow 00b run. James asked three times for the real embedding ("ok i am sick of
 # asking for the umaps"), so the coordinates of the 43 FCG mice were cut out of that run into
 # data/cohorts/fcg/umap_coordinates.csv.gz - cell, mouse, cell type and the two UMAP axes, the columns
-# Figure S4F plots - and the thumbnail is now that scatter, drawn exactly as Figure 6A draws the
+# Figure S4F plots - and the thumbnail is now that scatter, drawn exactly as Figure 7A draws the
 # chronic Western diet embedding: rendered to a raster here from the tracked coordinates rather than
 # read from a stored image, so the panel stays reproducible from data this repository keeps.
 #
-# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S4F labels, not Figure 6A's one class
-# black and the rest grey. Figure 6A is grey because the rest of Figure 6 uses hepatocytes only;
+# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S4F labels, not Figure 7A's one class
+# black and the rest grey. Figure 7A is grey because the rest of Figure 6 uses hepatocytes only;
 # Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
 # clusters are far enough apart that colour alone separates them, with no room for a 7 pt label. In
 # Figure 1A, where sci-RNA-seq is the arm that is not the subject, the same colours are paled towards
@@ -48,7 +48,7 @@
 #
 # The render is cropped to the cloud's own extent, so no empty margin is drawn, and the raster keeps
 # the cloud's aspect and is centred in the box the discs occupied. Its rows are NOT reversed: see
-# msp_picture_pt() in saved_panels_networks.R, where reversing them shipped Figure 3I's cartoons
+# msp_picture_pt() in saved_panels_networks.R, where reversing them shipped Figure 4I's cartoons
 # upside down. annotation_raster() resolves ymin and ymax through scale_y_reverse() itself. Checked
 # numerically rather than by eye, which is what missed it the first time: the drawn thumbnail matches
 # the embedding and not its mirror or its rotation, and fcg_thumbnail() additionally requires each
@@ -91,7 +91,7 @@ FCG_TITLE_PT <- 9               # "Four Core Genotypes", bold, Figure 1A only
 # unless the size is mapped rather than set, which is the escape it documents ("mapped sizes are left
 # to the producer"); fcg_text() maps it, so the superscript reaches the page at the size set here.
 # This is the only type in the three design schematics outside the 7-9 pt range, and it is a
-# superscript taken over from James's artwork, like the 5 pt "CV" of Figure 4A.
+# superscript taken over from James's artwork, like the 5 pt "CV" of Figure 5A.
 FCG_SUPER_PT <- 5.302
 FCG_SUPER_RISE <- 2.664         # how far the superscript's baseline sits above the line's
 FCG_RULE_PT <- .5               # box rules, measured in both files
@@ -241,7 +241,7 @@ fcg_rect <- function(left, top, width, height) data.frame(
   x = left + c(0, width, width, 0), y = top + c(0, 0, height, height))
 
 # The embedding, rendered off-screen to a raster, cropped to the cloud's own extent. A vector layer of
-# 419,906 points cannot be opened in Illustrator, which is why Figure 6A rasterises its own UMAP too.
+# 419,906 points cannot be opened in Illustrator, which is why Figure 7A rasterises its own UMAP too.
 # FCG_UMAP_PIXELS is the long side: 800 px over the 40 pt the artwork gives the thumbnail is about
 # 1,440 dpi at the printed size. The page behind these panels is transparent, so the raster is drawn on
 # a transparent ground and paints no white square over the artwork underneath.
@@ -280,7 +280,7 @@ fcg_umap_raster <- function(thumbnail, pale = FALSE, pixels = FCG_UMAP_PIXELS) {
 # The raster, fitted into the box the artwork gives the thumbnail and centred in it, keeping the
 # cloud's own aspect. The rows are NOT reversed: annotation_raster() resolves ymin and ymax through
 # scale_y_reverse() and lays the raster's first row along the top of the rectangle either way, so
-# reversing them would turn the embedding upside down, as it did to Figure 3I's cartoons.
+# reversing them would turn the embedding upside down, as it did to Figure 4I's cartoons.
 fcg_umap <- function(raster, centre_x, centre_y, width, height) {
   scale <- min(width / ncol(raster), height / nrow(raster))
   drawn <- c(ncol(raster), nrow(raster)) * scale

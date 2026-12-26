@@ -1,5 +1,5 @@
 item,statistic,value,note
-cohort,mice (liver cores),10.0,five female and five male wild-type C57BL/6J; a different cohort from the 43 Four Core Genotypes mice of Figure 4A
+cohort,mice (liver cores),10.0,five female and five male wild-type C57BL/6J; a different cohort from the 43 Four Core Genotypes mice of Figure 5A
 cohort,hepatocyte cells,138665.0,
 binucleation,candidate binucleated cells (components of two touching nuclei),38160.0,"38,003 with both nuclei kept"
 binucleation,pairs merged by Workflow 10 (same hepatocyte type),14694.0,the published definition
@@ -32,6 +32,6 @@ marker audit,genes the Xenium cell-type clustering was run on,17.0,"panel genes 
 marker audit,"of those, sex-biased in the Workflow 02 hepatocyte fit",5.0,"Ar, Cyp2e1, Cyp2f2, Glul, Sds"
 marker audit,"of those, hepatocyte zonation markers",7.0,"Cyp2e1, Cyp2f2, Gls2, Glul, Hal, Igfbp2, Sds"
 marker audit,zonation markers that are sex-biased,4.0,"Cyp2e1, Cyp2f2, Glul, Sds"
-marker audit,those also in the published30 snRNA-seq zonation score,4.0,"Cyp2e1, Cyp2f2, Glul, Sds - the same genes that compromised the Figure 4A score, not an analogous fault"
+marker audit,those also in the published30 snRNA-seq zonation score,4.0,"Cyp2e1, Cyp2f2, Glul, Sds - the same genes that compromised the Figure 5A score, not an analogous fault"
 marker audit,Central-high zonation markers on the panel,2.0,"Cyp2e1, Glul"
 marker audit,Central-high zonation markers that are NOT sex-biased,0.0,"when this is 0, a sex-neutral pericentral call cannot be built from this panel, so the Workflow 29 sensitivity analysis has no Xenium counterpart"

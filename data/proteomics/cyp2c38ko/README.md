@@ -55,7 +55,7 @@ The facility filter (at least 2 razor peptides; quantified in at least 75% of
 replicates of at least one condition) keeps 8,349 proteins.
 `limma::normalizeQuantiles` on their log2 intensities, zeros as missing,
 reproduces the facility's normalised values exactly. So CYP2C38 per mouse equals
-the values plotted in Figure 3I. CYP2C38 is undetected in csb327-16, csb327-28 and
+the values plotted in Figure 4I. CYP2C38 is undetected in csb327-16, csb327-28 and
 csb327-32 (all male hetKO).
 
 ## Facility analysis results (added 12 December 2026)
@@ -66,7 +66,7 @@ clustering and the differential-expression GO enrichments), produced by
 `JamesCleland_P4562_QuantUMS_PGlevel1_V1.Rmd` with the DIA-NN settings in
 `DiaNN_methods.txt`; `P4562_QuantUMS_PGlevel1_filtered_report_ProteinGroups_maxLFQ_matrix.tsv`
 is the protein-group matrix. `figure_3.R` reads `Full_dataset_V1.csv` and
-`Limma_results_V1.csv` for Figure 3I. Not copied: the peptide matrix (48.8 MB)
+`Limma_results_V1.csv` for Figure 4I. Not copied: the peptide matrix (48.8 MB)
 and the three `GO_enrichment_SampleIdentification_*` tables (8–65 MB), which no
 figure or number uses, and the facility R workspace. Origins and SHA-256 are in
 `docs/provenance/offrepo_data_import_20261212.csv`.

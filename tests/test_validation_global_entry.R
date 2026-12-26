@@ -4,7 +4,7 @@ source("scripts/workflows/07_validation_experiments.R")
 zonation_validation_run(c("--global-only","--validate-only"))
 stopifnot(isTRUE(zonation_validation_run(c("--fig3fg-only","--validate-only"))))
 stopifnot(!any(grepl('"results/zonation/',validation_global_runtime(tempfile("validation_global_test_")),fixed=TRUE)))
-# The matched-lipid ULM recomputed from the saved t table and network must equal the saved Figure 3F-G scores.
+# The matched-lipid ULM recomputed from the saved t table and network must equal the saved Figure 4F-G scores.
 local({
   source("scripts/core/validation_fig3fg.R",local=TRUE)
   dir<-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation"
@@ -52,7 +52,7 @@ if(length(args)){
     fit<-summary(stats::lm(knockdown_t~pearson_r,data=z))$coefficients[2L,]
     stopifnot(abs(fit[["t value"]]-s$ULM_score)<1e-10)
   }
-  stopifnot(all(file.info(file.path(output,c("Fig3F-G_matched.pdf","cyp2d9_validation_scatter.pdf",
+  stopifnot(all(file.info(file.path(output,c("Fig4F-G_matched.pdf","cyp2d9_validation_scatter.pdf",
                                              "cyp2c38_validation_scatter.pdf","cyp2b9_validation_scatter.pdf")))$size>0))
   f<-"structural_consistency/consistency_structural_regression_summary.csv"
   x<-read("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",f);y<-read(output,f);x<-x[x$gene%in%y$gene,]
@@ -60,6 +60,6 @@ if(length(args)){
     isTRUE(all.equal(x,y[match(paste(x$gene,x$lipid_class),paste(y$gene,y$lipid_class)),],check.attributes=FALSE,tolerance=1e-12)))
   err<-tryCatch(zonation_validation_run(c("--global-only",paste0("--output=",output))),error=identity)
   stopifnot(inherits(err,"error"),grepl("fresh --output",conditionMessage(err),fixed=TRUE))
-  cat("Verified the original KD/global outputs and the matched-only Figure 3F–G fits and exports.\n")
+  cat("Verified the original KD/global outputs and the matched-only Figure 4F–G fits and exports.\n")
 }
 cat("WF07 independent entry checks passed.\n")

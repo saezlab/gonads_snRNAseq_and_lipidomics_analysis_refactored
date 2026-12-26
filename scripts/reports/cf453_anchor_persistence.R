@@ -10,7 +10,7 @@
 # selected sex's PP-minus-PC effect keeps the sign of the selected zone and
 # stays larger in magnitude than the other sex's.
 #
-# Input: Workflow 16 source data for Figure 6A (tracked). Output: one row per
+# Input: Workflow 16 source data for Figure 7A (tracked). Output: one row per
 # selection plus a summary, under results/current/06_*/anchor_persistence/.
 # Usage: Rscript scripts/reports/cf453_anchor_persistence.R --output=FRESH_DIR | --validate-only
 source("scripts/config/analysis_release.R")

@@ -126,7 +126,7 @@ sorted_lipid_sources <- function(path) {
     lipid_samples = dplyr::bind_rows(lapply(fits, function(x) x$samples)))
 }
 
-# Figure S22D: the two Figure 4J lipids in the sorted fractions. Negative-ion
+# Figure S22D: the two Figure 5J lipids in the sorted fractions. Negative-ion
 # [M-H]- TIC-normalised areas, as for the FCG and GDX lipidomics; a lipid
 # measured twice keeps the ion with the higher pooled-QC mean. For each mouse,
 # log2 PC / PP; the sex x zone interaction compares the five female and five
@@ -236,7 +236,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
     title = "Figure S22 sorted-fraction analyses",
     description = c("S22C reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
-      "S22D plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 4J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
+      "S22D plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 5J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
       "S22D (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
       "The S22D source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S22C RNA benchmark uses the executed TFN29 paired contrast.",

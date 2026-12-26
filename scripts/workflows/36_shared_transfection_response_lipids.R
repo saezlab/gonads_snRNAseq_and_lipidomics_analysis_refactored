@@ -20,7 +20,7 @@
 #
 # 1. Two readout matrices, both already tracked, neither recomputed here.
 #    Round 2:  661 lipids x 5 knockdowns, limma moderated t versus Neg2
-#              (knockdown_t_table.csv; the readout Task 1 and Figures 3G/4G use).
+#              (knockdown_t_table.csv; the readout Task 1 and Figures 4G/5G use).
 #    Enzymes:  890 lipids x 5 siRNAs, limma moderated t versus Neg2, blocked on
 #              replicate set (TableS15_enzyme_knockdown_lipid_effects.csv, column
 #              t; the readout Figure S13A-B and Table S15 use).
@@ -43,7 +43,7 @@
 #    score; where they disagree, that disagreement is the result.
 #
 # 4. (b) Every ULM score of Task 1 is recomputed on each readout: the 5 x 769
-#    global (Figure 3) matrix, the 5 x 173 zonal (Figure 5) matrix, and the
+#    global (Figure 4) matrix, the 5 x 173 zonal (Figure 6) matrix, and the
 #    5 x 5 design matrix whose column g comes from the network that nominated g.
 #    The ULM, the double-centring and the permutation null are identical to
 #    Workflow 35; only the readout changes. The permutation is applied to the

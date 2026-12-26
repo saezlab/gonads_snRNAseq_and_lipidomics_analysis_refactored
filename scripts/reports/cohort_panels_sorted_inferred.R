@@ -1,6 +1,6 @@
 # Figure S22D (right) and the letter's sorted-fraction test of the Figure 5
 # zone associations: does the zone a lipid is ASSOCIATED with through its
-# sex-polarised partner gene (Figure 5B-C, Table S28) match the zone in which
+# sex-polarised partner gene (Figure 6B-C, Table S28) match the zone in which
 # the lipid is MEASURED in the magnetically sorted PC and PP fractions?
 #
 # Sorted lipidome: both ion modes of the TIC-normalised curated export, cleaned

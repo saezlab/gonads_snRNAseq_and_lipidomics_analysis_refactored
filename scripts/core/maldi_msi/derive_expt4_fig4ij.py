@@ -1,4 +1,4 @@
-"""Input of Figure 4I-J: the two Experiment 4 cores shown (female core 05, male core 02), cut to one square each.
+"""Input of Figure 5I-J: the two Experiment 4 cores shown (female core 05, male core 02), cut to one square each.
 
 For each core this writes, on a 400 x 400 MALDI-pixel square (15 um pixels, 6.0 mm) centred on the core's tissue:
   - the RMS-normalised intensity of the four Figure 4 lipids (layers/RMS_intensities of the analysed AnnData),

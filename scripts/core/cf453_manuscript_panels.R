@@ -1,4 +1,4 @@
-# Manuscript Figure 6F and 6K from saved CF453 results.
+# Manuscript Figure 7F and 7K from saved CF453 results.
 # Figure numbers here refer to the manuscript, and upstream CSV names retain Workflow 16 numbering.
 
 cf453_manuscript_lipid_contrasts <- function(tests) {
@@ -33,7 +33,7 @@ cf453_manuscript_lipid_contrasts <- function(tests) {
 }
 
 cf453_manuscript_figure6b <- function(lipids) {
-  # Fixed display thresholds transferred from the expanded-marker Figure 5A rule.
+  # Fixed display thresholds transferred from the expanded-marker Figure 6A rule.
   interaction_cutoff <- 4.4
   other_cutoff <- 1
   interaction_gate <- abs(lipids$interaction_t) > interaction_cutoff

@@ -25,7 +25,7 @@ Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_
 ### Two gaps, declared in the plan before any result and not worked around
 
 1. **Per-pixel intensities of the 564 Experiment 4 ions are not in the repository.** A pixel-level
-   recomputation of the Figure 4H contrasts across all ions is therefore impossible from tracked
+   recomputation of the Figure 5H contrasts across all ions is therefore impossible from tracked
    files and was **skipped**, not approximated. What is possible — and was done — is the exact
    pixel-versus-mouse comparison for the one ion whose per-pixel values are tracked (section 5).
 2. **In Experiment 4, core and mouse are the same unit** (one core per mouse, 6 cores, 6 mice).
@@ -33,21 +33,21 @@ Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_
    numbers is reported rather than the same numbers twice under two names.
    Experiment 2 has one mouse per sex, so no between-mouse resample exists there at all.
 
-## 2. The premise checked first: Figure 4H is already a mouse-level analysis
+## 2. The premise checked first: Figure 5H is already a mouse-level analysis
 
-The task was set on the assumption that the Figure 4H contrasts are computed over pixels or spots.
+The task was set on the assumption that the Figure 5H contrasts are computed over pixels or spots.
 **They are not.** Workflow 24 takes one mean intensity per ion × mouse × zone as its unit and never
 sees a pixel: per-sex zonation is a paired t-test across the 3 mice of that sex, the sex difference
 per zone a Welch t-test on 3 versus 3 mice, the sex × zone interaction a pooled t-test on the
-per-mouse log2 PC / PP. Every Figure 4H effect is a log2 ratio of means of per-mouse means.
+per-mouse log2 PC / PP. Every Figure 5H effect is a log2 ratio of means of per-mouse means.
 
-Reproducing Figure 4H from `core_zone_means.csv` matches the published panel source data to
+Reproducing Figure 5H from `core_zone_means.csv` matches the published panel source data to
 4.66 × 10⁻¹⁵ on both combined effects, and 0 of 497 ions change category (**rule R1, pass**).
 So the pseudo-replication the reviewer is guarding against is not present in the published analysis.
 The resampling below therefore tests something else and more useful: whether six mice are enough to
-hold the Figure 4H picture up.
+hold the Figure 5H picture up.
 
-## 3. Mouse-level (= core-level) bootstrap — Figure 4H, FISH zones, 497 unflagged ions
+## 3. Mouse-level (= core-level) bootstrap — Figure 5H, FISH zones, 497 unflagged ions
 
 2,000 replicates, mice resampled with replacement within sex, pericentral and periportal of the same
 mouse always kept together, `set.seed(42)`.
@@ -67,7 +67,7 @@ The sex-effect sign is as stable in 221 of those 235.
 Leiden zones give the same picture (`B_bootstrap_category_counts_maldi_zone.csv`:
 108 [95 – 114], 66 [47 – 94], 25 [15 – 39], 41 [38 – 62]).
 
-**The ordering of the four categories, and the female-pericentral excess that Figure 4H is drawn to
+**The ordering of the four categories, and the female-pericentral excess that Figure 5H is drawn to
 show, survive mouse-level resampling. The exact counts do not: read them as the intervals above.**
 
 ## 4. Negatives, reported in full
@@ -98,7 +98,7 @@ intervals, rather than the point counts, are the honest summary.
 **Mouse-level power is limited, as expected with three mice per sex** (`F_mouse_level_power_*.csv`,
 FISH zones, BH across the 497 unflagged ions): q < 0.05 for 37 ions (female zonation), 212 (male
 zonation), 43 (female vs male pericentral), 58 (female vs male periportal) and 177 (sex × zone
-interaction). Smallest q values 0.043, 0.0083, 0.042, 0.021 and 0.0027. Figure 4H is a
+interaction). Smallest q values 0.043, 0.0083, 0.042, 0.021 and 0.0027. Figure 5H is a
 descriptive effect-size map, not a per-ion significance claim, and the counts above are its ceiling.
 
 ## 5. Pixel-level testing is anticonservative — demonstrated on tracked data
@@ -110,7 +110,7 @@ values are in the repository, so the two levels can be run on exactly the same d
 | Contrast | Level | n units | Effect (log2 ratio) | p |
 | --- | --- | --- | --- | --- |
 | Pericentral vs periportal, both sexes | pixel | 477,404 pixels | −0.812 | underflows double precision (< 2.2 × 10⁻³⁰⁸) |
-| Pericentral vs periportal, both sexes | mouse (Figure 4H design) | 6 mice | −0.798 | 9.5 × 10⁻⁵ |
+| Pericentral vs periportal, both sexes | mouse (Figure 5H design) | 6 mice | −0.798 | 9.5 × 10⁻⁵ |
 | Female vs male, pericentral | pixel | 259,838 pixels | −0.085 | 1.5 × 10⁻¹¹³ |
 | Female vs male, pericentral | mouse | 6 mice | −0.110 | **0.85** |
 | Female vs male, periportal | pixel | 217,566 pixels | −0.036 | 8.1 × 10⁻¹⁷ |
@@ -134,13 +134,13 @@ essentially unchanged: Pearson r = 0.9991 (zonation) and 0.99992 (sex) across th
 change category, and the four counts move 115/57/22/41 → 115/58/21/40. Leiden zones: r = 0.9983 and
 0.9998, 24 ions change category.
 
-## 7. The n behind Figure 4G, stated explicitly
+## 7. The n behind Figure 5G, stated explicitly
 
-Figure 4G is a hand-drawn schematic of the same-section MALDI-MSI + RNA FISH workflow; it has no
+Figure 5G is a hand-drawn schematic of the same-section MALDI-MSI + RNA FISH workflow; it has no
 producing code. Its n is the n of the cohort it depicts, counted here from the tracked tables
 (`G_figure4g_n.csv`):
 
-- **Experiment 4 (the experiment behind Figure 4H and, since 19 December, Figure 4I–J):
+- **Experiment 4 (the experiment behind Figure 5H and, since 19 December, Figure 5I–J):
   6 mice — 3 female (cores 01, 03, 05) and 3 male (cores 02, 04, 06) — one tissue-microarray core
   per mouse.** 550,497 MALDI pixels in all, of which 477,404 are tissue pixels assigned to a zone by
   Cyp2f2/Cyp2e1 RNA FISH. Source: `data/maldi_msi/expt4/samples.csv`, `expt4/pixels.csv.gz`.
@@ -152,11 +152,11 @@ producing code. Its n is the n of the cohort it depicts, counted here from the t
 This **agrees with the Table S30 row for Figure 4 panel G** ("female 3, male 3 mice … || female 1,
 male 1 … | 6 mice || 2 mice"), which is confirmed, not assumed. No discrepancy was found.
 Note that the 4G row of Table S30 lists both experiments because the schematic covers both; with
-Figure 4I–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
+Figure 5I–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
 
 ## 8. Draft sentence for the reviewer letter
 
-> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 4H
+> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 5H
 > contrasts were never computed over pixels: each ion contributes one mean intensity per mouse and
 > zone (one tissue-microarray core per mouse; 3 female and 3 male mice, 30,414–48,843 tissue pixels
 > averaged into each mean), and zonation, sex and sex × zone effects are tested across mice. To
@@ -164,13 +164,13 @@ Figure 4I–J now drawn from Experiment 4, the primary cohort depicted is the si
 > (taurocholate) at both levels on the same data: the effect size is the same, but the p value falls
 > by more than 300 orders of magnitude, and a sex difference that is null between mice (p = 0.85)
 > reaches p = 10⁻¹¹³ when pixels are treated as replicates. We have added a mouse-level bootstrap
-> (2,000 replicates, mice resampled within sex) of the Figure 4H categories: 115 [95 % CI 104–126]
+> (2,000 replicates, mice resampled within sex) of the Figure 5H categories: 115 [95 % CI 104–126]
 > female-pericentral, 57 [41–78] female-periportal, 22 [15–34] male-pericentral and 41 [30–62]
 > male-periportal ions, with 98 % of ions keeping their category in the majority of replicates and
 > 234 of 235 quadrant ions keeping the sign of their zonation effect. Leave-one-mouse-out refits
 > leave the continuous effects almost unchanged (Pearson r ≥ 0.998 for zonation) but move the two
 > smallest categories by up to 41 %, so we now quote the bootstrap intervals rather than the point
-> counts. Figure 4G is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
+> counts. Figure 5G is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
 > for Experiment 4 and 2 mice (1 per sex, one whole section each) for the Experiment 2 whole
 > sections, and we have added these n to the legend.
 

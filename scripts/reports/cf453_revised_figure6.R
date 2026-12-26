@@ -1,4 +1,4 @@
-# Render revised manuscript Figure 6F and 6H from the saved Workflow 15 and 16 tables.
+# Render revised manuscript Figure 7F and 7H from the saved Workflow 15 and 16 tables.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -76,10 +76,10 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(staged, "source_data"))
 
   manifest <- rbind(
-    cf6_revised_export("Figure6F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
+    cf6_revised_export("Figure7F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
     # 120 x 56 mm (340 x 158 pt) since 24 December 2026, down from 141.2 mm: the 60 pt pays for the third
     # panel 6G gained when its gene plot was drawn once for each zone. The row still holds 572 pt.
-    cf6_revised_export("Figure6H", cf6_revised_plot_c(c), c, "anchors", 120, 56, staged),
+    cf6_revised_export("Figure7H", cf6_revised_plot_c(c), c, "anchors", 120, 56, staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_reference_6j(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
@@ -102,11 +102,11 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
     file.path(staged, "panel_checks.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staged, "sessionInfo.txt"))
   writeLines(c(
-    "# Revised manuscript Figure 6F and 6H", "",
-    "- [6F · Diet × sex interaction in whole-liver lipids](panels/Figure6F.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The y axis is written as \"Lipid significance\" but is −log₁₀ of the BH-adjusted q of the diet × sex interaction, not an abundance or an effect size; the dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family. The legend has to state the statistic, because the axis title no longer does.",
-    "- [6H · Bidirectional tracking of sex-polarised zonation](panels/Figure6H.pdf). Each column is one of the 35 tracked genes. Open circles are SD and filled circles are WD. All 35 genes are named and all are drawn at full colour; the ten named in bold carry a black star in the gap between the two panels and have a direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
-    "- [Two-block layout of 6J · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 6J. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order and shows classes with at least five species; FAHFA species are counted as FA (scripts/core/lipid_classes.R).",
-    "- [Network reference for 6K · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 6K; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6J and 6K are exploratory.",
+    "# Revised manuscript Figure 7F and 7H", "",
+    "- [6F · Diet × sex interaction in whole-liver lipids](panels/Figure7F.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The y axis is written as \"Lipid significance\" but is −log₁₀ of the BH-adjusted q of the diet × sex interaction, not an abundance or an effect size; the dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family. The legend has to state the statistic, because the axis title no longer does.",
+    "- [6H · Bidirectional tracking of sex-polarised zonation](panels/Figure7H.pdf). Each column is one of the 35 tracked genes. Open circles are SD and filled circles are WD. All 35 genes are named and all are drawn at full colour; the ten named in bold carry a black star in the gap between the two panels and have a direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
+    "- [Two-block layout of 6J · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 7J. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order and shows classes with at least five species; FAHFA species are counted as FA (scripts/core/lipid_classes.R).",
+    "- [Network reference for 6K · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 7K; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6J and 6K are exploratory.",
     "", "Red indicates female and blue indicates male. PC is darker and PP is lighter. RNA is zone-specific and lipids are measured in whole liver.",
     "", "The [panel manifest](panel_manifest.csv) lists PDF exports, placement dimensions and plotted CSVs. The [input hashes](input_sha256.csv) identify the saved inputs. The [panel checks](panel_checks.csv) contain the counts computed from those inputs."
   ), file.path(staged, "README.md"), useBytes = TRUE)
@@ -114,7 +114,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   if (file.exists(output) || !file.rename(staged, output)) {
     stop("Could not move the completed render to a fresh directory: ", output, call. = FALSE)
   }
-  message("Rendered revised Figure 6F and 6H to ", output)
+  message("Rendered revised Figure 7F and 7H to ", output)
   invisible(manifest)
 }
 

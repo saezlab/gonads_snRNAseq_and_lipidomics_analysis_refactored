@@ -1,7 +1,7 @@
-# Figure 3D: the primary-hepatocyte perturbation design, drawn from the repository.
+# Figure 4D: the primary-hepatocyte perturbation design, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_3d_design_schematic.R                 # to results/figure_panels/Figure3/
-#   Rscript scripts/reports/figure_3d_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/figure_4d_design_schematic.R                 # to results/figure_panels/Figure4/
+#   Rscript scripts/reports/figure_4d_design_schematic.R --output=DIR    # to a scratch directory
 #
 # HISTORY. The panel was first scripted on 24 December 2026 as boxes of text, and withdrawn the same
 # day because James wanted the pictograms: "i will make 3D manually for now so you can see what i want".
@@ -9,8 +9,8 @@
 # (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
-# transfection (the April round behind Figures 3E and 3G) and lipid treatment (the CSB335 round behind
-# Figures 3F and 3H), each read out by lipidomics and by RNA-seq.
+# transfection (the April round behind Figures 4E and 4G) and lipid treatment (the CSB335 round behind
+# Figures 4F and 4H), each read out by lipidomics and by RNA-seq.
 #
 # THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
 # are still recomputed and asserted on every run, and kept with the plotted data:
@@ -26,7 +26,7 @@
 # drawn here. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are illustrations
 # that no script or data here can produce; they are the artwork's own images, lifted out of the .ai with
 # their soft masks at native resolution, and tracked in data/artwork/instruments/. The mass spectrometer
-# is the drawing Figure 3I already uses, and is read from the same file. The panel letter stays in
+# is the drawing Figure 4I already uses, and is read from the same file. The panel letter stays in
 # Illustrator.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
@@ -38,7 +38,7 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 
 FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
 FIG3D_ARROW_PT <- .3             # arrow shaft
-FIG3D_HEAD_PT <- 2.99            # arrowhead side, as Figure 3I
+FIG3D_HEAD_PT <- 2.99            # arrowhead side, as Figure 4I
 
 # The link's rectangle on the FCGL_Fig3.ai artboard: left, top, width and height in points. Width and
 # height are whole because cairo cuts a page down to whole points.
@@ -85,7 +85,7 @@ FIG3D_LIPID_WEIGHT <- 23
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
-# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 3E and
+# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 4E and
 # 3F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
 # its well count is Table S19's for the same round. Both are tracked outputs, so this schematic does
 # not need the external count matrix that Workflow 19 reads.
@@ -109,7 +109,7 @@ fig3d_sirna <- function(
   list(arms = length(arms), control = control, wells = as.integer(wells))
 }
 
-# The lipid arm: the CSB335 treatment round behind Figures 3F, 3H and S10G-S10J, counted from its
+# The lipid arm: the CSB335 treatment round behind Figures 4F, 4H and S10G-S10J, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
 fig3d_lipids <- function(path = "data/metabolomics/lipid_treatment/samples.csv") {
@@ -127,7 +127,7 @@ fig3d_numbers <- function() {
   lipids <- fig3d_lipids()
   # The panel draws the two arms alike and the legend gives one well count for both, so the two rounds
   # have to agree about it. They do, at four wells each.
-  stopifnot("The two arms of Figure 3D no longer share a well count" = sirna$wells == lipids$wells)
+  stopifnot("The two arms of Figure 4D no longer share a well count" = sirna$wells == lipids$wells)
   list(sirna_arms = sirna$arms, sirna_control = sirna$control, lipid_arms = lipids$arms,
     wells = sirna$wells)
 }
@@ -162,13 +162,13 @@ fig3d_panel <- function(numbers) {
   right <- FIG3D_PAGE[1L] + FIG3D_PAGE[3L]
   bottom <- FIG3D_PAGE[2L] + FIG3D_PAGE[4L]
   stopifnot(
-    "A Figure 3D picture is missing from data/artwork/instruments" = all(file.exists(picture$path)),
-    "Figure 3D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
+    "A Figure 4D picture is missing from data/artwork/instruments" = all(file.exists(picture$path)),
+    "Figure 4D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
       all(text$baseline - .716 * FIG3D_TEXT_PT >= FIG3D_PAGE[2L] &
         text$baseline + .212 * FIG3D_TEXT_PT <= bottom),
-    "A Figure 3D picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
+    "A Figure 4D picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
       picture$y >= FIG3D_PAGE[2L] & picture$x + picture$width <= right & picture$y + picture$height <= bottom),
-    "Figure 3D draws one arrow into the hepatocytes and one to each read-out" =
+    "Figure 4D draws one arrow into the hepatocytes and one to each read-out" =
       setequal(stats::na.omit(FIG3D_ARROWS$readout), c("lipidomics", "RNA-seq")) && sum(is.na(FIG3D_ARROWS$readout)) == 1L)
   layers <- c(
     lapply(seq_len(nrow(picture)), function(i)
@@ -188,13 +188,13 @@ fig3d_panel <- function(numbers) {
 
 fig3d_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_3d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: figure_4d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- fig3d_numbers()
   panel <- fig3d_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4D"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure4D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
     panel$width, panel$height, FIG3D_PAGE[3L], FIG3D_PAGE[4L], FIG3D_PAGE[1L], FIG3D_PAGE[2L]))
   print(numbers)
   invisible(panel)

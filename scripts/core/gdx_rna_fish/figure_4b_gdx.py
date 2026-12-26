@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 4B (GDX version): pericentral / periportal share of each csb177 section.
+"""Figure 5B (GDX version): pericentral / periportal share of each csb177 section.
 
 usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
                                   [artwork_dir]

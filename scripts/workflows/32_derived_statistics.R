@@ -34,13 +34,13 @@ add <- function(id, claim, statistic, value, source, note = "") {
 }
 fmt <- function(x, d = 3) formatC(x, digits = d, format = "g")
 
-## 1. Figure 5A: male vs female zonation bias across genes -------------------
+## 1. Figure 6A: male vs female zonation bias across genes -------------------
 p5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv"
 z <- rd(p5)
 ok <- is.finite(z$portaltestes_vs_centraltestes) & is.finite(z$portalova_vs_centralova)
 ct <- cor.test(z$portaltestes_vs_centraltestes[ok], z$portalova_vs_centralova[ok])
 log10p <- (log(2) + pt(abs(ct$statistic), ct$parameter, lower.tail = FALSE, log.p = TRUE)) / log(10)
-claim5 <- "Results: Pearson r = 0.78 across 20,123 genes, p < 1e-300 (Figure 5A)"
+claim5 <- "Results: Pearson r = 0.78 across 20,123 genes, p < 1e-300 (Figure 6A)"
 add("fig5a_zonation_r", claim5, "genes", sum(ok), p5)
 add("fig5a_zonation_r", claim5, "pearson_r", fmt(unname(ct$estimate), 4), p5,
     "male (testes) vs female (ovaries) periportal-minus-pericentral t")
@@ -65,7 +65,7 @@ add("human_fisher_z", claimz, "z", fmt(zdiff, 4), paste(ps14, pdon, sep = "; "))
 add("human_fisher_z", claimz, "p_two_sided", fmt(2 * pnorm(-abs(zdiff)), 3), paste(ps14, pdon, sep = "; "),
     "Fisher z with donor numbers as n, as the text describes")
 
-## 3. Figure 6I: 33 of 40 selections retained ---------------------------------
+## 3. Figure 7I: 33 of 40 selections retained ---------------------------------
 pap <- "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv"
 ap <- rd(pap); k <- ap$value[ap$id == "retained"]; n <- ap$value[ap$id == "selections"]
 w <- prop.test(k, n, correct = FALSE)$conf.int; cp <- binom.test(k, n)$conf.int
@@ -90,10 +90,10 @@ add("fig6_diet_by_sex", claimd, "interaction_more_positive_in_males", sum(ia$eff
 add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_males", sum(abs(ia$effect.diet_male) > abs(ia$effect.diet_female)), pdl)
 add("fig6_diet_by_sex", claimd, "interaction_larger_abs_in_females", sum(abs(ia$effect.diet_male) < abs(ia$effect.diet_female)), pdl)
 
-## 5. Figure 6J: bootstrap draws behind the class intervals -----------------
+## 5. Figure 7J: bootstrap draws behind the class intervals -----------------
 pcs <- "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv"
 cs <- rd(pcs)
-claimb <- "Figure 6J legend: bootstrap intervals (999 resamples); every interval includes zero"
+claimb <- "Figure 7J legend: bootstrap intervals (999 resamples); every interval includes zero"
 add("fig6d_bootstrap", claimb, "requested", paste(unique(cs$bootstrap_requested), collapse = ";"), pcs)
 add("fig6d_bootstrap", claimb, "valid_range", paste(range(cs$bootstrap_valid), collapse = "-"), pcs,
     "draws in which the class statistic is defined")

@@ -22,14 +22,14 @@
 # TWO THINGS THIS SCRIPT DELIBERATELY DOES NOT DRAW
 #
 # 1. No construct diagram in S10B: no exons, no loxP sites, no cut sites, no allele name - groups and
-#    read-out only, which is what the Figure 3H pattern shows. The mice are heterozygous knockouts
+#    read-out only, which is what the Figure 4H pattern shows. The mice are heterozygous knockouts
 #    against controls (James, 24 December 2026), of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
-#    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 3H
+#    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 4H
 #    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
 #    (data/metabolomics/pnpla3ko/README.md).
 #
 # 2. No male hetKO cell in S10B. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
-#    else; a 2 x 2 grid copied from Figure 3H would invent a group that does not exist. The fourth cell
+#    else; a 2 x 2 grid copied from Figure 4H would invent a group that does not exist. The fourth cell
 #    is therefore drawn as an empty dashed box reading "none", and the panel says in words what follows
 #    from it: the genotype contrast is within females and the sex contrast is within controls. That is
 #    the README's own sentence, and the reason the two contrasts are fitted in one model.
@@ -115,7 +115,7 @@ s10h_design <- function(path = "data/metabolomics/lipid_treatment/samples.csv") 
 
 ## ---- icons -----------------------------------------------------------------
 
-# The liver of Figure 6A and Figure 1A, as five outlines in the pixels of the enlarged icon (1200 wide,
+# The liver of Figure 7A and Figure 1A, as five outlines in the pixels of the enlarged icon (1200 wide,
 # y downwards). Copied from sdp_shapes in scripts/reports/cf453_study_design_panel.R so that S10B's
 # livers are the paper's liver; that script ends in its own run call and cannot be sourced for them.
 s10_liver_shapes <- list(
@@ -131,7 +131,7 @@ s10_liver_shapes <- list(
   tail = c(22,635, 40,530, 85,440, 100,500, 125,548, 90,605, 45,672))
 
 # Closed smooth curve through the points, in a unit box about the origin (centripetal parameter keeps
-# the corners tight). y comes back pointing UP, as in Figure 6A; s10_liver() turns it over for a page
+# the corners tight). y comes back pointing UP, as in Figure 7A; s10_liver() turns it over for a page
 # whose y runs down.
 s10_liver_curve <- function(xy, n = 240L) {
   p <- matrix(xy, ncol = 2L, byrow = TRUE)
@@ -143,7 +143,7 @@ s10_liver_curve <- function(xy, n = 240L) {
 }
 
 # Liver centred at x, y and `width` points across, in one sex colour: the silhouette in a darkened
-# shade with the four lobes laid over it, exactly as Figure 6A builds it.
+# shade with the four lobes laid over it, exactly as Figure 7A builds it.
 s10_liver <- function(x, y, width, colour) {
   shade <- grDevices::colorRampPalette(c(colour, "black"))(100L)[18L]
   place <- function(s) data.frame(x = x + width * s$x, y = y - width * s$y)

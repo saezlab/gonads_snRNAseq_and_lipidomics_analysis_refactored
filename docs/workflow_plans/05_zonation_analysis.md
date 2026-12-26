@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 4C, 5A–D, S19C, S20B and S24A layouts read the saved
+The December Figure 5C, 6A–D, S19C, S20B and S24A layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -17,7 +17,7 @@ registry root and the legacy archive are protected from writes.
 
 The FCG mode adapts the immutable engine in `scripts/core/engines/` through
 `scripts/core/zonation_update_fcg.R`. It fits the model, builds the networks, and
-generates the current Figure 5D and class panels in the same run. The resulting
+generates the current Figure 6D and class panels in the same run. The resulting
 checkpoint and networks feed zonal Workflow 07. Workflow 17 can run both entries
 together with the diet workflows.
 
@@ -89,7 +89,7 @@ The adapter replaces its `results/zonation/` prefix in memory.
 - `fcg05/networks/cormat_{testes_portal,testes_central,Ovaries_portal,ova_central}_{SIF,ATT}.csv`,
   the same four `_full_{SIF,ATT}.csv` pairs and `compressed_cormat_*_{SIF,ATT}.csv`.
 - Engine PCA, volcano, scatter, candidate, class and threshold PDFs under `fcg05/`.
-- Figure 5D and the explicit gene-context class panel under `fcg05/panels/`,
+- Figure 6D and the explicit gene-context class panel under `fcg05/panels/`,
   their plotted data under `fcg05/panel_source_data/`, and
   `fcg_panel_manifest.csv` at the run root.
 - `runtime/05_zonation_analysis_versioned.R` records the exact executed adaptation.
@@ -180,15 +180,15 @@ retaining CoQ8, CoQ9 and Uridine-5-diphosphoacetylglucosamine in the full
 1,254-feature universe.
 
 Panel paths and source tables are listed in `fcg_panel_manifest.csv`; numerical
-keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 4B, Figure
-5A/B-counts/C/D and the S4F threshold panel, with Figure 5F from the validation
+keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 5B, Figure
+5A/B-counts/C/D and the S4F threshold panel, with Figure 6F from the validation
 branch. It does not regenerate nucleus composition or marker-QC panels.
-The historical Figure 5C butterfly groups by lipid differential-abundance sex
+The historical Figure 6C butterfly groups by lipid differential-abundance sex
 direction and pooled PP/PC gene association. That calculation is retained and
 explicitly documented; an additional class-fraction heatmap uses the actual
 four gene-sex/zone contexts and has a separate source table/manifest entry.
 
-The Figure 4B manuscript claim is reproduced from the WF05 sex-FDR set:
+The Figure 5B manuscript claim is reproduced from the WF05 sex-FDR set:
 historical 2,783/4,276 (1,441 PC; 1,342 PP), revised 2,901/4,449
 (1,539 PC; 1,362 PP). A separate audit holds the unchanged WF02 whole-hepatocyte
 sex-FDR set fixed at 4,103 genes. Display colouring in the faithful WF05

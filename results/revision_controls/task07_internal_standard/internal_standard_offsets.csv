@@ -1,124 +1,124 @@
 "cohort","ion_mode","sample","group","offset_log2"
-"CF453 (Figure 6)","neg","CF453-1_F-SD","female_sd",0.464423839542533
-"CF453 (Figure 6)","neg","CF453-2_F-SD","female_sd",0.0639108916612816
-"CF453 (Figure 6)","neg","CF453-3_F-SD","female_sd",-0.323975145902731
-"CF453 (Figure 6)","neg","CF453-4_F-SD","female_sd",0.206263433499295
-"CF453 (Figure 6)","neg","CF453-5_F-SD","female_sd",0.138307622928009
-"CF453 (Figure 6)","neg","CF453-6_F-SD","female_sd",0.0779845589144745
-"CF453 (Figure 6)","neg","CF453-7_F-SD","female_sd",-0.240083187394559
-"CF453 (Figure 6)","neg","CF453-10_F-WD","female_wd",0.00915010105530811
-"CF453 (Figure 6)","neg","CF453-11_F-WD","female_wd",-0.0809619870073259
-"CF453 (Figure 6)","neg","CF453-12_F-WD","female_wd",0.264269290690526
-"CF453 (Figure 6)","neg","CF453-13_F-WD","female_wd",-0.331882387741349
-"CF453 (Figure 6)","neg","CF453-14_F-WD","female_wd",0.272896669190983
-"CF453 (Figure 6)","neg","CF453-8_F-WD","female_wd",0.351465048063551
-"CF453 (Figure 6)","neg","CF453-9_F-WD","female_wd",-0.0647723914416218
-"CF453 (Figure 6)","neg","CF453-15_M-SD","male_sd",-0.034654522112529
-"CF453 (Figure 6)","neg","CF453-16_M-SD","male_sd",-0.107231663270325
-"CF453 (Figure 6)","neg","CF453-17_M-SD","male_sd",-0.215318082383268
-"CF453 (Figure 6)","neg","CF453-18_M-SD","male_sd",0.583312155512921
-"CF453 (Figure 6)","neg","CF453-19_M-SD","male_sd",-0.0717666293306785
-"CF453 (Figure 6)","neg","CF453-20_M-SD","male_sd",0.376447404620887
-"CF453 (Figure 6)","neg","CF453-21_M-SD","male_sd",-0.229105223401309
-"CF453 (Figure 6)","neg","CF453-22_M-WD","male_wd",-0.242875943194422
-"CF453 (Figure 6)","neg","CF453-23_M-WD","male_wd",-0.225913197622466
-"CF453 (Figure 6)","neg","CF453-24_M-WD","male_wd",0.107492884178937
-"CF453 (Figure 6)","neg","CF453-25_M-WD","male_wd",-0.266182887170753
-"CF453 (Figure 6)","neg","CF453-26_M-WD","male_wd",0.131630330870143
-"CF453 (Figure 6)","neg","CF453-27_M-WD","male_wd",-0.373958065918865
-"CF453 (Figure 6)","neg","CF453-28_M-WD","male_wd",-0.238872916836641
-"CF453 (Figure 6)","pos","CF453-1_F-SD","female_sd",0.918450699197013
-"CF453 (Figure 6)","pos","CF453-2_F-SD","female_sd",0.308955407766975
-"CF453 (Figure 6)","pos","CF453-3_F-SD","female_sd",-0.0584156578815556
-"CF453 (Figure 6)","pos","CF453-4_F-SD","female_sd",0.568110254855057
-"CF453 (Figure 6)","pos","CF453-5_F-SD","female_sd",0.625402686576543
-"CF453 (Figure 6)","pos","CF453-6_F-SD","female_sd",0.410726085701198
-"CF453 (Figure 6)","pos","CF453-7_F-SD","female_sd",0.18907789705646
-"CF453 (Figure 6)","pos","CF453-10_F-WD","female_wd",-0.49281848202733
-"CF453 (Figure 6)","pos","CF453-11_F-WD","female_wd",-0.121609484368749
-"CF453 (Figure 6)","pos","CF453-12_F-WD","female_wd",0.0468792849580453
-"CF453 (Figure 6)","pos","CF453-13_F-WD","female_wd",-0.380343752768917
-"CF453 (Figure 6)","pos","CF453-14_F-WD","female_wd",0.286412839115886
-"CF453 (Figure 6)","pos","CF453-8_F-WD","female_wd",0.185601521781868
-"CF453 (Figure 6)","pos","CF453-9_F-WD","female_wd",-0.283214576925097
-"CF453 (Figure 6)","pos","CF453-15_M-SD","male_sd",0.302550535800563
-"CF453 (Figure 6)","pos","CF453-16_M-SD","male_sd",0.099551968428095
-"CF453 (Figure 6)","pos","CF453-17_M-SD","male_sd",0.035337663075353
-"CF453 (Figure 6)","pos","CF453-18_M-SD","male_sd",1.02326483077478
-"CF453 (Figure 6)","pos","CF453-19_M-SD","male_sd",0.380637507307226
-"CF453 (Figure 6)","pos","CF453-20_M-SD","male_sd",0.766183466144668
-"CF453 (Figure 6)","pos","CF453-21_M-SD","male_sd",0.0640204177794388
-"CF453 (Figure 6)","pos","CF453-22_M-WD","male_wd",-0.891241267455277
-"CF453 (Figure 6)","pos","CF453-23_M-WD","male_wd",-0.702271847656279
-"CF453 (Figure 6)","pos","CF453-24_M-WD","male_wd",-0.339701768271571
-"CF453 (Figure 6)","pos","CF453-25_M-WD","male_wd",-0.858575078534955
-"CF453 (Figure 6)","pos","CF453-26_M-WD","male_wd",-0.357341927407301
-"CF453 (Figure 6)","pos","CF453-27_M-WD","male_wd",-0.906000424727692
-"CF453 (Figure 6)","pos","CF453-28_M-WD","male_wd",-0.819628798294438
-"Cyp2c38 KO (Figure 3)","neg","Cyp-10_F-Ctrl","F_WT",-0.134296353238719
-"Cyp2c38 KO (Figure 3)","neg","Cyp-13_F-Ctrl","F_WT",-0.166041051638826
-"Cyp2c38 KO (Figure 3)","neg","Cyp-18_F-Ctrl","F_WT",0.182459552118944
-"Cyp2c38 KO (Figure 3)","neg","Cyp-2_F-Ctrl","F_WT",0.527516758468703
-"Cyp2c38 KO (Figure 3)","neg","Cyp-22_F-Ctrl","F_WT",-0.195421770369812
-"Cyp2c38 KO (Figure 3)","neg","Cyp-26_F-Ctrl","F_WT",-0.0210427235687654
-"Cyp2c38 KO (Figure 3)","neg","Cyp-30_F-Ctrl","F_WT",-0.0833868834487355
-"Cyp2c38 KO (Figure 3)","neg","Cyp-6_F-Ctrl","F_WT",-0.0708688204131604
-"Cyp2c38 KO (Figure 3)","neg","Cyp-1_F-KO","F_KO",-0.364346310889868
-"Cyp2c38 KO (Figure 3)","neg","Cyp-14_F-KO","F_KO",0.09786476422817
-"Cyp2c38 KO (Figure 3)","neg","Cyp-17_F-KO","F_KO",-0.18821079762216
-"Cyp2c38 KO (Figure 3)","neg","Cyp-21_F-KO","F_KO",-0.00509055826566396
-"Cyp2c38 KO (Figure 3)","neg","Cyp-25_F-KO","F_KO",0.434054396687927
-"Cyp2c38 KO (Figure 3)","neg","Cyp-29_F-KO","F_KO",0.0874778586427549
-"Cyp2c38 KO (Figure 3)","neg","Cyp-5_F-KO","F_KO",-0.3181831141804
-"Cyp2c38 KO (Figure 3)","neg","Cyp-9_F-KO","F_KO",0.281677887933482
-"Cyp2c38 KO (Figure 3)","neg","Cyp-15_M-Ctrl","M_WT",0.241089968906577
-"Cyp2c38 KO (Figure 3)","neg","Cyp-19_M-Ctrl","M_WT",0.151874804170456
-"Cyp2c38 KO (Figure 3)","neg","Cyp-23_M-Ctrl","M_WT",0.298312455903403
-"Cyp2c38 KO (Figure 3)","neg","Cyp-27_M-Ctrl","M_WT",-0.0892394351157293
-"Cyp2c38 KO (Figure 3)","neg","Cyp-3_M-Ctrl","M_WT",-0.573028598961782
-"Cyp2c38 KO (Figure 3)","neg","Cyp-31_M-Ctrl","M_WT",0.0279748390174035
-"Cyp2c38 KO (Figure 3)","neg","Cyp-7_M-Ctrl","M_WT",-0.18601877754617
-"Cyp2c38 KO (Figure 3)","neg","Cyp-11_M-KO","M_KO",-0.494735720546995
-"Cyp2c38 KO (Figure 3)","neg","Cyp-12_M-KO","M_KO",-0.172913293229705
-"Cyp2c38 KO (Figure 3)","neg","Cyp-16_M-KO","M_KO",-0.00362690439068203
-"Cyp2c38 KO (Figure 3)","neg","Cyp-20_M-KO","M_KO",-0.234159374633968
-"Cyp2c38 KO (Figure 3)","neg","Cyp-24_M-KO","M_KO",-0.00844018322852236
-"Cyp2c38 KO (Figure 3)","neg","Cyp-28_M-KO","M_KO",0.0355285448535962
-"Cyp2c38 KO (Figure 3)","neg","Cyp-32_M-KO","M_KO",0.120991062307308
-"Cyp2c38 KO (Figure 3)","neg","Cyp-4_M-KO","M_KO",0.700370363691192
-"Cyp2c38 KO (Figure 3)","neg","Cyp-8_M-KO","M_KO",0.121857414359756
-"Cyp2c38 KO (Figure 3)","pos","Cyp-10_F-Ctrl","F_WT",-0.575863928335135
-"Cyp2c38 KO (Figure 3)","pos","Cyp-13_F-Ctrl","F_WT",-0.659663155389161
-"Cyp2c38 KO (Figure 3)","pos","Cyp-18_F-Ctrl","F_WT",0.311968331457699
-"Cyp2c38 KO (Figure 3)","pos","Cyp-2_F-Ctrl","F_WT",-0.113337503274973
-"Cyp2c38 KO (Figure 3)","pos","Cyp-22_F-Ctrl","F_WT",-0.850303097441181
-"Cyp2c38 KO (Figure 3)","pos","Cyp-26_F-Ctrl","F_WT",-0.918289935117272
-"Cyp2c38 KO (Figure 3)","pos","Cyp-30_F-Ctrl","F_WT",-0.531125613569852
-"Cyp2c38 KO (Figure 3)","pos","Cyp-6_F-Ctrl","F_WT",-0.712799573691242
-"Cyp2c38 KO (Figure 3)","pos","Cyp-1_F-KO","F_KO",-1.02797759848843
-"Cyp2c38 KO (Figure 3)","pos","Cyp-14_F-KO","F_KO",-0.44733843046291
-"Cyp2c38 KO (Figure 3)","pos","Cyp-17_F-KO","F_KO",-0.776646055715869
-"Cyp2c38 KO (Figure 3)","pos","Cyp-21_F-KO","F_KO",-0.774471684481533
-"Cyp2c38 KO (Figure 3)","pos","Cyp-25_F-KO","F_KO",-0.0331671545909913
-"Cyp2c38 KO (Figure 3)","pos","Cyp-29_F-KO","F_KO",-0.694183895523896
-"Cyp2c38 KO (Figure 3)","pos","Cyp-5_F-KO","F_KO",-0.562671327866632
-"Cyp2c38 KO (Figure 3)","pos","Cyp-9_F-KO","F_KO",-0.459513144409012
-"Cyp2c38 KO (Figure 3)","pos","Cyp-15_M-Ctrl","M_WT",0.259879820309244
-"Cyp2c38 KO (Figure 3)","pos","Cyp-19_M-Ctrl","M_WT",0.564734401837665
-"Cyp2c38 KO (Figure 3)","pos","Cyp-23_M-Ctrl","M_WT",0.521145133289982
-"Cyp2c38 KO (Figure 3)","pos","Cyp-27_M-Ctrl","M_WT",0.512266981943529
-"Cyp2c38 KO (Figure 3)","pos","Cyp-3_M-Ctrl","M_WT",-0.791959111210375
-"Cyp2c38 KO (Figure 3)","pos","Cyp-31_M-Ctrl","M_WT",0.0672347423668462
-"Cyp2c38 KO (Figure 3)","pos","Cyp-7_M-Ctrl","M_WT",1.32723508811101
-"Cyp2c38 KO (Figure 3)","pos","Cyp-11_M-KO","M_KO",1.51226698194353
-"Cyp2c38 KO (Figure 3)","pos","Cyp-12_M-KO","M_KO",1.07930757466742
-"Cyp2c38 KO (Figure 3)","pos","Cyp-16_M-KO","M_KO",0.734659403279977
-"Cyp2c38 KO (Figure 3)","pos","Cyp-20_M-KO","M_KO",0.547456410405829
-"Cyp2c38 KO (Figure 3)","pos","Cyp-24_M-KO","M_KO",0.429804821751556
-"Cyp2c38 KO (Figure 3)","pos","Cyp-28_M-KO","M_KO",0.091280216333498
-"Cyp2c38 KO (Figure 3)","pos","Cyp-32_M-KO","M_KO",1.01790703000328
-"Cyp2c38 KO (Figure 3)","pos","Cyp-4_M-KO","M_KO",0.172416979058905
-"Cyp2c38 KO (Figure 3)","pos","Cyp-8_M-KO","M_KO",0.779747292808516
+"CF453 (Figure 7)","neg","CF453-1_F-SD","female_sd",0.464423839542533
+"CF453 (Figure 7)","neg","CF453-2_F-SD","female_sd",0.0639108916612816
+"CF453 (Figure 7)","neg","CF453-3_F-SD","female_sd",-0.323975145902731
+"CF453 (Figure 7)","neg","CF453-4_F-SD","female_sd",0.206263433499295
+"CF453 (Figure 7)","neg","CF453-5_F-SD","female_sd",0.138307622928009
+"CF453 (Figure 7)","neg","CF453-6_F-SD","female_sd",0.0779845589144745
+"CF453 (Figure 7)","neg","CF453-7_F-SD","female_sd",-0.240083187394559
+"CF453 (Figure 7)","neg","CF453-10_F-WD","female_wd",0.00915010105530811
+"CF453 (Figure 7)","neg","CF453-11_F-WD","female_wd",-0.0809619870073259
+"CF453 (Figure 7)","neg","CF453-12_F-WD","female_wd",0.264269290690526
+"CF453 (Figure 7)","neg","CF453-13_F-WD","female_wd",-0.331882387741349
+"CF453 (Figure 7)","neg","CF453-14_F-WD","female_wd",0.272896669190983
+"CF453 (Figure 7)","neg","CF453-8_F-WD","female_wd",0.351465048063551
+"CF453 (Figure 7)","neg","CF453-9_F-WD","female_wd",-0.0647723914416218
+"CF453 (Figure 7)","neg","CF453-15_M-SD","male_sd",-0.034654522112529
+"CF453 (Figure 7)","neg","CF453-16_M-SD","male_sd",-0.107231663270325
+"CF453 (Figure 7)","neg","CF453-17_M-SD","male_sd",-0.215318082383268
+"CF453 (Figure 7)","neg","CF453-18_M-SD","male_sd",0.583312155512921
+"CF453 (Figure 7)","neg","CF453-19_M-SD","male_sd",-0.0717666293306785
+"CF453 (Figure 7)","neg","CF453-20_M-SD","male_sd",0.376447404620887
+"CF453 (Figure 7)","neg","CF453-21_M-SD","male_sd",-0.229105223401309
+"CF453 (Figure 7)","neg","CF453-22_M-WD","male_wd",-0.242875943194422
+"CF453 (Figure 7)","neg","CF453-23_M-WD","male_wd",-0.225913197622466
+"CF453 (Figure 7)","neg","CF453-24_M-WD","male_wd",0.107492884178937
+"CF453 (Figure 7)","neg","CF453-25_M-WD","male_wd",-0.266182887170753
+"CF453 (Figure 7)","neg","CF453-26_M-WD","male_wd",0.131630330870143
+"CF453 (Figure 7)","neg","CF453-27_M-WD","male_wd",-0.373958065918865
+"CF453 (Figure 7)","neg","CF453-28_M-WD","male_wd",-0.238872916836641
+"CF453 (Figure 7)","pos","CF453-1_F-SD","female_sd",0.918450699197013
+"CF453 (Figure 7)","pos","CF453-2_F-SD","female_sd",0.308955407766975
+"CF453 (Figure 7)","pos","CF453-3_F-SD","female_sd",-0.0584156578815556
+"CF453 (Figure 7)","pos","CF453-4_F-SD","female_sd",0.568110254855057
+"CF453 (Figure 7)","pos","CF453-5_F-SD","female_sd",0.625402686576543
+"CF453 (Figure 7)","pos","CF453-6_F-SD","female_sd",0.410726085701198
+"CF453 (Figure 7)","pos","CF453-7_F-SD","female_sd",0.18907789705646
+"CF453 (Figure 7)","pos","CF453-10_F-WD","female_wd",-0.49281848202733
+"CF453 (Figure 7)","pos","CF453-11_F-WD","female_wd",-0.121609484368749
+"CF453 (Figure 7)","pos","CF453-12_F-WD","female_wd",0.0468792849580453
+"CF453 (Figure 7)","pos","CF453-13_F-WD","female_wd",-0.380343752768917
+"CF453 (Figure 7)","pos","CF453-14_F-WD","female_wd",0.286412839115886
+"CF453 (Figure 7)","pos","CF453-8_F-WD","female_wd",0.185601521781868
+"CF453 (Figure 7)","pos","CF453-9_F-WD","female_wd",-0.283214576925097
+"CF453 (Figure 7)","pos","CF453-15_M-SD","male_sd",0.302550535800563
+"CF453 (Figure 7)","pos","CF453-16_M-SD","male_sd",0.099551968428095
+"CF453 (Figure 7)","pos","CF453-17_M-SD","male_sd",0.035337663075353
+"CF453 (Figure 7)","pos","CF453-18_M-SD","male_sd",1.02326483077478
+"CF453 (Figure 7)","pos","CF453-19_M-SD","male_sd",0.380637507307226
+"CF453 (Figure 7)","pos","CF453-20_M-SD","male_sd",0.766183466144668
+"CF453 (Figure 7)","pos","CF453-21_M-SD","male_sd",0.0640204177794388
+"CF453 (Figure 7)","pos","CF453-22_M-WD","male_wd",-0.891241267455277
+"CF453 (Figure 7)","pos","CF453-23_M-WD","male_wd",-0.702271847656279
+"CF453 (Figure 7)","pos","CF453-24_M-WD","male_wd",-0.339701768271571
+"CF453 (Figure 7)","pos","CF453-25_M-WD","male_wd",-0.858575078534955
+"CF453 (Figure 7)","pos","CF453-26_M-WD","male_wd",-0.357341927407301
+"CF453 (Figure 7)","pos","CF453-27_M-WD","male_wd",-0.906000424727692
+"CF453 (Figure 7)","pos","CF453-28_M-WD","male_wd",-0.819628798294438
+"Cyp2c38 KO (Figure 4)","neg","Cyp-10_F-Ctrl","F_WT",-0.134296353238719
+"Cyp2c38 KO (Figure 4)","neg","Cyp-13_F-Ctrl","F_WT",-0.166041051638826
+"Cyp2c38 KO (Figure 4)","neg","Cyp-18_F-Ctrl","F_WT",0.182459552118944
+"Cyp2c38 KO (Figure 4)","neg","Cyp-2_F-Ctrl","F_WT",0.527516758468703
+"Cyp2c38 KO (Figure 4)","neg","Cyp-22_F-Ctrl","F_WT",-0.195421770369812
+"Cyp2c38 KO (Figure 4)","neg","Cyp-26_F-Ctrl","F_WT",-0.0210427235687654
+"Cyp2c38 KO (Figure 4)","neg","Cyp-30_F-Ctrl","F_WT",-0.0833868834487355
+"Cyp2c38 KO (Figure 4)","neg","Cyp-6_F-Ctrl","F_WT",-0.0708688204131604
+"Cyp2c38 KO (Figure 4)","neg","Cyp-1_F-KO","F_KO",-0.364346310889868
+"Cyp2c38 KO (Figure 4)","neg","Cyp-14_F-KO","F_KO",0.09786476422817
+"Cyp2c38 KO (Figure 4)","neg","Cyp-17_F-KO","F_KO",-0.18821079762216
+"Cyp2c38 KO (Figure 4)","neg","Cyp-21_F-KO","F_KO",-0.00509055826566396
+"Cyp2c38 KO (Figure 4)","neg","Cyp-25_F-KO","F_KO",0.434054396687927
+"Cyp2c38 KO (Figure 4)","neg","Cyp-29_F-KO","F_KO",0.0874778586427549
+"Cyp2c38 KO (Figure 4)","neg","Cyp-5_F-KO","F_KO",-0.3181831141804
+"Cyp2c38 KO (Figure 4)","neg","Cyp-9_F-KO","F_KO",0.281677887933482
+"Cyp2c38 KO (Figure 4)","neg","Cyp-15_M-Ctrl","M_WT",0.241089968906577
+"Cyp2c38 KO (Figure 4)","neg","Cyp-19_M-Ctrl","M_WT",0.151874804170456
+"Cyp2c38 KO (Figure 4)","neg","Cyp-23_M-Ctrl","M_WT",0.298312455903403
+"Cyp2c38 KO (Figure 4)","neg","Cyp-27_M-Ctrl","M_WT",-0.0892394351157293
+"Cyp2c38 KO (Figure 4)","neg","Cyp-3_M-Ctrl","M_WT",-0.573028598961782
+"Cyp2c38 KO (Figure 4)","neg","Cyp-31_M-Ctrl","M_WT",0.0279748390174035
+"Cyp2c38 KO (Figure 4)","neg","Cyp-7_M-Ctrl","M_WT",-0.18601877754617
+"Cyp2c38 KO (Figure 4)","neg","Cyp-11_M-KO","M_KO",-0.494735720546995
+"Cyp2c38 KO (Figure 4)","neg","Cyp-12_M-KO","M_KO",-0.172913293229705
+"Cyp2c38 KO (Figure 4)","neg","Cyp-16_M-KO","M_KO",-0.00362690439068203
+"Cyp2c38 KO (Figure 4)","neg","Cyp-20_M-KO","M_KO",-0.234159374633968
+"Cyp2c38 KO (Figure 4)","neg","Cyp-24_M-KO","M_KO",-0.00844018322852236
+"Cyp2c38 KO (Figure 4)","neg","Cyp-28_M-KO","M_KO",0.0355285448535962
+"Cyp2c38 KO (Figure 4)","neg","Cyp-32_M-KO","M_KO",0.120991062307308
+"Cyp2c38 KO (Figure 4)","neg","Cyp-4_M-KO","M_KO",0.700370363691192
+"Cyp2c38 KO (Figure 4)","neg","Cyp-8_M-KO","M_KO",0.121857414359756
+"Cyp2c38 KO (Figure 4)","pos","Cyp-10_F-Ctrl","F_WT",-0.575863928335135
+"Cyp2c38 KO (Figure 4)","pos","Cyp-13_F-Ctrl","F_WT",-0.659663155389161
+"Cyp2c38 KO (Figure 4)","pos","Cyp-18_F-Ctrl","F_WT",0.311968331457699
+"Cyp2c38 KO (Figure 4)","pos","Cyp-2_F-Ctrl","F_WT",-0.113337503274973
+"Cyp2c38 KO (Figure 4)","pos","Cyp-22_F-Ctrl","F_WT",-0.850303097441181
+"Cyp2c38 KO (Figure 4)","pos","Cyp-26_F-Ctrl","F_WT",-0.918289935117272
+"Cyp2c38 KO (Figure 4)","pos","Cyp-30_F-Ctrl","F_WT",-0.531125613569852
+"Cyp2c38 KO (Figure 4)","pos","Cyp-6_F-Ctrl","F_WT",-0.712799573691242
+"Cyp2c38 KO (Figure 4)","pos","Cyp-1_F-KO","F_KO",-1.02797759848843
+"Cyp2c38 KO (Figure 4)","pos","Cyp-14_F-KO","F_KO",-0.44733843046291
+"Cyp2c38 KO (Figure 4)","pos","Cyp-17_F-KO","F_KO",-0.776646055715869
+"Cyp2c38 KO (Figure 4)","pos","Cyp-21_F-KO","F_KO",-0.774471684481533
+"Cyp2c38 KO (Figure 4)","pos","Cyp-25_F-KO","F_KO",-0.0331671545909913
+"Cyp2c38 KO (Figure 4)","pos","Cyp-29_F-KO","F_KO",-0.694183895523896
+"Cyp2c38 KO (Figure 4)","pos","Cyp-5_F-KO","F_KO",-0.562671327866632
+"Cyp2c38 KO (Figure 4)","pos","Cyp-9_F-KO","F_KO",-0.459513144409012
+"Cyp2c38 KO (Figure 4)","pos","Cyp-15_M-Ctrl","M_WT",0.259879820309244
+"Cyp2c38 KO (Figure 4)","pos","Cyp-19_M-Ctrl","M_WT",0.564734401837665
+"Cyp2c38 KO (Figure 4)","pos","Cyp-23_M-Ctrl","M_WT",0.521145133289982
+"Cyp2c38 KO (Figure 4)","pos","Cyp-27_M-Ctrl","M_WT",0.512266981943529
+"Cyp2c38 KO (Figure 4)","pos","Cyp-3_M-Ctrl","M_WT",-0.791959111210375
+"Cyp2c38 KO (Figure 4)","pos","Cyp-31_M-Ctrl","M_WT",0.0672347423668462
+"Cyp2c38 KO (Figure 4)","pos","Cyp-7_M-Ctrl","M_WT",1.32723508811101
+"Cyp2c38 KO (Figure 4)","pos","Cyp-11_M-KO","M_KO",1.51226698194353
+"Cyp2c38 KO (Figure 4)","pos","Cyp-12_M-KO","M_KO",1.07930757466742
+"Cyp2c38 KO (Figure 4)","pos","Cyp-16_M-KO","M_KO",0.734659403279977
+"Cyp2c38 KO (Figure 4)","pos","Cyp-20_M-KO","M_KO",0.547456410405829
+"Cyp2c38 KO (Figure 4)","pos","Cyp-24_M-KO","M_KO",0.429804821751556
+"Cyp2c38 KO (Figure 4)","pos","Cyp-28_M-KO","M_KO",0.091280216333498
+"Cyp2c38 KO (Figure 4)","pos","Cyp-32_M-KO","M_KO",1.01790703000328
+"Cyp2c38 KO (Figure 4)","pos","Cyp-4_M-KO","M_KO",0.172416979058905
+"Cyp2c38 KO (Figure 4)","pos","Cyp-8_M-KO","M_KO",0.779747292808516
 "GDX vehicle (3 standards)","pos","csb177-07_f_s_v","f_s_v",-0.0920400484836996
 "GDX vehicle (3 standards)","pos","csb177-11_f_s_v","f_s_v",-0.0699172375855603
 "GDX vehicle (3 standards)","pos","csb177-20_f_s_v","f_s_v",0.235190465431486

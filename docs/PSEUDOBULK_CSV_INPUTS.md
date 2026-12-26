@@ -4,7 +4,7 @@
 
 RNA input data are distributed as **CSV parts strictly smaller than 50,000,000 bytes**. Single-cell/Seurat input objects are not included in the commit. The original RDS objects stay local as source/provenance records; fitted model and causal-network states are a separate artifact category.
 
-Each exported profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Figure 4A, Figures S18B and S19A, and Table S22 require per-nucleus assignments and composition QC from the original data.
+Each exported profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Figure 5A, Figures S18B and S19A, and Table S22 require per-nucleus assignments and composition QC from the original data.
 
 The default readers prefer the verified CSV manifests even when local original objects exist. An original RDS can still be supplied explicitly for local source verification or historical replay. A fresh scientific checkout does not need those RNA RDS objects.
 
@@ -14,7 +14,7 @@ All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry ma
 
 | Role / folder | Aggregated profiles | Scientific use |
 | --- | --- | --- |
-| `current_fcg_zonation` | 86 | Expanded-marker FCG, 43 paired mice; current Figure5/zonation branch |
+| `current_fcg_zonation` | 86 | Expanded-marker FCG, 43 paired mice; current Figure6/zonation branch |
 | `current_gdx_zonation` | 44 | Expanded-marker sham/GDX, 22 paired mice; supporting analysis |
 | `current_wdsd_zonation` | 56 | Standard/Western-diet cohort, hepatocytes selected from the counts (16 December 2026); current Figure 6 |
 | `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles of the same nuclei |
@@ -36,7 +36,7 @@ verified by `scripts/maintenance/export_cell_type_counts.R`
 | --- | --- | --- | --- |
 | `fcg_cell_types` | 215 (43 mice × 5 cell types) | `fcg_sci/fcg_pseudobulks.rds` | FCG hepatocyte voom fit and expression across cell types |
 | `gdx_cell_types` | 110 (22 vehicle mice × 5 cell types) | `gdx_sci/gdx_pseudobulks.rds` | Male-gonadectomy voom fit |
-| `gdx_hormone_cell_types` | 190 (38 mice × 5 cell types) | `gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds` | Hormone replacement, whole cell types ([Workflow 33](workflow_plans/33_gdx_hormone_zonation.md), Figures 5G-H, S8E) |
+| `gdx_hormone_cell_types` | 190 (38 mice × 5 cell types) | `gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds` | Hormone replacement, whole cell types ([Workflow 33](workflow_plans/33_gdx_hormone_zonation.md), Figures 6G-H, S8E) |
 | `gdx_hormone_zonation` | 76 (38 mice × 2 zones) | `gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds` | Hormone replacement, zone level; the same workflow |
 
 The first two were added on 12 December 2026 for the enzyme panel

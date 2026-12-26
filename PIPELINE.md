@@ -45,7 +45,7 @@ flowchart TD
   D14 --> D15[15 direct diet interactions]
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
-  D15 --> REVISED[Figure 6F and 6H]
+  D15 --> REVISED[Figure 7F and 7H]
   D16 --> REVISED
   W03 -->|6D display order| REVISED
   D16 --> LAYOUT[Two alternative anchor layouts]
@@ -58,7 +58,7 @@ flowchart TD
   W04 --> MOON[Optional MOON and PKN extension]
   MOON --> MS[Figure S15B, S16C and Table S17 replay]
   W03 -->|S15B lipid colour| MS
-  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 4B]
+  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 5B]
 ```
 
 Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
@@ -176,7 +176,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/diet_dir
 
 Adjacent parent provenance is required. Defaults15/16 point to the approved release, not whichever fresh sibling directory was most recently written. Ignored `.rds` caches are absent in a public checkout and must be regenerated or restored before cache-consuming modes. Workflow16 `--models-only` still performs its full numerical/resampling stage;14/15/16 have no `--validate-only` option.
 
-Render revised Figure 6F and 6H from the saved tables in the fresh 15 and 16 runs.
+Render revised Figure 7F and 7H from the saved tables in the fresh 15 and 16 runs.
 The class order defaults to the shipped Workflow 03 table.
 
 ```sh
@@ -214,7 +214,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --
 ```
 
 Use `--input-root=PATH` to read another manuscript-shaped result tree.
-Figure 3A uses `rhdf5` or a Python environment with `h5py`. Each run records
+Figure 4A uses `rhdf5` or a Python environment with `h5py`. Each run records
 its panel sources, upstream result files and their hashes. See the
 [saved-panel workflow plan](docs/workflow_plans/saved_manuscript_panels.md).
 
@@ -374,7 +374,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
 
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md) segments one
 Cyp2e1/Cyp2f2 RNA FISH section from each of 17 csb177 mice into pericentral and
-periportal tissue and renders Figure 4B. The segmentation does not depend on
+periportal tissue and renders Figure 5B. The segmentation does not depend on
 staining intensity. A full run reads the raw slides from the analysis share and
 uses one LSF job per slide. Without the images, `--from-segmentation` re-runs the
 statistics and figures from the published label maps. Use that mode to produce the
@@ -396,7 +396,7 @@ Figure S20A.
 ### Hormone replacement and zonation
 
 [Workflow 33](docs/workflow_plans/33_gdx_hormone_zonation.md) tests whether testosterone or estradiol restores the sex bias of
-zonation after gonadectomy (Figures 5G and 5H) and the gonadal regulatory programme (Figure S8E). It runs from tracked
+zonation after gonadectomy (Figures 6G and 6H) and the gonadal regulatory programme (Figure S8E). It runs from tracked
 pseudobulk counts in about 3 minutes.
 
 ```sh
@@ -407,7 +407,7 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
 zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
-sex, one tissue-microarray core each) gives Figure 4H, S23E and Table S26;
+sex, one tissue-microarray core each) gives Figure 5H, S23E and Table S26;
 Experiment 2 (one whole section per sex) gives the whole-section images S23C–D, S22A
 and S23A; S23B compares the two. It reads only the derived tables in `data/maldi_msi/`
 and checks every statistic against the collaborator's notebook tables.
@@ -436,7 +436,7 @@ Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
 every input. Workflow 19 supplies only Figure S14B from the phenotype cohort, so
-Workflow 23 alone supplies Figure 4B. Use fresh 6B–D and 6E exports because the previous network replay claimed
+Workflow 23 alone supplies Figure 5B. Use fresh 6B–D and 6E exports because the previous network replay claimed
 the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
 and FISH handoff without the original runs, stage the reviewed panels with
@@ -585,7 +585,7 @@ pending data in `docs/manuscript_index.json`) become labelled grey
 placeholders. `assembly.csv` records each placement, scale and source hash.
 The catalog refresh keeps this folder; rerun the report after panels change.
 
-The page follows the six main figures rather than a paper size, measured from
+The page follows the seven main figures rather than a paper size, measured from
 `FCGL_Fig1.ai` ... `FCGL_Fig6.ai` on 24 December 2026: it is as wide as their
 artboard (612 pt) with their median 6 mm margin, and it grows downwards instead
 of scaling the panels down to a fixed height, so a supplementary panel and a
@@ -602,7 +602,7 @@ It needs `pypdf` and `reportlab`, at the versions in
 
 ### Full main figures
 
-The six main figures are assembled the same way, but they are not free to
+The seven main figures are assembled the same way, but they are not free to
 choose a layout: James has already made them in `FCGL_Fig1.ai` ...
 `FCGL_Fig6.ai`, so the report borrows their geometry and redraws the content
 from the repository. Every position, scale and panel letter comes from

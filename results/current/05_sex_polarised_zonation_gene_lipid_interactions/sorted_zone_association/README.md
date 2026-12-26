@@ -36,7 +36,7 @@
 > `docs/manuscript_index.json`, in no row of `results/current_panels.md` and in
 > no supplementary table, and no manuscript or letter sentence quotes it.
 
-Does the zone inferred for a lipid from its Figure 5C partner genes match the
+Does the zone inferred for a lipid from its Figure 6C partner genes match the
 zone measured in magnetically sorted pericentral/periportal hepatocytes? It does
 not. 34.6% of the 107 sex-polarised zonation genes with matched partner lipids
 have most partners enriched in the gene's own zone, against 40.3% expected by

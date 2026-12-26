@@ -1,10 +1,10 @@
-# Figure 6A paired-dot alternative. Source the common layout helpers first.
+# Figure 7A paired-dot alternative. Source the common layout helpers first.
 # This module creates plot objects only; it does not fit models or export files.
 cf6a_dots <- function(d) {
   required <- c("gene", "context", "sex", "zone", "selection", "display_rank",
                 "effect_female_SD", "effect_female_WD", "effect_male_SD", "effect_male_WD",
                 "threeway_q", "direct_supported")
-  if (length(setdiff(required, names(d)))) stop("Missing Figure 6A dot-layout fields.")
+  if (length(setdiff(required, names(d)))) stop("Missing Figure 7A dot-layout fields.")
   if (!exists("cf6a_long", mode = "function") || !exists("cf6a_theme", mode = "function"))
     stop("Source scripts/core/cf453_figure6a_layouts.R before calling cf6a_dots().")
   contexts <- c("female_PP", "male_PP", "female_PC", "male_PC")

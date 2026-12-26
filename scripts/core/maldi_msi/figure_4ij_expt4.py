@@ -1,4 +1,4 @@
-"""Figure 4I-J: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
+"""Figure 5I-J: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
 Row 1 of each panel is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light
 zone colour of each sex (Figure 4 colours), added on black. Rows 2-3 are RMS-normalised lipid images in an inverted grey
@@ -34,12 +34,12 @@ import matplotlib.pyplot as plt
 import matplotlib.patheffects as patheffects
 
 NPZ, OUT = sys.argv[1:3]
-COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
+COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 5)
 SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-PANELS = {"Figure4I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure4J": ["PI 36:2", "PI 40:6"]}
-CAPTION = {"Figure4I": "SEX AND ZONATION BIAS", "Figure4J": "SEX-DEPENDENT ZONATION BIAS"}   # as in the legend; PI 40:6 is pericentral in females only
+PANELS = {"Figure5I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5J": ["PI 36:2", "PI 40:6"]}
+CAPTION = {"Figure5I": "SEX AND ZONATION BIAS", "Figure5J": "SEX-DEPENDENT ZONATION BIAS"}   # as in the legend; PI 40:6 is pericentral in females only
 PAGE_W, PAGE_H = 183, 286      # points
 # Printed type is drawn type: the page is in points and FCGL_Fig4.ai links it at 100%. The gene labels on the FISH
 # tiles were 5 pt and the row labels 6 pt, both under the paper's 7-9 pt floor (MSP_TEXT_PT in
@@ -96,7 +96,7 @@ def lipid_tile(core, name):
 def frame_on_pixels(panel):
     """The artwork's frame, each side moved by under half a pixel so that its stroke covers whole pixels."""
     with open(LAYOUT, encoding="utf-8", newline="") as f:
-        place, = [r for r in csv.DictReader(f) if r["file"] == f"Figure4/{panel}.pdf"]
+        place, = [r for r in csv.DictReader(f) if r["file"] == f"Figure5/{panel}.pdf"]
     pixel = 72 / PNG_DPI
     half = FRAME_PX * pixel / 2
     sides = []

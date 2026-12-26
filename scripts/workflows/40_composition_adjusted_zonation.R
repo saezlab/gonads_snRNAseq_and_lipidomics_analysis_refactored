@@ -47,7 +47,7 @@
 #    gene set if its largest |correlation| with any gene of that set reaches
 #    0.65, exactly as the published rule, except that the correlation becomes a
 #    partial correlation adjusting for the same per-animal pericentral fraction.
-#    Figure 5C's class proportions are then rebuilt from the adjusted
+#    Figure 6C's class proportions are then rebuilt from the adjusted
 #    assignments. The lipid gonad bias is NOT recomputed: it is a bulk lipid
 #    measurement and carries no nuclear composition.
 #
@@ -65,7 +65,7 @@
 #    to composition if BOTH:
 #      (i)  at least 70% of the 173 published genes are reselected from the
 #           adjusted t table at the published threshold; and
-#      (ii) the Figure 5C class proportions rank-correlate with the published
+#      (ii) the Figure 6C class proportions rank-correlate with the published
 #           ones at Spearman rho >= 0.8.
 #    If only one holds, the result is reported as mixed. No threshold is revised
 #    after the numbers are seen.
@@ -128,7 +128,7 @@ need(P_TTAB, "published zonation t table, for the reproduction check")
 need(P_T13, "the 173 published sex-polarised zonation genes")
 need(P_THR, "published optimal-threshold metrics, for the published threshold")
 need(P_BIN, "published lipid category matrix, for the gonad bias of each lipid")
-need(P_5C, "published Figure 5C proportions")
+need(P_5C, "published Figure 6C proportions")
 need(P_COMP, "per-mouse pericentral fraction, the covariate")
 need(P_NUC, "per-nucleus continuous zonation score, 280,620 nuclei")
 need(P_LIP, "cleaned FCG lipid table")
@@ -415,9 +415,9 @@ p5 <- p5[order(p5$lipid_class, p5$gonad_bias, p5$zonation), ]
 w(p5, "figure5c_proportions.csv")
 rho <- stats::cor(p5$proportion_published, p5$proportion_adjusted, method = "spearman")
 pear <- stats::cor(p5$proportion_published, p5$proportion_adjusted)
-cat(sprintf("Figure 5C proportions, published vs adjusted: Spearman rho = %.3f, Pearson r = %.3f, %d cells\n",
+cat(sprintf("Figure 6C proportions, published vs adjusted: Spearman rho = %.3f, Pearson r = %.3f, %d cells\n",
             rho, pear, nrow(p5)))
-record("4_lipids", "Spearman rho of Figure 5C proportions, published vs adjusted", rho,
+record("4_lipids", "Spearman rho of Figure 6C proportions, published vs adjusted", rho,
        sprintf("%d class x bias x zonation cells; Pearson r = %.3f", nrow(p5), pear))
 
 # ------------------------------------------- 5. the continuous cut point
@@ -469,7 +469,7 @@ sel_df <- do.call(rbind, sel_rows)
 sel_df$verdict <- c(NA_character_, verdict)
 print(sel_df)
 w(sel_df, "gene_selection.csv")
-cat(sprintf("\nDECISION RULE: %.1f%% of the %d published kept (needs >= %.0f%%) and Figure 5C rho = %.3f (needs >= %.2f)\n",
+cat(sprintf("\nDECISION RULE: %.1f%% of the %d published kept (needs >= %.0f%%) and Figure 6C rho = %.3f (needs >= %.2f)\n",
             100 * frac_kept, nrow(t13), 100 * SURVIVE_MIN, rho, RHO_MIN))
 cat(sprintf("VERDICT: %s\n", verdict))
 record("verdict", sprintf("fraction of the %d published genes kept", nrow(t13)), frac_kept,
@@ -496,7 +496,7 @@ p2 <- ggplot(p5, aes(proportion_published, proportion_adjusted)) +
   geom_abline(slope = 1, intercept = 0, linewidth = 0.25, colour = "grey60") +
   geom_point(size = 0.7, alpha = 0.6, colour = "#2b5d8a") +
   labs(x = "published proportion", y = "composition-adjusted proportion",
-       title = sprintf("Figure 5C cells (Spearman rho = %.3f)", rho)) + msp
+       title = sprintf("Figure 6C cells (Spearman rho = %.3f)", rho)) + msp
 
 set.seed(1)
 nsub <- nuc[sample(nrow(nuc), min(40000L, nrow(nuc))), ]

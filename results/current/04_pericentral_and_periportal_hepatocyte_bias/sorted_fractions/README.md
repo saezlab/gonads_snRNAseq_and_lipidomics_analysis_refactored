@@ -13,7 +13,7 @@ The rerun is byte-identical to the 9 December run behind the promoted
 - `FigureS22D_lipid_relative_fits.csv`, `FigureS22D_lipid_samples.csv`: the
   lipidome-wide relative-abundance fits and the sample table.
 - `FigureS22D_inferred_zone_summary.csv`, `_per_gene`, `_per_edge`, `_per_lipid`:
-  inferred (Figure 5) vs measured (sorted) zone agreement with permutation
+  inferred (Figure 6) vs measured (sorted) zone agreement with permutation
   nulls; 37 of 107 genes agree (34.6%; null 40.2%, p = 0.37).
 - `FigureS22D_sorted_lipidome_zonation.csv`, `FigureS22D_sorted_lipidome_ledger.csv`:
   the cleaned two-mode sorted lipidome (774 lipids) with per-sex PC − PP, and
@@ -65,7 +65,7 @@ and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS22
 ## Figure S22F: N-acyl chain axis inside each zone
 
 Workflow 19 `--cohort=sorted --panels=S22F` (`scripts/reports/cohort_panels_sorted_chain.R`), on the
-tracked curated exports and the FCG curve of Figures 3H and S12C
+tracked curated exports and the FCG curve of Figures 4H and S12C
 (`fcg_sex_effect_by_nacyl_chain.csv`). Panel: `results/figure_panels/FigureS22/FigureS22F.pdf`.
 Profiles are the sample-median-centred log2 raw areas of the S22D lipid fits, both ion modes, reduced
 to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male minus female.

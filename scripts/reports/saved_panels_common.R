@@ -116,7 +116,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   data <- data[order(data$display_group != "Other"), ]
   y_limit <- max(threshold, data$plot_logp) * if (first_submission) 1 else 1.16
   # Plain text with a true minus, as the first submission set it: figure_s1.R gave S1B "-log10(p)" and
-  # the 18 December style pass gave Figure 6F "\u2212log10(BH q)" (cf453_revised_figure6_plots.R). Until
+  # the 18 December style pass gave Figure 7F "\u2212log10(BH q)" (cf453_revised_figure6_plots.R). Until
   # 24 December 2026 this was plotmath, which cost twice over: R draws a plotmath subscript at 0.7 em, so
   # the "10" of an 8 pt title printed at 5.6 pt, under the paper's 7 pt floor, and it stretches the
   # delimiters to enclose their content, so the two brackets printed at 10 pt, over the 9 pt ceiling.

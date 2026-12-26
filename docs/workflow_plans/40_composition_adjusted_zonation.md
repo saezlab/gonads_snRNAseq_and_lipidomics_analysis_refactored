@@ -32,7 +32,7 @@ afterwards is the covariate.
    to the adjusted t table. All five composition scores in the tracked per-mouse
    table are run.
 2. **(b)** The gene-lipid step is rerun with the correlation replaced by a
-   partial correlation on the same covariate, and Figure 5C's class proportions
+   partial correlation on the same covariate, and Figure 6C's class proportions
    are rebuilt from the adjusted assignments. The lipid gonad bias is not
    recomputed: a bulk lipid measurement carries no nuclear composition.
 3. **(c)** The continuous zonation score of the tracked per-nucleus table is used
@@ -42,7 +42,7 @@ afterwards is the covariate.
 
 The published sex-by-zone calls are robust to composition if **both** at least
 70% of the 173 published genes are reselected at the published threshold **and**
-the Figure 5C class proportions rank-correlate with the published ones at
+the Figure 6C class proportions rank-correlate with the published ones at
 Spearman rho >= 0.80. One of the two gives "mixed".
 
 The verified run returns 99.4% and rho = 0.676, so: **mixed**.
@@ -74,7 +74,7 @@ any published number.
 ## Inputs
 
 All tracked: the zone matrix and its metadata, the published t table, Table S13,
-the optimal-threshold metrics, the published lipid category matrix and Figure 5C
+the optimal-threshold metrics, the published lipid category matrix and Figure 6C
 proportions, the per-mouse composition table, the per-nucleus zonation scores and
 the cleaned lipid table.
 
@@ -82,6 +82,6 @@ the cleaned lipid table.
 
 Written to `results/revision_controls/task06_composition_adjusted_zonation`: the
 reproduction check, the adjusted t table, the gene selection and membership
-changes, the composition sensitivity, the per-lipid assignments and Figure 5C
+changes, the composition sensitivity, the per-lipid assignments and Figure 6C
 proportions, the continuous cut point, one tidy statistics table and a
 three-panel PDF.

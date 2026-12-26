@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures 6G, S25C, S25D, S25F and S25G: do sex differences grow or shrink on Western diet, in which lipid classes and
+# Figures 7G, S25C, S25D, S25F and S25G: do sex differences grow or shrink on Western diet, in which lipid classes and
 # sphingolipid chain lengths, and does body weight explain them?
 #
 # 6G. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
@@ -20,7 +20,7 @@
 # Intervals: 95% percentile bootstrap over mice within sex and diet.
 # S25C. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
 #   sensitivity check and not a better estimate.
-# S25F. The N-acyl chain axis of Figures 3H and S12C on each diet: median limma t (Workflow 15 contrasts sex_SD and
+# S25F. The N-acyl chain axis of Figures 4H and S12C on each diet: median limma t (Workflow 15 contrasts sex_SD and
 #   sex_WD) of the chain-resolved sphingolipids of each N-acyl chain length (scripts/core/n_acyl_chain.R; lengths with
 #   at least three species). The test is the one of S25D with the species of a chain length in place of the lipids
 #   of a class: mean male-minus-female log2 difference on each diet and its diet x sex term, BH over the chain lengths.
@@ -315,7 +315,7 @@ sbd_analysis <- function(paths) {
     sbd_enzymes(paths))
 }
 
-# Colours of Figure 6F: blue, higher in males; red, higher in females. Open points SD, filled points WD, as in 6H.
+# Colours of Figure 7F: blue, higher in males; red, higher in females. Open points SD, filled points WD, as in 6H.
 sbd_sex_colours <- function() stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("female", "male"))
 sbd_points <- function(d, x_SD, x_WD, ...) {
   rbind(data.frame(x = x_SD, y = d$SD, low = d$SD_low, high = d$SD_high, diet = "SD", ...),
@@ -344,7 +344,7 @@ sbd_panel_6g <- function(result) {
   sets <- c("Genes, pericentral", "Genes, periportal", "Lipids")
   palette <- sbd_zone_colours()
   shown <- result$main[match(sets, result$main$set), ]
-  stopifnot("Figure 6G is missing one of its three measurements" = !anyNA(shown$set))
+  stopifnot("Figure 7G is missing one of its three measurements" = !anyNA(shown$set))
   main <- result$main[result$main$set %in% sets & result$main$quantity != "half the gap", ]
   main$sex <- ifelse(main$quantity == "FCG male-biased", "male", "female")
   points <- sbd_points(main, "SD", "WD", set = factor(main$set, sets), sex = main$sex)
@@ -363,7 +363,7 @@ sbd_panel_6g <- function(result) {
     format(tests$features, big.mark = ",", trim = TRUE),
     c("genes", "genes", "lipids")[match(tests$set, sets)]), as.character(tests$set))
   range <- c(-1.05, 1.5)
-  stopifnot("A value of Figure 6G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
+  stopifnot("A value of Figure 7G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
   # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
   # biased and female biased"). The red and blue are now carried by the legend, as they are in 6H and 6J.
   # The open-for-SD, filled-for-WD key, moved here from Figure 6A on 24 December 2026 (James: "move the
@@ -441,7 +441,7 @@ sbd_panel_s19c <- function(result) {
       legend.box.spacing = grid::unit(1, "mm"), legend.key.spacing.y = grid::unit(.3, "mm"))
 }
 
-# S25F in the form of Figures 3H and S12C: median t of the species of each N-acyl chain length, red where the species
+# S25F in the form of Figures 4H and S12C: median t of the species of each N-acyl chain length, red where the species
 # are higher in females and blue where they are higher in males; SD open and WD filled, as in S25D. Stars mark the
 # chain lengths whose mean sex difference changes with diet (diet x sex term, BH q <= 0.05 over the chain lengths).
 sbd_panel_s25f <- function(result) {
@@ -485,7 +485,7 @@ sbd_p_label <- function(p) {
   sprintf('italic(p) == "%s"', text)
 }
 
-# S25G in the box format of Figures 6B, 6C and 6E: one facet for each sex, standard against Western diet, one point
+# S25G in the box format of Figures 7B, 7C and 7E: one facet for each sex, standard against Western diet, one point
 # per mouse. The p value above each pair is the diet effect in that sex in the Workflow 14 gene model.
 sbd_panel_s25g <- function(result, gene = "Cers6") {
   points <- result$enzyme_expression[result$enzyme_expression$gene == gene, ]
@@ -523,7 +523,7 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   # 232 x 130 pt since 24 December 2026, when the gene plot was drawn once for each zone and needed a third
   # panel's width. The row keeps the 572 pt it already had: 6H gives back the 60 pt (400 -> 340 pt).
-  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure6G"),
+  manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"),
     msp_page_mm(232), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
@@ -534,7 +534,7 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 6G, Figure S25C, Figure S25D, Figure S25F, Figure S25G and their tables to ", output)
+  message("Wrote Figure 7G, Figure S25C, Figure S25D, Figure S25F, Figure S25G and their tables to ", output)
   invisible(result)
 }
 

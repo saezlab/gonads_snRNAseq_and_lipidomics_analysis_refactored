@@ -1,10 +1,10 @@
 # Loading of the applied ceramides in the CSB335 primary-hepatocyte treatment, per well.
 #
-# Added 24 December 2026 for the right-hand half of Figure 3E (James: "we can get rid of teh
+# Added 24 December 2026 for the right-hand half of Figure 4E (James: "we can get rid of teh
 # Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading"), and
-# its own panel, Figure 3F, from the evening of the same day ("please split E into E+F and
-# renumber everything accordingly"). Figure 3D describes two perturbations, an siRNA transfection
-# and a lipid treatment, and Figures 3E and 3F show that each one landed: the knockdown took the
+# its own panel, Figure 4F, from the evening of the same day ("please split E into E+F and
+# renumber everything accordingly"). Figure 4D describes two perturbations, an siRNA transfection
+# and a lipid treatment, and Figures 4E and 4F show that each one landed: the knockdown took the
 # transcript down, and the applied ceramide went in.
 #
 # From 25 December 2026 the panel shows the WHOLE applied ceramide ladder rather than the C22:0
@@ -40,7 +40,7 @@ LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0
 LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv")
 
-# Figure 3F is drawn at the size of the slot it occupies, so that it goes in at 100% and its type
+# Figure 4F is drawn at the size of the slot it occupies, so that it goes in at 100% and its type
 # prints at the size it is set in. FCGL_Fig3.ai scaled this link to 94.8628%
 # (results/figure_panels/main_figure_layout.csv, measured 25 December 2026), which printed 7 pt
 # type at 6.64 pt and broke James's rule of 25 December 2026, "the key is to have >7pt font and
@@ -58,7 +58,7 @@ LOADING_PAGE_WIDTH_MM <- 32.81   # 93.0047 pt -> a 93 pt page
 LOADING_PAGE_HEIGHT_MM <- 39.87  # 113.0173 pt -> a 113 pt page
 # The page has to stay the slot FCGL_Fig3.ai gives this panel, to the point cairo can write, or the
 # assembled Figure 3 silently drifts away from the artwork.
-stopifnot("Figure 3F's page is no longer the 92.9655 x 112.8867 pt slot it is placed in" =
+stopifnot("Figure 4F's page is no longer the 92.9655 x 112.8867 pt slot it is placed in" =
   all(abs(floor(c(LOADING_PAGE_WIDTH_MM, LOADING_PAGE_HEIGHT_MM) / 25.4 * 72) -
     c(98, 119) * 0.948628) < 0.5))
 # Drawn plot height: the page less msp_theme()'s 2 mm top and bottom margins, the x-axis tick
@@ -98,7 +98,7 @@ loading_spread <- function(y, gap) {
   out
 }
 
-# Figure 3F. One trace per applied ceramide, from the four vehicle wells to the four wells of that
+# Figure 4F. One trace per applied ceramide, from the four vehicle wells to the four wells of that
 # ceramide's own arm, each trace on a band of its own 95% confidence interval.
 #
 # The y axis is log10 abundance as a percentage of the total ion current. "Abundance" is what James
@@ -111,7 +111,7 @@ loading_spread <- function(y, gap) {
 # 23.8-fold against 39.8-fold. On a log axis the height a trace climbs IS its fold change, so
 # C18:0 is visibly the steepest and the panel can be read without a number on it. This supersedes
 # "pls can you format F exactly as in E" (25 December 2026), which was asked of a box panel drawn
-# beside Figure 3E's box panel; the chart type has changed under it.
+# beside Figure 4E's box panel; the chart type has changed under it.
 #
 # Per cent rather than Figure S14C's ppm of the same delivery: ppm puts "100,000" under the top
 # tick, and at 6.4 pt that one label is 22 pt of an 85 pt page, which leaves the two x-axis labels
@@ -184,7 +184,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
       all(table(well$treatment) == 4L), !anyNA(well$pct), all(well$pct > 0))
     well$chain <- factor(chain_label[i], levels = chain_label)
     well$species <- unname(arms[i])
-    # "Ctrl" and "+Cer" are Figure 3E's own group names, kept from the box panel this replaces:
+    # "Ctrl" and "+Cer" are Figure 4E's own group names, kept from the box panel this replaces:
     # "+Cer" names a manipulation as "KD" does, where a bare "Cer" would name a lipid class
     # (James, 25 December 2026: "come up with a better Cer group name than Cer... analogous to KD").
     well$group <- factor(ifelse(well$treatment == "VO", "Ctrl", label), levels = c("Ctrl", label))
@@ -236,15 +236,15 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   # instead of drawing a trace off the page: the wells run from 0.055% to 10.3% of the TIC today.
   limits <- c(.04, 15)
   breaks <- c(.1, 1, 10)
-  stopifnot("A well of Figure 3F lies outside its axis" =
+  stopifnot("A well of Figure 4F lies outside its axis" =
     all(points$pct > limits[1L] & points$pct < limits[2L]),
-    "Figure 3F's axis no longer contains its breaks" =
+    "Figure 4F's axis no longer contains its breaks" =
       all(breaks > limits[1L] & breaks < limits[2L]),
     # The band reaches further than the wells it summarises, so it needs a check of its own: its
     # lowest edge today is C18:0's vehicle interval at 0.048% against the 0.04% floor, 1.2 mm of
     # clearance. ggplot2 drops a ribbon that leaves the scale limits rather than clipping it, so a
     # future change to the lipidome has to fail here instead of silently losing a band.
-    "A Figure 3F confidence band lies outside its axis" =
+    "A Figure 4F confidence band lies outside its axis" =
       all(band$ci_low > limits[1L] & band$ci_high < limits[2L]))
 
   # The chain labels sit beside the treated end of their own trace. Four traces end within 0.56 of
@@ -256,11 +256,11 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   decades <- log10(limits[2L] / limits[1L])
   gap <- (7.6 / 72 * 25.4) / LOADING_PLOT_HEIGHT_MM * decades
   label_y <- 10^loading_spread(log10(treated$pct), gap)
-  stopifnot("A Figure 3F chain label lies outside its axis" =
+  stopifnot("A Figure 4F chain label lies outside its axis" =
     all(label_y > limits[1L] & label_y < limits[2L]))
   # LOADING_LABEL_MARGIN_MM is measured on three Arial glyphs at 7 pt; a longer label would run off
   # the page instead of merely overhanging the axis, so fail rather than draw it.
-  stopifnot("A Figure 3F chain label is wider than the right margin reserved for it" =
+  stopifnot("A Figure 4F chain label is wider than the right margin reserved for it" =
     all(nchar(chain_label) <= 3L))
   moved <- abs(log10(label_y) - log10(treated$pct)) > .55 * gap
   leaders <- data.frame(chain = treated$chain, y = treated$pct, yend = label_y)[moved, , drop = FALSE]

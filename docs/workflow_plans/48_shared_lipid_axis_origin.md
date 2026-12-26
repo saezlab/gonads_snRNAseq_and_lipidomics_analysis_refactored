@@ -9,7 +9,7 @@ zonation networks, and the Mtmr11 network is moved at least as hard by si-Cyp2d9
 biology, three technical explanations have to be excluded, and the "131 of 173"
 figure needs a null it has never had.
 
-Supporting role: Reviewer 2 point 5 and the Figure 5F / S17 knockdown claims. This
+Supporting role: Reviewer 2 point 5 and the Figure 6F / S17 knockdown claims. This
 workflow produces no manuscript panel; it is a revision control, like 35–47.
 
 ## Inputs

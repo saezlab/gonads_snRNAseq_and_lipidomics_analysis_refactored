@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# Workflow 29: is the gonadal pericentral shift (Figure 4A) driven by sex-biased
+# Workflow 29: is the gonadal pericentral shift (Figure 5A) driven by sex-biased
 # zonation markers? Rescores every FCG hepatocyte nucleus with marker sets that
-# exclude sex-biased markers and repeats the Figure 4A / Table S22 composition
+# exclude sex-biased markers and repeats the Figure 5A / Table S22 composition
 # tests (reviewer response: "22 non-sex-biased markers, 19 after the detection
 # filter, 6 pericentral and 13 periportal; 0.43 vs 0.39, p = 0.32; 0.53 vs 0.52,
 # p = 0.91").
@@ -32,7 +32,7 @@
 # See docs/workflow_plans/29_zonation_sex_neutral_markers.md.
 #
 # Second step: --chromosomal-sex (Figure S19D)
-#   Figure 4A reports the pericentral shift against gonadal sex only. In a Four Core
+#   Figure 5A reports the pericentral shift against gonadal sex only. In a Four Core
 #   Genotypes cohort the same composition can be read against chromosomal sex, and until
 #   24 December 2026 no such test was saved anywhere in the repository. This step tests it,
 #   from the tracked per-mouse composition this workflow writes plus the allosome column of
@@ -49,14 +49,14 @@
 #   with the two chromosome simple effects added because chromosome is the term in question.
 #   Every score and every normalisation is tested (pc_all, pp_all, pc_assigned, assignable),
 #   and the marginal Wilcoxon of each main effect is reported beside the model, because
-#   Figure 4A quotes a Wilcoxon; the gonadal ones must reproduce rescore_summary.csv exactly
+#   Figure 5A quotes a Wilcoxon; the gonadal ones must reproduce rescore_summary.csv exactly
 #   and the run stops if they do not.
 #   The cells hold 10-11 mice, so a null here is a weak null: detectable_effect_80pct gives
 #   the effect each contrast could have found at 80% power, and the confidence interval says
 #   what the data exclude. Rerun this step after any rerun of the heavy step above.
 #
 # Third step: --nuclear-ploidy (Figure S19E)
-#   Figure 4A counts nuclei. Goldfarb et al. 2022 point out that binucleated hepatocytes are
+#   Figure 5A counts nuclei. Goldfarb et al. 2022 point out that binucleated hepatocytes are
 #   more common in female liver and would be counted twice, so a female excess of pericentral
 #   nuclei could reflect ploidy rather than zonation. That needs 2n nuclei to be the more
 #   pericentral ones. This step tests it in nuclei sorted by DNA content into 2n and 4n
@@ -104,10 +104,10 @@ ZN_METRICS <- c(pc_all = "Pericentral fraction of all hepatocyte nuclei",
   pp_all = "Periportal fraction of all hepatocyte nuclei",
   pc_assigned = "Pericentral fraction of assigned nuclei",
   assignable = "Assignable fraction of hepatocyte nuclei")
-# Drawn in Figure S19D: the measure Figure 4A leads with, under the published score and
+# Drawn in Figure S19D: the measure Figure 5A leads with, under the published score and
 # under the primary sex-neutral score. The rest stay in the table.
 ZN_PANEL_METRIC <- "pc_all"
-ZN_PANEL_SCORES <- c(published30 = "Published markers (Figure 4A)",
+ZN_PANEL_SCORES <- c(published30 = "Published markers (Figure 5A)",
   neutralWF02_filtered = "Sex-neutral markers")
 
 # --nuclear-ploidy reads only tracked files.
@@ -743,7 +743,7 @@ run_zonation_sex_neutral <- function(args = commandArgs(TRUE)) {
     stats::cor(scores$published30, scores[[s]], use = "complete.obs"), numeric(1))
   rownames(summary_df) <- NULL
 
-  # Values cited in the manuscript (Figure 4A) and the reviewer response.
+  # Values cited in the manuscript (Figure 5A) and the reviewer response.
   pub <- summary_df[summary_df$score == "published30", ]
   neu <- summary_df[summary_df$score == "neutralWF02_filtered", ]
   stopifnot(signif(pub$p_pc_all, 2) == 1.1e-6,

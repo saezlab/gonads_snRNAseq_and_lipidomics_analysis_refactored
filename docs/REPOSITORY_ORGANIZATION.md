@@ -27,7 +27,7 @@ On 20 November 2026, the verified current results were published under
 [the six Results sections](../results/README.md). The 16 November release remains
 the scientific baseline. The [promotion ledger](provenance/result_layout_20261120.csv)
 records each published path, original path, size and SHA-256. It also identifies
-the verified replay additions and the two Figure 5C tables exported with only
+the verified replay additions and the two Figure 6C tables exported with only
 the current rows. Preserved scientific files were copied byte for byte.
 
 The previous flat results, including the complete 16 November bundle, were
@@ -67,7 +67,7 @@ Its code and section metadata are byte-identical copies of the original analysis
 folder. Its published results under
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
 from a verified rerun in this repository. That run's panel replaced the six-core
-Figure 4B formerly rendered by Workflow 19. The superseded intensity-dependent
+Figure 5B formerly rendered by Workflow 19. The superseded intensity-dependent
 readouts are archived in
 [`miscellaneous/older_code/gdx_rna_fish_superseded_20261209/`](../miscellaneous/older_code/gdx_rna_fish_superseded_20261209/README.md).
 The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each
@@ -128,7 +128,7 @@ now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
 permutation for the 173 sex-polarised zonation genes; its run is in
 `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
-[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 4A
+[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 5A
 hepatocyte zones without sex-biased markers; its run is in
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section

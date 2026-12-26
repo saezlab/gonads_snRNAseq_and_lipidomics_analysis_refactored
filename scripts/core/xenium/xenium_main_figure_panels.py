@@ -1,4 +1,4 @@
-"""Figures 2G, 4E and 4F: Xenium Explorer exports placed as in the artwork.
+"""Figures 2G, 5E and 5F: Xenium Explorer exports placed as in the artwork.
 
   python -s scripts/core/xenium/xenium_main_figure_panels.py                 writes the canonical panels
   python -s scripts/core/xenium/xenium_main_figure_panels.py --output=DIR    writes panels and log to DIR
@@ -40,8 +40,8 @@ TILES = pd.read_csv(DATA / "main_figure_tiles.csv")
 BAR_UM = 50
 RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # left, bottom, right, top on the artboard. The page of each panel is exactly this region.
-PAGES = {"Figure2G": (262.9, 240.7, 597.1, 417.0), "Figure4E": (224.0, 369.9, 392.2, 536.0),
-         "Figure4F": (422.6, 369.9, 590.8, 536.0)}
+PAGES = {"Figure2G": (262.9, 240.7, 597.1, 417.0), "Figure5E": (224.0, 369.9, 392.2, 536.0),
+         "Figure5F": (422.6, 369.9, 590.8, 536.0)}
 
 # Closed Bezier outlines: start point, then three control points per segment relative to it.
 CV_2G_F = [(-5.284, 8.392, -13.14, 12.945, -17.548, 10.17), (-21.956, 7.394, -21.246, -1.658, -15.962, -10.05),
@@ -94,7 +94,7 @@ V = 7.3424                                      # pt, vessel labels of 4E and 4F
 SPACE = 0.278 * V                               # an Arial space
 def stacked(x, y, dx):                          # the two letters of a narrow vessel stand one above the other
     return (x, y), (x + dx, y - V)
-G4 = {"Figure4E": dict(gene="Cyp2c38", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
+G4 = {"Figure5E": dict(gene="Cyp2c38", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
         female=((239.6514, 448.0987, 151.4841, 73.4649), (387.3628, 453.2116),
                 [("CV", (279.7892, 474.9215), CV_4_F, 2.018), ("PT", (358.7009, 490.4718), PT_4_F, 2.014)]),
         male=((239.5450, 370.1123, 151.5082, 73.6002), (387.3628, 374.6069),
@@ -102,7 +102,7 @@ G4 = {"Figure4E": dict(gene="Cyp2c38", title=(296.8335, 527.0117), colours=((.74
         frames=((239.654, 448.099), (239.654, 370.195)), symbols=((230.9896, 490.1612), (229.8524, 407.2205)),
         labels=[*zip("CV", stacked(271.6621, 473.8437, 4 * SPACE - .528 * V)), *zip("PT", stacked(351.6562, 491.8145, .028 * V)),
                 ("PT", (377.2861, 409.4238)), ("CV", (245.9541, 400.5957))]),
-      "Figure4F": dict(gene="C9", title=(508.1567, 527.0117), colours=((1, .412, .412), (.482, .655, 1)),
+      "Figure5F": dict(gene="C9", title=(508.1567, 527.0117), colours=((1, .412, .412), (.482, .655, 1)),
         female=((438.1757, 448.1058, 151.4841, 73.4649), (586.3928, 453.2188),
                 [("CV", (478.6879, 474.9287), CV_4_F, 2.018), ("PT", (557.327, 490.479), PT_4_F, 2.014)]),
         male=((438.1993, 370.1195, 151.5082, 73.6002), (586.3928, 374.6141),
@@ -255,7 +255,7 @@ def check(transcripts):
                      "value": round(dot[px[:, 1], px[:, 0]].mean(), 4), "control": round(dot[shifted[:, 1], shifted[:, 0]].mean(), 4)})
         assert rows[-1]["value"] > 0.99, f"{r.export}: transcripts off the dots"
     rng = np.random.default_rng(42)
-    specs = [("2G", "Nipal1", G2["Nipal1"]), ("4E", "Cyp2c38", G4["Figure4E"])]          # one tile per field
+    specs = [("2G", "Nipal1", G2["Nipal1"]), ("5E", "Cyp2c38", G4["Figure5E"])]          # one tile per field
     for number, gene, g in specs:
         for sex in ("female", "male"):
             r, (box, _, vessels) = tile_row(number, gene, sex), g[sex]

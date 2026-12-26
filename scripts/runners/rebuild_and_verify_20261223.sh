@@ -50,7 +50,7 @@ steps() { cat <<'EOF'
   wf48      48_shared_lipid_axis_origin.R              -> revision_controls/task48
   wf07e     07_validation_experiments.R --enzyme-kd-only -> 03_*/enzyme_knockdown
   fig6stab  reports/cf453_gene_lipid_stability.R       -> 06_*/cf453_gene_lipid_stability
-  fig6rev   reports/cf453_revised_figure6.R            -> 06_* Figure 6F/6H
+  fig6rev   reports/cf453_revised_figure6.R            -> 06_* Figure 7F/7H
 EOF
 }
 ALL="wf28 wf32 wf34 c22 anchor valgenes wf47 wf19c453 reproc wf35 wf36 wf38 wf48 wf07e fig6stab fig6rev"

@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 3H, S10G, S10I, S10J and Figure S12C) ###
+### C22:0 ceramide chain specificity (Figure 4H, S10G, S10I, S10J and Figure S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -21,19 +21,19 @@
 #
 # Delivery specificity -- each applied ceramide rises in its own arm and nowhere else --
 # was the loading matrix drawn as Figure S10I until 25 December 2026. James dropped that
-# panel ("drop") once Figure 3F took on the delivery of all four applied ceramides in a
+# panel ("drop") once Figure 4F took on the delivery of all four applied ceramides in a
 # main figure. The matrix is still computed and written to
 # chain_specificity/tables/applied_species_loading_matrix.csv, and asserted on every run,
-# because the claim it carries now lives in Figure 3F's legend. Panels after it moved up
+# because the claim it carries now lives in Figure 4F's legend. Panels after it moved up
 # one letter: the hallmark GSEA is S10I and the lipidome panel S10J.
 #
 # 24 December 2026: the chain-length result returns to the main figures (James: "pls move
-# G to F, and add the Cer22 data as new G"), as Figure 3G that afternoon and as Figure 3H
-# from the evening, when he split the knockdown and the loading into Figures 3E and 3F
+# G to F, and add the Cer22 data as new G"), as Figure 4G that afternoon and as Figure 4H
+# from the evening, when he split the knockdown and the loading into Figures 4E and 4F
 # ("please split E into E+F and renumber everything accordingly"), and he named the design
 # he wanted: "there should be an older version of Fig3 from a few days ago with the
 # panels I am talking about - you can use that". That is commit d4553ec, 18 December,
-# "Reorganise Figure 3 around the C22 ceramide result", whose Figure 3G is the stacked
+# "Reorganise Figure 3 around the C22 ceramide result", whose Figure 4G is the stacked
 # panel restored below: the FCG sex effect by N-acyl chain length over the chain axis,
 # and under it, on the same axis, the number of genes each applied chain changed. The
 # geometry is recovered from that commit; every value is recomputed from the current
@@ -190,9 +190,9 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
 ## This was done knowing what it cost: those two arms were the delivery controls that
 ## carried the "delivery does not explain the response" claim. See the reply of 20 December
-## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3H from
+## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 4H from
 ## 24 December, with the 18 December design.
-## 24 December 2026: the chain-length panel is a main figure again (Figure 3H), drawn to
+## 24 December 2026: the chain-length panel is a main figure again (Figure 4H), drawn to
 ## the 18 December design, and that design plots the whole ceramide chain series. All four
 ## ceramide arms are back in the figure, which is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
@@ -336,9 +336,9 @@ manuscript_panel_graphics(p_3h, file.path(panel_main, "FigureS10G"), 49.6, 54)
 ## applied; everything off it is what that treatment did to the other applied species.
 ##
 ## This was Figure S10I until 25 December 2026, when James dropped the panel ("drop"),
-## because Figure 3F now draws the delivery of all four applied ceramides in a main
+## because Figure 4F now draws the delivery of all four applied ceramides in a main
 ## figure and supersedes it. The drawing is gone; the evidence is not. The specificity
-## claim the panel carried moves into Figure 3F's legend, and this table is what backs
+## claim the panel carried moves into Figure 4F's legend, and this table is what backs
 ## it, so it is written over every applied species and every arm rather than over the
 ## three arms the panel was restricted to. That restriction was James's, 20 December
 ## 2026 ("drop the Cyp2c38-associated lipids and LPS from 3F"), and it was about what
@@ -379,10 +379,10 @@ stopifnot(
   "The applied sphingomyelin no longer falls in the C22:0 ceramide arm" =
     nrow(sm_in_c22) == 1L && sm_in_c22$logFC < 0 && sm_in_c22$adj.P.Val < 0.05)
 
-## ---- Figure 3H: the sex-biased chain is the bioactive chain ----------------
+## ---- Figure 4H: the sex-biased chain is the bioactive chain ----------------
 ##
 ## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
-## ceramide result"), whose Figure 3G this is: the FCG sex effect by N-acyl chain length
+## ceramide result"), whose Figure 4G this is: the FCG sex effect by N-acyl chain length
 ## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
 ## applied chain changed in primary hepatocytes. James asked for that panel back by name
 ## on 24 December 2026 ("there should be an older version of Fig3 from a few days ago with
@@ -406,9 +406,9 @@ stopifnot(
 ## delivery_versus_response.csv, in Table S31 and in the run summary below.
 
 applied <- applied[order(applied$C), ]
-stopifnot("Figure 3H expects the four ceramide arms" = nrow(applied) == 4L,
-          "A Figure 3H gene count is off the axis" = max(applied$total) < 2200,
-          "A Figure 3H chain curve point is off the axis" =
+stopifnot("Figure 4H expects the four ceramide arms" = nrow(applied) == 4L,
+          "A Figure 4H gene count is off the axis" = max(applied$total) < 2200,
+          "A Figure 4H chain curve point is off the axis" =
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
                 chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8))
 
@@ -440,7 +440,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
 ## the numbers stay reproducible; only the drawn text is gone.
 delivery_range <- range(uptake$fold_change[uptake$treatment %in% FIG3_ARMS])
 stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery_range)),
-          "An arm of Figure 3H has no delivery measurement" =
+          "An arm of Figure 4H has no delivery measurement" =
             sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
 
 p_bot <- ggplot(applied, aes(C, total)) +
@@ -460,11 +460,11 @@ p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 
 ## 18 December drew this 59 x 67 mm and FCGL_Fig3.ai placed it at 116.2%, so its clamped
 ## 7 and 8 pt type reached the page at 8.1 and 9.3 pt, over the MSP_TEXT_PT ceiling and
-## larger than 3E beside it. Figures 3F, 3J and 3K were redrawn 1.162 x larger on
+## larger than 3E beside it. Figures 4F, 4J and 4K were redrawn 1.162 x larger on
 ## 24 December for exactly this reason (saved_panels_networks.R), and this panel takes the
 ## same frame, so a 100% link prints what the clamp promises and the printed area is
 ## unchanged.
-manuscript_panel_graphics(p_3h, file.path(panel_fig3, "Figure3H"), 59 * 1.162, 67 * 1.162)
+manuscript_panel_graphics(p_3h, file.path(panel_fig3, "Figure4H"), 59 * 1.162, 67 * 1.162)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
@@ -568,7 +568,7 @@ changed_ref <- read.csv(file.path(ltx_dir, "lipids_changed_per_treatment.csv"))
 changed_ref <- changed_ref[changed_ref$treatment == "C22-Cer", ]
 
 c22_lip <- ltx_lip[ltx_lip$treatment == "C22-Cer", ]
-## The paper's own class vocabulary (scripts/core/lipid_classes.R), the one the Figure 3C
+## The paper's own class vocabulary (scripts/core/lipid_classes.R), the one the Figure 4C
 ## network uses, so a class is named here as it is named everywhere else. It differs from
 ## Table S31's own lipid_class column only in folding CoQ8 and CoQ9 into CoQ, neither of
 ## which is a ceramide; the applied-class split is asserted against that column below.

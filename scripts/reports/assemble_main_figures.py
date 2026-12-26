@@ -63,7 +63,7 @@ from index_manuscript_replays import INDEX, ROOT
 LAYOUT = PANEL_ROOT / "main_figure_layout.csv"
 CONNECTOR_MANIFEST = PANEL_ROOT / "connector_manifest.csv"
 OUTPUT = PANEL_ROOT / "full_main_figures"
-FIGURES = ("1", "2", "3", "4", "5", "6")
+FIGURES = ("1", "2", "3", "4", "5", "6", "7")
 # The artboard of all six .ai files, measured from %AI3_Cropmarks on 25 December 2026. US Letter,
 # so the page is given in points.
 ARTBOARD = (612.0, 792.0)
@@ -83,7 +83,7 @@ def read_layout():
     for row in rows:
         figure = row["figure"]
         if figure not in by_figure:
-            raise ValueError(f"main_figure_layout.csv names a figure that is not 1-6: {figure}")
+            raise ValueError(f"main_figure_layout.csv names a figure that is not 1-7: {figure}")
         for key in ("left_pt", "top_pt", "width_pt", "height_pt", "scale", "artwork_scale"):
             row[key] = float(row[key])
         if row["scale"] != 1:

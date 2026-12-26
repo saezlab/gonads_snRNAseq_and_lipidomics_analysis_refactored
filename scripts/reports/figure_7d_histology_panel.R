@@ -1,7 +1,7 @@
-# Figure 6D: representative livers, H&E and Sirius Red per sex and diet, laid out from the tracked tiles.
+# Figure 7D: representative livers, H&E and Sirius Red per sex and diet, laid out from the tracked tiles.
 #
-#   Rscript scripts/reports/figure_6d_histology_panel.R                 # to results/figure_panels/Figure6/
-#   Rscript scripts/reports/figure_6d_histology_panel.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/figure_7d_histology_panel.R                 # to results/figure_panels/Figure7/
+#   Rscript scripts/reports/figure_7d_histology_panel.R --output=DIR    # to a scratch directory
 #
 # The images are photographs and stained sections, so nothing here redraws them: the script places the
 # twelve tiles that scripts/reports/cf453_histology_tiles.py cuts unchanged from the tracked histology
@@ -40,14 +40,14 @@ fig6d_tiles <- function() {
   tiles <- utils::read.csv(file.path(folder, "crops.csv"), stringsAsFactors = FALSE)
   msp_require(tiles, c("file", "row", "group", "width_mm", "sha256"), "file")
   tiles$path <- file.path(folder, tiles$file)
-  stopifnot("A Figure 6D tile is missing" = all(file.exists(tiles$path)))
+  stopifnot("A Figure 7D tile is missing" = all(file.exists(tiles$path)))
   hashes <- vapply(tiles$path, function(file) digest::digest(file = file, algo = "sha256"), character(1L))
-  stopifnot("A Figure 6D tile differs from its record in crops.csv" = all(hashes == tiles$sha256),
-    "Figure 6D is one tile for each image type and group" =
+  stopifnot("A Figure 7D tile differs from its record in crops.csv" = all(hashes == tiles$sha256),
+    "Figure 7D is one tile for each image type and group" =
       nrow(tiles) == 12L && setequal(tiles$row, FIG6D_COLUMNS$row) && setequal(tiles$group, FIG6D_GROUPS) &&
         all(table(tiles$row, tiles$group) == 1L),
     # One printed size for tiles cut at one size, so a scale bar means the same in all of them.
-    "The Figure 6D tiles are not cut at one size" = diff(range(tiles$width_mm)) < .25)
+    "The Figure 7D tiles are not cut at one size" = diff(range(tiles$width_mm)) < .25)
   tiles
 }
 
@@ -57,12 +57,12 @@ fig6d_panel <- function(tiles) {
   tiles$size <- column$size
   tiles$top <- FIG6D_TOP + FIG6D_PITCH * (match(tiles$group, FIG6D_GROUPS) - 1) + (max(FIG6D_COLUMNS$size) - tiles$size) / 2
   titles <- FIG6D_COLUMNS[!is.na(FIG6D_COLUMNS$title), ]
-  stopifnot("Figure 6D's drawing runs past its page" =
+  stopifnot("Figure 7D's drawing runs past its page" =
     FIG6D_LABEL_X - .73 * FIG6D_TEXT_PT >= FIG6D_PAGE[1L] &&
     max(tiles$left + tiles$size) <= FIG6D_PAGE[1L] + FIG6D_PAGE[3L] &&
     max(tiles$top + tiles$size) <= FIG6D_PAGE[2L] + FIG6D_PAGE[4L] &&
     FIG6D_TITLE_BASELINE - .73 * FIG6D_TEXT_PT >= FIG6D_PAGE[2L],
-    "The Figure 6D rows overlap" = FIG6D_PITCH > max(tiles$size))
+    "The Figure 7D rows overlap" = FIG6D_PITCH > max(tiles$size))
   image <- function(i) {
     pixels <- png::readPNG(tiles$path[i])
     if (tiles$row[i] == "live") pixels <- pixels[rev(seq_len(dim(pixels)[1L])), rev(seq_len(dim(pixels)[2L])), ]
@@ -79,12 +79,12 @@ fig6d_panel <- function(tiles) {
 
 fig6d_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_6d_histology_panel.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: figure_7d_histology_panel.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure6"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   panel <- fig6d_panel(fig6d_tiles())
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure6D"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure6D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure7D"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure7D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
     panel$width, panel$height, FIG6D_PAGE[3L], FIG6D_PAGE[4L], FIG6D_PAGE[1L], FIG6D_PAGE[2L]))
   invisible(panel)
 }

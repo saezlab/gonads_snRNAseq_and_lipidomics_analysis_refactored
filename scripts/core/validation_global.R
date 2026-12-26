@@ -1,5 +1,5 @@
 # Independent siRNA/global-network branch of the frozen Workflow 07 engine.
-# Reuse the frozen global fit and render Figure 3F–G from matched lipids.
+# Reuse the frozen global fit and render Figure 4F–G from matched lipids.
 source("scripts/core/zonation_update_fcg.R")
 source("scripts/core/validation_fig3fg.R")
 
@@ -12,7 +12,7 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
   knockdown_path <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
                            "in_vitro_validation/knockdown_t_table.csv")
   inputs <- c(knockdown_path, validation_global_network_path)
-  if (!all(file.exists(inputs))) stop("Missing Figure 3F–G input: ", paste(inputs[!file.exists(inputs)], collapse = ", "))
+  if (!all(file.exists(inputs))) stop("Missing Figure 4F–G input: ", paste(inputs[!file.exists(inputs)], collapse = ", "))
   t_table <- utils::read.csv(knockdown_path, check.names = FALSE)
   sif <- utils::read.csv(validation_global_network_path)
   network <- stats::setNames(sif[c("node1", "node2", "mor")], c("source", "target", "mor"))
@@ -83,7 +83,7 @@ validation_global_runtime <- function(output) {
   # nothing it computed. The frozen engine falls back to 0 for both -- `if (exists(...)) ... else 0`,
   # and with available_zonation injected as character(0) above, to length 0 -- which states a result,
   # no genes and no edges, where there is in fact an absence of one. The zonal validation reports 2
-  # genes and 216,423 gene-lipid edges from fcg07/ (Figure 5F, Table S29). The rows are therefore
+  # genes and 216,423 gene-lipid edges from fcg07/ (Figure 6F, Table S29). The rows are therefore
   # dropped rather than written as zero; see
   # docs/corrections/2026-12-22_validation_summary_zonal_rows_stale.md (James, 22 Dec 2026).
   at_summary <- which(branch == "print(summary_stats)")

@@ -1,6 +1,6 @@
-# The lines, frames and heading that lie between the linked panels of Figures 1 to 4.
+# The lines, frames and heading that lie between the linked panels of Figures 1, 2, 4 and 5.
 #
-#   Rscript scripts/reports/figure_connectors.R                 # to results/figure_panels/Figure1/ ... Figure4/
+#   Rscript scripts/reports/figure_connectors.R                 # to results/figure_panels/Figure1/ ... Figure5/
 #   Rscript scripts/reports/figure_connectors.R --output=DIR    # to a scratch directory
 #
 # Until 25 December 2026 these were the last hand-drawn parts of the main figures apart from the panel
@@ -11,8 +11,8 @@
 #   Figure1_connectors.pdf   gonadal sex columns of 1A to the labels of 1B; the class brackets of 1D, their
 #                            lines, and the frames of 1E to 1H
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
-#   Figure3_connectors.pdf   "Top 3 correlated genes per lipid" of 3A to the network of 3B
-#   Figure4_connectors.pdf   the heading "MALDI-MS IMAGING" over 4G to 4J
+#   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
+#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5G to 5J
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -119,16 +119,16 @@ connectors_2 <- function() {
     bg = "transparent")
 }
 
-## ---- Figures 3 and 4 ---------------------------------------------------------
+## ---- Figures 4 and 5 ---------------------------------------------------------
 
 connectors_3 <- function() {
-  # Its last stretch, with the arrowhead, is drawn inside Figure 3B.
+  # Its last stretch, with the arrowhead, is drawn inside Figure 4B.
   line <- data.frame(x = c(266.27, 288.776, 288.776, 329.18), y = c(187.092, 187.092, 50.95, 50.95))
   msp_artboard_panel(list(connector_path(line$x, line$y, .4)), list(line = line), CONNECTOR_PAGE, bg = "transparent")
 }
 
 connectors_4 <- function() {
-  # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 4C and 4D carry in their own pages. Drawn
+  # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5C and 5D carry in their own pages. Drawn
   # as a grob, as those are, because the 7 to 9 pt rule for panel text applies to every text layer.
   heading <- data.frame(x = 49.679, baseline = 475.21, label = "MALDI-MS IMAGING")
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
@@ -146,20 +146,25 @@ connectors_run <- function(args = commandArgs(TRUE)) {
     vapply(index$sections, `[[`, character(1L), "id"))
   pages <- list(connectors_1(msp_readers(), msp_file_paths(analysis_current(), sections)),
     connectors_2(), connectors_3(), connectors_4())
+  # The figure each page belongs to. The connector pages were written for Figures 1 to 4 and
+  # kept their function names when a new Figure 3 was inserted on 26 December 2026, so the
+  # third and fourth pages now serve Figures 4 and 5. The new Figure 3 has no connector page.
+  belongs_to <- c(1L, 2L, 4L, 5L)
+  stopifnot(length(belongs_to) == length(pages))
   for (i in seq_along(pages)) {
-    folder <- if (length(args)) output else file.path(output, paste0("Figure", i))
+    folder <- if (length(args)) output else file.path(output, paste0("Figure", belongs_to[i]))
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-    manuscript_panel_graphics(pages[[i]]$plot, file.path(folder, sprintf("Figure%d_connectors", i)),
+    manuscript_panel_graphics(pages[[i]]$plot, file.path(folder, sprintf("Figure%d_connectors", belongs_to[i])),
       pages[[i]]$width, pages[[i]]$height, pages[[i]]$bg)
   }
   if (!length(args)) {
-    files <- sprintf("Figure%d/Figure%d_connectors.pdf", seq_along(pages), seq_along(pages))
+    files <- sprintf("Figure%d/Figure%d_connectors.pdf", belongs_to, belongs_to)
     utils::write.csv(data.frame(file = files, sha256 = vapply(file.path(output, files),
       function(file) digest::digest(file = file, algo = "sha256"), character(1L))),
       file.path(output, "connector_manifest.csv"), row.names = FALSE, quote = FALSE)
   }
   print(pages[[1L]]$data$brackets)
-  message("Four connector pages, 612 x 792 pt, top left 0, 0 on each artboard")
+  message("Four connector pages for Figures 1, 2, 4 and 5, 612 x 792 pt, top left 0, 0 on each artboard")
   invisible(pages)
 }
 

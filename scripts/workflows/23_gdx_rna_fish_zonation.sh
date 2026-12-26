@@ -3,7 +3,7 @@
 #
 # Segments every Cyp2e1/Cyp2f2 RNA FISH section into pericentral (PC) and periportal (PP)
 # tissue with a rule that is invariant to staining gain and offset, compares % PP between
-# female sham, male sham and male GDX (Welch t-test), and renders Figure 4B.
+# female sham, male sham and male GDX (Welch t-test), and renders Figure 5B.
 # Plan: docs/workflow_plans/23_gdx_rna_fish_zonation.md
 #
 # Usage, from the repository root:
@@ -16,7 +16,7 @@
 #   --from-segmentation=DIR   a completed run or the published result folder: re-runs the
 #                             statistics and figures from its segment_maps/ and tables/
 # Options:
-#   --cohort=gdx|cyp2c38ko    gdx (default): csb177, Figure 4B. cyp2c38ko: csb327 male WT versus
+#   --cohort=gdx|cyp2c38ko    gdx (default): csb177, Figure 5B. cyp2c38ko: csb327 male WT versus
 #                             hetKO (n = 6 per genotype), Figure S20A hetKO arm
 #   --scheduler=local|lsf     per-slide segmentation sequentially (default) or one LSF job per slide
 #   --lsf-queue=long --lsf-mem=40G
@@ -36,7 +36,7 @@ COHORT=gdx
 for arg in "$@"; do case $arg in --cohort=*) COHORT=${arg#*=} ;; esac; done
 ART=
 case $COHORT in
-  # ART: the slide and scanner pictures of the Figure 4B heading row, which figure_4b_gdx.py draws.
+  # ART: the slide and scanner pictures of the Figure 5B heading row, which figure_4b_gdx.py draws.
   gdx) DATA=data/RNA_FISH/gdx_csb177; SAMPLES=$DATA/csb177_fish_samples.csv; NEXP=17
        ART="$DATA/artwork/rna_fish_slide.png $DATA/artwork/slide_scanner.png" ;;
   cyp2c38ko) DATA=data/RNA_FISH/cyp2c38ko_csb327; SAMPLES=$DATA/csb327_fish_samples.csv; NEXP=12 ;;
@@ -160,7 +160,7 @@ else
   INPUT_FILES=$(for f in $SLIDES; do echo "$LEVEL_DIR/$f.ome.tif"; done)
 fi
 
-# statistics, overview and Figure 4B (all read the segmentation only)
+# statistics, overview and Figure 5B (all read the segmentation only)
 if [ "$COHORT" = cyp2c38ko ]; then
   $RUNPY code/hetko_zone_summary.py "$OUT" "$ROOT/$SAMPLES" > tables/segment_summary_stdout.txt
 else
@@ -168,12 +168,12 @@ else
   mv tables/fish_zone_segment.pdf figures/
   $RUNPY code/fish_overview_figure.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
     figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
-  mkdir -p work/figure4b
+  mkdir -p work/figure5b
   $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
-    tables/segment_tests.csv work/figure4b/Figure4B "$ROOT/$DATA/artwork" > logs/figure4b_stdout.txt
-  mv work/figure4b/Figure4B.pdf panels/
-  mv work/figure4b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
-  mv work/figure4b/Figure4B_points.csv work/figure4b/Figure4B_summary.csv work/figure4b/Figure4B_fields.csv source_data/
+    tables/segment_tests.csv work/figure5b/Figure5B "$ROOT/$DATA/artwork" > logs/figure4b_stdout.txt
+  mv work/figure5b/Figure5B.pdf panels/
+  mv work/figure5b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
+  mv work/figure5b/Figure4B_points.csv work/figure5b/Figure4B_summary.csv work/figure5b/Figure4B_fields.csv source_data/
 fi
 [ -z "$(ls -A qc_segment)" ] && rmdir qc_segment
 
@@ -184,7 +184,7 @@ fi
     echo "Section metadata,${f#$ROOT/},$(stat -c %s "$f"),$(sha256sum "$f" | cut -c1-64)"
   done
   for f in $ART; do
-    echo "Figure 4B heading-row picture,$f,$(stat -c %s "$ROOT/$f"),$(sha256sum "$ROOT/$f" | cut -c1-64)"
+    echo "Figure 5B heading-row picture,$f,$(stat -c %s "$ROOT/$f"),$(sha256sum "$ROOT/$f" | cut -c1-64)"
   done
   for f in $INPUT_FILES; do
     role="Level-13 OME-TIFF export"; [ -n "$FROM_SEG" ] && role="Saved segmentation"
@@ -203,5 +203,5 @@ print(json.dumps({
     "packages": {m.__name__: m.__version__ for m in (numpy, scipy, skimage, tifffile, pandas, matplotlib)},
 }, indent=2))
 PYEOF
-rm -rf work/figure4b
+rm -rf work/figure5b
 echo "Workflow 23 finished: $OUT"

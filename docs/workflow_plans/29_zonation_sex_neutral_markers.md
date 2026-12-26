@@ -1,13 +1,13 @@
 # Workflow 29 · Zonation score rebuilt without sex-biased markers
 
-Figure 4A reports that testis-bearing mice have fewer pericentral hepatocyte
+Figure 5A reports that testis-bearing mice have fewer pericentral hepatocyte
 nuclei than ovary-bearing mice (median 0.48 versus 0.40 of nuclei,
 p = 1.1 × 10⁻⁶). The zone of each nucleus comes from a UCell score built
 from curated pericentral and periportal markers, and several of those markers
 are themselves sex-biased in hepatocytes. A reviewer asked whether the shift
 could come from the markers rather than from the zones. Workflow 29 rescores
 every nucleus with marker sets that leave out sex-biased markers and repeats
-the Figure 4A and Table S22 composition tests. The reviewer response cites
+the Figure 5A and Table S22 composition tests. The reviewer response cites
 this rescoring.
 
 Run [Workflow 29](../../scripts/workflows/29_zonation_sex_neutral_markers.R) from the repository root.
@@ -39,7 +39,7 @@ The score is rebuilt exactly as published
 The rebuilt published score is checked against the stored per-nucleus score
 and must match exactly. All marker sets are scored in one UCell call, so the
 ranks are shared. Per mouse, the pericentral fraction is computed with all
-hepatocyte nuclei as the denominator (Figure 4A) and with assigned nuclei as the
+hepatocyte nuclei as the denominator (Figure 5A) and with assigned nuclei as the
 denominator (Table S22), and the groups are compared with a two-sided Wilcoxon
 test (21 ovary-bearing, 22 testis-bearing mice).
 
@@ -78,7 +78,7 @@ set membership), `tables/rescore_summary.csv` (one row per marker set),
 
 ## Second step · chromosomal sex (Figure S19D)
 
-Added 25 December 2026. Figure 4A, Table S22 and the rescoring above all test
+Added 25 December 2026. Figure 5A, Table S22 and the rescoring above all test
 the pericentral share against **gonadal** sex. In a Four Core Genotypes cohort
 the same per-mouse measure can be tested against **chromosomal** sex, and until
 this step no such test was saved anywhere in the repository — the one
@@ -114,7 +114,7 @@ marginal Wilcoxon, which for gonad must reproduce `rescore_summary.csv` exactly;
 the run stops if it does not, so a stale input fails loudly.
 
 Published score, pericentral fraction of all hepatocyte nuclei (the measure
-Figure 4A leads with), in percentage points:
+Figure 5A leads with), in percentage points:
 
 | Term | Effect | 95% CI | p | 80% power at |
 | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ effect detectable at 80% power), `tables/chromosomal_sex_cell_means.csv`,
 
 ## Third step · nuclear ploidy (Figure S19E)
 
-Added 25 December 2026. Figure 4A counts nuclei. Goldfarb et al. 2022 note that
+Added 25 December 2026. Figure 5A counts nuclei. Goldfarb et al. 2022 note that
 binucleated hepatocytes are more common in female liver, so counting nuclei could
 inflate the female pericentral share. That needs 2n nuclei to be the more
 pericentral ones. This step tests it in nuclei sorted by DNA content from eight
@@ -159,7 +159,7 @@ t-test, female against male a Welch t-test.
 
 The main measure is the share of the zone-assigned nuclei, where pericentral and
 periportal add up to 100%. The panel draws both. The shares of all hepatocyte
-nuclei, unassigned included (the denominator of Figure 4A), are in the same table.
+nuclei, unassigned included (the denominator of Figure 5A), are in the same table.
 
 | 4n against 2n, paired within animal | Means (%) | Difference in points (95% CI) | p | Animals higher in 4n |
 | --- | --- | --- | --- | --- |
@@ -207,7 +207,7 @@ nuclei, unassigned included (the denominator of Figure 4A), are in the same tabl
   not comparable, and the wells per fraction were chosen (eight 2n, four 4n), so the
   sequenced 2n:4n share means nothing. The purity of the fractions is in the plan of
   Workflow 00g.
-- Four animals per sex cannot retest Figure 4A; the sex tests are descriptive and
+- Four animals per sex cannot retest Figure 5A; the sex tests are descriptive and
   uncorrected.
 - `scripts/reports/cf453_unsorted_zonation_reference.R` rescored the eight animals
   alone, on the earlier hepatocyte labels, and gives 0.449 against 0.484 of all nuclei

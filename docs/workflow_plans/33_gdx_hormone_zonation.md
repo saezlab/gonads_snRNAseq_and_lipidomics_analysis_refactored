@@ -76,7 +76,7 @@ Under the earlier single-fit version the two vehicle rows read −0.841 (1.8%) a
 
 Zonation amplitude is unchanged across all eight groups (SD 1.008–1.202), so
 gonadectomy removes the sex-specific component without flattening zonation. This
-agrees with the Figure 4B RNA-FISH result, where compartment proportions did not
+agrees with the Figure 5B RNA-FISH result, where compartment proportions did not
 differ between sham females and males.
 
 The 173 Figure 5 genes, 160 of them expressed here, against the FCG interaction t:
@@ -131,7 +131,7 @@ the zonation restoration above.
   zonation equivalent of 1C and 2D"), then cut them to one: "delete 5I. think about how to make 5G
   and 5H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
   there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
-  panel G". The row is now **Figure 5G alone**: two scatters side by side, the FCG sex x zone
+  panel G". The row is now **Figure 6G alone**: two scatters side by side, the FCG sex x zone
   interaction as one vertical axis and a zonation axis under each, GDX on the left and GDX + T on
   the right. `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
 - Four further changes the same evening, after James saw it ("5g definitely going in right
@@ -175,7 +175,7 @@ the zonation restoration above.
 - `hz_fig5`, `hz_amplitude` and `hz_programme` are hormone questions and stay on
   the 38-mouse fit entirely, including their `zon_m_gdx` and `zon_f_gdx` rows,
   which are therefore **not** the `zonation_restoration.csv` numbers. Only that table carries the
-  rule-B values; Figure 5G's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
+  rule-B values; Figure 6G's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
   published as `fig5_zonation_genes_vehicle.csv`.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
   fit changes, update it, this plan and `docs/corrections/` together.
@@ -197,6 +197,6 @@ sham sex-biased genes; the other ten tables are byte-identical to the 17 Decembe
 `fig5_zonation_genes.csv`, `fig5_zonation_genes_vehicle.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
-plus `panels/Figure5G.pdf`, `panels/FigureS8E.pdf`,
+plus `panels/Figure6G.pdf`, `panels/FigureS8E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
 at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

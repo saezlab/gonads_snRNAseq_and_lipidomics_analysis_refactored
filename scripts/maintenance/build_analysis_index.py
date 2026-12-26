@@ -57,7 +57,7 @@ def check_connector_pages(inventory):
     with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             path = f"{CANON}/{row['file']}"
-            assert re.fullmatch(r"Figure([1-6])/Figure\1_connectors[.]pdf", row["file"]), (
+            assert re.fullmatch(r"Figure([1-7])/Figure\1_connectors[.]pdf", row["file"]), (
                 "Unexpected name of a connector page", row["file"]
             )
             assert path in inventory and path not in recorded and (ROOT / path).is_file(), (
@@ -93,7 +93,7 @@ def check_main_figure_layout(spec, inventory):
         return
     expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
                 if not figure.startswith("S") for letter in letters}
-    expected |= {f"Fig{figure}_connectors" for figure in "1234"}
+    expected |= {f"Fig{figure}_connectors" for figure in "1245"}
     seen = set()
     with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):

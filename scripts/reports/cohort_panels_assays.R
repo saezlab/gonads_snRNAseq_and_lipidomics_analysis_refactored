@@ -19,14 +19,14 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv",
-    # Figure 3F reads tracked files only. The sample sheet stands for them in the input ledger:
+    # Figure 4F reads tracked files only. The sample sheet stands for them in the input ledger:
     # it is what says which well had which treatment, and the panel is wrong if it changes. The
     # saved uptake table and the saved FCG chain axis the panel also reads are named in its
     # manuscript-index entry.
     "lipid-treatment-samples" = "data/metabolomics/lipid_treatment/samples.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("S10F" = "csb334", "3E" = "april", "3F" = "lipid-treatment-samples",
-    "S14D" = "april", "3J" = c("ko-intensities", "ko-limma"), "5E" = "april",
+  required <- list("S10F" = "csb334", "4E" = "april", "4F" = "lipid-treatment-samples",
+    "S14D" = "april", "4J" = c("ko-intensities", "ko-limma"), "6E" = "april",
     S3A = c("sorted-lipids", "fcg-lipids"), S5C = "fcg", S7A = c("fcg", "gdx"),
     S16A = "april", S16B = "csb336", S17C = "csb336", S17A = c("april", "csb336"),
     S14A = "csb335", S24C = c("april", "markers"))
@@ -75,11 +75,11 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     #
     # The loading of the applied C22:0 ceramide, which shared this letter for a few hours on
     # 24 December, is its own panel from the same evening: James, "please split E into E+F and
-    # renumber everything accordingly". Each perturbation of Figure 3D therefore has its own
+    # renumber everything accordingly". Each perturbation of Figure 4D therefore has its own
     # letter -- E the knockdown, F the loading -- and Figure 3 runs A-L.
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, "Cyp2c38")
+    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38")
     if ("S14D" %in% panels) result$panels[["S14D"]] <- assay_april_efficiency(counts, "Cyp2d9")
-    if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
+    if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S16A" %in% panels) result$panels[["S16A"]] <- assay_april_markers(counts)
     if ("S24C" %in% panels) result$panels[["S24C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S17A" %in% panels) april_response <- counts
@@ -88,8 +88,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   # The loading of the applied ceramides reads tracked files only -- the Workflow 49 intake, the
   # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
   # path and sits outside the April block.
-  if ("3F" %in% panels) result$panels[["3F"]] <- assay_applied_loading_panel()
-  if ("3J" %in% panels) result$panels[["3J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
+  if ("4F" %in% panels) result$panels[["4F"]] <- assay_applied_loading_panel()
+  if ("4J" %in% panels) result$panels[["4J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
   if ("S3A" %in% panels) {
     result$panels[["S3A"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
     # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to

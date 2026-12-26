@@ -2,13 +2,13 @@
 # fold_gene = TRUE (single-gene panels such as 6E; James, 18 Dec 2026): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
 # `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
-# panel but Figure 3F uses and which leaves this function's geometry exactly as it was. Figure 3F
+# panel but Figure 4F uses and which leaves this function's geometry exactly as it was. Figure 4F
 # scales to the MINIMUM instead (James, 25 December 2026: "min-normalised instead of
 # max-normalised"), because its perturbation raises the measurement rather than lowering it -
 # dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
 # onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
 # expressed as fractions of `top` rather than of 1.
-# `below` (Figure 3J, James, 25 December 2026: "fig 3j option b ... does it make sense to show 3
+# `below` (Figure 4J, James, 25 December 2026: "fig 3j option b ... does it make sense to show 3
 # points at 0, well signposted in the legend") is the animals in which the protein was not
 # quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
 # they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
@@ -16,7 +16,7 @@
 # The marker is a shape, never a colour, because red and blue in these panels mean sex.
 assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE,
                              fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top, below = NULL) {
-  # A label already written as a bound keeps that form. The alternative for Figure 3F would be its
+  # A label already written as a bound keeps that form. The alternative for Figure 4F would be its
   # exact blocked-limma FDR, 1.3e-18, which can only be set in a panel as a plotmath exponent, and
   # Illustrator opens plotmath as loose pieces - these panels are linked artwork, not images. The
   # exact FDR is given in the legend, where there is room to say what it is a test of.

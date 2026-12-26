@@ -3,10 +3,10 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJK",
-    "3": "ABCDEFGHIJKL",
-    "4": "ABCDEFGHIJ",
-    "5": "ABCDEFG",
-    "6": "ABCDEFGHIJK",
+    "4": "ABCDEFGHIJKL",
+    "5": "ABCDEFGHIJ",
+    "6": "ABCDEFG",
+    "7": "ABCDEFGHIJK",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
     "S3": "AB",
@@ -552,7 +552,7 @@
     },
     {
       "refs": [
-        "Fig3A"
+        "Fig4A"
       ],
       "sections": [
         "03"
@@ -571,7 +571,7 @@
     },
     {
       "refs": [
-        "Fig3B"
+        "Fig4B"
       ],
       "sections": [
         "03"
@@ -593,7 +593,7 @@
     },
     {
       "refs": [
-        "Fig3C"
+        "Fig4C"
       ],
       "sections": [
         "03"
@@ -637,7 +637,7 @@
     },
     {
       "refs": [
-        "Fig3D"
+        "Fig4D"
       ],
       "sections": [
         "03"
@@ -645,9 +645,9 @@
       "title": "Primary hepatocyte perturbation design: siRNA and lipid treatment",
       "state": "output",
       "workflows": [],
-      "note": "Drawn from the layout James made by hand in FCGL_Fig3.ai on 24 December 2026 (\"i will make 3D manually for now so you can see what i want\"), by scripts/reports/figure_3d_design_schematic.R since 25 December 2026, so the panel can be a link like the rest of Figure 3. Text, arrows, the two siRNA duplexes and the two applied lipids are vector shapes drawn by the script. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are the artwork's own images, taken from the .ai at native resolution with their soft masks and tracked in data/artwork/instruments/; the mass spectrometer is the file Figure 3I uses. The page is transparent, 157 x 92 pt, with its top left corner at 34, 232 on the artboard. No number is printed, but the script recomputes and asserts the design on every run: five siRNA arms against the negative control from Table S20c, six applied lipids against vehicle from the lipid-treatment sample sheet, and four wells per arm in both rounds. The two perturbations are shown to have landed in Figures 3E and 3F. The panel letter stays in Illustrator.",
+      "note": "Drawn from the layout James made by hand in FCGL_Fig3.ai on 24 December 2026 (\"i will make 3D manually for now so you can see what i want\"), by scripts/reports/figure_4d_design_schematic.R since 25 December 2026, so the panel can be a link like the rest of Figure 3. Text, arrows, the two siRNA duplexes and the two applied lipids are vector shapes drawn by the script. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are the artwork's own images, taken from the .ai at native resolution with their soft masks and tracked in data/artwork/instruments/; the mass spectrometer is the file Figure 3I uses. The page is transparent, 157 x 92 pt, with its top left corner at 34, 232 on the artboard. No number is printed, but the script recomputes and asserts the design on every run: five siRNA arms against the negative control from Table S20c, six applied lipids against vehicle from the lipid-treatment sample sheet, and four wells per arm in both rounds. The two perturbations are shown to have landed in Figures 3E and 3F. The panel letter stays in Illustrator.",
       "assets": [
-        "scripts/reports/figure_3d_design_schematic.R",
+        "scripts/reports/figure_4d_design_schematic.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
         "data/metabolomics/lipid_treatment/samples.csv",
@@ -657,7 +657,7 @@
     },
     {
       "refs": [
-        "Fig3E"
+        "Fig4E"
       ],
       "sections": [
         "03"
@@ -676,7 +676,7 @@
     },
     {
       "refs": [
-        "Fig3F"
+        "Fig4F"
       ],
       "sections": [
         "03"
@@ -698,7 +698,7 @@
     },
     {
       "refs": [
-        "Fig3G"
+        "Fig4G"
       ],
       "sections": [
         "03"
@@ -718,7 +718,7 @@
     },
     {
       "refs": [
-        "Fig3H"
+        "Fig4H"
       ],
       "sections": [
         "03"
@@ -742,7 +742,7 @@
     },
     {
       "refs": [
-        "Fig3I"
+        "Fig4I"
       ],
       "sections": [
         "03"
@@ -752,10 +752,10 @@
       "workflows": [
         "11"
       ],
-      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_3i_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 3. The CSB327 cohort is 32 mice in four groups, counted from the lipidomics and proteomics deliveries and required to agree mouse for mouse: 8 female +/+, 8 female +/-, 7 male +/+ and 9 male +/-. The artwork printed no n at all. A first version of the script put one in each cell, as the sibling panel Figure S10B does; James, 24 December 2026: \"3H: get rid of the n numbers, move the livers down slightly to make space for the genotype symbols which should stay\". The counts are still recomputed and asserted on every run and are kept in the panel's source data, but they are not drawn, and the legend is where they belong. With that line gone the livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the genotype label, 3.32 pt lower than when the n was drawn; nothing else in the grid moves and the page is unchanged. The two read-out words are set alike, each 1.663 pt below its own arrow tip, the offset the artwork gives \"lipidomics\"; in the artwork \"proteomics\" sat 4.564 pt below its own tip. Nothing is scaled: every label was already at or above the paper's 7 pt floor, so the 132 x 68 pt link keeps the artwork's own coordinates, its top left going at 41, 477.8 on the artboard, and is placed at 100%. The page is transparent, but nothing of the panel depends on that any more: since 25 December 2026 the script draws the two instrument pictures itself, with msp_picture_pt(), from the crops tracked in data/artwork/instruments/, so the panel letter is all that is still manual. Figure 3I since the evening of 24 December 2026, when James split Figure 3E into E and F (\"please split E into E+F and renumber everything accordingly\") and every letter after F moved up one; it was Figure 3H from 20 December, and the quotation below names that letter. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one. On 25 December 2026 the panel took in the two instrument pictures it had been leaving to Illustrator (James: \"can you please add the lipidomics and proteomics cartoons that used to be in panel I\"). They were lost the moment the artwork under the link was deleted, the same failure as Figure 1A's leader lines. They are drawings of particular machines that no script or data here can produce, so they are cropped out of James's own artwork at 1200 dpi with transparency and placed by msp_picture_pt(); the crops are tracked in data/artwork/instruments/. The spectrometer sits above \"lipidomics\" and the proteomics instrument below \"proteomics\", each centred on its own word and following it (James: \"plenty of space in I. you can put the lipidomics instrument above the lipidomics and the proteomics one below\"). Both are sized to panel D, which James draws by hand (\"same size as in D\"): D's spectrometer measures 21.60 x 15.72 pt and its sequencer 15.96 x 16.68, so the spectrometer is set to the first exactly and the proteomics instrument scaled to that height at its own aspect ratio. The artwork's own proteomics instrument ran to y 550.4, four and a half points below this panel's page, so copying it in place would have forced the page taller; sizing it to D keeps the page at 132 x 68 pt and the link updates without a re-placement.",
+      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_4i_design_schematic.R, which borrows the geometry of his own artwork and recomputes every number it prints, so the panel can be a link like the rest of Figure 3. The CSB327 cohort is 32 mice in four groups, counted from the lipidomics and proteomics deliveries and required to agree mouse for mouse: 8 female +/+, 8 female +/-, 7 male +/+ and 9 male +/-. The artwork printed no n at all. A first version of the script put one in each cell, as the sibling panel Figure S10B does; James, 24 December 2026: \"3H: get rid of the n numbers, move the livers down slightly to make space for the genotype symbols which should stay\". The counts are still recomputed and asserted on every run and are kept in the panel's source data, but they are not drawn, and the legend is where they belong. With that line gone the livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the genotype label, 3.32 pt lower than when the n was drawn; nothing else in the grid moves and the page is unchanged. The two read-out words are set alike, each 1.663 pt below its own arrow tip, the offset the artwork gives \"lipidomics\"; in the artwork \"proteomics\" sat 4.564 pt below its own tip. Nothing is scaled: every label was already at or above the paper's 7 pt floor, so the 132 x 68 pt link keeps the artwork's own coordinates, its top left going at 41, 477.8 on the artboard, and is placed at 100%. The page is transparent, but nothing of the panel depends on that any more: since 25 December 2026 the script draws the two instrument pictures itself, with msp_picture_pt(), from the crops tracked in data/artwork/instruments/, so the panel letter is all that is still manual. Figure 3I since the evening of 24 December 2026, when James split Figure 3E into E and F (\"please split E into E+F and renumber everything accordingly\") and every letter after F moved up one; it was Figure 3H from 20 December, and the quotation below names that letter. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one. On 25 December 2026 the panel took in the two instrument pictures it had been leaving to Illustrator (James: \"can you please add the lipidomics and proteomics cartoons that used to be in panel I\"). They were lost the moment the artwork under the link was deleted, the same failure as Figure 1A's leader lines. They are drawings of particular machines that no script or data here can produce, so they are cropped out of James's own artwork at 1200 dpi with transparency and placed by msp_picture_pt(); the crops are tracked in data/artwork/instruments/. The spectrometer sits above \"lipidomics\" and the proteomics instrument below \"proteomics\", each centred on its own word and following it (James: \"plenty of space in I. you can put the lipidomics instrument above the lipidomics and the proteomics one below\"). Both are sized to panel D, which James draws by hand (\"same size as in D\"): D's spectrometer measures 21.60 x 15.72 pt and its sequencer 15.96 x 16.68, so the spectrometer is set to the first exactly and the proteomics instrument scaled to that height at its own aspect ratio. The artwork's own proteomics instrument ran to y 550.4, four and a half points below this panel's page, so copying it in place would have forced the page taller; sizing it to D keeps the page at 132 x 68 pt and the link updates without a re-placement.",
       "producer": "19",
       "assets": [
-        "scripts/reports/figure_3i_design_schematic.R",
+        "scripts/reports/figure_4i_design_schematic.R",
         "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
         "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
         "data/artwork/instruments/"
@@ -763,7 +763,7 @@
     },
     {
       "refs": [
-        "Fig3J"
+        "Fig4J"
       ],
       "sections": [
         "03"
@@ -783,8 +783,8 @@
     },
     {
       "refs": [
-        "Fig3K",
-        "Fig3L"
+        "Fig4K",
+        "Fig4L"
       ],
       "sections": [
         "03"
@@ -826,7 +826,7 @@
     },
     {
       "refs": [
-        "Fig4A"
+        "Fig5A"
       ],
       "sections": [
         "04"
@@ -850,7 +850,7 @@
     },
     {
       "refs": [
-        "Fig4B"
+        "Fig5B"
       ],
       "sections": [
         "04"
@@ -868,7 +868,7 @@
     },
     {
       "refs": [
-        "Fig4C"
+        "Fig5C"
       ],
       "sections": [
         "04"
@@ -888,7 +888,7 @@
     },
     {
       "refs": [
-        "Fig4D"
+        "Fig5D"
       ],
       "sections": [
         "04"
@@ -908,8 +908,8 @@
     },
     {
       "refs": [
-        "Fig4E",
-        "Fig4F"
+        "Fig5E",
+        "Fig5F"
       ],
       "sections": [
         "04"
@@ -929,7 +929,7 @@
     },
     {
       "refs": [
-        "Fig4G"
+        "Fig5G"
       ],
       "sections": [
         "04"
@@ -939,17 +939,17 @@
       "workflows": [
         "24"
       ],
-      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_4g_design_schematic.R, which borrows the geometry of his own artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day at James's word (\"you can delete the text at the bottom of 4G\"), the artwork having printed no n either, and the Figure 4G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates, its top left going at 45.2, 490.9 on the artboard, and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026 (James: \"the dropbox 4G is incomplete - please finish it using my manual one\"). They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at data/artwork/instruments/fig4g_maldi_source.png; the imager is the slide scanner already tracked for Figure 4B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole block G to J rather than this panel, are all that is still manual. See Figure 4H for historical MALDI source code.",
+      "note": "Drawn by James in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_5g_design_schematic.R, which borrows the geometry of his own artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day at James's word (\"you can delete the text at the bottom of 4G\"), the artwork having printed no n either, and the Figure 4G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates, its top left going at 45.2, 490.9 on the artboard, and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026 (James: \"the dropbox 4G is incomplete - please finish it using my manual one\"). They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at data/artwork/instruments/fig4g_maldi_source.png; the imager is the slide scanner already tracked for Figure 4B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole block G to J rather than this panel, are all that is still manual. See Figure 4H for historical MALDI source code.",
       "producer": "19",
       "assets": [
-        "scripts/reports/figure_4g_design_schematic.R",
+        "scripts/reports/figure_5g_design_schematic.R",
         "data/maldi_msi/expt4/samples.csv",
         "data/maldi_msi/expt4/core_zone_means.csv"
       ]
     },
     {
       "refs": [
-        "Fig4H"
+        "Fig5H"
       ],
       "sections": [
         "04"
@@ -967,8 +967,8 @@
     },
     {
       "refs": [
-        "Fig4I",
-        "Fig4J"
+        "Fig5I",
+        "Fig5J"
       ],
       "sections": [
         "04"
@@ -988,7 +988,7 @@
     },
     {
       "refs": [
-        "Fig5A"
+        "Fig6A"
       ],
       "sections": [
         "05"
@@ -1009,7 +1009,7 @@
     },
     {
       "refs": [
-        "Fig5B"
+        "Fig6B"
       ],
       "sections": [
         "05"
@@ -1028,7 +1028,7 @@
     },
     {
       "refs": [
-        "Fig5C"
+        "Fig6C"
       ],
       "sections": [
         "05"
@@ -1050,7 +1050,7 @@
     },
     {
       "refs": [
-        "Fig5D"
+        "Fig6D"
       ],
       "sections": [
         "05"
@@ -1071,7 +1071,7 @@
     },
     {
       "refs": [
-        "Fig5E"
+        "Fig6E"
       ],
       "sections": [
         "05"
@@ -1091,7 +1091,7 @@
     },
     {
       "refs": [
-        "Fig5F"
+        "Fig6F"
       ],
       "sections": [
         "05"
@@ -1111,7 +1111,7 @@
     },
     {
       "refs": [
-        "Fig6A"
+        "Fig7A"
       ],
       "sections": [
         "06"
@@ -1133,7 +1133,7 @@
     },
     {
       "refs": [
-        "Fig6B"
+        "Fig7B"
       ],
       "sections": [
         "06"
@@ -1150,11 +1150,11 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
     },
     {
       "refs": [
-        "Fig6C"
+        "Fig7C"
       ],
       "sections": [
         "06"
@@ -1171,11 +1171,11 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (0.019). One female WD liver weight is missing (n = 6)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (0.019). One female WD liver weight is missing (n = 6)."
     },
     {
       "refs": [
-        "Fig6D"
+        "Fig7D"
       ],
       "sections": [
         "06"
@@ -1186,7 +1186,7 @@
         "14"
       ],
       "assets": [
-        "scripts/reports/figure_6d_histology_panel.R",
+        "scripts/reports/figure_7d_histology_panel.R",
         "scripts/reports/cf453_histology_tiles.py",
         "data/cohorts/cf453/histology/cf453_histology_panel.png",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
@@ -1203,12 +1203,12 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
       ],
-      "note": "The twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel, placed by scripts/reports/figure_6d_histology_panel.R since 25 December 2026; until then the same fields were placed by hand. Each tile is checked against its SHA-256 in crops.csv, and the layout is the artwork's: tiles of 58 pt on a 60.54 pt pitch, the whole-liver photographs turned by 180 degrees. The 100 um scale bars are the ones burned into the tiles. The page is transparent, 201 x 254 pt, with its top left corner at 259, 10 on the artboard. The artwork held the whole-liver photographs at a higher resolution than the tracked panel, which gives about 770 pixels per inch at the printed size. Histopathology scored blind by Tanja Poth (CMCP).",
+      "note": "The twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel, placed by scripts/reports/figure_7d_histology_panel.R since 25 December 2026; until then the same fields were placed by hand. Each tile is checked against its SHA-256 in crops.csv, and the layout is the artwork's: tiles of 58 pt on a 60.54 pt pitch, the whole-liver photographs turned by 180 degrees. The 100 um scale bars are the ones burned into the tiles. The page is transparent, 201 x 254 pt, with its top left corner at 259, 10 on the artboard. The artwork held the whole-liver photographs at a higher resolution than the tracked panel, which gives about 770 pixels per inch at the printed size. Histopathology scored blind by Tanja Poth (CMCP).",
       "producer": "19"
     },
     {
       "refs": [
-        "Fig6E"
+        "Fig7E"
       ],
       "sections": [
         "06"
@@ -1225,11 +1225,11 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 3E/4I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (6.8e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (6.8e-4)."
     },
     {
       "refs": [
-        "Fig6F"
+        "Fig7F"
       ],
       "sections": [
         "06"
@@ -1248,7 +1248,7 @@
     },
     {
       "refs": [
-        "Fig6G"
+        "Fig7G"
       ],
       "sections": [
         "06"
@@ -1272,7 +1272,7 @@
     },
     {
       "refs": [
-        "Fig6H"
+        "Fig7H"
       ],
       "sections": [
         "06"
@@ -1296,7 +1296,7 @@
     },
     {
       "refs": [
-        "Fig6I"
+        "Fig7I"
       ],
       "sections": [
         "06"
@@ -1317,7 +1317,7 @@
     },
     {
       "refs": [
-        "Fig6J"
+        "Fig7J"
       ],
       "sections": [
         "06"
@@ -1341,7 +1341,7 @@
     },
     {
       "refs": [
-        "Fig6K"
+        "Fig7K"
       ],
       "sections": [
         "06"
@@ -2640,7 +2640,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_tests.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS20A_points.csv"
       ],
-      "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure 4B (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure 4B.",
+      "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure 5B (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure 5B.",
       "producer": "23"
     },
     {
@@ -2731,7 +2731,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_cell_means.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_per_mouse.csv"
       ],
-      "note": "Figure 4A tests the pericentral share against gonadal sex only; this panel adds the chromosomal contrast the Four Core Genotypes design allows, in the house model of Workflow 18 (~ gonad * chromosome, sum contrasts, read out over the four cell means; XXO 10, XYO 11, XXT 11, XYT 11). Of all hepatocyte nuclei under the published score, gonad moves the pericentral share by -6.9 percentage points (testes minus ovaries, 95% CI -9.1 to -4.6, p = 4.4e-07), chromosome by +1.4 (XY minus XX, 95% CI -0.9 to +3.7, p = 0.219) and the interaction by -0.2 (p = 0.940). At 10-11 mice per cell each main effect could have found 3.3 percentage points at 80% power, so the chromosomal null bounds a contribution below about half the gonadal effect rather than excluding one. Every score and normalisation is in chromosomal_sex_tests.csv."
+      "note": "Figure 5A tests the pericentral share against gonadal sex only; this panel adds the chromosomal contrast the Four Core Genotypes design allows, in the house model of Workflow 18 (~ gonad * chromosome, sum contrasts, read out over the four cell means; XXO 10, XYO 11, XXT 11, XYT 11). Of all hepatocyte nuclei under the published score, gonad moves the pericentral share by -6.9 percentage points (testes minus ovaries, 95% CI -9.1 to -4.6, p = 4.4e-07), chromosome by +1.4 (XY minus XX, 95% CI -0.9 to +3.7, p = 0.219) and the interaction by -0.2 (p = 0.940). At 10-11 mice per cell each main effect could have found 3.3 percentage points at 80% power, so the chromosomal null bounds a contribution below about half the gonadal effect rather than excluding one. Every score and normalisation is in chromosomal_sex_tests.csv."
     },
     {
       "refs": [
@@ -2756,7 +2756,7 @@
         "data/cohorts/ploidy_sorted/glul_counts_per_nucleus.csv.gz",
         "data/cohorts/cf453/reprocessed/zonation_score_per_nucleus.csv.gz"
       ],
-      "note": "Figure 4A counts nuclei, and Goldfarb et al. 2022 raise the more frequent binucleation of female hepatocytes as an alternative reading. That needs 2n nuclei to be the more pericentral ones. In nuclei sorted by DNA content from eight standard-diet F1 livers (four per sex), the pericentral share of the zone-assigned nuclei is 65.1% in 4n and 45.7% in 2n nuclei (+19.4 points, 95% CI +8.7 to +30.2, paired t-test p = 0.0036; higher in all eight animals, in one by 0.2 points only), and the periportal share the complement. The difference is clear in males (+29.7, p = 0.0018) and smaller in females (+9.2, 95% CI -4.3 to +22.6, p = 0.12). Of all hepatocyte nuclei, the pericentral share is 57.7% against 28.8% (+28.9, p = 1.6e-06), but most of that is assignment: 35.7% of 2n and 11.1% of 4n nuclei have no zone (p = 5.2e-05), and the periportal share does not differ (31.2% against 35.5%, p = 0.30). Female livers would need 21 percentage points more 4n nuclei among the assigned nuclei (14 to 47 over the interval) for ploidy alone to give the 4.1-point female excess of the Four Core Genotypes cohort on that measure. The hepatocytes next to the central vein are an exception: Glul-high nuclei make up 5.6% of 2n and 2.8% of 4n hepatocyte nuclei at equal depth (p = 0.0015). Sorting measures nuclear ploidy, not binucleation. Unsorted nuclei of the same livers are in nuclear_ploidy_tests.csv and not in the panel."
+      "note": "Figure 5A counts nuclei, and Goldfarb et al. 2022 raise the more frequent binucleation of female hepatocytes as an alternative reading. That needs 2n nuclei to be the more pericentral ones. In nuclei sorted by DNA content from eight standard-diet F1 livers (four per sex), the pericentral share of the zone-assigned nuclei is 65.1% in 4n and 45.7% in 2n nuclei (+19.4 points, 95% CI +8.7 to +30.2, paired t-test p = 0.0036; higher in all eight animals, in one by 0.2 points only), and the periportal share the complement. The difference is clear in males (+29.7, p = 0.0018) and smaller in females (+9.2, 95% CI -4.3 to +22.6, p = 0.12). Of all hepatocyte nuclei, the pericentral share is 57.7% against 28.8% (+28.9, p = 1.6e-06), but most of that is assignment: 35.7% of 2n and 11.1% of 4n nuclei have no zone (p = 5.2e-05), and the periportal share does not differ (31.2% against 35.5%, p = 0.30). Female livers would need 21 percentage points more 4n nuclei among the assigned nuclei (14 to 47 over the interval) for ploidy alone to give the 4.1-point female excess of the Four Core Genotypes cohort on that measure. The hepatocytes next to the central vein are an exception: Glul-high nuclei make up 5.6% of 2n and 2.8% of 4n hepatocyte nuclei at equal depth (p = 0.0015). Sorting measures nuclear ploidy, not binucleation. Unsorted nuclei of the same livers are in nuclear_ploidy_tests.csv and not in the panel."
     },
     {
       "refs": [
@@ -3045,7 +3045,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/S21C_fish_vs_leiden_summary.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/S21C_category_changes.csv"
       ],
-      "note": "497 unflagged ions: zonation r = 0.96 (female) and 0.98 (male), sex r = 0.98 (pericentral) and 1.00 (periportal). 62 ions change category, all by crossing a threshold; none moves between opposite zones or sexes. Figure 4H counts with Leiden zones: 108/66/25/41 (FISH 115/57/22/41)."
+      "note": "497 unflagged ions: zonation r = 0.96 (female) and 0.98 (male), sex r = 0.98 (pericentral) and 1.00 (periportal). 62 ions change category, all by crossing a threshold; none moves between opposite zones or sexes. Figure 5H counts with Leiden zones: 108/66/25/41 (FISH 115/57/22/41)."
     },
     {
       "refs": [
@@ -3938,7 +3938,7 @@
       "assets": [
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "James confirmed that the retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 4D. Workflow 10 reproduces all three sheets from BioImage Archive S-BIAD3448."
+      "note": "James confirmed that the retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 5D. Workflow 10 reproduces all three sheets from BioImage Archive S-BIAD3448."
     },
     {
       "refs": [
@@ -4104,7 +4104,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/primary_contrasts.csv"
       ],
-      "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2, item 1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 6H is read from this table's diet_sex_zone column and this BH family, in which case Figure 6H should cite Table S33 as well."
+      "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2, item 1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 7H is read from this table's diet_sex_zone column and this BH family, in which case Figure 7H should cite Table S33 as well."
     },
     {
       "refs": [
@@ -4204,7 +4204,7 @@
     },
     {
       "refs": [
-        "Fig5G"
+        "Fig6G"
       ],
       "sections": [
         "05"
@@ -4453,7 +4453,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 4E, 4F, S18C, S18D, S24B) are Xenium Explorer exports placed by script."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5E, 5F, S18C, S18D, S24B) are Xenium Explorer exports placed by script."
     },
     {
       "workflows": [
@@ -4532,7 +4532,7 @@
       "sections": [
         "06"
       ],
-      "role": "Heatmap and paired-dot alternatives to current Figure 6C. The saved files retain the original Figure 6A label."
+      "role": "Heatmap and paired-dot alternatives to current Figure 7C. The saved files retain the original Figure 7A label."
     },
     {
       "workflows": [
@@ -4541,7 +4541,7 @@
       "sections": [
         "06"
       ],
-      "role": "Renders the manuscript Figure 6E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 6B that the manuscript does not use."
+      "role": "Renders the manuscript Figure 7E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 7B that the manuscript does not use."
     },
     {
       "workflows": [
@@ -4579,7 +4579,7 @@
       "sections": [
         "03"
       ],
-      "role": "Per-mouse P4562 protein-lipid pairing for Figures 3J-L. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 3H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
+      "role": "Per-mouse P4562 protein-lipid pairing for Figures 4J-L. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the Figure 4H-K text: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
     },
     {
       "workflows": [
@@ -4666,7 +4666,7 @@
         "03",
         "05"
       ],
-      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3G and S14E validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
+      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 4G and S14E validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
     {
       "workflows": [
@@ -4686,7 +4686,7 @@
         "04",
         "05"
       ],
-      "role": "Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 6.0e-14 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 187 of 1,069 lipids changing class and Figure 5C proportions correlating at rho = 0.676, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own."
+      "role": "Revision control, Task 6: whether the sex-by-zone results follow from differing hepatocyte zonal composition. The premise holds, pericentral fraction being 0.539 in ovaries against 0.497 in testes (p = 0.005), so the test is run rather than waved away. The refit reproduces the published t table to 6.0e-14 and reselects exactly the 173 Table S13 genes; adding the per-animal pericentral fraction keeps 172 of them, and 97.7% to 99.4% across five composition scores. That test is weak by construction, since a mouse-level covariate is nearly orthogonal to a within-mouse contrast (interaction t correlates at r = 0.9999), and the continuous score carries the real answer: the pericentral-periportal cut falls at the same position in both gonad types, while the distribution of nuclei around it shifts. The gene-lipid layer does move, 187 of 1,069 lipids changing class and Figure 6C proportions correlating at rho = 0.676, below the prespecified 0.80, so the verdict is mixed; the movement is towards more association, not less. The per-gene continuous model is skipped for want of tracked per-nucleus expression. No panel or supplementary table of its own."
     },
     {
       "workflows": [
@@ -4705,7 +4705,7 @@
       "sections": [
         "04"
       ],
-      "role": "Revision control, Task 8: the MALDI Figure 4H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 4G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own."
+      "role": "Revision control, Task 8: the MALDI Figure 5H contrasts resampled at core and mouse level. The premise did not hold, 4H being mouse-level already and reproducing to 4.66e-15, so the stronger control was run instead: bootstrap intervals over mice for the four reported counts, and a leave-one-out check that moves one count by 0.409 against a 0.25 rule, so R3 fails while the continuous effects are unmoved. Pseudo-replication is quantified directly: taurocholate female-versus-male pericentral p = 0.85 between mice against 1.5e-113 across pixels. Figure 5G n confirmed as 6 mice (Experiment 4) and 2 (Experiment 2). No panel of its own."
     },
     {
       "workflows": [
@@ -4762,7 +4762,7 @@
       "sections": [
         "04"
       ],
-      "role": "Revision control: whether Figure 4A's per-nucleus pericentral proportion is inflated by hepatocyte binucleation, the alternative Goldfarb et al. 2022 raise for the same direction of effect. Xenium outlines are merged into cells so the same tissue can be counted both ways. Counting nuclei rather than cells moves the female-male pericentral difference by -0.32 pp (95% CI -0.53 to -0.10) on the published merge and -0.12 pp (-0.48 to +0.25) on the all-candidate merge, i.e. the artefact is present but an order of magnitude too small, and it runs against the published direction. Binucleated hepatocytes are periportally enriched (Central - Portal -8.47 pp, CI -10.35 to -6.60), not pericentrally, and a female excess of binucleation is not established (+0.71 pp, CI -0.84 to +2.27). Reported honestly against itself: the Xenium panel does not reproduce Figure 4A's magnitude (Central/all-hep +0.17 pp, CI -4.59 to +4.93), the cohort is 5 female and 5 male, and the Xenium zonation call is not marker-independent - it rests on 17 genes of which the only Central-high ones, Cyp2e1 and Glul, are themselves sex-biased. No panel or supplementary table of its own."
+      "role": "Revision control: whether Figure 5A's per-nucleus pericentral proportion is inflated by hepatocyte binucleation, the alternative Goldfarb et al. 2022 raise for the same direction of effect. Xenium outlines are merged into cells so the same tissue can be counted both ways. Counting nuclei rather than cells moves the female-male pericentral difference by -0.32 pp (95% CI -0.53 to -0.10) on the published merge and -0.12 pp (-0.48 to +0.25) on the all-candidate merge, i.e. the artefact is present but an order of magnitude too small, and it runs against the published direction. Binucleated hepatocytes are periportally enriched (Central - Portal -8.47 pp, CI -10.35 to -6.60), not pericentrally, and a female excess of binucleation is not established (+0.71 pp, CI -0.84 to +2.27). Reported honestly against itself: the Xenium panel does not reproduce Figure 5A's magnitude (Central/all-hep +0.17 pp, CI -4.59 to +4.93), the cohort is 5 female and 5 male, and the Xenium zonation call is not marker-independent - it rests on 17 genes of which the only Central-high ones, Cyp2e1 and Glul, are themselves sex-biased. No panel or supplementary table of its own."
     },
     {
       "workflows": [
@@ -4771,7 +4771,7 @@
       "sections": [
         "04"
       ],
-      "role": "Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 4A. Among zone-assigned nuclei, 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points, 95% CI +8.7 to +30.2; +20.5 after depth matching), whereas inflation of the female share by binucleation needs 2n nuclei to be. Of all hepatocyte nuclei the difference is +28.9 points, most of it because 2n nuclei are left unassigned more often. The sort measures nuclear ploidy and not binucleation. Sorting was stopped per sample, so total nuclei per mouse are not comparable, and eight wells of 2n against four of 4n nuclei were loaded per mouse by design, so the sequenced 2n:4n share is not a result. Four animals per sex are too few to retest the sex difference of Figure 4A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected."
+      "role": "Preprocessing behind Figure S19E: sci-RNA-seq of 2n and 4n liver nuclei sorted by DNA content from eight standard-diet animals of the chronic Western diet cohort, scored with the published markers of Figure 5A. Among zone-assigned nuclei, 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points, 95% CI +8.7 to +30.2; +20.5 after depth matching), whereas inflation of the female share by binucleation needs 2n nuclei to be. Of all hepatocyte nuclei the difference is +28.9 points, most of it because 2n nuclei are left unassigned more often. The sort measures nuclear ploidy and not binucleation. Sorting was stopped per sample, so total nuclei per mouse are not comparable, and eight wells of 2n against four of 4n nuclei were loaded per mouse by design, so the sequenced 2n:4n share is not a result. Four animals per sex are too few to retest the sex difference of Figure 5A. The numbers recorded here before 25 December 2026 (+0.186) came from the run that commit 7ba95b5 corrected."
     }
   ],
   "code_snapshot": {
@@ -4779,73 +4779,73 @@
       "00": "61e7be879e2c7ce58addb84bc2f8815f3f644156adf25285bdf598653b61e677",
       "00b": "85ea8766f4f23c33909ddfd67cab6181f4cfa933c94fdca3b48bc164b038aa7f",
       "00c": "15be3bea9e95ab5cb686ab15d5070faabdb45425de27cea925a3226133ff5b0e",
-      "00d": "001ffa351a831479f90a19deabae2467a2344af3eb96a8ab9cffb04624dd078b",
-      "00e": "81102a09c894210b50fb1dfec2e486e6c16852b572d4c4efcfa77dd6b0d14f9a",
+      "00d": "dc841d98597cc2c79d05acffb8d81335da3c3b55ba981195b56e5240ccb1edd8",
+      "00e": "915da396063518615823b71aff590425ada8158d5dd2a1ed19532b8172c1ff69",
       "00f": "aed77fcafdc9909b2e5a19af0212701e9d01e6b41f58f79fcef5bdd1a5994bf7",
-      "00g": "a86aae2bf95ab972517a77faf6322fa348b06eec8a9c04e0dba23fd2dcfec85a",
+      "00g": "7ed0e9608cb17341290381ed1e49243f1177e554ec9a873779ff6d220e415d74",
       "01": "977c958eef77c73ceb1b8b7e30857dc716b7656458027efb632848116036aaf2",
       "02": "8a3951804c3d1731da1ab0d997ef41d3d8a1457d60fa29dc37c20a7f9e96e0e4",
       "03": "f9d14dbf1eb9a16ecee6442ec64574173a926a528c01467dc593248499c80f87",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "4939fe6872d6563dc9d900f49b6de88f644aa00c6e496fc52da90e50705b3c02",
+      "05": "ccd5c2922fe3b1bb17d826ac8b4cf91e838a521a0bcd61e6b1e685efb356caf9",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "1c8856ddab8b2d1c6ee8f7dd2bd3e1e087bab6bda06b7f2773c0415fb236160a",
+      "07": "ac7a4c710c191c113aebb39681ca3f6a89aed715243d442be4334e801a326b67",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "f7b2a9d425fa17c95664231aa1c22512e5c327c403fe176a9303eb54446ed0ee",
-      "11": "0cf835cae0be60d4a3b824ddd6cd09261dd3b99cc888bd46f30632dfdc7aad9e",
+      "10": "786cc5e6b394903fc46591ddbc6d0d5590a5c27097742929c557600e5f483cac",
+      "11": "1c37c04350308f4924b71cfcbf603976331459418341036839aa2943b5134d93",
       "12": "23719a692cd9ecbe9f7b124493db901a2e197e984a3b298ebfcddd738e8e4e05",
       "14": "2b739cca668efd8579df1e3e8e623879647ff742c87be22556228c794c344e16",
-      "15": "a7045b92bc82d6daf790e0dc740ec1cc7a73df6e3aee8de59be63ff250c5569a",
-      "16": "a8bb4562119878ffd58adeae7d8c82d9e4e1ed1901c12ae099d5290429f2e43f",
-      "17": "aac95769a66271bb7c9863d5c161ce39010ca4c34e9a789f24d79ee2a8a286a4",
-      "18": "5eeb5dd8945495bed12c420b973e1defc27e2b6b1dba5b8e46503ebd3c755132",
-      "19": "42d98a127b3cd6801a9d0e050b1aca6acc9df3f6a5fe6fd346c020f6f87e4dbf",
-      "23": "a57c9697a355b96118dff7abf5177f97426abcfd7094137d23110d4e241c4b2c",
-      "24": "1487e49e8a5fede5711db633ec2da63266cdd8706e627b8a3df103b61c10f5c2",
+      "15": "04cdc0c8b7cda577754cd59d1779560325aad6d187ceb251aade5d9a90be5f94",
+      "16": "001d078fd2084f299d52b30dbd3012c2e8d748cbefaed2e2abe022b768efb7ad",
+      "17": "f53e062055639eab971d52753962f3095982c161abca48f8f23baab8987dfe20",
+      "18": "42cc93abf221ffd0fc66320d60909ad6a2e2116109f66779547df3e6f01844e2",
+      "19": "2df144ecb353ab6e7cef8c392f3c8861ec212b4034a5c9a0d73a1b78e655460d",
+      "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
+      "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "854b0ff12550b98c24b8a8f70ff1a9910080096bc5a8adefcefe8709469754e0",
+      "26": "b63108607fd106f6546d364be33e2aff08ea4b3629d8ffedddfeef21b1d49524",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
-      "29": "906e57b5bf7e08a8913c5ebe8f1349b9edd68c314b5ef9d67058a1237f1cef45",
-      "30": "9713a3b2d0eb0dc62c54ce09ee0867c2696c8253972bbbae5af05cedf1f5009f",
+      "29": "e57747831dfd7d4270f2c3c7b25947f4ae19e05287136bb5725ec584079e6269",
+      "30": "ef2d3177deea37d1df874b2b6ccfa7ac1278f519b2db2614c13e84c05105f93b",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
-      "32": "53bc101edda635d65827e57c04bc04cb69d37ce82b8c547eda6088b4b9e0d975",
-      "33": "68faf0388e2118d54bdf86d548e389c6f71cae2ae774a230c178e9b8a9a5211f",
+      "32": "ea1c65761548dd7c6989b24633510942a95386db830b4d40fd9a43dd1d2578e3",
+      "33": "9fb64097fc373b2e0f954394e6c184278b98faf603e065f3f02cb90955e0ec9e",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
-      "35": "1c989a15a090b94e12057597599665da92e5fa452f158c627a85e36fdca85a0b",
-      "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
-      "36": "628c76967bc5e222cbe1c24b0c38ae00003620c6580c3291369f9e16013311a3",
+      "35": "3f4f53205783f2d1b24acebd4852cfec12c550734fef386656df05018ce7247c",
+      "35b": "72743c98597010306da67ad0e2698ebf1c35cc4c549391af0e5254d1e7044be1",
+      "36": "3b63d8bb90ea6e59dc498901aec6eed769c54dfb81af796d9a88a702dc5732ec",
       "37": "aa71cbb1c07c231ab8af65f147c56a84689bb5c4f7b74f85ca8ea377505ef5c9",
-      "38": "684ea87dfb83408953733d11b6eef4e3610420ff84ecbdea86b1a82bda4da15a",
-      "39": "5daffad5d592ee694241e1739ad6d241bd836afbc71ef8e81c9c8f0743953fca",
+      "38": "cbd2e2508ca09e1d91290f740d15c094331e3a107a33aaff8e48ea9c960dd457",
+      "39": "c352e7b688d32e8b7106d43a4f0259b53cc1e359f41d4aab6e11368db97f8eb0",
       "39b": "bb4c8f068d6690c15cecb17c4513868b173ffc9eb149676d1247628f9be64447",
-      "40": "c6e428b2a2d83fb196f60cc6cc1276e1bfeda9e5826be2794843e49e79de2fcd",
-      "41": "a85d9f2d56d3dbc59590ee259dfe957075a3edce59b933ce141323a3d40bb9c2",
-      "42": "40fd05232f2420f475cbebdd311d5f950cfa43f51e748de21f3f220e9604f7ac",
+      "40": "69d54fc1ac42786d5ded30c2fab7389a2a856302a40b4abd143990c3cbadf947",
+      "41": "102a35af8c750e41813ba5c0631dd3f8dddf090249aff44cd0e0f6867c73ec30",
+      "42": "bb9d5ebece746ec4e1c06a1b37931d768051b9a7549efa08cfcb379cd4ff5a15",
       "43": "3fdd00d5a40c9f67e38704c757e4744292074f8a2f01d0787aec9e39dc49f1d9",
-      "44": "7270af9573667fd2b9aaf1a3c1031644f23d4f3d549437b2d4411d5377d119f9",
+      "44": "9b96d7eaee4570949a8197e037fb4f7a2c11d6fcc27300a82a5856c338e55002",
       "45": "88352d45ee3fa812dec5d7cb4e5d59aefaf5f86625900f54a9e52d4787aee2da",
       "46": "614edc1af5bd60d2e0993155a482f9ce25cdeeb7ca3cbcbf5f14aac0c0276643",
-      "47": "098222f3b00fe7dd283e2a82c3302f262342620422508b1ca023b0ac2db8e7a0",
+      "47": "746d2d10cad42fe1c4d217bd12ffe08910510a8aa40147af81b9ede5643c51ae",
       "48": "ab95cd047ac92870808ede835cb91dd0d7f713cb4cd1041838950d528588660f",
       "49": "01a65aa14b551d67ee1ddf3fa4e1cb44b3a34c51425093d233d504dc739315be",
       "50": "1134eb9b454104a546101f3646beabc05d6218995d08e4785e5dd4c563660bc8",
-      "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
-      "6BE_manuscript": "71269680a92f0366255d97dd3e36d957efbe6ff62a2fab56cb46517b0a354bd6",
-      "6BE_revised": "4bddb4e871ec1b8998b696cd5f2c2188784f7495a470f6c8e10c681c31f765d6",
+      "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
+      "6BE_manuscript": "854f997038af4bddad194de5ef8c49bc4c3bc3fa23f19d22c2d37627d60c8f61",
+      "6BE_revised": "ef635a61e451cccb7d3a009f2135ee756525b2c61252072dea60ee3ad56307f5",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "bb33afdf4c4e2c613c0daf0fb83093f6027d1710db1d9d51cba5d73417cdb888",
+      "MOON_MANUSCRIPT": "82c6ad7dd0618013250f847af16991cbbd087e4dc6a30a653d658ee8e8fd9cb3",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "saved_manuscript_panels": "3e3b9dea399f8c31ae2180d5098014b1f670d69b6710dcfc6b54d918888db89e"
+      "saved_manuscript_panels": "951d8f8f8addc92a1d55f34b11319b4d911eacf878bfd7f99dfea3b43d491deb"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4856,20 +4856,20 @@
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "0d929183ed68699b15892e7a52771f94253195822628a3e25dc06f029f301f21",
-      "scripts/core": "8d29c1a2b00520ff158bbff4cc58e001abfd6bffa93dec9769af8cf982c13a41",
-      "scripts/core/maldi_msi": "6ecb33fd87a5f3748b8c3fb6d3604ecdfa94674a9d96c05fc780bcb72b464174",
-      "scripts/core/sorted_hepatocytes": "d1c1311953f4473e9209a6b9a1e5412a5bf97002a1ac59928032427b01a5629b",
-      "scripts/figures": "043b4161aa3c5c739acbbbd61b16101a3219408d4cd2e46f883f3f7e346c0e4c",
+      "scripts/core": "eceee578b6d950dbf900022898ca572a92a352415b673f875b71abb7d3f9fc77",
+      "scripts/core/maldi_msi": "8223bdd56463c252c79cb31d3700daac9382cf575b45ebf2d4e3769c93f8d33e",
+      "scripts/core/sorted_hepatocytes": "4a89b76e06c96c0ac4e5a47da7326fecd71b963b9de54b2fb736d2b2a79e7ea5",
+      "scripts/figures": "412c4d0576174e9f4ac37fe1f4331138bf8313670fcaeb24c74272d15a1b29af",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
-      "scripts/maintenance": "ffdc6066b5532477a8ea1c5e9fbd457e7e73e4f81b0d5968427f498cffd3fb9a",
+      "scripts/maintenance": "2b78e562d30b9f2ee05232ddfe89aa1d07db32deec142c189f3066d57ab80c7f",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "ec059ddacd22fcc44d406a773aaa4bc4b51345697e01f71af80b52f00bd229b1",
-      "scripts/runners": "cd562ac5dc751dc35b700558f5a2826034db9aacd0dad19c6e6d0bdeae69f83b",
+      "scripts/reports": "046efb557fe0dc90af9145f7be0f79025dfa2324d74a525e4630957f05211ed7",
+      "scripts/runners": "1a37ac281534951e8cd64c53e097d3f763b74973ba03ed2da5314e4b04c0f842",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "d2d127dd73852bb889ddb9a757567bc2bbbf36ce280ee83256cee8319a598834"
+      "tests": "f2ea0a0c433ae980381773698e6fa5f8b9e13fb5817f2809db421838b3a88c75"
     }
   }
 }

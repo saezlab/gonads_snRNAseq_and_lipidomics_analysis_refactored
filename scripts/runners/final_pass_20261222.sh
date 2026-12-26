@@ -87,17 +87,17 @@ case "$1" in
   cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
     cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv
-    # Figures 6G, S25C and S25D read the promoted Workflow 15 table
+    # Figures 7G, S25C and S25D read the promoted Workflow 15 table
     go fig6sbd
     pr fig6sbd $R6/cf453_sex_bias_by_diet
-    cp $X/rerun_fig6sbd_$T/panels/Figure6G.pdf $FP/Figure6/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/
+    cp $X/rerun_fig6sbd_$T/panels/Figure7G.pdf $FP/Figure7/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/
     go fig6rev ;;   # reads the promoted Workflow 14-16 tables
   cf453_promote) # after a failed fig6rev: promotion and the steps behind it, no refit
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
     cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv; rm -rf $X/rerun_fig6rev_$T $X/rerun_fig6stab_$T; go fig6rev ;;
   nets) go wf40 wf33 wf39b wf07g
     pr wf40 $RC/task06_composition_adjusted_zonation; pr wf33 $R5/hormone_zonation; pr wf39b $RC/task05b_sex_axis_rank
-    pr wf07g $V --map Fig3FG_matched_ULM.csv=fig3fg_matched/Fig3FG_matched_ULM.csv --map Fig3FG_matched_lipids.csv=fig3fg_matched/Fig3FG_matched_lipids.csv --map Fig3F-G_matched.pdf=fig3fg_matched/Fig3F-G_matched.pdf ;;
+    pr wf07g $V --map Fig3FG_matched_ULM.csv=fig3fg_matched/Fig3FG_matched_ULM.csv --map Fig3FG_matched_lipids.csv=fig3fg_matched/Fig3FG_matched_lipids.csv --map Fig4F-G_matched.pdf=fig3fg_matched/Fig4F-G_matched.pdf ;;
   wf11) go wf11; pr wf11 $R3/cyp2c38_in_vivo ;;
   invitro) go wf07f wf07z wf07e wf07l wf37 wf43
     pr wf07f $V/fig3fg_matched; prom $X/rerun_wf07z_$T/fcg07 $R5/fcg07; prom $X/rerun_wf07z_$T/fcg07/structural_consistency $V/structural_consistency

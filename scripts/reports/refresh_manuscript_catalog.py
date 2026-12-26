@@ -321,7 +321,7 @@ def write_shelf(staging, catalog, files):
              "2026, when the saved route took over their layouts; it is kept for reference only, and the",
              "page sizes here are the ones `FCGL_Fig1.ai` links at 100%.", "",
              "The lines, frames and heading that run between panels are four artboard-sized pages,",
-             "`Figure1/Figure1_connectors.pdf` to `Figure4/Figure4_connectors.pdf`, drawn by",
+             "`Figure1/Figure1_connectors.pdf` to `Figure5/Figure5_connectors.pdf`, drawn by",
              "`scripts/reports/figure_connectors.R` ([checksums](connector_manifest.csv)). Each is linked at",
              "100% with its top left corner on the artboard's, below the panels.", "",
              "`scripts/reports/assemble_main_figures.py` puts the panels, the connector pages and James's",
