@@ -12,6 +12,20 @@ Each page is drawn at the size it occupies on the main-figure artboard and is pl
 `scripts/reports/assemble_main_figures.py`, from the geometry in
 `results/figure_panels/main_figure_layout.csv`.
 
+## One page, one type size and one key
+
+The panels were drawn for other figures before this one took them, so each arrived set in its old
+figure's type. Every axis title on the page is now 8 pt with the first-submission bold keyword and
+everything else is 7 pt; 3A, which came from Figure 1 at base size 9, is re-themed in the panel
+script rather than in `plasma_sphingolipid_panel()`, which still draws the supplementary copy at
+its own size.
+
+Red `#e54141` and blue `#4173d8` are the only colours on the page. In 3A and in the upper half of
+3F they are the sex a lipid is biased towards; in 3B, 3C, 3E and 3G they are the sex a gene is
+biased towards, read for every arm from one call to `arm_gonadal_colours()`, so 3E and 3G cannot
+disagree about an arm. The key is written as coloured words in 3B and 3F, in the same wording
+both times. Greys carry everything that is not one of those two things.
+
 ## What each panel shows, and what it reads
 
 - **3A** The sphingolipid sex effect by inferred N-acyl chain length, mouse liver beside human
@@ -33,7 +47,12 @@ Each page is drawn at the size it occupies on the main-figure artboard and is pl
 - **3F** The knockdown effect by N-acyl chain length drawn over the in vivo sex effect, from the
   two chain-specificity series (Workflow 07).
 - **3G** The knockdown effect by lipid class for every fitted species, with the three prespecified
-  sets marked, from the knockdown source data and prespecified tests (Workflow 07).
+  sets marked, from the knockdown source data and prespecified tests (Workflow 07). Each row is
+  drawn in the gonadal colour of the gene it knocks down, and the siRNA name in the strip is the
+  coloured word that states it; the set the row tests is named under it in black, so the colour
+  cannot be read as a claim about the lipids. A set marked in a row that is not its own test - the
+  C16:0 N-acyl sphingolipids are marked in the Sgms1 row as well as in the Cers6 row - is drawn in
+  a dark grey underneath, so only the set the row is about is in colour.
 
 ## Checks the scripts enforce
 
@@ -41,6 +60,9 @@ Each page is drawn at the size it occupies on the main-figure artboard and is pl
   Sgms1.
 - The chain-length series stays inside the axis the panel draws.
 - The three prespecified sets keep their species counts, and the plotted set keeps its size.
+- Every colour 3G draws is one of the two gonadal colours or one of its two greys, and every arm
+  it colours is sex-biased in hepatocytes at BH < 0.05.
+- 3A's one-line x axis title is narrower than the plotting area it sits under.
 - No placed label overlaps a marker or another label; point jitter is drawn under a fixed seed, so
   re-running reproduces the committed pages byte for byte.
 - For 3D: no pictogram is distorted, no label is an arm name, and Elovl3 is never drawn.

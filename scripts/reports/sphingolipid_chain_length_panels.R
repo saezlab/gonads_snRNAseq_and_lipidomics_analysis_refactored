@@ -15,6 +15,14 @@
 #   F  The knockdown effect by N-acyl chain length over the in vivo sex effect on the same axis.
 #   G  The knockdown effect by lipid class, one prespecified set per row, across the text width.
 #
+# ONE PAGE, ONE TYPE SIZE AND ONE KEY. The panels were drawn for other figures before this one took
+# them, so each arrived in its old figure's type. Every axis title on this page is 8 pt with the
+# first-submission bold keyword and everything else is 7 pt; A, which came from Figure 1 at base
+# size 9, is re-themed here rather than in its producer, which still draws the supplementary copy.
+# Red and blue are the gonadal palette throughout and nothing else is coloured: in A and in F's
+# upper panel they are the sex the lipid is biased towards, and in B, C, E and G the sex the gene
+# is biased towards. The key is written as coloured words in B and F, in B's wording both times.
+#
 # GENE NAMES ARE PLACED BY MEASUREMENT, NOT BY ggrepel. ggrepel settles a label at draw time, so the
 # result is not in ggplot_build() and cannot be asserted; names then sit on markers that are not
 # their own. Here every name is searched for in the panel's own page points and "no name touches a
@@ -49,6 +57,19 @@ hexof <- function(name) toupper(grDevices::rgb(t(grDevices::col2rgb(name)), maxC
 ## panel. The arm ordered against Elovl3 depletes Elovl1 and is reported as an Elovl1 knockdown.
 ARMS_ORDER <- c(Cers6 = "Cers6", Elovl1 = "Elovl3", Sgms1 = "Sgms1", Scd1 = "Scd1")
 LEAD <- "Cers6"
+
+## The gonadal colour of an arm is the sign of that gene's own hepatocyte gonadal logFC, read from
+## the saved fit. E colours its gene names this way and G colours its rows this way, so the two
+## read the same table rather than each carrying its own copy of the answer.
+arm_gonadal_colours <- function(genes, dir_S02) {
+  ttop <- utils::read.csv(file.path(dir_S02, "pseudobulk/ttop_full_long.csv"))
+  ttop <- ttop[ttop$cell_type == "Hepatocytes" & ttop$contrast == "Testes vs Ovaries" &
+                 ttop$gene %in% genes, ]
+  ttop <- ttop[match(genes, ttop$gene), ]
+  stopifnot("an arm has no hepatocyte gonadal fit" = nrow(ttop) == length(genes),
+            "an arm is not sex-biased in hepatocytes" = all(ttop$adj.P.Val < .05))
+  structure(stats::setNames(ifelse(ttop$logFC < 0, FEMALE, MALE), genes), logFC = ttop$logFC)
+}
 
 ## gridtext collapses every whitespace run and whitespace entity to one space and ignores padding on
 ## an inline span, so a gap between key words is a space set larger.
@@ -93,6 +114,20 @@ panel_geometry <- function(plot, width_pt, height_pt) {
   list(w = width_pt - sum(w[-seq(at$l, at$r)]), h = height_pt - sum(h[-seq(at$t, at$b)]),
        left = sum(w[seq_len(at$l - 1L)]), top = sum(h[seq_len(at$t - 1L)]),
        xr = pp$x.range, yr = pp$y.range)
+}
+
+## The width of the plotting area, in page points, for a panel that may carry several facets:
+## panel_geometry() above answers only for a single-panel plot.
+plotting_width_pt <- function(plot, width_pt, height_pt) {
+  f <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(f, width = width_pt / 72, height = height_pt / 72,
+                       family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(f) }, add = TRUE)
+  g <- ggplot2::ggplotGrob(plot)
+  at <- g$layout[grepl("^panel", g$layout$name), ]
+  stopifnot(nrow(at) >= 1L)
+  w <- grid::convertWidth(g$widths, "pt", valueOnly = TRUE)
+  width_pt - sum(w[-seq(min(at$l), max(at$r))])
 }
 
 ## A label box against a set of discs, in page points.
@@ -211,12 +246,16 @@ check_geometry <- function(plot, geo, width_pt, height_pt, what) {
 
 ## ---------------------------------------------------------------------
 ## Panel G: the knockdown effect by lipid class, one message per row.
-## Each row names its own prespecified set, in that set's colour, beside the siRNA, so no key has to
-## be carried across the panel, and prints that set's prespecified rank-sum p read from
-## prespecified_chain_tests.csv (model primary_blocked) rather than typed. Where a set occurs in a
-## class, a thick coloured median bar sits against a thin grey one for the rest of that class:
-## descriptive, and not the test, whose reference set differs by row. A 1.2 pt tick under each class
-## name binds the angled labels to their columns.
+## Each row names its own prespecified set beside the siRNA and prints that set's prespecified
+## rank-sum p read from prespecified_chain_tests.csv (model primary_blocked) rather than typed.
+## COLOUR. The row is drawn in the gonadal colour of the gene it knocks down - the colour that
+## gene's name already carries in B, C and E - so the page uses one two-colour key throughout and
+## the siRNA name in the strip is the coloured word that states it. A set marked in a row that is
+## not its own test (the C16:0 N-acyl sphingolipids are marked in the Sgms1 row as well as in the
+## Cers6 row) is drawn in a mid grey and sits under the row's own set, so only the set the row is
+## about is in colour. Where a set occurs in a class, a thick coloured median bar sits against a
+## thin grey one for the rest of that class: descriptive, and not the test, whose reference set
+## differs by row. A 1.2 pt tick under each class name binds the angled labels to their columns.
 ## ---------------------------------------------------------------------
 G_KEEP <- c("Cers6", "Sgms1", "Scd1")
 G_SET  <- c(Cers6 = "C16:0 N-acyl sphingolipid", Sgms1 = "Sphingomyelin",
@@ -230,8 +269,10 @@ G_TEST <- c(Cers6 = "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingo
             Sgms1 = "SM vs all other lipids",
             Scd1  = paste("Chain-resolved glycerolipids carrying 16:1 or 18:1 vs other",
                           "chain-resolved glycerolipids"))
-G_COLOURS <- c("C16:0 N-acyl sphingolipid" = "#7b3294", "Sphingomyelin" = "#e08214",
-               "Glycerolipid with 16:1 or 18:1" = "#1b7837", Other = "grey70")
+G_LEVELS <- c(unname(G_SET), "Other")   # every value the saved highlight column takes
+G_NOTED  <- "grey30"      # a prespecified set marked in a row that is not that set's own test;
+                          # darker than the grey55 median of the rest of a class, so the thick bar
+                          # it carries cannot be read as that class's own median
 G_BG     <- "grey80"      # the background cloud, paler than the points it sits behind
 G_SPAN   <- 1000          # arbitrary units; the panel's x limits
 G_GAP    <- 10            # a constant gap between classes
@@ -242,8 +283,11 @@ G_SEED   <- 1L            # fixed, so no point moves between runs
 g_p_text <- function(p) sub('^italic\\(p\\) == "(.*)"$', "\\1", msp_p_plotmath(p))
 
 
-build_G <- function(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size = 1.7,
+build_G <- function(S03, arm_colours, bands = FALSE, medians = TRUE, bg_size = .38, fg_size = 1.7,
                     ticks = TRUE, rules = FALSE, width_pt = 577, height_pt = 295) {
+  stopifnot("Figure 3G has no gonadal colour for a row" = all(G_KEEP %in% names(arm_colours)),
+            "Figure 3G would draw a colour that is not the gonadal palette" =
+              all(arm_colours[G_KEEP] %in% c(FEMALE, MALE)))
   src <- file.path(S03, "in_vitro_validation/enzyme_knockdown")
   g_points <- utils::read.csv(file.path(src, "source_data", "FigureS13B_points.csv"),
                               stringsAsFactors = FALSE)
@@ -265,11 +309,24 @@ build_G <- function(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size =
     withr::with_seed(G_SEED, stats::runif(nrow(h), -.45, .45)) *
     width_u[as.character(h$lipid_class)]
 
+  ## "own" is the set the row's prespecified test is about; "noted" is a set marked in this row
+  ## that another row tests. The colour is the arm's, so the key is the siRNA name in the strip.
+  h$mark <- ifelse(h$highlight == "Other", "Other",
+    ifelse(h$highlight == G_SET[as.character(h$sirna)],
+           paste0("own:", as.character(h$sirna)), "noted"))
+  g_marks <- c(stats::setNames(unname(arm_colours[G_KEEP]), paste0("own:", G_KEEP)),
+               noted = G_NOTED, Other = G_BG)
+  stopifnot("Figure 3G draws a colour outside the gonadal palette and its greys" =
+    all(g_marks %in% c(FEMALE, MALE, G_NOTED, G_BG)),
+            "Figure 3G marks a set it cannot colour" = all(h$mark %in% names(g_marks)))
+
   fg <- h[h$highlight != "Other", ]
-  got <- table(factor(fg$highlight, levels = names(G_COLOURS)))
+  got <- table(factor(fg$highlight, levels = G_LEVELS))
   stopifnot("a prespecified set has lost or gained points" =
     got[["C16:0 N-acyl sphingolipid"]] == 20L && got[["Sphingomyelin"]] == 28L &&
     got[["Glycerolipid with 16:1 or 18:1"]] == 254L && nrow(fg) == 302L)
+  ## the borrowed set goes down first, so the row's own set is never hidden under it
+  fg <- fg[order(fg$mark != "noted"), ]
 
   pre <- utils::read.csv(file.path(src, "tables", "prespecified_chain_tests.csv"),
                          stringsAsFactors = FALSE)
@@ -281,17 +338,20 @@ build_G <- function(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size =
   }, 0)
   stopifnot(all(g_p < 1e-5))
 
+  ## The siRNA is the coloured word, as it is in E; the set it tests is named under it in black,
+  ## so the colour cannot be read as a claim about the lipids themselves.
   strip <- stats::setNames(sprintf(
-    "*%s* siRNA<br><span style='color:%s'>**%s**</span><br>*p* = %s",
-    G_KEEP, G_COLOURS[G_SET[G_KEEP]], G_SET_WRAP[G_KEEP], g_p_text(g_p)), G_KEEP)
+    "<span style='color:%s'>*%s*</span> siRNA<br>**%s**<br>*p* = %s",
+    arm_colours[G_KEEP], G_KEEP, G_SET_WRAP[G_KEEP], g_p_text(g_p)), G_KEEP)
 
   med <- NULL
   if (medians) {
     med <- h |>
-      dplyr::group_by(sirna, lipid_class, highlight) |>
+      dplyr::group_by(sirna, lipid_class, highlight, mark) |>
       dplyr::summarise(m = stats::median(t), n = dplyr::n(), .groups = "drop")
     hit <- unique(paste(fg$sirna, fg$lipid_class))
     med <- as.data.frame(med[paste(med$sirna, med$lipid_class) %in% hit & med$n >= 3L, ])
+    med <- med[order(med$mark != "noted"), ]   # as for the points: the borrowed set underneath
     med$x0 <- centre_u[as.character(med$lipid_class)] - .42 * width_u[as.character(med$lipid_class)]
     med$x1 <- centre_u[as.character(med$lipid_class)] + .42 * width_u[as.character(med$lipid_class)]
   }
@@ -312,19 +372,19 @@ build_G <- function(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size =
     ggplot2::geom_segment(data = med[med$highlight == "Other", ], inherit.aes = FALSE,
       ggplot2::aes(x = x0, xend = x1, y = m, yend = m), colour = "grey55",
       linewidth = msp_pt_to_linewidth(.55)) +
-    ggplot2::geom_segment(data = med[med$highlight != "Other", ], inherit.aes = FALSE,
-      ggplot2::aes(x = x0, xend = x1, y = m, yend = m, colour = highlight),
+    ggplot2::geom_segment(data = med[med$mark != "Other", ], inherit.aes = FALSE,
+      ggplot2::aes(x = x0, xend = x1, y = m, yend = m, colour = mark),
       linewidth = msp_pt_to_linewidth(1.3))
   p <- p +
-    ggplot2::geom_point(data = fg, ggplot2::aes(colour = highlight), shape = 16,
+    ggplot2::geom_point(data = fg, ggplot2::aes(colour = mark), shape = 16,
                         size = fg_size, stroke = 0) +
     ggplot2::facet_grid(sirna ~ ., labeller = ggplot2::as_labeller(strip)) +
-    ggplot2::scale_colour_manual(values = G_COLOURS, guide = "none") +
+    ggplot2::scale_colour_manual(values = g_marks, guide = "none") +
     ggplot2::scale_x_continuous(limits = c(0, G_SPAN), breaks = unname(centre_u),
       labels = order_classes, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(labels = msp_minus) +
-    ggplot2::labs(x = NULL, y = "Knockdown effect (t, siRNA \u2212 Neg2)") +
-    msp_theme(7.5) +
+    ggplot2::labs(x = NULL, y = "**Knockdown** effect (t, siRNA \u2212 Neg2)") +
+    msp_theme(8) + msp_markdown_titles("y") +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
       strip.text.y = ggtext::element_markdown(size = 7, angle = 0, hjust = 0, halign = 0,
         lineheight = 1.2, margin = ggplot2::margin(0, 0, 0, 1.6, "mm")),
@@ -337,8 +397,11 @@ build_G <- function(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size =
                     "species), narrowest %s %.0f units (%d species); jitter seed %d\n"),
     nrow(h), nrow(fg), order_classes[which.max(width_u)], max(width_u), max(n_class),
     order_classes[which.min(width_u)], min(width_u), min(n_class), G_SEED))
-  cat(sprintf("G rows: %s\n", paste(sprintf("%s -> %s, p = %s", G_KEEP, G_SET[G_KEEP],
+  cat(sprintf("G rows: %s\n", paste(sprintf("%s (%s) -> %s, p = %s", G_KEEP,
+    ifelse(arm_colours[G_KEEP] == FEMALE, "female-biased", "male-biased"), G_SET[G_KEEP],
     g_p_text(g_p)), collapse = "; ")))
+  cat(sprintf("G marks: %s\n", paste(sprintf("%s %d", names(table(h$mark)),
+    as.integer(table(h$mark))), collapse = "; ")))
   list(plot = p, width = width_pt, height = height_pt, points = h, medians = med, p = g_p)
 }
 
@@ -365,10 +428,25 @@ sclp_panels <- function(output) {
   colors <- get_color_palette("gonadal")
   A <- plasma_sphingolipid_panel(matched,
     c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c"))
-  ## Minus signs on the y breaks. A is wide again, so every carbon number is written, on the
-  ## producer's own breaks: the only change to this panel is the minus glyph.
-  pA <- A$plot + ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus)
-  save_panel(pA, "A", 180, 209)
+  ## Minus signs on the y breaks, and Figure 3's type rather than Figure 1's. The producer sets
+  ## this panel at base size 9, which was Figure 1's size when the panel was Figure 1K: 9 pt axis
+  ## titles, 7.2 pt breaks, a 7.5 pt facet title. Every other panel of Figure 3 titles its axes at
+  ## 8 pt and sets everything else at 7, so A is re-themed here rather than in its producer, which
+  ## still draws the supplementary copy at its own size. At 8 pt the x title fits on one line, as
+  ## it does in F, which plots the same axis; the assertion holds it inside the plotting area.
+  ## Values, breaks, jitter seed and colours are the producer's and are untouched.
+  A_W <- 180; A_H <- 209
+  A_X_TITLE <- "N-acyl chain length (carbons)"
+  pA <- A$plot +
+    ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
+    ggplot2::labs(x = A_X_TITLE) +
+    msp_theme(8) +
+    ggplot2::theme(strip.background = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
+      panel.spacing = grid::unit(2, "mm"))
+  stopifnot("Figure 3A's x title is wider than the panels it sits under" =
+    msp_width_pt(A_X_TITLE, 8) < plotting_width_pt(pA, A_W, A_H))
+  save_panel(pA, "A", A_W, A_H)
 
   ## =====================================================================
   ## B - enzyme survey by substrate group
@@ -482,7 +560,8 @@ sclp_panels <- function(output) {
     ggplot2::labs(x = "**Hepatocyte** gonadal sex bias t<br>(male \u2212 female)",
       y = "**Male gonadectomy** t (GDX \u2212 sham)", subtitle = subtitle_C) +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
-    ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 8, hjust = .5))
+    ## 7 pt, as B's subtitle and as every other statistic printed inside a panel on this page.
+    ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, hjust = .5))
 
   ## The nine names, placed against all 26 markers and, where it can be managed, off the fit line.
   C_W <- 183; C_H <- 199
@@ -531,17 +610,16 @@ sclp_panels <- function(output) {
     dplyr::group_by(facet) |>
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
-  ## Each gene's colour is the sign of its own hepatocyte gonadal logFC, read from the saved fit.
-  s3 <- utils::read.csv(file.path(S02, "pseudobulk/ttop_full_long.csv"))
-  s3 <- s3[s3$cell_type == "Hepatocytes" & s3$contrast == "Testes vs Ovaries" &
-             s3$gene %in% names(ARMS_ORDER), ]
-  s3 <- s3[match(names(ARMS_ORDER), s3$gene), ]
-  stopifnot(nrow(s3) == length(ARMS_ORDER), all(s3$adj.P.Val < .05))
-  eff_colours <- stats::setNames(ifelse(s3$logFC < 0, FEMALE, MALE), names(ARMS_ORDER))
-  cat(sprintf("E colours: %s\n", paste(names(eff_colours), sprintf("logFC %+.2f", s3$logFC), collapse = "; ")))
-  E <- assay_scaled_box(eff, eff_tests, eff_colours, "expression\n(max-normalised)", 81.5, 67.0, italic = TRUE)
+  ## Each gene's colour is the sign of its own hepatocyte gonadal logFC, read from the saved fit;
+  ## G colours its rows from the same call, so the two panels cannot disagree about an arm.
+  eff_colours <- arm_gonadal_colours(names(ARMS_ORDER), S02)
+  cat(sprintf("E colours: %s\n", paste(names(eff_colours),
+    sprintf("logFC %+.2f", attr(eff_colours, "logFC")), collapse = "; ")))
+  ## The axis title carries the first-submission bold keyword, as B, C, F and G do on this page.
+  E <- assay_scaled_box(eff, eff_tests, eff_colours, "**Target** expression<br>(max-normalised)",
+                        81.5, 67.0, italic = TRUE)
   ## msp_box_format() sets the gene names at 8 pt; the rest of this page names genes at 7 pt.
-  pE <- E$plot + ggplot2::theme(
+  pE <- E$plot + msp_markdown_titles("y") + ggplot2::theme(
     strip.text = ggtext::element_markdown(size = 7, margin = ggplot2::margin(.5, 0, 0, 0, "mm")))
   save_panel(pE, "E", 231, 190)
 
@@ -570,12 +648,14 @@ sclp_panels <- function(output) {
     scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
     annotate("text", x = 22, y = chain$median_t[chain$C == 22], label = "C22", colour = MALE,
              vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
+    ## The key is written in B's words, so the page states its two colours the same way twice.
     annotate("text", x = 26, y = c(-14.2, -17.4), hjust = 1, size = msp_fs,
-             family = manuscript_panel_font, label = c("male-biased", "female-biased"),
+             family = manuscript_panel_font, label = c("Male-biased", "Female-biased"),
              colour = c(MALE, FEMALE)) +
     scale_x_continuous(limits = G_X, breaks = G_BRK) +
     scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5), labels = sparse(c(-15, 0, 5))) +
-    labs(x = NULL, y = "Sex effect in vivo\n(median t)") + msp_theme() +
+    labs(x = NULL, y = "**Sex** effect in vivo<br>(median t)") +
+    msp_theme() + msp_markdown_titles("y") +
     theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
           axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
@@ -590,7 +670,8 @@ sclp_panels <- function(output) {
              colour = FEMALE, fontface = "italic", label = LEAD) +
     scale_x_continuous(limits = G_X, breaks = G_BRK) +
     scale_y_continuous(limits = c(-15, 16.5), breaks = seq(-10, 10, 5), labels = sparse(c(-10, 0, 10))) +
-    labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect\n(median t)") + msp_theme() +
+    labs(x = "N-acyl chain length (carbons)", y = "**Knockdown** effect<br>(median t)") +
+    msp_theme() + msp_markdown_titles("y") +
     theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
   save_panel(f_top / f_bot + plot_layout(heights = c(1.3, 1)), "F", 194, 220)
 
@@ -598,8 +679,8 @@ sclp_panels <- function(output) {
   ## =====================================================================
   ## G - knockdown effect by lipid class, across the full text width
   ## =====================================================================
-  G <- build_G(S03, bands = FALSE, medians = TRUE, bg_size = .38, fg_size = 1.7,
-               ticks = TRUE, rules = FALSE, width_pt = 577, height_pt = 295)
+  G <- build_G(S03, arm_colours = eff_colours, bands = FALSE, medians = TRUE, bg_size = .38,
+               fg_size = 1.7, ticks = TRUE, rules = FALSE, width_pt = 577, height_pt = 295)
   save_panel(G$plot, "G", G$width, G$height)
 
   invisible(saved)
