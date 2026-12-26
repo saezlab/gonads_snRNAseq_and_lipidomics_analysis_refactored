@@ -9,7 +9,7 @@
 # External reference: Sarker et al., "A sex-resolved single-cell multi-omic atlas of mouse
 # liver ageing", Nat Cell Biol (2026), doi:10.1038/s41556-026-02138-w, CC BY 4.0.
 # Their Supplementary Table 5 (hepatocyte eRegulon landscape, SCENIC+ on multiome) is reduced
-# to TF/gene/region triplets in data/external/ncb_liver_multiome/ (see
+# to TF/gene/region triplets in data/published/sarker_2026/ (see
 # docs/provenance/ncb_liver_multiome_import_20261221.csv).
 # Only the identity and membership of their eRegulons is used here; their per-sex specificity
 # scores are computed within each sex across ages and so cannot give a sex contrast.
@@ -43,7 +43,7 @@ N_PERM <- 10000L
 
 # --- inputs -------------------------------------------------------------------------------
 inputs_rds <- "miscellaneous/older_results/causal_modelling/cosmos_factor1_pilot/inputs/factor1_inputs.rds"
-triplets_csv <- "data/external/ncb_liver_multiome/hepatocyte_eregulon_triplets.csv.gz"
+triplets_csv <- "data/published/sarker_2026/hepatocyte_eregulon_triplets.csv.gz"
 stopifnot(file.exists(inputs_rds), file.exists(triplets_csv))
 
 x <- readRDS(inputs_rds)

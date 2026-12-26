@@ -5,13 +5,20 @@ year where the source is a journal supplementary file, the accession where it is
 an archive deposit. Each folder keeps its own `PROVENANCE.md` or `README.md`
 (source, download date, SHA-256 of the downloaded file).
 
-The first six folders below were imported on 12 December 2026 from the local
-`fcgl_paper/figure_source_data/published/` and `figure_source_data/GSE36514/`;
-per-file origin and hashes of those copies are in
-[`docs/provenance/offrepo_data_import_20261212.csv`](../../docs/provenance/offrepo_data_import_20261212.csv).
-The last three are minimal slices written by the revision-control workflows
-themselves, each from an untrusted download directory that is not copied here;
-their source hashes are in the workflow's own `input_inventory.csv`.
+Nothing here is raw third-party bulk: each folder holds the published tables, or
+the minimal derived slice of them, that the analyses actually read, so that no
+number in the manuscript rests on a file outside the repository. Large payloads
+(the GENCODE GTF, the GEO matrices, the multiome h5 files) stay out; their URL
+and SHA-256 are recorded in the folder instead.
+
+Where each copy came from is recorded per file:
+[`docs/provenance/offrepo_data_import_20261212.csv`](../../docs/provenance/offrepo_data_import_20261212.csv)
+for the December 2026 import from the local `fcgl_paper/figure_source_data/`
+tree, [`source_data_import_20261225.csv`](../../docs/provenance/source_data_import_20261225.csv),
+[`ncb_liver_multiome_import_20261221.csv`](../../docs/provenance/ncb_liver_multiome_import_20261221.csv)
+and [`jaspar_core_vertebrates_import_20261223.csv`](../../docs/provenance/jaspar_core_vertebrates_import_20261223.csv)
+for the later downloads, and the workflow's own `input_inventory.csv` for the
+slices a revision-control workflow writes itself.
 
 | Folder | Source | Licence | Content here | Used for |
 | --- | --- | --- | --- | --- |
@@ -25,6 +32,9 @@ their source hashes are in the workflow's own `input_inventory.csv`.
 | `rampersaud_2023/` | Rampersaud et al. 2023, eLife 12:RP91367 | CC BY 4.0 | 34-column gzipped slice of Supplementary File 1A, the 70,211-DHS reference set, plus the three flags Workflow 46 derives | Table S32; sex-biased liver chromatin control (reviewer letter) |
 | `GSE202379/` | Gribben et al. 2024, Nature; GEO GSE202379 | public archive | hepatocyte pseudobulk counts, sample and nucleus tables derived from the deposited Seurat object, and the parsed series matrix | human MASLD comparison (reviewer letter) |
 | `ST000915/` | Metabolomics Workbench ST000915 (PR000633, LIPID MAPS) | public archive | 542 named lipid species x 88 samples harmonised to the mouse lipid classes, and the sample table | human MASLD comparison (reviewer letter) |
+| `GSE210077/` | Rahman et al., GEO GSE210077 | public archive | derived per-nucleus, per-donor and per-zone tables of the human liver snRNA-seq, computed by Workflow 00e | Figures 2I–K, S8, S9; Table S14 |
+| `sarker_2026/` | Sarker et al. 2026, Nature Cell Biology; GEO GSE328206 | CC BY 4.0 | hepatocyte eRegulon triplets from Supplementary Table 5, and the SHA-256 of the eight young-animal multiome h5 files | transcription-factor layer external validation |
+| `jaspar/` | JASPAR 2024 CORE vertebrates, non-redundant (Rauluseviciute et al. 2024) | CC BY-NC-SA 4.0 | 879 position frequency matrices, gzipped | motif-containing peak sets for the TF activity validation |
 
 The GENCODE vM23 GTF itself (28 MB) is not copied; its URL and SHA-256 are in
 `annotation/PROVENANCE.md`. The figure scripts read the original workbooks;

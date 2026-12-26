@@ -49,7 +49,7 @@ add("fig5a_zonation_r", claim5, "log10_p", fmt(log10p, 5), p5,
 
 ## 2. Human hepatocytes: gonadal rho in donors <= 50 vs > 50 years -------------
 ps14 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv"
-pdon <- "data/human_gse210077/human_rahman_fitted_donors.csv"
+pdon <- "data/published/GSE210077/human_rahman_fitted_donors.csv"
 s14 <- rd(ps14); don <- rd(pdon)
 r1 <- s14$spearman_rho[s14$run == "age_le50" & s14$contrast == "fcg_gonadal"]
 r2 <- s14$spearman_rho[s14$run == "age_gt50" & s14$contrast == "fcg_gonadal"]

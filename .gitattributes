@@ -84,7 +84,6 @@ support/cosmos_mouse/moon_currency_*.csv -text !eol
 data/RNA/primary_hepatocytes/** -text !eol
 data/cohorts/** -text !eol
 data/published/** -text !eol
-data/human_gse210077/** -text !eol
 data/phenotyping/** -text !eol
 data/maldi_msi/expt2/derived/** -text !eol
 data/maldi_msi/expt2/affinder/** -text !eol

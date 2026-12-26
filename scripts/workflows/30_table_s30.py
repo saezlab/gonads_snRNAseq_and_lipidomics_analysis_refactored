@@ -436,7 +436,7 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
                       conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
 
 # ---------------------------------------------------------------- human and published data
-hd = rd("data/human_gse210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
+hd = rd("data/published/GSE210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
 led = rd("support/human_gse210077_donors.csv", "GSE210077 public donor ledger")
 le = Counter(r["sex"] for r in hd if r["fitted_age_le50_min20"] == "TRUE")
 gt = Counter(r["sex"] for r in hd if r["fitted_age_gt50_min20"] == "TRUE")
@@ -446,7 +446,7 @@ C["HUMAN"] = dict(ds="Human liver snRNA-seq, Rahman et al. 2026 (GEO GSE210077)"
                   unit="donors", n=f"age <=50: female {le['female']}, male {le['male']}; age >50: female {gt['female']}, male {gt['male']}",
                   total=str(len(al)),
                   ex=f"{len(led)} GEO records, {len(hd)} metadata-eligible; excluded: " + "; ".join(exd) + ". Donor-zone profiles need >=20 zoned hepatocytes.",
-                  conf=V, ev="data/human_gse210077/human_rahman_fitted_donors.csv; support/human_gse210077_donors.csv")
+                  conf=V, ev="data/published/GSE210077/human_rahman_fitted_donors.csv; support/human_gse210077_donors.csv")
 gh = rd("docs/provenance/gh_stat5_public_tables.csv", "GH/STAT5 public GEO tables (Workflow 25)")
 C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict.fromkeys(r["accession"] for r in gh)) +
                   " (Hao and Waxman 2021; Connerney et al. 2017; Lau-Corona et al. 2022)",

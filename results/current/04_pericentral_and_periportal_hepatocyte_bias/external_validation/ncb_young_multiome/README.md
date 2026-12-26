@@ -9,7 +9,7 @@ GEO GSE328206. **Young animals only** — the eight 3-month multiome samples
 (GSM9674958–65, four female and four male), which match our 12-week FCG cohorts.
 The ageing arm of that paper is deliberately out of scope (James, 21 December:
 "leave the ageing out, let's focus on up to 12 weeks of age"). Checksums of the
-downloaded h5 files are in `data/external/ncb_liver_multiome/geo_young_h5_sha256.txt`;
+downloaded h5 files are in `data/published/sarker_2026/geo_young_h5_sha256.txt`;
 provenance in `docs/provenance/ncb_liver_multiome_import_20261221.csv`.
 
 ## What was done

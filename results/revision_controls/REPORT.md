@@ -2504,7 +2504,7 @@ series matrix by key rather than by row position was necessary, because two
 samples lack a liver-lobe field and the characteristics columns shift.
 
 Orthologues: the repository's existing babelgene/homologene resolution
-(`data/human_gse210077/human_rahman_orthologs_resolved.csv`) gives 16,515
+(`data/published/GSE210077/human_rahman_orthologs_resolved.csv`) gives 16,515
 one-to-one pairs; 12,625 of those are measured in both cohorts. **202 of the 312**
 Figure 5 anchor genes map and are measured in both, and **18 of the 35** genes
 drawn in Figure 6H.

@@ -4438,7 +4438,7 @@
             "data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv",
             "data/cohorts/p14/sex_assignment.csv",
             "data/cohorts/ploidy_sorted/sex_assignment.csv",
-            "data/human_gse210077/human_rahman_fitted_donors.csv",
+            "data/published/GSE210077/human_rahman_fitted_donors.csv",
             "data/metabolomics/xx_vs_xo_20260619/raw/neg/Normalized_TIC/Normalized-TIC_curated.txt",
             "data/metabolomics/xx_vs_xo_20260619/raw/pos/Normalized_TIC/Normalized-TIC_curated.txt",
             "data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv",
@@ -4754,7 +4754,7 @@
         {
           "name": "human_rahman_fitted_donors.csv",
           "paths": [
-            "data/human_gse210077/human_rahman_fitted_donors.csv"
+            "data/published/GSE210077/human_rahman_fitted_donors.csv"
           ],
           "registry_keys": [],
           "producer": "curated",

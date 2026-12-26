@@ -249,7 +249,7 @@ inventory_rows <- function() {
       "the zonation programme tested along the human steatosis axis"),
     R("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_all_gene_t_statistics.csv",
       "the 20,123-gene background for that selection", "yes", "background for the competitive set test"),
-    R("data/human_gse210077/human_rahman_orthologs_resolved.csv",
+    R("data/published/GSE210077/human_rahman_orthologs_resolved.csv",
       "mouse-human orthologue resolution (babelgene, one-to-one)", "yes",
       "the repository's existing orthologue mapping; no new mapping source is introduced"),
     R("scripts/core/lipid_classes.R", "the single lipid-class vocabulary", "yes", "class harmonisation on both sides"),
@@ -561,12 +561,12 @@ stage_analysis <- function() {
            sum(hum$table$q <= 0.05), n = hum$n_genes, note = "log2 per SAF steatosis grade")
 
   ## ---- 3.3 orthologues ----------------------------------------------------
-  ort <- utils::read.csv(file.path(repo_root, "data/human_gse210077/human_rahman_orthologs_resolved.csv"))
+  ort <- utils::read.csv(file.path(repo_root, "data/published/GSE210077/human_rahman_orthologs_resolved.csv"))
   o1 <- ort[ort$n_human == 1, c("mouse", "human", "method")]
   o1 <- o1[!(o1$human %in% o1$human[duplicated(o1$human)]), ]
   o1 <- o1[!duplicated(o1$mouse), ]
   add_stat("O1", "orthologues", "one-to-one mouse-human orthologue pairs", nrow(o1), n = nrow(o1),
-           note = "babelgene/homologene resolution shipped in data/human_gse210077")
+           note = "babelgene/homologene resolution shipped in data/published/GSE210077")
 
   anchors <- utils::read.csv(file.path(repo_root,
     "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv"))

@@ -134,7 +134,7 @@ sides.
 
 ### 3.5 Orthologues
 
-`data/human_gse210077/human_rahman_orthologs_resolved.csv`, the repository's
+`data/published/GSE210077/human_rahman_orthologs_resolved.csv`, the repository's
 existing babelgene one-to-one mouse–human resolution. Only rows with a
 one-to-one mapping are used. No new mapping source is introduced. The number of
 Figure 6 anchors that map, and the number that are also measured in GSE202379,
