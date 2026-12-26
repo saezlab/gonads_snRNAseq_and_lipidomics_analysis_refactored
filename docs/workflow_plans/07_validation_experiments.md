@@ -247,7 +247,7 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
-mostly downwards and mostly outside the ceramide class (Figure S10J), mirroring its broad
+mostly downwards and mostly outside the ceramide class (Figure S10H), mirroring its broad
 transcriptional response (Figure S14A).
 
 ### Chain specificity of the C22:0 response (Figures 4H, S10G, S10I–J and S12C)
@@ -274,7 +274,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 - **S12C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **No panel** (Figure S10I until 25 December 2026, when James dropped it: "drop"). The
+- **No panel** (Figure S10G until 25 December 2026, when James dropped it: "drop"). The
   loading is specific: each of the four applied ceramides rises only in its own arm
   (+2.37, +5.31, +4.57 and +2.64 log2; q <= 1.1e-4), and no off-diagonal ceramide effect
   exceeds 0.26 log2 or reaches significance (q >= 0.19). The applied SM is the one
@@ -306,7 +306,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 are the run of 21 December 2026, before the BMP/PG repair of the CSB334/CSB335 lipid tables
 on 24 December. Counted from `TableS31_lipid_treatment_lipid_effects.csv` as it now stands,
 the arms give C16-Cer 1, C18-Cer 2, **C22-Cer 238 (14 up, 224 down)**, C24-Cer 27 and SM 8,
-against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10J draws the C22
+against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10H draws the C22
 arm's counts from the current table and asserts them against
 `lipids_changed_per_treatment.csv`, so the panel and the saved result cannot drift apart;
 the gene counts, the chain curve and the delivery folds are unchanged either way. The table

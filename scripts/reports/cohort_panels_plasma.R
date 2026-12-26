@@ -105,7 +105,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures S10G and S12C (20 December 2026). In Figure 1K
+    # The same axis is titled the same way in Figures 3F and S12C (20 December 2026). In Figure 1K
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
@@ -545,7 +545,6 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
   # class panel with its agreement text, so no number leaves the paper.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("1K" %in% panels) result$panels[["1K"]] <- plasma_sphingolipid_panel(matched, palette)
   if ("S3C" %in% panels) result$panels[["S3C"]] <- plasma_ether_panel(matched, palette)
   if ("S3B" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)

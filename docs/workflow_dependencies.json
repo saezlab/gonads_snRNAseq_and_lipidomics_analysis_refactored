@@ -1514,7 +1514,7 @@
             "results/runs/workflow07_enzyme_kd/tables/fcg_gonadal_effect_spearman.csv",
             "results/runs/workflow07_enzyme_kd/tables/feature_ledger.csv",
             "results/runs/workflow07_enzyme_kd/panels/FigureS13A.pdf",
-            "results/runs/workflow07_enzyme_kd/panels/FigureS13B.pdf"
+            "results/runs/workflow07_enzyme_kd/panels/Figure3G.pdf"
           ],
           "registry_keys": [],
           "mode": "--enzyme-kd-only explicit fresh output. The published copy is the run of 11 December 2026."
@@ -4001,7 +4001,7 @@
         "scripts/workflows/26_enzyme_panel.R"
       ],
       "plan": "docs/workflow_plans/26_enzyme_panel.md",
-      "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure S11A-C, panel component of Table S15).",
+      "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure 3B-C, panel component of Table S15).",
       "status": "Executable; verified run 12 December 2026",
       "inputs": [
         {
@@ -4058,7 +4058,7 @@
           "mode": "--output"
         },
         {
-          "name": "Figure S11A-C panels and source data",
+          "name": "Figure 3B-C panels and source data",
           "paths": [
             "<output>/panels/FigureS11{A,B,C}.pdf",
             "<output>/source_data/FigureS11{A,B,C}.csv",
@@ -4094,7 +4094,7 @@
         }
       ],
       "notes": [
-        "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure S11A use voom; Elovl5 and Hacd3 are significant only on voom.",
+        "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3B use voom; Elovl5 and Hacd3 are significant only on voom.",
         "The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).",
         "Workflow 26 produces the S9 canon and the Table S15 expression component. Workflow 07 produces the knockdown component."
       ],
@@ -4591,7 +4591,7 @@
           "registry_keys": [],
           "producer": "26",
           "mode": "all",
-          "role": "Number of enzymes named in the descriptions of Figures S11A and S11B.",
+          "role": "Number of enzymes named in the descriptions of Figures 3B and S11B.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
@@ -5812,6 +5812,179 @@
         "scripts/reports/saved_panels_zonation.R",
         "scripts/reports/read_mofa_panel_source.py",
         "tests/test_saved_manuscript_panels.R"
+      ]
+    },
+    {
+      "id": "sphingolipid_chain_length_panels",
+      "name": "Figure 3A-C and 3E-G: sphingolipid chain length, enzyme panel and knockdown",
+      "entrypoints": [
+        "scripts/reports/sphingolipid_chain_length_panels.R"
+      ],
+      "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
+      "purpose": "Draw the six data panels of Figure 3 at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel with its male gonadectomy view, the knockdown depth of the four arms the figure follows, the knockdown effect by chain length over the in vivo sex effect, and the knockdown effect by lipid class.",
+      "status": "Plot-only entry for the revised Figure 3",
+      "inputs": [
+        {
+          "name": "Matched human plasma lipidome comparison",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv"
+          ],
+          "producer": "19",
+          "mode": "plot-only",
+          "role": "Mouse and human sphingolipid sex effects by inferred N-acyl length for 3A",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Hepatocyte pseudobulk gonadal contrasts",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+          ],
+          "producer": "02",
+          "mode": "plot-only",
+          "role": "Sign of each knockdown arm's own gonadal effect, which colours its name in 3E",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Chain-specificity sex-effect series",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "The in vivo sex effect and the knockdown effect by N-acyl chain length for 3F",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Enzyme knockdown lipid effects by class",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/FigureS13B_points.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "Every fitted species with its class, and the three prespecified sets, for 3G",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Six Figure 3 panel pages",
+          "paths": [
+            "results/figure_panels/Figure3/Figure3A.pdf",
+            "results/figure_panels/Figure3/Figure3B.pdf",
+            "results/figure_panels/Figure3/Figure3C.pdf",
+            "results/figure_panels/Figure3/Figure3E.pdf",
+            "results/figure_panels/Figure3/Figure3F.pdf",
+            "results/figure_panels/Figure3/Figure3G.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [
+        "26"
+      ],
+      "validation": "Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, that the chain curve stays inside its axis, that the three prespecified sets keep their counts, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.",
+      "overwrite": "Writes only the six named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure3_panels",
+          "effect": "Draw the six panels into a scratch directory"
+        }
+      ],
+      "notes": [
+        "3B and 3C call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.",
+        "Each page is drawn at the size it occupies on the artboard and is placed at 100%."
+      ],
+      "evidence": [
+        "scripts/reports/sphingolipid_chain_length_panels.R",
+        "scripts/reports/manuscript_panel_io.R",
+        "scripts/reports/cohort_panels_plasma.R",
+        "scripts/workflows/26_enzyme_panel.R"
+      ]
+    },
+    {
+      "id": "enzyme_knockdown_design_schematic",
+      "name": "Figure 3D: primary hepatocyte siRNA transfection design",
+      "entrypoints": [
+        "scripts/reports/enzyme_knockdown_design_schematic.R"
+      ],
+      "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
+      "purpose": "Draw the vertical design schematic of the CSB334 knockdown round, with every number on it counted from the sample sheet, the count matrix and the released tables.",
+      "status": "Plot-only entry for the revised Figure 3",
+      "inputs": [
+        {
+          "name": "CSB334 sample sheet",
+          "paths": [
+            "data/metabolomics/enzyme_knockdown/samples.csv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Arms, wells per arm and replicate sets, counted as transfected rather than as analysed",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "CSB334 gene count matrix",
+          "paths": [
+            "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Sequenced libraries per arm, read from the column names only",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Knockdown feature ledger, lipid effects and the Elovl arm",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/feature_ledger.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "Lipids tested per arm, and the rule that reports the Elovl3-ordered arm as Elovl1",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Instrument and cell pictograms",
+          "paths": [
+            "data/artwork/instruments/fig3d_perfusion.png",
+            "data/artwork/instruments/fig3d_plate.png",
+            "data/artwork/instruments/fig3d_hepatocyte.png",
+            "data/artwork/instruments/fig3h_lipidomics.png",
+            "data/artwork/instruments/fig3d_sequencer.png"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "The schematic's drawn elements, shared with the Figure 4D schematic",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure 3 panel page",
+          "paths": [
+            "results/figure_panels/Figure3/Figure3D.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted, that no label is an arm name and that Elovl3 is never drawn.",
+      "overwrite": "Writes only Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure3_panels",
+          "effect": "Draw the schematic into a scratch directory"
+        }
+      ],
+      "notes": [
+        "The pictograms and the siRNA duplex icon are taken from the Figure 4D schematic, so the two design panels keep one drawing idiom."
+      ],
+      "evidence": [
+        "scripts/reports/enzyme_knockdown_design_schematic.R",
+        "scripts/reports/figure_4d_design_schematic.R",
+        "scripts/reports/saved_panels_networks.R"
       ]
     },
     {

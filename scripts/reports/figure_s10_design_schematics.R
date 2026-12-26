@@ -86,7 +86,7 @@ s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
   design
 }
 
-# Figure S10H. Seven arms of four wells, vehicle first, from one pooled hepatocyte preparation. The
+# Figure S10F. Seven arms of four wells, vehicle first, from one pooled hepatocyte preparation. The
 # compound of each arm is the delivery roster's own applied_compound, so a relabelled arm fails here
 # rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S14A
 # when it received Cer(d18:1/24:1(15Z)) (docs/corrections/2026-12-17_c24_ceramide_arm_mislabelled.md).
@@ -103,11 +103,11 @@ s10h_design <- function(path = "data/metabolomics/lipid_treatment/samples.csv") 
   design$label <- sub("Cer\\(d18:1/24:1\\(15Z\\)\\)", "Cer(d18:1/24:1)", design$applied_compound)
   design$label[design$arm == "VO"] <- "Vehicle"
   stopifnot(
-    "Figure S10H is drawn for seven arms" = nrow(design) == 7L,
-    "Figure S10H is drawn for four wells per arm" = all(design$wells == 4L),
-    "Figure S10H is drawn for 28 wells in four replicate sets" =
+    "Figure S10F is drawn for seven arms" = nrow(design) == 7L,
+    "Figure S10F is drawn for four wells per arm" = all(design$wells == 4L),
+    "Figure S10F is drawn for 28 wells in four replicate sets" =
       nrow(d) == 28L && length(unique(d$replicate_block)) == 4L,
-    "Figure S10H's applied compounds are the delivery roster's own" =
+    "Figure S10F's applied compounds are the delivery roster's own" =
       identical(design$applied_compound, c("vehicle only", "Cer(d18:1/16:0)", "Cer(d18:1/18:0)",
         "Cer(d18:1/22:0)", "Cer(d18:1/24:1(15Z))", "SM(d18:0/16:0)", "LPS(18:0)")))
   design
@@ -252,7 +252,7 @@ s10a_panel <- function(design) {
   msp_artboard_panel(layers, list(groups = design), S10_PAGE)
 }
 
-## ---- Figure S10H: the primary-hepatocyte lipid treatment -------------------
+## ---- Figure S10F: the primary-hepatocyte lipid treatment -------------------
 
 s10h_panel <- function(design) {
   arm_y <- 46 + 12 * (seq_len(nrow(design)) - 1L)
@@ -262,15 +262,15 @@ s10h_panel <- function(design) {
   # The borrowed geometry has to keep holding: a longer species name, an eighth arm or a fifth well
   # must fail here rather than run into the wells, the read-outs or the edge of the page.
   stopifnot(
-    "A Figure S10H arm label runs into its wells" =
+    "A Figure S10F arm label runs into its wells" =
       80 + max(msp_width_pt(design$label, 7)) < min(well_x) - 2.5 - 2,
-    "Figure S10H's wells run into the read-out arrows" = max(well_x) + 2.5 < 166 - 2,
-    "Figure S10H's arms run past the foot of the page" = max(arm_y) + 4 < 138 - 10,
-    "Figure S10H's read-out column runs past the page" =
+    "Figure S10F's wells run into the read-out arrows" = max(well_x) + 2.5 < 166 - 2,
+    "Figure S10F's arms run past the foot of the page" = max(arm_y) + 4 < 138 - 10,
+    "Figure S10F's read-out column runs past the page" =
       188 + max(msp_width_pt(c("RNA-seq", "lipidomics"), 8)) < S10_PAGE[3L] - 2,
-    "Figure S10H's footnote runs past the page" =
+    "Figure S10F's footnote runs past the page" =
       2 + msp_width_pt("Wells are technical replicates of the one preparation.", 7) < S10_PAGE[3L] - 2,
-    "Figure S10H's left column runs into the lipid column" =
+    "Figure S10F's left column runs into the lipid column" =
       2 + max(msp_width_pt(c("2 female C57BL/6J", "one pooled preparation"), 7)) < 80 - 2)
 
   layers <- c(
@@ -304,7 +304,7 @@ s10_run <- function(args = commandArgs(TRUE)) {
     stop("Usage: figure_s10_design_schematics.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/FigureS10"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
-  panels <- list(FigureS10B = s10a_panel(s10a_design()), FigureS10H = s10h_panel(s10h_design()))
+  panels <- list(FigureS10B = s10a_panel(s10a_design()), FigureS10F = s10h_panel(s10h_design()))
   for (name in names(panels)) {
     panel <- panels[[name]]
     manuscript_panel_graphics(panel$plot, file.path(output, name), panel$width, panel$height, panel$bg)

@@ -7,7 +7,7 @@
 #
 # The manuscript already says of one arm, the C22:0 ceramide of CSB335, that it
 # remodels the transcriptome "without inducing an apoptotic signature". That rests on
-# a single hallmark GSEA (Figure S10I, HALLMARK_APOPTOSIS NES -1.19, BH 0.20). This
+# a single hallmark GSEA (Figure S10G, HALLMARK_APOPTOSIS NES -1.19, BH 0.20). This
 # script asks the same question of every arm of every primary-hepatocyte experiment in
 # the paper, against that experiment's own control, and then asks the absolute question
 # the claim really needs: how do the cultured cells compare with hepatocytes that never
@@ -20,7 +20,7 @@
 #       set blocked, limma-voom, then fgsea on the moderated t statistic. This is the
 #       scoring the repository already uses: msigdbr Mus musculus hallmark collection
 #       "H" and fgsea, exactly as scripts/reports/c22_ceramide_chain_specificity.R
-#       computes chain_specificity/tables/c22_hallmark_gsea.csv for Figure S10I.
+#       computes chain_specificity/tables/c22_hallmark_gsea.csv for Figure S10G.
 #       Hallmark has no necroptosis set, so one Reactome set is added from the same
 #       msigdbr release for that one programme; it is named in the legend.
 #
@@ -215,7 +215,7 @@ score_sets <- function(stats_table, sets) {
 
 ## ---- the gene sets ---------------------------------------------------------
 ##
-## msigdbr's mouse hallmark collection, as Figure S10I uses it, plus the Reactome
+## msigdbr's mouse hallmark collection, as Figure S10G uses it, plus the Reactome
 ## death sets hallmark has no equivalent for. The package version is recorded in the
 ## table so a later run that disagrees can be told apart from a change in the data.
 msigdbr_version <- as.character(utils::packageVersion("msigdbr"))

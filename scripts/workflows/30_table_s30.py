@@ -493,8 +493,8 @@ NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not
 # The enzyme panel of Figure S11 and Table S15 is counted from the Workflow 26 source data,
 # so a longer panel changes the two descriptions below without an edit here.
 EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
-n_enzymes = len(rd(EP + "FigureS11A.csv", "Figure S11A: enzymes of the panel expressed in hepatocytes"))
-n_biased = len(rd(EP + "FigureS11B.csv", "Figure S11B: sex-biased enzymes of the panel"))
+n_enzymes = len(rd(EP + "FigureS11A.csv", "Figure 3B: enzymes of the panel expressed in hepatocytes"))
+n_biased = len(rd(EP + "FigureS11B.csv", "Figure 3C: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
  ("1", "A", "FCG design schematic; lipidomics on all 4 genotypes", ["FCG_LIP"], "n = 43 mice", "Fig1A"),
@@ -507,7 +507,6 @@ PANELS = [
  ("1", "H", "TG log2FC by carbon number x double bonds", ["FCG_LIP"], "-", "Fig1H"),
  ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 270 matched species", "Fig1I"),
  ("1", "J", "Class-level mean effects, mouse vs human", ["FCG_LIP", "PLASMA"], "-", "Fig1J"),
- ("1", "K", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig1K"),
  ("2", "A", "FCG + sci-RNA-seq design schematic", ["FCG_RNA"], "-", "Fig2A"),
  ("2", "B", "Chromosomal sex: cell-type PC1 ridgelines + hepatocyte XY vs XX volcano", ["FCG_RNA_CHR"], "-", "Fig2B"),
  ("2", "C", "Gonadal sex: cell-type PC1 ridgelines + hepatocyte volcano", ["FCG_RNA"], "-", "Fig2C"),
@@ -519,6 +518,13 @@ PANELS = [
  ("2", "I", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "Fig2I"),
  ("2", "J", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
  ("2", "K", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2K"),
+ ("3", "A", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3A"),
+ ("3", "B", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "Fig3B"),
+ ("3", "C", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3C"),
+ ("3", "D", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3D"),
+ ("3", "E", "Knockdown RNA level of the four arms the figure follows", ["KD_CSB334"], "4 control and 4 target wells per arm", "Fig3E"),
+ ("3", "F", "Knockdown effect by N-acyl chain length over the in vivo sex effect", ["KD_CSB334", "FCG_LIP"], "24 wells, four replicate sets; FCG n = 43", "Fig3F"),
+ ("3", "G", "Knockdown effect by lipid class, three prespecified sets", ["KD_CSB334"], "as S13A", "Fig3G"),
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
@@ -609,19 +615,14 @@ PANELS = [
  ("S10", "C", "Pnpla3 heterozygous knockout liver lipidome and the sex difference in the same run", ["PNPLA3KO"], "9 female hetKO, 7 female control, 5 male control", "FigS10C"),
  ("S10", "D", "Pnpla3 is periportal and its sex difference is concentrated there", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS10D"),
  ("S10", "E", "Cers6 and Elovl1 hepatocyte expression by gonadal sex", ["FCG_RNA"], "21 gonadal female, 22 gonadal male", "FigS10E"),
- ("S10", "F", "Cers6 and Elovl1 knockdown RNA level", ["KD_CSB334"], "4 control and 4 target wells per arm", "FigS10F"),
- ("S10", "G", "Knockdown effect by N-acyl chain length, five siRNA arms", ["KD_CSB334"], "24 wells, four replicate sets", "FigS10G"),
- ("S10", "H", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "FigS10H"),
- ("S10", "I", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10I"),
- ("S10", "J", "Lipid species changed by the C22:0 ceramide, by lipid class", ["LIPTREAT"], "-", "FigS10J"),
- ("S11", "A", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11A"),
- ("S11", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "FigS11B"),
- ("S11", "C", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11C"),
+ ("S10", "F", "Schematic: primary-hepatocyte lipid treatment", ["LIPTREAT"], "schematic", "FigS10F"),
+ ("S10", "G", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10G"),
+ ("S10", "H", "Lipid species changed by the C22:0 ceramide, by lipid class", ["LIPTREAT"], "-", "FigS10H"),
+ ("S11", "A", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11A"),
  ("S12", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS12B"),
  ("S12", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS12C"),
  ("S13", "A", "Lipidomic response to Cers6/Sgms1/Scd1/Elovl6 KD vs in vivo sex effect (458 lipids)", ["KD_CSB334", "FCG_LIP"], "n = 4 wells per siRNA, hepatocytes pooled from two female mice", "FigS13A"),
- ("S13", "B", "Per-species lipid response to enzyme KD", ["KD_CSB334"], "as S13A", "FigS13B"),
  ("S15", "A", "Full species-level hepatocyte gene-lipid-TF network", ["FCG_RNA", "FCG_LIP"], "-", "FigS15A"),
  ("S15", "B", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_CSB336_LIP", "KD_CSB336"], "-", "FigS15B"),
  ("S16", "C", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS16C"),
@@ -752,15 +753,15 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, S1C, S7A, S11B, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
+    disc("Fig 1C, 2D, 3C, S1C, S7A, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 4D-F, S18C, S18D, S24B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 4E-H, 5E-F, S13A-B, S16A, S24C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S13A-B; the legends of S16A and S24C give no n.", "low")
+disc("Fig 3E-G, 4E-H, 5E-F, S13A, S16A, S24C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S13A; the legends of S16A and S24C give no n.", "low")
 disc("Fig S17D / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
 disc("Fig 2I-K, S9, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
@@ -999,8 +1000,8 @@ PICK = {
  "GDX_HR": {"csb177_rna": "S8C", "csb177_lip": "S8D"},
  "SORT": {"tfn29_lip": "S3A S22D S22E S22F", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
- "KD_CSB334": {"k334_rna": "S10F", "k334_lip": "S10G S13A S13B"},
- "LIPTREAT": {"t335_rna": "4D 4H S10H S10I S14A S24D", "t335_lip": "4D 4F S10H S10J S14C"},
+ "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S13A"},
+ "LIPTREAT": {"t335_rna": "4D 4H S10F S10G S14A S24D", "t335_lip": "4D 4F S10F S10H S14C"},
  "WD": {"cf453_lip": "7A 7F 7G 7I 7J 7K S12C S25A S25B S25C S25D S25E S25F",
         "cf453_rna": "7A 7G 7H 7I 7J 7K S25A S25E S25G S26A S26B S26C S26D S26E",
         "cf453_pheno": "7A 7B 7C 7D 7E S25A S25C"},

@@ -16,12 +16,13 @@ python3 scripts/reports/assemble_main_figures.py
 
 | Figure | Panels | Connector page | Page (pt) |
 | --- | --- | --- | --- |
-| [Figure 1](Figure1.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
+| [Figure 1](Figure1.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
 | [Figure 2](Figure2.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
-| [Figure 3](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
-| [Figure 4](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
-| [Figure 5](Figure6.pdf) | ABCDEFG | — | 612 × 792 |
-| [Figure 6](Figure7.pdf) | ABCDEFGHIJK | — | 612 × 792 |
+| [Figure 3](Figure3.pdf) | ABCDEFG | — | 612 × 792 |
+| [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
+| [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
+| [Figure 6](Figure6.pdf) | ABCDEFG | — | 612 × 792 |
+| [Figure 7](Figure7.pdf) | ABCDEFGHIJK | — | 612 × 792 |
 
 ## Panels the artwork does not link yet
 
@@ -31,10 +32,10 @@ the assembly below is already the repository's version.
 | Panel | Top left (pt) | Size (pt) |
 | --- | --- | --- |
 | 2G | 262.9, 375.0 | 334.2 × 176.3 |
-| 3D | 34.0, 232.0 | 157.0 × 92.0 |
-| 4E | 224.0, 256.0 | 168.2 × 166.1 |
-| 4F | 422.6, 256.0 | 168.2 × 166.1 |
-| 6D | 259.0, 10.0 | 201.0 × 254.0 |
+| 4D | 34.0, 232.0 | 157.0 × 92.0 |
+| 5E | 224.0, 256.0 | 168.2 × 166.1 |
+| 5F | 422.6, 256.0 | 168.2 × 166.1 |
+| 7D | 259.0, 10.0 | 201.0 × 254.0 |
 
 ## Links the artwork does not place at 100%
 
@@ -53,4 +54,4 @@ print clear of it. Compare the list with the artwork before treating one as a co
 
 | Figure | Panels | Overlap (pt) |
 | --- | --- | --- |
-| 5 | 5B and 5C | 43.4 × 154.0 |
+| 6 | 6B and 6C | 43.4 × 154.0 |

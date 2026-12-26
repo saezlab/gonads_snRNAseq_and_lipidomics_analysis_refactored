@@ -427,7 +427,7 @@ completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
 replay and source links. Table S15 has two components told apart by file name:
-S15a (enzyme panel, Workflow 26, Figure S11A-C) and S15b (enzyme knockdowns,
+S15a (enzyme panel, Workflow 26, Figure 3B-C) and S15b (enzyme knockdowns,
 Workflow 07, Figure S13A-B). Tables S18 and S29 are saved results that no run
 exports under those numbers (`"replay_export": false` in the manuscript index),
 so `--run 07` does not ask for them.

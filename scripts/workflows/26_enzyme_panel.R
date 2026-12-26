@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Workflow 26: chain-length and saturation enzyme panel (Figure S11A-C and the
+# Workflow 26: chain-length and saturation enzyme panel (Figures 3B, 3C, S11A and the
 # panel component of Table S15).
 #
 # The a priori panel of 97 enzymes (data/RNA/enzyme_panel/) is scored on
@@ -348,7 +348,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote Figure S11A-C and the Table S15 enzyme panel to ", output)
+  message("Wrote the enzyme panels (Figures 3B, 3C and S11A) and the Table S15 enzyme panel to ", output)
 }
 
 if (sys.nframe() == 0L) run_enzyme_panel()
