@@ -91,7 +91,7 @@ record <- function(part, quantity, value, detail = NA_character_, source = NA_ch
 P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
 # Workflow 49 table via the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing the
 # facility merge data/metabolomics/lipidomics_20250423transfections.csv
-P_LIP2  <- "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv"
+P_LIP2  <- "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv"
 source("scripts/core/lipid_crosswalk.R")
 # 25 Dec 2026: repointed from the pre-deduplication
 # results/current/01_.../lipidomic/tval_full_df.csv (1,254 features, last written

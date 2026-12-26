@@ -23,8 +23,8 @@
 # rows of its Workflow 49 table and, after the 48 of excluded classes, to 803 lipids. An
 # unmerged, per-mode fit would have counted a lipid seen in both modes twice.
 #
-# Design: 24 wells, six arms in four blocks of six (data/metabolomics/enzyme_knockdown/
-# samples_csb336.csv). Arms: Control, Cebpb, Rxra (the two transcription-factor designs of
+# Design: 24 wells, six arms in four blocks of six
+# (data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv). Arms: Control, Cebpb, Rxra (the two transcription-factor designs of
 # the COSMOS network), Pla2g4a, Pld1 and Pld1+Pld2 (the phospholipase designs).
 #
 # Fit follows ekd_fit(): log2 of the TIC-normalised merged table, limma with the replicate
@@ -44,7 +44,7 @@ out_dir <- if (length(args)) args[[1]] else
   "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-DELIVERY <- "data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_Exp4"
+DELIVERY <- "data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw"
 # Fixed by the revised 21 December 2026 delivery; a different input fails loudly, as for
 # CSB334. qc is named by mode because this delivery is not balanced: 9 QC injections in
 # positive mode, 7 in negative.
@@ -54,7 +54,7 @@ DELIVERY <- "data/metabolomics/enzyme_knockdown/20261119_Lipidomics_Hepatocytes_
 CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 803L, qc = c(neg = 7L, pos = 9L),
   experiment = "enzyme_kd_csb336_exp4_20261119")
 
-samples <- utils::read.csv(file.path("data/metabolomics/enzyme_knockdown", "samples_csb336.csv"),
+samples <- utils::read.csv(file.path("data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw", "samples_csb336.csv"),
   stringsAsFactors = FALSE)
 stopifnot(nrow(samples) == 24L)
 paths <- stats::setNames(file.path(DELIVERY, c("neg", "pos"),

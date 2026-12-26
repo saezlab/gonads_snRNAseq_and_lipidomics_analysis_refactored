@@ -43,7 +43,7 @@ visual QA. Do not silently replace the prior WP2 report or its strict matches.
   recorded females and seven males. No zonation profiles enter the pooled coefficient calculation, but the shared
   intake still validates the historical CF453 zone transport.
 - Raw original annotation metadata in
-  `data/metabolomics/fcg/lipidomics_fcg.csv` (required by the current audit), for
+  `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` (required by the current audit), for
   annotation aliases, adduct/mass/retention and structural-identifier audits.
 
 Reconstruct and independently replay all original pooled correlations before

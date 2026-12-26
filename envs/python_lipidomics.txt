@@ -1,5 +1,5 @@
 # Python packages for the lipid table workflows, with the versions that reproduce
-# the tables committed under data/lipidomics (22 December 2026).
+# the tables committed under data/metabolomics (22 December 2026).
 #
 #   python -m venv .venv && . .venv/bin/activate
 #   pip install -r envs/python_lipidomics.txt

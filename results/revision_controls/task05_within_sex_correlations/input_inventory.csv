@@ -3,7 +3,7 @@
 "data/RNA/scaled_RNA_1.csv","hepatocyte pseudobulk scaled RNA (split file)",28841571
 "data/RNA/scaled_RNA_2.csv","hepatocyte pseudobulk scaled RNA (split file)",29229723
 "data/RNA/scaled_RNA_3.csv","hepatocyte pseudobulk scaled RNA (split file)",20519603
-"data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table, one row per mouse",1079171
+"data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table, one row per mouse",1079171
 "data/RNA/meta_data_df.csv","RNA sample metadata: gonadal type per sample",28382
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv","round-2 knockdown lipid t-table, for the ULM rescoring",59905
 "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv","tracked Figure 4F / 3G matched-lipid ULM, for reproduction",200

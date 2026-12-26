@@ -15,7 +15,7 @@
 #
 # THE NUMBERS. None is printed. They are recomputed and asserted on every run, and kept with the
 # plotted data:
-#   6 arms, 5 enzyme siRNA + Neg2   the sirna column of data/metabolomics/enzyme_knockdown/samples.csv
+#   6 arms, 5 enzyme siRNA + Neg2   the sirna column of data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv
 #                                   and the 24 library columns of the CSB334 salmon matrix, which have
 #                                   to name the same six arms or this script stops
 #   4 wells per arm, 24 in all      the four replicate blocks of that sample sheet
@@ -85,7 +85,7 @@ EKDS_READOUT <- data.frame(
 
 # The wells. The CSB334 sample sheet is the register of what was transfected, so it is counted rather
 # than a result table: a well that was never analysed still counts as a well that was treated.
-ekds_wells <- function(path = "data/metabolomics/enzyme_knockdown/samples.csv") {
+ekds_wells <- function(path = "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv") {
   samples <- utils::read.csv(path, stringsAsFactors = FALSE)
   msp_require(samples, c("sample_id", "sirna", "replicate_block"), "sample_id")
   arms <- table(samples$sirna)

@@ -2,11 +2,11 @@
 
 > **This folder is the run of 13 December 2026, before the lipid deduplication.**
 > Since 22 December 2026 the FCG analyses read the matrix of 1,069 lipids,
-> `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`. Of the 1,254
+> `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`. Of the 1,254
 > lipids marked `kept` in the ledger here, 185 are not in it: 184 were lower-QC
 > duplicates of another row, and one (Uridine-5-diphosphoacetylglucosamine) is
 > not a lipid. For the current matrix, the fate of every measured feature is in
-> `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_feature_ledger.csv`
+> `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_feature_ledger.csv`
 > ([Workflow 49](../../../../docs/workflow_plans/49_lipid_feature_dedup.md)), and
 > `python3 -I scripts/workflows/31_fcg_lipid_matrix.py --from-dedup --output=FRESH_DIRECTORY`
 > writes the ledger of the ontology filter that follows it (1,197 lipids, 128

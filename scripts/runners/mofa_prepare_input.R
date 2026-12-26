@@ -17,7 +17,7 @@ library <- function(package, ...) {
 }
 source("scripts/core/multiomics.R"); rm(library)
 scaled_RNA <- load_rna_data(verbose = FALSE)
-lipidomic <- load_lipidomic_data(verbose = FALSE)  # data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+lipidomic <- load_lipidomic_data(verbose = FALSE)  # data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 cat("lipids in the FCG matrix:", nrow(lipidomic), "\n")
 MOFA_data <- prepare_mofa_input(rna_data = scaled_RNA, lipidomic_data = lipidomic,
                                 remove_gonad_suffix = TRUE, verbose = TRUE)

@@ -1,6 +1,6 @@
 # Workflow 49 · One row per lipid in every lipidomics experiment
 
-Every lipid analysis reads its input from `data/lipidomics/<experiment>/`.
+Every lipid analysis reads its input from `data/metabolomics/<experiment>/`.
 [Workflow 49](../../scripts/workflows/49_lipid_feature_dedup.py) builds one
 deduplicated table per experiment from the lipidomics facility's curated
 MS-DIAL exports (one per ion mode):
@@ -67,7 +67,7 @@ adducts of one ion mode and the rest are between modes.
 `<experiment>_lipids.csv` (one row per lipid), `<experiment>_feature_ledger.csv`
 (every export row and its fate, so each merge can be traced) and
 `lipid_feature_dedup_summary.csv`. `--promote` copies them into
-`data/lipidomics/`.
+`data/metabolomics/`.
 
 ## Checks
 

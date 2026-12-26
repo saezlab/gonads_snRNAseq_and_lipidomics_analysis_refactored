@@ -4,7 +4,7 @@
 James, 21 December 2026: "i dont want any likely duplicate lipid species anywhere in
 the paper", and every lipid analysis should read its input "from one place".
 
-Input, per experiment in data/lipidomics/<experiment>/ (built by
+Input, per experiment in data/metabolomics/<experiment>/ (built by
 scripts/maintenance/build_lipidomics_inputs.py):
   <experiment>_{neg,pos}.csv             MS-DIAL curated export, verbatim
   <experiment>_{neg,pos}_injections.csv  which intensity column is QC / blank / sample
@@ -16,7 +16,7 @@ Internal standards, isotope-labelled, unannotated and non-lipid features (a nucl
 sugar and a plasticiser, reviewed by hand) are removed.
 
 Output, per experiment (written to --output; --promote copies them into
-data/lipidomics/<experiment>/):
+data/metabolomics/<experiment>/):
   <experiment>_lipids.csv          one row per lipid, the common format:
       lipid, class, ion_mode, adduct, metabolite_name, name_from_metabolite_name,
       alignment_id, rt_min, mz, formula, ontology, avg_qc, qc_cv_percent,
@@ -35,10 +35,10 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "data", "lipidomics")
+SRC = os.path.join(R, "data", "metabolomics")
 P = argparse.ArgumentParser()
 P.add_argument("--output", required=True)
-P.add_argument("--promote", action="store_true", help="also copy the tables into data/lipidomics/")
+P.add_argument("--promote", action="store_true", help="also copy the tables into data/metabolomics/")
 A = P.parse_args()
 out = os.path.abspath(A.output)
 if os.path.exists(out) and os.listdir(out):

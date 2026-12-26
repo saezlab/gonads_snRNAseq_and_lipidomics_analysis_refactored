@@ -21,7 +21,7 @@ python3 scripts/reports/assemble_main_figures.py
 | [Figure 3](Figure3.pdf) | ABCDEFG | — | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
-| [Figure 6](Figure6.pdf) | ABCDEFG | — | 612 × 792 |
+| [Figure 6](Figure6.pdf) | ACBDEFGH | — | 612 × 792 |
 | [Figure 7](Figure7.pdf) | ABCDEFGHIJK | — | 612 × 792 |
 
 ## Panels the artwork does not link yet
@@ -54,4 +54,4 @@ print clear of it. Compare the list with the artwork before treating one as a co
 
 | Figure | Panels | Overlap (pt) |
 | --- | --- | --- |
-| 6 | 6B and 6C | 43.4 × 154.0 |
+| 6 | 6C and 6B | 43.4 × 154.0 |

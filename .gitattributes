@@ -70,10 +70,6 @@ miscellaneous/** -text !eol
 # byte-level identities when staged and checked out on another platform.
 data/metabolomics/*/raw/** -text !eol
 data/metabolomics/*/lipidomics_*.csv -text !eol
-data/metabolomics/cyp2c38ko/** -text !eol
-data/metabolomics/fcg/** -text !eol
-data/metabolomics/wdsd/** -text !eol
-data/metabolomics/transfections/** -text !eol
 data/proteomics/cyp2c38ko/** -text !eol
 data/wp*_input_migration_manifest.csv -text !eol
 docs/provenance/** -text !eol
@@ -94,4 +90,3 @@ data/maldi_msi/expt2/derived/** -text !eol
 data/maldi_msi/expt2/affinder/** -text !eol
 data/Xenium/Xenium_Zonation_JPC.csv -text !eol
 data/Xenium/genes.csv -text !eol
-data/lipidomics_xo/**/*.txt -text !eol

@@ -82,7 +82,7 @@ derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
 
 On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
 [Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figures-3g-and-s13a)
-as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_knockdown/` are the curated
+as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/` are the curated
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
@@ -91,7 +91,7 @@ and `results/figure_panels/FigureS13/FigureS13{A,B}.*`, are in
 
 On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
 [Workflow 07](workflow_plans/07_validation_experiments.md#lipid-treatment-lipidomics-table-s31)
-as `--lipid-treatment-only`. Its inputs in `data/metabolomics/lipid_treatment/` are the
+as `--lipid-treatment-only`. Its inputs in `data/metabolomics/lipid_treatment_csb335_exp3_20261113/` are the
 curated MS-DIAL exports of the second delivery of `20261113_Lipidomics_Hepatocytes_Exp3.tar`
 (CRLF converted to LF); the delivered and stored hashes of each file, and of the published
 results under

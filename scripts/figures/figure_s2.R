@@ -352,7 +352,7 @@ ggsave(
 # 2026-12-23: both lipid-matrix reads in this file (S2C here and S2D below) were
 # repointed from the superseded data/metabolomics/Lipid_data_file_JPC_cleaned.csv
 # (1,254 features) to the canonical
-# data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv (1,069 features)
+# data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv (1,069 features)
 # that the 22 December deduplication (Workflow 49) made canonical, and that every
 # saved result is now fitted on. Same layout, so only the path changed; the counts
 # in this file were re-measured on the new matrix.
@@ -387,7 +387,7 @@ repo_s1j <- FCGL_REPO
 pub_s1j <- "fcgl_paper/figure_source_data/published"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip_s1j <- as.data.frame(read_csv(file.path(repo_s1j, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lip_s1j <- as.data.frame(read_csv(file.path(repo_s1j, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1j) <- lip_s1j[["Unnamed: 0"]]
 lip_s1j <- as.data.frame(t(lip_s1j[, -1]))
 names(lip_s1j) <- gsub("-", "_", gsub("-0", "-", names(lip_s1j)))
@@ -679,7 +679,7 @@ library(patchwork)
 repo_s1k <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip_s1k <- as.data.frame(read_csv(file.path(repo_s1k, "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lip_s1k <- as.data.frame(read_csv(file.path(repo_s1k, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1k) <- lip_s1k[["Unnamed: 0"]]
 lip_s1k <- log2(as.data.frame(t(lip_s1k[, -1])))
 names(lip_s1k) <- gsub("-", "_", gsub("-0", "-", names(lip_s1k)))

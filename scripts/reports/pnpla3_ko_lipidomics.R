@@ -21,7 +21,7 @@
 # against each other, which would correlate their errors through the shared group.
 # The delivery's label is "KO"; the mice are heterozygous knockouts of the allele
 # B6N.129S6-Pnpla3tm1Eek/J, JAX 020621 (James, 24 December 2026). Age and diet are not
-# recorded in the delivery (data/metabolomics/pnpla3ko/README.md).
+# recorded in the delivery (data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # Cleaning follows the other hepatocyte lipidomics exactly: scripts/core/
 # validation_enzyme_kd.R::ekd_merge reads the deduplicated Workflow 49 table (modes merged,
@@ -52,8 +52,7 @@ source("scripts/core/validation_enzyme_kd.R")   # ekd_read_mode, ekd_merge
 
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 
-ROOT <- "data/metabolomics/pnpla3ko"
-DELIVERY <- file.path(ROOT, "20250424_TissueLipidomics")
+DELIVERY <- "data/metabolomics/pnpla3ko_liver_20250424/raw"
 # With no argument the script writes the promoted copies where they live. --output=DIR sends the
 # same files to a fresh directory instead, so the run can be repeated and compared against the
 # published tables without writing into results/current.
@@ -74,7 +73,7 @@ EXPECTED <- list(rows = c(neg = 394L, pos = 812L), kept = 811L, qc = 8L,
 
 for (d in c(OUT_TAB, PANEL)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 
-samples <- utils::read.csv(file.path(ROOT, "samples.csv"), stringsAsFactors = FALSE)
+samples <- utils::read.csv(file.path(DELIVERY, "samples.csv"), stringsAsFactors = FALSE)
 samples$group <- factor(samples$group, levels = GROUPS)
 stopifnot(nrow(samples) == 21L, !anyNA(samples$group),
           identical(as.integer(table(samples$group)), c(7L, 9L, 5L)))
@@ -116,8 +115,8 @@ n_lipid <- nrow(y)
 hits <- vapply(split(effects$adj.P.Val <= 0.05, effects$contrast), sum, integer(1L))
 utils::write.csv(effects, file.path(OUT_TAB, "pnpla3ko_lipid_effects.csv"), row.names = FALSE, na = "")
 utils::write.csv(merged$ledger, file.path(OUT_TAB, "pnpla3ko_feature_ledger.csv"), row.names = FALSE, na = "")
-utils::write.csv(data.frame(path = c(unname(paths), file.path(ROOT, "samples.csv")),
-  sha256 = vapply(c(unname(paths), file.path(ROOT, "samples.csv")), digest::digest,
+utils::write.csv(data.frame(path = c(unname(paths), file.path(DELIVERY, "samples.csv")),
+  sha256 = vapply(c(unname(paths), file.path(DELIVERY, "samples.csv")), digest::digest,
                   character(1L), file = TRUE, algo = "sha256")),
   file.path(OUT_TAB, "pnpla3ko_input_provenance.csv"), row.names = FALSE)
 

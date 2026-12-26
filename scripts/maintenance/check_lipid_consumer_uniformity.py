@@ -8,7 +8,7 @@ CF453 lipids were found to have slipped through the Workflow 49 re-run.
 
 Two checks:
 
-  datasets   Every folder in data/lipidomics/ appears in manifest.csv, in
+  datasets   Every lipidomics experiment folder in data/metabolomics/ appears in manifest.csv, in
              lipid_feature_dedup_summary.csv and in lipid_crosswalk.csv; exactly one
              experiment is the crosswalk's reference, and it is the FCG panel; every other
              experiment's crosswalk rows carry a status from the known set.
@@ -33,18 +33,23 @@ import re
 import sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SRC = os.path.join(R, "data", "lipidomics")
+SRC = os.path.join(R, "data", "metabolomics")
 ALLOWLIST = os.path.join(R, "docs", "provenance", "lipid_raw_read_allowlist.csv")
 REFERENCE = "fcg_liver_csb126"
 
 csv.field_size_limit(10 ** 9)
 
 # A literal naming a facility export, a legacy per-class table or a pre-deduplication merge.
-# data/lipidomics/... is the deduplicated intake and is never a hit, so a path that mentions
-# both (the intake script's own output) is excluded below.
+# The facility deliveries and the deduplicated intake tables now sit under one root,
+# data/metabolomics/, so the pattern names the raw side rather than excluding the intake:
+# a delivery is under <experiment>/raw/, and the legacy tables are the loose merges and the
+# per-class for_bubbles folders at the root. A literal naming <experiment>/<experiment>_*.csv
+# is the Workflow 49 intake and is never a hit.
 RAW = re.compile(
-    r'''["']([^"'\n]*?(?:data/metabolomics/[^"'\n]*'''
-    r'''|data/lipidomics_xo/[^"'\n]*'''
+    r'''["']([^"'\n]*?(?:data/metabolomics/[^"'\n]*?/raw[^"'\n]*'''
+    r'''|data/metabolomics/for_bubbles[^"'\n]*'''
+    r'''|data/metabolomics/[^"'\n]*?lipidomic[^"'\n]*'''
+    r'''|data/metabolomics/Normalized-mTIC_curated[^"'\n]*'''
     r'''|Lipid_data_file_JPC_cleaned\.csv'''
     r'''|Normalized-m?TIC_curated[^"'\n]*'''
     r'''|01Data_curated\.txt'''
@@ -68,8 +73,14 @@ def read(path):
 
 
 # --- datasets ---------------------------------------------------------------------------
-folders = sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d)))
 manifest = {r["experiment"] for r in read(os.path.join(SRC, "manifest.csv"))}
+# data/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
+# small-molecule delivery, which are not lipidomics experiments. A folder counts as one if the
+# manifest names it or it carries its own Workflow 49 table, so a folder that has lost its
+# manifest row, and a manifest row that has lost its folder, both still fail below.
+folders = sorted(d for d in os.listdir(SRC)
+                 if os.path.isdir(os.path.join(SRC, d))
+                 and (d in manifest or os.path.isfile(os.path.join(SRC, d, d + "_lipids.csv"))))
 dedup = {r["experiment"]: r for r in read(os.path.join(SRC, "lipid_feature_dedup_summary.csv"))}
 crosswalk = {}
 for row in read(os.path.join(SRC, "lipid_crosswalk.csv")):
@@ -111,8 +122,6 @@ for dirpath, _, filenames in os.walk(os.path.join(R, "scripts")):
                 if line.lstrip().startswith("#"):
                     continue
                 for literal in RAW.findall(line):
-                    if "data/lipidomics/" in literal:
-                        continue
                     found.setdefault(rel, []).append((number, literal))
 
 allowed = {r["path"]: r for r in read(ALLOWLIST)}
@@ -124,7 +133,7 @@ for rel, literals in sorted(found.items()):
     row = allowed.get(rel)
     if row is None:
         bad(f"{rel}: {len(literals)} raw lipid read(s), none allowed. Either read the "
-            f"Workflow 49 table data/lipidomics/<experiment>/<experiment>_lipids.csv, or add a "
+            f"Workflow 49 table data/metabolomics/<experiment>/<experiment>_lipids.csv, or add a "
             f"row to {os.path.relpath(ALLOWLIST, R)} saying why the raw export is right here. "
             f"First: line {literals[0][0]}, {literals[0][1]}")
         continue

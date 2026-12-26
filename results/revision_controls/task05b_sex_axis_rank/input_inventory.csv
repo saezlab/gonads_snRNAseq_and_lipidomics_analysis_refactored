@@ -3,7 +3,7 @@
 "data/RNA/scaled_RNA_1.csv","hepatocyte pseudobulk scaled RNA (split file)",28841571
 "data/RNA/scaled_RNA_2.csv","hepatocyte pseudobulk scaled RNA (split file)",29229723
 "data/RNA/scaled_RNA_3.csv","hepatocyte pseudobulk scaled RNA (split file)",20519603
-"data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table, one row per mouse",1079171
+"data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv","cleaned FCG lipid table, one row per mouse",1079171
 "data/RNA/meta_data_df.csv","RNA sample metadata: gonadal type per sample",28382
 "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/samples.csv","FCG group per mouse: gonad and sex chromosome complement",3062
 "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv","published Figure 5 zonal network weights",750741

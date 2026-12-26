@@ -84,8 +84,12 @@ def audit(path):
                 lyso=lyso, repeated=sorted(repeated))
 
 TARGETS = []
-for pat in ("data/metabolomics/**/*.csv", "data/metabolomics/**/*.txt",
-            "data/lipidomics_xo/**/*.txt", "data/public/**/*lipid*.csv",
+# The facility deliveries, the three per-cohort merged tables and the legacy per-class tables,
+# named apart from the deduplicated Workflow 49 tables that now share data/metabolomics/ with them:
+# a deduplicated table is expected to report 0 and 0, so auditing it says nothing.
+for pat in ("data/metabolomics/*/raw/**/*.csv", "data/metabolomics/*/raw/**/*.txt",
+            "data/metabolomics/*/lipidomics_*.csv", "data/metabolomics/*.csv",
+            "data/metabolomics/for_bubbles*/*.csv", "data/public/**/*lipid*.csv",
             "results/current/**/*lipid_effects.csv"):
     TARGETS += sorted(glob.glob(os.path.join(ROOT, pat), recursive=True))
 

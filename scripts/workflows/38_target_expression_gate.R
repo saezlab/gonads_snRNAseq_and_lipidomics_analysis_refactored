@@ -109,8 +109,8 @@ A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
 A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 # Workflow 49 tables, read through the Workflow 50 crosswalk (22 Dec 2026, task 28/30); the
 # retired data/metabolomics/lipidomics_2025031{9,25}transfections.csv were the facility merges.
-P_LIP <- c("2025-03-19" = "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
-           "2025-03-25" = "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv")
+P_LIP <- c("2025-03-19" = "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
+           "2025-03-25" = "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv")
 source("scripts/core/lipid_crosswalk.R")
 LIP_CONTROL <- c("2025-03-19" = "luc", "2025-03-25" = "neg2")
 P_S19 <- file.path(A3, "supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv")

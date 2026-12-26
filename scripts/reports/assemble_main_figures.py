@@ -225,9 +225,13 @@ def write_index(staging, placements, spec):
         connectors = "yes" if any(item[3] == "connectors" for item in mine) else "—"
         lines.append(f"| [Figure {figure}](Figure{figure}.pdf) | {letters} | {connectors} | "
                      f"{ARTBOARD[0]:.0f} × {ARTBOARD[1]:.0f} |")
-        if letters != spec["figures"][figure]:
-            raise ValueError(f"Figure {figure} assembles {letters}, the manuscript index says "
-                             f"{spec['figures'][figure]}")
+        # Row order in the layout is merge order, and merge order is z-order: a panel whose page is
+        # opaque hides whatever was merged before it. Figure 6 places 6C before 6B so that 6B's
+        # connector arrows are drawn over 6C's white page rather than clipped by it. So compare the
+        # set of panels, not their order; the index fixes which panels a figure has, not how they stack.
+        if sorted(letters) != sorted(spec["figures"][figure]):
+            raise ValueError(f"Figure {figure} assembles panels {''.join(sorted(letters))}, the "
+                             f"manuscript index says {''.join(sorted(spec['figures'][figure]))}")
     lines.extend(["", "## Panels the artwork does not link yet", "",
                   "Drawn by hand in the .ai file; their scripts draw them on the artboard region they occupy, so",
                   "the assembly below is already the repository's version.", "",

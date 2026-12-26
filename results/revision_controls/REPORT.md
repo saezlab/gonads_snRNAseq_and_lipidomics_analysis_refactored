@@ -438,7 +438,7 @@ left out rather than approximated.
 | File | Shape | Supplies |
 |---|---|---|
 | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | 24 wells | TMM log2 CPM per well; all targeted transcripts forced through the expression filter |
-| `data/metabolomics/enzyme_knockdown/*` | 758 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
+| `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/*` | 758 lipids x 24 wells | log2 TIC-normalised intensities, read through `ekd_inputs()`/`ekd_merge()` |
 
 ### Plan, fixed before results
 
@@ -1714,10 +1714,10 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 
 | Cohort | Tracked file | IS rows | Lipids analysed | Mice / wells |
 |---|---|---|---|---|
-| **FCG — Figures 1–5, incl. Figure 1D** | `data/metabolomics/fcg/lipidomics_fcg.csv`, and the cleaned matrix Workflow 03 reads | **0** | — | — |
-| CF453 / WDSD — Figure 5 | `data/metabolomics/wdsd/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
-| Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
-| XX vs XO — Figure S2 | `data/lipidomics_xo/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
+| **FCG — Figures 1–5, incl. Figure 1D** | `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv`, and the cleaned matrix Workflow 03 reads | **0** | — | — |
+| CF453 / WDSD — Figure 5 | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
+| Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
+| XX vs XO — Figure S2 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
 | Sorted hepatocytes Exp1 — S20 | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
 | Enzyme knockdown Exp2 — in vitro | `…/enzyme_knockdown/20261111_…/{pos,neg}/` | 14 | 890 | 24 |
 | Lipid treatment Exp3 — in vitro | `…/lipid_treatment/20261113_…/{pos,neg}/` | 18 | 835 | 28 |

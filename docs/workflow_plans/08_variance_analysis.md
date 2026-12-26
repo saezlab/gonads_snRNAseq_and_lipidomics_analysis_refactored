@@ -53,7 +53,7 @@ source("scripts/core/data_loading.R")
 
 ## Input Files
 
-- `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
+- `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
 - `data/Suppl_Table_1_OverviewData.xlsx` via `load_metadata()`
 
 ## Output Files

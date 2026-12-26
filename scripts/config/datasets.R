@@ -35,7 +35,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -59,7 +59,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -83,7 +83,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdx_pseudobulks.rds"
     ),
     lipid = list(
-      file = "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+      file = "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -107,7 +107,7 @@ DATASETS <- list(
       source_rds_local = analysis_path("current_fcg_zonation_rds")
     ),
     lipid = list(
-      file = "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -127,7 +127,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdxhr_heps_zonationsubclustered_pseudobulk_group_20241028.rds"
     ),
     lipid = list(
-      file = "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+      file = "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -163,7 +163,7 @@ DATASETS <- list(
 
   validation_20250319 = list(
     lipid = list(
-      file = "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -173,7 +173,7 @@ DATASETS <- list(
 
   validation_20250325 = list(
     lipid = list(
-      file = "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -183,7 +183,7 @@ DATASETS <- list(
 
   validation_20250423 = list(
     lipid = list(
-      file = "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),

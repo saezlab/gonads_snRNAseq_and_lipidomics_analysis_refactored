@@ -11,7 +11,7 @@ new fits require a fresh `--output` outside that approved root. Fresh full and
 directory creation or model work, rejecting the approved root/descendants even
 when generated caches are absent (including symlink aliases). Input defaults are
 `current_wdsd_zonation_transport`, `wdsd_hepatocytes_transport` and
-`data/metabolomics/wdsd/lipidomics_cf453.csv`. Both RNA transports are mandatory:
+`data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`. Both RNA transports are mandatory:
 shared `wp2_load_inputs()` validates all 28 whole-hepatocyte profiles as well as
 56 paired zone profiles, even though the primary RNA fit uses only the zones.
 All counts/data/scale layers and metadata/QC are loaded. These inputs are supplied

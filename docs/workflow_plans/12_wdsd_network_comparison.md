@@ -48,10 +48,10 @@ on earlier WP2 outputs or the zonation phase.
 
 | Repository input | Role |
 |---|---|
-| `data/metabolomics/wdsd/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
+| `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
 | `wdsd_hepatocytes_transport` = `data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json` | Whole-hepatocyte profiles and complete layers/metadata |
 | `historical_wdsd_zonation_transport` = `data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json` | Frozen two-marker CF453 zones; required by shared intake even in pooled-only phase |
-| `data/metabolomics/fcg/lipidomics_fcg.csv` | Original raw annotation audit |
+| `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` | Original raw annotation audit |
 | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original cleaned 1,254-feature matrix |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `meta_data_df.csv` | Original whole-hepatocyte FCG profiles |
 | `historical_fcg_zonation_csv`, `historical_fcg_zonation_metadata` | Original FCG zonation matrices under `miscellaneous/older_inputs/two_marker_zonation/RNA/` |
@@ -150,7 +150,7 @@ The pooled phase requires Workflow04's
 `hepatocyte_TF_gene_lipid_network_compressed_SIF.csv` and
 `gene_lipid_correlations_factor1.csv`, plus original split whole-cell RNA,
 metadata, cleaned lipids and the Workflow02 hepatocyte PCA/group CSV. Raw FCG
-annotation data `data/metabolomics/fcg/lipidomics_fcg.csv` are required by the
+annotation data `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` are required by the
 fresh overlap audit. These are replay inputs; no MOFA model is refitted.
 
 The complete and zonation-only phases additionally need the original FCG zone

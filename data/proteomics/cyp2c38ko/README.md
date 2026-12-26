@@ -1,7 +1,7 @@
 # P4562: Cyp2c38 hetKO liver proteomics (CSB327 cohort)
 
 Liver proteomes of the 32 CSB327 mice, the same mice as the KO lipidomics in
-`data/metabolomics/cyp2c38ko/`. DIA-NN, gene-level maxLFQ, delivered by the
+`data/metabolomics/cyp2c38ko_liver_20260609/`. DIA-NN, gene-level maxLFQ, delivered by the
 proteomics facility as project **P4562**. P3225 is a different project: the
 earlier male-versus-female TMT proteomics in `data/proteomics/`.
 

@@ -11,8 +11,8 @@ B=${2:-results/runs/fig1_dedup_20261221}
 mode=$1
 case "$mode" in
   parity)     extra=(--lipids=data/metabolomics/Lipid_data_file_JPC_cleaned.csv --gdx-lipids=data/metabolomics/lipidomics_gdxhr.csv --gdx-untransformed) ;;
-  dedup)      extra=(--lipids=data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv --gdx-lipids=data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv) ;;
-  dedup_log2) extra=(--lipids=data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv --gdx-lipids=data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv --gdx-log2) ;;
+  dedup)      extra=(--lipids=data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv --gdx-lipids=data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv) ;;
+  dedup_log2) extra=(--lipids=data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv --gdx-lipids=data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv --gdx-log2) ;;
   *) echo "unknown mode $mode"; exit 2 ;;
 esac
 mkdir -p $B/logs

@@ -816,7 +816,7 @@
         {
           "name": "Curated main lipid data and mouse overview",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
             "data/Suppl_Table_1_OverviewData.xlsx"
           ],
           "registry_keys": [],
@@ -839,8 +839,8 @@
         {
           "name": "GDX lipid validation",
           "paths": [
-            "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -949,7 +949,7 @@
         {
           "name": "Lipid input",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "registry_keys": [],
           "producer": "31",
@@ -1129,7 +1129,7 @@
         {
           "name": "Lipid and support data",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
             "support/m5.all.v2023.2.Mm.symbols.gmt",
             "support/TF_regulons.RData",
             "support/Gonadal_Hormone_Genes.csv"
@@ -1390,8 +1390,8 @@
         {
           "name": "Original siRNA lipid measurements",
           "paths": [
-            "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -1426,9 +1426,9 @@
         {
           "name": "CSB334 enzyme-knockdown lipidomics",
           "paths": [
-            "data/metabolomics/enzyme_knockdown/samples.csv",
-            "data/lipidomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv",
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -1450,9 +1450,9 @@
         {
           "name": "CSB335 lipid-treatment lipidomics",
           "paths": [
-            "data/metabolomics/lipid_treatment/samples.csv",
-            "data/lipidomics/lipid_treatment_csb335_exp3_20261113/lipid_treatment_csb335_exp3_20261113_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/lipid_treatment_csb335_exp3_20261113_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -1628,7 +1628,7 @@
         {
           "name": "Whole-liver lipid matrix and mouse overview",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
             "data/Suppl_Table_1_OverviewData.xlsx"
           ],
           "registry_keys": [],
@@ -1992,8 +1992,8 @@
         {
           "name": "Cyp2c38 in-vivo KO lipid input",
           "paths": [
-            "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -2016,7 +2016,7 @@
         {
           "name": "Original lipid measurements",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "registry_keys": [],
           "producer": "31",
@@ -2155,7 +2155,7 @@
         {
           "name": "CF453 lipid measurements",
           "paths": [
-            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -2195,7 +2195,7 @@
         {
           "name": "Original raw lipid annotations",
           "paths": [
-            "data/metabolomics/fcg/lipidomics_fcg.csv"
+            "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -2360,8 +2360,8 @@
         {
           "name": "CF453 lipid measurements",
           "paths": [
-            "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -2714,7 +2714,7 @@
         {
           "name": "CF453 lipid measurements",
           "paths": [
-            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -2961,7 +2961,7 @@
           "name": "Mouse overview workbook and FCG lipid intensities",
           "paths": [
             "data/Suppl_Table_1_OverviewData.xlsx",
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "49",
           "mode": "fit or validate-only",
@@ -3089,8 +3089,8 @@
         {
           "name": "Released GDX vehicle-only lipid table",
           "paths": [
-            "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "producer": "49",
           "mode": "gdx S8D",
@@ -3272,8 +3272,8 @@
         {
           "name": "Sorted-hepatocyte small molecules and lipids",
           "paths": [
-            "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1",
-            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1"
+            "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
+            "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw"
           ],
           "producer": "curated",
           "mode": "assays S3A and sorted S22C/S22D/S22E/S22F",
@@ -3335,7 +3335,7 @@
         {
           "name": "Cleaned FCG lipids and paired RNA mouse roster",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
             "data/Suppl_Table_1_OverviewData.xlsx",
             "data/RNA/meta_data_df.csv"
           ],
@@ -3368,13 +3368,13 @@
         {
           "name": "XO and XX female curated lipidomics tables",
           "paths": [
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/",
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/"
+            "data/metabolomics/xx_vs_xo_20260619/raw/neg/",
+            "data/metabolomics/xx_vs_xo_20260619/raw/pos/"
           ],
           "producer": "curated",
           "mode": "xo",
           "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns.",
-          "availability_note": "Tracked: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (data/lipidomics_xo/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
+          "availability_note": "Tracked: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (data/metabolomics/xx_vs_xo_20260619/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
         },
         {
           "name": "Released FCG chromosome lipid fit",
@@ -4439,19 +4439,19 @@
             "data/cohorts/p14/sex_assignment.csv",
             "data/cohorts/ploidy_sorted/sex_assignment.csv",
             "data/human_gse210077/human_rahman_fitted_donors.csv",
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt",
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/metabolomics/xx_vs_xo_20260619/raw/neg/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/metabolomics/xx_vs_xo_20260619/raw/pos/Normalized_TIC/Normalized-TIC_curated.txt",
             "data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv",
             "data/maldi_msi/expt2/sections.csv",
             "data/maldi_msi/expt4/msms_identifications.csv",
             "data/maldi_msi/expt4/samples.csv",
-            "data/metabolomics/enzyme_knockdown/samples.csv",
-            "data/metabolomics/enzyme_knockdown/samples_csb336.csv",
-            "data/metabolomics/lipid_treatment/samples.csv",
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv",
+            "data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv",
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
             "data/metabolomics/lipidomics_20250423transfections.csv",
             "data/metabolomics/lipidomics_gdxhr.csv",
-            "data/metabolomics/pnpla3ko/samples.csv",
-            "data/metabolomics/spatial_sorting/20261103_Metabolomics_Hepatocytes_Exp1/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv",
+            "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
             "data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv",
             "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
             "data/proteomics/metadata.csv",
@@ -4468,21 +4468,21 @@
         {
           "name": "Workflow 49 lipidomics registry, sample sheets and FCG sample rows",
           "paths": [
-            "data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_samples.csv",
-            "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
-            "data/lipidomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_samples.csv",
-            "data/lipidomics/enzyme_kd_csb336_exp4_20261119/enzyme_kd_csb336_exp4_20261119_samples.csv",
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_samples.csv",
-            "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_samples.csv",
-            "data/lipidomics/lipid_treatment_csb335_exp3_20261113/lipid_treatment_csb335_exp3_20261113_samples.csv",
-            "data/lipidomics/manifest.csv",
-            "data/lipidomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_samples.csv",
-            "data/lipidomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv",
-            "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_samples.csv",
-            "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_samples.csv",
-            "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_samples.csv",
-            "data/lipidomics/xx_vs_xo_20260619/xx_vs_xo_20260619_samples.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_samples.csv",
+            "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_samples.csv",
+            "data/metabolomics/enzyme_kd_csb336_exp4_20261119/enzyme_kd_csb336_exp4_20261119_samples.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_samples.csv",
+            "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_samples.csv",
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/lipid_treatment_csb335_exp3_20261113_samples.csv",
+            "data/metabolomics/manifest.csv",
+            "data/metabolomics/pnpla3ko_liver_20250424/pnpla3ko_liver_20250424_samples.csv",
+            "data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv",
+            "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_samples.csv",
+            "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_samples.csv",
+            "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_samples.csv",
+            "data/metabolomics/xx_vs_xo_20260619/xx_vs_xo_20260619_samples.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -4620,7 +4620,7 @@
         }
       ],
       "calls": [],
-      "validation": "Stops if any input is missing, if the panel list differs from the figures in docs/manuscript_index.json, if the table count differs, or if the two XO ion-mode rosters disagree. For part (a) it also stops if a comparison key has no dataset, if a dataset names no known cohort or a cohort has no dataset, if a panel sits under no dataset or a dataset has no panel, if a lipidomics experiment of data/lipidomics/manifest.csv is neither a dataset nor named as unused, if an animal of a dataset's sample sheet is not on its cohort's roster, or if a comparison's strain differs from its cohort's. Records the SHA-256 of every input.",
+      "validation": "Stops if any input is missing, if the panel list differs from the figures in docs/manuscript_index.json, if the table count differs, or if the two XO ion-mode rosters disagree. For part (a) it also stops if a comparison key has no dataset, if a dataset names no known cohort or a cohort has no dataset, if a panel sits under no dataset or a dataset has no panel, if a lipidomics experiment of data/metabolomics/manifest.csv is neither a dataset nor named as unused, if an animal of a dataset's sample sheet is not on its cohort's roster, or if a comparison's strain differs from its cohort's. Records the SHA-256 of every input.",
       "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data, docs or scripts.",
       "commands": [
         {
@@ -4660,7 +4660,7 @@
         {
           "name": "Workflow 49 FCG table",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_lipids.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_lipids.csv"
           ],
           "producer": "49",
           "role": "With --from-dedup, the source of the 1,069-lipid matrix every FCG analysis reads.",
@@ -4694,7 +4694,7 @@
         {
           "name": "FCG analysis matrix, 1,069 lipids",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "mode": "--from-dedup --promote"
         }
@@ -4709,7 +4709,7 @@
         },
         {
           "command": "python3 -I scripts/workflows/31_fcg_lipid_matrix.py --from-dedup --output=results/runs/workflow31_dedup",
-          "effect": "Writes the deduplicated matrix and its ledger; --promote also updates data/lipidomics."
+          "effect": "Writes the deduplicated matrix and its ledger; --promote also updates data/metabolomics."
         }
       ],
       "notes": [
@@ -4891,7 +4891,7 @@
         {
           "name": "CF453 lipid measurements",
           "paths": [
-            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -5030,7 +5030,7 @@
         {
           "name": "CF453 lipid measurements",
           "paths": [
-            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -5070,7 +5070,7 @@
         {
           "name": "Original raw lipid annotations",
           "paths": [
-            "data/metabolomics/fcg/lipidomics_fcg.csv"
+            "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"
           ],
           "registry_keys": [],
           "producer": "curated",
@@ -5155,8 +5155,8 @@
         {
           "name": "Cyp2c38 in-vivo KO lipid input",
           "paths": [
-            "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -5179,7 +5179,7 @@
         {
           "name": "Original lipid measurements",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "registry_keys": [],
           "producer": "31",
@@ -5261,8 +5261,8 @@
         {
           "name": "Cyp2c38 in-vivo KO lipid input",
           "paths": [
-            "data/lipidomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "registry_keys": [],
           "producer": "49",
@@ -5285,7 +5285,7 @@
         {
           "name": "Original lipid measurements",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "registry_keys": [],
           "producer": "31",
@@ -5620,7 +5620,7 @@
         {
           "name": "Lipid matrix and FCG mouse overview",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
             "data/Suppl_Table_1_OverviewData.xlsx"
           ],
           "producer": "49",
@@ -5916,7 +5916,7 @@
         {
           "name": "CSB334 sample sheet",
           "paths": [
-            "data/metabolomics/enzyme_knockdown/samples.csv"
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv"
           ],
           "producer": "curated",
           "mode": "plot-only",
@@ -7482,7 +7482,7 @@
         {
           "name": "Enzyme-knockdown sample sheet",
           "paths": [
-            "data/metabolomics/enzyme_knockdown/samples.csv"
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv"
           ],
           "producer": "curated",
           "mode": "all",
@@ -7492,8 +7492,8 @@
         {
           "name": "Enzyme-knockdown lipidomics",
           "paths": [
-            "data/lipidomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "producer": "49",
           "mode": "all",
@@ -7562,9 +7562,9 @@
         {
           "name": "Round-1 lipidomics",
           "paths": [
-            "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
-            "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
+            "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "producer": "49",
           "mode": "all",
@@ -7780,7 +7780,7 @@
         {
           "name": "Cleaned FCG lipid table",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "31",
           "mode": "all",
@@ -7942,7 +7942,7 @@
         {
           "name": "Cleaned FCG lipid table",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "31",
           "mode": "all",
@@ -8167,7 +8167,7 @@
         {
           "name": "Cleaned FCG lipid table",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "31",
           "mode": "all",
@@ -8528,7 +8528,7 @@
         {
           "name": "FCG lipid intensities",
           "paths": [
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "31",
           "mode": "all",
@@ -8560,8 +8560,8 @@
         {
           "name": "GDX lipid intensities",
           "paths": [
-            "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "producer": "49",
           "mode": "all",
@@ -8682,7 +8682,7 @@
         {
           "name": "FCG lipidomics export",
           "paths": [
-            "data/metabolomics/fcg/lipidomics_fcg.csv",
+            "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv",
             "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
           ],
           "producer": "curated",
@@ -8693,7 +8693,7 @@
         {
           "name": "CF453 / WDSD lipidomics",
           "paths": [
-            "data/metabolomics/wdsd/lipidomics_cf453.csv"
+            "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8703,7 +8703,7 @@
         {
           "name": "Cyp2c38 knockout in vivo lipidomics",
           "paths": [
-            "data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv"
+            "data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8723,8 +8723,8 @@
         {
           "name": "XX versus XO lipidomics",
           "paths": [
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_neg/Normalized_TIC/Normalized-TIC_curated.txt",
-            "data/lipidomics_xo/20260619_Lipidomics_YS_XXvsXO_pos/Normalized_TIC/Normalized-TIC_curated.txt"
+            "data/metabolomics/xx_vs_xo_20260619/raw/neg/Normalized_TIC/Normalized-TIC_curated.txt",
+            "data/metabolomics/xx_vs_xo_20260619/raw/pos/Normalized_TIC/Normalized-TIC_curated.txt"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8734,8 +8734,8 @@
         {
           "name": "Sorted hepatocyte lipidomics, Experiment 1",
           "paths": [
-            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-            "data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+            "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8745,8 +8745,8 @@
         {
           "name": "Enzyme knockdown lipidomics, Experiment 2",
           "paths": [
-            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-            "data/metabolomics/enzyme_knockdown/20261111_Lipidomics_Hepatocytes_Exp2/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt"
           ],
           "producer": "curated",
           "mode": "all",
@@ -8756,9 +8756,9 @@
         {
           "name": "Lipid treatment lipidomics, Experiment 3",
           "paths": [
-            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-            "data/metabolomics/lipid_treatment/20261113_Lipidomics_Hepatocytes_Exp3/pos/RawData/RawData_curated_raw.txt"
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+            "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/RawData/RawData_curated_raw.txt"
           ],
           "producer": "curated",
           "mode": "all",
@@ -9127,8 +9127,8 @@
           "name": "Round-2 knockdown lipid readout",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",
-            "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "producer": "49",
           "mode": "all",
@@ -9258,11 +9258,11 @@
         {
           "name": "Curated MS-DIAL exports per experiment and ion mode",
           "paths": [
-            "data/lipidomics/manifest.csv",
-            "data/lipidomics/*/*_neg.csv",
-            "data/lipidomics/*/*_pos.csv",
-            "data/lipidomics/*/*_injections.csv",
-            "data/lipidomics/*/*_samples.csv"
+            "data/metabolomics/manifest.csv",
+            "data/metabolomics/*/*_neg.csv",
+            "data/metabolomics/*/*_pos.csv",
+            "data/metabolomics/*/*_injections.csv",
+            "data/metabolomics/*/*_samples.csv"
           ],
           "producer": "curated",
           "role": "Verbatim exports, injection roles and sample identifiers.",
@@ -9284,16 +9284,16 @@
         {
           "name": "Tables read by the lipid workflows",
           "paths": [
-            "data/lipidomics/<experiment>/<experiment>_lipids.csv",
-            "data/lipidomics/<experiment>/<experiment>_feature_ledger.csv",
-            "data/lipidomics/lipid_feature_dedup_summary.csv"
+            "data/metabolomics/<experiment>/<experiment>_lipids.csv",
+            "data/metabolomics/<experiment>/<experiment>_feature_ledger.csv",
+            "data/metabolomics/lipid_feature_dedup_summary.csv"
           ],
           "mode": "--promote"
         }
       ],
       "calls": [],
       "validation": "Stops on an unreviewed \"Others\" annotation, a repeated lipid name or a missing sample column.",
-      "overwrite": "Requires a fresh output directory. --promote replaces the tables in data/lipidomics.",
+      "overwrite": "Requires a fresh output directory. --promote replaces the tables in data/metabolomics.",
       "commands": [
         {
           "command": "python3 -I scripts/workflows/49_lipid_feature_dedup.py --output=results/runs/lipid_dedup",
@@ -9321,9 +9321,9 @@
         {
           "name": "Workflow 49 tables and ledgers",
           "paths": [
-            "data/lipidomics/*/*_lipids.csv",
-            "data/lipidomics/*/*_feature_ledger.csv",
-            "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+            "data/metabolomics/*/*_lipids.csv",
+            "data/metabolomics/*/*_feature_ledger.csv",
+            "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
           ],
           "producer": "49",
           "role": "Ions with their formula, adduct and retention time; the FCG matrix flags the analysed lipids.",
@@ -9347,14 +9347,14 @@
         {
           "name": "Crosswalk read by the lipid workflows",
           "paths": [
-            "data/lipidomics/lipid_crosswalk.csv"
+            "data/metabolomics/lipid_crosswalk.csv"
           ],
           "mode": "--promote"
         }
       ],
       "calls": [],
       "validation": "Stops below 30 anchor ions per mode, on an FCG lipid matched twice or on a repeated canonical name.",
-      "overwrite": "Requires a fresh output directory. --promote replaces data/lipidomics/lipid_crosswalk.csv.",
+      "overwrite": "Requires a fresh output directory. --promote replaces data/metabolomics/lipid_crosswalk.csv.",
       "commands": [
         {
           "command": "python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_crosswalk",

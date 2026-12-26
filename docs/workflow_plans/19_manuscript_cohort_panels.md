@@ -418,7 +418,7 @@ section above.
 | Published `E-MTAB-17079.sdrf.txt` cross-check for the April blocks | `--april-sdrf` (optional) |
 | `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv`, `…_csb335.tsv` and `…_csb336.tsv` | `--csb334`, `--csb335` and `--csb336` |
 | `<input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv` and `Limma_results_V1.csv` | `--ko-intensities` and `--ko-limma` |
-| `data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
+| `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
 | `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
@@ -615,7 +615,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 The sorted inputs are the tracked curated exports in
-[`data/metabolomics/spatial_sorting/`](../../data/metabolomics/spatial_sorting/README.md);
+[`data/metabolomics/sorted_hepatocytes_exp1_20261106/`](../../data/metabolomics/sorted_hepatocytes_exp1_20261106/README.md);
 `--input` is not needed in this mode. Override them with
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
@@ -924,17 +924,17 @@ headers give the same sample IDs and assignments for 14 XO and 10 XX samples
 and nine pooled QC injections. The Workflow 03 saved XY minus XX contrast
 supplies the FCG axis.
 
-| Input (default `--input=data/lipidomics_xo`) | Override |
+| Input (default `--input=data/metabolomics/xx_vs_xo_20260619`) | Override |
 | --- | --- |
-| `20260619_Lipidomics_YS_XXvsXO_neg/` (curated TIC and BMIS tables) | `--xo-neg` (directory or original ZIP) |
-| `20260619_Lipidomics_YS_XXvsXO_pos/` (curated TIC and BMIS tables) | `--xo-pos` (directory or original ZIP) |
+| `raw/neg/` (curated TIC and BMIS tables) | `--xo-neg` (directory or original ZIP) |
+| `raw/pos/` (curated TIC and BMIS tables) | `--xo-pos` (directory or original ZIP) |
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
   --output=results/runs/workflow19_xo_lipidomics_FRESH
 ```
 
-The four curated tables are tracked under `data/lipidomics_xo/` (extracted byte for byte from the two
+The four curated tables are tracked under `data/metabolomics/xx_vs_xo_20260619/` (extracted byte for byte from the two
 delivered ZIPs; see its README). Rebuilding from them reproduces Table S5 and S2B exactly (2026-12-13).
 The replay reads the curated tables. It removes internal
 standards and selects one feature per full lipid name by highest mean QC

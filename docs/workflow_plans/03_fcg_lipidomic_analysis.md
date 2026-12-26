@@ -81,7 +81,7 @@ source("scripts/visualization/heatmaps.R")
 
 ## Input Files
 
-- `data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
+- `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`
 - `data/Suppl_Table_1_OverviewData.xlsx` via `load_metadata()`
 - `data/RNA/meta_data_df.csv` - Used to keep lipid samples shared with RNA.
 - `data/metabolomics/lipidomics_gdxhr.csv` - Optional GDX lipid validation input.
@@ -128,7 +128,7 @@ the matched species separately for each sex.
 
 - Lipid class enrichment uses `minsize = 5`.
 - The enrichment plot marks classes with `abs(enrichment) > 1.8`.
-- The loader reads the deduplicated lipid matrix (`data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`), then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
+- The loader reads the deduplicated lipid matrix (`data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`), then the entry filters samples to the RNA-shared cohort; use generated results for feature counts.
 - The final printed counts are computed from the fit: 648 of 1,069 lipids are gonad-dependent at FDR < 0.05 and none is chromosome-dependent (since the 22 December 2026 deduplication; 744 of 1,254 before). The 773 of 1,254 in the frozen `gonade_type_ttop.csv` is an older fit, not this one before deduplication: it is the PKN feature universe and never a count (see the availability note in `docs/workflow_dependencies.json`).
 
 ## Contrasts and Table S1

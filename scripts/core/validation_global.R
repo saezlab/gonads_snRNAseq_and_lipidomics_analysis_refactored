@@ -76,7 +76,7 @@ validation_global_runtime <- function(output) {
     'lipidomic_raw <- validation_global_lipids()',
     branch[-seq_len(at_read + 2L)])
   branch <- sub('cat("  File: data/metabolomics/lipidomics_20250423transfections.csv\\n\\n")',
-    'cat("  File: data/lipidomics/transfections_hepatocytes_20250423 (Workflow 49 + 50 crosswalk)\\n\\n")',
+    'cat("  File: data/metabolomics/transfections_hepatocytes_20250423 (Workflow 49 + 50 crosswalk)\\n\\n")',
     branch, fixed = TRUE)
   stopifnot(!any(grepl("lipidomics_20250423transfections", branch, fixed = TRUE)))
   # A global-only run never executes sections 8-9, so the two zonation metrics in section 10 describe
@@ -102,8 +102,8 @@ validation_global_runtime <- function(output) {
 validation_global_run <- function(output,validate_only=FALSE) {
   zmu_require()
   required <- c(analysis_path("engine_validation07",mustWork=TRUE),
-    "data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
-    "data/lipidomics/lipid_crosswalk.csv",
+    "data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv",
+    "data/metabolomics/lipid_crosswalk.csv",
     validation_global_network_path,
     "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv")
   if(!all(file.exists(required)))stop("Missing independent validation input: ",paste(required[!file.exists(required)],collapse=", "))

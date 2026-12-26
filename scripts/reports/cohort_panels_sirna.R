@@ -365,8 +365,8 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     # Workflow 49 tables, read through the Workflow 50 crosswalk, exactly as Workflow 38
     # reads them (22 Dec 2026, gap C); the retired facility merges were
     # data/metabolomics/lipidomics_2025031{9,25}transfections.csv.
-    "march19-lipids" = "data/lipidomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
-    "march25-lipids" = "data/lipidomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
+    "march19-lipids" = "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
+    "march25-lipids" = "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv",
     "table-s13" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"),
     "network-ova_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_ova_central_full_SIF.csv"),
     "network-Ovaries_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_Ovaries_portal_full_SIF.csv"),

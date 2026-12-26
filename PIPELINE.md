@@ -117,7 +117,7 @@ keep when adding a fit.
 
 ### Lipid tables first
 
-Every lipid analysis reads the tables under `data/lipidomics/`. They are committed,
+Every lipid analysis reads the tables under `data/metabolomics/`. They are committed,
 so the rest of the pipeline runs without rebuilding them. To rebuild them from the
 facility's curated MS-DIAL exports, which are committed too, run the two workflows
 below before any other lipid step.
@@ -132,7 +132,7 @@ python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_c
 ```
 
 Both refuse to write into a directory that exists. Add `--promote` to copy the
-tables over `data/lipidomics/`, which is what every downstream workflow reads;
+tables over `data/metabolomics/`, which is what every downstream workflow reads;
 without it the run only writes to its own output directory. Workflow 49
 reproduces the 13 committed tables byte for byte, and Workflow 50 the committed
 crosswalk, in the environment pinned in `envs/python_lipidomics.txt`.
@@ -364,7 +364,7 @@ contrast summaries from the executed B1 comparison.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
-  --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/lipidomics_xo
+  --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/metabolomics/xx_vs_xo_20260619
 handoff=../James_code_base/3_requested_by_aurelien_20261208  # NOT on this share as of 21 Dec 2026; locate before running
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified

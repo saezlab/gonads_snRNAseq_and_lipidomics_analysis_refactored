@@ -26,7 +26,7 @@
 > implementation is wrong.** `scripts/core/sorted_hepatocytes/sorted_lipidomics_clean.py`
 > was a second implementation until 22 December 2026; since then its steps 3, 4
 > and 7 read the Workflow 49 feature ledger
-> (`data/lipidomics/sorted_hepatocytes_exp1_20261106/..._feature_ledger.csv`) and the
+> (`data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_feature_ledger.csv`) and the
 > Workflow 50 crosswalk, exactly as Figure S22D does. The disagreement was one of
 > vintage, not of method: the files were two days old. Nothing needs retiring; the
 > folder does need re-running whenever the Workflow 49 ledger moves, and the
@@ -50,7 +50,7 @@ read the facility tar), run from the repository root as
 
 ```sh
 python3 -I scripts/core/sorted_hepatocytes/tier4_inferred_vs_sorted_zone_association.py \
-  data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1 . OUTPUT_DIRECTORY
+  data/metabolomics/sorted_hepatocytes_exp1_20261106/raw . OUTPUT_DIRECTORY
 ```
 
 on the tracked curated tables and the tracked Tables S27/S28 (old file names

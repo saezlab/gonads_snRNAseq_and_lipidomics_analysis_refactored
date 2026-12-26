@@ -1,7 +1,7 @@
 "path","resolved_path","sha256","sha256_scope","verification"
 "results/runs/rerun_wf14_p2/models.rds","results/runs/rerun_wf14_p2/models.rds","44f1f26393bbe11ae2134e0266d70ec394108dd69080e10911c75d00355a4fd9","file_bytes","direct_file_bytes"
 "results/runs/rerun_wf14_p2/provenance_sha256.csv","results/runs/rerun_wf14_p2/provenance_sha256.csv","3e3824336da24499a7f23abf308c8354d840b30133b4fad1d0bcb61038a62262","file_bytes","direct_file_bytes"
-"data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv","data/lipidomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv","c41497de216dbeb96455532f05de34996b4834cce42d42a94fb77b502aeddeee","file_bytes","direct_file_bytes"
+"data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv","data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv","c41497de216dbeb96455532f05de34996b4834cce42d42a94fb77b502aeddeee","file_bytes","direct_file_bytes"
 "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json","data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json","119b9b83600fd6bd4773d008764d2b8bdb96a35a1181e1983a95d5f5c4ab4c3f","file_bytes","direct_file_bytes"
 "data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json","data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json","e340685bdca4f50d29cad75130a9c704d111c05b71f0319b22d378f72eb828df","file_bytes","direct_file_bytes"
 "data/RNA/pseudobulk_csv/wdsd_hepatocytes/counts_part001.csv","data/RNA/pseudobulk_csv/wdsd_hepatocytes/counts_part001.csv","2cd14764b1dc6333c02fcd2f8207232464bb24980557f7e5e47081191f991ba1","file_bytes","direct_file_bytes"

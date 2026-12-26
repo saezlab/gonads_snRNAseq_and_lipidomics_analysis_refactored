@@ -5,9 +5,8 @@
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
 source("scripts/core/lipid_classes.R")
-EKD_ROOT <- "data/metabolomics/enzyme_knockdown"
-EKD_DELIVERY <- file.path(EKD_ROOT, "20261111_Lipidomics_Hepatocytes_Exp2")
-EKD_SAMPLES <- file.path(EKD_ROOT, "samples.csv")
+EKD_DELIVERY <- "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw"
+EKD_SAMPLES <- file.path(EKD_DELIVERY, "samples.csv")
 EKD_FCG <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
 EKD_SIRNA <- c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
 # "Elovl3" is the siRNA as ordered. Elovl3 is not expressed in cultured hepatocytes
@@ -32,8 +31,8 @@ ekd_inputs <- function() {
   names(tic) <- modes
   e <- EKD_EXPECTED$experiment
   paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG,
-    lipids = file.path("data/lipidomics", e, paste0(e, "_lipids.csv")),
-    crosswalk = "data/lipidomics/lipid_crosswalk.csv")
+    lipids = file.path("data/metabolomics", e, paste0(e, "_lipids.csv")),
+    crosswalk = "data/metabolomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing enzyme-knockdown input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }
@@ -78,7 +77,7 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
 
 #' One experiment's lipids, deduplicated and named as everywhere else in the paper
 #' (22 December 2026, task 28/30, option 1). Reads the Workflow 49 table
-#' data/lipidomics/<experiment>/<experiment>_lipids.csv - both ion modes, one row per
+#' data/metabolomics/<experiment>/<experiment>_lipids.csv - both ion modes, one row per
 #' compound (same annotation, or same formula co-eluting, incl. the "LPC 18:0" /
 #' "LPC 18:0/0:0" lyso pairs), values from the most intense QC ion; internal standards,
 #' isotope-labelled features and non-lipids already removed, every dropped feature in
@@ -91,7 +90,7 @@ ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
   exp <- expected$experiment
   stopifnot(is.character(exp), length(exp) == 1L)
   source("scripts/core/lipid_crosswalk.R", local = TRUE)
-  lip <- utils::read.csv(file.path("data/lipidomics", exp, paste0(exp, "_lipids.csv")), check.names = FALSE,
+  lip <- utils::read.csv(file.path("data/metabolomics", exp, paste0(exp, "_lipids.csv")), check.names = FALSE,
     stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   if (!all(samples$sample_id %in% names(lip)))
     stop(exp, ": samples missing from the Workflow 49 table: ",

@@ -5,7 +5,7 @@ lipid inputs were cleaned, so that the sorted data enter the analysis on the
 same footing.
 
 Recipe (derived 2026-12-05 by diffing the repo's raw FCG export
-data/metabolomics/fcg/lipidomics_fcg.csv, 1,386 rows, against the matrix the
+data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv, 1,386 rows, against the matrix the
 analysis reads, data/metabolomics/Lipid_data_file_JPC_cleaned.csv, 1,254
 lipids; and from the repo's own intake code, scripts/core/wdsd_intake.R):
 
@@ -49,7 +49,7 @@ TIC = 'Normalized_TIC/Normalized-TIC_curated_TIC.txt'
 EXCLUDED_CLASSES = {'BA', 'DGGA', 'HBMP', 'LPE-N', 'NATau', 'PEtOH', 'PMeOH', 'SL', 'CAR', 'SPB', 'VAE'}
 EXCLUDED_ONTOLOGY = {'ASM', 'Cer_EOS', 'Cer_EODS'}
 FEMALE, MALE = list(range(6, 11)), list(range(1, 6))
-LIPIDOMICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'data', 'lipidomics')
+LIPIDOMICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'data', 'metabolomics')
 EXPERIMENT = 'sorted_hepatocytes_exp1_20261106'
 
 
@@ -83,7 +83,7 @@ def clean(tar_path):
     tabs = {}
     if os.path.isdir(tar_path):
         # Repository copy (12 December 2026): the curated tables tracked under
-        # data/metabolomics/spatial_sorting/20261106_Lipidomics_Hepatocytes_Exp1/<mode>/
+        # data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/<mode>/
         # are the same members as in the facility tar, with LF line endings.
         for mode in ('neg', 'pos'):
             tabs[mode] = _read_mode(_DirMember(os.path.join(tar_path, mode)))

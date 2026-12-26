@@ -99,7 +99,7 @@ FIG3I_PICTURES <- local({
 # animals, so both rosters are read and required to agree: the lipidomics delivery's own sample list and
 # the proteomics sample key, which carries each mouse's lipidomics id. A mouse that reached one assay and
 # not the other, or a regrouped animal, stops the panel instead of being drawn as a group it is not in.
-fig3h_cohort <- function(lipidomics = paste0("data/lipidomics/cyp2c38ko_liver_20260609/",
+fig3h_cohort <- function(lipidomics = paste0("data/metabolomics/cyp2c38ko_liver_20260609/",
                            "cyp2c38ko_liver_20260609_samples.csv"),
                          proteomics = "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv") {
   lip <- utils::read.csv(lipidomics, stringsAsFactors = FALSE)

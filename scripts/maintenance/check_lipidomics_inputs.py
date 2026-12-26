@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integrity check of data/lipidomics/ (the single lipidomics input folder).
+"""Integrity check of data/metabolomics/ (the single lipidomics input folder).
 
 Checks, per experiment:
   files      neg/pos tables, injections, samples, lipids table and ledger all present
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "data", "lipidomics")
+SRC = os.path.join(R, "data", "metabolomics")
 fail = []
 
 
@@ -67,8 +67,15 @@ for m in manifest:
         elif sha(p) != m[col]:
             bad(m["experiment"], f"SHA-256 differs from manifest: {path}")
 
-exps = sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d)))
-if sorted({m["experiment"] for m in manifest}) != exps:
+# data/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
+# small-molecule delivery, which are not lipidomics experiments. A folder counts as one if the
+# manifest names it or it carries its own Workflow 49 table, so a folder that has lost its
+# manifest row, and a manifest row that has lost its folder, both still fail the line below.
+manifest_exps = {m["experiment"] for m in manifest}
+exps = sorted(d for d in os.listdir(SRC)
+              if os.path.isdir(os.path.join(SRC, d))
+              and (d in manifest_exps or os.path.isfile(os.path.join(SRC, d, d + "_lipids.csv"))))
+if sorted(manifest_exps) != exps:
     bad("ALL", "manifest experiments differ from folders")
 rows_out = []
 for exp in exps:

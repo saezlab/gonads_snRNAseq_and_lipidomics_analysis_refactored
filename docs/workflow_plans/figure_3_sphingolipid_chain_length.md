@@ -38,7 +38,7 @@ both times. Greys carry everything that is not one of those two things.
   is a head-group enzyme and is not one of the panel's enzymes, which the script asserts.
 - **3D** The design of the CSB334 round: arms, wells, replicate sets, sequenced libraries and
   lipids tested. Every number is counted at draw time from
-  `data/metabolomics/enzyme_knockdown/samples.csv`, the CSB334 gene count matrix and the released
+  `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and the released
   knockdown tables, and the script stops if the three disagree. The arm ordered against Elovl3 is
   drawn as an Elovl1 knockdown, the naming used in Table S15 and in the supplement.
 - **3E** How far each of the four arms was knocked down, from the paired RNA-seq, with each gene

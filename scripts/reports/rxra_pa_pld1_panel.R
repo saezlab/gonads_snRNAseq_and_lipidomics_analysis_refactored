@@ -41,8 +41,8 @@
 # Everything is recomputed here from tracked repository inputs and asserted
 # against the tracked tables to 1e-6, so a change to either fit fails the build
 # instead of redrawing the panel quietly:
-#   lipids      data/lipidomics/enzyme_kd_csb336_exp4_20261119/*_lipids.csv
-#               + data/metabolomics/enzyme_knockdown/samples_csb336.csv, merged
+#   lipids      data/metabolomics/enzyme_kd_csb336_exp4_20261119/*_lipids.csv
+#               + data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv, merged
 #               and fitted exactly as scripts/reports/csb336_lipidomics_fit.R
 #               does, checked against csb336_prespecified_readouts.csv and
 #               csb336_arm_specific_effects.csv
@@ -112,7 +112,7 @@ WELL <- "grey68"
 CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 803L, qc = c(neg = 7L, pos = 9L),
                         experiment = "enzyme_kd_csb336_exp4_20261119")
 LIPID_ARMS <- c("Control", "Cebpb", "Rxra", "Pla2g4a", "Pld1", "Pld1_Pld2")
-samples <- utils::read.csv("data/metabolomics/enzyme_knockdown/samples_csb336.csv", stringsAsFactors = FALSE)
+samples <- utils::read.csv("data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv", stringsAsFactors = FALSE)
 stopifnot(nrow(samples) == 24L, setequal(samples$sirna, LIPID_ARMS),
           all(table(samples$sirna, samples$replicate_block) == 1L))
 y <- ekd_merge(NULL, samples, CSB336_EXPECTED)$y

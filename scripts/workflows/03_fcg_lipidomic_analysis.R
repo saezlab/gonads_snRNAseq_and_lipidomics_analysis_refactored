@@ -72,7 +72,7 @@ source("scripts/visualization/heatmaps.R")
 #                      (must be fresh when given)
 #   --lipids=FILE      FCG samples x lipids matrix (default: the tracked cleaned matrix)
 #   --gdx-lipids=FILE  GDX lipids: a Workflow 49 table
-#                      (default: data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv)
+#                      (default: data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv)
 #                      or the legacy merged export
 #   --gdx-untransformed  do NOT log2-transform the GDX intensities before limma. This
 #                      reproduces the released fit, which ran on untransformed TIC.
@@ -89,8 +89,8 @@ if (R03 != "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis") {
   if (dir.exists(R03) && length(list.files(R03))) stop("--output must be a fresh directory")
   dir.create(file.path(R03, "lipidomic"), recursive = TRUE, showWarnings = FALSE)
 }
-W03_LIPIDS <- .w03_arg("lipids", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
-W03_GDX <- .w03_arg("gdx-lipids", "data/lipidomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv")
+W03_LIPIDS <- .w03_arg("lipids", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+W03_GDX <- .w03_arg("gdx-lipids", "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv")
 # log2 before limma is the default from 21 Dec 2026 (the released GDX fit ran on untransformed
 # TIC; docs/corrections). --gdx-untransformed reproduces the released fit; --gdx-log2 is kept
 # as an explicit no-op for older run scripts.

@@ -76,7 +76,7 @@ cat(paste(rep("-", 80), collapse = ""), "\n")
 
 # Old way (from lipidomic_DA.R)
 cat("  Loading lipidomic data using OLD method...\n")
-lipidomic_old <- as.data.frame(read_csv("data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", show_col_types = FALSE))
+lipidomic_old <- as.data.frame(read_csv("data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", show_col_types = FALSE))
 row.names(lipidomic_old) <- lipidomic_old$`Unnamed: 0`
 lipidomic_old <- as.data.frame(t(lipidomic_old[, -1]))
 lipidomic_old <- log2(lipidomic_old)

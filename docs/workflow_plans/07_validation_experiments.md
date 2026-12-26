@@ -76,7 +76,7 @@ remove the 2025-03-19 lipid round outright, and with it the only lipid data for 
 | `<ROOT>/fcg05/fcg05_checkpoint.rds` or explicit `--parent=`, and four adjacent `networks/cormat_*_full_SIF.csv` | Required current reference. | Not read. | Workflow 05 FCG. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | Reused directly for scoring and plots. | Not an input; a new table is fitted/written in the fresh output. | Retained original siRNA result. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | Entry-level prerequisite; the score calculations read the CSV. | Not an input; newly fitted. | Retained original siRNA fit. |
-| `data/lipidomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv` and `data/lipidomics/lipid_crosswalk.csv` | Not read. | Required original KD measurements, read through the Workflow 50 crosswalk. | Workflow 49 + 50. |
+| `data/metabolomics/transfections_hepatocytes_20250423/transfections_hepatocytes_20250423_lipids.csv` and `data/metabolomics/lipid_crosswalk.csv` | Not read. | Required original KD measurements, read through the Workflow 50 crosswalk. | Workflow 49 + 50. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Not read. | Required permissive global gene-lipid reference. | Workflow04. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Required for structural reference axes. | Required for structural reference axes. | Workflow06 after03. |
 
@@ -114,7 +114,7 @@ previously named only the 48 h, so anyone reading it alone would get the shorter
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
 plating media."). Inputs, delivery hashes
 and the roster are described in
-[`data/metabolomics/enzyme_knockdown/README.md`](../../data/metabolomics/enzyme_knockdown/README.md).
+[`data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only
@@ -127,7 +127,7 @@ mode are stacked (544 + 626 features, 9 pooled QCs each). Since 22 December 2026
 cleaning that was done here is done once, upstream, by Workflow 49: internal standards,
 isotope-labelled features and non-lipids are removed and each annotation is kept once, at
 its most intense QC ion, so `<experiment>_lipids.csv` supplies 812 compounds and
-`<experiment>_feature_ledger.csv` in `data/lipidomics/` records what Workflow 49 dropped.
+`<experiment>_feature_ledger.csv` in `data/metabolomics/` records what Workflow 49 dropped.
 `ekd_merge()` then names each lipid through the Workflow 50 crosswalk and drops the
 repository-excluded classes and the acyl-sphingolipid ontologies (54). 758 lipids remain.
 The `feature_ledger.csv` written here records the fate of those 812.
@@ -210,7 +210,7 @@ experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
 wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S14A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
-[`data/metabolomics/lipid_treatment/README.md`](../../data/metabolomics/lipid_treatment/README.md).
+[`data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only

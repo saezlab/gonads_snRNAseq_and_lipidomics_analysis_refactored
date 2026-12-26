@@ -10,8 +10,8 @@
 # (James, 23 December 2026). Nothing here is traced from artwork; every group, every n and every arm is
 # read from the cohort rosters below and asserted before it is drawn.
 #
-#   S10B  Pnpla3 heterozygous knockout (hetKO) liver design, read from data/metabolomics/pnpla3ko/samples.csv
-#   S10F  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment/samples.csv
+#   S10B  Pnpla3 heterozygous knockout (hetKO) liver design, read from data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv
+#   S10F  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
 #
 # Style and geometry follow FCGL_Fig3.ai, whose two hand-drawn schematics (3D, the hepatocyte flow, and
 # 3H, the Cyp2c38 grid) are the pattern these two copy. Measured from the .ai: 9 pt titles, 8 pt column
@@ -26,7 +26,7 @@
 #    against controls (James, 24 December 2026), of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
 #    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 4H
 #    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
-#    (data/metabolomics/pnpla3ko/README.md).
+#    (data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # 2. No male hetKO cell in S10B. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
 #    else; a 2 x 2 grid copied from Figure 4H would invent a group that does not exist. The fourth cell
@@ -66,7 +66,7 @@ S10_HEAD_PT <- 2.9              # arrowhead side, measured in FCGL_Fig3.ai
 # Figure S10B. 21 mice in three groups; there is no male hetKO group, so the grid has three cells
 # and a hole. If a male hetKO group is ever added, or an n moves, this stops rather than drawing a design
 # the data do not support.
-s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
+s10a_design <- function(path = "data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv") {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
   msp_require(d, c("sample_id", "sex", "genotype", "group", "batch"), "sample_id")
   n <- table(factor(d$group, c("Female-Ctrl", "Female-KO", "Male-Ctrl", "Male-KO")))
@@ -90,7 +90,7 @@ s10a_design <- function(path = "data/metabolomics/pnpla3ko/samples.csv") {
 # compound of each arm is the delivery roster's own applied_compound, so a relabelled arm fails here
 # rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S14A
 # when it received Cer(d18:1/24:1(15Z)) (docs/corrections/2026-12-17_c24_ceramide_arm_mislabelled.md).
-s10h_design <- function(path = "data/metabolomics/lipid_treatment/samples.csv") {
+s10h_design <- function(path = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
   msp_require(d, c("sample_id", "treatment", "applied_compound", "replicate_block"), "sample_id")
   arms <- c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS")

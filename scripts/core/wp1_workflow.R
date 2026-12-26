@@ -25,14 +25,14 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   # 22 Dec 2026 (task 28/30, option 1): the deduplicated Workflow 49 table (modes merged, one row
   # per compound, highest-QC ion; standards, labelled features and non-lipids removed), named
   # through the Workflow 50 crosswalk, replaces the facility merge
-  # data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv. QC CV comes from Workflow 49; Fill % is
+  # data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv. QC CV comes from Workflow 49; Fill % is
   # carried over from the curated export of the ion the row was taken from.
   ko_exp <- "cyp2c38ko_liver_20260609"
-  input <- file.path("data/lipidomics", ko_exp, paste0(ko_exp, "_lipids.csv"))
+  input <- file.path("data/metabolomics", ko_exp, paste0(ko_exp, "_lipids.csv"))
   source("scripts/core/lipid_crosswalk.R", local = TRUE)
   raw <- utils::read.csv(input, check.names = FALSE, stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   fill <- do.call(rbind, lapply(c("neg", "pos"), function(m) {
-    e <- utils::read.csv(file.path("data/lipidomics", ko_exp, paste0(ko_exp, "_", m, ".csv")), check.names = FALSE,
+    e <- utils::read.csv(file.path("data/metabolomics", ko_exp, paste0(ko_exp, "_", m, ".csv")), check.names = FALSE,
       stringsAsFactors = FALSE, colClasses = c(`Alignment ID` = "character"))
     data.frame(key = paste(m, e[["Alignment ID"]]), fill = e[["Fill %"]], stringsAsFactors = FALSE)
   }))
@@ -286,7 +286,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   write_csv(classes, "lipid_class_descriptive_summary.csv")
   saveRDS(list(primary = primary, unweighted = unweighted, qc30 = qc30, supplied_scale = supplied_scale, separate_sex = separate), file.path(out, "limma_fits.rds"))
   capture.output(utils::sessionInfo(), file = file.path(out, "sessionInfo.txt"))
-  inputs <- c(input, paste0("data/RNA/scaled_RNA_", 1:3, ".csv"), "data/RNA/meta_data_df.csv", "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", "data/Suppl_Table_1_OverviewData.xlsx", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv", "scripts/workflows/11_cyp2c38_in_vivo_validation.R", "scripts/core/wp1_workflow.R", "scripts/core/cyp2c38_reference.R", "scripts/core/cyp2c38_models.R", "scripts/core/cyp2c38_plots.R", "scripts/core/cyp2c38_report.R", "tests/test_cyp2c38_in_vivo.R")
+  inputs <- c(input, paste0("data/RNA/scaled_RNA_", 1:3, ".csv"), "data/RNA/meta_data_df.csv", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", "data/Suppl_Table_1_OverviewData.xlsx", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv", "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv", "scripts/workflows/11_cyp2c38_in_vivo_validation.R", "scripts/core/wp1_workflow.R", "scripts/core/cyp2c38_reference.R", "scripts/core/cyp2c38_models.R", "scripts/core/cyp2c38_plots.R", "scripts/core/cyp2c38_report.R", "tests/test_cyp2c38_in_vivo.R")
   write_csv(data.frame(path = inputs, sha256 = vapply(inputs, digest::digest, character(1), algo = "sha256", file = TRUE)), "input_and_code_SHA256.csv")
   provenance <- list(completed_at = format(Sys.time(), tz = "UTC", usetz = TRUE), seed = seed, permutations = B, bootstraps = K, workers = workers,
                      primary_features = nrow(y), QC30_features = sum(ledger$keep_qc30), shared_reference_features = nrow(map),
@@ -506,7 +506,7 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
                      scope = "No signed correlation score, confidence intervals or FDR in follow-up concordance reporting; previous outputs retained")
   jsonlite::write_json(provenance, file.path(out, "provenance.json"), auto_unbox = TRUE, pretty = TRUE)
   inputs <- c(file.path(previous, c("log2_analysis_matrix.csv", "sample_manifest.csv", "feature_annotation_and_QC_ledger.csv", "limma_fits.rds", "combined_bootstrap_draws.csv", "permutation_draws.csv")),
-              "data/lipidomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", paste0("data/RNA/scaled_RNA_", 1:3, ".csv"), "data/RNA/meta_data_df.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv",
+              "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", paste0("data/RNA/scaled_RNA_", 1:3, ".csv"), "data/RNA/meta_data_df.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv",
               "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv", "scripts/workflows/11_cyp2c38_in_vivo_validation.R", "scripts/core/wp1_workflow.R",
               file.path("scripts/core", c("cyp2c38_reference.R", "cyp2c38_models.R", "cyp2c38_sex_networks.R", "cyp2c38_ulm_bootstrap.R", "cyp2c38_ulm_calibration.R", "cyp2c38_ulm_presentation.R")))
   write_csv(data.frame(path = inputs, sha256 = vapply(inputs, digest::digest, character(1), algo = "sha256", file = TRUE)), "input_and_code_SHA256.csv")
