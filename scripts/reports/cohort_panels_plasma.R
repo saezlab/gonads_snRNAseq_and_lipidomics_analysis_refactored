@@ -1,4 +1,5 @@
-# Figures 1J, 1K and S3B from the rebuilt human plasma lipid comparison.
+# Figures 1J and S3B, and the Figure 3A chain panel, from the rebuilt human plasma
+# lipid comparison.
 # 20 December 2026: the sphingolipid chain panel spent the afternoon on a lipid Figure 3 and
 # came back to 1K the same evening, when that figure was dropped (James: "Move panel D back
 # to the end of Figure 1 as before"). Figure 1 runs A-K, with the class panel as 1J and the
@@ -105,7 +106,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3F and S12C (20 December 2026). In Figure 1K
+    # The same axis is titled the same way in Figures 3F and S12C (20 December 2026). In Figure 3A
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",

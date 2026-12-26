@@ -109,7 +109,7 @@ fig3d_sirna <- function(
   list(arms = length(arms), control = control, wells = as.integer(wells))
 }
 
-# The lipid arm: the CSB335 treatment round behind Figures 4F, 4H and S10G-S10J, counted from its
+# The lipid arm: the CSB335 treatment round behind Figures 4F, 4H and S10F-S10H, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
 fig3d_lipids <- function(path = "data/metabolomics/lipid_treatment/samples.csv") {

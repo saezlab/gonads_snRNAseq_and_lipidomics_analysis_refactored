@@ -372,15 +372,15 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
 ## Local assay replay
 
-`--cohort=assays` replays fifteen panels from James's figure scripts using
+`--cohort=assays` replays fourteen panels from James's figure scripts using
 the project-local source files. It exports the panel PDFs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
 
 | Panels | Related workflows | Input and calculation |
 | --- | --- | --- |
-| 3E, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
-| 3J | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
+| 4E, 6E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
+| 4J | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the prespecified protein. The sample ledger identifies the three missing male hetKO measurements. |
 | S3A | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
 | S5C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
 | S7A | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S8A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
@@ -429,7 +429,7 @@ P=data/proteomics/cyp2c38ko/data_analysis_results_V1
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=S10F,3E,3F,S14D,3J,5E,S3A,S16A,S16B,S17C,S14A,S24C --april=$APRIL \
+  --panels=4E,4F,S14D,4J,6E,S3A,S16A,S16B,S17C,S14A,S24C --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -560,7 +560,7 @@ Since 12 December 2026 every input is tracked: point the handoff layout at
 the tracked Table S19 (as `exports/`), and pass
 `--csb334=data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv`
 and the matching `--csb336`. The CSB334 lipid outcomes now point to Table S15 and
-Figure S13A–B (the lipidomics arrived after the handoff); the Elovl3-ordered arm
+Figures 3G and S13A (the lipidomics arrived after the handoff); the Elovl3-ordered arm
 reads "Table S15 (as Elovl1 KD)". The handoff check skips that column for the
 CSB334 rows and still verifies all 27 rows otherwise.
 
@@ -754,7 +754,6 @@ S22C belongs in the consolidated verified replay index.
 ## Published human plasma lipid comparison
 
 [1J](../../results/current_panels.md#fig1j),
-[1K](../../results/current_panels.md#fig1k),
 [S3B](../../results/current_panels.md#figs3b) and
 [Table S3b](../../results/current_panels.md#tables3) belong to
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
@@ -796,7 +795,6 @@ lipids in mice and plasma lipids in humans.
 | Panel | Plotted values |
 | --- | --- |
 | 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. Tinted rows are the classes that move in at least two of the three columns: Cer, HexCer, SM, TG and PI (`Figure1J_class_tests.csv`). |
-| 1K | Mouse and human sex effects for the 58 matched sphingolipid compositions, one point each, placed by N-acyl carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds more than one. Shaded bands identify mouse C22 and human C24. |
 | S3B | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
 
 20 December 2026: the mouse-against-human-menopause scatter was dropped from
@@ -805,7 +803,17 @@ the style of Figure 1D. Figure S3B keeps both scatters and the bar form of the
 class summary, so nothing left the paper. The scatters' source CSVs retain
 James's Spearman p-value methods, AS 89 for S3B's untied ranks.
 
-Figure 1K covers every sphingolipid class in the matched table - Cer, SM,
+The matched sphingolipids of this comparison are drawn as
+[Figure 3A](../../results/current_panels.md#fig3a), not by `--cohort=plasma`:
+the 58 matched sphingolipid compositions as one point each, placed by N-acyl
+carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds
+more than one and shaded bands at mouse C22 and human C24. The page is drawn
+from `TableS3b_human_plasma_lipidome_comparison.csv` by
+`scripts/reports/sphingolipid_chain_length_panels.R`
+(see [Figure 3](figure_3_sphingolipid_chain_length.md)), which calls this
+workflow's own `plasma_sphingolipid_panel()`.
+
+Figure 3A covers every sphingolipid class in the matched table - Cer, SM,
 HexCer, Hex2Cer, Hex3Cer and GM3 - rather than sphingomyelin alone. They share
 the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
 its own left 21 compositions spread over 11 bins, one to three a bin. Pooling

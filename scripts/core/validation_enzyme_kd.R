@@ -1,5 +1,6 @@
 # Workflow 07 --enzyme-kd-only: lipid-structure enzyme knockdowns in primary
-# hepatocytes (CSB334). Figure S13A-B and the knockdown component of Table S15.
+# hepatocytes (CSB334). Figure S13A, the page Figure 3G is drawn from (saved
+# under its original name FigureS13B) and the knockdown component of Table S15.
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
@@ -172,7 +173,7 @@ ekd_fit <- function(y, samples) {
 #' Since 20 December 2026 that arm is also tested against its own product range
 #' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
 #' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
-#' own end of the Figure 1K N-acyl axis, and neither depletes the other's.
+#' own end of the Figure 3A N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
   # Each spec is: named arm, test name, set, reference, and whether the test of the
   # NAMED arm was prespecified. The last field is not cosmetic. Every test here was
@@ -341,6 +342,8 @@ validation_enzyme_kd_run <- function(output, validate_only = FALSE) {
     for (key in names(panel$data)) write(panel$data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   save(ekd_panel_c(effects, fcg, scores), "FigureS13A")
+  # The page Figure 3G is drawn from. It keeps the FigureS13B name so the saved
+  # source data it writes keeps the file names the released results already use.
   save(ekd_panel_d(effects, chains), "FigureS13B")
   write(data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1L))), "input_provenance.csv")

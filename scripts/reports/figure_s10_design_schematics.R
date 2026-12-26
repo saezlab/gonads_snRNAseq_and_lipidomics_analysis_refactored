@@ -1,4 +1,4 @@
-# Figures S10B and S10H: the two design schematics of Figure S10, drawn from the repository.
+# Figures S10B and S10F: the two design schematics of Figure S10, drawn from the repository.
 #
 #   Rscript scripts/reports/figure_s10_design_schematics.R                 # to results/figure_panels/FigureS10/
 #   Rscript scripts/reports/figure_s10_design_schematics.R --output=DIR    # to a scratch directory
@@ -11,7 +11,7 @@
 # read from the cohort rosters below and asserted before it is drawn.
 #
 #   S10B  Pnpla3 heterozygous knockout (hetKO) liver design, read from data/metabolomics/pnpla3ko/samples.csv
-#   S10H  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment/samples.csv
+#   S10F  CSB335 lipid-treatment design, read from data/metabolomics/lipid_treatment/samples.csv
 #
 # Style and geometry follow FCGL_Fig3.ai, whose two hand-drawn schematics (3D, the hepatocyte flow, and
 # 3H, the Cyp2c38 grid) are the pattern these two copy. Measured from the .ai: 9 pt titles, 8 pt column
@@ -36,7 +36,7 @@
 #
 # Page size. Both panels reserve 80 x 55 mm in assembly.csv. Cairo cuts a PDF page down to whole points,
 # so the drawn page is 226 x 155 pt = 79.74 x 54.68 mm, a quarter of a millimetre inside the reserved
-# box on each axis. Every other panel of Figure S10 lands the same way (S10I is asked for 78 x 62 mm and
+# box on each axis. Every other panel of Figure S10 lands the same way (S10G is asked for 78 x 62 mm and
 # is 77.96 x 61.74 mm), so nothing has to be repositioned in Illustrator.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
@@ -48,7 +48,7 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 # The paper's female red and male blue (GONADAL_COLORS and ALLOSOME_COLORS carry the same two values
 # under names that do not fit these cohorts: the Pnpla3 mice are ordinary males and females, not Four
 # Core Genotypes). Red and blue are reserved for the sexes (James, 20 December 2026); S10B's rows are
-# the sexes, so it earns them, and S10H has one sex only and stays greyscale.
+# the sexes, so it earns them, and S10F has one sex only and stays greyscale.
 FEMALE <- "#e54141"
 MALE <- "#4173d8"
 stopifnot(identical(unname(GONADAL_COLORS[["Ovaries"]]), FEMALE),

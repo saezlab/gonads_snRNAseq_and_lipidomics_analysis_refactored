@@ -5,7 +5,7 @@ hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
 produces [Figure 3B–C](../../results/current_panels.md#fig3b) and the panel
 component of Table S15; the knockdown component of Table S15 is
-[Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s11cd)
+[Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figures-3g-and-s13a)
 `--enzyme-kd-only`.
 
 Run [Workflow 26](../../scripts/workflows/26_enzyme_panel.R) from the repository root.
@@ -98,15 +98,21 @@ effect, mean expression per cell type, highest cell type),
 `panels/FigureS11{A,B,C}.pdf`, `source_data/FigureS11{A,B,C}.csv`,
 `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
 published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
-The original renders there document the December run. Use the reviewed
-[Figure S11 exports](../../results/figure_panels/FigureS11/) for assembly.
-The grouped plot labels nine genes, S11B labels all 26 FCG-selected genes
-and S11C uses one scale for the five cell types. Deterministic jitter only
-affects horizontal display positions.
+The original renders there document the December run. The three pages keep
+their original file names: `FigureS11A` is the grouped plot, which labels nine
+genes; `FigureS11B` labels all 26 FCG-selected genes; `FigureS11C` uses one
+scale for the five cell types. Only the last is used for assembly, as the
+committed [Figure S11A](../../results/figure_panels/FigureS11/). Figures 3B
+and 3C are redrawn at their main-figure size by
+`scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
+workflow's own fit rather than a stored copy
+(see [Figure 3](figure_3_sphingolipid_chain_length.md)). Deterministic jitter
+only affects horizontal display positions.
 
 The source exports also include `FigureS11A_background.csv` (all 13,827 tested
 genes with panel membership and BH calls), `FigureS11A_group_counts.csv`
 and `FigureS11C_highest_cell_type.csv`. The Fisher comparison is 26 hits and
 63 non-hits versus 3,979 hits and 9,759 non-hits. Eight untested enzymes
-retain missing calls. The catalog links S11A–C to TableS15a and S13A–B to
-TableS15b. These identifiers distinguish the two producers within Table S15.
+retain missing calls. The catalog links this workflow's enzyme-panel pages to
+TableS15a and Workflow 07's knockdown pages to TableS15b. These identifiers
+distinguish the two producers within Table S15.

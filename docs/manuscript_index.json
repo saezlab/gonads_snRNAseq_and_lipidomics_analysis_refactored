@@ -345,7 +345,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "Final position after the evening of 20 December 2026: Figure 1K, where it began the day. It spent the afternoon as a panel of a lipid Figure 3 that James dropped the same evening (\"Move panel D back to the end of Figure 1 as before\"); panel letters below are that short-lived figure's. One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.27, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries. Relettered one letter up on 20 December 2026, to Fig3D, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure 1K. Drawn into Figure 3A by scripts/reports/sphingolipid_chain_length_panels.R, at 180 x 209 pt for its slot on the Figure 3 artboard; the values and the producer function plasma_sphingolipid_panel() are unchanged."
+      "note": "Final position after the evening of 20 December 2026: Figure 1K, where it began the day; it is Figure 3A since 26 December 2026, when the new Figure 3 took it. It spent the afternoon as a panel of a lipid Figure 3 that James dropped the same evening (\"Move panel D back to the end of Figure 1 as before\"); panel letters below are that short-lived figure's. One point per matched sum composition, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.27, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries. Relettered one letter up on 20 December 2026, to Fig3D, when a knockout-mouse schematic became Figure 3A (James: \"pls can you add a new panel 3A, a cartoon for the knockout mouse, analogous to 4G. then shuffle all the other panels along by one letter\"). Moved out of the main figures on 20 December 2026 (James: \"i have decided to not have this new Figure 3 on lipids after all. All the new content can go to the Supp\"): this panel is now Figure 1K. Drawn into Figure 3A by scripts/reports/sphingolipid_chain_length_panels.R, at 180 x 209 pt for its slot on the Figure 3 artboard; the values and the producer function plasma_sphingolipid_panel() are unchanged."
     },
     {
       "refs": [
@@ -2514,7 +2514,7 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
       ],
-      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. The 27 Table S19 rows reproduce the handoff; the CSB334 lipid outcomes point to Table S15 and Figure S13A–B (lipidomics delivered after the handoff), with the Elovl3-ordered arm reported as an Elovl1 knockdown."
+      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. The 27 Table S19 rows reproduce the handoff; the CSB334 lipid outcomes point to Table S15 and Figures 3G and S13A (lipidomics delivered after the handoff), with the Elovl3-ordered arm reported as an Elovl1 knockdown."
     },
     {
       "refs": [
@@ -4885,7 +4885,7 @@
       "16": "001d078fd2084f299d52b30dbd3012c2e8d748cbefaed2e2abe022b768efb7ad",
       "17": "f53e062055639eab971d52753962f3095982c161abca48f8f23baab8987dfe20",
       "18": "42cc93abf221ffd0fc66320d60909ad6a2e2116109f66779547df3e6f01844e2",
-      "19": "a9dc8bbfff397bf94cee5332dd6c5fe33d97e4e375e4e24efdd81812c30fc312",
+      "19": "615e76ad50fb6672808e6a1157f7b7586b1743c65e6bff8036362da8803deaa9",
       "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
       "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4926,9 +4926,9 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "enzyme_knockdown_design_schematic": "1af2221cd830aa942809430939427daee8e6cbc2e0ff7ae8f57cbb3a45a4f2d5",
+      "enzyme_knockdown_design_schematic": "919310b1ccd8a25ec960ba65edcd31bf12b83d5899841ec5de4a85fb1821d3c6",
       "saved_manuscript_panels": "951d8f8f8addc92a1d55f34b11319b4d911eacf878bfd7f99dfea3b43d491deb",
-      "sphingolipid_chain_length_panels": "f3a1e77a9237e92b4f45590191c4a237d4c097b43c7836517da50b9f6ee53626"
+      "sphingolipid_chain_length_panels": "7425cd33952e164fe9505749a8a05dc9e37003f1b37d94379b894d992b21323f"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4948,7 +4948,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "16d70b9f838d59d6d178db2ee451d456934f11287a5e5fbd619debc61c5165d5",
+      "scripts/reports": "5f1346a1f79d35475d4ab73a5b62f4b3458fea9bc557923663e859da765db1c8",
       "scripts/runners": "6ce19776da4782d38856f25b3f381d2818942c00f3f2dfff0190a079be930c30",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

@@ -60,7 +60,7 @@ FIG1I_PAGE <- c(14.99, 589.8568, 109, 163)
 ## ---- the numbers, and what must still be true of them -----------------------
 
 # The Four Core Genotypes liver lipidome behind every mouse number in Figure 1. fcg_lipidome_reference()
-# is the same reader Workflow 19 uses for Figures 1J and 1K, and it already refuses to return anything
+# is the same reader Workflow 19 uses for Figure 1J, and it already refuses to return anything
 # whose effects disagree with the released Workflow 03 contrast, so a silent change upstream stops here.
 fig1i_mouse <- function() {
   fcg <- fcg_lipidome_reference(fcg_lipidome_inputs())

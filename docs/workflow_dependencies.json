@@ -1506,7 +1506,7 @@
           "mode": "--fig3fg-only and --global-only write fresh outputs. The published copy was rendered with --fig3fg-only."
         },
         {
-          "name": "Enzyme-knockdown lipid effects and Figure S13A–B",
+          "name": "Enzyme-knockdown lipid effects and the pages behind Figures 3G and S13A",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/",
             "results/runs/workflow07_enzyme_kd/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
@@ -1514,7 +1514,7 @@
             "results/runs/workflow07_enzyme_kd/tables/fcg_gonadal_effect_spearman.csv",
             "results/runs/workflow07_enzyme_kd/tables/feature_ledger.csv",
             "results/runs/workflow07_enzyme_kd/panels/FigureS13A.pdf",
-            "results/runs/workflow07_enzyme_kd/panels/Figure3G.pdf"
+            "results/runs/workflow07_enzyme_kd/panels/FigureS13B.pdf"
           ],
           "registry_keys": [],
           "mode": "--enzyme-kd-only explicit fresh output. The published copy is the run of 11 December 2026."
@@ -1579,7 +1579,7 @@
         },
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd",
-          "effect": "Fit the CSB334 enzyme knockdowns and write Figure S13A–B, the Table S15 knockdown component and the prespecified chain tests."
+          "effect": "Fit the CSB334 enzyme knockdowns and write the pages behind Figures 3G and S13A, the Table S15 knockdown component and the prespecified chain tests."
         },
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only",
@@ -3456,7 +3456,7 @@
           "mode": "human"
         },
         {
-          "name": "3E, 3F, 3J, 5E, S3A, S5C, S7A, S10F, S14A, S14D, S16A–B, S17A, S17C, S24C and Tables S8, S20 and S21",
+          "name": "4E, 4F, 4J, 6E, S3A, S5C, S7A, S14A, S14D, S16A–B, S17A, S17C, S24C and Tables S8, S20 and S21",
           "paths": [
             "<cohort-output>/section/panels/",
             "<cohort-output>/section/source_data/",
@@ -3467,7 +3467,7 @@
           "mode": "assays"
         },
         {
-          "name": "Figure 1J–K and S3B, matched Table S3b, plotted data and input provenance",
+          "name": "Figure 1J and S3B, matched Table S3b, plotted data and input provenance",
           "paths": [
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/",
             "<cohort-output>/01_gonadal_sex_and_hepatic_lipid_homeostasis/source_data/",
@@ -3623,7 +3623,7 @@
         "S8A shows the large adult-effect subset and five sex-chromosome markers. S8B uses all matched gonad-dependent genes and exports both denominators in the four-row Table S9 summary.",
         "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
         "S3A source data supply the sorted component of Table S3. S17A exports the shared-response classifications and the two CSB fit components of Table S20.",
-        "Table S3b matches on lipid class and sum composition. 1K uses all matched sphingomyelins by chain length. S3B shows the subset with one total double bond.",
+        "Table S3b matches on lipid class and sum composition. 3A uses all matched sphingomyelins by chain length. S3B shows the subset with one total double bond.",
         "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
         "S2B uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S19B uses the executed B1 gene universe.",
         "S17D fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S22C uses the executed TFN29 RNA fit."
@@ -4591,7 +4591,7 @@
           "registry_keys": [],
           "producer": "26",
           "mode": "all",
-          "role": "Number of enzymes named in the descriptions of Figures 3B and S11B.",
+          "role": "Number of enzymes named in the descriptions of Figures 3B and 3C.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         }
       ],
@@ -7268,7 +7268,7 @@
           ],
           "producer": "07",
           "mode": "all",
-          "role": "758 lipids x 5 siRNAs, column t; the readout Figure S13A-B and Table S15 use.",
+          "role": "758 lipids x 5 siRNAs, column t; the readout Figures 3G and S13A and Table S15 use.",
           "availability_note": "Tracked."
         },
         {

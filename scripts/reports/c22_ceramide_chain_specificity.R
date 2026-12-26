@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figure 4H, S10G, S10I, S10J and Figure S12C) ###
+### C22:0 ceramide chain specificity (Figures 4H, S10G, S10H and S12C) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
@@ -10,13 +10,14 @@
 #   S12C C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   S10G Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   3F   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
-#        touches the other's range.
-#   S10I What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#        touches the other's range. The page is drawn by
+#        scripts/reports/sphingolipid_chain_length_panels.R from the tables below.
+#   S10G What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
-#   S10J What it did to the lipidome: 238 of 700 species changed, 224 of them
+#   S10H What it did to the lipidome: 238 of 700 species changed, 224 of them
 #        downwards, and 225 of the 238 outside the ceramide class that was applied.
 #
 # Delivery specificity -- each applied ceramide rises in its own arm and nowhere else --
@@ -25,7 +26,8 @@
 # main figure. The matrix is still computed and written to
 # chain_specificity/tables/applied_species_loading_matrix.csv, and asserted on every run,
 # because the claim it carries now lives in Figure 4F's legend. Panels after it moved up
-# one letter: the hallmark GSEA is S10I and the lipidome panel S10J.
+# one letter, and up one again when the chain-length panels left Figure S10 for the new
+# Figure 3: the hallmark GSEA now holds S10G and the lipidome panel S10H.
 #
 # 24 December 2026: the chain-length result returns to the main figures (James: "pls move
 # G to F, and add the Cer22 data as new G"), as Figure 4G that afternoon and as Figure 4H
@@ -122,7 +124,7 @@ FEMALE    <- "#e54141"
 MALE      <- "#4173d8"
 HIGHLIGHT <- "black"
 GREY      <- "grey75"
-## S10J draws 238 dots under 1 mm across; grey75 disappears at that size, so its unhighlighted
+## S10H draws 238 dots under 1 mm across; grey75 disappears at that size, so its unhighlighted
 ## classes take a darker grey that still reads as the quiet half of a black-and-grey key.
 GREY_DOT  <- "grey58"
 
@@ -494,7 +496,7 @@ write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = 
 ## delivery_versus_response.csv and Table S31, and the Results still make the point from
 ## the table. Nothing is lost but the panel.
 
-## ---- S10I: what the C22:0 response is --------------------------------------
+## ---- S10G: what the C22:0 response is --------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
   message("msigdbr/fgsea unavailable: skipping Figure S10G")
@@ -532,13 +534,13 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
   manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10G"), 78, 62)
 }
 
-## ---- S10J: what the C22:0 arm did to the lipidome --------------------------
+## ---- S10H: what the C22:0 arm did to the lipidome --------------------------
 ##
 ## Added 25 December 2026. The Results have carried this result as three numbers and no
 ## picture: "238 species, of which 224 decreased, most outside the ceramide class". The
 ## sentence used to cite Figure S10G, which is the hallmark GSEA of the transcriptional
 ## response and draws no lipids at all. This is the panel it wants, and it sits beside
-## S10I because the two are the same arm seen on the two sides: RNA in I, lipids in J.
+## S10G because the two are the same arm seen on the two sides: RNA in G, lipids in H.
 ##
 ## The form follows the claim. All three parts of it are counts, so the panel counts: one
 ## dot per changed species, stacked outward from zero, decreased to the left and increased
