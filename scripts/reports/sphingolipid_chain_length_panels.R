@@ -413,15 +413,14 @@ sclp_panels <- function(output) {
   B$plot$layers[[3]] <- NULL  # ggrepel out; the nine names are placed by measurement
   ## The group names are set at 45 degrees, the idiom G already uses on this page. Upright they
   ## needed a 41 pt pitch - the two longest wrapped lines measure 40.9 and 39.7 pt at 7 pt - which
-  ## which would make B 261 pt wide. Angled, two lines each with the count appended to the second,
-  ## the blocks are 2 line heights thick, so neighbours clear each other at a pitch of about 20 pt
-  ## instead of 41. At 180 pt the pitch is 27.8 pt, and a SIXTH group would still have 23.2 pt:
-  ## the scheme takes another column without a redesign.
+  ## which would make B 261 pt wide. Angled, two lines each - the group counts are carried by the
+  ## legend rather than the axis - the blocks are 2 line heights thick, so neighbours clear each
+  ## other at a pitch of about 20 pt instead of 41. At 180 pt the pitch is 27.8 pt, and a SIXTH
+  ## group would still have 23.2 pt: the scheme takes another column without a redesign.
   B_GROUPS <- c("De novo\nsynthesis", "Elongation\ncycle", "Desaturation\n",
                 "Sphingoid base &\nN-acyl length", "Acyl-CoA\npool")
   stopifnot(length(B_GROUPS) == nrow(B$data$group_counts))
-  b_labels <- paste0(B_GROUPS, " (n = ", B$data$group_counts$n_tested, ")")
-  b_labels <- sub(" \\(n", "\u00a0(n", b_labels)   # keep the count on the line it belongs to
+  b_labels <- B_GROUPS
   ## At 180 pt the three key words no longer fit on one 8 pt line, so the key is set at 7 pt,
   ## the house floor, with a 12 pt space between words.
   key_B <- key_line(c("Female-biased", "Male-biased", "BH q \u2265 0.05"),
