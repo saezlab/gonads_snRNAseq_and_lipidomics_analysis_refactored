@@ -3623,7 +3623,7 @@
         "S8A shows the large adult-effect subset and five sex-chromosome markers. S8B uses all matched gonad-dependent genes and exports both denominators in the four-row Table S9 summary.",
         "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
         "S3A source data supply the sorted component of Table S3. S17A exports the shared-response classifications and the two CSB fit components of Table S20.",
-        "Table S3b matches on lipid class and sum composition. 3A uses all matched sphingomyelins by chain length. S3B shows the subset with one total double bond.",
+        "Table S3b matches on lipid class and sum composition. 3A uses all 58 matched sphingolipid compositions by chain length, across Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3. S3B shows the subset with one total double bond.",
         "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
         "S2B uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S19B uses the executed B1 gene universe.",
         "S17D fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S22C uses the executed TFN29 RNA fit."
