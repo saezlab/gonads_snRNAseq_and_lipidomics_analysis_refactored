@@ -226,3 +226,32 @@ The same rows are saved for *Sgms1*, *Scd1*, *Elovl6* and *Elovl1* in
 Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
 Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ```
+
+## Figure 6H: the chain-length enzyme panel, in zonation
+
+Figure 6 runs A–H. `scripts/reports/enzyme_panel_zonation.R` draws the eighth panel, which puts
+Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the a priori
+chain-length and saturation panel (`TableS15_enzyme_panel.csv`, Workflow 26) is placed at its
+periportal minus pericentral t inside ovary-bearing mice (`portalova_vs_centralova`) against the
+same inside testis-bearing mice (`portaltestes_vs_centraltestes`), both read from
+`fcg05/t_table_zonation.csv`. Colour is the gene's own hepatocyte gonadal sex bias, as in Figure 3B,
+and a ring marks the enzymes this workflow selects, read from
+`fcg05/sex_specific_zonation_genes_summary.csv`. Nothing is refitted.
+
+The enzyme panel and the zonation tables are read at run time and no gene list or count is written
+into the script, so an enzyme added to or taken out of the panel moves this page without an edit to
+its producer. The page size is read from the `Fig6H` row of
+`results/figure_panels/main_figure_layout.csv`, 175 x 155 pt, placed at 100%.
+
+On the panel as released, 28 of the 89 hepatocyte-expressed enzymes reach |t| > 4.4 in at least one
+gonadal sex, and all but one of them lie on the identity line (Pearson r = 0.89 over the 28), so the
+machinery is zonated and zonated the same way in both gonadal sexes. The exception is *Elovl3*, the
+only enzyme of the panel among the 173 genes this workflow selects: pericentral with testes, sex x
+zone interaction t = −7.33. *Cers6*, the enzyme Figure 3 follows, is periportal in both gonadal
+sexes (t = +6.32 with ovaries, +9.87 with testes) and its interaction t of 2.38 is below the 4.4
+threshold, so the chain-length result of Figure 3 is a gonadal result and not a zonal one.
+
+```sh
+Rscript scripts/reports/enzyme_panel_zonation.R
+Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/NEW_DIR
+```

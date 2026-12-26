@@ -5988,6 +5988,76 @@
       ]
     },
     {
+      "id": "enzyme_panel_zonation",
+      "name": "Figure 6H: the chain-length and saturation enzyme panel, in zonation",
+      "entrypoints": [
+        "scripts/reports/enzyme_panel_zonation.R"
+      ],
+      "plan": "docs/workflow_plans/05_zonation_analysis.md",
+      "purpose": "Draw Figure 6H at its slot size: every hepatocyte-expressed enzyme of the a priori chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the gene's own hepatocyte gonadal sex bias and ringed where Figure 6 selects it.",
+      "status": "Plot-only entry for Figure 6",
+      "inputs": [
+        {
+          "name": "Chain-length and saturation enzyme panel",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv"
+          ],
+          "producer": "26",
+          "mode": "plot-only",
+          "role": "The genes drawn, their hepatocyte expression flag and their gonadal sex-bias call. Read at run time, so a change to the panel reaches the page without an edit to the producer.",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Zonation t statistics and the selected sex-polarised genes",
+          "paths": [
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+            "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
+          ],
+          "producer": "05",
+          "mode": "plot-only",
+          "role": "The two drawn axes, the sex x zone interaction t behind the rings, and Figure 6's own selection",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Measured main-figure layout",
+          "paths": [
+            "results/figure_panels/main_figure_layout.csv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "The Fig6H row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure 6 panel page",
+          "paths": [
+            "results/figure_panels/Figure6/Figure6H.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Re-fits nothing. Checks that the drawn points are exactly the hepatocyte-expressed rows of the enzyme panel, that every one of them is present in the zonation fit, that the ringed enzymes are the ones whose interaction t passes Figure 6's own threshold, that every selected enzyme is named on the page, that no enzyme falls outside the drawn square or stands under a placed name or the colour key, and that the page matches its row of main_figure_layout.csv. No gene count or gene name is written into the file except the two names the page places by hand.",
+      "overwrite": "Writes only Figure6H.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6h_panel",
+          "effect": "Draw the panel into a scratch directory"
+        }
+      ],
+      "notes": [
+        "Figure 3's question read on Figure 6's axes: the panel is Figure 3B's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.",
+        "The page is drawn at the size it occupies on the artboard and is placed at 100%."
+      ],
+      "evidence": [
+        "scripts/reports/enzyme_panel_zonation.R",
+        "scripts/reports/manuscript_panel_io.R",
+        "scripts/workflows/26_enzyme_panel.R"
+      ]
+    },
+    {
       "id": "MOON_EXPANDED",
       "name": "Expanded-prior TF→lipid sensitivity",
       "entrypoints": [

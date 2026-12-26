@@ -554,6 +554,7 @@ PANELS = [
  ("6", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig6E"),
  ("6", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig6F"),
  ("6", "G", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "Fig6G"),
+ ("6", "H", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig6H"),
  ("7", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig7A"),
  ("7", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7B"),
  ("7", "C", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "Fig7C"),

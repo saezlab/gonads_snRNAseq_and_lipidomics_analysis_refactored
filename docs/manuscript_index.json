@@ -6,7 +6,7 @@
     "3": "ABCDEFG",
     "4": "ABCDEFGHIJKL",
     "5": "ABCDEFGHIJ",
-    "6": "ABCDEFG",
+    "6": "ABCDEFGH",
     "7": "ABCDEFGHIJK",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
@@ -4307,6 +4307,28 @@
     },
     {
       "refs": [
+        "Fig6H"
+      ],
+      "sections": [
+        "05"
+      ],
+      "title": "Zonation of the chain-length and saturation enzyme panel in each gonadal sex",
+      "state": "output",
+      "producer": "enzyme_panel_zonation",
+      "workflows": [
+        "05",
+        "26"
+      ],
+      "assets": [
+        "scripts/reports/enzyme_panel_zonation.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
+      ],
+      "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the gene's own hepatocyte gonadal sex bias, which is Figure 3B's colour. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. Added to Figure 6 on 26 December 2026, on the empty band below 6G; no existing panel or letter moves. Page 175 x 155 pt, placed at 100%."
+    },
+    {
+      "refs": [
         "FigS8E"
       ],
       "sections": [
@@ -4872,7 +4894,7 @@
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "d994bc11caa37254bd28f3c46ca71d5749371437f013e1abad23b341d93a8b7a",
+      "07": "b6c4474d80d0e5483a971bedddac7ac559a71fa818c08c0f187e0e40d042d1e5",
       "07b": "e2f6aca55639bbeedb40fa6369bbbf6eaa678c9b7fffeef79295bd35ef18cd72",
       "07c": "ed066cb7ee926e6a1f6a5a51982e56d1c4e4742aefbc60f369118e35851a904c",
       "08": "a2a8e1456d8345f34dbbe5a3a9fcc46747a0e4c1f1e998cd76ffb47bed688f8c",
@@ -4885,7 +4907,7 @@
       "16": "001d078fd2084f299d52b30dbd3012c2e8d748cbefaed2e2abe022b768efb7ad",
       "17": "f53e062055639eab971d52753962f3095982c161abca48f8f23baab8987dfe20",
       "18": "42cc93abf221ffd0fc66320d60909ad6a2e2116109f66779547df3e6f01844e2",
-      "19": "615e76ad50fb6672808e6a1157f7b7586b1743c65e6bff8036362da8803deaa9",
+      "19": "fcdc9ecee593108178e5c6ac118f86d26c2b0f6ceedff7265f60cf0f7c96e20f",
       "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
       "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
@@ -4893,10 +4915,10 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "e57747831dfd7d4270f2c3c7b25947f4ae19e05287136bb5725ec584079e6269",
-      "30": "65afba439893f74f1038407b1b0b455d1b6e795cb61bdf4600540dcc58afb883",
+      "30": "a837e0d2371e2ac116e66bb6eea019af915a126a66c51c65b1559622a6fb4338",
       "31": "b981b2786fab5f39825ccedc2ec69c68ed1b8a34725f455e74d23805e27c6ddf",
       "32": "ea1c65761548dd7c6989b24633510942a95386db830b4d40fd9a43dd1d2578e3",
-      "33": "9fb64097fc373b2e0f954394e6c184278b98faf603e065f3f02cb90955e0ec9e",
+      "33": "98ab3602dca1fb6a039a4a3cd7d23b0a3678bab33f7ccefe98ea591352a72244",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "3f4f53205783f2d1b24acebd4852cfec12c550734fef386656df05018ce7247c",
       "35b": "72743c98597010306da67ad0e2698ebf1c35cc4c549391af0e5254d1e7044be1",
@@ -4927,8 +4949,9 @@
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
       "enzyme_knockdown_design_schematic": "919310b1ccd8a25ec960ba65edcd31bf12b83d5899841ec5de4a85fb1821d3c6",
-      "saved_manuscript_panels": "951d8f8f8addc92a1d55f34b11319b4d911eacf878bfd7f99dfea3b43d491deb",
-      "sphingolipid_chain_length_panels": "7425cd33952e164fe9505749a8a05dc9e37003f1b37d94379b894d992b21323f"
+      "enzyme_panel_zonation": "9f68ef00a7c35495ed18660943164970a6857e11bcd3ba824fcdff47fbf9a8d1",
+      "saved_manuscript_panels": "6307a55e109f55d77538256c372474d55644585be70d97246e39eae50a1440d2",
+      "sphingolipid_chain_length_panels": "8133e4b2d7c0ab3103bb99f61279757db48c3e4f91c828d4073e3b166429958e"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4948,7 +4971,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "5f1346a1f79d35475d4ab73a5b62f4b3458fea9bc557923663e859da765db1c8",
+      "scripts/reports": "e4952e1e5efd06472138fe1a73985c4e0bca97a2c0fc1adbe6a852c07d57dd4f",
       "scripts/runners": "6ce19776da4782d38856f25b3f381d2818942c00f3f2dfff0190a079be930c30",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
