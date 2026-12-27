@@ -5,7 +5,7 @@
 # brings the acidic phospholipids - PA, PI, PS, PG - and cardiolipin into the figure.
 #
 # The modes are merged, not shown side by side: Workflow 49 keeps one row per lipid, the ion
-# with the higher mean QC intensity (James, 21 December 2026). One row per lipid class,
+# with the higher mean QC intensity. One row per lipid class,
 # over 803 lipids.
 #
 # Per class and knockdown arm: the median log2 fold change against Control (blocked

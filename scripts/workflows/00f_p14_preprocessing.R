@@ -67,11 +67,11 @@
 # which is the prerequisite for adding the block. It reads the marker list
 # data/RNA/zonation/current/Zonation_Genes.csv, the copy tracked in this
 # repository, so run this script from the repository root. Until 2026-12-24 it
-# read james_misc/gene_lists/Zonation_Genes.csv under DO_ROOT; the two files are
+# read an off-repository copy of the same list under DO_ROOT; the two files are
 # byte-identical.
 #
 # An earlier import of the same library (different alignment run, Oct 2025) is
-# in james_misc/erc_synergy_sci/ as csb303a.rds / csb303b.rds. This script uses
+# under MISC_ROOT as erc_synergy_sci/csb303a.rds and csb303b.rds. This script uses
 # the 2026-11-29 alignments and is independent of it.
 #
 # Needs scir, Seurat, scDblFinder, SCpubr, dplyr, ggplot2.
@@ -80,6 +80,8 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
+# Off-repository inputs that are not tracked here; point FCGL_MISC_ROOT at the folder holding them.
+MISC_ROOT <- Sys.getenv("FCGL_MISC_ROOT", file.path(DO_ROOT, "misc_inputs"))
 FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
@@ -94,7 +96,7 @@ set.seed(123)
 dir_p14 <- file.path(FCGL_ROOT, "p14_sci")
 dir.create(dir_p14, showWarnings = FALSE, recursive = TRUE)
 
-gtf_p14 <- "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+gtf_p14 <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
 
 # the two alignment runs, in the order they are merged
 runs_p14 <- c(
@@ -109,7 +111,7 @@ runs_p14 <- c(
 # as recorded_group and is NOT used to assign sex below - sex is called from
 # the data and then checked against it.
 metadata_p14 <- readxl::read_xlsx(
-  path = file.path(DO_ROOT, "james_misc/erc_synergy_sci/metadata.xlsx"),
+  path = file.path(MISC_ROOT, "erc_synergy_sci/metadata.xlsx"),
   sheet = "metadata"
 ) %>%
   dplyr::filter(!is.na(sequencing_name), age == "p14") %>%

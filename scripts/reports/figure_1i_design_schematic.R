@@ -6,7 +6,7 @@
 # 1I was the last hand-made panel of Figure 1. It is four boxes of text joined by three arrows, and
 # every number in it comes from this repository, so the paper's hard rule applies to it like any other
 # panel: derived from scripts and data here, written to results/figure_panels/, linked into Illustrator
-# and never embedded (James, 23 December 2026). Nothing below is traced or copied from the artwork
+# and never embedded. Nothing below is traced or copied from the artwork
 # except geometry; the five numbers are recomputed on every run and asserted before they are drawn.
 # This is why the panel is worth scripting: FCGL_Fig1.ai printed 14,831 donors until 24 December 2026,
 # a number no file in this repository supports (see data/external/beyene_2020/PROVENANCE.md).
@@ -22,7 +22,7 @@
 # artboard, so the Illustrator positions are the page's own: boxes 90 pt wide on a centre line at
 # x = 69.49, box tops at y = 591.86, 631.82, 673.99 and 705.45 from the top of the artboard, three
 # 0.8 pt grey arrows on the centre line between them, and 0.2 pt rounded box rules. Every one of those
-# measurements is kept below and placed in absolute points, as the hard rule for redrawing James's
+# measurements is kept below and placed in absolute points, as the hard rule for redrawing that
 # artwork requires; hard-coded coordinates are correct here, not a smell.
 #
 # TYPE SIZE, and why the panel grows. The artwork sets all of 1I in 6 pt Arial. That is under the
@@ -175,9 +175,9 @@ FIG1I_BOXES <- data.frame(top = c(0, 39.9649, 82.1291, 113.594),
 FIG1I_ARROWS <- data.frame(from = c(33.2961, 74.4609, 106.9256), to = c(36.8711, 78.0359, 110.5006))
 
 # label is filled in from the recomputed numbers; face and box are the artwork's. The baselines are
-# NOT taken one by one from the artwork any more. James, 24 December 2026: "in 1I and 2H please make
-# the text within each box formatted/spaced the same way.. the third box has bigger gaps between
-# lines". They were right: the artwork sets box 3 on a 7.2 pt line and box 2 on 5.5123 and 5.6597,
+# NOT taken one by one from the artwork any more: the text within each box of 1I and 2H is spaced
+# the same way, where the artwork left the third box with bigger gaps between lines. The artwork
+# sets box 3 on a 7.2 pt line and box 2 on 5.5123 and 5.6597,
 # against 5.202 everywhere else, so the same two-line run reads looser in one box than another. One
 # rule now sets every gap: 5.892 pt below a bold heading, 5.202 pt between any other two lines, both
 # the dominant measured values in FCGL_Fig1.ai. Each box's block is then re-centred on the midpoint

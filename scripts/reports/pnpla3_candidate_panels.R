@@ -8,7 +8,7 @@
 #
 #   S5F  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
 #         by gonadectomy in both sexes, unmoved by testosterone add-back and raised
-#         further by estradiol. Mice are drawn as points (James, 20 December 2026).
+#         further by estradiol. Mice are drawn as points.
 #   cers6_elovl1_sex_bias (in no figure; Figure S7A labels both genes)  The two chain-length enzymes carry their own gonadal sex bias in vivo:
 #         Cers6 female-biased, Elovl1 male-biased, each in the direction of the end
 #         of the N-acyl axis it makes.
@@ -81,9 +81,9 @@ one <- function(path, key, value) {
 
 ## ---- S5F: Pnpla3 expression in the mice themselves ------------------------
 ##
-## Rewritten 20 December 2026 (James: "i want to show biological replicates as
-## points, and i dont want to show so many datasets. drop the chromosomal sex and
-## P14"). The panel was a forest of seven limma t statistics from four fits; it is
+## Rewritten to show biological replicates as points and fewer datasets: the
+## chromosomal sex and P14 comparisons were dropped.
+## The panel was a forest of seven limma t statistics from four fits; it is
 ## now five two-group comparisons drawn from the mice, from two cohorts only:
 ##   Gonadal sex   FCG hepatocyte pseudobulks, 43 mice (fcg_sci/fcg_pseudobulks.rds)
 ##   the other four  the 38-mouse hormone replacement cohort csb177
@@ -170,9 +170,8 @@ stopifnot(nrow(veh_cpm) == 22L, identical(as.integer(table(factor(veh_cpm$group,
 ## is the reference of three of them and so appears three times; it is labelled the
 ## same way each time.
 ## One plot, not five: the five comparisons run down the left axis and each is a pair
-## of horizontal boxes (James, 20 December 2026: "i dont want 5 separate plots. i want
-## one plot, with 5 groups along the left axis. basically the previous version
-## rotation"). The group of each box is its own axis tick; the comparison it belongs to
+## of horizontal boxes: one plot rather than five, with the five groups along the left
+## axis, a rotation of the previous version. The group of each box is its own axis tick; the comparison it belongs to
 ## is written outside the axis, against the middle of the pair.
 FACETS <- c("Gonadal sex", "Gonadectomy, female", "Gonadectomy, male",
             "Testosterone", "Estradiol")
@@ -266,11 +265,11 @@ write.csv(tests[, c("facet", "contrast", "source", "t", "p_value", "in_figure")]
 
 ## ---- what the panel draws ---------------------------------------------------
 ##
-## James, 20 December 2026: "i want B to show just gonadal male vs gonadal female, male
-## sham vs gdx and be formatted as in 4D". Two of the five comparisons are drawn, in the
+## Panel B shows just gonadal male vs gonadal female and male sham vs gdx, formatted as in
+## 4D. Two of the five comparisons are drawn, in the
 ## geometry of Figure 4E: two boxes per facet with the groups on the x axis, the p value
-## bracketed above them, and the facet named under the axis. This supersedes the portrait
-## layout of an hour earlier ("rotate B ... groups down the left"), which held all five.
+## bracketed above them, and the facet named under the axis. This supersedes an earlier portrait
+## layout with the groups down the left, which held all five.
 ## The other three comparisons are not lost: they stay in both source tables, flagged
 ## `in_figure`, so the gonadectomy-in-females, testosterone and estradiol numbers the text
 ## and Table S10a use are still written from this script.
@@ -291,8 +290,8 @@ panel_tests$facet <- factor(PANEL_STRIPS[match(as.character(panel_tests$facet), 
 stopifnot(nrow(panel_tests) == 2L, !anyNA(panel$facet), !anyNA(panel_tests$facet))
 
 ## The bracket and its p value are drawn here rather than with msp_box_bracket(), because
-## the p value is turned on its side (James, 20 December 2026: "rotate the pvalues so they
-## are vertical, then shrink the x axis"). Upright, "p = 7.5 x 10^-4" is wider than the
+## the p value is turned on its side so that the x axis can be narrower. Upright,
+## "p = 7.5 x 10^-4" is wider than the
 ## facet it belongs to and sets the width of the whole panel; vertical it costs headroom
 ## instead, which is cheaper here. msp_box_bracket() still draws every other boxed panel.
 BR_Y <- 1.16
@@ -303,9 +302,8 @@ p_labels <- data.frame(facet = panel_tests$facet, x = 1.5, y = BR_Y + 0.06,
                        label = panel_tests$label)
 
 ## The boxes are red, and so is the gene name in the axis title: the colour says that
-## Pnpla3 is a female-biased gene, not which sex each box came from (James, 20 December
-## 2026: "make all bars red, because female biased gene... you can also bold and red the
-## gene name in the axis title").
+## Pnpla3 is a female-biased gene, not which sex each box came from. Every box is red, and
+## the gene name in the axis title is bold and red for the same reason.
 p_a <- ggplot(panel, aes(group_label, scaled)) +
   geom_boxplot(fill = FEMALE, width = 0.62, outlier.shape = NA, linewidth = 0.2,
                median.linewidth = 0.2) +
@@ -336,7 +334,7 @@ cat(sprintf("Figure S5F: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb
 
 ## ---- cers6_elovl1_sex_bias: the two chain-length enzymes are themselves sex-biased in vivo ---
 ##
-## Added 20 December 2026 (James: "i need a 4th panel for the middle row of fig 3").
+## Added as a fourth panel for the middle row of Figure 3.
 ## The middle row is the enzyme block - the siRNA design, how deep the knockdowns went
 ## and what each one does to the chain axis - and its premise was only ever in the text:
 ## the enzyme at each end of the N-acyl axis carries the sex bias of the end it makes.

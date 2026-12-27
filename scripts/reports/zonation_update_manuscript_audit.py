@@ -147,7 +147,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     fcg = "FCG: new paired zonation model and outcome-agnostic threshold/selection summaries"
     network = "FCG: new four-context gene-lipid matrices and class membership ledgers"
     validation = "FCG: new male-periportal predictions joined to unchanged Mtmr11 KD lipid statistics"
-    missing = "Deferred—James"
+    missing = "Deferred—manual review"
     preserve = "PRESERVE_INDEPENDENT_MEASUREMENT"
     for claim, old in [("fcg_nuclei_pericentral", "102,337"), ("fcg_nuclei_periportal", "86,439"),
                        ("composition_p_pericentral_text", "3.7e-12"), ("composition_p_periportal_text", "7.9e-7")]:
@@ -311,11 +311,11 @@ def populate_saved_results(report: Path, rows: list[dict], edge_rows: list[dict]
                  "UCell maxRank is max(1000, round(median detected genes per nucleus)). PC and PP scores are standardized across all hepatocyte nuclei within each cohort; "
                  "their difference (PC z score minus PP z score) defines zonation. Nuclei with at least one detected retained marker at each pole are assigned PC when this difference is >0 and PP otherwise; other nuclei remain unassigned.")
         qualification = ("Draft supported by the staged preprocessing scripts and Zonation_Genes.csv, whose hashes are recorded in provenance_manifest.csv. "
-                         "James must confirm the exact executed HPC inputs, final retained marker lists and runtime settings; these cannot be recovered from the supplied pseudobulk matrices. "
+                         "The exact executed HPC inputs, final retained marker lists and runtime settings must still be confirmed; these cannot be recovered from the supplied pseudobulk matrices. "
                          "Replace the old two-marker gates. This methods confirmation does not block the completed pseudobulk numerical update.")
         for key in ["assignment_description_results", "methods_old_two_marker_rule", "methods_zonation_input_definition"]:
             put(key, "Expanded-marker UCell assignment; final retained-marker/runtime confirmation pending", preprocessing,
-                status="Methods draft; James confirmation required", note=qualification, prose=draft)
+                status="Methods draft; confirmation required", note=qualification, prose=draft)
 
     put("caption_4B_axes_and_signs", "Current regenerated panel: x positive=PP; y positive=Testes (male), negative=Ovaries (female)",
         ROOT / "scripts/workflows/05_zonation_analysis.R", status="Correct caption to actual contrast signs",
@@ -562,7 +562,7 @@ def main() -> None:
                 "document_unchanged": True, "rendering": "No PDF rendered; source XML and embedded PNGs inspected only"}
     (args.output / "manuscript_audit_manifest.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Manuscript inventory: {len(rows)} claims; {len(body)} body paragraphs; source SHA256 unchanged.")
-    print(f"Deferred—James composition/nucleus-QC rows: {sum(r['status'] == 'Deferred—James' for r in rows)}")
+    print(f"Deferred composition/nucleus-QC rows: {sum(r['status'] == 'Deferred—manual review' for r in rows)}")
 
 
 if __name__ == "__main__":

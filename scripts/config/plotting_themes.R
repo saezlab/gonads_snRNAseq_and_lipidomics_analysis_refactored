@@ -35,7 +35,7 @@ GONADAL_COLORS <- c(
 
 # Gonadal Type Display Labels
 # ---------------------------
-# No figure may print "Testes" or "Ovaries" (James, 20 December 2026): a reader sees
+# No figure may print "Testes" or "Ovaries": a reader sees
 # "Gonadal male" / "Gonadal female", or plain "male" / "female" where the panel has
 # already said "gonadal". This is a DISPLAY layer only - the internal factor levels,
 # column names, contrast names ("Testes vs Ovaries") and file names all stay as they

@@ -3,16 +3,11 @@
 # Called by scripts/workflows/33_gdx_hormone_zonation.R; see
 # docs/workflow_plans/33_gdx_hormone_zonation.md.
 #
-# Figure 5's bottom row has been three things in two days. It was a restoration
-# summary (5G) and a scatter (5H) until 24 December 2026, when James asked for it
-# to be rebuilt - "i really dont like the bottom row ... ideally adding a third
-# panel ... in general it should be about GDX and GDX+GR. We should start simple
-# with the zonation equivalent of 1C and 2D" - and became three panels: the GDX
-# scatter, the GDX + T scatter and the summary. On 25 December 2026 he cut it
-# back again: "delete 5I. think about how to make 5G and 5H less redundant (same
-# X axis....)", "could we rotate the plots and stack them, such that there is a
-# single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put
-# them in one panel G".
+# Figure 5's bottom row was a restoration summary (5G) and a scatter (5H) before
+# it was rebuilt around GDX and GDX + GR as the zonation equivalent of 1C and 2D:
+# first as three panels (the GDX scatter, the GDX + T scatter and the summary),
+# then as one. The summary was dropped and the two scatters, which shared an x
+# axis, were rotated and stacked onto a single FCG axis as panel G.
 #
 # So the row is now ONE panel, 5G, and the restoration summary is gone from the
 # figure (its numbers stay in zonation_restoration.csv and Table S10c, and the
@@ -29,15 +24,14 @@
 #           right and rho is negative, exactly as in 1C and 2D.
 #   right   the same genes under testosterone replacement (GDX + T versus GDX).
 #
-# The redundancy James saw was that both repeated the FCG axis. The variables are
+# The redundancy was that both repeated the FCG axis. The variables are
 # therefore swapped: the FCG sex x zone interaction is now the VERTICAL axis,
 # drawn once, on the LEFT of the pair, and each plot keeps its own horizontal
 # zonation axis, named by the strip beneath it. Both axes increase the usual way;
 # this is the axes exchanged, not the artwork turned, because a literal quarter
-# turn would leave one of them running backwards. The brief said a right-hand
-# axis, which was James's own first wording; having seen it he asked for the
-# left - "5g definitely going in right direction. pls move right axis to left" -
-# and the left is where every other axis in the paper sits.
+# turn would leave one of them running backwards. The shared axis was first
+# specified on the right, but it is drawn on the left, which is where every
+# other axis in the paper sits.
 #
 # The two plots share the FCG SCALE, which is honest - it is one per-gene value
 # from the FCG cohort, the same number in both - but they do NOT share a gene
@@ -68,21 +62,20 @@ HZ_CLASS_COLS <- c(
 # the stopifnot() in hz_scatter() is the test - and the two scatters stop being square well before
 # that: at 207 pt they would be 80.7 x 136.9 pt.
 #
-# The height is no longer the row's. James, 25 December 2026: "pls also make G about 20% taller".
+# The height is no longer the row's: the panel is about 20% taller.
 # 186 pt is exactly 1.2 x 155, and it is also the height at which the two plots come out SQUARE: with
 # the colour key lifted onto the axis title's line (below) each plot is drawn 147.2 pt wide and
 # 145.5 pt tall, which is square to 1%, measured off the render. Square is the right shape here. The
 # vertical axis runs over 30 t-units and the horizontal over 11.6, so on the old 155 pt page one
 # horizontal t-unit was 3.6x the length of one vertical one; now it is 1.5x, and the clouds read as
 # the correlations they are instead of as flat smears. The page therefore GROWS, which the link in
-# FCGL_Fig5.ai does not absorb - James has to reposition it, and he asked for the height knowing
-# that. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
+# FCGL_Fig5.ai does not absorb, so that placement has to be repositioned. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
 #
 # 25 December 2026: the page is now FCGL_Fig5.ai's SLOT for this link, not a round number. The
 # artwork placed 5G at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt
 # type set below printed at 7.71 pt - above the 7 pt floor, but not the size this file asks for,
-# and the artwork, not the script, was deciding it. James, asked whether to redraw at the slot or
-# let the artwork scale: "redraw". The page is drawn at the slot and placed at 100%, so the panel
+# and the artwork, not the script, was deciding it. Rather than let the artwork scale the panel,
+# the page is drawn at the slot and placed at 100%, so the panel
 # occupies exactly the region it occupies today and every size here is the size that prints. The
 # page SHRINKS by 12 x 7 pt for it; the two plots go from 147.2 x 145.5 pt to about 141 x 138 pt
 # and stay square to 2%, and the one-line y-axis title keeps 6 pt of slack (see HZ_FURNITURE_PT).
@@ -97,11 +90,9 @@ HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
 # The corner of each plot reserved for its correlation label, as fractions of the drawn x and y
 # ranges. Measured off the panel, not guessed: see hz_scatter().
 HZ_CORNER <- c(width = 0.30, height = 0.16)
-# Type of 5G. On 24 December 2026 James said "the text is too small" and both sizes went up a step,
-# to 8 pt for labels and 9 pt for titles. On 25 December, looking at the merged panel: "pls make sure
-# text of axis titles isnt too big." 9 pt is above the first-submission band for an axis title, which
-# is 7-8 pt, so the titles come
-# back to 8 pt, the top of that band, and the labels stay where he put them. 7 pt is the floor for the
+# Type of 5G. Both sizes went up a step from the original, to 8 pt for labels and 9 pt for titles.
+# 9 pt is above the first-submission band for an axis title, which is 7-8 pt, so the titles come
+# back to 8 pt, the top of that band, and the labels stay at 8 pt. 7 pt is the floor for the
 # whole paper (MSP_TEXT_PT) and nothing here goes near it.
 #
 # The y-axis title also stops being a block of text. At 9 pt it needed three lines to clear a 98 pt
@@ -117,9 +108,8 @@ HZ_TITLE_PT <- 8   # axis titles and the strips of 5G
 # is the conservative direction: it is used only to prove that the rotated y-axis title is shorter
 # than the axis it is rotated against, so a longer wording fails here instead of running off the top.
 HZ_FURNITURE_PT <- 44
-# How far the colour key is lifted out of its own row to sit on the x-axis title's line (James, 25
-# December 2026: "pls also move the PC/PP colour key at the bottom to the bottom right corner at the
-# same height as the zonation x axis title", then "pls move colour key to bottom left instead"). It
+# How far the colour key is lifted out of its own row to sit on the x-axis title's line, in the
+# bottom left corner at the same height as the zonation x-axis title. It
 # is the height of the title's row, so the key's top lands on the title's top and, both being set in
 # HZ_TYPE_PT, their baselines agree. Measured off the render: at 3.65 mm the key sat 2.94 pt above
 # the title, so the lift is 2.94 pt less. The corner it sits in changes nothing about the lift.
@@ -148,8 +138,8 @@ hz_side <- function(genes, summary, column, strip) {
   # The values drawn are recomputed here from the per-gene table, so the panel can never print a
   # statistic its own points do not carry. The per cent of genes keeping the direction of the FCG
   # interaction is still computed and still checked, and is still written to
-  # fig5_zonation_replication.csv; it is no longer drawn (James, 25 December 2026: "5g-h get rid of
-  # the same direction text, too crowded") and is reported in the text instead.
+  # fig5_zonation_replication.csv; it is no longer drawn, because it crowded the panel, and is
+  # reported in the text instead.
   rho <- stats::cor(d[[column]], -d$fcg_interaction_t, method = "spearman")
   pct <- 100 * mean(sign(d[[column]]) == sign(-d$fcg_interaction_t))
   stopifnot(abs(rho - s$rho_with_fcg_interaction) < 1e-9, abs(pct - s$pct_same_direction) < 1e-9)
@@ -196,13 +186,12 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and
   # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
   # written out they are wider than the page, and this is less text besides. One key serves the pair
-  # (James, 25 December 2026: "drop the pc/pp key under H because already under g"), and it sits in
+  # (a second key under H would only repeat it), and it sits in
   # the bottom left corner, on the x-axis title's own line.
   key <- paste(sprintf("<span style='color:%s'>%s</span>", HZ_CLASS_COLS,
     c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")), collapse = "\u2003")
   # The key is lifted onto the x-axis title's line and pushed into the BOTTOM LEFT corner of the page
-  # (James, 25 December 2026: "pls move colour key to bottom left instead", having first asked for
-  # the bottom right). It shares its line with nothing but the title: the y-axis title and the "-15"
+  # (the bottom right was tried first). It shares its line with nothing but the title: the y-axis title and the "-15"
   # tick label stop level with the data, well above this line, so the only thing the key can run into
   # is the title, which is centred over the plotting area. The key starts at the page's left edge, so
   # they clear each other whenever the key plus half the title is shorter than half the page - a test
@@ -220,12 +209,11 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     # The y-axis title is rotated against the data, whose height is the page less its furniture.
     "Figure S17B's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_S17B_PT[["height"]] - HZ_FURNITURE_PT)
-  # NO dashed zero lines. James, 25 December 2026: "sorry i meant 5g" - "drop the dashed lines".
-  # This panel is now the exception in the paper: dashed zero references are drawn in 57 panels,
+  # NO dashed zero lines in this panel. It is now the exception in the paper: dashed zero references are drawn in 57 panels,
   # 5A, 5C and 5D among them, and msp_reference_lines_on_top() exists to keep them above dense
-  # points. He has seen 5G with them and without and wants them out, so do not put them back to
-  # make the figure consistent; the two scatters carry their fitted lines and their rho instead.
-  # The fitted line is set to the AXIS WEIGHT, 0.2 pt, as Figure 1C's is (James, 23 December 2026);
+  # points. 5G has been reviewed with them and without, and they are deliberately out; do not put
+  # them back to make the figure consistent; the two scatters carry their fitted lines and their rho instead.
+  # The fitted line is set to the AXIS WEIGHT, 0.2 pt, as Figure 1C's is;
   # 6G is the zonation equivalent of 1C and 2D and had been drawing it at 0.747 pt, three and a half
   # times heavier than the panels it answers to. msp_linewidth() converts an exact printed weight,
   # which msp_type_rules() does not do for a data line.

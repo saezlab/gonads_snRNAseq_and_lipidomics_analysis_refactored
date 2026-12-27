@@ -38,7 +38,7 @@
 # TRUE to reproduce the old crop.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository (2026-12-08).
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -312,8 +312,7 @@ cols_1c <- c(Ovaries = "#e54141", Testes = "#4173d8")
 w1c <- 2.45
 h1c <- 2.65
 
-# r annotation: 23 December 2026, James, "move the r = -0.718 up to a free white
-# space". The correlation is negative, so the cloud runs from upper left to lower
+# r annotation: the r = -0.718 is set in free white space. The correlation is negative, so the cloud runs from upper left to lower
 # right and the top right corner is empty: 0 of the 699 points sit above y = 4.33
 # at x > 5.12, and the angle preference below keeps the red leaders in the upper
 # left. The value sits there on its own - with one series and one line a leader
@@ -321,7 +320,7 @@ h1c <- 2.65
 p1c <- ggplot(d1c, aes(x = xc, y = y)) +
   geom_point(aes(colour = direction), size = 0.75, shape = 16) +
   geom_ribbon(data = line_1c, aes(x = x, ymin = lwr, ymax = upr), inherit.aes = FALSE, fill = "grey50", alpha = 0.5) +
-  # trendline at the axis weight (James, 23 December 2026), was 0.35 linewidth = 0.75 pt
+  # trendline at the axis weight; was 0.35 linewidth = 0.75 pt
   geom_line(data = line_1c, aes(x = x, y = fit), inherit.aes = FALSE, colour = "black", linewidth = pt_lw(0.2)) +
   annotate("text", x = 20.0, y = 7.0, hjust = 1, vjust = 1, size = 8 / .pt, family = "Arial",
            label = sprintf("italic(r)~'= %s'", minus(sprintf("%.3f", r_1c))), parse = TRUE) +
@@ -465,7 +464,7 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
     axis.text.y = element_markdown(size = 7.4, colour = "black", family = "Arial", halign = 1, hjust = 1, lineheight = 1.15),
     axis.text.x = element_text(size = 7.5, colour = "black"),
     axis.title.x = element_markdown(size = 9, family = "Arial", halign = 0.5, lineheight = 1.2),
-    # 0.2 pt axes, as 1B and 1C (James, 23 December 2026). The dashed zero line
+    # 0.2 pt axes, as 1B and 1C. The dashed zero line
     # above is data, not furniture, so it keeps its own weight.
     axis.line = element_line(linewidth = pt_lw(0.2)),
     axis.ticks = element_line(linewidth = pt_lw(0.2), colour = "black"),

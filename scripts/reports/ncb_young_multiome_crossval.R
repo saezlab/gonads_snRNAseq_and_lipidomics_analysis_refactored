@@ -4,7 +4,7 @@
 # ageing", Nat Cell Biol (2026), doi:10.1038/s41556-026-02138-w, CC BY 4.0. GEO GSE328206.
 # Only the YOUNG group is used - 3 months, n = 4 per sex, C57BL/6JN, one batch - because our
 # cohorts are 12 weeks (83-87 days). The four older groups are deliberately ignored: ageing is
-# out of scope for this paper (James, 21 Dec 2026).
+# out of scope for this paper.
 #
 # Their mice are gonadally intact, so their male-versus-female contrast mixes gonadal and
 # chromosomal sex. It can therefore corroborate the sex bias we report, but says nothing about

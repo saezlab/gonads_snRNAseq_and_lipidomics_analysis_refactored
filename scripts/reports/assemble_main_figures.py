@@ -2,9 +2,9 @@
 """Assemble the six complete main figures from the checksummed panels in results/figure_panels.
 
 The supplementary proofs (assemble_supplementary_figures.py) pack panels into rows because no
-artwork exists for them. The main figures are the other way round: James has already laid them
-out in FCGL_Fig1.ai ... FCGL_Fig6.ai, so nothing here is free to choose a position. The hard rule
-is **James's layout, the repo's numbers** — this script borrows the geometry and redraws the
+artwork exists for them. The main figures are the other way round: they were already laid out
+in FCGL_Fig1.ai ... FCGL_Fig6.ai, so nothing here is free to choose a position. The hard rule is
+**the artwork's layout, the repo's numbers** — this script borrows the geometry and redraws the
 content from the repository's own panel PDFs.
 
 Every position comes from results/figure_panels/main_figure_layout.csv, measured from the six
@@ -16,19 +16,19 @@ time, and nothing is traced or typed in by eye.
   * each figure draws, bottom to top, the connector page of Figures 1 to 4
     (figure_connectors.R: the lines, frames, brackets and the "MALDI-MS IMAGING" heading), then
     the panel PDFs at the position and scale the artwork gives them, then the panel letters;
-  * the letters are James's own: Arial Bold 12 pt, black, each at the baseline and left edge
+  * the letters are the artwork's own: Arial Bold 12 pt, black, each at the baseline and left edge
     measured from the artwork, which is NOT the supplementary convention (there the letter sits
-    at the panel's left edge with its baseline 1 mm below the panel top; James's letters run from
+    at the panel's left edge with its baseline 1 mm below the panel top; the artwork's letters run from
     28.8 pt left of that to 31.8 pt right of it, and from 37.7 pt above it to 24.5 pt below);
   * five panels — 2G, 3D, 4E, 4F and 6D — are still drawn by hand in the artwork and are not yet
     links. Their scripts draw them on the exact artboard region they occupy, so this assembly
     places the repository's version of each and the page is complete without them being relinked;
-  * every panel is placed at 100%. James, 25 December 2026: "the key is to have >7 pt font and
-    sufficient white space between panels" — a link at 94.9% prints 7 pt type at 6.6 pt, so
-    scaling at placement is what breaks that rule. Five links were off 100% in the artwork
-    (1J 99.71%, 2I 102.42%, 2J 104.17%, 3F 94.86%, 5G 96.42%); asked whether to redraw them at
-    slot size or let the artwork scale, James said "redraw", and on 25 December each of the five
-    scripts was changed to draw its page at the slot. artwork_scale is now 1 for all 66 rows, as
+  * every panel is placed at 100%, because type must print at more than 7 pt with sufficient
+    white space between panels: a link at 94.9% prints 7 pt type at 6.6 pt, so scaling at
+    placement is what breaks that rule. Five links were off 100% in the artwork
+    (1J 99.71%, 2I 102.42%, 2J 104.17%, 3F 94.86%, 5G 96.42%); rather than let the artwork
+    scale, each of those five scripts was changed to draw its page at the slot size.
+    artwork_scale is now 1 for all 66 rows, as
     scale always was, so every panel prints the type size its own script sets.
 
 The page is the reference for what a main figure currently is. The six .ai files were archived on
@@ -86,8 +86,8 @@ def read_layout():
         for key in ("left_pt", "top_pt", "width_pt", "height_pt", "scale", "artwork_scale"):
             row[key] = float(row[key])
         if row["scale"] != 1:
-            raise ValueError(f"{row['reference']} is placed at {row['scale']:.4%}. James asked on "
-                             "25 December 2026 for every panel at 100%, with the script drawing it "
+            raise ValueError(f"{row['reference']} is placed at {row['scale']:.4%}. Every panel must be "
+                             "placed at 100%, with the script drawing it "
                              "at the size it has to occupy; artwork_scale records what the .ai does.")
         by_figure[figure].append(row)
     return by_figure
@@ -138,7 +138,7 @@ def check_fits(row, page):
 
 
 def assemble(figure, rows, digests, directory):
-    """One artboard-sized page: connectors, then panels, then James's letters on top."""
+    """One artboard-sized page: connectors, then panels, then the panel letters on top."""
     letters_pdf = io.BytesIO()
     # The canvas declares its initial font in every page's resources whether or not a glyph is set
     # in it, so it starts on the panel letters' face and the page carries no unembedded one.
@@ -212,7 +212,7 @@ def write_index(staging, placements, spec):
         "# Full main figures", "",
         "Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt,",
         "carrying the connector page of Figures 1 to 4, the current checksummed panels from the folder above,",
-        "and James's own panel letters. Every position, scale and letter comes from",
+        "and the artwork's own panel letters. Every position, scale and letter comes from",
         "[main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.",
         "", "These pages are the reference for the main figures. The `.ai` files were archived on 25 December",
         "2026 and serve only as the source of the layout. Rebuild after any panel changes with", "", "```sh", "python3 scripts/reports/assemble_main_figures.py", "```", "",
@@ -238,7 +238,7 @@ def write_index(staging, placements, spec):
     for item in hand:
         lines.append(f"| {item[2].removeprefix('Fig')} | {item[6]:.1f}, {item[7]:.1f} | {item[8]:.1f} × {item[9]:.1f} |")
     lines.extend(["", "## Links the artwork does not place at 100%", "",
-                  "Placed here at 100%, which is what James asked for on 25 December 2026: the script has to",
+                  "Placed here at 100%: the script has to",
                   "draw the panel at the slot size, because scaling at placement shrinks the type below 7 pt.",
                   "Until each script is changed, the panel on this page is its own size, not the artwork's.", ""]
                  + (["| Panel | Artwork scale | Panel page (pt) | Slot on the artboard (pt) |", "| --- | --- | --- | --- |"]
@@ -304,7 +304,7 @@ def main():
     panels = [item for item in placements if item[3] != "connectors"]
     print(f"Assembled {len(FIGURES)} main figures from {len(panels)} panels and "
           f"{len(placements) - len(panels)} connector pages in {OUTPUT}")
-    print(f"Panel letters in {face} {LETTER_SIZE} pt at James's own positions, not the "
+    print(f"Panel letters in {face} {LETTER_SIZE} pt at the artwork's own positions, not the "
           f"{1 * mm:.3f} pt supplementary drop, on a {ARTBOARD[0]:.0f} x {ARTBOARD[1]:.0f} pt artboard")
     if hand:
         print("Still drawn by hand in the artwork, placed here from the repository: "

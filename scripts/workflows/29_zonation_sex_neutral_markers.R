@@ -75,7 +75,7 @@
 #   Sorting measures nuclear ploidy, not binucleation: a binucleated hepatocyte gives two 2n
 #   nuclei, but so do two mononucleated ones. Sorting was stopped per sample, so the total number
 #   of nuclei (2n + 4n) differs between mice for technical reasons and is not compared; within a
-#   sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). It is not
+#   sample the 2n:4n proportion is unbiased at the sorter. It is not
 #   kept in the sequenced nuclei: 8 wells per mouse were loaded with 2n and 4 with 4n nuclei, by
 #   design (plan of Workflow 00g), so no 2n:4n share is reported here.
 #
@@ -427,7 +427,7 @@ zn_sorted_nuclei <- function() {
   d
 }
 
-# The standard-diet arm. The sorted animal mouseN is cf453-N (James, 25 December 2026); the
+# The standard-diet arm. The sorted animal mouseN is cf453-N; the
 # recorded sex of all eight must agree, and all eight must be standard diet.
 zn_unsorted_composition <- function(sorted) {
   d <- utils::read.csv(gzfile(ZN_UNSORTED))

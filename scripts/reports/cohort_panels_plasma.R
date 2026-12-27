@@ -66,7 +66,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   stopifnot(nrow(species) == 58L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
   species$n_acyl <- as.integer(sub("^[A-Za-z0-9-]+ ([0-9]+):.*$", "\\1", species$lipid)) - 18L
   stopifnot(all(species$n_acyl %in% 14:28))
-  # No figure says testes/ovaries (James, 20 December 2026); the lower case matches the
+  # No figure says testes/ovaries; the lower case matches the
   # human strips beside it. Factor levels and column names are untouched, so no result moves.
   contrasts <- c(mouse = "Mouse liver\nmale / female", sex = "Human plasma\nmale / female",
     meno = "Human plasma\npost / pre")
@@ -107,7 +107,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
       title = if (supplementary) "Sphingolipid chain length") +
-    # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
+    # The font size matches the other panels. Base size 9 puts the
     # axis titles at the 9 pt the rest of Figure 1 uses and the tick labels at 7.2 pt, inside the
     # 21 December type rule's 7-9 pt band, so nothing is lifted by the clamp at save time any more.
     # The supplementary form is untouched: every change here is gated on !supplementary.
@@ -116,8 +116,8 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
       strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) species$human_meno_log2 <- NULL
-  # 23 December 2026, James: "please make 1K narrower so that it and 1J can be made bigger" (68 -> 43 mm), then
-  # "you can make K a bit wider" once the row had room: 146 pt, see 1J for how the row is shared.
+  # 1K was narrowed so that it and 1J could both be made bigger (68 -> 43 mm), then widened again
+  # once the row had room: 146 pt, see 1J for how the row is shared.
   msp_panel(plot, list(sphingolipid_species = species, sphingolipid_chain_summary = chain),
     if (supplementary) 39 else 51.6, if (supplementary) 66 else 74)
 }
@@ -155,7 +155,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   message("Figure 1J: ", nrow(species), " species in ", nlevels(species$class), " of Figure 1D's ",
     length(rows), " classes; dropped (not in Figure 1D): ", paste(dropped, collapse = ", "), ".")
 
-  # 23 December 2026, James: name the comparison rather than the jargon. The order is kept as
+  # The column titles name the comparison rather than the jargon. The order is kept as
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmale / female",
@@ -169,8 +169,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # against 50 of the 75 DG species in the lipidome that are testes-higher, so DG sat fourth from the top,
   # among the female-biased classes, while Figure 1D has it fourteenth of twenty, male-leaning. The
   # matched species are a small, non-random draw - they are the ones a plasma panel also measures - and
-  # the enrichment score is the statistic for the class. James, 24 December 2026: "DGs are 7th from the
-  # bottom in 1D... they look male biased to me".
+  # the enrichment score is the statistic for the class, so the row order here must agree with the
+  # male/female lean each class shows in Figure 1D (DGs, for instance, are male-biased).
   class_mouse <- stats::setNames(enrichment$enrichment_score, enrichment$lipid_class)[levels(species$class)]
   species$class <- factor(as.character(species$class), levels = names(sort(class_mouse, decreasing = TRUE)))
   # msp_lipid_class_strip() builds Figure 1D's rows as rev(order(enrichment_score)); these fourteen must
@@ -178,8 +178,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # down the page differently.
   stopifnot(identical(levels(species$class),
     rev(intersect(enrichment$lipid_class[order(enrichment$enrichment_score)], levels(species$class)))))
-  # Per-class tests, kept in the source data. Nothing is drawn from them since James dropped the symbols
-  # ("i dont like the daggers", 23 December 2026).
+  # Per-class tests, kept in the source data. Nothing is drawn from them since the dagger symbols
+  # were dropped.
   # Concordance: exact two-sided binomial test on the number of species whose mouse and human sex effects
   # share a sign, against one half. Direction: two-sided Wilcoxon signed-rank tests that the human sex and
   # menopause effects differ from zero. Each family is Benjamini-Hochberg corrected across the fourteen
@@ -207,8 +207,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   class_tests$female_and_post <- class_tests$q_sex <= .05 & class_tests$median_sex < 0 &
     class_tests$q_meno <= .05 & class_tests$median_meno > 0
 
-  # 23 December 2026, James: "make it more obvious which lipid classes track across the three comparisons.
-  # e.g. female-biased in the first two comparisons then after-menopause-biased in the third". A class leans
+  # The panel has to make it obvious which lipid classes track across the three comparisons, e.g.
+  # female-biased in the first two comparisons then after-menopause-biased in the third. A class leans
   # in a column when at least two thirds of its species lie on one side of zero. It tracks when it leans the
   # same way in mouse liver and in the human sex column and also leans in the menopause column. The rule
   # describes direction; it is not a test. The two classes it finds are the same for any cut-off from 59% to
@@ -222,9 +222,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   class_tests[c("pct_male_mouse", "pct_men_human", "pct_after_menopause")] <- 100 * share[class_tests$class, ]
   class_tests$tracks <- unname(tracks[class_tests$class])
 
-  # 24 December 2026, James: "ideally i want the text to mention all these interesting things, and the
-  # figure to somehow exagerrate all of them as well, instead of just two classes as it is right now".
-  # The lean rule above describes only two classes and says nothing about the other twelve, so what is
+  # The figure has to bring out every interesting class rather than just two, so the lean rule above describes only two classes and says nothing about the other twelve, so what is
   # drawn is now a test, one per cell of the panel, and every class that passes one is marked:
   #
   #   mouse column  the Workflow 03 univariate linear model class enrichment, i.e. the statistic
@@ -257,9 +255,9 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # species of the class, so a class with four matched measurements has nothing to be tested on. The
   # mouse column is not that statistic: it is the Workflow 03 class enrichment over EVERY species of
   # the class in Figure 1D, which is 75 species for DG where 13 are matched, and it is computed and
-  # BH-adjusted whether or not a human panel happens to measure five of them. 25 December 2026, James
-  # on 1J's tinting: "should reflect the full dataset, all lipids, from 1D, and not just the subset
-  # that is shown". Gating all three columns together let the matched count silence the full-data
+  # BH-adjusted whether or not a human panel happens to measure five of them. 1J's tinting must
+  # reflect the full dataset, all lipids, as Figure 1D does, and not just the subset that is
+  # drawn. Gating all three columns together let the matched count silence the full-data
   # statistic; columns 2:3 are gated and column 1 is left alone. Two of the fourteen classes drawn are
   # under the threshold today, LPI and PG with four matched species each, and neither is tinted in any
   # column with or without the gate: their enrichment q is 0.35 and 0.57 and no sign test on four
@@ -291,11 +289,11 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
       contrast = factor(k, levels = names(contrasts)))))
   long$direction <- ifelse(long$value > 0, "positive", "negative")
-  # 23 December 2026, James: in the menopause column a positive value means higher AFTER menopause,
+  # In the menopause column a positive value means higher AFTER menopause,
   # which is still a female state and must not carry the male colour. Those points are dark red;
   # the pre-menopausal side keeps the female red, so the column reads as one sex throughout.
   long$direction[long$contrast == "human_meno_log2" & long$direction == "positive"] <- "post_menopause"
-  # The class means are not drawn (James, 20 December 2026, twice). They stay in the panel's source data,
+  # The class means are not drawn. They stay in the panel's source data,
   # and Figure S2F still draws them as bars with the per-class counts and direction-agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
@@ -412,15 +410,15 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, class)) + bands +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
-    # 23 December 2026, James: "in 1J make all points the same transparency... the grey box does the
-    # job". Every species is drawn at the same opacity; the shading alone marks the classes that track.
+    # In 1J all points carry the same transparency: the grey box does the job on its own.
+    # Every species is drawn at the same opacity; the shading alone marks the classes that track.
     ggplot2::geom_point(ggplot2::aes(colour = direction), alpha = .85, size = 1.1, stroke = 0,
       position = ggplot2::position_jitter(height = jitter_rows, width = 0, seed = 1)) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels) +
     ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +
-    # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
+    # The font size matches the other panels. Base size 9 puts the
     # x axis title at the 9 pt Figures 1B-1D use; tick labels and strips are set at 7 and 7.5 pt here
     # rather than left to the save-time clamp.
     # The defining word of the axis is bold, as the first-submission axis titles set theirs.
@@ -436,8 +434,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
-# plasma_ether_lipids: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for
-# consistency with 1D... but that would make a great supp figure".
+# plasma_ether_lipids: what Figure 1J's ether lumping hides. 1J stays lumped for consistency with 1D,
+# and the split form gets a supplementary panel of its own.
 #
 # Figure 1D counts ether species inside PC, PE, LPC and LPE, and plasma_ether_lump above puts them
 # back so Figure 1J shares that vocabulary. The two forms do not behave alike on the menopause axis:
@@ -606,7 +604,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
       dois[["sex-effects"]], dois[["figure-data"]]))
   colors <- get_color_palette("gonadal")
   # post_menopause: a darker shade of the female red, used only in Figure 1J's menopause column
-  # (James, 23 December 2026: "post menopause is not the same as male").
+  # Post-menopause is not the same as male.
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
   if ("S2F" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 1J is the class panel, the last panel of Figure 1: the bottom row of the figure is the design

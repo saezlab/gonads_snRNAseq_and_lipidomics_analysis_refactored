@@ -13,10 +13,10 @@ p14_adult_reference <- function(fcg, gdx) {
   adult$top_quartile <- top & adult$gonad_dependent
   check <- data.frame(selection = c("Matched FCG sex-biased", "Top adult |t| quartile"),
     n_tested = c(sum(eligible), sum(top)), n_gdx_reversed = c(sum(adult$gonad_dependent), sum(adult$top_quartile)),
-    james_n_tested = c(3932L, 983L), james_n_gdx_reversed = c(3279L, 921L))
-  check$matches_james <- check$n_tested == check$james_n_tested & check$n_gdx_reversed == check$james_n_gdx_reversed
+    recorded_n_tested = c(3932L, 983L), recorded_n_gdx_reversed = c(3279L, 921L))
+  check$matches_recorded <- check$n_tested == check$recorded_n_tested & check$n_gdx_reversed == check$recorded_n_gdx_reversed
   print(check, row.names = FALSE)
-  if (!all(check$matches_james)) warning("Adult reversal counts differ from James's recorded check; both are stored in the run.", call. = FALSE)
+  if (!all(check$matches_recorded)) warning("Adult reversal counts differ from the recorded check; both are stored in the run.", call. = FALSE)
   list(features = adult, check = check)
 }
 

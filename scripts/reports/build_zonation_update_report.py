@@ -29,8 +29,8 @@ def ascii_text(x):
 
 
 def status_text(value):
-    labels={"Deferred—James":"Deferred to James", "Deferred - James":"Deferred to James",
-            "PENDING_NEW_RESULTS":"Pending new results", "PENDING_MARKER_RULE_CONFIRMATION":"Methods detail for James to confirm",
+    labels={"Deferred—manual review":"Deferred for manual review", "Deferred - manual review":"Deferred for manual review",
+            "PENDING_NEW_RESULTS":"Pending new results", "PENDING_MARKER_RULE_CONFIRMATION":"Methods detail to confirm",
             "PRESERVE_INDEPENDENT_MEASUREMENT":"Preserve independent measurement", "PRESERVE_ANALYSIS_PARAMETER":"Keep analysis setting",
             "UPDATE_R_PRESERVE_EXPERIMENTAL_KD_T":"Update correlation; preserve KD effect", "CORRECT_SEX_SPECIFIC_SAMPLE_UNIT":"Correct the sex-specific sample count",
             "REBUILD_FROM_EXPLICIT_CLASS_NUMERATORS_AND_DENOMINATORS":"Rebuild from explicit class fractions"}
@@ -43,7 +43,7 @@ def panel_trace(root):
         existing = [str((root / f).resolve()) for f in files if (root / f).exists()]
         rows.append(dict(panel=panel, status=status, workflow=workflow, generated_files="; ".join(existing),source_tables="",
                          expected_files="; ".join(files), change_to_review=changes, manuscript_locations=manuscript))
-    add("Figure5A", "Deferred - James", "Nucleus-level assignment/composition", [], "Nucleus counts, PP/PC proportions and composition p-values deferred by user; no pseudobulk substitution.", "P91; Figure5A legend/image")
+    add("Figure5A", "Deferred - manual review", "Nucleus-level assignment/composition", [], "Nucleus counts, PP/PC proportions and composition p-values deferred by user; no pseudobulk substitution.", "P91; Figure5A legend/image")
     add("Figure5B", "Recomputed", "WF05 paired FCG model", ["fcg05/zonation_vs_sex_bias_scatter.pdf"], "Both zonation and sex axes; FDR counts and PP/PC splits; correct positive-sex-axis direction.", "P93; Figure5B legend; TableS10")
     add("Figure5C-E", "Preserved independent measurement", "Xenium", [], "No computational refit from these sci-RNA pseudobulks; retain independent counts/images.", "P93; TableS11")
     add("Figure5F-I", "Preserved independent measurement", "MALDI / RNA FISH", [], "No change to spatial-lipid assays or their numerical results.", "P95; TableS12")
@@ -56,7 +56,7 @@ def panel_trace(root):
     add("Figure7A", "Recomputed", "WF14 models -> WF15 -> WF16 -> layouts", ["cf453_rewiring/panels/Fig6A_anchor_gene_shifts.pdf", "cf453_layouts/panels/Fig6A_option1_heatmap.pdf", "cf453_layouts/panels/Fig6A_option2_paired_dots.pdf"], "Recompute anchors, raw effects and direct-test marks; both layouts use the new set and observed counts.", "Working Figure6 draft; absent from inspected five-figure manuscript")
     add("Figure7B", "Recomputed", "WF16 class associations", ["cf453_rewiring/panels/Fig6B_lipid_class_shift.pdf"], "New selected programmes, same paired SD/WD lipid universe, fresh 999-draw uncertainty.", "Working Figure6 draft")
     add("Figure7C", "Recomputed", "WF16 gained/lost examples", ["cf453_rewiring/panels/Fig6C_network_gain_loss.pdf"], "New correlations, selected partners and omission/bootstrap checks. Exploratory threshold-defined examples.", "Working Figure6 draft; final assembly letters provisional")
-    add("FigureS4B-C", "Deferred - James", "Nucleus-level score/marker QC", [], "Update old two-marker gating illustration and marker-expression/count displays later.", "FigureS4B-C legends/images")
+    add("FigureS4B-C", "Deferred - manual review", "Nucleus-level score/marker QC", [], "Update old two-marker gating illustration and marker-expression/count displays later.", "FigureS4B-C legends/images")
     add("FigureS4A/D/E", "Preserved independent measurement", "Xenium / MALDI / FISH", [], "Independent spatial images and measurements retained.", "FigureS4 legends; TablesS11/S12")
     add("FigureS5A", "Recomputed", "WF05 threshold optimization", ["fcg05/optimal_threshold_detection.pdf"], "Replace operating-point label and curve; retain fixed-historical-threshold sensitivity separately.", "P101; FigureS5A legend/image")
     add("FigureS5B", "Image preserved; interpretation checked", "Independent Aox3 Xenium", [], "Image unchanged; confirm gene pattern and context against refreshed RNA.", "P101; FigureS5B")
@@ -116,7 +116,7 @@ def build(root, draft=False):
         return r.get("new_value") or r.get("proposed_replacement") or default
     headline = [
       "The supplied inputs contain paired periportal/pericentral RNA profiles from 43 Four Core Genotypes mice, 22 gonadectomy/sham mice and 28 wild-type standard/Western-diet mice. Both zones remain paired by animal. Whole-liver lipid measurements are unchanged.",
-      "Figure5A and S4B-C are deferred to James by explicit user instruction. Their nucleus counts, proportions and composition p-values are not estimated from pseudobulks.",
+      "Figure5A and S4B-C are deferred for manual review by explicit instruction. Their nucleus counts, proportions and composition p-values are not estimated from pseudobulks.",
       "FCG gene-level models, selected programmes, gene-lipid networks, class associations and zonation-network validation were recomputed from the supplied expanded-marker pseudobulks.",
       "The diet-study chain was rebuilt through the direct-interaction models, selected-programme associations and both alternative Figure7A layouts. The lipid measurements and independent experimental results remain fixed.",
       "The report distinguishes marker-input changes, the consequence of reoptimizing the operating threshold, and pre-existing legend/denominator/sample-unit issues. The manuscript itself has not been edited."
@@ -138,7 +138,7 @@ def build(root, draft=False):
       "Figure6C has two distinct encodings: the faithful butterfly uses whole-liver lipid sex bias, whereas the explicit four-context view uses the sex/zone of the correlated gene programme. Match each legend to its actual source definition.",
       "Gene-lipid edge fractions, unique lipid-species counts, shared-category counts and mean partners per gene have different denominators. The numerical ledger states which quantity each replacement represents.",
       "Correct Figure5B's sex-axis direction to match the plotted Testes-minus-Ovaries contrast. Correct Figure6F's male-only n using the matched animal roster; the pooled n=43 is not its sampling unit.",
-      "Replace the old two-marker Methods description with the supplied multi-gene UCell scoring procedure. Exact per-cohort retained markers and nucleus composition outputs remain James's provenance/figure tasks.",
+      "Replace the old two-marker Methods description with the supplied multi-gene UCell scoring procedure. Exact per-cohort retained markers and nucleus composition outputs remain outstanding provenance/figure tasks.",
       "Figure6E, independent Xenium/MALDI/FISH measurements, whole-hepatocyte models and the Figure3 KO analysis are preserved. Historical WF12 zonal/WF13 results must not be mixed with the new compartment definitions."
     ]
     source_paths = ["inputs/import_manifest.csv","inputs/cohort_qc.csv","comparisons/fcg_historical_model_exact_replay.csv",
@@ -157,7 +157,7 @@ def build(root, draft=False):
     h=['<!doctype html><html><head><meta charset="utf-8"><title>Expanded marker liver zonation update</title><style>body{font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#202631;max-width:1250px;margin:35px auto;padding:0 25px}h1,h2{line-height:1.2}h1{font-size:30px}h2{margin-top:36px;font-size:23px}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:13px}td,th{border:1px solid #d7dce2;padding:9px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{background:#e9eef4}tr:nth-child(even){background:#f8f9fb}.summary{background:#edf4f8;padding:16px 23px;border-left:4px solid #32647e}.claim{border-top:1px solid #ddd;padding:15px 0}code{font-size:12px;overflow-wrap:anywhere}a{color:#175f85}.status{font-weight:bold}</style></head><body>',
        '<h1>Expanded marker liver zonation update</h1><p>16 November 2026. Pseudobulk-dependent rerun and manuscript replacement audit.</p><div class="summary">'+''.join('<p>'+esc(x)+'</p>' for x in headline)+'</div>',
        '<h2>Figure panel trace</h2>',panel_html,
-       '<h2>Numerical replacement ledger</h2><p>Identifiers such as body.p0093 mean top-level paragraph 93 in the frozen local manuscript, using one-based numbering. The complete CSV retains source paths, literal text, replacement values and notes. Unchanged experimental values and deferred James items are included deliberately.</p>',
+       '<h2>Numerical replacement ledger</h2><p>Identifiers such as body.p0093 mean top-level paragraph 93 in the frozen local manuscript, using one-based numbering. The complete CSV retains source paths, literal text, replacement values and notes. Unchanged experimental values and deferred items are included deliberately.</p>',
        '<p><a href="manuscript_numeric_inventory.csv">Complete claim inventory CSV</a> | <a href="new_replacements.csv">Old-to-new replacements CSV</a> | <a href="panel_trace.csv">Panel trace CSV</a></p>']
     for r in claims:
         h.append('<div class="claim"><b>'+esc(r['metric_key'])+'</b> <span class="status">'+esc(status_text(r.get('status')))+'</span><p>'+esc(r.get('paragraph_id'))+' / '+esc(r.get('section_or_panel'))+'</p><p><b>Old:</b> '+esc(r.get('old_value'))+'<br><b>New:</b> '+esc(r.get('new_value') or r.get('proposed_replacement') or 'No replacement generated; see status')+'</p><p>'+esc(r.get('note'))+'</p><details><summary>Original manuscript wording and result source</summary><p>'+esc(r.get('exact_text'))+'</p><code>'+esc(r.get('new_result_source') or r.get('source'))+'</code></details></div>')

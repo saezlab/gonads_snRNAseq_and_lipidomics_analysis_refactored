@@ -1,6 +1,6 @@
 # FCG all-nucleus QC, chromosome assignment and cell types (S3A–E, S3F, S3G, S3H).
 # Reads the compact exports written by scripts/workflows/00b_fcg_nucleus_exports.R from the
-# annotated FCG object. Panel rules follow James's figure_s4.R, figure_s5.R and figure_s6.R.
+# annotated FCG object. Panel rules follow figure_s4.R, figure_s5.R and figure_s6.R.
 suppressPackageStartupMessages(source("scripts/core/data_loading.R", local = TRUE))
 
 atlas_cell_types <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
@@ -150,7 +150,7 @@ atlas_composition_panel <- function(d) {
   per_mouse <- dplyr::count(d, sample_name, group, gonadal_type, allosome_type, cell_type, name = "n_nuclei")
   per_mouse <- as.data.frame(dplyr::mutate(dplyr::group_by(per_mouse, sample_name),
     proportion = n_nuclei / sum(n_nuclei)))
-  # One point per mouse, a box per group (James, 24 December 2026: no bar plot without its replicates). Until then the
+  # One point per mouse, a box per group: no bar plot without its replicates. Until then the
   # panel stacked the pooled proportions; those stay in the proportions source table. A cell type absent from a mouse
   # is drawn as 0 %, not left out.
   mouse <- unique(per_mouse[c("sample_name", "gonadal_type", "allosome_type")])

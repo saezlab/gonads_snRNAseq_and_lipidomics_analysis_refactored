@@ -42,7 +42,7 @@ rna_direction <- groups(rna, hep$group, hep$sample)
 s7b <- msp_expression("xx_testes_vs_ovaries_hepatocyte_genes", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
-# Figures 2B-D are linked where James's artwork was, so their pages keep its size in points. The PC1 axis of 2B and
+# Figures 2B-D are linked where the artwork was, so their pages keep its size in points. The PC1 axis of 2B and
 # 2C stops at the drawn range and both axes of 2D at the drawn caps; in_display_range marks what those cuts hide.
 fig2 <- lapply(c("2B", "2C", "2D"), msp_expression, io = io, paths = paths)
 pages <- vapply(fig2, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
@@ -66,7 +66,7 @@ stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
   sum(s12a$nodes$type == "TF") == 21L, nrow(s12a$edges) == 231L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
-# James, 24 December 2026: nodes twice as big, none on top of another, TFs with a border and genes without. The
+# Nodes are twice as big, none on top of another, TFs with a border and genes without. The
 # ellipses were 14.83 x 8.21 pt. At 368 pt high the panel leaves Figure S9 on one 297 mm sheet above S9B and S9C.
 apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
 ellipses <- subset(s12a$nodes, type != "lipid")
@@ -76,9 +76,9 @@ stopifnot(all(clear[upper.tri(clear)]), identical(floor(c(s12a_panel$width, s12a
   all(abs(ellipses$width - outline - 2 * 2 * .103 * 72) < 1e-8), all(abs(ellipses$height - outline - 2 * 2 * .057 * 72) < 1e-8),
   identical(!is.na(s12a$nodes$border), s12a$nodes$type == "TF"))
 
-# Figures 4A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 4B
-# carries the network of S9A with its title and the two connecting arrows, as James's artwork draws it; he asked
-# on 24 December 2026 to go back to that after a day on the network-only version, so the page is 199 pt wide.
+# Figures 4A-C are linked at 100% where the artwork was, so their pages keep its size in points. Figure 4B
+# carries the network of S9A with its title and the two connecting arrows, as that artwork draws it; the figure
+# went back to that after a day on the network-only version, so the page is 199 pt wide.
 fig3 <- lapply(c("4A", "4B", "4C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(249, 192), c(199, 55), c(289, 148))))
@@ -93,7 +93,7 @@ for (label in c("4G", "S9C", "4K", "4L", "6F")) {
   n <- switch(label, `4G` = 210L, `S9C` = 210L, `4K` = 755L, `4L` = 755L, `6F` = 325L)
   # 24 December 2026: Figure 4G is the Cyp2c38 knockdown scatter, which reached that letter in two
   # steps the same day -- from 3G to 3F when the Cyp2d9 arm left the figure, and on to 3G again when
-  # James split Figure 4E into E and F and everything after it moved up one. The Cyp2d9 scatter is
+  # Figure 4E was split into E and F and everything after it moved up one. The Cyp2d9 scatter is
   # Figure S9C, and the C22:0 ceramide chain panel is Figure 4H, which is not drawn here.
   if (label %in% c("4G", "S9C")) stopifnot(all(validation$points$gene == c(`4G` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))

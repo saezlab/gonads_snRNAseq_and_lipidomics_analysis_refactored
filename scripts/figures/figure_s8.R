@@ -71,7 +71,7 @@
 #   marker_genes.csv            the genes named in the manuscript, adult vs P14
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository (2026-12-08).
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")

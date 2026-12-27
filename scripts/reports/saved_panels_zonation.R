@@ -71,8 +71,7 @@ msp_zone_scatter <- function(panel, io, paths) {
   # 4C clear of the points, with two labels above the capped genes at the top.
   placement <- if (panel == "6A") data.frame(gene = genes,
     # The three gonadal female pericentral labels (Cyp2b13, Sult3a1, Rnf170) share one left edge to the right
-    # of their points, connectors drawn from that edge (James, 21 Dec: "move the three dark red labels to the
-    # right so the connectors are nicely aligned").
+    # of their points, connectors drawn from that edge, so that the connectors line up.
     label_x = c(-12.6, -12.6, -12.6, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
     label_y = c(2.6, -2.6, -4.4, 3.9, 2.2, -2.8, -10.2, -13.6, -12.6, 12.4, 14.2, 10.6, 14.7),
     hjust = c(0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0),
@@ -92,7 +91,7 @@ msp_zone_scatter <- function(panel, io, paths) {
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "5C") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme() +
-    # 5A only (James, 21 Dec: "the y axis is too far from the axis, copy x axis"): the y-axis
+    # 5A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
     # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
     # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
     (if (panel == "6A") ggplot2::theme(axis.title.y = ggplot2::element_text(
@@ -264,7 +263,7 @@ msp_zone_classes <- function(io, paths) {
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
     # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5. Rows 4 mm
-    # apart (James, 21 Dec).
+    # apart.
     x = c(22.6, 69.4, 22.6, 69.4), y = c(52.6, 52.6, 25.2, 25.2))
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
   genes$text <- "white"

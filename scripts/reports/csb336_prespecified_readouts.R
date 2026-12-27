@@ -16,7 +16,7 @@
 # BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half arrived
 # and PA is measured in it. The fit this reads now merges the modes through ekd_merge(),
 # keeping the higher-QC ion where a lipid was measured twice, so nothing here is counted
-# twice (James, 21 December 2026).
+# twice.
 #
 # PA3 can therefore be tested at last - but only in part. Of its three prespecified species,
 # TWO are in the table this script reads:

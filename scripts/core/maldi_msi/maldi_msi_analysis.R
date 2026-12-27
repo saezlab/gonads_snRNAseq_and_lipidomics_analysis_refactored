@@ -3,7 +3,7 @@
 # Experiment 4 (primary): six tissue-microarray cores, one per mouse, three per sex, negative ion mode.
 #   One mean raw intensity per ion, mouse and zone. Per-sex zonation by paired t-test across mice, sex
 #   differences per zone by Welch t-test, the sex x zone interaction by a pooled t-test on the per-mouse
-#   log2 PC / PP. BH across ions. This reproduces the analysis notebook (Cleland_expt4_fish_zones.ipynb).
+#   log2 PC / PP. BH across ions. This reproduces the Experiment 4 FISH-zone analysis notebook.
 # Experiment 2 (independent experiment): one whole section per sex. Effects are log2 ratios of
 #   section x zone means; with one section per sex they describe effect sizes, not tests across mice.
 # Both experiments use the text rule for the zonation x sex categories: |combined zonation log2FC| > 0.05
@@ -537,8 +537,8 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   # brightest taurocholate lies in the bile ducts and vessels, which the tissue mask excludes - so on
   # the old inferno map almost the whole tile read as near-black and the ducts were a few bright
   # specks. Inverting the ramp puts that same mass of pixels at near-white and leaves the ducts as
-  # the only ink on the tile. The upper limit was the 99.5th percentile until 25 December 2026, when
-  # James read the taurocholate row as "rather weak"; it is now the 98th percentile
+  # the only ink on the tile. The upper limit was the 99.5th percentile until 25 December 2026, at
+  # which the taurocholate row read as rather weak; it is now the 98th percentile
   # (MALDI_TAUROCHOLATE_DISPLAY_QUANTILE), which saturates the duct cores and makes the portal network
   # legible in all six tiles instead of three. Adding gamma or a square-root ramp was tried again and
   # rejected for the reason recorded before: it darkens the parenchyma and the ducts stop standing out

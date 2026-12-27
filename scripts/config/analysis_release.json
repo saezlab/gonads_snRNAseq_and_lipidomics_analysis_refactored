@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release_id": "expanded_markers_20261116",
-  "description": "Current manuscript zonation and standalone diet analysis; expanded-marker pseudobulks prepared by James on 2026-11-04, approved 2026-11-16.",
+  "description": "Current manuscript zonation and standalone diet analysis; expanded-marker pseudobulks prepared 2026-11-04, approved 2026-11-16.",
   "paths": {
     "current_root": "results/current",
     "current_input_root": "data/RNA/zonation/current",

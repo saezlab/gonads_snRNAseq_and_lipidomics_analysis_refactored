@@ -27,8 +27,8 @@
 #                   the other 10 duplex seeds on the same gene list.
 #
 # The duplexes are tracked at data/RNA/primary_hepatocytes/sirna_duplexes.csv.
-# James confirmed on 19 December 2026 that the April 2025 round reused the same
-# Silencer Select duplexes as the March rounds for the five shared targets.
+# The April 2025 round reused the same Silencer Select duplexes as the March
+# rounds for the five shared targets, confirmed against the ordering records.
 #
 # The GENCODE vM34 protein-coding transcript FASTA (the release the bulk RNA-seq
 # was quantified against) is a public download and is not tracked. The derived

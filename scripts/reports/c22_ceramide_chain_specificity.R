@@ -33,8 +33,8 @@
 #   - They are drawn in the main-figure style (msp_theme, manuscript_panel_graphics)
 #     rather than the supplementary one.
 #   - The replication panel is drawn on the independent cohort's standard-diet arm alone,
-#     because the Western diet is not introduced until Figure 6 (James: "3C comes way too
-#     early because we dont introduce Western Diet until Fig 6"). It sits in Figure S7C,
+#     because the Western diet is not introduced until Figure 6, so a Western-diet panel
+#     would come too early in the main sequence. It sits in Figure S7C,
 #     beside the enzymes that set the chain axis.
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
@@ -87,14 +87,13 @@ for (d in c(panel_main, panel_supp, panel_fig4, panel_unplaced)) dir.create(d, r
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 source(repo("scripts/core/lipid_classes.R"))            # harmonised_lipid_class, lipid_class_min_species
 
-## Palette: red and blue are reserved for female and male (James, 20 December 2026).
+## Palette: red and blue are reserved for female and male.
 ## One panel here earns them. In S11B the two named arms are the two enzymes that set the
 ## ends of the chain axis, and each carries the sex bias of the end it makes: in FCG
 ## hepatocytes Cers6 is female-biased (gonadal t -9.61) and Elovl1 male-biased (+5.48),
 ## both null on chromosomal sex (+0.71, -0.15; Table S3). So the colour is the enzyme's
-## own sex bias, not a label for two genes, and James asked for it on that condition:
-## "are cers6 and elovl1 sex biased in their expression? if so, you can make them red
-## and blue". Everything else in the script stays greyscale.
+## own sex bias, not a label for two genes, which is the condition on which the two
+## colours may be used here. Everything else in the script stays greyscale.
 FEMALE    <- "#e54141"
 MALE      <- "#4173d8"
 HIGHLIGHT <- "black"
@@ -161,8 +160,7 @@ de <- aggregate(cbind(up = rna$adj.P.Val < 0.05 & rna$logFC > 0,
                       down = rna$adj.P.Val < 0.05 & rna$logFC < 0) ~ contrast, rna, sum)
 de$total <- de$up + de$down
 de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$contrast]
-## James, 20 December 2026: "i want C18:0 Cer, SM out of the figure and saved for later."
-## Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
+## C18:0 Cer and SM are out of the figure and saved for later. Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
 ## belong to the Cyp material of Figure 3, so no panel here shows them. They are kept in every
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
 ## This was done knowing what it cost: those two arms were the delivery controls that
@@ -184,8 +182,8 @@ write.csv(applied[, c("contrast", "C", "up", "down", "total", "in_figure")],
           file.path(out_tab, "applied_chain_transcriptional_response.csv"), row.names = FALSE)
 applied <- applied[applied$in_figure, ]
 
-## Panel style: first submission (msp_theme, Arial, plain axis titles at James's
-## request, sparse tick labels, colour key as coloured words).
+## Panel style: first submission (msp_theme, Arial, plain axis titles, sparse tick
+## labels, colour key as coloured words).
 x_lim <- c(15, 27)
 x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
@@ -229,7 +227,7 @@ p_s11c <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   ## of the top edge, which leaves the top-left corner for the correlation.
   annotate("text", x = 26.8, y = c(-14.0, -16.2), hjust = 1, size = msp_fs,
            family = manuscript_panel_font, colour = c("grey55", "black"),
-           ## No figure says testes/ovaries (James, 20 December 2026).
+           ## No figure says testes/ovaries.
            label = c("FCG, gonadal male vs female", "wild type, male vs female")) +
   annotate("text", x = 15.2, y = 8.2, hjust = 0, size = msp_fs,
            family = manuscript_panel_font, colour = "grey25", label = rho_label) +
@@ -274,8 +272,8 @@ kd_x <- range(kd_chain$C)
 
 ## Every arm is fitted against the negative-control siRNA (all five contrasts in
 ## Table S15 are "X vs Neg2"), so the control is the zero line rather than a sixth
-## curve. It was named in the key on 20 December 2026 and James asked the same day
-## for that line to go; the legend in the manuscript still says what zero is.
+## curve. It is no longer named in the key; the legend in the manuscript still says
+## what zero is.
 p_3h <- ggplot(kd_chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
@@ -312,14 +310,12 @@ p_3h <- ggplot(kd_chain, aes(C, median_t)) +
 ## Each applied species against every treatment arm. The diagonal is the lipid that was
 ## applied; everything off it is what that treatment did to the other applied species.
 ##
-## This was Figure S11B until 25 December 2026, when James dropped the panel ("drop"),
-## because Figure 4F now draws the delivery of all four applied ceramides in a main
+## This was Figure S11B until the panel was dropped, because Figure 4F now draws the delivery of all four applied ceramides in a main
 ## figure and supersedes it. The drawing is gone; the evidence is not. The specificity
 ## claim the panel carried moves into Figure 4F's legend, and this table is what backs
 ## it, so it is written over every applied species and every arm rather than over the
-## three arms the panel was restricted to. That restriction was James's, 20 December
-## 2026 ("drop the Cyp2c38-associated lipids and LPS from 3F"), and it was about what
-## the panel showed; with no panel there is nothing for it to restrict, and the claim
+## three arms the panel was restricted to. That restriction dropped the Cyp2c38-associated
+## lipids and LPS from the panel, and it was about what the panel showed; with no panel there is nothing for it to restrict, and the claim
 ## the legend now makes is about all four ceramide arms.
 ##
 ## The widened table is what makes the legend sentence checkable, and the assertions
@@ -361,9 +357,8 @@ stopifnot(
 ## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
 ## ceramide result"), whose Figure 4G this is: the FCG sex effect by N-acyl chain length
 ## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
-## applied chain changed in primary hepatocytes. James asked for that panel back by name
-## on 24 December 2026 ("there should be an older version of Fig3 from a few days ago with
-## the panels I am talking about - you can use that"), so the geometry below is his, not a
+## applied chain changed in primary hepatocytes. The panel was brought back from an earlier
+## version of the figure, so the geometry below is that earlier layout, not a
 ## redesign: the stacked blocks, the shared chain axis, the coloured words instead of a
 ## legend box, the C22 flag, the counts printed above their points.
 ##
@@ -374,9 +369,8 @@ stopifnot(
 ## and 0), and so are the chain curve and C22's median t.
 ##
 ## The panel is 18 December's and nothing is added to it. A single computed line naming the
-## range of delivery was added on 24 December and cut on 25 December at James's request
-## ("3g drop the delivery 5-40x in every arm"); it was called the obvious thing to cut if he
-## wanted the panel leaner, and he did. The control it carried now belongs to the text: the
+## range of delivery was added and then cut again, as the leanest thing to drop from the
+## panel. The control it carried now belongs to the text: the
 ## C18:0 arm reached 39.8-fold over vehicle against C22:0's 23.8-fold and changed no genes,
 ## so the arms that changed nothing were nevertheless loaded. Between 18 and 20 December that
 ## control had a panel of its own (cyp2d9_knockdown_efficiency, then dropped). The values stay in
@@ -414,9 +408,8 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
 
-## The delivery control, kept as a computation and dropped from the drawing. James, 25 December
-## 2026: "3g drop the delivery 5-40x in every arm" -- less in-panel text, and this line was the most
-## expendable thing on the panel. What it carried is not expendable and moves into the text: the
+## The delivery control, kept as a computation and dropped from the drawing: less in-panel text,
+## and this line was the most expendable thing on the panel. What it carried is not expendable and moves into the text: the
 ## C18:0 ceramide arm was delivered 39.8-fold over vehicle, MORE than C22:0's 23.8-fold, and changed
 ## no genes, which is what rules out the reading that C22 "worked" because more of it got into the
 ## cells. The range is still computed here and still asserted, and every arm's fold change is still
@@ -478,8 +471,7 @@ resp <- resp[!is.na(resp$fold_change), ]
 resp$in_figure <- resp$contrast %in% FIG3_ARMS
 write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = FALSE)
 
-## The delivery-against-response panel is no longer drawn (James, 20 December 2026:
-## "drop current 3H"). Its argument was carried by the two arms that left the figure the
+## The delivery-against-response panel is no longer drawn. Its argument was carried by the two arms that left the figure the
 ## same day -- C18:0 Cer delivered 39.8-fold for 0 genes, SM 23.6-fold for 0 -- and
 ## without them the three remaining arms show response tracking delivery, which is the
 ## opposite of what the panel was for. The delivery numbers are unchanged, stay in
@@ -509,8 +501,8 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
   sig$pathway <- factor(sig$pathway, levels = sig$pathway[order(sig$NES)])
   sig$dir <- ifelse(sig$NES > 0, "Up", "Down")
 
-  ## James, 20 December 2026: "current 3I uses blue and red, if they are not male and
-  ## female, then change the way the data are shown." They were up and down, which the
+  ## Blue and red are reserved for male and female, so they cannot stand for anything
+  ## else here. The two groups were up and down, which the
   ## sign of the enrichment score already says: the bars run left and right of zero. One
   ## neutral fill, and the key goes with the colours it explained.
   p_3l <- ggplot(sig, aes(NES, pathway)) +

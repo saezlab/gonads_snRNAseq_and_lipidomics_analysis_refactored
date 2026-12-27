@@ -963,7 +963,7 @@ optimal_metrics <- entropy_by_threshold %>%
 
 optimal_idx <- which.max(optimal_metrics$combined_score)
 optimal_threshold <- optimal_metrics$threshold[optimal_idx]
-# The zonation threshold is fixed at |t| > 4.4 (James, 22 Dec 2026). The combined score is a plateau:
+# The zonation threshold is fixed at |t| > 4.4. The combined score is a plateau:
 # 4.4-4.8 all lie within 1% of its maximum (4.4 scores 0.2660, the maximum is 0.2684 at 4.7), and the
 # 134 genes at 4.7 are a subset of the 173 at 4.4. The metrics table and Figure S17A still show the
 # whole curve. FCG05_ZONATION_THRESHOLD=<value> tests another grid value; "argmax" takes the maximum.

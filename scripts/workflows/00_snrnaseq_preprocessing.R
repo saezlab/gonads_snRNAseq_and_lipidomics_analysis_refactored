@@ -5,11 +5,10 @@
 # This workflow documents the pre-processing steps for raw sci-RNA-seq data
 # that produce the pseudobulk Seurat objects used in downstream analyses.
 #
-# Author: James Omichinski / Refactored codebase
 # Date: 2025
 #
 # Replaces legacy scripts:
-#   - james_first_submission_code.R (sections 2.0 and 3.0)
+#   - the first-submission analysis script (sections 2.0 and 3.0)
 #
 # Datasets processed:
 #   1. FCG (Four Core Genotypes) - Main study cohort
@@ -82,7 +81,7 @@ config <- list(
     base_dir = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci",
     alignment_dir = "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_data/20240524_36047_sx42b/36047/alignment/",
     metadata_file = "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/fcg_sci/sci_metadata.xlsx",
-    gtf_file = "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+    gtf_file = Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
   ),
 
   # GDX dataset paths

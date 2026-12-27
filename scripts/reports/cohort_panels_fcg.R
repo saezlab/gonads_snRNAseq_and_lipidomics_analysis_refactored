@@ -74,8 +74,8 @@ fcg_composition_panel <- function(d) {
   tests <- dplyr::group_modify(dplyr::group_by(points, zone),
     function(g, key) fcg_fraction_test(g$proportion, g$gonadal_type))
   rows <- c("Testes_Periportal", "Testes_Pericentral", "Ovaries_Pericentral", "Ovaries_Periportal")
-  # The row labels ("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP") were dropped on 20 December 2026 at
-  # James's request. The rows keep their order and their gonad-by-zone fill; the lobule wedges at the end of
+  # The row labels ("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP") were dropped.
+  # The rows keep their order and their gonad-by-zone fill; the lobule wedges at the end of
   # this function name them.
   colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
   points$row <- factor(points$gonad_zone, levels = rows)

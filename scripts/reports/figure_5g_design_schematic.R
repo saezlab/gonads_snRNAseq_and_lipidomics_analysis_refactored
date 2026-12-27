@@ -6,8 +6,8 @@
 # 4G was the last hand-made panel of Figure 4. It is a slide of sections, two instruments and the two
 # zone read-outs, and a schematic made of boxes, dots, arrows and text is exactly what a script can draw,
 # so the paper's hard rule applies to it like any other panel: derived from scripts and data here,
-# written to results/figure_panels/, linked into Illustrator and never embedded (James, 23 December
-# 2026). Nothing below is traced from the artwork except geometry.
+# written to results/figure_panels/, linked into Illustrator and never embedded. Nothing below is
+# traced from the artwork except geometry.
 #
 #   the six dots         Experiment 4 of the MALDI-MSI upload, one tissue-microarray core per mouse,
 #                        three mice per sex, read from data/maldi_msi/expt4/samples.csv
@@ -18,7 +18,7 @@
 # drawing cannot show a section the delivery does not have.
 #
 # NO n IS PRINTED. A "6 cores, 3 mice per sex" line was written under the slide on 25 December 2026 and
-# removed the same day at James's word ("you can delete the text at the bottom of 4G"): the artwork
+# removed the same day: the artwork
 # printed no n, and the n belongs in the Figure 5G legend, not on the artboard. The roster is still
 # asserted to be six cores, one per mouse, three mice per sex in fig4g_sections() below, so a changed
 # delivery fails here even though nothing in the panel says the number any more.
@@ -29,13 +29,12 @@
 #
 # TYPE SIZE, and why the panel does NOT grow. Every label in 4G is 7 pt, which is exactly the paper's
 # floor (MSP_TEXT_PT is c(7, 9)), so unlike Figures 1I and 2H the schematic is drawn at the artwork's own
-# size, the link page keeps the artwork's coordinates and James places it at 100%.
+# size, the link page keeps the artwork's coordinates and it is placed at 100%.
 #
 # THE TWO INSTRUMENT PICTURES. Two stock drawings of machines sit on the chain, the MALDI source under
 # "lipids" and the imager under "RNA". They used to be left out, on the assumption that they would keep
-# showing through the transparent page from Illustrator, and that is what James saw when he compared the
-# two on 25 December 2026: "the dropbox 4G is incomplete - please finish it using my manual one". The
-# arrows pointed at nothing, because the moment the embedded group under the link is deleted the pictures
+# showing through the transparent page from Illustrator. Compared with the hand-made version the
+# exported panel was incomplete: the arrows pointed at nothing, because the moment the embedded group under the link is deleted the pictures
 # go with it - exactly how Figure 4I lost its spectrometers the same night. Anything a panel needs has to
 # be inside the panel, so both are drawn here now, at the positions measured off FCGL_Fig4.ai.
 #
@@ -43,7 +42,7 @@
 # MALDI-MS IMAGING banner (x 49.68, y 475.21) - which heads the whole block G to J, not this panel - still
 # show through from Illustrator. Both sit above this page, and they are the only manual parts left.
 #
-# WHAT IS STILL NOT TRACED. James's slide is itself a raster in the artwork (470 x 172 px, rotated 90
+# WHAT IS STILL NOT TRACED. The slide is itself a raster in the artwork (470 x 172 px, rotated 90
 # degrees into place). It is a plain shape, so it is drawn here in vector rather than pasted: a frosted
 # label band over a clear body, the one rule between them and an outline, which prints as the raster does
 # without carrying a picture of a slide around. Only the two machines, which no script or data here can
@@ -89,10 +88,10 @@ FIG4G_READOUT_Y <- c(514.970, 523.810)
 # artwork's own rasters, converted to the artboard's top-left origin, so every number below can be read
 # straight off the .ai: the MALDI source [16.1293 -0.0111 0.0197 28.6165 79.2595 259.8756] and the imager
 # [17.3446 0 0 18.5296 121.6304 264.9135], with y = 792 - (f + d) for the top edge of a 792 pt page. The
-# MALDI source's b and c are a rotation of 0.04 degrees, which is James's hand on the artboard rather than
-# anything meant; it is dropped and the picture is set square, which moves no corner by 0.02 pt.
-# These are James's own placements and are kept: each picture sits a little left of the centre of the word
-# over it, the MALDI source by 1.36 pt and the imager by 1.08 pt, and that is his layout, not an error to
+# MALDI source's b and c are a rotation of 0.04 degrees, which is a slip of the hand on the artboard rather
+# than anything meant; it is dropped and the picture is set square, which moves no corner by 0.02 pt.
+# The artwork's own placements are kept: each picture sits a little left of the centre of the word
+# over it, the MALDI source by 1.36 pt and the imager by 1.08 pt, and that is the layout, not an error to
 # tidy. Both fall inside the existing 143 x 52 pt page, so the page does not change and the link updates
 # in place.
 #
@@ -224,7 +223,7 @@ fig4g_panel <- function(sections) {
     # What each instrument measures, over the picture of it; and the two zone read-outs it ends in.
     list(msp_text_pt(FIG4G_STEPS$x, FIG4G_STEPS$baseline, FIG4G_STEPS$label, FIG4G_TEXT_PT),
       msp_text_pt(FIG4G_READOUT_X, FIG4G_READOUT_Y, readout, FIG4G_TEXT_PT, hjust = 0)))
-  # Transparent, so the panel letter G and the MALDI-MS IMAGING banner, which James keeps in Illustrator
+  # Transparent, so the panel letter G and the MALDI-MS IMAGING banner, which stay in Illustrator
   # above this page, still show through the link.
   msp_artboard_panel(layers, list(sections = sections, dots = dots[c("core", "sex", "x", "y")]),
     FIG4G_PAGE, bg = "transparent")

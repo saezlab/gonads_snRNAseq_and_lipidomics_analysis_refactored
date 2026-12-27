@@ -5,10 +5,10 @@
 #
 # usage: export_level.sh <vsi_dir> <work_dir> [series=13]
 #   series 12 = full resolution (0.65 um/px, 10x); 13 = 2x down (1.30 um/px)
-# needs: bftools (conda env /home/j083d/miniforge3/envs/fish)
+# needs: bftools (bfconvert, showinf) on PATH, or set BF to the bftools directory
 set -euo pipefail
 VSI=$1; WORK=$2; SER=${3:-13}
-BF=${BF:-/home/j083d/miniforge3/envs/fish/bin}
+BF=${BF:-$(dirname "$(command -v bfconvert || echo /usr/bin/bfconvert)")}
 OUT=$WORK/level$SER; mkdir -p "$OUT"
 export BF_MAX_MEM=8g
 

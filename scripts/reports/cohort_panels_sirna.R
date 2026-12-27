@@ -246,8 +246,8 @@ sirna_efficiency_table <- function(summary, inputs) {
     call. = FALSE)
 
   # The reply to Reviewer 1 point 10 quotes a q value beside each round-1 ULM score, and nothing in
-  # this repository computed one, so the two q values in the letter had no source at all. James,
-  # 24 December 2026: "recompute in the repo". Benjamini-Hochberg within a round, over the arms of
+  # this repository computed one, so the two q values in the letter had no source at all. They are
+  # recomputed here: Benjamini-Hochberg within a round, over the arms of
   # that round that could be scored: a round is one transfection experiment fitted against the one
   # network its round was drawn from, which is the family the letter compares within. Added after the
   # handoff comparison above, because the handoff has no such column and every other column of every

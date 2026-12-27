@@ -1,4 +1,4 @@
-# Render the saved-result layouts from James's December manuscript scripts.
+# Render the saved-result layouts from the December manuscript scripts.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")

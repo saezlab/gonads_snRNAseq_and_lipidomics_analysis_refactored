@@ -23,7 +23,7 @@
 # read from its layout. The hand-drawn brackets had drifted up to 1.3 pt from their rows. The five arrows of
 # Figure 2 need the five cell types of 2B in the order the panel draws them, which is asserted.
 #
-# WHAT JAMES'S LAYOUT DECIDES. Everything else is geometry from FCGL_Fig1.ai to FCGL_Fig4.ai (saved 25
+# WHAT THE ARTWORK'S LAYOUT DECIDES. Everything else is geometry from FCGL_Fig1.ai to FCGL_Fig4.ai (saved 25
 # December 2026), in artboard points. If a panel is moved in Illustrator, its position below has to follow.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",

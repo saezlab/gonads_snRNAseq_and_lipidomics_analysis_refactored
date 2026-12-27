@@ -27,7 +27,7 @@ msp_rna_pca <- function(io, paths, pooled) {
   }, if (pooled) "pooled FCG pseudobulk PCA" else "per-cell-type FCG pseudobulk PCA")
 }
 
-# Figures 2B and 2C as James assembled them in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
+# Figures 2B and 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
 # the hepatocyte volcano of the same contrast framed below, and a bracket from the hepatocyte row to that frame.
 # Until 23 December 2026 the two were simply stacked by patchwork and the assembly was hand-made in Illustrator.
 # Everything below is points from the top left corner of the page, as Illustrator counts them, measured off the
@@ -67,7 +67,7 @@ msp_pca_furniture <- function(chromosome, colour) {
     if (chromosome) NULL else list(msp_page_text("Density per cell type", 139.15, 75.21, 9, hjust = .5, rot = -90)))
 }
 
-# The gene names of the two volcanoes, where James set them: label_x and label_y are the anchor in SD units and
+# The gene names of the two volcanoes, at fixed positions: label_x and label_y are the anchor in SD units and
 # -log10(p), hjust says which end of the name sits there, lead_x and lead_y start the leader somewhere other
 # than beside the name, and lead = FALSE leaves the leader out where the name already touches its point.
 msp_pca_labels <- function(chromosome) {
@@ -118,7 +118,7 @@ msp_expression_pca <- function(panel, io, paths) {
   stopifnot(all(d$group %in% names(colour)))
   d$cell <- factor(msp_cell_types[d$cell_type], levels = rev(msp_cell_types))
   d$in_display_range <- abs(d$PC1) <= MSP_PCA_PC1
-  # Ridge height as a share of the row spacing. James's 2C ridges are the shorter ones: at .9 the top row would
+  # Ridge height as a share of the row spacing. 2C's ridges are the shorter ones: at .9 the top row would
   # reach the group names and, because it would then set the top of the plot, push the five rows of 2C out of
   # line with those of 2B. .808 is the height in the artwork, and leaves the rows of the two panels level.
   ridges <- ggplot2::ggplot(d, ggplot2::aes(PC1, cell, fill = group)) +
@@ -132,7 +132,7 @@ msp_expression_pca <- function(panel, io, paths) {
     ggplot2::coord_cartesian(xlim = c(-1, 1) * MSP_PCA_PC1) +
     msp_theme() + ggplot2::theme(legend.position = "none", plot.margin = ggplot2::margin(),
       axis.text = ggplot2::element_text(size = 8), axis.title = ggplot2::element_text(size = 9),
-      # The row names and their ticks are furniture, lifted off the baselines the way James placed them.
+      # The row names and their ticks are furniture, lifted off the baselines as the artwork placed them.
       axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(),
       axis.ticks.length = grid::unit(2.92, "bigpts"), panel.background = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_text(margin = ggplot2::margin(t = 2.05)),
@@ -155,7 +155,7 @@ msp_expression_pca <- function(panel, io, paths) {
     axis.text.x = ggplot2::element_text(margin = ggplot2::margin(t = .88)),
     axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 1.425)),
     axis.text.y = ggplot2::element_text(margin = ggplot2::margin(r = .85)),
-    # Only nought and 25 carry a y label, so the title stands in beside them, as James set it.
+    # Only nought and 25 carry a y label, so the title stands in beside them, as the artwork set it.
     axis.title.y = ggplot2::element_text(size = 8.44, angle = 90, margin = ggplot2::margin(r = -4.05)))
   p <- msp_page(MSP_PCA_PAGE[["width"]], MSP_PCA_PAGE[["height"]], msp_pca_furniture(chromosome, colour),
     list(ridges, volcano$plot), msp_pca_regions(chromosome))
@@ -163,7 +163,7 @@ msp_expression_pca <- function(panel, io, paths) {
     msp_page_mm(MSP_PCA_PAGE[["width"]]), msp_page_mm(MSP_PCA_PAGE[["height"]]), "transparent")
 }
 
-# Figure 2D keeps the first-submission form James still has in FCGL_Fig2.ai: two-line axis titles with the cohort
+# Figure 2D keeps the first-submission form held in FCGL_Fig2.ai: two-line axis titles with the cohort
 # in bold, ticks every ten and every five with only the ends and nought labelled, and the correlation on a leader
 # down to the fitted line. Its page is the footprint of that artwork. S4E, drawn by the same function, is unchanged.
 MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
@@ -201,7 +201,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       fill = if (gdx) "grey60" else "grey65", linewidth = if (gdx) msp_pt_to_linewidth(.187) else .38) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") + msp_theme()
   if (gdx) {
-    # Fixed label positions, as James set them: repulsion against 20,000 points piled the names on the cloud.
+    # Fixed label positions, as the artwork set them: repulsion against 20,000 points piled the names on the cloud.
     placement <- data.frame(
       ID = label_genes,
       label_x = c(-20.945, -20.945, -26.917, 25.297, 12.448, 27.196),
@@ -234,7 +234,7 @@ msp_expression_agreement <- function(panel, io, paths) {
         axis.text.y = ggplot2::element_text(margin = ggplot2::margin(r = 1.2)),
         axis.title.x = ggtext::element_markdown(size = 8.93, lineheight = 1.2,
           margin = ggplot2::margin(t = 1.38)),
-        # Only the ends and nought carry a y label, so the title stands in beside them, as James set it.
+        # Only the ends and nought carry a y label, so the title stands in beside them, as the artwork set it.
         axis.title.y = ggtext::element_markdown(size = 8.93, angle = 90, lineheight = 1.2,
           margin = ggplot2::margin(r = -3.99)))
     d$in_display_range <- abs(d$RNA) <= 25
@@ -313,7 +313,7 @@ msp_xenium <- function(panel, io, paths) {
   if (panel == "2F") {
     d$plot_effect <- pmax(-5, pmin(5, d$logfoldchanges))
     d$plot_logq <- pmin(200, -log10(pmax(d$pvals_adj, .Machine$double.xmin)))
-    # James, 24 December 2026: "can 2F please have the same curved threshold lines as B-C volcanos".
+    # 2F carries the same curved threshold lines as the 2B-2C volcanoes.
     # msp_volcano()'s gate, in this panel's own rotated axes: the significance axis runs across and the
     # fold change up, so the curve is read as x = gate(y) rather than y = gate(x). The function is the
     # one volcano_nice() uses and 2B and 2C draw, with the same two constants - the 0.05 significance
@@ -408,13 +408,13 @@ msp_xenium <- function(panel, io, paths) {
     # red above the sex-bias threshold (ovaries) and blue below it (testes).
     msp_zone_corner_labels() +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    # Each axis is symmetric about 0, as in 4H (James, 21 Dec).
+    # Each axis is symmetric about 0, as in 4H.
     ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
     ggplot2::scale_y_continuous(breaks = seq(-8, 8, 2), labels = msp_sparse_labels(c(-8, -4, 0, 4, 8))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   # The heading names the assay, 12 pt bold like SCI-RNA-SEQ over 4C; the plot keeps the 181 x 172 pt of its own page.
-  # James, 25 December 2026: "in 4D I want XENIUM centred above the x axis 0". The centre comes from the plot's
+  # In 4D, XENIUM is centred above x = 0 on the axis. The centre comes from the plot's
   # own x scale rather than from an offset measured off today's artwork, so a change in the logFC range carries
   # the heading along with the axis instead of leaving it behind. The baseline, size and weight are untouched.
   page_width <- 181

@@ -1,15 +1,13 @@
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-# fold_gene = TRUE (single-gene panels such as 6E; James, 18 Dec 2026): the coloured gene name moves
+# fold_gene = TRUE (single-gene panels such as 6E): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
 # `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
 # panel but Figure 4F uses and which leaves this function's geometry exactly as it was. Figure 4F
-# scales to the MINIMUM instead (James, 25 December 2026: "min-normalised instead of
-# max-normalised"), because its perturbation raises the measurement rather than lowering it -
+# scales to the MINIMUM instead (min-normalised rather than max-normalised), because its perturbation raises the measurement rather than lowering it -
 # dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
 # onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
 # expressed as fractions of `top` rather than of 1.
-# `below` (Figure 4J, James, 25 December 2026: "fig 3j option b ... does it make sense to show 3
-# points at 0, well signposted in the legend") is the animals in which the protein was not
+# `below` (Figure 4J: the three points at 0, signposted in the legend) is the animals in which the protein was not
 # quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
 # they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
 # that included them would describe a different set of animals from the p value printed above it.
@@ -79,7 +77,7 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   # The three animals in which CYP2C38 was not quantified. Until 25 December 2026 the panel simply
   # left them out, so it drew six of the nine male +/- mice with nothing to say the other three
   # were the ones in which the protein had disappeared - the strongest observation in the panel.
-  # They are now drawn on the zero line (James: "fig 3j option b"), and nowhere else: the boxes and
+  # They are now drawn on the zero line, and nowhere else: the boxes and
   # the p value stay the six measured male +/- animals the limma contrast was fitted on. Putting
   # them in the box instead would move the male +/- lower hinge from 0.2198 to 0 and the mean from
   # 0.2246 to 0.1497, and the picture and the statistic would then describe different animals.

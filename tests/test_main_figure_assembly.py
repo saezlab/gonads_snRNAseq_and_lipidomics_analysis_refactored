@@ -48,7 +48,7 @@ class MainFigureLayoutTest(unittest.TestCase):
         self.assertEqual(len(seen), len(set(seen)))
 
     def test_every_panel_goes_in_at_full_size(self):
-        """James, 25 December 2026: every panel at 100%, the script draws it at the size it needs."""
+        """Every panel goes in at 100%: the script draws it at the size it needs."""
         for row in self.rows:
             self.assertEqual(float(row["scale"]), 1.0, row["reference"])
 

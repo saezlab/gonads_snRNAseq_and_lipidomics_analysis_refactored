@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Is any feature counted twice, anywhere in the paper?
 
-James, 21 December 2026: "please can you check for this issue across the paper",
-"including the mouse multiome from today". The issue is the one found in CSB336:
+This check covers every dataset in the paper, the mouse multiome included. The
+issue is the one found in CSB336:
 MS-DIAL writes a lyso lipid "LPC 18:0" in negative mode and "LPC 18:0/0:0" in
 positive, where "/0:0" only says the sn-2 position is vacant. They are one compound,
 so a table holding both counts it twice. The same table can also hold one lipid as

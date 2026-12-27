@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Workflow 49: one deduplicated lipid table per experiment, in one format.
 
-James, 21 December 2026: "i dont want any likely duplicate lipid species anywhere in
-the paper", and every lipid analysis should read its input "from one place".
+No likely duplicate lipid species appear anywhere in the paper, and every lipid
+analysis reads its input from one place.
 
 Input, per experiment in data/metabolomics/<experiment>/ (built by
 scripts/maintenance/build_lipidomics_inputs.py):

@@ -10,8 +10,7 @@ the 90th percentile of its stored values in the opposite zone (black point) to t
 the tissue pixels of both cores, with gamma 0.45. Cyp2e1 is drawn at 65% of full brightness so that pericentral reads
 darker than periportal. The FISH sets display only; the zones of record are the pixel calls used by Workflow 24.
 
-GAMMA WAS 0.7 UNTIL 25 DECEMBER 2026, when James asked for the red FISH to be "brighter so its easier to see" and it
-was lowered to 0.45. The change is the whole of what moved: the black and white points, the percentile that sets them
+GAMMA WAS 0.7 UNTIL 25 DECEMBER 2026, when it was lowered to 0.45 to make the red FISH easier to see. The change is the whole of what moved: the black and white points, the percentile that sets them
 and Cyp2e1's 65% are all as they were, so the pericentral-darker-than-periportal contrast is untouched. Gamma is ONE
 constant applied to BOTH sexes' channels in fish_tile() below, and the end points are still taken over the tissue
 pixels of both cores together, so the female and the male tile are brightened by exactly the same transform. That
@@ -50,8 +49,7 @@ LABEL_PT, CAPTION_PT = 7, 9
 # Until 25 December 2026 it was 0.3 pt, which is 1.25 pixels, so each side was rounded by itself to one pixel or to
 # two: the right side of 4I and the left side of 4J printed twice as thick as the other three. The grid is that of
 # the assembled page, not of this one, so the frame needs the panel's place on it (main_figure_layout.csv).
-# One pixel, not two: at two the frame was even but heavy (James, 25 December 2026, "now the borders are too thick.
-# can you go for 0.2 pt?"). One pixel is 0.24 pt, as near 0.2 as this grid allows - 0.2 pt is 0.83 of a pixel and
+# One pixel, not two: at two the frame was even but heavy, and 0.2 pt was wanted. One pixel is 0.24 pt, as near 0.2 as this grid allows - 0.2 pt is 0.83 of a pixel and
 # cannot be drawn evenly on all four sides, which is the fault being fixed. It matches the 0.2 pt axis lines of
 # msp_theme to within a fortieth of a point.
 PNG_DPI, FRAME_PX = 300, 1

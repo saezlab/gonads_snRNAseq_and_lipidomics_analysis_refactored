@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Canonical panels are PDF. Figure 6D also has an SVG, because Illustrator splits its PDF labels.
 # Keep in step with manuscript_svg_panels in scripts/reports/manuscript_panel_io.R.
-SVG_PANELS: set[str] = set()  # Figure 5D SVG dropped 21 December 2026 (James)
+SVG_PANELS: set[str] = set()  # Figure 5D SVG dropped 21 December 2026
 
 
 def panel_formats(reference):

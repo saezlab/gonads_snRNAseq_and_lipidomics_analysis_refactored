@@ -203,15 +203,15 @@ def draw_plot(ax, fs, k=1):
 
 
 FS = 7.5
-# Axis lines and ticks at 0.2 pt (James, 23 December 2026, after 1B, 1C and 1D). matplotlib line widths
+# Axis lines and ticks at 0.2 pt, after 1B, 1C and 1D. matplotlib line widths
 # are already points, so these are the printed widths; the dashed 50% reference line, the p-value bracket
 # and the scale bar are data furniture and keep their own weights.
 plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
                      "axes.linewidth": 0.2, "xtick.major.width": 0.2, "ytick.major.width": 0.2})
 
 # Full panel: a page of 152 x 223 pt laid out in points from its top left corner. Below the heading row it is the
-# former 62 mm page at the 82.8% at which that had been placed in Figure 4 (James's request of 23 December 2026 that
-# panels are linked at 100%), but with type at 7 pt, the least the paper allows, instead of the 6.2 pt it came to.
+# former 62 mm page at the 82.8% at which that had been placed in Figure 4 (panels are linked at
+# 100%), but with type at 7 pt, the least the paper allows, instead of the 6.2 pt it came to.
 PAGE_W, PAGE_H = 152, 223
 K, FS_PANEL = 0.8285, 7
 fig = plt.figure(figsize=(PAGE_W / 72, PAGE_H / 72))

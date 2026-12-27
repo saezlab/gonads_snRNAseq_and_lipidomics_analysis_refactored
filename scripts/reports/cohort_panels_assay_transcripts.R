@@ -94,8 +94,8 @@ assay_april_markers <- function(input, zone_markers = NULL) {
 # Colour: red is the female-biased enzyme and blue the male-biased one, which is what red
 # and blue mean throughout this paper. In FCG hepatocytes Cers6 has gonadal t -9.61 and
 # Elovl1 +5.48, both null on chromosomal sex (Table S3), so the colour is each enzyme's own
-# sex bias rather than a label for two genes (James, 20 December 2026: "are cers6 and elovl1
-# sex biased in their expression? if so, you can make them red and blue").
+# sex bias rather than a label for two genes, which is the condition on which the two colours
+# may be used here.
 assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl3")) {
   counts <- input$counts
   condition <- input$metadata$condition
@@ -116,12 +116,11 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
     dplyr::summarise(p_value = stats::wilcox.test(scaled ~ group, exact = FALSE)$p.value, .groups = "drop") |>
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cers6 = unname(GONADAL_COLORS[["Ovaries"]]), Elovl1 = unname(GONADAL_COLORS[["Testes"]]))
-  ## Rotated on 20 December 2026 (James: "please rotate B and F so they are longer than they
-  ## are wide ... with the groups down the left and the gene expression along the bottom"),
-  ## so this panel reads sideways: Ctrl and KD are rows, expression runs along
+  ## Rotated to be longer than it is wide, with the groups down the left and the gene
+  ## expression along the bottom, so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (3E, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those was asked to turn.
+  ## paper (3E, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those turns.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
@@ -226,7 +225,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     data.frame(gene = c("Pld1", "Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       knockdown = c("Pld1", "Pld1 + Pld2", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"))
   } else {
-    # Pld1 after Rxra and Cebpb left this panel on 25 December 2026 (James: "s17c trim from c"): Figure S12B
+    # Pld1 after Rxra and Cebpb was trimmed from this panel: Figure S12B
     # draws the same two contrasts of the same fit, with intervals and with the Pld1 siRNA arms beside them.
     data.frame(gene = c("Pld2", "Ptgs2"), knockdown = c("Pld1", "Pla2g4a"))
   }

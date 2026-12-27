@@ -9,8 +9,8 @@
 #
 # WHAT IT DRAWS, AND WHY IT IS THE PROTOCOL AND NOT A SPLIT. Until 27 December 2026 this panel was text
 # and flat shapes - a heading, a wedge, two arrows, two grey discs - which is why it did not read like
-# Figures 3C and 7A (James, 27 December 2026: "make 6I more like the other experimental design cartoons,
-# e.g. copy the hepatocyte cells, add some kind of magnetic bead"). It is now drawn as the Methods
+# Figures 3C and 7A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
+# bead. It is now drawn as the Methods
 # describe the sort, in the pictorial register of Oskar's thesis Figure 4a, which draws the same
 # experiment left to right: liver -> semi-automated perfusion -> a periportal hepatocyte carrying the
 # biotinylated anti-E-cadherin antibody and a streptavidin Dynabead -> a tube on a magnet, the
@@ -26,8 +26,8 @@
 # THE COLOURS SAY THE ZONE. Pericentral is grey25 and periportal grey62 throughout - the wedge, the
 # cells inside the tube and the two fractions - so a reader can follow one zone down the column. Text
 # written on a filled shape follows the fill: white on the dark pericentral grey, BLACK on the light
-# periportal grey, because white on grey62 is about 1.9:1 and unreadable at print size (James, 27
-# December 2026, settled this; no grey is to change).
+# periportal grey, because white on grey62 is about 1.9:1 and unreadable at print size. The greys
+# themselves are settled and are not to change.
 #
 # IT IS A SCHEMATIC, so it is drawn rather than fitted, but the cohort it depicts is counted from the
 # repository on every run, not written here: the lipidomics sample sheet of the sorted-hepatocyte

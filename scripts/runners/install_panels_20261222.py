@@ -3,7 +3,7 @@
 
 Usage: install_panels_20261222.py RENDER_DIR [RENDER_DIR ...] [--write]
 A panel is replaced only where its picture changed (60 dpi colour comparison), in the folder that holds it now:
-FigureN/, or _illustrator_superseded/FigureN/ for the panels James rebuilds in Illustrator.
+FigureN/, or _illustrator_superseded/FigureN/ for the panels rebuilt in Illustrator.
 Later RENDER_DIRs win. Without --write it only reports.
 """
 import csv, glob, hashlib, os, re, shutil, subprocess, sys
@@ -39,7 +39,7 @@ if write:
     installed = {old for _, _, old, state in rows if old and state.startswith('CHANGED')}
     for r in lines:
         # A panel is wherever it is now: parked under _illustrator_superseded/, or back in
-        # FigureN/ because James has come back to it. Follow it in either direction; following
+        # FigureN/ because it has been taken up again. Follow it in either direction; following
         # it only into the parked folder left the manifest stale on the way back (22 Dec 2026).
         if not os.path.exists(f"{FP}/{r['file']}"):
             bare = r['file'][len(SUPERSEDED):] if r['file'].startswith(SUPERSEDED) else r['file']

@@ -17,7 +17,7 @@ msp_mofa_variance <- function(model) {
   utils::read.csv(text = paste(text, collapse = "\n"))
 }
 
-# Figures 4A-C in the layout of James's artwork. James had restyled the three panels by hand in Illustrator; since
+# Figures 4A-C in the layout of the artwork. The three panels had been restyled by hand in Illustrator; since
 # 23 December 2026 the script draws that artwork, so that they can be links like the other panels. Everything is
 # placed in points from the top left of the Figure 3 artboard, so each number can be compared with FCGL_Fig3.ai.
 # page = left, top, width and height of the link on the artboard, in whole points because Cairo cuts a page down to
@@ -45,13 +45,12 @@ msp_line_pt <- function(x, y, xend, yend, pt, ...) {
 
 # A picture placed in artboard points, for the stock instrument photographs of the design schematics. These are
 # drawn illustrations of particular machines; no script or data in this repository can produce them, so they are
-# cropped out of James's own artwork at 1200 dpi with transparency and placed here at the position they occupy on
+# cropped out of that artwork at 1200 dpi with transparency and placed here at the position they occupy on
 # the artboard. x and y are the top left corner, as everywhere else in these panels.
 #
 # The rows are NOT flipped. These pages are drawn with scale_y_reverse(), and the first version of this helper
 # reversed the raster to cancel it, reasoning that annotation_raster lays its first row at ymin. That was wrong and
-# shipped both pictures of Figure 4I upside down (James, 25 December 2026: "in 3I the cartoons are 180 degrees
-# off"). annotation_raster already resolves ymin and ymax through the scale, so the reversal mirrored them.
+# shipped both pictures of Figure 4I upside down, rotated by 180 degrees. annotation_raster already resolves ymin and ymax through the scale, so the reversal mirrored them.
 # Checked numerically rather than by eye, which is what missed it the first time: rendered against the source crop,
 # the drawn picture now matches it and not its mirror.
 msp_picture_pt <- function(file, x, y, width, height) {
@@ -124,15 +123,15 @@ msp_mofa_factors <- function(io, paths) {
   stopifnot(all(abs(2 * stats::pt(-enrichment$absolute_ULM, df = n - 2L) - enrichment$p_value) < 1e-10))
   d$view <- factor(d$view, levels = names(views))
   d$factor <- factor(d$factor, levels = factors)
-  # Drawing in the layout of James's artwork: factor 1 on top, one row per factor across heatmap, arrow and bars.
+  # Drawing in the layout of the artwork: factor 1 on top, one row per factor across heatmap, arrow and bars.
   number <- function(factor) as.integer(sub("^Factor", "", factor))
   stopifnot("Figure 4A is laid out for factors 1 to 10" = setequal(number(enrichment$factor), 1:10),
     "A bar of Figure 4A is longer than its axis" = max(enrichment$absolute_ULM) < 38.12)
   tile <- c(16.863, 13.576)
   column_x <- 42.31 + tile[1L] * (seq_along(views) - .5)
   row_y <- 72.92 + tile[2L] * (1:10 - .5)
-  # James set the heatmap, the arrows, the factor boxes, their numbers and the bars as five separate columns of
-  # objects, so each kept its own row pitch when he placed them: 13.576 pt for the heatmap and the boxes, 13.520 for
+  # The artwork set the heatmap, the arrows, the factor boxes, their numbers and the bars as five separate
+  # columns of objects, so each kept its own row pitch when placed: 13.576 pt for the heatmap and the boxes, 13.520 for
   # the arrows, 13.546 for the numbers and 13.542 for the bars. Measured from FCGL_Fig3.ai; a single pitch leaves a
   # row up to 0.45 pt from the artwork. Each is the centre of the object, except number_y, which is a text baseline.
   arrow_y <- 80.33 + 13.52 * (0:9)
@@ -278,7 +277,7 @@ msp_species_network <- function(io, paths) {
   network <- msp_network_tables(io, paths)
   nodes <- network$nodes
   edges <- network$edges
-  # James laid this network out by hand in Cytoscape and no saved session holds that view. The table gives the centre
+  # This network was laid out by hand in Cytoscape and no saved session holds that view. The table gives the centre
   # of the nodes in FCGL_Fig3.ai, named by matching shape, colour, neighbours and edge opacity to the networks in
   # cor_networks_MOFA.cys. It also keeps drawn nodes that have since left the network. A node without a row is placed
   # below; a row added to the table puts it anywhere else.
@@ -332,11 +331,10 @@ msp_species_network <- function(io, paths) {
   msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
 }
 
-# The yellow of the sphingolipid border in Figure 4C (James, 25 December 2026: "3C: the way you have
-# highlighted the ceramides is subtle. how about a subtle border around the outside of each node.
-# yellow?"). Yellow is free to take this job: Figure 3 is drawn in the gonadal red and blue, grey,
+# The yellow of the sphingolipid border in Figure 4C, which marks the ceramides more plainly than the
+# earlier highlight did. Yellow is free to take this job: Figure 3 is drawn in the gonadal red and blue, grey,
 # black and white and in nothing else, so a yellow border cannot be read as a value on either scale.
-# #FFBC00 since later the same evening (James: "please make slightly lighter shade of yellow"), one
+# #FFBC00 since later the same evening, a slightly lighter shade and one
 # step up from the #E0A500 drawn first: the same hue (H 44) at the same full saturation, taken to
 # full value. The earlier reasoning against a lighter yellow -- that it loses weight against white
 # paper -- was made when the border was a band sitting OUTSIDE the tile, with white on both sides of
@@ -368,14 +366,12 @@ msp_cyp_subnetwork <- function(io, paths) {
   gene_nodes <- nodes[seq_along(genes), ]
   lipid_nodes <- nodes[-seq_along(genes), ]
   # 24 December 2026. The two arms of Figure 4D have to be readable against this panel: the Cyp2c38
-  # knockdown is obvious here, the applied ceramide is not (James: "the cyp2c38 arm of D is obvious
-  # given fig 3C, but the Cer treatment less so as its not clearly shown in fig 3C"). So the
+  # knockdown is obvious here, the applied ceramide is not, because it is not clearly shown in this
+  # panel. So the
   # sphingolipids among the ten lipids drawn here are marked. The marking was a second black outline
-  # inside the tile, which James could not see once the panel was printed (25 December 2026: "3C: the
-  # way you have highlighted the ceramides is subtle. how about a subtle border around the outside of
-  # each node. yellow?"). That became a yellow band outside the tile, in addition to the thin black
-  # outline every tile carries, which James then asked to be rid of: "i want them to replace the thin
-  # black borders, not be instead of... they are still a bit too subtle". So the yellow is now the
+  # inside the tile, which was invisible once the panel was printed. That became a yellow band
+  # outside the tile, in addition to the thin black
+  # outline every tile carries, which was still too subtle and read as two separate things. So the yellow is now the
   # OUTLINE of the three marked tiles rather than a ring around them -- the same rounded rectangle the
   # tile itself is drawn on, stroked yellow and heavily enough to cover the 0.2 pt black beneath it.
   # A tile with a yellow border reads as one of a kind; a tile with a black border and a yellow
@@ -415,7 +411,7 @@ msp_cyp_subnetwork <- function(io, paths) {
     label = unlist(lines))
   layers <- list(
     # 0.2 pt, the house weight for a rule, since 25 December 2026: it was 0.3 pt and read heavy beside
-    # the 0.2 pt tile outlines inside it (James, on the same complaint about Figures 5I and 5J, "also 3C").
+    # the 0.2 pt tile outlines inside it, the same fault as in Figures 5I and 5J.
     ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
       y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.2), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
@@ -560,7 +556,7 @@ msp_full_network <- function(io, paths) {
   nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
   nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
   stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
-  # Everything below is in printed points, y upwards. James, 24 December 2026: nodes twice as big and never on
+  # Everything below is in printed points, y upwards. Nodes are twice as big and never on
   # top of each other, wider and with smaller gaps between the three layers if that needs room, and TFs told
   # from genes by a border. The page is 180 mm wide and stays 368 pt high, because Figure S9 with S9B and S9C under
   # it is then 839.5 pt, just inside a 297 mm sheet.
@@ -650,13 +646,12 @@ msp_lipid_validation <- function(panel, io, paths) {
   if (panel %in% c("4G", "S9C")) {
     # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
     # figure's: F = Cyp2d9, G = Cyp2c38. They have parted company from the figure twice. On 24 December
-    # 2026 James moved the Cyp2c38 scatter into Figure 4F and sent the Cyp2d9 scatter to the supplement
-    # ("pls move G to F, and add the Cer22 data as new G"), which is the arrangement of 18 December
+    # 2026 the Cyp2c38 scatter moved into Figure 4F and the Cyp2d9 scatter went to the supplement,
+    # which is the arrangement of 18 December
     # (commit d4553ec) restored: the Cyp2d9 knockdown is null on its own network set -- ULM +0.72,
     # p = 0.47 on the deduplicated lipid panel -- so it earns a supplementary panel and not a main one.
-    # That evening the Cyp2c38 scatter moved on one letter again, to Figure 4G, when James split the
-    # knockdown and the loading into Figures 4E and 4F ("please split E into E+F and renumber
-    # everything accordingly"); the C22:0 ceramide chain-specificity panel
+    # That evening the Cyp2c38 scatter moved on one letter again, to Figure 4G, when the
+    # knockdown and the loading were split into Figures 4E and 4F; the C22:0 ceramide chain-specificity panel
     # (scripts/reports/c22_ceramide_chain_specificity.R) moved with it, to 3H. The map is kept because
     # everything below keys off the data letter, whatever the figure does next.
     letter <- c("4G" = "G", "S9C" = "F")[[panel]]
@@ -730,7 +725,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     stopifnot(abs(check - score) < 1e-8, abs(2 * stats::pt(-abs(check), nrow(points) - 2L) - nominal) < 1e-9)
   }
   points$labelled <- points$lipid %in% labels
-  # James's Mtmr11 display trend follows the capped points. Other display trends
+  # The Mtmr11 display trend follows the capped points. Other display trends
   # follow the original t statistics. The displayed score always comes from upstream.
   points$trend_t <- if (panel == "6F") points$plot_t else points$t
   # First-submission layout: no in-panel title, the coloured gene name opens both two-line axis titles,
@@ -756,8 +751,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     ggplot2::coord_cartesian(xlim = limits[1:2], ylim = limits[3:4], clip = "off") +
   # The x axis names the cohort, not the assay: on 3K and 3L the y axis is also an in vivo
   # measurement (the Cyp2c38 hetKO livers), so "in vivo association" on the x read as if both
-  # axes came from the knockdown mice (James, 25 December 2026: "probably should say FCG
-  # correlation to avoid confusion with Cyp2c38 KO in vivo data"). Every x here is a Pearson r
+  # axes came from the knockdown mice, so the axis says "FCG correlation" instead, to avoid
+  # confusion with the Cyp2c38 KO in vivo data. Every x here is a Pearson r
   # computed in the FCG cohort - 43 mice pooled, 21 female or 22 male for the sex-specific
   # references, and the 22 FCG males for 5F's pericentral reference.
     ggplot2::labs(x = paste0(name, " FCG correlation<br>(Pearson coefficient)"),
@@ -769,17 +764,17 @@ msp_lipid_validation <- function(panel, io, paths) {
   }
   # The four Figure 3 scatters (3G, 3H, 3K and 3L since the split of 24 December 2026) were drawn 59 x 67 mm (167 x 189 pt) and placed at 116.2% in FCGL_Fig3.ai, so none of
   # their type reached the page at the size it was given: the clamped 7 and 8 pt arrived as 8.1 and 9.3 pt,
-  # over the MSP_TEXT_PT ceiling and visibly larger than 3E and 3J beside them, which link at 100% (James,
-  # 24 December 2026, on the four: "help me to fix"). The artboard holds all four in a 194.06 x 219.62 pt
+  # over the MSP_TEXT_PT ceiling and visibly larger than 3E and 3J beside them, which link at 100%.
+  # The artboard holds all four in a 194.06 x 219.62 pt
   # frame, so they are drawn 1.162 x larger, 194 x 220 pt, and a 100% link prints what the clamp promises.
-  # The printed area is unchanged to within half a point; James must set these four links to 100%, and
-  # until he does they will place 16% large.
+  # The printed area is unchanged to within half a point; these four links must be set to 100%, and
+  # until they are they will place 16% large.
   # 5F had the same fault in Figure 5, less of it (24 December 2026). It was drawn 59 x 62 mm
   # (167 x 175 pt) and placed at 106.43% in FCGL_Fig5.ai, which holds it in a 177.744 x 186.259 pt
   # frame, so its 7 pt labels printed at 7.45 pt and its 8 pt axis titles at 8.51 pt - inside the
   # 7-9 pt band, but half a point larger than 5E and 5H beside it, which link at 100%. It is now
   # drawn 178 x 186 pt, the frame it already occupies, so a 100% link prints what the clamp
-  # promises; James must set this link to 100% too, and the printed area then moves by 0.26 pt.
+  # promises; this link must be set to 100% too, and the printed area then moves by 0.26 pt.
   # The Cyp2d9 scatter is a supplementary panel from 24 December 2026. Supplementary figures are
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.

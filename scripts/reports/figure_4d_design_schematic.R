@@ -4,8 +4,8 @@
 #   Rscript scripts/reports/figure_4d_design_schematic.R --output=DIR    # to a scratch directory
 #
 # HISTORY. The panel was first scripted on 24 December 2026 as boxes of text, and withdrawn the same
-# day because James wanted the pictograms: "i will make 3D manually for now so you can see what i want".
-# His version has been in FCGL_Fig3.ai since the evening of that day. This script draws that version
+# day in favour of the pictograms, which were drawn by hand instead.
+# That version has been in FCGL_Fig3.ai since the evening of that day. This script draws it
 # (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA

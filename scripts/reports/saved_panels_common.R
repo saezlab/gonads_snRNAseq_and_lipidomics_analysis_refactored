@@ -89,11 +89,11 @@ msp_format_p <- function(x, digits = 2) formatC(x, digits = digits, format = "g"
 # The curved display gate is the one used by volcano_nice(). The input p or
 # q family stays as saved, including for plots restricted to an assay panel.
 #
-# first_submission draws the volcano as James assembled it under Figures 2B and 2C in FCGL_Fig2.ai: no headroom
+# first_submission draws the volcano as it was assembled under Figures 2B and 2C in FCGL_Fig2.ai: no headroom
 # above the highest point, ticks every five with only nought and the top labelled, the gate solid instead of
 # dashed, larger points on a slightly darker grey, a plain "-log10(p-value)" y title and no legend (the two
 # group names are set beside the x title on the page). It changes nothing for any other panel. placement is the
-# table msp_placed_labels() takes, for a panel whose gene names are set where James set them rather than by
+# table msp_placed_labels() takes, for a panel whose gene names are set at fixed positions rather than by
 # repulsion; without it the names are repelled as before. label_padding is ggrepel's box.padding, raised
 # only by a panel whose repelled names would otherwise collide (Figure S1E); the default changes nothing.
 msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direction = 1,
@@ -123,7 +123,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   # Illustrator also opens plotmath as loose pieces rather than one text object. Neither p nor q is set
   # italic here, because neither 6F nor figure_s1.R italicises it and plain text cannot carry one.
   y_title <- if (probability == "P.Value") "\u2212log10(p)" else "\u2212log10(BH q)"
-  # 2B, 2C and cell_type_pseudobulk_pca keep the wording James set beside the artwork; they are linked into FCGL_Fig2.ai.
+  # 2B, 2C and cell_type_pseudobulk_pca keep the wording used beside the artwork; they are linked into FCGL_Fig2.ai.
   if (first_submission) y_title <- if (probability == "P.Value") "-log10(p-value)" else "-log10(BH q-value)"
   p <- ggplot2::ggplot(data, ggplot2::aes(plot_effect, plot_logp))
   if (curved) {

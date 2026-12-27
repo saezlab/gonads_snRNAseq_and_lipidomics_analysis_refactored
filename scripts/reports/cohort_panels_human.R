@@ -9,9 +9,9 @@ human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_run
 # than round numbers of millimetres. The artwork placed both links above 100% - the cloud (now 2J) at
 # 104.171% and the correlation plot (now 2I) at 102.416% - so a 7 pt label printed at 7.29 and 7.17 pt
 # and a 6.4 pt tick at 6.67 and 6.55 pt,
-# and nothing in either panel was the size this file sets. James, 25 December 2026: "the key is to
-# have >7pt font and sufficient white space between panels", and, asked whether to redraw at slot
-# size or let the artwork scale, "redraw". Each page is therefore drawn at the slot and placed at
+# and nothing in either panel was the size this file sets. Type must print at more than 7 pt with
+# sufficient white space between panels, so the panels are redrawn rather than left to the
+# artwork's scaling. Each page is therefore drawn at the slot and placed at
 # 100%, which GROWS the page (2J from 121 x 175 to 126 x 182 pt, 2I from 114 x 175 to 117 x 179)
 # while the printed panel stays exactly where and how big it was: the type comes down to the size
 # written here and the drawing area gains the difference, so both panels end with more air, not less.
@@ -252,7 +252,7 @@ human_cloud_offset <- function(y, width = .34, bins = 46L) {
   offset
 }
 
-# Figure 2J, from 27 December 2026 (James: "please show individual genes as a cloud of points").
+# Figure 2J shows the individual genes as a cloud of points.
 # The panel used to collapse the genes into one percentage per donor-age group; it now draws the
 # genes themselves. One point is one mouse sex-biased gene (|t| > 5.4 in the mouse gonadal
 # contrast), placed at its human sex t-value re-signed by the direction of its mouse bias, so a
@@ -381,9 +381,8 @@ human_donor_jackknife <- function(bundle, roster, fits, orth, whole, summary) {
   do.call(rbind, out)
 }
 
-# Figure 2I, from 27 December 2026 (James, of the bars this replaces: "please come up with an
-# alternative way of making this important point that shows individual data points and not bars").
-# Each point is one of the human donors, carrying the correlation the cohort gives when that donor
+# Figure 2I replaces a bar chart, so that the same point is made from individual data points
+# rather than bars. Each point is one of the human donors, carrying the correlation the cohort gives when that donor
 # is withheld, and the rule across the panel is the correlation of the whole group. The reading is
 # the one the bars made - the gonadal axis above the chromosomal one, and both higher in the
 # younger donors - with the donor-to-donor spread of each estimate shown rather than hidden, and
@@ -434,7 +433,7 @@ human_correlation_donor_plot <- function(jackknife, summary) {
     # and the axis end.
     # Fixed limits, not an expansion of the drawn range: the key words are data on a continuous x
     # scale, and letting them set the range would pull the two categories together under their names.
-    # James, 27 December 2026: the two tick labels name the sex type in full, each on two lines
+    # The two tick labels name the sex type in full, each on two lines
     # ("Gonadal" / "sex", "Chromosomal" / "sex"), and the axis title "Mouse sex type" goes, because
     # it then only repeats the word already under every tick. The second line costs about 9 pt and
     # the dropped title gives back about the same, so the plotting area is unchanged and the page

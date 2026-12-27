@@ -1,7 +1,7 @@
 """One compound, one row: the duplicate-feature rule shared by every lipidomics intake.
 
-James, 21 December 2026: "i dont want any likely duplicate lipid species anywhere in
-the paper". MS-DIAL can report one compound more than once: as several adducts in one
+No likely duplicate lipid species appear anywhere in the paper. MS-DIAL can report
+one compound more than once: as several adducts in one
 ion mode ([M+H]+ and [M+Na]+), once in each ion mode ([M+CH3COO]- and [M+H]+), and
 under different names (a lyso lipid is "LPC 18:0" in negative mode and "LPC 18:0/0:0"
 in positive; a chain-resolved name in one mode can meet a sum-composition name in the
@@ -54,9 +54,8 @@ never merged: MS-DIAL already aligned them as separate peaks.
 Features are visited from the highest mean QC intensity down; each is kept unless it
 is one compound with a feature already kept, so every compound keeps its most intense
 ion ("keep the higher QC", the facility's own rule) with that ion's values AND its own
-MS-DIAL name. Names are never taken from a merged partner (James, 22 December 2026:
-within an experiment the facility's annotation has priority; this module only
-deduplicates). Between experiments the FCG liver run is the reference (Workflow 50).
+MS-DIAL name. Names are never taken from a merged partner: within an experiment the
+facility's annotation has priority, and this module only deduplicates. Between experiments the FCG liver run is the reference (Workflow 50).
 
 Separate peaks that share one annotation (e.g. n-3 vs n-6 22:5 isomers) fall under
 (1) and keep one row, as before; peaks with different annotations that do not

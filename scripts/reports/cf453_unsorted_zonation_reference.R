@@ -34,9 +34,11 @@ set.seed(123)
 # Inputs and outputs follow Workflow 00G: set FCGL_ROOT to write somewhere other than the shared
 # folder, which a plain run overwrites.
 #   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript scripts/reports/cf453_unsorted_zonation_reference.R
+# CF453_HEP points at the cf453 hepatocyte Seurat object; set it when the sci-seq working
+# folder sits somewhere other than the shared location below.
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
 FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
-cf_file <- file.path(DO_ROOT, "james_misc/xi/cf453_sci/Hep.rds")
+cf_file <- Sys.getenv("CF453_HEP", file.path(DO_ROOT, "james_misc/xi/cf453_sci/Hep.rds"))
 out     <- file.path(FCGL_ROOT, "ploidy_sci/cf453_reference")
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 

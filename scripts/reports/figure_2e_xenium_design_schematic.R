@@ -7,7 +7,7 @@
 # into, and the instrument that read it. It was a hand-made panel with every icon placed as a bitmap
 # until 24 December 2026, so the paper's hard rule applies to it like any other panel: derived from
 # scripts and data here, written to results/figure_panels/, linked into Illustrator and never embedded
-# (James, 23 December 2026). Nothing below is traced or copied from the artwork except geometry.
+# Nothing below is traced or copied from the artwork except geometry.
 #
 # WHAT IS RECOMPUTED. The panel prints no counts, so what the data settle is what is drawn:
 #   the livers       one per core of the microarray, coloured by the core's sex, from the Workflow 10

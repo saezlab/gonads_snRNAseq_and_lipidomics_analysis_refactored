@@ -45,7 +45,7 @@
 #
 # Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
 # copy tracked in this repository, so run this script from the repository root.
-# Until 2026-12-24 it read james_misc/gene_lists/Zonation_Genes.csv under
+# Until 2026-12-24 it read an off-repository copy of the same list under
 # DO_ROOT; the two files are byte-identical.
 #
 # From the score-based section on, the script is standalone (loads its own
@@ -91,7 +91,7 @@ metadata <- readxl::read_xlsx(
 gdx <- import_samples_seurat_raw(
   folder = file.path(DO_ROOT, "processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment"),
   samples = unique(metadata$sample_name),
-  gtf = "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf",
+  gtf = Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf"),
   metadata = metadata %>% dplyr::distinct(sample_name, group)
 )
 
@@ -449,7 +449,7 @@ resume_from_annotated <- TRUE   # reuse out_dir/annotated_8group.rds when presen
 base_dir  <- file.path(FCGL_ROOT, "gdx_sci")
 out_dir   <- file.path(base_dir, "hormone_arms")
 align_dir <- file.path(DO_ROOT, "processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment")
-gtf       <- "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+gtf       <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
 dir.create(out_dir, showWarnings = FALSE)
 stopifnot(dir.exists(align_dir))
 

@@ -13,7 +13,7 @@ from repository_paths import ROOT, panel_formats
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
-# Current renders of the panels James assembles in Illustrator (moved here on 21 December 2026).
+# Current renders of the panels that were assembled in Illustrator (moved here on 21 December 2026).
 SUPERSEDED = "_illustrator_superseded/"
 # Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
 CANDIDATES = "_candidates/"
@@ -103,7 +103,7 @@ def check_main_figure_layout(spec, inventory):
             assert path in inventory and (ROOT / path).is_file(), (
                 "The main-figure layout names a file that is not here", path)
             assert float(row["scale"]) == 1, (
-                "Every main-figure panel goes in at 100% (James, 25 December 2026); artwork_scale "
+                "Every main-figure panel goes in at 100%; artwork_scale "
                 "records what the .ai does", reference)
             left, top = float(row["left_pt"]), float(row["top_pt"])
             right, bottom = left + float(row["width_pt"]), top + float(row["height_pt"])
@@ -154,7 +154,7 @@ def check_canonical_panels(spec, inventory):
     # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) and assembled
     # main figures (scripts/reports/assemble_main_figures.py) are not panels, and neither are candidates:
     # panels offered for a figure the manuscript does not yet carry, which have no manuscript reference
-    # to be indexed against until James takes one up (22 Dec 2026).
+    # to be indexed against until one is taken up.
     actual = {path for path in inventory if path.startswith(CANON + "/")
               and not path.startswith(CANON + "/full_supp_figures/")
               and not path.startswith(CANON + "/full_main_figures/")

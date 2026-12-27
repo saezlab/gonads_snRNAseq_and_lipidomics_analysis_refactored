@@ -7,7 +7,7 @@
 # They are schematics, but a schematic made of text, boxes, arrows and simple icons
 # is exactly what a script can draw, so the paper's hard rule applies to them like any other panel:
 # every panel derived from scripts and data in the repository, linked into Illustrator, never embedded
-# (James, 23 December 2026). Nothing here is traced from artwork; every group, every n and every arm is
+# Nothing here is traced from artwork; every group, every n and every arm is
 # read from the cohort rosters below and asserted before it is drawn.
 #
 #   pnpla3_hetko_design  Pnpla3 heterozygous knockout (hetKO) liver design, read from data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv
@@ -23,7 +23,7 @@
 #
 # 1. No construct diagram in pnpla3_hetko_design: no exons, no loxP sites, no cut sites, no allele name - groups and
 #    read-out only, which is what the Figure 4H pattern shows. The mice are heterozygous knockouts
-#    against controls (James, 24 December 2026), of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
+#    against controls, of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
 #    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 4H
 #    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
 #    (data/metabolomics/pnpla3ko_liver_20250424/README.md).
@@ -45,7 +45,7 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 
 # The paper's female red and male blue (GONADAL_COLORS and ALLOSOME_COLORS carry the same two values
 # under names that do not fit these cohorts: the Pnpla3 mice are ordinary males and females, not Four
-# Core Genotypes). Red and blue are reserved for the sexes (James, 20 December 2026); pnpla3_hetko_design's rows are
+# Core Genotypes). Red and blue are reserved for the sexes; pnpla3_hetko_design's rows are
 # the sexes, so it earns them, and lipid_treatment_design has one sex only and stays greyscale.
 FEMALE <- "#e54141"
 MALE <- "#4173d8"

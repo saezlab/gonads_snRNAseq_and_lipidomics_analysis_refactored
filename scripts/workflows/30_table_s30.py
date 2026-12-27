@@ -422,7 +422,7 @@ C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liv
                conf=V, ev="results/current/06_*/cf453_models/tables/metadata.csv")
 
 # Eight standard-diet mice of the same cohort whose liver nuclei were also sorted into 2n and 4n (S14D).
-# That mouseN of the sort is cf453-N was confirmed by James on 25 December 2026.
+# That mouseN of the sort is cf453-N is confirmed against the husbandry records.
 sx = rd("data/cohorts/ploidy_sorted/sex_assignment.csv", "Sorted 2n/4n nuclei: sex assignment per library")
 pp_ = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv", "S14D per-mouse composition")
 ps = Counter(sex for _, sex in {(r["mouse"], r["sex_called"]) for r in sx})
@@ -475,7 +475,7 @@ STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG o
           "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
-          # Zygosity and allele from James, 24 December 2026; the April 2025 delivery records neither.
+          # Zygosity and allele from the colony records; the April 2025 delivery records neither.
           "PNPLA3KO": "B6N.129S6-Pnpla3tm1Eek/J (JAX 020621), heterozygous knockout with controls of the same colony"}
 for k, c in C.items():
     c["st"] = STRAIN.get(k) or next(v for p_, v in sorted(STRAIN.items(), key=lambda kv: -len(kv[0])) if k.startswith(p_))

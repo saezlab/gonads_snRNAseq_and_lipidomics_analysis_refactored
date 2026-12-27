@@ -7,16 +7,15 @@
 # two read-outs beside it, and a schematic made of boxes, text, arrows and the paper's own liver icon is
 # exactly what a script can draw, so the paper's hard rule applies to it like any other panel: derived
 # from scripts and data here, written to results/figure_panels/, linked into Illustrator and never
-# embedded (James, 23 December 2026). Nothing below is traced from the artwork except geometry; the four
+# embedded. Nothing below is traced from the artwork except geometry; the four
 # group sizes are recomputed on every run and asserted before they are drawn.
 #
 #   8 / 8 / 7 / 9 mice   F-Ctrl, F-KO, M-Ctrl, M-KO, counted from the CSB327 delivery rosters of both
 #                        read-outs, which have to agree mouse for mouse before anything is drawn
 #
-# The artwork printed no n at all: it showed four livers labelled +/+ and +/-. James, 24 December 2026:
-# "3H: get rid of the n numbers, move the livers down slightly to make space for the genotype symbols
-# [the panel was Figure 4H when he wrote that; it is 3I since the split of Figure 4E on 24 December]
-# which should stay", so the panel is back to the artwork's four labelled livers. The counts are still
+# The artwork printed no n at all: it showed four livers labelled +/+ and +/-. The n numbers are
+# dropped and the livers moved down slightly to make space for the genotype symbols, which stay,
+# so the panel is back to the artwork's four labelled livers. The counts are still
 # recomputed and asserted on every run, and are kept in the panel's source data; they are simply not
 # drawn, and the legend is where they belong. What was the one
 # thing the panel was missing and the one thing the repository can supply, so each cell now carries its
@@ -29,7 +28,7 @@
 # TYPE SIZE, and why the panel does NOT grow. Unlike Figures 1I and 2H, nothing here is set under the
 # paper's floor: the title is 9 pt, the read-out words 8 pt and the genotype labels 7 pt, and MSP_TEXT_PT
 # is c(7, 9). The schematic is therefore drawn at the artwork's own size, the link page keeps the
-# artwork's coordinates and James places it at 100% without resizing anything.
+# artwork's coordinates and it is placed at 100% without resizing anything.
 #
 # THE INSTRUMENT PICTURES ARE DRAWN HERE. Two instrument photographs sit beside the read-out words, one
 # above "lipidomics" and one below "proteomics". They are pictures of particular machines that no script
@@ -41,7 +40,7 @@
 # page is still transparent, but nothing of the panel depends on that any more, and the panel letter is
 # now the only manual part of Figure 4I.
 #
-# TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported to James on 24 December 2026:
+# TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported:
 #   1. The livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the
 #      genotype label, which puts them 3.32 pt lower than when the n line was drawn. Nothing else moves.
 #   2. "proteomics" sits 1.663 pt below its arrow tip, the offset the artwork gives "lipidomics". In the
@@ -71,18 +70,18 @@ FIG3I_HEAD_PT <- 2.99           # arrowhead side, from the head corners in FCGL_
 FIG3I_PAGE <- c(41, 477.8, 132, 68)
 
 # The two instrument photographs: the mass spectrometer over "lipidomics" and the proteomics instrument under
-# "proteomics" (James, 25 December 2026: "plenty of space in I. you can put the lipidomics instrument above the
-# lipidomics and the proteomics one below", "same size as in D"). The crops in data/artwork/instruments/ were cut
-# from James's own artwork at 1200 dpi with transparency (pdftocairo -png -transp), so they carry no background.
+# "proteomics": there is room in I for the lipidomics instrument above the word and the proteomics one below,
+# both at panel D's size. The crops in data/artwork/instruments/ were cut
+# from that artwork at 1200 dpi with transparency (pdftocairo -png -transp), so they carry no background.
 #
-# SIZE is taken from panel D, which James draws by hand, rather than from the positions these two held in the old
+# SIZE is taken from panel D, which is drawn by hand, rather than from the positions these two held in the old
 # Figure 3 artwork. Measured off FCGL_Fig3.ai, D's mass spectrometer is 21.60 x 15.72 pt and its sequencer
 # 15.96 x 16.68 pt; the lipidomics crop was already 21.96 x 16.20, so it is set to D's spectrometer exactly, and
 # the proteomics crop is scaled to D's instrument height at its own aspect ratio. In the old artwork the
 # proteomics instrument ran to y 550.4, four and a half points BELOW this panel's page, which is why it could
 # never simply be copied across: it was drawn free of the link, and reproducing it in place would have forced the
-# page taller and cost James a re-placement.
-FIG3I_D_INSTRUMENT_H <- 16.68   # the height of panel D's instruments, the size James asked these to match
+# page taller and forced a re-placement.
+FIG3I_D_INSTRUMENT_H <- 16.68   # the height of panel D's instruments, the size these must match
 FIG3I_PICTURE_GAP <- 1.5        # between the picture and the cap or descender of its word
 FIG3I_PICTURES <- local({
   size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
@@ -223,14 +222,13 @@ fig3h_panel <- function(design) {
     list(msp_arrow_pt(label$x, label$y, label$xend, label$yend, FIG3I_ARROW_PT, FIG3I_HEAD_PT),
       msp_text_pt(FIG3I_LABEL_X, label$baseline, label$readout, FIG3I_READOUT_PT, hjust = 0)),
     # The two instrument photographs, at the positions they occupy on the artboard. They used to be left to
-    # Illustrator and the page was kept transparent so they showed through the link, which cost James both of
-    # them the moment he deleted the artwork under the panel (25 December 2026: "can you please add the
-    # lipidomics and proteomics cartoons that used to be in panel I"). They are drawings of particular machines
-    # that no script or data here can produce, so they are cropped out of his own artwork rather than redrawn.
+    # Illustrator and the page was kept transparent so they showed through the link, which lost both of
+    # them the moment the artwork under the panel was deleted. They are drawings of particular machines
+    # that no script or data here can produce, so they are cropped out of that artwork rather than redrawn.
     lapply(seq_len(nrow(picture)), function(i)
       msp_picture_pt(file.path("data/artwork/instruments", picture$file[i]),
         picture$x[i], picture$y[i], picture$width[i], picture$height[i])))
-  # Transparent, so that the panel letter and anything else James keeps in Illustrator still shows through.
+  # Transparent, so that the panel letter and anything else kept in Illustrator still shows through.
   msp_artboard_panel(layers, list(groups = design, cells = cell[c("group", "mice", "liver_y")]),
     FIG3I_PAGE, bg = "transparent")
 }

@@ -24,8 +24,8 @@
 #      zonation-biased transcriptional specialization" is untested.
 #   4. Do the hormones induce the gonadal sex-biased REGULATORY PROGRAMME of
 #      Figures 2-3 (MOFA Factor 1 hepatocyte weights and decoupleR TF activity),
-#      and is that induction zone-specific? Asked by James on 17 December 2026
-#      to decide whether the result belongs with Figure 3 or Figure 5. It is
+#      and is that induction zone-specific? Asked in order to decide whether
+#      the result belongs with Figure 3 or Figure 5. It is
 #      scored on the whole-hepatocyte profiles and again within each zone.
 #
 # Inputs are tracked: the two counts-only transports exported by

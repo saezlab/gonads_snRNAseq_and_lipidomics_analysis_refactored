@@ -7,7 +7,7 @@
 # four boxes of text joined by three arrows, on exactly the same grid. Every number in it comes from
 # this repository, so the paper's hard rule applies to it like any other panel: derived from scripts
 # and data here, written to results/figure_panels/, linked into Illustrator and never embedded
-# (James, 23 December 2026). Nothing below is traced or copied from the artwork except geometry; the
+# Nothing below is traced or copied from the artwork except geometry; the
 # six numbers are recomputed on every run and asserted before they are drawn.
 #
 #   43 mice, 280,620 hepatocyte nuclei   the FCG sci-RNA-seq hepatocytes, counted from the tracked
@@ -22,20 +22,20 @@
 # ONE NUMBER TO WATCH. "matched on 12,421 orthologs" is the <=50 y run's matched-gene count. The >50 y
 # run of the same table matches 12,234 pairs and the all-ages run 12,289, so the one number the box
 # prints does not cover both comparisons it sits above. The script recomputes and asserts the <=50 y
-# value, because that is what the artwork printed; if James wants the box to describe both bands, the
-# label is the thing to change, not the source.
+# value, because that is what the artwork printed; to make the box describe both bands, change the
+# label, not the source.
 #
 # GEOMETRY, measured from FCGL_Fig2.ai (24 December 2026). The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own: boxes 90 pt wide on a centre line at
 # x = 61.5106, box tops at y = 589.7192, 629.6841, 671.8482 and 703.3132 from the top of the artboard,
 # three 0.8 pt grey arrows on the centre line between them, and 0.2 pt rounded box rules. Box sizes,
 # corner radii, arrow positions and the heading baselines are the same numbers as Figure 1I's, to
-# four decimal places: James built the two schematics from one template and moved the copy sideways.
+# four decimal places: the two schematics were built from one template and the copy moved sideways.
 # Every measurement is kept below and placed in absolute points, as the hard rule for redrawing
-# James's artwork requires; hard-coded coordinates are correct here, not a smell.
+# that artwork requires; hard-coded coordinates are correct here, not a smell.
 #
-# LINE SPACING, changed on James's instruction (24 December 2026): "in 1I and 2H please make the text
-# within each box formatted/spaced the same way.. the third box has bigger gaps between lines". The
+# LINE SPACING is regularised, so that the text within each box of 1I and 2H is spaced the same way;
+# the artwork left the third box with bigger gaps between lines. The
 # artwork's gaps are irregular -- 5.892 pt under a bold heading and 5.202 pt elsewhere in boxes 1 and
 # 4, but 5.512 and 5.660 pt in box 2 and 7.200 pt in box 3. fig2h_regular_baselines() imposes the two
 # dominant values on every box and then slides each box's block back so that the midpoint between its
@@ -46,8 +46,8 @@
 # msp_type_rules() clamps every panel's type into it, so a 6 pt layer would reach the page at 7 pt and
 # overrun boxes drawn for 6 pt text. The whole schematic is therefore drawn at FIG2H_SCALE = 7/6:
 # every length, gap and radius keeps its proportion and the panel reads exactly as it was, one size
-# larger. The link page goes from 95 x 142 pt to 109 x 163 pt, so James has to reposition it once.
-# James places the 1I link at 92% in Illustrator and wants 2H to match; that 92% belongs in the
+# larger. The link page goes from 95 x 142 pt to 109 x 163 pt, so the link must be repositioned once.
+# The 1I link is placed at 92% in Illustrator and 2H is meant to match; that 92% belongs in the
 # artwork and not here, because 7 pt x 0.92 is 6.44 pt and msp_type_rules() would clamp it straight
 # back to 7. The panel letter H stays in Illustrator, above the page.
 
@@ -218,7 +218,7 @@ FIG2H_BOXES <- data.frame(top = c(0, 39.9649, 82.1290, 113.5940),
   height = c(29.2, 30.835, 20.659, 22.672), ry = c(1.574, 1.852, 1.913, 1.614), rx = 2.836)
 FIG2H_ARROWS <- data.frame(from = c(33.2961, 74.4608, 106.9256), to = c(36.8708, 78.0356, 110.5003))
 
-# The baselines as FCGL_Fig2.ai set them, before James's spacing rule. They are kept here rather than
+# The baselines as FCGL_Fig2.ai set them, before the spacing rule above. They are kept here rather than
 # the regularised values so that each can still be compared with the artwork, and so that the rule
 # below is visible as a rule. face is the artwork's: TT0 is Arial-BoldMT, TT1 ArialMT, TT6 Arial-Italic.
 FIG2H_LINES <- data.frame(
@@ -230,15 +230,15 @@ FIG2H_LINES <- data.frame(
     "human_donors", "human_nuclei", "match_statistic", "match_orthologs", "contrast_head",
     "contrast_gonadal", "contrast_age"), stringsAsFactors = FALSE)
 
-# James's rule, 24 December 2026: within a box the gap from a bold heading to the next line is
+# The spacing rule: within a box the gap from a bold heading to the next line is
 # FIG2H_HEAD_GAP and every other line-to-line gap is FIG2H_LINE_GAP, these being the two gaps the
 # regular boxes of the artwork already use. The block is then re-centred on the midpoint the box is
 # given below, so each box keeps the vertical position it was drawn in.
 FIG2H_HEAD_GAP <- 5.892
 FIG2H_LINE_GAP <- 5.202
 
-# The midpoint each box's regularised block is centred on. James, 24 December 2026: "please format 2H
-# the same as 1I". Three of the four are the midpoint between that box's own first and last artwork
+# The midpoint each box's regularised block is centred on, 2H being formatted the same as 1I.
+# Three of the four are the midpoint between that box's own first and last artwork
 # baseline, which is also what Figure 1I uses; box 3 is Figure 1I's midpoint rather than 2H's own,
 # because FCGL_Fig2.ai drew that one block a point higher in an otherwise identical box (same top,
 # same height) and the two panels sit side by side in the paper. It moves box 3 down 1.0001 pt.

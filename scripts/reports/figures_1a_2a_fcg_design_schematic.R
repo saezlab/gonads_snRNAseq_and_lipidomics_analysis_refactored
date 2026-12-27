@@ -15,7 +15,7 @@
 # Both were hand-made panels until 24 December 2026, with the livers, the instrument and the
 # sci-RNA-seq thumbnail placed as bitmaps, so the paper's hard rule applies to them like any other
 # panel: derived from scripts and data here, written to results/figure_panels/, linked into
-# Illustrator and never embedded (James, 23 December 2026). Nothing below is traced or copied from the
+# Illustrator and never embedded. Nothing below is traced or copied from the
 # artwork except geometry.
 #
 # WHAT THE PANEL ASSERTS. It prints no counts, so what is recomputed is the design itself:
@@ -32,8 +32,8 @@
 #
 # THE sci-RNA-SEQ THUMBNAIL. The artwork placed a bitmap of the nucleus UMAP, and until 25 December
 # 2026 this script drew five discs at the cluster centres instead, because the per-nucleus coordinates
-# lived only in a Workflow 00b run. James asked three times for the real embedding ("ok i am sick of
-# asking for the umaps"), so the coordinates of the 43 FCG mice were cut out of that run into
+# lived only in a Workflow 00b run. The panel now draws the real embedding, so the coordinates of
+# the 43 FCG mice were cut out of that run into
 # data/cohorts/fcg/umap_coordinates.csv.gz - cell, mouse, cell type and the two UMAP axes, the columns
 # Figure S3F plots - and the thumbnail is now that scatter, drawn exactly as Figure 7A draws the
 # chronic Western diet embedding: rendered to a raster here from the tracked coordinates rather than
@@ -91,7 +91,7 @@ FCG_TITLE_PT <- 9               # "Four Core Genotypes", bold, Figure 1A only
 # unless the size is mapped rather than set, which is the escape it documents ("mapped sizes are left
 # to the producer"); fcg_text() maps it, so the superscript reaches the page at the size set here.
 # This is the only type in the three design schematics outside the 7-9 pt range, and it is a
-# superscript taken over from James's artwork, like the 5 pt "CV" of Figure 5A.
+# superscript taken over from the artwork, like the 5 pt "CV" of Figure 5A.
 FCG_SUPER_PT <- 5.302
 FCG_SUPER_RISE <- 2.664         # how far the superscript's baseline sits above the line's
 FCG_RULE_PT <- .5               # box rules, measured in both files

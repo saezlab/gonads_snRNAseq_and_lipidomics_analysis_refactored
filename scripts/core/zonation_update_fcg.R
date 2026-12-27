@@ -672,7 +672,7 @@ zmu_replay_old_threshold <- function(output_root) {
   # Section 11 carries the engine's FCG05_ZONATION_THRESHOLD override, which defaults to 4.4 since
   # f70abaf8. Left in place it forces optimal_threshold to 4.4, so the check below -- that replaying
   # this section reproduces the archived argmax -- would hold by construction rather than by
-  # agreement. The replay takes the maximum, as it did before that commit (James, 22 Dec 2026).
+  # agreement. The replay takes the maximum, as it did before that commit.
   previous<-Sys.getenv("FCG05_ZONATION_THRESHOLD",unset=NA_character_)
   Sys.setenv(FCG05_ZONATION_THRESHOLD="argmax")
   on.exit(if(is.na(previous))Sys.unsetenv("FCG05_ZONATION_THRESHOLD") else

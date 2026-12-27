@@ -1,8 +1,8 @@
 # The study-design icons of the paper: the mouse liver, the LC-MS instrument and the Xenium analyser.
 #
 # These outlines were written for Figure 7A (scripts/reports/cf453_study_design_panel.R, 20 December
-# 2026), which redrew the liver and the instrument of Figure 1A from the bitmap icons James had placed
-# there. On 24 December 2026 Figures 1A, 2A and 2E stopped being hand-made panels, so the same two
+# 2026), which redrew the liver and the instrument of Figure 1A from the bitmap icons placed
+# there in the artwork. On 24 December 2026 Figures 1A, 2A and 2E stopped being hand-made panels, so the same two
 # icons are now wanted in three scripts and they live here, defined once. Figure 7A keeps its own
 # droplets and its own layout; only the shapes and the instrument moved.
 #

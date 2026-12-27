@@ -20,7 +20,7 @@ repo PDF -> Dropbox PNG -> Doc with one authority at each step.
 
 THE EXPORT SETTINGS -- measured, not chosen
 -------------------------------------------
-The 26 PNGs James exported by hand are a single convention, and it is exactly
+The 26 PNGs exported by hand follow a single convention, and it is exactly
 poppler's ``pdftoppm -png -r 200 -singlefile``:
 
     1700 px wide (612 pt page at 200 dpi), 8-bit RGB, no alpha, no interlace,
@@ -29,7 +29,7 @@ poppler's ``pdftoppm -png -r 200 -singlefile``:
 Measured 25 December 2026 against all 26 files in Dropbox: re-rendering the
 committed PDFs with that one command reproduced 23 of them byte for byte,
 sha256 for sha256. The three that differed (S8, S10, S14) differed because the
-*PDF* had been rebuilt since James last exported, which is the staleness this
+*PDF* had been rebuilt since the last hand export, which is the staleness this
 tool exists to find. So the settings are not a guess and the tool is not
 allowed to drift from them: if a render stops matching, suspect the renderer,
 not the convention.
@@ -73,7 +73,7 @@ from refresh_doc_figures import (
 )
 
 SUPP_PDF_DIR = ROOT / "results" / "figure_panels" / "full_supp_figures"
-# script_png, not supp_png: James folded the two folders into one on
+# script_png, not supp_png: the two folders were folded into one on
 # 25 December 2026, so every PNG the Doc shows is in one place and its
 # name says which figure it is.
 SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
@@ -397,7 +397,7 @@ def cmd_publish(args) -> int:
               f"to {SUPP_DROPBOX_DIR}:")
         for row in needs:
             print(f"  {row['name']}  ({row['state'].lower()})")
-        print("\nRe-run with --yes to upload. Writing to James's Dropbox is his call.")
+        print("\nRe-run with --yes to upload. Writing to the shared Dropbox is a deliberate step.")
         return 0
     uploaded, failed = [], []
     for row in needs:

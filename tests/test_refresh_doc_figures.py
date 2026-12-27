@@ -99,10 +99,10 @@ class FigureNames(unittest.TestCase):
     def test_each_figure_knows_its_own_file_and_folder(self):
         self.assertEqual(refresh.png_name("3"), "FCGL_Fig3.png")
         self.assertEqual(refresh.png_name("S14"), "FigureS14.png")
-        # A main figure comes from the repository's own assembly by default. James emptied the
-        # top of the Figures folder on 25 December 2026, so DROPBOX_DIR itself is never a source.
+        # A main figure comes from the repository's own assembly by default. The top of the
+        # Figures folder was emptied on 25 December 2026, so DROPBOX_DIR itself is never a source.
         self.assertEqual(refresh.dropbox_dir("3"), f"{refresh.DROPBOX_DIR}/script_png")
-        # And a supplementary figure comes out of the same folder: James folded supp_png into
+        # And a supplementary figure comes out of the same folder: supp_png was folded into
         # script_png later that day, so all PNGs sit together under names of their own.
         self.assertEqual(refresh.dropbox_dir("S14"), f"{refresh.DROPBOX_DIR}/script_png")
 
@@ -252,7 +252,7 @@ class TheSupplementaryExport(unittest.TestCase):
         self.assertEqual(612 * publish.RENDER_DPI / 72, 1700)
 
     def test_it_can_only_write_to_script_png(self):
-        # supp_png until 25 December 2026, when James folded it into script_png. The guard in
+        # supp_png until 25 December 2026, when it was folded into script_png. The guard in
         # cmd_publish matches this, so a mistyped constant stops the tool rather than scattering
         # PNGs through the Figures folder - or into graveyard/, where the archived artwork is.
         self.assertTrue(publish.SUPP_DROPBOX_DIR.endswith("/script_png"))

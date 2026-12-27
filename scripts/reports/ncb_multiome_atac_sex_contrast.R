@@ -13,7 +13,7 @@
 # ageing", Nat Cell Biol (2026), doi:10.1038/s41556-026-02138-w, CC BY 4.0. GEO GSE328206.
 # Only the YOUNG group is used - 3 months, n = 4 per sex, C57BL/6JN, one batch - to match our
 # 12-week cohorts, exactly as in scripts/reports/ncb_young_multiome_crossval.R. The ageing arm
-# is out of scope (James, 21 Dec 2026).
+# is out of scope.
 #
 # THE LIMIT THAT MATTERS, and it is the same one as for the RNA arm: their mice are gonadally
 # intact, so their male-versus-female contrast mixes gonadal and chromosomal sex. In wild-type

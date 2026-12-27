@@ -1,26 +1,21 @@
 # Loading of the applied ceramides in the CSB335 primary-hepatocyte treatment, per well.
 #
-# Added 24 December 2026 for the right-hand half of Figure 4E (James: "we can get rid of teh
-# Cyp2d9 from E as well, to make space for a new panel to the right, with Cer22 loading"), and
-# its own panel, Figure 4F, from the evening of the same day ("please split E into E+F and
-# renumber everything accordingly"). Figure 4D describes two perturbations, an siRNA transfection
+# Added for the right-hand half of Figure 4E, in the space freed by dropping Cyp2d9 from E, and
+# then split out into its own panel, Figure 4F. Figure 4D describes two perturbations, an siRNA transfection
 # and a lipid treatment, and Figures 4E and 4F show that each one landed: the knockdown took the
 # transcript down, and the applied ceramide went in.
 #
 # From 25 December 2026 the panel shows the WHOLE applied ceramide ladder rather than the C22:0
-# arm alone (James: "3F changed to show abundance of all the Cers and not just one, one trace per
-# lipid species connecting control and +Cer", then "sorry i wasnt clear, i meant all the Cers that
-# I treated cells with"). Four ceramides were applied - C16:0, C18:0, C22:0 and C24:1 - so the
+# arm alone: one trace per applied lipid species, connecting control and +Cer. Four ceramides
+# were applied - C16:0, C18:0, C22:0 and C24:1 - so the
 # panel carries four traces, each running from the vehicle wells to that ceramide's own arm. It
 # therefore says two things where it used to say one: every ceramide of the ladder was delivered,
 # and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against
 # C22:0's 23.8-fold and changed no gene; C22:0 changed 1,726.
 #
-# From the evening of 25 December 2026 the eight wells of each trace are summarised by an error
-# band rather than drawn as eight points (James: "for 3F instead of individual replicates can you
-# pls show error bands behind the traces"), and the y-axis title says in plain words what it
-# measures and that it is a log scale (James: "please change the Y axis of 3F to something
-# understandable - is it log scale? also %? simpler pls").
+# The eight wells of each trace are summarised by an error band behind the trace rather than
+# drawn as eight points, and the y-axis title says in plain words what it measures and that it
+# is a log scale.
 #
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well), the saved
@@ -30,7 +25,7 @@
 
 # The species each arm applies, by the canonical name applied_species_uptake.csv records, so a
 # mislabelled arm fails here instead of being confirmed. The applied sphingomyelin and LPS arms of
-# the same experiment are deliberately absent: James asked for the ceramides.
+# the same experiment are deliberately absent: this panel is about the ceramides.
 LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0)",
   "C22-Cer" = "Cer(18:1;O2/22:0)", "C24-Cer" = "Cer(18:1;O2/24:1)")
 
@@ -43,15 +38,15 @@ LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulator
 # Figure 4F is drawn at the size of the slot it occupies, so that it goes in at 100% and its type
 # prints at the size it is set in. FCGL_Fig3.ai scaled this link to 94.8628%
 # (results/figure_panels/main_figure_layout.csv, measured 25 December 2026), which printed 7 pt
-# type at 6.64 pt and broke James's rule of 25 December 2026, "the key is to have >7pt font and
-# sufficient white space between panels". The slot is therefore 98 x 119 pt at 94.8628% =
+# type at 6.64 pt and broke the rule that type must print at more than 7 pt with sufficient
+# white space between panels. The slot is therefore 98 x 119 pt at 94.8628% =
 # 92.9655 x 112.8867 pt, and the page is that rounded to the nearest point, 93 x 113 pt: cairo_pdf
 # writes a whole number of points, so 0.0345 pt of width and 0.1133 pt of height - a fifth of a
 # printer's dot - is the closest the page can come to the slot. The panel's printed footprint on
 # the artboard is unchanged, 93 pt against the 92.97 pt the scaled link gave it; what changes is
 # what that footprint is spent on. The type is unchanged on the page and so gains 5.4% in print,
 # 6.64 -> 7 pt and 7.59 -> 8 pt, and the plot area gives up the same 5.1% to pay for it. Most of
-# the extra width James asked for this morning ("can you pls make 3F 15% wider") survives: the page
+# the extra width added when the panel was widened by 15% survives: the page
 # is 5.1% narrower than the 34.6 mm it was drawn on and still 9.4% wider than the 30 mm page of
 # 18 December 2026. Type, line weights and the label margin are unchanged.
 LOADING_PAGE_WIDTH_MM <- 32.81   # 93.0047 pt -> a 93 pt page
@@ -101,8 +96,8 @@ loading_spread <- function(y, gap) {
 # Figure 4F. One trace per applied ceramide, from the four vehicle wells to the four wells of that
 # ceramide's own arm, each trace on a band of its own 95% confidence interval.
 #
-# The y axis is log10 abundance as a percentage of the total ion current. "Abundance" is what James
-# asked for, so the panel plots the measurement rather than a fold change, but it cannot be linear:
+# The y axis is log10 abundance as a percentage of the total ion current: the panel plots the
+# measurement rather than a fold change, but it cannot be linear:
 # the four vehicle levels run from 0.063% to 0.96% of the TIC and the loaded C22:0 reaches 9.2%, so
 # on a linear axis all four controls lie in the bottom tenth of the page and the ladder reads as
 # four lines rising out of the axis. Worse, a linear axis encodes the DIFFERENCE rather than the
@@ -137,8 +132,8 @@ loading_spread <- function(y, gap) {
 # where each ceramide starts, which is how the panel shows C18:0 climbing furthest from the lowest
 # base. Abundance keeps both statements; fold change keeps one.
 #
-# Colour is each chain's own sex bias in the FCG liver lipidome (James, 25 December 2026: "with
-# black axis title and lines blue/red according to sex bias"), in the paper's gonadal palette and
+# Colour is each chain's own sex bias in the FCG liver lipidome - black axis title, lines blue or
+# red according to sex bias - in the paper's gonadal palette and
 # no other colour: C22:0 blue because its chain is male-biased (median t +4.93 over 23 species),
 # C16:0, C18:0 and C24:1 red because theirs are female-biased (-7.21, -16.34, -3.92). The single
 # blue trace is the arm that changed 1,726 genes and the steepest red one is C18:0, the most
@@ -186,7 +181,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
     well$species <- unname(arms[i])
     # "Ctrl" and "+Cer" are Figure 4E's own group names, kept from the box panel this replaces:
     # "+Cer" names a manipulation as "KD" does, where a bare "Cer" would name a lipid class
-    # (James, 25 December 2026: "come up with a better Cer group name than Cer... analogous to KD").
+    # naming the manipulation, analogous to "KD".
     well$group <- factor(ifelse(well$treatment == "VO", "Ctrl", label), levels = c("Ctrl", label))
     well
   }))
@@ -283,8 +278,8 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
       colour = unname(colours[chain_label]), family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_fill_manual(values = tint, guide = "none") +
-    # James, 25 Dec 2026: "more space to the left of the Ctrl and less to the right of Cer. Its ok
-    # if the 4x C labels hang over the end of the X axis." The axis therefore stops just past the
+    # More space to the left of Ctrl and less to the right of Cer; the four chain labels may hang
+    # over the end of the x axis. The axis therefore stops just past the
     # treated group instead of carrying the labels inside it, and the room the labels need is taken
     # out of the right plot margin below, so they overhang the axis line but stay on the page.
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = c(.45, .30))) +

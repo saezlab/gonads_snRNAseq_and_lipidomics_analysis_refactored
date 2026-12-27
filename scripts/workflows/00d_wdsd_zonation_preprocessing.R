@@ -62,7 +62,7 @@
 #
 # Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
 # copy tracked in this repository, so run this script from the repository root.
-# Until 2026-12-24 it read james_misc/gene_lists/Zonation_Genes.csv under
+# Until 2026-12-24 it read an off-repository copy of the same list under
 # DO_ROOT; the two files are byte-identical.
 #
 # Standalone: loads its own packages.

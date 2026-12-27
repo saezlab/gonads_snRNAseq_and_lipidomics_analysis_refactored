@@ -5,7 +5,7 @@ moon_ms_display_nodes <- function(replays, network, lipids, assert_display_set =
   # The node set is the fit's own, as the edge set now is: every node an edge of this panel
   # reaches, and nothing else. Enzyme reaction instances are collapsed into their catalyst-to-lipid
   # edges and so are never drawn. Cebpb is the one unscored literature extension and is the only
-  # node the fit does not score (James, 22 Dec 2026).
+  # node the fit does not score.
   literature <- paste0("Gene__", "Cebpb")
   drawn_ids <- unique(c(network$edges$source, network$edges$target))
   a6_all <- replays[["6"]]$nodes
@@ -258,7 +258,7 @@ moon_ms_grid_plot <- function(grid) {
       ## 182) fill their tiles edge to edge and touch the cell borders. Every
       ## selected cutoff cell, and every cell in the three other metrics, is
       ## clear. Leave the type size; narrow the tiles or drop the leading digit
-      ## if James wants it clean.
+      ## if a cleaner tile is wanted.
       size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::geom_point(data = all[all$route_retained_all_three_PA, ], ggplot2::aes(colour = text),
       position = ggplot2::position_nudge(x = .33, y = .32), size = .34) +

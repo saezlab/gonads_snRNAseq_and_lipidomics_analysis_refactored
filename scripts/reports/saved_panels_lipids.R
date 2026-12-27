@@ -3,9 +3,8 @@
 #
 # Figures 1B, 1C and 1D are drawn here exactly as scripts/figures/figure_1.R draws them. Until
 # 23 December 2026 the two scripts drew them differently, and it was figure_1.R's versions that
-# were committed to results/figure_panels/Figure1/ and linked, at 100%, into FCGL_Fig1.ai. James
-# confirmed on 23 December that the page sizes now in the artwork are the ones he wants, so those
-# versions are the canonical ones and this route reproduces them: same page, same layout, same
+# were committed to results/figure_panels/Figure1/ and linked, at 100%, into FCGL_Fig1.ai. The page
+# sizes now in the artwork are the intended ones, so those versions are the canonical ones and this route reproduces them: same page, same layout, same
 # numbers. The page sizes below are figure_1.R's inch sizes written in mm (2.15 x 2.05, 2.45 x 2.65
 # and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
 # The supplementary panels that share these readers (S1A, S1D) keep their own layouts.
@@ -19,8 +18,8 @@ FIG1D_PAGE_MM <- c(59.69, 173.99)  # 2.35 x 6.85 in
 # ceiling - the last panel in the paper outside the 7-9 pt band - and the 0.2 pt axes at 0.217 pt,
 # while 1B and 1C beside it print what they are given. So 1D is drawn 1.085 x larger, the area it
 # already occupies, and a 100% link prints what the clamp promises. The printed area is unchanged to
-# within half a point (183 x 535 pt drawn against the 183.36 x 534.89 placed). James must set this
-# one link to 100%; until he does it will place 8.5% large. This is the only panel of Figure 1 whose
+# within half a point (183 x 535 pt drawn against the 183.36 x 534.89 placed). This one link must be
+# set to 100%; until it is, it will place 8.5% large. This is the only panel of Figure 1 whose
 # page moves, so it is the only relink.
 FIG1D_LINK_SCALE <- 1.085
 
@@ -121,7 +120,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   # Figure 1C, as figure_1.R draws it. The six labelled lipids are placed by msp_place_labels(), so
   # that no label or leader touches a point, another label or the panel edge; the leader directions
   # keep the ovary labels in the upper half and the testis labels in the lower half, which is what
-  # stops the two colours reaching across each other (James, 23 December 2026). The r value sits in
+  # stops the two colours reaching across each other. The r value sits in
   # the empty top-right corner - the correlation is negative, so no point is there - on its own: with
   # one series and one line a leader would only cross the white space it was moved into.
   r <- stats::cor(d$fcgl, d$gdx_t)
@@ -135,7 +134,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     ggplot2::geom_point(ggplot2::aes(colour = group), size = .75, shape = 16) +
     ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
       fill = "grey50", alpha = .5) +
-    # trendline at the axis weight (James, 23 December 2026); a data line, so it is set in exact
+    # trendline at the axis weight; a data line, so it is set in exact
     # printed points rather than through the type rules' own conversion
     ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, colour = "black",
       linewidth = msp_linewidth(MSP_AXIS_PT)) +
@@ -221,7 +220,7 @@ msp_lipid_class_strip <- function(io, paths) {
       axis.text.x = ggplot2::element_text(size = 7.5, colour = "black"),
       axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
         halign = .5, lineheight = 1.2),
-      # 0.2 pt axes, as 1B and 1C (James, 23 December 2026). The dashed zero line is data, not
+      # 0.2 pt axes, as 1B and 1C. The dashed zero line is data, not
       # furniture, so it keeps its own weight.
       axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
       axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
@@ -264,7 +263,7 @@ msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
           # A guide's own theme is not reached by msp_type_rules(), which clamps theme text into
           # MSP_TEXT_PT: plot_theme() cannot see it, so these two sizes have to honour the floor
           # themselves. They were 6.5 and 6 pt, the only type in Figure 1 below the 7 pt rule
-          # (James, 24 December 2026: "1E - 7 pt pls"). The bar keeps its printed size: it was
+          # and are now set at 7 pt. The bar keeps its printed size: it was
           # 13 x 2.4 mm on a page placed at 90%, so 11.7 x 2.16 mm on a page placed at 100%.
           ggplot2::guide_colourbar(display = "rectangles", position = "inside", barheight = grid::unit(11.7, "mm"),
             barwidth = grid::unit(2.16, "mm"), theme = ggplot2::theme(
@@ -277,7 +276,7 @@ msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
     # 53 x 44 mm drawn, placed at 90% in FCGL_Fig1.ai, so nothing printed at the size it was
     # given: the clamped 7 pt reached the page as 6.3 pt. Drawn at the size it is actually
     # placed (0.9 x), these four link at 100% and MSP_TEXT_PT means printed points again.
-    # James must set the four links to 100%; the printed area is unchanged.
+    # The four links must be set to 100%; the printed area is unchanged.
     return(msp_panel(p, d, 53 * .9, 44 * .9))
   }
   co <- subset(io$csv(file.path(root, "lipid_only_class_coefficients.csv")), lipid_class == class)

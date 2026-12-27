@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Workflow 50: which lipid in each experiment is the same compound as which FCG liver lipid.
 
-James, 21 December 2026: "how robust is the species-level matching between experiments? a central
-concept of the paper is checking whether lipid species correlate with gene expression in vivo AND
-respond to knockdown in vitro, the same lipid species" - and yes to a retention-time-checked rule.
+How robust is the species-level matching between experiments? A central concept of the paper is
+checking whether lipid species correlate with gene expression in vivo AND respond to knockdown in
+vitro -- the same lipid species -- so the matching rule is retention-time-checked.
 
 Why names alone are not enough: MS-DIAL assigns acyl chains per run, so one chromatographic peak
 can carry different chain-level names in two experiments (SM 32:1;O2 at ~7.0 min is

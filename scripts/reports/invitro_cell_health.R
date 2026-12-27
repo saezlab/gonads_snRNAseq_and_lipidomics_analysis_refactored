@@ -1,9 +1,8 @@
 ### Cell death and stress in every in vitro experiment (Figure S17E) ###
 #
-# Added 25 December 2026. James: "can you please check all our in vitro experiments
-# for an apoptotic/cell death signature, as an additional key supp panel next to the
-# zonation markers - i often get asked about how happy the heps are in vitro after
-# 2.5 days".
+# Every in vitro experiment is checked for an apoptotic/cell-death signature, as a key
+# supplementary panel beside the zonation markers: how healthy the hepatocytes are after
+# 2.5 days in culture is a standard question about these experiments.
 #
 # The manuscript already says of one arm, the C22:0 ceramide of CSB335, that it
 # remodels the transcriptome "without inducing an apoptotic signature". That rests on
@@ -89,7 +88,7 @@ set.seed(1)
 
 ## ---- the programmes scored -------------------------------------------------
 ##
-## Five rows of the panel. The first four are the ones James's question is about;
+## Five rows of the panel. The first four are the cell-death programmes the panel is for;
 ## oxidative stress is the fifth because it is the other programme a reader expects a
 ## two-day primary culture to have turned on. The full hallmark collection is scored
 ## for every arm and written to the table, so the five shown are a display choice and

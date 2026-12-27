@@ -1,11 +1,11 @@
 # Refreshing the figures in the manuscript Google Doc
 
 `refresh_doc_figures.py` pushes the figure PNGs from Dropbox into the
-manuscript Google Doc, so James does not have to paste them by hand — seven main
+manuscript Google Doc, so nobody has to paste them by hand — seven main
 figures and nineteen supplementary ones.
 
-It exists to serve one sentence: *"I dropped a revised figure png into that
-folder — push it to the Doc."*
+It exists to serve one request: a revised figure PNG has been dropped into that
+folder, push it to the Doc.
 
 `publish_supp_figure_pngs.py` is the other half, and only the supplementary
 figures have one: it makes those nineteen PNGs from the repository's own
@@ -21,7 +21,7 @@ assembled PDFs, so nobody exports them by hand either. See
 | Manuscript Doc | `10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs` |
 | Main PNGs | `dropbox:…/resubmission/Figures/script_png/FCGL_Fig<N>.png` (default) |
 | Supplementary PNGs | the same folder's `FigureS<N>.png` |
-| James's hand exports | `graveyard/illustrator_png/FCGL_Fig<N>.png`, archive |
+| Hand exports | `graveyard/illustrator_png/FCGL_Fig<N>.png`, archive |
 | Illustrator originals | `graveyard/illustrator_ai/FCGL_Fig<N>.ai`, archive, **read-only — never write** |
 | Main sources | `results/figure_panels/full_main_figures/Figure<N>.pdf`, in the repo |
 | Supplementary sources | `results/figure_panels/full_supp_figures/FigureS<N>.pdf`, in the repo |
@@ -31,17 +31,15 @@ assembled PDFs, so nobody exports them by hand either. See
 **The layout changed on 25 December 2026 and the old description is gone.** The
 main PNGs used to sit at the top level of the `Figures` folder beside the `.ai`
 files, each exported from Illustrator by hand. That day the repository began
-assembling whole main figures, and James asked for those in the Doc instead:
-*"pls put your script-generated figures in the manuscript google doc instead of
-mine"*, then *"for now, script_png and illustrator_png please"*. He then deleted
-the six top-level PNGs, moved the `.ai` files into `illustrator_ai/` and
-retired `panels/` — *"no need to keep [it] in the dropbox, now that we are
-assembling full figures via scripts"*.
+assembling whole main figures, and those go in the Doc instead of the hand
+exports. The folder was reorganised into `script_png` and `illustrator_png`,
+the six top-level PNGs were deleted, the `.ai` files moved into
+`illustrator_ai/`, and `panels/` retired: there is no need to keep it in
+Dropbox now that full figures are assembled by script.
 
-Later the same day the supplementary PNGs were folded in with the main ones —
-*"in dropbox, fold all the supp_png figures into script_png folder"* — and the
-Illustrator artwork was archived, James having answered **"archive"** when
-asked whether the six `.ai` files should still be kept in step.
+Later the same day the supplementary PNGs were folded in with the main ones, in
+a single `script_png` folder, and the Illustrator artwork was **archived**
+rather than kept in step with the repository.
 
 So `Figures/` now holds two subfolders and nothing else:
 
@@ -52,7 +50,7 @@ So `Figures/` now holds two subfolders and nothing else:
   of names cannot collide, and both come out of the repository by script, which
   is what the folder's name says.
 - **`graveyard/`** — `illustrator_ai/` and `illustrator_png/`, the artwork of
-  the first submission and James's last hand exports from it. Archive: the
+  the first submission and the last hand exports from it. Archive: the
   record of that layout and a source of borrowed geometry, nothing more.
 
 `--main-source` still chooses where a *main* figure is read from and defaults
@@ -60,9 +58,8 @@ to **`script_png`**; `graveyard/illustrator_png` is there only so the Doc can
 be put back to the hand exports with one command. The top level is no longer a
 source and asking for it is an error.
 
-The standing instruction, James, 25 December 2026: *"keeping the figures up to
-date in the google doc is highest priority"*, and it is not to be asked about
-first — check and push.
+Keeping the figures in the Google Doc up to date is the standing top priority,
+and it is not to be asked about first — check and push.
 
 ## Running it
 
@@ -135,8 +132,8 @@ the ink bounding box before you talk yourself into a crop, and prefer
 `--resize`, which cannot crop at all.
 
 So **`plan` refuses an aspect-ratio mismatch** and prints both ratios and the
-correct height. Because James has granted direct edits for figure images, there
-is no tracked suggestion for him to catch a cropped figure in — the refusal is
+correct height. Because figure images are written as direct edits, there
+is no tracked suggestion in which to catch a cropped figure — the refusal is
 the only safety net. Do not "fix" it by forcing the write.
 
 The supported way through is `plan --resize`, which never crops: it deletes the
@@ -193,8 +190,8 @@ recorded, so `check` is now exact for every figure.**
 If a figure ever falls back to `UNKNOWN` — somebody pastes one by hand — these
 would settle it directly, and none is available today: an authenticated fetch
 of `contentUri` (a browser session, or Drive scopes this connector does not
-carry), a Drive export once the Doc is under the 10 MB limit, or James saving a
-local copy of the Doc and pointing the script at its `word/media/` images.
+carry), a Drive export once the Doc is under the 10 MB limit, or a locally
+saved copy of the Doc with the script pointed at its `word/media/` images.
 
 The practical answer is to push it: one `plan --figure N` run records the
 sha256 and `check` is exact again.
@@ -231,7 +228,7 @@ deletes anything in Dropbox and never writes inside the repository: the PNGs are
 
 ### The export settings are measured, not chosen
 
-The 26 PNGs James exported by hand are one single convention, and it is exactly
+The 26 PNGs exported by hand follow one single convention, and it is exactly
 poppler's
 
 ```sh
@@ -246,7 +243,7 @@ downwards — so it is never fixed.
 Measured on 25 December 2026 against all 26 files in Dropbox: re-rendering the
 committed PDFs with that one command reproduced **23 of them byte for byte**,
 sha256 for sha256. The three that did not (S8, S10, S14) differ because the
-*PDF* had been rebuilt since James last exported — which is the staleness the
+*PDF* had been rebuilt since the last hand export — which is the staleness the
 tool exists to find. Nothing here was chosen; if a render ever stops matching,
 suspect the renderer, not the convention. The tool records the poppler version
 it used and says so when it changes.
@@ -263,8 +260,8 @@ nothing-to-do takes a third of a second.
 link stable when a file is *overwritten*, but mints a brand-new `rlkey` when a
 file is deleted and re-uploaded. A stored link would then 404. The script
 therefore **re-mints the link with `rclone link` on every run** and never trusts
-the stored URL. Keep it that way. Ask James to overwrite rather than
-delete-then-upload where he can, but the tool copes either way.
+the stored URL. Keep it that way. Overwriting is preferable to
+delete-then-upload, but the tool copes either way.
 
 **`&dl=0` does not work.** `rclone link` returns `…?rlkey=…&dl=0`. Google's
 `insertInlineImage` rejects that form. The script rewrites it to
@@ -275,7 +272,7 @@ supplementary images used.
 time and serves its own copy afterwards; `sourceUri` is only a provenance
 record. Revoking a Dropbox link later will not blank a figure in the Doc.
 
-**Someone edits the Doc while you work.** Likely — several agents and James
+**Someone edits the Doc while you work.** Likely — several agents and people
 share it. Every `plan` carries `requiredRevisionId`, so a concurrent edit makes
 the call *fail* rather than race. When that happens, re-read the Doc and run
 `plan` again. This happened during the first Figure 1 push and worked exactly as
@@ -304,8 +301,8 @@ replaced — and so recorded nothing. Change is therefore detected on
 fresh `contentUri`, and a push also stamps `sourceUri`. Only `--resize`
 (delete + insert) mints a new id.
 
-**Compare hashes, never sizes or timestamps.** On 24 Dec 2026 James re-exported
-all six figures. `FCGL_Fig1.png` came back at 712,098 bytes — exactly its
+**Compare hashes, never sizes or timestamps.** On 24 Dec 2026 all six figures
+were re-exported. `FCGL_Fig1.png` came back at 712,098 bytes — exactly its
 previous size — and its sha256 was identical too, so it was skipped rather than
 pushed twice. Its `.ai` had meanwhile grown by 116 bytes, which looked like a
 change the export had missed; rendering both `.ai` files at 200 dpi showed **0
@@ -315,7 +312,7 @@ save. A size match, a size mismatch and a timestamp all told the wrong story
 there; only the content hash and the rendered pixels were right.
 
 **Figures are found by their legend, not by a remembered id.** An inline image's
-objectId changes every time anybody replaces it — James included. The script
+objectId changes every time anybody replaces it. The script
 locates each figure as "the image-only paragraph above the `Figure N:` legend",
 walking up past blank paragraphs (Figure 6 has one). A remembered id is used
 only to tell whether the Doc still holds what we pushed.
@@ -339,8 +336,8 @@ to do instead of being skipped. If the supplement does grow, `SUPP_FIGURES` in
 
 ## Scope — keep it narrow
 
-James, 24 Dec 2026: *"im happy for main and supp figure pngs to be exceptions to
-the no-direct-editing rule"*.
+Main and supplementary figure PNGs are the one exception to the
+no-direct-editing rule.
 
 That exception covers **image content only**. Legends, captions, prose and
 citations stay tracked suggestions, always. The reviewer-response letter is out
@@ -361,7 +358,7 @@ back with `SUGGESTIONS_INLINE` showed the base
 `suggestedInlineObjectPropertiesChanges` entry holding the new one, with
 `contentUriSuggested` and `sourceUriSuggested` both `true` and
 `sizeSuggestionState` empty (the frame is not part of the suggestion). So the
-accepted document keeps the old image until James accepts.
+accepted document keeps the old image until the suggestion is accepted.
 
 **Default: `writeMode: "EDIT"`.** It is one string, in `cmd_plan`, in the
 payload it writes out:
@@ -378,7 +375,7 @@ image until the suggestion is accepted, because a suggested deletion does not
 remove anything yet. Plain `replaceImage` under `SUGGEST` does not have that
 problem.
 
-Because these are direct edits with no suggestion for James to review, `verify`
+Because these are direct edits with no suggestion to review, `verify`
 compares the whole body text before and after, character for character, and
 reports anything else that moved.
 
@@ -405,7 +402,7 @@ All six have been pushed by this tool and are recorded.
 | 6 | `kix.kl76jy23yt9m` | 451.2756 × 589 | 0.047% top/bottom |
 
 Figure 1 was delete-and-reinserted at the corrected height, so its frame is
-exact and nothing is cropped. The other five kept frames James had set, which
+exact and nothing is cropped. The other five kept the frames already set, which
 are within 0.1% of their artwork; the residual crop is at most 1.5 px of a
 3236 px image, and every one was checked against the figure's own ink bounding
 box before writing.
@@ -413,8 +410,8 @@ box before writing.
 There is no flag that makes those five exact. `--resize` is not a frame reset:
 it only takes effect where the frame's proportions are already outside
 `RATIO_TOLERANCE` (0.3%), and these five are inside it, so `plan` classes them
-`geometry_ok` and swaps them with `replaceImage`, which keeps the frame James
-set. `--force` does not change that either — it only stops `plan` skipping a
+`geometry_ok` and swaps them with `replaceImage`, which keeps the existing
+frame. `--force` does not change that either — it only stops `plan` skipping a
 figure that already looks current. So `plan --figure all --resize --force`
 re-plans all seven main figures and leaves every frame exactly as it is. Even
 where `--resize` does fire, it keeps the frame's width and corrects the height

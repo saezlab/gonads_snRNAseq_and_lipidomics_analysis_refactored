@@ -57,7 +57,7 @@
 # TOTALS ARE NOT COMPARABLE BETWEEN MICE; THE 2n:4n PROPORTION IS A SEPARATE POINT.
 # Sorting was stopped by hand per sample, so the total number of nuclei (2n + 4n)
 # differs between mice for technical reasons, while within a sample the 2n:4n
-# proportion is unbiased at the sorter (James, 25 December 2026). The sequenced
+# proportion is unbiased at the sorter. The sequenced
 # nuclei do not keep it: per mouse, 8 reverse transcription wells were loaded with 2n
 # and 4 with 4n nuclei, 10,000 each, to recover similar numbers of 2n and 4n
 # hepatocyte nuclei (hence n_expected_cells 8000 and 4000). Comparisons are therefore
@@ -124,6 +124,8 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
+# Off-repository inputs that are not tracked here; point FCGL_MISC_ROOT at the folder holding them.
+MISC_ROOT <- Sys.getenv("FCGL_MISC_ROOT", file.path(DO_ROOT, "misc_inputs"))
 FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
@@ -138,7 +140,7 @@ set.seed(123)
 dir_pl <- file.path(FCGL_ROOT, "ploidy_sci")
 dir.create(dir_pl, showWarnings = FALSE, recursive = TRUE)
 
-gtf_pl <- "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+gtf_pl <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
 
 # the three alignment runs, in the order they are merged
 runs_pl <- c(
@@ -163,7 +165,7 @@ run_stage <- function(s) stage %in% c("all", s)
 # sex below - sex is called from the data and then checked against it, as in 00F.
 
 metadata_pl <- readxl::read_xlsx(
-  path = file.path(DO_ROOT, "james_misc/oskar/20251103/metadata.xlsx"),
+  path = file.path(MISC_ROOT, "oskar/20251103/metadata.xlsx"),
   sheet = "metadata"
 ) %>%
   dplyr::filter(!is.na(sequencing_name)) %>%

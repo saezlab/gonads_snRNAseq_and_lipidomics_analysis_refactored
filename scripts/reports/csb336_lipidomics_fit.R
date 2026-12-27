@@ -4,10 +4,9 @@
 # Fills the "The lipid outcomes of these knockdowns were XYZ (Figure S10D)" placeholder in
 # the COSMOS paragraph.
 #
-# The two ion modes are merged and deduplicated, NOT fitted separately (James, 21 December
-# 2026: "for every lipidomics dataset in the paper, you should be merging positive and
-# negative mode, and taking only the duplicate with the higher QC score in case of
-# duplicates - so we dont double count"). This is the convention the rest of the paper
+# The two ion modes are merged and deduplicated, NOT fitted separately: every lipidomics
+# dataset in the paper merges positive and negative mode and keeps, for a duplicated lipid,
+# only the ion with the higher QC score, so nothing is double counted. This is the convention the rest of the paper
 # already uses: ekd_merge() in scripts/core/validation_enzyme_kd.R does it for CSB334, and
 # the Methods describe the CSB334 fit over "the 758 lipid species retained after merging
 # ion modes as for the in vivo data". This script now calls that same function, so CSB336

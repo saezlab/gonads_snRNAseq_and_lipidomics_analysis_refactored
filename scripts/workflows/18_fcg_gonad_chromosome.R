@@ -80,7 +80,7 @@ fit_gonad_chromosome <- function(values, samples, assay, effect_unit) {
 
   table <- data.frame(assay = assay, feature_id = rownames(values), effect_unit = effect_unit,
     mean_abundance = rowMeans(values), residual_sd = fit$sigma, moderated_df = fit$df.total, row.names = NULL)
-  # Keep James's sum-coded statistics for the three factorial terms.
+  # Keep the sum-coded statistics for the three factorial terms.
   for (term in terms) {
     table[[paste0("effect_", term)]] <- estimate[, term]
     table[[paste0("t_", term)]] <- moderated_t[, term]
@@ -187,7 +187,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
     "- [Table S4](supplementary_tables/TableS4.csv), [summary](supplementary_tables/TableS4_summary.csv), [within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv)",
     "- [Matched mouse roster](samples.csv) and [input file hashes](input_sha256.csv)", "",
     "Workflow 18 builds on the input preparation from Workflows 02 and 03. See docs/workflow_plans/18_fcg_gonad_chromosome.md.",
-    "The hepatocyte result reproduces James's unfiltered scaled-expression fit. The 14,245-gene fit described in the draft has no matching supplied inputs or filter specification.",
+    "The hepatocyte result reproduces the original unfiltered scaled-expression fit. The 14,245-gene fit described in the draft has no matching supplied inputs or filter specification.",
     "Per-assay effect units are log2 lipid intensity and scaled expression. BH is applied separately to each term within each assay.",
     "The concordance table reports Pearson r across the two within-chromosome effects and across their moderated t-statistics."),
     file.path(staging, "README.md"), useBytes = TRUE)

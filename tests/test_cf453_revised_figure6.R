@@ -36,7 +36,7 @@ names_h <- plot_h$scales$get_scales("x")$labels
 bold_h <- grepl("***", names_h, fixed = TRUE)
 stopifnot(length(names_h) == 35L, identical(gsub("<[^>]*>|\\*", "", names_h), tracked$gene),
   identical(bold_h, tracked$labelled), all(tracked$labelled == (tracked$threeway_q <= .05)))
-# No axis title of Figure 6 is bold (James, 24 December 2026).
+# No axis title of Figure 6 is bold.
 stopifnot(!grepl("**", c(plot_h$labels$y, cf6_revised_plot_b(b)$labels$x), fixed = TRUE))
 bad <- anchors
 i <- which(bad$anchor_diet == "WD")[1L]

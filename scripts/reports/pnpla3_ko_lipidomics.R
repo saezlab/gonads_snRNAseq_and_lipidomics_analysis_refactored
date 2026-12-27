@@ -17,7 +17,7 @@
 # they are therefore taken as two coefficients of one model rather than plotted
 # against each other, which would correlate their errors through the shared group.
 # The delivery's label is "KO"; the mice are heterozygous knockouts of the allele
-# B6N.129S6-Pnpla3tm1Eek/J, JAX 020621 (James, 24 December 2026). Age and diet are not
+# B6N.129S6-Pnpla3tm1Eek/J, JAX 020621. Age and diet are not
 # recorded in the delivery (data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # Cleaning follows the other hepatocyte lipidomics exactly: scripts/core/
@@ -146,8 +146,8 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   scale_x_continuous(limits = c(-x_max, x_max), breaks = seq(-6, 6, 3),
                      labels = msp_sparse_labels(c(-6, 0, 6))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.16))) +
-  ## Portrait, the two contrasts stacked (James, 20 December 2026: "pls do the same for C",
-  ## after asking for B and F to be "longer than they are wide"). The contrasts keep their
+  ## Portrait, the two contrasts stacked, as for panels B and F, which are likewise longer
+  ## than they are wide. The contrasts keep their
   ## shared axes; only the direction they are laid out in changed.
   facet_wrap(~ facet, ncol = 1) +
   labs(x = "Lipid log2 fold change", y = "\u2212log10 BH q") +

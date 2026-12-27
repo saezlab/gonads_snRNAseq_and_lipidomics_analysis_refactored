@@ -9,10 +9,10 @@ moon_ms_lpc <- c("LPC(18:0)", "LPC(18:0/0:0)")
 moon_ms_lpc_ids <- c(moon_ms_measured_id(moon_ms_lpc[1L]), "Metab__CHEBI:73858_unknown")
 
 # The fit these panels are read from. Nothing about the method, the cutoffs or the extraction
-# changes here (James, 22 Dec 2026: preserve Aurelien's analysis approach); only which fit is read.
+# changes here -- Aurelien's analysis approach is preserved; only which fit is read.
 #
 # The panels are built from the refit on the deduplicated lipid panel, because only the
-# deduplicated panel appears in the paper (James, 22 Dec 2026). Aurelien's published fit on the
+# deduplicated panel appears in the paper. Aurelien's published fit on the
 # 1,254-lipid model stays in the repository as the record it is, and MOON_MS_FIT_ROOT still reads
 # it or any other fit. The two write the same file names under different directory stems.
 moon_ms_published_fit_root <- "results/causal_modelling/factor1_tf_to_lipid_expanded_species"
@@ -90,7 +90,7 @@ moon_ms_route <- function(ans) {
 # would mean the code could only ever run when the route is retained, and so could only ever
 # report that it is -- the conclusion would be a precondition. It therefore stays an assertion
 # for the fit it was pinned to, and becomes a reported quantity elsewhere; retention is written
-# to the grid either way, so nothing is hidden (James, 22 Dec 2026).
+# to the grid either way, so nothing is hidden.
 moon_ms_replay_depth <- function(depth, paths, assert_signed_route = TRUE) {
   read_csv <- function(key) utils::read.csv(paths[[key]], check.names = FALSE)
   manifest <- jsonlite::read_json(paths[["manifest"]], simplifyVector = TRUE)
@@ -251,7 +251,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   keys <- function(x) paste(x$source, x$target, sep = "\t")
 
   # The route set reviewed for the published panel. From 22 Dec 2026 it no longer chooses what is
-  # drawn -- the whole fitted network is (James) -- but it is kept and reported, so that a reader
+  # drawn -- the whole fitted network is -- but it is kept and reported, so that a reader
   # can still see which of the published routes this fit scores and which it does not.
   reviewed <- rbind(
     data.frame(source = gene(c("Nr2f1", "Nr4a2")), target = gene("Rxra"), route = "Pld1"),
@@ -323,8 +323,8 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   }
 
   # The CSB336 targets were chosen from an earlier network, so letting a knockdown put an edge on
-  # the panel would be circular. Its readouts only annotate edges this fit scores (James, 22 Dec
-  # 2026). Enpp2 was not an arm, so its edges carry no readout.
+  # the panel would be circular. Its readouts only annotate edges this fit scores.
+  # Enpp2 was not an arm, so its edges carry no readout.
   shown <- moon_ms_attach_knockdown(shown, knockdown)
 
   # The source audit disputes the citation behind two prior edges. Since the fit now decides the
@@ -361,7 +361,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   # "tested" marks an edge CSB336 actually measured, not one whose gene happened to be an arm.
   # On the deduplicated fit that distinction matters: PA(16:1_18:2) has no CSB336 row at all, so
   # drawing its edge as tested would imply a measurement that was never made. The species the Pld1
-  # arm did support, PA(16:0_18:2), is not in this fit (James, 22 Dec 2026).
+  # arm did support, PA(16:0_18:2), is not in this fit.
   shown$style <- ifelse(shown$source_disputed, "disputed",
     ifelse(shown$source %in% gene(c("Rxra", "Cebpb")), "unsupported",
       ifelse(shown$knockdown_tested, "tested",
