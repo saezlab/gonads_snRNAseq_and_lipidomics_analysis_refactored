@@ -4,7 +4,7 @@ Run the plot-only entry from the repository root with a fresh destination.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5D --output=results/runs/selected_manuscript_panels
 ```
 
 The default renders all 47 labels below using the selected release. `--panels`
@@ -93,15 +93,15 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   2026, so that S19 fits one page; the names are in `FigureS19A_matched.csv`). These summaries are conditional and descriptive.
 
 - Typography aligned with the first submission on 16 December 2026, with no change to
-  any plotted value: Figure 5F (Figure 5D until 28 December 2026) regains the four PC/PP corner labels (pericentral left,
+  any plotted value: Figure 5D (Figure 5F for part of 28 December 2026, and 5D before and after) regains the four PC/PP corner labels (pericentral left,
   periportal right, ovary red above and testis blue below the sex threshold) and labels
   its x axis at 2, the last break the data reach; Figure 6F spreads the three lipid
   labels that share the lower display cap along the panel margins, and its score box
   prints three significant digits so that it matches the value quoted in the legend.
   Figures 1C, 2D and S4E keep the hyphen of their published panels: James prefers those
   exports and they stay on the shelf unchanged.
-- Since 23 December 2026 the furniture that had been drawn over Figures 5C, 5D, 6A, 6B and
-  5D in Illustrator is part of the panels, so that each can be linked at 100% (James):
+- Since 23 December 2026 the furniture that had been drawn over Figures 5C, 5D, 6A and 6B
+  in Illustrator is part of the panels, so that each can be linked at 100% (James):
   the lobule wedges, sex symbols, brackets and headings, and the arrows and correlation-matrix
   icons that lead from 5B to 5C. `msp_page()` in `manuscript_panel_io.R` lays them out in
   points on a transparent page around the unchanged plot. 5B is redrawn as restyled in the

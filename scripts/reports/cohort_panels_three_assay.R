@@ -1,4 +1,4 @@
-# Figure 5H: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
+# Figure S16G: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
 #
 # THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 5E and 5I-J
 # measure zonation, and a sex x zone interaction, in situ. Nothing in the paper had asked whether
@@ -144,8 +144,12 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 
 ## ---- the panel ----------------------------------------------------------------
 
-# Everything below is in points on the 612 x 792 artboard, y down, so that each number can be read
-# against results/figure_panels/main_figure_layout.csv. The page is the Fig5H row of that file.
+# Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
+# bottom left of Figure 5 and moved to the supplement as Figure S16G on 28 December 2026, when James
+# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
+# The coordinates are kept exactly as they were, so the published page is byte-for-byte the one that
+# was drawn and reviewed: a supplementary panel is placed at 100% from its own page, so the window
+# these numbers describe no longer has to correspond to anything in main_figure_layout.csv.
 THREE_ASSAY_PAGE <- c(left = 11, top = 533, width = 176, height = 220)
 THREE_ASSAY_AXIS <- c(left = 102, right = 178, low = -.45, high = .80)
 THREE_ASSAY_LABEL_X <- c(quantity = 13, assays = 52)
@@ -184,25 +188,25 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   # WHAT THE DATA HAVE TO BE. The counts and every drawn rho are fixed here, so that a change in any
   # of the three saved tables stops the build instead of redrawing the panel with other numbers.
   stopifnot(
-    "Figure 5H no longer has 97 sorted-to-MALDI matches in all three assays" = nrow(species) == 97L,
-    "Figure 5H no longer has 95 species behind its 97 matches" = length(unique(species$species)) == 95L,
-    "Figure 5H no longer has 85 primary [M-H]- matches" = sum(species$tier == "primary") == 85L,
-    "Figure 5H no longer has one sorted species per MALDI ion" = !anyDuplicated(species$maldi_id),
-    "The lipid classes behind Figure 5H changed" =
+    "Figure S16G no longer has 97 sorted-to-MALDI matches in all three assays" = nrow(species) == 97L,
+    "Figure S16G no longer has 95 species behind its 97 matches" = length(unique(species$species)) == 95L,
+    "Figure S16G no longer has 85 primary [M-H]- matches" = sum(species$tier == "primary") == 85L,
+    "Figure S16G no longer has one sorted species per MALDI ion" = !anyDuplicated(species$maldi_id),
+    "The lipid classes behind Figure S16G changed" =
       identical(as.integer(classes[c("PE", "FA", "CL", "PI", "PS", "PA", "SM")]), c(29L, 13L, 10L, 10L, 8L, 7L, 7L)),
-    "A Figure 5H correlation is not on 97 matches" = all(stats$n == 97L))
+    "A Figure S16G correlation is not on 97 matches" = all(stats$n == 97L))
   drawn <- stats$spearman_rho
   names(drawn) <- paste(stats$quantity, stats$assays)
-  stopifnot("A Figure 5H correlation moved by more than 0.005" = all(abs(drawn - c(
+  stopifnot("A Figure S16G correlation moved by more than 0.005" = all(abs(drawn - c(
     "Sex bias bulk <-> sorted" = .680, "Sex bias bulk <-> MALDI" = .187, "Sex bias sorted <-> MALDI" = .261,
     "Zonation F sorted <-> MALDI" = .294, "Zonation M sorted <-> MALDI" = .309,
     "Sex x zone sorted <-> MALDI" = .315, "Zonation sorted" = -.040, "Zonation MALDI" = .195,
     "Sex x zone sorted" = .108, "Sex x zone MALDI" = -.168)[names(drawn)]) < .005))
   # The borrowed geometry has to still hold the data: every interval inside the axis, and every label
   # inside the column it is given.
-  stopifnot("A Figure 5H interval runs off its axis" =
+  stopifnot("A Figure S16G interval runs off its axis" =
       min(stats$ci_low) > THREE_ASSAY_AXIS[["low"]] && max(stats$ci_high) < THREE_ASSAY_AXIS[["high"]],
-    "A Figure 5H row label runs into the axis" =
+    "A Figure S16G row label runs into the axis" =
       max(vapply(unique(stats$quantity), msp_width_pt, numeric(1L), size = 6.4)) <
         THREE_ASSAY_LABEL_X[["assays"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 1 &&
       max(vapply(unique(stats$assays), function(s) msp_width_pt(three_assay_text(s), 6.4), numeric(1L))) <
@@ -221,7 +225,7 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   note <- c(sprintf("%d sorted-to-MALDI matches, %d species, %d [M\u2212H]\u2212",
       nrow(species), length(unique(species$species)), sum(species$tier == "primary")),
     "bulk FCG 43 mice, sorted 5 + 5, MALDI 3 + 3")
-  stopifnot("A Figure 5H provenance line runs off the page" =
+  stopifnot("A Figure S16G provenance line runs off the page" =
     max(vapply(note, msp_width_pt, numeric(1L), size = 6)) <
       THREE_ASSAY_PAGE[["left"]] + THREE_ASSAY_PAGE[["width"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 8)
 
@@ -252,7 +256,7 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
     msp_text_pt(THREE_ASSAY_LABEL_X[["quantity"]],
       c(THREE_ASSAY_AXIS_Y[["note"]], THREE_ASSAY_AXIS_Y[["note2"]]), note, 6, hjust = 0, colour = "grey25"))
 
-  message(sprintf("5H: %s %s rho %+.3f [%+.3f, %+.3f] p %.3g", stats$quantity, stats$assays,
+  message(sprintf("S16G: %s %s rho %+.3f [%+.3f, %+.3f] p %.3g", stats$quantity, stats$assays,
     stats$spearman_rho, stats$ci_low, stats$ci_high, stats$spearman_p))
   msp_artboard_panel(layers, list(three_assay_species = species,
       three_assay_correlations = stats[, setdiff(names(stats), c("row_y", "colour"))]),

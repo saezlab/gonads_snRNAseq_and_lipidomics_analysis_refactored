@@ -10,7 +10,7 @@ Use `--validate-only` for the same input and numerical checks in memory or
 PDF panels, plotted source CSVs, supplementary tables,
 input SHA-256 values, and R session information. Sorted-fraction mode renders
 S16D when the executed RNA fit is supplied and exports the S16E lipid source data; its
-5H panel reads committed tables only and needs no handoff archive.
+5G and S16G panels read committed tables only and need no handoff archive.
 
 The five subdirectories of `../James_code_base/for_aurelien_20261204` supply
 the production handoff. The [handoff manifest](../provenance/james_cohort_inputs_20261204.csv)
@@ -702,7 +702,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S16D` without the RNA override to export just the
   metabolite source analysis.
-- [S16E](../../results/current_panels.md#figs16e) shows the two Figure 5J
+- [S16E](../../results/current_panels.md#figs16e) shows the two Figure 5I
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -829,9 +829,46 @@ override them); rerun it after any Workflow 24 change to Table S26.
 
 S16D belongs in the consolidated verified replay index.
 
-### Figure 5H: the bulk lipidome, the sorted hepatocytes and MALDI-MSI, lipid by lipid
+### Figure 5G: do the two spatial assays agree about zonation?
 
-[5H](../../results/current_panels.md#fig5h) (added 28 December 2026,
+[5G](../../results/current_panels.md#fig5g) (added 28 December 2026,
+`sorted_maldi_zonation_panel()` in `scripts/reports/cohort_panels_sorted_maldi.R`) asks
+the question that comes before S16F's. Before the sex × zone interaction is believed to
+replicate between magnetically sorted hepatocytes and MALDI-MS imaging, do the two
+assays agree about zonation itself? It reads one committed table, S16F's own
+`FigureS16F_sorted_maldi_ions.csv` (`--s16f-ions`), so the two panels cannot drift apart,
+and nothing is recomputed from the deliveries.
+
+One point per matched ion over the same 126 matches, the mean of the female and the male
+log2 PC / PP in each assay, so that the panel is about zonation and not about sex. The
+two sexes are correlated separately as well, because a mean can agree while neither sex
+does:
+
+| Contrast | n | ρ | p | Same sign |
+| --- | --- | --- | --- | --- |
+| Zonation, mean of the sexes | 126 | +0.299 | 6.8 × 10⁻⁴ | 79 / 126 |
+| Zonation, females | 126 | +0.251 | 0.0045 | 76 / 126 |
+| Zonation, males | 126 | +0.324 | 2.2 × 10⁻⁴ | 84 / 126 |
+
+All three, the match count and the envelope the points were laid out for are asserted, so
+a change in the matching or in the source table fails the render rather than printing a
+new number. Both axes are log2 pericentral over periportal as the saved table holds them:
+neither is negated as Figure 5D negates its zonation axis, and neither is taken as male
+minus female as S16F draws its interaction, because the panel is read as an agreement
+plot between two measurements of one quantity. The caveats of S16F apply unchanged: the
+cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an
+identification.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=5G \
+  --output=results/runs/NEW_DIR
+```
+
+### Figure S16G: the bulk lipidome, the sorted hepatocytes and MALDI-MSI, lipid by lipid
+
+[S16G](../../results/current_panels.md#figs16g) (added 28 December 2026 as Figure 5H and
+moved to the supplement the same day, beside S16F, when James asked for a main-figure
+panel carrying the positive cross-assay result instead;
 `scripts/reports/cohort_panels_three_assay.R`) asks whether the hepatic lipid sex bias
 is a zonation phenomenon. It reads three committed tables and no handoff archive, so it
 needs no `--input`:
@@ -883,7 +920,7 @@ prior-knowledge-network scripts. On the older fit the same ten correlations read
 stronger, from a fit no panel may quote.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=5H \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S16G \
   --output=results/runs/NEW_DIR
 ```
 

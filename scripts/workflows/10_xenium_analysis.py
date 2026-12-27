@@ -514,11 +514,11 @@ def manuscript_statistics(cells, de: pd.DataFrame, panel: pd.DataFrame, pairs_st
              ("Figure 2F", "also |logFC| > 0.5 (highlighted)", int(shown.sum()), ""),
              ("Figure 2F", "female-biased among highlighted", int((shown & (sex["logfc"] > 0)).sum()), ""),
              ("Figure 2F", "male-biased among highlighted", int((shown & (sex["logfc"] < 0)).sum()), ""),
-             ("Figure 5F", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
+             ("Figure 5D", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
     for gene in ["Aox3", "Cyp2c38", "C9"]:
         for subset in ["female", "male"]:
             r = de.query("analysis == 'zonation_within_sex' and subset == @subset and gene == @gene").iloc[0]
-            rows.append(("Figure S17C" if gene == "Aox3" else "Figure 5G / S13E", f"{gene} portal vs central, {subset}",
+            rows.append(("Figure S17C" if gene == "Aox3" else "Figure 5D / S13E", f"{gene} portal vs central, {subset}",
                          round(float(r["logfc"]), 3), f"adjusted p = {r['p_adj']:.3g}"))
     return pd.DataFrame(rows, columns=["item", "statistic", "value", "note"])
 

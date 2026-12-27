@@ -4,18 +4,18 @@
 # Plan and prespecified decision rules: docs/workflow_plans/42_maldi_resampled_contrasts.md.
 # The plan was fixed before any statistic here was computed; no threshold is revised after a result.
 #
-# Reviewer concern: the Figure 5H contrasts might treat MALDI pixels as independent replicates, so that
+# Reviewer concern: the Figure 5F contrasts might treat MALDI pixels as independent replicates, so that
 # many measurements of the same tissue core and the same animal pseudo-replicate.
 #
 # What this script does
-#   A  Unit audit: which unit every Figure 5H statistic is computed on, and the pixels behind each mean.
-#   B  Mouse-level (= core-level) bootstrap of the Figure 5H effects and category counts, 95 % intervals.
+#   A  Unit audit: which unit every Figure 5F statistic is computed on, and the pixels behind each mean.
+#   B  Mouse-level (= core-level) bootstrap of the Figure 5F effects and category counts, 95 % intervals.
 #   C  Leave-one-mouse-out refits.
 #   D  Pixel-count-weighted versus equal-weight aggregation.
 #   E  Pixel-level versus mouse-level testing where tracked per-pixel intensities exist
 #      (taurocholate m/z 514.28, Experiment 4; the four Figure 4 lipids, Experiment 2).
 #   F  Per-ion power at the mouse level (BH q < 0.05 counts, reported including zeros).
-#   G  The n behind Figure 5G, counted from the tracked tables and cross-checked against Table S30.
+#   G  The n behind Figure 5E, counted from the tracked tables and cross-checked against Table S30.
 #
 # Inputs are the tracked tables under data/maldi_msi (see its README). The read-only upload folder
 # DO-0012/maldi_msi is never read or written here. Nothing under data/, results/current/ or
@@ -39,7 +39,7 @@ TASK08_TAUROCHOLATE <- "rms_514.28"
 TASK08_RULES <- data.frame(
   rule = c("R1", "R2a", "R2b", "R3", "R4", "R5"),
   statement = c(
-    "Every Figure 5H statistic takes one value per ion x mouse x zone, and the reproduction from core_zone_means.csv matches the published log2FC to < 1e-4",
+    "Every Figure 5F statistic takes one value per ion x mouse x zone, and the reproduction from core_zone_means.csv matches the published log2FC to < 1e-4",
     "At least 80 % of unflagged ions keep their published category in at least half of the bootstrap replicates",
     "Among ions in one of the four zoned-and-sex-biased quadrants, at least 80 % keep the sign of the combined zonation effect in at least 95 % of replicates",
     "Removing any one mouse changes none of the four category counts by more than 25 % of its published value",
@@ -126,10 +126,10 @@ t08_unit_audit <- function(means, samples, stats_published, output) {
   category_mismatch <- sum(ours$category != published$category[j])
   t08_record("A_unit_audit", "max_abs_difference_from_published_zonation_log2fc", delta_zone,
     zone_method = "fish_zone", scope = "497 unflagged ions", n_units = nrow(ours),
-    note = "reproduction of Figure 5H from core_zone_means.csv")
+    note = "reproduction of Figure 5F from core_zone_means.csv")
   t08_record("A_unit_audit", "max_abs_difference_from_published_sex_log2fc", delta_sex,
     zone_method = "fish_zone", scope = "497 unflagged ions", n_units = nrow(ours),
-    note = "reproduction of Figure 5H from core_zone_means.csv")
+    note = "reproduction of Figure 5F from core_zone_means.csv")
   t08_record("A_unit_audit", "ions_whose_published_category_changed", category_mismatch,
     zone_method = "fish_zone", scope = "497 unflagged ions", n_units = nrow(ours))
   list(max_delta = max(delta_zone, delta_sex), category_mismatch = category_mismatch, pixels = pixels)
@@ -302,7 +302,7 @@ t08_pixel_vs_mouse <- function(paths, samples, sections, output) {
       estimate = unname(diff(rev(pixel_test$estimate))), ci_low = t08_ci(pixel_test)[1], ci_high = t08_ci(pixel_test)[2],
       p_value = pixel_test$p.value, log2fc = log2((mean(pc) + MALDI_EPS) / (mean(pp) + MALDI_EPS)))
     add(experiment = "Experiment 4", ion = "taurocholate m/z 514.28", contrast = "pericentral vs periportal",
-      scope = sex, level = "mouse (Figure 5H design)", n_units = length(cores),
+      scope = sex, level = "mouse (Figure 5F design)", n_units = length(cores),
       estimate = unname(mouse_test$estimate), ci_low = t08_ci(mouse_test)[1], ci_high = t08_ci(mouse_test)[2],
       p_value = mouse_test$p.value, log2fc = log2((mean(mouse_pc) + MALDI_EPS) / (mean(mouse_pp) + MALDI_EPS)))
   }
@@ -320,7 +320,7 @@ t08_pixel_vs_mouse <- function(paths, samples, sections, output) {
       estimate = unname(diff(rev(pixel_test$estimate))), ci_low = t08_ci(pixel_test)[1], ci_high = t08_ci(pixel_test)[2],
       p_value = pixel_test$p.value, log2fc = log2((mean(f) + MALDI_EPS) / (mean(m) + MALDI_EPS)))
     add(experiment = "Experiment 4", ion = "taurocholate m/z 514.28", contrast = "female vs male",
-      scope = zone, level = "mouse (Figure 5H design)", n_units = length(mf) + length(mm),
+      scope = zone, level = "mouse (Figure 5F design)", n_units = length(mf) + length(mm),
       estimate = unname(diff(rev(mouse_test$estimate))), ci_low = t08_ci(mouse_test)[1], ci_high = t08_ci(mouse_test)[2],
       p_value = mouse_test$p.value, log2fc = log2((mean(mf) + MALDI_EPS) / (mean(mm) + MALDI_EPS)))
   }
@@ -362,7 +362,7 @@ t08_pixel_vs_mouse <- function(paths, samples, sections, output) {
   # an underflow, not a change to the prespecified R5 threshold of three orders of magnitude.
   floor_p <- function(p) pmax(p, .Machine$double.xmin)
   both <- table[table$experiment == "Experiment 4" & table$scope == "Both sexes", ]
-  orders <- log10(floor_p(both$p_value[both$level == "mouse (Figure 5H design)"])) -
+  orders <- log10(floor_p(both$p_value[both$level == "mouse (Figure 5F design)"])) -
     log10(floor_p(both$p_value[both$level == "pixel (pseudo-replicated)"]))
   t08_record("E_pixel_vs_mouse", "orders_of_magnitude_p_inflation_taurocholate_zonation", orders,
     zone_method = "fish_zone", scope = "Experiment 4, both sexes", n_units = 6L,
@@ -373,7 +373,7 @@ t08_pixel_vs_mouse <- function(paths, samples, sections, output) {
   for (zone in unique(sex_rows$scope)) {
     part <- sex_rows[sex_rows$scope == zone, ]
     t08_record("E_pixel_vs_mouse", "orders_of_magnitude_p_inflation_taurocholate_sex",
-      log10(floor_p(part$p_value[part$level == "mouse (Figure 5H design)"])) -
+      log10(floor_p(part$p_value[part$level == "mouse (Figure 5F design)"])) -
         log10(floor_p(part$p_value[part$level == "pixel (pseudo-replicated)"])),
       zone_method = "fish_zone", scope = paste("Experiment 4,", zone), n_units = 6L,
       note = "the mouse-level test of this contrast is null; the pixel-level test is not")
@@ -404,7 +404,7 @@ t08_power <- function(stats_table, method, output) {
   rows
 }
 
-# ---------------------------------------------------------------- G: the n behind Figure 5G
+# ---------------------------------------------------------------- G: the n behind Figure 5E
 
 t08_figure4g_n <- function(samples, sections, paths, output) {
   pixels4 <- utils::read.csv(paths[["expt4/pixels.csv.gz"]], colClasses = c(core = "character"), stringsAsFactors = FALSE)
@@ -429,7 +429,7 @@ t08_figure4g_n <- function(samples, sections, paths, output) {
   if (nrow(row_g) == 1L) rows$table_s30_row[1] <- paste(row_g$`n per group`, "|", row_g$`Total n`)
   utils::write.csv(rows, file.path(output, "G_figure4g_n.csv"), row.names = FALSE)
   for (i in seq_len(nrow(rows))) {
-    t08_record("G_figure4g_n", rows$quantity[i], rows$value[i], scope = "Figure 5G schematic cohort",
+    t08_record("G_figure4g_n", rows$quantity[i], rows$value[i], scope = "Figure 5E schematic cohort",
       n_units = rows$value[i], note = rows$source[i])
   }
   rm(pixels4, pixels2); invisible(gc(verbose = FALSE))

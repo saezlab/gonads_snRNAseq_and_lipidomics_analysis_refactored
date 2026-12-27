@@ -41,11 +41,24 @@ class MainFigureLayoutTest(unittest.TestCase):
         cls.figures = {key: value for key, value in spec["figures"].items() if not key.startswith("S")}
 
     def test_covers_every_main_panel_and_connector_page_once(self):
+        """One row per panel letter, plus the connector pages and any continuation page.
+
+        A continuation row is the second page of a panel that carries one letter between two pages:
+        Figure 5D is the Xenium scatter and the Cyp2c38 images side by side, so Fig5D_images goes in
+        with no letter of its own. It is named for the row it continues, so it cannot be a panel the
+        index forgot.
+        """
         expected = {f"Fig{figure}{letter}" for figure, letters in self.figures.items() for letter in letters}
         expected |= {f"Fig{figure}_connectors" for figure in "1245"}
+        lettered = [row["reference"] for row in self.rows if row["kind"] != "panel_continuation"]
+        self.assertCountEqual(lettered, expected)
         seen = [row["reference"] for row in self.rows]
-        self.assertCountEqual(seen, expected)
         self.assertEqual(len(seen), len(set(seen)))
+        for row in self.rows:
+            if row["kind"] == "panel_continuation":
+                with self.subTest(row["reference"]):
+                    self.assertIn("_", row["reference"])
+                    self.assertIn(row["reference"].split("_")[0], expected)
 
     def test_every_panel_goes_in_at_full_size(self):
         """Every panel goes in at 100%: the script draws it at the size it needs."""
@@ -81,7 +94,7 @@ class MainFigureLayoutTest(unittest.TestCase):
 
     def test_letters_are_arial_bold_12_pt_at_the_measured_place(self):
         for row in self.rows:
-            if row["kind"] == "connectors":
+            if row["kind"] in ("connectors", "panel_continuation"):
                 self.assertEqual(row["letter"], "")
                 continue
             with self.subTest(row["reference"]):

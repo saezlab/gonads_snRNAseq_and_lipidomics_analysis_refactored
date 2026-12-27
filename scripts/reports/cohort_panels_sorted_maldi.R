@@ -228,3 +228,96 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
     sorted_maldi_expt2_ions = result$expt2_ions), 75, 56)
 }
+
+# ---------------------------------------------------------------------------------
+# Figure 5G: do the two SPATIAL assays agree about zonation itself?
+#
+# S16F above asks the hard question - whether the sex x zone INTERACTION replicates
+# between magnetically sorted hepatocytes and MALDI-MS imaging. This panel asks the
+# prior one: ion by ion, over the same 126 matches, does a lipid that the sorted
+# fractions place pericentrally also read pericentral in the image? It is the
+# cross-assay control the figure needs before any interaction is believed, and it
+# belongs in the main figure because both assays are main-figure assays.
+#
+# One point per matched ion, not two: the plotted value is the mean of the female and
+# the male log2 PC / PP in each assay, so the panel is about zonation and not about
+# sex. The two sexes' correlations are printed as well, because a mean can agree while
+# neither sex does. All three are asserted below.
+#
+# The matches, the m/z matching rules and the flagging are S16F's: this reads the
+# committed source table that S16F writes (FigureS16F_sorted_maldi_ions.csv), so the
+# two panels cannot drift apart. Nothing here is recomputed from the deliveries.
+#
+# Axes are log2 PC / PP, pericentral over periportal, in both assays and in the saved
+# table - NOT negated as Figure 5F negates its zonation axis and not male minus female
+# as S16F draws its interaction, because both axes here are the same quantity in two
+# assays and the panel is read as a 45 degree agreement plot.
+SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
+SORTED_MALDI_ZONATION_N <- 126L
+# The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
+# (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
+# fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
+# envelope means the matching or the source table has changed and the panel has to be looked at.
+SORTED_MALDI_ZONATION_LIMITS <- list(sorted = c(-.54, .76), maldi = c(-.31, .44))
+
+sorted_maldi_zonation <- function(path) {
+  ions <- utils::read.csv(path, check.names = FALSE)
+  ions$sorted_zonation <- (ions$sorted_female_log2_PC_PP + ions$sorted_male_log2_PC_PP) / 2
+  ions$maldi_zonation <- (ions$maldi_log2_PC_PP_female + ions$maldi_log2_PC_PP_male) / 2
+  ions$same_sign_zonation <- sign(ions$sorted_zonation) == sign(ions$maldi_zonation)
+  ions
+}
+
+sorted_maldi_zonation_rho <- function(ions) {
+  one <- function(label, a, b) {
+    test <- suppressWarnings(stats::cor.test(a, b, method = "spearman", exact = FALSE))
+    data.frame(contrast = label, n_ions = length(a), spearman_rho = unname(test$estimate),
+      spearman_p = test$p.value, n_same_sign = sum(sign(a) == sign(b)))
+  }
+  dplyr::bind_rows(
+    one("mean of sexes", ions$sorted_zonation, ions$maldi_zonation),
+    one("female", ions$sorted_female_log2_PC_PP, ions$maldi_log2_PC_PP_female),
+    one("male", ions$sorted_male_log2_PC_PP, ions$maldi_log2_PC_PP_male))
+}
+
+sorted_maldi_zonation_panel <- function(path) {
+  ions <- sorted_maldi_zonation(path)
+  rho <- sorted_maldi_zonation_rho(ions)
+  drawn <- stats::setNames(rho$spearman_rho, c("mean", "female", "male"))
+  # The three correlations and the match count are the panel's whole claim, so a change in the
+  # matching, the flagging or the source table fails here instead of printing a new number quietly.
+  stopifnot(
+    "Figure 5G no longer has the 126 sorted-to-MALDI matches of Figure S16F" =
+      nrow(ions) == SORTED_MALDI_ZONATION_N,
+    "A Figure 5G Spearman correlation moved by more than 0.005" =
+      all(abs(drawn - SORTED_MALDI_ZONATION_RHO) < .005),
+    "A Figure 5G point lies outside the axis range it was laid out for" =
+      all(ions$sorted_zonation >= SORTED_MALDI_ZONATION_LIMITS$sorted[1L] - 1e-6 &
+        ions$sorted_zonation <= SORTED_MALDI_ZONATION_LIMITS$sorted[2L] + 1e-6 &
+        ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
+        ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
+  mean_row <- rho[rho$contrast == "mean of sexes", ]
+  note <- sprintf("\u03c1 = %.2f, p = %s\n%d of %d ions agree in sign\nfemales %.2f, males %.2f",
+    mean_row$spearman_rho, formatC(mean_row$spearman_p, digits = 2, format = "g"),
+    mean_row$n_same_sign, mean_row$n_ions, drawn[["female"]], drawn[["male"]])
+  ions <- ions[order(ions$same_sign_zonation), ]   # the agreeing ions on top, as S16F stacks its own
+  plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
+    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_point(ggplot2::aes(colour = same_sign_zonation), size = 1.05) +
+    ggplot2::annotate("text", x = -Inf, y = Inf, label = note, hjust = -.06, vjust = 1.2,
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::scale_colour_manual(values = c(`TRUE` = "black", `FALSE` = "grey72"), guide = "none") +
+    ggplot2::scale_x_continuous(breaks = seq(-.5, .75, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .20)),
+      breaks = seq(-.25, .5, .25), labels = msp_sparse_labels(c(-.25, 0, .25, .5))) +
+    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "zonation, log2 PC / PP", second_line = TRUE),
+      y = msp_axis_title("MALDI-MSI", "zonation, log2 PC / PP", second_line = TRUE)) +
+    msp_theme() + msp_markdown_titles()
+  message(sprintf("Figure 5G: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign",
+    nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign))
+  msp_panel(plot, list(sorted_maldi_zonation_ions = ions[, c("species", "class", "tier", "maldi_id", "maldi_mz",
+    "sorted_female_log2_PC_PP", "sorted_male_log2_PC_PP", "sorted_zonation", "maldi_log2_PC_PP_female",
+    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation")],
+    sorted_maldi_zonation_rho = rho), 62.1, 72.3)
+}

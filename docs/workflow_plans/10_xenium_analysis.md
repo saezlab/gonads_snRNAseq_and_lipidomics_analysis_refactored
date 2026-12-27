@@ -12,7 +12,7 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | Reference | Role |
 | --- | --- |
 | [Figure 2F](../../results/current_panels.md#fig2f) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
-| [Figure 5F](../../results/current_panels.md#fig5f) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
+| [Figure 5D](../../results/current_panels.md#fig5d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
 | Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [S17C](../../results/current_panels.md#figs17c) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
@@ -107,7 +107,7 @@ All under `--output`, which must be new or empty:
 | `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx` | Table S13 |
 | `xenium_differential_expression.csv.gz` | Every contrast in one long table, with group sizes |
 | `xenium_cells.csv.gz` | Per cell: merged partner, cell type, core, sex, centroid and summed counts |
-| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 5D, 5E–F and S17C |
+| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 5D and S17C |
 | `checks/retained_workbooks_vs_rerun.csv` | Sheet-by-sheet comparison with the retained workbooks |
 | `checks/sex_by_core_xist.csv` | Xist in the hepatocytes of each core |
 | `checks/sex_by_core_level_control.csv` | Female versus male hepatocytes with the core as the replicate, beside the cell-level result, for all 100 panel genes; published copy in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/` |
@@ -147,7 +147,7 @@ exports on the slide and extracted the S13D cell outlines; a redraw does not nee
 `cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
 scikit-image and pyarrow.
 
-Figures 2G, 5E and 5F come from a second script and twelve further exports in the same folder:
+Figures 2G, 5D (its image page) and S13E come from a second script and twelve further exports in the same folder:
 
 ```bash
 python -s scripts/core/xenium/xenium_main_figure_panels.py                              # results/figure_panels/Figure2 and Figure4
@@ -179,7 +179,7 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
   Its per-cell-type sheets match `DGE_sex_per_celltype_results.xlsx` (adjusted p within 1e-4).
 - **Figure 2F:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
   and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).
-- **Figure 5F:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
+- **Figure 5D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
 - **Within-sex portal versus central log fold changes:** Aox3 female −1.73, male 0.65;
   Cyp2c38 −4.14 and −5.53; C9 1.34 and 1.03.
 - **Core-level control (added 25 December 2026):** with the five cores per sex as replicates, 72 of
@@ -204,7 +204,7 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
   Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
   metrics), so the comparison above is between two renders on the same machine.
 - The collaborator's cell-type composition plots are not reproduced.
-- The fields and the vessel outlines of Figures 2G, 5E and 5F were chosen and drawn by hand. The script
+- The fields and the vessel outlines of Figures 2G, 5D (its image page) and S13E were chosen and drawn by hand. The script
   keeps them; `--check` tests that they lie on the vessels they name.
 
 ## Superseded code

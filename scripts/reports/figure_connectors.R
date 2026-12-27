@@ -12,7 +12,8 @@
 #                            lines, and the frames of 1E to 1H
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
-#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5D, 5E and 5I to 5J
+#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5E, 5F, 5H and 5I; the box round the
+#                            merged Xenium panel 5D and the box round 5D to 5I
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -201,16 +202,78 @@ connectors_3 <- function() {
   msp_artboard_panel(list(connector_path(line$x, line$y, .4)), list(line = line), CONNECTOR_PAGE, bg = "transparent")
 }
 
-connectors_4 <- function() {
-  # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5C and 5D carry in their own pages. Drawn
+# FIGURE 5'S TWO BOXES, 28 December 2026. James: "put a box (theme-wise the same as the ones around I
+# and J) around F-G; put a box around D-J (get rid of the ones currently around I and J)" - in the letters
+# of that morning, which the relettering of the same day turned into the merged Xenium panel D and the whole
+# of D to I. The boxes the theme is copied from were drawn inside the two MALDI image panels by
+# scripts/core/maldi_msi/figure_4ij_expt4.py and are gone from there; a box that spans several panels cannot
+# live in one panel's page, so both are drawn here, on the whole-artboard connector page. Theme: no fill,
+# black, 0.2 pt, mitred corners - the frames of Figures 1E to 1H above, and as near as this page can come to
+# the 0.24 pt (one 300 dpi pixel) the removed frames were drawn at.
+#
+# WHAT THE NUMBERS ARE. The ink extent of every panel inside each box, measured with
+# gs -sDEVICE=bbox on the committed panel PDFs and offset by that panel's place in
+# results/figure_panels/main_figure_layout.csv, together with the panel letters and the two 12 pt assay
+# headings, which the boxes have to enclose as well. On 28 December 2026 those extents were:
+#
+#   inner, round the merged Xenium panel D     x 213.579 (letter D) to 590.572 (the Cyp2c38 images)
+#                                              y 256.110 (the cap of letter D) to 443.738 (the scatter)
+#   outer, round D to I                        x  12.157 (letter E) to 590.572
+#                                              y 256.110 to 738.662 (the two MALDI image panels)
+#
+# The padding is 2 pt on the inner box and 7 pt on the outer, so the two rules stand 5 pt apart where they
+# run together on the right and at the top. The Xenium pair is therefore boxed twice, which is what was
+# asked for and reads as a group inside a group. The outer box reaches 597.57 pt, past the 590.64 pt that
+# Figure 5's panel ink shares with the other main figures; Figure 1's frames already run to 601.35 pt, so a
+# frame is allowed out there where a panel is not, and the artboard's art span ends at 598.92 pt.
+FIG5_BOXES <- data.frame(
+  box = c("xenium", "outer"),
+  left = c(213.579, 12.157), top = c(256.110, 256.110),
+  right = c(590.572, 590.572), bottom = c(443.738, 738.662),
+  pad = c(2, 7), stringsAsFactors = FALSE)
+
+connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
+  # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5A and 5D carry in their own pages. Drawn
   # as a grob, as those are, because the 7 to 9 pt rule for panel text applies to every text layer.
-  # Moved up 201.8598 pt on 28 December 2026 with the MALDI workflow schematic and scatter, which rose from
-  # the bottom band into the left of the Xenium band when Figure 5F went to the supplement. The heading keeps
-  # its 8.6484 pt drop below the baseline of the panel letter it stands beside (now 5D, 264.7018 pt in
-  # results/figure_panels/main_figure_layout.csv), which is the relationship it had in the artwork.
-  heading <- data.frame(x = 49.679, baseline = 273.3502, label = "MALDI-MS IMAGING")
+  # LEVELLED WITH XENIUM on 28 December 2026, at James's request: it was at baseline 273.3502, which kept the
+  # 8.6484 pt drop below the panel letter beside it that it had in the artwork. That relationship is
+  # superseded. The two assay headings of Figure 5 are now set on one baseline, 267.61 pt, which is XENIUM's:
+  # that heading is drawn at page y 10.51 inside Figure 5D's own page, and 5D goes on at top_pt 257.1.
+  # Both are Arial Bold 12 pt, so one baseline is one cap line; gs puts XENIUM's cap top at 259.00 pt and
+  # 267.61 - 0.716 x 12 = 259.02.
+  heading <- data.frame(x = 49.679, baseline = 267.61, label = "MALDI-MS IMAGING")
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
-  msp_artboard_panel(list(ggplot2::annotation_custom(text)), list(heading = heading), CONNECTOR_PAGE, bg = "transparent")
+  letters <- utils::read.csv(layout)
+  letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
+  boxes <- FIG5_BOXES
+  boxes$left <- connector_snap_pt(boxes$left - boxes$pad)
+  boxes$top <- connector_snap_pt(boxes$top - boxes$pad)
+  boxes$right <- connector_snap_pt(boxes$right + boxes$pad)
+  boxes$bottom <- connector_snap_pt(boxes$bottom + boxes$pad)
+  inside <- function(i, x, baseline) x > boxes$left[i] & x < boxes$right[i] &
+    baseline - .716 * 12 > boxes$top[i] & baseline < boxes$bottom[i]
+  outer <- which(boxes$box == "outer")
+  letters_in_box <- inside(outer, letters$letter_x_pt, letters$letter_baseline_pt)
+  stopifnot(
+    "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
+    "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
+    "The Xenium box of Figure 5 is not inside the box round D to I" =
+      boxes$left[1L] > boxes$left[outer] & boxes$right[1L] < boxes$right[outer] &
+      boxes$top[1L] > boxes$top[outer] & boxes$bottom[1L] < boxes$bottom[outer],
+    "A box of Figure 5 clips the MALDI-MS IMAGING heading" =
+      inside(outer, heading$x, heading$baseline) &&
+      inside(outer, heading$x + 114.34, heading$baseline),
+    # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
+    # D to I must all be inside the outer box and nothing else of Figure 5 may be: that is what "a box
+    # around D to I" means, and it fails here if a letter is added, moved or relettered without the boxes
+    # being measured again.
+    "The box round Figure 5D to 5I does not hold exactly those letters" =
+      identical(sort(letters$letter[letters_in_box]), c("D", "E", "F", "G", "H", "I")))
+  rects <- lapply(seq_len(nrow(boxes)), function(i)
+    ggplot2::annotate("rect", xmin = boxes$left[i], xmax = boxes$right[i], ymin = boxes$top[i],
+      ymax = boxes$bottom[i], fill = NA, colour = "black", linewidth = msp_linewidth(.2), linejoin = "mitre"))
+  msp_artboard_panel(c(list(ggplot2::annotation_custom(text)), rects),
+    list(heading = heading, boxes = boxes), CONNECTOR_PAGE, bg = "transparent")
 }
 
 ## ---- run ----------------------------------------------------------------------

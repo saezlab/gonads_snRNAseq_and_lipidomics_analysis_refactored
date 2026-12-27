@@ -5,7 +5,7 @@
     "2": "ABCDEFGHIJK",
     "3": "ABCDEF",
     "4": "ABCDEFGHIJKL",
-    "5": "ABCDEFGHIJ",
+    "5": "ABCDEFGHI",
     "6": "ABCDEFGHIJ",
     "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGH",
@@ -23,7 +23,7 @@
     "S13": "ABCDE",
     "S14": "ABCDEF",
     "S15": "ABCD",
-    "S16": "ABCDEF",
+    "S16": "ABCDEFG",
     "S17": "ABCDE",
     "S18": "ABCDE",
     "S19": "ABCDEFG"
@@ -864,22 +864,62 @@
       "sections": [
         "04"
       ],
+      "title": "Hepatocyte zonation bias versus sex bias in Xenium",
+      "state": "output",
+      "workflows": [
+        "10"
+      ],
+      "assets": [
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
+        "support/FCGL_Xenium_Panel.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
+      ],
+      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes. The XENIUM heading is centred on the zero of the zonation axis (25 December 2026); the renderer takes that page position from the panel's own x scale, so it follows the axis if the logFC range changes. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5D. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. Figure 5D is now TWO pages under one letter: this scatter and the Cyp2c38 Xenium images beside it (Fig5D_images), which lost their own letter in the merge. The pair is boxed together on the artboard by connectors_4() in scripts/reports/figure_connectors.R, and the letter D at the top left of this page labels both.",
+      "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "Fig5D_images"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Xenium tissue image for Cyp2c38 (second page of Figure 5D)",
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_log.csv",
+        "data/Xenium/image_panels/panel_data/main_figure_check.csv"
+      ],
+      "note": "Workflow 10 draws them from the original Xenium Explorer exports of the S-BIAD3448 run (xenium_main_figure_panels.py, 25 December 2026); they were placed by hand until then. One field of a female and one of a male core, inverted to black on white, at the artwork's coordinates; the male field is the export turned by 155.5 degrees. 50 µm scale bars from the exports' own. Every transcript of both genes lies on a dot, and the CV and PT outlines surround central and portal vessels by Glul, Cyp2e1, Cyp2f2 and Krt19 (main_figure_check.csv). Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5E; its companion, the C9 images of Figure 5F, is now Figure S13E. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This page carries no panel letter of its own: it is the second page of Figure 5D, labelled by the D at the top left of the scatter beside it, and its layout row is a panel_continuation. It was Figure 5E, then Figure 5G."
+    },
+    {
+      "refs": [
+        "Fig5E"
+      ],
+      "sections": [
+        "04"
+      ],
       "title": "Same-section MALDI-MSI and RNA FISH workflow",
       "state": "output",
       "workflows": [
         "24"
       ],
-      "note": "Drawn by hand in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_5d_design_schematic.R, which borrows the geometry of that artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day, the artwork having printed no n either, and the Figure 4G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates - its drawing window is still the artwork's 45.2, 490.9, and the page now goes at 36.1716, 286.9537 - and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026, the earlier script version having been incomplete without them. They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at data/artwork/instruments/fig4g_maldi_source.png; the imager is the slide scanner already tracked for Figure 4B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole MALDI block, now D, E, I and J, rather than this panel, are all that is still manual. See Figure 4H for historical MALDI source code. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5G.",
+      "note": "Drawn by hand in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/figure_5e_design_schematic.R, which borrows the geometry of that artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day, the artwork having printed no n either, and the Figure 4G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates - its drawing window is still the artwork's 45.2, 490.9, and the page now goes at 36.1716, 286.9537 - and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026, the earlier script version having been incomplete without them. They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at data/artwork/instruments/fig4g_maldi_source.png; the imager is the slide scanner already tracked for Figure 4B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole MALDI block, now D, E, I and J, rather than this panel, are all that is still manual. See Figure 4H for historical MALDI source code. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5G. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 5G, then Figure 5D.",
       "producer": "19",
       "assets": [
-        "scripts/reports/figure_5d_design_schematic.R",
+        "scripts/reports/figure_5e_design_schematic.R",
         "data/maldi_msi/expt4/samples.csv",
         "data/maldi_msi/expt4/core_zone_means.csv"
       ]
     },
     {
       "refs": [
-        "Fig5E"
+        "Fig5F"
       ],
       "sections": [
         "04"
@@ -893,27 +933,7 @@
         "scripts/core/maldi_msi/maldi_msi_analysis.R",
         "data/maldi_msi/README.md"
       ],
-      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 4D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 4C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5H."
-    },
-    {
-      "refs": [
-        "Fig5F"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Hepatocyte zonation bias versus sex bias in Xenium",
-      "state": "output",
-      "workflows": [
-        "10"
-      ],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
-        "support/FCGL_Xenium_Panel.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
-      ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes. The XENIUM heading is centred on the zero of the zonation axis (25 December 2026); the renderer takes that page position from the panel's own x scale, so it follows the axis if the logFC range changes. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5D.",
-      "producer": "saved_manuscript_panels"
+      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 4D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 4C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5H. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 5H, then Figure 5E."
     },
     {
       "refs": [
@@ -922,52 +942,26 @@
       "sections": [
         "04"
       ],
-      "title": "Xenium tissue image for Cyp2c38",
-      "state": "output",
-      "producer": "10",
-      "workflows": [],
-      "assets": [
-        "scripts/core/xenium/xenium_main_figure_panels.py",
-        "data/Xenium/image_panels/README.md",
-        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv",
-        "data/Xenium/image_panels/panel_data/main_figure_log.csv",
-        "data/Xenium/image_panels/panel_data/main_figure_check.csv"
-      ],
-      "note": "Workflow 10 draws them from the original Xenium Explorer exports of the S-BIAD3448 run (xenium_main_figure_panels.py, 25 December 2026); they were placed by hand until then. One field of a female and one of a male core, inverted to black on white, at the artwork's coordinates; the male field is the export turned by 155.5 degrees. 50 µm scale bars from the exports' own. Every transcript of both genes lies on a dot, and the CV and PT outlines surround central and portal vessels by Glul, Cyp2e1, Cyp2f2 and Krt19 (main_figure_check.csv). Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5E; its companion, the C9 images of Figure 5F, is now Figure S13E."
-    },
-    {
-      "refs": [
-        "Fig5H"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Bulk, sorted-hepatocyte and MALDI-MSI lipid effects, matched lipid by lipid",
+      "title": "MALDI-MSI zonation versus sorted-hepatocyte zonation, ion by ion",
       "state": "output",
       "producer": "19",
-      "workflows": [
-        "03",
-        "24",
-        "49"
-      ],
+      "workflows": [],
       "assets": [
-        "scripts/reports/cohort_panels_three_assay.R",
+        "scripts/reports/cohort_panels_sorted_maldi.R",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv"
       ],
-      "note": "New on 28 December 2026. Ten Spearman correlations, each computed lipid by lipid over the 97 sorted-to-MALDI matches of Figure S16F (95 species; 85 matched as [M-H]-) that also carry a bulk FCG measurement. Six set the same quantity measured by two assays against each other; four set the bulk sex bias against zonation and against the sex x zone interaction, and are the panel's point: the bulk sex bias predicts the sorted-hepatocyte sex bias (rho = +0.68) but neither zonation (rho = -0.04 sorted, +0.20 MALDI) nor the interaction (+0.11 sorted, -0.17 MALDI), while the sorted and MALDI assays agree with each other about zonation (+0.29 female, +0.31 male) and about the interaction (+0.32) on the same lipids - so the null is not a failure to measure zonation. The sorted cohort is the bridge: it shares names with the bulk lipidome (both LC-MS, both named through the Workflow 50 crosswalk) and masses with MALDI, so a MALDI ion reaches the bulk lipidome through an identified species. The bulk-to-sorted leg is the published Figure S1G restricted to these species (S1G: rho = +0.734 on 368 species) and is a control, not a new result. Matching is Figure S16F's and no better than it: Experiment 4 is not mass-recalibrated, its bins are a fixed +-10 mDa and it has no retention time, so a match is a candidate rather than an identification. The bulk contrast is gonadal (Four Core Genotypes); the sorted and MALDI cohorts are wild-type, where gonadal and chromosomal sex are confounded. The bulk-against-MALDI-interaction correlation is unstable across nested subsets (-0.168 on 97 matches, -0.317 on the 85 primary matches) and nothing rests on it. Intervals are Fisher-z with the Bonett-Wright standard error; filled circles are the intervals that exclude zero."
+      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S16G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S16F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S16F draws, read from the committed FigureS16F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 5D negates its zonation axis nor taken as male minus female as S16F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 5F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. The page is 176 x 204 pt rather than that panel's square, so that its ink ends level with the two MALDI image panels at 738.66 pt and the left column's two ink gaps are equal at 27.59 pt."
     },
     {
       "refs": [
-        "Fig5I",
-        "Fig5J"
+        "Fig5H",
+        "Fig5I"
       ],
       "sections": [
         "04"
       ],
-      "title": "Experiment 4 cores, one per sex: Cyp2e1/Cyp2f2 RNA FISH and the Figure 4 lipids",
+      "title": "Experiment 4 cores, one per sex: Cyp2e1/Cyp2f2 RNA FISH and the Figure 5 lipids",
       "state": "output",
       "producer": "24",
       "workflows": [],
@@ -978,7 +972,7 @@
         "data/maldi_msi/expt4/figure4ij_cores.npz",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4IJ_display.csv"
       ],
-      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S16A-B as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. The FISH display gamma went from 0.7 to 0.45 on 25 December 2026, to make the red FISH signal easier to see. GAMMA is one constant applied to both sexes' channels, and the black and white points are still the 90th percentiles taken over the tissue pixels of both cores together, so the female and the male tile are brightened by exactly the same transform; nothing else moved, so Cyp2e1's 65% and the pericentral-darker-than-periportal contrast are untouched, and the lipid rows are unchanged to the pixel. The gamma and the per-channel brightness are now written into Figure4IJ_display.csv beside the limits. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel."
+      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids (19 December 2026; replaces the hand-assembled Experiment 2 crops, which are now only in S16A-B as whole sections). Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then CerP 40:1;O2 and SM 40:1;O2 (4I) and PI 36:2 at m/z 861.55 and PI 40:6 (4J) in an inverted grey scale. The six cores share one slide, MALDI run and FISH scan, so every scale is shared between the sexes. The FISH display gamma went from 0.7 to 0.45 on 25 December 2026, to make the red FISH signal easier to see. GAMMA is one constant applied to both sexes' channels, and the black and white points are still the 90th percentiles taken over the tissue pixels of both cores together, so the female and the male tile are brightened by exactly the same transform; nothing else moved, so Cyp2e1's 65% and the pericentral-darker-than-periportal contrast are untouched, and the lipid rows are unchanged to the pixel. The gamma and the per-channel brightness are now written into Figure4IJ_display.csv beside the limits. Each tile is the same 6.0 mm square; scale bars 500 um. The FISH is the image of record inside James_Expt4_update.tar; the copy in Expt4_new/FISH_images has a different Cyp2f2 channel. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. These panels were Figure 5I and Figure 5J. Their own frames were removed the same day: James asked for a single box round Figure 5D to 5I in the theme of these two, drawn by connectors_4(), and a panel inside that box does not also need one of its own. The caption of the second panel became SEX-INVERTED ZONATION BIAS, which is what PI 40:6 does - pericentral in females, periportal in males - rather than the weaker SEX-DEPENDENT. With the frames went the panels' only dependence on main_figure_layout.csv, because the frame had to be snapped to the 300 dpi pixel grid of the assembled page."
     },
     {
       "refs": [
@@ -3045,6 +3039,30 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
       ],
       "note": "Workflow 19 (added 19 December 2026) matches every sorted-fraction species (both ion modes, TIC areas) to the Workflow 24 MALDI-MSI ion tables by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative; bin ± 5 ppm) and compares the sex × zone interaction (female minus male log2 PC / PP). 126 unflagged Experiment 4 ions (103 primary): Spearman rho 0.24 (p = 0.0076); of 17 ions with sorted p < 0.1, 10 have Experiment 4 p < 0.1 in the same direction and 4 in the opposite one (one-sided Fisher p = 0.024). No sorted interaction survives BH over the lipidome (lowest q = 0.157). Concordant: PI 36:2, PI 34:2, SM 40:1;O2, SM 34:1;O2, PE 42:7, PE 40:6, PE 42:6, PE 39:6, PE 38:7 and CL 74:8. The legend carried the pre-deduplication figures (121 ions, rho 0.24, 16 sorted ions, 3 discordant, Fisher 0.041, lowest q 0.47) until 23 December 2026; the ten concordant lipids are unchanged."
+    },
+    {
+      "refs": [
+        "FigS16G"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Bulk, sorted-hepatocyte and MALDI-MSI lipid effects, matched lipid by lipid",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "03",
+        "24",
+        "49"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_three_assay.R",
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+      ],
+      "note": "New on 28 December 2026. Ten Spearman correlations, each computed lipid by lipid over the 97 sorted-to-MALDI matches of Figure S16F (95 species; 85 matched as [M-H]-) that also carry a bulk FCG measurement. Six set the same quantity measured by two assays against each other; four set the bulk sex bias against zonation and against the sex x zone interaction, and are the panel's point: the bulk sex bias predicts the sorted-hepatocyte sex bias (rho = +0.68) but neither zonation (rho = -0.04 sorted, +0.20 MALDI) nor the interaction (+0.11 sorted, -0.17 MALDI), while the sorted and MALDI assays agree with each other about zonation (+0.29 female, +0.31 male) and about the interaction (+0.32) on the same lipids - so the null is not a failure to measure zonation. The sorted cohort is the bridge: it shares names with the bulk lipidome (both LC-MS, both named through the Workflow 50 crosswalk) and masses with MALDI, so a MALDI ion reaches the bulk lipidome through an identified species. The bulk-to-sorted leg is the published Figure S1G restricted to these species (S1G: rho = +0.734 on 368 species) and is a control, not a new result. Matching is Figure S16F's and no better than it: Experiment 4 is not mass-recalibrated, its bins are a fixed +-10 mDa and it has no retention time, so a match is a candidate rather than an identification. The bulk contrast is gonadal (Four Core Genotypes); the sorted and MALDI cohorts are wild-type, where gonadal and chromosomal sex are confounded. The bulk-against-MALDI-interaction correlation is unstable across nested subsets (-0.168 on 97 matches, -0.317 on the 85 primary matches) and nothing rests on it. Intervals are Fisher-z with the Bonett-Wright standard error; filled circles are the intervals that exclude zero. MOVED TO THE SUPPLEMENT on 28 December 2026, as Figure S16G beside S16F, which is the same sorted-to-MALDI comparison. James asked for a main-figure panel carrying the positive cross-assay result instead, which is the new Figure 5G; this panel carries the negative one and keeps it on the record. Its script, its source data and its assertions are unchanged, and so is its page, which is still drawn in the artboard coordinates of the Figure 5 corner it held for a day; a supplementary panel is placed at 100% from its own page, so those coordinates now only describe the drawing. Its source tables were renamed Figure5H_* to FigureS16G_* with it."
     },
     {
       "refs": [

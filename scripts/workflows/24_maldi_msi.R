@@ -1,8 +1,9 @@
 #!/usr/bin/env Rscript
 # Workflow 24: MALDI-MSI lipid zonation by sex.
-#   Figure 5E  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts (Figure 5H until
-#              28 December 2026, when the MALDI block rose into the left of the Xenium band)
-#   Figure 5I-J Experiment 4, one core per sex on one shared scale: Cyp2e1/Cyp2f2 RNA FISH and the four Figure 4
+#   Figure 5F  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts (Figure 5H until the
+#              MALDI block rose into the left of the Xenium band on 28 December 2026, then 5E for part of
+#              that day, until the relettering gave Figure 5 the order it is read in)
+#   Figure 5H-I Experiment 4, one core per sex on one shared scale: Cyp2e1/Cyp2f2 RNA FISH and the four Figure 4
 #               lipids (scripts/core/maldi_msi/figure_4ij_expt4.py; Python with numpy and matplotlib, MALDI_PY,
 #               pinned in scripts/core/maldi_msi/environment.yml)
 #   S16A-B      Experiment 2 whole-section images (registered Cyp2f2 FISH and the four Figure 4 lipids)
@@ -23,7 +24,7 @@ source("scripts/core/maldi_msi/maldi_msi_analysis.R")
 
 run_maldi_msi <- function(args = commandArgs(TRUE)) {
   usage <- paste("Rscript scripts/workflows/24_maldi_msi.R --output=FRESH_DIRECTORY | --validate-only",
-    "(Figure 5I-J need a Python with numpy and matplotlib: MALDI_PY, default python3)")
+    "(Figure 5H-I need a Python with numpy and matplotlib: MALDI_PY, default python3)")
   if (identical(args, "--help")) { cat(usage, "\n"); return(invisible(NULL)) }
   validate <- "--validate-only" %in% args
   output <- sub("^--output=", "", grep("^--output=", args, value = TRUE))
@@ -74,14 +75,14 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     rbind(count(expt4), count(stats4$maldi_zone), count(expt2), count(expt2_leiden)))
   names(summary)[3:6] <- gsub(" ", "_", levels4)
   interaction <- maldi_per_mouse_panel(expt4, samples)
-  message(sprintf("Figure 5E (Expt4, %d ions): %s", summary$ions_tested[1], paste(summary[1, 3:6], collapse = "/")))
+  message(sprintf("Figure 5F (Expt4, %d ions): %s", summary$ions_tested[1], paste(summary[1, 3:6], collapse = "/")))
   message(sprintf("maldi_whole_section_ions (Expt2, %d ions): %s", nrow(expt2), paste(counts2, collapse = "/")))
   message(paste(sprintf("S15D %s: interaction p = %.3g", MALDI_FIG4$lipid, interaction$stats$pval_interaction), collapse = "\n"))
   message(paste(sprintf("S15C %s: n = %d, r = %.2f, same sign %.0f%%", agreement$summary$measure, agreement$summary$n_ions,
     agreement$summary$pearson_r, 100 * agreement$summary$same_sign_fraction), collapse = "\n"))
   python <- Sys.getenv("MALDI_PY", "python3")
   if (!identical(suppressWarnings(system2(python, c("-c", shQuote("import numpy, matplotlib")), stdout = FALSE, stderr = FALSE)), 0L))
-    stop("Figure 5I-J need a Python with numpy and matplotlib; set MALDI_PY (now '", python, "')", call. = FALSE)
+    stop("Figure 5H-I need a Python with numpy and matplotlib; set MALDI_PY (now '", python, "')", call. = FALSE)
   if (validate) {
     message("Validation passed: Expt4 statistics reproduce the notebook (FISH and Leiden), Expt2 reproduces 54/50/55/42, ",
       nrow(matches), " one-to-one matched ions.")
@@ -128,7 +129,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
-  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5E", 62, 62,
+  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5F", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
   # maldi_whole_section_zones, S16A and S16B are pixel images of the tracked Experiment 2 pixel table
@@ -206,9 +207,9 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   save(maldi_expt4_zoning_comparison_panel(zoning), "FigureS15B", 170, 52,
     list(points = zoning$points, summary = zoning$summary, categories = zoning$categories))
 
-  # Figure 5I-J: one Experiment 4 core per sex from data/maldi_msi/expt4/figure4ij_cores.npz (derive_expt4_fig4ij.py),
-  # drawn in Python because each FISH tile is a 1600 x 1600 two-colour composite; writes panels/Figure5I.pdf,
-  # panels/Figure5J.pdf and source_data/Figure4IJ_display.csv (display limits and the square cut from each core).
+  # Figure 5H-I: one Experiment 4 core per sex from data/maldi_msi/expt4/figure4ij_cores.npz (derive_expt4_fig4ij.py),
+  # drawn in Python because each FISH tile is a 1600 x 1600 two-colour composite; writes panels/Figure5H.pdf,
+  # panels/Figure5I.pdf and source_data/Figure4IJ_display.csv (display limits and the square cut from each core).
   status <- system2(python, c("-I", "scripts/core/maldi_msi/figure_4ij_expt4.py",
     shQuote(paths[["expt4/figure4ij_cores.npz"]]), shQuote(output)))
   if (!identical(status, 0L)) stop("scripts/core/maldi_msi/figure_4ij_expt4.py failed", call. = FALSE)

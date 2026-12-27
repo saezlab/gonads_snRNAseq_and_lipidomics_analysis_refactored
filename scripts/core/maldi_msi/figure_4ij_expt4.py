@@ -1,8 +1,8 @@
-"""Figure 5I-J: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
+"""Figure 5H-I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
 Row 1 of each panel is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light
-zone colour of each sex (Figure 4 colours), added on black. Rows 2-3 are RMS-normalised lipid images in an inverted grey
-scale (black = high). 4I: CerP 40:1;O2 and SM 40:1;O2; 4J: PI 36:2 and PI 40:6.
+zone colour of each sex (Figure 5 colours), added on black. Rows 2-3 are RMS-normalised lipid images in an inverted grey
+scale (black = high). 5H: CerP 40:1;O2 and SM 40:1;O2; 5I: PI 36:2 and PI 40:6.
 
 All six cores are on one slide and were imaged in one MALDI run and one FISH scan, so every scale is shared between the
 sexes: each lipid runs from 0 to the 99.5th percentile of its RMS intensity over both cores, and each FISH channel from
@@ -21,7 +21,15 @@ is drawn.
 
 The cores were chosen as those closest to their sex's mean per-mouse log2 PC / PP over the four lipids (female 05; male
 02, as close as 04, whose FISH has a fibre across it). Each tile is the same 400 x 400 MALDI-pixel square (6.0 mm)
-centred on the core; scale bars are 500 um. A frame and a caption under the tiles say what each panel shows.
+centred on the core; scale bars are 500 um. A caption under the tiles says what each panel shows.
+
+THE FRAME ROUND EACH PANEL WAS REMOVED ON 28 DECEMBER 2026. James asked for a box round the merged Xenium
+panel and an outer box round Figure 5D to 5I, in the theme of the two boxes that stood here, and for these
+two to go: a panel inside an outer box does not also need its own. The remaining boxes are drawn by
+connectors_4() in scripts/reports/figure_connectors.R, which owns the whole-artboard page that the boxes
+span. With the frame went this page's only dependence on main_figure_layout.csv - the frame had to be
+snapped to the 300 dpi pixel grid of the assembled page, which needed the panel's place on it - so the page
+this script writes is now the same wherever the panel is placed.
 
 Usage: python figure_4ij_expt4.py INPUT_NPZ OUTPUT_DIR
 """
@@ -37,24 +45,16 @@ COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   #
 SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
 SYMBOL_STROKE_PT = 0.26
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-PANELS = {"Figure5I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5J": ["PI 36:2", "PI 40:6"]}
-CAPTION = {"Figure5I": "SEX AND ZONATION BIAS", "Figure5J": "SEX-DEPENDENT ZONATION BIAS"}   # as in the legend; PI 40:6 is pericentral in females only
+PANELS = {"Figure5H": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5I": ["PI 36:2", "PI 40:6"]}
+# As in the legend. SEX-INVERTED, not SEX-DEPENDENT: James, 28 December 2026. PI 40:6 is pericentral in females and
+# periportal in males, so the zonation does not merely differ by sex, it runs the other way.
+CAPTION = {"Figure5H": "SEX AND ZONATION BIAS", "Figure5I": "SEX-INVERTED ZONATION BIAS"}
 PAGE_W, PAGE_H = 183, 286      # points
 # Printed type is drawn type: the page is in points and FCGL_Fig4.ai links it at 100%. The gene labels on the FISH
 # tiles were 5 pt and the row labels 6 pt, both under the paper's 7-9 pt floor (MSP_TEXT_PT in
 # scripts/reports/manuscript_panel_io.R); they are now 7 pt, the floor. The caption and the sex symbols stay at
 # 9 pt, the ceiling. Nothing moves: the tiles keep their place from the hard-coded margins below.
 LABEL_PT, CAPTION_PT = 7, 9
-# The frame is a whole number of pixels thick and sits on the pixel grid of the 300 dpi PNG the manuscript carries.
-# Until 25 December 2026 it was 0.3 pt, which is 1.25 pixels, so each side was rounded by itself to one pixel or to
-# two: the right side of 4I and the left side of 4J printed twice as thick as the other three. The grid is that of
-# the assembled page, not of this one, so the frame needs the panel's place on it (main_figure_layout.csv).
-# One pixel, not two: at two the frame was even but heavy, and 0.2 pt was wanted. One pixel is 0.24 pt, as near 0.2 as this grid allows - 0.2 pt is 0.83 of a pixel and
-# cannot be drawn evenly on all four sides, which is the fault being fixed. It matches the 0.2 pt axis lines of
-# msp_theme to within a fortieth of a point.
-PNG_DPI, FRAME_PX = 300, 1
-FRAME = (0.35, 0.46, 182.38, 285.35)      # left, top, right and bottom of the artwork's frame, in points of this page
-LAYOUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../results/figure_panels/main_figure_layout.csv")
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": LABEL_PT, "pdf.fonttype": 42})
 
@@ -91,21 +91,6 @@ def lipid_tile(core, name):
     return grey
 
 
-def frame_on_pixels(panel):
-    """The artwork's frame, each side moved by under half a pixel so that its stroke covers whole pixels."""
-    with open(LAYOUT, encoding="utf-8", newline="") as f:
-        place, = [r for r in csv.DictReader(f) if r["file"] == f"Figure5/{panel}.pdf"]
-    pixel = 72 / PNG_DPI
-    half = FRAME_PX * pixel / 2
-    sides = []
-    for side, origin in zip(FRAME, (float(place["left_pt"]), float(place["top_pt"])) * 2):
-        sides.append(round((origin + side - half) / pixel) * pixel + half - origin)
-    left, top, right, bottom = sides
-    assert half <= left and half <= top and right <= PAGE_W - half and bottom <= PAGE_H - half, \
-        f"the frame of {panel} runs off its page"
-    return left, top, right, bottom
-
-
 def check_labels_fit(fig, axes):
     """The margins and the tile grid above are the artwork's, so the type has to fit inside them.
 
@@ -124,9 +109,11 @@ def check_labels_fit(fig, axes):
             box = ax.yaxis.label.get_window_extent(renderer)
             assert box.x0 >= 0 and box.y0 >= tile.y0 and box.y1 <= tile.y1, \
                 f"{ax.get_ylabel()!r} runs off the page or past its row at {LABEL_PT} pt"
-    frame, caption = fig.artists[0].get_window_extent(), fig.texts[0].get_window_extent(renderer)
-    assert frame.contains(caption.x0, caption.y0) and frame.contains(caption.x1, caption.y1), \
-        f"the caption runs through the frame at {CAPTION_PT} pt"
+    # The frame the caption used to be checked against went on 28 December 2026, so the page itself is the
+    # bound now: the caption must stay inside it and clear of the bottom row of tiles.
+    caption, tiles = fig.texts[0].get_window_extent(renderer), axes[-1, 0].get_window_extent()
+    assert 0 <= caption.x0 and caption.x1 <= fig.bbox.x1 and caption.y0 >= 0 and caption.y1 <= tiles.y0, \
+        f"the caption runs off the page or into the tiles at {CAPTION_PT} pt"
 
 
 def scale_bar(ax, side_px, um_per_px, colour):
@@ -180,10 +167,6 @@ for panel, lipids in PANELS.items():
     # The tiles keep the size and the place they had on the former page of 187.2 x 259.2 pt.
     plt.subplots_adjust(wspace=0.04, hspace=0.04, left=27.44 / PAGE_W, right=173.46 / PAGE_W, top=1 - 17.96 / PAGE_H,
                         bottom=1 - 261.61 / PAGE_H)
-    left, top, right, bottom = frame_on_pixels(panel)
-    fig.add_artist(plt.Rectangle((left / PAGE_W, 1 - bottom / PAGE_H), (right - left) / PAGE_W, (bottom - top) / PAGE_H,
-                                 fill=False, edgecolor="black", linewidth=FRAME_PX * 72 / PNG_DPI, joinstyle="miter",
-                                 transform=fig.transFigure))
     fig.text(91.37 / PAGE_W, 1 - 276.6 / PAGE_H, CAPTION[panel], fontsize=CAPTION_PT, ha="center", va="baseline")
     check_labels_fit(fig, axes)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
