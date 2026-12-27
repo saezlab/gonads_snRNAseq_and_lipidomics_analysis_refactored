@@ -171,7 +171,31 @@ msp_zone_counts <- function(io, paths) {
     "Figure 6B is no longer drawn after 6C, so 6C's page would cover its arrows" =
       which(layout$reference == "Fig6B") > which(layout$reference == "Fig6C"),
     "A Figure 6B arrow stops short of 6C" = tip > cc$left_pt - b$left_pt,
-    "A Figure 6B arrow runs off its own page" = tip <= b$width_pt)
+    "A Figure 6B arrow runs off its own page" = tip <= b$width_pt,
+    # ONE WEIGHT AND ONE HEAD FOR ALL EIGHT, held here as well as in tests/test_panel_arrow_weight.R.
+    # James asked on 27 December 2026 for these arrows to be harmonised, on the reading that their
+    # shafts were of different thicknesses. Measured at 600 dpi they are not: every shaft is 0.36 to
+    # 0.48 pt, which is ONE nominal 0.4 pt line falling on different pixel phases, and the eight heads
+    # are identical to within one pixel. They are identical because all eight take msp_page_arrow()'s
+    # defaults - no call below passes a width or a head - and that is what is asserted.
+    "The eight arrows left of Figure 6C no longer share one shaft and one head" =
+      identical(unname(unlist(formals(msp_page_arrow)[c("line", "head", "half")])), c(.4, 2.76, 1.6)),
+    # All four tips land on one vertical, so the heads line up against 6C's bars rather than stepping.
+    "The four arrows into Figure 6C no longer tip on one vertical" = length(tip) == 1L)
+  # THE ONE THING THAT DOES DIFFER, AND WHY IT STAYS. The lowest arrow bends at x = 123.76 and the two
+  # above it at 130.98, so its last horizontal run is 7.22 pt longer. That stagger is structural, not
+  # an oversight: put the lowest bend at 130.98 too and the pericentral-male vertical (y 91.09 to
+  # 120.9) and the periportal-male one (120.2 to 130.4) would meet at y 120.5 and read as a single line
+  # feeding two tips, so a reader could not tell which bar reaches which class. Asserted, so that
+  # "harmonising" the bends later fails here with the reason rather than quietly merging two arrows.
+  bent <- which(!is.na(link$bend))
+  stopifnot("Two arrows of Figure 6B share a vertical, so one cannot be told from the other" =
+    length(bent) < 2L || all(utils::combn(bent, 2L, function(pair) {
+      i <- pair[1L]; j <- pair[2L]
+      if (abs(link$bend[i] - link$bend[j]) >= 2) return(TRUE)   # staggered: nothing can merge
+      run <- function(k) sort(c(bars$y[k], link$y[k]))
+      min(run(i)[2L], run(j)[2L]) - max(run(i)[1L], run(j)[1L]) < -2  # on one x: must stay apart
+    })))
   arrows <- lapply(seq_len(nrow(bars)), function(i) {
     y <- bars$y[i]
     from <- icon[["left"]] + icon[["width"]] + 1.4

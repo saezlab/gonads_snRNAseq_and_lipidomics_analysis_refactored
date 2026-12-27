@@ -180,14 +180,17 @@ msp_mofa_factors <- function(io, paths) {
     msp_line_pt(tick_x, 71.83, tick_x, 70.33, .305), msp_text_pt(tick_x, 68.58, ticks),
     msp_text_pt(222.4, 58.2, "Gonad enrichment"),
     msp_gonad_symbol("Ovaries", 218.34, 44.69), msp_gonad_symbol("Testes", 225.3, 48.56),
-    # How the network of Figure 4B is made from the correlations
-    msp_arrow_pt(232.45, 89.64, 232.45, 104.5, .6, 5.98),
+    # How the network of Figure 4B is made from the correlations. The two shafts were 0.6 pt, measured
+    # in the artwork, until 27 December 2026, when James asked that connector arrows be one thickness
+    # across every figure; they are 0.4 pt now, as every other flow arrow in the paper is. Only the
+    # shaft changed - these two keep the artwork's own 5.98 pt arrowhead, which is not a flow head.
+    msp_arrow_pt(232.45, 89.64, 232.45, 104.5, .4, 5.98),
     msp_text_pt(232.45, 112.8, "gene"), msp_text_pt(203.36, 141.08, "lipid", angle = 90),
     ggplot2::annotation_custom(matrix_icon),
     ggplot2::annotate("rect", xmin = 212.05, xmax = 252.74, ymin = 127.98, ymax = 153.19, fill = "white", alpha = .8),
     msp_line_pt(over_box, 118.145, over_box, 163.015, .313),
     msp_text_pt(232.45, c(137.95, 147.55), c("Correlation", "matrix")),
-    msp_arrow_pt(232.45, 165.94, 232.45, 180.96, .6, 5.98),
+    msp_arrow_pt(232.45, 165.94, 232.45, 180.96, .4, 5.98),
     msp_text_pt(232.45, c(189.86, 199.46), c("Top 3 correlated", "genes per lipid")))
   msp_artboard_panel(layers, list(variance = d, gonadal_enrichment = enrichment), page)
 }

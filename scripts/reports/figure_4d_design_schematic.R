@@ -37,8 +37,14 @@ source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
 
 FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
-FIG3D_ARROW_PT <- .3             # arrow shaft
-FIG3D_HEAD_PT <- 2.99            # arrowhead side, as Figure 4I
+# The paper's one connector-arrow weight since 27 December 2026, when James asked that arrows of this
+# kind be the same thickness across every figure. It was 0.3 pt with a 2.99 pt arrowhead side, measured
+# in FCGL_Fig3.ai; it is now msp_page_arrow()'s own 0.4 pt shaft and its head, whose depth is 2.76 pt
+# and whose half-width is 1.6 pt - an equilateral side of 3.2 pt reproduces that head to within 0.01 pt.
+# Figure 3C reads both constants out of this file at load time, so the two schematics move together.
+# tests/test_panel_arrow_weight.R holds every arrow-helper call site in the repository to the shaft.
+FIG3D_ARROW_PT <- .4             # arrow shaft
+FIG3D_HEAD_PT <- 3.2             # arrowhead side; depth 2.771 pt, half-width 1.6 pt
 
 # The link's rectangle on the FCGL_Fig3.ai artboard: left, top, width and height in points. Width and
 # height are whole because cairo cuts a page down to whole points.

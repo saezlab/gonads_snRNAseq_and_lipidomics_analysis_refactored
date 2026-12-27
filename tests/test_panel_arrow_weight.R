@@ -1,0 +1,155 @@
+# ONE THICKNESS FOR EVERY CONNECTOR ARROW IN EVERY FIGURE.
+#
+# James, 27 December 2026, on the arrows left of Figure 6C: "the arrows to the left of panel c have
+# inconsistent thickness - please harmonise, and also make this a rule across the figures that such
+# arrows should always have the same thickness".
+#
+# THE RULE. Every connector or flow arrow - an arrow that carries the reader from one thing to the
+# next - is drawn with a 0.4 pt shaft. 0.4 pt is msp_page_arrow()'s own default and was already the
+# majority weight in the paper, so it is the smallest change that makes the rule true. It does NOT
+# cover axis lines (MSP_AXIS_PT, 0.2 pt), wedges, brackets, leader lines, box rules or tick marks,
+# none of which is an arrow.
+#
+# WHAT THIS TEST DOES. It parses every script under scripts/ and finds each call to one of the two
+# arrow helpers, msp_arrow_pt() and msp_page_arrow(). For each it resolves the shaft argument - a
+# literal, or a constant assigned at the top level of some script, following a chain of such
+# constants - and requires 0.4. A call whose shaft it cannot resolve is a failure too: a new way of
+# writing the width has to be taught to this test rather than slipping past it.
+#
+# WHAT IS NOT COVERED, and why that is not a hole. Figure 7A draws its flow with ggplot2::annotate()
+# and grid::arrow() rather than with a helper; it is at 0.4 pt with the same head and is checked by
+# its own script's assertions. A panel that starts drawing arrows another way should be added here.
+#
+# THE MIGRATION LIST. The rule was agreed on 27 December 2026 and applied the same day to the arrows
+# it was raised about and to the schematics that shared their geometry. Six scripts were still at
+# their artwork-measured weights when this test was written, and they are listed below WITH the
+# weight they are at, so that the list cannot be used as a place to hide a new one: an entry whose
+# call has gone, or whose weight has changed to anything but 0.4, fails here as loudly as a new
+# offender does. The list may only shrink. Each is one constant and belongs to the agent who owns
+# that figure.
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
+
+ARROW_PT <- .4
+ARROW_HELPERS <- c("msp_arrow_pt", "msp_page_arrow")
+# The shaft argument of each helper: its name, and its position among the positional arguments.
+ARROW_SHAFT <- list(msp_arrow_pt = list(name = "pt", position = 5L, default = NA_real_),
+  msp_page_arrow = list(name = "line", position = 3L, default = .4))
+
+# Scripts still at their own weight, each as script -> the shaft it passes. Shrink only.
+ARROW_MIGRATION <- list(
+  "scripts/reports/figure_1i_design_schematic.R" = .8,          # Figure 1I design schematic
+  "scripts/reports/figure_2h_design_schematic.R" = .8,          # Figure 2H design schematic
+  "scripts/reports/figure_4i_design_schematic.R" = .3,          # Figure 4I design schematic
+  "scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R" = .3,  # Figure S10 schematics
+  "scripts/reports/figures_1a_2a_fcg_design_schematic.R" = c(.5, .6))     # Figures 1A and 2A
+
+sources <- sort(list.files("scripts", pattern = "\\.R$", recursive = TRUE, full.names = TRUE))
+stopifnot("No R scripts were found to check" = length(sources) > 50L)
+
+# Every top-level `NAME <- value` in the repository whose value is a number or another such name.
+# One table for all the scripts, because a schematic may deliberately read a sibling's constant
+# (Figure 3C takes Figure 4D's shaft and head at load time, so the two cannot drift apart).
+constants <- new.env(parent = emptyenv())
+for (path in sources) {
+  for (expression in as.list(parse(path, keep.source = FALSE))) {
+    if (!is.call(expression) || !is.symbol(expression[[1L]]) ||
+      !as.character(expression[[1L]]) %in% c("<-", "=")) next
+    if (!is.symbol(expression[[2L]])) next
+    value <- expression[[3L]]
+    if (is.numeric(value) && length(value) == 1L) assign(as.character(expression[[2L]]), value, constants)
+    else if (is.symbol(value)) assign(as.character(expression[[2L]]), as.character(value), constants)
+  }
+}
+resolve <- function(token, depth = 0L) {
+  if (depth > 10L || is.null(token)) return(NA_real_)
+  if (is.numeric(token) && length(token) == 1L) return(as.numeric(token))
+  # Anything else - an expression, a field of a list, a vector - is not a resolvable constant.
+  if (!is.character(token) || length(token) != 1L) return(NA_real_)
+  if (!exists(token, constants, inherits = FALSE)) return(NA_real_)
+  resolve(get(token, constants, inherits = FALSE), depth + 1L)
+}
+
+# Every call to an arrow helper, with the shaft it passes.
+calls <- function(expression, found = list()) {
+  if (!is.call(expression)) return(found)
+  if (is.symbol(expression[[1L]]) && as.character(expression[[1L]]) %in% ARROW_HELPERS) found <- c(found, list(expression))
+  parts <- as.list(expression)[-1L]
+  for (i in seq_along(parts)) {
+    # An empty argument (as in x[, 1]) parses to the missing symbol, which cannot be touched.
+    if (identical(parts[[i]], quote(expr = ))) next
+    found <- calls(parts[[i]], found)
+  }
+  found
+}
+shaft_of <- function(call) {
+  helper <- as.character(call[[1L]])
+  spec <- ARROW_SHAFT[[helper]]
+  arguments <- as.list(call)[-1L]
+  named <- names(arguments)
+  if (!is.null(named) && spec$name %in% named) return(arguments[[spec$name]])
+  positional <- if (is.null(named)) arguments else arguments[named == ""]
+  if (length(positional) >= spec$position) return(positional[[spec$position]])
+  spec$default   # msp_page_arrow()'s default IS the rule's weight; msp_arrow_pt has none
+}
+
+sites <- do.call(rbind, lapply(sources, function(path) {
+  found <- unlist(lapply(as.list(parse(path, keep.source = FALSE)), calls), recursive = FALSE)
+  if (!length(found)) return(NULL)
+  shafts <- lapply(found, shaft_of)
+  data.frame(script = path, helper = vapply(found, function(x) as.character(x[[1L]]), character(1L)),
+    shaft_written = vapply(shafts, function(x) if (is.null(x)) "<missing>" else paste(deparse(x), collapse = ""), character(1L)),
+    shaft = vapply(shafts, function(x) resolve(if (is.symbol(x)) as.character(x) else x), numeric(1L)),
+    stringsAsFactors = FALSE)
+}))
+stopifnot("No arrow-helper call sites were found, so this test is checking nothing" = nrow(sites) > 10L)
+
+# A shaft this test cannot read is a failure: it has to be taught the new form, not shown it.
+unresolved <- sites[is.na(sites$shaft) & !sites$script %in% names(ARROW_MIGRATION), ]
+stopifnot("An arrow helper is passed a shaft this test cannot resolve" = {
+  if (nrow(unresolved)) message(paste(unresolved$script, unresolved$shaft_written, collapse = "\n"))
+  nrow(unresolved) == 0L
+})
+
+wrong <- sites[!is.na(sites$shaft) & sites$shaft != ARROW_PT & !sites$script %in% names(ARROW_MIGRATION), ]
+stopifnot("An arrow helper is drawn at a shaft other than the paper's 0.4 pt" = {
+  if (nrow(wrong)) message(paste(wrong$script, wrong$shaft_written, wrong$shaft, collapse = "\n"))
+  nrow(wrong) == 0L
+})
+
+# The migration list is held to what it says, so that it cannot grow or be used as a hiding place.
+for (script in names(ARROW_MIGRATION)) {
+  here <- sites[sites$script == script, ]
+  listed <- ARROW_MIGRATION[[script]]
+  shafts <- if (all(is.na(here$shaft))) {
+    # The one remaining unresolvable form is Figures 1A and 2A, whose two shafts are fields of a
+    # per-figure spec rather than constants. Read them from the spec itself.
+    sort(unique(unlist(lapply(as.list(parse(script, keep.source = FALSE)), function(expression)
+      as.numeric(unlist(regmatches(paste(deparse(expression), collapse = " "),
+        gregexpr("(?<=shaft = )[0-9.]+", paste(deparse(expression), collapse = " "), perl = TRUE))))))))
+  } else sort(unique(here$shaft[!is.na(here$shaft)]))
+  stopifnot("A script on the arrow-weight migration list no longer draws the shaft it is listed with" =
+    length(shafts) > 0L && isTRUE(all.equal(shafts, sort(listed))))
+}
+stopifnot("The arrow-weight migration list has grown; it may only shrink" = length(ARROW_MIGRATION) <= 5L)
+
+# The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
+# only by the sweep above: Figure 6I's own constant, and Figure 4D's pair, which Figure 3C reads.
+source("scripts/reports/manuscript_panel_io.R")
+stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
+    formals(msp_page_arrow)$line == ARROW_PT,
+  "msp_page_arrow()'s head is no longer 2.76 pt deep and 1.6 pt either side" =
+    formals(msp_page_arrow)$head == 2.76 && formals(msp_page_arrow)$half == 1.6,
+  "Figure 6I no longer draws its arrows at the paper's one connector weight" =
+    resolve("SSD_ARROW_PT") == ARROW_PT,
+  "Figures 3C and 4D no longer draw their arrows at the paper's one connector weight" =
+    resolve("FIG3D_ARROW_PT") == ARROW_PT && resolve("EKDS_ARROW_PT") == ARROW_PT,
+  # An equilateral side of 3.2 pt is msp_page_arrow()'s head to within 0.01 pt: depth 2.771 against
+  # 2.76, half-width exactly 1.6. The two schematics draw their heads from a side, not from a depth.
+  "Figures 3C and 4D no longer draw msp_page_arrow()'s head" =
+    abs(resolve("FIG3D_HEAD_PT") * sqrt(3) / 2 - 2.76) < .02 &&
+    abs(resolve("FIG3D_HEAD_PT") / 2 - 1.6) < 1e-9)
+
+cat(sprintf("Arrow weight: %d call sites in %d scripts; %d at %.1f pt, %d on the migration list\n",
+  nrow(sites), length(unique(sites$script)),
+  sum(!sites$script %in% names(ARROW_MIGRATION)), ARROW_PT,
+  sum(sites$script %in% names(ARROW_MIGRATION))))

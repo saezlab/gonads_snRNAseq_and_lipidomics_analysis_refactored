@@ -25,9 +25,10 @@
 #
 # GEOMETRY, AND WHY IT IS THE SIBLING PANEL'S. Every element is placed in absolute page points,
 # measured from the panel's own top left corner. The pieces are Figure 4D's - the same pictograms,
-# the same siRNA duplex icon, the same 8 pt type, the same 0.3 pt arrow shafts and 2.99 pt
-# arrowheads - read out of scripts/reports/figure_4d_design_schematic.R at load time rather than
-# copied, so the two panels cannot drift apart.
+# the same siRNA duplex icon, the same 8 pt type, the same arrow shafts and arrowheads - read out of
+# scripts/reports/figure_4d_design_schematic.R at load time rather than copied, so the two panels
+# cannot drift apart. The shaft and head were 0.3 pt and a 2.99 pt side until 27 December 2026, when
+# both panels were swept to the paper's one connector-arrow weight of 0.4 pt (see FIG3D_ARROW_PT).
 #
 # RE-FLOWED, NEVER SCALED. Figure 4D runs left to right; this panel is a column, and the flow had to
 # turn with it. Nothing is scaled to get there. The drawing is cut into four STATIONS - isolation,
