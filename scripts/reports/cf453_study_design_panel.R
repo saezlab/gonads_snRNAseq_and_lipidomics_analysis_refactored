@@ -101,9 +101,13 @@ sdp_plot <- function(g, umap) {
   }
   shrink <- min(22 / ncol(umap), 21 / nrow(umap)); wide <- ncol(umap) * shrink; tall <- nrow(umap) * shrink
   p <- p + ggplot2::annotation_raster(umap, centre[["WD"]] - wide / 2, centre[["WD"]] + wide / 2, assay - tall / 2, assay + tall / 2, interpolate = FALSE) +
-    ggplot2::annotate("segment", x = mean(centre), xend = mean(centre), y = foot - 2, yend = foot - 8, linewidth = .3) +
-    ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = foot - c(16.5, 8, 8, 16.5), linewidth = .3,
-      arrow = grid::arrow(length = grid::unit(1.2, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
+    # The flow from the two diets down to the two assays. 0.4 pt with msp_page_arrow's head, which every
+    # connector and flow arrow in the manuscript now carries: that head is 2.76 pt along the shaft and
+    # 1.6 pt either side of it, which grid::arrow() asks for as the length of the slanted side,
+    # sqrt(2.76^2 + 1.6^2) = 3.190 pt, at atan(1.6 / 2.76) = 30.1 degrees.
+    ggplot2::annotate("segment", x = mean(centre), xend = mean(centre), y = foot - 2, yend = foot - 8, linewidth = msp_linewidth(.4)) +
+    ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = foot - c(16.5, 8, 8, 16.5), linewidth = msp_linewidth(.4),
+      arrow = grid::arrow(length = grid::unit(3.190, "pt"), angle = 30.1, ends = "both", type = "closed"), linejoin = "mitre") +
     text(data = data.frame(x = unname(centre), y = 8.6, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
   # The headers: both lines bold, each measured in Arial and centred on its own column.
   head <- as.list(SDP_HEAD)

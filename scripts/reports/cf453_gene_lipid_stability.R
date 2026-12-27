@@ -346,7 +346,11 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"),
       barheight = grid::unit(gls_classes_bar_mm, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
-    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 90, hjust = 1, vjust = .5, size = 7),
+    # The class names are turned 90 degrees to the right, so each reads downwards from the grid with the
+    # first letter against the axis (James, 27 December 2026). ggplot measures the angle anticlockwise, so
+    # that is -90 with hjust = 0; the earlier +90 with hjust = 1 read upwards from the foot of the page.
+    # The strings are unchanged, so the panel's ink is the same depth either way and the row gaps hold.
+    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = -90, hjust = 0, vjust = .5, size = 7),
       # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
       # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 15" into the bar.
       legend.title = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2, unit = "mm")),
