@@ -88,7 +88,13 @@ to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male
   27 December 2026, when it took four curves in the four sex × zonation colours. Later the same day
   the C16 attribution stopped being a larger, fully saturated marker and became a pale tint behind
   the C16 half-interval of the x axis, in the style of Figure 1J; every marker is now one size and
-  at full strength, and no number changed.
+  at full strength, and no number changed. Later again on 27 December 2026 the panel was redrawn at
+  150 pt wide (was 158), a significance star was set over the middle of the tint and the `Cers6` name
+  moved out of the tint to its right. The star means one thing only, and is defined in the legend:
+  the sex effect at C16 is significant in BOTH zones (q = 1.9 × 10−4 pericentral, 1.0 × 10−3
+  periportal). It is **not** a sex × zone interaction — no chain length passes BH on that term, C16
+  included — and the producer asserts both of those on every run, so the glyph cannot outlive the
+  result it stands for. No number changed.
 - `Figure6J_chain_set_per_mouse.csv`: those per-mouse means.
 - `Figure6J_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
 

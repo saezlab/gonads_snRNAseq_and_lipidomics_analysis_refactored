@@ -175,8 +175,11 @@ sorted_chain_luminance <- function(colour) {
 
 # The page, in points. Narrowed from 175 pt on 27 December 2026, when a cartoon of the sorting approach
 # was added to this row as its own panel; the row's four pages, its gutter and its margins are recorded
-# in the Fig6J row of results/figure_panels/main_figure_layout.csv.
-SORTED_CHAIN_PAGE_PT <- c(width = 158, height = 175)
+# in the Fig6J row of results/figure_panels/main_figure_layout.csv. Narrowed again to 150 pt later the
+# same day, when James asked for this panel to be a bit narrower and the row to be distributed evenly.
+# It is REDRAWN at 150 pt, never scaled: the type, the ticks and the marks keep their own sizes and the
+# twelve carbons of the x axis are simply laid across less paper.
+SORTED_CHAIN_PAGE_PT <- c(width = 150, height = 175)
 
 # One curve for each gonadal sex and zone, in the four sex x zonation colours the paper uses throughout
 # (ZONATION_GONAD_COLORS: red for ovaries, blue for testes, dark for pericentral and light for
@@ -197,6 +200,24 @@ SORTED_CHAIN_PAGE_PT <- c(width = 158, height = 175)
 # SIZE AND AT FULL STRENGTH. The tinted and untinted stretches of the axis read as two regions, and the
 # reader is not invited to compare one mark with another.
 #
+# THREE THINGS, THREE MARKS: THE TINT, THE STAR AND THE NAME. James, later on 27 December 2026: "put a
+# significance star where Cers6 currently is and move the Cers6 to the right of the grey tint". Until
+# then the name stood at the tint's left edge, inside it, so that "the name and the region it names
+# begin together" - and it was the only thing written over the band, which left the band carrying both
+# the attribution and, by implication, whatever the reader took the emphasis to mean. The three jobs are
+# now separate and each has its own mark:
+#   the TINT carries the attribution - this stretch of the axis is the one the enzyme accounts for;
+#   the STAR carries the test - it is centred over the band, not written from one edge of it, because
+#     it belongs to the whole half-interval and not to a point in it;
+#   the NAME sits beside the region rather than inside it, immediately to the right of the tint, where
+#     it labels the band without standing on it or on a drawn value.
+# WHAT THE STAR MEANS, and it is defined in the legend and nowhere on the page: the sex effect at C16 is
+# significant in BOTH zones (q = 1.9e-4 pericentral, 1.0e-3 periportal, five female against five male
+# mice). It is ONE glyph, not a ladder: a ladder would invite the reader to rank chain lengths, which is
+# not what the panel is for. It is emphatically NOT a sex x zone interaction - no chain length reaches
+# significance on that term, C16 included (its interaction q is 0.18, the smallest in the panel) - and
+# both of those facts are asserted below so the legend cannot quietly come to disagree with the data.
+#
 # The connecting lines keep the blended tone, because no segment of a line lies inside a single chain
 # length and a line at full strength would compete with the marks it joins. It is asserted below that
 # inside each gonadal sex the blended pericentral tone is still darker than the full periportal one, so
@@ -214,19 +235,23 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   context <- stats::setNames(sorted_chain_context(full), names(full))
   d$emphasised <- d$C == SORTED_CHAIN_CERS6_CARBONS
   d$colour <- unname(full[d$group])
-  # The enzyme of the panel two to the left, named over the range attributed to it, so that the two are
-  # read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal males in both
+  # The enzyme of the panel two to the left, named beside the range attributed to it, so that the two
+  # are read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal males in both
   # zones (6H), and the C16 species are lower in males in both zones here. It is set bold italic and
-  # black, as Figure 6G sets the same name and Figure 6H sets it in its axis title. It is placed from
-  # the left edge of the tint, so that the name and the region it names begin together.
+  # black, as Figure 6G sets the same name and Figure 6H sets it in its axis title. Since 27 December
+  # 2026 it starts just RIGHT of the tint's right edge, so that the tint is left to the star.
   head <- max(d$mean_log2[d$emphasised])
   band <- SORTED_CHAIN_CERS6_BAND
-  enzyme <- data.frame(C = band[1L] + .1, y = head + .45, label = "Cers6")
+  enzyme <- data.frame(C = band[2L] + .2, y = head + .45, label = "Cers6")
+  # The test, over the middle of the band and not over a mark in it. One glyph, defined in the legend.
+  star <- data.frame(C = mean(band), y = enzyme$y, label = "*")
   range <- c(-3.1, 3.4)
+  tests <- result$chain_set_tests
+  starred <- tests[tests$C == SORTED_CHAIN_CERS6_CARBONS, ]
   # How wide the name is in carbons, measured rather than guessed, so that it is known to stay inside
-  # the tint it labels. The conversion takes the narrowest panel the page could give: 158 pt less 30 pt
-  # of axis furniture across the twelve carbons of the axis, which understates the panel and so
-  # overstates the name.
+  # the axis it is now written beside. The conversion takes the narrowest panel the page could give:
+  # the page width less 30 pt of axis furniture across the twelve carbons of the axis, which
+  # understates the panel and so overstates the name.
   name_carbons <- systemfonts::string_width("Cers6", family = manuscript_panel_font, size = 7,
     italic = TRUE, weight = "bold") * 12 / (SORTED_CHAIN_PAGE_PT[["width"]] - 30)
   stopifnot("Figure 6J no longer draws all four groups at the chain length Cers6 makes" = sum(d$emphasised) == 4L,
@@ -243,12 +268,33 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     "The tinted range of Figure 6J is not inside its axis" = band[1L] >= 15 && band[2L] <= 27,
     "A value of Figure 6J is outside its axis" =
       min(d$mean_log2) > range[1L] + .2 && max(d$mean_log2) < range[2L] - .2,
-    # The name is written over the tint, where only the C16 marks and the four segments leaving them
-    # are drawn. It has to clear every one of them, and it has to stay inside the region it names.
-    "The Cers6 label of Figure 6J sits on a drawn value" =
-      enzyme$y + .35 < range[2L] && all(d$mean_log2[d$C <= 18L] < enzyme$y - .25),
-    "The Cers6 label of Figure 6J runs outside the range it names" =
-      enzyme$C >= band[1L] && enzyme$C + name_carbons <= band[2L])
+    # The star stands over the tint and the name beside it, so between them they cover the C16 marks
+    # and the stretch of axis the name is set across. Both have to clear every value drawn under them
+    # and stay under the top of the axis. The name's span is C band[2] + .2 to that plus its measured
+    # width, so the lengths it can cover are the drawn ones from the tint's right edge to the end of
+    # the name, rounded outwards.
+    "The Cers6 label of Figure 6J sits on a drawn value" = {
+      covered <- d$C >= floor(enzyme$C) & d$C <= ceiling(enzyme$C + name_carbons)
+      enzyme$y + .35 < range[2L] && all(d$mean_log2[covered] < enzyme$y - .25)
+    },
+    "The significance star of Figure 6J sits on a drawn value" =
+      star$y + .35 < range[2L] && all(d$mean_log2[d$emphasised] < star$y - .25),
+    # Since 27 December 2026 the name is OUTSIDE the band, to its right, and the star has the band to
+    # itself. This replaces the assertion that kept the name inside the tint, which this change undoes.
+    "The Cers6 label of Figure 6J is no longer clear to the right of the range it names" =
+      enzyme$C >= band[2L] && enzyme$C + name_carbons <= 27,
+    "The significance star of Figure 6J is not centred over the range it names" =
+      abs(star$C - mean(band)) < 1e-9,
+    # What the star asserts, read from the panel's own tests rather than from the legend. If the sex
+    # effect at C16 stops being significant in either zone, the glyph becomes a lie and the build stops.
+    "Figure 6J stars a chain length whose sex effect is no longer significant" =
+      nrow(starred) == 1L && starred$sex_PC_q < .05 && starred$sex_PP_q < .05 &&
+      starred$n_female == 5L && starred$n_male == 5L,
+    # The legend says, in as many words, that no sex x zone interaction is significant at any chain
+    # length. If one ever is, a single star over C16 would be read as that interaction, so stop here
+    # rather than let the panel and its legend drift apart.
+    "A sex x zone interaction of Figure 6J is now significant, so its one star would be misread" =
+      min(tests$sex_by_zone_q) > .05)
   plot <- ggplot2::ggplot(d, ggplot2::aes(C, mean_log2)) +
     # The attributed range, drawn first so that every mark, line and tick sits over it.
     ggplot2::annotate("rect", xmin = band[1L], xmax = band[2L], ymin = range[1L], ymax = range[2L],
@@ -258,6 +304,13 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     ggplot2::geom_point(ggplot2::aes(colour = colour), size = SORTED_CHAIN_POINT_PT, shape = 16) +
     ggplot2::geom_text(data = enzyme, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt",
       hjust = 0, fontface = "bold.italic", family = manuscript_panel_font) +
+    # The asterisk is set at 9 pt because its ink is small for its type size, and dropped by vjust so
+    # that the GLYPH, not the centre of its box, sits at the height the name does: an asterisk's ink
+    # is at the top of its box, so centring the box leaves the star floating above the name it stands
+    # beside. vjust .8 was settled by rendering at 400 dpi - the star's ink centre lands within half a
+    # pixel of the name's - and it is the one number here that is measured rather than reasoned.
+    ggplot2::geom_text(data = star, ggplot2::aes(C, y, label = label), size = 9, size.unit = "pt",
+      hjust = .5, vjust = .8, family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-2, 0, 2), labels = scales::label_number(style_negative = "minus"),

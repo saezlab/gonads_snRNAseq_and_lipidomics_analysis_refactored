@@ -23,9 +23,24 @@
 # strings went - "Magnetic sorting", "magnetic bead" and the "1<degree>" of "1<degree> hepatocyte",
 # each of them something the drawing already says - and the 4.5 pt arrow on the axis became a pair
 # of 21.8 pt arrows, one from under each disc, converging on "Lipidomics". The room came out of the
-# stages above: everything from the perfusion unit down moved up by between 1 and 8.5 pt. The page
-# is unchanged at 96 x 175 pt and the drawn ink still runs from y 5.47 to 169.70, so the figure row
-# is as level as it was.
+# stages above: everything from the perfusion unit down moved up by between 1 and 8.5 pt. The drawn
+# ink still runs from y 5.47 to 169.70, so the figure row is as level as it was.
+#
+# THE LABEL DROPPED AND THE THREE SHORT ARROWS LENGTHENED, 27 DECEMBER 2026 (second pass). James:
+# "move the anti-E-Cadherin text down, leave the little cartoon to the left of it where it is, and
+# make the three tiny arrows a bit longer". The cell, the antibody and the bead are untouched; only
+# the words moved, from baseline 75 - level with the cell's centre - to baseline 81, which puts them
+# below it. The words no longer stand beside the antibody, so they no longer have to start clear of
+# it: text_x came in from 37 to 31, which is what let the page narrow (below). The three arrows on
+# the column's axis were 4.5, 4.8 and 5.5 pt and are now 7.3, 7.3 and 7.1 pt. Almost all of that
+# came from the `from` end, as asked, but the first arrow could not reach 7 pt that way alone - the
+# lobule slice ends at y 33.5 and the isolation stage opens at 42.5, so 9 pt of white have to carry
+# it - and it took 0.7 pt from its `to` end as well. No stage was shrunk and the page did not grow.
+# The shaft went 0.3 -> 0.4 pt with the arrow rule of 27 December 2026 (see SSD_ARROW_PT).
+#
+# A LITTLE SMALLER, 27 DECEMBER 2026. James asked for 6I to be a bit smaller and the bottom row to be
+# distributed evenly. Height is fixed by the row, so the page narrowed, 96 -> 91 pt, by redrawing at
+# the new size: nothing is scaled, and no coordinate but the label's text_x moved.
 #
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
 # surface marker, so the beads are on the PERIPORTAL cells only: the bead-bound cells held on the
@@ -68,13 +83,20 @@ SSD_SAMPLES <- paste0("data/metabolomics/sorted_hepatocytes_exp1_20261106/",
 
 # The page. Widened from 78 to 96 pt on 27 December 2026: a tube, a magnet and a labelled cell do not
 # fit in 78 pt, and the 18 pt came out of the bottom row's three gutters (13.7556 -> 7.7556 pt), so no
-# data panel of the row was narrowed or rescaled to make room for it. The page hugs the drawing, which
-# leaves about 4.5 pt of white on each side of it.
-SSD_PAGE_PT <- c(width = 96, height = 175)   # the Fig6I row of results/figure_panels/main_figure_layout.csv
+# data panel of the row was narrowed or rescaled to make room for it. Narrowed again to 91 pt later
+# the same day, when James asked for 6I to be a bit smaller: dropping the anti-E-cadherin label below
+# the cell freed its text_x, so the drawing's right-hand ink came in from 91.25 to 85.60 pt and the
+# page could follow it. The page hugs the drawing throughout.
+SSD_PAGE_PT <- c(width = 91, height = 175)   # the Fig6I row of results/figure_panels/main_figure_layout.csv
 SSD_ZONE_GREYS <- c(PC = "grey25", PP = "grey62")
 SSD_TEXT_PT <- 8          # Figure 3C's type, read from FIG3D_TEXT_PT in the artwork
 SSD_ZONE_LABEL_PT <- 7    # the zone names, as every other lobule slice in the paper sets them
-SSD_ARROW_PT <- .3        # Figure 3C's arrow shaft
+# 0.4 pt since 27 December 2026, when James asked that connector arrows be one thickness across every
+# figure ("make this a rule across the figures that such arrows should always have the same
+# thickness"). It was 0.3 pt, Figure 3C's shaft; 0.4 pt is msp_page_arrow()'s own default and the
+# weight the majority of the paper's flow arrows already carried. tests/test_panel_arrow_weight.R
+# holds every arrow-helper call site in the repository to it. The head is unchanged.
+SSD_ARROW_PT <- .4        # the paper's one connector-arrow shaft
 SSD_HEAD_SIDE_PT <- 2.99  # Figure 3C's arrowhead, as the side of an equilateral triangle
 SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
@@ -122,19 +144,20 @@ sorting_design_cohort <- function(path = SSD_SAMPLES) {
 # TIGHTENED ON 27 DECEMBER 2026 so that the readout could be reached by two long arrows instead of
 # one short one, WITHOUT the page growing: every stage from the perfusion unit down moved up, by
 # between 1 and 8.5 pt, and the twelve points that freed were spent on the arrows into the readout.
-# The page is still 96 x 175 pt and the top of the column - the heading and the lobule slice - has
-# not moved, so the figure row stays level.
+# The page did not grow to pay for it, and the top of the column - the heading and the lobule slice -
+# has not moved, so the figure row stays level. The three short arrows of the axis were lengthened
+# again later the same day (see the head of this file); every y below is otherwise as it was.
 SSD_LAYOUT <- list(
   heading = c(x = SSD_AXIS_PT, baseline = 11.2),
   wedge = c(left = 19, top = 14.5, length = 66, width = 19),
-  arrow1 = c(x = SSD_AXIS_PT, from = 36, to = 40.5),
+  arrow1 = c(x = SSD_AXIS_PT, from = 34.5, to = 41.8),
   # The perfusion unit at Figure 3C's own size, with the isolation named beside it on two lines.
   perfusion = c(x = 15, y = 42.5, text_x = 42, baseline1 = 49, baseline2 = 57.5),
-  arrow2 = c(x = SSD_AXIS_PT, from = 62.7, to = 67.5),
+  arrow2 = c(x = SSD_AXIS_PT, from = 60.9, to = 68.2),
   # The labelling step: one hepatocyte, the antibody on its surface and the bead the antibody holds.
   label_step = c(cell_x = 15, cell_y = 77, cell_r = 5.5, stem = 5, arm = 3.6, spread = 40,
-    bead_at = 8.95, bead_r = 2.6, text_x = 37, baseline1 = 75),
-  arrow3 = c(x = SSD_AXIS_PT, from = 85, to = 90.5),
+    bead_at = 8.95, bead_r = 2.6, text_x = 31, baseline1 = 81),
+  arrow3 = c(x = SSD_AXIS_PT, from = 83.4, to = 90.5),
   # The magnet step: the tube, the cells in it, and the magnet at its right-hand wall. It writes no
   # words: a horseshoe magnet holding bead-bound cells against the tube wall is magnetic sorting.
   sorting = c(tube_left = 41, tube_right = 63, tube_top = 92.8, tube_shoulder = 107.3,
@@ -391,6 +414,21 @@ sorting_design_panel <- function(cohort) {
       all(flow$yend > flow$y) && all(flow$to_stage == flow$from_stage + 1L) &&
       all(flow$y > stage_bottom[flow$from_stage]) && all(flow$yend < stage_top[flow$to_stage]),
     "Figure 6I no longer draws seven arrows" = nrow(flow) == 7L,
+    # James asked on 27 December 2026 for the three arrows on the column's axis to be "a bit longer".
+    # They were 4.5, 4.8 and 5.5 pt. Holding them at 7 pt keeps that, and makes a future tightening of
+    # a stage fail here instead of quietly eating the arrows again.
+    "A short arrow of Figure 6I has been shortened again" =
+      all(flow$length[flow$from_stage %in% 1:3] >= 7),
+    # The shaft is the paper's one connector-arrow weight, not a weight of this panel's own.
+    "Figure 6I does not draw its arrows at the paper's one connector thickness" = SSD_ARROW_PT == .4,
+    # The anti-E-cadherin words sit BELOW the centre of the cell they name, which is what James asked
+    # for, and clear of the arrow that leaves the stage. The cell itself must not have moved with them.
+    "The anti-E-cadherin label of Figure 6I is no longer below the cell it names" =
+      at$label_step[["baseline1"]] - .5 * SSD_CAP * type > at$label_step[["cell_y"]] &&
+      identical(unname(at$label_step[c("cell_x", "cell_y", "cell_r", "bead_at", "bead_r")]),
+        c(15, 77, 5.5, 8.95, 2.6)),
+    "The anti-E-cadherin label of Figure 6I runs into the arrow below it" =
+      labels$bottom[4L] < at$arrow3[["from"]],
     "The fork out of the magnet does not send one arm to each fraction" = {
       fork <- flow[flow$from_stage == 4L, ]
       nrow(fork) == 2L && min(fork$xend) < fr[["left"]] + fr[["radius"]] &&
