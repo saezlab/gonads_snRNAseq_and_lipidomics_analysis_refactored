@@ -11,7 +11,7 @@
 # This is why the panel is worth scripting: FCGL_Fig1.ai printed 14,831 donors until 24 December 2026,
 # a number no file in this repository supports (see data/external/beyene_2020/PROVENANCE.md).
 #
-#   43 mice, 1,069 lipid species   the Four Core Genotypes liver lipidome, through
+#   43 mice, 1,069 lipid features  the Four Core Genotypes liver lipidome, through
 #                                  fcg_lipidome_reference(), which also checks it against Workflow 03
 #   747 lipid species              Beyene et al. 2020 S1 Data, the AusDiab species of its Fig 1B-D
 #                                  plus PC(28:0), which only the S5 Table carries
@@ -66,7 +66,7 @@ fig1i_mouse <- function() {
   audit <- fcg$audit
   stopifnot(
     "Figure 1I is drawn for the 43 mice with both lipidomics and RNA" = audit$fcg_mice == 43L,
-    "Figure 1I's mouse lipid species are the measured features, not sum compositions" =
+    "Figure 1I's mouse box counts measured features, which outnumber the matched species" =
       audit$fcg_features > audit$fcg_sum_compositions)
   list(mice = audit$fcg_mice, species = audit$fcg_features,
     sum_compositions = sort(fcg$fit$lipid))
@@ -142,7 +142,7 @@ fig1i_match <- function(mouse, species,
   stopifnot(
     # Ether classes are counted apart ("LPC O-" is not "LPC"), which is why the class is the head of
     # the composition rather than its first word, and why the panel can say 22 and Figure 1D say 14.
-    "Table S3b's classes are the head of each sum composition" = all(startsWith(d$lipid, d$class)),
+    "Table S3b's classes are the head of each species name" = all(startsWith(d$lipid, d$class)),
     "Every matched composition is in the mouse lipidome this panel counts" =
       all(d$lipid %in% mouse$sum_compositions),
     "Every matched composition uses species from the Beyene table this panel counts" =
@@ -229,14 +229,14 @@ fig1i_labels <- function(numbers) {
   count <- function(x) formatC(x, format = "d", big.mark = ",")
   c(mouse_head = "Mouse liver", mouse_cohort = "Four Core Genotypes",
     mouse_mice = paste(count(numbers$mouse_mice), "mice"),
-    mouse_species = paste(count(numbers$mouse_lipid_species), "lipid species"),
+    mouse_species = paste(count(numbers$mouse_lipid_species), "lipid features"),
     human_head = "Human plasma", human_source = "Beyene et al. 2020",
     human_donors = paste(count(numbers$human_donors), "donors"),
     human_species = paste(count(numbers$human_lipid_species), "lipid species"),
     # The two lines of box 3 break between the clauses, not inside the second count: "match on 22
-    # classes and" / "305 sum compositions", so neither number is separated from the noun it counts.
+    # classes and" / "305 lipid species", so neither number is separated from the noun it counts.
     match_first = sprintf("match on %s classes and", count(numbers$matched_classes)),
-    match_second = sprintf("%s sum compositions", count(numbers$matched_sum_compositions)),
+    match_second = sprintf("%s lipid species", count(numbers$matched_sum_compositions)),
     contrast_head = "Two comparisons",
     # Singular, as Figure 1J's column headings write the same two contrasts.
     contrast_sex = "1) male vs female", contrast_menopause = "2) after vs before menopause")
