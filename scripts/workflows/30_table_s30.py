@@ -591,11 +591,9 @@ PANELS = [
  ("S1", "G", "Gonadal lipid bias in sorted hepatocytes vs FCG", ["SORT", "FCG_LIP"], "5 male and 5 female", "FigS1G"),
  ("S1", "H", "Gonad x chromosome interaction model, lipids", ["FCG_LIP"], "-", "FigS1H"),
  ("S2", "A", "Comparison with published mouse liver lipidomes", ["FCG_LIP", "PUBMOUSE"], "-", "FigS2A"),
- ("S2", "B", "SM structural regression", ["FCG_LIP"], "n = 35 species", "FigS2B"),
- ("S2", "C", "BMP structural regression", ["FCG_LIP"], "n = 22 species", "FigS2C"),
- ("S2", "D", "PG structural regression", ["FCG_LIP"], "n = 48 species", "FigS2D"),
- ("S2", "E", "TG structural regression", ["FCG_LIP"], "n = 164 species", "FigS2E"),
- ("S2", "F", "Mouse liver vs human plasma lipidomes: species and class means", ["FCG_LIP", "PLASMA"], "n = 305; n = 1,920", "FigS2F"),
+ ("S2", "B", "Ether against diacyl species, mouse liver and human plasma", ["FCG_LIP", "PLASMA", "WD", "B6SD", "KO", "GDX_LIP"], "n = 244 diacyl and 97 ether mouse features; 96 and 52 matched species", "FigS2B"),
+ ("S2", "C", "Chain length and double bonds by lipid class across cohorts", ["FCG_LIP", "PLASMA", "WD", "B6SD", "KO", "GDX_LIP"], "n = 8 rows in 4 mouse cohorts and AusDiab", "FigS2C"),
+ ("S2", "D", "Mouse liver vs human plasma lipidomes: species and class means", ["FCG_LIP", "PLASMA"], "n = 305; n = 1,920", "FigS2D"),
  ("S3", "A", "sci-RNA-seq QC: median UMIs per sample", ["FCG_RNA"], "-", "FigS3A"),
  ("S3", "B", "sci-RNA-seq QC: median genes per sample", ["FCG_RNA"], "-", "FigS3B"),
  ("S3", "C", "sci-RNA-seq QC: median % mitochondrial per sample", ["FCG_RNA"], "-", "FigS3C"),
@@ -773,7 +771,7 @@ disc("Fig 2I-K, S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4
 disc("Methods: FCG roster", "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries and 11 XY-Testes", C["FCG_LIP"]["n"], "Matches data.", "info")
 disc("Fig S5C-D / Table S10", "leaving 38 mice (Table S10)", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
 disc("Fig S18A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
-disc("Fig 1I-K, S2F", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
+disc("Fig 1I-K, S2D", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
      "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")
 disc("Fig S11C vs 4I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
      "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
@@ -1009,10 +1007,10 @@ KEY_DS = {
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C", "csb177_lip": "S5D"},
  "SORT": {"tfn29_lip": "S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
- "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
+ "KO": {"csb327_lip": "4I 4K 4L S2B S2C", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
- "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S7C S18A S19A S19B S19C S19D S19E S19F S19G",
+ "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S2B S2C S7C S18A S19A S19B S19C S19D S19E S19F S19G",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",
         "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19B"},
  "KD_ALL": {**{d: "S10B S17E" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},

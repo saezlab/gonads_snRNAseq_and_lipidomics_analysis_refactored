@@ -1,16 +1,25 @@
-# Figure S3C — ether versus diacyl lipids across the menopause
+# Figure S2B — ether versus diacyl lipids across the menopause
 
 - **Added:** 2026-12-23.
-- **Producer:** `plasma_ether_panel()` in `scripts/reports/cohort_panels_plasma.R`,
-  reached through `scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma
-  --panels=plasma_ether_lipids`.
-- **Updated 2026-12-27:** recomputed on the AusDiab-only match (305 sum
-  compositions, against 270 when a species had to be measured in Busselton too),
-  and three errors corrected — see "Where the match comes from" and the female-
-  biased counts below. **The panel still has no figure letter.** S3C now belongs
-  to the sci-RNA-seq QC panel of the `atlas` set; this file keeps its old name
-  until the panel is given a slot, and the filename and heading are to be
-  re-pointed at whatever letter it lands on.
+- **Producer:** `subclass_panel_s2b()` in `scripts/reports/cohort_panels_subclass.R`,
+  over `scripts/core/lipid_subclass_structure.R`, reached through
+  `scripts/workflows/19_manuscript_cohort_panels.R --cohort=subclass --panels=S2B`.
+- **Updated 2026-12-27:** recomputed on the AusDiab-only match (305 lipid
+  species, against 270 when a species had to be measured in Busselton too), and
+  three errors corrected — see "Where the match comes from" and the female-biased
+  counts below.
+- **Given a letter 2026-12-27.** The panel was built as `plasma_ether_lipids` and
+  carried no figure letter from 23 to 27 December, so it was in no manifest row
+  and cited nowhere: it was meant to be S3C, and S3C went to the sci-RNA-seq QC
+  panel of the `atlas` set in the 26-to-19 consolidation. It is now **Figure S2B**,
+  one of the two sub-class drill-downs that replaced the four species-level
+  structural regressions S2B-S2E. This file was `figure_s3c_ether_lipids_20261223.md`
+  until then.
+- **Changed with the letter:** the mouse column now draws **every measured FCG
+  feature** of the four headgroups (244 diacyl and 97 ether), not the 148 matched
+  species, because the mouse claim rests on the whole lipidome; and a fourth
+  column was added, the per-mouse ether-minus-diacyl score in six cohorts. The two
+  human columns are unchanged.
 - **Why it exists:** Figure 1J was not split by ether linkage, to keep its class
   order identical to Figure 1D. This panel carries the split instead.
 
@@ -19,8 +28,31 @@
 The same three columns as Figure 1J — the mouse gonadal effect, the human sex
 effect, and the human menopause effect within women — for the four headgroups
 that are measured in both an ether and a diacyl form, eight rows in all. The
-right-hand column prints, per row, the percentage of species higher after
-menopause.
+third column prints, per row, the percentage of species higher after menopause.
+The mouse column draws every measured FCG feature of those headgroups (PC
+103 diacyl / 37 ether, PE 88/44, LPC 35/8, LPE 18/8; 244 and 97 in all); the two
+human columns draw the matched species (96 and 52), and the per-row counts are in
+`FigureS2B_row_counts.csv`.
+
+Beside them, the cohort column: the ether-minus-diacyl score as one number per
+mouse, male minus female, with Welch's 95% interval and a permutation p over
+labels shuffled within stratum.
+
+| Cohort | mice M/F | ether − diacyl, male − female (95% CI) | permutation p |
+| --- | ---: | ---: | ---: |
+| FCG, testes v ovaries | 22/21 | −0.34 (−0.42 to −0.26) | 0.0002 |
+| CSB343, B6 38 weeks | 6/6 | −0.70 (−0.95 to −0.45) | 0.0014 |
+| CF453, standard diet | 7/7 | −0.55 (−0.89 to −0.21) | 0.0082 |
+| CF453, Western diet | 7/7 | −1.15 (−1.36 to −0.95) | 0.0004 |
+| Cyp2c38 controls | 7/8 | −0.42 (−0.69 to −0.16) | 0.0050 |
+| CSB177 sham | 6/6 | +0.07 (−0.27 to +0.42) | 0.876 |
+
+The split replicates in every cohort but the CSB177 sham mice, which are drawn
+rather than left out. **The effect is relative**: across the FCG features of
+these headgroups diacyl species average +0.30 log2 in gonadal males and ether
+species −0.05, so the result is that ether species do not share the male bias of
+diacyl species, not that ether lipids are higher in females
+(`FigureS2B_mouse_levels.csv`).
 
 | Headgroup | Form | n | higher after menopause | within-headgroup Fisher p |
 | --- | --- | ---: | ---: | --- |
@@ -49,7 +81,8 @@ are higher after menopause.
 
 ## Where the match comes from
 
-The mouse and human species are joined on lipid class and sum composition, by
+The mouse and human species are joined at lipid species level — class with total
+carbons and double bonds — by
 `beyene_match_lipidomes()` in `scripts/core/beyene_plasma_lipidomics.R`, and the
 ether forms are separate classes in that join ("PC O-" is not "PC"). This
 document said until 27 December 2026 that the match goes through the Workflow 50
@@ -68,7 +101,7 @@ in the tests table.
 
 ## Plasmalogens are inside the ether rows, not beside them
 
-A plasmalogen and the corresponding plain ether are the same sum composition —
+A plasmalogen and the corresponding plain ether are the same lipid species —
 `LPC(P-18:0)` and `LPC(O-18:1)` differ by where the unsaturation sits, not by
 formula — so the crosswalk matches both to one row and averages them. **40 of
 the 52 ether rows carry at least one Beyene plasmalogen name**, across all four

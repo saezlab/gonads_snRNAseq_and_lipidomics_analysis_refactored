@@ -30,7 +30,7 @@ sum-composition resolution. The
 [mouse liver replay](19_manuscript_cohort_panels.md#published-mouse-liver-lipid-comparison)
 matches the FCG fits to Soares and Surma for S2A and Table S3a. The
 [plasma replay](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-matches FCG to Beyene for Figures 1J–L, S2F and Table S3b.
+matches FCG to Beyene for Figures 1J–L, S2B–D and Table S3b.
 
 Both `source()` and `Rscript` execute the complete body. There is no CLI parser,
 validate-only, source guard or output-root option; named outputs under

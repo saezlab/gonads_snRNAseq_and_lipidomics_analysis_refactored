@@ -28,7 +28,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | --- | --- | --- |
 | 1B, S1A | 01 and 03. Centred PCA on the 43 lipid-profiled FCG mice shared with the RNA cohort, using all eligible lipid features. | `figure_1.R` (1B, reproduced exactly), `figure_s1.R` |
 | 1C–D, S1B, S1D–F | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R` (1C–D, reproduced exactly), `figure_s1.R` |
-| 1E–H, S2B–D, S2E | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R`, `figure_s1.R`, `figure_s2.R` |
+| 1E–H | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R` |
 | S8A–B, S19A | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | 2B–D, S3I, S4E, `cell_type_pseudobulk_pca`, `xx_testes_vs_ovaries_hepatocyte_genes` | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
@@ -133,6 +133,6 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 The renderer produces Figures 4A–C and 5B whole. Microscopy and design
 drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-rebuilds Figures 1J–L, S2F and Table S3b from the published workbooks.
+rebuilds Figures 1J–L, S2D and Table S3b from the published workbooks; `--cohort=subclass` rebuilds Figures S2B and S2C.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)
 replays Figure S14B and Table S23 from the 8 December B1 exports.

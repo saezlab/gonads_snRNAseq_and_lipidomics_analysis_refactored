@@ -12,8 +12,10 @@ source("scripts/reports/saved_panels_expression.R")
 source("scripts/reports/saved_panels_networks.R")
 source("scripts/reports/saved_panels_zonation.R")
 
+# S2B-S2E stood here until 27 December 2026, when Figure S2 gave that area to the sub-class
+# drill-downs; they are drawn by scripts/reports/cohort_panels_subclass.R under Workflow 19.
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1D", "S1E", "S1F",
-  "S2B", "S2C", "S2D", "S2E", "S8A", "S8B", "S19A", "lipid_classes_below_enrichment_threshold"),
+  "S8A", "S8B", "S19A", "lipid_classes_below_enrichment_threshold"),
   expression = c("2B", "2C", "2D", "2F", "5D", "S3I", "S4E", "cell_type_pseudobulk_pca",
     "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection"),
   networks = c("4A", "4B", "4C", "4G", "4K", "4L", "6F", "S9C", "S9A"),

@@ -244,70 +244,43 @@ msp_no_wrapper_margin <- function(plot, keep_mm = 0) {
     plot.margin = ggplot2::margin(keep_mm, keep_mm, keep_mm, keep_mm, "mm")))
 }
 
-msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
+# Figures 1E-1H. The species-level regression form of this panel drew Figures S2B-S2E until
+# 27 December 2026, when Figure S2 gave that area to the sub-class drill-downs
+# (scripts/reports/cohort_panels_subclass.R); the saved structural model behind it is unchanged and
+# still the source of these tiles.
+msp_lipid_structure <- function(io, paths, class) {
   root <- file.path(paths$lipid, "structural_model")
   all_species <- io$csv(file.path(root, "lipids_with_structure.csv"))
   all_species <- subset(all_species, lipid_class %in% c("SM", "BMP", "PG", "TG"))
   d <- subset(all_species, lipid_class == class)
   msp_require(d, c("logfc", "chain_length", "db_position"), "lipid_name")
-  if (tiles) {
-    tt <- msp_lipid_effects(io, paths, "Testes vs Ovaries")
-    index <- match(d$lipid_name, tt$ID)
-    stopifnot(!anyNA(index), all(abs(d$logfc - tt$logFC[index]) < 1e-10),
-      nrow(d) == sum(sub("[(].*", "", tt$ID) == class))
-    d$display_logfc <- pmax(-1, pmin(1, d$logfc))
-    p <- ggplot2::ggplot(d, ggplot2::aes(chain_length, db_position, fill = display_logfc)) +
-      ggplot2::geom_tile(width = 1, height = .65) +
-      ggplot2::scale_fill_gradient2(low = GONADAL_COLORS[["Ovaries"]], high = GONADAL_COLORS[["Testes"]],
-        mid = "white", limits = c(-1, 1), name = "log2FC", guide = if (class == "SM")
-          # A guide's own theme is not reached by msp_type_rules(), which clamps theme text into
-          # MSP_TEXT_PT: plot_theme() cannot see it, so these two sizes have to honour the floor
-          # themselves. They were 6.5 and 6 pt, the only type in Figure 1 below the 7 pt rule
-          # and are now set at 7 pt. The bar keeps its printed size: it was
-          # 13 x 2.4 mm on a page placed at 90%, so 11.7 x 2.16 mm on a page placed at 100%.
-          ggplot2::guide_colourbar(display = "rectangles", position = "inside", barheight = grid::unit(11.7, "mm"),
-            barwidth = grid::unit(2.16, "mm"), theme = ggplot2::theme(
-              legend.title = ggplot2::element_text(size = MSP_TEXT_PT[1L]),
-              legend.text = ggplot2::element_text(size = MSP_TEXT_PT[1L]))) else "none") +
-      ggplot2::coord_cartesian(xlim = range(all_species$chain_length, na.rm = TRUE) + c(-1, 1),
-        ylim = range(all_species$db_position, na.rm = TRUE) + c(-.6, .6), expand = FALSE) +
-      ggplot2::labs(title = class, x = "Total carbons", y = "Double bonds") + msp_theme(7.5) +
-      ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = .5), legend.position.inside = c(.82, .66))
-    # 53 x 44 mm drawn, placed at 90% in FCGL_Fig1.ai, so nothing printed at the size it was
-    # given: the clamped 7 pt reached the page as 6.3 pt. Drawn at the size it is actually
-    # placed (0.9 x), these four link at 100% and MSP_TEXT_PT means printed points again.
-    # The four links must be set to 100%; the printed area is unchanged.
-    return(msp_panel(p, d, 53 * .9, 44 * .9))
-  }
-  co <- subset(io$csv(file.path(root, "lipid_only_class_coefficients.csv")), lipid_class == class)
-  summary <- subset(io$csv(file.path(root, "lipid_only_class_summaries.csv")), lipid_class == class)
-  stopifnot(nrow(summary) == 1L, summary$n_lipids == nrow(d))
-  draw <- function(x, title, left) {
-    p_value <- co$p_value[match(x, co$term)]
-    stopifnot(length(p_value) == 1L, is.finite(p_value))
-    colour <- if (p_value < .05) "#00852A" else "grey50"
-    ggplot2::ggplot(d, ggplot2::aes(.data[[x]], logfc)) +
-      ggplot2::geom_hline(yintercept = 0, linewidth = .22, linetype = "dashed", colour = "grey50") +
-      ggplot2::geom_point(colour = "#2E86AB", shape = 15, alpha = .68, size = 1.1) +
-      ggplot2::geom_smooth(method = "lm", formula = y ~ x, colour = colour, linewidth = .45, fill = "grey75") +
-      ggplot2::coord_cartesian(xlim = range(all_species[[x]], na.rm = TRUE), ylim = range(all_species$logfc, na.rm = TRUE)) +
-      ggplot2::labs(title = if (left) sprintf("%s · n = %d · R² = %.3f", class, nrow(d), summary$r_squared) else NULL,
-        subtitle = sprintf("%s p = %s", title, msp_format_p(p_value)),
-        x = title, y = if (left) "Gonadal sex log2FC" else NULL) + msp_theme(7.5) +
-      ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, colour = colour))
-  }
-  p <- patchwork::wrap_plots(draw("chain_length", "Carbons", TRUE), draw("db_position", "Double bonds", FALSE), nrow = 1)
-  page <- c(91, 43)
-  if (trim_wrapper) {
-    # 87 x 39 mm is 246 x 110 pt against the 257 x 121 pt of 91 x 43, exactly the 11 pt of duplicated
-    # wrapper margin, so the two regressions keep the size they are drawn at and the panel keeps the
-    # same 2 mm of clear paper as every other panel in the figure. S2E was held at 91 x 43 while the
-    # Figure S1 work was in flight, so that Figure S2 stayed byte-identical through it; it joined the
-    # others on 24 December 2026, once that had landed, and Figure S2 is re-measured in that commit.
-    p <- msp_no_wrapper_margin(p)
-    page <- c(87, 39)
-  }
-  msp_panel(p, list(points = d, coefficients = co, model_summary = summary), page[1L], page[2L])
+  tt <- msp_lipid_effects(io, paths, "Testes vs Ovaries")
+  index <- match(d$lipid_name, tt$ID)
+  stopifnot(!anyNA(index), all(abs(d$logfc - tt$logFC[index]) < 1e-10),
+    nrow(d) == sum(sub("[(].*", "", tt$ID) == class))
+  d$display_logfc <- pmax(-1, pmin(1, d$logfc))
+  p <- ggplot2::ggplot(d, ggplot2::aes(chain_length, db_position, fill = display_logfc)) +
+    ggplot2::geom_tile(width = 1, height = .65) +
+    ggplot2::scale_fill_gradient2(low = GONADAL_COLORS[["Ovaries"]], high = GONADAL_COLORS[["Testes"]],
+      mid = "white", limits = c(-1, 1), name = "log2FC", guide = if (class == "SM")
+        # A guide's own theme is not reached by msp_type_rules(), which clamps theme text into
+        # MSP_TEXT_PT: plot_theme() cannot see it, so these two sizes have to honour the floor
+        # themselves. They were 6.5 and 6 pt, the only type in Figure 1 below the 7 pt rule
+        # and are now set at 7 pt. The bar keeps its printed size: it was
+        # 13 x 2.4 mm on a page placed at 90%, so 11.7 x 2.16 mm on a page placed at 100%.
+        ggplot2::guide_colourbar(display = "rectangles", position = "inside", barheight = grid::unit(11.7, "mm"),
+          barwidth = grid::unit(2.16, "mm"), theme = ggplot2::theme(
+            legend.title = ggplot2::element_text(size = MSP_TEXT_PT[1L]),
+            legend.text = ggplot2::element_text(size = MSP_TEXT_PT[1L]))) else "none") +
+    ggplot2::coord_cartesian(xlim = range(all_species$chain_length, na.rm = TRUE) + c(-1, 1),
+      ylim = range(all_species$db_position, na.rm = TRUE) + c(-.6, .6), expand = FALSE) +
+    ggplot2::labs(title = class, x = "Total carbons", y = "Double bonds") + msp_theme(7.5) +
+    ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = .5), legend.position.inside = c(.82, .66))
+  # 53 x 44 mm drawn, placed at 90% in FCGL_Fig1.ai, so nothing printed at the size it was
+  # given: the clamped 7 pt reached the page as 6.3 pt. Drawn at the size it is actually
+  # placed (0.9 x), these four link at 100% and MSP_TEXT_PT means printed points again.
+  # The four links must be set to 100%; the printed area is unchanged.
+  msp_panel(p, d, 53 * .9, 44 * .9)
 }
 
 msp_lipid_chains <- function(io, paths, length_only) {
@@ -500,10 +473,8 @@ msp_diet_reference <- function(io, paths) {
 }
 
 msp_lipids <- function(panel, io, paths) {
-  classes <- stats::setNames(c("SM", "BMP", "PG", "TG", "SM", "BMP", "PG", "TG"),
-    c("1E", "1F", "1G", "1H", "S2B", "S2C", "S2D", "S2E"))
-  if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]], startsWith(panel, "1"),
-    trim_wrapper = panel %in% c("S2B", "S2C", "S2D", "S2E")))
+  classes <- stats::setNames(c("SM", "BMP", "PG", "TG"), c("1E", "1F", "1G", "1H"))
+  if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]]))
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
   if (panel %in% c("1C", "S1D")) return(msp_lipid_gdx(io, paths, panel == "S1D"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))

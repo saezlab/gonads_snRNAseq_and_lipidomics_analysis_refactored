@@ -786,7 +786,7 @@ S16D belongs in the consolidated verified replay index.
 ## Published human plasma lipid comparison
 
 [1J](../../results/current_panels.md#fig1j),
-[S2F](../../results/current_panels.md#figs2f) and
+[S2D](../../results/current_panels.md#figs2d) and
 [Table S3b](../../results/current_panels.md#tables3) belong to
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex**.
 `--cohort=plasma` rebuilds James's comparison in `figure_s3.R` and
@@ -827,13 +827,13 @@ lipids in mice and plasma lipids in humans.
 | Panel | Plotted values |
 | --- | --- |
 | 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. All three columns are tested with the same decoupleR univariate linear model, BH within the column (27 December 2026; the two human columns were an exact binomial sign test before). Tinted rows are the classes that move in at least two of the three columns: HexCer, SM, TG, PI and PE (`Figure1J_class_tests.csv`). |
-| S2F | Mouse versus human species-level sex and menopause scatterplots, the 38 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 22 classes with each class's matched count and direction-agreement percentage. |
+| S2D | Mouse versus human species-level sex and menopause scatterplots, the 38 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 22 classes with each class's matched count and direction-agreement percentage. |
 
 20 December 2026: the mouse-against-human-menopause scatter was dropped from
 Figure 1, the class panel took its letter, and the class panel was redrawn in
-the style of Figure 1D. Figure S2F keeps both scatters and the bar form of the
-class summary, so nothing left the paper. The scatters' source CSVs retain
-James's Spearman p-value methods, AS 89 for S2F's untied ranks.
+the style of Figure 1D. Figure S2D (S2F until the 27 December 2026 relettering) keeps both scatters and
+the bar form of the class summary, so nothing left the paper. The scatters'
+source CSVs retain James's Spearman p-value methods, AS 89 for its untied ranks.
 
 The matched sphingolipids of this comparison are drawn as
 [Figure 3A](../../results/current_panels.md#fig3a), not by `--cohort=plasma`:
@@ -874,15 +874,51 @@ do not. Six of Figure 1D's classes have no human match and are not drawn.
 The verified replay reproduces all 305 Table S3b rows from James's source and
 matches all 1,069 released mouse log2 effects exactly (maximum log2
 difference 0; before the 22 December 2026 deduplication it was 1,254 features
-within `1.3e-14`). Figure S2F
+within `1.3e-14`). Figure S2D
 reproduces the displayed Spearman ρ of 0.18 and 55% sign agreement for the
 menopause comparison (0.15 and 54% on the both-cohort match).
 The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`
 under section 01, a set of graphics and plotted CSVs per panel, and the FCG
-roster and matching audit with S2F. `panel_inputs.csv` links the input files
+roster and matching audit with S2D. `panel_inputs.csv` links the input files
 to each panel. `input_sha256.csv` records the workbook sources and all input
 hashes. The [mouse liver replay](#published-mouse-liver-lipid-comparison)
 exports Table S3a from its own source files.
+
+## Lipid sub-class drill-downs
+
+[S2B](../../results/current_panels.md#figs2b) and
+[S2C](../../results/current_panels.md#figs2c) belong to the same section.
+`--cohort=subclass` reads the same two Beyene workbooks as `--cohort=plasma`,
+the FCG lipid matrix and roster, and the lipid exports of four replication
+cohorts (`b6_38wk_liver_csb343`, `cf453_liver_diet_20260617`,
+`cyp2c38ko_liver_20260609`, `gdx_hormone_csb177`) through
+`data/metabolomics/lipid_crosswalk.csv`.
+
+```bash
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=subclass \
+  --input=results/runs/beyene_2020 --output=results/runs/subclass_panels
+```
+
+| Panel | Plotted values |
+| --- | --- |
+| S2B | Ether against diacyl, as a decomposition of four of Figure 1J's rows. The mouse column is every measured FCG feature of PC, PE, LPC and LPE (244 diacyl, 97 ether); the two human columns are the matched species (96, 52). Beside them, the per-mouse ether-minus-diacyl score, male minus female, with Welch's interval and a permutation p in six cohorts. |
+| S2C | Male-minus-female per-mouse slope of log2 abundance on total chain length and on total double bonds, fitted jointly within each of eight rows, in four mouse cohorts, with the AusDiab regression slope beside it on its own axis. Ceramides take two rows, fitted at molecular-species level. |
+
+Both panels are computed by `scripts/core/lipid_subclass_structure.R`, whose
+header carries the methods and the limits, and drawn by
+`scripts/reports/cohort_panels_subclass.R`. S2B replaces the panel built as the
+unlettered `plasma_ether_lipids` between 23 and 27 December 2026; see
+[its provenance](../provenance/figure_s2b_ether_lipids_20261223.md). S2B and S2C
+replaced the four species-level structural regressions that were Figures
+S2B-S2E, whose saved model is untouched and still draws Figures 1E-1H.
+
+The ether score is tested by permuting the sex labels within stratum, never by a
+Fisher or Mann-Whitney test across lipids: the lipids are strongly correlated and
+an across-lipid test would treat them as independent. The effect is relative -
+diacyl species average +0.30 log2 in gonadal males and ether species -0.05 - so
+the claim is that ether species do not share the male bias of diacyl species, not
+that ether lipids are higher in females. The CSB177 sham mice are the one cohort
+without the split and are drawn rather than left out.
 
 ## Published mouse liver lipid comparison
 

@@ -8,8 +8,11 @@
 
 ## Current execution contract (audited 18 November 2026)
 
-The December Figure 1E–H tiles use the saved structural annotations. S2B–D
-and S2E also use the saved class regression coefficients and summaries. See the
+The December Figure 1E–H tiles use the saved structural annotations. The four
+species-level regressions that drew Figures S2B–S2E from the saved class
+regression coefficients and summaries were dropped on 27 December 2026, when
+Figure S2 gave that area to the sub-class drill-downs; the saved coefficients and
+summaries are unchanged and still the source of the tiles. See the
 [saved-panel replay](saved_manuscript_panels.md).
 
 This direct script executes under both `source()` and `Rscript`; there is no CLI

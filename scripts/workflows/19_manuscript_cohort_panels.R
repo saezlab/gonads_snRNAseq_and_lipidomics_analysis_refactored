@@ -13,7 +13,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     cf453 = c("7B", "7C", "S18B", "S18A"),
     gdx = c("S5C", "S5D"), p14 = c("S5A", "S5B"), human = c("2I", "2J", "2K", "human_direction_agreement", "S6E", "S6F", "S6G"),
     assays = c("4E", "4F", "cyp2d9_knockdown_efficiency", "4J", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S17D"),
-    plasma = c("1J", "S2F", "plasma_ether_lipids"), mouse = "S2A", xo = "S1C", binding = "S4B",
+    plasma = c("1J", "S2D"), subclass = c("S2B", "S2C"), mouse = "S2A", xo = "S1C", binding = "S4B",
     sorted = c("S16D", "S16E", "S16F", "6J"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
@@ -21,7 +21,8 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     human = c("pseudobulk", "orthologs", "cells", "donors"),
     assays = c("april", "april-sdrf", "csb334", "csb335", "csb336", "ko-intensities", "ko-limma", "sorted-lipids", "fcg-lipids",
       "fcg", "gdx", "markers", "csb334-metadata", "csb335-metadata", "csb336-metadata", "lipid-treatment-samples"),
-    plasma = c("sex-effects", "figure-data", "lipids", "fcg-reference", "class-order"), mouse = c("soares-pdf", "surma-data"),
+    plasma = c("sex-effects", "figure-data", "lipids", "fcg-reference", "class-order"),
+    subclass = c("sex-effects", "figure-data", "lipids", "fcg-reference"), mouse = c("soares-pdf", "surma-data"),
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
     sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2"),
@@ -32,7 +33,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
       "network-ova_central", "network-Ovaries_portal", "network-testes_central",
       "network-testes_portal", "task04", "table-s19"))
   usage <- paste(
-    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|mouse|xo|binding|sorted|assignment|phenotype|sirna",
+    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|subclass|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
     "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S16D in sorted mode.")
   if (identical(args, "--help")) {

@@ -9,7 +9,7 @@
     "6": "ABCDEFGHIJ",
     "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGH",
-    "S2": "ABCDEF",
+    "S2": "ABCD",
     "S3": "ABCDEFGHI",
     "S4": "ABCDE",
     "S5": "ABCDEFGH",
@@ -308,7 +308,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it. The chain-length panel that then held 1K is now Figure 3A, and 1J is the last panel of Figure 1. One row per lipid class, every matched species a point. Rows are Figure 1D's classes, from the Workflow 03 class enrichment, ordered by the mean mouse effect with the most female-biased class at the top. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer, and the 5 in TG O- that the AusDiab-only match added on 27 December 2026, are not classes Figure 1D draws and are not drawn here either, leaving 294 in 14 classes. TG O- is kept out of TG rather than folded into it: Figure 1D has no TG O- row, and Beyene's own analysis has TG(O) 89% male-biased against TG proper's 43%. The shading is a TEST, one per cell of the panel, not a description of direction (24 December 2026), so that the figure marks every class the data single out rather than only the two it marked before. A cell is tinted when its class passes the test of that column at Benjamini-Hochberg q <= 0.10 within the column (0.05 until 27 December 2026, when James asked for \"a bit less stringent\" tinting); a class with fewer than lipid_class_min_species species is never called (PG and LPI, 4 species each), and is left out of the correction as well as the test, so the mouse column's family is all fourteen classes and the two human columns' is the twelve that are tested. Loosening the threshold adds exactly three cells and then stops: LPE in the mouse column (q = 0.092), PC in the human sex column (0.067) and LPC in the menopause column (0.059), after which the next q is 0.23, so q <= 0.10 and q <= 0.20 tint the same twenty cells. The test differs by column: the mouse column uses the Workflow 03 univariate linear model class enrichment, the same statistic Figure 1D draws, over every species of the class rather than only the 4-59 that matched a human measurement, because a sign test on the matched species alone reaches q <= 0.05 for no class at all, Cer and SM included; both human columns use that same statistic, decoupleR::run_ulm, over the matched species, the class's membership against the species effects of the whole matched lipidome. The human columns used an exact two-sided binomial sign test of the matched species against one half until 27 December 2026. The sign test is self-contained, so a shift shared by the whole matched lipidome reads as a property of every class in it: eleven of the fourteen classes have a majority of species up after menopause, and the sign test called Cer and SM on that common rise where Beyene's own species-level fits call no SM and no HexCer species at all. The ULM is competitive, so the common rise cancels, and it is the test this manuscript's B6 Methods paragraph already prefers for correlated lipid species. The tint is drawn on the side of the ULM score, not of the majority: SM's menopause score is negative while its median is positive, because it rises by less than the lipidome average. The tint is drawn on the side the class moves to, in the colour the points there already carry: red (the Ovaries colour) female-higher or higher before menopause, blue (Testes) male-higher, dark red (#8c1c1c) higher after menopause. No row label is bold. A class tinted in two or more columns carried one until 27 December 2026, when James dropped the device (\"we dont need to bold any\"); which classes those are is still computed, as n_columns_moved in the source data, and at q <= 0.10 there are eight of them: TG, PI, PE, LPE, PC, LPC, SM and HexCer. Three classes are tinted in both the mouse and the menopause column - TG, PI and HexCer - and all three move across the menopause the way the mouse gonadal bias predicts, a male-biased class higher after and a female-biased class higher before; no class is tinted in both columns and disagrees, and that list is asserted. Eleven of the fourteen classes carry at least one tint: the eight above plus Cer in the mouse column, PS in the human sex column and DG in the menopause column. CE, PG and LPI carry none. Every point is drawn at the same opacity, because the shading already carries the distinction; nothing is drawn fainter, and the shading is the whole device, so the panel gains no text. The manuscript Figure 1J legend describes this rule and agrees with it. Superseded, and no longer what is drawn: the lean rule of 23 December 2026, under which a class leaned in a column when at least two thirds of its species lay on one side of zero and tracked when it leaned the same way in mouse liver and in the human sex column and also leaned in the menopause column. Two did, SM and Cer, on the both-cohort match; on the AusDiab-only match of 27 December 2026 only SM does, because 38.7% of Cer's 31 matched species are male-biased in human plasma, inside the 33-67% band. That rule is still computed and asserted and survives as the `tracks` column of the source data, but it decides nothing in the panel. LPI is male, male and after in all 4 of its species, too few to call. The class means, per-class n and direction agreement stay in the source data and in Figure S2F, which keeps the earlier bar form. Each class is also tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). These three are not what the tints draw. No class is significantly concordant - the strongest is PI, whose 16 matched species agree in sign with mouse liver only 3 times, p = 0.021, q = 0.30 - and none is both female-biased and pre-menopausal. SM and PI are significantly female-biased (q = 0.0012 and 0.0030) and significantly higher after menopause (q = 0.0022 and 0.0017); Cer is higher in women without reaching significance (q = 0.35). The star and dagger that marked these tests were dropped on 23 December 2026. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 2.1e-05). Four classes are flagged matched_direction_differs, where the matched species a reader sees lean the opposite way from the class enrichment that marks the row: DG, PC, LPE and PS (the code comment beside the flag names only three of them)."
+      "note": "Figure 1L until 20 December 2026. The species scatter that held the letter J was dropped from the figure and this panel took it. The chain-length panel that then held 1K is now Figure 3A, and 1J is the last panel of Figure 1. One row per lipid class, every matched species a point. Rows are Figure 1D's classes, from the Workflow 03 class enrichment, ordered by the mean mouse effect with the most female-biased class at the top. Ether species are counted in PC, PE, LPC and LPE as Figure 1D counts them; the 6 matches in GM3, Hex2Cer and Hex3Cer, and the 5 in TG O- that the AusDiab-only match added on 27 December 2026, are not classes Figure 1D draws and are not drawn here either, leaving 294 in 14 classes. TG O- is kept out of TG rather than folded into it: Figure 1D has no TG O- row, and Beyene's own analysis has TG(O) 89% male-biased against TG proper's 43%. The shading is a TEST, one per cell of the panel, not a description of direction (24 December 2026), so that the figure marks every class the data single out rather than only the two it marked before. A cell is tinted when its class passes the test of that column at Benjamini-Hochberg q <= 0.10 within the column (0.05 until 27 December 2026, when James asked for \"a bit less stringent\" tinting); a class with fewer than lipid_class_min_species species is never called (PG and LPI, 4 species each), and is left out of the correction as well as the test, so the mouse column's family is all fourteen classes and the two human columns' is the twelve that are tested. Loosening the threshold adds exactly three cells and then stops: LPE in the mouse column (q = 0.092), PC in the human sex column (0.067) and LPC in the menopause column (0.059), after which the next q is 0.23, so q <= 0.10 and q <= 0.20 tint the same twenty cells. The test differs by column: the mouse column uses the Workflow 03 univariate linear model class enrichment, the same statistic Figure 1D draws, over every species of the class rather than only the 4-59 that matched a human measurement, because a sign test on the matched species alone reaches q <= 0.05 for no class at all, Cer and SM included; both human columns use that same statistic, decoupleR::run_ulm, over the matched species, the class's membership against the species effects of the whole matched lipidome. The human columns used an exact two-sided binomial sign test of the matched species against one half until 27 December 2026. The sign test is self-contained, so a shift shared by the whole matched lipidome reads as a property of every class in it: eleven of the fourteen classes have a majority of species up after menopause, and the sign test called Cer and SM on that common rise where Beyene's own species-level fits call no SM and no HexCer species at all. The ULM is competitive, so the common rise cancels, and it is the test this manuscript's B6 Methods paragraph already prefers for correlated lipid species. The tint is drawn on the side of the ULM score, not of the majority: SM's menopause score is negative while its median is positive, because it rises by less than the lipidome average. The tint is drawn on the side the class moves to, in the colour the points there already carry: red (the Ovaries colour) female-higher or higher before menopause, blue (Testes) male-higher, dark red (#8c1c1c) higher after menopause. No row label is bold. A class tinted in two or more columns carried one until 27 December 2026, when James dropped the device (\"we dont need to bold any\"); which classes those are is still computed, as n_columns_moved in the source data, and at q <= 0.10 there are eight of them: TG, PI, PE, LPE, PC, LPC, SM and HexCer. Three classes are tinted in both the mouse and the menopause column - TG, PI and HexCer - and all three move across the menopause the way the mouse gonadal bias predicts, a male-biased class higher after and a female-biased class higher before; no class is tinted in both columns and disagrees, and that list is asserted. Eleven of the fourteen classes carry at least one tint: the eight above plus Cer in the mouse column, PS in the human sex column and DG in the menopause column. CE, PG and LPI carry none. Every point is drawn at the same opacity, because the shading already carries the distinction; nothing is drawn fainter, and the shading is the whole device, so the panel gains no text. The manuscript Figure 1J legend describes this rule and agrees with it. Superseded, and no longer what is drawn: the lean rule of 23 December 2026, under which a class leaned in a column when at least two thirds of its species lay on one side of zero and tracked when it leaned the same way in mouse liver and in the human sex column and also leaned in the menopause column. Two did, SM and Cer, on the both-cohort match; on the AusDiab-only match of 27 December 2026 only SM does, because 38.7% of Cer's 31 matched species are male-biased in human plasma, inside the 33-67% band. That rule is still computed and asserted and survives as the `tracks` column of the source data, but it decides nothing in the panel. LPI is male, male and after in all 4 of its species, too few to call. The class means, per-class n and direction agreement stay in the source data and in Figure S2D, which keeps the earlier bar form. Each class is also tested three ways (23 December 2026, table results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/Figure1J_class_tests.csv, Benjamini-Hochberg within each family over the fourteen classes): mouse-human direction concordance (exact binomial against one half), human sex bias and human menopause bias (Wilcoxon against zero). These three are not what the tints draw. No class is significantly concordant - the strongest is PI, whose 16 matched species agree in sign with mouse liver only 3 times, p = 0.021, q = 0.30 - and none is both female-biased and pre-menopausal. SM and PI are significantly female-biased (q = 0.0012 and 0.0030) and significantly higher after menopause (q = 0.0022 and 0.0017); Cer is higher in women without reaching significance (q = 0.35). The star and dagger that marked these tests were dropped on 23 December 2026. Seven of the fourteen classes are significantly post-menopausal (Cer, SM, DG, LPE, PE, TG, PI) against one pre-menopausal (HexCer, q = 0.044), and LPC is the one significantly male-biased class (q = 2.1e-05). Four classes are flagged matched_direction_differs, where the matched species a reader sees lean the opposite way from the class enrichment that marks the row: DG, PC, LPE and PS (the code comment beside the flag names only three of them)."
     },
     {
       "refs": [
@@ -1550,19 +1550,25 @@
       "sections": [
         "01"
       ],
-      "title": "SM structural regression",
+      "title": "Ether against diacyl species, mouse liver and human plasma",
       "state": "output",
+      "producer": "19",
       "workflows": [
-        "03",
-        "06"
+        "03"
       ],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv"
+        "scripts/core/lipid_subclass_structure.R",
+        "scripts/reports/cohort_panels_subclass.R",
+        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
+        "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
+        "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+        "data/metabolomics/lipid_crosswalk.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
-      "producer": "saved_manuscript_panels",
-      "note": "The displayed p values and R² come from the saved class regression. The plotted trend in each scatter is the marginal fit."
+      "note": "The mouse column draws every measured FCG feature of PC, PE, LPC and LPE (244 diacyl, 97 ether); the two human columns draw the AusDiab species matched at lipid species level (96 diacyl, 52 ether). The cohort column is the per-mouse ether-minus-diacyl score, male minus female, with its 95% interval in six cohorts. Built as the unlettered `plasma_ether_lipids` until 27 December 2026."
     },
     {
       "refs": [
@@ -1571,65 +1577,29 @@
       "sections": [
         "01"
       ],
-      "title": "BMP structural regression",
+      "title": "Chain length and double bonds by lipid class across cohorts",
       "state": "output",
+      "producer": "19",
       "workflows": [
-        "03",
-        "06"
+        "03"
       ],
       "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv"
+        "scripts/core/lipid_subclass_structure.R",
+        "scripts/reports/cohort_panels_subclass.R",
+        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
+        "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
+        "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
+        "data/metabolomics/lipid_crosswalk.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
+        "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
-      "producer": "saved_manuscript_panels",
-      "note": "The displayed p values and R² come from the saved class regression. The plotted trend in each scatter is the marginal fit."
+      "note": "Male-minus-female per-mouse slope of log2 abundance on total chain length and on total double bonds, fitted jointly within each class, in four mouse cohorts, with the AusDiab regression slope beside it on its own axis. Ceramides are fitted at molecular-species level and take two rows, N-acyl and sphingoid base."
     },
     {
       "refs": [
         "FigS2D"
-      ],
-      "sections": [
-        "01"
-      ],
-      "title": "PG structural regression",
-      "state": "output",
-      "workflows": [
-        "03",
-        "06"
-      ],
-      "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv"
-      ],
-      "producer": "saved_manuscript_panels",
-      "note": "The displayed p values and R² come from the saved class regression. The plotted trend in each scatter is the marginal fit."
-    },
-    {
-      "refs": [
-        "FigS2E"
-      ],
-      "sections": [
-        "01"
-      ],
-      "title": "TG structural regression",
-      "state": "output",
-      "workflows": [
-        "03",
-        "06"
-      ],
-      "assets": [
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_coefficients.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipid_only_class_summaries.csv"
-      ],
-      "producer": "saved_manuscript_panels",
-      "note": "The displayed p values and R² come from the saved class regression. The plotted trend in each scatter is the marginal fit."
-    },
-    {
-      "refs": [
-        "FigS2F"
       ],
       "sections": [
         "01"
