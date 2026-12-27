@@ -38,7 +38,6 @@ ARROW_SHAFT <- list(msp_arrow_pt = list(name = "pt", position = 5L, default = NA
 # Scripts still at their own weight, each as script -> the shaft it passes. Shrink only.
 ARROW_MIGRATION <- list(
   "scripts/reports/figure_1i_design_schematic.R" = .8,          # Figure 1I design schematic
-  "scripts/reports/figure_2h_design_schematic.R" = .8,          # Figure 2H design schematic
   "scripts/reports/figure_4i_design_schematic.R" = .3,          # Figure 4I design schematic
   "scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R" = .3,  # Figure S10 schematics
   "scripts/reports/figures_1a_2a_fcg_design_schematic.R" = c(.5, .6))     # Figures 1A and 2A

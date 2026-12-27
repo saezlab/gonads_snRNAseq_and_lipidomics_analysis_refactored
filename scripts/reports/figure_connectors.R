@@ -173,22 +173,31 @@ connectors_1 <- function(io, paths) {
 ## ---- Figure 2 ----------------------------------------------------------------
 
 FIG2_TREE <- c(start = 212.756, bus = 244.348, tip = 279.700)
-FIG2_HEAD <- c(width = 3.989, depth = 3.454)
+# 28 December 2026: the five arrows take the one connector arrow of the paper - a 0.4 pt line and
+# msp_page_arrow's head, 2.76 pt long and 1.6 pt half-width. They were a 0.5 pt line with a 3.454 x 3.989 pt
+# head, the last weight left from the artwork.
+FIG2_HEAD <- c(width = 3.2, depth = 2.76)
+FIG2_LINE <- .4
 FIG2_ROWS <- c(Hep = 32.610, End = 59.823, Imm = 87.037, Ste = 114.250, Cho = 141.464)
 FIG2_TRUNK <- "Ste"          # the sci-RNA-seq pictogram of 2A stands at the height of this row
 
 connectors_2 <- function() {
   stopifnot("Figure 2B does not draw the five cell types in the order its arrows expect" =
-    identical(unname(msp_cell_types), names(FIG2_ROWS)))
+    identical(unname(msp_cell_types), names(FIG2_ROWS)),
+    # These five are built from a line and a polygon rather than from msp_page_arrow(), so
+    # tests/test_panel_arrow_weight.R, which reads the arrow helpers' arguments, cannot see them.
+    # They are held to the same rule here: one 0.4 pt shaft and that helper's head.
+    "The arrows of Figure 2 are no longer the paper's one connector arrow" =
+      FIG2_LINE == .4 && FIG2_HEAD[["depth"]] == 2.76 && FIG2_HEAD[["width"]] == 2 * 1.6)
   y <- unname(FIG2_ROWS)
   tip <- FIG2_TREE[["tip"]]
   base <- tip - FIG2_HEAD[["depth"]]
   heads <- data.frame(arrow = rep(seq_along(y), each = 3L), x = rep(c(base, tip, base), length(y)),
     y = rep(y, each = 3L) + rep(c(-.5, 0, .5) * FIG2_HEAD[["width"]], length(y)))
   layers <- c(
-    list(msp_line_pt(FIG2_TREE[["start"]], FIG2_ROWS[[FIG2_TRUNK]], FIG2_TREE[["bus"]], FIG2_ROWS[[FIG2_TRUNK]], .5),
-      connector_path(c(base + .5, FIG2_TREE[["bus"]], FIG2_TREE[["bus"]], base + .5), rep(range(y), each = 2L)),
-      msp_line_pt(FIG2_TREE[["bus"]], y[2:4], base + .5, y[2:4], .5),
+    list(msp_line_pt(FIG2_TREE[["start"]], FIG2_ROWS[[FIG2_TRUNK]], FIG2_TREE[["bus"]], FIG2_ROWS[[FIG2_TRUNK]], FIG2_LINE),
+      connector_path(c(base + .5, FIG2_TREE[["bus"]], FIG2_TREE[["bus"]], base + .5), rep(range(y), each = 2L), FIG2_LINE),
+      msp_line_pt(FIG2_TREE[["bus"]], y[2:4], base + .5, y[2:4], FIG2_LINE),
       ggplot2::geom_polygon(data = heads, ggplot2::aes(x, y, group = arrow), fill = "black")))
   msp_artboard_panel(layers, list(rows = data.frame(cell_type = names(FIG2_ROWS), y = y)), CONNECTOR_PAGE,
     bg = "transparent")

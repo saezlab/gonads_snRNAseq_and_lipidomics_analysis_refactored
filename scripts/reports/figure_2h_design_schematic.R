@@ -61,8 +61,12 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 FIG2H_SCALE <- 7 / 6            # the artwork is set in 6 pt; the paper's floor is 7 pt
 FIG2H_TEXT_PT <- 7
 FIG2H_RULE_PT <- .2             # box rule, measured in FCGL_Fig2.ai and the paper's line weight
-FIG2H_ARROW_PT <- .8            # arrow shaft, measured in FCGL_Fig2.ai
-FIG2H_HEAD_PT <- 2.8            # arrowhead side, as Figure 1I draws the same arrow
+# 28 December 2026: the three arrows take the paper's one connector arrow, a 0.4 pt shaft with
+# msp_page_arrow()'s head (2.76 pt deep, 1.6 pt half-width). msp_arrow_pt() takes the head as the side
+# of an equilateral triangle, and 3.2 gives that head to within 0.01 pt. They were the artwork's own
+# 0.8 pt shaft and the 2.8 pt head Figure 1I still draws; 1I is the same template and has yet to follow.
+FIG2H_ARROW_PT <- .4            # arrow shaft, the paper's one connector weight
+FIG2H_HEAD_PT <- 3.2            # arrowhead side, msp_page_arrow()'s head as an equilateral side
 FIG2H_ARROW_GREY <- "#555555"   # the artwork's 33% grey
 FIG2H_MARGIN_PT <- 2            # clear paper around the drawing, as in every other panel
 
