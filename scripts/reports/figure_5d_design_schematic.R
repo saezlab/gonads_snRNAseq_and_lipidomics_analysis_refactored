@@ -1,7 +1,10 @@
-# Figure 5G: the same-section MALDI-MSI and RNA FISH workflow, drawn from the repository.
+# Figure 5D: the same-section MALDI-MSI and RNA FISH workflow, drawn from the repository.
+# It was Figure 5G until 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as
+# Figure S13E and this schematic and the MALDI scatter rose into the left of the Xenium band. Only the
+# letter and the page's place on the artboard changed; the drawing is the same, in the same coordinates.
 #
-#   Rscript scripts/reports/figure_5g_design_schematic.R                 # to results/figure_panels/Figure5/
-#   Rscript scripts/reports/figure_5g_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/figure_5d_design_schematic.R                 # to results/figure_panels/Figure5/
+#   Rscript scripts/reports/figure_5d_design_schematic.R --output=DIR    # to a scratch directory
 #
 # 4G was the last hand-made panel of Figure 4. It is a slide of sections, two instruments and the two
 # zone read-outs, and a schematic made of boxes, dots, arrows and text is exactly what a script can draw,
@@ -19,7 +22,7 @@
 #
 # NO n IS PRINTED. A "6 cores, 3 mice per sex" line was written under the slide on 25 December 2026 and
 # removed the same day: the artwork
-# printed no n, and the n belongs in the Figure 5G legend, not on the artboard. The roster is still
+# printed no n, and the n belongs in the Figure 5D legend, not on the artboard. The roster is still
 # asserted to be six cores, one per mouse, three mice per sex in fig4g_sections() below, so a changed
 # delivery fails here even though nothing in the panel says the number any more.
 #
@@ -64,6 +67,12 @@ FIG4G_HEAD_PT <- 3.99           # arrowhead side, from the head corners in FCGL_
 
 # The link's rectangle on the FCGL_Fig4.ai artboard: left, top, width and height in points, width and
 # height whole because cairo cuts a page down to whole points.
+#
+# This is the window on to the ARTWORK's coordinates, not the panel's place on Figure 5 today. The two were
+# the same until 28 December 2026; since the panel moved up into the Xenium band they are not, and where the
+# page goes is the Fig5D row of results/figure_panels/main_figure_layout.csv (36.1716, 286.9537). Keeping the
+# window where the artwork drew it is what makes the move a placement and not a redrawing: every coordinate
+# below still reads against the .ai, and the page this script writes is unchanged to the byte.
 FIG4G_PAGE <- c(45.2, 490.9, 143, 52)
 
 # The slide, its frosted band and the grid the sections sit on, in artboard points from FCGL_Fig4.ai.
@@ -108,7 +117,7 @@ FIG4G_PICTURES <- local({
       "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
     x = c(79.260, 121.630), y = c(503.508, 508.557),
     width = c(16.129, 17.345), height = c(28.617, 18.530), stringsAsFactors = FALSE)
-  stopifnot("A Figure 5G instrument picture is missing" = all(file.exists(size$file)))
+  stopifnot("A Figure 5D instrument picture is missing" = all(file.exists(size$file)))
   size
 })
 
@@ -127,17 +136,17 @@ fig4g_sections <- function(samples = "data/maldi_msi/expt4/samples.csv",
   z <- utils::read.csv(means, colClasses = "character")
   sexes <- c(Male = "male", Female = "female")
   stopifnot(
-    "The Experiment 4 zone means still carry the columns Figure 5G reads" =
+    "The Experiment 4 zone means still carry the columns Figure 5D reads" =
       all(c("zone_method", "core", "zone") %in% names(z)),
-    "Figure 5G is drawn for the six Experiment 4 cores" =
+    "Figure 5D is drawn for the six Experiment 4 cores" =
       nrow(d) == 6L && !anyDuplicated(d$core),
-    "Figure 5G is drawn for three mice of each sex" =
+    "Figure 5D is drawn for three mice of each sex" =
       identical(as.integer(table(factor(d$sex, names(sexes)))), c(3L, 3L)),
-    "Figure 5G's cores are one per mouse" =
+    "Figure 5D's cores are one per mouse" =
       all(grepl("one tissue-microarray core per mouse", d$mouse_note, fixed = TRUE)),
-    "Figure 5G's cores are the cores the zone means were derived for" =
+    "Figure 5D's cores are the cores the zone means were derived for" =
       setequal(z$core, d$core),
-    "Figure 5G's read-outs are the two FISH zones of Experiment 4" =
+    "Figure 5D's read-outs are the two FISH zones of Experiment 4" =
       setequal(z$zone[z$zone_method == "fish_zone"], c("periportal", "pericentral")))
   sections <- data.frame(core = d$core, sex = unname(sexes[d$sex]), stringsAsFactors = FALSE)
   sections$colour <- c(female = FEMALE, male = MALE)[sections$sex]
@@ -151,7 +160,7 @@ fig4g_panel <- function(sections) {
   # the delivery does not have.
   dots <- do.call(rbind, lapply(names(FIG4G_SECTION_X), function(sex) {
     rows <- sections[sections$sex == sex, ]
-    stopifnot("A Figure 5G column has more cores than the slide has places" =
+    stopifnot("A Figure 5D column has more cores than the slide has places" =
       nrow(rows) == length(FIG4G_SECTION_Y))
     data.frame(core = rows$core, sex = sex, colour = rows$colour,
       x = FIG4G_SECTION_X[[sex]], y = FIG4G_SECTION_Y, stringsAsFactors = FALSE)
@@ -162,37 +171,37 @@ fig4g_panel <- function(sections) {
   bottom <- FIG4G_PAGE[2L] + FIG4G_PAGE[4L]
   cap <- .716 * FIG4G_TEXT_PT
   stopifnot(
-    "A Figure 5G section runs outside the slide" =
+    "A Figure 5D section runs outside the slide" =
       all(dots$x - FIG4G_SECTION_R > FIG4G_SLIDE[["left"]] &
         dots$x + FIG4G_SECTION_R < FIG4G_SLIDE[["left"]] + FIG4G_SLIDE[["width"]]) &&
       all(dots$y - FIG4G_SECTION_R > FIG4G_FROST &
         dots$y + FIG4G_SECTION_R < FIG4G_SLIDE[["top"]] + FIG4G_SLIDE[["height"]]),
-    "A Figure 5G step label runs into its neighbour" =
+    "A Figure 5D step label runs into its neighbour" =
       all(diff(FIG4G_STEPS$x) > (msp_width_pt(FIG4G_STEPS$label, FIG4G_TEXT_PT)[-1L] +
         msp_width_pt(FIG4G_STEPS$label, FIG4G_TEXT_PT)[-nrow(FIG4G_STEPS)]) / 2),
     # Mirrors Figure 1I: the two read-out lines are set on one gap, and nothing else.
-    "Figure 5G's read-out lines are not set on one gap" =
+    "Figure 5D's read-out lines are not set on one gap" =
       length(unique(round(diff(FIG4G_READOUT_Y), 4L))) == 1L,
-    "Figure 5G's text stays on its page" =
+    "Figure 5D's text stays on its page" =
       FIG4G_SLIDE[["left"]] >= FIG4G_PAGE[1L] &&
       FIG4G_READOUT_X + max(msp_width_pt(readout, FIG4G_TEXT_PT)) <= right &&
       min(FIG4G_STEPS$baseline) - cap >= FIG4G_PAGE[2L],
     # The two machines are the one thing in the panel that cannot be recomputed, so the geometry they are
     # borrowed into is checked instead: each has to stay on the page, to stand between the arrow that ends
     # before it and the arrow that starts after it, and to hang below the word that names it.
-    "A Figure 5G instrument picture is not on the step it belongs to" =
+    "A Figure 5D instrument picture is not on the step it belongs to" =
       identical(FIG4G_PICTURES$step, FIG4G_STEPS$label),
-    "A Figure 5G instrument picture runs off its page" =
+    "A Figure 5D instrument picture runs off its page" =
       all(FIG4G_PICTURES$x >= FIG4G_PAGE[1L] & FIG4G_PICTURES$x + FIG4G_PICTURES$width <= right &
         FIG4G_PICTURES$y >= FIG4G_PAGE[2L] & FIG4G_PICTURES$y + FIG4G_PICTURES$height <= bottom),
-    "A Figure 5G instrument picture runs into an arrow" =
+    "A Figure 5D instrument picture runs into an arrow" =
       all(FIG4G_PICTURES$x > FIG4G_ARROWS$xend[-nrow(FIG4G_ARROWS)] &
         FIG4G_PICTURES$x + FIG4G_PICTURES$width < FIG4G_ARROWS$x[-1L]),
-    "A Figure 5G instrument picture runs into the word over it" =
+    "A Figure 5D instrument picture runs into the word over it" =
       all(FIG4G_PICTURES$y - FIG4G_STEPS$baseline > 0),
     # A crop replaced by one of another shape would be stretched silently; the drawn box has to keep the
     # file's own aspect ratio, to a thousandth.
-    "A Figure 5G instrument picture is drawn out of its own shape" =
+    "A Figure 5D instrument picture is drawn out of its own shape" =
       all(abs(FIG4G_PICTURES$width / FIG4G_PICTURES$height - vapply(FIG4G_PICTURES$file,
         function(f) {px <- dim(png::readPNG(f)); px[2L] / px[1L]}, numeric(1L))) < .001))
 
@@ -233,13 +242,13 @@ fig4g_panel <- function(sections) {
 
 fig4g_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_5g_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: figure_5d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure5"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   sections <- fig4g_sections()
   panel <- fig4g_panel(sections)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure5G"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure5G  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure5D"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure5D  %.2f x %.2f mm (%g x %g pt), top left %g, %g in the artwork's coordinates",
     panel$width, panel$height, FIG4G_PAGE[3L], FIG4G_PAGE[4L], FIG4G_PAGE[1L], FIG4G_PAGE[2L]))
   print(sections)
   invisible(panel)

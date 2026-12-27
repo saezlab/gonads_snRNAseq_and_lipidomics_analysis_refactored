@@ -12,7 +12,7 @@
 #                            lines, and the frames of 1E to 1H
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
-#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5G to 5J
+#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5D, 5E and 5I to 5J
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -204,7 +204,11 @@ connectors_3 <- function() {
 connectors_4 <- function() {
   # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5C and 5D carry in their own pages. Drawn
   # as a grob, as those are, because the 7 to 9 pt rule for panel text applies to every text layer.
-  heading <- data.frame(x = 49.679, baseline = 475.21, label = "MALDI-MS IMAGING")
+  # Moved up 201.8598 pt on 28 December 2026 with the MALDI workflow schematic and scatter, which rose from
+  # the bottom band into the left of the Xenium band when Figure 5F went to the supplement. The heading keeps
+  # its 8.6484 pt drop below the baseline of the panel letter it stands beside (now 5D, 264.7018 pt in
+  # results/figure_panels/main_figure_layout.csv), which is the relationship it had in the artwork.
+  heading <- data.frame(x = 49.679, baseline = 273.3502, label = "MALDI-MS IMAGING")
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
   msp_artboard_panel(list(ggplot2::annotation_custom(text)), list(heading = heading), CONNECTOR_PAGE, bg = "transparent")
 }

@@ -12,11 +12,11 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | Reference | Role |
 | --- | --- |
 | [Figure 2F](../../results/current_panels.md#fig2f) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
-| [Figure 5D](../../results/current_panels.md#fig5d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
+| [Figure 5F](../../results/current_panels.md#fig5f) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
 | Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [S17C](../../results/current_panels.md#figs17c) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
-| Figures [2G](../../results/current_panels.md#fig2g), [5E](../../results/current_panels.md#fig5e) and [5F](../../results/current_panels.md#fig5f) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
+| Figures [2G](../../results/current_panels.md#fig2g), [5G](../../results/current_panels.md#fig5g) and [S13E](../../results/current_panels.md#figs13e) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
 | Figure 2E | Schematic of the microarray and assay. |
 
 The tissue images were left out by decision on 9 December 2026 and added later from the Xenium
@@ -179,7 +179,7 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
   Its per-cell-type sheets match `DGE_sex_per_celltype_results.xlsx` (adjusted p within 1e-4).
 - **Figure 2F:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
   and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).
-- **Figure 5D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
+- **Figure 5F:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
 - **Within-sex portal versus central log fold changes:** Aox3 female −1.73, male 0.65;
   Cyp2c38 −4.14 and −5.53; C9 1.34 and 1.03.
 - **Core-level control (added 25 December 2026):** with the five cores per sex as replicates, 72 of

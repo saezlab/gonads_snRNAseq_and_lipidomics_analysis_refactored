@@ -429,8 +429,8 @@ msp_xenium <- function(panel, io, paths) {
   # Where the heading is actually drawn: the anchor less hjust of its own width, out to its full width.
   edges <- centre - heading_hjust * heading_width + c(0, heading_width)
   stopifnot(
-    "Figure 5D's XENIUM heading is centred on the zero of its zonation axis" = abs(mean(edges) - centre) < .05,
-    "Figure 5D's XENIUM heading stays on the page" = edges[1L] > 0 && edges[2L] < page_width)
+    "Figure 5F's XENIUM heading is centred on the zero of its zonation axis" = abs(mean(edges) - centre) < .05,
+    "Figure 5F's XENIUM heading stays on the page" = edges[1L] > 0 && edges[2L] < page_width)
   heading <- msp_page_text("XENIUM", centre, 10.51, 12, face = "bold", hjust = heading_hjust)
   msp_panel(msp_page(page_width, page_height, list(heading), p, region), d,
     msp_page_mm(page_width), msp_page_mm(page_height), "transparent")
@@ -439,7 +439,7 @@ msp_xenium <- function(panel, io, paths) {
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2F", "5F")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

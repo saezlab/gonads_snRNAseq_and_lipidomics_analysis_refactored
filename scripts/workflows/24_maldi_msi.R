@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 # Workflow 24: MALDI-MSI lipid zonation by sex.
-#   Figure 5H  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts
+#   Figure 5E  Experiment 4 (3 mice per sex) zonation x sex scatter and category counts (Figure 5H until
+#              28 December 2026, when the MALDI block rose into the left of the Xenium band)
 #   Figure 5I-J Experiment 4, one core per sex on one shared scale: Cyp2e1/Cyp2f2 RNA FISH and the four Figure 4
 #               lipids (scripts/core/maldi_msi/figure_4ij_expt4.py; Python with numpy and matplotlib, MALDI_PY,
 #               pinned in scripts/core/maldi_msi/environment.yml)
@@ -73,7 +74,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     rbind(count(expt4), count(stats4$maldi_zone), count(expt2), count(expt2_leiden)))
   names(summary)[3:6] <- gsub(" ", "_", levels4)
   interaction <- maldi_per_mouse_panel(expt4, samples)
-  message(sprintf("Figure 5H (Expt4, %d ions): %s", summary$ions_tested[1], paste(summary[1, 3:6], collapse = "/")))
+  message(sprintf("Figure 5E (Expt4, %d ions): %s", summary$ions_tested[1], paste(summary[1, 3:6], collapse = "/")))
   message(sprintf("maldi_whole_section_ions (Expt2, %d ions): %s", nrow(expt2), paste(counts2, collapse = "/")))
   message(paste(sprintf("S15D %s: interaction p = %.3g", MALDI_FIG4$lipid, interaction$stats$pval_interaction), collapse = "\n"))
   message(paste(sprintf("S15C %s: n = %d, r = %.2f, same sign %.0f%%", agreement$summary$measure, agreement$summary$n_ions,
@@ -127,7 +128,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
-  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5H", 62, 62,
+  save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5E", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
   # maldi_whole_section_zones, S16A and S16B are pixel images of the tracked Experiment 2 pixel table

@@ -1,0 +1,11 @@
+"block","quantity","assays","x","y","n","spearman_rho","spearman_p","ci_low","ci_high","n_same_sign","significant"
+"same","Sex bias","bulk <-> sorted","bulk_sex_logFC","sorted_sex_logFC",97,0.679790129788157,1.91538615118694e-14,0.547244708164633,0.779073079939312,67,TRUE
+"same","Sex bias","bulk <-> MALDI","bulk_sex_logFC","maldi_sex_log2fc",97,0.186942371548141,0.0667282530586218,-0.0251119334123469,0.382897950562485,46,FALSE
+"same","Sex bias","sorted <-> MALDI","sorted_sex_logFC","maldi_sex_log2fc",97,0.26101449752364,0.00981449253786473,0.0528632989510107,0.447428833868624,56,TRUE
+"same","Zonation F","sorted <-> MALDI","sorted_zonation_female","maldi_zonation_female",97,0.29428975312119,0.00343427486878914,0.0887381473486581,0.475799500921456,59,TRUE
+"same","Zonation M","sorted <-> MALDI","sorted_zonation_male","maldi_zonation_male",97,0.308596600815375,0.00210254769178946,0.104328400745898,0.487882586003033,65,TRUE
+"same","Sex x zone","sorted <-> MALDI","sorted_sex_by_zone","maldi_sex_by_zone",97,0.314836122167297,0.00168453319839506,0.111159226991979,0.4931308485177,54,TRUE
+"against","Zonation","sorted","bulk_sex_logFC","sorted_zonation",97,-0.0399095296329901,0.697925426246992,-0.248876602341911,0.172607894061672,48,FALSE
+"against","Zonation","MALDI","bulk_sex_logFC","maldi_zonation",97,0.194713830176141,0.0559809995658774,-0.0170503588170803,0.389759369211214,50,FALSE
+"against","Sex x zone","sorted","bulk_sex_logFC","sorted_sex_by_zone",97,0.107696556077163,0.293720333790786,-0.105771179178112,0.311675393065288,51,FALSE
+"against","Sex x zone","MALDI","bulk_sex_logFC","maldi_sex_by_zone",97,-0.16773069463527,0.100549219413297,-0.36584266820014,0.0449231370853732,38,FALSE

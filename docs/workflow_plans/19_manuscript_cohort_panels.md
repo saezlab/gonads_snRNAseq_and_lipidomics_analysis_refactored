@@ -9,7 +9,8 @@ Use `--validate-only` for the same input and numerical checks in memory or
 `--output=FRESH_DIRECTORY` for a render. The output contains section-organized
 PDF panels, plotted source CSVs, supplementary tables,
 input SHA-256 values, and R session information. Sorted-fraction mode renders
-S16D when the executed RNA fit is supplied and exports the S16E lipid source data.
+S16D when the executed RNA fit is supplied and exports the S16E lipid source data; its
+5H panel reads committed tables only and needs no handoff archive.
 
 The five subdirectories of `../James_code_base/for_aurelien_20261204` supply
 the production handoff. The [handoff manifest](../provenance/james_cohort_inputs_20261204.csv)
@@ -782,6 +783,64 @@ S16F reads the published Workflow 24 tables (`--maldi-expt4`, `--maldi-expt2`
 override them); rerun it after any Workflow 24 change to Table S26.
 
 S16D belongs in the consolidated verified replay index.
+
+### Figure 5H: the bulk lipidome, the sorted hepatocytes and MALDI-MSI, lipid by lipid
+
+[5H](../../results/current_panels.md#fig5h) (added 28 December 2026,
+`scripts/reports/cohort_panels_three_assay.R`) asks whether the hepatic lipid sex bias
+is a zonation phenomenon. It reads three committed tables and no handoff archive, so it
+needs no `--input`:
+
+| Key | Table | What it supplies |
+| --- | --- | --- |
+| `--s16f-ions` | `FigureS16F_sorted_maldi_ions.csv` | the sorted-species to MALDI-ion match of S16F, with both assays' zonation and sex × zone interaction |
+| `--sorted-sex-bias` | `TableS3c_sorted_hepatocyte_lipid_sex_bias.csv` | the sorted-hepatocyte sex bias and, in its `fcg_*` columns, the bulk FCG gonadal effect that Figure S1G joins to it |
+| `--maldi-expt4` | `TableS26_expt4_ion_statistics.csv` | the MALDI Experiment 4 sex effect |
+
+Ninety-seven of S16F's matches also carry a bulk measurement; they stand for 95 species
+(two cardiolipins match two adjacent m/z bins each) and 85 are primary [M−H]⁻. The
+classes are PE 29, FA 13, PI 10, CL 10, PS 8, SM 7, PA 7. Every effect is oriented so
+that positive means male; the saved MALDI sex effect and both saved interactions are
+female minus male and are negated once, in `three_assay_species()`.
+
+The ten Spearman correlations, each on those 97 matches, with Fisher-z intervals
+(Bonett–Wright standard error):
+
+| Comparison | ρ | p |
+| --- | --- | --- |
+| Sex bias, bulk ↔ sorted | +0.680 | 1.9 × 10⁻¹⁴ |
+| Sex bias, bulk ↔ MALDI | +0.187 | 0.067 |
+| Sex bias, sorted ↔ MALDI | +0.261 | 0.0098 |
+| Zonation ♀, sorted ↔ MALDI | +0.294 | 0.0034 |
+| Zonation ♂, sorted ↔ MALDI | +0.309 | 0.0021 |
+| Sex × zone, sorted ↔ MALDI | +0.315 | 0.0017 |
+| Bulk sex bias ↔ sorted zonation | −0.040 | 0.70 |
+| Bulk sex bias ↔ MALDI zonation | +0.195 | 0.056 |
+| Bulk sex bias ↔ sorted sex × zone | +0.108 | 0.29 |
+| Bulk sex bias ↔ MALDI sex × zone | −0.168 | 0.10 |
+
+Three things have to be said about them. The bulk-to-sorted leg is **Figure S1G on a
+subset, not a new result**: S1G reports ρ = +0.734 over 368 species on the limma t
+statistics, and these 97 give +0.694 on t and +0.680 on log2 fold change, so the subset
+is representative. The bulk-against-MALDI-interaction correlation is **unstable across
+nested subsets** — −0.168 (p = 0.10) on all 97 matches, −0.317 (p = 0.003) on the 85
+primary matches — and nothing rests on it. And the **cohorts differ**: the bulk contrast
+is gonadal (Four Core Genotypes), while the sorted and MALDI cohorts are wild-type, where
+gonadal and chromosomal sex are confounded. Matching is S16F's and no better than it:
+Experiment 4 is not mass-recalibrated, its bins are a fixed ±10 mDa and it has no
+retention time, so a match is a candidate and not an identification.
+
+The bulk fit read here is the current 1,069-feature Workflow 49 panel, through Table S3c's
+`fcg_logFC`, and **not** `lipidomic/gonade_type_ttop.csv`, which is the frozen
+1,254-feature COSMOS universe that `SUPERSEDED_20261120.md` reserves for the two
+prior-knowledge-network scripts. On the older fit the same ten correlations read +0.710,
++0.225, +0.037 and +0.183 for the four legs it touches: the same picture, slightly
+stronger, from a fit no panel may quote.
+
+```sh
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=5H \
+  --output=results/runs/NEW_DIR
+```
 
 ## Published human plasma lipid comparison
 

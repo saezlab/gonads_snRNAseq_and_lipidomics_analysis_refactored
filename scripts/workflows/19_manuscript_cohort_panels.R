@@ -14,7 +14,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     gdx = c("S5C", "S5D"), p14 = c("S5A", "S5B"), human = c("2I", "2J", "2K", "human_direction_agreement", "S6E", "S6F", "S6G"),
     assays = c("4E", "4F", "cyp2d9_knockdown_efficiency", "4J", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S17D"),
     plasma = c("1J", "S2D"), subclass = c("S2B", "S2C"), mouse = "S2A", xo = "S1C", binding = "S4B",
-    sorted = c("S16D", "S16E", "S16F", "6J"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
+    sorted = c("S16D", "S16E", "S16F", "6J", "5H"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
@@ -25,7 +25,8 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     subclass = c("sex-effects", "figure-data", "lipids", "fcg-reference"), mouse = c("soares-pdf", "surma-data"),
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
-    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2"),
+    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2",
+      "s16f-ions", "sorted-sex-bias"),
     assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
       "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "knockdown",

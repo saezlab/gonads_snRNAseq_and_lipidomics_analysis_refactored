@@ -4,6 +4,7 @@ source("scripts/reports/cohort_panels_sorting_qc.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_inferred.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_maldi.R", local = TRUE)
 source("scripts/reports/cohort_panels_sorted_chain.R", local = TRUE)
+source("scripts/reports/cohort_panels_three_assay.R", local = TRUE)
 
 # One normalisation of one ion mode of the sorted-fraction export, reduced to the Workflow 49
 # feature set and named through the Workflow 50 crosswalk, as cohort_panels_sorted_inferred.R
@@ -196,15 +197,20 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
   render <- "S16D" %in% panels && "sorted-rna" %in% extras
   if (length(extras) && !render) stop("Input overrides for the S16D checks require S16D and --sorted-rna.", call. = FALSE)
+  # Figure 5H reads committed tables only, so it needs no handoff archive; its keys are therefore
+  # outside `keys` and contribute nothing to `data_keys` or the archive check below.
+  files[c("s16f-ions", "sorted-sex-bias")] <- unname(THREE_ASSAY_TABLES[c("sorted_maldi", "sorted_sex")])
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
   files["fcg-chain-axis"] <- SORTED_CHAIN_FCG_AXIS
   panel_keys <- list(S16D = c(keys[["S16D"]], if (render) c(extras, "zone-markers")), S16E = keys[["S16E"]],
-    S16F = c(keys[["S16E"]], "maldi-expt4", "maldi-expt2"), `6J` = c(keys[["S16E"]], "fcg-chain-axis"))
+    S16F = c(keys[["S16E"]], "maldi-expt4", "maldi-expt2"), `6J` = c(keys[["S16E"]], "fcg-chain-axis"),
+    `5H` = c("s16f-ions", "sorted-sex-bias", "maldi-expt4"))
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
   data_keys <- unique(unname(keys[intersect(c(panels, if (any(c("S16F", "6J") %in% panels)) "S16E"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S16F" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
   if ("6J" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
+  if ("5H" %in% panels) paths <- c(paths, files[setdiff(c("s16f-ions", "sorted-sex-bias", "maldi-expt4"), names(paths))])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths[required])
@@ -227,18 +233,23 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   if ("6J" %in% panels) {
     rendered[["6J"]] <- sorted_chain_axis_panel(paths[[keys[["S16E"]]]], paths[["fcg-chain-axis"]])
   }
+  if ("5H" %in% panels) {
+    rendered[["5H"]] <- three_assay_panel(c(sorted_maldi = paths[["s16f-ions"]],
+      sorted_sex = paths[["sorted-sex-bias"]], maldi_expt4 = paths[["maldi-expt4"]]))
+  }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
     data.frame(panel = panel, input = inputs, path = unname(paths[inputs]))
   }))
   list(panels = rendered, partial_sources = calculated[setdiff(names(calculated), names(rendered))],
     section = "04_pericentral_and_periportal_hepatocyte_bias", panel_inputs = panel_inputs, provenance = provenance,
-    title = "Figure S16D-F sorted-fraction analyses",
+    title = "Figure 5H and Figure S16D-F sorted-fraction analyses",
     description = c("S16D reproduces the four negative-ion metabolite checks and fits the within-zone sex effects.",
       "S16E plots, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two Figure 5J lipids (PI 36:2, PI 40:6) and tests the sex x zone interaction across the five female and five male mice.",
       "S16E (right) asks whether the zone a lipid is associated with through its Figure 5 partner gene matches the zone in which it is measured in the sorted fractions (both ion modes, cleaned as for FCG); genes agree when most matched partners are measured in the gene's zone, against 10,000 within-sex permutations of the measured values.",
       "The S16E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S16D RNA benchmark uses the executed TFN29 paired contrast.",
       "S16F compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S16E) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
+      "5H sets the bulk FCG liver sex bias, the sorted-hepatocyte sex bias and zonation, and the MALDI-MSI Experiment 4 sex bias and zonation against one another, species by species, over the 97 sorted-to-MALDI matches of S16F that also have a bulk FCG measurement; the sorted cohort is the bridge because it shares names with the bulk lipidome and masses with MALDI.",
       "6J draws one curve for each gonadal sex and zone: the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
 }
