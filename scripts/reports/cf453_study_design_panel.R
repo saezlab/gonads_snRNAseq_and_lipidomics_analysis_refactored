@@ -178,10 +178,9 @@ sdp_plot <- function(g, umap) {
     text(data = data.frame(x = centre, y = -33.2 - drop, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
   # The cohort heading, on two lines in the band the page gained (see sdp_title_mm), so nothing
   # underneath it moves and the page keeps its 81 x 179 pt. The open and filled circles that used to
-  # stand beside SD and WD moved to Figure 6G on 24 December 2026 ("move the closed/open circle key
-  # to 6G where it is needed"), which is where open-for-SD and filled-for-WD has to be read; the two
-  # words themselves went on 25 December, and the diets are now named in the heading alone, left to
-  # right as the columns stand.
+  # stand beside SD and WD now stand on Figure 7G, where the key is needed and where open-for-SD and
+  # filled-for-WD has to be read; the two words themselves are gone, and the diets are named in the
+  # heading alone, left to right as the columns stand.
   #
   # ggplot2 takes one fontface per layer, so "Standard" and "Western" cannot be emboldened inside a
   # string. Each line is instead cut into a bold run and a plain run, both measured in Arial at

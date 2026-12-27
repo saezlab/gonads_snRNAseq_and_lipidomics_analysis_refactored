@@ -124,7 +124,7 @@ fkb_effects <- function(dir_kd = FKB_KD) {
   drawn <- names(per_class)[per_class >= FKB_MIN_SPECIES]
   d <- s15[s15$lipid_class %in% drawn, c("lipid", "sirna", "t", "lipid_class")]
   d$reported <- factor(unname(FKB_ARMS[d$sirna]), levels = unname(FKB_ARMS))
-  ## classes ordered by the number of species they carry, as Figure 3G orders them
+  ## classes ordered by the number of species they carry, as the class survey orders them
   d$lipid_class <- factor(d$lipid_class, levels = names(sort(per_class[drawn], decreasing = TRUE)))
 
   pre <- fkb_tests(dir_kd)
@@ -317,7 +317,7 @@ fkb_efficiency_panel <- function(arms = fkb_arms(), efficiency = fkb_efficiency(
 }
 
 # The median knockdown effect by N-acyl chain length, with the in vivo gonadal sex effect over it,
-# as Figure 3F draws them. `named` is the arm drawn in colour; the rest go in pale grey.
+# as the chain panel draws them. `named` is the arm drawn in colour; the rest go in pale grey.
 fkb_chain_panel <- function(arms = fkb_arms(), named = "Cers6", chain = fkb_chain(),
                             sex = fkb_sex_chain()) {
   stopifnot("the highlighted chain arm is not one of the arms" = named %in% arms$reported)

@@ -32,7 +32,7 @@ cf6_revised_theme <- function() {
     )
 }
 
-# Axis break labels with the typographic minus of Figures 1-5 and of 6G, 6I, 6J, S25D and S25E,
+# Axis break labels with the typographic minus of Figures 1-5 and of 7G, 7K, S25D, S25E and S25F,
 # rather than a hyphen (24 December 2026).
 cf6_revised_minus <- function() scales::label_number(style_negative = "minus")
 
@@ -217,11 +217,11 @@ cf6_revised_plot_c <- function(data) {
       panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
-# NOT FIGURE 7J. This is the staged two-block reference view, saved as Heatmap6J_two_blocks.pdf for
+# NOT FIGURE 7K. This is the staged two-block reference view, saved as Heatmap6J_two_blocks.pdf for
 # comparison only; no main figure, no supplementary figure and no Illustrator link reads it.
 #
-# **Figure 7J as published is gls_panel_6j() in scripts/reports/cf453_gene_lipid_stability.R**, at
-# 145 x 46 mm (411 x 130 pt, the size main_figure_layout.csv places). The two differ in what the
+# **Figure 7K as published is gls_panel_7k() in scripts/reports/cf453_gene_lipid_stability.R**, at
+# 318 x 130 pt, the size main_figure_layout.csv places. The two differ in what the
 # shading means, so reading the wrong one gives the wrong legend: this view caps the grey ramp at
 # **25** percentage points, the published panel at **15** (three tiles exceed 15, the largest 20.0),
 # which is the cap the Figure 6 legend and results/current_panels.md state. It was renamed from

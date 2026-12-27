@@ -9,16 +9,16 @@
 # set's rank-sum test was run against. The cell where an arm meets the set it targets is drawn in the
 # gonadal colour of the gene it depletes and carries that test's p; every other cell is grey.
 #
-# WHY IT IS OFFERED. Figure 3G draws each set against the median of the lipid class it sits in, while
+# WHY IT IS OFFERED. the class survey draws each set against the median of the lipid class it sits in, while
 # the p it prints compares the set with a different reference: the other N-acyl-resolved
 # sphingolipids, all other lipids, or the other chain-resolved glycerolipids. Here the comparison
-# drawn is the comparison tested. The grid also carries all five arms and all four sets, where 3G
+# drawn is the comparison tested. The grid also carries all five arms and all four sets, where the survey
 # carries three arms and three sets, so the off-target cells - the arms that do not move a set - are
 # visible as a grid rather than absent.
 #
 # WHAT IT GIVES UP. The eighteen lipid classes are pooled into one column. The reader can still see
 # that a knockdown moved its own set and nothing else that was tested, but not that it left fifteen
-# named classes alone one by one; that breadth is Figure 3G's and is not reproduced here.
+# named classes alone one by one; that breadth is the class survey's and is not reproduced here.
 #
 # GEOMETRY AND STYLE. One page, drawn at its own size and placed at 100%. House type throughout:
 # 8 pt axis titles with the bold keyword, 7 pt everywhere else, 0.2 pt axes, no boxed strips, the

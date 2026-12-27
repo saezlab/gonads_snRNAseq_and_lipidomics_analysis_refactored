@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures 7G, S25C, S25D, S25F and S25G: do sex differences grow or shrink on Western diet, in which lipid classes and
+# Figures 7G, 7I, 7J, S25C and S25D: do sex differences grow or shrink on Western diet, in which lipid classes and
 # sphingolipid chain lengths, and does body weight explain them?
 #
 # 6G. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
@@ -20,12 +20,12 @@
 # Intervals: 95% percentile bootstrap over mice within sex and diet.
 # S25C. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
 #   sensitivity check and not a better estimate.
-# S25F. The N-acyl chain axis of Figures 4H and S12C on each diet: median limma t (Workflow 15 contrasts sex_SD and
+# 7I. The N-acyl chain axis of Figures 4H and S12C on each diet: median limma t (Workflow 15 contrasts sex_SD and
 #   sex_WD) of the chain-resolved sphingolipids of each N-acyl chain length (scripts/core/n_acyl_chain.R; lengths with
 #   at least three species). The test is the one of S25D with the species of a chain length in place of the lipids
 #   of a class: mean male-minus-female log2 difference on each diet and its diet x sex term, BH over the chain lengths.
 #   The C16 ceramides and the C16 sphingomyelins are also tested on their own; they are not part of that BH family.
-# S25G. Cers6 in the Workflow 14 gene model (scripts/core/cf453_standalone.R::cf6_models: natural-log normalised
+# 7J. Cers6 in the Workflow 14 gene model (scripts/core/cf453_standalone.R::cf6_models: natural-log normalised
 #   expression of the pericentral and the periportal profile of each mouse, cell means for sex x diet x zone, mouse as a
 #   block, empirical Bayes with trend and robust). The sex difference on each diet and the diet effect in each sex are
 #   the zone-averaged contrasts of that fit, so their difference is the diet x sex contrast of Table S33, which is
@@ -139,9 +139,9 @@ sbd_chain_lengths <- function(lipid, sd, wd, interaction, male, western, saved) 
   q[family] <- stats::p.adjust(d$p[family], "BH")
   tests <- data.frame(set = names(sets), C = c(chain, 16L, 16L), lipids = lengths(sets), d, q = q,
     in_bh_family = family, change_percent = 100 * (d$WD / d$SD - 1), row.names = NULL)
-  # What Figure S25F and the text say, so that a change in the data stops here.
+  # What Figure 7I and the text say, so that a change in the data stops here.
   at <- function(name) tests[tests$set == name, ]
-  stopifnot("Figure S25F expects eight chain lengths, 12 C16 and 18 C22 species" =
+  stopifnot("Figure 7I expects eight chain lengths, 12 C16 and 18 C22 species" =
       identical(chain, c(16L, 18L, 20L, 22L, 23L, 24L, 25L, 26L)) && at("C16")$lipids == 12L && at("C22")$lipids == 18L,
     "C16 sphingolipids are no longer female-biased on both diets, or less so on Western diet" =
       at("C16")$SD_high < 0 && at("C16")$WD_high < 0 && at("C16")$change > 0 && at("C16")$q <= .05,
@@ -203,7 +203,7 @@ sbd_enzymes <- function(paths) {
   per_mouse <- do.call(rbind, lapply(SBD_ENZYMES, function(gene) data.frame(gene = gene, mouse_id = mice$mouse_id,
     sex = mice$sex, diet = mice$diet, pericentral = value(gene, "PC"), periportal = value(gene, "PP"))))
   per_mouse$zone_mean <- (per_mouse$pericentral + per_mouse$periportal) / 2
-  # The points of Figure S25G are these per-mouse means; their group means have to give the fitted contrasts.
+  # The points of Figure 7J are these per-mouse means; their group means have to give the fitted contrasts.
   mean_of <- function(gene, sex, diet) mean(per_mouse$zone_mean[per_mouse$gene == gene & per_mouse$sex == sex & per_mouse$diet == diet])
   get <- function(gene, contrast) averaged[averaged$gene == gene & averaged$contrast == contrast, ]
   for (gene in SBD_ENZYMES) stopifnot("Per-mouse means do not reproduce the fitted contrasts" = max(abs(c(
@@ -211,7 +211,7 @@ sbd_enzymes <- function(paths) {
     mean_of(gene, "male", "WD") - mean_of(gene, "female", "WD") - get(gene, "sex_WD")$effect,
     mean_of(gene, "male", "WD") - mean_of(gene, "male", "SD") - get(gene, "diet_male")$effect,
     mean_of(gene, "female", "WD") - mean_of(gene, "female", "SD") - get(gene, "diet_female")$effect))) < 1e-8)
-  # What Figure S25G and the text say about Cers6.
+  # What Figure 7J and the text say about Cers6.
   stopifnot("Cers6 is no longer female-biased on both diets, or less so on Western diet" =
       get("Cers6", "sex_SD")$high < 0 && get("Cers6", "sex_WD")$high < 0 &&
       abs(get("Cers6", "sex_WD")$effect) < abs(get("Cers6", "sex_SD")$effect),
@@ -389,7 +389,12 @@ sbd_panel_6g <- function(result) {
     ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
     msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7) +
     ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 7),
-      legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(1.6, "mm"),
+      # Set to the left and low in the panel rather than centred under it, so that it sits over
+      # Figure 7I, which is drawn directly below on the same left edge (7G left 13.039, 7I left
+      # 12.566) and carries no key of its own. The open-for-SD, filled-for-WD encoding is shared
+      # by the two panels and is stated once here.
+      legend.justification = "left",
+      legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(3.2, "mm"),
       legend.key.spacing.x = grid::unit(1, "mm"), legend.key.size = grid::unit(2.6, "mm"))
 }
 
@@ -441,10 +446,12 @@ sbd_panel_s19c <- function(result) {
       legend.box.spacing = grid::unit(1, "mm"), legend.key.spacing.y = grid::unit(.3, "mm"))
 }
 
-# S25F in the form of Figures 4H and S12C: median t of the species of each N-acyl chain length, red where the species
+# 7I in the form of Figures 4H and S12C: median t of the species of each N-acyl chain length, red where the species
 # are higher in females and blue where they are higher in males; SD open and WD filled, as in S25D. Stars mark the
 # chain lengths whose mean sex difference changes with diet (diet x sex term, BH q <= 0.05 over the chain lengths).
-sbd_panel_s25f <- function(result) {
+# No shape key: Figure 7G sets open SD against filled WD in the row above, and the panel gains the 10 pt of
+# plot rectangle the key would have taken.
+sbd_panel_7i <- function(result) {
   colours <- sbd_sex_colours()
   d <- result$chain_axis[result$chain_axis$contrast != "sex_diet", ]
   d$diet <- factor(sub("^sex_", "", d$contrast), levels = c("SD", "WD"))
@@ -457,8 +464,8 @@ sbd_panel_s25f <- function(result) {
   named <- data.frame(C = c(16, 22), label = c("C16", "C22"),
     y = c(min(d$median_t[d$C == 16]) - 1.6, max(d$median_t[d$C == 22]) + 1.5))
   range <- c(-10.5, 9)
-  stopifnot("A value of Figure S25F is outside its axis" = min(d$median_t, named$y) > range[1L] + 1 && max(d$median_t, named$y) < 7.8,
-    "A star of Figure S25F would sit on the C22 label" = !22 %in% stars$C)
+  stopifnot("A value of Figure 7I is outside its axis" = min(d$median_t, named$y) > range[1L] + 1 && max(d$median_t, named$y) < 7.8,
+    "A star of Figure 7I would sit on the C22 label" = !22 %in% stars$C)
   ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = diet, linetype = diet), colour = "grey45", linewidth = .3, show.legend = FALSE) +
@@ -469,14 +476,12 @@ sbd_panel_s25f <- function(result) {
       family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_linetype_manual(values = c(SD = "22", WD = "solid")) +
-    ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), name = NULL,
-      guide = ggplot2::guide_legend(override.aes = list(colour = "black", fill = c("white", "black")))) +
+    ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), guide = "none") +
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
     ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female** (median t)") +
-    msp_theme(7) + msp_markdown_titles(c("x", "y")) +
-    ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"))
+    msp_theme(7) + msp_markdown_titles(c("x", "y"))
 }
 
 # Two significant figures, and plain exponent notation below 0.001, as the phenotype panels of Figure 6 print theirs.
@@ -485,13 +490,13 @@ sbd_p_label <- function(p) {
   sprintf('italic(p) == "%s"', text)
 }
 
-# S25G in the box format of Figures 7B, 7C and 7E: one facet for each sex, standard against Western diet, one point
+# 7J in the box format of Figures 7B, 7C and 7E: one facet for each sex, standard against Western diet, one point
 # per mouse. The p value above each pair is the diet effect in that sex in the Workflow 14 gene model.
-sbd_panel_s25g <- function(result, gene = "Cers6") {
+sbd_panel_7j <- function(result, gene = "Cers6") {
   points <- result$enzyme_expression[result$enzyme_expression$gene == gene, ]
   points$facet <- factor(ifelse(points$sex == "female", "Female", "Male"), levels = c("Female", "Male"))
   points$diet <- factor(points$diet, levels = c("SD", "WD"))
-  stopifnot("Figure S25G expects seven mice per sex and diet" = nrow(points) == 28L && all(table(points$facet, points$diet) == 7L))
+  stopifnot("Figure 7J expects seven mice per sex and diet" = nrow(points) == 28L && all(table(points$facet, points$diet) == 7L))
   tests <- result$enzymes[result$enzymes$gene == gene & result$enzymes$zone == "mean of PC and PP", ]
   tests <- tests[match(c("diet_female", "diet_male"), tests$contrast), ]
   tests$facet <- factor(c("Female", "Male"), levels = c("Female", "Male"))
@@ -527,14 +532,17 @@ sbd_run <- function(args = commandArgs(TRUE)) {
     msp_page_mm(232), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
-  manuscript_panel_graphics(sbd_panel_s25f(result), file.path(output, "panels/FigureS25F"), 62, 54)
-  manuscript_panel_graphics(sbd_panel_s25g(result), file.path(output, "panels/FigureS25G"), 46, 54)
+  # The middle row of Figure 7 is 12.5655 to 607.0237 pt: 140 + 110 + 318 pt of panel and two 13.23 pt gutters.
+  manuscript_panel_graphics(sbd_panel_7i(result), file.path(output, "panels/Figure7I"),
+    msp_page_mm(140), msp_page_mm(130))
+  manuscript_panel_graphics(sbd_panel_7j(result), file.path(output, "panels/Figure7J"),
+    msp_page_mm(110), msp_page_mm(130))
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
   # repository root so the promoted manifest does not carry this checkout's location (22 Dec 2026).
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 7G, Figure S25C, Figure S25D, Figure S25F, Figure S25G and their tables to ", output)
+  message("Wrote Figure 7G, Figure 7I, Figure 7J, Figure S25C, Figure S25D and their tables to ", output)
   invisible(result)
 }
 

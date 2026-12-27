@@ -398,8 +398,38 @@ msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
     grid::polylineGrob(msp_x(x + strokes$x), msp_y(y + strokes$y), id = strokes$id, gp = gp))
 }
 
+# The outline of a slice of the liver lobule, as plain coordinates rather than as grobs on a page, so that a panel
+# drawn in data units of its own can carry the same cartoon the pages carry (Figure 7L names its four columns with
+# it). Arguments as in msp_lobule_wedge() below, which draws its zones from this. One row per vertex, x to the right
+# and y DOWNWARDS from the corner x, y, as the page coordinates of msp_y() run; zone names the piece, periportal
+# first, because with both zones the periportal one is the whole slice and the pericentral one is painted over it.
+msp_lobule_wedge_zones <- function(x, y, length, width, towards = "up", long_side = "right",
+                                   boundary = c(.53, .41), short = .875, zones = c("PC", "PP")) {
+  stopifnot(all(zones %in% c("PC", "PP")))
+  along <- list(up = c(0, -1), down = c(0, 1), left = c(-1, 0), right = c(1, 0))[[towards]]
+  across <- list(left = c(1, 0), right = c(-1, 0), top = c(0, 1), bottom = c(0, -1))[[long_side]]
+  stopifnot(sum(along * across) == 0)
+  # The two curved edges, from the long to the short side, as cubic curves with the control points of the artwork.
+  edge <- function(long, short, cross, drop) {
+    t <- seq(0, 1, length.out = 33L)
+    curve <- function(p) (1 - t)^3 * p[1L] + 3 * (1 - t)^2 * t * p[2L] + 3 * (1 - t) * t^2 * p[3L] + t^3 * p[4L]
+    list(a = length * curve(short + (long - short) * c(1, drop, 0)), b = width * curve(c(0, cross, 1)))
+  }
+  outer <- edge(1, short, c(.406, .734), c(.83, .474))
+  inner <- edge(boundary[1L], boundary[2L], c(.47, .79), c(.865, .482))
+  piece <- function(a, b, zone) data.frame(x = x + a * along[1L] + b * across[1L],
+    y = y + a * along[2L] + b * across[2L], zone = zone)
+  parts <- list()
+  # With both zones the periportal one is drawn as the whole slice, so that no gap shows along the boundary.
+  if ("PP" %in% zones) parts <- c(parts, list(if ("PC" %in% zones)
+    piece(c(0, outer$a, 0), c(0, outer$b, width), "PP") else
+    piece(c(inner$a, rev(outer$a)), c(inner$b, rev(outer$b)), "PP")))
+  if ("PC" %in% zones) parts <- c(parts, list(piece(c(0, inner$a, 0), c(0, inner$b, width), "PC")))
+  do.call(rbind, parts)
+}
+
 # A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
-# the two shades of one sex (Figures 5A, 5C, 6A and 6D).
+# the two shades of one sex (Figures 5A, 5C, 6A and 6D), on the page.
 #   x, y       the corner at the central vein, on the long side of the slice
 #   length     along the long side; width: across the slice
 #   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")
@@ -424,21 +454,11 @@ msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_
   # Page position of a point given along and across the slice, both measured from the corner x, y.
   at_x <- function(a, b) msp_x(x + a * along[1L] + b * across[1L])
   at_y <- function(a, b, down = 0) msp_y(y + a * along[2L] + b * across[2L] + down)
-  # The two curved edges, from the long to the short side, as cubic curves with the control points of the artwork.
-  edge <- function(long, short, cross, drop) {
-    t <- seq(0, 1, length.out = 33L)
-    curve <- function(p) (1 - t)^3 * p[1L] + 3 * (1 - t)^2 * t * p[2L] + 3 * (1 - t) * t^2 * p[3L] + t^3 * p[4L]
-    list(a = length * curve(short + (long - short) * c(1, drop, 0)), b = width * curve(c(0, cross, 1)))
-  }
-  outer <- edge(1, short, c(.406, .734), c(.83, .474))
-  inner <- edge(boundary[1L], boundary[2L], c(.47, .79), c(.865, .482))
-  area <- function(a, b, fill) grid::polygonGrob(at_x(a, b), at_y(a, b), gp = grid::gpar(fill = fill, col = NA))
-  parts <- list()
-  # With both zones the periportal one is drawn as the whole slice, so that no gap shows along the boundary.
-  if ("PP" %in% zones) parts <- c(parts, list(if ("PC" %in% zones)
-    area(c(0, outer$a, 0), c(0, outer$b, width), colours[["PP"]]) else
-    area(c(inner$a, rev(outer$a)), c(inner$b, rev(outer$b)), colours[["PP"]])))
-  if ("PC" %in% zones) parts <- c(parts, list(area(c(0, inner$a, 0), c(0, inner$b, width), colours[["PC"]])))
+  shape <- msp_lobule_wedge_zones(x, y, length, width, towards, long_side, boundary, short, zones)
+  parts <- lapply(unique(shape$zone), function(zone) {
+    piece <- shape[shape$zone == zone, ]
+    grid::polygonGrob(msp_x(piece$x), msp_y(piece$y), gp = grid::gpar(fill = colours[[zone]], col = NA))
+  })
   if (!is.null(vein)) {
     angle <- seq(0, pi / 2, length.out = 33L)
     parts <- c(parts, list(grid::linesGrob(at_x(vein[2L] * cos(angle), vein[1L] * sin(angle)),

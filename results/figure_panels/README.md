@@ -50,9 +50,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [enzyme_knockdown_design_schematic](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_design_schematic) |
-| [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
-| [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
-| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
+| [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -92,9 +90,10 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [7F](../current_panels.md#fig7f) | [PDF](Figure7/Figure7F.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
 | [7G](../current_panels.md#fig7g) | [PDF](Figure7/Figure7G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [7H](../current_panels.md#fig7h) | [PDF](Figure7/Figure7H.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |
-| [7I](../current_panels.md#fig7i) | [PDF](Figure7/Figure7I.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
-| [7J](../current_panels.md#fig7j) | [PDF](Figure7/Figure7J.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [7I](../current_panels.md#fig7i) | [PDF](Figure7/Figure7I.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [7J](../current_panels.md#fig7j) | [PDF](Figure7/Figure7J.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [7K](../current_panels.md#fig7k) | [PDF](Figure7/Figure7K.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [7L](../current_panels.md#fig7l) | [PDF](Figure7/Figure7L.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
 | [S1A](../current_panels.md#figs1a) | [PDF](FigureS1/FigureS1A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S1B](../current_panels.md#figs1b) | [PDF](FigureS1/FigureS1B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S1C](../current_panels.md#figs1c) | [PDF](FigureS1/FigureS1C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -154,6 +153,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S12C](../current_panels.md#figs12c) | [PDF](FigureS12/FigureS12C.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S13A](../current_panels.md#figs13a) | [PDF](FigureS13/FigureS13A.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S13B](../current_panels.md#figs13b) | [PDF](FigureS13/FigureS13B.pdf) | [enzyme_knockdown_class_survey](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_class_survey) |
 | [S14A](../current_panels.md#figs14a) | [PDF](FigureS14/FigureS14A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S14B](../current_panels.md#figs14b) | [PDF](FigureS14/FigureS14B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S14C](../current_panels.md#figs14c) | [PDF](FigureS14/FigureS14C.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
@@ -202,8 +202,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S25C](../current_panels.md#figs25c) | [PDF](FigureS25/FigureS25C.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S25D](../current_panels.md#figs25d) | [PDF](FigureS25/FigureS25D.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S25E](../current_panels.md#figs25e) | [PDF](FigureS25/FigureS25E.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
-| [S25F](../current_panels.md#figs25f) | [PDF](FigureS25/FigureS25F.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
-| [S25G](../current_panels.md#figs25g) | [PDF](FigureS25/FigureS25G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S25F](../current_panels.md#figs25f) | [PDF](FigureS25/FigureS25F.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
 | [S26A](../current_panels.md#figs26a) | [PDF](FigureS26/FigureS26A.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26B](../current_panels.md#figs26b) | [PDF](FigureS26/FigureS26B.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26C](../current_panels.md#figs26c) | [PDF](FigureS26/FigureS26C.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |

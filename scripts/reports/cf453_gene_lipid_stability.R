@@ -2,8 +2,8 @@
 #
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
-# one diet. Draws Figure 7I (agreement between diets), 6J (change per lipid class, saved Workflow 16 estimates),
-# 6K (stable and diet-sensitive links) and S25E (agreement with the FCG cohort).
+# one diet. Draws Figure 7K (change per lipid class, saved Workflow 16 estimates), 7L (stable and diet-sensitive
+# links), S25E (agreement between diets) and S25F (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -227,7 +227,7 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
 gls_colours <- function() stats::setNames(unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), gls_blocks$context)
 gls_number <- function(x) gsub("-", "−", formatC(x, format = "g", digits = 2, flag = "#"), fixed = TRUE)
 
-gls_panel_6i <- function(result) {
+gls_panel_s25e <- function(result) {
   d <- result$agreement[result$agreement$block != "Mean of the four", ]
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
@@ -247,7 +247,7 @@ gls_panel_6i <- function(result) {
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
-    # tick and the labels sit beside it, as Figure 6G sets the same kind of panel (24 December 2026).
+    # tick and the labels sit beside it, as Figure S25F does below.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
@@ -256,34 +256,46 @@ gls_panel_6i <- function(result) {
 # The shade is the size of the change, white to black as in Figure 4A, capped at gls_6j_cap; the direction is a drawn
 # triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
 # are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
-gls_6j_cap <- 15
+gls_7k_cap <- 15
 # Half width and height are in the data units of the plot; `up` turns the point upwards.
 gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
   x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
-gls_panel_6j <- function(classes, class_order) {
+# The class name is set vertically, as Figure 6C sets the same list of classes, and carries no species count:
+# both free the horizontal room the panel needs beside Figures 7I and 7J. Figure S25D, which draws the same
+# 18 classes of the same cohort, still names a class with its species count.
+# width and height are the panel's page in points. Everything outside the plot rectangle - the class names
+# below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_7k_frame
+# points, so one cell of the grid is the rest of the page divided by the grid.
+gls_7k_frame <- c(54.7, 29.9)
+gls_panel_7k <- function(classes, class_order, width = 318, height = 130) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
-  n <- d$n_lipids[match(order, d$lipid_class)]
   d$x <- match(d$lipid_class, order); d$y <- 5L - match(d$context, gls_blocks$context)
   d$shade <- abs(d$delta_percentage_points)
   d$value <- round(d$delta_percentage_points)
   # White or black type, whichever has the higher contrast (WCAG) on the cell's own grey.
-  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_6j_cap, 1)))[1L, ] / 255
+  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_7k_cap, 1)))[1L, ] / 255
   luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
   d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
-  # Points of one cell on the 411 x 130 pt page, to draw triangles of a fixed size in data units.
-  cell <- c(17.3, 21.5); half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
+  # Points of one cell of the grid, to draw triangles of a fixed size in data units.
+  cell <- c((width - gls_7k_frame[1L]) / (length(order) + 1.5), (height - gls_7k_frame[2L]) / 4)
+  half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
+  # The row labels are set right-aligned on x = .3 in a strip that starts at the left edge of the plot, x = -1,
+  # so they have 1.3 cells; "♀ PC" is 16.9 pt at 7 pt Arial.
+  stopifnot("The triangle and number of Figure 7K are wider than their cell" = 2 * half + .5 + max(digits) < cell[1L],
+    "A row label of Figure 7K is wider than the strip beside the grid" = 1.3 * cell[1L] > 17.2)
   d$label_x <- d$x + ifelse(d$value == 0, 0, (half + .5) / cell[1L])
   d$mark_x <- d$x - (digits / 2 + .5) / cell[1L]
   triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
   marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 7J points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
-  key_x <- length(order) + 1.05
-  key <- triangle(rep(key_x, 2L), c(-.35, -.85), c(TRUE, FALSE), 1:2, "black")
+  stopifnot("A triangle of Figure 7K points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
+  # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
+  key_x <- length(order) + 1.05; key_y <- c(1.45, .95)
+  key <- triangle(rep(key_x, 2L), key_y, c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
@@ -291,30 +303,33 @@ gls_panel_6j <- function(classes, class_order) {
     text(ggplot2::aes(label_x, label = abs(value)), colour = d$ink) +
     ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
     ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
-    text(data = data.frame(x = key_x + .25, y = c(-.35, -.85), label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
+    text(data = data.frame(x = key_x + .25, y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
     text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
-    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_6j_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
-      labels = c("0", "5", "10", if (max(d$shade) > gls_6j_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
-    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = sprintf("%s (%d)", order, n), expand = c(0, 0)) +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_7k_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
+      labels = c("0", "5", "10", if (max(d$shade) > gls_7k_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
     ggplot2::coord_cartesian(xlim = c(-1, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(15, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
-    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 45, hjust = 1, vjust = 1, size = 7),
+    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 90, hjust = 1, vjust = .5, size = 7),
       # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
       # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 15" into the bar.
       legend.title = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2, unit = "mm")),
       legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")), legend.justification = "top",
       legend.ticks = ggplot2::element_blank(),  # they are drawn in white across the bar
-     
+
       legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
 # Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
 # A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
-# The sign of r is a drawn triangle beside its size, as in 6J, but here up is a positive r and down a negative one.
-gls_panel_6k <- function(shown, width = 205, height = 66) {
+# The sign of r is a drawn triangle beside its size, as in 7K, but here up is a positive r and down a negative one.
+# Neither the triangle nor the solid-against-dashed line carries a key on the panel: both are defined in the legend,
+# and the line only repeats, for the stronger of a pair's two correlations, the sign its tiles already give.
+# Each column is named by a lobule slice over it rather than in words; see the wedge block below.
+gls_panel_7l <- function(shown, width = 205, height = 66) {
   content <- 49.2; step <- 4.15; colours <- gls_colours()
   extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
   gap <- (width - 4 * content - sum(extra)) / 3
@@ -336,7 +351,7 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
   cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
   # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
-  stopifnot("A line of Figure 7K disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
+  stopifnot("A line of Figure 7L disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
     all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
   # A cell that rounds to .00 carries the number alone.
   cells$text <- sub("0.", ".", sprintf("%.2f", abs(cells$r)), fixed = TRUE)
@@ -346,9 +361,8 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   cells$text_x <- cells$x + ifelse(abs(round(cells$r, 2)) > 0, half + space / 2, 0)
   marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 7K points against the sign of its r" = all(points_up == (signed$r > 0)),
-    "The triangle and number of Figure 7K are wider than their cell" = 2 * half + space + digits < 5.55)
-  titles <- data.frame(x = unname(lefts) + 1, label = gls_blocks$label, colour = unname(colours[gls_blocks$context]))
+  stopifnot("A triangle of Figure 7L points against the sign of its r" = all(points_up == (signed$r > 0)),
+    "The triangle and number of Figure 7L are wider than their cell" = 2 * half + space + digits < 5.55)
   heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
   # The two row headings are written once, over the leftmost block, instead of once per block. All four
@@ -358,10 +372,37 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
   # column, so every block needs its own pair.
   heads$row_label <- ifelse(heads$left == min(heads$left), heads$label, "")
   diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
-  stopifnot("No room for the line key of Figure 7K" = sum(d$kind == "stable" & d$context == "female_PC") <= 3L)
-  key <- data.frame(x = lefts[["female_PC"]] + 14.9, y = tops[["stable"]] - c(4, 5) * step, direction = c("positive", "negative"),
-    label = c("Positive r", "Negative r"))
-  key_marks <- gls_triangle(key$x + 6.2, key$y, c(TRUE, FALSE), 1:2, "black", half, tall)
+  # A slice of the lobule over each column names it, in place of the four written group names. It is the cartoon of
+  # Figures 5A, 5C, 6A and 6D - the same msp_lobule_wedge_zones() geometry, lying on its side with the central vein
+  # at the left - so the colours name the sex, the filled zone is the one its column is about, and the other zone is
+  # the grey 5C gives a zone it is not naming. The slice is centred on its block rather than set at its left edge,
+  # and follows the block if the widths change, because both come from lefts.
+  # 3.8 to 1, the proportions of the slice in 6D, but smaller than any other slice in the paper: it is a label, and
+  # the band the four written names left behind has to hold it and still leave more white space over the panel than
+  # the names did. The slice ends 1.3 mm above the panel's top edge, which is 5.1 pt of the gap to the row above.
+  wedge <- c(length = 13.7, width = 3.6, base = 60.6)
+  centres <- unname(lefts) + (content + extra) / 2
+  stopifnot("A lobule slice of Figure 7L runs outside the column it names" =
+      all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra),
+    "A lobule slice of Figure 7L runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
+    "A lobule slice of Figure 7L runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height)
+  wedges <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
+    fill <- c(PC = "#BBBBBB", PP = "#BBBBBB")
+    fill[[if (gls_blocks$zone[b] == "Pericentral") "PC" else "PP"]] <- unname(colours[gls_blocks$context[b]])
+    # The helper measures y downwards from its corner, as a page does; here y runs up the panel, so it is subtracted.
+    piece <- msp_lobule_wedge_zones(centres[b] - wedge[["length"]] / 2, 0, wedge[["length"]], wedge[["width"]],
+      towards = "right", long_side = "bottom")
+    # The periportal piece is the whole slice and the pericentral one is painted over it, so the two have to reach
+    # the page in that order. geom_polygon draws its groups in the order of their values, not of their rows, so the
+    # group is numbered rather than named: an alphabetical "PC" before "PP" would hide the pericentral zone.
+    data.frame(x = piece$x, y = wedge[["base"]] - piece$y, zone = piece$zone, fill = unname(fill[piece$zone]),
+      part = 2L * b - as.integer(piece$zone == "PP"))
+  }))
+  stopifnot("A lobule slice of Figure 7L would paint its periportal zone over its pericentral one" =
+      all(wedges$part[wedges$zone == "PP"] %% 2L == 1L),
+    "A lobule slice of Figure 7L is not two-toned" =
+      all(tapply(wedges$fill, wedges$part, function(f) length(unique(f))) == 1L) &&
+      length(unique(wedges$fill)) == 5L)
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
     ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 14.4, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
@@ -371,19 +412,15 @@ gls_panel_6k <- function(shown, width = 205, height = 66) {
     text(data = d, ggplot2::aes(left + 14.9, y, label = lipid_label), hjust = 0, size = 7) +
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
-    text(data = titles, ggplot2::aes(x, height - 2, label = label), colour = titles$colour, hjust = 0, size = 8, fontface = "bold") +
+    ggplot2::geom_polygon(data = wedges, ggplot2::aes(x, y, group = part), fill = wedges$fill) +
     text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
-    # Line key as in Figure 6D, in the space under the shortest list.
-    ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = x + 5, yend = y, linetype = direction), linewidth = .35) +
-    ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
-    text(data = key, ggplot2::aes(x + 7.5, y, label = label), hjust = 0, size = 7) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +
     ggplot2::scale_linetype_manual(values = c(positive = "solid", negative = "22"), guide = "none") +
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()
 }
 
-gls_panel_s19e <- function(fcg) {
+gls_panel_s25f <- function(fcg) {
   d <- fcg; name <- unique(d$comparison)
   d$y <- 3 - match(d$comparison, name) + 1 + ifelse(d$diet == "SD", .18, -.18)
   d$text <- sprintf("italic(p) == '%s'", gls_number(d$p))
@@ -394,7 +431,7 @@ gls_panel_s19e <- function(fcg) {
     ggplot2::scale_fill_manual(values = c(SD = "white", WD = "black"), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
-    # As in 6I: the axis line stops at the last tick and the p labels sit beside it, not over it.
+    # As in S25E: the axis line stops at the last tick and the p labels sit beside it, not over it.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
@@ -420,14 +457,16 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  draw(gls_panel_6i(main), "Figure7I", 60, 46)
-  draw(gls_panel_6j(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])), "Figure7J", 145, 46)
-  draw(gls_panel_6k(links$shown), "Figure7K", 205, 66)
-  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS25E", 90, 60)
+  # 7K is 318 x 130 pt: the middle row of Figure 7 carries the chain axis and Cers6 beside it.
+  draw(gls_panel_7k(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
+    "Figure7K", msp_page_mm(318), msp_page_mm(130))
+  draw(gls_panel_7l(links$shown), "Figure7L", 205, 66)
+  draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
+  draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 7I, 7J, 7K and S25E with their tables to ", output)
+  message("Wrote Figures 7K, 7L, S25E and S25F with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

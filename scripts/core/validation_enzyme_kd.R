@@ -1,6 +1,6 @@
 # Workflow 07 --enzyme-kd-only: lipid-structure enzyme knockdowns in primary
-# hepatocytes (CSB334). Figure S13A, the page Figure 3G is drawn from (saved
-# under its original name FigureS13B) and the knockdown component of Table S15.
+# hepatocytes (CSB334). The pages behind Figures S13A and S13B and the
+# knockdown component of Table S15.
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
@@ -341,8 +341,10 @@ validation_enzyme_kd_run <- function(output, validate_only = FALSE) {
     for (key in names(panel$data)) write(panel$data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   save(ekd_panel_c(effects, fcg, scores), "FigureS13A")
-  # The page Figure 3G is drawn from. It keeps the FigureS13B name so the saved
-  # source data it writes keeps the file names the released results already use.
+  # The class-by-class survey. scripts/reports/enzyme_knockdown_class_survey.R
+  # typesets it as the manuscript's Figure S13B, from the Table S15 knockdown
+  # component rather than from the source data this page writes, because that
+  # source data carries only the four arms drawn here.
   save(ekd_panel_d(effects, chains), "FigureS13B")
   write(data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1L))), "input_provenance.csv")

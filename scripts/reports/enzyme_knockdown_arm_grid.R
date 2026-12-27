@@ -1,25 +1,36 @@
-# Figure 3 knockdown block, candidate "armrows": one row per siRNA arm, three read-outs across.
+# Figure 3E: the enzyme-knockdown read-outs as one grid, a row per siRNA arm.
 #
-#   Rscript scripts/reports/figure3_knockdown_block_armrows.R                 # to _candidates/
-#   Rscript scripts/reports/figure3_knockdown_block_armrows.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/enzyme_knockdown_arm_grid.R                 # to results/figure_panels/Figure3/
+#   Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=DIR    # to a scratch directory
 #
-# WHAT IT SHOWS. Panels E, F and G as one grid. A row is an arm and reads left to right as one
-# sentence: the target was depleted, the knockdown moved one end of the N-acyl chain axis, and it
-# moved its own prespecified lipid set and not the others. The arm is named once, as a coloured
-# word at the right of its row, and that colour carries through the row.
+# WHAT IT SAYS. A row is one siRNA arm and reads left to right as one sentence: the target was
+# depleted, the knockdown moved one end of the N-acyl chain axis, and it moved its own prespecified
+# lipid set and not the others. The arm is named once, as a coloured word at the right of its row,
+# in the gonadal colour of the gene it depletes, and that colour carries across the row.
 #
-# WHY IT IS OFFERED. E, F and G already share their rows - the same four arms, in the same order,
-# in three separate panels, each repeating the arm names and two of them repeating the axis. Put on
-# one grid the repetition goes and the chain-length read-out becomes per arm, which is what the
-# double dissociation in the text is about: Figure 3F draws one arm in colour and the rest in grey,
-# so the reader is asked to take the second half of that claim on trust.
+# WHAT IT REPLACED. Panels 3E, 3F and 3G, which carried these three read-outs separately over the
+# same four arms in the same order, each repeating the arm names and two of them repeating the
+# chain axis. Two things the separate panels could not say are said here. The old 3F drew one arm
+# in colour and the rest in grey, so the double dissociation the text claims - Cers6 takes the
+# short end of the N-acyl axis and Elovl1 the long end, and neither takes the other's - had to be
+# taken on trust; every arm now has its own curve in its own row. And the old 3G drew its point
+# cloud from the saved FigureS13B_points.csv, which holds four arms and not the Elovl3-ordered one,
+# so the arm that panels 3E and 3F are built on was absent from the lipid read-out; this grid reads
+# Table S15, which fits all five.
 #
-# WHAT IT GIVES UP. The same breadth the "sets" candidate gives up: the eighteen lipid classes are
-# pooled into one column, so the page no longer says class by class that the other lipids did not
-# move. It also makes each read-out smaller than it is now - the chain-length curve is drawn at a
-# fifth of Figure 3F's height - so a reader looking for the shape of one curve is worse served, and
-# the in vivo sex-effect curve Figure 3F draws above its own has no place in the grid and would
-# have to stay as a separate panel or move to the supplement.
+# WHAT IT GIVES UP. The eighteen lipid classes are pooled into one column, so the page no longer
+# says class by class that the other lipids did not move. That survey is Figure S13B, drawn by
+# scripts/reports/enzyme_knockdown_class_survey.R, and the Results sentence that leans on its
+# breadth cites it. Each read-out is also smaller than it was: the chain-length curve is drawn at a
+# quarter of the old 3F's height, and the in vivo sex-effect curve that 3F drew above its own has
+# no place in the grid and is now Figure S12C's companion in the supplement.
+#
+# THE SET COLUMNS ARE NAMED AT THE TOP, TURNED. The set names are long and were the tallest thing
+# on the page when they ran along the bottom: they pushed the chain-length axis title away from its
+# own axis, because a patchwork gives every column the same bottom gutter. They are abbreviated and
+# turned through 90 degrees on a top axis, the convention of Figure 6C
+# (scripts/reports/saved_panels_zonation.R, axis.text.x.top at angle 90), and the full definitions
+# are in the legend. Nothing is set below 7 pt; the space is bought by the abbreviation.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -34,11 +45,11 @@ source("scripts/reports/figure3_knockdown_block_common.R")
 FKA_ARMS <- c("Cers6", "Elovl1", "Sgms1", "Scd1")   # the four arms the figure follows
 FKA_SETS <- c("C16:0 N-acyl sphingolipid", "C24+ N-acyl sphingolipid", "Sphingomyelin",
               "Glycerolipid with 16:1 or 18:1", FKB_POOLED)
-## Set names at 45 degrees, the idiom Figure 3G already uses for its class axis: upright they would
-## need a 45 pt column pitch, which the grid cannot give the right-hand read-out and leave the
-## chain-length axis wide enough to label.
-FKA_SET_LABEL <- c("C16:0 N-acyl sphingolipid", "C24+ N-acyl sphingolipid", "Sphingomyelin",
-                   "Glycerolipid with 16:1 or 18:1", "All other lipids")
+## Abbreviated set names, turned through 90 degrees on a top axis. The legend carries the full
+## definitions; FKA_LABEL_CEILING keeps the turned block from growing back into the headroom the
+## abbreviation bought, which is what pushed the chain-length axis title down.
+FKA_SET_LABEL <- c("C16:0 N-acyl", "C24+ N-acyl", "SM", "16:1/18:1", "Other")
+FKA_LABEL_CEILING <- 44   # pt, the tallest a turned set name may print
 FKA_YLIM <- 25
 FKA_SEED <- 11L
 FKA_JITTER <- .30
@@ -57,7 +68,10 @@ fka_rows <- function(strip = FALSE) {
     plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
-fka_panel <- function(width_pt = 452, height_pt = 296) {
+# `pooled_spread` narrows the jitter of the reference column alone. The five columns are the same
+# width, so the reference column looks the heaviest only because it carries every other lipid; a
+# value below 1 draws that column as a tighter stripe without touching the four that are tested.
+fka_panel <- function(width_pt = 468, height_pt = 380, pooled_spread = 1) {
   arms <- fkb_arms()
   arms <- arms[arms$reported %in% FKA_ARMS, ]
   arms$reported <- factor(as.character(arms$reported), levels = FKA_ARMS)
@@ -143,7 +157,8 @@ fka_panel <- function(width_pt = 452, height_pt = 296) {
 
   x_of <- stats::setNames(seq_along(FKA_SETS), FKA_SETS)
   d$x <- x_of[as.character(d$set)] +
-    withr::with_seed(FKA_SEED, stats::runif(nrow(d), -FKA_JITTER, FKA_JITTER))
+    withr::with_seed(FKA_SEED, stats::runif(nrow(d), -FKA_JITTER, FKA_JITTER)) *
+      ifelse(d$set == FKB_POOLED, pooled_spread, 1)
   med$x <- x_of[as.character(med$set)]
   pooled$x <- x_of[as.character(pooled$set)]
   own$x <- x_of[as.character(own$set)]
@@ -173,23 +188,32 @@ fka_panel <- function(width_pt = 452, height_pt = 296) {
       family = manuscript_panel_font, size = 7, size.unit = "pt", vjust = 1.2, hjust = .5) +
     ggplot2::facet_grid(reported ~ ., labeller = ggplot2::as_labeller(strips)) +
     ggplot2::scale_colour_identity() +
-    ggplot2::scale_x_continuous(breaks = x_of, labels = FKA_SET_LABEL,
+    ggplot2::scale_x_continuous(breaks = x_of, labels = FKA_SET_LABEL, position = "top",
                                 expand = ggplot2::expansion(add = .56)) +
     ggplot2::scale_y_continuous(limits = c(-FKA_YLIM, FKA_YLIM), oob = scales::squish,
                                 breaks = seq(-20, 20, 20), labels = msp_minus,
                                 expand = ggplot2::expansion(mult = .06)) +
     ggplot2::labs(x = NULL, y = "**Knockdown** effect (t, siRNA \u2212 Neg2)") +
     msp_theme(8) + msp_markdown_titles("y") + fka_rows(strip = TRUE) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(size = 7, angle = 45, hjust = 1, vjust = 1),
-                   axis.ticks.length.x = grid::unit(1.2, "pt"))
+    ## Turned up the page on a top axis, as Figure 6C turns its lipid classes, so that the bottom
+    ## of the grid carries nothing but the chain-length axis title.
+    ggplot2::theme(
+      axis.text.x.top = ggplot2::element_text(size = 7, angle = 90, hjust = 0, vjust = .5),
+      axis.line.x.top = ggplot2::element_blank(), axis.ticks.x.top = ggplot2::element_blank())
+
+  ## The turned names must not grow back into the headroom their abbreviation bought.
+  tallest <- max(vapply(FKA_SET_LABEL, msp_width_pt, 0, size = 7))
+  stopifnot("a turned set name of the knockdown grid is taller than its headroom allows" =
+              tallest <= FKA_LABEL_CEILING)
 
   plot <- left + middle + right + patchwork::plot_layout(widths = c(.80, 1.25, 3.3))
 
-  cat(sprintf("armrows: %d arms; efficiency p %s\n", length(FKA_ARMS),
-              paste(sprintf("%s %.3f", eff_p$reported, eff_p$p_value), collapse = ", ")))
-  cat(sprintf("armrows: %d of %d drawn species sit outside +/- %g t and are drawn on the limit\n",
+  cat(sprintf("3E: %d arms; efficiency p %s; turned set names up to %.1f pt tall\n",
+              length(FKA_ARMS),
+              paste(sprintf("%s %.3f", eff_p$reported, eff_p$p_value), collapse = ", "), tallest))
+  cat(sprintf("3E: %d of %d drawn species sit outside +/- %g t and are drawn on the limit\n",
               squished, nrow(d), FKA_YLIM))
-  cat(sprintf("armrows own cells: %s\n", paste(sprintf("%s/%s median %.2f vs reference %.2f, p = %s%s",
+  cat(sprintf("3E own cells: %s\n", paste(sprintf("%s/%s median %.2f vs reference %.2f, p = %s%s",
     own$reported, own$set, own$median_t_set, own$median_t_reference, fka_p(own$p_ranksum),
     ifelse(own$prespecified, "", " (post hoc)")), collapse = "; ")))
   list(plot = plot, width = width_pt, height = height_pt)
@@ -198,19 +222,9 @@ fka_panel <- function(width_pt = 452, height_pt = 296) {
 ## ---- run --------------------------------------------------------------------
 
 fka_run <- function(args = commandArgs(TRUE)) {
-  output <- fkb_output(args)
+  output <- fkb_output(args, "results/figure_panels/Figure3")
   panel <- fka_panel()
-  fkb_save(panel$plot, output, "fig3dg_armrows", panel$width, panel$height)
-
-  ## The block this candidate proposes: the design schematic and one grid, in one row.
-  source("scripts/reports/enzyme_knockdown_design_schematic.R")
-  block_h <- 10 + panel$height
-  items <- list(
-    list(plot = fkb_design_panel(), letter = "D", x = 0, y = 10 + (panel$height - 212) / 2,
-         w = 118, h = 212),
-    list(plot = panel$plot, letter = "E", x = 124, y = 10, w = panel$width, h = panel$height))
-  fkb_block(items, file.path(output, "fig3dg_armrows_block.pdf"), 576, block_h)
-  message(sprintf("fig3dg_armrows_block  576 x %.0f pt", block_h))
+  fkb_save(panel$plot, output, "Figure3E", panel$width, panel$height)
   invisible(panel)
 }
 

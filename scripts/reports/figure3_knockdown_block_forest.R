@@ -10,13 +10,13 @@
 # of. The arm that targets the set is drawn in the gonadal colour of the gene it depletes and
 # carries the test's p; the other four are grey and are the specificity control.
 #
-# WHY IT IS OFFERED. It is the most direct statement of what the Results say. Where Figure 3G asks
+# WHY IT IS OFFERED. It is the most direct statement of what the Results say. Where the class survey asks
 # the reader to see a shift in a cloud, this draws the shift, with the uncertainty on it, and puts
 # the four arms that did not move the set on the same axis beside it. It is also the smallest of
 # the candidates: at 236 x 212 pt it fits beside the design schematic in one row.
 #
 # WHAT IT GIVES UP. Everything below the summary. No species is drawn, no lipid class is named, and
-# the eighteen classes Figure 3G shows unmoved are not on the page at all; a reader who wants to
+# the eighteen classes the class survey shows unmoved are not on the page at all; a reader who wants to
 # know whether a knockdown left phosphatidylcholine alone has to go to the supplement. Of the
 # candidates this is the one that most clearly weakens the breadth of the specificity claim, and it
 # should be read as a statement of the tests rather than as a replacement for the survey.
@@ -133,7 +133,7 @@ fkf_run <- function(args = commandArgs(TRUE)) {
   fkb_save(panel$plot, output, "fig3dg_forest", panel$width, panel$height)
 
   ## The block this candidate proposes: the whole knockdown story in two rows, the forest taking
-  ## Figure 3G's argument into the space beside the design schematic.
+  ## the class survey's argument into the space beside the design schematic.
   source("scripts/reports/enzyme_knockdown_design_schematic.R")
   arms <- fkb_arms()
   four <- arms[arms$reported != "Elovl6", ]

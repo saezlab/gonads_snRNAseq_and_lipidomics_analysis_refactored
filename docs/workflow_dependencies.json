@@ -2511,7 +2511,7 @@
           "mode": "full or saved --plot-only"
         },
         {
-          "name": "Figures 7G, S25C, S25D, S25F and S25G with their tables",
+          "name": "Figures 7G, 7I, 7J, S25C and S25D with their tables",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
           ],
@@ -2635,7 +2635,7 @@
           "mode": "full or --plot-only"
         },
         {
-          "name": "Figures 7I, 7J, 7K and S25E with their tables",
+          "name": "Figures 7K, 7L, S25E and S25F with their tables",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
           ],
@@ -4792,7 +4792,7 @@
           "registry_keys": [],
           "producer": "16",
           "mode": "all",
-          "role": "Figure 7J class bootstrap intervals.",
+          "role": "Figure 7K class bootstrap intervals.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -5453,7 +5453,7 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "Trajectory view of the Figure 7K diet-sensitive links and the November Figure 7F A4 layout",
+      "name": "Trajectory view of the Figure 7L diet-sensitive links and the November Figure 7F A4 layout",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
@@ -5518,7 +5518,7 @@
         "scripts/reports/cf453_revised_figure6.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 7K pairs for reference.",
+      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 7L pairs for reference.",
       "status": "Plot-only entry for the revised Results section on chronic Western diet",
       "inputs": [
         {
@@ -5816,12 +5816,12 @@
     },
     {
       "id": "sphingolipid_chain_length_panels",
-      "name": "Figure 3A-C and 3E-G: sphingolipid chain length, enzyme panel and knockdown",
+      "name": "Figure 3A-C: sphingolipid chain length and the enzyme panel",
       "entrypoints": [
         "scripts/reports/sphingolipid_chain_length_panels.R"
       ],
       "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-      "purpose": "Draw the six data panels of Figure 3 at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel with its male gonadectomy view, the knockdown depth of the four arms the figure follows, the knockdown effect by chain length over the in vivo sex effect, and the knockdown effect by lipid class.",
+      "purpose": "Draw the three data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
       "status": "Plot-only entry for the revised Figure 3",
       "inputs": [
         {
@@ -5841,42 +5841,17 @@
           ],
           "producer": "02",
           "mode": "plot-only",
-          "role": "Sign of each knockdown arm's own gonadal effect, which colours its name in 3E",
-          "availability_note": "Shipped in Git."
-        },
-        {
-          "name": "Chain-specificity sex-effect series",
-          "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv"
-          ],
-          "producer": "07",
-          "mode": "plot-only",
-          "role": "The in vivo sex effect and the knockdown effect by N-acyl chain length for 3F",
-          "availability_note": "Shipped in Git."
-        },
-        {
-          "name": "Enzyme knockdown lipid effects by class",
-          "paths": [
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/FigureS13B_points.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
-          ],
-          "producer": "07",
-          "mode": "plot-only",
-          "role": "Every fitted species with its class, and the three prespecified sets, for 3G",
+          "role": "Sex bias and gonadectomy effect of every enzyme in the panel, for 3B and 3C",
           "availability_note": "Shipped in Git."
         }
       ],
       "outputs": [
         {
-          "name": "Six Figure 3 panel pages",
+          "name": "Three Figure 3 panel pages",
           "paths": [
             "results/figure_panels/Figure3/Figure3A.pdf",
             "results/figure_panels/Figure3/Figure3B.pdf",
-            "results/figure_panels/Figure3/Figure3C.pdf",
-            "results/figure_panels/Figure3/Figure3E.pdf",
-            "results/figure_panels/Figure3/Figure3F.pdf",
-            "results/figure_panels/Figure3/Figure3G.pdf"
+            "results/figure_panels/Figure3/Figure3C.pdf"
           ],
           "mode": "plot-only"
         }
@@ -5884,12 +5859,12 @@
       "calls": [
         "26"
       ],
-      "validation": "Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, that the chain curve stays inside its axis, that the three prespecified sets keep their counts, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.",
-      "overwrite": "Writes only the six named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "validation": "Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.",
+      "overwrite": "Writes only the three named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
       "commands": [
         {
           "command": "Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure3_panels",
-          "effect": "Draw the six panels into a scratch directory"
+          "effect": "Draw the three panels into a scratch directory"
         }
       ],
       "notes": [
@@ -5985,6 +5960,149 @@
         "scripts/reports/enzyme_knockdown_design_schematic.R",
         "scripts/reports/figure_4d_design_schematic.R",
         "scripts/reports/saved_panels_networks.R"
+      ]
+    },
+    {
+      "id": "enzyme_knockdown_arm_grid",
+      "name": "Figure 3E: the enzyme-knockdown read-outs as one grid, a row per siRNA arm",
+      "entrypoints": [
+        "scripts/reports/enzyme_knockdown_arm_grid.R"
+      ],
+      "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
+      "purpose": "Draw the knockdown block of Figure 3 as one panel: a row per siRNA arm, carrying that arm’s own depletion, its effect by N-acyl chain length over the in vivo sex effect, and its effect on each prespecified lipid set against all other lipids.",
+      "status": "Plot-only entry for the revised Figure 3",
+      "inputs": [
+        {
+          "name": "CSB334 gene count matrix",
+          "paths": [
+            "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Control and knocked-down wells of each arm, for the depletion sub-panel and its Wilcoxon test",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Hepatocyte pseudobulk gonadal contrasts",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+          ],
+          "producer": "02",
+          "mode": "plot-only",
+          "role": "Sign of each arm's own gonadal effect, which colours its name",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Knockdown effect by N-acyl chain length",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/knockdown_sex_effect_by_nacyl_chain.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "The median knockdown effect of every arm by N-acyl chain length",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Enzyme knockdown lipid effects and the prespecified chain tests",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "Every fitted species with its class and chains, and the saved rank-sum tests the panel prints",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure 3 panel page",
+          "paths": [
+            "results/figure_panels/Figure3/Figure3E.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Re-fits nothing but the two-sided Wilcoxon test of each arm’s own depletion. Rebuilds every prespecified set from its own predicate and asserts the member count, the reference count and both medians against prespecified_chain_tests.csv, so a changed set definition fails loudly. Checks that fewer than one species in a hundred is drawn on the display limit, and that the turned set names stay inside their headroom. Point jitter is drawn under a fixed seed.",
+      "overwrite": "Writes only Figure3E.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure3_panels",
+          "effect": "Draw the arm grid into a scratch directory"
+        }
+      ],
+      "notes": [
+        "Replaces the three knockdown panels that stood here, the efficiency box, the chain-length pair and the class survey; the class survey is now Figure S13B.",
+        "Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved FigureS13B_points.csv, which carries only four of the five arms.",
+        "The page is drawn at the size it occupies on the artboard and is placed at 100%.",
+        "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 3A carries the same pattern per species, two rows above."
+      ],
+      "evidence": [
+        "scripts/reports/enzyme_knockdown_arm_grid.R",
+        "scripts/reports/figure3_knockdown_block_common.R",
+        "scripts/reports/cohort_panels_assay_transcripts.R",
+        "scripts/reports/manuscript_panel_io.R"
+      ]
+    },
+    {
+      "id": "enzyme_knockdown_class_survey",
+      "name": "Figure S13B: knockdown effect by lipid class, every arm across eighteen classes",
+      "entrypoints": [
+        "scripts/reports/enzyme_knockdown_class_survey.R"
+      ],
+      "plan": "docs/workflow_plans/07_validation_experiments.md",
+      "purpose": "Draw the class-by-class survey of the CSB334 knockdowns: every fitted species of every arm over the eighteen lipid classes with five or more measured species, with each arm’s own prespecified set marked and its rank-sum p printed.",
+      "status": "Plot-only entry for the revised Figure S13",
+      "inputs": [
+        {
+          "name": "Enzyme knockdown lipid effects and the prespecified chain tests",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
+          ],
+          "producer": "07",
+          "mode": "plot-only",
+          "role": "Every fitted species with its class and chains, and the saved rank-sum tests the strip prints",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Hepatocyte pseudobulk gonadal contrasts",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+          ],
+          "producer": "02",
+          "mode": "plot-only",
+          "role": "Sign of each arm's own gonadal effect, which colours its name and its marked set",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure S13 panel page",
+          "paths": [
+            "results/figure_panels/FigureS13/FigureS13B.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Re-fits nothing. Rebuilds every prespecified set from its own predicate and asserts the member count, the reference count and both medians against prespecified_chain_tests.csv. Class columns are proportional to the number of species they carry and the jitter seed is fixed, so no marker moves between runs.",
+      "overwrite": "Writes only FigureS13B.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/enzyme_knockdown_class_survey.R --output=results/runs/figureS13_panels",
+          "effect": "Draw the class survey into a scratch directory"
+        }
+      ],
+      "notes": [
+        "The class-by-class survey that stood in main Figure 3 until 27 December 2026.",
+        "Reads TableS15_enzyme_knockdown_lipid_effects.csv so that all five arms are drawn; the saved FigureS13B_points.csv carries only four."
+      ],
+      "evidence": [
+        "scripts/reports/enzyme_knockdown_class_survey.R",
+        "scripts/reports/figure3_knockdown_block_common.R",
+        "scripts/core/validation_enzyme_kd.R"
       ]
     },
     {
@@ -9115,7 +9233,7 @@
         }
       ],
       "notes": [
-        "Reported in the reviewer letter only (James, 20 December 2026), as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 7J is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
+        "Reported in the reviewer letter only (James, 20 December 2026), as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 7K is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
       ],
       "evidence": [
         "results/revision_controls/task14_human_fig6/SECTION.md",

@@ -85,7 +85,7 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3E: how deep the two enzyme knockdowns of Figure 3F actually went, in the format
+# Figure 3E, left-hand sub-panel: how deep each enzyme knockdown actually went, in the format
 # of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not

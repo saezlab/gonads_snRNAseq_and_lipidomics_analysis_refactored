@@ -228,7 +228,7 @@ triglycerides (p = 0.004).
 **Text only (drawn as the right half of 6G until 24 December 2026).** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
 554 on WD (361 higher in males), 258 on both.
 
-**S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7J. The change is
+**S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7K. The change is
 significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
 the other way (q = 0.052).
 
@@ -285,12 +285,12 @@ fixed here: `input_sha256.csv` recorded the two `analysis_current()` / `analysis
 absolute paths, so the promoted manifest carried the checkout's location; it now goes through
 `analysis_portable_manifest()`.
 
-## Figures S25F and S25G
+## Figures 7I and 7J
 
 Written by `scripts/reports/cf453_sex_bias_by_diet.R` together with the panels above; tables in
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/`.
 
-**S25F.** The N-acyl chain axis of Figures 4H and S12C on each diet. Chain-resolved sphingolipids are
+**7I.** The N-acyl chain axis of Figures 4H and S12C on each diet. Chain-resolved sphingolipids are
 those of `scripts/core/n_acyl_chain.R`, the rule of Figure S12C; the eight chain lengths carried by at
 least three species hold 91 species. The curve is the median limma t of the species of a chain length
 in the Workflow 15 contrasts `sex_SD` and `sex_WD` (male minus female). The standard-diet curve has to
@@ -317,7 +317,7 @@ C16, C25 and C26 carry a star in the panel (q ≤ 0.05). The C16 ceramides (7 sp
 +0.01 on WD, p = 3.4 × 10−4) and the C16 sphingomyelins (4 species; −0.57, −0.36, p = 0.030) are also
 tested on their own and are not part of the BH family.
 
-**S25G.** *Cers6* in the Workflow 14 gene model (`scripts/core/cf453_standalone.R::cf6_models`):
+**7J.** *Cers6* in the Workflow 14 gene model (`scripts/core/cf453_standalone.R::cf6_models`):
 natural-log normalised expression of the pericentral and the periportal profile of each mouse, one
 mean for each sex x diet x zone cell, mouse as a block, empirical Bayes with trend and robust. The
 contrasts are averaged over the two zones, so that the difference between the two sex contrasts is

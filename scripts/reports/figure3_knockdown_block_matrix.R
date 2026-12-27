@@ -10,7 +10,7 @@
 # in the gonadal colour of the gene it depletes; every other cell is grey. The strip beside each row
 # names the arm, the set it targets and that set's rank-sum p.
 #
-# WHY IT IS OFFERED. Figure 3G spends 576 x 148 pt on 2,217 markers of which 302 carry the argument,
+# WHY IT IS OFFERED. the class survey spends 576 x 148 pt on 2,217 markers of which 302 carry the argument,
 # and at one marker size the background and the marked sets no longer separate. The same argument is
 # a table: each arm moves its own set and leaves the other classes where they were. Read as a table
 # it takes five rows, carries five arms rather than three and all four sets rather than three, and
@@ -18,7 +18,7 @@
 #
 # WHAT IT GIVES UP. Every species. A cell is a median, so the reader cannot see the spread behind
 # it, cannot tell a coherent shift of thirty species from a median dragged by a few, and the
-# distribution-free test the p comes from is no longer visible as a distribution. Where Figure 3G
+# distribution-free test the p comes from is no longer visible as a distribution. Where the class survey
 # over-draws, this under-draws.
 #
 # COLOUR. Red and blue stay the gonadal palette and are used only for the cells where an arm meets

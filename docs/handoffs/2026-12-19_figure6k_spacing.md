@@ -27,7 +27,7 @@ reversed on 19 December.
   revert is exactly net-zero: `git diff 3344fe0 a48f165` is empty.
 
 The tables behind the panel were never touched. `stable_links.csv` and `network_links.csv` carry
-both kinds throughout, and `gls_panel_6k(kinds = c("stable", "sensitive"), height = 66)` draws both.
+both kinds throughout, and `gls_panel_7l(kinds = c("stable", "sensitive"), height = 66)` draws both.
 
 ## Net effect
 

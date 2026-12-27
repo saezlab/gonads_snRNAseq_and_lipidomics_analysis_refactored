@@ -42,7 +42,7 @@ papered over.
    (`data/RNA/pseudobulk_csv/wdsd_hepatocytes/`, 28 mice), which is the same
    measurement layer as the human hepatocyte pseudobulk. This is a new fit on
    tracked repository data, not a proxy for a missing file.
-2. **Figure 7J is not a lipid-abundance shift.** `class_shift_rebuilt.csv` /
+2. **Figure 7K is not a lipid-abundance shift.** `class_shift_rebuilt.csv` /
    `Fig6B_lipid_class_shift.csv` give the diet shift in *gene–lipid association
    enrichment* per class (`delta_E`), and every bootstrap interval there includes
    zero. A human liver lipidome gives abundance. The two are different
@@ -51,7 +51,7 @@ papered over.
    (contrasts `diet_female`, `diet_male`), and the 6J quantity is carried only as
    a labelled secondary.
 
-Also skipped, with reason: **Figure 7K's 24 gene–lipid pairs cannot be tested in
+Also skipped, with reason: **Figure 7L's 24 gene–lipid pairs cannot be tested in
 human at all**, because the human transcriptome (GSE202379) and the human
 lipidome (ST000915) come from different cohorts, so no human sample carries both
 layers. No proxy is used.
@@ -230,7 +230,7 @@ decision.
    with cirrhosis 3, end stage 4) over all 59 samples. Six patients contribute
    three lobes each, so this fit uses `limma::duplicateCorrelation` blocked on
    patient and the estimated consensus correlation is reported.
-3. **S3 — Figure 7J.** Spearman correlation between the 6J per-class
+3. **S3 — Figure 7K.** Spearman correlation between the 7K per-class
    association-enrichment shift (`delta_E`, averaged over the four sex × zone
    contexts) and the human per-class abundance shift, labelled throughout as a
    comparison of two different estimands.

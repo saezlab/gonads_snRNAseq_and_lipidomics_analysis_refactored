@@ -18,11 +18,11 @@ python3 scripts/reports/assemble_main_figures.py
 | --- | --- | --- | --- |
 | [Figure 1](Figure1.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
 | [Figure 2](Figure2.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
-| [Figure 3](Figure3.pdf) | ABCDEFG | — | 612 × 792 |
+| [Figure 3](Figure3.pdf) | ABCDE | — | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
 | [Figure 6](Figure6.pdf) | ACBDEFGHI | — | 612 × 792 |
-| [Figure 7](Figure7.pdf) | ABCDEFGHIJK | — | 612 × 792 |
+| [Figure 7](Figure7.pdf) | ABCDEFGHIJKL | — | 612 × 792 |
 
 ## Panels the artwork does not link yet
 
