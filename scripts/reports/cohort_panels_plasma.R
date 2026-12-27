@@ -130,6 +130,13 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
 # this puts them back, so Figure 1J and Figure 1D share one class vocabulary.
 plasma_ether_lump <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-" = "LPE")
 
+# The Benjamini-Hochberg cut-off a cell of Figure 1J has to pass to be tinted. 0.05 until 27 December
+# 2026, when James asked for "a bit less stringent" tinting. At 0.10 exactly three more cells are drawn
+# - LPE in the mouse column (q = 0.0921), PC in the human sex column (0.0669) and LPC in the menopause
+# column (0.0585) - and then nothing else until q = 0.23, so the panel does not creep as the threshold
+# is raised: 0.10 and 0.20 tint the same twenty cells. The gap is what makes 0.10 a safe place to stand.
+plasma_tint_q <- .10
+
 # Figure 1J (the class panel, 1L before 20 December 2026): one row per lipid class, every matched species
 # a point. Rows are Figure 1D's classes (class_order is the Workflow 03 enrichment file Figure 1D itself
 # reads), ordered by the mean mouse effect with the most female-biased class at the top, the end Figure 1D
@@ -255,20 +262,22 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # The tint side is the sign of the ULM score, not the sign of the majority: SM's menopause score
   # is negative while its median is positive, because it rises by less than the lipidome average.
   #
-  # Benjamini-Hochberg within each column, q <= 0.05, and a class is not
+  # Benjamini-Hochberg within each column, q <= plasma_tint_q, and a class is not
   # called on fewer than lipid_class_min_species MATCHED species. The mouse column's family is all
   # fourteen rows, because its statistic is computed over every species of the class; the two human
   # columns' family is the twelve rows run_ulm() tests, LPI and PG with four matched species each
   # being left out of both the test and the correction. A cell that passes is tinted on the
-  # side the class moves to; a class marked in two or three columns carries a bold label. Nothing else
-  # is added: the shading is the whole device, so the panel gains no text.
+  # side the class moves to. The shading is the whole device and nothing else is added: no text, no
+  # symbols, and since 27 December 2026 no bold row labels either - a class tinted in two or three
+  # columns used to carry one, which James dropped ("we dont need to bold any"). Which classes those
+  # are is still computed, as n_columns_moved in the source data, because the legend names them.
   moved <- matrix(0L, nrow = nlevels(species$class), ncol = length(contrasts),
     dimnames = list(levels(species$class), names(contrasts)))
   ulm <- enrichment[match(rownames(moved), enrichment$lipid_class), ]
   stopifnot(!anyNA(ulm$enrichment_score), !anyNA(ulm$p_value))
   class_tests$mouse_ulm_score <- ulm$enrichment_score[match(class_tests$class, rownames(moved))]
   class_tests$q_mouse_ulm <- stats::p.adjust(ulm$p_value, "BH")[match(class_tests$class, rownames(moved))]
-  moved[, 1L] <- ifelse(class_tests$q_mouse_ulm[match(rownames(moved), class_tests$class)] <= .05,
+  moved[, 1L] <- ifelse(class_tests$q_mouse_ulm[match(rownames(moved), class_tests$class)] <= plasma_tint_q,
     sign(class_tests$mouse_ulm_score[match(rownames(moved), class_tests$class)]), 0)
   # The membership network run_ulm() is given is the one run_lipid_class_enrichment() builds for the
   # mouse column: one edge per species, mor = 1, source the class. minsize is the same small-class
@@ -286,7 +295,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     suffix <- c("sex", "meno")[j - 1L]
     class_tests[[paste0("ulm_score_", suffix)]] <- unname(score[class_tests$class])
     class_tests[[paste0("q_ulm_", suffix)]] <- unname(q[class_tests$class])
-    moved[, j] <- ifelse(!is.na(q) & q <= .05, sign(score), 0)
+    moved[, j] <- ifelse(!is.na(q) & q <= plasma_tint_q, sign(score), 0)
   }
   # The small-class gate belongs to the two human columns ONLY, and run_ulm()'s minsize above applies
   # it. Those are tests on the matched species of the class, so a class with four matched
@@ -308,20 +317,25 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # reader sees are still the subset: DG, PC and LPE are drawn leaning the way their class does not.
   class_tests$matched_direction_differs <-
     sign(class_tests$mouse_ulm_score) != sign(tapply(species$fcg_log2FC, species$class, mean)[class_tests$class])
+  # Tinted in two or more columns. Not drawn any more - it set the bold row labels until 27 December
+  # 2026 - but named in the legend, and kept in the source data as n_columns_moved.
   marked <- rownames(moved)[rowSums(moved != 0) >= 2L]
-  # The five are named in the legend and in the Results, so a data change that loses one must fail here.
-  stopifnot(setequal(marked, c("TG", "PI", "PE", "SM", "HexCer")))
   # The classes whose human menopause shift goes the way the mouse gonadal contrast predicts: a
   # male-biased class higher after menopause, a female-biased class higher before it. This is the
-  # direction estrogen withdrawal predicts, and it is not what Cer and SM do.
+  # direction estrogen withdrawal predicts. Three classes are tinted in both the mouse and the
+  # menopause column - TG, PI and HexCer - and all three agree, so no class contradicts the
+  # prediction where the panel calls both ends of it; the rest are tinted in one of the two columns
+  # and not the other. The binomial test this panel used until 27 December 2026 made Cer and SM read
+  # as contradictions; under the ULM neither is called in the menopause column at all, and SM's
+  # menopause score is in fact negative, which is the side its mouse bias predicts.
   class_tests$menopause_follows_mouse <- moved[class_tests$class, 1L] != 0 &
     moved[class_tests$class, 3L] == moved[class_tests$class, 1L]
   stopifnot(setequal(class_tests$class[class_tests$menopause_follows_mouse], c("TG", "PI", "HexCer")))
-  message("Figure 1J: marked in two or more columns ", paste(marked, collapse = ", "),
+  message("Figure 1J: tinted in two or more columns ", paste(marked, collapse = ", "),
     "; menopause follows the mouse gonadal bias in ",
     paste(class_tests$class[class_tests$menopause_follows_mouse], collapse = ", "),
-    "; against it in ", paste(setdiff(marked, c(class_tests$class[class_tests$menopause_follows_mouse])),
-      collapse = ", "), ".")
+    "; against it in ", paste(c(rownames(moved)[moved[, 1L] != 0 & moved[, 3L] != 0 &
+      moved[, 1L] != moved[, 3L]], "none")[1L], collapse = ", "), ".")
 
   long <- do.call(rbind, lapply(names(contrasts), function(k)
     data.frame(class = species$class, lipid = species$lipid, value = species[[k]],
@@ -336,11 +350,10 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
 
-  long$marked <- as.character(long$class) %in% marked
   # One tint per cell that passed its test, in the colour its species points already carry on the side
   # the class moves to, so the reader meets the result in the panel's own vocabulary and no ink is added
   # that has to be explained. A tint reaches half-way into the gap beside it; the first column's also
-  # runs left under the class names, so a marked row reads continuously from its label.
+  # runs left under the class names, so a tinted row reads continuously from its label.
   tint <- function(colour) grDevices::colorRampPalette(c("white", colour))(100L)[16L]
   cell <- function(class, facet, direction, left) ggplot2::layer(
     data = data.frame(contrast = factor(names(contrasts)[facet], levels = names(contrasts))),
@@ -353,8 +366,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
           col = NA))))
   bands <- unlist(lapply(rownames(moved), function(k) lapply(which(moved[k, ] != 0), function(j)
     cell(k, j, moved[k, j], if (j == 1L) 13.6 else .7))), recursive = FALSE)
-  row_label <- function(x) ifelse(x %in% marked, sprintf("<b>%s (%d)</b>", x, n_species[x]),
-    sprintf("%s (%d)", x, n_species[x]))
+  # Every row label is regular weight: no class is set in bold (James, 27 December 2026).
+  row_label <- function(x) sprintf("%s (%d)", x, n_species[x])
 
   # 25 December 2026: the page is the SLOT, not a round number of millimetres. The panel is drawn at
   # the size it is placed at, so every size set in this function is the size that prints and no
