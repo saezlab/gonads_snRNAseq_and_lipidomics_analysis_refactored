@@ -6,7 +6,8 @@ Written by `scripts/reports/cf453_sex_bias_by_diet.R`. Method, results and limit
 
 | File | Content |
 | --- | --- |
-| `tables/main.csv` | Figure 7G: sex difference of the male-biased and female-biased features on each diet, and half the gap between them, with intervals and diet x sex p values. The genes are measured in the pericentral and in the periportal zone, each from its own feature set, bootstrap and test; the whole-hepatocyte gene row is kept for the text but is no longer drawn, and the lipids are whole liver |
+| `tables/main.csv` | The p values of Figure 7G: sex difference of the male-biased and female-biased features on each diet, and half the gap between them, with intervals and diet x sex p values. The genes are measured in the pericentral and in the periportal zone, each from its own feature set, bootstrap and test; the whole-hepatocyte gene row is kept for the text but is no longer drawn, and the lipids are whole liver |
+| `tables/levels_by_sex.csv` | The points of Figure 7G: the mean level of each sex on each diet, in the three sets the panel draws, with every feature measured from its own mean over all the standard-diet animals of both sexes. Same mice, same feature sets and same bootstrap as `main.csv`; the male level minus the female level is the difference `main.csv` reports, which the script checks on every run |
 | `tables/sensitivity.csv` | The same test with other gene and lipid sets |
 | `tables/sex_biased_lipids.csv` | Number of lipids that differ between the sexes on each diet, quoted in the text |
 | `tables/classes.csv` | Figure S25D: sex difference of each lipid class on each diet |

@@ -2,8 +2,12 @@
 # Figures 7G, 7I, 7J, S25C and S25D: do sex differences grow or shrink on Western diet, in which lipid classes and
 # sphingolipid chain lengths, and does body weight explain them?
 #
-# 6G. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: mean
-#   male-minus-female log2 difference of the FCG male-biased and of the FCG female-biased features, on each diet.
+# 6G. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: the mean
+#   log2 level of each sex in the FCG male-biased and in the FCG female-biased features on each diet, with every
+#   feature measured from its own mean over all the standard-diet animals of both sexes. The female and the male
+#   level of one feature set on one diet are joined into a segment, so the length of a segment is the
+#   male-minus-female difference and where it sits says which sex moved; the panel drew the difference alone until
+#   27 December 2026, and the centring changes no difference and no p value.
 #   The tested quantity is half the gap between the two, so a shift of all features towards one sex cancels out. The
 #   features are chosen in another cohort, so regression to the mean cannot produce a diet difference.
 #   Genes: zone-resolved pseudobulk counts, TMM log2 CPM, drawn once for the pericentral and once for the
@@ -96,6 +100,37 @@ sbd_gap <- function(name, x, direction, male, western) {
   d <- sbd_test(rbind((up - down) / 2, up, down), male, western)
   cbind(set = name, quantity = c("half the gap", "FCG male-biased", "FCG female-biased"),
     features = c(length(direction), sum(direction > 0), sum(direction < 0)), d, change_percent = 100 * (d$WD / d$SD - 1))
+}
+
+# The mean of each row in each of the four sex x diet groups.
+sbd_group_level <- function(per_mouse, male, western, mice = seq_along(male)) {
+  one <- function(m, d) rowMeans(per_mouse[, mice[male[mice] == m & western[mice] == d], drop = FALSE])
+  cbind(female_SD = one(FALSE, FALSE), male_SD = one(TRUE, FALSE),
+    female_WD = one(FALSE, TRUE), male_WD = one(TRUE, TRUE))
+}
+
+# The same two feature sets as sbd_gap(), but as a level for each sex on each diet rather than as the difference
+# between the sexes, so that the absolute size of the move is kept and it can be seen which sex made it. Every
+# feature is first measured from its own mean over all the standard-diet animals of both sexes: that is one
+# number per feature, so it leaves every male-minus-female difference exactly as sbd_gap() reports it, and it
+# puts genes and lipids of very different abundance on one axis. It also fixes the standard diet as the origin,
+# which is the comparison the figure is making. The intervals are the bootstrap of sbd_test(), over mice within
+# sex and diet, with the same draws and the same seed.
+sbd_levels <- function(name, x, direction, male, western, draws = 4999L, seed = 1L) {
+  centred <- x - rowMeans(x[, !western, drop = FALSE])
+  per_mouse <- rbind(colMeans(centred[direction > 0, , drop = FALSE]),
+    colMeans(centred[direction < 0, , drop = FALSE]))
+  observed <- sbd_group_level(per_mouse, male, western)
+  groups <- split(seq_along(male), paste(male, western))
+  set.seed(seed)
+  boot <- replicate(draws, sbd_group_level(per_mouse, male, western,
+    unlist(lapply(groups, sample, replace = TRUE))), simplify = "array")
+  limits <- apply(boot, c(1, 2), stats::quantile, c(.025, .975))
+  do.call(rbind, lapply(colnames(observed), function(k) data.frame(set = name,
+    quantity = c("FCG male-biased", "FCG female-biased"),
+    features = c(sum(direction > 0), sum(direction < 0)),
+    sex = sub("_.*", "", k), diet = sub(".*_", "", k),
+    level = observed[, k], low = limits[1, , k], high = limits[2, , k], row.names = NULL)))
 }
 
 # Classes in the order of Figure 1 (FCG class enrichment), kept when they have at least lipid_class_min_species species
@@ -276,6 +311,33 @@ sbd_analysis <- function(paths) {
   main <- rbind(sbd_gap("Genes", expression[fcg_genes$gene, ], gene_direction, male, western),
     zone_gap("Pericentral"), zone_gap("Periportal"),
     sbd_gap("Lipids", lipid[use, ], lipid_direction, male, western))
+  # The three sets Figure 7G draws, as a level for each sex on each diet (27 December 2026, James: "does it
+  # make sense to show something other than male - female? a way that preserves absolute differences?"). The
+  # same sets, the same mice and the same bootstrap as the rows of main.csv they are drawn beside; only the
+  # quantity is different, and the p values stay those of main.csv, which test half the gap.
+  drawn <- list(list(set = "Genes, pericentral", zone = "Pericentral"),
+    list(set = "Genes, periportal", zone = "Periportal"),
+    list(set = "Lipids", x = lipid[use, ], direction = lipid_direction))
+  by_sex <- do.call(rbind, lapply(drawn, function(s) {
+    if (is.null(s$zone)) sbd_levels(s$set, s$x, s$direction, male, western)
+    else sbd_levels(s$set, zone_expression[[s$zone]][zone_set[[s$zone]]$genes, ],
+      zone_set[[s$zone]]$direction, male, western)
+  }))
+  # Subtracting one number per feature cannot change a difference between two groups of animals, so the levels
+  # have to give back exactly the male-minus-female values main.csv already carries - the values the printed p
+  # values are computed from. A change of measure that moved them would be a change of result, and stops here.
+  for (diet in c("SD", "WD")) {
+    at <- by_sex[by_sex$diet == diet, ]
+    gap <- tapply(ifelse(at$sex == "male", 1, -1) * at$level, paste(at$set, at$quantity), sum)
+    from_main <- stats::setNames(main[[diet]], paste(main$set, main$quantity))[names(gap)]
+    stopifnot("The per-sex levels of Figure 7G do not reproduce the differences main.csv tests" =
+      max(abs(gap - from_main)) < 1e-10)
+  }
+  # Seven mice a sex on each diet, so the standard-diet centring is exact and the two sexes sit symmetrically
+  # about zero there. Everything the panel shows beyond the gap is therefore in the Western-diet levels.
+  at <- by_sex[by_sex$diet == "SD", ]
+  stopifnot("The standard-diet levels of Figure 7G are not centred on zero" =
+    max(abs(tapply(at$level, paste(at$set, at$quantity), sum))) < 1e-10)
   log_normalised <- as.matrix(input$rna_hepatocytes_data)[fcg_genes$gene, mice$mouse_id]
   sensitivity <- rbind(
     sbd_gap("Genes, FCG |t| > 4", expression[fcg_genes$gene[strong], ], gene_direction[strong], male, western),
@@ -309,7 +371,7 @@ sbd_analysis <- function(paths) {
     "same_direction_after_adjustment", "median_share_of_effect_kept"),
     value = c(nrow(s), sum(body_weight$q_adjusted <= .05), sum(s$q_adjusted <= .05),
       sum(sign(s$effect) == sign(s$effect_adjusted)), stats::median(s$effect_adjusted / s$effect)))
-  c(list(main = main, sensitivity = sensitivity, sex_biased_lipids = counts_by_diet, classes = classes,
+  c(list(main = main, levels_by_sex = by_sex, sensitivity = sensitivity, sex_biased_lipids = counts_by_diet, classes = classes,
     interaction_patterns = patterns, body_weight = body_weight, body_weight_summary = weight_summary),
     sbd_chain_lengths(lipid, sd, wd, interaction, male, western, utils::read.csv(paths[["chain_axis"]])),
     sbd_enzymes(paths))
@@ -333,13 +395,24 @@ sbd_zone_colours <- function() {
     "Lipids" = sbd_sex_colours())
 }
 
-# The page Figure 7G occupies: 216 x 143 pt, placed at 8.8308, 271.586, so that its ink left edge sits on
-# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share, and its ink top on 280.07, which
+# The page Figure 7G occupies: 216 x 143 pt, placed at 8.8488, 271.49, so that its ink left edge sits on
+# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share, and its ink top on 279.958, which
 # leaves the G/H row as much white above it as below it. The plot is drawn into the lower 113.121 pt, which
 # is the 130 pt page it had less the 16.879 pt the two deleted header lines took, so the plotted rectangle
 # keeps exactly the height and the measurements it had. The 29.879 pt band above the plot holds the three
 # zone cartoons that name the columns.
 SBD_7G_PAGE <- c(width = 216, height = 143, plot = 113.121)
+
+# The four places a column of Figure 7G holds, as positions on its x axis: the two diets of the FCG male-biased
+# features and then the two of the female-biased ones. The two diets of one feature set stand side by side,
+# because the comparison the panel is making is between them; the 1.8 between the sets is more than twice the
+# 0.8 inside one, so the four segments read as two pairs. The axis carries no tick labels - the open and filled circles of the key below name the
+# diets once for the whole panel, and for Figure 7I under it.
+SBD_7G_X <- c("FCG male-biased SD" = 1, "FCG male-biased WD" = 1.8,
+  "FCG female-biased SD" = 3.6, "FCG female-biased WD" = 4.4)
+
+# Where the p value is written, in the units of the y axis: above every interval, and clear of the top of the axis.
+SBD_7G_P_AT <- .715
 
 # The slice of the lobule over each column, in points, and the shape Figure 5C draws under its x axis:
 # 48 pt long by 12.912 pt deep, which is 5C's 55.24 x 14.86 at 0.869, with 5C's own boundary, short side and
@@ -410,7 +483,9 @@ sbd_7g_wedges <- function(centres, panel_width) {
   grobs
 }
 
-# SD open and WD filled: mean male-minus-female difference of the features that are male- or female-biased in FCG. A
+# SD open and WD filled: the level of each sex in the features that are male- or female-biased in FCG, measured from
+# their mean over all the standard-diet animals, with the two sexes of one diet joined into a segment whose length is
+# the male-minus-female difference the p value tests. The panel drew that difference itself until 27 December 2026. A
 # third plot, the number of lipids that differ between the sexes, was dropped on 24 December 2026 (James): it repeated
 # the lipid plot, as a count that depends on the q cut-off and carries no test. Its numbers are in the text.
 # The gene plot is drawn twice on 24 December 2026, once for each zone (James: "is it possible to show the gene panel
@@ -422,12 +497,22 @@ sbd_panel_6g <- function(result) {
   palette <- sbd_zone_colours()
   shown <- result$main[match(sets, result$main$set), ]
   stopifnot("Figure 7G is missing one of its three measurements" = !anyNA(shown$set))
-  main <- result$main[result$main$set %in% sets & result$main$quantity != "half the gap", ]
-  main$sex <- ifelse(main$quantity == "FCG male-biased", "male", "female")
-  points <- sbd_points(main, "SD", "WD", set = factor(main$set, sets), sex = main$sex)
+  points <- result$levels_by_sex[result$levels_by_sex$set %in% sets, ]
+  points$set <- factor(points$set, sets)
+  points$x <- unname(SBD_7G_X[paste(points$quantity, points$diet)])
+  stopifnot("A measurement of Figure 7G has no place on its x axis" = !anyNA(points$x))
   colour_of <- function(set, sex) unname(mapply(function(s, x) palette[[s]][[x]], as.character(set), sex))
   points$colour <- colour_of(points$set, points$sex)
   points$fill <- ifelse(points$diet == "SD", "white", points$colour)
+  # One segment for each feature set on each diet, from the female level to the male level, so that the
+  # length of the segment is the sex difference the p value is computed from and where it sits says which
+  # sex moved (27 December 2026, James: "does it make sense to show something other than male - female? a
+  # way that preserves absolute differences?"). The segments carry no colour of their own: the two ends do.
+  ends <- function(sex) points[points$sex == sex, c("set", "quantity", "diet", "x", "level")]
+  bars <- merge(ends("female"), ends("male"), by = c("set", "quantity", "diet", "x"),
+    suffixes = c("_female", "_male"))
+  bars$set <- factor(as.character(bars$set), sets)
+  stopifnot("Figure 7G no longer draws four segments in each column" = nrow(bars) == 4L * length(sets))
   tests <- result$main[result$main$set %in% sets & result$main$quantity == "half the gap", ]
   tests$set <- factor(tests$set, sets)
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
@@ -436,31 +521,39 @@ sbd_panel_6g <- function(result) {
   # and a grey zone cartoon over each column now says which part of the lobule it counts. The zone name and
   # the counts are no longer printed anywhere on the panel; both stay in main.csv and belong to the legend,
   # which has to say that the first two columns count genes and the third counts lipids.
-  range <- c(-1.05, 1.5)
-  stopifnot("A value of Figure 7G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
-  # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
-  # biased and female biased"). The red and blue are now carried by the legend, as they are in 6H and 6J.
+  range <- c(-.62, .8)
+  stopifnot("A value of Figure 7G is outside its axis" =
+    min(points$low) > range[1L] && max(points$high) < SBD_7G_P_AT - .05)
+  # Red and blue meant the direction of the FCG bias until 27 December 2026; since the panel shows a level
+  # for each sex rather than a difference between them, they mean the animals' sex, female red and male
+  # blue. Each column keeps its own pair of shades, so the zonation reading of 24 December 2026 survives
+  # the change of measure (James: "this figure should be all about zonation"): the dark pair pericentrally,
+  # the light pair periportally, and the plain gonadal pair for the whole-liver lipids. Which pair of
+  # segments is the FCG male-biased set and which the female-biased one is read off the data - blue above
+  # red in the first, red above blue in the second - and said in the legend.
   # The open-for-SD, filled-for-WD key, moved here from Figure 6A on 24 December 2026 (James: "move the
   # closed/open circle key to 6G where it is needed ... below the bottom x axes with a nice little gap
   # in between the axis titles and the key"). It is the only thing on the page that says what an open
-  # circle means, now that the colour key has gone to the legend. Shape, not colour, so it is drawn as
+  # circle means, and it says it for Figure 7I below as well. Shape, not colour, so it is drawn as
   # two symbols rather than as coloured words: two black circles, two short words, no box, no title,
   # as Figure S25D already sets its own. The diet is mapped only to raise the guide; both values are
-  # shape 21 and the fill stays the identity fill the points already carry.
+  # shape 21 and the fill stays the identity fill the points already carry. The x axis carries no tick
+  # labels now that it holds four positions: the key names the diets once instead of four times.
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
-  plot <- ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
+  plot <- ggplot2::ggplot(points, ggplot2::aes(x, level, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
-    ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
+    ggplot2::geom_segment(data = bars, ggplot2::aes(x = x, xend = x, y = level_female, yend = level_male),
+      inherit.aes = FALSE, colour = "grey45", linewidth = .35) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35) +
-    ggplot2::geom_point(ggplot2::aes(fill = fill, shape = diet), size = 2, stroke = .45) +
+    ggplot2::geom_point(ggplot2::aes(fill = fill, shape = diet), size = 1.7, stroke = .45) +
     ggplot2::facet_wrap(~set, nrow = 1) +
-    text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
+    text(data = tests, ggplot2::aes(mean(SBD_7G_X), SBD_7G_P_AT, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), name = NULL,
       guide = ggplot2::guide_legend(override.aes = list(colour = "black", fill = c("white", "black"), size = 1.6, stroke = .4))) +
-    ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
-    ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
+    ggplot2::scale_x_continuous(limits = range(SBD_7G_X) + c(-.7, .7), breaks = NULL, expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(limits = range, breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5)), expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = "**Standard-diet**<br>centred (log2)") +
     msp_theme(8) + msp_markdown_titles("y") +
     ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 7),
       # No strip at all now that the two header lines are gone: an empty strip would still hold its
@@ -478,9 +571,12 @@ sbd_panel_6g <- function(result) {
   region <- c(0, SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]], SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["plot"]])
   facets <- sbd_facet_centres(plot, SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["plot"]])
   stopifnot("Figure 7G no longer draws three columns" = length(facets$centres) == length(sets),
-    # The plotted rectangle is the one the panel had at 130 pt with its two header lines: 75.552 pt.
-    "Figure 7G's plotted rectangle is no longer the height it had before the header lines went" =
-      abs(facets$panel_height - 75.552) < .05)
+    # 85.341 pt since the x axis lost its tick labels on 27 December 2026; it was 75.552, the height the
+    # panel had at 130 pt with its two header lines. The page did not change: the 9.79 pt the SD and WD
+    # labels held under the axis went to the plotted rectangle, which is why the points have more room
+    # than before although there are now eight of them to a column.
+    "Figure 7G's plotted rectangle is no longer the height the page was measured for" =
+      abs(facets$panel_height - 85.341) < .05)
   msp_page(SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["height"]],
     sbd_7g_wedges(facets$centres, facets$panel_width), plot, region)
 }
@@ -624,7 +720,7 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 216 x 157 pt since 27 December 2026 (SBD_7G_PAGE), placed at 8.8308, 270.0. It was 232 x 130 pt at
+  # 216 x 143 pt since 27 December 2026 (SBD_7G_PAGE), placed at 8.8488, 271.49. It was 232 x 130 pt at
   # 13.039, 299.5314: it lost 16 pt of width and moved 4.2082 pt further left, Figure 7H took 17 pt of
   # that and the gutter between them took the remaining 3.2 pt, 7H's right edge did not move, the page grew
   # upwards into the band that now carries the three lobule cartoons, and the left edge went out to put
