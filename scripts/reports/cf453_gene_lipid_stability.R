@@ -138,8 +138,10 @@ gls_change <- function(data) {
 }
 
 # The diet-sensitive links are the saved Workflow 16 examples. Stable links have an uncorrected p <= 0.05 (|r| >= 0.75)
-# on both diets in the same direction. Per block, the gene with the most stable links is shown with up to six of them,
-# strongest first (smaller |r| of the two diets). stable_link_counts gives the number expected by chance.
+# on both diets in the same direction. Per block, the gene with the most stable links is shown with up to gls_max_links of them,
+# strongest first (smaller |r| of the two diets), and the diet-sensitive examples are cut at the same number by their
+# saved display_rank. stable_link_counts gives the number expected by chance.
+gls_max_links <- 5L
 gls_links <- function(data, paths) {
   stable <- list()
   for (b in seq_len(nrow(gls_blocks))) {
@@ -157,10 +159,11 @@ gls_links <- function(data, paths) {
   totals$diet_sensitive <- vapply(gls_blocks$context, function(b) sum(data$edges$network_eligible[data$edges$context == b]), 0L)
   shown <- do.call(rbind, lapply(split(stable, stable$context), function(e) {
     n <- sort(table(e$gene), decreasing = TRUE); best <- vapply(names(n), function(g) max(e$strength[e$gene == g]), 0)
-    e <- e[e$gene == names(n)[order(-n, -best)][1L], ]; utils::head(e[order(-e$strength, e$lipid), ], 6L)
+    e <- e[e$gene == names(n)[order(-n, -best)][1L], ]; utils::head(e[order(-e$strength, e$lipid), ], gls_max_links)
   }))
   sensitive <- utils::read.csv(paths[["network"]]); sensitive <- sensitive[!is.na(sensitive$lipid) & nzchar(sensitive$lipid), ]
   sensitive <- sensitive[order(sensitive$context, sensitive$display_rank), ]
+  sensitive <- sensitive[sensitive$display_rank <= gls_max_links, ]
   columns <- c("context", "gene", "lipid", "r_SD", "r_WD")
   out <- rbind(cbind(kind = "stable", shown[columns]), cbind(kind = "sensitive", sensitive[columns]))
   out$lipid_label <- data$described$lipid_label[match(out$lipid, data$described$lipid)]
@@ -273,13 +276,10 @@ gls_7k_frame <- c(54.7, 29.9)
 # 0.2 cells clear of the grid, so they have gls_7k_strip - 0.2 cells; narrower columns need more of them to hold
 # the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
 gls_7k_strip <- 1.9
-# The page Figure 7K occupies. It was 266 x 130 pt until 27 December 2026, when it took 33 pt of the white
-# space between the panels of its row (James: "make 7J-K a bit wider to reduce the white space between 7I+J
-# and J+K") and gave up 5 pt of height so that its drawn content is as tall as 7I's and 7J's (James: "make 7K
-# slightly shorter so its the same height as 7I-J"). Both are redrawn, not scaled: the grid takes whatever is
-# left of the page after the fixed gls_7k_frame furniture, so a wider page gives wider cells and a shorter one
-# shorter rows, and the assertions below say a cell still holds its number and its triangle.
-GLS_7K_PAGE <- c(width = 299, height = 125)
+# The page Figure 7K occupies, drawn so that its content is as tall as that of 7I and 7J beside it. The grid takes
+# whatever is left of the page after the fixed gls_7k_frame furniture, and the assertions below say a cell still
+# holds its number and its triangle.
+GLS_7K_PAGE <- c(width = 293, height = 115)
 gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], height = GLS_7K_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
@@ -312,7 +312,7 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
   # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
   # 7.4 pt clear of the grid and 3.4 pt of air before the words, in points rather than cells, so the key keeps
   # its distance from the grid whatever the column width is.
-  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- c(1.45, .95)
+  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- 4.5 - c(63.5, 74) / cell[2L]
   key <- triangle(rep(key_x, 2L), key_y, c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
@@ -329,7 +329,7 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
     ggplot2::coord_cartesian(xlim = c(.5 - gls_7k_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(15, "mm"))) +
+    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(10.6, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 90, hjust = 1, vjust = .5, size = 7),
       # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
@@ -341,29 +341,50 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
       legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
+# The page Figure 7L occupies, in millimetres: 581 x 164 pt.
+GLS_7L_PAGE <- c(width = 205, height = msp_page_mm(164))
 # Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
-# A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
+# The lipid names start 14.9 mm into their block. A gene label too long to leave a visible line before that moves
+# the names of its own network to the right, and a block whose longest name would then reach its SD cell is wider.
 # The sign of r is a drawn triangle beside its size - beside, not above it as in 7K, because a block is two columns
 # of wide cells rather than eighteen narrow ones - and here up is a positive r and down a negative one.
 # Neither the triangle nor the solid-against-dashed line carries a key on the panel: both are defined in the legend,
 # and the line only repeats, for the stronger of a pair's two correlations, the sign its tiles already give.
 # Each column is named by a lobule slice over it rather than in words; see the wedge block below.
-gls_panel_7l <- function(shown, width = 205, height = 66) {
+# Every network is centred on its gene: the gene is level with the middle of its links, whatever their number, on a
+# grid gls_max_links rows tall. The SD and WD headings stand directly over the first cell of their own network.
+gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_PAGE[["height"]]) {
   content <- 49.2; step <- 4.15; colours <- gls_colours()
-  extra <- stats::setNames(ifelse(gls_blocks$context %in% shown$context[nchar(shown$lipid_label) > 20L], 4.4, 0), gls_blocks$context)
-  gap <- (width - 4 * content - sum(extra)) / 3
-  stopifnot(gap >= 1.2)
-  lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
   sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: a triangle and ".78" at 7 pt are 4.9 mm wide
-  tops <- c(stable = height - 12, sensitive = height - 12 - 6 * step - 6)
+  # label_end is where a gene label ends in its block: .8 mm in, its italic name, and geom_label's two margins.
+  networks <- unique(shown[c("context", "kind", "gene")])
+  mm <- function(label, face = "plain") msp_width_pt(label, 7, face) * 25.4 / 72
+  networks$label_end <- .8 + vapply(networks$gene, mm, 0, face = "italic") + 2 * .8
+  networks$name_width <- mapply(function(context, kind) mm(shown$lipid_label[shown$context == context & shown$kind == kind]),
+    networks$context, networks$kind)
+  networks$least <- pmax(14.9, networks$label_end + 2.3)
+  room <- sd - 5.55 / 2 - .6
+  extra <- vapply(gls_blocks$context, function(b) max(0, (networks$least + networks$name_width)[networks$context == b] - room), 0)
+  networks$name_at <- ifelse(networks$least > 14.9,
+    pmin(networks$label_end + 4.5, room + extra[networks$context] - networks$name_width), 14.9)
+  gap <- (width - 4 * content - sum(extra)) / 3
+  stopifnot("The blocks of Figure 7L stand too close together" = gap >= .9)
+  lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
+  tops <- c(stable = height - 12, sensitive = height - 12 - gls_max_links * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- lefts[[e$context[1L]]]
     e$sd <- e$left + sd + extra[[e$context[1L]]]; e$wd <- e$left + wd + extra[[e$context[1L]]]
     top <- tops[[e$kind[1L]]]
-    e$y <- top - (seq_len(nrow(e)) - 1) * step
-    e$hub <- top - 2.5 * step
+    e$hub <- top - (gls_max_links - 1) / 2 * step
+    e$y <- e$hub + ((nrow(e) + 1) / 2 - seq_len(nrow(e))) * step
+    e$first <- max(e$y)
+    network <- networks[networks$context == e$context[1L] & networks$kind == e$kind[1L], ]
+    e$fan <- e$left + network$label_end - 2.7
+    e$name_at <- e$left + network$name_at
+    e$name_width <- network$name_width
     e
   }))
+  stopifnot("A network of Figure 7L has more links than its grid has rows" = all(table(d$context, d$kind) <= gls_max_links))
   d$colour <- unname(colours[d$context])
   strong <- ifelse(abs(d$r_SD) > abs(d$r_WD), d$r_SD, d$r_WD)
   d$direction <- ifelse(strong > 0, "positive", "negative")
@@ -381,16 +402,15 @@ gls_panel_7l <- function(shown, width = 205, height = 66) {
   marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
   stopifnot("A triangle of Figure 7L points against the sign of its r" = all(points_up == (signed$r > 0)),
-    "The triangle and number of Figure 7L are wider than their cell" = 2 * half + space + digits < 5.55)
-  heads <- unique(d[c("left", "sd", "wd", "kind")]); heads$y <- tops[heads$kind] + 3.9
+    "The triangle and number of Figure 7L are wider than their cell" = 2 * half + space + digits < 5.55,
+    "A lipid name of Figure 7L runs into its SD cell" = all(d$name_at + d$name_width < d$sd - 5.55 / 2 - .5))
+  heads <- unique(d[c("left", "sd", "wd", "kind", "first")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
-  # The two row headings are written once, over the leftmost block, instead of once per block. All four
-  # blocks of a row sit on one baseline, so the heading governs the row it heads and the other three
-  # copies said nothing the reader could not already see (James, 24 December 2026: less in-panel text and
-  # less crowding). The SD and WD labels below are NOT reduced: each names the position of its own tile
-  # column, so every block needs its own pair.
+  # The two row headings are written once, over the leftmost block, because all four blocks of a row share it. The
+  # SD and WD headings are not: each names its own column of cells, so every block needs its own pair.
   heads$row_label <- ifelse(heads$left == min(heads$left), heads$label, "")
-  diet <- rbind(data.frame(x = heads$sd, y = heads$y, label = "SD"), data.frame(x = heads$wd, y = heads$y, label = "WD"))
+  diet <- rbind(data.frame(x = heads$sd, y = heads$first + 3.9, label = "SD"),
+    data.frame(x = heads$wd, y = heads$first + 3.9, label = "WD"))
   # A slice of the lobule over each column names it, in place of the four written group names. It is the cartoon of
   # Figures 5A, 5C, 6A and 6D - the same msp_lobule_wedge_zones() geometry, lying on its side with the central vein
   # at the left - so the colours name the sex, the filled zone is the one its column is about, and the other zone is
@@ -399,7 +419,7 @@ gls_panel_7l <- function(shown, width = 205, height = 66) {
   # 3.8 to 1, the proportions of the slice in 6D, but smaller than any other slice in the paper: it is a label, and
   # the band the four written names left behind has to hold it and still leave more white space over the panel than
   # the names did. The slice ends 1.3 mm above the panel's top edge, which is 5.1 pt of the gap to the row above.
-  wedge <- c(length = 13.7, width = 3.6, base = 60.6)
+  wedge <- c(length = 13.7, width = 3.6, base = height - 5.4)
   centres <- unname(lefts) + (content + extra) / 2
   stopifnot("A lobule slice of Figure 7L runs outside the column it names" =
       all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra),
@@ -424,11 +444,11 @@ gls_panel_7l <- function(shown, width = 205, height = 66) {
       length(unique(wedges$fill)) == 5L)
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
-    ggplot2::geom_segment(data = d, ggplot2::aes(left + 8, hub, xend = left + 14.4, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
+    ggplot2::geom_segment(data = d, ggplot2::aes(fan, hub, xend = name_at - .5, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
     ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5.55, height = step - .25) +
     text(data = cells, ggplot2::aes(text_x, y, label = text), colour = cells$ink, size = 7) +
     ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
-    text(data = d, ggplot2::aes(left + 14.9, y, label = lipid_label), hjust = 0, size = 7) +
+    text(data = d, ggplot2::aes(name_at, y, label = lipid_label), hjust = 0, size = 7) +
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     ggplot2::geom_polygon(data = wedges, ggplot2::aes(x, y, group = part), fill = wedges$fill) +
@@ -480,7 +500,7 @@ gls_run <- function(args = commandArgs(TRUE)) {
   # left for it and why. Its ink right edge lands on 593.003 pt, the edge the figure's right-hand panels share.
   draw(gls_panel_7k(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
     "Figure7K", msp_page_mm(GLS_7K_PAGE[["width"]]), msp_page_mm(GLS_7K_PAGE[["height"]]))
-  draw(gls_panel_7l(links$shown), "Figure7L", 205, 66)
+  draw(gls_panel_7l(links$shown), "Figure7L", GLS_7L_PAGE[["width"]], GLS_7L_PAGE[["height"]])
   draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
   draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root

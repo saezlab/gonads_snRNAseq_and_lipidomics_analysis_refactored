@@ -56,8 +56,8 @@ cf6_revised_plot_b <- function(data) {
   # (q = 0.0019 against 0.0014, and -0.68 against -1.62 log2), so trading it would flatter the panel.
   place <- data.frame(
     lipid_label = c("SM(38:1;O2(FA 18:0))", "PC(20:0_20:4)", "CoQ8", "PE(17:0_20:3)", "PE(18:0_22:1)", "PI(17:0_20:3)"),
-    x = c(-1.6, -.42, -.2, 3.3, 6.45, .25), y = c(3.92, 5.2, 6, 6.95, 7.7, 4.75), hjust = c(1, 1, 1, 1, 1, 0),
-    lead_x = c(-1.8, -.95, -.3, 1.38, 3.65, 1.78), lead_y = c(3.4, 4.93, 5.73, 6.68, 7.43, 5))
+    x = c(-1.6, -.42, -.2, 3.3, 6.45, .25), y = c(4.05, 5.3, 6.08, 6.92, 7.74, 4.85), hjust = c(1, 1, 1, 1, 1, 0),
+    lead_x = c(-1.72, -.95, -.3, 1.38, 3.65, 1.78), lead_y = c(3.22, 4.83, 5.72, 6.44, 7.26, 5.2))
   place$text <- sub("(FA", "\n(FA", place$lipid_label, fixed = TRUE)
   # These six positions were tuned against the limits this data gives, xlim 6.128 and ylim 8.094,
   # and the panel has no room left on the right: measured at 1200 dpi on 25 December 2026, the
@@ -114,8 +114,8 @@ cf6_revised_plot_b <- function(data) {
     # left step was plain at print size. 6E cannot move: cohort_panels_cf453.R draws 6B, 6C and 6E from
     # one function, so its margins belong to all three. 6F is therefore the panel that adapts, and it
     # adapts inside its own page: the left margin takes the whole 6.10 pt, which puts 6F's left rule on
-    # 6E's at 510.42. The page stays 42 x 46 mm (119 x 130 pt) and main_figure_layout.csv is untouched,
-    # so the panel is placed exactly where it was and the Illustrator link updates in place.
+    # 6E's at 510.42. The page is 119 pt wide whatever its height,
+    # so the two left rules agree wherever main_figure_layout.csv puts the row.
     #   1 mm + 6.10 pt = 3.152 mm (1 mm = 2.834646 pt).
     # The right margin is deliberately NOT reduced to close the remaining 1.60 pt. Giving that back to
     # the plot pushes the rightmost x tick label ("6"), which overhangs the axis end by about 2.5 pt,

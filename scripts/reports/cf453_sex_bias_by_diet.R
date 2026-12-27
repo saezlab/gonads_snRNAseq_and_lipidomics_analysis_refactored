@@ -395,12 +395,9 @@ sbd_zone_colours <- function() {
     "Lipids" = sbd_sex_colours())
 }
 
-# The page Figure 7G occupies: 216 x 143 pt, placed at 8.8488, 271.49, so that its ink left edge sits on
-# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share, and its ink top on 279.958, which
-# leaves the G/H row as much white above it as below it. The plot is drawn into the lower 113.121 pt, which
-# is the 130 pt page it had less the 16.879 pt the two deleted header lines took, so the plotted rectangle
-# keeps exactly the height and the measurements it had. The 29.879 pt band above the plot holds the three
-# zone cartoons that name the columns.
+# The page Figure 7G occupies, 216 x 143 pt. The plot is drawn into the lower 113.121 pt and the 29.879 pt band
+# above it holds the three zone cartoons that name the columns. main_figure_layout.csv places the page so that
+# the cartoons and the plot together have as much white above them as below.
 SBD_7G_PAGE <- c(width = 216, height = 143, plot = 113.121)
 
 # The four places a column of Figure 7G holds, as positions on its x axis: the two diets of the FCG male-biased
@@ -421,6 +418,24 @@ SBD_7G_P_AT <- .715
 SBD_7G_WEDGE <- c(length = 48, width = 12.912, top = 8.4835)
 SBD_7G_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
   colours = c(PC = "#666666", PP = "#BBBBBB"))
+
+# The zone written on each cartoon: white, at the type size Figure 5C sets on its own slices.
+SBD_7G_WEDGE_LABEL <- list(names = c("PC", "PP", "PC+PP"), size = 7)
+
+# The centre of area of a closed outline along x, where a name written on it looks centred. A slice is wider at
+# its long side than at its short one, so the middle of its extent is not the middle of the shape.
+sbd_centroid_x <- function(x, y) {
+  after <- c(seq_along(x)[-1L], 1L)
+  cross <- x * y[after] - x[after] * y
+  sum((x + x[after]) * cross) / (3 * sum(cross))
+}
+
+# Where a closed outline begins and ends along x at one height.
+sbd_outline_ends <- function(x, y, at) {
+  after <- c(seq_along(x)[-1L], 1L)
+  crosses <- (y - at) * (y[after] - at) < 0
+  range((x + (x[after] - x) * (at - y) / (y[after] - y))[crosses])
+}
 
 # Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
 # fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
@@ -453,11 +468,9 @@ sbd_facet_centres <- function(plot, width, height) {
     panel_height = unname(measured$heights[sort(unique(measured$panels$t))[1L]]))
 }
 
-# What each column of 7G measures, drawn over it in place of the two header lines it used to carry: the shape
-# Figure 5C sets under its own x axis, in 5C's two greys (James, 27 December 2026: "from left to right i want,
-# in the style of the grey 5C x axis cartoon: 1) PC dark grey 2) PP light grey 3) PC dark grey and PP light
-# grey fused together to signify a whole lobule"). No sex and no name: the cartoon says which part of the
-# lobule the column counts, and nothing else. The three shapes are the three pieces of ONE slice - the
+# What each column of 7G measures, drawn over it: the shape Figure 5C sets under its own x axis, in
+# 5C's two greys, with the zone written on it in white. No sex: the cartoon says which part of the lobule the
+# column counts, and nothing else. The three shapes are the three pieces of ONE slice - the
 # pericentral wedge, the periportal ring, and both together - so the third really is the first two fused,
 # and the first two are the sizes they are because that is how much of a lobule each zone is.
 sbd_7g_wedges <- function(centres, panel_width) {
@@ -479,6 +492,16 @@ sbd_7g_wedges <- function(centres, panel_width) {
     grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - mean(span), top, len, wide, shape$colours,
       towards = "right", long_side = "top", boundary = shape$boundary, short = shape$short,
       zones = drawn, labels = rep(NA_character_, length(drawn)))))
+    # With both zones the periportal piece is the whole slice, so its outline is the one the name is centred on.
+    outline <- piece[piece$zone == if (length(drawn) == 2L) "PP" else drawn, ]
+    label <- SBD_7G_WEDGE_LABEL$names[index]; size <- SBD_7G_WEDGE_LABEL$size
+    at <- centres[index] - mean(span) + sbd_centroid_x(outline$x, outline$y)
+    # The name has to stay inside both slanted ends of its cartoon, at the foot and at the head of its capitals.
+    ends <- vapply(wide / 2 + c(-.358, .358) * size, function(y) sbd_outline_ends(outline$x, outline$y, y), numeric(2L))
+    reach <- sbd_centroid_x(outline$x, outline$y) + c(-.5, .5) * msp_width_pt(label, size)
+    stopifnot("A zone name of Figure 7G runs over the edge of its cartoon" =
+      reach[1L] > max(ends[1L, ]) + 1 && reach[2L] < min(ends[2L, ]) - 1)
+    grobs <- c(grobs, list(msp_page_text(label, at, top + wide / 2 + .358 * size, size, "white", hjust = .5)))
   }
   grobs
 }
@@ -707,6 +730,10 @@ sbd_panel_7j <- function(result, gene = "Cers6") {
     msp_theme() + msp_box_format(colours) + msp_markdown_titles("y")
 }
 
+# The pages of Figures 7I and 7J in points; GLS_7K_PAGE in cf453_gene_lipid_stability.R is the third of their row.
+SBD_7I_PAGE <- c(width = 140, height = 120)
+SBD_7J_PAGE <- c(width = 128, height = 120)
+
 sbd_run <- function(args = commandArgs(TRUE)) {
   validate <- identical(args, "--validate-only")
   if (!validate && (length(args) != 1L || !grepl("^--output=.+$", args))) stop("Usage: --output=FRESH_DIR | --validate-only", call. = FALSE)
@@ -720,30 +747,16 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 216 x 143 pt since 27 December 2026 (SBD_7G_PAGE), placed at 8.8488, 271.49. It was 232 x 130 pt at
-  # 13.039, 299.5314: it lost 16 pt of width and moved 4.1902 pt further left, Figure 7H took 17 pt of
-  # that and the gutter between them took the remaining 3.2 pt, 7H's right edge did not move, the page grew
-  # upwards into the band that now carries the three zone cartoons, and the left edge went out to put
-  # the panel's ink on 14.4108 pt with the rest of the figure's left column. The plotted rectangle grew
-  # from 75.552 to 85.341 pt in the same pass, when the x axis gave up its SD and WD tick labels to the
-  # key below it; the band of cartoons is paid for by the two deleted header lines and by the 10 per cent
-  # the panel came down, not by the plot.
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"),
     msp_page_mm(SBD_7G_PAGE[["width"]]), msp_page_mm(SBD_7G_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
-  # The middle row of Figure 7 runs from 8.8483 to 598.567 pt: 140 + 128 + 299 pt of page. 7J went from 110
-  # to 128 pt and 7K from 266 to 299 on 27 December 2026 (James: "make 7J-K a bit wider to reduce the white
-  # space between 7I+J and J+K"); the width came out of the white between the panels and not off either end -
-  # 7I's ink still sits on 14.4103 and 7K's on the 593.003 the figure's right-hand panels share. The two
-  # widths are the ones that leave 22.12 pt of white on each side of 7J, measured ink to ink as the eye sees
-  # it, which is the 22.13 pt the G/H row above leaves between 7G and 7H. The pages are therefore not evenly
-  # spaced - their left and right margins differ - and the layout file carries the positions that make the
-  # white even. 7I keeps the page it had, because the row is measured from its left edge.
+  # The middle row of Figure 7 holds 7I, 7J and 7K, whose drawn content is equally tall. The three pages carry
+  # different margins, so main_figure_layout.csv places them from their ink, with even white between them.
   manuscript_panel_graphics(sbd_panel_7i(result), file.path(output, "panels/Figure7I"),
-    msp_page_mm(140), msp_page_mm(130))
+    msp_page_mm(SBD_7I_PAGE[["width"]]), msp_page_mm(SBD_7I_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_7j(result), file.path(output, "panels/Figure7J"),
-    msp_page_mm(128), msp_page_mm(130))
+    msp_page_mm(SBD_7J_PAGE[["width"]]), msp_page_mm(SBD_7J_PAGE[["height"]]))
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
   # repository root so the promoted manifest does not carry this checkout's location (22 Dec 2026).
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),

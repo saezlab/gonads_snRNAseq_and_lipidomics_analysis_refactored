@@ -76,13 +76,9 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(staged, "source_data"))
 
   manifest <- rbind(
-    cf6_revised_export("Figure7F", cf6_revised_plot_b(b), b, "lipids", 42, 46, staged),
-    # 126 x 56 mm (357 x 158 pt) since 27 December 2026, up from 120 mm (James: "7G slightly narrower, 7H
-    # wider"). Figure 7G gave up 20 pt of its right edge; 17 of them are added to this panel's left edge and
-    # the other 3 widen the gutter between the two from 10.659 to 13.659 pt, the figure's own 13.756 pt to
-    # within a tenth of a point. The right edge the figure's panels share does not move, and the panel is
-    # redrawn at the wider page rather than scaled to it.
-    cf6_revised_export("Figure7H", cf6_revised_plot_c(c), c, "anchors", 126, 56, staged),
+    cf6_revised_export("Figure7F", cf6_revised_plot_b(b), b, "lipids", 42, msp_page_mm(113), staged),
+    # 354 x 158 pt: 7H ends on the right edge the figure's panels share, and its width sets the white beside 7G.
+    cf6_revised_export("Figure7H", cf6_revised_plot_c(c), c, "anchors", msp_page_mm(354), msp_page_mm(158), staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_reference_6j(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
