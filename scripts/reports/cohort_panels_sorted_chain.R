@@ -111,41 +111,70 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     chain_species_sex_within_zone = species)
 }
 
-# One curve for each zone, in the four colours of the zonation panels: dark for pericentral and light for
-# periportal, red where the species of a chain length are higher in females and blue where they are higher
-# in males.
+# The N-acyl length of the set the knockdown experiments test Cers6 on: the "C16:0 N-acyl sphingolipids"
+# of ekd_tests() in scripts/core/validation_enzyme_kd.R, which selects n_acyl_chain == "16:0" and takes
+# every other N-acyl-resolved sphingolipid as its reference. That is one chain length, not a range, and
+# it is drawn as one: this axis resolves a species to its N-acyl carbons alone, so C16 is the unit the
+# prespecified set maps onto and the panel emphasises exactly it.
+SORTED_CHAIN_CERS6_CARBONS <- 16L
+# How much of a colour the de-emphasised marks keep. Blended solid against white rather than drawn with
+# an alpha, so that nothing on the page is transparent and two curves crossing do not darken each other.
+# It is asserted below that the de-emphasised pericentral tone is still darker than the emphasised
+# periportal one, so that the pericentral curve is the darker of the two everywhere on the page: fading
+# further would break the zone encoding, and the rest of the de-emphasis is carried by the mark size.
+SORTED_CHAIN_CONTEXT_KEEP <- .65
+sorted_chain_context <- function(colour, keep = SORTED_CHAIN_CONTEXT_KEEP) {
+  grDevices::rgb(t(keep * grDevices::col2rgb(colour) + (1 - keep) * 255), maxColorValue = 255)
+}
+
+# One curve for each zone, in the zone half of the encoding Figures 6G and 6H use: dark for pericentral
+# and light for periportal. Each curve and its own points are one colour. They carried the red or the blue
+# of a sex until 27 December 2026, which the axis contradicts: the value plotted is already male minus
+# female, so a single point has no sex of its own. Which sex a chain length favours is the side of the
+# dashed zero line it falls on, and that is the only place the panel says it.
+#
+# The chain length Cers6 makes is drawn at full strength and at a larger mark; every other length, and
+# every connecting line, is de-emphasised, because no segment of a line lies inside a single chain length.
+# Emphasis is therefore carried by size as well as by tone: tone alone would put a de-emphasised
+# pericentral mark at the lightness of an emphasised periportal one and make the two zones ambiguous.
+# Nothing is dropped or clipped - the whole axis is still drawn and both curves can be followed across it.
+#
+# The panel writes no key. The two zones are named in the legend, as the sexes of 6G are.
 sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   result <- sorted_chain_axis(path, fcg_axis)
-  palette <- get_color_palette("zonation_gonad")
   d <- result$chain_axis
   d$zone <- factor(d$zone, levels = c("PC", "PP"))
-  d$colour <- unname(palette[paste0(ifelse(d$median_t > 0, "T", "O"), d$zone)])
   line <- c(PC = "grey25", PP = "grey62")
-  named <- data.frame(C = c(16, 22), label = c("C16", "C22"),
-    y = c(min(d$median_t[d$C == 16]) - 1.5, max(d$median_t[d$C == 22]) + 1.5))
+  context <- stats::setNames(sorted_chain_context(line), names(line))
+  d$emphasised <- d$C == SORTED_CHAIN_CERS6_CARBONS
+  d$colour <- ifelse(d$emphasised, line[as.character(d$zone)], context[as.character(d$zone)])
+  d$size <- ifelse(d$emphasised, 2.5, 1.1)
   # The enzyme of the panel beside this one, named under the chain length it makes, so that the two
   # panels are read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal
-  # males in both zones (6H), and the C16 species are lower in males in both zones here.
-  enzyme <- data.frame(C = 16, y = named$y[named$C == 16] - 1.5, label = "Cers6")
-  range <- c(-11.5, 9)
-  stopifnot("A value or label of Figure 6I is outside its axis" =
-    min(d$median_t, named$y, enzyme$y) > range[1L] + .5 && max(d$median_t, named$y) < range[2L] - .5)
+  # males in both zones (6H), and the C16 species are lower in males in both zones here. It is set
+  # bold italic and black, as Figure 6G sets the same name and Figure 6H sets it in its axis title.
+  enzyme <- data.frame(C = SORTED_CHAIN_CERS6_CARBONS, y = min(d$median_t[d$emphasised]) - 1.6, label = "Cers6")
+  range <- c(-10.5, 7.5)
+  grey <- function(x) grDevices::col2rgb(x)[1L, ]
+  stopifnot("Figure 6I no longer draws the chain length Cers6 makes" = sum(d$emphasised) == 2L,
+    "Figure 6I's de-emphasised pericentral curve is no longer darker than its periportal one" =
+      grey(context[["PC"]]) < grey(line[["PP"]]) && grey(context[["PC"]]) < grey(context[["PP"]]),
+    "A value or label of Figure 6I is outside its axis" =
+      min(d$median_t, enzyme$y) > range[1L] + .5 && max(d$median_t) < range[2L] - .5)
   plot <- ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
-    ggplot2::geom_line(ggplot2::aes(group = zone, colour = unname(line[as.character(zone)])), linewidth = .3) +
-    ggplot2::geom_point(ggplot2::aes(colour = colour), shape = 16, size = 1.5) +
-    ggplot2::geom_text(data = named, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt", fontface = "bold",
-      family = manuscript_panel_font) +
+    ggplot2::geom_line(ggplot2::aes(group = zone, colour = unname(context[as.character(zone)])), linewidth = .3) +
+    ggplot2::geom_point(ggplot2::aes(colour = colour, size = size), shape = 16) +
     ggplot2::geom_text(data = enzyme, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt",
       fontface = "bold.italic", family = manuscript_panel_font) +
-    ggplot2::annotate("text", x = 26.8, y = c(7.9, 6.2), hjust = 1, size = 7, size.unit = "pt", family = manuscript_panel_font,
-      colour = unname(line), label = c("pericentral", "periportal")) +
-    ggplot2::scale_colour_identity() +
+    ggplot2::scale_colour_identity() + ggplot2::scale_size_identity() +
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
     ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female** (median t)") +
-    msp_theme(7) + msp_markdown_titles(c("x", "y"))
+    # The row's own type size: 6G and 6H set msp_theme() too, which is 8 pt titles and 6.4 pt ticks.
+    # At 7 pt this panel's ticks fell to 5.6 pt, under the first submission's 6-6.4 pt band.
+    msp_theme() + msp_markdown_titles(c("x", "y"))
   message(sprintf("6I: C16 median t %.2f pericentral, %.2f periportal; C22 %.2f, %.2f",
     d$median_t[d$zone == "PC" & d$C == 16], d$median_t[d$zone == "PP" & d$C == 16],
     d$median_t[d$zone == "PC" & d$C == 22], d$median_t[d$zone == "PP" & d$C == 22]))

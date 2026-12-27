@@ -11,8 +11,10 @@
 # inside ovary-bearing mice (x) and inside testis-bearing mice (y), which are the axes of Figure 6A.
 # Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes that are zonated
 # in one gonadal sex and not the other. Everything else is the grey ground and is drawn behind
-# them. The page writes no key: 6H stands beside it in the same row and draws the same four
-# colours against named sexes and named zones, so the colours are read off it directly.
+# them. The page writes no key: 6H stands beside it in the same row and fills its four boxes in the
+# same four colours, over named sexes and named zones, so the colours are read off it directly. One
+# rule runs across the whole row: the hue is the gonadal sex, red for female and blue for male, and
+# the lightness is the end of the lobule, dark for pericentral and light for periportal.
 #
 # Nothing is fitted here. Every value is read at run time from the saved release tables of Workflows
 # 26 and 05, so a change to the enzyme panel reaches this page without an edit here. No count or
@@ -215,8 +217,9 @@ epz_panel <- function(d, square) {
     "A gene name of Figure 6G runs off the frame" =
       all(left > -EPZ_FRAME & left + span < EPZ_FRAME & abs(place$label_y) < EPZ_FRAME))
   # No key is written on this page. Figure 6H stands immediately to its right in the same row and
-  # draws the same four colours over named sexes and named zones; the position of a coloured marker
-  # on these axes says the same thing its colour does, so a second key here would only repeat it.
+  # fills its four boxes in these same four colours over named sexes and named zones; the position of
+  # a coloured marker on these axes says the same thing its colour does, so a second key here would
+  # only repeat it.
   ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     # The identity line is the panel's question: an enzyme on it is zonated the same way in both
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.

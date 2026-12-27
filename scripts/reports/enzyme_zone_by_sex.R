@@ -71,13 +71,16 @@ ezs_analysis <- function(paths) {
 }
 
 # Four columns on one pair of axes, one point per mouse, grouped by gonadal sex with the zone varying
-# inside each group. The boxes are grey and the colour is carried by the column names instead, so the
-# four sex-and-zone classes of Figure 6G are keyed here, in words, for the whole bottom row; both lines
-# of a name take its class colour, because the name as a whole is what the colour stands for.
+# inside each group. Each box is filled in its own sex-and-zone colour, the four colours Figure 6G
+# draws over the same two questions, so the bottom row speaks one language throughout: red is female
+# and blue is male, dark is pericentral and light is periportal. The fills make this panel the row's
+# key, which is why 6G and 6I write none. The column names are set in black, sex first and zone
+# second, the wording the Figure 7 zonation cartoon uses; the colour is in the box above each name,
+# so setting the name in it as well would only say the same thing twice.
+# The mice are drawn with a white rim, so that one point style reads on a dark fill and on a light one.
 # The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone. Those
 # comparisons run across the grouping (columns 1 and 3, columns 2 and 4), so the two brackets are
 # drawn at different heights.
-EZS_BOX_GREY <- "#CECECE"  # the grey of the unclassified ground of Figure 6G
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
 EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
@@ -92,7 +95,12 @@ ezs_panel <- function(result, gene = "Cers6") {
   # This panel keys 6G's four classes, so a colour that no longer appears there fails here.
   src <- paste(readLines(EZS_SOURCE_6G, warn = FALSE), collapse = "\n")
   stopifnot("A column colour of Figure 6H is not one Figure 6G draws" =
-    all(vapply(columns$colour, grepl, logical(1L), x = src, fixed = TRUE)))
+    all(vapply(columns$colour, grepl, logical(1L), x = src, fixed = TRUE)),
+    # The column name is the label as drawn, so it is asserted to name its own sex first and its own
+    # zone second, the order Figure 7's zonation cartoon writes them in.
+    "A column name of Figure 6H does not put its sex before its zone" =
+      identical(columns$key, paste(toupper(substr(columns$sex, 1L, 1L)),
+        c(pericentral = "PC", periportal = "PP")[columns$zone])))
   points <- do.call(rbind, lapply(seq_len(nrow(columns)), function(i) {
     rows <- d[d$gonadal_sex == columns$sex[i], ]
     data.frame(key = columns$key[i], mouse = rows$mouse, value = rows[[columns$zone[i]]])
@@ -114,22 +122,22 @@ ezs_panel <- function(result, gene = "Cers6") {
   path <- do.call(rbind, lapply(seq_len(nrow(tests)), function(i) data.frame(bracket = i,
     x = c(tests$from[i], tests$from[i], tests$to[i], tests$to[i]),
     y = tests$y[i] + c(-drop, 0, 0, -drop))))
-  labels <- stats::setNames(sprintf("<span style='color:%s'>%s<br>%s</span>", columns$colour,
-    sub("^. ", "", columns$key), substr(columns$key, 1L, 1L)), columns$key)
+  fills <- stats::setNames(columns$colour, columns$key)
   ggplot2::ggplot(points, ggplot2::aes(key, value)) +
-    ggplot2::geom_boxplot(fill = EZS_BOX_GREY, colour = "black", width = .55, outlier.shape = NA,
+    ggplot2::geom_boxplot(ggplot2::aes(fill = key), colour = "black", width = .55, outlier.shape = NA,
       linewidth = .2, median.linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 16, size = .9) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 21,
+      size = 1.2, stroke = .2, fill = "black", colour = "white") +
     ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = bracket), inherit.aes = FALSE, linewidth = .2) +
     ggplot2::geom_text(data = data.frame(x = (tests$from + tests$to) / 2, y = tests$y, label = tests$label),
       ggplot2::aes(x, y, label = label), inherit.aes = FALSE, family = manuscript_panel_font,
       size = 7, size.unit = "pt", vjust = -.35) +
-    ggplot2::scale_x_discrete(labels = labels) +
+    ggplot2::scale_fill_manual(values = fills, guide = "none") +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::coord_cartesian(ylim = c(bottom - .05 * span, top + .40 * span), clip = "off") +
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(scaled, SD)", gene)) +
     msp_theme() + msp_markdown_titles("y") +
-    ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, lineheight = 1.05, halign = .5,
+    ggplot2::theme(axis.text.x = ggplot2::element_text(size = 7, colour = "black",
       margin = ggplot2::margin(t = .6, unit = "mm")))
 }
 
