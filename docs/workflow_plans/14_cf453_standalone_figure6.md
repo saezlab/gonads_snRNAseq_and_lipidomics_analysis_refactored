@@ -245,8 +245,10 @@ update audit. These new counts replace no historical records.
 
 The default inputs `current_wdsd_zonation` and `wdsd_hepatocytes` now hold the hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The pseudobulks built on the earlier scANVI labels were
-removed from the repository on 27 December 2026. The historical Workflows 05b, 12 and 13 now read the default
-whole-hepatocyte export, so a rerun of them no longer reproduces their frozen results exactly.
+removed from the repository on 27 December 2026, and the historical Workflows 05b, 12 and 13 now read the default
+whole-hepatocyte export instead. **Their archived outputs under `miscellaneous/comparisons/wdsd_network_comparison/`
+can therefore no longer be reproduced bit-exactly.** Those outputs are a frozen comparison against the original zone
+definition; nothing current reads them, and no manuscript figure or table depends on them.
 
 ## Lipid class harmonisation (18 December 2026)
 

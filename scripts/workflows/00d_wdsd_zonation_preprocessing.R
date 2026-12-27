@@ -10,7 +10,7 @@
 #   - zonation_score_marker_detection.csv
 #   - zonation_score_per_nucleus.csv.gz
 #
-# Upstream. Jusung Lee's scripts in scripts/core/cf453_scanvi_labels/ take the
+# Upstream. J. Lee's scripts in scripts/core/cf453_scanvi_labels/ take the
 # STARsolo counts of the two sequencing runs to the per-nucleus labels in
 # cell_metadata.csv (added 2026-12-15, code unchanged):
 #   00  count, gene and mitochondrial-percentage filters per sample
