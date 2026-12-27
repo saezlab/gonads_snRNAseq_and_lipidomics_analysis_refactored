@@ -796,8 +796,8 @@ mouse roster used by [Workflow 03](03_fcg_lipidomic_analysis.md).
 
 | Filename under `--input` | Override | Published effects |
 | --- | --- | --- |
-| `journal.pbio.3000870.s024.xlsx` | `--sex-effects` | Men relative to women for 563 measures shared by AusDiab and Busselton. The estimates adjust for age, BMI, total cholesterol, HDL-C and triglycerides. The panels use AusDiab. Table S3b also keeps the Busselton and meta-analysis point estimates. [S5 Table](https://doi.org/10.1371/journal.pbio.3000870.s024) |
-| `journal.pbio.3000870.s037.xlsx` | `--figure-data` | Sheet `Fig 6` gives post- versus pre-menopause for women aged 40–60. The model adjusts for age, BMI, smoking and diabetes. Beyene excluded hormone replacement therapy users and uncertain menopausal status. Sheets `Fig 1B`, `Fig 1C` and `Fig 1D` independently confirm 562 AusDiab effects from S5. [S1 Data](https://doi.org/10.1371/journal.pbio.3000870.s037) |
+| `journal.pbio.3000870.s024.xlsx` | `--sex-effects` | Men relative to women for the 563 measures shared by AusDiab and Busselton. Read only for PC(28:0), the one AusDiab species the `Fig 1B-D` sheets omit, and as a check that those sheets carry the same AusDiab numbers. The Busselton and meta-analysis columns are not read, and Table S3b no longer keeps them (27 December 2026). [S5 Table](https://doi.org/10.1371/journal.pbio.3000870.s024) |
+| `journal.pbio.3000870.s037.xlsx` | `--figure-data` | Sheet `Fig 6` gives post- versus pre-menopause for women aged 40–60. The model adjusts for age, BMI, smoking and diabetes. Beyene excluded hormone replacement therapy users and uncertain menopausal status. Sheets `Fig 1B`, `Fig 1C` and `Fig 1D` give the AusDiab sex effects for all 746 species; since 27 December 2026 they are the source of the sex column, not a check on it, and 562 of them are confirmed against S5. The estimates adjust for age, BMI, total cholesterol, HDL-C and triglycerides. [S1 Data](https://doi.org/10.1371/journal.pbio.3000870.s037) |
 
 ```sh
 input=results/runs/beyene_2020
@@ -826,8 +826,8 @@ lipids in mice and plasma lipids in humans.
 
 | Panel | Plotted values |
 | --- | --- |
-| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. Tinted rows are the classes that move in at least two of the three columns: Cer, HexCer, SM, TG and PI (`Figure1J_class_tests.csv`). |
-| S2F | Mouse versus human species-level sex and menopause scatterplots, the 36 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 21 classes with each class's matched count and direction-agreement percentage. |
+| 1J | One row per lipid class, every matched species a point, for the mouse sex effect and both human contrasts. Rows follow the Workflow 03 class enrichment score. All three columns are tested with the same decoupleR univariate linear model, BH within the column (27 December 2026; the two human columns were an exact binomial sign test before). Tinted rows are the classes that move in at least two of the three columns: HexCer, SM, TG, PI and PE (`Figure1J_class_tests.csv`). |
+| S2F | Mouse versus human species-level sex and menopause scatterplots, the 38 sphingolipids with one total double bond, and back-transformed mean log2 effects over matches within each of 22 classes with each class's matched count and direction-agreement percentage. |
 
 20 December 2026: the mouse-against-human-menopause scatter was dropped from
 Figure 1, the class panel took its letter, and the class panel was redrawn in
@@ -837,7 +837,7 @@ James's Spearman p-value methods, AS 89 for S2F's untied ranks.
 
 The matched sphingolipids of this comparison are drawn as
 [Figure 3A](../../results/current_panels.md#fig3a), not by `--cohort=plasma`:
-the 58 matched sphingolipid compositions as one point each, placed by N-acyl
+the 70 matched sphingolipid compositions as one point each, placed by N-acyl
 carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds
 more than one and shaded bands at mouse C22 and human C24. The page is drawn
 from `TableS3b_human_plasma_lipidome_comparison.csv` by
@@ -848,32 +848,35 @@ workflow's own `plasma_sphingolipid_panel()`.
 Figure 3A covers every sphingolipid class in the matched table - Cer, SM,
 HexCer, Hex2Cer, Hex3Cer and GM3 - rather than sphingomyelin alone. They share
 the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
-its own left 21 compositions spread over 11 bins, one to three a bin. Pooling
+its own left 26 compositions spread over 11 bins, one to three a bin. Pooling
 does not create the chain-length trend: its sign is the same within each class
 taken alone (Spearman rho of the mouse log2 effect against N-acyl carbons,
-Cer +0.22 over 24, SM +0.27 over 21, HexCer +0.53 over 7). Nor does it move
-the bands - the mouse maximum is still C22 and the human maximum still C24 -
-but mouse C22 now rests on 8 compositions rather than 3 and human C24 on 11
-rather than 2. The chain range runs to C28 because only ceramides are measured
+Cer +0.26 over 31, SM +0.15 over 26, HexCer +0.53 over 7). The highlighted bins
+are unchanged and both are still positive; mouse C22 now rests on 10
+compositions rather than 3 and human C24 on 12 rather than 2. On the
+AusDiab-only match of 27 December 2026 C22 is no longer the largest mouse bin -
+C21 reaches +0.81 on three compositions against C22's +0.55 on ten - so C22 is
+the highest bin that rests on more than a handful. The human maximum is still
+C24. The chain range runs to C28 because only ceramides are measured
 beyond C25.
 
 Figure 1J shows Figure 1D's classes, read from the Workflow 03 enrichment CSV
 that Figure 1D itself reads, ordered by the mean mouse effect with the most
 female-biased class at the top. Ether species are lumped back into PC, PE, LPC and
 LPE, where `harmonised_lipid_class()` and Figure 1D already count them; the
-Beyene matching splits them out by headgroup. Of the 270 matches, 264 fall in
-14 of Figure 1D's 20 classes. The remaining 6 are in GM3, Hex2Cer and Hex3Cer,
-which are below `lipid_class_min_species` and so absent from Figure 1D; they
-are dropped rather than folded into HexCer, which would make the HexCer row
-mean something Figure 1D's does not. Six of Figure 1D's classes have no human
-match and are not drawn.
+Beyene matching splits them out by headgroup. Of the 305 matches, 294 fall in
+14 of Figure 1D's 20 classes. Of the remaining 11, 6 are in GM3, Hex2Cer and
+Hex3Cer, which are below `lipid_class_min_species` and so absent from Figure 1D,
+and 5 are TG O-, which the AusDiab-only match added; all are dropped rather than
+folded into HexCer or TG, which would make those rows mean something Figure 1D's
+do not. Six of Figure 1D's classes have no human match and are not drawn.
 
-The verified replay reproduces all 270 Table S3b rows from James's source and
+The verified replay reproduces all 305 Table S3b rows from James's source and
 matches all 1,069 released mouse log2 effects exactly (maximum log2
 difference 0; before the 22 December 2026 deduplication it was 1,254 features
 within `1.3e-14`). Figure S2F
-reproduces the displayed Spearman ρ of 0.15 and 54% sign agreement for the
-menopause comparison.
+reproduces the displayed Spearman ρ of 0.18 and 55% sign agreement for the
+menopause comparison (0.15 and 54% on the both-cohort match).
 The run exports `supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`
 under section 01, a set of graphics and plotted CSVs per panel, and the FCG
 roster and matching audit with S2F. `panel_inputs.csv` links the input files

@@ -26,9 +26,10 @@
 # PROVENANCE.md. Two published human contrasts, both % difference of log10
 # concentration converted here to log2 ratios, log2(1 + %/100):
 #  1. Sex: men relative to women, AusDiab n = 10,339, adjusted for age, BMI,
-#     total cholesterol, HDL-C and triglycerides (S5 Table, AusDiab columns;
-#     the 563 species measured in both AusDiab and Busselton). Positive = higher
-#     in men. The supplement gives no lipoprotein-unadjusted per-species sex
+#     total cholesterol, HDL-C and triglycerides (S1 Data, sheets "Fig 1B",
+#     "Fig 1C" and "Fig 1D", the 746 AusDiab species, plus PC(28:0) from the S5
+#     Table's AusDiab columns: 747 in all). Positive = higher in men. Busselton
+#     was dropped entirely on 2026-12-27, filter included. The supplement gives no lipoprotein-unadjusted per-species sex
 #     estimates (the age + BMI model of the Methods is not tabulated).
 #  2. Menopause: post- relative to pre-menopausal women aged 40-60 y
 #     (n = 1,920; HRT users and women unsure of status excluded), adjusted for
@@ -36,7 +37,7 @@
 #     "Fig 6", columns "Women 40-60 years old"). Positive = higher after
 #     menopause; compared with the same mouse Testes - Ovaries effect, i.e. the
 #     ovarian-hormone-deprived (male) gonadal state taken as the analogue of
-#     post-menopause. Restricted to the same 563 species.
+#     post-menopause. The same 747 species.
 # Matching (as Fig. S2C): class + sum composition (LIPID MAPS shorthand). Beyene
 # names -> sum composition: d18:1 etc. sphingoid bases -> ;O2 (+1 for "(OH)"
 # fatty acid), dhCer -> Cer, Sulfatide -> SHexCer, 15-MHDA (methyl-branched
@@ -137,26 +138,37 @@ fcg_sp_mat_s1l <- rowsum(raw_s1l[ok_s1l, ], factor(fcg_names_s1l$sum_comp[ok_s1l
 fcg_sp_s1l <- fcg_limma_s1l(fcg_sp_mat_s1l) %>%
   mutate(n_fcg_features = as.integer(table(fcg_names_s1l$sum_comp[ok_s1l])[key]))
 
-## ---- Beyene et al. 2020 ----
+## ---- Beyene et al. 2020 (AusDiab only since 2026-12-27) ----
+# The human side used to be the 563 species of the S5 Table, i.e. the ones measured in BOTH published
+# cohorts, with Busselton and the meta-analysis carried along as sensitivity columns. AusDiab is now the
+# only cohort, so the species set is every one AusDiab measured: the 746 of the S1 Data sheets behind
+# Beyene's Fig. 1B-D, plus PC(28:0), which those sheets omit and the S5 Table's AusDiab columns carry.
+f1_s1l <- bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(s) {
+  x <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"),
+                                        sheet = s, col_names = FALSE))
+  stopifnot(x[[2]][2] == "Lipid species", grepl("men relative to women", x[[3]][2]), x[[6]][2] == "p-value")
+  x[-(1:2), ] %>% transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6),
+                            sex_q = as.numeric(...7))
+}))
+stopifnot(nrow(f1_s1l) == 746, !anyNA(f1_s1l$sex_pct), !anyDuplicated(f1_s1l$beyene_name))
 s5_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s024.xlsx"), skip = 2, col_names = FALSE))
-stopifnot(s5_s1l[[2]][1] == "Lipid species", grepl("men relative to women", s5_s1l[[3]][1]),
-          grepl("men relative to women", s5_s1l[[8]][1]), grepl("men relative to women", s5_s1l[[13]][1]))
+stopifnot(s5_s1l[[2]][1] == "Lipid species", grepl("men relative to women", s5_s1l[[3]][1]))
 s5_s1l <- s5_s1l[-1, ] %>%
-  transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6), sex_q = as.numeric(...7),
-            sex_bhs_pct = as.numeric(...8), sex_meta_pct = as.numeric(...13))
+  transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6), sex_q = as.numeric(...7))
 stopifnot(nrow(s5_s1l) == 563, !anyNA(s5_s1l$sex_pct))
+# The S5 Table's AusDiab columns are the Fig. 1 (S1 Data) estimates for the 562 species both carry.
+m_s1l <- match(s5_s1l$beyene_name, f1_s1l$beyene_name)
+stopifnot(sum(!is.na(m_s1l)) == 562,
+          max(abs(s5_s1l$sex_pct[!is.na(m_s1l)] - f1_s1l$sex_pct[m_s1l[!is.na(m_s1l)]])) < 1e-8,
+          identical(s5_s1l$beyene_name[is.na(m_s1l)], "PC(28:0)"))
+s5_s1l <- bind_rows(f1_s1l, s5_s1l[is.na(m_s1l), ])
+stopifnot(nrow(s5_s1l) == 747, !anyDuplicated(s5_s1l$beyene_name))
 f6_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = "Fig 6", col_names = FALSE))
 stopifnot(f6_s1l[[8]][2] == "(Women 40-60 years old)", grepl("post relative to pre", f6_s1l[[8]][3]),
           f6_s1l[[2]][3] == "Lipid species")
 f6_s1l <- f6_s1l[-(1:3), ] %>%
   transmute(beyene_name = ...2, meno_pct = as.numeric(...8), meno_p = as.numeric(...11), meno_q = as.numeric(...12))
 stopifnot(nrow(f6_s1l) == 747, all(s5_s1l$beyene_name %in% f6_s1l$beyene_name))
-# S5 AusDiab estimates are the Fig. 1 (S1 Data) estimates
-f1_s1l <- bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(s)
-  suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = s, skip = 1))[, 2:3] %>%
-    setNames(c("beyene_name", "pct"))))
-m_s1l <- match(s5_s1l$beyene_name, f1_s1l$beyene_name)
-stopifnot(sum(!is.na(m_s1l)) == 562, max(abs(s5_s1l$sex_pct[!is.na(m_s1l)] - f1_s1l$pct[m_s1l[!is.na(m_s1l)]])) < 1e-8)
 
 bey_part_s1l <- function(comp) { # one Beyene name (no "/" composite) -> FCG-style sum composition
   x <- trimws(comp)
@@ -201,7 +213,6 @@ bey_sc_s1l <- bey_s1l %>% filter(!is.na(sum_comp)) %>%
   summarise(beyene_names = paste(beyene_name, collapse = "; "), n_beyene = n(),
             sex_log2 = mean(sex_l2), meno_log2 = mean(meno_l2),
             sex_p = ifelse(n() == 1, sex_p, NA_real_), meno_p = ifelse(n() == 1, meno_p, NA_real_),
-            sex_bhs_log2 = mean(log2(1 + sex_bhs_pct / 100)), sex_meta_log2 = mean(log2(1 + sex_meta_pct / 100)),
             .groups = "drop")
 
 ## ---- matched table (Table S3, file TableS3b) ----
@@ -211,7 +222,6 @@ tab_s1l <- inner_join(fcg_sp_s1l, bey_sc_s1l, by = "key") %>%
             beyene_names, n_beyene,
             human_sex_log2 = sex_log2, human_sex_pct = 100 * (2^sex_log2 - 1), human_sex_p = sex_p,
             human_meno_log2 = meno_log2, human_meno_pct = 100 * (2^meno_log2 - 1), human_meno_p = meno_p,
-            human_sex_busselton_log2 = sex_bhs_log2, human_sex_meta_log2 = sex_meta_log2,
             agree_sex = sign(fcg_log2FC) == sign(human_sex_log2),
             agree_meno = sign(fcg_log2FC) == sign(human_meno_log2)) %>%
   arrange(class, lipid)
@@ -229,13 +239,11 @@ stat_s1l <- bind_rows(lapply(names(cmp_s1l), function(k) {
              r = cor(tab_s1l$fcg_log2FC, y), agree_pct = 100 * mean(a), p_binom = bt$p.value)
 }))
 print(stat_s1l, digits = 3)
-# sensitivity: one-to-one matches only; Busselton and meta-analysed sex effects
+# sensitivity: one-to-one matches only
 one_s1l <- filter(tab_s1l, n_fcg_features == 1, n_beyene == 1)
 cat("one-to-one only: n =", nrow(one_s1l),
     "| rho sex =", round(cor(one_s1l$fcg_log2FC, one_s1l$human_sex_log2, method = "spearman"), 3),
     "| rho meno =", round(cor(one_s1l$fcg_log2FC, one_s1l$human_meno_log2, method = "spearman"), 3), "\n")
-cat("rho sex Busselton =", round(cor(tab_s1l$fcg_log2FC, tab_s1l$human_sex_busselton_log2, method = "spearman"), 3),
-    "| meta =", round(cor(tab_s1l$fcg_log2FC, tab_s1l$human_sex_meta_log2, method = "spearman"), 3), "\n")
 
 cls_s1l <- tab_s1l %>% group_by(class) %>%
   summarise(n = n(), fcg_pct = 100 * (2^mean(fcg_log2FC) - 1),

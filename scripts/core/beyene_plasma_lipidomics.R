@@ -27,38 +27,55 @@ beyene_species_key <- function(name) {
   if (length(keys) == 1L) keys else NA_character_
 }
 
+# AusDiab only since 27 December 2026. Until then the human side was the 563 species the S5 Table
+# reports for BOTH published cohorts, and Busselton and the meta-analysis rode along as extra
+# columns even though every value drawn came from AusDiab. Busselton is gone entirely, filter
+# included, so the human side is now every species AusDiab measured: the 746 sex effects tabulated
+# for Beyene's Figure 1B-D, plus PC(28:0), which the S5 Table carries but those sheets do not, and
+# the menopause effects for the same 747 species from the Fig 6 sheet's 40-60 window.
 beyene_read_effects <- function(sex_effects, figure_data) {
   # Labels guard the published cohort, direction and nominal p-value columns.
   s5 <- readxl::read_excel(sex_effects, sheet = "Table S5", col_names = FALSE, .name_repair = "minimal")
   f6 <- readxl::read_excel(figure_data, sheet = "Fig 6", col_names = FALSE, .name_repair = "minimal")
   stopifnot(s5[[2L]][3L] == "Lipid species", s5[[3L]][2L] == "AusDiab cohort",
-    s5[[8L]][2L] == "Busselton cohort", grepl("^Meta-Analysis", s5[[13L]][2L]),
-    all(vapply(c(3L, 8L, 13L), function(i) grepl("men relative to women", s5[[i]][3L]), logical(1L))),
+    grepl("men relative to women", s5[[3L]][3L]),
     s5[[6L]][3L] == "p-value", f6[[2L]][3L] == "Lipid species",
     f6[[8L]][2L] == "(Women 40-60 years old)", grepl("post relative to pre", f6[[8L]][3L]),
     f6[[11L]][3L] == "p-value")
   s5 <- s5[-(1:3), ]
   f6 <- f6[-(1:3), ]
-  menopause_rows <- match(s5[[2L]], f6[[2L]])
   stopifnot(nrow(s5) == 563L, nrow(f6) == 747L, !anyNA(s5[[2L]]), !anyNA(f6[[2L]]),
-    !anyDuplicated(s5[[2L]]), !anyDuplicated(f6[[2L]]), !anyNA(menopause_rows))
-  effects <- data.frame(beyene_name = s5[[2L]], sex_pct = as.numeric(s5[[3L]]),
-    sex_p = as.numeric(s5[[6L]]), busselton_pct = as.numeric(s5[[8L]]),
-    meta_pct = as.numeric(s5[[13L]]), meno_pct = as.numeric(f6[[8L]][menopause_rows]),
-    meno_p = as.numeric(f6[[11L]][menopause_rows]))
-  percent <- as.matrix(effects[c("sex_pct", "busselton_pct", "meta_pct", "meno_pct")])
+    !anyDuplicated(s5[[2L]]), !anyDuplicated(f6[[2L]]))
+
+  # The AusDiab sex effects behind Beyene's Figure 1B-D: sphingolipids, phospholipids, and
+  # glycerolipids with the fatty acyls. Each sheet is titled, then a header row, then the species.
+  f1 <- dplyr::bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(sheet) {
+    columns <- readxl::read_excel(figure_data, sheet = sheet, col_names = FALSE, .name_repair = "minimal")
+    stopifnot(columns[[2L]][2L] == "Lipid species", grepl("men relative to women", columns[[3L]][2L]),
+      columns[[6L]][2L] == "p-value")
+    data.frame(beyene_name = columns[[2L]][-(1:2)], sex_pct = as.numeric(columns[[3L]][-(1:2)]),
+      sex_p = as.numeric(columns[[6L]][-(1:2)]))
+  }))
+  stopifnot(nrow(f1) == 746L, !anyNA(f1$beyene_name), !anyDuplicated(f1$beyene_name))
+  # PC(28:0) is the one species of the S5 Table that the Figure 1 sheets leave out, and it is
+  # measured in AusDiab, so it is taken from the S5 Table's AusDiab columns.
+  only_in_s5 <- s5[!s5[[2L]] %in% f1$beyene_name, ]
+  stopifnot(nrow(only_in_s5) == 1L, only_in_s5[[2L]] == "PC(28:0)")
+  f1 <- rbind(f1, data.frame(beyene_name = only_in_s5[[2L]][1L],
+    sex_pct = as.numeric(only_in_s5[[3L]][1L]), sex_p = as.numeric(only_in_s5[[6L]][1L])))
+  # The S5 Table's AusDiab columns are the same numbers for the 562 species both sources carry.
+  crosscheck <- match(s5[[2L]], f1$beyene_name)
+  stopifnot(!anyNA(crosscheck),
+    max(abs(as.numeric(s5[[3L]]) - f1$sex_pct[crosscheck])) < 1e-8,
+    max(abs(as.numeric(s5[[6L]]) - f1$sex_p[crosscheck])) < 1e-8)
+
+  menopause_rows <- match(f1$beyene_name, f6[[2L]])
+  stopifnot(nrow(f1) == 747L, !anyNA(menopause_rows))
+  effects <- data.frame(beyene_name = f1$beyene_name, sex_pct = f1$sex_pct, sex_p = f1$sex_p,
+    meno_pct = as.numeric(f6[[8L]][menopause_rows]), meno_p = as.numeric(f6[[11L]][menopause_rows]))
+  percent <- as.matrix(effects[c("sex_pct", "meno_pct")])
   pvalues <- as.matrix(effects[c("sex_p", "meno_p")])
   stopifnot(all(is.finite(percent)), all(percent > -100), all(pvalues >= 0 & pvalues <= 1))
-
-  # Independently check the AusDiab effects tabulated for Beyene's Figure 1.
-  f1 <- dplyr::bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(sheet) {
-    columns <- suppressMessages(readxl::read_excel(figure_data, sheet = sheet, skip = 1L))
-    data.frame(beyene_name = columns[[2L]], percent = columns[[3L]])
-  }))
-  crosscheck <- match(effects$beyene_name, f1$beyene_name)
-  has_crosscheck <- !is.na(crosscheck)
-  stopifnot(!anyDuplicated(f1$beyene_name), sum(has_crosscheck) == 562L,
-    max(abs(effects$sex_pct[has_crosscheck] - f1$percent[crosscheck[has_crosscheck]])) < 1e-8)
   effects$lipid <- vapply(effects$beyene_name, beyene_species_key, character(1L), USE.NAMES = FALSE)
   effects
 }
@@ -71,18 +88,17 @@ beyene_match_lipidomes <- function(fcg_fit, human) {
       human_sex_log2 = mean(log2(1 + sex_pct / 100)),
       human_sex_p = if (dplyr::n() == 1L) sex_p else NA_real_,
       human_meno_log2 = mean(log2(1 + meno_pct / 100)),
-      human_meno_p = if (dplyr::n() == 1L) meno_p else NA_real_,
-      human_sex_busselton_log2 = mean(log2(1 + busselton_pct / 100)),
-      human_sex_meta_log2 = mean(log2(1 + meta_pct / 100)), .groups = "drop")
+      human_meno_p = if (dplyr::n() == 1L) meno_p else NA_real_, .groups = "drop")
   matched <- dplyr::inner_join(fcg_fit, human_by_lipid, by = "lipid", relationship = "one-to-one") |>
     dplyr::transmute(lipid, class = sub("^(\\S+)( O-)?.*$", "\\1\\2", lipid), n_fcg_features, fcg_log2FC,
       fcg_t, fcg_p, beyene_names, n_beyene, human_sex_log2, human_sex_pct = 100 * (2^human_sex_log2 - 1),
       human_sex_p, human_meno_log2, human_meno_pct = 100 * (2^human_meno_log2 - 1), human_meno_p,
-      human_sex_busselton_log2, human_sex_meta_log2,
       agree_sex = sign(fcg_log2FC) == sign(human_sex_log2),
       agree_meno = sign(fcg_log2FC) == sign(human_meno_log2)) |>
     dplyr::arrange(class, lipid)
-  stopifnot(nrow(matched) == 270L, length(unique(matched$class)) == 21L,
+  # 305 sum compositions in 22 classes since the AusDiab-only change of 27 December 2026 (270 in 21
+  # when a species had to be measured in Busselton too). TG O- is the class that appears with it.
+  stopifnot(nrow(matched) == 305L, length(unique(matched$class)) == 22L,
     !anyDuplicated(matched$lipid), !anyNA(matched$agree_sex), !anyNA(matched$agree_meno))
   matched
 }

@@ -13,10 +13,11 @@
 #
 #   43 mice, 1,069 lipid species   the Four Core Genotypes liver lipidome, through
 #                                  fcg_lipidome_reference(), which also checks it against Workflow 03
-#   563 lipid species              Beyene et al. 2020 S5 Table, the species measured in both cohorts
-#   14,546 donors                  AusDiab 10,339 + Busselton 4,207, the samples of Beyene's
-#                                  sex-versus-lipid model (its Fig 1 and Fig 2 legends)
-#   21 classes, 270 compositions   the released Table S3b, which Workflow 19 writes from the match
+#   747 lipid species              Beyene et al. 2020 S1 Data, the AusDiab species of its Fig 1B-D
+#                                  plus PC(28:0), which only the S5 Table carries
+#   10,339 donors                  AusDiab, the sample of Beyene's sex-versus-lipid model (its Fig 1
+#                                  and Fig 2 legends). Busselton was dropped on 27 December 2026
+#   22 classes, 305 compositions   the released Table S3b, which Workflow 19 writes from the match
 #
 # GEOMETRY, measured from FCGL_Fig1.ai (24 December 2026). The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own: boxes 90 pt wide on a centre line at
@@ -71,26 +72,41 @@ fig1i_mouse <- function() {
     sum_compositions = sort(fcg$fit$lipid))
 }
 
-# Beyene et al. 2020 S5 Table: the lipid species measured in both cohorts. Read from the committed CSV
-# conversion in data/external/, with the same header labels beyene_read_effects() guards on the
+# Beyene et al. 2020: the lipid species AusDiab measured. Since 27 December 2026 the comparison is
+# AusDiab only, so this is no longer the 563 species of the S5 Table (those are the ones Busselton
+# measured too) but the 746 species of the S1 Data sheets behind Beyene's Figure 1B-D, plus PC(28:0),
+# which those sheets omit and the S5 Table's AusDiab columns carry. Read from the committed CSV
+# conversions in data/external/, with the same header labels beyene_read_effects() guards on the
 # workbook, so a re-exported table that moved a column fails here instead of printing a wrong count.
-fig1i_human_species <- function(path = "data/external/beyene_2020/journal.pbio.3000870.s024.csv") {
-  raw <- utils::read.csv(path, header = FALSE, colClasses = "character", check.names = FALSE)
+fig1i_human_species <- function(directory = "data/external/beyene_2020") {
+  sheets <- file.path(directory, paste0("journal.pbio.3000870.s037__Fig_1", c("B", "C", "D"), ".csv"))
+  species <- unlist(lapply(sheets, function(path) {
+    raw <- utils::read.csv(path, header = FALSE, colClasses = "character", check.names = FALSE)
+    stopifnot("A Beyene Figure 1 sheet still has its published column headings" =
+      raw[[2L]][2L] == "Lipid species" && grepl("men relative to women", raw[[3L]][2L]))
+    raw[[2L]][-(1:2)]
+  }), use.names = FALSE)
+  s5 <- utils::read.csv(file.path(directory, "journal.pbio.3000870.s024.csv"), header = FALSE,
+    colClasses = "character", check.names = FALSE)
   stopifnot(
     "Beyene S5 Table still has its published column headings" =
-      raw[[2L]][3L] == "Lipid species" && raw[[3L]][2L] == "AusDiab cohort" &&
-      raw[[8L]][2L] == "Busselton cohort" && grepl("men relative to women", raw[[3L]][3L]))
-  species <- raw[[2L]][-(1:3)]
-  stopifnot("Beyene S5 Table lists 563 lipid species measured in both cohorts" =
-    length(species) == 563L && !anyNA(species) && !anyDuplicated(species))
-  species
+      s5[[2L]][3L] == "Lipid species" && s5[[3L]][2L] == "AusDiab cohort" &&
+      grepl("men relative to women", s5[[3L]][3L]))
+  only_in_s5 <- setdiff(s5[[2L]][-(1:3)], species)
+  stopifnot(
+    "Beyene's Figure 1B-D sheets list 746 AusDiab lipid species" =
+      length(species) == 746L && !anyNA(species) && !anyDuplicated(species),
+    "PC(28:0) is the one S5 Table species those sheets leave out" =
+      identical(only_in_s5, "PC(28:0)"))
+  c(species, only_in_s5)
 }
 
 # Donors. The panel prints the sample of Beyene's sex-versus-lipid model, which is the only model the
-# matched effects come from. AusDiab's model n is also its characterised n and is recomputed here from
-# the S16 Table; Busselton's is not (the S16 Table counts 4,492 characterised participants against the
-# model's 4,207), so cohort_model_n.csv carries the published figure and this checks it is the smaller
-# of the two. Adding the characterised counts instead is how 14,831 reached the artwork.
+# matched effects come from. Since 27 December 2026 that is AusDiab alone, so the panel prints 10,339
+# rather than the 14,546 of the two cohorts together. AusDiab's model n is also its characterised n
+# and is recomputed here from the S16 Table, so the printed count is not simply read off
+# cohort_model_n.csv. Adding the characterised counts of both cohorts instead is how 14,831 reached
+# the artwork.
 fig1i_donors <- function(characteristics = "data/external/beyene_2020/journal.pbio.3000870.s035.csv",
                          cohorts = "data/external/beyene_2020/cohort_model_n.csv") {
   s16 <- utils::read.csv(characteristics, header = FALSE, colClasses = "character", check.names = FALSE)
@@ -102,14 +118,15 @@ fig1i_donors <- function(characteristics = "data/external/beyene_2020/journal.pb
     Busselton = sum(as.integer(unlist(s16[4L, 4:5]))))
   d <- utils::read.csv(cohorts, stringsAsFactors = FALSE)
   msp_require(d, c("cohort", "participants_characterised", "participants_in_sex_model", "source"), "cohort")
+  d <- d[d$cohort == "AusDiab", ]
   stopifnot(
-    "Figure 1I is drawn for the two Beyene cohorts" = identical(sort(d$cohort), c("AusDiab", "Busselton")),
-    "The characterised counts match Beyene's S16 Table" =
-      identical(as.integer(d$participants_characterised), as.integer(counted[d$cohort])),
-    "No cohort's model sample is larger than the participants it characterised" =
+    "Figure 1I is drawn for AusDiab" = identical(d$cohort, "AusDiab"),
+    "The characterised count matches Beyene's S16 Table" =
+      identical(as.integer(d$participants_characterised), as.integer(counted[["AusDiab"]])),
+    "AusDiab's model sample is not larger than the participants it characterised" =
       all(d$participants_in_sex_model <= d$participants_characterised),
     "AusDiab's sex model uses every characterised participant" =
-      d$participants_in_sex_model[d$cohort == "AusDiab"] == counted[["AusDiab"]])
+      d$participants_in_sex_model == counted[["AusDiab"]])
   list(total = sum(d$participants_in_sex_model), cohorts = d)
 }
 
@@ -124,7 +141,7 @@ fig1i_match <- function(mouse, species,
   beyene <- trimws(unlist(strsplit(d$beyene_names, ";", fixed = TRUE)))
   stopifnot(
     # Ether classes are counted apart ("LPC O-" is not "LPC"), which is why the class is the head of
-    # the composition rather than its first word, and why the panel can say 21 and Figure 1D say 14.
+    # the composition rather than its first word, and why the panel can say 22 and Figure 1D say 14.
     "Table S3b's classes are the head of each sum composition" = all(startsWith(d$lipid, d$class)),
     "Every matched composition is in the mouse lipidome this panel counts" =
       all(d$lipid %in% mouse$sum_compositions),
@@ -216,8 +233,8 @@ fig1i_labels <- function(numbers) {
     human_head = "Human plasma", human_source = "Beyene et al. 2020",
     human_donors = paste(count(numbers$human_donors), "donors"),
     human_species = paste(count(numbers$human_lipid_species), "lipid species"),
-    # The two lines of box 3 break between the clauses, not inside the second count: "match on 21
-    # classes and" / "270 sum compositions", so neither number is separated from the noun it counts.
+    # The two lines of box 3 break between the clauses, not inside the second count: "match on 22
+    # classes and" / "305 sum compositions", so neither number is separated from the noun it counts.
     match_first = sprintf("match on %s classes and", count(numbers$matched_classes)),
     match_second = sprintf("%s sum compositions", count(numbers$matched_sum_compositions)),
     contrast_head = "Two comparisons",

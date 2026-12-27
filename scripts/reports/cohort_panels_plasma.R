@@ -53,17 +53,20 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
 
 # Every sphingolipid class in the matched table. They share the sphingoid backbone, so the same
 # N-acyl inference applies to all of them, and pooling them is what makes the panel readable:
-# 58 matched compositions rather than SM's 21, over the same bins. It does not manufacture the
+# 70 matched compositions rather than SM's 26, over the same bins. It does not manufacture the
 # chain-length trend, which has the same sign in each class on its own (mouse log2FC against
-# N-acyl, Spearman rho: Cer +0.22 of 24, SM +0.27 of 21, HexCer +0.53 of 7), and it does not move
-# the highlighted bins: the mouse maximum is still C22 and the human maximum still C24. What it
-# changes is how much they rest on - mouse C22 goes from 3 species to 8, human C24 from 2 to 11.
+# N-acyl, Spearman rho: Cer +0.26 of 31, SM +0.15 of 26, HexCer +0.53 of 7). The highlighted bins
+# are the ones the figure has always marked, C22 in mouse liver and C24 in human plasma, and both
+# are still positive, which is what the assertion below checks. On the AusDiab-only match of
+# 27 December 2026 C22 is no longer the largest mouse bin: C21 reaches +0.81 on three species
+# against C22's +0.55 on ten, so C22 is the highest bin that rests on more than a handful rather
+# than the highest bin outright. The human maximum is still C24, now 12 species against 2.
 plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
 
 plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   species <- matched[matched$class %in% plasma_sphingolipid_classes,
     c("lipid", "class", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
-  stopifnot(nrow(species) == 58L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
+  stopifnot(nrow(species) == 70L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
   species$n_acyl <- as.integer(sub("^[A-Za-z0-9-]+ ([0-9]+):.*$", "\\1", species$lipid)) - 18L
   stopifnot(all(species$n_acyl %in% 14:28))
   # No figure says testes/ovaries; the lower case matches the
@@ -72,7 +75,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     meno = "Human plasma\npost / pre")
   if (supplementary) {
     species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
-    stopifnot(nrow(species) == 36L)
+    stopifnot(nrow(species) == 38L)
   } else {
     contrasts <- contrasts[c("mouse", "sex")]
   }
@@ -132,7 +135,13 @@ plasma_ether_lump <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-
 # reads), ordered by the mean mouse effect with the most female-biased class at the top, the end Figure 1D
 # also starts from. Rows Figure 1D has but the human match does not are dropped, leaving 14 of its 20.
 #
-# Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer and GM3, 1-3 matched species each - are
+# Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer, GM3 and, since the AusDiab-only match of
+# 27 December 2026, TG O- - are dropped. TG O- is five matched alkyl-diacylglycerol compositions; it is
+# not in plasma_ether_lump, because Figure 1D has no TG O- row to put it back into and the FCG export
+# counts those species in TG, so folding it into this panel's TG row would make that row mean something
+# Figure 1D's does not. Beyene's own analysis keeps TG(O) apart from TG and finds them opposite in sign
+# (TG(O) 89% male-biased, TG proper 43%), which is the strongest reason not to merge them here.
+# Hex2Cer, Hex3Cer and GM3, 1-3 matched species each, are likewise
 # dropped, not folded into HexCer. They are distinct classes in the FCG export (lactosyl- and
 # trihexosylceramide, and a ganglioside); Figure 1D keeps them apart from its 24 hexosylceramide
 # species, and folding them would make this panel's HexCer row mean something Figure 1D's does not.
@@ -151,7 +160,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   dropped <- sort(setdiff(unique(species$class), rows))
   species <- species[species$class %in% rows, ]
   species$class <- droplevels(factor(species$class, levels = rows))
-  stopifnot(nrow(species) > 0L, nlevels(species$class) == 14L, length(dropped) == 3L)
+  stopifnot(nrow(species) > 0L, nlevels(species$class) == 14L, length(dropped) == 4L)
   message("Figure 1J: ", nrow(species), " species in ", nlevels(species$class), " of Figure 1D's ",
     length(rows), " classes; dropped (not in Figure 1D): ", paste(dropped, collapse = ", "), ".")
 
@@ -211,14 +220,16 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # female-biased in the first two comparisons then after-menopause-biased in the third. A class leans
   # in a column when at least two thirds of its species lie on one side of zero. It tracks when it leans the
   # same way in mouse liver and in the human sex column and also leans in the menopause column. The rule
-  # describes direction; it is not a test. The two classes it finds are the same for any cut-off from 59% to
-  # 70%. Classes under lipid_class_min_species are not called: with four species (LPI, which leans male, male,
+  # describes direction; it is not a test. On the AusDiab-only match of 27 December 2026 it finds SM alone:
+  # Cer, which it also found on the both-cohort match, now has 38.7% of its 31 matched species male-biased in
+  # human plasma, inside the 33-67% band, so it no longer leans in that column. Classes under
+  # lipid_class_min_species are not called: with four species (LPI, which leans male, male,
   # after) a class passes by coin flips 12% of the time.
   share <- sapply(names(contrasts), function(k) tapply(species[[k]] > 0, species$class, mean))
   lean <- (share >= 2 / 3) - (share <= 1 / 3)
   tracks <- lean[, 1L] != 0 & lean[, 1L] == lean[, 2L] & lean[, 3L] != 0 &
     c(table(species$class)) >= lipid_class_min_species
-  stopifnot(setequal(names(tracks)[tracks], c("Cer", "SM")), lean[tracks, 1:2] == -1, lean[tracks, 3L] == 1)
+  stopifnot(setequal(names(tracks)[tracks], "SM"), lean[tracks, 1:2] == -1, lean[tracks, 3L] == 1)
   class_tests[c("pct_male_mouse", "pct_men_human", "pct_after_menopause")] <- 100 * share[class_tests$class, ]
   class_tests$tracks <- unname(tracks[class_tests$class])
 
@@ -229,11 +240,26 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   #                 Figure 1D itself draws, over every species of the class rather than the 4-58
   #                 that matched a human measurement. A sign test on the matched species alone has
   #                 no power: it reaches q <= 0.05 for no class at all, Cer and SM included.
-  #   human columns an exact binomial sign test on the matched species against one half, which asks
-  #                 only whether the class moves one way, not how far.
+  #   human columns the SAME statistic, decoupleR::run_ulm, over the matched species: the class's
+  #                 membership against the species effects of the whole matched lipidome. Changed
+  #                 27 December 2026 from an exact two-sided binomial sign test on the species of
+  #                 the class alone. The sign test is self-contained, so a shift shared by the whole
+  #                 matched lipidome is read as a property of every class in it: in the menopause
+  #                 column eleven of fourteen classes have a majority of species up, and the sign
+  #                 test calls Cer and SM on that common rise. The ULM is competitive - it asks
+  #                 whether a class is displaced relative to the rest of the matched lipidome - so
+  #                 the common rise cancels, and it is the test the same manuscript's B6 Methods
+  #                 paragraph already prefers for correlated lipid species. It also agrees with
+  #                 Beyene's own species-level fits, which call no SM and no HexCer species at all.
   #
-  # Benjamini-Hochberg within each column over the fourteen classes, q <= 0.05, and a class is not
-  # called on fewer than lipid_class_min_species MATCHED species. A cell that passes is tinted on the
+  # The tint side is the sign of the ULM score, not the sign of the majority: SM's menopause score
+  # is negative while its median is positive, because it rises by less than the lipidome average.
+  #
+  # Benjamini-Hochberg within each column, q <= 0.05, and a class is not
+  # called on fewer than lipid_class_min_species MATCHED species. The mouse column's family is all
+  # fourteen rows, because its statistic is computed over every species of the class; the two human
+  # columns' family is the twelve rows run_ulm() tests, LPI and PG with four matched species each
+  # being left out of both the test and the correction. A cell that passes is tinted on the
   # side the class moves to; a class marked in two or three columns carries a bold label. Nothing else
   # is added: the shading is the whole device, so the panel gains no text.
   moved <- matrix(0L, nrow = nlevels(species$class), ncol = length(contrasts),
@@ -244,15 +270,27 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   class_tests$q_mouse_ulm <- stats::p.adjust(ulm$p_value, "BH")[match(class_tests$class, rownames(moved))]
   moved[, 1L] <- ifelse(class_tests$q_mouse_ulm[match(rownames(moved), class_tests$class)] <= .05,
     sign(class_tests$mouse_ulm_score[match(rownames(moved), class_tests$class)]), 0)
+  # The membership network run_ulm() is given is the one run_lipid_class_enrichment() builds for the
+  # mouse column: one edge per species, mor = 1, source the class. minsize is the same small-class
+  # gate the two human columns already carried, so a class with fewer than lipid_class_min_species
+  # matched measurements is not tested and not BH-corrected against, while its species stay in the
+  # background the tested classes are compared with.
+  human_network <- data.frame(source = as.character(species$class), target = species$lipid, mor = 1)
   for (j in 2:3) {
     k <- names(contrasts)[j]
-    p <- tapply(species[[k]], species$class, function(v) stats::binom.test(sum(v > 0), length(v), .5)$p.value)
-    q <- stats::p.adjust(p, "BH")
-    class_tests[[paste0("q_sign_", c("sex", "meno")[j - 1L])]] <- unname(q[class_tests$class])
-    moved[, j] <- ifelse(q <= .05, sign(share[, j] - .5), 0)
+    scores <- as.data.frame(decoupleR::run_ulm(
+      mat = matrix(species[[k]], ncol = 1L, dimnames = list(species$lipid, k)),
+      network = human_network, minsize = lipid_class_min_species))
+    score <- stats::setNames(scores$score, scores$source)[rownames(moved)]
+    q <- stats::setNames(stats::p.adjust(scores$p_value, "BH"), scores$source)[rownames(moved)]
+    suffix <- c("sex", "meno")[j - 1L]
+    class_tests[[paste0("ulm_score_", suffix)]] <- unname(score[class_tests$class])
+    class_tests[[paste0("q_ulm_", suffix)]] <- unname(q[class_tests$class])
+    moved[, j] <- ifelse(!is.na(q) & q <= .05, sign(score), 0)
   }
-  # The small-class gate belongs to the two human columns ONLY. Those are sign tests on the matched
-  # species of the class, so a class with four matched measurements has nothing to be tested on. The
+  # The small-class gate belongs to the two human columns ONLY, and run_ulm()'s minsize above applies
+  # it. Those are tests on the matched species of the class, so a class with four matched
+  # measurements has nothing to be tested on. The
   # mouse column is not that statistic: it is the Workflow 03 class enrichment over EVERY species of
   # the class in Figure 1D, which is 75 species for DG where 13 are matched, and it is computed and
   # BH-adjusted whether or not a human panel happens to measure five of them. 1J's tinting must
@@ -272,7 +310,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     sign(class_tests$mouse_ulm_score) != sign(tapply(species$fcg_log2FC, species$class, mean)[class_tests$class])
   marked <- rownames(moved)[rowSums(moved != 0) >= 2L]
   # The five are named in the legend and in the Results, so a data change that loses one must fail here.
-  stopifnot(setequal(marked, c("Cer", "HexCer", "SM", "TG", "PI")))
+  stopifnot(setequal(marked, c("TG", "PI", "PE", "SM", "HexCer")))
   # The classes whose human menopause shift goes the way the mouse gonadal contrast predicts: a
   # male-biased class higher after menopause, a female-biased class higher before it. This is the
   # direction estrogen withdrawal predicts, and it is not what Cer and SM do.

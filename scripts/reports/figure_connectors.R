@@ -36,10 +36,44 @@ connector_path <- function(x, y, pt = .5) {
   ggplot2::annotate("path", x = x, y = y, linewidth = msp_linewidth(pt), linejoin = "mitre", lineend = "butt")
 }
 
+# SUB-PIXEL PHASE, 27 December 2026. James: "1e: the first segment of the line connecting the panel to D
+# has a different thickness to the rest." It is not in the vector - every segment of the 1E connector is
+# drawn at pt = .5 and measures 0.5 pt at 400 dpi - it is in the raster the manuscript Google Doc is
+# given. That render is 200 dpi (publish_supp_figure_pngs.py, and the Stop hook that renders the main
+# figures), where 0.5 pt is 1.389 px, so where a stroke's centre falls on the pixel grid decides whether
+# it is laid down as one pixel row or two. Measured on the committed page: the horizontal at the 1D end
+# of the 1E connector sits at y = 88.2 pt, exactly a pixel boundary, and covers two full pixel rows,
+# while 1F's sits at y = 136.8 pt, inside a pixel, and covers one. Two rows against one is a doubling,
+# and it is what reads as a thicker first segment.
+#
+# connector_snap_pt() moves a coordinate to the centre of the pixel row it already falls in, which is at
+# most half a pixel, 0.18 pt. Every axis-parallel coordinate of Figure 1's connectors goes through it, so
+# all of them land on the same phase and are laid down as one pixel row each - the way the segments
+# James is content with already render. The 0.5 pt weight is unchanged, and so is the PDF the printer
+# gets, to within 0.18 pt.
+CONNECTOR_DOC_DPI <- 200
+connector_snap_pt <- function(v) (floor(v * CONNECTOR_DOC_DPI / 72) + .5) * 72 / CONNECTOR_DOC_DPI
+
 ## ---- Figure 1 ----------------------------------------------------------------
 
 FIG1D_AT <- c(left = 225.40, top = 19.69)              # the link of Figure 1D on the artboard
-FIG1_BRACKET <- c(x = 407.58, depth = 1.5, height = 12.54)
+# The bracket at each class row of Figure 1D. x is the artwork's. The arms were 1.5 pt deep and the
+# span a fixed 12.54 pt until 27 December 2026, which read as a tick rather than a bracket and bore no
+# relation to the row it marked. James: "please add a square bracket (as in 3b and 3c to the right of the
+# hepatocyte part of the ridge plots) of the same width as the lipid species cloud", and "they should be
+# vertical, one per row and 4 rows in total, facing toward D and away from E-H" - which is the orientation
+# this bracket already had, so the work was depth and span.
+#
+# DEPTH is copied from the brackets this paper already draws beside ridge-style rows: the inner
+# pericentral and outer periportal brackets of fcg_composition_panel() in cohort_panels_fcg.R, Figure 5A.
+# Measured on the committed results/figure_panels/Figure5/Figure5A.pdf, their spines stand at x = 153.668
+# and 171.125 and every arm is 1.871 pt long. (Figure 3B is now a gonadectomy scatter and 3C a design
+# schematic, so the brackets James remembers are these.)
+#
+# SPAN is no longer a constant: each bracket is as tall as the ink of its own class's species cloud in
+# Figure 1D, measured from the rebuilt panel by connector_class_rows() - the jitter the points actually
+# take, plus a point's diameter - rather than typed in.
+FIG1_BRACKET <- c(x = 407.58, depth = 1.871)
 FIG1_BUS_X <- 442.21                                   # the vertical run between brackets and frames
 FIG1_FRAMES <- data.frame(class = c("SM", "BMP", "PG", "TG"), panel = c("1E", "1F", "1G", "1H"),
   top = c(21.264, 155.460, 289.656, 423.852), entry = c(70.45, 208.40, 346.35, 484.30), stringsAsFactors = FALSE)
@@ -47,7 +81,15 @@ FIG1_FRAME <- c(left = 456.623, width = 144.729, height = 125)
 # From the columns "ovaries" and "testes" of 1A down to "Gonadal female" and "Gonadal male" in 1B.
 FIG1_COLUMNS <- data.frame(x = c(68.079, 114.401), y = 144.704, xend = c(78.852, 149.587), yend = 181.137)
 
-# The artboard height of each class row of Figure 1D, from the layout ggplot2 gives the rebuilt panel.
+# The artboard height of each class row of Figure 1D, and the height of its species cloud, from the
+# layout ggplot2 gives the rebuilt panel. Returns a data frame: class, row (the artboard y of the row's
+# centre) and half (half the ink height of that class's cloud, in points).
+#
+# The cloud's ink is the jitter the points were actually given - position_jitter is seeded, so this is a
+# measurement and not a bound - plus one point's diameter, half above the topmost centre and half below
+# the bottom one. A point is drawn at 0.75 of its fontsize, which is ggplot's size * .pt + stroke *
+# .stroke / 2; at Figure 1D's size = .95 that is 2.74 pt, against 2.64 pt measured on the committed
+# panel rasterised at 600 dpi, the difference being the soft edge the threshold cuts off.
 connector_class_rows <- function(result, at = FIG1D_AT) {
   page <- floor(c(result$width, result$height) / 25.4 * 72)       # cairo cuts a page to whole points
   file <- tempfile(fileext = ".pdf")
@@ -64,33 +106,65 @@ connector_class_rows <- function(result, at = FIG1D_AT) {
   classes <- built$layout$panel_params[[1L]]$y$get_labels()
   classes <- sub(".*[*][*][(](.+)[)][*][*]$", "\\1", classes)
   row <- (range[2L] - seq_along(classes)) / diff(range)
-  stats::setNames(at[["top"]] + above + row * (page[2L] - above - below), classes)
+  points <- Filter(function(d) all(c("y", "size", "stroke", "shape") %in% names(d)), built$data)
+  stopifnot("Figure 1D no longer has a layer of points to measure its species clouds on" =
+    length(points) >= 1L)
+  points <- points[[which.max(vapply(points, nrow, integer(1L)))]]
+  per_pt <- (page[2L] - above - below) / diff(range)              # page points per class row
+  diameter <- .75 * (points$size * ggplot2::.pt + points$stroke * ggplot2::.stroke / 2)
+  index <- seq_along(classes)
+  half <- vapply(index, function(i) {
+    ink <- abs(points$y - i) * per_pt + diameter / 2
+    stopifnot("A class of Figure 1D has no species to measure" = any(points$y > i - .5 & points$y < i + .5))
+    max(ink[points$y > i - .5 & points$y < i + .5])
+  }, numeric(1L))
+  data.frame(class = classes, row = at[["top"]] + above + row * (page[2L] - above - below),
+    half = half, stringsAsFactors = FALSE)
 }
 
 connectors_1 <- function(io, paths) {
   rows <- connector_class_rows(msp_lipids("1D", io, paths))
   d <- FIG1_FRAMES
-  stopifnot("A class with its own panel is not a row of Figure 1D" = all(d$class %in% names(rows)))
-  d$row <- unname(rows[d$class])
-  half <- FIG1_BRACKET[["height"]] / 2
+  stopifnot("A class with its own panel is not a row of Figure 1D" = all(d$class %in% rows$class))
+  d$row <- rows$row[match(d$class, rows$class)]
+  d$half <- rows$half[match(d$class, rows$class)]
+  # Every axis-parallel coordinate lands on the 200 dpi pixel-row centre nearest to it, so that no
+  # segment of a connector is rasterised twice as wide as the segment beside it. See
+  # connector_snap_pt() above; the shift is at most 0.18 pt and nothing else about the geometry moves.
+  bracket_x <- connector_snap_pt(FIG1_BRACKET[["x"]])
+  bracket_arm <- connector_snap_pt(FIG1_BRACKET[["x"]] - FIG1_BRACKET[["depth"]])
+  bus_x <- connector_snap_pt(FIG1_BUS_X)
+  frame_left <- connector_snap_pt(FIG1_FRAME[["left"]])
+  frame_right <- connector_snap_pt(FIG1_FRAME[["left"]] + FIG1_FRAME[["width"]])
+  d$row <- connector_snap_pt(d$row)
+  d$entry <- connector_snap_pt(d$entry)
+  d$bracket_top <- connector_snap_pt(d$row - d$half)
+  d$bracket_bottom <- connector_snap_pt(d$row + d$half)
+  frame_top <- connector_snap_pt(d$top)
+  frame_bottom <- connector_snap_pt(d$top + FIG1_FRAME[["height"]])
   stopifnot(
     "Figures 1E to 1H are not in the order of their rows in Figure 1D, so their lines would cross" =
       !is.unsorted(d$row, strictly = TRUE),
     "The line of one class runs into the next in Figure 1" =
       all(utils::head(pmax(d$row, d$entry), -1L) + 1 < utils::tail(pmin(d$row, d$entry), -1L)),
-    "A line of Figure 1 misses its frame" = all(d$entry > d$top & d$entry < d$top + FIG1_FRAME[["height"]]))
+    "A line of Figure 1 misses its frame" = all(d$entry > d$top & d$entry < d$top + FIG1_FRAME[["height"]]),
+    "A bracket of Figure 1 is shorter than the tick it replaced" = all(2 * d$half > 12.54),
+    "A bracket of Figure 1 reaches into the row above or below it" =
+      all(utils::head(d$bracket_bottom, -1L) < utils::tail(d$bracket_top, -1L)),
+    "A bracket of Figure 1 is wider than it is tall" = FIG1_BRACKET[["depth"]] < min(2 * d$half),
+    "Figure 1's connector coordinates are not all on one 200 dpi phase" =
+      all(abs((c(bracket_x, bracket_arm, bus_x, frame_left, frame_right, d$row, d$entry,
+        d$bracket_top, d$bracket_bottom, frame_top, frame_bottom) * CONNECTOR_DOC_DPI / 72) %% 1 - .5) < 1e-9))
   layers <- c(
     list(msp_line_pt(FIG1_COLUMNS$x, FIG1_COLUMNS$y, FIG1_COLUMNS$xend, FIG1_COLUMNS$yend, .5)),
-    lapply(seq_len(nrow(d)), function(i) {
-      x <- FIG1_BRACKET[["x"]]
-      connector_path(c(x - FIG1_BRACKET[["depth"]], x, x, x - FIG1_BRACKET[["depth"]]),
-        d$row[i] + c(-half, -half, half, half))
-    }),
     lapply(seq_len(nrow(d)), function(i)
-      connector_path(c(FIG1_BRACKET[["x"]], FIG1_BUS_X, FIG1_BUS_X, FIG1_FRAME[["left"]]),
+      connector_path(c(bracket_arm, bracket_x, bracket_x, bracket_arm),
+        c(d$bracket_top[i], d$bracket_top[i], d$bracket_bottom[i], d$bracket_bottom[i]))),
+    lapply(seq_len(nrow(d)), function(i)
+      connector_path(c(bracket_x, bus_x, bus_x, frame_left),
         c(d$row[i], d$row[i], d$entry[i], d$entry[i]))),
-    list(ggplot2::annotate("rect", xmin = FIG1_FRAME[["left"]], xmax = FIG1_FRAME[["left"]] + FIG1_FRAME[["width"]],
-      ymin = d$top, ymax = d$top + FIG1_FRAME[["height"]], fill = NA, colour = "black",
+    list(ggplot2::annotate("rect", xmin = frame_left, xmax = frame_right,
+      ymin = frame_top, ymax = frame_bottom, fill = NA, colour = "black",
       linewidth = msp_linewidth(.2), linejoin = "mitre")))
   msp_artboard_panel(layers, list(brackets = d), CONNECTOR_PAGE, bg = "transparent")
 }

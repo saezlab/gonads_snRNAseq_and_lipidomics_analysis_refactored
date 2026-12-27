@@ -455,9 +455,9 @@ C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict
                   total="33 published RNA-seq libraries across the four series",
                   ex="Not applicable (published summary statistics).", conf=D,
                   ev="docs/provenance/gh_stat5_public_tables.csv; docs/workflow_plans/25_gh_stat5_public_reanalysis.md; GEO series records GSE93381 and GSE93379 (overall design)")
-C["PLASMA"] = dict(ds="Published human plasma lipidomes: AusDiab and Busselton (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
-                   unit="lipid species (matched); participants (published)", n="270 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
-                   total="10,339 participants drawn (AusDiab); the 563 species were validated across AusDiab 10,339 and Busselton 4,207, 14,546 in all, which is the number the Figure 1I schematic states", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/external/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/external/beyene_2020/PROVENANCE.md")
+C["PLASMA"] = dict(ds="Published human plasma lipidome: AusDiab (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
+                   unit="lipid species (matched); participants (published)", n="305 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
+                   total="10,339 participants (AusDiab), the number the Figure 1I schematic states; the match uses the 747 AusDiab species and Busselton is not used", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/external/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/external/beyene_2020/PROVENANCE.md")
 C["PUBMOUSE"] = dict(ds="Published mouse liver lipidomes: Soares et al. 2017 (digitised Fig 5) and Surma et al. 2021 (Suppl. Data 1)", pl="Published lipidomics",
                      unit="mice (published)", n="Soares male 10, female 10 (cohort; no separate n is given for the LC-MS); Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares 20; Surma 23",
                      ex="Soares no animal exclusion stated; species below 1% of the class signal in both sexes not considered by the authors; Surma none (all 23 liver samples used)", conf=D, ev="data/external/soares_2017/PROVENANCE.md; docs/workflow_plans/19_manuscript_cohort_panels.md")
@@ -505,7 +505,7 @@ PANELS = [
  ("1", "F", "BMP log2FC by carbon number x double bonds", ["FCG_LIP"], "-", "Fig1F"),
  ("1", "G", "PG log2FC by carbon number x double bonds", ["FCG_LIP"], "-", "Fig1G"),
  ("1", "H", "TG log2FC by carbon number x double bonds", ["FCG_LIP"], "-", "Fig1H"),
- ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 270 matched species", "Fig1I"),
+ ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 305 matched species", "Fig1I"),
  ("1", "J", "Class-level mean effects, mouse vs human", ["FCG_LIP", "PLASMA"], "-", "Fig1J"),
  ("2", "A", "FCG + sci-RNA-seq design schematic", ["FCG_RNA"], "-", "Fig2A"),
  ("2", "B", "Chromosomal sex: cell-type PC1 ridgelines + hepatocyte XY vs XX volcano", ["FCG_RNA_CHR"], "-", "Fig2B"),
@@ -582,7 +582,7 @@ PANELS = [
  ("S2", "C", "BMP structural regression", ["FCG_LIP"], "n = 22 species", "FigS2C"),
  ("S2", "D", "PG structural regression", ["FCG_LIP"], "n = 48 species", "FigS2D"),
  ("S2", "E", "TG structural regression", ["FCG_LIP"], "n = 164 species", "FigS2E"),
- ("S2", "F", "Mouse liver vs human plasma lipidomes: species and class means", ["FCG_LIP", "PLASMA"], "n = 270; n = 1,920", "FigS2F"),
+ ("S2", "F", "Mouse liver vs human plasma lipidomes: species and class means", ["FCG_LIP", "PLASMA"], "n = 305; n = 1,920", "FigS2F"),
  ("S3", "A", "sci-RNA-seq QC: median UMIs per sample", ["FCG_RNA"], "-", "FigS3A"),
  ("S3", "B", "sci-RNA-seq QC: median genes per sample", ["FCG_RNA"], "-", "FigS3B"),
  ("S3", "C", "sci-RNA-seq QC: median % mitochondrial per sample", ["FCG_RNA"], "-", "FigS3C"),
@@ -898,7 +898,7 @@ COHORT = {
             + arms(l336, "Control Pld1 Pld1_Pld2 Rxra Cebpb Pla2g4a", 4), HEP_N),
  "rahman": (PUB, "Human liver snRNA-seq (Rahman et al. 2026)", C["HUMAN"]["st"],
             f"Donors aged 50 or younger: female {le['female']}, male {le['male']}; older than 50: female {gt['female']}, male {gt['male']}", str(len(al))),
- "beyene": (PUB, "Human plasma lipidomes, AusDiab and Busselton (Beyene et al. 2020)", C["PLASMA"]["st"],
+ "beyene": (PUB, "Human plasma lipidome, AusDiab (Beyene et al. 2020)", C["PLASMA"]["st"],
             "Men against women (AusDiab: 5,110 men, 5,229 women); menopause contrast in 1,920 women aged 40-60", "10,339"),
  "soares": (PUB, "Mouse liver lipidome (Soares et al. 2017)", C["PUBMOUSE"]["st"], "male 10, female 10", "20"),
  "surma": (PUB, "Mouse liver lipidome (Surma et al. 2021)", C["PUBMOUSE"]["st"], "Liver samples: female 12, male 11; two strains and protein diets", "23"),
@@ -953,7 +953,7 @@ DATASET = {
  "k336_rna": ("csb336", "Bulk RNA-seq (nf-core/rnaseq, Salmon)", f"{rna_lib['CSB336']} libraries"),
  "k336_lip": ("csb336", CELLS, f"{len(LS['k336_lip'])} wells"),
  "pub_human": ("rahman", "snRNA-seq, hepatocyte pseudobulk per donor and zone", f"{len(al)} donors"),
- "pub_plasma": ("beyene", "Plasma lipidomics, published summary statistics", "270 lipid species matched to mouse liver"),
+ "pub_plasma": ("beyene", "Plasma lipidomics, published summary statistics", "305 lipid species matched to mouse liver"),
  "pub_soares": ("soares", "Liver lipidomics, digitised from the published Figure 5", "20 mice"),
  "pub_surma": ("surma", "Liver lipidomics, published Supplementary Data 1", "23 livers"),
  "pub_chip": ("li", "ChIP-seq peak sets", "2 libraries, one per receptor"),
